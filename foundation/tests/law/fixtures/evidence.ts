@@ -46,10 +46,14 @@ export const lookResult = expect.toBeOneOf([null, lockTimeout]);
 
 export function looks(before: RecordOfWork, after: RecordOfWork, topic: string, n: number) {
   const timedOut = after.events.slice(before.events.length).filter((e) => e.look_failed === lockTimeout);
+  exactLooks(before, after, topic, n - timedOut.length);
+}
+
+export function exactLooks(before: RecordOfWork, after: RecordOfWork, topic: string, n: number) {
   const prior = new Set(before.looks.map((m) => m.id));
   const added = after.looks.filter((m) => !prior.has(m.id));
   expect(after.looks.filter((m) => prior.has(m.id))).toEqual(before.looks);
-  expect(added).toHaveLength(n - timedOut.length);
+  expect(added).toHaveLength(n);
   expect(added).toEqual(added.map(({ id }) => aPrivateBroadcast(topic, "look", { id })));
 }
 
@@ -79,7 +83,7 @@ export async function observedRejection(w: Work, call: Call) {
   const before = await read(w);
   const error = await rejection(w.owner, call);
   expect(await read(w), call[0]).toEqual(before);
-  return { before, error };
+  return error;
 }
 
 export async function refused(w: Work, call: Call, expected: Failure, inside = false) {
@@ -92,7 +96,7 @@ export async function refused(w: Work, call: Call, expected: Failure, inside = f
       await w.owner.query("rollback to refusal");
       await w.owner.query("release refusal");
     }
-  } else error = (await observedRejection(w, call)).error;
+  } else error = await observedRejection(w, call);
   checkFailure(error, expected);
   return error;
 }

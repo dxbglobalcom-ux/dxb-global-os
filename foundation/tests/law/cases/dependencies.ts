@@ -20,6 +20,21 @@ async function blockedChain(w: Work) {
   return { a, b, c };
 }
 
+async function breakDependencyOfFailedPart(w: Work, end: "failed" | "blocked") {
+  const parent = await working(w);
+  const a = await part(w, parent);
+  const b = await part(w, parent);
+  await needs(w, parent, b, a);
+  await reachPart(w, a, "working");
+  await partMove(w, a, "working", "done", move(b, "waiting", "ready"));
+  await partMove(w, b, "ready", "working");
+  await partMove(w, b, "working", "failed");
+  await partMove(w, a, "done", "waiting");
+  await reachPart(w, a, "working");
+  await partMove(w, a, "working", end);
+  return { a, b };
+}
+
 export function dependencies(test: Step) {
   test("L7 Readiness on all three roads, including a late dependency", 3 * LOOK_MS, async () => {
     for (const [from, to] of [["waiting", "ready"], ["ready", "working"], ["working", "ready"]]) {
@@ -69,18 +84,17 @@ export function dependencies(test: Step) {
   }));
 
   test("L7 Failure after return leaves a failed dependent and its event intact", LOOK_MS, () => withWork(async (w) => {
-    const parent = await working(w);
-    const a = await part(w, parent);
-    const c = await part(w, parent);
-    await needs(w, parent, c, a);
-    await reachPart(w, a, "working");
-    await partMove(w, a, "working", "done", move(c, "waiting", "ready"));
-    await partMove(w, c, "ready", "working");
-    await partMove(w, c, "working", "failed");
-    await partMove(w, a, "done", "waiting");
-    await reachPart(w, a, "working");
-    await partMove(w, a, "working", "failed");
+    await breakDependencyOfFailedPart(w, "failed");
   }));
+
+  for (const end of ["failed", "blocked"] as const) {
+    test("L7 Failed part waits for repair of its " + end + " dependency", LOOK_MS, () => withWork(async (w) => {
+      const { a, b } = await breakDependencyOfFailedPart(w, end);
+      await partDenied(w, b, "waiting", "part.dependency_broken");
+      await partMove(w, a, end, "waiting");
+      await partMove(w, b, "failed", "waiting");
+    }));
+  }
 
   test("L7 All targets freeze after delivery, close, cancellation and failure", 4 * LOOK_MS, async () => {
     const statuses = ["waiting", "ready", "working", "done", "failed", "blocked"];

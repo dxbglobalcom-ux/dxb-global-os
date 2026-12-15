@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { DatabaseError } from "pg";
 import { describe, expect, it } from "vitest";
 import { REAL_ROOT } from "../roles/fixtures/the-run.ts";
-import type { RecordOfWork } from "./fixtures/evidence.ts";
+import { exactLooks, type RecordOfWork } from "./fixtures/evidence.ts";
 import { ask, checkDenial, checkMove, move } from "./fixtures/moves.ts";
 import { doors, firstForms, guard, offences, required, schema, words } from "./fixtures/source.ts";
 
@@ -26,18 +26,13 @@ const absent = (files: Map<string, string>) => required.filter((file) => !files.
 
 describe("piece 20 — the law without the bench", () => {
   it("L6 L7 Refusals hide stored words while allowing the rule and caller's words", () => {
-    const before: RecordOfWork = {
-      jobs: [{ id: "j", status: "waiting", waits_on: "choice" }],
-      parts: [{ id: "p", status: "done", job_id: "j" }],
-      edges: [], events: [], alerts: [], looks: [],
-    };
     const refusal = (message: string, code = "OS001") => {
       const error = new DatabaseError(message, 0, "error");
       error.code = code;
       return error;
     };
     const judge = (message: string, to = "delivered", on: string | null = null) =>
-      checkDenial(refusal("os.job_transition: " + message), before, "job", ask("job", "j", to, "a", on), "job.no_such_move");
+      checkDenial(refusal("os.job_transition: " + message), "job", ask("job", "j", to, "a", on), "job.no_such_move");
     judge("job.no_such_move");
     judge("job.no_such_move: requested waiting on choice", "waiting", "choice");
     expect(() => judge("job.no_such_move_extra")).toThrow();
@@ -45,14 +40,22 @@ describe("piece 20 — the law without the bench", () => {
     expect(() => judge("job.no_such_move: 'choice'", "waiting", "need")).toThrow();
 
     const malformed = (text: string) => checkDenial(refusal("os.job_transition: " + text, "22023"),
-      before, "job", ask("job", "j", "working", null), "22023");
+      "job", ask("job", "j", "working", null), "22023");
     malformed("actor required");
     expect(() => malformed("actor required for choice")).toThrow();
 
     const part = (text: string) => checkDenial(refusal("os.part_transition: part.dependency_not_done" + text),
-      before, "part", ask("part", "p", "ready", "a"), "part.dependency_not_done");
+      "part", ask("part", "p", "ready", "a"), "part.dependency_not_done");
     part(": requested ready");
     expect(() => part(": from done")).toThrow();
+    expect(() => part(": failed")).toThrow();
+    expect(() => part(": approval")).toThrow();
+
+    const unrouted = (text: string) => checkDenial(refusal("os.part_transition: part.job_not_routed" + text),
+      "part", ask("part", "p", "working", "a"), "part.job_not_routed");
+    unrouted(": requested working");
+    expect(() => unrouted(": job received")).toThrow();
+    expect(() => unrouted(": route before leaving READY")).toThrow();
   });
 
   it("L6 L7 Event comparison rejects planted changes to a cascade", () => {
@@ -89,6 +92,9 @@ describe("piece 20 — the law without the bench", () => {
       events: [{ ...after.events[0], look_failed: "55P03" }, after.events[1]],
     };
     judge(timedOut);
+    // The writer's unlocked road cannot discount the missing send.
+    exactLooks(before, after, "os:job:j", 2);
+    expect(() => exactLooks(before, timedOut, "os:job:j", 2)).toThrow();
     expect(() => judge({ ...timedOut, looks: after.looks })).toThrow();
     expect(() => judge({ ...after, looks: timedOut.looks })).toThrow();
     expect(() => judge({ ...after, events: [{ ...after.events[0], look_failed: "42501" }, after.events[1]] })).toThrow();
@@ -169,6 +175,38 @@ describe("piece 20 — the law without the bench", () => {
     for (const path of [other, doors.jobs, doors.parts, schema]) {
       expect(offences(path, plant("PERFORM os.fn_look('os:job:' || v);"))).toEqual([]);
       expect(offences(path, plant("RAISE EXCEPTION 'the part names no job.';"))).toEqual([]);
+    }
+  });
+
+  it("L9 Outside the doors every fn_event call starts with one plain literal", () => {
+    const issue = "fn_event requires a plain literal";
+    for (const name of spellings("fn_event")) {
+      const call = (arg: string) => plant(`perform ${name} /* call */ (/* word */ ${arg} /* end */, actor, null, null, j, null, payload, false);`);
+      for (const arg of [
+        "'jo' || suffix", "concat('jo', suffix)", "chr(106) || suffix", "format('%s', v)",
+        "U&'job!002erouted' UESCAPE '!'", "v", "(select v)", "'other'\n'word'", "'other'::text",
+        "E'other.word'", "$word$other.word$word$",
+      ]) {
+        for (const path of [other, schema]) expect(offences(path, call(arg)), name + " " + arg).toContain(issue);
+      }
+      for (const path of [other, schema]) expect(offences(path, call("'other.word'"))).toEqual([]);
+      for (const door of Object.values(doors)) expect(offences(door, call("v"))).toEqual([]);
+    }
+  });
+
+  it("L9 Writer signatures are not calls, including the writer's own definition", () => {
+    const signature = '"os" /* schema */ . "fn_event"(pg_catalog.text)';
+    for (const sql of [
+      `create or replace function ${signature} returns void as $$ begin return; end $$ language plpgsql;`,
+      `revoke all on function ${signature} from public;`,
+      `comment on function ${signature} is 'the writer';`,
+      `drop function if exists ${signature};`, `drop function ${signature};`,
+      "select other.fn_event(v); -- os.fn_event(v)",
+    ]) expect(offences(other, sql), sql).toEqual([]);
+    const body = "begin perform os.fn_event(v, actor); end";
+    for (const quoted of [`$$${body}$$`, `'${body}'`]) {
+      const sql = `create function ${signature} returns void as ${quoted} language plpgsql;`;
+      expect(offences("functions/fn_event.sql", sql)).toContain("fn_event requires a plain literal");
     }
   });
 

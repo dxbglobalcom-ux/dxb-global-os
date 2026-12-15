@@ -77,7 +77,7 @@ export function atOnce(test: Step) {
         const made = await overlap(w, end, true, (c) => numberOf(c, call));
         checkMove(inside, await read(w), w.giver, made, "job", move(id, "routed", "working"));
       } else {
-        checkDenial(await overlap(w, end, true, (c) => rejection(c, call)), before, "job", call, "job.no_such_move");
+        checkDenial(await overlap(w, end, true, (c) => rejection(c, call)), "job", call, "job.no_such_move");
         expect(await read(w)).toEqual(before);
       }
     }));
@@ -93,7 +93,7 @@ export function atOnce(test: Step) {
         const made = await overlap(w, end, true, (c) => numberOf(c, call));
         checkMove(inside, await read(w), w.giver, made, "job", move(id, "working", "delivered"));
       } else {
-        checkDenial(await overlap(w, end, true, (c) => rejection(c, call)), before, "job", call, "job.mandatory_part_not_done");
+        checkDenial(await overlap(w, end, true, (c) => rejection(c, call)), "job", call, "job.mandatory_part_not_done");
         expect(await read(w)).toEqual(before);
       }
     }));
@@ -126,7 +126,7 @@ export function atOnce(test: Step) {
       async () => {
         expect((await w.owner.query("select id from os.parts where id=$1 for update nowait", [p])).rows).toEqual([{ id: p }]);
       });
-    checkDenial(error, inside, "part", call, "part.job_ended");
+    checkDenial(error, "part", call, "part.job_ended");
     expect(await read(w)).toEqual(inside);
   }));
 }

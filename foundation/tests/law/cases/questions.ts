@@ -1,5 +1,5 @@
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
-import { ask, block, denied, jobDenied, jobMove, partDenied, reachJob, reachPart, type Family } from "../fixtures/moves.ts";
+import { ask, block, denied, jobDenied, jobMove, partDenied, partMove, reachJob, reachPart, type Family } from "../fixtures/moves.ts";
 import { job, needs, part, withWork, type Work } from "../fixtures/work.ts";
 
 async function source(w: Work, family: Family) {
@@ -99,6 +99,33 @@ export function questions(test: Step) {
     const id = await source(w, "part");
     await needs(w, w.jobs[0], id, await part(w, w.jobs[0]));
     await partDenied(w, id, "working", "part.no_such_move");
+  }));
+
+  test("L7 A received job permits readiness but work needs routing", LOOK_MS, () => withWork(async (w) => {
+    const parent = await job(w);
+    const id = await part(w, parent);
+    await partMove(w, id, "waiting", "ready");
+    await partDenied(w, id, "working", "part.job_not_routed");
+    await jobMove(w, parent, "received", "routed");
+    await partMove(w, id, "ready", "working");
+  }));
+
+  test("L7 Ended job and illegal pair take precedence over routing", LOOK_MS, () => withWork(async (w) => {
+    const parent = await job(w);
+    const id = await part(w, parent);
+    await partDenied(w, id, "working", "part.no_such_move");
+    await partMove(w, id, "waiting", "ready");
+    await jobMove(w, parent, "received", "cancelled");
+    await partDenied(w, id, "working", "part.job_ended");
+  }));
+
+  test("L7 Routing before an unfinished dependency", LOOK_MS, () => withWork(async (w) => {
+    const parent = await job(w);
+    const id = await part(w, parent);
+    await partMove(w, id, "waiting", "ready");
+    // Only a late edge can leave a ready part with an unmet dependency.
+    await needs(w, parent, id, await part(w, parent));
+    await partDenied(w, id, "working", "part.job_not_routed");
   }));
 }
 

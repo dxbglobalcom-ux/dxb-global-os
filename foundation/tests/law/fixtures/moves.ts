@@ -15,7 +15,12 @@ export function ask(family: Family, id: string | null, to: string | null, actor:
     : ["select os.part_transition($1::uuid,$2::text,$3::uuid) as made", [id, to, actor]];
 }
 
-export function checkDenial(error: DatabaseError, before: RecordOfWork, family: Family, call: Call, rule: string) {
+const statusesAndWaits = [
+  "received", "routed", "working", "waiting", "delivered", "closed", "cancelled", "failed",
+  "ready", "done", "blocked", "need", "ruling", "choice", "approval", "release",
+];
+
+export function checkDenial(error: DatabaseError, family: Family, call: Call, rule: string) {
   if (rule === "events_actor_id_fkey") return checkFailure(error, constraint("23503", rule));
   const door = `os.${family}_transition:`;
   checkFailure(error, { code: rule === "22023" ? rule : "OS001", prefix: door });
@@ -25,31 +30,26 @@ export function checkDenial(error: DatabaseError, before: RecordOfWork, family: 
     text = text.slice(rule.length);
   }
 
-  // Only the addressed row (and the job that froze it) supplies private
-  // words. The caller can already name the target and the requested wait.
-  const [id, to, , on] = call[1];
-  const row = (family === "job" ? before.jobs : before.parts).find((r) => r.id === id);
-  const held = [row?.status, row?.waits_on];
-  if (rule === "part.job_ended") held.push(before.jobs.find((j) => j.id === row?.job_id)?.status);
-  const words = text.toLowerCase().match(/\w+/g) ?? [];
-  for (const value of held) {
-    if (typeof value === "string" && value !== to && value !== on) expect(words, error.message).not.toContain(value);
+  // Even an explanation must not disclose a status or a wait the caller didn't supply.
+  const [, to, , on] = call[1];
+  for (const word of text.toLowerCase().match(/\w+/g) ?? []) {
+    if (word !== to && word !== on) expect(statusesAndWaits, error.message).not.toContain(word);
   }
 }
 
 export async function denied(w: Work, family: Family, call: Call, rule: string, isolation?: string) {
   if (!isolation) {
-    const { before, error } = await observedRejection(w, call);
-    checkDenial(error, before, family, call, rule);
+    checkDenial(await observedRejection(w, call), family, call, rule);
     return;
   }
   const before = await read(w);
   await w.owner.query("begin isolation level " + isolation);
   try {
-    checkDenial(await rejection(w.owner, call), before, family, call, rule);
+    checkDenial(await rejection(w.owner, call), family, call, rule);
   } finally {
     await w.owner.query("rollback");
   }
+  expect(await read(w)).toEqual(before);
 }
 
 export const jobDenied = (w: Work, id: string, to: string, rule: string, on?: string) =>

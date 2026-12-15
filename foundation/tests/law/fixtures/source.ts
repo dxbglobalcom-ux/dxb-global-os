@@ -146,17 +146,34 @@ function writes(run: string[], found: Set<string>) {
 
 const eventWord = new RegExp("(?<![a-z0-9_.])(" + words.map((s) => s.replace(".", "[.]")).join("|") + ")(?![a-z0-9_.])", "g");
 
-function inspect(source: string, found: Set<string>) {
+// A bare name may resolve to the writer too. Skip only a signature,
+// never the rest of the statement or the body of the writer itself.
+function callsWriter(run: string[], at: number) {
+  if (run[at] !== "fn_event" || run[at + 1] !== "(") return false;
+  if (run[at - 1] === "." && run[at - 2] !== "os") return false;
+  let start = at;
+  while (run[start - 1] === ".") start -= 2;
+  if (run[start - 1] === "function") return false;
+  return !(run[start - 3] === "function" && run[start - 2] === "if" && run[start - 1] === "exists");
+}
+
+function inspect(source: string, found: Set<string>, checkCalls: boolean) {
   const list = tokens(source);
   const run = list.map((t) => t.value);
   writes(run, found);
   for (let i = 0; i < list.length; i++) {
     const t = list[i];
+    if (checkCalls && callsWriter(run, i)) {
+      const first = list[i + 2];
+      if (first?.literal === undefined || source[first.start] !== "'" || run[i + 3] !== ",") {
+        found.add("fn_event requires a plain literal");
+      }
+    }
     if (t.literal === undefined) continue;
     let text = t.literal;
     // A SQL body is code: a comment in it is still a comment.
     if (t.dollar && (run[i - 1] === "as" || run[i - 1] === "do" || /\b(begin|select|update|insert|merge)\b/i.test(text) && text.includes(";"))) {
-      inspect(text, found);
+      inspect(text, found, checkCalls);
       continue;
     }
     // Test the literal itself and each constant join before a variable
@@ -170,13 +187,13 @@ function inspect(source: string, found: Set<string>) {
       text += list[next].literal;
     }
     for (const match of text.matchAll(eventWord)) found.add(match[1]);
-    if (/\b(update|insert|merge)\b/i.test(text)) inspect(text, found);
+    if (/\b(update|insert|merge)\b/i.test(text) || ["as", "do"].includes(run[i - 1])) inspect(text, found, checkCalls);
   }
 }
 
 export function offences(path: string, text: string) {
   const found = new Set<string>();
-  inspect(text, found);
+  inspect(text, found, path !== doors.jobs && path !== doors.parts);
   const errors: string[] = [];
   for (const item of found) {
     const table = item.split(".")[0];

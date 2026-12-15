@@ -1,7 +1,7 @@
 import { expect } from "vitest";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { asTheOwner, stands } from "../../shape/fixtures/the-owners-acts.ts";
-import { checkFailure, numberOf, read, refused, rejection, writer, type Scope } from "../fixtures/evidence.ts";
+import { checkFailure, constraint, numberOf, read, refused, rejection, writer, type Scope } from "../fixtures/evidence.ts";
 import { ask, checkMove, move, reachJob, type Family } from "../fixtures/moves.ts";
 import { insert, job, newJob, newPart, part, withWork, type Call, type Work } from "../fixtures/work.ts";
 
@@ -23,6 +23,11 @@ async function target(w: Work, family: Family) {
   const row = isJob ? { ...birth, id } : { ...child, id };
   const event = (where: Scope = scope, type = word, payload: object = { from }) =>
     writer(w, where, type, { ...payload });
+  const datedEvent = (offset: string) => numberOf(w.owner, [
+    `insert into os.events(type,actor_id,company_id,client_id,job_id,part_id,payload,happened_at)
+     values ($1,$2,$3,$4,$5,$6,$7,transaction_timestamp()+$8::interval) returning id as made`,
+    [word, w.actor, w.company, w.client, parent, scope.part ?? null, { from }, offset],
+  ]);
   async function staged(where: Scope = scope, type = word, payload: object = { from }) {
     const number = await numberOf(w.owner, event(where, type, payload));
     const state = await read(w, w.owner);
@@ -49,7 +54,7 @@ async function target(w: Work, family: Family) {
     const error = await refused(w, call, { code: "23001", prefix: "os.fn_moved:" }, inside);
     expect(error.message).toMatch(new RegExp("\\b" + table + "\\b"));
   }
-  return { id, parent, p, table, from, to, scope, word, event, staged, change, stopped, unborn: isJob ? birth : child };
+  return { id, parent, p, table, from, to, scope, word, event, datedEvent, staged, change, stopped, unborn: isJob ? birth : child };
 }
 
 type Target = Awaited<ReturnType<typeof target>>;
@@ -129,11 +134,13 @@ function guardFor(test: Step, family: Family) {
     }
   }));
 
-  test(title + "current and smaller event numbers cannot be reused", LOOK_MS, () => withWork(async (w) => {
+  test(title + "current event also mismatches word and from, smaller number fails alone", LOOK_MS, () => withWork(async (w) => {
     const t = await target(w, family);
+    if (family === "part") await reachJob(w, t.parent, "routed");
     await w.owner.query("begin");
-    // All six facts except number hold for the staged event. In particular
-    // both writes belong to this transaction, and the from is the NEXT source.
+    // The current event describes the preceding move, so its word and from
+    // are wrong too. Only the smaller number isolates the ordering rule:
+    // that event describes the next move and belongs to this transaction.
     const older = await t.staged(t.scope, family + ".working", { from: t.to });
     const before = await read(w, w.owner);
     const current = await numberOf(w.owner, ask(family, t.id, t.to, w.actor));
@@ -148,11 +155,7 @@ function guardFor(test: Step, family: Family) {
   test(title + "earlier, concurrent and future-dated committed events", LOOK_MS, () => withWork(async (w) => {
     const t = await target(w, family);
     const earlier = await t.staged();
-    const forged = await numberOf(w.owner, [
-      `insert into os.events(type,actor_id,company_id,client_id,job_id,part_id,payload,happened_at)
-       values ($1,$2,$3,$4,$5,$6,$7,clock_timestamp()+interval '1 day') returning id as made`,
-      [t.word, w.actor, w.company, w.client, t.parent, t.scope.part ?? null, { from: t.from }],
-    ]);
+    const forged = await t.datedEvent("1 day");
     await w.owner.query("begin");
     await w.owner.query("select pg_current_xact_id()");
     await w.reader.query("set role os_owner");
@@ -166,6 +169,36 @@ function guardFor(test: Step, family: Family) {
     expect(visible.events.map((e) => e.id)).toEqual([earlier, forged, concurrent]);
     for (const number of [earlier, concurrent, forged]) {
       for (const arm of arms) await t.stopped(t.change(number, arm));
+    }
+  }));
+
+  test(title + "this transaction's event dated two days back is too old", LOOK_MS, () => withWork(async (w) => {
+    const t = await target(w, family);
+    await w.owner.query("begin");
+    const old = await t.datedEvent("-2 days");
+    const before = await read(w, w.owner);
+    for (const arm of arms) await t.stopped(t.change(old, arm));
+    expect(await read(w, w.owner)).toEqual(before);
+    // Same owner, transaction, direct insert and move, within the day's allowance.
+    await expectSingleChange(w, t, "update", await t.datedEvent("-1 hour"));
+  }));
+
+  test(title + "missing and rolled-back events fail at the status key", LOOK_MS, () => withWork(async (w) => {
+    const t = await target(w, family);
+    const before = await read(w);
+    await w.owner.query("begin");
+    await w.owner.query("savepoint writing");
+    const discarded = await t.staged();
+    await w.owner.query("rollback to writing");
+    await w.owner.query("commit");
+    expect(await read(w)).toEqual(before);
+    // Each attempt runs in autocommit. The other session checks the whole
+    // row and its history after each refusal, independently of our rollback.
+    for (const number of [Number.MAX_SAFE_INTEGER, discarded]) {
+      expect((await w.reader.query("select id from os.events where id=$1", [number])).rows).toEqual([]);
+      for (const arm of arms) {
+        await refused(w, t.change(number, arm), constraint("23503", t.table + "_status_event_id_fkey"));
+      }
     }
   }));
 

@@ -1,7 +1,7 @@
 import { expect } from "vitest";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { THE_SHARED_TOPIC, theCompanysTopic } from "../../tells/fixtures/the-looks.ts";
-import { constraint, jobTopic, lookResult, looks, numberOf, read, refused, writer, type Scope } from "../fixtures/evidence.ts";
+import { constraint, exactLooks, jobTopic, numberOf, read, refused, writer, type Scope } from "../fixtures/evidence.ts";
 import { insert, job, part, withWork } from "../fixtures/work.ts";
 
 export function theWriter(test: Step) {
@@ -26,10 +26,10 @@ export function theWriter(test: Step) {
       const payload = { from: scope.part ? "waiting" : "received" };
       const id = await numberOf(w.owner, writer(w, scope, type, payload));
       const after = await read(w);
-      looks(before, after, topic, 1);
+      exactLooks(before, after, topic, 1);
       expect(after).toEqual({ ...before, looks: after.looks, events: [...before.events, {
         id, type, actor_id: w.actor, company_id, client_id, job_id, part_id: scope.part ?? null,
-        own: client_id === null, payload, happened_at: expect.any(String), look_failed: lookResult,
+        own: client_id === null, payload, happened_at: expect.any(String), look_failed: null,
       }] });
     }
   }));
@@ -41,6 +41,7 @@ export function theWriter(test: Step) {
     for (const scope of [
       { job: id, company: w.company }, { job: id, company: w.otherCompany },
       { job: id, client: w.client }, { job: id, client: w.neighbour },
+      { job: other, client: w.client },
       { part: p, job: id }, { part: p, job: other }, { part: p, company: w.company },
       { part: p, company: w.otherCompany }, { part: p, client: w.client }, { part: p, client: w.neighbour },
       { job: w.missing }, { part: w.missing },

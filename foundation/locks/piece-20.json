@@ -64,22 +64,22 @@
     "foundation/tests/identity/fixtures/the-platform.ts": "6b707a4b0bf15ab627fcf8515abf6487a84be696",
     "foundation/tests/identity/fixtures/the-start-up-list.ts": "58969a67d6437cd25384315678d2b1d77e972efd",
     "foundation/tests/identity/fixtures/the-topic-clients.ts": "e12589ba9fbe70353021e15c11a832bd43a7760b",
-    "foundation/tests/law/cases/at-once.ts": "0d7a0134614b5a49a5c5a96bc42320e634cc5578",
-    "foundation/tests/law/cases/dependencies.ts": "bc459d79a0956f393a543a1c3a57e23a8c435dd6",
+    "foundation/tests/law/cases/at-once.ts": "d3a3eb4376223be23a3db1c2ed68b155b411f076",
+    "foundation/tests/law/cases/dependencies.ts": "e4e91fc756e9250e4ad536385bcc3cd3cd331620",
     "foundation/tests/law/cases/fixed.ts": "6f0aa5d5e2da5ffb5cdde018d2ab26b9b6298498",
-    "foundation/tests/law/cases/guard.ts": "625593ab0e6d41d4117926be64fdb156d17f0c44",
+    "foundation/tests/law/cases/guard.ts": "af0f2ae4fd5d0ad9ab1e3e2d2882a040c365ef52",
     "foundation/tests/law/cases/owner.ts": "8014d75214297f21bc27f6cfa187fe08e46c8129",
     "foundation/tests/law/cases/pairs.ts": "fe55fb57757361473ef168821570d40412e132f5",
-    "foundation/tests/law/cases/questions.ts": "bf2bfb42df62940b1774cb4cdd99c74f07129c60",
+    "foundation/tests/law/cases/questions.ts": "b5432095109f0c28f2084e4737f68c3ba59ffa92",
     "foundation/tests/law/cases/rows.ts": "565125f4e55b9f0b94644bb021db8c2040da8a14",
     "foundation/tests/law/cases/story.ts": "9d46ce43df4bdd9dce4d8627af2480251fa12317",
-    "foundation/tests/law/cases/writer.ts": "314c4fb2e27cb2b1ab6f323a16643e12e140230f",
-    "foundation/tests/law/fixtures/evidence.ts": "ec04adb62b4441de4d33fa5464fc2b43c8284e99",
-    "foundation/tests/law/fixtures/moves.ts": "7b347cb9f47abec4e51185d3a6fd29796962904c",
-    "foundation/tests/law/fixtures/source.ts": "a69c344c18ab452f79fdfa824428031bfd33593c",
+    "foundation/tests/law/cases/writer.ts": "c1170f1bfbc5e0231df89d105e9e8d01c69dd7fe",
+    "foundation/tests/law/fixtures/evidence.ts": "a49daf138895c54140a395919dbe168b24a66b92",
+    "foundation/tests/law/fixtures/moves.ts": "029605be138182a1feaa491f1dc85fb068e1c857",
+    "foundation/tests/law/fixtures/source.ts": "c4a42371ebfa8db224beb461304f6878e0b6e290",
     "foundation/tests/law/fixtures/work.ts": "cd03d7ea6ad1453188d9f1f8a120848c2f44d1ec",
     "foundation/tests/law/on-a-fresh-instance.test.ts": "ae7160b89a28ec1350777775611b4bd1e107ec34",
-    "foundation/tests/law/without-the-bench.test.ts": "558bf41c71d3a3abdcd34fbc3350cbdd35e0660f",
+    "foundation/tests/law/without-the-bench.test.ts": "3eabfc60a8b562d7306b79124f50f3d8962140eb",
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
     "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
@@ -281,7 +281,7 @@
       "suite": [
         "piece 20 — jobs, parts and the law"
       ],
-      "name": "L5 job current and smaller event numbers cannot be reused",
+      "name": "L5 job current event also mismatches word and from, smaller number fails alone",
       "count": 1
     },
     {
@@ -297,7 +297,23 @@
       "suite": [
         "piece 20 — jobs, parts and the law"
       ],
+      "name": "L5 job missing and rolled-back events fail at the status key",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
       "name": "L5 job owner limit, same transaction including savepoint and nested block",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L5 job this transaction's event dated two days back is too old",
       "count": 1
     },
     {
@@ -321,7 +337,7 @@
       "suite": [
         "piece 20 — jobs, parts and the law"
       ],
-      "name": "L5 part current and smaller event numbers cannot be reused",
+      "name": "L5 part current event also mismatches word and from, smaller number fails alone",
       "count": 1
     },
     {
@@ -337,7 +353,23 @@
       "suite": [
         "piece 20 — jobs, parts and the law"
       ],
+      "name": "L5 part missing and rolled-back events fail at the status key",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
       "name": "L5 part owner limit, same transaction including savepoint and nested block",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L5 part this transaction's event dated two days back is too old",
       "count": 1
     },
     {
@@ -449,6 +481,14 @@
       "suite": [
         "piece 20 — jobs, parts and the law"
       ],
+      "name": "L7 A received job permits readiness but work needs routing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
       "name": "L7 A second failure leaves the blocked chain and its events intact",
       "count": 1
     },
@@ -481,7 +521,31 @@
       "suite": [
         "piece 20 — jobs, parts and the law"
       ],
+      "name": "L7 Ended job and illegal pair take precedence over routing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
       "name": "L7 Ended job before pair",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L7 Failed part waits for repair of its blocked dependency",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L7 Failed part waits for repair of its failed dependency",
       "count": 1
     },
     {
@@ -570,6 +634,14 @@
         "piece 20 — jobs, parts and the law"
       ],
       "name": "L7 Return while a consumer works, is done, failed, waiting or blocked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L7 Routing before an unfinished dependency",
       "count": 1
     },
     {
@@ -713,6 +785,14 @@
       "suite": [
         "piece 20 — the law without the bench"
       ],
+      "name": "L9 Outside the doors every fn_event call starts with one plain literal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/without-the-bench.test.ts",
+      "suite": [
+        "piece 20 — the law without the bench"
+      ],
       "name": "L9 Protected SET targets in functions and schema, including upsert and MERGE",
       "count": 1
     },
@@ -738,6 +818,14 @@
         "piece 20 — the law without the bench"
       ],
       "name": "L9 The catalogue has exactly the thirteen move words",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/without-the-bench.test.ts",
+      "suite": [
+        "piece 20 — the law without the bench"
+      ],
+      "name": "L9 Writer signatures are not calls, including the writer's own definition",
       "count": 1
     }
   ]
