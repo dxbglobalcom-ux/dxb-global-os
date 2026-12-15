@@ -12,7 +12,7 @@
       "graphify-out": true,
       "var": true,
       ".agents": true,
-      ".codex": true,
+      ".codex": false,
       ".codex-attachments": true,
       ".github": true,
       ".archify": true,
