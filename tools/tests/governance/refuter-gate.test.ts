@@ -1,7 +1,7 @@
 // refuter.sh's gate — the one door to the read-only auditor (U36), held by a machine.
 //
 // The lead chooses Sol's effort (CEO 2026-10-06: the score card is gone from dxb-team2); the door
-// only bounds it to medium, high or xhigh, defaults to high, and forwards nothing that could
+// only bounds it to medium, high, xhigh or max, defaults to high, and forwards nothing that could
 // override the effort, the sandbox, the model or the MCP inventory. The cases run the REAL script
 // with a stand-in `codex` on PATH (it answers the inventory and echoes the prompt), so no model is
 // called and no quota is spent.
@@ -97,7 +97,7 @@ esac
     // CEO 2026-11-23: Sol by default; Astra on a very critical job.
     const astra = run("--model", "astra", "audit this claim");
     expect(astra.status, astra.stderr).toBe(0);
-    expect(astra.stdout).toContain('MODEL_ARG model="gpt-6.2-astra"');
+    expect(astra.stdout).toContain('MODEL_ARG model="gpt-6.3-astra"');
     expect(astra.stderr).toMatch(/^AUDIT model=gpt-6\.2-astra$/m);
     for (const bad of ["sol", "gpt-6.1-sol", ""]) {
       const r = run("--model", bad, "audit this");
@@ -107,11 +107,11 @@ esac
     }
   });
 
-  it("refuses an effort outside medium, high and xhigh, before Codex is asked anything", () => {
-    for (const bad of ["max", "low"]) {
+  it("refuses an effort outside medium, high, xhigh and max, before Codex is asked anything", () => {
+    for (const bad of ["ultra", "low"]) {
       const r = run("--effort", bad, "audit this");
       expect(r.status, bad).toBe(1);
-      expect(r.stderr).toMatch(/REFUTER_FAIL: --effort takes medium, high or xhigh/);
+      expect(r.stderr).toMatch(/REFUTER_FAIL: --effort takes medium, high, xhigh or max/);
       expect(r.stdout).not.toMatch(/PROMPT_BEGIN/);
     }
   });

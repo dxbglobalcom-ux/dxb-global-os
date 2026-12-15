@@ -14,14 +14,14 @@
 # The default auditor's model is named in ONE place: the `model = …` line of
 # tools/scripts/governance/codex-refuter.config.toml (today gpt-6.2-sol, CEO 2026-11-23). To switch the
 # default, change that line and run `refuter.sh --install-profile`. `--model astra` runs
-# gpt-6.2-astra instead, for a very critical job (the lead's call). The lead chooses its effort
+# gpt-6.3-astra instead (6.3 since 2026-12-15; at max it reads a critical contract, on trial at piece 21). The lead chooses its effort
 # (CEO 2026-10-06): high by default, xhigh for money, database, security, approval or governance work, medium for a
 # text-only change — dxb-team2 owns that rule; this door only bounds the level.
 #
 # Usage:
 #   tools/scripts/governance/refuter.sh "<claim + where to measure it>"                  # effort high
-#   tools/scripts/governance/refuter.sh --effort xhigh "<claim + where to measure it>"   # medium, high or xhigh
-#   tools/scripts/governance/refuter.sh --model astra "<claim + where to measure it>"    # a very critical job: gpt-6.2-astra
+#   tools/scripts/governance/refuter.sh --effort xhigh "<claim + where to measure it>"   # medium, high, xhigh or max
+#   tools/scripts/governance/refuter.sh --model astra "<claim + where to measure it>"    # gpt-6.3-astra
 #   tools/scripts/governance/refuter.sh --deny-read /abs/path [--deny-read …] "<claim>"   # paths the audit may not read
 #   tools/scripts/governance/refuter.sh --proof                                          # prove it cannot write
 #   tools/scripts/governance/refuter.sh --install-profile                                # copy the tracked profile into ~/.codex
@@ -50,12 +50,12 @@ while :; do
   case "${1:-}" in
     --effort)
       case "${2:-}" in
-        medium|high|xhigh) EFFORT="$2"; shift 2 ;;
-        *) echo "REFUTER_FAIL: --effort takes medium, high or xhigh." >&2; exit 1 ;;
+        medium|high|xhigh|max) EFFORT="$2"; shift 2 ;;
+        *) echo "REFUTER_FAIL: --effort takes medium, high, xhigh or max." >&2; exit 1 ;;
       esac ;;
     --model)
       case "${2:-}" in
-        astra) MODEL=(-c 'model="gpt-6.2-astra"'); shift 2 ;;
+        astra) MODEL=(-c 'model="gpt-6.3-astra"'); shift 2 ;;
         *) echo "REFUTER_FAIL: --model takes astra (a very critical job); without it the profile's model audits." >&2; exit 1 ;;
       esac ;;
     --deny-read)
