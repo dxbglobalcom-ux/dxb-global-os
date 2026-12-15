@@ -8,20 +8,20 @@
 -- The caller names a part or its job alone. Read the scope before sending, so a missing row never asks a
 -- surface to look. A part speaks on its job's topic. Without a job the topic is the company's, or os:shared
 -- for the shared organisation when the event names no company.
-create or replace function os.fn_event(type pg_catalog.text, actor pg_catalog.uuid, company pg_catalog.uuid, client pg_catalog.uuid, job pg_catalog.uuid, part pg_catalog.uuid, payload pg_catalog.jsonb, alert pg_catalog.bool) returns pg_catalog.int8
+create or replace function os.fn_event(type pg_catalog.text, actor pg_catalog.uuid, company pg_catalog.uuid, client pg_catalog.uuid, job pg_catalog.uuid, part pg_catalog.uuid, run pg_catalog.uuid, payload pg_catalog.jsonb, alert pg_catalog.bool) returns pg_catalog.int8
   language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $door$
 declare
   failed pg_catalog.text;
   made   pg_catalog.int8;
 begin
-  if type is null then
+  if fn_event.type is null then
     raise exception 'os.fn_event: an event names its type' using errcode = 'invalid_parameter_value';
   end if;
   if actor is null then
     raise exception 'os.fn_event: an event names who acted' using errcode = 'invalid_parameter_value';
   end if;
-  if payload is null then
+  if fn_event.payload is null then
     raise exception 'os.fn_event: the payload is an object, empty when there is nothing to say' using errcode = 'invalid_parameter_value';
   end if;
   if alert is null then
@@ -31,6 +31,13 @@ begin
   if (part is not null and job is not null) or
      ((part is not null or job is not null) and (company is not null or client is not null)) then
     raise exception 'os.fn_event: name only the part or only the job' using errcode = 'invalid_parameter_value';
+  end if;
+  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
+    raise exception 'os.fn_event: law.read_committed: use a read committed transaction' using errcode = 'OS001';
+  end if;
+  -- The run names the cause. The part or job still decides the topic and scope.
+  if run is not null and not exists (select 1 from os.runs r where r.id = run) then
+    raise exception 'os.fn_event: the run has no row' using errcode = 'invalid_parameter_value';
   end if;
   if part is not null then
     select p.job_id into job from os.parts p where p.id = part;
@@ -47,14 +54,14 @@ begin
   failed := os.fn_look(case when job is not null then 'os:job:' || job::pg_catalog.text
                             when company is not null then 'os:company:' || company::pg_catalog.text
                             else 'os:shared' end);
-  insert into os.events (type, actor_id, company_id, client_id, job_id, part_id, payload, look_failed)
-  values (type, actor, company, client, job, part, payload, failed)
-  returning id into made;
+  insert into os.events as e (type, actor_id, company_id, client_id, job_id, part_id, run_id, payload, look_failed)
+  values (fn_event.type, actor, company, client, job, part, run, fn_event.payload, failed)
+  returning e.id into made;
   if alert then
     insert into os.alerts (id, event_id) values (pg_catalog.gen_random_uuid(), made);
   end if;
   return made;
 end
 $door$;
-revoke all on function os.fn_event(pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.jsonb, pg_catalog.bool) from public;
-comment on function os.fn_event(pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.jsonb, pg_catalog.bool) is 'door of doors: the one writer of an event — it says "look", writes the row and, asked to, raises the alert';
+revoke all on function os.fn_event(pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.jsonb, pg_catalog.bool) from public;
+comment on function os.fn_event(pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.jsonb, pg_catalog.bool) is 'door of doors: the one writer of an event — it says "look", writes the row and, asked to, raises the alert';
