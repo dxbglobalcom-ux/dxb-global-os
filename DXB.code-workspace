@@ -13,6 +13,7 @@
       "var": true,
       ".agents": true,
       ".codex": true,
+      ".codex-attachments": true,
       ".github": true,
       ".archify": true,
       ".playwright-mcp": true,
