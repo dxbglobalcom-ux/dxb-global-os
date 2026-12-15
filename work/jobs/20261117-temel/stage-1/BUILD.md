@@ -401,6 +401,19 @@ its key to the catalogue with stage 3, each an added, empty-able column over row
 changes for them. *Tests first, beside the above:* the job with no client; a part of it that names a client's
 row as its input, refused.
 
+*Contract 2026-12-15* (`piece-20/SPEC.md`) — with no code in it, the first so: the tests and the code are two
+Astra sessions' and a fresh Fable 5.2 audits. Audited blind before any test (Sol at xhigh: nine blocking findings,
+thirteen smaller; SPEC §9) and then built roughly and walked on the bench by a hand (`piece-20/evidence/TRIAL.md`;
+three sentences corrected). **Decided there, beyond this cut's sentences:** a status changes only together with
+the event of exactly that move, written by the same transaction — the guard `os.fn_moved()` — and that no other
+code writes one is held by reading the files, the database's line said plainly as that; a job's and a part's row
+never leaves; six statuses for a part and no cancelling of one at stage 1; a failure blocks everything behind it;
+one predicate for every road into `ready`; a wait ends only by its record, each record's condition brought into
+the door by the piece that brings the record; every refusal of the law `OS001` with its rule's name; one lock —
+the job's row first — and READ COMMITTED; neither door granted to anyone yet; a generated `own` and a pair of keys
+for "an absent client matches nothing"; thirteen words. What it hands later pieces is SPEC §8, written into §11
+at the build's close.
+
 **21 — runs, attempts and the claim.** [F-h] `runs`, `run_attempts` (model — a register row — outcome, tokens, cost:
 NULL when unknown, never zero), `tool_calls`. The first claim is atomic; every claim makes a new attempt; renewing
 and finishing are accepted only from the part's current attempt; an expired lease returns the part to ready with
