@@ -1,8 +1,8 @@
 -- The guarded "look" (PLAN.md §2 E, N.2): one private broadcast with no content on a topic of os, through
--- os.broadcast, that never undoes the work of the door that asked for it. It answers nothing when the row of the
--- "look" was written, and the server's five-character code for why when it was not — the refusal is caught.
--- Two failures are not caught, and undo the caller's work as they must: one that dooms the transaction itself
--- (class 40), and a cancellation — a statement's time run out, a cancel — which no handler of this kind sees.
+-- os.broadcast. It answers nothing when the row was written and the server's five-character code when an
+-- ordinary send fails, leaving the caller's work intact. A transaction failure (class 40) is raised again.
+-- A cancellation or a failed assertion (P0004) escapes the handler too. All three undo the caller's work.
+-- A failure at commit comes after this door has returned and is outside its reach.
 -- It is granted to no one: the owner's doors call it — the writer of events for every event, and a door whose
 -- write is no event (a desk entry, a tool call's start) for that write. The topic is the caller's to form from its
 -- own rows, never from a caller's text; a topic that is no topic of os is the caller's fault and is raised.
