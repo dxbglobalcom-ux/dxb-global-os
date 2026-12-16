@@ -139,3 +139,114 @@ I walked piece 22's decision 11 with terms after the brief and the card after th
 ## Files
 - **Read whole:** `piece-24/SPEC.md` (first version; then its changed decisions 2, 3, 4, 5, 6, 12); `the-chain.md`; piece 23's `BENCH-report.md`; `db/schema/0008` to `0019`; and in `db/functions/`: `fn_event`, `fn_look`, `job_transition`, `part_transition`, `run_claim`, `fn_desk_write`, `desk_read`, `fn_memory_in_force`, `fn_memory_last`, `broadcast`, `fn_actor`; piece 22 `evidence/slice/sheltered.py`.
 - **Read in part or searched:** piece 22 `SPEC.md` lines 215–294 and a grep for decision 11; `engine_start.sql` (head); `foundation/bench/src` (a grep for connection); `/tmp/b23/25-run.sh`, `lib.mjs`, `38-mixed.mjs`; a grep of `db/functions` for row locks.
+
+## Second part: the settled text
+
+Piece 24 bench report: final pass, on the settled contract (PostgreSQL 17.6)
+
+Figures marked **[settled]** are from this pass: `os.message_sources`, the lock on the source's row, `fn_book_signed`, the needs asked per book, the new slice order. Figures marked **[v2]** are from the earlier pass, when the party was in the key. I kept only v2 figures the settlement does not touch, and dropped what it overtook: the channel lock, `fn_book_used`, the 998 characters, the per-job claim test.
+
+The bench went `status` INSTANCE_ABSENT, `up`, `chain up` (CHAIN_GREEN applied=19 standing=19 functions=33 reference=5), `logins`; at the end `down` (INSTANCE_DOWN), then `status` **INSTANCE_ABSENT**. `git status -- db foundation` is empty; I changed no repository file. Everything I built is in `/tmp/b24/`: the settled file is `0020v3.sql`, the doors are `f10` to `f14`, the tests `t20` to `t26`.
+
+## Still open: the lead decides these
+1. **`fn_book_signed` can be got round in a later transaction** (`t20-signed.sql`, case G7). That transaction rewrites the book's row with its own values (`update os.books set path = path`). `books_fixed` lets that pass, the row now carries this transaction's `xmin`, and the new need is **TAKEN**: `G7 after a no-op update of the book: needs|2`. Two ways to close it:
+   - refuse every UPDATE of `os.books` (`books_kept` before update, delete and truncate; every column is already fixed);
+   - or store the signing transaction's full id on the book and let the guard read that, not `xmin`.
+
+   Taking the row `for update` alone is still refused (G7b, `23001`).
+2. **The guard has no time bound, unlike `fn_moved`.**
+   - The raw `xmin` survives `vacuum (freeze)` (1263 before, 1263 after).
+   - A full id computed into the future makes `pg_xact_status` raise `22023 transaction ID … is in the future`.
+   - So after about 2³² transactions, an old book's `xmin` could raise 22023 instead of 23001, or match a running transaction and be taken. `fn_moved` avoids this with its 24-hour bound on the event; `books` has no time column. The second fix in item 1 closes this too.
+3. **"A second birth waiting for the first and reading anew" depends on how the principal is inserted** (`t24-race.mjs`, e1 and e2). Two births need one contact's principal, through two sources:
+   - a plain insert after a read gives the second `23505 principals_contact_id_key`;
+   - `insert … on conflict (contact_id) do nothing`, then a read, gives `born`, and the contact has one principal.
+
+   The contract should name the second spelling.
+
+## 1. The whole file on the server [settled]
+- **The file applies whole over the running company's rows** (`v3-apply.sql`): principals of every kind, contacts, authorities, uses, a job. That includes `message_sources` with its keys, unique, fixed and kept; `channels_fixed`; `deals_scope_key` on four columns; `jobs_given_key` on four; `job_births` with `job_type_id`, `source_id`, `digest` and the `num_nonnulls` = 7 or 0 check; `book_tools` with `seat_role_wall`, `tool_reach`, `book_tools_wall_check`, `book_tools_signed` and `book_tools_kept`.
+- **With a `book_tools` row standing**, the file refuses itself.
+- **The new keys, one wrong row each** (`t22-keys.sql`; the control row is TAKEN):
+  - a source of another channel, or of no row: `23503 job_births_message_source_fkey`;
+  - a job of another type: `job_births_given_fkey`;
+  - a deal of another type: `job_births_deal_fkey`;
+  - a digest in upper case, or of 63 characters: `23514 job_births_digest_check`;
+  - an empty digest: `job_births_outside_check`;
+  - a key of 1,001 bytes: `job_births_source_check`.
+- **A key of 1,000 bytes** (250 random four-byte characters) is **TAKEN**: the index's limit is no longer reached.
+- **The other keys** are unchanged and each spoke alone at its name [v2].
+- **The book's keys:** a need for an unwalled seat with a machine's tool gives `book_tools_wall_check`; a wrong wall, `book_tools_seat_role_fkey`; a wrong reach, `book_tools_tool_fkey`.
+
+## 2. The guard: one transaction, a savepoint, a later transaction [settled] (`t20-signed.sql`)
+
+| Case | Answer |
+|---|---|
+| Book and need in one transaction | taken |
+| Need inside a savepoint after the book | taken |
+| Book inside a released savepoint (`xmin` 1267, the top transaction 1266), need after it | taken |
+| Book and need in nested savepoints | taken |
+| Rolled back to the savepoint | 0 books, 0 needs |
+| A later transaction; also onto a version signed with no needs | `23001 os.fn_book_signed` |
+| A later transaction after a no-op UPDATE of the book | **taken** (item 1 above) |
+
+## 3. Two sessions on the source lock [settled] (`t24-race.mjs`)
+
+| Case | The second, while the first is open | Its answer |
+|---|---|---|
+| One source and key; first commits / rolls back | waits on the first | `again` 5.2 ms after / `born` |
+| Three at once | B waits on A, C on B | A born; B and C `again` |
+| **Two subscribers' sources on one entrance, both key 42** | **does not wait** | `born`, two jobs |
+| The mailbox's one numbering, key 43, taken for c01 and for c02 | waits | `birth.source_reused` |
+| Two messages on one deal from two sources | waits (at the deal) | `birth.deal_has_a_job` |
+| His order beside a client's message on one deal | waits | `birth.deal_has_a_job` |
+| Deal end first / end rolled back | waits | `birth.no_commission` / `born` |
+| Birth first, then the deal's end | the end waits | end ok |
+| A new version and its need being signed, beside a birth | **does not wait** | the birth pins v1 (`routed`); the next, after the commit, pins v2 (`waiting/need`) |
+
+**The mixed minute, six sessions** [settled] (`t25-mixed.mjs`, 60.3 s):
+- **Deadlocks 0 → 0.** 4,000 births: 2,228 born, 2,058 `birth.no_commission` on deals the ending session had already ended.
+- 3,999 deal ends; 23,005 claims (2,244 taken); 12,253 sweeps; 26,121 acceptances.
+- **No deal has two jobs, and no job was born after its deal ended.**
+- The only waits: births on each other at commit (`Lock:object`, 11 samples), and deal ends on a birth (3 samples).
+- His sign-in was bound by hand on the bench, not by `foundation:instance ceo`.
+
+## 4. The claim's cost with the condition [settled] (`t23-claim.mjs`)
+The condition now applies to every candidate, a working job too. Lane `machine`, medians of 9 calls, each rolled back.
+
+| Routed jobs | No test | Asked per job | Asked once per call (`any(array(fn_needs_unmet(null)))`) | Inline anti-join | All lack: per job / once / inline |
+|---|---|---|---|---|---|
+| 1 | 2.53 ms | 2.00 | 1.99 | 2.19 | 0.36 / 0.34 / 0.28 |
+| 1,000 | 3.55 ms | 10.74 | 3.28 | 3.21 | 8.26 / 0.43 / 0.79 |
+| 20,000 | 23.93 ms | 147.93 | **24.29** | 20.67 | 153.57 / **1.80** / 6.56 |
+
+- **Without the test, every claim raises `job.need_unmet`** once a lacking job comes first in the order.
+- **The sweep asked per book:** 2.89 ms at 20,000 routed jobs (v2, asked per job: 146 ms).
+- **`jobs_open_idx`** [v2, unchanged]: with 200,000 ended jobs the sweep takes 0.70 ms with the index and 19.33 without; the master's choice 0.23 and 34.06.
+- **A whole birth** [settled]:
+  - a redelivery answered `again` costs 1.39 ms;
+  - a new birth for c01 costs **71.46 ms**, because the mixed minute had given c01 26,121 names in memory. `fn_memory_in_force` for that client takes 19.7 ms per call, and my rough card calls it four times. The contract's "asked once" therefore matters. For a client with few names a birth cost 5.04 ms [v2].
+
+## 5 to 7, the rest
+- **5. The terms text [settled]:** one md5 across four sessions with different settings (`9ddbcc31…`); the due date as `2027-03-01T06:30:15.987000Z`. Still true: 44 BC prints `0044-…`, the same as AD 44, and year 10000 prints `10000-…`, so the due date wants a bound.
+- **6. The slice in the settled order** (spec, card, brief, terms, decision, plan, handover; `walk3.py`): 6,000 desks at 20,000, 24,000 and 400,000, no sum over the budget, 69 sheltered rows at most. With 25 notes kept, 2,000 sums would pass the budget. **At a job's start** (spec, card, brief, terms), 80,000 slices: the card's body was never withheld (worst case 17,120 of 19,400).
+- **7. The words [v2]:** 200,000 characters with both line ends came back byte for byte. **A fault after each step [v2]** left nothing.
+
+## Where the contract still leaves the builder to guess
+- **Unnamed or unstated:**
+  - the second key of `book_tools` (I dropped `book_tools_tool_id_fkey` and named the new one `book_tools_tool_fkey`);
+  - the keys and the check of `job_type_part_needs`, and the checks of `job_type_parts`;
+  - `job_births_source_key` as an index or as a constraint (the server takes both);
+  - the letter case of the digest.
+- **Still to be said:**
+  - the desk checks to say again: `desk_entries_kind_check`, `desk_entries_run_check`, `desk_entries_body_check`, `desk_reads_shape_check` [v2];
+  - `deals_fixed` refuses an end written ahead [v2];
+  - "not blank" depends on the locale [v2];
+  - the master's tie-break: the agent's id or the principal's;
+  - which clock, `now()` or `clock_timestamp()`;
+  - a contact moved to another party: the key speaks before `contacts_fixed` [v2].
+- **Facts for the writer:** `pg_catalog.nullif` does not exist. The `job.waiting` payload with `seat_role`, `tool` and `lacking` passes `events_payload_check` (measured, with an alert of 1). A `simple` deal is refused `birth.tier_closed`.
+
+**Not measured:** `desk_read` and `desk_headlines` in SQL with the two kinds; the card's 8,000 limit and fifty names; `fn_part_open`'s refusals step by step; the fault test on the settled door. All doors are my rough builds.
+
+**Files.** Read whole: `piece-24/SPEC.md` §2 as settled (and twice before), `the-chain.md`, piece 23's `BENCH-report.md`, `db/schema/0008` to `0019`, and in `db/functions/`: `fn_event`, `fn_look`, `job_transition`, `part_transition`, `run_claim`, `fn_desk_write`, `desk_read`, `fn_memory_*`, `broadcast`, `fn_actor`. Searched or read in part: `SPEC.md` §3 and §4, piece 22 `SPEC.md` lines 215–294, `engine_start.sql`, `foundation/bench/src`.
