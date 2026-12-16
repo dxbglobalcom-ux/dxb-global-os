@@ -1,0 +1,1567 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p22-red/foundation/tests
+
+ ❯ desk/on-a-fresh-instance.test.ts (197 tests | 48 failed) 79907ms
+   ✓ piece 22 — the desk > Fresh instance  28694ms
+   ✓ piece 22 — the desk > Real chain and four logins  799ms
+   ✓ piece 22 — the desk > R headline — Unicode edges, controls, joined emoji and visibility  614ms
+   ✓ piece 22 — the desk > R place — Unicode edges, controls, joined emoji and visibility  668ms
+   ✓ piece 22 — the desk > R why — Unicode edges, controls, joined emoji and visibility  728ms
+   ✓ piece 22 — the desk > R body — Unicode edges, controls, joined emoji and visibility  352ms
+   ✓ piece 22 — the desk > R Columns, generated fields, identity, three partial indexes and always-on keepers 44ms
+   ✓ piece 22 — the desk > R All references are immediate RESTRICT, with the primary and unique keys 42ms
+   ✓ piece 22 — the desk > R No catalogue check answers unknown on any combination of nullable fields 49ms
+   ✓ piece 22 — the desk > R brief with and without part, run, body and closing successor 108ms
+   ✓ piece 22 — the desk > R plan with and without part, run, body and closing successor 96ms
+   ✓ piece 22 — the desk > R decision with and without part, run, body and closing successor 99ms
+   ✓ piece 22 — the desk > R spec with and without part, run, body and closing successor 94ms
+   ✓ piece 22 — the desk > R result with and without part, run, body and closing successor 102ms
+   ✓ piece 22 — the desk > R handover with and without part, run, body and closing successor 113ms
+   ✓ piece 22 — the desk > R note with and without part, run, body and closing successor 101ms
+   ✓ piece 22 — the desk > R open_item with and without part, run, body and closing successor 99ms
+   ✓ piece 22 — the desk > R Entry identity, finite time, actor, job, part and run scope 197ms
+   ✓ piece 22 — the desk > R A replacement line never branches, loops, changes desk, kind or part, or continues after closing 190ms
+   ✓ piece 22 — the desk > R Input ordinals, older entries, uniqueness and same-desk references 165ms
+   × piece 22 — the desk > R Read shapes, section vocabulary, optional pairs, counts, time and references 351ms
+     → new row for relation "desk_reads" violates check constraint "desk_reads_shape_check"
+   ✓ piece 22 — the desk > R Owner update, delete and three-table truncate meet the first named keeper 162ms
+   × piece 22 — the desk > P Five signatures and ordered answers 41ms
+     → expected [ …(5) ] to deeply equal [ …(5) ]
+   ✓ piece 22 — the desk > P Shape before isolation before actor before run lookup at all four doors  309ms
+   ✓ piece 22 — the desk > T Owner powers and personal lines for worker 212ms
+   ✓ piece 22 — the desk > T Owner powers and personal lines for checker 220ms
+   ✓ piece 22 — the desk > T Owner powers and personal lines for owner on check 231ms
+   ✓ piece 22 — the desk > T Owner powers and personal lines for owner on walk 227ms
+   ✓ piece 22 — the desk > T Owner powers and personal lines for service 228ms
+   ✓ piece 22 — the desk > T A new owner takes over the plan, decision and spec, including on retry 163ms
+   ✓ piece 22 — the desk > T Only the author part settles a check note on its next run 188ms
+   ✓ piece 22 — the desk > T Only the author part settles a walk note on its next run 188ms
+   ✓ piece 22 — the desk > T Owner may settle but never rewrite another part's ordinary note or open item 223ms
+   ✓ piece 22 — the desk > T Later runs of the same part replace the handover 94ms
+   ✓ piece 22 — the desk > T Later runs of the same part replace and close the open item 105ms
+   ✓ piece 22 — the desk > T Later runs of the same part replace and close the ordinary note 102ms
+   ✓ piece 22 — the desk > T Spec changes follow the part through all six statuses 179ms
+   ✓ piece 22 — the desk > T Three plans, one standing, no implicit replacement 99ms
+   ✓ piece 22 — the desk > T Forty decisions, replacement at capacity, withdrawal and reuse of the slot 248ms
+   ✓ piece 22 — the desk > T Required words, part, body, closing and positive numbers by kind  623ms
+   ✓ piece 22 — the desk > T A planted 42501 at the inner insert names os.desk_write 89ms
+   × piece 22 — the desk > T Arrays are all present, one-based, flat, aligned and name distinct inputs 746ms
+     → expected undefined to be 23 // Object.is equality
+   × piece 22 — the desk > T Character limits, joined emoji and a hundred thousand letter brief 86ms
+     → expected undefined to be 1 // Object.is equality
+   ✓ piece 22 — the desk > T Shape, length, retry, references, worked part, force and uniqueness in order  384ms
+   ✓ piece 22 — the desk > T Handover inputs stop at both kinds of check after existence is judged 150ms
+   ✓ piece 22 — the desk > T One request, one private look, rollback, retry and changed words  306ms
+   ✓ piece 22 — the desk > T Request equality includes the target and every input in order 257ms
+   ✓ piece 22 — the desk > T Cancellation during the send undoes the spec and inputs 122ms
+   ✓ piece 22 — the desk > T A blocked send times out without losing the spec or inputs  369ms
+   ✓ piece 22 — the desk > T Inner writer refuses a second first brief with desk.one_stands 117ms
+   ✓ piece 22 — the desk > T Inner writer waits on the job and numbers a birth after the committed write 93ms
+   × piece 22 — the desk > S Each section on its own minimal desk 797ms
+     → own_note: expected [ { section: 'spec', …(15) }, …(1) ] to deeply equal [ { section: 'spec', …(15) }, …(2) ]
+   × piece 22 — the desk > S All twelve sections in order, live lines, direct needs and inputs in spec order 249ms
+     → expected [ { section: 'spec', …(15) }, …(13) ] to deeply equal [ { section: 'spec', …(15) }, …(14) ]
+   × piece 22 — the desk > S Old inputs name their original, last successor and closure without stale bodies 119ms
+     → expected [ { section: 'input', …(15) }, …(3) ] to deeply equal [ { section: 'input', …(15) }, …(3) ]
+   × piece 22 — the desk > S Handover and result after broken retain their outcome 112ms
+     → expected undefined to be 2 // Object.is equality
+   × piece 22 — the desk > S Handover and result after lost retain their outcome 126ms
+     → expected undefined to be 2 // Object.is equality
+   × piece 22 — the desk > S Handover and result after done retain their outcome 118ms
+     → expected undefined to be 2 // Object.is equality
+   × piece 22 — the desk > S A result taken back keeps its outcome and loses standing everywhere 119ms
+     → expected undefined to be 2 // Object.is equality
+   × piece 22 — the desk > S Empty desk, empty page and rollback of each reading 84ms
+     → expected 0 to be greater than 0
+   ✓ piece 22 — the desk > S Budget H includes the later input words, with a body at the last character and one past 120ms
+   × piece 22 — the desk > S Odd half leaves room past a skipped headline for the shorter one behind it 172ms
+     → expected [ { section: 'spec', …(15) }, …(37) ] to deeply equal [ { section: 'spec', …(15) }, …(37) ]
+   × piece 22 — the desk > S Sheltered M leaves exactly 7840 for the spec 215ms
+     → expected undefined to be 43 // Object.is equality
+   ✓ piece 22 — the desk > S Sheltered M holds back one more character and frees the later rows 199ms
+   ✓ piece 22 — the desk > S An input pays for its own place and reason as well as the next input  400ms
+   × piece 22 — the desk > S A held input body stays held when a later row has room for it 225ms
+     → expected undefined to be 43 // Object.is equality
+   × piece 22 — the desk > S A left-out input cannot give its body in the later result row 210ms
+     → expected undefined to be 43 // Object.is equality
+   × piece 22 — the desk > S An older check yields exactly the room of the newest twenty-five 510ms
+     → expected undefined to be 70 // Object.is equality
+   × piece 22 — the desk > S Last page reports the new desk_at after a decision changes 89ms
+     → expected 0 to be greater than 0
+   × piece 22 — the desk > S Last page reports the new desk_at after a plan changes 86ms
+     → expected 0 to be greater than 0
+   × piece 22 — the desk > S Opening the same entry before and after an unrelated write reports the current desk_at 80ms
+     → expected undefined to be 1 // Object.is equality
+   × piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in open_item 224ms
+     → expected 0 to be greater than 0
+   × piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in decision 238ms
+     → expected 0 to be greater than 0
+   × piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in note 658ms
+     → expected 0 to be greater than 0
+   × piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in all 236ms
+     → expected 0 to be greater than 0
+   × piece 22 — the desk > S Maker history withheld, own history and maker result visible to check 116ms
+     → expected 0 to be greater than 0
+   × piece 22 — the desk > S Maker history withheld, own history and maker result visible to walk 119ms
+     → expected 0 to be greater than 0
+   × piece 22 — the desk > S Only owner slices include open items, even when the service owns the job 93ms
+     → expected [ { section: 'spec', …(15) }, …(2) ] to deeply equal [ { section: 'spec', …(15) }, …(2) ]
+   × piece 22 — the desk > S Empty desk, budget endpoints, invalid sections, cursors and entry numbers 90ms
+     → expected 0 to be greater than 0
+   × piece 22 — the desk > S After rework the next check run closes the note handed to it in own_note 151ms
+     → expected [] to deeply equal [ Array(2) ]
+   × piece 22 — the desk > S After rework the next walk run closes the note handed to it in own_note 153ms
+     → expected [] to deeply equal [ Array(2) ]
+   × piece 22 — the desk > S After rework the next work run closes the note handed to it in own_note 149ms
+     → expected [] to deeply equal [ Array(2) ]
+   ✓ piece 22 — the desk > S Fifty hidden handovers leave room for a decision and stay private after replacement  904ms
+   ✓ piece 22 — the desk > S A later run by number takes away standing even when its clock goes backwards 153ms
+   × piece 22 — the desk > D Same company, different clients 230ms
+     → expected [ { section: 'spec', …(15) }, …(11) ] to deeply equal [ { section: 'spec', …(15) }, …(11) ]
+   × piece 22 — the desk > D Different companies 236ms
+     → expected [ { section: 'spec', …(15) }, …(11) ] to deeply equal [ { section: 'spec', …(15) }, …(11) ]
+   × piece 22 — the desk > D Different jobs of one client 232ms
+     → expected [ { section: 'spec', …(15) }, …(11) ] to deeply equal [ { section: 'spec', …(15) }, …(11) ]
+   × piece 22 — the desk > D Company work beside a client's job 232ms
+     → expected [ { section: 'spec', …(15) }, …(11) ] to deeply equal [ { section: 'spec', …(15) }, …(11) ]
+   ✓ piece 22 — the desk > D Equal numbers, separate replacements across different clients 239ms
+   ✓ piece 22 — the desk > D Equal numbers, separate replacements across different companies 239ms
+   ✓ piece 22 — the desk > D Equal numbers, separate replacements across one client 232ms
+   ✓ piece 22 — the desk > D Equal numbers, separate replacements across company and client 237ms
+   ✓ piece 22 — the desk > E All four doors refuse an ended run or one no row holds  785ms
+   ✓ piece 22 — the desk > E Four doors refuse an open run whose job is cancelled 277ms
+   ✓ piece 22 — the desk > E Four doors refuse an open run whose job is failed 276ms
+   ✓ piece 22 — the desk > E Four doors refuse an open run from an earlier life before any sweep 281ms
+   ✓ piece 22 — the desk > E Four doors refuse suspension, job end precedes it and a restart precedes both  680ms
+   ✓ piece 22 — the desk > E A lost run cannot replay its request or replace its successor's result  930ms
+   ✓ piece 22 — the desk > E Owner writes another service's live run, all four doors refuse it even after it ends  497ms
+   × piece 22 — the desk > C desk_write refuses another service's run while its job is locked 142ms
+     → the foreign caller queued on the job: expected true to be false // Object.is equality
+   × piece 22 — the desk > C desk_read refuses another service's run while its job is locked 147ms
+     → the foreign caller queued on the job: expected true to be false // Object.is equality
+   × piece 22 — the desk > C desk_headlines refuses another service's run while its job is locked 143ms
+     → the foreign caller queued on the job: expected true to be false // Object.is equality
+   × piece 22 — the desk > C desk_open refuses another service's run while its job is locked 147ms
+     → the foreign caller queued on the job: expected true to be false // Object.is equality
+   ✓ piece 22 — the desk > C desk_write waits on jobs across a restart, holder commit 154ms
+   ✓ piece 22 — the desk > C desk_write waits on jobs across a restart, holder rollback 152ms
+   ✓ piece 22 — the desk > E desk_write waits on runs across a restart, holder commit 152ms
+   ✓ piece 22 — the desk > E desk_write waits on runs across a restart, holder rollback 150ms
+   ✓ piece 22 — the desk > E desk_write can still act after a restart rolled back during its wait 94ms
+   ✓ piece 22 — the desk > C desk_read waits on jobs across a restart, holder commit 147ms
+   ✓ piece 22 — the desk > C desk_read waits on jobs across a restart, holder rollback 152ms
+   ✓ piece 22 — the desk > E desk_read waits on runs across a restart, holder commit 154ms
+   ✓ piece 22 — the desk > E desk_read waits on runs across a restart, holder rollback 144ms
+   ✓ piece 22 — the desk > E desk_read can still act after a restart rolled back during its wait 98ms
+   ✓ piece 22 — the desk > C desk_headlines waits on jobs across a restart, holder commit 148ms
+   ✓ piece 22 — the desk > C desk_headlines waits on jobs across a restart, holder rollback 145ms
+   ✓ piece 22 — the desk > E desk_headlines waits on runs across a restart, holder commit 152ms
+   ✓ piece 22 — the desk > E desk_headlines waits on runs across a restart, holder rollback 150ms
+   ✓ piece 22 — the desk > E desk_headlines can still act after a restart rolled back during its wait 96ms
+   ✓ piece 22 — the desk > C desk_open waits on jobs across a restart, holder commit 158ms
+   ✓ piece 22 — the desk > C desk_open waits on jobs across a restart, holder rollback 150ms
+   ✓ piece 22 — the desk > E desk_open waits on runs across a restart, holder commit 147ms
+   ✓ piece 22 — the desk > E desk_open waits on runs across a restart, holder rollback 148ms
+   ✓ piece 22 — the desk > E desk_open can still act after a restart rolled back during its wait 88ms
+   ✓ piece 22 — the desk > C Two writers, one plan, alpha first, commit 246ms
+   ✓ piece 22 — the desk > C Two writers, one plan, alpha first, rollback 189ms
+   ✓ piece 22 — the desk > C Two writers, one plan, beta first, commit 244ms
+   ✓ piece 22 — the desk > C Two writers, one plan, beta first, rollback 188ms
+   ✓ piece 22 — the desk > C Two writers, decision forty, alpha first, commit  327ms
+   ✓ piece 22 — the desk > C Two writers, decision forty, alpha first, rollback 271ms
+   ✓ piece 22 — the desk > C Two writers, decision forty, beta first, commit  333ms
+   ✓ piece 22 — the desk > C Two writers, decision forty, beta first, rollback 283ms
+   ✓ piece 22 — the desk > C Two writers, first number, alpha first, commit 200ms
+   ✓ piece 22 — the desk > C Two writers, first number, alpha first, rollback 196ms
+   ✓ piece 22 — the desk > C Two writers, first number, beta first, commit 197ms
+   ✓ piece 22 — the desk > C Two writers, first number, beta first, rollback 197ms
+   ✓ piece 22 — the desk > C Two writers, same request, alpha first, commit 182ms
+   ✓ piece 22 — the desk > C Two writers, same request, alpha first, rollback 182ms
+   ✓ piece 22 — the desk > C Two writers, same request, beta first, commit 186ms
+   ✓ piece 22 — the desk > C Two writers, same request, beta first, rollback 186ms
+   ✓ piece 22 — the desk > C Two writers, same request with new words, alpha first, commit 239ms
+   ✓ piece 22 — the desk > C Two writers, same request with new words, alpha first, rollback 180ms
+   ✓ piece 22 — the desk > C Two writers, same request with new words, beta first, commit 245ms
+   ✓ piece 22 — the desk > C Two writers, same request with new words, beta first, rollback 185ms
+   ✓ piece 22 — the desk > C write before cancellation, first commit 150ms
+   ✓ piece 22 — the desk > C write before cancellation, first rollback 144ms
+   ✓ piece 22 — the desk > C cancellation before write, first commit 205ms
+   ✓ piece 22 — the desk > C cancellation before write, first rollback 148ms
+   ✓ piece 22 — the desk > C write before owner change, first commit 146ms
+   ✓ piece 22 — the desk > C write before owner change, first rollback 144ms
+   ✓ piece 22 — the desk > C owner change before write, first commit 208ms
+   ✓ piece 22 — the desk > C owner change before write, first rollback 148ms
+   ✓ piece 22 — the desk > C write before fourth sweep, first commit 170ms
+   ✓ piece 22 — the desk > C write before fourth sweep, first rollback 167ms
+   ✓ piece 22 — the desk > C fourth sweep before write, first commit 226ms
+   ✓ piece 22 — the desk > C fourth sweep before write, first rollback 175ms
+   × piece 22 — the desk > C desk_open asks for the writer's uncommitted number, writer commit 166ms
+     → expected [ { kind: 'plan', part: null, …(12) } ] to match object [ { kind: 'plan', …(4) } ]
+(10 matching properties omitted from actual)
+   ✓ piece 22 — the desk > C desk_open asks for the writer's uncommitted number, writer rollback 250ms
+   ✓ piece 22 — the desk > C Plan change, write before desk_read, one run, first commit 160ms
+   ✓ piece 22 — the desk > C Plan change, write before desk_read, one run, first rollback 158ms
+   ✓ piece 22 — the desk > C Plan change, desk_read before write, one run, first commit 161ms
+   ✓ piece 22 — the desk > C Plan change, desk_read before write, one run, first rollback 160ms
+   ✓ piece 22 — the desk > C Plan change, write before desk_read, two runs, first commit 169ms
+   ✓ piece 22 — the desk > C Plan change, write before desk_read, two runs, first rollback 171ms
+   ✓ piece 22 — the desk > C Plan change, desk_read before write, two runs, first commit 171ms
+   ✓ piece 22 — the desk > C Plan change, desk_read before write, two runs, first rollback 172ms
+   ✓ piece 22 — the desk > C Plan change, write before desk_headlines, one run, first commit 159ms
+   ✓ piece 22 — the desk > C Plan change, write before desk_headlines, one run, first rollback 160ms
+   ✓ piece 22 — the desk > C Plan change, desk_headlines before write, one run, first commit 163ms
+   ✓ piece 22 — the desk > C Plan change, desk_headlines before write, one run, first rollback 155ms
+   ✓ piece 22 — the desk > C Plan change, write before desk_headlines, two runs, first commit 171ms
+   ✓ piece 22 — the desk > C Plan change, write before desk_headlines, two runs, first rollback 170ms
+   ✓ piece 22 — the desk > C Plan change, desk_headlines before write, two runs, first commit 177ms
+   ✓ piece 22 — the desk > C Plan change, desk_headlines before write, two runs, first rollback 171ms
+   × piece 22 — the desk > C Plan change, write before desk_open, one run, first commit 160ms
+     → expected [ { kind: 'plan', part: null, …(12) } ] to match object [ { kind: 'plan', …(4) } ]
+(10 matching properties omitted from actual)
+   × piece 22 — the desk > C Plan change, write before desk_open, one run, first rollback 156ms
+     → expected [ { kind: 'plan', part: null, …(12) } ] to match object [ { kind: 'plan', …(4) } ]
+(10 matching properties omitted from actual)
+   × piece 22 — the desk > C Plan change, desk_open before write, one run, first commit 162ms
+     → expected [ { kind: 'plan', part: null, …(12) } ] to match object [ { kind: 'plan', …(4) } ]
+(10 matching properties omitted from actual)
+   × piece 22 — the desk > C Plan change, desk_open before write, one run, first rollback 162ms
+     → expected [ { kind: 'plan', part: null, …(12) } ] to match object [ { kind: 'plan', …(4) } ]
+(10 matching properties omitted from actual)
+   × piece 22 — the desk > C Plan change, write before desk_open, two runs, first commit 174ms
+     → expected [ { kind: 'plan', part: null, …(12) } ] to match object [ { kind: 'plan', …(4) } ]
+(10 matching properties omitted from actual)
+   × piece 22 — the desk > C Plan change, write before desk_open, two runs, first rollback 168ms
+     → expected [ { kind: 'plan', part: null, …(12) } ] to match object [ { kind: 'plan', …(4) } ]
+(10 matching properties omitted from actual)
+   × piece 22 — the desk > C Plan change, desk_open before write, two runs, first commit 175ms
+     → expected [ { kind: 'plan', part: null, …(12) } ] to match object [ { kind: 'plan', …(4) } ]
+(10 matching properties omitted from actual)
+   × piece 22 — the desk > C Plan change, desk_open before write, two runs, first rollback 171ms
+     → expected [ { kind: 'plan', part: null, …(12) } ] to match object [ { kind: 'plan', …(4) } ]
+(10 matching properties omitted from actual)
+   ✓ piece 22 — the desk > C A spec against its own part's claim, spec first, commit 185ms
+   ✓ piece 22 — the desk > C A spec against its own part's claim, spec first, rollback 184ms
+   ✓ piece 22 — the desk > C A spec against its own part's claim, claim first, commit 251ms
+   ✓ piece 22 — the desk > C A spec against its own part's claim, claim first, rollback 192ms
+   ✓ piece 22 — the desk > C The only job held by a writer gives again at the bound, writer commit  1176ms
+   ✓ piece 22 — the desk > C A claim passes a writer for the second job, writer commit 131ms
+   ✓ piece 22 — the desk > C The only job held by a writer gives again at the bound, writer rollback  1180ms
+   ✓ piece 22 — the desk > C A claim passes a writer for the second job, writer rollback 128ms
+   ✓ piece 22 — the desk > C Five writers and a sixth claiming, claim first, commit  399ms
+   ✓ piece 22 — the desk > C Five writers and a sixth claiming, claim first, rollback  408ms
+   ✓ piece 22 — the desk > C Five writers and a sixth claiming, write first, commit  398ms
+   ✓ piece 22 — the desk > C Five writers and a sixth claiming, write first, rollback  366ms
+   ✓ piece 22 — the desk > P Only os_engine can execute the four doors, no grant on the fifth or the tables 45ms
+   ✓ piece 22 — the desk > P Four real logins are refused at the schema, table or private function  2101ms
+   ✓ piece 22 — the desk > P Signed-in HTTP gets 403 42501 at each named function and table  3355ms
+   ✓ piece 22 — the desk > P One write and three reads with PUBLIC denied advisory locks and pg_notify 219ms
+   ✓ piece 22 — the desk > Instance down  1542ms
+ ❯ desk/very-large-desk.test.ts (4 tests | 1 failed) 40843ms
+   ✓ piece 22 — a very large desk > Fresh instance  28578ms
+   ✓ piece 22 — a very large desk > Real chain and four logins  832ms
+   × piece 22 — a very large desk > S Five hundred needs, three spec sizes, 20 to 30 checks and every omission recovered 9663ms
+     → expected undefined to be 735 // Object.is equality
+   ✓ piece 22 — a very large desk > Instance down  1543ms
+ ✓ desk/without-the-bench.test.ts (12 tests) 358ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 49 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R Read shapes, section vocabulary, optional pairs, counts, time and references
+error: new row for relation "desk_reads" violates check constraint "desk_reads_shape_check"
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ accepted desk/cases/rows.ts:34:17
+ ❯ readRows desk/cases/rows.ts:273:5
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > P Five signatures and ordered answers
+AssertionError: expected [ …(5) ] to deeply equal [ …(5) ]
+
+- Expected
++ Received
+
+  [
+    "desk_headlines(run uuid,section text,after integer) ordinal integer,entry integer,kind text,part uuid,headline text,place text,why text,outcome text,stands boolean,latest integer,ended boolean,desk_at integer",
+-   "desk_open(run uuid,entry integer) kind text,part uuid,from_part uuid,outcome text,stands boolean,written_at timestamp with time zone,headline text,body text,replaces integer,replaced_by integer,closes boolean,inputs integer[],places text[],reasons text[],desk_at integer",
++   "desk_open(run uuid,entry integer) kind text,part uuid,from_part uuid,outcome text,stands boolean,written_at timestamp with time zone,headline text,body text,replaces integer,replaced_by integer,closes boolean,inputs integer[],places text[],reasons text[]",
+    "desk_read(run uuid,budget integer) section text,ordinal integer,entry integer,kind text,part uuid,headline text,body text,whole boolean,place text,why text,outcome text,stands boolean,latest integer,ended boolean,left_out integer,desk_at integer",
+    "desk_write(run uuid,request uuid,kind text,part uuid,headline text,body text,replaces integer,closes boolean,inputs integer[],places text[],reasons text[]) integer",
+    "fn_desk_write(job uuid,from_part uuid,run uuid,actor uuid,request uuid,kind text,part uuid,headline text,body text,replaces integer,closes boolean,inputs integer[],places text[],reasons text[]) integer",
+  ]
+
+ ❯ desk/cases/doors.ts:66:49
+     64|     await w.reader.query("set search_path = pg_catalog, pg_temp");
+     65|     const { rows } = await w.reader.query(catalogue, [expected.map((s)…
+     66|     expect(rows.map((r) => r.signature).sort()).toEqual(expected.slice…
+       |                                                 ^
+     67|     expect(rows.filter((r) => !r.secured)).toEqual([]);
+     68|   }));
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Arrays are all present, one-based, flat, aligned and name distinct inputs
+AssertionError: expected undefined to be 23 // Object.is equality
+
+- Expected: 
+23
+
++ Received: 
+undefined
+
+ ❯ answer desk/fixtures/slice.ts:66:47
+     64|   expect(w.wakes).toEqual(wakes);
+     65|   if (question.what === "slice") expect(characters).toBeLessThanOrEqua…
+     66|   for (const row of rows) expect(row.desk_at).toBe(deskAt);
+       |                                               ^
+     67|   return rows;
+     68| }
+ ❯ open desk/fixtures/slice.ts:77:16
+ ❯ desk/cases/validation.ts:120:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Character limits, joined emoji and a hundred thousand letter brief
+AssertionError: expected undefined to be 1 // Object.is equality
+
+- Expected: 
+1
+
++ Received: 
+undefined
+
+ ❯ answer desk/fixtures/slice.ts:66:47
+     64|   expect(w.wakes).toEqual(wakes);
+     65|   if (question.what === "slice") expect(characters).toBeLessThanOrEqua…
+     66|   for (const row of rows) expect(row.desk_at).toBe(deskAt);
+       |                                               ^
+     67|   return rows;
+     68| }
+ ❯ open desk/fixtures/slice.ts:77:16
+ ❯ desk/cases/validation.ts:131:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Each section on its own minimal desk
+AssertionError: own_note: expected [ { section: 'spec', …(15) }, …(1) ] to deeply equal [ { section: 'spec', …(15) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -33,24 +33,6 @@
+      "section": "brief",
+      "stands": null,
+      "whole": null,
+      "why": null,
+    },
+-   {
+-     "body": "B",
+-     "desk_at": 1,
+-     "ended": null,
+-     "entry": 1,
+-     "headline": "T",
+-     "kind": "note",
+-     "latest": null,
+-     "left_out": null,
+-     "ordinal": 1,
+-     "outcome": null,
+-     "part": "00000058-0020-4000-8000-000000000028",
+-     "place": null,
+-     "section": "own_note",
+-     "stands": null,
+-     "whole": true,
+-     "why": null,
+-   },
+  ]
+
+ ❯ isolated desk/cases/slice.ts:329:25
+    327|   expected ??= [spec, giver, row];
+    328|   const rows = await read(w, r, section === "input" ? 2 : 1);
+    329|   expect(rows, section).toEqual(expected);
+       |                         ^
+    330|   // An input requires a spec: 82+80+83=245. A spec or brief: 82+80=16…
+    331|   // Every other single section: 80+80+82=242.
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ desk/cases/slice.ts:337:42
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S All twelve sections in order, live lines, direct needs and inputs in spec order
+AssertionError: expected [ { section: 'spec', …(15) }, …(13) ] to deeply equal [ { section: 'spec', …(15) }, …(14) ]
+
+- Expected
++ Received
+
+@@ -178,28 +178,10 @@
+      "stands": false,
+      "whole": true,
+      "why": null,
+    },
+    {
+-     "body": "b35",
+-     "desk_at": 35,
+-     "ended": null,
+-     "entry": 35,
+-     "headline": "h35",
+-     "kind": "note",
+-     "latest": null,
+-     "left_out": null,
+-     "ordinal": 35,
+-     "outcome": null,
+-     "part": "00000059-0020-4000-8000-000000000029",
+-     "place": null,
+-     "section": "own_note",
+-     "stands": null,
+-     "whole": true,
+-     "why": null,
+-   },
+-   {
+      "body": "b16",
+      "desk_at": 35,
+      "ended": null,
+      "entry": 16,
+      "headline": "h16",
+@@ -224,11 +206,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 10,
+      "outcome": null,
+-     "part": "00000059-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+
+ ❯ sections desk/cases/slice.ts:96:16
+     94|   // All fit. 15*80 + (4*2+11*3) headlines + (3*2+10*3) bodies + (1+1+…
+     95|   const rows = await read(w, r, 35);
+     96|   expect(rows).toEqual(expected);
+       |                ^
+     97|   expect(cost(rows)).toBe(1_281);
+     98|   for (const section of new Set(expected.map((x) => x.section))) {
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Old inputs name their original, last successor and closure without stale bodies
+AssertionError: expected [ { section: 'input', …(15) }, …(3) ] to deeply equal [ { section: 'input', …(15) }, …(3) ]
+
+- Expected
++ Received
+
+@@ -26,11 +26,11 @@
+      "kind": "open_item",
+      "latest": 10,
+      "left_out": null,
+      "ordinal": 2,
+      "outcome": null,
+-     "part": "00000060-0020-4000-8000-000000000027",
++     "part": null,
+      "place": "B",
+      "section": "input",
+      "stands": null,
+      "whole": false,
+      "why": "III",
+
+ ❯ oldInputs desk/cases/slice.ts:136:71
+    134|     line("input", 11, { ordinal: 4, entry: 1, kind: "decision", headli…
+    135|   ];
+    136|   expect((await read(w, r, 11)).filter((x) => x.section === "input")).…
+       |                                                                       ^
+    137|   expect(await page(w, r, 11, "input")).toEqual(expected.map(asHeadlin…
+    138|   expect(await page(w, r, 11, "input", 2)).toEqual(expected.slice(2).m…
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Handover and result after broken retain their outcome
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Handover and result after lost retain their outcome
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Handover and result after done retain their outcome
+AssertionError: expected undefined to be 2 // Object.is equality
+
+- Expected: 
+2
+
++ Received: 
+undefined
+
+ ❯ answer desk/fixtures/slice.ts:66:47
+     64|   expect(w.wakes).toEqual(wakes);
+     65|   if (question.what === "slice") expect(characters).toBeLessThanOrEqua…
+     66|   for (const row of rows) expect(row.desk_at).toBe(deskAt);
+       |                                               ^
+     67|   return rows;
+     68| }
+ ❯ open desk/fixtures/slice.ts:77:16
+ ❯ earlier desk/cases/slice.ts:175:10
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S A result taken back keeps its outcome and loses standing everywhere
+AssertionError: expected undefined to be 2 // Object.is equality
+
+- Expected: 
+2
+
++ Received: 
+undefined
+
+ ❯ answer desk/fixtures/slice.ts:66:47
+     64|   expect(w.wakes).toEqual(wakes);
+     65|   if (question.what === "slice") expect(characters).toBeLessThanOrEqua…
+     66|   for (const row of rows) expect(row.desk_at).toBe(deskAt);
+       |                                               ^
+     67|   return rows;
+     68| }
+ ❯ open desk/fixtures/slice.ts:77:16
+ ❯ versionOne desk/cases/slice.ts:218:12
+ ❯ resultHistory desk/cases/slice.ts:220:3
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Empty desk, empty page and rollback of each reading
+AssertionError: expected 0 to be greater than 0
+ ❯ answer desk/fixtures/slice.ts:51:25
+     49|         from os.desk_reads join added using (id)`, [before.ids]);
+     50|   if (question.what === "headlines") {
+     51|     expect(rows.length).toBeGreaterThan(0);
+       |                         ^
+     52|     if (rows.some((row) => row.ordinal == null)) expect(rows).toEqual(…
+     53|   }
+ ❯ undo desk/cases/slice.ts:269:10
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Odd half leaves room past a skipped headline for the shorter one behind it
+AssertionError: expected [ { section: 'spec', …(15) }, …(37) ] to deeply equal [ { section: 'spec', …(15) }, …(37) ]
+
+- Expected
++ Received
+
+@@ -44,11 +44,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 2,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -62,11 +62,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 3,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -80,11 +80,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 4,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -98,11 +98,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 5,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -116,11 +116,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 6,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -134,11 +134,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 7,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -152,11 +152,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 8,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -170,11 +170,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 9,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -188,11 +188,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 10,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -206,11 +206,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 11,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -224,11 +224,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 12,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -242,11 +242,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 13,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -260,11 +260,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 14,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -278,11 +278,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 15,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -296,11 +296,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 16,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -314,11 +314,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 17,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -332,11 +332,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 18,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -350,11 +350,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 19,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -368,11 +368,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 20,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -386,11 +386,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 21,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -404,11 +404,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 22,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -422,11 +422,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 23,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -440,11 +440,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 24,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -458,11 +458,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 25,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -476,11 +476,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 26,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -494,11 +494,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 27,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -512,11 +512,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 28,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -530,11 +530,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 29,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -548,11 +548,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 30,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -566,11 +566,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 31,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -584,11 +584,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 32,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -602,11 +602,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 33,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -620,11 +620,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 34,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -638,11 +638,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 35,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+@@ -656,11 +656,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 37,
+      "outcome": null,
+-     "part": "00000067-0020-4000-8000-000000000027",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+
+ ❯ exact desk/cases/budget.ts:8:16
+      6| async function exact(answer: Promise<Row[]>, expected: Row[], sum: num…
+      7|   const rows = await answer;
+      8|   expect(rows).toEqual(expected);
+       |                ^
+      9|   expect(cost(rows)).toBe(sum);
+     10| }
+ ❯ desk/cases/budget.ts:70:7
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Sheltered M leaves exactly 7840 for the spec
+AssertionError: expected undefined to be 43 // Object.is equality
+
+- Expected: 
+43
+
++ Received: 
+undefined
+
+ ❯ answer desk/fixtures/slice.ts:66:47
+     64|   expect(w.wakes).toEqual(wakes);
+     65|   if (question.what === "slice") expect(characters).toBeLessThanOrEqua…
+     66|   for (const row of rows) expect(row.desk_at).toBe(deskAt);
+       |                                               ^
+     67|   return rows;
+     68| }
+ ❯ open desk/fixtures/slice.ts:77:16
+ ❯ recover desk/cases/budget.ts:15:10
+ ❯ desk/cases/budget.ts:121:5
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S A held input body stays held when a later row has room for it
+AssertionError: expected undefined to be 43 // Object.is equality
+
+- Expected: 
+43
+
++ Received: 
+undefined
+
+ ❯ answer desk/fixtures/slice.ts:66:47
+     64|   expect(w.wakes).toEqual(wakes);
+     65|   if (question.what === "slice") expect(characters).toBeLessThanOrEqua…
+     66|   for (const row of rows) expect(row.desk_at).toBe(deskAt);
+       |                                               ^
+     67|   return rows;
+     68| }
+ ❯ open desk/fixtures/slice.ts:77:16
+ ❯ recover desk/cases/budget.ts:15:10
+ ❯ desk/cases/budget.ts:148:5
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S A left-out input cannot give its body in the later result row
+AssertionError: expected undefined to be 43 // Object.is equality
+
+- Expected: 
+43
+
++ Received: 
+undefined
+
+ ❯ answer desk/fixtures/slice.ts:66:47
+     64|   expect(w.wakes).toEqual(wakes);
+     65|   if (question.what === "slice") expect(characters).toBeLessThanOrEqua…
+     66|   for (const row of rows) expect(row.desk_at).toBe(deskAt);
+       |                                               ^
+     67|   return rows;
+     68| }
+ ❯ open desk/fixtures/slice.ts:77:16
+ ❯ recover desk/cases/budget.ts:15:10
+ ❯ desk/cases/budget.ts:154:5
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S An older check yields exactly the room of the newest twenty-five
+AssertionError: expected undefined to be 70 // Object.is equality
+
+- Expected: 
+70
+
++ Received: 
+undefined
+
+ ❯ answer desk/fixtures/slice.ts:66:47
+     64|   expect(w.wakes).toEqual(wakes);
+     65|   if (question.what === "slice") expect(characters).toBeLessThanOrEqua…
+     66|   for (const row of rows) expect(row.desk_at).toBe(deskAt);
+       |                                               ^
+     67|   return rows;
+     68| }
+ ❯ open desk/fixtures/slice.ts:77:16
+ ❯ recover desk/cases/budget.ts:15:10
+ ❯ desk/cases/budget.ts:203:5
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Last page reports the new desk_at after a decision changes
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Last page reports the new desk_at after a plan changes
+AssertionError: expected 0 to be greater than 0
+ ❯ answer desk/fixtures/slice.ts:51:25
+     49|         from os.desk_reads join added using (id)`, [before.ids]);
+     50|   if (question.what === "headlines") {
+     51|     expect(rows.length).toBeGreaterThan(0);
+       |                         ^
+     52|     if (rows.some((row) => row.ordinal == null)) expect(rows).toEqual(…
+     53|   }
+ ❯ desk/cases/pages.ts:82:14
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Opening the same entry before and after an unrelated write reports the current desk_at
+AssertionError: expected undefined to be 1 // Object.is equality
+
+- Expected: 
+1
+
++ Received: 
+undefined
+
+ ❯ answer desk/fixtures/slice.ts:66:47
+     64|   expect(w.wakes).toEqual(wakes);
+     65|   if (question.what === "slice") expect(characters).toBeLessThanOrEqua…
+     66|   for (const row of rows) expect(row.desk_at).toBe(deskAt);
+       |                                               ^
+     67|   return rows;
+     68| }
+ ❯ open desk/fixtures/slice.ts:77:16
+ ❯ desk/cases/pages.ts:92:24
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in open_item
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in decision
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in note
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in all
+AssertionError: expected 0 to be greater than 0
+ ❯ answer desk/fixtures/slice.ts:51:25
+     49|         from os.desk_reads join added using (id)`, [before.ids]);
+     50|   if (question.what === "headlines") {
+     51|     expect(rows.length).toBeGreaterThan(0);
+       |                         ^
+     52|     if (rows.some((row) => row.ordinal == null)) expect(rows).toEqual(…
+     53|   }
+ ❯ fill desk/cases/pages.ts:37:10
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Maker history withheld, own history and maker result visible to check
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Maker history withheld, own history and maker result visible to walk
+AssertionError: expected 0 to be greater than 0
+ ❯ answer desk/fixtures/slice.ts:51:25
+     49|         from os.desk_reads join added using (id)`, [before.ids]);
+     50|   if (question.what === "headlines") {
+     51|     expect(rows.length).toBeGreaterThan(0);
+       |                         ^
+     52|     if (rows.some((row) => row.ordinal == null)) expect(rows).toEqual(…
+     53|   }
+ ❯ checkHistory desk/cases/pages.ts:60:22
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Only owner slices include open items, even when the service owns the job
+AssertionError: expected [ { section: 'spec', …(15) }, …(2) ] to deeply equal [ { section: 'spec', …(15) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -44,11 +44,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 1,
+      "outcome": null,
+-     "part": "00000084-0020-4000-8000-000000000028",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+
+ ❯ desk/cases/pages.ts:112:33
+    110|     const item = line("open_item", 1, { ordinal: 1, entry: 1, kind: "o…
+    111|       headline: "open_item", whole: true });
+    112|     expect(await read(w, a, 1)).toEqual([line("spec", 1, { ordinal: 1 …
+       |                                 ^
+    113|     expect((await read(w, b, 1)).map((r) => r.entry)).toEqual([null, n…
+    114|     await one(w.owner, "update os.jobs set owner_id=$1 where id=$2 ret…
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Empty desk, budget endpoints, invalid sections, cursors and entry numbers
+AssertionError: expected 0 to be greater than 0
+ ❯ answer desk/fixtures/slice.ts:51:25
+     49|         from os.desk_reads join added using (id)`, [before.ids]);
+     50|   if (question.what === "headlines") {
+     51|     expect(rows.length).toBeGreaterThan(0);
+       |                         ^
+     52|     if (rows.some((row) => row.ordinal == null)) expect(rows).toEqual(…
+     53|   }
+ ❯ desk/cases/pages.ts:130:14
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S After rework the next check run closes the note handed to it in own_note
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S After rework the next walk run closes the note handed to it in own_note
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S After rework the next work run closes the note handed to it in own_note
+AssertionError: expected [] to deeply equal [ Array(2) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "body": null,
+-     "desk_at": 8,
+-     "ended": null,
+-     "entry": 5,
+-     "headline": "Still open",
+-     "kind": "note",
+-     "latest": null,
+-     "left_out": null,
+-     "ordinal": 5,
+-     "outcome": null,
+-     "part": "00000086-0020-4000-8000-000000000031",
+-     "place": null,
+-     "section": "own_note",
+-     "stands": null,
+-     "whole": true,
+-     "why": null,
+-   },
+-   {
+-     "body": "Fix totals",
+-     "desk_at": 8,
+-     "ended": null,
+-     "entry": 6,
+-     "headline": "Revise",
+-     "kind": "note",
+-     "latest": null,
+-     "left_out": null,
+-     "ordinal": 6,
+-     "outcome": null,
+-     "part": "00000086-0020-4000-8000-000000000027",
+-     "place": null,
+-     "section": "own_note",
+-     "stands": null,
+-     "whole": true,
+-     "why": null,
+-   },
+- ]
++ []
+
+ ❯ nextRun desk/cases/notes.ts:56:15
+     54|   const remaining = { ordinal: 5, entry: 5, kind: "note", headline: "S…
+     55|   const own = await received(next, 8);
+     56|   expect(own).toEqual([
+       |               ^
+     57|     line("own_note", 8, remaining), line("own_note", 8, { ...revision,…
+     58|   ]);
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > D Same company, different clients
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > D Different companies
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > D Different jobs of one client
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > D Company work beside a client's job
+AssertionError: expected [ { section: 'spec', …(15) }, …(11) ] to deeply equal [ { section: 'spec', …(15) }, …(11) ]
+
+- Expected
++ Received
+
+@@ -188,11 +188,11 @@
+      "kind": "open_item",
+      "latest": null,
+      "left_out": null,
+      "ordinal": 8,
+      "outcome": null,
+-     "part": "00000091-0020-4000-8000-000000000040",
++     "part": null,
+      "place": null,
+      "section": "open_item",
+      "stands": null,
+      "whole": true,
+      "why": null,
+
+ ❯ observe desk/cases/separation.ts:71:17
+     69|   const { rows, all } = expected(d, at);
+     70|   const slice = await read(w, d, at);
+     71|   expect(slice).toEqual(rows);
+       |                 ^
+     72|   for (const section of new Set(rows.map((r) => r.section))) {
+     73|     expect(await page(w, d, at, section)).toEqual(rows.filter((r) => r…
+ ❯ pair desk/cases/separation.ts:126:16
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_write refuses another service's run while its job is locked
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_read refuses another service's run while its job is locked
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_headlines refuses another service's run while its job is locked
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_open refuses another service's run while its job is locked
+AssertionError: the foreign caller queued on the job: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ withoutWaiting desk/fixtures/barrier.ts:86:67
+     84|     while (!finished) {
+     85|       const row = await one(w.owner, "select pg_backend_pid() = any(pg…
+     86|       expect(row.waiting, "the foreign caller queued on the job").toBe…
+       |                                                                   ^
+     87|     }
+     88|     return await reply;
+ ❯ desk/cases/expired.ts:127:25
+ ❯ withForeignRun desk/cases/expired.ts:105:5
+ ❯ desk/cases/expired.ts:125:9
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_open asks for the writer's uncommitted number, writer commit
+AssertionError: expected [ { kind: 'plan', part: null, …(12) } ] to match object [ { kind: 'plan', …(4) } ]
+(10 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  [
+    {
+      "body": "second",
+-     "desk_at": 1,
+      "headline": "new",
+      "kind": "plan",
+      "replaced_by": null,
+    },
+  ]
+
+ ❯ desk/cases/races-read.ts:28:28
+     26|       } else {
+     27|         const reply = await meet(w, w.engine, other, end, ask);
+     28|         expect(reply.rows).toMatchObject([{ kind: "plan", headline: "n…
+       |                            ^
+     29|         expect(await one(w.reader, "select run_id,entry,desk_at,charac…
+     30|           .toEqual({ run_id: reader, entry: 1, desk_at: 1, characters:…
+ ❯ desk/fixtures/barrier.ts:14:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/49]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_open, one run, first commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_open, one run, first rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_open before write, one run, first commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_open before write, one run, first rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_open, two runs, first commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_open, two runs, first rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_open before write, two runs, first commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_open before write, two runs, first rollback
+AssertionError: expected [ { kind: 'plan', part: null, …(12) } ] to match object [ { kind: 'plan', …(4) } ]
+(10 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  [
+    {
+      "body": "first",
+-     "desk_at": 2,
+      "headline": "old",
+      "kind": "plan",
+      "replaced_by": 2,
+    },
+  ]
+
+ ❯ desk/cases/races-read.ts:67:25
+     65|         if (what === "entry") {
+     66|           // Entry 1 stays readable. Only its successor changed.
+     67|           expect(reply).toMatchObject([{ kind: "plan", headline: "old"…
+       |                         ^
+     68|         } else if (what === "headlines") {
+     69|           expect(reply).toMatchObject([{ entry: at, ordinal: 1, headli…
+ ❯ desk/fixtures/barrier.ts:14:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/49]⎯
+
+ FAIL  desk/very-large-desk.test.ts > piece 22 — a very large desk > S Five hundred needs, three spec sizes, 20 to 30 checks and every omission recovered
+AssertionError: expected undefined to be 735 // Object.is equality
+
+- Expected: 
+735
+
++ Received: 
+undefined
+
+ ❯ answer desk/fixtures/slice.ts:66:47
+     64|   expect(w.wakes).toEqual(wakes);
+     65|   if (question.what === "slice") expect(characters).toBeLessThanOrEqua…
+     66|   for (const row of rows) expect(row.desk_at).toBe(deskAt);
+       |                                               ^
+     67|   return rows;
+     68| }
+ ❯ open desk/fixtures/slice.ts:77:16
+ ❯ desk/very-large-desk.test.ts:182:20
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/49]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  49 failed | 164 passed (213)
+   Start at  11:00:23
+   Duration  121.79s (transform 241ms, setup 0ms, collect 365ms, tests 121.11s, environment 0ms, prepare 91ms)
+

@@ -1,0 +1,2114 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 8d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 565ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-ZlgkEK/candidate/foundation/tests
+
+ ❯ desk/very-large-desk.test.ts (4 tests | 1 failed) 31030ms
+   ✓ piece 22 — a very large desk > Fresh instance  28415ms
+   ✓ piece 22 — a very large desk > Real chain and four logins  765ms
+   × piece 22 — a very large desk > S Five hundred needs, three spec sizes, 20 to 30 checks and every omission recovered 87ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   ✓ piece 22 — a very large desk > Instance down  1538ms
+ ❯ desk/without-the-bench.test.ts (12 tests | 1 failed) 360ms
+   ✓ piece 22 — desk without the bench > L Planted controls detect empty scans, missing files and a missing writer 8ms
+   ✓ piece 22 — desk without the bench > L Planted writes to desk_entries are flagged outside its named writers 81ms
+   ✓ piece 22 — desk without the bench > L Planted writes to desk_inputs are flagged outside its named writers 60ms
+   ✓ piece 22 — desk without the bench > L Planted writes to desk_reads are flagged outside its named writers 57ms
+   ✓ piece 22 — desk without the bench > L Planted lock, act check and desk access sequences in functions/desk_read.sql are checked in order 34ms
+   ✓ piece 22 — desk without the bench > L Planted lock, act check and desk access sequences in functions/desk_open.sql are checked in order 36ms
+   ✓ piece 22 — desk without the bench > L Planted lock, act check and desk access sequences in functions/desk_headlines.sql are checked in order 33ms
+   ✓ piece 22 — desk without the bench > L Planted lock, act check and desk access sequences in functions/desk_write.sql are checked in order 32ms
+   ✓ piece 22 — desk without the bench > L A planted private writer is flagged for using the desk before the job lock 0ms
+   ✓ piece 22 — desk without the bench > L Planted reads, COPY TO, nested comments and other schemas pass the write scan 0ms
+   ✓ piece 22 — desk without the bench > L Planted unresolved dynamic statements and Unicode-escaped names fail the reading 1ms
+   × piece 22 — desk without the bench > L Real files have all and only the permitted direct writers and ordered job locks 16ms
+     → expected { missing: [ …(6) ], issues: [] } to deeply equal { missing: [], issues: [] }
+ ❯ desk/on-a-fresh-instance.test.ts (180 tests | 177 failed) 47905ms
+   ✓ piece 22 — the desk > Fresh instance  28180ms
+   ✓ piece 22 — the desk > Real chain and four logins  797ms
+   × piece 22 — the desk > R headline — Unicode edges, controls, joined emoji and visibility 89ms
+     → headline code points: 
+   × piece 22 — the desk > R place — Unicode edges, controls, joined emoji and visibility 77ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > R why — Unicode edges, controls, joined emoji and visibility 77ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > R body — Unicode edges, controls, joined emoji and visibility 80ms
+     → body code points: 
+   × piece 22 — the desk > R Columns, generated fields, identity, three partial indexes and always-on keepers 44ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > R All references are immediate RESTRICT, with the primary and unique keys 40ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > R No catalogue check answers unknown on any combination of nullable fields 43ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > R brief with and without part, run, body and closing successor 74ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > R plan with and without part, run, body and closing successor 89ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > R decision with and without part, run, body and closing successor 74ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > R spec with and without part, run, body and closing successor 76ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > R result with and without part, run, body and closing successor 72ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > R handover with and without part, run, body and closing successor 76ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > R note with and without part, run, body and closing successor 75ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > R open_item with and without part, run, body and closing successor 77ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > R Entry identity, finite time, actor, job, part and run scope 96ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > R A replacement line never branches, loops, changes desk, kind or part, or continues after closing 92ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > R Input ordinals, older entries, uniqueness and same-desk references 94ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > R Read shapes, section vocabulary, optional pairs, counts, time and references 98ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > R Owner update, delete and three-table truncate meet the first named keeper 74ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > P Five signatures and ordered answers 42ms
+     → expected [] to deeply equal [ …(5) ]
+   × piece 22 — the desk > P Shape before isolation before actor before run lookup at all four doors 69ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > T Owner powers and personal lines for worker 92ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > T Owner powers and personal lines for checker 89ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > T Owner powers and personal lines for owner on check 85ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > T Owner powers and personal lines for owner on walk 91ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > T Owner powers and personal lines for service 92ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > T A new owner takes over the plan, decision and spec, including on retry 85ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > T Only the author part settles a check note on its next run 92ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > T Only the author part settles a walk note on its next run 90ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > T Owner may settle but never rewrite another part's ordinary note or open item 89ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > T Later runs of the same part replace the handover 90ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > T Later runs of the same part replace and close the open item 81ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > T Later runs of the same part replace and close the ordinary note 78ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > T Spec changes follow the part through all six statuses 72ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > T Three plans, one standing, no implicit replacement 71ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > T Forty decisions, replacement at capacity, withdrawal and reuse of the slot 70ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > T Required words, part, body, closing and positive numbers by kind 68ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > T A planted 42501 at the inner insert names os.desk_write 70ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > T Arrays are all present, one-based, flat, aligned and name distinct inputs 68ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > T Character limits, joined emoji and a hundred thousand letter brief 69ms
+     → function os.fn_desk_write(uuid, uuid, uuid, uuid, uuid, text, uuid, text, text, integer, boolean, integer[], text[], text[]) does not exist
+   × piece 22 — the desk > T Shape, length, retry, references, worked part, force and uniqueness in order 72ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > T Handover inputs stop at both kinds of check after existence is judged 75ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > T One request, one private look, rollback, retry and changed words 86ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > T Request equality includes the target and every input in order 73ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > T A blocked send times out without losing the spec or inputs 70ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > T Cancellation during the send undoes the spec and inputs 68ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > T Inner writer waits on the job and numbers a birth after the committed write 67ms
+     → function os.fn_desk_write(uuid, uuid, uuid, uuid, uuid, text, uuid, text, text, integer, boolean, integer[], text[], text[]) does not exist
+   × piece 22 — the desk > S Each section on its own minimal desk 70ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > S All eleven sections in order, live lines, direct needs and inputs in spec order 78ms
+     → function os.fn_desk_write(uuid, uuid, uuid, uuid, uuid, text, uuid, text, text, integer, boolean, integer[], text[], text[]) does not exist
+   × piece 22 — the desk > S Old inputs name their original, last successor and closure without stale bodies 73ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > S Handover and result after broken retain their outcome 72ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > S Handover and result after lost retain their outcome 68ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > S Handover and result after done retain their outcome 69ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > S A result taken back keeps its outcome and loses standing everywhere 79ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > S Empty desk, empty page and rollback of each reading 72ms
+     → relation "os.desk_reads" does not exist
+   × piece 22 — the desk > S Budget H includes the later input words, with a body at the last character and one past 72ms
+     → function os.fn_desk_write(uuid, uuid, uuid, uuid, uuid, text, uuid, text, text, integer, boolean, integer[], text[], text[]) does not exist
+   × piece 22 — the desk > S Odd half leaves room past a skipped headline for the shorter one behind it 69ms
+     → function os.fn_desk_write(uuid, uuid, uuid, uuid, uuid, text, uuid, text, text, integer, boolean, integer[], text[], text[]) does not exist
+   × piece 22 — the desk > S Sheltered M leaves exactly 7840 for the spec 81ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > S Sheltered M holds back one more character and frees the later rows 81ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > S An input pays for its own place and reason as well as the next input 85ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > S A held input body stays held when a later row has room for it 88ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > S A left-out input cannot give its body in the later result row 82ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > S An older check yields exactly the room of the newest twenty-five 71ms
+     → function os.fn_desk_write(uuid, uuid, uuid, uuid, uuid, text, uuid, text, text, integer, boolean, integer[], text[], text[]) does not exist
+   × piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in open_item 82ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in decision 80ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in note 94ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in all 79ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > S Maker history withheld, own history and maker result visible to check 73ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > S Maker history withheld, own history and maker result visible to walk 73ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > S Only owner slices include open items, even when the service owns the job 80ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > S Empty desk, budget endpoints, invalid sections, cursors and entry numbers 70ms
+     → relation "os.desk_reads" does not exist
+   × piece 22 — the desk > D Same company, different clients 97ms
+     → function os.fn_desk_write(uuid, uuid, uuid, uuid, uuid, text, uuid, text, text, integer, boolean, integer[], text[], text[]) does not exist
+   × piece 22 — the desk > D Different companies 93ms
+     → function os.fn_desk_write(uuid, uuid, uuid, uuid, uuid, text, uuid, text, text, integer, boolean, integer[], text[], text[]) does not exist
+   × piece 22 — the desk > D Different jobs of one client 93ms
+     → function os.fn_desk_write(uuid, uuid, uuid, uuid, uuid, text, uuid, text, text, integer, boolean, integer[], text[], text[]) does not exist
+   × piece 22 — the desk > D Company work beside a client's job 92ms
+     → function os.fn_desk_write(uuid, uuid, uuid, uuid, uuid, text, uuid, text, text, integer, boolean, integer[], text[], text[]) does not exist
+   × piece 22 — the desk > E All four doors refuse an ended run or one no row holds 68ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > E Four doors refuse an open run whose job is cancelled 71ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > E Four doors refuse an open run whose job is failed 69ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > E Four doors refuse an open run from an earlier life before any sweep 71ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > E Four doors refuse suspension, job end precedes it and a restart precedes both 70ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > E A lost run cannot replay its request or replace its successor's result 70ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > E Owner writes another service's live run, all four doors refuse it even after it ends 69ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C desk_write waits on jobs across a restart, holder commit 74ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C desk_write waits on jobs across a restart, holder rollback 72ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > E desk_write waits on runs across a restart, holder commit 75ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > E desk_write waits on runs across a restart, holder rollback 73ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > E desk_write can still act after a restart rolled back during its wait 72ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C desk_read waits on jobs across a restart, holder commit 78ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C desk_read waits on jobs across a restart, holder rollback 74ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > E desk_read waits on runs across a restart, holder commit 76ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > E desk_read waits on runs across a restart, holder rollback 74ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > E desk_read can still act after a restart rolled back during its wait 72ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C desk_headlines waits on jobs across a restart, holder commit 73ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C desk_headlines waits on jobs across a restart, holder rollback 74ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > E desk_headlines waits on runs across a restart, holder commit 72ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > E desk_headlines waits on runs across a restart, holder rollback 75ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > E desk_headlines can still act after a restart rolled back during its wait 74ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C desk_open waits on jobs across a restart, holder commit 76ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C desk_open waits on jobs across a restart, holder rollback 69ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > E desk_open waits on runs across a restart, holder commit 74ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > E desk_open waits on runs across a restart, holder rollback 74ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > E desk_open can still act after a restart rolled back during its wait 75ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Two writers, one plan, alpha first, commit 84ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Two writers, one plan, alpha first, rollback 84ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Two writers, one plan, beta first, commit 84ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Two writers, one plan, beta first, rollback 98ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Two writers, decision forty, alpha first, commit 88ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Two writers, decision forty, alpha first, rollback 88ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Two writers, decision forty, beta first, commit 84ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Two writers, decision forty, beta first, rollback 86ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Two writers, first number, alpha first, commit 97ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C Two writers, first number, alpha first, rollback 95ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C Two writers, first number, beta first, commit 93ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C Two writers, first number, beta first, rollback 95ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C Two writers, same request, alpha first, commit 84ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C Two writers, same request, alpha first, rollback 85ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C Two writers, same request, beta first, commit 86ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C Two writers, same request, beta first, rollback 88ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C Two writers, same request with new words, alpha first, commit 86ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C Two writers, same request with new words, alpha first, rollback 86ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C Two writers, same request with new words, beta first, commit 86ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C Two writers, same request with new words, beta first, rollback 83ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C write before cancellation, first commit 86ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C write before cancellation, first rollback 85ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C cancellation before write, first commit 87ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C cancellation before write, first rollback 88ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C write before owner change, first commit 89ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C write before owner change, first rollback 94ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C owner change before write, first commit 89ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C owner change before write, first rollback 88ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C write before fourth sweep, first commit 102ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C write before fourth sweep, first rollback 102ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C fourth sweep before write, first commit 98ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C fourth sweep before write, first rollback 97ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C desk_open asks for the writer's uncommitted number, writer commit 97ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C desk_open asks for the writer's uncommitted number, writer rollback 96ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C Plan change, write before desk_read, one run, first commit 73ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Plan change, write before desk_read, one run, first rollback 72ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Plan change, desk_read before write, one run, first commit 74ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Plan change, desk_read before write, one run, first rollback 73ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Plan change, write before desk_read, two runs, first commit 85ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Plan change, write before desk_read, two runs, first rollback 84ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Plan change, desk_read before write, two runs, first commit 86ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Plan change, desk_read before write, two runs, first rollback 85ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Plan change, write before desk_headlines, one run, first commit 76ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Plan change, write before desk_headlines, one run, first rollback 73ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Plan change, desk_headlines before write, one run, first commit 74ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Plan change, desk_headlines before write, one run, first rollback 75ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Plan change, write before desk_headlines, two runs, first commit 87ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Plan change, write before desk_headlines, two runs, first rollback 83ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Plan change, desk_headlines before write, two runs, first commit 87ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Plan change, desk_headlines before write, two runs, first rollback 82ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Plan change, write before desk_open, one run, first commit 74ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Plan change, write before desk_open, one run, first rollback 78ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Plan change, desk_open before write, one run, first commit 85ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Plan change, desk_open before write, one run, first rollback 76ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Plan change, write before desk_open, two runs, first commit 84ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Plan change, write before desk_open, two runs, first rollback 89ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Plan change, desk_open before write, two runs, first commit 89ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Plan change, desk_open before write, two runs, first rollback 85ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C A spec against its own part's claim, spec first, commit 79ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C A spec against its own part's claim, spec first, rollback 79ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C A spec against its own part's claim, claim first, commit 80ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C A spec against its own part's claim, claim first, rollback 81ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C The only job held by a writer gives again at the bound, writer commit 94ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C A claim passes a writer for the second job, writer commit 86ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C The only job held by a writer gives again at the bound, writer rollback 92ms
+     → relation "os.desk_entries" does not exist
+   × piece 22 — the desk > C A claim passes a writer for the second job, writer rollback 99ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Five writers and a sixth claiming, claim first, commit 153ms
+     → Observed 0 of 5 waiting behind backend 941
+   × piece 22 — the desk > C Five writers and a sixth claiming, claim first, rollback 153ms
+     → Observed 0 of 5 waiting behind backend 949
+   × piece 22 — the desk > C Five writers and a sixth claiming, write first, commit 139ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > C Five writers and a sixth claiming, write first, rollback 140ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > P Only os_engine can execute the four doors, no grant on the fifth or the tables 38ms
+     → expected [] to deeply equal [ 'desk_entries', 'desk_inputs', …(1) ]
+   × piece 22 — the desk > P Four real logins are refused at the schema, table or private function 76ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > P Signed-in HTTP gets 403 42501 at each named function and table 2740ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 22 — the desk > P One write and three reads with PUBLIC denied advisory locks and pg_notify 202ms
+     → function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   ✓ piece 22 — the desk > Instance down  1524ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 179 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R headline — Unicode edges, controls, joined emoji and visibility
+Error: headline code points: 
+ ❯ bad desk/cases/rows.ts:324:17
+    322|           await invalid(w, table, row(value), rule);
+    323|         } catch (error) {
+    324|           throw Error(column + " code points: " + [...value].map(c => …
+       |                 ^
+    325|         }
+    326|       };
+ ❯ desk/cases/rows.ts:327:74
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+Caused by: error: relation "os.desk_entries" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+ ❯ snapshot desk/fixtures/desk.ts:64:17
+ ❯ refused desk/fixtures/desk.ts:70:18
+ ❯ bad desk/cases/rows.ts:322:11
+ ❯ desk/cases/rows.ts:327:74
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 114, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '92', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R place — Unicode edges, controls, joined emoji and visibility
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R why — Unicode edges, controls, joined emoji and visibility
+error: relation "os.desk_entries" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ accepted desk/cases/rows.ts:33:17
+ ❯ desk/cases/rows.ts:314:38
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R body — Unicode edges, controls, joined emoji and visibility
+Error: body code points: 
+ ❯ bad desk/cases/rows.ts:324:17
+    322|           await invalid(w, table, row(value), rule);
+    323|         } catch (error) {
+    324|           throw Error(column + " code points: " + [...value].map(c => …
+       |                 ^
+    325|         }
+    326|       };
+ ❯ desk/cases/rows.ts:327:74
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+Caused by: error: relation "os.desk_entries" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+ ❯ snapshot desk/fixtures/desk.ts:64:17
+ ❯ refused desk/fixtures/desk.ts:70:18
+ ❯ bad desk/cases/rows.ts:322:11
+ ❯ desk/cases/rows.ts:327:74
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 114, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '92', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R Columns, generated fields, identity, three partial indexes and always-on keepers
+error: relation "os.desk_entries" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ desk/cases/rows-catalogue.ts:108:22
+    106| export function catalogue(test: Step) {
+    107|   test("R Columns, generated fields, identity, three partial indexes a…
+    108|     const { rows } = await w.reader.query(`
+       |                      ^
+    109|       select c.relname || '.' || a.attname || ':' || t.typname ||
+    110|         case when a.attgenerated='s' then '*' when a.attidentity='a' t…
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R All references are immediate RESTRICT, with the primary and unique keys
+error: relation "os.desk_entries" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ desk/cases/rows-catalogue.ts:133:22
+    131|   test("R All references are immediate RESTRICT, with the primary and …
+    132|     await w.reader.query("set search_path = pg_catalog, pg_temp");
+    133|     const { rows } = await w.reader.query(`
+       |                      ^
+    134|       select t.relname as tab, c.conname, c.contype,
+    135|         replace(pg_get_constraintdef(c.oid),'FOREIGN KEY ','') as def,
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R No catalogue check answers unknown on any combination of nullable fields
+error: relation "os.desk_entries" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ twoValued desk/cases/rows-catalogue.ts:92:20
+     90|   };
+     91|   for (const [table, grid] of Object.entries(grids)) {
+     92|     const checks = await w.reader.query(`
+       |                    ^
+     93|       select conname,pg_get_expr(conbin,conrelid) as expression from p…
+     94|       where conrelid=$1::regclass and contype='c' and convalidated`, […
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R brief with and without part, run, body and closing successor
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R plan with and without part, run, body and closing successor
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R decision with and without part, run, body and closing successor
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R spec with and without part, run, body and closing successor
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R open_item with and without part, run, body and closing successor
+error: relation "os.desk_entries" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ snapshot desk/fixtures/desk.ts:64:17
+ ❯ refused desk/fixtures/desk.ts:70:18
+ ❯ desk/cases/rows.ts:106:14
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R result with and without part, run, body and closing successor
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R handover with and without part, run, body and closing successor
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R note with and without part, run, body and closing successor
+error: relation "os.desk_entries" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ snapshot desk/fixtures/desk.ts:64:17
+ ❯ isolated desk/cases/rows.ts:61:18
+ ❯ desk/cases/rows.ts:105:9
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R Entry identity, finite time, actor, job, part and run scope
+error: relation "os.desk_entries" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ snapshot desk/fixtures/desk.ts:64:17
+ ❯ refused desk/fixtures/desk.ts:70:18
+ ❯ required desk/cases/rows.ts:49:5
+ ❯ scope desk/cases/rows.ts:139:3
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R A replacement line never branches, loops, changes desk, kind or part, or continues after closing
+error: relation "os.desk_entries" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ accepted desk/cases/rows.ts:33:17
+ ❯ lines desk/cases/rows.ts:169:3
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R Input ordinals, older entries, uniqueness and same-desk references
+error: relation "os.desk_entries" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ accepted desk/cases/rows.ts:33:17
+ ❯ inputRows desk/cases/rows.ts:210:3
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R Read shapes, section vocabulary, optional pairs, counts, time and references
+error: relation "os.desk_entries" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ accepted desk/cases/rows.ts:33:17
+ ❯ readRows desk/cases/rows.ts:231:3
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R Owner update, delete and three-table truncate meet the first named keeper
+error: relation "os.desk_entries" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ accepted desk/cases/rows.ts:33:17
+ ❯ kept desk/cases/rows.ts:279:3
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > P Five signatures and ordered answers
+AssertionError: expected [] to deeply equal [ …(5) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "desk_headlines(run uuid,section text,after integer) ordinal integer,entry integer,kind text,part uuid,headline text,place text,why text,outcome text,stands boolean,latest integer,ended boolean,desk_at integer",[39m
+[32m-   "desk_open(run uuid,entry integer) kind text,part uuid,from_part uuid,outcome text,stands boolean,written_at timestamp with time zone,headline text,body text,replaces integer,replaced_by integer,closes boolean,inputs integer[],places text[],reasons text[]",[39m
+[32m-   "desk_read(run uuid,budget integer) section text,ordinal integer,entry integer,kind text,part uuid,headline text,body text,whole boolean,place text,why text,outcome text,stands boolean,latest integer,ended boolean,left_out integer,desk_at integer",[39m
+[32m-   "desk_write(run uuid,request uuid,kind text,part uuid,headline text,body text,replaces integer,closes boolean,inputs integer[],places text[],reasons text[]) integer",[39m
+[32m-   "fn_desk_write(job uuid,from_part uuid,run uuid,actor uuid,request uuid,kind text,part uuid,headline text,body text,replaces integer,closes boolean,inputs integer[],places text[],reasons text[]) integer",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ desk/cases/doors.ts:66:49
+     64|     await w.reader.query("set search_path = pg_catalog, pg_temp");
+     65|     const { rows } = await w.reader.query(catalogue, [expected.map((s)…
+     66|     expect(rows.map((r) => r.signature).sort()).toEqual(expected.slice…
+       |                                                 ^
+     67|     expect(rows.filter((r) => !r.secured)).toEqual([]);
+     68|   }));
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > P Shape before isolation before actor before run lookup at all four doors
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ desk/cases/doors.ts:72:5
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Owner powers and personal lines for worker
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Owner powers and personal lines for checker
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Owner powers and personal lines for owner on check
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Owner powers and personal lines for owner on walk
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Owner powers and personal lines for service
+error: relation "os.desk_entries" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ snapshot desk/fixtures/desk.ts:64:17
+ ❯ refused desk/fixtures/desk.ts:70:18
+ ❯ deny desk/fixtures/desk.ts:97:17
+ ❯ desk/cases/writers.ts:40:31
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T A new owner takes over the plan, decision and spec, including on retry
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ desk/cases/writers.ts:79:17
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Only the author part settles a check note on its next run
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Only the author part settles a walk note on its next run
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ desk/cases/writers.ts:100:17
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Owner may settle but never rewrite another part's ordinary note or open item
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ desk/cases/writers.ts:127:21
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Later runs of the same part replace the handover
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Later runs of the same part replace and close the open item
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Later runs of the same part replace and close the ordinary note
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ desk/cases/writers.ts:168:14
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Spec changes follow the part through all six statuses
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ desk/cases/writers.ts:191:20
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Three plans, one standing, no implicit replacement
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ desk/cases/writers.ts:208:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Forty decisions, replacement at capacity, withdrawal and reuse of the slot
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ desk/cases/writers.ts:222:35
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Required words, part, body, closing and positive numbers by kind
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ desk/cases/validation.ts:20:19
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T A planted 42501 at the inner insert names os.desk_write
+error: relation "os.desk_entries" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ desk/cases/validation.ts:66:5
+     64|     // No ordinary input forces an inner 42501. Plant it on the inner …
+     65|     const entry = { kind: "decision", request: w.id() };
+     66|     await w.owner.query(`create function os.deny_desk_insert_for_test(…
+       |     ^
+     67|       language plpgsql as $$
+     68|       begin
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Arrays are all present, one-based, flat, aligned and name distinct inputs
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ desk/cases/validation.ts:84:34
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Character limits, joined emoji and a hundred thousand letter brief
+error: function os.fn_desk_write(uuid, uuid, uuid, uuid, uuid, text, uuid, text, text, integer, boolean, integer[], text[], text[]) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ birth desk/fixtures/desk.ts:39:3
+     37|   const name = "give_for_desk_test";
+     38|   const signature = "os." + name + "(uuid,uuid,uuid,uuid,uuid,text,uui…
+     39|   await w.owner.query(`create function ${signature} returns integer
+       |   ^
+     40|     language sql security definer set search_path = pg_catalog, pg_temp
+     41|     as $$ select os.fn_desk_write($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$…
+ ❯ desk/cases/validation.ts:130:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Shape, length, retry, references, worked part, force and uniqueness in order
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ desk/cases/validation.ts:160:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Handover inputs stop at both kinds of check after existence is judged
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ desk/cases/validation.ts:205:15
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T One request, one private look, rollback, retry and changed words
+error: relation "os.desk_entries" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ snapshot desk/fixtures/desk.ts:64:17
+ ❯ desk/cases/requests.ts:39:20
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Request equality includes the target and every input in order
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ desk/cases/requests.ts:74:39
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T A blocked send times out without losing the spec or inputs
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Cancellation during the send undoes the spec and inputs
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ desk/cases/requests.ts:97:7
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Inner writer waits on the job and numbers a birth after the committed write
+error: function os.fn_desk_write(uuid, uuid, uuid, uuid, uuid, text, uuid, text, text, integer, boolean, integer[], text[], text[]) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ birth desk/fixtures/desk.ts:39:3
+     37|   const name = "give_for_desk_test";
+     38|   const signature = "os." + name + "(uuid,uuid,uuid,uuid,uuid,text,uui…
+     39|   await w.owner.query(`create function ${signature} returns integer
+       |   ^
+     40|     language sql security definer set search_path = pg_catalog, pg_temp
+     41|     as $$ select os.fn_desk_write($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$…
+ ❯ desk/cases/requests.ts:134:5
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Each section on its own minimal desk
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ isolated desk/cases/slice.ts:301:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S All eleven sections in order, live lines, direct needs and inputs in spec order
+error: function os.fn_desk_write(uuid, uuid, uuid, uuid, uuid, text, uuid, text, text, integer, boolean, integer[], text[], text[]) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ birth desk/fixtures/desk.ts:39:3
+     37|   const name = "give_for_desk_test";
+     38|   const signature = "os." + name + "(uuid,uuid,uuid,uuid,uuid,text,uui…
+     39|   await w.owner.query(`create function ${signature} returns integer
+       |   ^
+     40|     language sql security definer set search_path = pg_catalog, pg_temp
+     41|     as $$ select os.fn_desk_write($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$…
+ ❯ sections desk/cases/slice.ts:25:10
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Old inputs name their original, last successor and closure without stale bodies
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ oldInputs desk/cases/slice.ts:116:6
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Handover and result after broken retain their outcome
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Handover and result after lost retain their outcome
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Handover and result after done retain their outcome
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ earlier desk/cases/slice.ts:145:10
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S A result taken back keeps its outcome and loses standing everywhere
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ resultHistory desk/cases/slice.ts:201:10
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Empty desk, empty page and rollback of each reading
+error: relation "os.desk_reads" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ answer desk/fixtures/slice.ts:29:18
+ ❯ undo desk/cases/slice.ts:264:17
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Budget H includes the later input words, with a body at the last character and one past
+error: function os.fn_desk_write(uuid, uuid, uuid, uuid, uuid, text, uuid, text, text, integer, boolean, integer[], text[], text[]) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ birth desk/fixtures/desk.ts:39:3
+     37|   const name = "give_for_desk_test";
+     38|   const signature = "os." + name + "(uuid,uuid,uuid,uuid,uuid,text,uui…
+     39|   await w.owner.query(`create function ${signature} returns integer
+       |   ^
+     40|     language sql security definer set search_path = pg_catalog, pg_temp
+     41|     as $$ select os.fn_desk_write($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$…
+ ❯ desk/cases/budget.ts:26:14
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Odd half leaves room past a skipped headline for the shorter one behind it
+error: function os.fn_desk_write(uuid, uuid, uuid, uuid, uuid, text, uuid, text, text, integer, boolean, integer[], text[], text[]) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ birth desk/fixtures/desk.ts:39:3
+     37|   const name = "give_for_desk_test";
+     38|   const signature = "os." + name + "(uuid,uuid,uuid,uuid,uuid,text,uui…
+     39|   await w.owner.query(`create function ${signature} returns integer
+       |   ^
+     40|     language sql security definer set search_path = pg_catalog, pg_temp
+     41|     as $$ select os.fn_desk_write($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$…
+ ❯ desk/cases/budget.ts:59:14
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Sheltered M leaves exactly 7840 for the spec
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ crowded desk/cases/budget.ts:86:10
+ ❯ desk/cases/budget.ts:118:60
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Sheltered M holds back one more character and frees the later rows
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ crowded desk/cases/budget.ts:86:10
+ ❯ desk/cases/budget.ts:126:57
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S An input pays for its own place and reason as well as the next input
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ crowded desk/cases/budget.ts:86:10
+ ❯ desk/cases/budget.ts:132:59
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S A held input body stays held when a later row has room for it
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ crowded desk/cases/budget.ts:86:10
+ ❯ desk/cases/budget.ts:143:60
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S A left-out input cannot give its body in the later result row
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ crowded desk/cases/budget.ts:86:10
+ ❯ desk/cases/budget.ts:151:60
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S An older check yields exactly the room of the newest twenty-five
+error: function os.fn_desk_write(uuid, uuid, uuid, uuid, uuid, text, uuid, text, text, integer, boolean, integer[], text[], text[]) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ birth desk/fixtures/desk.ts:39:3
+     37|   const name = "give_for_desk_test";
+     38|   const signature = "os." + name + "(uuid,uuid,uuid,uuid,uuid,text,uui…
+     39|   await w.owner.query(`create function ${signature} returns integer
+       |   ^
+     40|     language sql security definer set search_path = pg_catalog, pg_temp
+     41|     as $$ select os.fn_desk_write($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$…
+ ❯ desk/cases/budget.ts:169:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in open_item
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in decision
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in note
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in all
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ fill desk/cases/pages.ts:14:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Maker history withheld, own history and maker result visible to check
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Maker history withheld, own history and maker result visible to walk
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ checkHistory desk/cases/pages.ts:45:10
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Only owner slices include open items, even when the service owns the job
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ desk/cases/pages.ts:82:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Empty desk, budget endpoints, invalid sections, cursors and entry numbers
+error: relation "os.desk_reads" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ answer desk/fixtures/slice.ts:29:18
+ ❯ desk/cases/pages.ts:96:15
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > D Same company, different clients
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > D Different companies
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > D Different jobs of one client
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > D Company work beside a client's job
+error: function os.fn_desk_write(uuid, uuid, uuid, uuid, uuid, text, uuid, text, text, integer, boolean, integer[], text[], text[]) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ birth desk/fixtures/desk.ts:39:3
+     37|   const name = "give_for_desk_test";
+     38|   const signature = "os." + name + "(uuid,uuid,uuid,uuid,uuid,text,uui…
+     39|   await w.owner.query(`create function ${signature} returns integer
+       |   ^
+     40|     language sql security definer set search_path = pg_catalog, pg_temp
+     41|     as $$ select os.fn_desk_write($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$…
+ ❯ mirror desk/cases/separation.ts:26:10
+ ❯ pair desk/cases/separation.ts:116:13
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E All four doors refuse an ended run or one no row holds
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ working desk/cases/expired.ts:29:10
+ ❯ desk/cases/expired.ts:168:21
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E Four doors refuse an open run whose job is cancelled
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E Four doors refuse an open run whose job is failed
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ working desk/cases/expired.ts:29:10
+ ❯ desk/cases/expired.ts:186:28
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E Four doors refuse an open run from an earlier life before any sweep
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ working desk/cases/expired.ts:29:10
+ ❯ desk/cases/expired.ts:193:21
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E Four doors refuse suspension, job end precedes it and a restart precedes both
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ working desk/cases/expired.ts:29:10
+ ❯ desk/cases/expired.ts:200:26
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E A lost run cannot replay its request or replace its successor's result
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ working desk/cases/expired.ts:29:10
+ ❯ desk/cases/expired.ts:53:32
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E Owner writes another service's live run, all four doors refuse it even after it ends
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ working desk/cases/expired.ts:29:10
+ ❯ desk/cases/expired.ts:90:23
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_write waits on jobs across a restart, holder commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_write waits on jobs across a restart, holder rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_write waits on runs across a restart, holder commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_write waits on runs across a restart, holder rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_read waits on jobs across a restart, holder commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_read waits on jobs across a restart, holder rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_read waits on runs across a restart, holder commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_read waits on runs across a restart, holder rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_headlines waits on jobs across a restart, holder commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_headlines waits on jobs across a restart, holder rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_headlines waits on runs across a restart, holder commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_headlines waits on runs across a restart, holder rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_open waits on jobs across a restart, holder commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_open waits on jobs across a restart, holder rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_open waits on runs across a restart, holder commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_open waits on runs across a restart, holder rollback
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ working desk/cases/expired.ts:29:10
+ ❯ desk/cases/expired.ts:120:30
+ ❯ desk/fixtures/barrier.ts:14:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_write can still act after a restart rolled back during its wait
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_read can still act after a restart rolled back during its wait
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_headlines can still act after a restart rolled back during its wait
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_open can still act after a restart rolled back during its wait
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ working desk/cases/expired.ts:29:10
+ ❯ desk/cases/expired.ts:147:23
+ ❯ desk/fixtures/barrier.ts:14:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[60/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, one plan, alpha first, commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, one plan, alpha first, rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, one plan, beta first, commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, one plan, beta first, rollback
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ desk/cases/races.ts:45:41
+ ❯ desk/fixtures/barrier.ts:14:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[61/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, decision forty, alpha first, commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, decision forty, alpha first, rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, decision forty, beta first, commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, decision forty, beta first, rollback
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ desk/cases/races.ts:47:48
+ ❯ desk/fixtures/barrier.ts:14:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[62/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, first number, alpha first, commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, first number, alpha first, rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, first number, beta first, commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, first number, beta first, rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, same request, alpha first, commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, same request, alpha first, rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, same request, beta first, commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, same request, beta first, rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, same request with new words, alpha first, commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, same request with new words, alpha first, rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, same request with new words, beta first, commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, same request with new words, beta first, rollback
+error: relation "os.desk_entries" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ snapshot desk/fixtures/desk.ts:64:17
+ ❯ desk/cases/races.ts:50:24
+ ❯ desk/fixtures/barrier.ts:14:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[63/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C write before cancellation, first commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C write before cancellation, first rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C cancellation before write, first commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C cancellation before write, first rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C write before owner change, first commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C write before owner change, first rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C owner change before write, first commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C owner change before write, first rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C write before fourth sweep, first commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C write before fourth sweep, first rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C fourth sweep before write, first commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C fourth sweep before write, first rollback
+error: relation "os.desk_entries" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ snapshot desk/fixtures/desk.ts:64:17
+ ❯ desk/cases/races.ts:103:24
+ ❯ desk/fixtures/barrier.ts:14:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[64/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_open asks for the writer's uncommitted number, writer commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_open asks for the writer's uncommitted number, writer rollback
+error: relation "os.desk_entries" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ snapshot desk/fixtures/desk.ts:64:17
+ ❯ desk/cases/races-read.ts:18:22
+ ❯ desk/fixtures/barrier.ts:14:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[65/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_read, one run, first commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_read, one run, first rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_read before write, one run, first commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_read before write, one run, first rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_read, two runs, first commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_read, two runs, first rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_read before write, two runs, first commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_read before write, two runs, first rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_headlines, one run, first commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_headlines, one run, first rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_headlines before write, one run, first commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_headlines before write, one run, first rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_headlines, two runs, first commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_headlines, two runs, first rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_headlines before write, two runs, first commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_headlines before write, two runs, first rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_open, one run, first commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_open, one run, first rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_open before write, one run, first commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_open before write, one run, first rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_open, two runs, first commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_open, two runs, first rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_open before write, two runs, first commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_open before write, two runs, first rollback
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ desk/cases/races-read.ts:42:16
+ ❯ desk/fixtures/barrier.ts:14:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[66/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C A spec against its own part's claim, spec first, commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C A spec against its own part's claim, spec first, rollback
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C A spec against its own part's claim, claim first, commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C A spec against its own part's claim, claim first, rollback
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ desk/cases/races-claim.ts:17:14
+ ❯ desk/fixtures/barrier.ts:14:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[67/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C The only job held by a writer gives again at the bound, writer commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C The only job held by a writer gives again at the bound, writer rollback
+error: relation "os.desk_entries" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ snapshot desk/fixtures/desk.ts:64:17
+ ❯ desk/cases/races-claim.ts:61:22
+ ❯ desk/fixtures/barrier.ts:14:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[68/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C A claim passes a writer for the second job, writer commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C A claim passes a writer for the second job, writer rollback
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ desk/cases/races-claim.ts:85:14
+ ❯ desk/fixtures/barrier.ts:14:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[69/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Five writers and a sixth claiming, claim first, commit
+Error: Observed 0 of 5 waiting behind backend 941
+ ❯ together desk/fixtures/barrier.ts:50:15
+     48|       if (finished || performance.now() > deadline) {
+     49|         if (finished && tasks.length === 1) await replies;
+     50|         throw new Error(`Observed ${row.n} of ${pids.length} waiting b…
+       |               ^
+     51|       }
+     52|       await pause(2);
+ ❯ desk/cases/races-claim.ts:125:24
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[70/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Five writers and a sixth claiming, claim first, rollback
+Error: Observed 0 of 5 waiting behind backend 949
+ ❯ together desk/fixtures/barrier.ts:50:15
+     48|       if (finished || performance.now() > deadline) {
+     49|         if (finished && tasks.length === 1) await replies;
+     50|         throw new Error(`Observed ${row.n} of ${pids.length} waiting b…
+       |               ^
+     51|       }
+     52|       await pause(2);
+ ❯ desk/cases/races-claim.ts:125:24
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[71/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Five writers and a sixth claiming, write first, commit
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Five writers and a sixth claiming, write first, rollback
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ act desk/cases/races-claim.ts:120:25
+ ❯ desk/cases/races-claim.ts:122:25
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[72/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > P Only os_engine can execute the four doors, no grant on the fifth or the tables
+AssertionError: expected [] to deeply equal [ 'desk_entries', 'desk_inputs', …(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "desk_entries",[39m
+[32m-   "desk_inputs",[39m
+[32m-   "desk_reads",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ catalogue desk/cases/permissions.ts:48:51
+     46|     select relname from pg_class where relnamespace='os'::regnamespace…
+     47|       and relkind='r' and relname=any($1)`, [tables]);
+     48|   expect(owned.rows.map((r) => r.relname).sort()).toEqual(tables.slice…
+       |                                                   ^
+     49|   const roles = [...THE_FOUR, "authenticated", "anon", "service_role"];
+     50|   const grants = await reader.query(privileges, [tables, allDoors, rol…
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[73/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > P Four real logins are refused at the schema, table or private function
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ scalar runs/fixtures/stage.ts:34:32
+ ❯ examples desk/cases/permissions.ts:60:17
+ ❯ logins desk/cases/permissions.ts:72:16
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[74/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > P Signed-in HTTP gets 403 42501 at each named function and table
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ scalar runs/fixtures/stage.ts:34:32
+ ❯ examples desk/cases/permissions.ts:60:17
+ ❯ overHttp desk/cases/permissions.ts:95:16
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[75/179]⎯
+
+ FAIL  desk/on-a-fresh-instance.test.ts > piece 22 — the desk > P One write and three reads with PUBLIC denied advisory locks and pg_notify
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ scalar runs/fixtures/stage.ts:34:32
+ ❯ examples desk/cases/permissions.ts:60:17
+ ❯ onClosedPlatform desk/cases/permissions.ts:146:18
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[76/179]⎯
+
+ FAIL  desk/very-large-desk.test.ts > piece 22 — a very large desk > S Five hundred needs, three spec sizes, 20 to 30 checks and every omission recovered
+error: function os.desk_write(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ number desk/fixtures/desk.ts:27:32
+ ❯ put desk/very-large-desk.test.ts:25:12
+ ❯ decision desk/very-large-desk.test.ts:29:19
+ ❯ grow desk/very-large-desk.test.ts:32:3
+ ❯ desk/very-large-desk.test.ts:171:20
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[77/179]⎯
+
+ FAIL  desk/without-the-bench.test.ts > piece 22 — desk without the bench > L Real files have all and only the permitted direct writers and ordered job locks
+AssertionError: expected { missing: [ …(6) ], issues: [] } to deeply equal { missing: [], issues: [] }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "issues": [],[22m
+[32m-   "missing": [],[39m
+[31m+   "missing": [[39m
+[31m+     "schema/0018-the-desk.sql",[39m
+[31m+     "functions/fn_desk_write.sql",[39m
+[31m+     "functions/desk_read.sql",[39m
+[31m+     "functions/desk_open.sql",[39m
+[31m+     "functions/desk_headlines.sql",[39m
+[31m+     "functions/desk_write.sql",[39m
+[31m+   ],[39m
+[2m  }[22m
+
+ ❯ desk/without-the-bench.test.ts:150:27
+    148|       }
+    149|     }
+    150|     expect(review(files)).toEqual({ missing: [], issues: [] });
+       |                           ^
+    151|   });
+    152| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[78/179]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  179 failed | 17 passed (196)
+   Start at  09:52:00
+   Duration  79.98s (transform 246ms, setup 0ms, collect 369ms, tests 79.29s, environment 1ms, prepare 93ms)
+

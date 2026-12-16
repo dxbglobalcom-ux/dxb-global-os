@@ -1,0 +1,14 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ scale-of-the-desk/scale.test.ts (4 tests) 51085ms
+   ✓ the desk's cost > Fresh instance  28598ms
+   ✓ the desk's cost > Real chain and four logins  852ms
+   ✓ the desk's cost > grown and measured  19778ms
+   ✓ the desk's cost > Instance down  1641ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  10:56:02
+   Duration  51.37s (transform 124ms, setup 0ms, collect 173ms, tests 51.08s, environment 0ms, prepare 30ms)
+
