@@ -1,17 +1,18 @@
-# Decision 11 as corrected: sheltered rows = spec, brief, decision, plan, handover, the first 25 of check_note.
+# Decision 11 as corrected: sheltered rows = spec, brief, decision, plan, handover, the 25 newest of check_note (the last 25 rows of it);
+# an unsheltered row is handed only where the sheltered ones behind it still fit.
 # The lead's own walk, written from the new words and not from slice.py.
 import random
 SH=('spec','brief','decision','plan','handover')
 def walk(rows,budget):
-    A=budget-600; used=0; out=[]; seen=0; sh=[]
+    A=budget-600; used=0; out=[]; seen=0; sh=[]; notes=sum(1 for r in rows if r[0]=='check_note')
     for s,h,b in rows:
         if s=='check_note': seen+=1
-        sh.append(s in SH or (s=='check_note' and seen<=25))
+        sh.append(s in SH or (s=='check_note' and seen>notes-25))
     M=sum(r[1] for r,x in zip(rows,sh) if x); H=sum(r[1] for r in rows); lost=set()
     for (s,h,b),x in zip(rows,sh):
         H-=h; M-=h if x else 0
         if b and used+h+b+max(M,min(H,A//2))<=A: used+=h+b; out.append((s,'body',x))
-        elif x or used+h<=A: used+=h; out.append((s,'head',x))
+        elif x or used+h+M<=A: used+=h; out.append((s,'head',x))
         else: out.append((s,'left',x)); lost.add(s)
     return A,used,used+80*len(lost),out
 def desk(R,worst=False):

@@ -49,8 +49,9 @@ of parts folded into one summary (stage 2), his screens (35).
 
    - ***In form***, of a headline, a place and a why: one line, and something to see at both ends. No character of
      U+0001–001F, U+007F–009F, U+2028, U+2029 anywhere; at neither end one of the white space of Unicode — U+0020, U+00A0,
-     U+1680, U+2000–200A, U+202F, U+205F, U+3000 — nor U+200B or U+FEFF. *Not blank*, of a body: at least one character
-     outside all of these. **The characters are named by their codes**, never by a class of the server's: what
+     U+1680, U+2000–200A, U+202F, U+205F, U+3000 — or of the characters nobody sees — U+00AD, U+061C, U+180E, U+200B–200F,
+     U+202A–202E, U+2060–206F, U+FEFF. Inside a text these two kinds are taken, for scripts and joined emoji need them. *Not
+     blank*, of a body: at least one character outside all of these. **The characters are named by their codes**, never by a class of the server's: what
      `[[:space:]]` holds changes with a database's collation (measured: U+00A0 is in it on the bench and not under libc).
    - **An entry's address is its number on its own desk** **[choice]**. Every door takes a number together with the run,
      and the run says which desk: "17" is always *this* desk's 17. So **another desk's entry cannot even be asked for**,
@@ -97,26 +98,33 @@ of parts folded into one summary (stage 2), his screens (35).
    bigint generated always as identity`, the primary key; `job_id`, `part_id`, `run_id` `uuid not null`, key
    `desk_reads_run_fkey` onto the triple of `os.runs`; `what text not null`, one of `slice`, `headlines`, `entry`
    (`desk_reads_what_check`); `desk_at integer not null`, the desk's last number at that moment, 0 for an empty desk;
-   `entries integer not null`, how many rows of the answer name an entry; `characters integer not null`, the answer's
+   `entries integer not null`, how many rows of the answer name an entry — a missing thing and what was left out are not counted; `characters integer not null`, the answer's
    cost as decision 11 counts it; `entry integer`, key `desk_reads_entry_fkey (job_id, entry)`, given exactly when
-   `what` is `entry`; `section text`, given exactly when it is `headlines`; `budget` and `left_out` `integer`, given
-   exactly when it is `slice`, `left_out` the sum over the sections; none of the numbers below zero
-   (`desk_reads_shape_check`); `read_at timestamptz not null`, finite. `id` leaves no door. The row measures: it says
+   `what` is `entry`; `section text`, given exactly when it is `headlines`, one of decision 12's words; `budget` and `left_out` `integer`, given
+   exactly when it is `slice`, `left_out` the sum over the sections; none of the numbers below zero, an opened `entry`
+   never above `desk_at` (`desk_reads_shape_check`); `read_at timestamptz not null`, finite. An empty page leaves its row too, `entries` and
+   `characters` 0. `id` leaves no door. The row measures: it says
    that this was handed, not that it was understood.
 5. **All three tables are kept whole**: `desk_entries_kept`, `desk_inputs_kept`, `desk_reads_kept` — `os.fn_keep` before
    update, delete and truncate, `enable always`. No column changes, so `os.fn_fixed` has nothing to hold. Every key is
    ON DELETE RESTRICT, immediate. **Every check is true or false and never unknown**: a check that answers unknown lets
    the row pass. Written the natural way five of them answer unknown (measured): the older, the run, the body, the
-   inputs' words, the reads' shape. No index beside the ones the keys bring and decision 3's three, until scale shows
+   inputs' words, the reads' shape. So in each, over every choice of its nullable columns that are empty: presence is
+   asked first and by itself, for each column alone (`run_id` and `from_part_id` each; `budget` and `left_out` each);
+   a part is compared with a part in the way that holds for an empty one; a length or a character is asked only of what
+   is there. No index beside the ones the keys bring and decision 3's three, until scale shows
    the need (§3).
 
 ### Writing
 
 6. **`os.desk_write(run uuid, request uuid, kind text, part uuid, headline text, body text, replaces integer, closes
    boolean, inputs integer[], places text[], reasons text[])` returns the entry's number.** A worker writes to its own
-   job's desk and names no job. In order: the call's shape; the isolation; who calls; the run's job, read without a lock
+   job's desk and names no job. In order: the call's shape — an empty run, a `brief`, and all of decision 7's step 1 that the
+   arguments alone can say; the isolation; who calls; the run's job, read without a lock
    — a run no row holds is refused there, `22023` —; **the job's row, `for no key update`**; `fn_run_may_act`; who may
-   (below); then `fn_desk_write`.
+   (below); then `fn_desk_write`. That a note is addressed to the run's own part cannot be seen before the run is known:
+   `fn_desk_write` says it, after who may. So an owner that replaces another part's note to its own part hears
+   `desk.not_yours`, whatever else is wrong with the call beyond its shape.
    **Every door of the desk, the reading ones too, takes the job's row before it asks** **[choice]**. Nothing is
    written to a desk, no part moves and no run of the job ends without that row; so from the moment the run was found
    allowed until the door commits, the desk stands still. Without it a reader could pass the question, lose its right
@@ -145,6 +153,10 @@ of parts folded into one summary (stage 2), his screens (35).
      part to one other could stand. What the owner has to say itself it writes as its own.
    - *What a worker wants to tell the owner is an `open_item`*; what it wants to tell its own successor is a `handover`.
    - A `brief` is no word of this door (`22023`): it is the giver's, and 24 writes it.
+   - **A check part is never handed the history of who made the thing** (PLAN §3.6: "a checker reads the brief and the
+     artifact, not the maker's history"). A `handover` is that history: a spec for a check part cannot name one as an input (`22023`, step 4's end),
+     and to a check part's run the handover of another part is in no page, and `desk_open` refuses it with
+     `desk.not_yours`. Its own part's it has. The maker's `result`, what was made in short, it is meant to have.
    - Inputs go with a `spec` alone, and a spec that replaces another gives its inputs anew, whole. **None is said by
      three empty (NULL) arrays**; a zero-length array is refused.
 7. **`os.fn_desk_write(job uuid, from_part uuid, run uuid, actor uuid, request uuid, kind text, part uuid, headline
@@ -163,19 +175,21 @@ of parts folded into one summary (stage 2), his screens (35).
       decision twice*;
    4. what is not on this desk, asked in this order: the part, **`desk.no_such_part`**; the entry replaced, then the
       inputs as they stand in the array, **`desk.no_such_entry`**. A part of another job gets the same words as one that
-      does not exist. Only after all of this is anything said of what a part or an entry is: a `replaces` of another kind
-      or another part is then `22023`;
+      does not exist. The message says which of them is meant: the part, the entry replaced, or the input and its place in
+      the array. Only after all of this is anything said of what a part or an entry is: a `replaces` of another kind
+      or another part, and a handover as an input of a check part's spec, are then `22023`;
    5. **`desk.part_worked`**: a `spec` for a part that is `working` or `done`. Its worker holds the old one, or has
       answered it; who wants it changed takes the part back first. The claim takes the job's row too, so the two cannot
       pass each other;
-   6. **`desk.not_in_force`**: the entry replaced, or an input, has been replaced or closes. Two who replace the same
+   6. **`desk.not_in_force`**: the entry replaced, or an input, has been replaced or closes; which, said as in step 4. Two who replace the same
       entry: one is taken, and the other learns it has not seen the newest;
    7. **`desk.one_stands`**: nothing is named as replaced and one stands where only one may. *The door never replaces
       unasked* **[choice]**: a plan written over one its writer has not seen would be lost without a word;
    8. **`desk.too_many_decisions`**: forty decisions are in force and this would be one more.
    Then it writes the entry and its inputs and says "look" on `os:job:<the job's id>` through `os.fn_look`. A send that
    failed undoes nothing and is kept nowhere, as in piece 21, decision 19; a cancellation, and a failure that dooms the
-   transaction itself (class 40), undo all, as `fn_look` has it. **No event word**
+   transaction itself (class 40), undo all, as `fn_look` has it; so does a failed assertion (`P0004`), which no handler
+   of its kind catches — piece 19 left it to this one to say so in `fn_look`'s header (§4). **No event word**
    **[choice]**: an entry changes no state, and the entry is its own record.
 8. **How long a body may be**, in characters (`char_length`): `result` 2,000 · `decision` 1,000 · `open_item` 1,000 ·
    `note` 4,000 · `handover` 8,000 · `spec` 8,000 · `plan` 16,000. **A `brief` has no limit here: a giver's words are
@@ -191,9 +205,22 @@ of parts folded into one summary (stage 2), his screens (35).
    adaptation:* the run already says which job and part, and a question with one permitted answer is not asked. So a
    seat has no way to ask for another desk at all; what is left is another run's id under the same login, which 39
    binds. The order: the shape; the isolation; who calls; the run's job; the job's row; `fn_run_may_act`; the reading.
-   - **The answer, one row for each thing:** `section`, `ordinal` (its place in its section, from 1), `entry`, `part`,
-     `headline`, `body`, `whole`, `place`, `why`, `outcome`, `latest`, `ended`, `left_out`, `desk_at`. A column that has
-     nothing to say is empty.
+   - **The answer, one row for each thing**, its columns in this order. One that has nothing to say is empty.
+
+     | Column | Type | What it says |
+     |---|---|---|
+     | `section` | text | below |
+     | `ordinal` | integer | in `decision`, `check_note`, `note` and `open_item` the entry's own number; in the others its place, from 1 |
+     | `entry`, `kind` | integer, text | the entry and what it is; empty for a missing thing |
+     | `part` | uuid | of a note, the part it comes from; of a `spec`, a `result`, a `handover`, the part it is for; of a missing result, the needed part; else empty |
+     | `headline`, `body` | text | as written; `body` empty where it has none or is not handed here |
+     | `whole` | boolean | below |
+     | `place`, `why` | text | of an `input`, as its spec gave them |
+     | `outcome`, `stands` | text, boolean | of a `result` and a `handover`, and `stands` of a `result` alone: below |
+     | `latest`, `ended` | integer, boolean | of an `input` that has been replaced: below |
+     | `left_out` | integer | only in the rows that say what was left out, which have `section`, this and `desk_at` |
+     | `desk_at` | integer | decision 10; in every row |
+
    - **The sections, in this order**, which is also the order in which the budget is given out (decision 11):
 
      | `section` | What |
@@ -210,12 +237,16 @@ of parts folded into one summary (stage 2), his screens (35).
      | `open_item` | in force, by number — only where the run is the owner's (decision 6). A choice of what to hand, not a secret: the pages show them to every run of the job |
      | `result` | of each part its part needs, directly; by the part's id |
 
-   - `part` is the part a note comes from, and the needed part of a `result`.
    - **`outcome` says how the run that wrote it ended**, for every row whose entry is a `result` or a `handover`, an
      `input` among them, and is empty while that run is open: a result whose run broke or was lost is earlier work, not a
      finished thing, and who is handed it sees which. The pages and `desk_open` say it for the same two kinds.
-   - **A needed part's result is the one its last run wrote and then ended `done`.** Anything else — none, or one left by a
-     run before — is said as missing: the part was finished without saying what came out.
+   - **A result *stands*** where it is in force, its part is `done` now, and the part's last run, by `os.runs.number`, wrote
+     it and ended `done`. That a run once ended well stays true when its work is taken back; that the result stands
+     does not. `stands` says it, true or false, wherever a `result` is named — as an input, a page's row, an opened
+     entry — and the word is this sentence's everywhere. A result that does not stand is handed like any other, for
+     its reader is told.
+   - **A needed part's result is the one that stands.** Anything else — none, or one left by a run before — is said as
+     missing: the part was finished without saying what came out.
    - **An input is the very entry its spec names, never another in its place** (PLAN §4, rule 2: "the versions of the
      inputs"). Where it has been replaced since, its row says so — `latest`, the number of the last of its line; `ended`,
      whether that one closes it; both empty where the entry is in force — and its body, where it has one, is held back
@@ -223,8 +254,8 @@ of parts folded into one summary (stage 2), his screens (35).
      before it leans on it.
    - **What should stand and does not is said**: no spec, no brief, or a needed part without its result is a row of that
      section with no entry, the part named for a result. A worker that is told nothing would guess.
-   - **An entry's body is handed at most once, and in the entry's first row alone**: where it did not fit there, a later
-     row has only its headline too. `whole` is true
+   - **An entry's body is handed at most once, and in the entry's first row alone**: where it did not fit there, or that
+     row was itself left out, a later row has only its headline too. `whole` is true
      where the entry has no body or its body is in this answer, in this row or an earlier; else false; empty where the row names no entry.
    - *Own previous work is no reason to hide it from a check*: a check's part needs the maker's, and gets its short
      result, not its history (PLAN §3.6).
@@ -235,19 +266,19 @@ of parts folded into one summary (stage 2), his screens (35).
     knows the model is the assembler (38). The starting value is 24,000, about a "few thousand" tokens, unmeasured.
     - Let `A` be `budget` less 600, which is set aside for the rows that say what was left out: six at most, 80 each.
       `used` begins at 0. The rows, the missing ones too, are walked once in the order of decision 9.
-    - **Sheltered** are the rows of `spec`, `brief`, `decision`, `plan` and `handover`, and the first twenty-five of
-      `check_note`.
+    - **Sheltered** are the rows of `spec`, `brief`, `decision`, `plan` and `handover`, and the twenty-five newest of
+      `check_note`, its last twenty-five: a check that has just sent the work back is the last that wrote.
     - For the row at hand: `h` its cost without a body; `b` its body's length, where this is the entry's first row and
       its body may be handed. Over the rows that come after it, itself not counted: `M`, the sum of `h` of the sheltered
       ones; `H`, the sum of `h` of all.
     - It is handed with its body where it has a `b` and `used + h + b + greatest(M, least(H, A / 2)) <= A`, the half cut to
       a whole number.
-    - Otherwise without it: a sheltered row always; another where `used + h <= A`; else it is left out, and the walk
-      goes on.
+    - Otherwise without it: a sheltered row always; another where `used + h + M <= A`; else it is left out, and the
+      walk goes on.
     - **The sum never passes the budget, and no sheltered row is ever dropped, at any budget.** They are 69 at most — a
       spec, a brief, forty decisions, a plan, a handover, twenty-five notes —, none over 280: 19,320, and the smallest `A`
-      is 19,400. As `M` is kept free before every body, none can take their place. A twenty-sixth check's note is
-      handed as any other row is. *Half* **[choice]**: so that a long brief does not hide what follows it.
+      is 19,400. As `M` is kept free before all else, nothing can take their place. An older check's note than the
+      twenty-fifth is handed as any other row is. *Half* **[choice]**: so that a long brief does not hide what follows it.
     - *On the very fullest desk even the spec's body waits*: forty decisions, twenty-five notes, each with the longest
       headline, leave it 80 characters at 20,000 and 4,080 at 24,000. Its row says `whole` false, and its number opens
       it. A larger budget can hand a body where a smaller handed an unsheltered headline more; that is no fault.
@@ -255,14 +286,21 @@ of parts folded into one summary (stage 2), his screens (35).
 12. **What was left out is said, and every bit of it can be found.** For each section that lost rows, one last row with
     no entry and no ordinal, the number in `left_out`. **`os.desk_headlines(run uuid, section text, after integer)`**
     gives the rows of that section as the slice has them, the missing ones too, without their bodies, whose `ordinal`
-    is above `after`, fifty at a time: `ordinal`, `entry`, `kind`, `part`, `headline`, `place`, `why`, `outcome`, `latest`,
-    `ended`, `desk_at`. Beside the slice's sections it knows `all`: everything in force on the desk, by number, the number being
-    its `ordinal`. Where `desk_at` is not the one of the page before, the desk has been written to between them, and
-    who needs the whole begins again. An empty `section` or `after`, another word, a number below zero: `22023`. *A
-    door the plan does not name* **[choice]**: PLAN says everything else "is on the desk by id and is opened one entry
-    at a time", and an id nobody can learn opens nothing.
-13. **`os.desk_open(run uuid, entry integer)` hands one entry whole**: `kind`, `part`, `from_part`, `outcome`,
-    `written_at`, `headline`, `body`, `replaces`, `replaced_by`, `closes`, `inputs`, `places`, `reasons`. It costs 80 and
+    is above `after`, in its order, fifty at a time: `ordinal`, `entry`, `kind`, `part`, `headline`, `place`, `why`, `outcome`,
+    `stands`, `latest`, `ended`, `desk_at`, each as in decision 9. Beside the slice's sections it knows `all`: everything in
+    force on the desk, its `ordinal` the entry's number.
+    - **Who asks on from the last `ordinal` it was given, until a page comes empty, has been shown everything that stood
+      all that time** — however the desk was written to between two pages. For an ordinal never moves: where entries come
+      and go it is the entry's own number, and the other sections' rows are fixed by the spec and by what the part needs.
+      What was written since has a higher number, and comes; what was replaced after it was shown is said by its
+      successor, or by `desk_at` in the next answer of any door.
+    - An empty `section` or `after`, another word, an `after` below zero: `22023`.
+    - *A door the plan does not name* **[choice]**: PLAN says everything else "is on the desk by id and is opened one entry
+      at a time", and an id nobody can learn opens nothing.
+13. **`os.desk_open(run uuid, entry integer)` hands one entry whole**, in one row: `kind text`, `part uuid` and `from_part uuid`
+    as the record has them (decision 1), `outcome text`, `stands boolean`, `written_at timestamptz`, `headline text`, `body
+    text`, `replaces integer`, `replaced_by integer`, `closes boolean`, `inputs integer[]`, `places text[]`, `reasons text[]` — the
+    three empty (NULL) where there is no input, in the spec's order else. It costs 80 and
     its words, and for each input 80 and its words. One no longer in
     force is opened too: the record is there to be read. An empty number or one below one is `22023`; one this desk
     does not have, `desk.no_such_entry`.
@@ -284,7 +322,7 @@ of parts folded into one summary (stage 2), his screens (35).
     the caller gave. The rules of this piece, ten: `desk.too_long`, `desk.request_reused`, `desk.not_the_owner`,
     `desk.not_yours`, `desk.no_such_part`, `desk.no_such_entry`, `desk.part_worked`, `desk.not_in_force`,
     `desk.one_stands`, `desk.too_many_decisions`. In `desk_write`, `desk.not_the_owner` and `desk.not_yours` are asked
-    between the run and `fn_desk_write`; the second only of an entry this desk has and of the kind named — else the call
+    between the run and `fn_desk_write` (`desk_open` says `desk.not_yours` of one thing: decision 6); the second only of an entry this desk has and of the kind named — else the call
     goes on and `fn_desk_write` names the fault. So who may is asked before the same request is looked for: an owner that
     has changed since is refused, though its write stands.
 17. **The order of locks is piece 21's**: the job's row, then the run's. The desk adds none: its rows never change.
@@ -304,7 +342,7 @@ doors (`evidence/T-report.md`):
 - Five sessions writing at once: a thousand numbers, no gap, none twice; 8 milliseconds a write in the place of 2. A
   number whose write was rolled back is given again.
 - Six sessions — a write, a read, a renewal, a run's end, the sweep, a claim — on one job for a minute: no deadlock and no
-  refusal; every door took the job's row, then the run's.
+  refusal; every door that takes both took the job's row, then the run's.
 - Five workers who do nothing but read one job leave its ready parts nearly unclaimed while another job has some (2
   claims of 230 took one); where it is the only job, every claim took its part. A real worker reads seldom; 33 sees it
   where the numbers are real.
@@ -328,7 +366,9 @@ nothing here rests.
 ## 4. The files
 
 `db/schema/0018-the-desk.sql` · new in `db/functions/`: `fn_desk_write.sql`, `desk_write.sql`, `desk_read.sql`,
-`desk_headlines.sql`, `desk_open.sql`. No standing function is changed, no event word, no seeded row. They obey
+`desk_headlines.sql`, `desk_open.sql`. No standing function's body is changed, no event word, no seeded row; the
+comment at the head of `fn_look.sql` is said right — a failed assertion too undoes the caller's work, and what fails at
+the commit lies outside it —, as BUILD §11 asks of this piece. They obey
 the-chain §3 whole.
 
 ## 5. The cases
@@ -347,10 +387,10 @@ line** (A3): a replacer of another job, kind or part; a second replacer; itself;
 other in one statement; a successor of a closing one. A second first brief and plan of a job, a second first spec, result
 and handover of a part — and two decisions, two open items taken; `closes` on each kind, and without `replaces`.
 Headline, place and why at their lengths and one past, blank, with a line break, with white space at an end; **each character decision 1 names, at either end and, where it is refused anywhere, in the middle; Turkish letters and a
-joined emoji taken;** an input's
+joined emoji taken; a headline, a why and a body of nothing but U+200D or U+2060 refused;** an input's
 number 0 and 21, the same entry twice, one younger than its spec; each shape of a read. **Each column a check speaks of,
 empty by itself**: refused wherever it must be given; and each check, read from the catalogue and asked over rows with every
-choice of its columns empty, answers true or false. Update and delete of each table, the owner's too: the keeper's own
+choice of its nullable columns empty, answers true or false. A read's row with a budget and no `left_out`, and the other way. Update and delete of each table, the owner's too: the keeper's own
 refusal, naming its table; the three truncated in one statement: the keeper's, naming the first. Every key RESTRICT, against a spelled list.
 
 **T — writing.** Each cell of decision 6's table, taken; and refused for every other run: the owner's agent on a check, a
@@ -358,10 +398,11 @@ worker's, a check's, one with no agent where the service itself owns the job. Th
 new one writes, the old one no longer. A run with no agent writes its result under the service's name. A check's note
 closed by its part's next run, and not by the owner, not by the part it is addressed to; the same of a walk's; another's
 note and another's open item closed by the owner, **a note to the very part the owner works among them, and neither
-replaced by it** (`desk.not_yours`); a second note from one part to another, and a new one after the first is closed. Each length taken at its limit
+replaced by it** (`desk.not_yours`, also where that note is addressed to the owner's own part); **a check part's spec that names a handover
+refused, and the same entry taken for a part that is no check part**; a second note from one part to another, and a new one after the first is closed. Each length taken at its limit
 and refused one past it, counted in letters of more than one byte; a brief of 100,000. A plan replaced twice: one in
 force, three in the record. A closed decision neither replaced nor closed again. A spec for a part in each of the
-statuses. The forty-first decision; and taken once one is closed.
+statuses. The forty-first decision; taken once one is closed; one of forty replaced.
 **The same request again** (B2): the same number, one row, one "look"; one word changed, `desk.request_reused`; after the first was rolled back,
 written. **Inputs:** none, twenty, twenty-one; each malformed array of decision 7, alone; one replaced already; a new
 spec without the old one's. Two faults in one call: the earlier of decision 7's order is named, one case for each
@@ -375,8 +416,10 @@ job's. Each missing thing said. Open items for the owner's run and for no other.
 and the result of a run that broke, was lost, was finished and given back, each with its outcome; **a needed part whose
 last run ended `done` and wrote no result, with an earlier run's still in force: said as missing.** **An input** (A4) replaced
 since, twice, and closed: the named one, its `latest` and `ended`, no body; one with no body to hold back; **a result named as an
-input whose run broke, its outcome said.** An entry in two sections, its body handed above; and held back above, with room
-for it below: there too only its headline.
+input whose run broke, its outcome said. **A result that stands no longer, named as an input** — its part sent back; worked again by an open run; ended
+`failed` since; ended `done` since without a word —: `outcome` still `done`, `stands` false, in the slice, a page, `all` and the
+opened entry; and true once a new one is written and done, for that one.** An entry in two sections, its body handed above; held back above, or left out there with its whole row, with
+room for it below: only its headline.
 **An exact slice, row by row, worked out by hand from decision 11 and not by the door**: at a budget where everything fits; and
 one for each turn of the walk — the body that just fits and by one character does not; `M` deciding and half of `A`
 deciding; an odd `A`; a headline left out and a shorter one behind it taken. The budget's two ends and one past each.
@@ -384,10 +427,15 @@ deciding; an odd `A`; a headline left out and a shorter one behind it taken. The
 body, the first made at the start; a brief of 64,000; twenty inputs of the longest; twenty checks' notes and fifty others
 to the part; five hundred needed parts, half without a result. At 20,000, 24,000 and 400,000: the sum is under the budget;
 the spec, the brief, the plan and every decision are there; **so are the handover and the twenty checks' notes** (A8) — and
-with twenty-five notes, and no spec, a short one and one of 8,000; of thirty, at least the first twenty-five;
+with twenty-five notes, and a spec of one letter, one of 8,000, and none (and so no inputs); of thirty, at least the newest
+twenty-five, the last that was written among them;
 nothing replaced is, but as an input that says it; in each section, what was handed and what was left out is what stands.
 **Every left-out row, the missing ones too, is found through its section's pages** (A5), and every entry among them
-opened. A page after the desk was written to says another `desk_at`.
+opened. A page after the desk was written to says another `desk_at`. **Fifty-one open items, the first page read, the first
+item closed by another run: the next page shows the fifty-first**; the same with decisions, notes and `all`; after the last, an
+empty page. **What a check is not shown:** the maker's handover in no section, not in `all`, and refused when opened by its
+number, the maker's result handed; the check's own handover shown. **Each answer's row in `os.desk_reads`**, read from a second
+session: what, entries, characters, budget, what was left out, an empty page's too; none when the reading is rolled back.
 
 **D — one's own desk alone.** Two desks with the same numbers — another client's of the same company, another company's,
 another job's of the same client, the company's own beside a client's: on each, every door, every number and every
@@ -396,7 +444,8 @@ section answer with that desk's own and nothing else, whichever of the pair asks
 changes when the other desk is written to. These stand for BUILD §6's four refusals.
 
 **E — a run that is over.** Each of the four doors with a run ended, lost and passed to a successor, of an engine's earlier
-life, of another service, of an ended job, of a suspended agent; a run no row holds. **A worker that returns after its
+life, of another service, of an ended job, of a suspended agent; a run no row holds; one whose engine starts anew while the
+door waits for the run's row. **A worker that returns after its
 part passed on writes nothing**, and the successor's result stands as it was; nor does its old request answer it.
 
 **C — at once**, sessions held at a barrier, each in both orders, the first committed and rolled back: two who replace one
@@ -421,7 +470,8 @@ file 17 with a run, `0018` applied, the run as it was.
 ## 6. The order, the hands and the commits [the lead]
 
 1. This contract, read blind by GPT-6.3 Astra at max and corrected; measured on the bench and read again by Opus 5.5 at
-   max, and corrected by the lead that took the piece over (§9, §10); this text read once more by Astra at max.
+   max, and corrected by the lead that took the piece over (§10); read blind a second time by Astra at max, and corrected and
+   signed by the lead (§11). Done.
 2. The tests R to L by one Astra session at high, locked and seen red; read against §5 by an Opus hand before any code.
 3. The code by another Astra session at high, from this contract and those tests.
 4. Fable 5.2, Opus 5.5 at max and Sol audit it at once, each blind to the others; the findings fixed, each on its own
@@ -435,6 +485,7 @@ file 17 with a run, `0018` applied, the run as it was.
   is memory's (23) and the tool door's (39).
 - **Text on the desk can come from outside** — a client's words in a brief. It is data and never an order; the one who
   gives it to a model marks it so (38; PLAN N.5).
+- **The list of characters nobody sees is a list**: a mark that shows nothing by itself and is not on it passes.
 - **Characters are not tokens**: the same budget is more tokens in one language than in another.
 - **On a part that needs hundreds, most results are left out of the slice** and reached by pages. Groups with a summary
   (PLAN §3.4) are not built.
@@ -452,7 +503,8 @@ input or otherwise; no "look" for a reading; the triple key on `os.runs` in the 
 
 | For | What this contract hands it |
 |---|---|
-| 23 | a desk is read by its own job alone, the same client's other jobs included: what lasts reaches them through memory; a run of a job that has ended is refused at every door of the desk, so what is learned is proposed before the job ends |
+| 23 | a desk is read by its own job alone, the same client's other jobs included: what lasts reaches them through memory; a run of a job that has ended is refused at every door of the desk, so what a run has learned it proposes while its job is open, and what is accepted at or after the close needs no run; 31's story, which names the lesson after the close, is told in that order |
+| 24, 39 | a part that is being worked is given no new need: the pages and the slice rest on what it needed when it was taken |
 | 24 | the brief through `fn_desk_write`, with no run, in the birth's transaction, the giver's words never cut; the first parts' specs the same way; **each entry a request of its own**: a uuid made of the source's key and the entry's place in the birth — the brief, or which part's spec —, for two with one request are one to the desk; the client's card as a new kind, with its place in the slice among what is never dropped, so decision 11's arithmetic said again: a seventieth sheltered row makes 19,600, over the smallest `A` — twenty-four notes sheltered, or a higher floor; the owner of a job is an agent's principal |
 | 25, 27 | a ruling or a choice of his that is written on the desk is **a kind of its own**, with its place in the slice: no run writes, replaces or closes it, and the forty do not count it; it has no run, so `desk_entries_run_check` is said again by the piece that writes it |
 | 26, 27 | a part reaches `done` only through a run that ends `done`; who adds another road there (a pause, an approval) says decision 9's "its last run wrote and then ended `done`" again, or a finished part's result is said to be missing |
@@ -461,8 +513,8 @@ input or otherwise; no "look" for a reading; the triple key on `os.runs` in the 
 | 32, 39 | "another client's desk" is another run's id under the same login, and nothing else: the runner's binding is its case |
 | 35 | the desk of an ended job is read by his door, not by a run; in force is decision 3's sentence |
 | 38 | the budget by model, 24,000 to begin with; one under 20,000 is decision 11's sixty-nine rows said again; the text a model really receives counted there, for decision 11 counts what it counts; the slice's rows put in the order its cache wants; outside words marked as data; an input with `latest`, a result with another outcome than `done` and a missing thing said in plain words; a brief opened in pieces where it is long; `os.desk_reads` as the slice's measurement |
-| 39 | the four doors as tools, the run bound in code and never an argument of the model's, the budget too; the tool call's id as the `request`; the answer handed on only after the commit; a refused question recorded; a part without a spec is told to its owner |
-| 40 | `done` refused where the part has no result in force from this very run; a check's note closed or replaced by its next run; the handover's own rules (it stands until replaced: to end one is a change of decision 3's `closes`), and what becomes of an old one when a part is given back |
+| 39 | the four doors as tools, the run bound in code and never an argument of the model's, the budget too; the tool call's id as the `request` — the first call's own id again when its answer was lost, never a new call's, and where one call writes several entries an id made of it and the entry's place —, with the case of an answer lost after the commit; the answer handed on only after the commit; a refused question recorded; a part without a spec is told to its owner |
+| 40 | `done` refused where the part has no result in force from this very run; **and where the part's spec, an input, or a decision in force has changed since the slice this run was handed** (`os.desk_reads` has its `desk_at`): the worker is shown what changed and says its result still holds or writes it anew — 27 asks the same before an act that leaves the house; a check that sends work back writes its note in that same run, so it is among the newest; what becomes of a note whose check can never run again; a check's note closed or replaced by its next run; the handover's own rules (it stands until replaced: to end one is a change of decision 3's `closes`), and what becomes of an old one when a part is given back |
 | stage 2 | two planners: their entries hidden from each other in `desk_read`, `desk_headlines` and `desk_open` alike until the judging is recorded; more than one plan at a time; groups; the numbers of decisions 8 and 11 as settings |
 
 ## 9. The contract's blind pass, and what was taken (2026-12-16)
@@ -497,3 +549,18 @@ for 23 to 28, 38 and 40; the characters named by their codes; the five checks th
 **Not taken:** a shared lock for the reading doors, by which they would not wait for each other — a worker that reads and then
 writes in one transaction would raise it, and two such would stand in each other's way for ever; one strength everywhere
 is what was measured without a deadlock.
+
+## 11. The second blind pass, over the corrected text (2026-12-16)
+
+GPT-6.3 Astra at max, from a copy without §6, §9 and §10 (`ASTRA-contract-2.md`; 205 thousand tokens, 16 minutes): three A, ten B, two
+C. It recomputed the budget by a walk of its own and found the same sums; it let stand the keys, the order of locks, the
+line, a desk for its own job alone.
+**Taken:** a result whose work was taken back says so, by one sentence for every place that names it (A1); an ordinal that
+never moves, so that no page hides what moved up (A2); the maker's handover kept from who checks (A3); the newest checks' notes
+sheltered and not the oldest (B1); what changed under a worker asked at its end, 40 and 27 (B2); the characters nobody sees
+(B3); the order of the outer door's questions (B4); the checks' presence asked first (B5); `fn_look`'s header (B6); every
+answer's columns with type and meaning, and every reading's row (B7); the lesson proposed while the job is open (B8); a lost
+answer asked again with the first call's id (B9); which of two missing entries is meant, and the cases that were wanting (B10).
+**Not taken as asked:** an expected version of the desk as an argument of the pages (A2) — on a busy desk it would send a
+reader back to the beginning again and again, and an ordinal that stays where it is loses nothing.
+No third reading: the cases are read against this text by another maker's hand before any code (§6, 2).
