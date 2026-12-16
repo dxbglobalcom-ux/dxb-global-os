@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, it } from "vitest";
 
-for (const part of ["continuity", "recall", "effort"]) {
+for (const part of ["continuity", "recall", "effort", "project-memory"]) {
   it(`exercises the local ${part} controls on isolated fixtures`, () => {
     const script = `tools/tests/hooks/dxb-${part}.test.py`;
     expect(() => execFileSync("python3", ["-B", script], { stdio: "pipe" })).not.toThrow();

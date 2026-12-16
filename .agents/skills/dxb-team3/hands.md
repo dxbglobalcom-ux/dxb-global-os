@@ -13,19 +13,17 @@ Holds from §3 of the door (`SKILL.md`) the seats table, "The same hand or a fre
 | **Gatherer** | `gatherer` (Sonnet 5.5 · `medium`, read-only) | simple-to-middle work: gathers, extracts, lists — from a tight, templated brief | writes; judges; is given a question the template does not settle |
 | **Reader** | a one-shot `scout` or `Explore` | a wide search whose text would swell the lead's context | writes; is resumed (its cache dies at 5 min) |
 | **Stand-in planner** | Opus 5.5 · `high` or `max` by the job's importance — the `Plan` agent, opened with that model and level <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 --> | writes the plan when Fable 5.2's quota runs short (§1) | is a standing step; audits; writes code |
-| **Auditor** | GPT-6.2 Sol by default; GPT-6.2 Astra on a very critical job, the lead's call (`--model astra`) <!-- CEO-OK: auditor-sol-6-2-default-astra-on-very-critical-2026-11-23 -->, through `tools/scripts/governance/refuter.sh` — the default's model is named here and in one line of `tools/scripts/governance/codex-refuter.config.toml`: a switch is that line, `refuter.sh --install-profile` and this row | one blind pass over the job's commits (§4); the one blind pass over a plan that §1's exception names | writes; audits the same thing twice; sees the lead's reasoning or verdict |
-| **Second auditor** | Fable 5.2 — `high` — through `tools/scripts/governance/fable-audit.sh` <!-- CEO-OK: fable-audits-opus-second-writer-effort-by-weight-2026-11-09 --> | on an important job, audits what the auditor audits, from the same brief, at the same time, blind (§4) | writes a plan or code; audits twice; sees the auditor's findings or the lead's verdict |
+| **Auditor** | Opus 5.5 · `max` for what Astra wrote (`tools/scripts/governance/fable-audit.sh <job> <brief> max opus`); GPT-6.2 Sol · `high` or `xhigh` (§4) for what an Anthropic model wrote (`refuter.sh`); on a very critical piece both, and Fable 5.2 · `high` (`fable-audit.sh`), at once <!-- CEO-OK: auditors-by-who-wrote-and-three-at-once-on-the-very-critical-2026-12-15 --> — Sol's model is named in one line of `tools/scripts/governance/codex-refuter.config.toml`: a switch is that line and `refuter.sh --install-profile` | one blind pass over the job's commits (§4); the one blind pass over a plan that §1's exception names | writes; audits the same thing twice; sees the lead's reasoning or another auditor's findings |
 
 `design-eye` is not a seat of this door.
 
 **The arrangement of 2026-12-14, to 2027-01-13** <!-- CEO-OK: astra-6-3-writes-heavy-code-different-maker-audits-2026-12-14 -->.
 GPT-6.3 Astra at `high`, through Codex, is the writer of heavy and important code in Opus 5.5's place — its place of work said below. **The tests are Astra's too, in a session of their own** <!-- CEO-OK: astra-writes-tests-and-code-in-two-sessions-fable-audits-2026-12-15 -->:
 the lead's contract carries the list of cases and no code; one Astra session writes the tests from it, before the
-code; another Astra session, which sees only the contract and the tests, writes the code; a fresh Fable 5.2 audits —
+code; another Astra session, which sees only the contract and the tests, writes the code; the audit reads
 the tests against the list, then the code. Opus 5.5 does the
 research, the documents, the creative work and simple work. The lead writes the most critical piece itself when it judges so, and
-reads every line Astra wrote. **Writer and auditor come from different makers:** what Astra wrote is audited by Fable
-5.2, Sol beside it as a second eye; what an Anthropic model wrote is audited by Sol or Astra. A seat is a role, not a
+reads every line Astra wrote. **Writer and auditor come from different makers:** the auditor's row says who. A seat is a role, not a
 model: the model in it changes when a better one is measured. The month's comparison — five areas, one after another,
 on real work, the same brief to both — is kept in `work/jobs/20261214-astra-karsilastirma/`.
 **It is a chosen test, not a log of the work** <!-- CEO-OK: comparison-is-selective-and-astra-is-a-session-in-the-tree-2026-12-14 -->:

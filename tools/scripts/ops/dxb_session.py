@@ -14,6 +14,8 @@ import threading
 import time
 
 from dxb_continuity import Conflict, Registry, ROOT, identity
+from dxb_context_usage import TRANSFER_AT, thread_usage
+from dxb_project_memory import project_references
 from dxb_effort import apply_turn, choose
 from dxb_recall import suggestions
 from dxb_standby import fable_prompt, wake_standby
@@ -71,7 +73,10 @@ def active_goal(sid):
 
 
 def check_break(band):
-    if band >= 60:
+    if band == TRANSFER_AT:
+        timing = ("450000 context tokens reached. No new phase. At the first clean break, "
+                  "hand over unfinished work to a fresh session. Do not wait for compaction.")
+    elif band >= 60:
         timing = "No new phase. Finish the current phase to its clean break."
     elif band >= 55:
         timing = "Urgent. Hand over at the first clean break by 60%. Do not start another phase."
@@ -137,24 +142,41 @@ def handover_hint(sid, stack):
     """Reserve this session's reminder only for the duration of output."""
     try:
         path = RUNTIME / (sid + ".json")
-        if not path.is_file():
-            return "", None
+        RUNTIME.mkdir(mode=0o700, exist_ok=True)
         marker = RUNTIME / f"{sid}.handover-50"
         # The footer can be replaced while hooks overlap. Lock a stable file per session.
         lock = stack.enter_context((RUNTIME / f"{sid}.handover.lock").open("a"))
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        # Keep the reading and its age together if the status line replaces the file.
-        with path.open() as stream:
-            if not -5 <= time.time() - os.fstat(stream.fileno()).st_mtime < 45:
+        usage = thread_usage(sid)
+        if usage:
+            tokens, window = usage
+            pct = 100 * tokens / window if window else 0
+        else:
+            # Older clients may only have a live terminal footer.
+            with path.open() as stream:
+                if not -5 <= time.time() - os.fstat(stream.fileno()).st_mtime < 45:
+                    return "", None
+                state = json.load(stream)
+            pct = state.get("used_pct") if isinstance(state, dict) else None
+            if type(pct) not in (int, float) or not 0 <= pct <= 100:
                 return "", None
-            state = json.load(stream)
-        pct = state.get("used_pct") if isinstance(state, dict) else None
-        if type(pct) not in (int, float) or not 0 <= pct <= 100:
-            return "", None
-        if pct < 50:
-            marker.unlink(missing_ok=True)
-            return "", None
-        band = int(pct // 5) * 5
+            tokens = state.get("tokens")
+            # At 50% or above, an old 258k window must still transfer safely.
+            window = 0
+            if type(tokens) is int and tokens > 0 and pct > 0:
+                window = tokens * 100 / pct
+        if window >= TRANSFER_AT:
+            if tokens < TRANSFER_AT:
+                marker.unlink(missing_ok=True)
+                return "", None
+            band = TRANSFER_AT
+            reading = f"{tokens} tokens (threshold {TRANSFER_AT})"
+        else:
+            if pct < 50:
+                marker.unlink(missing_ok=True)
+                return "", None
+            band = int(pct // 5) * 5
+            reading = f"{pct:g}% (threshold 50%)"
 
         def delivered():
             fd = os.open(marker, os.O_CREAT | os.O_WRONLY | os.O_TRUNC | os.O_NOFOLLOW, 0o600)
@@ -164,10 +186,10 @@ def handover_hint(sid, stack):
         if marker.exists():
             if band == prior_band(sid):
                 return "", None
-            return f"Context {pct}%. {check_break(band)}", delivered
+            return f"Context {reading}. {check_break(band)}", delivered
     except (OSError, ValueError):
         return "", None
-    return f"Astra context {pct}% (threshold 50%). {check_break(band)}", delivered
+    return f"Astra context {reading}. {check_break(band)}", delivered
 
 
 EVENTS = {"Bash": "command", "exec_command": "command", "Edit": "edit", "Write": "edit",
@@ -218,7 +240,8 @@ def handle(client, data, registry):
         valid = isinstance(prompt, str) and 0 < len(prompt) <= 32768
         if client == "fable":
             warning = fable_prompt(registry, owner, data.get("prompt_id"))
-            return "\n".join(filter(None, (warning, registry.related(prompt) if valid else ""))), None
+            refs = project_references(prompt, registry.root) if valid else ""
+            return "\n".join(filter(None, (warning, refs, registry.related(prompt) if valid else ""))), None
         if not valid:
             return
         unavailable = False
@@ -238,11 +261,11 @@ def handle(client, data, registry):
             return context[0], None
         if offered:
             context.append(FROZEN)
-        if not offered or active:
+        if active:
             context.append("For assigned work, open dxb-team3 and register the job for handoff per continuity.md. "
                            "Lead your assignment, delegate and verify. "
                            "Check context between phases and during long turns.")
-        if level == "xhigh":
+        if active and level == "xhigh":
             context.append("Keep management separate from writing. Use high for substantial writers.")
         if not unavailable:
             try:
@@ -252,6 +275,8 @@ def handle(client, data, registry):
                 unavailable = True
         if unavailable:
             context.append(UNAVAILABLE)
+        if refs := project_references(prompt, registry.root):
+            context.append(refs)
         if hint := suggestions(prompt, registry.root):
             context.append(hint)
         return "\n".join(context), sid

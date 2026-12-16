@@ -2,20 +2,18 @@
 
 Holds §4 and §5 of the door (`SKILL.md`).
 
-## 4. The audit — the auditor, Fable beside it on an important job
+## 4. The audit — one auditor, three on a very critical piece
 
-Every job that changes code, a rule or a door gets one audit pass after BUILD — the light lane (§1) excepted. The auditor audits every job <!-- CEO-OK: auditor-sol-6-2-default-astra-on-very-critical-2026-11-23 -->; an important job gets one Fable pass beside it, at the same time <!-- CEO-OK: lead-chooses-freely-fable-audits-important-jobs-2026-11-10 -->; a change to the records
+Every job that changes code, a rule or a door gets one audit pass after BUILD — the light lane (§1) excepted. An ordinary job has one auditor, of another maker than its writer: Opus 5.5 for what Astra wrote, Sol for what an Anthropic model wrote. A very critical one — the lead's call — has Fable, Opus and Sol at the same moment, each blind to the others, in one pass <!-- CEO-OK: auditors-by-who-wrote-and-three-at-once-on-the-very-critical-2026-12-15 -->; a change to the records
 alone (STATE, the board) is checked by the rulers on commit instead.
 
 - **The pieces of a build, by weight** <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->: in a build cut
   into pieces the piece's weight decides, and the lead says it at the piece's contract. **Heavy** — it carries money,
-  the approval gate or security, a record only when it carries one of them <!-- CEO-OK: heavy-piece-is-money-gate-or-security-not-every-record-2026-12-14 -->: both auditors, with the suite run at that piece before them. **Any other piece** — the
-  auditor alone, handed the piece's own tests and typecheck; the suite once, at the end of its group of such pieces.
-- **Launch:** `tools/scripts/governance/refuter.sh [--effort medium|high|xhigh] [--model astra] "<brief>"` — the effort is the lead's
-  choice per audit: `high` by default; `xhigh` usually for money, a database, security, approval, governance or the
-  agents; `medium` for a text-only change. On an important job, Fable at the same moment: `tools/scripts/governance/fable-audit.sh <job> <brief-file>
-  high` — the same brief; its findings take the same form and
-  the same A/B/C. An audit can run long: launch each as the background command itself (a small
+  the approval gate or security, a record only when it carries one of them <!-- CEO-OK: heavy-piece-is-money-gate-or-security-not-every-record-2026-12-14 -->: all three at once, with the suite run at that piece before them. **Any other piece** — its
+  one auditor, handed the piece's own tests and typecheck; the suite once, at the end of its group of such pieces.
+- **Launch:** Sol: `tools/scripts/governance/refuter.sh [--effort medium|high|xhigh] "<brief>"` — `high` by default; `xhigh` usually for
+  money, a database, security, approval, governance or the agents; `medium` for a text-only change. Opus:
+  `tools/scripts/governance/fable-audit.sh <job> <brief-file> max opus`; Fable: the same script with `high`. One brief for all, the same form and the same A/B/C; the lead makes one list of them. An audit can run long: launch each as the background command itself (a small
   script, its output to the job folder), so that its own exit wakes the lead — never a loop that waits for
   a line in a file.
 - **The brief — blind, not in the dark:** it opens like the plan's brief (the holding reminder, the line's
@@ -35,10 +33,8 @@ alone (STATE, the board) is checked by the rulers on commit instead.
   build commit it measures <!-- CEO-OK: audit-law-checker-only-checks-2026-09-15 -->.
 - **Dispute:** a hand runs the evidence the auditor gave — it fails → real, fixed; it holds → the finding drops
   and the report says why. A question no test can settle is the lead's, with its reason in the report.
-- **The auditor unavailable** (quota, error, timeout): the same brief runs again on the other GPT-6.2 model, and the
-  report names it. Both unavailable: on an ordinary job the
-  `refuter` subagent (Opus 5.5 · `high`) audits once, and the report says *"audited by Opus instead of
-  the auditor — read-only by word, not by tool — because …"*; on money, a database or security the lead waits
+- **The auditor unavailable** (quota, error, timeout): the same brief goes to another of the three, and the
+  report names it; on money, a database or security the lead waits
   for the auditor's window and works on
   something else. No job closes unaudited; the auditor is never swapped silently
   <!-- CEO-OK: fallback-auditor-named-and-refuter-second-round-gone-2026-10-04 -->.

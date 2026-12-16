@@ -14,6 +14,60 @@ from dxb_session import main
 
 class HandoverCases:
     @patch("dxb_session.apply_turn", return_value=True)
+    def test_project_pointers_reach_both_seats(self, _change):
+        with patch("dxb_session.project_references", return_value="work/Codex/report") as lookup:
+            for who in (self.a, self.b):
+                result = self.event(who, "UserPromptSubmit", prompt="My clav")
+                lookup.assert_called_with("My clav", self.root)
+                self.assertIn("work/Codex/report", result)
+                self.assertNotIn("dxb-team3", result)
+
+    def test_terminal_tokens_take_precedence_over_rounded_wide_percentage(self):
+        for count in (449999, 450000, 450001, 11000):
+            self.footer.write_text(json.dumps({"used_pct": 54 if count > 11000 else 1, "tokens": count}))
+            msg = self.event(self.a, "PostToolUse")
+            self.assertEqual("450000" in msg, count == 450000)
+        self.assertFalse(self.footer.with_suffix(".handover-50").exists())
+
+    @patch("dxb_session.apply_turn", return_value=True)
+    def test_quiet_conversation(self, _change):
+        for who in (self.a, self.b):
+            msg = self.event(who, "UserPromptSubmit", prompt="Neden böyle?")
+            self.assertNotIn("dxb-team3", msg)
+            self.assertNotIn("dxb-verify", msg)
+        self.assertEqual(self.reg.snapshot(), {})
+
+    @patch("dxb_session.apply_turn", return_value=True)
+    def test_exact_thread_meter_without_terminal(self, _change):
+        sid = self.footer.stem
+        base = self.root / "sessions"
+        path = base / "2026/12/16" / f"rollout-example-{sid}.jsonl"
+        path.parent.mkdir(parents=True)
+        def record(n, window=828400):
+            meta = {"type": "session_meta", "payload": {"id": sid, "cwd": str(self.root)}}
+            info = {"model_context_window": window, "last_token_usage": {"total_tokens": n},
+                    "total_token_usage": {"total_tokens": 2000000}}
+            event = {"type": "event_msg", "payload": {"type": "token_count", "info": info}}
+            path.write_text(json.dumps(meta) + "\n" + json.dumps(event) + "\n")
+        self.run_job("claim", self.a, paths=["tools"])
+        with patch("dxb_context_usage.SESSIONS", base), patch("dxb_context_usage.ROOT", self.root):
+            record(449999)
+            self.footer.write_text('{"used_pct":54,"tokens":449999}')
+            self.assertEqual("", self.event(self.a, "PostToolUse"))
+            self.footer.unlink()
+            record(450000)
+            self.assertEqual("", self.event(self.c, "PostToolUse"))
+            self.assertIn("450000", self.event(self.a, "PostToolUse"))
+            self.assertEqual("", self.event(self.a, "PostToolUse"))
+            self.assertIn("No new phase", self.event(self.a, "Stop", stop_hook_active=False))
+            record(12000)
+            self.assertEqual("", self.event(self.a, "Stop", stop_hook_active=False))
+            record(450001)
+            self.assertIn("450000", self.event(self.a, "PostToolUse"))
+            record(150000, 258400)
+            self.assertIn("clean break", self.event(self.a, "PostToolUse"))
+
+    @patch("dxb_session.apply_turn", return_value=True)
     def test_warm_ping_leaves_the_reminder_for_a_real_prompt(self, _change):
         self.footer.write_text('{"used_pct":50}')
         self.run_job("claim", self.a, paths=["tools"])

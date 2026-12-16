@@ -13,12 +13,14 @@ use `~/.local/bin/dxb-astra-cli --isolated` for a new local-only thread. The cur
 A shared server restart need not interrupt that separate server. A new context needs a new
 terminal without `resume`. Use `resume UUID` only to reconnect to the same context.
 
-1. Check `~/.local/bin/dxb-astra ctx` between phases and during long turns. On Astra the workstation handler
-   starts preparation at 50% and asks for handover at the first clean break through 60%.
-   Aim for 55–60% when scheduling work. Do not pass an earlier clean break to reach 55%.
-   At 60% start no new phase. Finish the current phase to its first clean break and hand over. There is no 65% target.
-   Hook reminders depend on trust and a fresh footer or an earlier threshold marker. Check
-   `/hooks` after changes. Missing reminders do not replace the lead's own checks. A threshold marker or a draft is not a receipt.
+1. Check `~/.local/bin/dxb-astra ctx` between phases and during long turns. For a wide Astra window, use the
+   current thread's latest context usage. At 450,000 tokens start no new phase and transfer
+   unfinished work at the first clean break. Keep the remaining window for completing the
+   operation, checking the result and verifying the transfer. Never use cumulative usage.
+   The hook reads the latest token count for the exact thread, with a fresh terminal footer
+   as backup. For a smaller legacy window or percentage-only reading, prepare at 50%,
+   transfer at the first clean break and start no new phase at 60%. Missing reminders do
+   not replace the lead's checks. A threshold marker or draft is not a receipt.
    Check the source goal and its remaining scope at the break. Include pending work in the note.
    A new thread does not inherit a chat goal automatically. Keep the goal paused on the sender
    during transfer and verify the intended goal and status with the new owner after acceptance.
