@@ -1,0 +1,195 @@
+on-a-fresh-instance.test.ts
+001 piece 22 — the desk > Fresh instance
+002 piece 22 — the desk > Real chain and four logins
+003 piece 22 — the desk > R headline — Unicode edges, controls, joined emoji and visibility
+004 piece 22 — the desk > R place — Unicode edges, controls, joined emoji and visibility
+005 piece 22 — the desk > R why — Unicode edges, controls, joined emoji and visibility
+006 piece 22 — the desk > R body — Unicode edges, controls, joined emoji and visibility
+007 piece 22 — the desk > R Columns, generated fields, identity, three partial indexes and always-on keepers
+008 piece 22 — the desk > R All references are immediate RESTRICT, with the primary and unique keys
+009 piece 22 — the desk > R No catalogue check answers unknown on any combination of nullable fields
+010 piece 22 — the desk > R brief with and without part, run, body and closing successor
+011 piece 22 — the desk > R plan with and without part, run, body and closing successor
+012 piece 22 — the desk > R decision with and without part, run, body and closing successor
+013 piece 22 — the desk > R spec with and without part, run, body and closing successor
+014 piece 22 — the desk > R result with and without part, run, body and closing successor
+015 piece 22 — the desk > R handover with and without part, run, body and closing successor
+016 piece 22 — the desk > R note with and without part, run, body and closing successor
+017 piece 22 — the desk > R open_item with and without part, run, body and closing successor
+018 piece 22 — the desk > R Entry identity, finite time, actor, job, part and run scope
+019 piece 22 — the desk > R A replacement line never branches, loops, changes desk, kind or part, or continues after closing
+020 piece 22 — the desk > R Input ordinals, older entries, uniqueness and same-desk references
+021 piece 22 — the desk > R Read shapes, section vocabulary, optional pairs, counts, time and references
+022 piece 22 — the desk > R Owner update, delete and three-table truncate meet the first named keeper
+023 piece 22 — the desk > P Five signatures and ordered answers
+024 piece 22 — the desk > P Shape before isolation before actor before run lookup at all four doors
+025 piece 22 — the desk > T Owner powers and personal lines for worker
+026 piece 22 — the desk > T Owner powers and personal lines for checker
+027 piece 22 — the desk > T Owner powers and personal lines for owner on check
+028 piece 22 — the desk > T Owner powers and personal lines for owner on walk
+029 piece 22 — the desk > T Owner powers and personal lines for service
+030 piece 22 — the desk > T A new owner takes over the plan, decision and spec, including on retry
+031 piece 22 — the desk > T Only the author part settles a check note on its next run
+032 piece 22 — the desk > T Only the author part settles a walk note on its next run
+033 piece 22 — the desk > T Owner may settle but never rewrite another part's ordinary note or open item
+034 piece 22 — the desk > T Spec changes follow the part through all six statuses
+035 piece 22 — the desk > T Three plans, one standing, no implicit replacement
+036 piece 22 — the desk > T Forty decisions, replacement at capacity, withdrawal and reuse of the slot
+037 piece 22 — the desk > T Required words, part, body, closing and positive numbers by kind
+038 piece 22 — the desk > T Arrays are all present, one-based, flat, aligned and name distinct inputs
+039 piece 22 — the desk > T Character limits, joined emoji and a hundred thousand letter brief
+040 piece 22 — the desk > T Shape, length, retry, references, worked part, force and uniqueness in order
+041 piece 22 — the desk > T Handover inputs stop at both kinds of check after existence is judged
+042 piece 22 — the desk > T One request, one private look, rollback, retry and changed words
+043 piece 22 — the desk > T Request equality includes the target and every input in order
+044 piece 22 — the desk > T A blocked send times out without losing the spec or inputs
+045 piece 22 — the desk > T Cancellation during the send undoes the spec and inputs
+046 piece 22 — the desk > T Inner writer waits on the job and numbers a birth after the committed write
+047 piece 22 — the desk > S Each section on its own minimal desk
+048 piece 22 — the desk > S All eleven sections in order, live lines, direct needs and inputs in spec order
+049 piece 22 — the desk > S Old inputs name their original, last successor and closure without stale bodies
+050 piece 22 — the desk > S Handover and result after broken retain their outcome
+051 piece 22 — the desk > S Handover and result after lost retain their outcome
+052 piece 22 — the desk > S Handover and result after done retain their outcome
+053 piece 22 — the desk > S A result taken back keeps its outcome and loses standing everywhere
+054 piece 22 — the desk > S Empty desk, empty page and rollback of each reading
+055 piece 22 — the desk > S Budget H includes the later input words, with a body at the last character and one past
+056 piece 22 — the desk > S Odd half leaves room past a skipped headline for the shorter one behind it
+057 piece 22 — the desk > S Sheltered M leaves exactly 7840 for the spec
+058 piece 22 — the desk > S Sheltered M holds back one more character and frees the later rows
+059 piece 22 — the desk > S An input pays for its own place and reason as well as the next input
+060 piece 22 — the desk > S A held input body stays held when a later row has room for it
+061 piece 22 — the desk > S A left-out input cannot give its body in the later result row
+062 piece 22 — the desk > S An older check yields exactly the room of the newest twenty-five
+063 piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in open_item
+064 piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in decision
+065 piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in note
+066 piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in all
+067 piece 22 — the desk > S Maker history withheld, own history and maker result visible to check
+068 piece 22 — the desk > S Maker history withheld, own history and maker result visible to walk
+069 piece 22 — the desk > S Only owner slices include open items, even when the service owns the job
+070 piece 22 — the desk > S Empty desk, budget endpoints, invalid sections, cursors and entry numbers
+071 piece 22 — the desk > D Same company, different clients
+072 piece 22 — the desk > D Different companies
+073 piece 22 — the desk > D Different jobs of one client
+074 piece 22 — the desk > D Company work beside a client's job
+075 piece 22 — the desk > E All four doors refuse an ended run or one no row holds
+076 piece 22 — the desk > E Four doors refuse an open run whose job is cancelled
+077 piece 22 — the desk > E Four doors refuse an open run whose job is failed
+078 piece 22 — the desk > E Four doors refuse an open run from an earlier life before any sweep
+079 piece 22 — the desk > E Four doors refuse suspension, job end precedes it and a restart precedes both
+080 piece 22 — the desk > E A lost run cannot replay its request or replace its successor's result
+081 piece 22 — the desk > E Owner writes another service's live run, all four doors refuse it even after it ends
+082 piece 22 — the desk > C desk_write waits on jobs across a restart, holder commit
+083 piece 22 — the desk > C desk_write waits on jobs across a restart, holder rollback
+084 piece 22 — the desk > E desk_write waits on runs across a restart, holder commit
+085 piece 22 — the desk > E desk_write waits on runs across a restart, holder rollback
+086 piece 22 — the desk > E desk_write can still act after a restart rolled back during its wait
+087 piece 22 — the desk > C desk_read waits on jobs across a restart, holder commit
+088 piece 22 — the desk > C desk_read waits on jobs across a restart, holder rollback
+089 piece 22 — the desk > E desk_read waits on runs across a restart, holder commit
+090 piece 22 — the desk > E desk_read waits on runs across a restart, holder rollback
+091 piece 22 — the desk > E desk_read can still act after a restart rolled back during its wait
+092 piece 22 — the desk > C desk_headlines waits on jobs across a restart, holder commit
+093 piece 22 — the desk > C desk_headlines waits on jobs across a restart, holder rollback
+094 piece 22 — the desk > E desk_headlines waits on runs across a restart, holder commit
+095 piece 22 — the desk > E desk_headlines waits on runs across a restart, holder rollback
+096 piece 22 — the desk > E desk_headlines can still act after a restart rolled back during its wait
+097 piece 22 — the desk > C desk_open waits on jobs across a restart, holder commit
+098 piece 22 — the desk > C desk_open waits on jobs across a restart, holder rollback
+099 piece 22 — the desk > E desk_open waits on runs across a restart, holder commit
+100 piece 22 — the desk > E desk_open waits on runs across a restart, holder rollback
+101 piece 22 — the desk > E desk_open can still act after a restart rolled back during its wait
+102 piece 22 — the desk > C Two writers, one plan, alpha first, commit
+103 piece 22 — the desk > C Two writers, one plan, alpha first, rollback
+104 piece 22 — the desk > C Two writers, one plan, beta first, commit
+105 piece 22 — the desk > C Two writers, one plan, beta first, rollback
+106 piece 22 — the desk > C Two writers, decision forty, alpha first, commit
+107 piece 22 — the desk > C Two writers, decision forty, alpha first, rollback
+108 piece 22 — the desk > C Two writers, decision forty, beta first, commit
+109 piece 22 — the desk > C Two writers, decision forty, beta first, rollback
+110 piece 22 — the desk > C Two writers, first number, alpha first, commit
+111 piece 22 — the desk > C Two writers, first number, alpha first, rollback
+112 piece 22 — the desk > C Two writers, first number, beta first, commit
+113 piece 22 — the desk > C Two writers, first number, beta first, rollback
+114 piece 22 — the desk > C Two writers, same request, alpha first, commit
+115 piece 22 — the desk > C Two writers, same request, alpha first, rollback
+116 piece 22 — the desk > C Two writers, same request, beta first, commit
+117 piece 22 — the desk > C Two writers, same request, beta first, rollback
+118 piece 22 — the desk > C Two writers, same request with new words, alpha first, commit
+119 piece 22 — the desk > C Two writers, same request with new words, alpha first, rollback
+120 piece 22 — the desk > C Two writers, same request with new words, beta first, commit
+121 piece 22 — the desk > C Two writers, same request with new words, beta first, rollback
+122 piece 22 — the desk > C write before cancellation, first commit
+123 piece 22 — the desk > C write before cancellation, first rollback
+124 piece 22 — the desk > C cancellation before write, first commit
+125 piece 22 — the desk > C cancellation before write, first rollback
+126 piece 22 — the desk > C write before owner change, first commit
+127 piece 22 — the desk > C write before owner change, first rollback
+128 piece 22 — the desk > C owner change before write, first commit
+129 piece 22 — the desk > C owner change before write, first rollback
+130 piece 22 — the desk > C write before fourth sweep, first commit
+131 piece 22 — the desk > C write before fourth sweep, first rollback
+132 piece 22 — the desk > C fourth sweep before write, first commit
+133 piece 22 — the desk > C fourth sweep before write, first rollback
+134 piece 22 — the desk > C desk_open asks for the writer's uncommitted number, writer commit
+135 piece 22 — the desk > C desk_open asks for the writer's uncommitted number, writer rollback
+136 piece 22 — the desk > C Plan change, write before desk_read, one run, first commit
+137 piece 22 — the desk > C Plan change, write before desk_read, one run, first rollback
+138 piece 22 — the desk > C Plan change, desk_read before write, one run, first commit
+139 piece 22 — the desk > C Plan change, desk_read before write, one run, first rollback
+140 piece 22 — the desk > C Plan change, write before desk_read, two runs, first commit
+141 piece 22 — the desk > C Plan change, write before desk_read, two runs, first rollback
+142 piece 22 — the desk > C Plan change, desk_read before write, two runs, first commit
+143 piece 22 — the desk > C Plan change, desk_read before write, two runs, first rollback
+144 piece 22 — the desk > C Plan change, write before desk_headlines, one run, first commit
+145 piece 22 — the desk > C Plan change, write before desk_headlines, one run, first rollback
+146 piece 22 — the desk > C Plan change, desk_headlines before write, one run, first commit
+147 piece 22 — the desk > C Plan change, desk_headlines before write, one run, first rollback
+148 piece 22 — the desk > C Plan change, write before desk_headlines, two runs, first commit
+149 piece 22 — the desk > C Plan change, write before desk_headlines, two runs, first rollback
+150 piece 22 — the desk > C Plan change, desk_headlines before write, two runs, first commit
+151 piece 22 — the desk > C Plan change, desk_headlines before write, two runs, first rollback
+152 piece 22 — the desk > C Plan change, write before desk_open, one run, first commit
+153 piece 22 — the desk > C Plan change, write before desk_open, one run, first rollback
+154 piece 22 — the desk > C Plan change, desk_open before write, one run, first commit
+155 piece 22 — the desk > C Plan change, desk_open before write, one run, first rollback
+156 piece 22 — the desk > C Plan change, write before desk_open, two runs, first commit
+157 piece 22 — the desk > C Plan change, write before desk_open, two runs, first rollback
+158 piece 22 — the desk > C Plan change, desk_open before write, two runs, first commit
+159 piece 22 — the desk > C Plan change, desk_open before write, two runs, first rollback
+160 piece 22 — the desk > C A spec against its own part's claim, spec first, commit
+161 piece 22 — the desk > C A spec against its own part's claim, spec first, rollback
+162 piece 22 — the desk > C A spec against its own part's claim, claim first, commit
+163 piece 22 — the desk > C A spec against its own part's claim, claim first, rollback
+164 piece 22 — the desk > C The only job held by a writer gives again at the bound, writer commit
+165 piece 22 — the desk > C A claim passes a writer for the second job, writer commit
+166 piece 22 — the desk > C The only job held by a writer gives again at the bound, writer rollback
+167 piece 22 — the desk > C A claim passes a writer for the second job, writer rollback
+168 piece 22 — the desk > C Five writers and a sixth claiming, claim first, commit
+169 piece 22 — the desk > C Five writers and a sixth claiming, claim first, rollback
+170 piece 22 — the desk > C Five writers and a sixth claiming, write first, commit
+171 piece 22 — the desk > C Five writers and a sixth claiming, write first, rollback
+172 piece 22 — the desk > P Only os_engine can execute the four doors, no grant on the fifth or the tables
+173 piece 22 — the desk > P Four real logins are refused at the schema, table or private function
+174 piece 22 — the desk > P Signed-in HTTP gets 403 42501 at each named function and table
+175 piece 22 — the desk > P One write and three reads with PUBLIC denied advisory locks and pg_notify
+176 piece 22 — the desk > Instance down
+very-large-desk.test.ts
+177 piece 22 — a very large desk > Fresh instance
+178 piece 22 — a very large desk > Real chain and four logins
+179 piece 22 — a very large desk > S Five hundred needs, three spec sizes, 20 to 30 checks and every omission recovered
+180 piece 22 — a very large desk > Instance down
+without-the-bench.test.ts
+181 piece 22 — desk without the bench > L Empty scans, missing files and a missing writer each fail
+182 piece 22 — desk without the bench > L Direct writes to desk_entries belong only to its named writers
+183 piece 22 — desk without the bench > L Direct writes to desk_inputs belong only to its named writers
+184 piece 22 — desk without the bench > L Direct writes to desk_reads belong only to its named writers
+185 piece 22 — desk without the bench > L functions/desk_read.sql locks the job before the act check and consults the desk after it
+186 piece 22 — desk without the bench > L functions/desk_open.sql locks the job before the act check and consults the desk after it
+187 piece 22 — desk without the bench > L functions/desk_headlines.sql locks the job before the act check and consults the desk after it
+188 piece 22 — desk without the bench > L functions/desk_write.sql locks the job before the act check and consults the desk after it
+189 piece 22 — desk without the bench > L The private writer takes the job before using the desk
+190 piece 22 — desk without the bench > L Reads, COPY TO, nested comments and other schemas are distinct from writes
+191 piece 22 — desk without the bench > L Unresolved dynamic statements and Unicode-escaped names fail the reading
+192 piece 22 — desk without the bench > L Real files have all and only the permitted direct writers and ordered job locks

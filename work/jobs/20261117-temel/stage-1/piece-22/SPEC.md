@@ -39,7 +39,7 @@ of parts folded into one summary (stage 2), his screens (35).
    | `request_id` | `uuid not null`; unique `desk_entries_request_key (job_id, request_id)` — decision 7 |
    | `kind` | `text not null`, `desk_entries_kind_check`: one of `brief`, `plan`, `decision`, `spec`, `result`, `handover`, `note`, `open_item` |
    | `part_id` | `uuid`, key `desk_entries_part_fkey (job_id, part_id)` onto `os.parts (job_id, id)` — the part the entry is for: the one a `spec` describes, a `result` or a `handover` comes from, a `note` is addressed to; given exactly for these four (`desk_entries_part_check`) |
-   | `run_id`, `from_part_id` | `uuid`, the run that wrote it and that run's part: key `desk_entries_run_fkey (job_id, from_part_id, run_id)` onto the triple of `os.runs`. Both or neither; neither only on a `brief` or a `spec`, which the birth of a job writes with no run (24); on a `result` and a `handover` `from_part_id` is `part_id`, on a `note` that does not close it is another (`desk_entries_run_check`) |
+   | `run_id`, `from_part_id` | `uuid`, the run that wrote it and that run's part: key `desk_entries_run_fkey (job_id, from_part_id, run_id)` onto the triple of `os.runs`. Both or neither; a `brief` never has them, a `spec` may lack them — the birth of a job writes both with no run (24) —, every other kind has them; on a `result` and a `handover` `from_part_id` is `part_id`, on a `note` that does not close it is another (`desk_entries_run_check`) |
    | `actor_id` | `uuid not null`, key `desk_entries_actor_fkey` onto `os.principals (id)` |
    | `replaces` | `integer`, decision 3 |
    | `closes` | `boolean not null`, decision 3 |
@@ -175,13 +175,13 @@ of parts folded into one summary (stage 2), his screens (35).
       decision twice*;
    4. what is not on this desk, asked in this order: the part, **`desk.no_such_part`**; the entry replaced, then the
       inputs as they stand in the array, **`desk.no_such_entry`**. A part of another job gets the same words as one that
-      does not exist. The message says which of them is meant: the part, the entry replaced, or the input and its place in
-      the array. Only after all of this is anything said of what a part or an entry is: a `replaces` of another kind
+      does not exist. The message says which of them is meant, in these words: `the part`, `the entry replaced`, or `input` and
+      its place in the array in figures (`input 2`). Only after all of this is anything said of what a part or an entry is: a `replaces` of another kind
       or another part, and a handover as an input of a check part's spec, are then `22023`;
    5. **`desk.part_worked`**: a `spec` for a part that is `working` or `done`. Its worker holds the old one, or has
       answered it; who wants it changed takes the part back first. The claim takes the job's row too, so the two cannot
       pass each other;
-   6. **`desk.not_in_force`**: the entry replaced, or an input, has been replaced or closes; which, said as in step 4. Two who replace the same
+   6. **`desk.not_in_force`**: the entry replaced, or an input, has been replaced or closes; which, said in step 4's words. Two who replace the same
       entry: one is taken, and the other learns it has not seen the newest;
    7. **`desk.one_stands`**: nothing is named as replaced and one stands where only one may. *The door never replaces
       unasked* **[choice]**: a plan written over one its writer has not seen would be lost without a word;
@@ -319,11 +319,15 @@ of parts folded into one summary (stage 2), his screens (35).
     in the door's own name. What the login cannot tell — two runners of one engine — is 39's, as piece 21, decision 9
     says.
 16. **Refusals** are `OS001` with the door's name, the rule's, then plain words that hold no value of a row and no text
-    the caller gave. The rules of this piece, ten: `desk.too_long`, `desk.request_reused`, `desk.not_the_owner`,
+    the caller gave, and none of the words by which piece 21's refusals are judged (`runs/fixtures/explanation.ts`: a
+    status, an outcome), so that no reader takes the explanation for a row's value. A refusal without a rule — `22023`,
+    `42501` — carries the name of the door the caller called, also where `fn_desk_write` found it. The rules of
+    this piece, ten: `desk.too_long`, `desk.request_reused`, `desk.not_the_owner`,
     `desk.not_yours`, `desk.no_such_part`, `desk.no_such_entry`, `desk.part_worked`, `desk.not_in_force`,
     `desk.one_stands`, `desk.too_many_decisions`. In `desk_write`, `desk.not_the_owner` and `desk.not_yours` are asked
-    between the run and `fn_desk_write` (`desk_open` says `desk.not_yours` of one thing: decision 6); the second only of an entry this desk has and of the kind named — else the call
-    goes on and `fn_desk_write` names the fault. So who may is asked before the same request is looked for: an owner that
+    between the run and `fn_desk_write` (`desk_open` says `desk.not_yours` of one thing: decision 6);
+    the second only of an entry this desk has and of the kind named — else the call goes on and `fn_desk_write` names the
+    fault. So who may is asked before the same request is looked for: an owner that
     has changed since is refused, though its write stands.
 17. **The order of locks is piece 21's**: the job's row, then the run's. The desk adds none: its rows never change.
 18. **Ready before ours:** `library/STACK.md`, read whole, names nothing that carries this: the piece stands on its one
@@ -393,7 +397,8 @@ empty by itself**: refused wherever it must be given; and each check, read from 
 choice of its nullable columns empty, answers true or false. A read's row with a budget and no `left_out`, and the other way. Update and delete of each table, the owner's too: the keeper's own
 refusal, naming its table; the three truncated in one statement: the keeper's, naming the first. Every key RESTRICT, against a spelled list.
 
-**T — writing.** Each cell of decision 6's table, taken; and refused for every other run: the owner's agent on a check, a
+**T — writing.** Each cell of decision 6's table, taken — "a run of that part" by a later run of it than the one that wrote: a
+result, a handover, a note, an open item; and refused for every other run: the owner's agent on a check, a
 worker's, a check's, one with no agent where the service itself owns the job. The owner changed between two writes: the
 new one writes, the old one no longer. A run with no agent writes its result under the service's name. A check's note
 closed by its part's next run, and not by the owner, not by the part it is addressed to; the same of a walk's; another's
@@ -407,7 +412,7 @@ statuses. The forty-first decision; taken once one is closed; one of forty repla
 written. **Inputs:** none, twenty, twenty-one; each malformed array of decision 7, alone; one replaced already; a new
 spec without the old one's. Two faults in one call: the earlier of decision 7's order is named, one case for each
 neighbouring pair that one call can hold, step 4's own three among them. (No call holds both `desk.one_stands` and
-`desk.too_many_decisions`.) An owner that has changed asks its own request again: `desk.not_the_owner`. Another job's part and one that does not exist: the same code and the same words. One "look" for a
+`desk.too_many_decisions`.) An owner that has changed asks its own request again: `desk.not_the_owner`. Another job's part and one that does not exist: the same code, the same words and every field the server sends. One "look" for a
 write, on the job's own topic, none when it is rolled back; **a send that fails leaves the entry written**, a
 cancellation leaves nothing.
 
@@ -432,7 +437,8 @@ twenty-five, the last that was written among them;
 nothing replaced is, but as an input that says it; in each section, what was handed and what was left out is what stands.
 **Every left-out row, the missing ones too, is found through its section's pages** (A5), and every entry among them
 opened. A page after the desk was written to says another `desk_at`. **Fifty-one open items, the first page read, the first
-item closed by another run: the next page shows the fifty-first**; the same with decisions, notes and `all`; after the last, an
+item closed by another run than the reader's: the next page shows the fifty-first**; the same with decisions — the eleven
+past forty written by the tables' owner —, notes and `all`; after the last, an
 empty page. **What a check is not shown:** the maker's handover in no section, not in `all`, and refused when opened by its
 number, the maker's result handed; the check's own handover shown. **Each answer's row in `os.desk_reads`**, read from a second
 session: what, entries, characters, budget, what was left out, an empty page's too; none when the reading is rolled back.
