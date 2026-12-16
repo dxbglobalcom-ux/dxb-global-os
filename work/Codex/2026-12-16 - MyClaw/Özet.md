@@ -2,9 +2,9 @@
 
 16 Aralık 2026 · [Maliyet incelemesi](Maliyet.md) · [Fiyatı ve iş sayısını değiştirin](Fiyat.xlsx)
 
-**Muhittin Bey, hazır ofis satmak da teklif işini üstlenmek de teknik olarak mümkün görünüyor.** [MyClaw Pro](https://myclaw.ai/pricing) aylık 20 dolar. [Model ücreti ayrıca hesaplanıyor](https://myclaw.ai/compare/vs-openclaw). Bizim tek firmaya ayrı makine, yedek ve destek varsayımımızla aynı bedel ayda 6,10 dolar açık verir. 59 dolarda 31,73 dolar kalır. MyClaw’ın alış fiyatı bilinmiyor.
+**H9’un ürünü, kişinin veya şirketin kendi yönettiği hazır dijital ofis.** Teklif takibi bir kullanım örneği. Kâr hedefini toplam maliyetin en az %100’ü, mümkünse %200–300’ü olarak ele aldım. [Yeni hesapta](Maliyet.md#hazır-ofis-için-kâr-hedefi) 25 dolar maliyetin karşılığını ve 100 abonede üç fiyatın taşıyacağı gideri karşılaştırdım. 100 dolara satışta %300 kâr için toplam gider en çok 25 dolar olabilir. Önceki gider varsayımlarımız bu sınırı aşıyor.
 
-Telefonunuzdaki sorunuz üzerine [API giderini adım adım](Maliyet.md#api-gideri-nereden-geliyor) hesapladım. Bir mobilyacı bir abone. Aynı otelin aynı teklifi için gelen fotoğraf, yeni ölçü ve takip tek talep. İlk örneğim 149 dolara ayda 50 talep. Hepsinde ek denetim ve model ücreti dahil. Doğrudan giderlerden sonra 89,10 dolar, sizin süreniz ve abone edinme payı da düşünce 29,10 dolar kalıyor. Ortak gider ve vergi henüz düşülmedi.
+Kâr ve gider sınırlarını tekrar hesapladım. Aşağıdaki Excel çalışması önceki doğrudan katkı karşılaştırmasını gösterir. Gerçek hizmet maliyeti ve müşterinin ödeyeceği fiyat henüz bilinmiyor.
 
 **Hesabı kontrol ettim.** Sunucu ve model tarifelerini, denetim adımlarını ve 50, 150, 300 talepli ayları karşılaştırdım. Excel’de **Deneme** tüm talepleri ağır sayıyor. **Karar** farklı bir iş dağılımını gösteriyor. Fiyat ve miktarlar **Girdiler**, model ücretleri ve metin miktarları **Model** sayfasında. LibreOffice’te 207 sayısal değeri ve 12 girdi değişikliğini kontrol ettik. Sıfır fiyatta oran “Tanımsız” görünür. Microsoft Excel’de ayrıca sınanmadı.
 

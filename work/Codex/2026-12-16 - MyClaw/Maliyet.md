@@ -2,9 +2,31 @@
 
 16 Aralık 2026 · [Değiştirilebilir hesap](Fiyat.xlsx) · [Ortak inceleme](Rapor.md) · [Kısa özet](Özet.md)
 
-**Muhittin Bey, iki ürün de teknik olarak mümkün görünüyor.** Birinde firma hazır bir bilgisayar ve yapay zekâ ekibi kiralar, ne yaptıracağını kendisi yönetir. Diğerinde hangi işi bitireceğimizi firma baştan bilir. İkincisinde de bilgisayar ve hazır ekip vardır. Bunların kurulumu, kullanımı, hatayı bulma ve düzeltme yükü bize geçer. Bu yükü ne kadar iyi yönettiğimiz kazancı belirler.
+## Hazır ofis için kâr hedefi
 
-Ben ilk denemede **aylık 149 dolara en çok 50 teklif talebini** sınardım. Şimdilik her birini ağır denetimli saydım. Fiyatı, kullanım sınırını ve iki dakikalık inceleme süresini örnek olarak seçtim. Gerçek sipariş, fatura veya satış kararı yok. Aşağıdaki tutarlar bir abone için aylık ABD dolarıdır.
+**Abone kendi dijital ofisini yönetir.** Telefonundan görev verir, hazır yapay zekâ çalışanları bilgisayarı kapalıyken de işleri sürdürür. DxB ortamı kurar ve işletir. Kullanıcı bir kişi veya şirket olabilir. Aşağıdaki teklif takibi bu ürünün kullanım alanlarından yalnızca biri.
+
+Muhittin Bey’in hedefini **toplam maliyet üzerinden en az %100, mümkünse %200–300 kâr** olarak yorumladım. 25 dolar maliyetle 50 dolara satmak 25 dolar kâr getirir. Aynı 25 dolar, maliyetin %100’ü ve satışın %50’sidir. İlk Excel hesabındaki doğrudan katkı bazı giderleri dışarıda bırakır. Bu nedenle orada %50 görülmesi hedefin tuttuğunu göstermez.
+
+| Maliyete göre kâr | 25 dolar toplam giderle satış | Kâr | Satıştan kalan oran |
+|---|---:|---:|---:|
+| %100 | 50 $ | 25 $ | %50 |
+| %200 | 75 $ | 50 $ | %66,7 |
+| %300 | 100 $ | 75 $ | %75 |
+
+**100 abone üzerinden örnek.** Önceki varsayımlarla ofis ve yedek 17,50 dolar, destek 5 dolar, diğer hizmetler 3 dolar, abone edinimi 10 dolar ve 500 dolar ortak giderden aboneye düşen pay 5 dolar. Toplam 40,50 dolar. Buna satışın %3’ü kadar tahsilat eklenir. Aşağıda üç farklı fiyatla aynı gider sınırını sınadım.
+
+| Aylık örnek fiyat | Hedef | Toplam maliyet tavanı | Bilinen varsayımlarla gider | API ve henüz sayılmayan tüm giderlere kalan |
+|---|---:|---:|---:|---:|
+| 100 $ | %100 | 50 $ | 43,50 $ | 6,50 $ |
+| 150 $ | %200 | 50 $ | 45,00 $ | 5,00 $ |
+| 200 $ | %300 | 50 $ | 46,50 $ | 3,50 $ |
+
+**Karar ölçüsü.** Satış fiyatını sırasıyla 2, 3 veya 4’e bölünce izin verilen toplam gider çıkar. Örneğin 100 dolara %300 kâr hedeflersek bütün giderler 25 dolara sığmalı. Bu örnekte API’den önce bile 18,50 dolar aşıyoruz. Abone model kullanımını kendi hesabından ödüyorsa o tutar DxB giderine girmez. Dahil kullanım verirsek API bedeli, geliştirme payı, yönetici zamanı, iadeler, vergiler ve kalan giderler birlikte son sütuna sığmalı. 100 abone ve fiyatlar varsayım. Bu fiyatlardan alıcı olduğu ölçülmedi.
+
+## Önceki karşılaştırma
+
+Önceki hizmet örneğinde aylık 149 dolara 50 teklif talebini ele aldım. Şimdilik her birini ağır denetimli saydım. Fiyatı, kullanım sınırını ve iki dakikalık inceleme süresini örnek olarak seçtim. Gerçek sipariş, fatura veya satış kararı yok. Aşağıdaki tutarlar bir abone için aylık ABD dolarıdır.
 
 | Ne satıyoruz? | Aylık bedel | Doğrudan gider | Ortak giderlere ve kazanca kalan |
 |---|---:|---:|---:|
