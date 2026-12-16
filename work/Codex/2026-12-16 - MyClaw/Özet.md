@@ -1,6 +1,8 @@
 # H9 · Dijital ofis aboneliği
 
-16 Aralık 2026 · [Maliyet incelemesi](Maliyet.md) · [Fiyatı ve iş sayısını değiştirin](Fiyat.xlsx)
+16 Aralık 2026 · [Birleşik raporu tarayıcıda açın](MyClaw.html) · [Maliyet incelemesi](Maliyet.md) · [Fiyatı ve iş sayısını değiştirin](Fiyat.xlsx)
+
+**Nerede kaldık?** H9 şimdilik bekliyor. Fable 24. parçaya başladı. Gelecekteki şirketleri, ofisleri ve gelir modellerini mevcut temele ekleyebilme hedefini kendisine ilettim. Fable, iş verenin temsil yetkisiyle aynı talebin tekrarlanmasını sözleşmede ele aldığını, farklı firmaların aynı numaralı talepleri için düzeltme yaptığını bildirdi. Gerçek kanal üzerinden doğrulama 28. parçaya kalıyor. Bu kayıt, uygulamanın testten geçtiği anlamına gelmiyor.
 
 [Abone ikinci ay neden geri gelir?](Pazarlama.md) · Web Ofisi’nin siparişli işleri ile dijital ofis aboneliğini ayırdım. 53 becerilik mevcut pazarlama kütüphanesinden yararlandım. İlk aday, sık ürün değiştiren ve birden fazla kanalda çalışan işletmeler. Üç işletme sahibinin açık paylaşımlarını ve rakiplerin güncel ürünlerini kontrol ettim. Müşteri görüşmesi, satış veya ürün geliştirme başlamadı.
 
@@ -10,7 +12,7 @@ Kâr ve gider sınırlarını tekrar hesapladım. Aşağıdaki Excel çalışmas
 
 **Hesabı kontrol ettim.** Sunucu ve model tarifelerini, denetim adımlarını ve 50, 150, 300 talepli ayları karşılaştırdım. Excel’de **Deneme** tüm talepleri ağır sayıyor. **Karar** farklı bir iş dağılımını gösteriyor. Fiyat ve miktarlar **Girdiler**, model ücretleri ve metin miktarları **Model** sayfasında. LibreOffice’te 207 sayısal değeri ve 12 girdi değişikliğini kontrol ettik. Sıfır fiyatta oran “Tanımsız” görünür. Microsoft Excel’de ayrıca sınanmadı.
 
-Gerçek kullanım, hata, ayrılan süre ve ikinci ay ödeme isteği ölçülmedi. 24 ve inşaat duruyor. Abonelik, satış, fiyat veya teslim yetkisi kararı alınmadı.
+Gerçek kullanım, hata, ayrılan süre ve ikinci ay ödeme isteği ölçülmedi. Abonelik, satış, fiyat veya teslim yetkisi kararı alınmadı.
 
 ## Ortak mimari inceleme
 
@@ -20,7 +22,7 @@ Gerçek kullanım, hata, ayrılan süre ve ikinci ay ödeme isteği ölçülmedi
 
 Fable ortak metni, Sol yetki ve maliyet varsayımlarını bağımsız olarak kontrol etti. İlk haritayı iki alana ayırdık. Hesapları ve bağlantıları kontrol ettik. [Gelir kaydı](../../../library/REVENUE-OPPORTUNITIES.md#h9-abonelik) ve [temel planı](../../jobs/20261117-temel/PLAN.md#L817) değişmedi.
 
-Gerçek maliyet, veri ayrımı, kurtarma ve yenileme ölçülmedi. 24 ve inşaat duruyor. Satış veya fiyat kararı alınmadı.
+Gerçek maliyet, veri ayrımı, kurtarma ve yenileme ölçülmedi. Satış veya fiyat kararı alınmadı.
 
 ## Önceki değerlendirme
 
