@@ -4834,6 +4834,13 @@
     "what": "In the work on a piece, the report opens with where the work stands: the stages, who does each and at which level, which one we are in, what is next — given first, without his asking.",
     "verbatim": "İşte bu şekilde istiyorum ben. Bu kural olsun. Yani böyle bana hani parçayla ilgili kim ne yapacak, hangi aşamadayız lütfen bu şekilde en başta verilsin. Hani bileyim. Ben bu şekilde de öğreniyorum.",
     "conditions": "Said after the stage table of piece 22 (stage, who, state). In the same message he accepted the lead's recommendation that the contract's correction is thought at xhigh and the rest of the piece is run at high.",
-    "where": ".claude/skills/dxb-team3/close.md §6"
+    "where": ".claude/skills/dxb-team3/SKILL.md §1"
+  },
+  "stage-table-in-every-session-who-does-what-2026-12-17": {
+    "date": "2026-12-17",
+    "what": "The stage table stands in every session's report on a job, and says not only the stage and its state but who does what in it.",
+    "verbatim": "Bunu her session'da yazmalı. Hangi aşama kim hangi aşamayı yapıyor, ne durumda? Bu tablo her zaman olmalı. Sadece aşama ve durum değil. Kim neyi yapıyor o da. Ve bu her session'da olmalı.",
+    "conditions": "Said when the session that took over piece 24 gave its first report without the table: the rule stood in close.md, which is read only before a commit. It now stands in the door itself, SKILL.md §1.",
+    "where": ".claude/skills/dxb-team3/SKILL.md §1, §7"
   }
 }

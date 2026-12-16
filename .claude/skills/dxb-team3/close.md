@@ -15,9 +15,7 @@ Holds §6 of the door (`SKILL.md`).
   Bulunan* <!-- CEO-OK: job-report-three-headings-2026-10-03 -->: what waits on him; what changed;
   what was found outside the job, each with a recommendation. An empty heading is not written; a
   defect fixed inside the job is not listed; the proof stays in the work until he asks.
-- **Where the work stands is shown first** <!-- CEO-OK: stage-table-shown-first-in-every-piece-2026-12-16 -->: a
-  piece's first report, and each one after a stage changes, opens with a short table in his language — the stages,
-  who does each at which level, what is done, where we are now, what is next. He does not have to ask for it.
+- **The stage table opens the report**: `SKILL.md` §1.
 - **His words** are written once, in `ceo/ceo-approvals.json`, and only where a record
   must rest on his order or approval (LAW B) — never copied into commits, doors or STATE.
 - **STATE** is written once, when the job is told and nothing is left in hand (a session's end cannot
