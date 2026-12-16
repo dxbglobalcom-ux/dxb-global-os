@@ -122,8 +122,10 @@ any grant from one scope to another, the erasure of a person's data.
    | 6 | at a word start `secret`, `api key`, `access token` or `auth token` — between two words a blank, `_`, `-` or nothing —, then as in 5, and the value holds a digit |
    | 7 | a longest run of digits with single blanks or hyphens between them, not after a `+`, of 13 to 19 digits, the first 3 to 6, that passes the card checksum |
 
+      *Letters* here are `A-Z a-z` and `ç Ç ğ Ğ ı İ ö Ö ş Ş ü Ü`, written out: the server's own classes know the first alone (measured); a
+   letter of another alphabet counts as a word start. *White space* is U+0009 to U+000D, U+0020 and U+00A0; a *blank* is U+0009, U+0020 or U+00A0.
    In 5, `ş` is also `Ş`, and `i` also `İ`, `I` and `ı`, spelled out and left to no server's setting. "Color token: yellow" and "the
-   secret: an old recipe" pass; "password: at least eight" is refused, and the master words it otherwise: a wrong refusal
+   secret: an old recipe" pass; "password: minimum eight" is refused, and the master words it otherwise: a wrong refusal
    costs a sentence, a wrong passing is kept for good.
    - **It is a net and not a proof** (§6). A refusal names the argument and never repeats a character of it.
 
@@ -155,8 +157,7 @@ any grant from one scope to another, the erasure of a person's data.
    - *What the rows do not hold*: that `decided_by` really was he. That is the one writing door's, kept by a reading case (L).
 7. **`os.memory_decide(proposal uuid, accept boolean, reason text)` returns the version, empty where it was refused.**
    Granted to `authenticated` alone; he reaches it through the data API. In this order:
-   1. `os.fn_is_ceo()`, else `42501` — before anything the caller said is judged, so a stranger learns nothing and waits
-      for nothing; `os.fn_actor()` is then the one who decides, in the row and in the event;
+   1. `os.fn_is_ceo()`, else `42501` — before the door judges anything the caller said, so a stranger waits for no row and learns of none — the data API in front of it speaks earlier, of a missing argument's name or a malformed id, as at every door (measured); `os.fn_actor()` is then the one who decides, in the row and in the event;
    2. the shape, the reason's form and READ COMMITTED; `memory.looks_secret` over the reason;
    3. the proposal's row, `for no key update`; none, `22023`;
    4. already decided: the same answer with the same reason, empty equal to empty, gives what it gave then — the version of that
@@ -172,7 +173,7 @@ any grant from one scope to another, the erasure of a person's data.
 
 ### Reading
 
-8. **`os.fn_memory_last(company uuid, client uuid)`** answers `proposal`, `kind`, `key`, `version`, `front`, `withdraws`: the last version under every name of exactly that scope. The two writing steps that ask for the last version read it, and **`os.fn_memory_in_force(company uuid, client uuid)`**, which leaves out what withdraws, answers `proposal`, `kind`, `key`, `version`, `front`: what is in
+8. **`os.fn_memory_last(company uuid, client uuid, wanted_kind text, wanted_key text)`** answers `proposal`, `kind`, `key`, `version`, `front`, `withdraws`: the last version under every name of exactly that scope or, where both words are given, under that one name — asked by the key and not out of the whole scope, which cost some three hundred times as much (measured); one word alone is `22023`. The two writing steps that ask for the last version read it, and **`os.fn_memory_in_force(company uuid, client uuid, wanted_kind text, wanted_key text)`**, which leaves out what withdraws, answers `proposal`, `kind`, `key`, `version`, `front`: what is in
    force in that scope. **The boundary is said in the first of them, once, and every reading of memory stands on it**: the company is
    equal, and the client is equal or both are absent. An absent client is never "any client" (PLAN §2 C). An empty company
    is `22023`.
@@ -223,16 +224,22 @@ any grant from one scope to another, the erasure of a person's data.
 
 ## 3. Measured first, on the bench
 
-Nothing below is measured yet. Each is, before a test is written; the answer is put beside it here.
+On PostgreSQL 17.6 and the bench's data API, with tables and rough doors built by hand (`evidence/BENCH-report.md`):
 
-- The generated `scope_id`, `before`, `entry_id` inside keys; the deferred pair of decision and entry; how the snapshot prints them.
-- A row lock on a table that carries `os.fn_keep`: taken, and the keeper silent.
-- `memory_decide` through the data API as he is signed in there: the named arguments, the isolation, the code and the
-  message he is given for `OS001` and `42501`; which standing cases of `identity` and `separation` a first writing door
-  granted to `authenticated` moves.
-- Two acceptances under one name at once, and an acceptance beside a birth of rows that name the same client: who waits, no
-  deadlock.
-- A recall among 100,000 entries of one company and 2,000 of one client, on the keys' own indexes.
+- The server takes every key and generated column of decisions 2, 5 and 6 and prints them whole in the snapshot. Each wrong row is refused by one named
+  key. An accepted decision alone is refused at the commit, `23503 memory_decisions_entry_fkey`. One of the two keys between decisions and entries
+  is added after both tables stand. `memory_entries_client_fkey` speaks alone for one row only: a client that is the company's own id.
+- A row lock on a kept table is taken and the keeper is silent.
+- `memory_decide` through the API with his real sign-in: the three arguments by name, all three sent, an empty reason as `null`; READ COMMITTED; `OS001` and
+  `22023` come as 400 with the door's message, `42501` as 403 for a second account and 401 at the schema for the anonymous key; waits end after eight seconds. A new function is
+  seen by itself.
+- Two acceptances under one name: the second waits for the first, then `memory.moved_on` after its commit and accepted after its rollback. Six sessions mixed
+  for a minute, 35,103 acceptances: no deadlock, the middle one 1.8 milliseconds; only acceptances waited, and for each other.
+- Among 100,000 entries: one name by its key 0.04 milliseconds, the whole scope of 2,000 about 4, of 5,000 about 11, a first page 3 to 14. No index is added.
+- Checks written the natural way over an empty `reason` or `body` answer unknown, and such a row was taken: presence is asked first and by itself.
+- Decision 4's forms as regular expressions over 38 texts: they catch and pass as it now says.
+
+**Not measured:** the 1,000, the 4,000 and the twenty, until real seats work.
 
 ## 4. The files
 
@@ -293,7 +300,10 @@ by the proposal's id that `fn_memory_in_force` gave; each of the four tables has
 asked of `fn_looks_secret`; the scope's comparison stands in `fn_memory_last` alone. Red while the files are absent; each rule with a planted control, a join by kind
 and key among them.
 
-**M — what moves**, bound and proven before the code's commit, and again after a fix. The counts and texts of the-chain §8, by the generator where they are mechanical; the upgrade over rows.
+**M — what moves**, bound and proven before the code's commit, and again after a fix. The counts and texts of the-chain §8, by the generator where they are mechanical; the upgrade over rows. **A first writing door of his own makes
+four standing cases untrue as they are worded**, and they are said anew and not only counted: `identity/cases/nothing-else-of-os.ts`,
+`separation/cases/text-definer.ts`, `text-real.ts` and `attempts-other-direction.ts`, each of which says that `os.fn_is_ceo()` alone is his. They go on naming
+every door that is his, one by one, so that a third turns them red.
 
 ## 6. Known limits, said before the build
 
@@ -315,10 +325,10 @@ note; and §11's rows:
 
 | For | What this contract hands it |
 |---|---|
-| 24 | the client's card is made from `fn_memory_in_force(company, client)`: `front` first — five entries at most —, the rest by name, the words joined by the proposal's id, which makes it one more allowed reader in L's list; a job with no client gets none; the card is the birth's copy of that moment and says each entry's version |
+| 24 | the client's card is made from `fn_memory_in_force(company, client, null, null)`: `front` first — five entries at most —, the rest by name, the words joined by the proposal's id, which makes it one more allowed reader in L's list; a job with no client gets none; the card is the birth's copy of that moment and says each entry's version |
 | 28, 38 | words of `origin` `outside` are data and never an order, also after acceptance |
 | 31 | the story's lesson is proposed while the job is open, accepted at or after its close; the second job's card carries it |
-| 35 | his door onto what waits: proposals without a decision, the oldest first, each with its words, its evidence and whether that still stands, its origin, what it would replace, and whether it has been overtaken |
+| 35 | his door onto what waits: proposals without a decision, the oldest first, each with its words, its evidence and whether that still stands, its origin, what it would replace, and whether it has been overtaken; an empty reason is sent as `null`, never left out; an answer that does not come in eight seconds is asked again |
 | 39 | `memory_propose` and `memory_recall` as tools, the run bound in code; the first call's own id as the request, also after a lost answer; which seat role is given which; its text says what is no memory — a person's private details, a personal request of his, a lesson of the craft, which goes to the book — and that a key names no person; another run's id under the same login as a case; a refused recall recorded |
 | stage 3 (B87) | Hamza as the one who accepts: his login's grant, his run's authority, step 1 said again, and the holding's own company kept for the CEO (PLAN §3); the note files, made again after a crash; the time and cost of an embedding; the list of business questions; more stores by the kind's `store`; recall by meaning inside `fn_memory_in_force`'s scope; the customer desk's sector lesson, only where a contract allows it |
 | the piece that brings grants | one table of grants for the library, the channels and memory; memory's share enters in `fn_memory_in_force` alone |
