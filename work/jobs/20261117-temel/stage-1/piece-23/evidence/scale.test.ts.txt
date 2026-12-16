@@ -1,0 +1,181 @@
+// Bench hand: cost of piece 23's doors. Not part of the repository.
+import { writeFileSync } from "node:fs";
+import { it, expect } from "vitest";
+const F = "/home/dxb/DxB Global OS/foundation/tests";
+const { stage, call } = await import(F + "/runs/fixtures/stage.ts");
+const { open, addClient, read, offer } = await import(F + "/memory/fixtures/doors.ts");
+
+const OUT = process.env.OUT!;
+const lines: string[] = [];
+const say = (s: string) => { lines.push(s); writeFileSync(OUT, lines.join("\n") + "\n"); };
+const TIMES = 20, WARM = 3;
+
+function stats(took: number[]) {
+  const s = [...took].sort((a, b) => a - b);
+  return { med: (s[9] + s[10]) / 2, worst: s[s.length - 1] };
+}
+async function timed(c: any, sql: string, values: unknown[], tx: boolean) {
+  const took: number[] = []; let rows = 0; let err = "";
+  for (let i = 0; i < WARM + TIMES; i++) {
+    if (tx) await c.query("begin");
+    const t = performance.now();
+    try { rows = (await c.query(sql, values)).rows.length; } catch (e: any) { err = (e.code ?? "") + " " + String(e.message).slice(0, 90); }
+    const d = performance.now() - t;
+    if (tx) await c.query("rollback");
+    if (i >= WARM) took.push(d);
+  }
+  return { ...stats(took), rows, err };
+}
+const temp = async (w: any) => Number((await w.reader.query(
+  "select temp_bytes from pg_stat_database where datname = current_database()")).rows[0].temp_bytes);
+
+let seat: any = null; let had = 0; let other: any = null;
+async function grow(w: any, n: number) {
+  const client = w.client;
+  if (!seat) { seat = await open(w, client); other = await open(w, client); }
+  const s = seat;
+  const t0 = performance.now();
+  await w.owner.query("begin");
+  // names 1..n; kind alternates; every 100th name has 20 versions.
+  await w.owner.query(`create temp table seedv on commit drop as
+    select gen_random_uuid() as pid, n, case when n % 2 = 0 then 'client-material' else 'client-fact' end as kind,
+      'name-' || lpad(n::text, 6, '0') as key, v
+    from generate_series($2::int + 1, $1::int) n, lateral generate_series(1, case when n % 100 = 0 then 20 else 1 end) v`, [n, had]);
+  await w.owner.query(`insert into os.memory_proposals (id, job_id, part_id, run_id, request_id, proposed_by, company_id, client_id,
+      kind, front, key, base, replaces, withdraws, headline, body, origin, evidence, proposed_at)
+    select pid, $1, $2, $3, gen_random_uuid(), $4, $5, $6, kind, false, key, v - 1, v - 1, false,
+      'Fact ' || n || ' v' || v, rpad('Fact ' || n || ' ' || md5(n::text || v), 4000, ' about the client and its brand ' || md5(v::text || n)), 'inside', 1, now()
+    from seedv`, [s.job, s.part, s.run, w.worker, w.company, client]);
+  await w.owner.query(`insert into os.memory_decisions (proposal_id, proposed_by, accepted, decided_by, reason, decided_at)
+    select pid, $1, true, $2, null, now() from seedv`, [w.worker, w.actor]);
+  await w.owner.query(`insert into os.memory_entries (proposal_id, accepted, company_id, client_id, kind, key, base, version)
+    select pid, true, $1, $2, kind, key, v - 1, v from seedv order by n, v`, [w.company, client]);
+  await w.owner.query("commit");
+  await w.owner.query("analyze os.memory_proposals; analyze os.memory_decisions; analyze os.memory_entries");
+  had = n;
+  say(`seeded scope ${n}: ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+  return s;
+}
+
+async function measureScope(w: any, n: number) {
+  const s = await grow(w, n);
+  const name = (k: number) => "name-" + String(k).padStart(6, "0");
+  const kindOf = (k: number) => (k % 2 === 0 ? "client-material" : "client-fact");
+  const v20 = 100; // has 20 versions
+  const mid = Math.floor(n / 2) | 1; // odd: client-fact; middle of fact list is ~ quarter of whole; use material too
+  const lastKey = n % 2 === 0 ? n : n - 1; // last client-material name
+  const before = await temp(w);
+  say(`\n### Scope ${n} names\n\n| Call | rows | median ms | worst ms | note |\n|---|---|---|---|---|`);
+  const row = async (label: string, q: [string, unknown[]], tx = true, c = w.engine) => {
+    const r = await timed(c, q[0], q[1], tx);
+    say(`| ${label} | ${r.rows} | ${r.med.toFixed(2)} | ${r.worst.toFixed(2)} | ${r.err} |`);
+    return r;
+  };
+  await row("recall one name (v20)", read(s.run, kindOf(v20), name(v20), null));
+  await row("recall one name (v1)", read(s.run, kindOf(3), name(3), null));
+  await row("list, first page", read(s.run, null, null, null));
+  await row("list, page from the middle (fact)", read(s.run, null, null, "client-fact/" + name(mid)));
+  await row("list, page from the middle (material)", read(s.run, null, null, "client-material/" + name(Math.floor(n / 2) & ~1 || 2)));
+  await row("list, page after the last", read(s.run, null, null, "client-material/" + name(lastKey)));
+  await row("list of one kind (material), first page", read(s.run, "client-material", null, null));
+  await row("list of one kind (fact), first page", read(s.run, "client-fact", null, null));
+  const prose = ("The client prefers deep blue for every printed item and asks that the logo keep its clear space. ").repeat(42).slice(0, 4000).trimEnd();
+  await row("propose new name, body 4000", offer(w, s.run, { kind: "client-fact", key: "brand-new-name", body: prose, headline: "A new fact" }));
+  await row("propose replacing v20 name, body 4000", offer(w, s.run, { kind: kindOf(v20), key: name(v20), replaces: 20, body: prose, headline: "Changed fact" }));
+  await row("propose new name, body '1 ' x2000 (slow net)", offer(w, s.run, { kind: "client-fact", key: "brand-new-name", body: "1 ".repeat(2000).trimEnd(), headline: "A new fact" }));
+  await row("OTHER JOB of same client: recall one name", read(other.run, kindOf(v20), name(v20), null));
+  await row("OTHER JOB: list, first page", read(other.run, null, null, null));
+  await row("OTHER JOB: propose new name, body 4000", offer(w, other.run, { kind: "client-fact", key: "brand-new-name", body: prose, headline: "A new fact" }));
+  await row("OTHER JOB: propose replacing v20 name", offer(w, other.run, { kind: kindOf(v20), key: name(v20), replaces: 20, body: prose, headline: "Changed fact" }));
+  await row("OTHER JOB: propose, body '1 ' x2000", offer(w, other.run, { kind: "client-fact", key: "brand-new-name", body: "1 ".repeat(2000).trimEnd(), headline: "A new fact" }));
+  await new Promise((r) => setTimeout(r, 1500));
+  say(`\ntemporary bytes written during all scope ${n} measurements: ${(await temp(w)) - before}`);
+  const one = await temp(w);
+  const [lsql, lv] = read(s.run, null, null, null);
+  for (let i = 0; i < 3; i++) { await w.engine.query("begin"); await w.engine.query(lsql, lv); await w.engine.query("rollback"); }
+  await new Promise((r) => setTimeout(r, 1500));
+  say(`temporary bytes per single first-page list call (3 calls / 3): ${((await temp(w)) - one) / 3}`);
+  const one2 = await temp(w);
+  const [osql, ov] = offer(w, other.run, { kind: "client-fact", key: "brand-new-name", body: prose, headline: "A new fact" });
+  for (let i = 0; i < 3; i++) { await w.engine.query("begin"); await w.engine.query(osql, ov); await w.engine.query("rollback"); }
+  await new Promise((r) => setTimeout(r, 1500));
+  say(`temporary bytes per single propose call (3 calls / 3): ${((await temp(w)) - one2) / 3}`);
+  return s;
+}
+
+async function lockWait(w: any, s: any) {
+  // While a list at the largest scope runs (autocommit), the owner asks for the job row FOR UPDATE.
+  const waits: number[] = []; const lists: number[] = [];
+  for (let i = 0; i < 8; i++) {
+    const [sql, v] = read(s.run, null, null, null);
+    const t = performance.now();
+    const p = w.engine.query(sql, v).then(() => lists.push(performance.now() - t));
+    await new Promise((r) => setTimeout(r, 3));
+    await w.owner.query("begin");
+    const t2 = performance.now();
+    await w.owner.query("select 1 from os.jobs where id = $1 for update", [s.job]);
+    waits.push(performance.now() - t2);
+    await w.owner.query("rollback");
+    await p;
+  }
+  say(`\nlock: list durations ms ${lists.map((x) => x.toFixed(1)).join(", ")}; owner FOR UPDATE waits ms ${waits.map((x) => x.toFixed(1)).join(", ")}`);
+}
+
+async function secrets(w: any) {
+  const rep = (u: string, len = 4000) => u.repeat(Math.ceil(len / u.length)).slice(0, len);
+  let digits = ""; let x = 12345;
+  for (let i = 0; i < 4000; i++) { x = (x * 1103515245 + 12345) % 2147483648; digits += String(x % 10); }
+  const tr = rep("Müşterimiz İstanbul'daki mağazası için lacivert ve beyaz renkleri tercih ediyor; logonun çevresinde boşluk kalmasını, şiir gibi sade bir dil kullanılmasını istiyor. ");
+  const en = rep("Our client prefers navy and white for the shop in Istanbul, wants clear space around the logo and asks for plain, warm language in every message. ");
+  const cases: [string, string][] = [
+    ["secret: repeated", rep("secret:")],
+    ["-----BEGIN  repeated", rep("-----BEGIN ")],
+    ["'4 ' repeated", rep("4 ")],
+    ["'1a' repeated", rep("1a")],
+    ["4,000 x '1'", "1".repeat(4000)],
+    ["4,000 pseudo-random digits", digits],
+    ["'4-' repeated", rep("4-")],
+    ["'1 ' repeated", rep("1 ")],
+    ["'1-' repeated", rep("1-")],
+    ["'5 ' repeated", rep("5 ")],
+    ["'7 ' repeated", rep("7 ")],
+    ["'8 ' repeated", rep("8 ")],
+    ["'12 ' repeated", rep("12 ")],
+    ["'4 1 ' repeated", rep("4 1 ")],
+    ["password + 3,900 blanks", "password " + " ".repeat(3900)],
+    ["password + 3,900 blanks + ':'", "password" + " ".repeat(3900) + ":"],
+    ["'password' repeated", rep("password")],
+    ["'api key:' repeated", rep("api key:")],
+    ["'secret key ' repeated", rep("secret key ")],
+    ["'a://a:' repeated", rep("a://a:")],
+    ["'a://' + 'a:' x1998", "a://" + rep("a:", 3996)],
+    ["'eyJaaaaaaaa.' repeated", rep("eyJaaaaaaaa.")],
+    ["'secret=' + 'x'x3993 (no digit)", "secret=" + "x".repeat(3993)],
+    ["'sk-' repeated", rep("sk-")],
+    ["Turkish prose", tr],
+    ["English prose", en],
+    ["40: secret: repeated", rep("secret:", 40)],
+    ["40: Turkish prose", tr.slice(0, 40)],
+    ["40: '4 ' repeated", rep("4 ", 40)],
+  ];
+  say(`\n### fn_looks_secret (as os_owner, autocommit)\n\n| Input | chars | answer | median ms | worst ms |\n|---|---|---|---|---|`);
+  for (const [label, text] of cases) {
+    const ans = (await w.owner.query("select os.fn_looks_secret($1) as r", [text])).rows[0].r;
+    const r = await timed(w.owner, "select os.fn_looks_secret($1) as r", [text], false);
+    say(`| ${label} | ${[...text].length} | ${ans} | ${r.med.toFixed(2)} | ${r.worst.toFixed(2)} |`);
+  }
+}
+
+it("memory cost", { timeout: 900_000 }, async () => {
+  // An earlier attempt on this instance committed the roots of serial 1; spend that serial.
+  for (let k = 0; k < Number(process.env.SKIP ?? 0); k++) await stage(async () => {}).catch(() => {});
+  await stage(async (w: any) => {
+    for (const c of [w.owner, w.engine, w.reader]) await c.query("set statement_timeout = '120s'");
+    say(`# piece 23 memory cost, ${new Date().toISOString()}; ${TIMES} timed calls after ${WARM} warm-ups; each door call in begin/rollback on os_engine`);
+    await secrets(w);
+    let s: any;
+    for (const n of [100, 2_000, 5_000, 100_000]) s = await measureScope(w, n);
+    await lockWait(w, s);
+    expect(lines.length).toBeGreaterThan(5);
+  });
+});

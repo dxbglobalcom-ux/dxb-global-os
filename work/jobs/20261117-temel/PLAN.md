@@ -31,7 +31,7 @@ the writing of jobs, parts and the law decided that this plan had left open (`st
 A sentence marked **[1i]** entered with the contract of stage 1's piece 21 on 2026-12-16, under the same order: the two
 words, *run* and *attempt*, and the lease counted in the engine's looks.
 A sentence marked **[1j]** entered with the contract of stage 1's piece 22 on 2026-12-16, under the same order: how a
-worker asks its desk, and that no other desk can be named.
+worker asks its desk, and that no other desk can be named. One marked **[1k]** entered with piece 23's the same day: whose memory a job reaches.
 
 ## 0. What this is, in one paragraph
 
@@ -588,6 +588,9 @@ decided and why. His own choice for an employee is never overwritten (N.11).
   cost of what remains on the hot path — the query's embedding — are measured; every entry carries company and
   client, and the recall applies the boundary of C. His personal requests never enter company memory (wishes §11).
   The stores behind the door are the V2 memory's (B87).
+  **[1k]** *Named adaptation, 2026-12-16, piece 23:* no door takes a client: whose memory it is, the run's job says, so another's cannot be offered for or asked
+  for, and "refused without a grant" is true of every one until one table of grants stands for the library, the channels and memory. The one read door hands a list of names too, for a
+  name nobody can learn opens nothing. What is learned is proposed while the job is open, and answered whenever he likes.
 - The desk is not memory. At a job's close, lessons are proposed into the book's notes or into memory.
 
 ### J. Money records
@@ -1722,6 +1725,8 @@ what was done with it is `stage-1/adapt-1c/WEIGHED.md` §2, and the text here is
   before its tests, its tests read, and its code audited by three at once — `stage-1/piece-22/SPEC.md` §9 to §12): the
   **[1j]** sentences of §2 D. The key that holds an entry to its run is the triple `(job, part, run)` on `os.runs`, in the place of the
   pair BUILD §11 had asked for.
+- z. **What [1k] decides** (the contract of stage 1's piece 23, 2026-12-16; the lead's, under the same order; read blind before its tests, its facts measured, its
+  tests read, and its code audited by three at once — `stage-1/piece-23/SPEC.md` §9 and §10): the **[1k]** sentences of §2 I.
 
 Not asked now: the order of the board's rows on these stages — `reorder/ORDER.md` stands as he approved it.
 
@@ -1779,6 +1784,7 @@ company database still stood is read as a duty of the company's first install.
 | 20 | what jobs, parts and the law leave open **[1h]**: a wait ended by whoever asks; a job delivered with no mandatory part; what a repaired failure left blocked, woken by nobody; code of the owner's that writes the right event and then the status; a part or a dependency opened wrongly; a part of an ended job still `working` | pieces 24 to 27 for the waits; 30 and 40 for the checks a class fixes; 33 and 40 for what a failure left behind; stage 2 for corrections, cancelling and the stop; stage 5 for a second authority over the status | each as `stage-1/piece-20/SPEC.md` §7 and §8 have it |
 | 21 | what runs and the claim leave open **[1i]** (SPEC §7): a runner that renews for a dead seat keeps the part; the database ends a run, not a process; a claim whose answer was lost is a loss four looks later; a provider that is down burns a part's three losses; a ready part nobody can take raises nothing | 32 and 39 for the runner; 33 for the process, the standing part and its alert; 37 for the provider; the watcher, stage 2 |
 | 22 | what the desk leaves open **[1j]** (SPEC §7): it holds what was written, not what is true; a secret written there stays; a decision that comes or is withdrawn after a worker read its slice reaches it only if it asks again; on a part that needs hundreds most results are reached by pages; the budget and the lengths are starting values, unmeasured | 40 for what changed under a worker and for what is true; 38 for the outside words, the pages and the budget; 39 for the tool's answer; groups, stage 2 |
+| 23 | what memory leaves open **[1k]** (SPEC §6): the net catches what looks like a secret, not every one; whose private matter a sentence is, no code reads; a person's words stay until the erasure's door; a page of a list reads its whole scope; a fact he tells outside any job, his own correction of an entry and the nightly dream have no way in yet | 39 for what a seat is told is no memory; 35 for what he must see before he answers; the erasure's door; B87 |
 
 ## 13. What the board's rows ask since the scan, and where each lands [1b]
 

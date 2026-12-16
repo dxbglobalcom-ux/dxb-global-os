@@ -1,7 +1,7 @@
 # The chain and its discipline
 
 How the holding's database gets its structure, and how we know it is what the files say. True of the tree at
-the commits of stage 1's piece 22 (2026-12-16): stage 0 after its audit's fixes, and stage 1's chain files — `0008`, principals; `0009`, his sign-in; `0010` and `0011`, the holding's shape, with the first three vocabularies; `0012` and `0013`, who works, the menu and the register — `0012` the first file that changes a table holding rows; `0014`, what stands fixed, the first file that hangs a trigger; `0015`, the events, the alerts and the fourth vocabulary; `0016`, jobs, parts and the law; `0017`, runs and the claim, the first doors through which a worker acts; `0018`, the desk — eighteen schema files, twenty-seven functions, four vocabularies. Where this text and the locked
+the commits of stage 1's piece 23 (2026-12-16): stage 0 after its audit's fixes, and stage 1's chain files — `0008`, principals; `0009`, his sign-in; `0010` and `0011`, the holding's shape, with the first three vocabularies; `0012` and `0013`, who works, the menu and the register — `0012` the first file that changes a table holding rows; `0014`, what stands fixed, the first file that hangs a trigger; `0015`, the events, the alerts and the fourth vocabulary; `0016`, jobs, parts and the law; `0017`, runs and the claim, the first doors through which a worker acts; `0018`, the desk; `0019`, memory, with the fifth vocabulary and the first door of his that writes — nineteen schema files, thirty-three functions, five vocabularies. Where this text and the locked
 tests disagree, the tests bind and this text is corrected.
 
 ## 1. What the chain is
@@ -218,6 +218,16 @@ role reads the catalogue.
 - **A row is named by its number on its own desk, never by an id of the whole system**: `os.desk_entries` is keyed
   `(job_id, number)`, every look-up carries the run's own job, and what another desk has is answered with the words for what does
   not exist. What is in force is read from the record — no newer row replaces it and it does not close — and stored nowhere.
+- **Whose a row is, is compared in one place.** Every reading of memory stands on `os.fn_memory_last` (since `0019`): company equal, client equal or both
+  absent, in the null-safe way. No door takes a client or a company as an argument: the run's job says it. A column `scope_id`, the client or else
+  the company, carries what a nullable client cannot: a unique and a key without an empty member.
+- **Two tables that must stand together hold each other by keys**: the one written second closes the pair by a key that is deferrable, initially
+  deferred (`memory_decisions_entry_fkey`), refused at the commit. One of the two is added after both tables stand.
+- **A door of his** is granted to `authenticated`, asks `os.fn_is_ceo()` before anything else, and takes nothing a run says. The data API answers earlier than the door for a
+  missing argument or a malformed one; every argument is sent, an empty one as `null`; of a list of calls it hands the door the first and drops the rest without a
+  word; a GET is refused; a wait ends after eight seconds (measured, `work/jobs/20261117-temel/stage-1/piece-23/evidence/BENCH-report.md`).
+- **Words that are kept for good are looked at first**: `os.fn_looks_secret` over each text, and U+E0000 to U+E007F, which show nothing and are read by a model, refused.
+- **The order of locks goes on**: after the run's, a proposal's, then a client's or a company's; `os.memory_decide` alone takes these two.
 - **No text that can be long enters a sort or a materialized step**: the walk carries its length, the row handed is read by its key
   (`os.desk_read`; measured, `work/jobs/20261117-temel/stage-1/piece-22/evidence/scale.md`).
 - **The wake is `NOTIFY os_wake`**, the bare statement — never `pg_notify()`, which is refused where PUBLIC's
@@ -237,9 +247,8 @@ refuses a table that is no ordinary table of `os`, is not marked, or has a refer
 adds the rows that are not there, changes those that read differently (as text, byte by byte), removes those
 whose key the file does not hold (`[]` empties the table) and proves the table equal to its file before it
 commits. Columns the file does not name are the table's own. *His policy:* seeded once by a schema file; it has
-no file here, and the pass touches no table that has none. `db/reference/` holds four vocabularies — since piece
-17 `relationship_kinds`, `platforms`, `channel_kinds`; since piece 19 `event_types`, empty until `0016` and
-since then thirteen words, the moves of a job and of a part: a word arrives with the door that writes it — beside its `.gitkeep`, which stays. **A word a kept row names cannot leave**: an event's key onto
+no file here, and the pass touches no table that has none. `db/reference/` holds five vocabularies — since piece 17 `relationship_kinds`, `platforms`, `channel_kinds`; since piece 19 `event_types`, empty until `0016` and
+since then thirteen words, the moves of a job and of a part, and since `0019` three of memory; since piece 23 `memory_kinds`: a word arrives with the door that writes it — beside its `.gitkeep`, which stays. **A word a kept row names cannot leave**: an event's key onto
 its word refuses the removal, the pass fails loudly (`CHAIN_RED reference-failed`) and the table keeps its rows. On a clean build a
 vocabulary is empty while schema files run — the pass comes after them; on an upgrade it holds what an earlier
 run gave — so **no schema file relies on a row the reference pass gives, and none seeds a row that names one**. A row the schema itself names (`client`; `mail` and `web`, in a check) is not the file's to drop: taken out
@@ -254,14 +263,14 @@ From the files, and from the catalogue of a fresh instance read 2026-12-08 (Post
 | Role | What it is | What it holds |
 |---|---|---|
 | `os_owner` | no login, no attribute, member of nothing | owns `os`, `os_clock` and all that stands in them. Outside them: INSERT on `realtime.messages`, granted by that table's owner, under two INSERT policies that name it — nothing else. Its default privileges give PUBLIC no EXECUTE and no USAGE on a type. |
-| `os_engine` | login | USAGE on `os`; EXECUTE on `os.liveness_beat()`, on `os.fn_actor()` and on the nine doors of runs — `engine_start()`, `engine_sweep(bigint)`, `run_claim(text, bigint)`, `run_renew(uuid)`, `run_end(uuid, text)`, `attempt_start(uuid, uuid, uuid)`, `attempt_end(uuid, text, text, bigint, bigint, bigint, bigint, numeric, text)`, `call_start(uuid, uuid)`, `call_end(uuid, text, text)` — and the four of the desk — `desk_write(uuid, uuid, text, uuid, text, text, integer, boolean, integer[], text[], text[])`, `desk_read(uuid, integer)`, `desk_headlines(uuid, text, integer)`, `desk_open(uuid, integer)`; and eighteen rights in `os_clock`: USAGE on the schema · `version` SELECT, UPDATE of `cron_on` and of `flow_on` · `queue` SELECT, INSERT, UPDATE · `schedule` SELECT · `job_common` SELECT, INSERT, UPDATE, DELETE · `job` SELECT, INSERT, UPDATE · `job_dependency` SELECT, DELETE · EXECUTE on `create_queue(text, jsonb)` |
+| `os_engine` | login | USAGE on `os`; EXECUTE on `os.liveness_beat()`, on `os.fn_actor()` and on the nine doors of runs — `engine_start()`, `engine_sweep(bigint)`, `run_claim(text, bigint)`, `run_renew(uuid)`, `run_end(uuid, text)`, `attempt_start(uuid, uuid, uuid)`, `attempt_end(uuid, text, text, bigint, bigint, bigint, bigint, numeric, text)`, `call_start(uuid, uuid)`, `call_end(uuid, text, text)` — and the four of the desk — `desk_write(uuid, uuid, text, uuid, text, text, integer, boolean, integer[], text[], text[])`, `desk_read(uuid, integer)`, `desk_headlines(uuid, text, integer)`, `desk_open(uuid, integer)` — and the two of memory — `memory_propose(uuid, uuid, text, text, integer, boolean, text, text, text, integer)`, `memory_recall(uuid, text, text, text)`; and eighteen rights in `os_clock`: USAGE on the schema · `version` SELECT, UPDATE of `cron_on` and of `flow_on` · `queue` SELECT, INSERT, UPDATE · `schedule` SELECT · `job_common` SELECT, INSERT, UPDATE, DELETE · `job` SELECT, INSERT, UPDATE · `job_dependency` SELECT, DELETE · EXECUTE on `create_queue(text, jsonb)` |
 | `os_executor`, `os_intake` | logins | USAGE on `os`; EXECUTE on `os.liveness_beat()` and on `os.fn_actor()` |
 | `os_reader` | login | nothing |
-| `authenticated` | the platform's role of every signed-in client — not a chain role | USAGE on `os`; EXECUTE on `os.fn_is_ceo()`; no table, no view, no other door. `anon` and `service_role` hold nothing and are refused at the schema. The installer is a member of `authenticated` with INHERIT and so holds the same EXECUTE: as itself it is answered `false`. |
+| `authenticated` | the platform's role of every signed-in client — not a chain role | USAGE on `os`; EXECUTE on `os.fn_is_ceo()` and, since `0019`, on `os.memory_decide(uuid, boolean, text)`; no table, no view, no other door. `anon` and `service_role` hold nothing and are refused at the schema. The installer is a member of `authenticated` with INHERIT and so holds the same EXECUTE: as itself it is answered `false`. |
 
 The four logins have no attribute but LOGIN and are members of nothing. No login is granted a table of `os`: a
 table is reached through a door. The doors of doors — `os.broadcast(text, text, jsonb)`, `os.fn_look`,
-`os.fn_event`, `os.job_transition`, `os.part_transition`, `os.fn_run_may_act`, `os.fn_run_over`, `os.fn_desk_write` — are granted to no
+`os.fn_event`, `os.job_transition`, `os.part_transition`, `os.fn_run_may_act`, `os.fn_run_over`, `os.fn_desk_write`, `os.fn_memory_last`, `os.fn_memory_in_force`, `os.fn_looks_secret` — are granted to no
 one; doors call them. A service reaches only the runs it opened (`run.not_yours`); two runners under one login are
 one principal to the database. Each of the four logins has a row in `os.principals`. `os.fn_actor()` answers a session's principal, or NULL: on a
 session of one of the platform's two logins — the data API's (`authenticator`) and the broadcast service's
@@ -374,7 +383,7 @@ says a secret is never written), the extensions with their versions and schemas,
 3. **Upgraded equals clean, with its rows.** The chain as the anchor holds it is built on a new instance;
    `foundation/tests/upgrade/real/rows.sql` is given; `chain up` delivers today's chain; the same three committed
    texts are equal and the rows are kept. The anchor holds seven schema files; the delivery applies the files after
-   them — today `0008`, which seeds five rows, `0009`, `0010`, which seeds one, `0011`, `0012`, which adds a column to the table `0008` filled, `0013`, `0014`, `0015`, `0016`, `0017` and `0018` (`applied=11`); the rows' texts print the positions of the events' and the desk readings' sequences. That the rows after it are *exactly* the expected ones — none
+   them — today `0008`, which seeds five rows, `0009`, `0010`, which seeds one, `0011`, `0012`, which adds a column to the table `0008` filled, `0013`, `0014`, `0015`, `0016`, `0017`, `0018` and `0019` (`applied=12`); the rows' texts print the positions of the events', the desk readings' and the memory readings' sequences. That the rows after it are *exactly* the expected ones — none
    missing, none extra, no earlier value changed — is judged by locked cases against hand-written texts
    (`foundation/tests/principals/`, lock `piece-15`), not by this proof, which holds that earlier rows are kept. The proof's parts, and its ways to
    go red, are locked on two revisions of a fixture chain.
@@ -404,11 +413,10 @@ says a secret is never written), the extensions with their versions and schemas,
    for "the chain as it stood at file N" — the principals' anchor, the bench's first eight, the identity's first
    nine — keep an empty `reference/`; the workers' root of the chain at file 11 (`foundation/tests/workers/`, piece 18) is
    the first that stands after the vocabularies and lists its three by name, as it lists its schema and function
-   files, so that a later piece's file does not reach it; the tells' roots at files 15, 16 and 17
+   files, so that a later piece's file does not reach it; the tells' roots at files 15 to 18
    (`foundation/tests/tells/`) list theirs too, and one that stands before a function file changed carries that file
    as it stood (`tells/fixtures/at-file-16/`: the three law doors before `0017`). A delivery over a root applies the
-   files after it, and each new file moves its count — the anchor's in §7; `applied=7` over file 11, `3` over file
-   15, `2` over file 16, `0018` alone over file 17. The fixture chains own names in `os` a real file must not take: `kinds`,
+   files after it, and each new file moves its count — the anchor's in §7; `applied=8` over file 11, `4` over file 15, `3` over file 16, `2` over file 17, `0019` alone over file 18. The fixture chains own names in `os` a real file must not take: `kinds`,
    `widgets` (called `parts` until piece 20 needed the name), `widgets_view`, `notes`, `ticket_seq`, the type `mood`, `next_ticket`, `widgets_touch`, the domain `code`, the
    collation `bytes`, the function `count_widgets`. With a relation, a function or a type: the
    auditor's lists (`foundation/tests/auditor/fixtures/the-lists.ts`, its functions in `the-routines.ts`) — and, with an ordinary table, a planted row
@@ -421,7 +429,7 @@ says a secret is never written), the extensions with their versions and schemas,
    `foundation/tests/principals/` (lock `piece-15`, made again): the count its upgrade case spells
    (`applied=<files after the anchor's seven> standing=<all>`), and — when the file seeds or changes rows — the
    three texts of `principals/expected/`: the rows after a clean build, the rows after the upgrade, and their
-   difference, which is always counted from the anchor's chain, not from the file before. With a door: the fixture chains drop it first (`dropTheRealChainsDoors`) — unless a schema file's own object rests on it (a policy on `os.fn_is_ceo()`: the drop is refused, `2BP01`, and left alone the door is an orphan of the fixture chain); such a door, and every door it calls, is carried by the fixture chains instead, read from `db/functions` as the real schema files are (`REAL_FUNCTION_FILES`: today `fn_actor.sql`, `fn_is_ceo.sql`, and the three guards `fn_fixed.sql`, `fn_keep.sql` and `fn_moved.sql`, on which triggers rest), and the fixture texts hold its lines; `dropTheRealChainsDoors` drops the others — today `os.broadcast`, `os.liveness_beat`, `os.fn_look`, `os.fn_event`, `os.job_transition`, `os.part_transition` the eleven doors of runs (`THE_RUN_DOORS`) and the five of the desk (`THE_DESK_DOORS`). With anything
+   difference, which is always counted from the anchor's chain, not from the file before. With a door: the fixture chains drop it first (`dropTheRealChainsDoors`) — unless a schema file's own object rests on it (a policy on `os.fn_is_ceo()`: the drop is refused, `2BP01`, and left alone the door is an orphan of the fixture chain); such a door, and every door it calls, is carried by the fixture chains instead, read from `db/functions` as the real schema files are (`REAL_FUNCTION_FILES`: today `fn_actor.sql`, `fn_is_ceo.sql`, and the three guards `fn_fixed.sql`, `fn_keep.sql` and `fn_moved.sql`, on which triggers rest), and the fixture texts hold its lines; `dropTheRealChainsDoors` drops the others — today `os.broadcast`, `os.liveness_beat`, `os.fn_look`, `os.fn_event`, `os.job_transition`, `os.part_transition` the eleven doors of runs (`THE_RUN_DOORS`) the five of the desk (`THE_DESK_DOORS`) and the six of memory (`THE_MEMORY_DOORS`). With anything
    outside the covered schemas: `real.outside.txt` and the fixtures' outside texts, and for each accepted line a
    case that reads that thing's final state. With a grant, an owner or a dependency across the line:
    `real.separation.txt`.
