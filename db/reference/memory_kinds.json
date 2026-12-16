@@ -1,0 +1,10 @@
+[
+  { "slug": "client-brand", "about": "client", "front": true, "store": "plain" },
+  { "slug": "client-dislikes", "about": "client", "front": true, "store": "plain" },
+  { "slug": "client-fact", "about": "client", "front": false, "store": "plain" },
+  { "slug": "client-identity", "about": "client", "front": true, "store": "plain" },
+  { "slug": "client-language", "about": "client", "front": true, "store": "plain" },
+  { "slug": "client-likes", "about": "client", "front": true, "store": "plain" },
+  { "slug": "client-material", "about": "client", "front": false, "store": "plain" },
+  { "slug": "company-fact", "about": "company", "front": false, "store": "plain" }
+]
