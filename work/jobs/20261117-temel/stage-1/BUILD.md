@@ -484,6 +484,24 @@ out; a seat asking for another client's desk; a write from a stale attempt.
 asking for a client's desk, refused; a seat on a client's job asking for the desk of the company's own job,
 refused without a grant.
 
+*Done 2026-12-16* (`piece-22/SPEC.md`: §9 to §11 what was found before the code, §12 the code's audit; tests `a65b357f`, `5e27e27f`,
+`7a5b96ac`, code `7e029fca`, corrected `c0021108`). Eighteen schema files, twenty-seven functions; three tables that never change, the
+four doors of the desk. **Two sentences above are read otherwise** (PLAN.md **[1j]**): the slice is asked by the run, and an entry is
+known by its number on its own desk, so another desk's is not refused but cannot be named — "a named input of another client's, left out" has no word here
+and goes to 26 with the artifact.
+**Before the code:** the contract read blind twice by Astra at max — eight A and ten B, then three A and ten B — and once by Opus 5.5 at max, one A
+and ten B; its facts measured on the bench. **The code:** Astra at high, 196 of 196 at the first run on the server.
+**The audit, three at once:** none found a road from one desk to another. Fable 5.2 at high, 7 minutes: one B. Sol at xhigh, 9 minutes: one A, weighed a B, and four B.
+Opus 5.5 at max, 38 minutes: four B, and the one that mattered most alone — a check that runs again was not told which of its own notes still stood,
+so an order that no longer held went on to the next worker. Also taken: a withdrawn decision said by no page; another service's call that waited
+for a job it had no right to; every body carried through the slice's sorts. 213 cases now, 49 of them red over the code as audited, all green over the corrected.
+**What a slice costs** (`evidence/scale.md`): about 3 ms on an ordinary desk; on one of 200,000 entries with 20,000 open items in force a quarter of a second for the
+owner, half of what it was, and under 4 ms for another worker.
+**The verdict** at `cee16e67`: the typecheck, `tools:test` 995 of 995, all twenty locks green at one commit in one run.
+**What it cost:** eight Astra sessions, 1.8 million tokens, and one that hung 56 minutes on its input before the runner was
+repaired; Sol once, 183 thousand; Fable 5.2 and Opus 5.5 once each as auditors; five hands that read and measured for the contract and the cases. **The generator** gave
+way twice on this piece's files — a `returns` on its own line, a backslash the snapshot writes twice — and is repaired: 597 lines moved in one call after it.
+
 **23 — memory's door and the plain store.** [F-h] One write door and one read door; one store of accepted entries,
 each with its company, client, kind and source job, found by exact key. A proposal by the job's master; acceptance
 on the bench by his principal — never by the proposer. A secret is refused; his personal requests have no kind to
