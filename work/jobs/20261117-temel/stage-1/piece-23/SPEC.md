@@ -65,7 +65,7 @@ any grant from one scope to another, the erasure of a person's data.
    | `own` | generated, `client_id is null`; key `memory_proposals_job_own_fkey (job_id, own)` onto `os.jobs (id, own)` |
    | `about` | generated: `company` where `client_id` is null, else `client` |
    | `kind` | `text not null`; key `memory_proposals_kind_fkey (kind, about)` onto `os.memory_kinds (slug, about)` |
-   | `key` | `text not null`, the exact name under its kind: 1 to 64 characters, small letters, digits and single hyphens between them (`memory_proposals_key_check`) |
+   | `key` | `text not null`, the exact name under its kind: 1 to 64 characters, `a-z`, digits and single hyphens between them (`memory_proposals_key_check`) |
    | `base` | `integer not null`, 0 or above (`memory_proposals_base_check`): the last version accepted under this name when it was proposed, **a withdrawing one counted**; 0 where the name never was. The door writes it, no caller |
    | `withdraws` | `boolean not null`: what stands under this name is no longer true and nothing takes its place; only with a `base` above 0 (`memory_proposals_withdraws_check`) |
    | `headline` | `text not null`, one line, in form as piece 22's decision 1 says it (`memory_proposals_headline_check`) |
@@ -117,7 +117,7 @@ any grant from one scope to another, the erasure of a person's data.
    | 1 | `-----BEGIN `, at most 40 capitals, digits and spaces, `PRIVATE KEY` |
    | 2 | at a word start `sk-`, `sk_live_`, `sk_test_`, `rk_live_`, `ghp_`, `gho_`, `ghs_`, `github_pat_`, `glpat-`, `xoxb-`, `xoxp-`, `AIza`, `whsec_`, then 16 or more of `A-Z a-z 0-9 _ -`; or `AKIA` and 16 of `A-Z 0-9` |
    | 3 | at a word start `eyJ` and 8 or more of `A-Z a-z 0-9 _ -`, a dot, 8 or more of them, a dot, 8 or more of them |
-   | 4 | a scheme and `://`, then characters other than white space, `/`, `:` and `@`, a `:`, characters other than white space, `/` and `@`, an `@` |
+   | 4 | a scheme and `://`, then none or more characters other than white space, `/`, `:` and `@`, a `:`, one or more characters other than white space, `/` and `@`, an `@`: a password alone is caught too |
    | 5 | at a word start `password`, `passwd`, `pwd`, `parola` or `şifre`, then at most 6 letters (a Turkish ending), blanks or none, `:` or `=`, blanks or none, 6 or more characters that are no white space |
    | 6 | at a word start `secret`, `api key`, `access token` or `auth token` — between two words a blank, `_`, `-` or nothing —, then as in 5, and the value holds a digit |
    | 7 | a longest run of digits with single blanks or hyphens between them, not after a `+`, of 13 to 19 digits, the first 3 to 6, that passes the card checksum |
@@ -149,6 +149,8 @@ any grant from one scope to another, the erasure of a person's data.
    company's, the scope says the client too, and no member can be empty; `memory_entries_client_fkey (proposal_id, client_id)` onto
    `memory_proposals_client_key`; `memory_entries_before_fkey (scope_id, kind, key, before)` onto the unique
    `memory_entries_version_key (scope_id, kind, key, version)`.
+   - The two uniques on the proposals, in this order: `memory_proposals_place_key (id, company_id, scope_id, kind, key, base)`,
+     `memory_proposals_client_key (id, client_id)`.
    - So the versions under one name are 1, 2, 3 without a gap or a branch, and what was proposed against an older one can never
      be written — for the owner of the tables too.
    - **What is in force under a name is its last version, unless that one withdraws.** Read, not stored (piece 22,
@@ -187,7 +189,8 @@ any grant from one scope to another, the erasure of a person's data.
      more. A list with nothing more to show has no row. **Who pages to the end has seen every name that stood all that time,
      each once**; one accepted meanwhile before the place he had reached is not shown, and he begins again who must have it.
      **Why lists in the read door [choice]:** recall is by exact name, and a name nobody can learn opens nothing.
-   - Any other shape, and a kind that is in no row of the vocabulary: `22023`.
+   - **Empty is NULL, here and in every door of this piece**; an empty text is a wrong shape. A `wanted_key` that is not in the form of a
+     `key`, any other shape, and a kind that is in no row of the vocabulary: `22023`.
    - The order is the desk's: the shape; the isolation; who calls; the run's job and opener; the job's row; `fn_run_may_act`;
      the reading. So a job that ends meanwhile waits, and its worker is not handed what was accepted after its right ended.
    - **Every run of the job may recall [choice]**, a check's and one without an agent too: what it reaches is its own job's
@@ -209,7 +212,7 @@ any grant from one scope to another, the erasure of a person's data.
 12. **All four tables are kept whole**, `os.fn_keep` before update, delete and truncate, `enable always`. Every key is ON
     DELETE RESTRICT. Every check answers true or false and never unknown.
 13. **The events** carry `{"proposal": <id>}`, and `memory.accepted` also `"version"`; never a word of the entry. Each is
-    written with the proposal's job, so it lies on that job's topic. `memory.proposed` names the run; the other two name him
+    written with the proposal's job, so it lies on that job's topic. `memory.proposed` names the proposer (`proposed_by`) as the actor, and the run; the other two name him
     as the actor and no run. No alert is raised: what waits for him is read from the rows (35).
 14. **Refusals** are `OS001`, the door's name, the rule's, then plain words without a row's value or the caller's text
     (piece 22, decision 16). The rules, eleven: `memory.not_the_owner`, `memory.request_reused`, `memory.no_such_kind`, `memory.front_is_short`,
