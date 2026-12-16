@@ -73,7 +73,7 @@ def active_goal(sid):
 
 
 def check_break(band):
-    if band == TRANSFER_AT:
+    if band >= TRANSFER_AT:
         timing = ("450000 context tokens reached. No new phase. At the first clean break, "
                   "hand over unfinished work to a fresh session. Do not wait for compaction.")
     elif band >= 60:
@@ -169,7 +169,7 @@ def handover_hint(sid, stack):
             if tokens < TRANSFER_AT:
                 marker.unlink(missing_ok=True)
                 return "", None
-            band = TRANSFER_AT
+            band = TRANSFER_AT + (tokens - TRANSFER_AT) // 50000 * 50000
             reading = f"{tokens} tokens (threshold {TRANSFER_AT})"
         else:
             if pct < 50:
@@ -239,9 +239,14 @@ def handle(client, data, registry):
         prompt = data.get("prompt")
         valid = isinstance(prompt, str) and 0 < len(prompt) <= 32768
         if client == "fable":
-            warning = fable_prompt(registry, owner, data.get("prompt_id"))
             refs = project_references(prompt, registry.root) if valid else ""
-            return "\n".join(filter(None, (warning, refs, registry.related(prompt) if valid else ""))), None
+            warning = ""
+            try:
+                warning = fable_prompt(registry, owner, data.get("prompt_id"))
+                related = registry.related(prompt) if valid else ""
+            except REGISTRY_ERRORS:
+                related = UNAVAILABLE
+            return "\n".join(filter(None, (warning, refs, related))), None
         if not valid:
             return
         unavailable = False
@@ -261,12 +266,6 @@ def handle(client, data, registry):
             return context[0], None
         if offered:
             context.append(FROZEN)
-        if active:
-            context.append("For assigned work, open dxb-team3 and register the job for handoff per continuity.md. "
-                           "Lead your assignment, delegate and verify. "
-                           "Check context between phases and during long turns.")
-        if active and level == "xhigh":
-            context.append("Keep management separate from writing. Use high for substantial writers.")
         if not unavailable:
             try:
                 if related := registry.related(prompt):

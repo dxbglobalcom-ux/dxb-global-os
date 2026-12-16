@@ -152,7 +152,7 @@ class Jobs(HandoverCases, StandbyCases, unittest.TestCase):
                         tags="astra effort fable handoff memory shared".split())
         self.reg.update("claim", "customer", self.b, paths=["board"], tags=["memory", "client"])
         for prompt in ("Bir sistem kuruyorduk biz, ortak hafıza vesaire, operating sistemi için.",
-                       "Ortak hafızamız ne oldu?", "Shared memory", "Paylaşılan hafıza işi ne oldu?",
+                       "Tek bir ortak proje hafızası", "Ortak hafızamız ne oldu?", "Shared memory", "Paylaşılan hafıza işi ne oldu?",
                        "Fable’ın kotası bitti", "Fable’ın haftalık kotası bitti", "iş devri", "ortak bir hafıza"):
             for owner in (self.a, self.b):
                 result = self.event(owner, "UserPromptSubmit", prompt=prompt)

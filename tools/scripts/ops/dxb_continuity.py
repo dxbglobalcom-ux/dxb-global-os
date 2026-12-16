@@ -309,7 +309,7 @@ def lookup_words(prompt):
     # B87 is the holding's own memory. Only jobs explicitly tagged for it qualify.
     if re.search(r"\b(?:b ?87|v2 (?:(?:shared|ortak|paylasilan) )?(?:bir )?(?:memory|hafiza\w*|belle[kg]\w*))\b", text):
         required, extra = "b87", {"b87"}
-    elif re.search(r"\b(?:(?:ortak|paylasilan) (?:bir )?(?:hafiza|belle[kg])\w*|shared memory)\b", text):
+    elif re.search(r"\b(?:(?:ortak|paylasilan) (?:bir )?(?:proje )?(?:hafiza|belle[kg])\w*|shared (?:project )?memory)\b", text):
         required, extra = "memory", {"shared", "memory", "handoff"}
     elif re.search(r"\b(?:fable|claude|opus)(?: in| un| s)? (?:haftalik |weekly )?"
                    r"(?:kota\w*|limit(?:s|i\w*|ler\w*)?|quota)\b", text):

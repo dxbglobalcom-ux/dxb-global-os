@@ -63,6 +63,16 @@ class SharedProjectRecall(unittest.TestCase):
         for text in ("SYNTHETIC_", "Dijital ofis", "[Ortak]"):
             self.assertNotIn(text, result)
 
+    def test_named_project_precedes_incidental_text_hits(self):
+        for i in range(10):
+            self.write(f"work/jobs/20261214-abc-{i}/NOTES.md", "Saha denemeleri")
+        for file in ("Özet.md", "Rapor.md", "Maliyet.md"):
+            self.write(f"{MYCLAW}/{file}", "H9")
+        self.commit()
+        for topic in ("My clav", "H9"):
+            result = self.hints(f"{topic} saha denemeleri nasıl gidiyor?")
+            self.assertIn(f"{MYCLAW}/Maliyet.md", result)
+
     def test_turkish_titles_are_distinguishable(self):
         self.write(DESK, "# İş masası ve usta değişimi")
         self.write(MASTER, "# Usta ve iş sürekliliği")
@@ -111,6 +121,9 @@ class SharedProjectRecall(unittest.TestCase):
         self.write(plan, "SYNTHETIC_PLAN")
         self.write(build, "SYNTHETIC_BUILD")
         self.write(MASTER, "Ortak çalışma yöntemi")
+        self.write("work/Codex/2026-12-16 - Astra oturum kapasitesi/Özet.md", "Example")
+        proof = "work/jobs/20261207-cihaz-ciftligi/CHECKS.md"
+        self.write(proof, "Saha denemeleri")
         self.commit()
         for word in ("24. parça", "inşaat", "temel"):
             refs = self.hints(word)
@@ -118,7 +131,10 @@ class SharedProjectRecall(unittest.TestCase):
             self.assertIn(build, refs)
             self.assertNotIn("SYNTHETIC_", refs)
         self.assertIn(MASTER, self.hints("çalışma yöntemi"))
-        self.assertFalse(self.hints("bu konuda"))
+        for prompt in ("bu konuda", "Para ve iş nasıl gidiyor?", "Bu oturum neden yavaş?", "Temel olarak anlat"):
+            self.assertFalse(self.hints(prompt), prompt)
+        for prompt in ("cihaz çiftliği", "saha denemeleri"):
+            self.assertIn(proof, self.hints(prompt))
 
     def test_current_board_and_wishes_return_paths_only(self):
         self.write(BOARD, "| B83 | 2026-11-01 | PRIVATE_ROW_TEXT board/rows/B83.md |\n"

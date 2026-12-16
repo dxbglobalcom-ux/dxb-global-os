@@ -22,6 +22,13 @@ class HandoverCases:
                 self.assertIn("work/Codex/report", result)
                 self.assertNotIn("dxb-team3", result)
 
+    def test_fable_project_recall_survives_registry_loss(self):
+        with patch("dxb_session.project_references", return_value="work/Codex/report"), \
+                patch("dxb_session.fable_prompt", side_effect=sqlite3.Error):
+            result = self.event(self.b, "UserPromptSubmit", prompt="My clav")
+            self.assertIn("work/Codex/report", result)
+            self.assertIn("unavailable", result)
+
     def test_terminal_tokens_take_precedence_over_rounded_wide_percentage(self):
         for count in (449999, 450000, 450001, 11000):
             self.footer.write_text(json.dumps({"used_pct": 54 if count > 11000 else 1, "tokens": count}))
@@ -44,7 +51,7 @@ class HandoverCases:
         path = base / "2026/12/16" / f"rollout-example-{sid}.jsonl"
         path.parent.mkdir(parents=True)
         def record(n, window=828400):
-            meta = {"type": "session_meta", "payload": {"id": sid, "cwd": str(self.root)}}
+            meta = {"type": "session_meta", "payload": {"id": sid, "cwd": str(self.root / "work")}}
             info = {"model_context_window": window, "last_token_usage": {"total_tokens": n},
                     "total_token_usage": {"total_tokens": 2000000}}
             event = {"type": "event_msg", "payload": {"type": "token_count", "info": info}}
@@ -56,10 +63,14 @@ class HandoverCases:
             self.assertEqual("", self.event(self.a, "PostToolUse"))
             self.footer.unlink()
             record(450000)
+            with path.open("ab") as out:
+                out.write(b'{"type":"response_item","text":"' + b"x" * 2100000 + b'"}\n')
             self.assertEqual("", self.event(self.c, "PostToolUse"))
             self.assertIn("450000", self.event(self.a, "PostToolUse"))
             self.assertEqual("", self.event(self.a, "PostToolUse"))
             self.assertIn("No new phase", self.event(self.a, "Stop", stop_hook_active=False))
+            record(500000)
+            self.assertIn("450000", self.event(self.a, "PostToolUse"))
             record(12000)
             self.assertEqual("", self.event(self.a, "Stop", stop_hook_active=False))
             record(450001)
@@ -165,7 +176,8 @@ class HandoverCases:
         self.assertEqual("", self.event(self.a, "Stop", stop_hook_active=False))
         first = self.event(self.a, "UserPromptSubmit", prompt="Fix the service")
         self.assertNotIn("Handover pending", first)
-        self.assertIn("dxb-team3", first)
+        self.assertNotIn("dxb-team3", first)
+        self.assertNotIn("dxb-team3", self.event(self.a, "UserPromptSubmit", prompt="Neden böyle?"))
         self.footer.write_text('{"used_pct":50}')
         self.assertIn("threshold 50%", self.event(self.a, "PostToolUse"))
         self.footer.unlink()

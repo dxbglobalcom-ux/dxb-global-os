@@ -11,6 +11,19 @@ SESSIONS = Path.home() / ".codex/sessions"
 TRANSFER_AT = 450_000
 
 
+def _recent_lines(source, end):
+    """Scan backward in blocks, skipping oversized tool outputs even across block boundaries."""
+    remainder = b""
+    while end:
+        size = min(end, 131072)
+        end -= size
+        source.seek(end)
+        parts = (source.read(size) + remainder).split(b"\n")
+        remainder = parts[0][:32769]
+        yield from reversed(parts[1:])
+    yield remainder
+
+
 def thread_usage(sid):
     """The last token count measures occupancy. Lifetime usage includes prior turns."""
     try:
@@ -25,10 +38,9 @@ def thread_usage(sid):
                 return
             first = json.loads(source.readline(262144))
             meta = first["payload"]
-            if first["type"] != "session_meta" or meta["id"] != sid or Path(meta["cwd"]) != ROOT:
+            if first["type"] != "session_meta" or meta["id"] != sid or not Path(meta["cwd"]).resolve().is_relative_to(ROOT):
                 return
-            source.seek(max(0, info.st_size - 1048576))
-            for line in reversed(source.read(1048576).splitlines()):
+            for line in _recent_lines(source, info.st_size):
                 if b'"token_count"' not in line or len(line) > 32768:
                     continue
                 try:
