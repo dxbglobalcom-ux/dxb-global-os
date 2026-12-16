@@ -6,6 +6,8 @@ echo 100 > /proc/self/oom_score_adj 2>/dev/null
 [ "$(pnpm -s --dir "$R" foundation:instance status | tail -1)" = "INSTANCE_ABSENT" ] || { echo "MOVED_NOT_RUN the bench is taken"; exit 2; }
 files=("$@")
 [ ${#files[@]} -gt 0 ] || files=(
+  tells/the-memory-over-file-eighteen-on-a-fresh-instance tells/the-desk-over-file-seventeen-on-a-fresh-instance
+  identity/the-way-in-on-a-fresh-instance identity/without-the-bench desk/on-a-fresh-instance runs/on-a-fresh-instance
   snapshot/without-the-bench upgrade/without-the-bench outside/without-the-bench separation/without-the-bench
   snapshot/on-a-fresh-instance tells/the-claim-over-file-sixteen-on-a-fresh-instance tells/what-is-kept-on-a-fresh-instance tells/the-log-over-file-fifteen-on-a-fresh-instance
   auditor/on-a-fresh-instance tells/what-the-system-tells-on-a-fresh-instance outside/the-third-file-on-a-fresh-instance

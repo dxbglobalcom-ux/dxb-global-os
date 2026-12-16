@@ -31,7 +31,7 @@ any grant from one scope to another, the erasure of a person's data.
    file `db/reference/memory_kinds.json`. Columns: `slug text` the primary key, in the form of `relationship_kinds`' slug;
    `about text not null`, `client` or `company` (`memory_kinds_about_check`); `front boolean not null`, whether it belongs
    to the short front of a client's card, true only where `about` is `client` (`memory_kinds_front_check`); `store text not
-   null`, today only `plain` (`memory_kinds_store_check`). Unique `memory_kinds_about_key (slug, about)`.
+   null`, today only `plain` (`memory_kinds_store_check`). Unique `memory_kinds_about_key (slug, about, front)`.
 
    | `slug` | `about` | `front` | What |
    |---|---|---|---|
@@ -64,11 +64,12 @@ any grant from one scope to another, the erasure of a person's data.
    | `client_id` | `uuid`; key `memory_proposals_job_client_fkey (job_id, client_id)` onto `os.jobs (id, client_id)` |
    | `own` | generated, `client_id is null`; key `memory_proposals_job_own_fkey (job_id, own)` onto `os.jobs (id, own)` |
    | `about` | generated: `company` where `client_id` is null, else `client` |
-   | `kind` | `text not null`; key `memory_proposals_kind_fkey (kind, about)` onto `os.memory_kinds (slug, about)` |
+   | `kind`, `front` | `text not null`, `boolean not null`; key `memory_proposals_kind_fkey (kind, about, front)` onto `os.memory_kinds (slug, about, front)`; where `front` is true the `key` is `main` and the body at most 1,000 characters (`memory_proposals_front_check`) — for the owner of the tables too |
    | `key` | `text not null`, the exact name under its kind: 1 to 64 characters, `a-z`, digits and single hyphens between them (`memory_proposals_key_check`) |
    | `base` | `integer not null`, 0 or above (`memory_proposals_base_check`): the last version accepted under this name when it was proposed, **a withdrawing one counted**; 0 where the name never was. The door writes it, no caller |
+   | `replaces` | `integer not null`, 0 or `base` (`memory_proposals_replaces_check`): the version the proposer was shown in force, as the call said it. The same request asked again is compared with it, and no history is walked |
    | `withdraws` | `boolean not null`: what stands under this name is no longer true and nothing takes its place; only with a `base` above 0 (`memory_proposals_withdraws_check`) |
-   | `headline` | `text not null`, one line, in form as piece 22's decision 1 says it (`memory_proposals_headline_check`) |
+   | `headline` | `text not null`, one line, in form as piece 22's decision 1 says it (`memory_proposals_headline_check`). **None of the characters U+E0000 to U+E007F anywhere**, in a headline, a body or a reason: they show nothing on a screen and a model reads them; they cost three regions' flags |
    | `body` | `text`, not blank when given, at most 4,000 characters **[choice]**; empty where it withdraws (`memory_proposals_body_check`) |
    | `origin` | `text not null`, `inside` or `outside` (`memory_proposals_origin_check`): whether the words rest on a client's mail, the web or a video |
    | `evidence` | `integer not null`: the entry of this job's desk it rests on; key `memory_proposals_evidence_fkey (job_id, evidence)` onto `os.desk_entries (job_id, number)` |
@@ -115,18 +116,19 @@ any grant from one scope to another, the erasure of a person's data.
    | | Form |
    |---|---|
    | 1 | `-----BEGIN `, at most 40 capitals, digits and spaces, `PRIVATE KEY` |
-   | 2 | at a word start `sk-`, `sk_live_`, `sk_test_`, `rk_live_`, `ghp_`, `gho_`, `ghs_`, `github_pat_`, `glpat-`, `xoxb-`, `xoxp-`, `AIza`, `whsec_`, then 16 or more of `A-Z a-z 0-9 _ -`; or `AKIA` and 16 of `A-Z 0-9` |
+   | 2 | at a word start `sk-`, `sb_secret_`, `sk_live_`, `sk_test_`, `rk_live_`, `ghp_`, `gho_`, `ghs_`, `github_pat_`, `glpat-`, `xoxb-`, `xoxp-`, `AIza`, `whsec_`, then 16 or more of `A-Z a-z 0-9 _ -`; or `AKIA` and 16 of `A-Z 0-9` |
    | 3 | at a word start `eyJ` and 8 or more of `A-Z a-z 0-9 _ -`, a dot, 8 or more of them, a dot, 8 or more of them |
    | 4 | a scheme and `://`, then none or more characters other than white space, `/`, `:` and `@`, a `:`, one or more characters other than white space, `/` and `@`, an `@`: a password alone is caught too |
-   | 5 | at a word start `password`, `passwd`, `pwd`, `parola` or `şifre`, then at most 6 letters (a Turkish ending), blanks or none, `:` or `=`, blanks or none, 6 or more characters that are no white space |
-   | 6 | at a word start `secret`, `api key`, `access token` or `auth token` — between two words a blank, `_`, `-` or nothing —, then as in 5, and the value holds a digit |
-   | 7 | a longest run of digits with single blanks or hyphens between them, not after a `+`, of 13 to 19 digits, the first 3 to 6, that passes the card checksum |
+   | 5 | at a word start `password`, `passwd`, `pwd`, `passwort`, `kennwort`, `contraseña`, `mot de passe`, `senha`, `пароль`, `كلمة المرور`, `parola` or `şifre`, then at most 6 letters (an ending), one of `"`, `'`, `”`, `’` or none, blanks or none, `:` or `=`, blanks or none, 6 or more characters that are no white space |
+   | 6 | at a word start `secret`, `secret key`, `access key`, `api key`, `access token` or `auth token` — between two words a blank, `_`, `-` or nothing —, then as in 5, and the value holds a digit |
+   | 7 | in a longest run of digits with single blanks or hyphens between them, not after a `+`: a stretch of it that begins and ends where the run or one of its groups does, of 13 to 19 digits, the first 2 to 6 or 9, that passes the card checksum — so a card with its expiry or code behind it is caught |
 
-      *Letters* here are `A-Z a-z` and `ç Ç ğ Ğ ı İ ö Ö ş Ş ü Ü`, written out: the server's own classes know the first alone (measured); a
-   letter of another alphabet counts as a word start. *White space* is U+0009 to U+000D, U+0020 and U+00A0; a *blank* is U+0009, U+0020 or U+00A0.
-   In 5, `ş` is also `Ş`, and `i` also `İ`, `I` and `ı`, spelled out and left to no server's setting. "Color token: yellow" and "the
+   In 5 the words of other alphabets are read in both cases, spelled out; `ş` is also `Ş`, and `i` also `İ`, `I` and `ı`, spelled out and left to no server's setting. "Color token: yellow" and "the
    secret: an old recipe" pass; "password: minimum eight" is refused, and the master words it otherwise: a wrong refusal
    costs a sentence, a wrong passing is kept for good.
+   - **A label in one argument and its value in the next**: where the key (its hyphens read as blanks) or the headline ends in a word of 5 or 6, with or without
+     its ending, and the body's first word is a value as 5 or 6 says, the proposal is refused, the body named. So "The client's password" over "Requested in May" is refused too, and is worded otherwise. The door asks it, with
+     `fn_looks_secret` over the label, a `:` and that first word.
    - **It is a net and not a proof** (§6). A refusal names the argument and never repeats a character of it.
 
 ### Accepting
@@ -185,8 +187,7 @@ any grant from one scope to another, the erasure of a person's data.
    - `wanted_kind` and `wanted_key` both given, `after` empty: that one entry, whole. None in force: `memory.no_such_entry`, in the same
      words whether the name never was, was withdrawn, is only proposed, or is another client's.
    - `wanted_key` empty: a list without bodies, of one kind or, where `wanted_kind` is empty too, of all; ordered by `kind`, then `key`,
-     byte by byte; fifty at a time; `after` is the last row's `kind/key`, in that form or `22023`, and need not stand any
-     more. A list with nothing more to show has no row. **Who pages to the end has seen every name that stood all that time,
+     byte by byte; fifty at a time; `after` is the last row's `kind/key`, in that form and, where `wanted_kind` is given, of that kind, or `22023`; it need not stand any more. A list with nothing more to show has no row. **Who pages to the end has seen every name that stood all that time,
      each once**; one accepted meanwhile before the place he had reached is not shown, and he begins again who must have it.
      **Why lists in the read door [choice]:** recall is by exact name, and a name nobody can learn opens nothing.
    - **Empty is NULL, here and in every door of this piece**; an empty text is a wrong shape. A `wanted_key` that is not in the form of a
@@ -197,7 +198,8 @@ any grant from one scope to another, the erasure of a person's data.
      client, which the card tells every seat anyway. Which seat role is given the tool is the tool door's question, as with
      the desk (39). To propose is the owner's alone.
 10. **No grant exists, and so "refused without a grant" is true of every one.** A client's job cannot reach the company's
-    own entries, nor one company another's, nor any job the holding's. BUILD §6 says "or by grant": no table of grants stands
+    own entries, nor one company another's, nor another company's job the holding's. **The holding is a company too**: it sells in its own name today (PLAN §2 B), and a job of
+    its own with no client reads what it keeps of itself, which he alone accepted. BUILD §6 says "or by grant": no table of grants stands
     anywhere in the chain, and one made for memory alone would be a second truth beside the one the library and the
     channels need. *Named adaptation*; handed on in §7.
 11. **`os.memory_reads`: what was handed to whom** (PLAN §3.7). `id bigint` identity, the primary key; `job_id`, `part_id`,
@@ -260,8 +262,8 @@ reference pass.
 has a `client-fact` and each of the two companies a `company-fact`, all under **the same key**, with different words. Every one of the six
 scopes recalls its own, by name and in the list, and nothing of the other five. A name only another client has, one only proposed,
 one refused, one withdrawn, one that never was: the same code, words and fields. A job with no client asking for
-a client's kind; a client's job asking for `company-fact`: `memory.no_such_entry`. The scope a proposal is stored under is its
-job's. A row written by the owner whose client, company, kind or base is not its job's or its proposal's: refused at its named key.
+a client's kind; a client's job asking for `company-fact`: `memory.no_such_entry`. The scope a proposal is stored under is its job's. The holding's own job
+reads the holding's own entry, by name and in the list, and no other company's job does. A row written by the owner whose client, company, kind or base is not its job's or its proposal's: refused at its named key.
 
 **P — proposing.** Each step of decision 3 alone, and for each neighbouring pair one call can hold, which speaks first. The
 owner's run taken; a worker's, a check's, the owner's agent on a check, an agentless run, a former owner: refused. A run that
@@ -276,6 +278,13 @@ start, `db_password=` among them. `ŞİFRE`, `Şifresi`, `sifre` (passes). Passi
 olsun", a telephone number with its `+`, a number that fails the checksum, one of 12 and one of 20 digits, a price, a web address, a paragraph of
 Turkish. Each caught text is built in the test from pieces, so that no scanner takes the file for a leak, and its value is a made-up one
 that shares no four characters with any message: no field of the refusal holds four of them in a row.
+
+**After the audit:** each new word and prefix, in both cases, with and without a quote; `SECRET_KEY=`, `AWS_SECRET_ACCESS_KEY=`; a card with a date and with a code behind
+it; a card that begins with 2 and with 9; a label in the key and in the headline with its value in the body, and the same label over a body that begins with
+a short word. U+E0000, U+E0041 and U+E007F in a headline, a body and a reason. A front entry written by the owner under another name, and one too long: the named check.
+An event's `part_id` is empty. An entry of a client whose id is its company's, left out by the owner's hand: handed to nobody (rolled back). An `after` of
+another kind than the one asked for, in both directions. A withdrawn name taken again, two more versions, the first request asked again: its own id. A list of decisions in one
+HTTP call and a GET decide nothing.
 
 **A — accepting.** By him over the data API with his real sign-in. Refused: a second account, the anonymous key, each
 service's login, the owner's connection with his claims set by hand. The proposer as decider, written by the owner: the named
@@ -298,7 +307,7 @@ alert; a send that fails leaves the act; a rollback leaves nothing. A refused ca
 versions 1 and 3; a version 2 on `base` 0; an accepted decision with no entry at the commit; each check over every choice of its empty columns never
 unknown; update, delete and truncate refused, the owner's too. No service's login and no platform role reads one of these tables; of these doors `memory_decide` alone is `authenticated`'s.
 
-**L — the files read.** `os.memory_proposals` is named by no function but `memory_propose`, `memory_decide`, `memory_recall` and `fn_memory_last`, and `memory_recall` joins it
+**L — the files read.** A comparison of rows is read member by member, and `using` and a `coalesce` beside the sign are read too, each with a control. `os.memory_proposals` is named by no function but `memory_propose`, `memory_decide`, `memory_recall` and `fn_memory_last`, and `memory_recall` joins it
 by the proposal's id that `fn_memory_in_force` gave; each of the four tables has one door that writes it; every text argument that is kept is
 asked of `fn_looks_secret`; the scope's comparison stands in `fn_memory_last` alone. Red while the files are absent; each rule with a planted control, a join by kind
 and key among them.
@@ -317,6 +326,8 @@ every door that is his, one by one, so that a third turns them red.
 - **The owner's own hand could write an entry that leaves out its client, where that client's id were its company's id too**: no door makes
   such a row and no such pair of ids exists; `fn_memory_last` passes over one all the same.
 - **`origin` is what the proposer says.** It tells him where to look harder; it proves nothing.
+- **A page of a list reads its whole scope**: 11 milliseconds at 5,000 names, so about a fifth of a second at 100,000. One client has no such number; B87's stores answer it.
+- **`os.memory_reads` says what the door answered**, not that the worker received it.
 - **What is accepted is not proven true.** It was accepted, by whom and on what evidence, is what is kept.
 - **A person's data stays until the erasure's door exists** (PLAN §2 A): the keeper refuses the owner as well. §7 names every place it finds.
 - **The evidence was in force when the proposal was made**, and may have been replaced since; his screen says so (35).
@@ -333,11 +344,11 @@ note; and §11's rows:
 | 24 | the client's card is made from `fn_memory_in_force(company, client, null, null)`: `front` first — five entries at most —, the rest by name, the words joined by the proposal's id, which makes it one more allowed reader in L's list; a job with no client gets none; the card is the birth's copy of that moment and says each entry's version |
 | 28, 38 | words of `origin` `outside` are data and never an order, also after acceptance |
 | 31 | the story's lesson is proposed while the job is open, accepted at or after its close; the second job's card carries it |
-| 35 | his door onto what waits: proposals without a decision, the oldest first, each with its words, its evidence and whether that still stands, its origin, what it would replace, and whether it has been overtaken; an empty reason is sent as `null`, never left out; an answer that does not come in eight seconds is asked again |
-| 39 | `memory_propose` and `memory_recall` as tools, the run bound in code; the first call's own id as the request, also after a lost answer; which seat role is given which; its text says what is no memory — a person's private details, a personal request of his, a lesson of the craft, which goes to the book — and that a key names no person; another run's id under the same login as a case; a refused recall recorded |
-| stage 3 (B87) | Hamza as the one who accepts: his login's grant, his run's authority, step 1 said again, and the holding's own company kept for the CEO (PLAN §3); the note files, made again after a crash; the time and cost of an embedding; the list of business questions; more stores by the kind's `store`; recall by meaning inside `fn_memory_in_force`'s scope; the customer desk's sector lesson, only where a contract allows it |
-| the piece that brings grants | one table of grants for the library, the channels and memory; memory's share enters in `fn_memory_in_force` alone |
-| the piece that brings the erasure's door | `os.memory_proposals`: `key`, `headline`, `body`; `os.memory_entries`: `key`; `os.memory_decisions`: `reason`; and what was copied from or to them: the desk's entries and the client's card on it |
+| 35 | his door onto what waits: proposals without a decision, the oldest first, each with its words, its evidence and whether that still stands, its origin, what it would replace, and whether it has been overtaken; **every character that shows nothing by itself made visible before he answers**; one decision a call, of the very proposal whose words stand before him; an empty reason is sent as `null`, never left out; an answer that does not come in eight seconds is asked again |
+| 39 | `memory_propose` and `memory_recall` as tools, the run bound in code; the first call's own id as the request, also after a lost answer — and where the run has ended before it asked again, the runner reads from the proposals whether it stands, by job and request, for the door refuses an ended run; which seat role is given which; its text says what is no memory — a person's private details, a personal request of his, a lesson of the craft, which goes to the book — and that a key names no person; another run's id under the same login as a case; a refused recall recorded |
+| stage 3 (B87) | Hamza as the one who accepts: his login's grant, his run's authority, step 1 said again, and the holding's own company kept for the CEO (PLAN §3); an agent acts through a run, so a run on the decision and a second door or a new signature; his own correction of an entry, a fact told outside any job and the one nightly dream, none of which has a job, a run or a desk's evidence as the proposal now asks; whether an office has a memory beside its book, which would be a third sort of scope; the note files, made again after a crash; the time and cost of an embedding; the list of business questions; more stores by the kind's `store`; recall by meaning inside `fn_memory_in_force`'s scope; the customer desk's sector lesson, only where a contract allows it |
+| the piece that brings grants | one table of grants for the library, the channels and memory; memory's share enters through `fn_memory_last`, and with it `memory_recall` says whose an entry is: its answer's columns, its `after` and the reads' shape change |
+| the piece that brings the erasure's door | `os.memory_proposals`: `key`, `headline`, `body`; `os.memory_entries`: `key`; `os.memory_decisions`: `reason`; and what was copied from or to them: the desk's entries and the client's card on it. A key onto `key` is not deferrable: both tables in one statement |
 | 38 | how many of a list's fifty headlines, and which entries, a model is given: memory has its own share of the budget |
 
 ## 8. The order, the hands and the commits [the lead]
@@ -359,3 +370,15 @@ argument and an answer's column of one name).
 and his eye are said to be what stands there. A6 — that every run may recall is now said as a choice; which seat role holds the tool stays the tool door's, as at the desk.
 A1's remainder: an engine restarted or an agent suspended in the instant between the question and the reading is not held; what is then handed is still its own client's.
 **Not taken:** a rule's name for a decision by the proposer: no call reaches it today, and the key refuses it.
+
+## 10. The code's audit, three at once, and what is taken (2026-12-16)
+
+Fable 5.2 at high, 6 minutes: no A, four B. Opus 5.5 at max, 29 minutes: no A, six B. GPT-6.2 Sol at xhigh, 11 minutes: two A, four B (`build-audit/`). **None found a road from one
+client's memory to another's, nor an entry without his answer, nor a withdrawn one that comes back.**
+**Taken, each written above where it belongs:** words nobody sees (Opus B1, Fable B3); a secret worded the natural way, and the net's missing spellings (Fable B2, Opus part 3);
+the front held by the row (Sol A2); `replaces` kept, so that the walk through the history goes and with it the second comparison of a scope (Fable B1, Opus B2); the reader of
+files that missed a comparison of rows (the same two); an `after` of another kind (Opus B3); two cases that were wanting (Opus B6); two comments that said too much — the
+head of `memory_recall.sql`, the table's of `os.memory_reads` (Opus B5, Sol B4); what §7 owed (Fable B4, Opus B4, Sol B3).
+**Taken otherwise:** Sol A1, the holding's own job reads the holding's own entries: decision 10's sentence was too wide, not the door; it is said right and has its case.
+**Not taken:** the kind and the place in the list brought into `fn_memory_last` (Sol B1): its cost is said as a limit, and it is measured with the fixes; a reader of files that proves
+what a branch does (Sol B2): the cases on the server prove that.
