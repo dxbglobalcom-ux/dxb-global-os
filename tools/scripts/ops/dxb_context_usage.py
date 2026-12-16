@@ -8,7 +8,6 @@ import uuid
 from dxb_continuity import ROOT
 
 SESSIONS = Path.home() / ".codex/sessions"
-TRANSFER_AT = 450_000
 
 
 def _recent_lines(source, end):
@@ -53,7 +52,7 @@ def thread_usage(sid):
                         continue
                     count = usage["last_token_usage"]["total_tokens"]
                     window = usage["model_context_window"]
-                    if type(count) is int and type(window) is int and 0 <= count <= window:
+                    if type(count) is int and type(window) is int and window > 0 and 0 <= count <= window:
                         return count, window
                     return
     except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError):

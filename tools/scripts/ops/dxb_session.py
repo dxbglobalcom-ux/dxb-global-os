@@ -14,7 +14,7 @@ import threading
 import time
 
 from dxb_continuity import Conflict, Registry, ROOT, identity
-from dxb_context_usage import TRANSFER_AT, thread_usage
+from dxb_context_usage import thread_usage
 from dxb_project_memory import project_references
 from dxb_effort import apply_turn, choose
 from dxb_recall import suggestions
@@ -72,22 +72,17 @@ def active_goal(sid):
         return False
 
 
-def check_break(band):
-    if band >= TRANSFER_AT:
-        timing = ("450000 context tokens reached. No new phase. At the first clean break, "
-                  "hand over unfinished work to a fresh session. Do not wait for compaction.")
-    elif band >= 60:
-        timing = "No new phase. Finish the current phase to its clean break."
-    elif band >= 55:
-        timing = "Urgent. Hand over at the first clean break by 60%. Do not start another phase."
-    else:
-        timing = ("Prepare now with ~/.local/bin/dxb-astra-handoff prepare. "
-                  "Use the first clean break from 50% to 60%. Prefer 55–60% only if no earlier break exists.")
-    return (f"Handover pending. For assigned work only, check ownership and dxb-team3 §7. {timing} "
-            "If assigned and unregistered, claim the job before handover. At the first clean break "
-            "with unfinished work, follow handover.md on the phone-connected server. Verify receipt "
-            "and acceptance by the exact successor. Never interrupt an operation or assume authority. "
-            "Respect stops and approvals. If waiting, report the blocker and stop.")
+HANDOVER_PERCENT = 45
+
+
+def check_break():
+    return ("Handover pending. For assigned work only, check ownership and dxb-team3 §7. "
+            "No new phase. Finish the current operation to the first clean break. "
+            "If assigned and unregistered, claim the job before handover. "
+            "For unfinished work, follow handover.md on the phone-connected server. "
+            "Verify receipt and acceptance by the exact successor. "
+            "Never interrupt an operation or assume authority. Respect stops and approvals. "
+            "If waiting, report the blocker and stop.")
 
 
 def prior_band(sid):
@@ -126,7 +121,7 @@ def check_stop(data, registry, owner, sid):
             phases = {"unknown"}
         if "active" not in phases and ("offered" in phases or not active_goal(sid)):
             return
-        reason = hint or check_break(band)
+        reason = hint or check_break()
         if "offered" in phases:
             reason = FROZEN + " For other active assignments: " + reason
         if "unknown" in phases:
@@ -150,7 +145,8 @@ def handover_hint(sid, stack):
         usage = thread_usage(sid)
         if usage:
             tokens, window = usage
-            pct = 100 * tokens / window if window else 0
+            pct = 100 * tokens // window
+            reading = f"{tokens}/{window} tokens"
         else:
             # Older clients may only have a live terminal footer.
             with path.open() as stream:
@@ -160,23 +156,12 @@ def handover_hint(sid, stack):
             pct = state.get("used_pct") if isinstance(state, dict) else None
             if type(pct) not in (int, float) or not 0 <= pct <= 100:
                 return "", None
-            tokens = state.get("tokens")
-            # At 50% or above, an old 258k window must still transfer safely.
-            window = 0
-            if type(tokens) is int and tokens > 0 and pct > 0:
-                window = tokens * 100 / pct
-        if window >= TRANSFER_AT:
-            if tokens < TRANSFER_AT:
-                marker.unlink(missing_ok=True)
-                return "", None
-            band = TRANSFER_AT + (tokens - TRANSFER_AT) // 50000 * 50000
-            reading = f"{tokens} tokens (threshold {TRANSFER_AT})"
-        else:
-            if pct < 50:
-                marker.unlink(missing_ok=True)
-                return "", None
-            band = int(pct // 5) * 5
-            reading = f"{pct:g}% (threshold 50%)"
+            reading = f"{pct:g}%"
+        if pct < HANDOVER_PERCENT:
+            marker.unlink(missing_ok=True)
+            return "", None
+        band = int(pct // 5) * 5
+        reading += f" (threshold {HANDOVER_PERCENT}%)"
 
         def delivered():
             fd = os.open(marker, os.O_CREAT | os.O_WRONLY | os.O_TRUNC | os.O_NOFOLLOW, 0o600)
@@ -186,10 +171,10 @@ def handover_hint(sid, stack):
         if marker.exists():
             if band == prior_band(sid):
                 return "", None
-            return f"Context {reading}. {check_break(band)}", delivered
+            return f"Context {reading}. {check_break()}", delivered
     except (OSError, ValueError):
         return "", None
-    return f"Astra context {reading}. {check_break(band)}", delivered
+    return f"Astra context {reading}. {check_break()}", delivered
 
 
 EVENTS = {"Bash": "command", "exec_command": "command", "Edit": "edit", "Write": "edit",
@@ -322,8 +307,8 @@ def main():
             if sid and data["hook_event_name"] == "UserPromptSubmit":
                 if FROZEN in text:
                     hint, marker = "", None
-                elif not hint and (band := prior_band(sid)):
-                    hint = check_break(band)
+                elif not hint and prior_band(sid):
+                    hint = check_break()
             elif hint:
                 try:
                     jobs = registry.snapshot(owner=identity("astra", sid))
