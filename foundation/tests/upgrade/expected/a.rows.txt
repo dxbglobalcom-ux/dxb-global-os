@@ -16,5 +16,6 @@ row os.widgets {"id": 50, "qty": 5, "code": "P-5", "kind": "nut", "amount": 0.00
 row os_clock.version {"bam_on": null, "cron_on": null, "flow_on": null, "version": 36}
 sequence-position os.desk_reads_id_seq 1 called f ascending t
 sequence-position os.events_id_seq 1 called f ascending t
+sequence-position os.memory_reads_id_seq 1 called f ascending t
 sequence-position os.ticket_seq 110 called t ascending t
 sequence-position os.widgets_id_seq 50 called t ascending t

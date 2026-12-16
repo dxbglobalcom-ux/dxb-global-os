@@ -66,7 +66,7 @@ async function free(w: Work, table: string, row: Row, changes: Row) {
   for (const id of [String(row.id), w.missing]) await kept(w, table, "DELETE", id);
   await kept(w, table, "TRUNCATE");
   // Every direct reference blocks a plain truncate. The server reports just one.
-  const referencing = table === "jobs" ? ["desk_entries", "events", "parts"] : ["desk_entries", "events", "part_dependencies", "runs"];
+  const referencing = table === "jobs" ? ["desk_entries", "events", "memory_proposals", "parts"] : ["desk_entries", "events", "part_dependencies", "runs"];
   const { rows } = await w.reader.query<{ name: string }>(`
     select distinct t.relname::text as name from pg_constraint c join pg_class t on t.oid = c.conrelid
     where c.contype = 'f' and c.confrelid = $1::regclass`, ["os." + table]);

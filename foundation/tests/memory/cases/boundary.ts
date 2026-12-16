@@ -1,16 +1,13 @@
 import { expect } from "vitest";
 import { call, move, one, stage } from "../../runs/fixtures/stage.ts";
-import { accept, decide, deny, fact, open, own, propose, read, rejected, unchanged, type Step } from "../fixtures/doors.ts";
+import { THE_HOLDING } from "../../shape/fixtures/the-shape.ts";
+import { accept, addClient, decide, deny, fact, open, own, propose, read, rejected, unchanged, type Step } from "../fixtures/doors.ts";
 import { item, list, named } from "../fixtures/reading.ts";
 
 export function boundary(test: Step) {
   test("B Six desks share a name and two versions across two companies and one common party", 60_000, () => stage(async w => {
     const fourth = w.id();
-    expect((await w.owner.query(`with r as (
-      insert into os.relationships(id,company_id,party_id,kind,client_id)
-      select $1,$2,party_id,'client',$1 from os.clients where id=$3 returning *)
-      insert into os.clients(id,company_id,party_id) select id,company_id,party_id from r`,
-    [fourth, w.otherCompany, w.client])).rowCount).toBe(1);
+    await addClient(w, fourth, w.otherCompany, w.client);
 
     const scopes = [
       [w.company, w.client, fact, "A"], [w.company, w.neighbour, fact, "B"],
@@ -28,7 +25,7 @@ export function boundary(test: Step) {
       expect(await one(w.reader, `select *,isfinite(proposed_at) finite from os.memory_proposals where id=$1`, [id])).toEqual({
         id, job_id: s.job, part_id: s.part, run_id: s.run, request_id: request, proposed_by: w.worker,
         company_id: company, client_id: client, own: client === null, about: client === null ? "company" : "client",
-        kind, key: "ink", base: 1, withdraws: false, headline, body, origin: "outside", evidence: 1,
+        kind, front: false, key: "ink", base: 1, replaces: 1, withdraws: false, headline, body, origin: "outside", evidence: 1,
         proposed_at: expect.any(Date), scope_id: client ?? company, finite: true,
       });
       expect(await one(w.reader, "select * from os.memory_entries where proposal_id=$1", [id])).toEqual({
@@ -57,6 +54,21 @@ export function boundary(test: Step) {
             client, ...pair))).rows).toEqual([]);
         }
       }
+    }
+  }));
+
+  test("B The holding recalls its own fact by name and list, two other companies cannot", 30_000, () => stage(async w => {
+    const writer = await open(w, null, THE_HOLDING);
+    const id = await accept(w, writer.run, { kind: own, key: "charter", headline: "Rule", body: "Blue" });
+    await move(w, "job", writer.job, "cancelled");
+    const holding = await open(w, null, THE_HOLDING);
+    const charter = item(id, "charter", "Rule", "Blue", 1, own);
+    await named(w, holding, charter, 8);
+    await list(w, holding, [charter], 4);
+    for (const company of [w.company, w.otherCompany]) {
+      const other = await open(w, null, company);
+      await deny(w, read(other.run, own, "charter"), "memory.no_such_entry");
+      await list(w, other, [], 0);
     }
   }));
 

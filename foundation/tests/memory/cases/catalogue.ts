@@ -5,7 +5,7 @@ import { tables, type Step } from "../fixtures/doors.ts";
 const fields = {
   memory_kinds: "slug:text about:text front:bool store:text",
   memory_proposals: "id:uuid job_id:uuid part_id:uuid run_id:uuid request_id:uuid proposed_by:uuid company_id:uuid " +
-    "client_id:uuid? own:bool* about:text* kind:text key:text base:int4 withdraws:bool headline:text body:text? " +
+    "client_id:uuid? own:bool* about:text* kind:text front:bool key:text base:int4 replaces:int4 withdraws:bool headline:text body:text? " +
     "origin:text evidence:int4 proposed_at:timestamptz scope_id:uuid*",
   memory_decisions: "proposal_id:uuid proposed_by:uuid accepted:bool decided_by:uuid reason:text? decided_at:timestamptz entry_id:uuid*",
   memory_entries: "proposal_id:uuid accepted:bool company_id:uuid client_id:uuid? scope_id:uuid* kind:text key:text base:int4 version:int4 before:int4*",
@@ -14,7 +14,7 @@ const fields = {
 const names = Object.keys(fields).map(t => "os." + t);
 const keys = [
   "memory_kinds PRIMARY KEY (slug)",
-  "memory_kinds_about_key UNIQUE (slug, about)",
+  "memory_kinds_about_key UNIQUE (slug, about, front)",
   "memory_proposals PRIMARY KEY (id)",
   "memory_proposals_run_fkey (job_id, part_id, run_id) REFERENCES os.runs(job_id, part_id, id)",
   "memory_proposals_request_key UNIQUE (job_id, request_id)",
@@ -22,7 +22,7 @@ const keys = [
   "memory_proposals_job_fkey (company_id, job_id) REFERENCES os.jobs(company_id, id)",
   "memory_proposals_job_client_fkey (job_id, client_id) REFERENCES os.jobs(id, client_id)",
   "memory_proposals_job_own_fkey (job_id, own) REFERENCES os.jobs(id, own)",
-  "memory_proposals_kind_fkey (kind, about) REFERENCES os.memory_kinds(slug, about)",
+  "memory_proposals_kind_fkey (kind, about, front) REFERENCES os.memory_kinds(slug, about, front)",
   "memory_proposals_evidence_fkey (job_id, evidence) REFERENCES os.desk_entries(job_id, number)",
   "memory_proposals_proposer_key UNIQUE (id, proposed_by)",
   "memory_proposals_place_key UNIQUE (id, company_id, scope_id, kind, key, base)",
@@ -50,11 +50,13 @@ const grids = {
   memory_proposals: `select gen_random_uuid() id,gen_random_uuid() job_id,gen_random_uuid() part_id,
     gen_random_uuid() run_id,gen_random_uuid() request_id,gen_random_uuid() proposed_by,gen_random_uuid() company_id,
     client_id,client_id is null as own,case when client_id is null then 'company' else 'client' end about,
-    'client-fact'::text kind,'a'::text key,base,withdraws,'A'::text headline,body,'inside'::text origin,
+    'client-fact'::text kind,front,key,base,replaces,withdraws,'A'::text headline,body,'inside'::text origin,
     1 evidence,now() proposed_at,gen_random_uuid() scope_id
     from (values(null::uuid),(gen_random_uuid())) c(client_id)
     cross join (values(null::text),(''),('body')) b(body)
-    cross join (values(true),(false)) w(withdraws) cross join (values(0),(1)) v(base)`,
+    cross join (values(true),(false)) w(withdraws) cross join (values(0),(1)) v(base)
+    cross join (values(true),(false)) f(front) cross join (values('main'),('a')) k(key)
+    cross join (values(0),(1),(2)) r(replaces)`,
   memory_decisions: `select id proposal_id,gen_random_uuid() proposed_by,accepted,gen_random_uuid() decided_by,
     reason,now() decided_at,case when accepted then id end as entry_id
     from (values(null::text),(''),('word')) r(reason) cross join (values(true),(false)) a(accepted)

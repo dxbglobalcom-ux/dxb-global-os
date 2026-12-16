@@ -60,7 +60,7 @@
     "foundation/tests/bench/status-of.test.ts": "b46c35c297ef5a8ce1113ee791f7fc3d2375225b",
     "foundation/tests/bench/the-ceo-step-and-the-sign-in-service.test.ts": "ab91505bf0c5e5a97e5b4e279faedf7c0ff7352b",
     "foundation/tests/bench/the-ceo-step-at-once-and-under-debug.test.ts": "bcf0b690a113c56e7c703f600e25b4ab04930117",
-    "foundation/tests/bench/the-ceo-step-proves-what-it-binds.test.ts": "77e94ec6d60f6295077294aafe2a624ab9c4cc45",
+    "foundation/tests/bench/the-ceo-step-proves-what-it-binds.test.ts": "31fbfa534dcf041acbbe214d114cffeb5020835d",
     "foundation/tests/bench/the-ceo-step.test.ts": "ba7b034b4f6d787188c691cff9d241ee2935cbc3",
     "foundation/tests/bench/the-removal-proved.test.ts": "0bd99181921a870502de8900a7c6ffa415f363fc",
     "foundation/tests/bench/what-a-make-meets.test.ts": "2cb49b51588949d838046ca17aa38b49e26337b3",
@@ -75,8 +75,9 @@
     "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
     "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
     "foundation/tests/identity/fixtures/the-baseline.ts": "d5ae08a02ba6c9977b161938f0cdfb677ad05222",
+    "foundation/tests/identity/fixtures/the-decision.ts": "26d50f82c80b3b4e829a4e44a14370835c24324c",
     "foundation/tests/identity/fixtures/the-platform.ts": "6b707a4b0bf15ab627fcf8515abf6487a84be696",
-    "foundation/tests/identity/fixtures/the-start-up-list.ts": "58969a67d6437cd25384315678d2b1d77e972efd",
+    "foundation/tests/identity/fixtures/the-start-up-list.ts": "430b1a8c28025c402aaaf03aa8d9dc5a066c4e6e",
     "foundation/tests/identity/fixtures/the-topic-clients.ts": "e12589ba9fbe70353021e15c11a832bd43a7760b",
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
@@ -2273,7 +2274,7 @@
       "suite": [
         "piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call"
       ],
-      "name": "chain up (the real chain) → CHAIN_GREEN applied=10 standing=18 functions=27 reference=4: the ninth file and the CEO's door, and the tenth to the eighteenth with their doors and guards and the vocabularies beside them; the data API serves os — waited for, 30000 ms at most",
+      "name": "chain up (the real chain) → CHAIN_GREEN applied=11 standing=19 functions=33 reference=5: the ninth file and the CEO's door, and the tenth to the nineteenth with their doors and guards and the vocabularies beside them; the data API serves os — waited for, 30000 ms at most",
       "count": 1
     },
     {
@@ -2313,7 +2314,7 @@
       "suite": [
         "piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call"
       ],
-      "name": "the door answering false: the owner puts os.fn_is_ceo() back in its closed first form (create or replace … select false) — ceo makes his account and binds it, then is refused: CEO_REFUSED platform-refused, exit 6, its stderr \"the door os.fn_is_ceo() answered false to his fresh session; the row is left bound\"; one account under his address, his row bound to it, the file naming it. Asked again: the same refusal and sentence, and nothing of the row, the accounts or the file written, nor of the account but the sign-in times its proof writes (last_sign_in_at, updated_at). The real door put back by chain up (CHAIN_GREEN applied=0 standing=18 functions=27 reference=4) → CEO_BOUND with that same sign-in. After every call no session of his stands",
+      "name": "the door answering false: the owner puts os.fn_is_ceo() back in its closed first form (create or replace … select false) — ceo makes his account and binds it, then is refused: CEO_REFUSED platform-refused, exit 6, its stderr \"the door os.fn_is_ceo() answered false to his fresh session; the row is left bound\"; one account under his address, his row bound to it, the file naming it. Asked again: the same refusal and sentence, and nothing of the row, the accounts or the file written, nor of the account but the sign-in times its proof writes (last_sign_in_at, updated_at). The real door put back by chain up (CHAIN_GREEN applied=0 standing=19 functions=33 reference=5) → CEO_BOUND with that same sign-in. After every call no session of his stands",
       "count": 1
     },
     {

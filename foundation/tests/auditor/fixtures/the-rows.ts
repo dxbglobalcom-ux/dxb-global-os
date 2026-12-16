@@ -21,8 +21,9 @@
 // maker, and a model of it in testing, which needs no tier. The principal planted above is a human and names no
 // agent. Taken out in the keys' reverse order, in the same transaction as the rest.
 // A kept row is never committed (§5 M). The job, parts, dependency, event, word, alert, engine, run, attempt, call,
-// desk entries, input and read are planted and read in the rollback-only transaction in the-kept-rows.ts
-// while their parents here stand.
+// desk entries, input, desk read, memory proposal, decision, entry and memory read are planted and read
+// in the rollback-only transaction in the-kept-rows.ts while their parents here stand. The reference pass
+// already populated memory_kinds.
 import type { Client } from "pg";
 import { DatabaseError } from "pg";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";

@@ -20,8 +20,8 @@ const step = orderedSteps();
  * What a clean B holds (SPEC §4), written by hand: the holding's row of os.companies the real chain's 0010 seeds under a
  * fixed key (piece 17); the three rows of os.liveness its 0004 writes, none of them observed (piece 8); the seeded row,
  * no row of os.widgets; the five rows of os.principals its 0008 seeds under fixed keys (piece 15); the clock's version row
- * its 0006 writes (piece 10); the four sequences at their start, never drawn — the identities of
- * os.desk_reads and os.events, and the fixture's two.
+ * its 0006 writes (piece 10); the five sequences at their start, never drawn — the identities of
+ * os.desk_reads, os.events and os.memory_reads, and the fixture's two.
  */
 const CLEAN_B_ROWS = [
   "rows-format 1",
@@ -38,6 +38,7 @@ const CLEAN_B_ROWS = [
   'row os_clock.version {"bam_on": null, "cron_on": null, "flow_on": null, "version": 36}',
   "sequence-position os.desk_reads_id_seq 1 called f ascending t",
   "sequence-position os.events_id_seq 1 called f ascending t",
+  "sequence-position os.memory_reads_id_seq 1 called f ascending t",
   "sequence-position os.ticket_seq 100 called f ascending t",
   "sequence-position os.widgets_id_seq 10 called f ascending t",
   "",
@@ -56,12 +57,12 @@ describe("piece 6b — B on a fresh instance: clean", () => {
     expect(readInstances()).toHaveLength(1);
   });
 
-  step("B from nothing: chain up --root <B> → CHAIN_GREEN applied=21 standing=21 functions=8 reference=5; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL", 3 * COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up", "--root", rootB()], COMMAND_MS), "CHAIN_GREEN applied=21 standing=21 functions=8 reference=5", 0);
+  step("B from nothing: chain up --root <B> → CHAIN_GREEN applied=22 standing=22 functions=8 reference=6; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL", 3 * COMMAND_MS, async () => {
+    expectChainSaid(await chainCommand(["up", "--root", rootB()], COMMAND_MS), "CHAIN_GREEN applied=22 standing=22 functions=8 reference=6", 0);
     await expectEqual(EXPECTED_B, linesOf(EXPECTED_B));
   });
 
-  step("rows holds the holding's row of os.companies, the three rows of os.liveness, none observed, the seeded row, no row of os.widgets, the five rows of os.principals, the clock's version row and the four sequences, none drawn: the text written here, printed by the command and answered by the library", 3 * COMMAND_MS, async () => {
+  step("rows holds the holding's row of os.companies, the three rows of os.liveness, none observed, the seeded row, no row of os.widgets, the five rows of os.principals, the clock's version row and the five sequences, none drawn: the text written here, printed by the command and answered by the library", 3 * COMMAND_MS, async () => {
     await expectRowsPrinted(CLEAN_B_ROWS);
     expect(await rowsOf({ connectionString: connectionString() })).toBe(CLEAN_B_ROWS);
   });
@@ -70,7 +71,7 @@ describe("piece 6b — B on a fresh instance: clean", () => {
   // build. Run here on the clean B, whose os.widgets holds no row: 9006 is green, writes its ledger row, and makes
   // nothing else the snapshot or the rows read.
   step("C on the clean instance: chain up --root <C> → CHAIN_GREEN applied=1; the check is red by 9006's ledger line alone — no index; rows as before", 3 * COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up", "--root", rootC()], COMMAND_MS), "CHAIN_GREEN applied=1 standing=22 functions=8 reference=5", 0);
+    expectChainSaid(await chainCommand(["up", "--root", rootC()], COMMAND_MS), "CHAIN_GREEN applied=1 standing=23 functions=8 reference=6", 0);
     await expectRedBy(EXPECTED_B, { actualOnly: [C_LEDGER_LINE] });
     await expectRowsPrinted(CLEAN_B_ROWS);
   });

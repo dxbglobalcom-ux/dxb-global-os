@@ -1,10 +1,10 @@
 import { expect } from "vitest";
-import { insert, one, stage } from "../../runs/fixtures/stage.ts";
+import { call, insert, one, stage } from "../../runs/fixtures/stage.ts";
 import {
-  accept, decide, fact, open, own, propose, rejected, state, tables, transaction, unchanged,
+  accept, addClient, decide, fact, open, own, propose, rejected, state, tables, transaction, unchanged,
   type Stage, type Seat, type Step,
 } from "../fixtures/doors.ts";
-import { controls, edge } from "../fixtures/samples.ts";
+import { controls, edge, tagged } from "../fixtures/samples.ts";
 import { item, named } from "../fixtures/reading.ts";
 
 type Row = Record<string, unknown>;
@@ -14,7 +14,7 @@ const [proposals, decisions, entries, reads] = tables;
 
 function proposal(w: Stage, s: Seat) {
   return { id: w.id(), job_id: s.job, part_id: s.part, run_id: s.run, request_id: w.id(), proposed_by: w.worker,
-    company_id: s.company, client_id: s.client, kind: s.client ? fact : own, key: "ink", base: 0,
+    company_id: s.company, client_id: s.client, kind: s.client ? fact : own, front: false, key: "ink", base: 0, replaces: 0,
     withdraws: false, headline: "İ", body: null, origin: "inside", evidence: 1, proposed_at: time };
 }
 const decision = (w: Stage, id: string) => ({
@@ -69,9 +69,9 @@ function proposalsAndKinds(test: Step) {
       kind_fkey: [{ kind: own }, { kind: "unknown" }], evidence_fkey: [{ evidence: 2 }],
       key_check: ["", "A", "ü", "a--b", "a_", "-a", "a-", "a".repeat(65)].map(key => ({ key })),
       base_check: [{ base: -1 }], withdraws_check: [{ withdraws: true }],
-      headline_check: ["", " ", "a\nb", "\u200ba", "ü\u00a0", "ş".repeat(201)].map(headline => ({ headline })),
+      headline_check: ["", " ", "a\nb", "\u200ba", "ü\u00a0", "ş".repeat(201), ...tagged].map(headline => ({ headline })),
       body_check: [{ body: "" }, { body: controls + edge }, { body: "ş".repeat(4001) },
-        { withdraws: true, base: 1, body: "no" }],
+        { withdraws: true, base: 1, body: "no" }, ...tagged.map(body => ({ body }))],
       origin_check: [{ origin: "unknown" }], time_check: times("proposed_at"),
     });
     await w.owner.query(...insert(proposals, row));
@@ -82,9 +82,47 @@ function proposalsAndKinds(test: Step) {
       await bad(w, proposals, { ...proposal(w, s), [field]: null }, "428C9");
     }
   }));
+
+  test("T The owner must use the kind's front flag, main, the short body and zero or base", 30_000, () => stage(async w => {
+    const row = proposal(w, await open(w));
+    const front = { ...row, kind: "client-brand", front: true, key: "main" };
+    await broken(w, proposals, front, {
+      kind_fkey: [{ front: false }, { kind: fact }],
+      front_check: [{ key: "other" }, { body: "😀".repeat(1001) }],
+      replaces_check: [{ replaces: -1 }, { replaces: 1 }, { base: 2, replaces: 1 }, { base: 2, replaces: 3 }],
+    });
+    for (const edit of [{}, { base: 2, replaces: 0 }, { base: 2, replaces: 2, body: "😀".repeat(1000) }]) {
+      await unchanged(w, () => transaction(w.owner, async () => {
+        expect((await w.owner.query(...insert(proposals, { ...front, ...edit }))).rowCount).toBe(1);
+      }));
+    }
+  }));
 }
 
 function decisionsAndEntries(test: Step) {
+  test("B An omitted client with the company's id is invisible to both scopes inside a rollback", 30_000, () => stage(async w => {
+    await addClient(w, w.company, w.company, w.foreign);
+    const s = await open(w, w.company);
+    const id = await propose(w, s.run);
+    // Both rows have the same generated scope. Only the complete one may be read.
+    for (const [client_id, visibleToClient] of [[w.company, [id]], [null, []]] as const) {
+      await unchanged(w, () => transaction(w.owner, async () => {
+        await w.owner.query(...insert(decisions, decision(w, id)));
+        const row = { ...entry(s, id), client_id };
+        expect((await w.owner.query(...insert(entries, row))).rowCount).toBe(1);
+        await w.owner.query("set constraints all immediate");
+        for (const name of ["fn_memory_last", "fn_memory_in_force"]) {
+          for (const pair of [[fact, "ink"], [null, null]]) {
+            const ids = async (client: string | null) =>
+              (await w.owner.query(...call(name, w.company, client, ...pair))).rows.map(r => r.proposal);
+            expect(await ids(w.company), name).toEqual(visibleToClient);
+            expect(await ids(null), name).toEqual([]);
+          }
+        }
+      }));
+    }
+  }));
+
   test("T Other decider, reason, accepted pair and deferred entry at commit", 60_000, () => stage(async w => {
     const s = await open(w);
     const id = await propose(w, s.run);
@@ -94,7 +132,7 @@ function decisionsAndEntries(test: Step) {
       proposal_fkey: [{ proposed_by: w.giver }, { proposal_id: w.missing, accepted: false, reason: "No" }],
       actor_fkey: [{ decided_by: w.missing }], other_check: [{ decided_by: w.worker }],
       reason_check: [{ accepted: false }, { reason: "" }, { reason: "a\nb" }, { reason: " a" },
-        { reason: "a\u200b" }, { reason: "ç".repeat(301) }],
+        { reason: "a\u200b" }, { reason: "ç".repeat(301) }, ...tagged.map(reason => ({ accepted: false, reason }))],
     });
     for (const edit of times("decided_at")) {
       await bad(w, decisions, { ...d, accepted: false, reason: "No", ...edit }, "23514");

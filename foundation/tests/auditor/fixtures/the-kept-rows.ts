@@ -1,4 +1,4 @@
-// Pieces 20–22 §5 M. A second connection cannot see an uncommitted row. On the bench's superuser connection alone
+// Pieces 20–23 §5 M. A second connection cannot see an uncommitted row. On the bench's superuser connection alone
 // the owner plants the kept rows and the same transaction reads them under each identity. No grant changes and
 // no keeper is disabled. The auditor also reads every relation over its own TCP connection in cases/it-reads.ts.
 import { AUDITOR } from "./the-lists.ts";
@@ -11,6 +11,8 @@ const ENGINE = "00000000-0000-4000-8000-000000000011";
 const RUN = "a0d0a0d0-0000-4000-8000-000000000044";
 const ATTEMPT = "a0d0a0d0-0000-4000-8000-000000000045";
 const CALL = "a0d0a0d0-0000-4000-8000-000000000046";
+const PROPOSAL = "a0d0a0d0-0000-4000-8000-000000000049";
+const CEO = "00000000-0000-4000-8000-000000000001";
 const WORD = "aud.planted";
 const ALERT = "a0d0a0d0-0000-4000-8000-000000000031";
 
@@ -29,6 +31,10 @@ const COUNTS = `
          (select count(*) from os.desk_entries),
          (select count(*) from os.desk_inputs),
          (select count(*) from os.desk_reads),
+         (select count(*) from os.memory_proposals),
+         (select count(*) from os.memory_decisions),
+         (select count(*) from os.memory_entries),
+         (select count(*) from os.memory_reads),
          (select count(*) from os.jobs where id = '${JOB}'),
          (select count(*) from os.parts where id in ('${FIRST}', '${SECOND}')),
          (select count(*) from os.part_dependencies where part_id = '${SECOND}' and needs_id = '${FIRST}'),
@@ -41,7 +47,11 @@ const COUNTS = `
          (select count(*) from os.tool_calls where id = '${CALL}' and run_id = '${RUN}'),
          (select count(*) from os.desk_entries where job_id = '${JOB}' and number in (1, 2)),
          (select count(*) from os.desk_inputs where job_id = '${JOB}' and spec = 2 and number = 1 and entry = 1),
-         (select count(*) from os.desk_reads where job_id = '${JOB}' and part_id = '${FIRST}' and run_id = '${RUN}' and entry = 1);`;
+         (select count(*) from os.desk_reads where job_id = '${JOB}' and part_id = '${FIRST}' and run_id = '${RUN}' and entry = 1),
+         (select count(*) from os.memory_proposals where id = '${PROPOSAL}' and run_id = '${RUN}' and evidence = 1 and not front and replaces = 0),
+         (select count(*) from os.memory_decisions where proposal_id = '${PROPOSAL}' and accepted and decided_by = '${CEO}'),
+         (select count(*) from os.memory_entries where proposal_id = '${PROPOSAL}' and version = 1 and scope_id = '${JOB_PARENTS.client}'),
+         (select count(*) from os.memory_reads where run_id = '${RUN}' and proposal_id = '${PROPOSAL}' and what = 'entry');`;
 
 export const READ_THE_KEPT_ROWS = [
   `
@@ -69,6 +79,18 @@ export const READ_THE_KEPT_ROWS = [
     values ('${JOB}', 2, 1, 1, 'Check the original request.');
   insert into os.desk_reads (job_id, part_id, run_id, what, desk_at, entries, characters, entry, read_at)
     values ('${JOB}', '${FIRST}', '${RUN}', 'entry', 2, 1, 103, 1, now());
+  insert into os.memory_proposals (id, job_id, part_id, run_id, request_id, proposed_by, company_id, client_id,
+                                   kind, front, key, base, replaces, withdraws, headline, origin, evidence, proposed_at)
+    values ('${PROPOSAL}', '${JOB}', '${FIRST}', '${RUN}', 'a0d0a0d0-0000-4000-8000-000000000050',
+            '${JOB_PARENTS.principal}', '${JOB_PARENTS.company}', '${JOB_PARENTS.client}',
+            'client-fact', false, 'format', 0, 0, false, 'Use plain text', 'inside', 1, now());
+  insert into os.memory_decisions (proposal_id, proposed_by, accepted, decided_by, decided_at)
+    values ('${PROPOSAL}', '${JOB_PARENTS.principal}', true, '${CEO}', now());
+  insert into os.memory_entries (proposal_id, accepted, company_id, client_id, kind, key, base, version)
+    values ('${PROPOSAL}', true, '${JOB_PARENTS.company}', '${JOB_PARENTS.client}', 'client-fact', 'format', 0, 1);
+  set constraints os.memory_decisions_entry_fkey immediate;
+  insert into os.memory_reads (job_id, part_id, run_id, what, proposal_id, entries, characters, read_at)
+    values ('${JOB}', '${FIRST}', '${RUN}', 'entry', '${PROPOSAL}', 1, 14, now());
   insert into os.event_types (slug) values ('${WORD}');
   insert into os.events (type, actor_id, company_id, client_id, job_id, part_id, run_id, payload)
     values ('${WORD}', '${JOB_PARENTS.principal}', '${JOB_PARENTS.company}', '${JOB_PARENTS.client}', '${JOB}', '${SECOND}', '${RUN}', '{}');

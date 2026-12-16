@@ -267,8 +267,8 @@ describe("piece 20 — the law without the bench", () => {
     expect({ missing: absent(files), issues, signatures }).toEqual({ missing: [], issues: [], signatures: lawArguments });
   });
 
-  it("L9 The catalogue has exactly the thirteen move words", () => {
+  it("L9 The catalogue has exactly the thirteen move words and three memory words", () => {
     const data = JSON.parse(readFileSync(join(REAL_ROOT, "reference", "event_types.json"), "utf8")) as { slug: string }[];
-    expect(data.map((row) => row.slug).sort()).toEqual(words.slice().sort());
+    expect(data.map((row) => row.slug).sort()).toEqual([...words, "memory.accepted", "memory.proposed", "memory.refused"].sort());
   });
 });

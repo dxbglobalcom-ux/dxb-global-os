@@ -11,3 +11,4 @@ row os.principals {"id": "00000000-0000-4000-8000-000000000014", "kind": "servic
 row os_clock.version {"bam_on": null, "cron_on": null, "flow_on": null, "version": 36}
 sequence-position os.desk_reads_id_seq 1 called f ascending t
 sequence-position os.events_id_seq 1 called f ascending t
+sequence-position os.memory_reads_id_seq 1 called f ascending t

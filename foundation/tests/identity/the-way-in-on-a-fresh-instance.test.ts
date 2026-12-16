@@ -47,7 +47,7 @@ const aCase: Step = (name, timeoutMs, body) => {
   });
 };
 
-describe("piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench", () => {
+describe("piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, os.fn_is_ceo() and os.memory_decide(uuid,boolean,text) alone over HTTP, the platform's baseline, and what is open on the bench", () => {
   afterAll(async () => {
     // Whatever happened above, the module leaves no instance standing.
     await removeTheInstanceAndProveItGone(DESTROY_MS);

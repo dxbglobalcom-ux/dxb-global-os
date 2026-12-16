@@ -288,7 +288,8 @@ async function kept(w: Stage) {
       await guard(`delete from os.${table} where job_id=$1`, [id], "DELETE");
       await guard(`update os.${table} set job_id=job_id where job_id=$1`, [id], "UPDATE");
     }
-    const names = [table, ...tables.filter(t => t !== table)].map(t => "os." + t);
+    const names = [table, ...tables.filter(t => t !== table),
+      "memory_proposals", "memory_decisions", "memory_entries", "memory_reads"].map(t => "os." + t);
     await guard("truncate " + names.join(", "), [], "TRUNCATE");
   }
 }
@@ -355,5 +356,5 @@ export function rows(test: Step) {
     30000, () => stage(lines));
   test("R Input ordinals, older entries, uniqueness and same-desk references", 30000, () => stage(inputRows));
   test("R Read shapes, section vocabulary, optional pairs, counts, time and references", 30000, () => stage(readRows));
-  test("R Owner update, delete and three-table truncate meet the first named keeper", 30000, () => stage(kept));
+  test("R Owner update, delete and truncate of the three desk tables and the four memory tables meet the first named keeper", 30000, () => stage(kept));
 }

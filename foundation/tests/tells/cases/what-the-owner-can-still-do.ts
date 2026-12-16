@@ -75,6 +75,8 @@ export function whatTheOwnerCanStillDo(aCase: Step): void {
         ["set-up: a door's tool", aRowOfWhoWorks("tools", tool(K(2), toolSlug("desk_read"), "door")), ACCEPTED],
         ["set-up: the seat role given it", aRowOfWhoWorks("seat_role_tools", grant(K(1), "walled", K(2), "door")), ACCEPTED],
         ["truncate os.tools cascade", "truncate os.tools cascade", THE_KEEPER.refused("os.tool_calls", "TRUNCATE")],
+        // Principals now also reach os.memory_proposals and os.memory_decisions directly,
+        // then os.memory_entries and os.memory_reads. The earlier events guard speaks first.
         ["truncate os.principals cascade", "truncate os.principals cascade", THE_KEEPER.refused("os.events", "TRUNCATE")],
       ];
       expect(await answered(owner, acts)).toEqual(asExpected(acts));

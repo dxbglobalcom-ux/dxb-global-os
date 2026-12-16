@@ -127,10 +127,16 @@ export function theRealTextCases(): void {
       expect(linesOfKind(realText(), "publishes")).toEqual([]);
     });
 
-    it("the definer line (piece 7b's SPEC §9.1 C3): the judge reads one of each form, an owner the server quoted among them; the real text holds one — since piece 16 a grant line of it names a SECURITY DEFINER routine, os.fn_is_ceo(), granted to authenticated — and holds 238 lines on the platform's bare stack", () => {
+    it("the definer line (piece 7b's SPEC §9.1 C3): the judge reads one of each form, an owner the server quoted among them; the real text names exactly os.fn_is_ceo() and os.memory_decide(uuid,boolean,text) as definers granted to authenticated and holds 240 lines on the platform's bare stack", () => {
       expect(offencesOf(`${FIRST_LINE}\ndefiner function public.ranked(text) owner postgres\ndefiner procedure os.closes(double precision) owner "my role"\n`)).toEqual([]);
-      expect(linesOfKind(realText(), "definer")).toEqual(["definer function os.fn_is_ceo() owner os_owner"]);
-      expect(realText().split("\n").length - 1).toBe(238);
+      expect(linesOfKind(realText(), "definer")).toEqual([
+        "definer function os.fn_is_ceo() owner os_owner",
+        "definer function os.memory_decide(uuid,boolean,text) owner os_owner",
+      ]);
+      expect(grantsOf(realText()).filter((grant) => grant.kind === "function" && grant.grantee === "authenticated").map((grant) => grant.object)).toEqual([
+        "os.fn_is_ceo()", "os.memory_decide(uuid,boolean,text)",
+      ]);
+      expect(realText().split("\n").length - 1).toBe(240);
     });
 
     it("the event-trigger lines are the six measured, the platform superuser's, each enabled", () => {
@@ -181,8 +187,8 @@ export function theRealTextCases(): void {
         });
       // §4 leaves a type's USAGE out; outside, the real snapshot holds PUBLIC's items of its own database and no other.
       const theirs = grantLinesWhere(snapshot, ({ kind, object, grantee }) => kind !== "type" && (isOnTheNewSide(kind, object) ? !isAChainRole(grantee) : grantee === "PUBLIC"));
-      // Since piece 16 two of them are the ninth file's: USAGE on os and EXECUTE on os.fn_is_ceo(), each to authenticated.
-      expect(theirs.length).toBe(14);
+      // Three grants to authenticated — USAGE on os and EXECUTE on os.fn_is_ceo() and os.memory_decide(uuid,boolean,text).
+      expect(theirs.length).toBe(15);
       expect(grantLinesWhere(real(), ({ kind, object }) => isOnTheNewSide(kind, object) || (kind === "database" && object === "postgres"))).toEqual(theirs);
     });
 

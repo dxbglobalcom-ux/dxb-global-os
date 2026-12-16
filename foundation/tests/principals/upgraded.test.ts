@@ -18,7 +18,7 @@ import { expectTheChainSaid, giveTheRealRows, theAnchorsRoot } from "./fixtures/
 // logins, then foundation/tests/upgrade/real/rows.sql given as the bench gives it, then the rows taken (before); then
 // the repository's db/ delivers the piece. The rows after it are the committed text, and what the upgrade added is
 // exactly the committed difference — the five rows the eighth file seeds and the holding's row the tenth seeds (piece
-// 17), and the starting positions of the identity sequences of os.desk_reads and os.events, both
+// 17), and the starting positions of the identity sequences of os.desk_reads, os.events and os.memory_reads, all
 // unused. No other schema file in the delivery seeds rows. Every row of os.principals carries 0012's agent_id,
 // empty. The comparison is the test's own (fixtures/the-comparison.ts). It rests on no record the bench command keeps.
 
@@ -29,8 +29,8 @@ let before = "";
 let beforeFile = "";
 let directory: string | undefined;
 
-/** What the upgrade's run must say: the eleven schema files after the anchor's seven applied — the eighth to the eighteenth — the eighteen standing, the twenty-seven function files run, the four vocabularies filled. */
-const THE_UPGRADE = "CHAIN_GREEN applied=11 standing=18 functions=27 reference=4";
+/** What the upgrade's run must say: the twelve schema files after the anchor's seven applied — the eighth to the nineteenth — the nineteen standing, the thirty-three function files run, the five vocabularies filled. */
+const THE_UPGRADE = "CHAIN_GREEN applied=12 standing=19 functions=33 reference=5";
 
 describe("piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order", () => {
   afterAll(async () => {
@@ -67,7 +67,7 @@ describe("piece 15 — the real upgrade, exact: built as the anchor holds the ch
     writeFileSync(beforeFile, before);
   });
 
-  step(`T1.8 the upgrade: chain up of the repository's db → ${THE_UPGRADE}; rows --kept on before → ROWS_KEPT rows=4 sequences=0; rows — after — is expected/real.upgraded.rows.txt byte for byte; the lines of after that before does not hold are exactly the lines of expected/real.upgrade.difference.txt — the holding's row of os.companies, the five rows of os.principals and the positions of the desk and event sequences — and before holds no line that after lacks`, 4 * COMMAND_MS, async () => {
+  step(`T1.8 the upgrade: chain up of the repository's db → ${THE_UPGRADE}; rows --kept on before → ROWS_KEPT rows=4 sequences=0; rows — after — is expected/real.upgraded.rows.txt byte for byte; the lines of after that before does not hold are exactly the lines of expected/real.upgrade.difference.txt — the holding's row of os.companies, the five rows of os.principals and the positions of the desk, event and memory sequences — and before holds no line that after lacks`, 4 * COMMAND_MS, async () => {
     expectTheChainSaid(await chainCommand(["up"], COMMAND_MS), THE_UPGRADE);
     await expectKept(beforeFile, 4, 0);
     const after = await rowsPrinted();
@@ -78,13 +78,14 @@ describe("piece 15 — the real upgrade, exact: built as the anchor holds the ch
     expect(upgrade.onlyInTheDatabase).toEqual(linesIn(textOf(EXPECTED_DIFFERENCE)));
     expect(upgrade.onlyExpected).toEqual([]);
     // The committed difference is what the contracts say it is: the holding's one row of os.companies (piece 17's SPEC
-    // §1), the five rows of os.principals (SPEC §5) and the positions of the desk and event sequences, and
+    // §1), the five rows of os.principals (SPEC §5) and the positions of the desk, event and memory sequences, and
     // nothing else — each line by its first two words, the kind and the relation.
     expect(linesIn(textOf(EXPECTED_DIFFERENCE)).map((line) => line.split(" ").slice(0, 2).join(" "))).toEqual([
       "row os.companies",
       ...Array.from({ length: 5 }, () => "row os.principals"),
       "sequence-position os.desk_reads_id_seq",
       "sequence-position os.events_id_seq",
+      "sequence-position os.memory_reads_id_seq",
     ]);
   });
 

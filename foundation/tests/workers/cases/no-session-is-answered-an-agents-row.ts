@@ -1,6 +1,7 @@
 import { expect } from "vitest";
 import { valueOf } from "../../chain/fixtures/looking.ts";
 import { LOGIN as INSTALLER, onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
+import { decisionProbe } from "../../identity/fixtures/the-decision.ts";
 import { anAccountMade, hisSession, say, signedIn, theAccountRemoved, type Request, type Token } from "../../identity/fixtures/the-platform.ts";
 import { asItself } from "../../liveness/fixtures/the-callers.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
@@ -19,15 +20,15 @@ import { THE_LOGINS_ROWS, WHO_AM_I, agent, department, inserted, keysOf, princip
 // failure thrown. Every session is asked before the agent's principal is written and while it stands, and answers alike: each of
 // os_engine, os_executor and os_intake its own seeded row; os_reader refused at the schema; the installer itself
 // refused the door (42501 — it holds no EXECUTE on os.fn_actor()), and answered nobody only under `set local role
-// os_owner`; and over HTTP, as piece 16's cases ask the data API (rpc/fn_is_ceo, the one door of os a signed-in client
-// may call), his token answered true — his own row, the CEO's — and a second account's false, the account made by the
+// os_owner`; and over HTTP, as piece 16's cases ask the data API at rpc/fn_is_ceo, his token answered true and
+// a second account's false. At rpc/memory_decide only his reaches argument validation. The second account is made by the
 // case with the admin key and removed after it. The expected answers are written here by hand, settled at
 // evidence/trial-2-cases.txt (P13) and at piece 16's cases.
 
 /** The keys this case commits its four rows under — a department, a seat role, an agent, its principal: what the module's last case finds empty. */
 export const COMMITTED_UNDER: readonly string[] = [1, 2, 3, 4].map(keysOf(7, 5));
 
-/** The door of the data API a signed-in client may call, asked as piece 16's cases ask it. */
+/** The identity question, asked as piece 16's cases ask it. */
 const isTheCeo = (bearer: Token): Request => ({ method: "POST", path: "/rest/v1/rpc/fn_is_ceo", apikey: "the anon key", bearer, body: {} });
 
 /** What every session is answered, before the agent's principal stands and while it stands. */
@@ -40,9 +41,11 @@ const AS_BEFORE = [
   "the installer as the owner null",
   "his token 200 true",
   "a second account 200 false",
+  "his decision 400 22023 os.memory_decide: give a proposal, an answer and a reason for a refusal",
+  "a second account decision 403 42501 os.memory_decide: only the CEO may decide",
 ];
 
-/** Each session's answer, as `<who> <answer>`: os.fn_actor() on the logins' own sessions and the installer's, and the CEO's door over HTTP. */
+/** Each session's answer, as `<who> <answer>`: os.fn_actor() on the logins' own sessions and the installer's, and both signed-in calls over HTTP. */
 async function theAnswers(second: Token): Promise<string[]> {
   const said: string[] = [];
   for (const login of ["os_engine", "os_executor", "os_intake"] as const) said.push(`${login} ${String(await asItself(login, (client) => valueOf(client, WHO_AM_I)))}`);
@@ -60,13 +63,16 @@ async function theAnswers(second: Token): Promise<string[]> {
     }),
   );
   said.push(`the installer as the owner ${String(asTheOwnerItIs)}`);
-  said.push(`his token ${await say(isTheCeo(await hisSession()))}`);
+  const his = await hisSession();
+  said.push(`his token ${await say(isTheCeo(his))}`);
   said.push(`a second account ${await say(isTheCeo(second))}`);
+  said.push(`his decision ${await say(decisionProbe({ bearer: his }))}`);
+  said.push(`a second account decision ${await say(decisionProbe({ bearer: second }))}`);
   return said;
 }
 
 export function noSessionIsAnsweredAnAgentsRow(aCase: Step): void {
-  aCase("T1.7 no session is answered an agent's row: an agent and its principal committed under keys of the case's own — the set-up judged before its commit, committed only whole — and removed by key in a finally, the principal first. Before it is written and while it stands, os.fn_actor() answers os_engine, os_executor and os_intake each its own seeded row; os_reader is refused at the schema (42501); the installer itself is refused the door (42501 permission denied for function fn_actor), and is answered nobody (null) only under set local role os_owner; over HTTP his token is answered 200 true at rpc/fn_is_ceo — his own row — and a second account 200 false; the four rows are then removed, each removal saying it touched its one, and nothing stands under the case's keys — both judged after the finally whatever failed before it", 6 * LOOK_MS, async () => {
+  aCase("T1.7 no session is answered an agent's row: an agent and its principal committed under keys of the case's own — the set-up judged before its commit, committed only whole — and removed by key in a finally, the principal first. Before it is written and while it stands, os.fn_actor() answers os_engine, os_executor and os_intake each its own seeded row; os_reader is refused at the schema (42501); the installer itself is refused the door (42501 permission denied for function fn_actor), and is answered nobody (null) only under set local role os_owner; over HTTP his token is answered 200 true at rpc/fn_is_ceo — his own row — and a second account 200 false. At rpc/memory_decide the same null proposal reaches validation for him (400 22023) and is refused for the second account (403 42501); the four rows are then removed, each removal saying it touched its one, and nothing stands under the case's keys — both judged after the finally whatever failed before it", 6 * LOOK_MS, async () => {
     const K = keysOf(7, 5);
     const { slug } = slugsOf(7, 5);
     const theAgent = agent(K(3), slug("agent"), K(2), K(1), "active");

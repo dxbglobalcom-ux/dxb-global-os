@@ -234,7 +234,7 @@ describe("A.3 the texts carry the chains' ledger: each schema file's SHA-256, as
   const expectedLedger = (names: readonly string[]): string[] =>
     names.map((name, at) => `ledger ${at + 1} ${name} schema ${sha256(schemaFileOfTheFixture(name))} runner 1`);
 
-  it("real: the files of db/schema, by position — in the text's order of bytes, where ledger 10 to ledger 18 stand before ledger 2", () => {
+  it("real: the files of db/schema, by position — in the text's order of bytes, where ledger 10 to ledger 19 stand before ledger 2", () => {
     const names = readChain(REAL_ROOT).files.map((file) => file.name);
     expect(names).toEqual([...REAL_SCHEMA_FILES]);
     expect(ledgerLines(EXPECTED_REAL)).toEqual(sortedByBytes(expectedLedger(names)));
@@ -246,11 +246,11 @@ describe("A.3 the texts carry the chains' ledger: each schema file's SHA-256, as
     expect(passes.reference?.map((file) => file.name)).toEqual([...REAL_REFERENCE_FILES]);
   });
 
-  it("fixture: the real eighteen, then the fixture's own — in the text's order of bytes, where ledger 10 to ledger 20 stand before ledger 2", () => {
+  it("fixture: the real nineteen, then the fixture's own — in the text's order of bytes, where ledger 10 to ledger 21 stand before ledger 2", () => {
     expect(ledgerLines(EXPECTED_FIXTURE)).toEqual(sortedByBytes(expectedLedger([...REAL_SCHEMA_FILES, ...FIXTURE_SCHEMA_FILES])));
   });
 
-  it("the fixture chain, assembled, reads with no offence: its schema files, its function files — its own three and the real chain's five it carries (two doors and three guards) — and its reference files — its own and the real chain's four it carries — three since piece 17, the fourth since piece 19", () => {
+  it("the fixture chain, assembled, reads with no offence: its schema files, its function files — its own three and the real chain's five it carries (two doors and three guards) — and its reference files — its own and the real chain's five it carries", () => {
     const root = fixtureRoot();
     const chain = readChain(root);
     expect(chain.offences).toEqual([]);
@@ -260,8 +260,8 @@ describe("A.3 the texts carry the chains' ledger: each schema file's SHA-256, as
     expect(passes.functions?.map((file) => file.name)).toEqual(["count_widgets.sql", "fn_actor.sql", "fn_fixed.sql", "fn_is_ceo.sql", "fn_keep.sql", "fn_moved.sql", "next_ticket.sql", "widgets_touch.sql"]);
     // The real chain's five are its own bytes, read from db/functions at run time — no copy stands in the repository.
     for (const name of REAL_FUNCTION_FILES) expect(readFileSync(join(root, "functions", name)).equals(readFileSync(join(REAL_ROOT, "functions", name))), name).toBe(true);
-    expect(passes.reference?.map((file) => file.name)).toEqual(["channel_kinds.json", "event_types.json", "kinds.json", "platforms.json", "relationship_kinds.json"]);
-    // The real chain's four are its own bytes too, read from db/reference at run time.
+    expect(passes.reference?.map((file) => file.name)).toEqual(["channel_kinds.json", "event_types.json", "kinds.json", "memory_kinds.json", "platforms.json", "relationship_kinds.json"]);
+    // The real chain's five are its own bytes too, read from db/reference at run time.
     for (const name of REAL_REFERENCE_FILES) expect(readFileSync(join(root, "reference", name)).equals(readFileSync(join(REAL_ROOT, "reference", name))), name).toBe(true);
   });
 });

@@ -4,7 +4,7 @@ import { one, ready, scalar, stage, take, written } from "../../runs/fixtures/st
 import {
   accept, decide, deny, fact, offer, open, own, propose, transaction, unchanged, type Change, type Step,
 } from "../fixtures/doors.ts";
-import { badLines, controls, edge, risky } from "../fixtures/samples.ts";
+import { badLines, controls, edge, risky, tagged } from "../fixtures/samples.ts";
 import { item, list, named } from "../fixtures/reading.ts";
 
 function jobSort(description: string) {
@@ -63,8 +63,8 @@ export function proposing(test: Step) {
       await bad({ [field]: null });
     }
     for (const key of ["", "A", "ç", "a_b", "a--b", "a-", "-a", "a/b", "a\n", "a".repeat(65)]) await bad({ key });
-    for (const headline of [...badLines, "😀".repeat(201)]) await bad({ headline });
-    for (const body of ["", " ", controls + edge, "ç".repeat(4001)]) await bad({ body });
+    for (const headline of [...badLines, ...tagged, "😀".repeat(201)]) await bad({ headline });
+    for (const body of ["", " ", controls + edge, ...tagged, "ç".repeat(4001)]) await bad({ body });
     for (const change of [{ kind: "" }, { replaces: -1 }, { origin: "canary" }, { origin: "" }]) await bad(change);
     const key = "a".repeat(64);
     const headline = "😀".repeat(200);
@@ -81,7 +81,9 @@ export function proposing(test: Step) {
       await deny(w, offer(w, run, { ...front, key: "other" }), "memory.front_is_short");
       await deny(w, offer(w, run, { ...front, body: front.body + "ç" }), "memory.front_is_short");
       await bad({ ...front, body: body + "ç" });
-      await propose(w, run, front);
+      const offered = await propose(w, run, front);
+      expect(await one(w.reader, "select front,base,replaces from os.memory_proposals where id=$1", [offered]))
+        .toEqual({ front: true, base: 0, replaces: 0 });
     }
     await propose(w, run, { kind: "client-material", key: "other", body });
   }));

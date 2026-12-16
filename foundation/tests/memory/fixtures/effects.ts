@@ -39,10 +39,10 @@ export async function event(w: Stage, before: Before, s: Seat, type: "proposed" 
     proposed ? "memory_proposals" : "memory_decisions", ...(accepted ? ["memory_entries"] : []),
     "events", ...(failed ? [] : ["messages"]),
   ]);
-  expect(await one(w.reader, `select type,actor_id,job_id,company_id,client_id,run_id,payload,look_failed
+  expect(await one(w.reader, `select type,actor_id,job_id,company_id,client_id,part_id,run_id,payload,look_failed
     from os.events where id<>all($1::bigint[])`, [before.event_ids])).toEqual({
     type: "memory." + type, actor_id: actor, job_id: s.job, company_id: s.company, client_id: s.client,
-    run_id: proposed ? s.run : null, payload: accepted ? { proposal: id, version } : { proposal: id },
+    part_id: null, run_id: proposed ? s.run : null, payload: accepted ? { proposal: id, version } : { proposal: id },
     look_failed: failed ? "55P03" : null,
   });
   if (!failed) {

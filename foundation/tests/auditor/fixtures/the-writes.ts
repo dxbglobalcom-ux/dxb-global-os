@@ -13,8 +13,9 @@
 //
 // Since piece 19 the owner is refused on tables too, where a guard refuses everyone (its SPEC §2 decision 4): the log,
 // os.events, keeps every UPDATE, DELETE and TRUNCATE from it, before a row is touched — `where false` too; an alert is
-// kept from leaving. Jobs, parts, dependencies, engines, runs, attempts, calls and the three desk tables have keepers too.
-// The identities of events and desk reads are sequences. Their owner is refused a table's statements by the kind of relation,
+// kept from leaving. Jobs, parts, dependencies, engines, runs, attempts, calls, the three desk tables and
+// the four memory logs have keepers too.
+// The identities of events, desk reads and memory reads are sequences. Their owner is refused a table's statements by the kind of relation,
 // and the auditor before that, at its privilege, where the server asks the privilege first.
 import type { Client } from "pg";
 import { DatabaseError } from "pg";
@@ -56,6 +57,7 @@ const aclOfSchema = (schema: Schema): Acl => ({ catalogue: "pg_namespace", colum
 const IDENTITY_OF: Readonly<Record<string, string>> = {
   "os.desk_reads_id_seq": "os.desk_reads",
   "os.events_id_seq": "os.events",
+  "os.memory_reads_id_seq": "os.memory_reads",
 };
 
 /** What the owner is answered on a relation, statement by statement, where it is not simply allowed — by the relation's kind. */

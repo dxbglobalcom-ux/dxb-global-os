@@ -149,6 +149,61 @@ column os.liveness 4 observed_at type timestamp with time zone not-null f identi
 column os.liveness 5 observed type text not-null f identity - generated - collation - default -
 column os.liveness 6 failure type text not-null f identity - generated - collation - default -
 column os.liveness 7 readiness type text not-null f identity - generated - collation - default -
+column os.memory_decisions 1 proposal_id type uuid not-null t identity - generated - collation - default -
+column os.memory_decisions 2 proposed_by type uuid not-null t identity - generated - collation - default -
+column os.memory_decisions 3 accepted type boolean not-null t identity - generated - collation - default -
+column os.memory_decisions 4 decided_by type uuid not-null t identity - generated - collation - default -
+column os.memory_decisions 5 reason type text not-null f identity - generated - collation - default -
+column os.memory_decisions 6 decided_at type timestamp with time zone not-null t identity - generated - collation - default -
+column os.memory_decisions 7 entry_id type uuid not-null f identity - generated s collation - default \nCASE\n    WHEN accepted THEN proposal_id\n    ELSE NULL::uuid\nEND
+column os.memory_entries 1 proposal_id type uuid not-null t identity - generated - collation - default -
+column os.memory_entries 10 before type integer not-null f identity - generated s collation - default NULLIF(base, 0)
+column os.memory_entries 2 accepted type boolean not-null t identity - generated - collation - default -
+column os.memory_entries 3 company_id type uuid not-null t identity - generated - collation - default -
+column os.memory_entries 4 client_id type uuid not-null f identity - generated - collation - default -
+column os.memory_entries 5 scope_id type uuid not-null f identity - generated s collation - default COALESCE(client_id, company_id)
+column os.memory_entries 6 kind type text not-null t identity - generated - collation - default -
+column os.memory_entries 7 key type text not-null t identity - generated - collation - default -
+column os.memory_entries 8 base type integer not-null t identity - generated - collation - default -
+column os.memory_entries 9 version type integer not-null t identity - generated - collation - default -
+column os.memory_kinds 1 slug type text not-null t identity - generated - collation - default -
+column os.memory_kinds 2 about type text not-null t identity - generated - collation - default -
+column os.memory_kinds 3 front type boolean not-null t identity - generated - collation - default -
+column os.memory_kinds 4 store type text not-null t identity - generated - collation - default -
+column os.memory_proposals 1 id type uuid not-null t identity - generated - collation - default -
+column os.memory_proposals 10 about type text not-null f identity - generated s collation - default \nCASE\n    WHEN (client_id IS NULL) THEN 'company'::text\n    ELSE 'client'::text\nEND
+column os.memory_proposals 11 kind type text not-null t identity - generated - collation - default -
+column os.memory_proposals 12 front type boolean not-null t identity - generated - collation - default -
+column os.memory_proposals 13 key type text not-null t identity - generated - collation - default -
+column os.memory_proposals 14 base type integer not-null t identity - generated - collation - default -
+column os.memory_proposals 15 replaces type integer not-null t identity - generated - collation - default -
+column os.memory_proposals 16 withdraws type boolean not-null t identity - generated - collation - default -
+column os.memory_proposals 17 headline type text not-null t identity - generated - collation - default -
+column os.memory_proposals 18 body type text not-null f identity - generated - collation - default -
+column os.memory_proposals 19 origin type text not-null t identity - generated - collation - default -
+column os.memory_proposals 2 job_id type uuid not-null t identity - generated - collation - default -
+column os.memory_proposals 20 evidence type integer not-null t identity - generated - collation - default -
+column os.memory_proposals 21 proposed_at type timestamp with time zone not-null t identity - generated - collation - default -
+column os.memory_proposals 22 scope_id type uuid not-null f identity - generated s collation - default COALESCE(client_id, company_id)
+column os.memory_proposals 3 part_id type uuid not-null t identity - generated - collation - default -
+column os.memory_proposals 4 run_id type uuid not-null t identity - generated - collation - default -
+column os.memory_proposals 5 request_id type uuid not-null t identity - generated - collation - default -
+column os.memory_proposals 6 proposed_by type uuid not-null t identity - generated - collation - default -
+column os.memory_proposals 7 company_id type uuid not-null t identity - generated - collation - default -
+column os.memory_proposals 8 client_id type uuid not-null f identity - generated - collation - default -
+column os.memory_proposals 9 own type boolean not-null f identity - generated s collation - default (client_id IS NULL)
+column os.memory_reads 1 id type bigint not-null t identity a generated - collation - default -
+column os.memory_reads 2 job_id type uuid not-null t identity - generated - collation - default -
+column os.memory_reads 3 part_id type uuid not-null t identity - generated - collation - default -
+column os.memory_reads 4 run_id type uuid not-null t identity - generated - collation - default -
+column os.memory_reads 5 what type text not-null t identity - generated - collation - default -
+column os.memory_reads 6 proposal_id type uuid not-null f identity - generated - collation - default -
+column os.memory_reads 7 entries type integer not-null t identity - generated - collation - default -
+column os.memory_reads 8 characters type integer not-null t identity - generated - collation - default -
+column os.memory_reads 9 read_at type timestamp with time zone not-null t identity - generated - collation - default -
+column os.memory_reads_id_seq 1 last_value type bigint not-null t identity - generated - collation - default -
+column os.memory_reads_id_seq 2 log_cnt type bigint not-null t identity - generated - collation - default -
+column os.memory_reads_id_seq 3 is_called type boolean not-null t identity - generated - collation - default -
 column os.model_makers 1 id type uuid not-null t identity - generated - collation - default -
 column os.model_makers 2 slug type text not-null t identity - generated - collation - default -
 column os.models 1 id type uuid not-null t identity - generated - collation - default -
@@ -437,6 +492,11 @@ comment table os.job_types 00001|the job-type menu: a row per kind of job the ho
 comment table os.jobs 00001|the work a company takes on, for a client or for itself, and the last move of that work
 comment table os.kinds 00001|vocabulary: kinds of parts
 comment table os.liveness 00001|life at rest: a row for each thing whose life is shown, written through its doors
+comment table os.memory_decisions 00001|one answer per proposal, always from someone other than the proposer
+comment table os.memory_entries 00001|the accepted versions under each name, including the ones that withdraw it
+comment table os.memory_kinds 00001|vocabulary: what may be remembered, where it belongs and what goes on the front of a client card
+comment table os.memory_proposals 00001|what a job offered to remember or withdraw and the entry on its desk that led to it
+comment table os.memory_reads 00001|what the recall door answered and how many characters it returned, even for an empty list
 comment table os.model_makers 00001|the companies whose models the holding may run: a maker is a row
 comment table os.models 00001|the model register: a model under its maker, by the maker's own name for it, with its status and its tier
 comment table os.part_dependencies 00001|which other parts of the same job must finish before a part can start
@@ -627,6 +687,55 @@ constraint os.liveness liveness_observed_at_check type c deferrable f deferred f
 constraint os.liveness liveness_observed_check type c deferrable f deferred f validated t def CHECK ((observed = ANY (ARRAY['answers'::text, 'failed'::text, 'unknown'::text])))
 constraint os.liveness liveness_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
 constraint os.liveness liveness_readiness_check type c deferrable f deferred f validated t def CHECK ((readiness = ANY (ARRAY['free'::text, 'full'::text])))
+constraint os.memory_decisions memory_decisions_accepted_key type u deferrable f deferred f validated t def UNIQUE (proposal_id, accepted)
+constraint os.memory_decisions memory_decisions_actor_fkey type f deferrable f deferred f validated t def FOREIGN KEY (decided_by) REFERENCES os.principals(id) ON DELETE RESTRICT
+constraint os.memory_decisions memory_decisions_entry_fkey type f deferrable t deferred t validated t def FOREIGN KEY (entry_id) REFERENCES os.memory_entries(proposal_id) ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED
+constraint os.memory_decisions memory_decisions_other_check type c deferrable f deferred f validated t def CHECK ((decided_by <> proposed_by))
+constraint os.memory_decisions memory_decisions_pkey type p deferrable f deferred f validated t def PRIMARY KEY (proposal_id)
+constraint os.memory_decisions memory_decisions_proposal_fkey type f deferrable f deferred f validated t def FOREIGN KEY (proposal_id, proposed_by) REFERENCES os.memory_proposals(id, proposed_by) ON DELETE RESTRICT
+constraint os.memory_decisions memory_decisions_reason_check type c deferrable f deferred f validated t def CHECK (((accepted OR (reason IS NOT NULL)) AND ((reason IS NULL) OR (((char_length(reason) >= 1) AND (char_length(reason) <= 300)) AND ((reason COLLATE "C") !~ '[\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\U000e0000-\\U000e007f]'::text) AND ((("left"(reason, 1) || "right"(reason, 1)) COLLATE "C") !~ '[\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]'::text)))))
+constraint os.memory_decisions memory_decisions_time_check type c deferrable f deferred f validated t def CHECK (isfinite(decided_at))
+constraint os.memory_entries memory_entries_accepted_check type c deferrable f deferred f validated t def CHECK (accepted)
+constraint os.memory_entries memory_entries_before_fkey type f deferrable f deferred f validated t def FOREIGN KEY (scope_id, kind, key, before) REFERENCES os.memory_entries(scope_id, kind, key, version) ON DELETE RESTRICT
+constraint os.memory_entries memory_entries_client_fkey type f deferrable f deferred f validated t def FOREIGN KEY (proposal_id, client_id) REFERENCES os.memory_proposals(id, client_id) ON DELETE RESTRICT
+constraint os.memory_entries memory_entries_decision_fkey type f deferrable f deferred f validated t def FOREIGN KEY (proposal_id, accepted) REFERENCES os.memory_decisions(proposal_id, accepted) ON DELETE RESTRICT
+constraint os.memory_entries memory_entries_pkey type p deferrable f deferred f validated t def PRIMARY KEY (proposal_id)
+constraint os.memory_entries memory_entries_place_fkey type f deferrable f deferred f validated t def FOREIGN KEY (proposal_id, company_id, scope_id, kind, key, base) REFERENCES os.memory_proposals(id, company_id, scope_id, kind, key, base) ON DELETE RESTRICT
+constraint os.memory_entries memory_entries_version_check type c deferrable f deferred f validated t def CHECK ((version = ((base)::bigint + 1)))
+constraint os.memory_entries memory_entries_version_key type u deferrable f deferred f validated t def UNIQUE (scope_id, kind, key, version)
+constraint os.memory_kinds memory_kinds_about_check type c deferrable f deferred f validated t def CHECK ((about = ANY (ARRAY['client'::text, 'company'::text])))
+constraint os.memory_kinds memory_kinds_about_key type u deferrable f deferred f validated t def UNIQUE (slug, about, front)
+constraint os.memory_kinds memory_kinds_front_check type c deferrable f deferred f validated t def CHECK (((NOT front) OR (about = 'client'::text)))
+constraint os.memory_kinds memory_kinds_pkey type p deferrable f deferred f validated t def PRIMARY KEY (slug)
+constraint os.memory_kinds memory_kinds_slug_check type c deferrable f deferred f validated t def CHECK (((slug COLLATE "C") ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
+constraint os.memory_kinds memory_kinds_store_check type c deferrable f deferred f validated t def CHECK ((store = 'plain'::text))
+constraint os.memory_proposals memory_proposals_actor_fkey type f deferrable f deferred f validated t def FOREIGN KEY (proposed_by) REFERENCES os.principals(id) ON DELETE RESTRICT
+constraint os.memory_proposals memory_proposals_base_check type c deferrable f deferred f validated t def CHECK ((base >= 0))
+constraint os.memory_proposals memory_proposals_body_check type c deferrable f deferred f validated t def CHECK (((body IS NULL) OR ((NOT withdraws) AND (char_length(body) <= 4000) AND ((body COLLATE "C") !~ '[\\U000e0000-\\U000e007f]'::text) AND ((body COLLATE "C") ~ '[^\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]'::text))))
+constraint os.memory_proposals memory_proposals_client_key type u deferrable f deferred f validated t def UNIQUE (id, client_id)
+constraint os.memory_proposals memory_proposals_evidence_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, evidence) REFERENCES os.desk_entries(job_id, number) ON DELETE RESTRICT
+constraint os.memory_proposals memory_proposals_front_check type c deferrable f deferred f validated t def CHECK (((NOT front) OR ((key = 'main'::text) AND ((body IS NULL) OR (char_length(body) <= 1000)))))
+constraint os.memory_proposals memory_proposals_headline_check type c deferrable f deferred f validated t def CHECK ((((char_length(headline) >= 1) AND (char_length(headline) <= 200)) AND ((headline COLLATE "C") !~ '[\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\U000e0000-\\U000e007f]'::text) AND ((("left"(headline, 1) || "right"(headline, 1)) COLLATE "C") !~ '[\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]'::text)))
+constraint os.memory_proposals memory_proposals_job_client_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, client_id) REFERENCES os.jobs(id, client_id) ON DELETE RESTRICT
+constraint os.memory_proposals memory_proposals_job_fkey type f deferrable f deferred f validated t def FOREIGN KEY (company_id, job_id) REFERENCES os.jobs(company_id, id) ON DELETE RESTRICT
+constraint os.memory_proposals memory_proposals_job_own_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, own) REFERENCES os.jobs(id, own) ON DELETE RESTRICT
+constraint os.memory_proposals memory_proposals_key_check type c deferrable f deferred f validated t def CHECK ((((char_length(key) >= 1) AND (char_length(key) <= 64)) AND ((key COLLATE "C") ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text)))
+constraint os.memory_proposals memory_proposals_kind_fkey type f deferrable f deferred f validated t def FOREIGN KEY (kind, about, front) REFERENCES os.memory_kinds(slug, about, front) ON DELETE RESTRICT
+constraint os.memory_proposals memory_proposals_origin_check type c deferrable f deferred f validated t def CHECK ((origin = ANY (ARRAY['inside'::text, 'outside'::text])))
+constraint os.memory_proposals memory_proposals_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.memory_proposals memory_proposals_place_key type u deferrable f deferred f validated t def UNIQUE (id, company_id, scope_id, kind, key, base)
+constraint os.memory_proposals memory_proposals_proposer_key type u deferrable f deferred f validated t def UNIQUE (id, proposed_by)
+constraint os.memory_proposals memory_proposals_replaces_check type c deferrable f deferred f validated t def CHECK (((replaces = 0) OR (replaces = base)))
+constraint os.memory_proposals memory_proposals_request_key type u deferrable f deferred f validated t def UNIQUE (job_id, request_id)
+constraint os.memory_proposals memory_proposals_run_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, part_id, run_id) REFERENCES os.runs(job_id, part_id, id) ON DELETE RESTRICT
+constraint os.memory_proposals memory_proposals_time_check type c deferrable f deferred f validated t def CHECK (isfinite(proposed_at))
+constraint os.memory_proposals memory_proposals_withdraws_check type c deferrable f deferred f validated t def CHECK (((NOT withdraws) OR (base > 0)))
+constraint os.memory_reads memory_reads_entry_fkey type f deferrable f deferred f validated t def FOREIGN KEY (proposal_id) REFERENCES os.memory_entries(proposal_id) ON DELETE RESTRICT
+constraint os.memory_reads memory_reads_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.memory_reads memory_reads_run_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, part_id, run_id) REFERENCES os.runs(job_id, part_id, id) ON DELETE RESTRICT
+constraint os.memory_reads memory_reads_shape_check type c deferrable f deferred f validated t def CHECK ((((proposal_id IS NOT NULL) = (what = 'entry'::text)) AND (characters >= 0) AND\nCASE what\n    WHEN 'entry'::text THEN (entries = 1)\n    WHEN 'list'::text THEN ((entries >= 0) AND (entries <= 50))\n    ELSE false\nEND))
+constraint os.memory_reads memory_reads_time_check type c deferrable f deferred f validated t def CHECK (isfinite(read_at))
+constraint os.memory_reads memory_reads_what_check type c deferrable f deferred f validated t def CHECK ((what = ANY (ARRAY['entry'::text, 'list'::text])))
 constraint os.model_makers model_makers_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
 constraint os.model_makers model_makers_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
 constraint os.model_makers model_makers_slug_key type u deferrable f deferred f validated t def UNIQUE (slug)
@@ -1342,6 +1451,49 @@ grant relation os.liveness to os_owner SELECT option f by os_owner default
 grant relation os.liveness to os_owner TRIGGER option f by os_owner default
 grant relation os.liveness to os_owner TRUNCATE option f by os_owner default
 grant relation os.liveness to os_owner UPDATE option f by os_owner default
+grant relation os.memory_decisions to os_owner DELETE option f by os_owner default
+grant relation os.memory_decisions to os_owner INSERT option f by os_owner default
+grant relation os.memory_decisions to os_owner MAINTAIN option f by os_owner default
+grant relation os.memory_decisions to os_owner REFERENCES option f by os_owner default
+grant relation os.memory_decisions to os_owner SELECT option f by os_owner default
+grant relation os.memory_decisions to os_owner TRIGGER option f by os_owner default
+grant relation os.memory_decisions to os_owner TRUNCATE option f by os_owner default
+grant relation os.memory_decisions to os_owner UPDATE option f by os_owner default
+grant relation os.memory_entries to os_owner DELETE option f by os_owner default
+grant relation os.memory_entries to os_owner INSERT option f by os_owner default
+grant relation os.memory_entries to os_owner MAINTAIN option f by os_owner default
+grant relation os.memory_entries to os_owner REFERENCES option f by os_owner default
+grant relation os.memory_entries to os_owner SELECT option f by os_owner default
+grant relation os.memory_entries to os_owner TRIGGER option f by os_owner default
+grant relation os.memory_entries to os_owner TRUNCATE option f by os_owner default
+grant relation os.memory_entries to os_owner UPDATE option f by os_owner default
+grant relation os.memory_kinds to os_owner DELETE option f by os_owner default
+grant relation os.memory_kinds to os_owner INSERT option f by os_owner default
+grant relation os.memory_kinds to os_owner MAINTAIN option f by os_owner default
+grant relation os.memory_kinds to os_owner REFERENCES option f by os_owner default
+grant relation os.memory_kinds to os_owner SELECT option f by os_owner default
+grant relation os.memory_kinds to os_owner TRIGGER option f by os_owner default
+grant relation os.memory_kinds to os_owner TRUNCATE option f by os_owner default
+grant relation os.memory_kinds to os_owner UPDATE option f by os_owner default
+grant relation os.memory_proposals to os_owner DELETE option f by os_owner default
+grant relation os.memory_proposals to os_owner INSERT option f by os_owner default
+grant relation os.memory_proposals to os_owner MAINTAIN option f by os_owner default
+grant relation os.memory_proposals to os_owner REFERENCES option f by os_owner default
+grant relation os.memory_proposals to os_owner SELECT option f by os_owner default
+grant relation os.memory_proposals to os_owner TRIGGER option f by os_owner default
+grant relation os.memory_proposals to os_owner TRUNCATE option f by os_owner default
+grant relation os.memory_proposals to os_owner UPDATE option f by os_owner default
+grant relation os.memory_reads to os_owner DELETE option f by os_owner default
+grant relation os.memory_reads to os_owner INSERT option f by os_owner default
+grant relation os.memory_reads to os_owner MAINTAIN option f by os_owner default
+grant relation os.memory_reads to os_owner REFERENCES option f by os_owner default
+grant relation os.memory_reads to os_owner SELECT option f by os_owner default
+grant relation os.memory_reads to os_owner TRIGGER option f by os_owner default
+grant relation os.memory_reads to os_owner TRUNCATE option f by os_owner default
+grant relation os.memory_reads to os_owner UPDATE option f by os_owner default
+grant relation os.memory_reads_id_seq to os_owner SELECT option f by os_owner default
+grant relation os.memory_reads_id_seq to os_owner UPDATE option f by os_owner default
+grant relation os.memory_reads_id_seq to os_owner USAGE option f by os_owner default
 grant relation os.model_makers to os_owner DELETE option f by os_owner default
 grant relation os.model_makers to os_owner INSERT option f by os_owner default
 grant relation os.model_makers to os_owner MAINTAIN option f by os_owner default
@@ -1688,6 +1840,18 @@ index os.jobs valid t replident f clustered f def CREATE UNIQUE INDEX jobs_pkey 
 index os.kinds valid t replident f clustered f def CREATE UNIQUE INDEX kinds_pkey ON os.kinds USING btree (name)
 index os.liveness valid t replident f clustered f def CREATE UNIQUE INDEX liveness_login_key ON os.liveness USING btree (login)
 index os.liveness valid t replident f clustered f def CREATE UNIQUE INDEX liveness_pkey ON os.liveness USING btree (id)
+index os.memory_decisions valid t replident f clustered f def CREATE UNIQUE INDEX memory_decisions_accepted_key ON os.memory_decisions USING btree (proposal_id, accepted)
+index os.memory_decisions valid t replident f clustered f def CREATE UNIQUE INDEX memory_decisions_pkey ON os.memory_decisions USING btree (proposal_id)
+index os.memory_entries valid t replident f clustered f def CREATE UNIQUE INDEX memory_entries_pkey ON os.memory_entries USING btree (proposal_id)
+index os.memory_entries valid t replident f clustered f def CREATE UNIQUE INDEX memory_entries_version_key ON os.memory_entries USING btree (scope_id, kind, key, version)
+index os.memory_kinds valid t replident f clustered f def CREATE UNIQUE INDEX memory_kinds_about_key ON os.memory_kinds USING btree (slug, about, front)
+index os.memory_kinds valid t replident f clustered f def CREATE UNIQUE INDEX memory_kinds_pkey ON os.memory_kinds USING btree (slug)
+index os.memory_proposals valid t replident f clustered f def CREATE UNIQUE INDEX memory_proposals_client_key ON os.memory_proposals USING btree (id, client_id)
+index os.memory_proposals valid t replident f clustered f def CREATE UNIQUE INDEX memory_proposals_pkey ON os.memory_proposals USING btree (id)
+index os.memory_proposals valid t replident f clustered f def CREATE UNIQUE INDEX memory_proposals_place_key ON os.memory_proposals USING btree (id, company_id, scope_id, kind, key, base)
+index os.memory_proposals valid t replident f clustered f def CREATE UNIQUE INDEX memory_proposals_proposer_key ON os.memory_proposals USING btree (id, proposed_by)
+index os.memory_proposals valid t replident f clustered f def CREATE UNIQUE INDEX memory_proposals_request_key ON os.memory_proposals USING btree (job_id, request_id)
+index os.memory_reads valid t replident f clustered f def CREATE UNIQUE INDEX memory_reads_pkey ON os.memory_reads USING btree (id)
 index os.model_makers valid t replident f clustered f def CREATE UNIQUE INDEX model_makers_pkey ON os.model_makers USING btree (id)
 index os.model_makers valid t replident f clustered f def CREATE UNIQUE INDEX model_makers_slug_key ON os.model_makers USING btree (slug)
 index os.models valid t replident f clustered f def CREATE UNIQUE INDEX models_maker_ref_key ON os.models USING btree (maker_id, maker_ref)
@@ -1761,10 +1925,11 @@ ledger 15 0015-what-the-system-tells.sql schema f7a6231cd70088721e7b221e070b78d1
 ledger 16 0016-jobs-parts-and-the-law.sql schema fd5d0f26ca17c6fc915e3d4ce4322bd01a05101e1dea9cf5110907ae84ab5d18 runner 1
 ledger 17 0017-runs-and-the-claim.sql schema ebf131795e379a05807ed24dfc2fafdfd232d3ad9ca40dbdafcaee46897a3d3d runner 1
 ledger 18 0018-the-desk.sql schema 9fcd7de5b884138eaeafe09ce710e1589f82de4017a5082956763deb03ff7539 runner 1
-ledger 19 9003-inside.sql schema 13a3302273963eb8556b39a167fdad49fb0a448839ef2daeb595455e45be9560 runner 1
+ledger 19 0019-memory.sql schema ba68cd7c74072afab77219e4a85f5c06cdd41b97c87bd3c96819db9c3f58cdac runner 1
 ledger 2 0002-os.sql schema 5b814cb9fd1e86a0a7f68ae70c7938c86afc578f0964ffa2f8f0630de45a2d0f runner 1
-ledger 20 9004-outside.sql schema bd7fbc6021beec85907e9cdbf3e84ceca8e4e1f3db47648a68fb66db9a538eed runner 1
-ledger 21 9005-grade-size-notes.sql schema edbe4693e97a88b45c57d9df8ea694322232e89457c65f9e900b6cc561bf002e runner 1
+ledger 20 9003-inside.sql schema 13a3302273963eb8556b39a167fdad49fb0a448839ef2daeb595455e45be9560 runner 1
+ledger 21 9004-outside.sql schema bd7fbc6021beec85907e9cdbf3e84ceca8e4e1f3db47648a68fb66db9a538eed runner 1
+ledger 22 9005-grade-size-notes.sql schema edbe4693e97a88b45c57d9df8ea694322232e89457c65f9e900b6cc561bf002e runner 1
 ledger 3 0003-definer-functions-closed.sql schema 3af9f1be460c727cc9ef75dc2eb5cd0ebd356806ee9d255ef7a2ee697642f72c runner 1
 ledger 4 0004-liveness.sql schema 25d7cecd04fc20ab7d6ae6755a3b4a445a065f7b8e4f4e525ed827ea3917df88 runner 1
 ledger 5 0005-broadcast.sql schema d8a0702b656eaae008a7f9f918e204f3ec240dde7b490d47edea678056a875e8 runner 1
@@ -1821,6 +1986,9 @@ reference os.event_types {"slug": "job.failed"}
 reference os.event_types {"slug": "job.routed"}
 reference os.event_types {"slug": "job.waiting"}
 reference os.event_types {"slug": "job.working"}
+reference os.event_types {"slug": "memory.accepted"}
+reference os.event_types {"slug": "memory.proposed"}
+reference os.event_types {"slug": "memory.refused"}
 reference os.event_types {"slug": "part.blocked"}
 reference os.event_types {"slug": "part.done"}
 reference os.event_types {"slug": "part.failed"}
@@ -1830,6 +1998,14 @@ reference os.event_types {"slug": "part.working"}
 reference os.kinds {"name": "bolt", "label": "Bolt, steel", "weight": 0.1}
 reference os.kinds {"name": "nut", "label": "Nut", "weight": 0.0000001}
 reference os.kinds {"name": "pin", "label": "Pin", "weight": 2.5}
+reference os.memory_kinds {"slug": "client-brand", "about": "client", "front": true, "store": "plain"}
+reference os.memory_kinds {"slug": "client-dislikes", "about": "client", "front": true, "store": "plain"}
+reference os.memory_kinds {"slug": "client-fact", "about": "client", "front": false, "store": "plain"}
+reference os.memory_kinds {"slug": "client-identity", "about": "client", "front": true, "store": "plain"}
+reference os.memory_kinds {"slug": "client-language", "about": "client", "front": true, "store": "plain"}
+reference os.memory_kinds {"slug": "client-likes", "about": "client", "front": true, "store": "plain"}
+reference os.memory_kinds {"slug": "client-material", "about": "client", "front": false, "store": "plain"}
+reference os.memory_kinds {"slug": "company-fact", "about": "company", "front": false, "store": "plain"}
 reference os.platforms {"slug": "mail"}
 reference os.platforms {"slug": "web"}
 reference os.relationship_kinds {"slug": "account-holder"}
@@ -1866,6 +2042,12 @@ relation os.job_types kind r owner os_owner persistence p rowsecurity f force f 
 relation os.jobs kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.kinds kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.liveness kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.memory_decisions kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.memory_entries kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.memory_kinds kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.memory_proposals kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.memory_reads kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.memory_reads_id_seq kind S owner os_owner persistence p rowsecurity f force f replident n options -
 relation os.model_makers kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.models kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.notes kind r owner os_owner persistence p rowsecurity f force f replident d options -
@@ -1910,6 +2092,7 @@ schema os_chain owner postgres
 schema os_clock owner os_owner
 sequence os.desk_reads_id_seq type bigint start 1 increment 1 min 1 max 9223372036854775807 cache 1 cycle f owned-by os.desk_reads.id
 sequence os.events_id_seq type bigint start 1 increment 1 min 1 max 9223372036854775807 cache 1 cycle f owned-by os.events.id
+sequence os.memory_reads_id_seq type bigint start 1 increment 1 min 1 max 9223372036854775807 cache 1 cycle f owned-by os.memory_reads.id
 sequence os.ticket_seq type bigint start 100 increment 5 min 1 max 9223372036854775807 cache 1 cycle f owned-by -
 sequence os.widgets_id_seq type bigint start 10 increment 10 min 1 max 9223372036854775807 cache 1 cycle f owned-by os.widgets.id
 trigger os.alerts alerts_fixed enabled A def CREATE TRIGGER alerts_fixed AFTER UPDATE ON os.alerts FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'event_id')
@@ -1926,6 +2109,10 @@ trigger os.events events_kept enabled A def CREATE TRIGGER events_kept BEFORE DE
 trigger os.jobs jobs_fixed enabled A def CREATE TRIGGER jobs_fixed AFTER UPDATE ON os.jobs FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'company_id', 'client_id', 'job_type_id', 'book_id', 'came_through', 'giver_id')
 trigger os.jobs jobs_kept enabled A def CREATE TRIGGER jobs_kept BEFORE DELETE OR TRUNCATE ON os.jobs FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
 trigger os.jobs jobs_moved enabled A def CREATE TRIGGER jobs_moved AFTER INSERT OR UPDATE ON os.jobs FOR EACH ROW EXECUTE FUNCTION os.fn_moved('job', 'received')
+trigger os.memory_decisions memory_decisions_kept enabled A def CREATE TRIGGER memory_decisions_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.memory_decisions FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
+trigger os.memory_entries memory_entries_kept enabled A def CREATE TRIGGER memory_entries_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.memory_entries FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
+trigger os.memory_proposals memory_proposals_kept enabled A def CREATE TRIGGER memory_proposals_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.memory_proposals FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
+trigger os.memory_reads memory_reads_kept enabled A def CREATE TRIGGER memory_reads_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.memory_reads FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
 trigger os.model_makers model_makers_fixed enabled A def CREATE TRIGGER model_makers_fixed AFTER UPDATE ON os.model_makers FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'slug')
 trigger os.models models_fixed enabled A def CREATE TRIGGER models_fixed AFTER UPDATE ON os.models FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'maker_id', 'maker_ref')
 trigger os.part_dependencies part_dependencies_kept enabled A def CREATE TRIGGER part_dependencies_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.part_dependencies FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()

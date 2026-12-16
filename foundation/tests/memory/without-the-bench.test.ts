@@ -170,6 +170,53 @@ describe("piece 23 — memory without the bench", () => {
     expect(check("perform 1 from os.jobs j where j.client_id = client;")).toEqual([]);
   });
 
+  it("L Row comparisons pair proposal ids only at the same position", () => {
+    const check = (on: string) => inspect(recall, body(examples.get(recall)!.replace("p.id=f.proposal", on)));
+    expect(check("(p.kind,(p.id),p.key) = (f.kind,f.proposal,f.key)")).toEqual([]);
+    expect(check("row(f.proposal,f.kind) is not distinct from ROW(p.id,p.kind)")).toEqual([]);
+    expect(check("(p.id,p.job_id) = (c,f.proposal)")).toEqual(["proposal join"]);
+    expect(check("p.id = coalesce(f.proposal,p.id)")).toEqual(["proposal join"]);
+  });
+
+  it("L A scope inside a row stays in the last-version reader", () => {
+    const from = "perform 1 from os.memory_entries e where ";
+    const check = (where: string) => inspect(propose, body(examples.get(propose)! + from + where + ";",
+      "prior os.memory_proposals%rowtype;"));
+    for (const comparison of [
+      "(e.scope_id,e.kind,e.key) = (prior.scope_id,prior.kind,prior.key)",
+      "ROW(prior.kind,(prior.client_id),prior.key) is not distinct from row(e.kind,e.client_id,e.key)",
+      "(prior.kind,prior.company_id) = (e.kind,e.company_id)",
+    ]) expect(check(comparison), comparison).toEqual(["second scope"]);
+    expect(check("(prior.scope_id,prior.job_id) = (e.proposal_id,e.scope_id)")).toEqual([]);
+    const valid = "(e.company_id,e.client_id) is not distinct from ($1,$2)";
+    expect(inspect(last, body(from + valid + ";"))).toEqual([]);
+    expect(inspect(last, body(from + valid.replace("$1,$2", "$2,$1") + ";"))).toEqual(["scope"]);
+  });
+
+  it("L USING reads each joined column without rejecting a join by name", () => {
+    const join = (columns: string) => "perform 1 from os.memory_entries e join os.memory_proposals p using (" + columns + ");";
+    const check = (cols: string) => inspect(decide, body(examples.get(decide)! + join(cols)));
+    for (const cols of ["company_id", 'kind,"scope_id",key', "key,client_id"]) {
+      expect(check(cols)).toEqual(["second scope"]);
+      expect(inspect(last, body(boundary + join(cols)))).toEqual([]);
+    }
+    expect(check("kind,key")).toEqual([]);
+  });
+
+  it("L COALESCE on either side exposes a second scope without treating a proposal id as scope", () => {
+    const check = (where: string) => inspect(decide, body(examples.get(decide)! +
+      "perform 1 from os.memory_entries e where " + where + ";", "p os.memory_proposals%rowtype;"));
+    for (const comparison of [
+      "e.scope_id=coalesce(p.client_id,p.company_id)",
+      "coalesce(e.client_id,e.company_id) = p.scope_id",
+      "(coalesce(e.client_id,e.company_id)) is not distinct from coalesce(p.client_id,p.company_id)",
+      "(e.kind,e.scope_id) = (p.kind,coalesce(p.client_id,p.company_id))",
+    ]) expect(check(comparison), comparison).toEqual(["second scope"]);
+    expect(check("e.proposal_id = coalesce(p.client_id,p.company_id)")).toEqual([]);
+    expect(inspect(last, body("perform 1 from os.memory_entries e where e.company_id=$1 " +
+      "and e.scope_id=coalesce($2,$1);"))).toEqual([]);
+  });
+
   it("L Row declarations do not read memory before the guards", () => {
     for (const type of ["os.memory_proposals%rowtype", "os.memory_proposals"]) {
       for (const file of [decide, propose, recall]) {

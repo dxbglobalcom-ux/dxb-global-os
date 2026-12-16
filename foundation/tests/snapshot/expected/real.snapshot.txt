@@ -146,6 +146,61 @@ column os.liveness 4 observed_at type timestamp with time zone not-null f identi
 column os.liveness 5 observed type text not-null f identity - generated - collation - default -
 column os.liveness 6 failure type text not-null f identity - generated - collation - default -
 column os.liveness 7 readiness type text not-null f identity - generated - collation - default -
+column os.memory_decisions 1 proposal_id type uuid not-null t identity - generated - collation - default -
+column os.memory_decisions 2 proposed_by type uuid not-null t identity - generated - collation - default -
+column os.memory_decisions 3 accepted type boolean not-null t identity - generated - collation - default -
+column os.memory_decisions 4 decided_by type uuid not-null t identity - generated - collation - default -
+column os.memory_decisions 5 reason type text not-null f identity - generated - collation - default -
+column os.memory_decisions 6 decided_at type timestamp with time zone not-null t identity - generated - collation - default -
+column os.memory_decisions 7 entry_id type uuid not-null f identity - generated s collation - default \nCASE\n    WHEN accepted THEN proposal_id\n    ELSE NULL::uuid\nEND
+column os.memory_entries 1 proposal_id type uuid not-null t identity - generated - collation - default -
+column os.memory_entries 10 before type integer not-null f identity - generated s collation - default NULLIF(base, 0)
+column os.memory_entries 2 accepted type boolean not-null t identity - generated - collation - default -
+column os.memory_entries 3 company_id type uuid not-null t identity - generated - collation - default -
+column os.memory_entries 4 client_id type uuid not-null f identity - generated - collation - default -
+column os.memory_entries 5 scope_id type uuid not-null f identity - generated s collation - default COALESCE(client_id, company_id)
+column os.memory_entries 6 kind type text not-null t identity - generated - collation - default -
+column os.memory_entries 7 key type text not-null t identity - generated - collation - default -
+column os.memory_entries 8 base type integer not-null t identity - generated - collation - default -
+column os.memory_entries 9 version type integer not-null t identity - generated - collation - default -
+column os.memory_kinds 1 slug type text not-null t identity - generated - collation - default -
+column os.memory_kinds 2 about type text not-null t identity - generated - collation - default -
+column os.memory_kinds 3 front type boolean not-null t identity - generated - collation - default -
+column os.memory_kinds 4 store type text not-null t identity - generated - collation - default -
+column os.memory_proposals 1 id type uuid not-null t identity - generated - collation - default -
+column os.memory_proposals 10 about type text not-null f identity - generated s collation - default \nCASE\n    WHEN (client_id IS NULL) THEN 'company'::text\n    ELSE 'client'::text\nEND
+column os.memory_proposals 11 kind type text not-null t identity - generated - collation - default -
+column os.memory_proposals 12 front type boolean not-null t identity - generated - collation - default -
+column os.memory_proposals 13 key type text not-null t identity - generated - collation - default -
+column os.memory_proposals 14 base type integer not-null t identity - generated - collation - default -
+column os.memory_proposals 15 replaces type integer not-null t identity - generated - collation - default -
+column os.memory_proposals 16 withdraws type boolean not-null t identity - generated - collation - default -
+column os.memory_proposals 17 headline type text not-null t identity - generated - collation - default -
+column os.memory_proposals 18 body type text not-null f identity - generated - collation - default -
+column os.memory_proposals 19 origin type text not-null t identity - generated - collation - default -
+column os.memory_proposals 2 job_id type uuid not-null t identity - generated - collation - default -
+column os.memory_proposals 20 evidence type integer not-null t identity - generated - collation - default -
+column os.memory_proposals 21 proposed_at type timestamp with time zone not-null t identity - generated - collation - default -
+column os.memory_proposals 22 scope_id type uuid not-null f identity - generated s collation - default COALESCE(client_id, company_id)
+column os.memory_proposals 3 part_id type uuid not-null t identity - generated - collation - default -
+column os.memory_proposals 4 run_id type uuid not-null t identity - generated - collation - default -
+column os.memory_proposals 5 request_id type uuid not-null t identity - generated - collation - default -
+column os.memory_proposals 6 proposed_by type uuid not-null t identity - generated - collation - default -
+column os.memory_proposals 7 company_id type uuid not-null t identity - generated - collation - default -
+column os.memory_proposals 8 client_id type uuid not-null f identity - generated - collation - default -
+column os.memory_proposals 9 own type boolean not-null f identity - generated s collation - default (client_id IS NULL)
+column os.memory_reads 1 id type bigint not-null t identity a generated - collation - default -
+column os.memory_reads 2 job_id type uuid not-null t identity - generated - collation - default -
+column os.memory_reads 3 part_id type uuid not-null t identity - generated - collation - default -
+column os.memory_reads 4 run_id type uuid not-null t identity - generated - collation - default -
+column os.memory_reads 5 what type text not-null t identity - generated - collation - default -
+column os.memory_reads 6 proposal_id type uuid not-null f identity - generated - collation - default -
+column os.memory_reads 7 entries type integer not-null t identity - generated - collation - default -
+column os.memory_reads 8 characters type integer not-null t identity - generated - collation - default -
+column os.memory_reads 9 read_at type timestamp with time zone not-null t identity - generated - collation - default -
+column os.memory_reads_id_seq 1 last_value type bigint not-null t identity - generated - collation - default -
+column os.memory_reads_id_seq 2 log_cnt type bigint not-null t identity - generated - collation - default -
+column os.memory_reads_id_seq 3 is_called type boolean not-null t identity - generated - collation - default -
 column os.model_makers 1 id type uuid not-null t identity - generated - collation - default -
 column os.model_makers 2 slug type text not-null t identity - generated - collation - default -
 column os.models 1 id type uuid not-null t identity - generated - collation - default -
@@ -406,11 +461,17 @@ comment function os.fn_fixed() 00001|guard: the columns a trigger names are fixe
 comment function os.fn_is_ceo() 00001|door: whether the calling session is the CEO's — true or false, never nothing
 comment function os.fn_keep() 00001|guard: the statement its trigger names — UPDATE, DELETE, TRUNCATE — is refused for everyone
 comment function os.fn_look(pg_catalog.text) 00001|door of doors: says "look" and returns the code of an ordinary send failure. Class 40, cancellation and failed assertions (P0004) undo the caller's work. Commit failures are outside this door
+comment function os.fn_looks_secret(pg_catalog.text) 00001|door of doors: flag a possible secret without returning any of the text
+comment function os.fn_memory_in_force(pg_catalog.uuid,pg_catalog.uuid,pg_catalog.text,pg_catalog.text) 00001|door of doors: give only the names still in force and the proposals that supply their words
+comment function os.fn_memory_last(pg_catalog.uuid,pg_catalog.uuid,pg_catalog.text,pg_catalog.text) 00001|door of doors: find the last accepted version of each requested name, including withdrawals
 comment function os.fn_moved() 00001|guard: a job or part changes status only with the event of that move in this transaction
 comment function os.fn_run_may_act(pg_catalog.uuid) 00001|door of doors: hold a current run and answer which job, part and principal it serves
 comment function os.fn_run_over(pg_catalog.uuid,pg_catalog.text) 00001|door of doors: close the held run, move its part through the law and count only a worker loss
 comment function os.job_transition(pg_catalog.uuid,pg_catalog.text,pg_catalog.uuid,pg_catalog.text,pg_catalog.uuid) 00001|door of doors: judge a job move and return the number of its event
 comment function os.liveness_beat() 00001|door: a resident process marks its own row observed, answering
+comment function os.memory_decide(pg_catalog.uuid,boolean,pg_catalog.text) 00001|door: record the CEO’s answer and give an acceptance its next version
+comment function os.memory_propose(pg_catalog.uuid,pg_catalog.uuid,pg_catalog.text,pg_catalog.text,integer,boolean,pg_catalog.text,pg_catalog.text,pg_catalog.text,integer) 00001|door: offer a lasting fact or a withdrawal with evidence from the job’s desk
+comment function os.memory_recall(pg_catalog.uuid,pg_catalog.text,pg_catalog.text,pg_catalog.text) 00001|door: answer a current run with one entry or a page of headlines and count the characters returned
 comment function os.part_transition(pg_catalog.uuid,pg_catalog.text,pg_catalog.uuid,pg_catalog.uuid) 00001|door of doors: move a part and its dependents and return the event number of the requested move
 comment function os.run_claim(pg_catalog.text,bigint) 00001|door: take one eligible part, distinguish a lost race from an empty lane
 comment function os.run_end(pg_catalog.uuid,pg_catalog.text) 00001|door: end a worker’s run and say what became of its part or why the answer was set aside
@@ -437,6 +498,11 @@ comment table os.events 00001|what happened: one row for one happening a door re
 comment table os.job_types 00001|the job-type menu: a row per kind of job the holding takes, named in both locales, with the seat role that owns its jobs
 comment table os.jobs 00001|the work a company takes on, for a client or for itself, and the last move of that work
 comment table os.liveness 00001|life at rest: a row for each thing whose life is shown, written through its doors
+comment table os.memory_decisions 00001|one answer per proposal, always from someone other than the proposer
+comment table os.memory_entries 00001|the accepted versions under each name, including the ones that withdraw it
+comment table os.memory_kinds 00001|vocabulary: what may be remembered, where it belongs and what goes on the front of a client card
+comment table os.memory_proposals 00001|what a job offered to remember or withdraw and the entry on its desk that led to it
+comment table os.memory_reads 00001|what the recall door answered and how many characters it returned, even for an empty list
 comment table os.model_makers 00001|the companies whose models the holding may run: a maker is a row
 comment table os.models 00001|the model register: a model under its maker, by the maker's own name for it, with its status and its tier
 comment table os.part_dependencies 00001|which other parts of the same job must finish before a part can start
@@ -624,6 +690,55 @@ constraint os.liveness liveness_observed_at_check type c deferrable f deferred f
 constraint os.liveness liveness_observed_check type c deferrable f deferred f validated t def CHECK ((observed = ANY (ARRAY['answers'::text, 'failed'::text, 'unknown'::text])))
 constraint os.liveness liveness_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
 constraint os.liveness liveness_readiness_check type c deferrable f deferred f validated t def CHECK ((readiness = ANY (ARRAY['free'::text, 'full'::text])))
+constraint os.memory_decisions memory_decisions_accepted_key type u deferrable f deferred f validated t def UNIQUE (proposal_id, accepted)
+constraint os.memory_decisions memory_decisions_actor_fkey type f deferrable f deferred f validated t def FOREIGN KEY (decided_by) REFERENCES os.principals(id) ON DELETE RESTRICT
+constraint os.memory_decisions memory_decisions_entry_fkey type f deferrable t deferred t validated t def FOREIGN KEY (entry_id) REFERENCES os.memory_entries(proposal_id) ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED
+constraint os.memory_decisions memory_decisions_other_check type c deferrable f deferred f validated t def CHECK ((decided_by <> proposed_by))
+constraint os.memory_decisions memory_decisions_pkey type p deferrable f deferred f validated t def PRIMARY KEY (proposal_id)
+constraint os.memory_decisions memory_decisions_proposal_fkey type f deferrable f deferred f validated t def FOREIGN KEY (proposal_id, proposed_by) REFERENCES os.memory_proposals(id, proposed_by) ON DELETE RESTRICT
+constraint os.memory_decisions memory_decisions_reason_check type c deferrable f deferred f validated t def CHECK (((accepted OR (reason IS NOT NULL)) AND ((reason IS NULL) OR (((char_length(reason) >= 1) AND (char_length(reason) <= 300)) AND ((reason COLLATE "C") !~ '[\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\U000e0000-\\U000e007f]'::text) AND ((("left"(reason, 1) || "right"(reason, 1)) COLLATE "C") !~ '[\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]'::text)))))
+constraint os.memory_decisions memory_decisions_time_check type c deferrable f deferred f validated t def CHECK (isfinite(decided_at))
+constraint os.memory_entries memory_entries_accepted_check type c deferrable f deferred f validated t def CHECK (accepted)
+constraint os.memory_entries memory_entries_before_fkey type f deferrable f deferred f validated t def FOREIGN KEY (scope_id, kind, key, before) REFERENCES os.memory_entries(scope_id, kind, key, version) ON DELETE RESTRICT
+constraint os.memory_entries memory_entries_client_fkey type f deferrable f deferred f validated t def FOREIGN KEY (proposal_id, client_id) REFERENCES os.memory_proposals(id, client_id) ON DELETE RESTRICT
+constraint os.memory_entries memory_entries_decision_fkey type f deferrable f deferred f validated t def FOREIGN KEY (proposal_id, accepted) REFERENCES os.memory_decisions(proposal_id, accepted) ON DELETE RESTRICT
+constraint os.memory_entries memory_entries_pkey type p deferrable f deferred f validated t def PRIMARY KEY (proposal_id)
+constraint os.memory_entries memory_entries_place_fkey type f deferrable f deferred f validated t def FOREIGN KEY (proposal_id, company_id, scope_id, kind, key, base) REFERENCES os.memory_proposals(id, company_id, scope_id, kind, key, base) ON DELETE RESTRICT
+constraint os.memory_entries memory_entries_version_check type c deferrable f deferred f validated t def CHECK ((version = ((base)::bigint + 1)))
+constraint os.memory_entries memory_entries_version_key type u deferrable f deferred f validated t def UNIQUE (scope_id, kind, key, version)
+constraint os.memory_kinds memory_kinds_about_check type c deferrable f deferred f validated t def CHECK ((about = ANY (ARRAY['client'::text, 'company'::text])))
+constraint os.memory_kinds memory_kinds_about_key type u deferrable f deferred f validated t def UNIQUE (slug, about, front)
+constraint os.memory_kinds memory_kinds_front_check type c deferrable f deferred f validated t def CHECK (((NOT front) OR (about = 'client'::text)))
+constraint os.memory_kinds memory_kinds_pkey type p deferrable f deferred f validated t def PRIMARY KEY (slug)
+constraint os.memory_kinds memory_kinds_slug_check type c deferrable f deferred f validated t def CHECK (((slug COLLATE "C") ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
+constraint os.memory_kinds memory_kinds_store_check type c deferrable f deferred f validated t def CHECK ((store = 'plain'::text))
+constraint os.memory_proposals memory_proposals_actor_fkey type f deferrable f deferred f validated t def FOREIGN KEY (proposed_by) REFERENCES os.principals(id) ON DELETE RESTRICT
+constraint os.memory_proposals memory_proposals_base_check type c deferrable f deferred f validated t def CHECK ((base >= 0))
+constraint os.memory_proposals memory_proposals_body_check type c deferrable f deferred f validated t def CHECK (((body IS NULL) OR ((NOT withdraws) AND (char_length(body) <= 4000) AND ((body COLLATE "C") !~ '[\\U000e0000-\\U000e007f]'::text) AND ((body COLLATE "C") ~ '[^\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]'::text))))
+constraint os.memory_proposals memory_proposals_client_key type u deferrable f deferred f validated t def UNIQUE (id, client_id)
+constraint os.memory_proposals memory_proposals_evidence_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, evidence) REFERENCES os.desk_entries(job_id, number) ON DELETE RESTRICT
+constraint os.memory_proposals memory_proposals_front_check type c deferrable f deferred f validated t def CHECK (((NOT front) OR ((key = 'main'::text) AND ((body IS NULL) OR (char_length(body) <= 1000)))))
+constraint os.memory_proposals memory_proposals_headline_check type c deferrable f deferred f validated t def CHECK ((((char_length(headline) >= 1) AND (char_length(headline) <= 200)) AND ((headline COLLATE "C") !~ '[\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\U000e0000-\\U000e007f]'::text) AND ((("left"(headline, 1) || "right"(headline, 1)) COLLATE "C") !~ '[\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]'::text)))
+constraint os.memory_proposals memory_proposals_job_client_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, client_id) REFERENCES os.jobs(id, client_id) ON DELETE RESTRICT
+constraint os.memory_proposals memory_proposals_job_fkey type f deferrable f deferred f validated t def FOREIGN KEY (company_id, job_id) REFERENCES os.jobs(company_id, id) ON DELETE RESTRICT
+constraint os.memory_proposals memory_proposals_job_own_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, own) REFERENCES os.jobs(id, own) ON DELETE RESTRICT
+constraint os.memory_proposals memory_proposals_key_check type c deferrable f deferred f validated t def CHECK ((((char_length(key) >= 1) AND (char_length(key) <= 64)) AND ((key COLLATE "C") ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text)))
+constraint os.memory_proposals memory_proposals_kind_fkey type f deferrable f deferred f validated t def FOREIGN KEY (kind, about, front) REFERENCES os.memory_kinds(slug, about, front) ON DELETE RESTRICT
+constraint os.memory_proposals memory_proposals_origin_check type c deferrable f deferred f validated t def CHECK ((origin = ANY (ARRAY['inside'::text, 'outside'::text])))
+constraint os.memory_proposals memory_proposals_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.memory_proposals memory_proposals_place_key type u deferrable f deferred f validated t def UNIQUE (id, company_id, scope_id, kind, key, base)
+constraint os.memory_proposals memory_proposals_proposer_key type u deferrable f deferred f validated t def UNIQUE (id, proposed_by)
+constraint os.memory_proposals memory_proposals_replaces_check type c deferrable f deferred f validated t def CHECK (((replaces = 0) OR (replaces = base)))
+constraint os.memory_proposals memory_proposals_request_key type u deferrable f deferred f validated t def UNIQUE (job_id, request_id)
+constraint os.memory_proposals memory_proposals_run_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, part_id, run_id) REFERENCES os.runs(job_id, part_id, id) ON DELETE RESTRICT
+constraint os.memory_proposals memory_proposals_time_check type c deferrable f deferred f validated t def CHECK (isfinite(proposed_at))
+constraint os.memory_proposals memory_proposals_withdraws_check type c deferrable f deferred f validated t def CHECK (((NOT withdraws) OR (base > 0)))
+constraint os.memory_reads memory_reads_entry_fkey type f deferrable f deferred f validated t def FOREIGN KEY (proposal_id) REFERENCES os.memory_entries(proposal_id) ON DELETE RESTRICT
+constraint os.memory_reads memory_reads_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.memory_reads memory_reads_run_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, part_id, run_id) REFERENCES os.runs(job_id, part_id, id) ON DELETE RESTRICT
+constraint os.memory_reads memory_reads_shape_check type c deferrable f deferred f validated t def CHECK ((((proposal_id IS NOT NULL) = (what = 'entry'::text)) AND (characters >= 0) AND\nCASE what\n    WHEN 'entry'::text THEN (entries = 1)\n    WHEN 'list'::text THEN ((entries >= 0) AND (entries <= 50))\n    ELSE false\nEND))
+constraint os.memory_reads memory_reads_time_check type c deferrable f deferred f validated t def CHECK (isfinite(read_at))
+constraint os.memory_reads memory_reads_what_check type c deferrable f deferred f validated t def CHECK ((what = ANY (ARRAY['entry'::text, 'list'::text])))
 constraint os.model_makers model_makers_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
 constraint os.model_makers model_makers_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
 constraint os.model_makers model_makers_slug_key type u deferrable f deferred f validated t def UNIQUE (slug)
@@ -780,11 +895,17 @@ function os.fn_fixed() kind f owner os_owner language plpgsql returns trigger de
 function os.fn_is_ceo() kind f owner os_owner language sql returns boolean definer t volatility s strict f parallel u leakproof f cost 100 rows 0
 function os.fn_keep() kind f owner os_owner language plpgsql returns trigger definer t volatility v strict f parallel u leakproof f cost 100 rows 0
 function os.fn_look(text) kind f owner os_owner language plpgsql returns text definer t volatility v strict f parallel u leakproof f cost 100 rows 0
+function os.fn_looks_secret(text) kind f owner os_owner language plpgsql returns boolean definer t volatility i strict f parallel u leakproof f cost 100 rows 0
+function os.fn_memory_in_force(uuid,uuid,text,text) kind f owner os_owner language plpgsql returns TABLE(proposal uuid, kind text, key text, version integer, front boolean) definer t volatility s strict f parallel u leakproof f cost 100 rows 1000
+function os.fn_memory_last(uuid,uuid,text,text) kind f owner os_owner language plpgsql returns TABLE(proposal uuid, kind text, key text, version integer, front boolean, withdraws boolean) definer t volatility s strict f parallel u leakproof f cost 100 rows 1000
 function os.fn_moved() kind f owner os_owner language plpgsql returns trigger definer t volatility v strict f parallel u leakproof f cost 100 rows 0
 function os.fn_run_may_act(uuid) kind f owner os_owner language plpgsql returns TABLE(job uuid, part uuid, actor uuid) definer t volatility v strict f parallel u leakproof f cost 100 rows 1000
 function os.fn_run_over(uuid,text) kind f owner os_owner language plpgsql returns TABLE(ended_as text, became text) definer t volatility v strict f parallel u leakproof f cost 100 rows 1000
 function os.job_transition(uuid,text,uuid,text,uuid) kind f owner os_owner language plpgsql returns bigint definer t volatility v strict f parallel u leakproof f cost 100 rows 0
 function os.liveness_beat() kind f owner os_owner language plpgsql returns void definer t volatility v strict f parallel u leakproof f cost 100 rows 0
+function os.memory_decide(uuid,boolean,text) kind f owner os_owner language plpgsql returns integer definer t volatility v strict f parallel u leakproof f cost 100 rows 0
+function os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) kind f owner os_owner language plpgsql returns uuid definer t volatility v strict f parallel u leakproof f cost 100 rows 0
+function os.memory_recall(uuid,text,text,text) kind f owner os_owner language plpgsql returns TABLE(kind text, key text, version integer, front boolean, headline text, body text, origin text, accepted_at timestamp with time zone) definer t volatility v strict f parallel u leakproof f cost 100 rows 1000
 function os.part_transition(uuid,text,uuid,uuid) kind f owner os_owner language plpgsql returns bigint definer t volatility v strict f parallel u leakproof f cost 100 rows 0
 function os.run_claim(text,bigint) kind f owner os_owner language plpgsql returns TABLE(answer text, run uuid, job uuid, part uuid, agent uuid) definer t volatility v strict f parallel u leakproof f cost 100 rows 1000
 function os.run_end(uuid,text) kind f owner os_owner language plpgsql returns text definer t volatility v strict f parallel u leakproof f cost 100 rows 0
@@ -807,9 +928,15 @@ function-arguments os.engine_sweep(bigint) life bigint
 function-arguments os.fn_desk_write(uuid,uuid,uuid,uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) job uuid, from_part uuid, run uuid, actor uuid, request uuid, kind text, part uuid, headline text, body text, replaces integer, closes boolean, inputs integer[], places text[], reasons text[]
 function-arguments os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) type text, actor uuid, company uuid, client uuid, job uuid, part uuid, run uuid, payload jsonb, alert boolean
 function-arguments os.fn_look(text) topic text
+function-arguments os.fn_looks_secret(text) words text
+function-arguments os.fn_memory_in_force(uuid,uuid,text,text) company uuid, client uuid, wanted_kind text, wanted_key text
+function-arguments os.fn_memory_last(uuid,uuid,text,text) company uuid, client uuid, wanted_kind text, wanted_key text
 function-arguments os.fn_run_may_act(uuid) run uuid
 function-arguments os.fn_run_over(uuid,text) run uuid, outcome text
 function-arguments os.job_transition(uuid,text,uuid,text,uuid) job uuid, status text, actor uuid, waits_on text, run uuid
+function-arguments os.memory_decide(uuid,boolean,text) proposal uuid, accept boolean, reason text
+function-arguments os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) run uuid, request uuid, kind text, key text, replaces integer, withdraws boolean, headline text, body text, origin text, evidence integer
+function-arguments os.memory_recall(uuid,text,text,text) run uuid, wanted_kind text, wanted_key text, after text
 function-arguments os.part_transition(uuid,text,uuid,uuid) part uuid, status text, actor uuid, run uuid
 function-arguments os.run_claim(text,bigint) lane text, life bigint
 function-arguments os.run_end(uuid,text) run uuid, outcome text
@@ -2121,6 +2248,142 @@ function-body os.fn_look(text) 00017|  end;
 function-body os.fn_look(text) 00018|  return null;
 function-body os.fn_look(text) 00019|end
 function-body os.fn_look(text) 00020|
+function-body os.fn_looks_secret(text) 00001|
+function-body os.fn_looks_secret(text) 00002|declare
+function-body os.fn_looks_secret(text) 00003|  letters constant pg_catalog.text := E'A-Za-z\\\\u00e7\\\\u00c7\\\\u011f\\\\u011e\\\\u0131\\\\u0130\\\\u00f6\\\\u00d6\\\\u015f\\\\u015e\\\\u00fc\\\\u00dc';
+function-body os.fn_looks_secret(text) 00004|  spaces  constant pg_catalog.text := E'\\\\u0009-\\\\u000d\\\\u0020\\\\u00a0';
+function-body os.fn_looks_secret(text) 00005|  blanks  constant pg_catalog.text := E'\\\\u0009\\\\u0020\\\\u00a0';
+function-body os.fn_looks_secret(text) 00006|  start_word constant pg_catalog.text := '(^|[^' || letters || '0-9_-])';
+function-body os.fn_looks_secret(text) 00007|  start_label constant pg_catalog.text := '(^|[^' || letters || '0-9])';
+function-body os.fn_looks_secret(text) 00008|  between_words constant pg_catalog.text := '[' || blanks || '_-]?';
+function-body os.fn_looks_secret(text) 00009|  assignment constant pg_catalog.text := '[' || letters || E']{0,6}[\\\\u0022\\\\u0027\\\\u201d\\\\u2019]?' ||
+function-body os.fn_looks_secret(text) 00010|    '[' || blanks || ']*[:=][' || blanks || ']*';
+function-body os.fn_looks_secret(text) 00011|  -- Under C, spell out the non-ASCII cases of contraseña, пароль and şifre.
+function-body os.fn_looks_secret(text) 00012|  password_label constant pg_catalog.text := '(password|passwd|pwd|passwort|kennwort|' ||
+function-body os.fn_looks_secret(text) 00013|    E'contrase[\\\\u00f1\\\\u00d1]a|mot de passe|senha|' ||
+function-body os.fn_looks_secret(text) 00014|    E'[\\\\u043f\\\\u041f][\\\\u0430\\\\u0410][\\\\u0440\\\\u0420][\\\\u043e\\\\u041e][\\\\u043b\\\\u041b][\\\\u044c\\\\u042c]|' ||
+function-body os.fn_looks_secret(text) 00015|    E'كلمة المرور|parola|[\\\\u015f\\\\u015e][\\\\u0069\\\\u0130\\\\u0049\\\\u0131]fre)';
+function-body os.fn_looks_secret(text) 00016|  token_label constant pg_catalog.text := '(secret|(secret|access|api)' || between_words || 'key|(access|auth)' ||
+function-body os.fn_looks_secret(text) 00017|    between_words || 'token)';
+function-body os.fn_looks_secret(text) 00018|  value_char constant pg_catalog.text := '[^' || spaces || ']';
+function-body os.fn_looks_secret(text) 00019|  space_byte constant pg_catalog.int4 := pg_catalog.ascii(' ');
+function-body os.fn_looks_secret(text) 00020|  zero_byte constant pg_catalog.int4 := pg_catalog.ascii('0');
+function-body os.fn_looks_secret(text) 00021|  digit_run pg_catalog.text;
+function-body os.fn_looks_secret(text) 00022|  grouped pg_catalog.bytea;
+function-body os.fn_looks_secret(text) 00023|  digit_count pg_catalog.int4;
+function-body os.fn_looks_secret(text) 00024|  digit pg_catalog.int4;
+function-body os.fn_looks_secret(text) 00025|  total pg_catalog.int4;
+function-body os.fn_looks_secret(text) 00026|begin
+function-body os.fn_looks_secret(text) 00027|  if fn_looks_secret.words is null or fn_looks_secret.words = '' then
+function-body os.fn_looks_secret(text) 00028|    return false;
+function-body os.fn_looks_secret(text) 00029|  end if;
+function-body os.fn_looks_secret(text) 00030|
+function-body os.fn_looks_secret(text) 00031|  if fn_looks_secret.words collate pg_catalog."C" ~ '-----BEGIN [A-Z0-9 ]{0,40}PRIVATE KEY' or
+function-body os.fn_looks_secret(text) 00032|     fn_looks_secret.words collate pg_catalog."C" ~ (start_word ||
+function-body os.fn_looks_secret(text) 00033|       '((sk-|sb_secret_|sk_live_|sk_test_|rk_live_|ghp_|gho_|ghs_|github_pat_|glpat-|xoxb-|xoxp-|AIza|whsec_)[A-Za-z0-9_-]{16,}|AKIA[A-Z0-9]{16})') or
+function-body os.fn_looks_secret(text) 00034|     fn_looks_secret.words collate pg_catalog."C" ~ (start_word ||
+function-body os.fn_looks_secret(text) 00035|       'eyJ[A-Za-z0-9_-]{8,}[.][A-Za-z0-9_-]{8,}[.][A-Za-z0-9_-]{8,}') then
+function-body os.fn_looks_secret(text) 00036|    return true;
+function-body os.fn_looks_secret(text) 00037|  end if;
+function-body os.fn_looks_secret(text) 00038|
+function-body os.fn_looks_secret(text) 00039|  -- A URL may carry a password without a user name. A token label needs a
+function-body os.fn_looks_secret(text) 00040|  -- digit somewhere in the same value, even beyond its first six characters.
+function-body os.fn_looks_secret(text) 00041|  if fn_looks_secret.words collate pg_catalog."C" ~*
+function-body os.fn_looks_secret(text) 00042|       ('[a-z][a-z0-9+.-]*://[^' || spaces || '/:@]*:[^' || spaces || '/@]+@') or
+function-body os.fn_looks_secret(text) 00043|     fn_looks_secret.words collate pg_catalog."C" ~*
+function-body os.fn_looks_secret(text) 00044|       (start_label || password_label || assignment || value_char || '{6,}') or
+function-body os.fn_looks_secret(text) 00045|     fn_looks_secret.words collate pg_catalog."C" ~*
+function-body os.fn_looks_secret(text) 00046|       (start_label || token_label ||
+function-body os.fn_looks_secret(text) 00047|        assignment || '(?=' || value_char || '*[0-9])' || value_char || '{6,}') then
+function-body os.fn_looks_secret(text) 00048|    return true;
+function-body os.fn_looks_secret(text) 00049|  end if;
+function-body os.fn_looks_secret(text) 00050|
+function-body os.fn_looks_secret(text) 00051|  -- A leading plus excludes the whole run, including every group in it.
+function-body os.fn_looks_secret(text) 00052|  for digit_run in
+function-body os.fn_looks_secret(text) 00053|    select m.hit[1]
+function-body os.fn_looks_secret(text) 00054|      from pg_catalog.regexp_matches(fn_looks_secret.words collate pg_catalog."C",
+function-body os.fn_looks_secret(text) 00055|        '[+]?[0-9](?:[' || blanks || '-]?[0-9])*', 'g') m(hit)
+function-body os.fn_looks_secret(text) 00056|  loop
+function-body os.fn_looks_secret(text) 00057|    continue when pg_catalog.left(digit_run, 1) = '+' or pg_catalog.char_length(digit_run) < 13;
+function-body os.fn_looks_secret(text) 00058|
+function-body os.fn_looks_secret(text) 00059|    -- One space per group boundary, including the two ends. Byte offsets
+function-body os.fn_looks_secret(text) 00060|    -- cost constant time. Each end looks back at most 19 digits, even when
+function-body os.fn_looks_secret(text) 00061|    -- every digit is a group, and shares one Luhn sum across all starts.
+function-body os.fn_looks_secret(text) 00062|    grouped := pg_catalog.convert_to(' ' || pg_catalog.regexp_replace(digit_run collate pg_catalog."C",
+function-body os.fn_looks_secret(text) 00063|                                      '[^0-9]', ' ', 'g') || ' ', 'UTF8');
+function-body os.fn_looks_secret(text) 00064|    for boundary in 2 .. pg_catalog.octet_length(grouped) - 1 loop
+function-body os.fn_looks_secret(text) 00065|      continue when pg_catalog.get_byte(grouped, boundary) <> space_byte;
+function-body os.fn_looks_secret(text) 00066|      digit_count := 0;
+function-body os.fn_looks_secret(text) 00067|      total := 0;
+function-body os.fn_looks_secret(text) 00068|      for i in reverse boundary - 1 .. 1 loop
+function-body os.fn_looks_secret(text) 00069|        digit := pg_catalog.get_byte(grouped, i) - zero_byte;
+function-body os.fn_looks_secret(text) 00070|        continue when digit < 0;
+function-body os.fn_looks_secret(text) 00071|        digit_count := digit_count + 1;
+function-body os.fn_looks_secret(text) 00072|        if digit_count % 2 = 0 then
+function-body os.fn_looks_secret(text) 00073|          total := total + digit * 2 - case when digit >= 5 then 9 else 0 end;
+function-body os.fn_looks_secret(text) 00074|        else
+function-body os.fn_looks_secret(text) 00075|          total := total + digit;
+function-body os.fn_looks_secret(text) 00076|        end if;
+function-body os.fn_looks_secret(text) 00077|        if digit_count >= 13 and (digit between 2 and 6 or digit = 9) and
+function-body os.fn_looks_secret(text) 00078|           total % 10 = 0 and pg_catalog.get_byte(grouped, i - 1) = space_byte then
+function-body os.fn_looks_secret(text) 00079|          return true;
+function-body os.fn_looks_secret(text) 00080|        end if;
+function-body os.fn_looks_secret(text) 00081|        exit when digit_count = 19;
+function-body os.fn_looks_secret(text) 00082|      end loop;
+function-body os.fn_looks_secret(text) 00083|    end loop;
+function-body os.fn_looks_secret(text) 00084|  end loop;
+function-body os.fn_looks_secret(text) 00085|  return false;
+function-body os.fn_looks_secret(text) 00086|end
+function-body os.fn_looks_secret(text) 00087|
+function-body os.fn_memory_in_force(uuid,uuid,text,text) 00001|
+function-body os.fn_memory_in_force(uuid,uuid,text,text) 00002|begin
+function-body os.fn_memory_in_force(uuid,uuid,text,text) 00003|  return query
+function-body os.fn_memory_in_force(uuid,uuid,text,text) 00004|    select m.proposal, m.kind, m.key, m.version, m.front
+function-body os.fn_memory_in_force(uuid,uuid,text,text) 00005|      from os.fn_memory_last(fn_memory_in_force.company, fn_memory_in_force.client,
+function-body os.fn_memory_in_force(uuid,uuid,text,text) 00006|                             fn_memory_in_force.wanted_kind, fn_memory_in_force.wanted_key) m
+function-body os.fn_memory_in_force(uuid,uuid,text,text) 00007|     where not m.withdraws;
+function-body os.fn_memory_in_force(uuid,uuid,text,text) 00008|exception when invalid_parameter_value then
+function-body os.fn_memory_in_force(uuid,uuid,text,text) 00009|  raise exception using errcode = sqlstate,
+function-body os.fn_memory_in_force(uuid,uuid,text,text) 00010|    message = pg_catalog.replace(sqlerrm, 'os.fn_memory_last:', 'os.fn_memory_in_force:');
+function-body os.fn_memory_in_force(uuid,uuid,text,text) 00011|end
+function-body os.fn_memory_in_force(uuid,uuid,text,text) 00012|
+function-body os.fn_memory_last(uuid,uuid,text,text) 00001|
+function-body os.fn_memory_last(uuid,uuid,text,text) 00002|begin
+function-body os.fn_memory_last(uuid,uuid,text,text) 00003|  if fn_memory_last.company is null or
+function-body os.fn_memory_last(uuid,uuid,text,text) 00004|     (fn_memory_last.wanted_kind is null) <> (fn_memory_last.wanted_key is null) or
+function-body os.fn_memory_last(uuid,uuid,text,text) 00005|     fn_memory_last.wanted_kind = '' or fn_memory_last.wanted_key = '' then
+function-body os.fn_memory_last(uuid,uuid,text,text) 00006|    raise exception 'os.fn_memory_last: give a company and either both parts of a name or neither'
+function-body os.fn_memory_last(uuid,uuid,text,text) 00007|      using errcode = 'invalid_parameter_value';
+function-body os.fn_memory_last(uuid,uuid,text,text) 00008|  end if;
+function-body os.fn_memory_last(uuid,uuid,text,text) 00009|
+function-body os.fn_memory_last(uuid,uuid,text,text) 00010|  -- Keep the exact lookup separate so even a generic plan can start at this
+function-body os.fn_memory_last(uuid,uuid,text,text) 00011|  -- name and walk the version key backwards for a single row.
+function-body os.fn_memory_last(uuid,uuid,text,text) 00012|  if fn_memory_last.wanted_key is not null then
+function-body os.fn_memory_last(uuid,uuid,text,text) 00013|    return query
+function-body os.fn_memory_last(uuid,uuid,text,text) 00014|      select e.proposal_id, e.kind, e.key, e.version, p.front, p.withdraws
+function-body os.fn_memory_last(uuid,uuid,text,text) 00015|        from (
+function-body os.fn_memory_last(uuid,uuid,text,text) 00016|          select m.proposal_id, m.kind, m.key, m.version, m.client_id
+function-body os.fn_memory_last(uuid,uuid,text,text) 00017|            from os.memory_entries m
+function-body os.fn_memory_last(uuid,uuid,text,text) 00018|           where m.scope_id = coalesce(fn_memory_last.client, fn_memory_last.company)
+function-body os.fn_memory_last(uuid,uuid,text,text) 00019|             and m.kind = fn_memory_last.wanted_kind and m.key = fn_memory_last.wanted_key
+function-body os.fn_memory_last(uuid,uuid,text,text) 00020|             and m.company_id = fn_memory_last.company and m.client_id is not distinct from fn_memory_last.client
+function-body os.fn_memory_last(uuid,uuid,text,text) 00021|           order by m.version desc limit 1
+function-body os.fn_memory_last(uuid,uuid,text,text) 00022|        ) e
+function-body os.fn_memory_last(uuid,uuid,text,text) 00023|        join os.memory_proposals p on p.id = e.proposal_id and p.own = (e.client_id is null);
+function-body os.fn_memory_last(uuid,uuid,text,text) 00024|  else
+function-body os.fn_memory_last(uuid,uuid,text,text) 00025|    return query
+function-body os.fn_memory_last(uuid,uuid,text,text) 00026|      select e.proposal_id, e.kind, e.key, e.version, p.front, p.withdraws
+function-body os.fn_memory_last(uuid,uuid,text,text) 00027|        from (
+function-body os.fn_memory_last(uuid,uuid,text,text) 00028|          select distinct on (m.kind, m.key) m.proposal_id, m.kind, m.key, m.version, m.client_id
+function-body os.fn_memory_last(uuid,uuid,text,text) 00029|            from os.memory_entries m
+function-body os.fn_memory_last(uuid,uuid,text,text) 00030|           where m.scope_id = coalesce(fn_memory_last.client, fn_memory_last.company)
+function-body os.fn_memory_last(uuid,uuid,text,text) 00031|             and m.company_id = fn_memory_last.company and m.client_id is not distinct from fn_memory_last.client
+function-body os.fn_memory_last(uuid,uuid,text,text) 00032|           order by m.kind desc, m.key desc, m.version desc
+function-body os.fn_memory_last(uuid,uuid,text,text) 00033|        ) e
+function-body os.fn_memory_last(uuid,uuid,text,text) 00034|        join os.memory_proposals p on p.id = e.proposal_id and p.own = (e.client_id is null);
+function-body os.fn_memory_last(uuid,uuid,text,text) 00035|  end if;
+function-body os.fn_memory_last(uuid,uuid,text,text) 00036|end
+function-body os.fn_memory_last(uuid,uuid,text,text) 00037|
 function-body os.fn_moved() 00001|
 function-body os.fn_moved() 00002|declare
 function-body os.fn_moved() 00003|  job_id_expected  pg_catalog.uuid;
@@ -2403,6 +2666,345 @@ function-body os.liveness_beat() 00008|      using errcode = 'no_data_found';
 function-body os.liveness_beat() 00009|  end if;
 function-body os.liveness_beat() 00010|end
 function-body os.liveness_beat() 00011|
+function-body os.memory_decide(uuid,boolean,text) 00001|
+function-body os.memory_decide(uuid,boolean,text) 00002|declare
+function-body os.memory_decide(uuid,boolean,text) 00003|  controls constant pg_catalog.text := E'[\\\\u0001-\\\\u001f\\\\u007f-\\\\u009f\\\\u2028\\\\u2029\\\\U000e0000-\\\\U000e007f]';
+function-body os.memory_decide(uuid,boolean,text) 00004|  edges    constant pg_catalog.text := E'[\\\\u0020\\\\u00a0\\\\u00ad\\\\u061c\\\\u1680\\\\u180e\\\\u2000-\\\\u200f\\\\u202a-\\\\u202f\\\\u205f-\\\\u206f\\\\u3000\\\\ufeff]';
+function-body os.memory_decide(uuid,boolean,text) 00005|  acting pg_catalog.uuid;
+function-body os.memory_decide(uuid,boolean,text) 00006|  offered pg_catalog.record;
+function-body os.memory_decide(uuid,boolean,text) 00007|  original pg_catalog.record;
+function-body os.memory_decide(uuid,boolean,text) 00008|  last_version pg_catalog.int4;
+function-body os.memory_decide(uuid,boolean,text) 00009|  made pg_catalog.int4;
+function-body os.memory_decide(uuid,boolean,text) 00010|begin
+function-body os.memory_decide(uuid,boolean,text) 00011|  -- Check his right and read his principal at the same instant, before
+function-body os.memory_decide(uuid,boolean,text) 00012|  -- judging even the form of the question.
+function-body os.memory_decide(uuid,boolean,text) 00013|  select case when os.fn_is_ceo() then os.fn_actor() end into acting;
+function-body os.memory_decide(uuid,boolean,text) 00014|  if acting is null then
+function-body os.memory_decide(uuid,boolean,text) 00015|    raise exception 'os.memory_decide: only the CEO may decide' using errcode = 'insufficient_privilege';
+function-body os.memory_decide(uuid,boolean,text) 00016|  end if;
+function-body os.memory_decide(uuid,boolean,text) 00017|  if memory_decide.proposal is null or memory_decide.accept is null or
+function-body os.memory_decide(uuid,boolean,text) 00018|     (not memory_decide.accept and memory_decide.reason is null) then
+function-body os.memory_decide(uuid,boolean,text) 00019|    raise exception 'os.memory_decide: give a proposal, an answer and a reason for a refusal'
+function-body os.memory_decide(uuid,boolean,text) 00020|      using errcode = 'invalid_parameter_value';
+function-body os.memory_decide(uuid,boolean,text) 00021|  end if;
+function-body os.memory_decide(uuid,boolean,text) 00022|  if memory_decide.reason is not null and (pg_catalog.char_length(memory_decide.reason) not between 1 and 300 or
+function-body os.memory_decide(uuid,boolean,text) 00023|     memory_decide.reason collate pg_catalog."C" ~ controls or
+function-body os.memory_decide(uuid,boolean,text) 00024|     (pg_catalog.left(memory_decide.reason, 1) || pg_catalog.right(memory_decide.reason, 1)) collate pg_catalog."C" ~ edges) then
+function-body os.memory_decide(uuid,boolean,text) 00025|    raise exception 'os.memory_decide: give one visible line of at most 300 characters as the reason'
+function-body os.memory_decide(uuid,boolean,text) 00026|      using errcode = 'invalid_parameter_value';
+function-body os.memory_decide(uuid,boolean,text) 00027|  end if;
+function-body os.memory_decide(uuid,boolean,text) 00028|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
+function-body os.memory_decide(uuid,boolean,text) 00029|    raise exception 'os.memory_decide: law.read_committed: use a read committed transaction' using errcode = 'OS001';
+function-body os.memory_decide(uuid,boolean,text) 00030|  end if;
+function-body os.memory_decide(uuid,boolean,text) 00031|  if os.fn_looks_secret(memory_decide.reason) then
+function-body os.memory_decide(uuid,boolean,text) 00032|    raise exception 'os.memory_decide: memory.looks_secret: change the reason' using errcode = 'OS001';
+function-body os.memory_decide(uuid,boolean,text) 00033|  end if;
+function-body os.memory_decide(uuid,boolean,text) 00034|
+function-body os.memory_decide(uuid,boolean,text) 00035|  select p.id, p.job_id, p.proposed_by, p.company_id, p.client_id, p.kind, p.key, p.base into offered
+function-body os.memory_decide(uuid,boolean,text) 00036|    from os.memory_proposals p where p.id = memory_decide.proposal for no key update;
+function-body os.memory_decide(uuid,boolean,text) 00037|  if not found then
+function-body os.memory_decide(uuid,boolean,text) 00038|    raise exception 'os.memory_decide: the proposal has no row' using errcode = 'invalid_parameter_value';
+function-body os.memory_decide(uuid,boolean,text) 00039|  end if;
+function-body os.memory_decide(uuid,boolean,text) 00040|
+function-body os.memory_decide(uuid,boolean,text) 00041|  -- A decision can have committed during the wait. Its own entry gives the
+function-body os.memory_decide(uuid,boolean,text) 00042|  -- original answer even when a later decision has taken that name again.
+function-body os.memory_decide(uuid,boolean,text) 00043|  select d.accepted, d.reason, e.version into original
+function-body os.memory_decide(uuid,boolean,text) 00044|    from os.memory_decisions d left join os.memory_entries e on e.proposal_id = d.entry_id
+function-body os.memory_decide(uuid,boolean,text) 00045|   where d.proposal_id = offered.id;
+function-body os.memory_decide(uuid,boolean,text) 00046|  if found then
+function-body os.memory_decide(uuid,boolean,text) 00047|    if original.accepted = memory_decide.accept and original.reason is not distinct from memory_decide.reason then
+function-body os.memory_decide(uuid,boolean,text) 00048|      return original.version;
+function-body os.memory_decide(uuid,boolean,text) 00049|    end if;
+function-body os.memory_decide(uuid,boolean,text) 00050|    raise exception 'os.memory_decide: memory.decided: this proposal already has a different answer' using errcode = 'OS001';
+function-body os.memory_decide(uuid,boolean,text) 00051|  end if;
+function-body os.memory_decide(uuid,boolean,text) 00052|
+function-body os.memory_decide(uuid,boolean,text) 00053|  -- A stale proposal can still be declined. Only a new entry must meet
+function-body os.memory_decide(uuid,boolean,text) 00054|  -- the version left by the last holder of the scope row.
+function-body os.memory_decide(uuid,boolean,text) 00055|  if memory_decide.accept then
+function-body os.memory_decide(uuid,boolean,text) 00056|    if offered.client_id is null then
+function-body os.memory_decide(uuid,boolean,text) 00057|      perform c.id from os.companies c where c.id = offered.company_id for no key update;
+function-body os.memory_decide(uuid,boolean,text) 00058|    else
+function-body os.memory_decide(uuid,boolean,text) 00059|      perform c.id from os.clients c where c.id = offered.client_id for no key update;
+function-body os.memory_decide(uuid,boolean,text) 00060|    end if;
+function-body os.memory_decide(uuid,boolean,text) 00061|    select m.version into last_version
+function-body os.memory_decide(uuid,boolean,text) 00062|      from os.fn_memory_last(offered.company_id, offered.client_id, offered.kind, offered.key) m;
+function-body os.memory_decide(uuid,boolean,text) 00063|    if coalesce(last_version, 0) <> offered.base then
+function-body os.memory_decide(uuid,boolean,text) 00064|      raise exception 'os.memory_decide: memory.moved_on: the name has changed since this proposal'
+function-body os.memory_decide(uuid,boolean,text) 00065|        using errcode = 'OS001';
+function-body os.memory_decide(uuid,boolean,text) 00066|    end if;
+function-body os.memory_decide(uuid,boolean,text) 00067|  end if;
+function-body os.memory_decide(uuid,boolean,text) 00068|
+function-body os.memory_decide(uuid,boolean,text) 00069|  insert into os.memory_decisions (proposal_id, proposed_by, accepted, decided_by, reason, decided_at)
+function-body os.memory_decide(uuid,boolean,text) 00070|  values (offered.id, offered.proposed_by, memory_decide.accept, acting, memory_decide.reason, pg_catalog.clock_timestamp());
+function-body os.memory_decide(uuid,boolean,text) 00071|  if not memory_decide.accept then
+function-body os.memory_decide(uuid,boolean,text) 00072|    perform os.fn_event('memory.refused', acting, null, null, offered.job_id, null, null,
+function-body os.memory_decide(uuid,boolean,text) 00073|                        pg_catalog.jsonb_build_object('proposal', offered.id), false);
+function-body os.memory_decide(uuid,boolean,text) 00074|    return null;
+function-body os.memory_decide(uuid,boolean,text) 00075|  end if;
+function-body os.memory_decide(uuid,boolean,text) 00076|
+function-body os.memory_decide(uuid,boolean,text) 00077|  insert into os.memory_entries as e (proposal_id, accepted, company_id, client_id, kind, key, base, version)
+function-body os.memory_decide(uuid,boolean,text) 00078|  values (offered.id, true, offered.company_id, offered.client_id, offered.kind, offered.key, offered.base, offered.base + 1)
+function-body os.memory_decide(uuid,boolean,text) 00079|  returning e.version into strict made;
+function-body os.memory_decide(uuid,boolean,text) 00080|  perform os.fn_event('memory.accepted', acting, null, null, offered.job_id, null, null,
+function-body os.memory_decide(uuid,boolean,text) 00081|                      pg_catalog.jsonb_build_object('proposal', offered.id, 'version', made), false);
+function-body os.memory_decide(uuid,boolean,text) 00082|  return made;
+function-body os.memory_decide(uuid,boolean,text) 00083|end
+function-body os.memory_decide(uuid,boolean,text) 00084|
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00001|
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00002|declare
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00003|  controls constant pg_catalog.text := E'[\\\\u0001-\\\\u001f\\\\u007f-\\\\u009f\\\\u2028\\\\u2029\\\\U000e0000-\\\\U000e007f]';
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00004|  edges    constant pg_catalog.text := E'[\\\\u0020\\\\u00a0\\\\u00ad\\\\u061c\\\\u1680\\\\u180e\\\\u2000-\\\\u200f\\\\u202a-\\\\u202f\\\\u205f-\\\\u206f\\\\u3000\\\\ufeff]';
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00005|  service pg_catalog.uuid;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00006|  opener  pg_catalog.uuid;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00007|  parent  pg_catalog.uuid;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00008|  child   pg_catalog.uuid;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00009|  acting  pg_catalog.uuid;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00010|  company pg_catalog.uuid;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00011|  client  pg_catalog.uuid;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00012|  owns_job pg_catalog.bool;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00013|  original pg_catalog.record;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00014|  on_front pg_catalog.bool;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00015|  first_word pg_catalog.text;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00016|  stale    pg_catalog.bool;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00017|  last_version pg_catalog.int4;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00018|  in_force pg_catalog.int4;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00019|  made pg_catalog.uuid;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00020|begin
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00021|  if memory_propose.run is null or memory_propose.request is null or
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00022|     memory_propose.kind is null or memory_propose.kind = '' or memory_propose.key is null or
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00023|     pg_catalog.char_length(memory_propose.key) not between 1 and 64 or
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00024|     memory_propose.key collate pg_catalog."C" !~ '^[a-z0-9]+(-[a-z0-9]+)*$' or
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00025|     memory_propose.replaces is null or memory_propose.replaces < 0 or memory_propose.withdraws is null or
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00026|     memory_propose.origin is null or memory_propose.origin not in ('inside', 'outside') or
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00027|     memory_propose.evidence is null or memory_propose.evidence < 1 then
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00028|    raise exception 'os.memory_propose: give a run, request, kind, key, version, withdrawal choice, origin and desk number'
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00029|      using errcode = 'invalid_parameter_value';
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00030|  end if;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00031|  if memory_propose.headline is null or pg_catalog.char_length(memory_propose.headline) not between 1 and 200 or
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00032|     memory_propose.headline collate pg_catalog."C" ~ controls or
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00033|     (pg_catalog.left(memory_propose.headline, 1) || pg_catalog.right(memory_propose.headline, 1)) collate pg_catalog."C" ~ edges then
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00034|    raise exception 'os.memory_propose: give one visible line of at most 200 characters as the headline'
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00035|      using errcode = 'invalid_parameter_value';
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00036|  end if;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00037|  if memory_propose.body is not null and (memory_propose.withdraws or pg_catalog.char_length(memory_propose.body) > 4000 or
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00038|     memory_propose.body collate pg_catalog."C" ~ E'[\\\\U000e0000-\\\\U000e007f]' or
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00039|     memory_propose.body collate pg_catalog."C" !~ E'[^\\\\u0001-\\\\u001f\\\\u007f-\\\\u009f\\\\u2028\\\\u2029\\\\u0020\\\\u00a0\\\\u00ad\\\\u061c\\\\u1680\\\\u180e\\\\u2000-\\\\u200f\\\\u202a-\\\\u202f\\\\u205f-\\\\u206f\\\\u3000\\\\ufeff]') then
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00040|    raise exception 'os.memory_propose: a body must contain visible text, fit 4000 characters and be absent on a withdrawal'
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00041|      using errcode = 'invalid_parameter_value';
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00042|  end if;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00043|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00044|    raise exception 'os.memory_propose: law.read_committed: use a read committed transaction' using errcode = 'OS001';
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00045|  end if;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00046|  service := os.fn_actor();
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00047|  if service is null then
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00048|    raise exception 'os.memory_propose: the session has no principal' using errcode = 'insufficient_privilege';
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00049|  end if;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00050|
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00051|  -- Only these two facts are fixed before the waits. A foreign run never holds the job.
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00052|  select r.job_id, r.opened_by into parent, opener from os.runs r where r.id = memory_propose.run;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00053|  if not found then
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00054|    raise exception 'os.memory_propose: the run has no row' using errcode = 'invalid_parameter_value';
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00055|  end if;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00056|  if opener <> service then
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00057|    raise exception 'os.memory_propose: run.not_yours: another service opened this run' using errcode = 'OS001';
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00058|  end if;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00059|  perform j.id from os.jobs j where j.id = parent for no key update;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00060|  begin
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00061|    select a.part, a.actor into strict child, acting from os.fn_run_may_act(memory_propose.run) a;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00062|  exception when sqlstate 'OS001' or invalid_parameter_value or insufficient_privilege then
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00063|    raise exception using errcode = sqlstate,
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00064|      message = pg_catalog.replace(sqlerrm, 'os.fn_run_may_act:', 'os.memory_propose:');
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00065|  end;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00066|
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00067|  select j.company_id, j.client_id, r.agent_id is not null and j.owner_id = acting and p.kind not in ('check', 'walk')
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00068|    into strict company, client, owns_job
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00069|    from os.jobs j join os.runs r on r.job_id = j.id
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00070|    join os.parts p on p.job_id = j.id and p.id = r.part_id
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00071|   where j.id = parent and r.id = memory_propose.run;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00072|  if not owns_job then
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00073|    raise exception 'os.memory_propose: memory.not_the_owner: only the job owner may propose a memory'
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00074|      using errcode = 'OS001';
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00075|  end if;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00076|
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00077|  select p.id, p.run_id, p.kind, p.key, p.withdraws, p.headline, p.body, p.origin, p.evidence, p.replaces
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00078|    into original from os.memory_proposals p
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00079|   where p.job_id = parent and p.request_id = memory_propose.request;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00080|  if found then
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00081|    if original.run_id = memory_propose.run and original.kind = memory_propose.kind and
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00082|       original.key = memory_propose.key and original.replaces = memory_propose.replaces and
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00083|       original.withdraws = memory_propose.withdraws and original.headline = memory_propose.headline and
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00084|       original.body is not distinct from memory_propose.body and original.origin = memory_propose.origin and
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00085|       original.evidence = memory_propose.evidence then
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00086|      return original.id;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00087|    end if;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00088|    raise exception 'os.memory_propose: memory.request_reused: use a new request for different work' using errcode = 'OS001';
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00089|  end if;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00090|
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00091|  select k.front into on_front from os.memory_kinds k
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00092|   where k.slug = memory_propose.kind and k.about = case when client is null then 'company' else 'client' end;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00093|  if not found then
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00094|    if client is null then
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00095|      raise exception 'os.memory_propose: memory.no_such_kind: choose a kind for a company job' using errcode = 'OS001';
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00096|    end if;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00097|    raise exception 'os.memory_propose: memory.no_such_kind: choose a kind for a client job' using errcode = 'OS001';
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00098|  end if;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00099|  if on_front and (memory_propose.key <> 'main' or pg_catalog.char_length(memory_propose.body) > 1000) then
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00100|    raise exception 'os.memory_propose: memory.front_is_short: use main and at most 1000 body characters on the front'
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00101|      using errcode = 'OS001';
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00102|  end if;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00103|  if os.fn_looks_secret(memory_propose.key) then
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00104|    raise exception 'os.memory_propose: memory.looks_secret: change the key' using errcode = 'OS001';
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00105|  elsif os.fn_looks_secret(memory_propose.headline) then
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00106|    raise exception 'os.memory_propose: memory.looks_secret: change the headline' using errcode = 'OS001';
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00107|  end if;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00108|
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00109|  -- Only the first word can complete a label. Drop earlier assignments so
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00110|  -- the added colon cannot extend a short value already in the headline.
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00111|  first_word := pg_catalog.regexp_substr(memory_propose.body collate pg_catalog."C", E'[^\\\\u0009-\\\\u000d\\\\u0020\\\\u00a0]+');
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00112|  if os.fn_looks_secret(memory_propose.body) or
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00113|     (pg_catalog.char_length(first_word) >= 6 and (
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00114|       os.fn_looks_secret(pg_catalog.replace(memory_propose.key, '-', ' ') || ':' || first_word) or
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00115|       os.fn_looks_secret(pg_catalog.regexp_replace(memory_propose.headline collate pg_catalog."C", '^.*[:=]', '') ||
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00116|                          ':' || first_word))) then
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00117|    raise exception 'os.memory_propose: memory.looks_secret: change the body' using errcode = 'OS001';
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00118|  end if;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00119|
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00120|  select e.closes or exists (
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00121|    select 1 from os.desk_entries s where s.job_id = parent and s.replaces = e.number
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00122|  ) into stale from os.desk_entries e where e.job_id = parent and e.number = memory_propose.evidence;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00123|  if not found then
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00124|    raise exception 'os.memory_propose: memory.no_such_evidence: this desk has no such entry' using errcode = 'OS001';
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00125|  end if;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00126|  if stale then
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00127|    raise exception 'os.memory_propose: memory.evidence_not_in_force: cite an entry still in force' using errcode = 'OS001';
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00128|  end if;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00129|
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00130|  -- A withdrawal uses a version but leaves the next proposer looking at zero.
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00131|  select m.version, case when m.withdraws then 0 else m.version end into last_version, in_force
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00132|    from os.fn_memory_last(company, client, memory_propose.kind, memory_propose.key) m;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00133|  if memory_propose.replaces <> coalesce(in_force, 0) or (memory_propose.withdraws and memory_propose.replaces = 0) then
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00134|    raise exception 'os.memory_propose: memory.moved_on: check the version in force before proposing a change'
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00135|      using errcode = 'OS001';
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00136|  end if;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00137|  if (select pg_catalog.count(*) from os.memory_proposals p
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00138|       where p.job_id = parent and not exists (
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00139|         select 1 from os.memory_decisions d where d.proposal_id = p.id
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00140|       )) >= 20 then
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00141|    raise exception 'os.memory_propose: memory.too_many_waiting: this job already has twenty unanswered proposals'
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00142|      using errcode = 'OS001';
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00143|  end if;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00144|
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00145|  made := pg_catalog.gen_random_uuid();
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00146|  insert into os.memory_proposals (id, job_id, part_id, run_id, request_id, proposed_by, company_id, client_id,
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00147|                                   kind, front, key, base, replaces, withdraws, headline, body, origin, evidence, proposed_at)
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00148|  values (made, parent, child, memory_propose.run, memory_propose.request, acting, company, client,
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00149|          memory_propose.kind, on_front, memory_propose.key, coalesce(last_version, 0), memory_propose.replaces, memory_propose.withdraws,
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00150|          memory_propose.headline, memory_propose.body, memory_propose.origin, memory_propose.evidence, pg_catalog.clock_timestamp());
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00151|  perform os.fn_event('memory.proposed', acting, null, null, parent, null, memory_propose.run,
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00152|                      pg_catalog.jsonb_build_object('proposal', made), false);
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00153|  return made;
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00154|end
+function-body os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) 00155|
+function-body os.memory_recall(uuid,text,text,text) 00001|
+function-body os.memory_recall(uuid,text,text,text) 00002|declare
+function-body os.memory_recall(uuid,text,text,text) 00003|  service pg_catalog.uuid;
+function-body os.memory_recall(uuid,text,text,text) 00004|  opener  pg_catalog.uuid;
+function-body os.memory_recall(uuid,text,text,text) 00005|  parent  pg_catalog.uuid;
+function-body os.memory_recall(uuid,text,text,text) 00006|  child   pg_catalog.uuid;
+function-body os.memory_recall(uuid,text,text,text) 00007|  company pg_catalog.uuid;
+function-body os.memory_recall(uuid,text,text,text) 00008|  client  pg_catalog.uuid;
+function-body os.memory_recall(uuid,text,text,text) 00009|  exact_name pg_catalog.bool := memory_recall.wanted_key is not null;
+function-body os.memory_recall(uuid,text,text,text) 00010|  after_kind pg_catalog.text;
+function-body os.memory_recall(uuid,text,text,text) 00011|  after_key  pg_catalog.text;
+function-body os.memory_recall(uuid,text,text,text) 00012|  item pg_catalog.record;
+function-body os.memory_recall(uuid,text,text,text) 00013|  opened pg_catalog.uuid;
+function-body os.memory_recall(uuid,text,text,text) 00014|  handed pg_catalog.int4 := 0;
+function-body os.memory_recall(uuid,text,text,text) 00015|  used pg_catalog.int4 := 0;
+function-body os.memory_recall(uuid,text,text,text) 00016|begin
+function-body os.memory_recall(uuid,text,text,text) 00017|  if memory_recall.run is null or (exact_name and
+function-body os.memory_recall(uuid,text,text,text) 00018|     (memory_recall.wanted_kind is null or memory_recall.after is not null or
+function-body os.memory_recall(uuid,text,text,text) 00019|      pg_catalog.char_length(memory_recall.wanted_key) not between 1 and 64 or
+function-body os.memory_recall(uuid,text,text,text) 00020|      memory_recall.wanted_key collate pg_catalog."C" !~ '^[a-z0-9]+(-[a-z0-9]+)*$')) then
+function-body os.memory_recall(uuid,text,text,text) 00021|    raise exception 'os.memory_recall: give a run and either an exact name or a list request'
+function-body os.memory_recall(uuid,text,text,text) 00022|      using errcode = 'invalid_parameter_value';
+function-body os.memory_recall(uuid,text,text,text) 00023|  end if;
+function-body os.memory_recall(uuid,text,text,text) 00024|  if memory_recall.wanted_kind is not null and not exists (
+function-body os.memory_recall(uuid,text,text,text) 00025|    select 1 from os.memory_kinds k where k.slug = memory_recall.wanted_kind
+function-body os.memory_recall(uuid,text,text,text) 00026|  ) then
+function-body os.memory_recall(uuid,text,text,text) 00027|    raise exception 'os.memory_recall: choose a known kind' using errcode = 'invalid_parameter_value';
+function-body os.memory_recall(uuid,text,text,text) 00028|  end if;
+function-body os.memory_recall(uuid,text,text,text) 00029|  if memory_recall.after is not null then
+function-body os.memory_recall(uuid,text,text,text) 00030|    after_kind := pg_catalog.split_part(memory_recall.after, '/', 1);
+function-body os.memory_recall(uuid,text,text,text) 00031|    after_key := pg_catalog.split_part(memory_recall.after, '/', 2);
+function-body os.memory_recall(uuid,text,text,text) 00032|    if memory_recall.after <> after_kind || '/' || after_key or
+function-body os.memory_recall(uuid,text,text,text) 00033|       (memory_recall.wanted_kind is not null and after_kind <> memory_recall.wanted_kind) or
+function-body os.memory_recall(uuid,text,text,text) 00034|       pg_catalog.char_length(after_key) not between 1 and 64 or
+function-body os.memory_recall(uuid,text,text,text) 00035|       after_key collate pg_catalog."C" !~ '^[a-z0-9]+(-[a-z0-9]+)*$' or
+function-body os.memory_recall(uuid,text,text,text) 00036|       not exists (select 1 from os.memory_kinds k where k.slug = after_kind) then
+function-body os.memory_recall(uuid,text,text,text) 00037|      raise exception 'os.memory_recall: give the last kind and key separated by one slash'
+function-body os.memory_recall(uuid,text,text,text) 00038|        using errcode = 'invalid_parameter_value';
+function-body os.memory_recall(uuid,text,text,text) 00039|    end if;
+function-body os.memory_recall(uuid,text,text,text) 00040|  end if;
+function-body os.memory_recall(uuid,text,text,text) 00041|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
+function-body os.memory_recall(uuid,text,text,text) 00042|    raise exception 'os.memory_recall: law.read_committed: use a read committed transaction' using errcode = 'OS001';
+function-body os.memory_recall(uuid,text,text,text) 00043|  end if;
+function-body os.memory_recall(uuid,text,text,text) 00044|  service := os.fn_actor();
+function-body os.memory_recall(uuid,text,text,text) 00045|  if service is null then
+function-body os.memory_recall(uuid,text,text,text) 00046|    raise exception 'os.memory_recall: the session has no principal' using errcode = 'insufficient_privilege';
+function-body os.memory_recall(uuid,text,text,text) 00047|  end if;
+function-body os.memory_recall(uuid,text,text,text) 00048|
+function-body os.memory_recall(uuid,text,text,text) 00049|  -- Reject another service before waiting. A cancellation must meet this
+function-body os.memory_recall(uuid,text,text,text) 00050|  -- reading at the job row, even when the answer will be an empty list.
+function-body os.memory_recall(uuid,text,text,text) 00051|  select r.job_id, r.opened_by into parent, opener from os.runs r where r.id = memory_recall.run;
+function-body os.memory_recall(uuid,text,text,text) 00052|  if not found then
+function-body os.memory_recall(uuid,text,text,text) 00053|    raise exception 'os.memory_recall: the run has no row' using errcode = 'invalid_parameter_value';
+function-body os.memory_recall(uuid,text,text,text) 00054|  end if;
+function-body os.memory_recall(uuid,text,text,text) 00055|  if opener <> service then
+function-body os.memory_recall(uuid,text,text,text) 00056|    raise exception 'os.memory_recall: run.not_yours: another service opened this run' using errcode = 'OS001';
+function-body os.memory_recall(uuid,text,text,text) 00057|  end if;
+function-body os.memory_recall(uuid,text,text,text) 00058|  perform j.id from os.jobs j where j.id = parent for no key update;
+function-body os.memory_recall(uuid,text,text,text) 00059|  begin
+function-body os.memory_recall(uuid,text,text,text) 00060|    select a.part into strict child from os.fn_run_may_act(memory_recall.run) a;
+function-body os.memory_recall(uuid,text,text,text) 00061|  exception when sqlstate 'OS001' or invalid_parameter_value or insufficient_privilege then
+function-body os.memory_recall(uuid,text,text,text) 00062|    raise exception using errcode = sqlstate,
+function-body os.memory_recall(uuid,text,text,text) 00063|      message = pg_catalog.replace(sqlerrm, 'os.fn_run_may_act:', 'os.memory_recall:');
+function-body os.memory_recall(uuid,text,text,text) 00064|  end;
+function-body os.memory_recall(uuid,text,text,text) 00065|  select j.company_id, j.client_id into strict company, client from os.jobs j where j.id = parent;
+function-body os.memory_recall(uuid,text,text,text) 00066|
+function-body os.memory_recall(uuid,text,text,text) 00067|  -- Sort only the names and their references. Fetch words by the exact proposal
+function-body os.memory_recall(uuid,text,text,text) 00068|  -- selected at that instant. An acceptance between rows cannot change its words.
+function-body os.memory_recall(uuid,text,text,text) 00069|  for item in
+function-body os.memory_recall(uuid,text,text,text) 00070|    select f.proposal, f.kind, f.key, f.version, f.front
+function-body os.memory_recall(uuid,text,text,text) 00071|      from os.fn_memory_in_force(company, client, case when exact_name then memory_recall.wanted_kind end,
+function-body os.memory_recall(uuid,text,text,text) 00072|                                 memory_recall.wanted_key) f
+function-body os.memory_recall(uuid,text,text,text) 00073|     where (memory_recall.wanted_kind is null or f.kind = memory_recall.wanted_kind)
+function-body os.memory_recall(uuid,text,text,text) 00074|       and (after_kind is null or (f.kind collate pg_catalog."C", f.key collate pg_catalog."C") > (after_kind, after_key))
+function-body os.memory_recall(uuid,text,text,text) 00075|     order by f.kind collate pg_catalog."C", f.key collate pg_catalog."C" limit 50
+function-body os.memory_recall(uuid,text,text,text) 00076|  loop
+function-body os.memory_recall(uuid,text,text,text) 00077|    memory_recall.kind := item.kind;
+function-body os.memory_recall(uuid,text,text,text) 00078|    memory_recall.key := item.key;
+function-body os.memory_recall(uuid,text,text,text) 00079|    memory_recall.version := item.version;
+function-body os.memory_recall(uuid,text,text,text) 00080|    memory_recall.front := item.front;
+function-body os.memory_recall(uuid,text,text,text) 00081|    select p.headline, case when exact_name then p.body end, p.origin, d.decided_at
+function-body os.memory_recall(uuid,text,text,text) 00082|      into strict memory_recall.headline, memory_recall.body, memory_recall.origin, memory_recall.accepted_at
+function-body os.memory_recall(uuid,text,text,text) 00083|      from os.memory_proposals p join os.memory_decisions d on d.proposal_id = p.id
+function-body os.memory_recall(uuid,text,text,text) 00084|     where p.id = item.proposal;
+function-body os.memory_recall(uuid,text,text,text) 00085|    if exact_name then
+function-body os.memory_recall(uuid,text,text,text) 00086|      opened := item.proposal;
+function-body os.memory_recall(uuid,text,text,text) 00087|    end if;
+function-body os.memory_recall(uuid,text,text,text) 00088|    handed := handed + 1;
+function-body os.memory_recall(uuid,text,text,text) 00089|    used := used + pg_catalog.char_length(memory_recall.headline) + coalesce(pg_catalog.char_length(memory_recall.body), 0);
+function-body os.memory_recall(uuid,text,text,text) 00090|    return next;
+function-body os.memory_recall(uuid,text,text,text) 00091|  end loop;
+function-body os.memory_recall(uuid,text,text,text) 00092|
+function-body os.memory_recall(uuid,text,text,text) 00093|  if exact_name and handed = 0 then
+function-body os.memory_recall(uuid,text,text,text) 00094|    raise exception 'os.memory_recall: memory.no_such_entry: no entry is in force under this name' using errcode = 'OS001';
+function-body os.memory_recall(uuid,text,text,text) 00095|  end if;
+function-body os.memory_recall(uuid,text,text,text) 00096|  insert into os.memory_reads (job_id, part_id, run_id, what, proposal_id, entries, characters, read_at)
+function-body os.memory_recall(uuid,text,text,text) 00097|  values (parent, child, memory_recall.run, case when exact_name then 'entry' else 'list' end,
+function-body os.memory_recall(uuid,text,text,text) 00098|          opened, handed, used, pg_catalog.clock_timestamp());
+function-body os.memory_recall(uuid,text,text,text) 00099|end
+function-body os.memory_recall(uuid,text,text,text) 00100|
 function-body os.part_transition(uuid,text,uuid,uuid) 00001|
 function-body os.part_transition(uuid,text,uuid,uuid) 00002|declare
 function-body os.part_transition(uuid,text,uuid,uuid) 00003|  parent         pg_catalog.uuid;
@@ -2928,11 +3530,17 @@ function-setting os.fn_keep() search_path=pg_catalog, pg_temp
 function-setting os.fn_look(text) TimeZone=UTC
 function-setting os.fn_look(text) row_security=on
 function-setting os.fn_look(text) search_path=pg_catalog, pg_temp
+function-setting os.fn_looks_secret(text) search_path=pg_catalog, pg_temp
+function-setting os.fn_memory_in_force(uuid,uuid,text,text) search_path=pg_catalog, pg_temp
+function-setting os.fn_memory_last(uuid,uuid,text,text) search_path=pg_catalog, pg_temp
 function-setting os.fn_moved() search_path=pg_catalog, pg_temp
 function-setting os.fn_run_may_act(uuid) search_path=pg_catalog, pg_temp
 function-setting os.fn_run_over(uuid,text) search_path=pg_catalog, pg_temp
 function-setting os.job_transition(uuid,text,uuid,text,uuid) search_path=pg_catalog, pg_temp
 function-setting os.liveness_beat() search_path=pg_catalog, pg_temp
+function-setting os.memory_decide(uuid,boolean,text) search_path=pg_catalog, pg_temp
+function-setting os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) search_path=pg_catalog, pg_temp
+function-setting os.memory_recall(uuid,text,text,text) search_path=pg_catalog, pg_temp
 function-setting os.part_transition(uuid,text,uuid,uuid) search_path=pg_catalog, pg_temp
 function-setting os.run_claim(text,bigint) lock_timeout=1s
 function-setting os.run_claim(text,bigint) search_path=pg_catalog, pg_temp
@@ -2982,6 +3590,9 @@ grant function os.fn_is_ceo() to authenticated EXECUTE option f by os_owner stor
 grant function os.fn_is_ceo() to os_owner EXECUTE option f by os_owner stored
 grant function os.fn_keep() to os_owner EXECUTE option f by os_owner stored
 grant function os.fn_look(text) to os_owner EXECUTE option f by os_owner stored
+grant function os.fn_looks_secret(text) to os_owner EXECUTE option f by os_owner stored
+grant function os.fn_memory_in_force(uuid,uuid,text,text) to os_owner EXECUTE option f by os_owner stored
+grant function os.fn_memory_last(uuid,uuid,text,text) to os_owner EXECUTE option f by os_owner stored
 grant function os.fn_moved() to os_owner EXECUTE option f by os_owner stored
 grant function os.fn_run_may_act(uuid) to os_owner EXECUTE option f by os_owner stored
 grant function os.fn_run_over(uuid,text) to os_owner EXECUTE option f by os_owner stored
@@ -2990,6 +3601,12 @@ grant function os.liveness_beat() to os_engine EXECUTE option f by os_owner stor
 grant function os.liveness_beat() to os_executor EXECUTE option f by os_owner stored
 grant function os.liveness_beat() to os_intake EXECUTE option f by os_owner stored
 grant function os.liveness_beat() to os_owner EXECUTE option f by os_owner stored
+grant function os.memory_decide(uuid,boolean,text) to authenticated EXECUTE option f by os_owner stored
+grant function os.memory_decide(uuid,boolean,text) to os_owner EXECUTE option f by os_owner stored
+grant function os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) to os_engine EXECUTE option f by os_owner stored
+grant function os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer) to os_owner EXECUTE option f by os_owner stored
+grant function os.memory_recall(uuid,text,text,text) to os_engine EXECUTE option f by os_owner stored
+grant function os.memory_recall(uuid,text,text,text) to os_owner EXECUTE option f by os_owner stored
 grant function os.part_transition(uuid,text,uuid,uuid) to os_owner EXECUTE option f by os_owner stored
 grant function os.run_claim(text,bigint) to os_engine EXECUTE option f by os_owner stored
 grant function os.run_claim(text,bigint) to os_owner EXECUTE option f by os_owner stored
@@ -3185,6 +3802,49 @@ grant relation os.liveness to os_owner SELECT option f by os_owner default
 grant relation os.liveness to os_owner TRIGGER option f by os_owner default
 grant relation os.liveness to os_owner TRUNCATE option f by os_owner default
 grant relation os.liveness to os_owner UPDATE option f by os_owner default
+grant relation os.memory_decisions to os_owner DELETE option f by os_owner default
+grant relation os.memory_decisions to os_owner INSERT option f by os_owner default
+grant relation os.memory_decisions to os_owner MAINTAIN option f by os_owner default
+grant relation os.memory_decisions to os_owner REFERENCES option f by os_owner default
+grant relation os.memory_decisions to os_owner SELECT option f by os_owner default
+grant relation os.memory_decisions to os_owner TRIGGER option f by os_owner default
+grant relation os.memory_decisions to os_owner TRUNCATE option f by os_owner default
+grant relation os.memory_decisions to os_owner UPDATE option f by os_owner default
+grant relation os.memory_entries to os_owner DELETE option f by os_owner default
+grant relation os.memory_entries to os_owner INSERT option f by os_owner default
+grant relation os.memory_entries to os_owner MAINTAIN option f by os_owner default
+grant relation os.memory_entries to os_owner REFERENCES option f by os_owner default
+grant relation os.memory_entries to os_owner SELECT option f by os_owner default
+grant relation os.memory_entries to os_owner TRIGGER option f by os_owner default
+grant relation os.memory_entries to os_owner TRUNCATE option f by os_owner default
+grant relation os.memory_entries to os_owner UPDATE option f by os_owner default
+grant relation os.memory_kinds to os_owner DELETE option f by os_owner default
+grant relation os.memory_kinds to os_owner INSERT option f by os_owner default
+grant relation os.memory_kinds to os_owner MAINTAIN option f by os_owner default
+grant relation os.memory_kinds to os_owner REFERENCES option f by os_owner default
+grant relation os.memory_kinds to os_owner SELECT option f by os_owner default
+grant relation os.memory_kinds to os_owner TRIGGER option f by os_owner default
+grant relation os.memory_kinds to os_owner TRUNCATE option f by os_owner default
+grant relation os.memory_kinds to os_owner UPDATE option f by os_owner default
+grant relation os.memory_proposals to os_owner DELETE option f by os_owner default
+grant relation os.memory_proposals to os_owner INSERT option f by os_owner default
+grant relation os.memory_proposals to os_owner MAINTAIN option f by os_owner default
+grant relation os.memory_proposals to os_owner REFERENCES option f by os_owner default
+grant relation os.memory_proposals to os_owner SELECT option f by os_owner default
+grant relation os.memory_proposals to os_owner TRIGGER option f by os_owner default
+grant relation os.memory_proposals to os_owner TRUNCATE option f by os_owner default
+grant relation os.memory_proposals to os_owner UPDATE option f by os_owner default
+grant relation os.memory_reads to os_owner DELETE option f by os_owner default
+grant relation os.memory_reads to os_owner INSERT option f by os_owner default
+grant relation os.memory_reads to os_owner MAINTAIN option f by os_owner default
+grant relation os.memory_reads to os_owner REFERENCES option f by os_owner default
+grant relation os.memory_reads to os_owner SELECT option f by os_owner default
+grant relation os.memory_reads to os_owner TRIGGER option f by os_owner default
+grant relation os.memory_reads to os_owner TRUNCATE option f by os_owner default
+grant relation os.memory_reads to os_owner UPDATE option f by os_owner default
+grant relation os.memory_reads_id_seq to os_owner SELECT option f by os_owner default
+grant relation os.memory_reads_id_seq to os_owner UPDATE option f by os_owner default
+grant relation os.memory_reads_id_seq to os_owner USAGE option f by os_owner default
 grant relation os.model_makers to os_owner DELETE option f by os_owner default
 grant relation os.model_makers to os_owner INSERT option f by os_owner default
 grant relation os.model_makers to os_owner MAINTAIN option f by os_owner default
@@ -3481,6 +4141,18 @@ index os.jobs valid t replident f clustered f def CREATE UNIQUE INDEX jobs_id_ow
 index os.jobs valid t replident f clustered f def CREATE UNIQUE INDEX jobs_pkey ON os.jobs USING btree (id)
 index os.liveness valid t replident f clustered f def CREATE UNIQUE INDEX liveness_login_key ON os.liveness USING btree (login)
 index os.liveness valid t replident f clustered f def CREATE UNIQUE INDEX liveness_pkey ON os.liveness USING btree (id)
+index os.memory_decisions valid t replident f clustered f def CREATE UNIQUE INDEX memory_decisions_accepted_key ON os.memory_decisions USING btree (proposal_id, accepted)
+index os.memory_decisions valid t replident f clustered f def CREATE UNIQUE INDEX memory_decisions_pkey ON os.memory_decisions USING btree (proposal_id)
+index os.memory_entries valid t replident f clustered f def CREATE UNIQUE INDEX memory_entries_pkey ON os.memory_entries USING btree (proposal_id)
+index os.memory_entries valid t replident f clustered f def CREATE UNIQUE INDEX memory_entries_version_key ON os.memory_entries USING btree (scope_id, kind, key, version)
+index os.memory_kinds valid t replident f clustered f def CREATE UNIQUE INDEX memory_kinds_about_key ON os.memory_kinds USING btree (slug, about, front)
+index os.memory_kinds valid t replident f clustered f def CREATE UNIQUE INDEX memory_kinds_pkey ON os.memory_kinds USING btree (slug)
+index os.memory_proposals valid t replident f clustered f def CREATE UNIQUE INDEX memory_proposals_client_key ON os.memory_proposals USING btree (id, client_id)
+index os.memory_proposals valid t replident f clustered f def CREATE UNIQUE INDEX memory_proposals_pkey ON os.memory_proposals USING btree (id)
+index os.memory_proposals valid t replident f clustered f def CREATE UNIQUE INDEX memory_proposals_place_key ON os.memory_proposals USING btree (id, company_id, scope_id, kind, key, base)
+index os.memory_proposals valid t replident f clustered f def CREATE UNIQUE INDEX memory_proposals_proposer_key ON os.memory_proposals USING btree (id, proposed_by)
+index os.memory_proposals valid t replident f clustered f def CREATE UNIQUE INDEX memory_proposals_request_key ON os.memory_proposals USING btree (job_id, request_id)
+index os.memory_reads valid t replident f clustered f def CREATE UNIQUE INDEX memory_reads_pkey ON os.memory_reads USING btree (id)
 index os.model_makers valid t replident f clustered f def CREATE UNIQUE INDEX model_makers_pkey ON os.model_makers USING btree (id)
 index os.model_makers valid t replident f clustered f def CREATE UNIQUE INDEX model_makers_slug_key ON os.model_makers USING btree (slug)
 index os.models valid t replident f clustered f def CREATE UNIQUE INDEX models_maker_ref_key ON os.models USING btree (maker_id, maker_ref)
@@ -3551,6 +4223,7 @@ ledger 15 0015-what-the-system-tells.sql schema f7a6231cd70088721e7b221e070b78d1
 ledger 16 0016-jobs-parts-and-the-law.sql schema fd5d0f26ca17c6fc915e3d4ce4322bd01a05101e1dea9cf5110907ae84ab5d18 runner 1
 ledger 17 0017-runs-and-the-claim.sql schema ebf131795e379a05807ed24dfc2fafdfd232d3ad9ca40dbdafcaee46897a3d3d runner 1
 ledger 18 0018-the-desk.sql schema 9fcd7de5b884138eaeafe09ce710e1589f82de4017a5082956763deb03ff7539 runner 1
+ledger 19 0019-memory.sql schema ba68cd7c74072afab77219e4a85f5c06cdd41b97c87bd3c96819db9c3f58cdac runner 1
 ledger 2 0002-os.sql schema 5b814cb9fd1e86a0a7f68ae70c7938c86afc578f0964ffa2f8f0630de45a2d0f runner 1
 ledger 3 0003-definer-functions-closed.sql schema 3af9f1be460c727cc9ef75dc2eb5cd0ebd356806ee9d255ef7a2ee697642f72c runner 1
 ledger 4 0004-liveness.sql schema 25d7cecd04fc20ab7d6ae6755a3b4a445a065f7b8e4f4e525ed827ea3917df88 runner 1
@@ -3595,12 +4268,23 @@ reference os.event_types {"slug": "job.failed"}
 reference os.event_types {"slug": "job.routed"}
 reference os.event_types {"slug": "job.waiting"}
 reference os.event_types {"slug": "job.working"}
+reference os.event_types {"slug": "memory.accepted"}
+reference os.event_types {"slug": "memory.proposed"}
+reference os.event_types {"slug": "memory.refused"}
 reference os.event_types {"slug": "part.blocked"}
 reference os.event_types {"slug": "part.done"}
 reference os.event_types {"slug": "part.failed"}
 reference os.event_types {"slug": "part.ready"}
 reference os.event_types {"slug": "part.waiting"}
 reference os.event_types {"slug": "part.working"}
+reference os.memory_kinds {"slug": "client-brand", "about": "client", "front": true, "store": "plain"}
+reference os.memory_kinds {"slug": "client-dislikes", "about": "client", "front": true, "store": "plain"}
+reference os.memory_kinds {"slug": "client-fact", "about": "client", "front": false, "store": "plain"}
+reference os.memory_kinds {"slug": "client-identity", "about": "client", "front": true, "store": "plain"}
+reference os.memory_kinds {"slug": "client-language", "about": "client", "front": true, "store": "plain"}
+reference os.memory_kinds {"slug": "client-likes", "about": "client", "front": true, "store": "plain"}
+reference os.memory_kinds {"slug": "client-material", "about": "client", "front": false, "store": "plain"}
+reference os.memory_kinds {"slug": "company-fact", "about": "company", "front": false, "store": "plain"}
 reference os.platforms {"slug": "mail"}
 reference os.platforms {"slug": "web"}
 reference os.relationship_kinds {"slug": "account-holder"}
@@ -3636,6 +4320,12 @@ relation os.events_id_seq kind S owner os_owner persistence p rowsecurity f forc
 relation os.job_types kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.jobs kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.liveness kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.memory_decisions kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.memory_entries kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.memory_kinds kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.memory_proposals kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.memory_reads kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.memory_reads_id_seq kind S owner os_owner persistence p rowsecurity f force f replident n options -
 relation os.model_makers kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.models kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.part_dependencies kind r owner os_owner persistence p rowsecurity f force f replident d options -
@@ -3675,6 +4365,7 @@ schema os_chain owner postgres
 schema os_clock owner os_owner
 sequence os.desk_reads_id_seq type bigint start 1 increment 1 min 1 max 9223372036854775807 cache 1 cycle f owned-by os.desk_reads.id
 sequence os.events_id_seq type bigint start 1 increment 1 min 1 max 9223372036854775807 cache 1 cycle f owned-by os.events.id
+sequence os.memory_reads_id_seq type bigint start 1 increment 1 min 1 max 9223372036854775807 cache 1 cycle f owned-by os.memory_reads.id
 trigger os.alerts alerts_fixed enabled A def CREATE TRIGGER alerts_fixed AFTER UPDATE ON os.alerts FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'event_id')
 trigger os.alerts alerts_kept enabled A def CREATE TRIGGER alerts_kept BEFORE DELETE OR TRUNCATE ON os.alerts FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
 trigger os.books books_fixed enabled A def CREATE TRIGGER books_fixed AFTER UPDATE ON os.books FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'job_type_id', 'version', 'path', 'hash')
@@ -3689,6 +4380,10 @@ trigger os.events events_kept enabled A def CREATE TRIGGER events_kept BEFORE DE
 trigger os.jobs jobs_fixed enabled A def CREATE TRIGGER jobs_fixed AFTER UPDATE ON os.jobs FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'company_id', 'client_id', 'job_type_id', 'book_id', 'came_through', 'giver_id')
 trigger os.jobs jobs_kept enabled A def CREATE TRIGGER jobs_kept BEFORE DELETE OR TRUNCATE ON os.jobs FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
 trigger os.jobs jobs_moved enabled A def CREATE TRIGGER jobs_moved AFTER INSERT OR UPDATE ON os.jobs FOR EACH ROW EXECUTE FUNCTION os.fn_moved('job', 'received')
+trigger os.memory_decisions memory_decisions_kept enabled A def CREATE TRIGGER memory_decisions_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.memory_decisions FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
+trigger os.memory_entries memory_entries_kept enabled A def CREATE TRIGGER memory_entries_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.memory_entries FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
+trigger os.memory_proposals memory_proposals_kept enabled A def CREATE TRIGGER memory_proposals_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.memory_proposals FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
+trigger os.memory_reads memory_reads_kept enabled A def CREATE TRIGGER memory_reads_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.memory_reads FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
 trigger os.model_makers model_makers_fixed enabled A def CREATE TRIGGER model_makers_fixed AFTER UPDATE ON os.model_makers FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'slug')
 trigger os.models models_fixed enabled A def CREATE TRIGGER models_fixed AFTER UPDATE ON os.models FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'maker_id', 'maker_ref')
 trigger os.part_dependencies part_dependencies_kept enabled A def CREATE TRIGGER part_dependencies_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.part_dependencies FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()

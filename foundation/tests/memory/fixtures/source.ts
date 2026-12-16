@@ -1,3 +1,5 @@
+import { close, equalities } from "./comparisons.ts";
+
 // Direct SQL, including quoted bodies. No inference through views or runtime
 // construction. Token and relation rules follow the desk and run readers.
 const writers = {
@@ -172,14 +174,6 @@ function locksJob(sql: string[], from: number) {
 function callAt(sql: string[], i: number, name: string) {
   return nameOf(sql[i]) === name && qualified(sql, i) && sql[i + 1] === "(";
 }
-function close(sql: string[], i: number) {
-  let level = 1;
-  while (++i < sql.length) {
-    if (sql[i] === "(") level++;
-    if (sql[i] === ")" && --level === 0) break;
-  }
-  return i;
-}
 
 function scan(text: string, fn: boolean, found: Set<string>) {
   const { tokens, strings } = lex(text);
@@ -246,29 +240,6 @@ function tableAlias(sql: string[], i: number) {
   return alias(sql, at, nameOf(sql[i]));
 }
 
-function equalities(sql: string[]) {
-  const terms: [string, string][] = [];
-  const s = sql.map(nameOf);
-  // Parentheses around a single field do not affect its identity.
-  for (let i = 0; i < s.length; i++) {
-    if (s[i] !== "(") continue;
-    const end = s[i + 2] === "." ? i + 4 : i + 2;
-    if (s[end] === ")") {
-      s.splice(end, 1);
-      s.splice(i, 1);
-      i = Math.max(-1, i - 2);
-    }
-  }
-  for (let i = 0; i < s.length; i++) {
-    const n = s[i] === "=" ? 1 : s.slice(i, i + 4).join(" ") === "is not distinct from" ? 4 : 0;
-    if (!n || ["!", ">", "<", ":"].includes(s[i - 1])) continue;
-    const left = s[i - 2] === "." ? s[i - 3] + "." + s[i - 1] : s[i - 1];
-    const right = s[i + n + 1] === "." ? s[i + n] + "." + s[i + n + 2] : s[i + n];
-    terms.push([left, right], [right, left]);
-  }
-  return terms;
-}
-
 function intoTarget(sql: string[], into: number) {
   return nameOf(sql[into + (sql[into + 1] === "strict" ? 2 : 1)]);
 }
@@ -318,7 +289,7 @@ function joinsById(sql: string[]) {
     const a = tableAlias(sql, i);
     const start = sql.lastIndexOf(";", i) + 1;
     const stop = sql.indexOf(";", i);
-    const pairs = equalities(sql.slice(start, stop < 0 ? undefined : stop));
+    const pairs = equalities(sql.slice(start, stop < 0 ? undefined : stop).map(nameOf), "join");
     if (!pairs.some(([left, right]) => (left === a + ".id" || left === "id") && ids.has(right))) return false;
     joined = true;
   }
@@ -344,7 +315,7 @@ function secondScope(sql: string[]) {
     if (aliases.size && into >= 0 && statement.slice(0, into).includes("select")) {
       rows.add(intoTarget(statement, into));
     }
-    for (const [left, right] of equalities(statement)) {
+    for (const [left, right] of equalities(statement.map(nameOf), "scope")) {
       const field = column.exec(left);
       if (!field) continue;
       const owner = field[1];
@@ -363,7 +334,7 @@ function scope(sql: string[], name: string, issues: string[]) {
     return;
   }
   const s = sql.map(nameOf);
-  const pairs = equalities(sql);
+  const pairs = equalities(s, "scope");
   const compared = (field: string, arg: string, position: string) => pairs.some(([l, r]) =>
     (l === field || l?.endsWith("." + field)) && (r === arg || r === position || r === name + "." + arg));
   const company = compared("company_id", "company", "$1");

@@ -1,6 +1,6 @@
 // SPEC §7.4 item 6, a chain that grew — and §7.2 item 3, every row whatever a row policy says. No relation of the three
-// schemas carries row security as the chain leaves them. before-the-call.ts checks all fifty-one relations,
-// including the desk tables. The chain's three policies stand outside, on the platform's realtime.messages.
+// schemas carries row security as the chain leaves them. before-the-call.ts checks all fifty-seven relations,
+// including the desk and memory tables. The chain's three policies stand outside, on the platform's realtime.messages.
 // So the row a policy hides is planted here, on a relation the chain "adds" after the call: a table of the
 // owner's in os with row security enabled and forced and a policy that hides its one row from everyone the policy binds
 // — seen hidden from a plain login that holds USAGE and SELECT, and seen by the superuser — beside a table of the

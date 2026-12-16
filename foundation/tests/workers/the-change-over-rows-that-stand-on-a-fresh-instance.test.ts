@@ -4,6 +4,7 @@ import { orderedSteps } from "../bench/fixtures/ordered-steps.ts";
 import { PROVED_GONE_MS, command, removeTheInstanceAndProveItGone, tail } from "../bench/fixtures/real-bench.ts";
 import { removeTheChainRoots } from "../chain/fixtures/chain-on-disk.ts";
 import { chainCommand } from "../chain/fixtures/command.ts";
+import { decisionProbe } from "../identity/fixtures/the-decision.ts";
 import { hisSession, say, type Key, type Request, type Token } from "../identity/fixtures/the-platform.ts";
 import { compared } from "../principals/fixtures/the-comparison.ts";
 import { COMMAND_MS, DESTROY_MS, LOOK_MS, MAKE_MS } from "../roles/fixtures/the-run.ts";
@@ -47,8 +48,9 @@ const road = aRoad();
 let theDeliveryStood = false;
 const aCase = gated(() => theDeliveryStood, "the delivery");
 
-/** The two identity sequences added since file 11, neither drawn. */
+/** The three identity sequences added since file 11, none drawn. */
 const THE_DESK_SEQUENCE_UNDRAWN = "sequence-position os.desk_reads_id_seq 1 called f ascending t";
+const THE_MEMORY_SEQUENCE_UNDRAWN = "sequence-position os.memory_reads_id_seq 1 called f ascending t";
 const THE_LOGS_SEQUENCE_UNDRAWN = "sequence-position os.events_id_seq 1 called f ascending t";
 
 /** The door of the data API a signed-in client may call, asked as piece 16's cases ask it. */
@@ -70,7 +72,7 @@ describe("piece 18 — the first change over rows that stand, on a fresh instanc
 
   theRoadToFileEleven(step, road);
 
-  step(`T3 the delivery: chain up (the repository's db/, no --root) → ${DELIVERED}, exit 0 — the twelfth to eighteenth files applied over the rows that stand`, COMMAND_MS, async () => {
+  step(`T3 the delivery: chain up (the repository's db/, no --root) → ${DELIVERED}, exit 0 — the twelfth to nineteenth files applied over the rows that stand`, COMMAND_MS, async () => {
     theChainSaid(await chainCommand([...CHAIN_UP], COMMAND_MS), [DELIVERED], 0);
     theDeliveryStood = true;
   });
@@ -88,12 +90,12 @@ describe("piece 18 — the first change over rows that stand, on a fresh instanc
     expect(rowsWithoutHim(after, road.bound), "the six as the contract writes them").toEqual(THE_SIX_AFTER);
   });
 
-  aCase('T3 the rows\' text after the delivery differs from the text before in nothing but "agent_id": null as the last key of each principals\' line, and the two sequences the delivery brings, never drawn: of the lines the two texts hold, those only before are exactly the six principals\' lines as they stood, those only after exactly the same six lines each ending , "agent_id": null} and the lines of os.desk_reads_id_seq and os.events_id_seq at their start — every other line held by both; his sign-in said <bound> in both', COMMAND_MS, async () => {
+  aCase('T3 the rows\' text after the delivery differs from the text before in nothing but "agent_id": null as the last key of each principals\' line, and the three sequences the delivery brings, never drawn: of the lines the two texts hold, those only before are exactly the six principals\' lines as they stood, those only after exactly the same six lines each ending , "agent_id": null} and the lines of os.desk_reads_id_seq, os.events_id_seq and os.memory_reads_id_seq at their start — every other line held by both; his sign-in said <bound> in both', COMMAND_MS, async () => {
     const after = await rowsPrinted();
     expect(after.code, withoutHim(after.stderr.slice(-1_500), road.bound)).toBe(0);
     expect(compared(withoutHim(road.before, road.bound), withoutHim(after.stdout, road.bound))).toEqual({
       onlyExpected: [...THE_SIX_LINES_AT_FILE_ELEVEN],
-      onlyInTheDatabase: [...THE_SIX_LINES_AFTER, THE_DESK_SEQUENCE_UNDRAWN, THE_LOGS_SEQUENCE_UNDRAWN],
+      onlyInTheDatabase: [...THE_SIX_LINES_AFTER, THE_DESK_SEQUENCE_UNDRAWN, THE_LOGS_SEQUENCE_UNDRAWN, THE_MEMORY_SEQUENCE_UNDRAWN],
     });
   });
 
@@ -127,9 +129,12 @@ describe("piece 18 — the first change over rows that stand, on a fresh instanc
     await theSnapshotSays(EXPECTED_REAL, EQUAL_TODAY);
   });
 
-  aCase("T3 his token is still answered at rpc/fn_is_ceo after the delivery: a session of his own, signed in with the password the install step keeps, 200 true — where the anon key, the instrument, is refused at the schema (401 42501 permission denied for schema os)", LOOK_MS, async () => {
-    const answered = { his: await say(isTheCeo(await hisSession())), anonymous: await say(isTheCeo("the anon key")) };
+  aCase("T3 his token is still answered at rpc/fn_is_ceo after the delivery: a session of his own, signed in with the password the install step keeps, 200 true, and reaches argument validation at rpc/memory_decide — the anon key is refused at the schema on both calls (401 42501 permission denied for schema os)", LOOK_MS, async () => {
+    const his = await hisSession();
+    const answered = { his: await say(isTheCeo(his)), anonymous: await say(isTheCeo("the anon key")) };
     expect(answered).toEqual({ his: "200 true", anonymous: "401 42501 permission denied for schema os" });
+    expect(await say(decisionProbe({ bearer: his }))).toBe("400 22023 os.memory_decide: give a proposal, an answer and a reason for a refusal");
+    expect(await say(decisionProbe({ bearer: "the anon key" }))).toBe("401 42501 permission denied for schema os");
   });
 
   step("down → INSTANCE_DOWN", DESTROY_MS, async () => {

@@ -12,6 +12,14 @@ export type Seat = { job: string; part: string; run: string; company: string; cl
 export const fact = "client-fact";
 export const own = "company-fact";
 
+export async function addClient(w: Stage, id: string, company: string, sourceClient: string) {
+  expect((await w.owner.query(`with r as (
+    insert into os.relationships(id,company_id,party_id,kind,client_id)
+    select $1,$2,party_id,'client',$1 from os.clients where id=$3 returning *)
+    insert into os.clients(id,company_id,party_id) select id,company_id,party_id from r`,
+  [id, company, sourceClient])).rowCount).toBe(1);
+}
+
 export async function open(w: Stage, client: string | null = w.client, company = w.company): Promise<Seat> {
   const parent = await job(w, { owner_id: w.worker, company_id: company, client_id: client });
   await move(w, "job", parent, "routed");
@@ -66,6 +74,10 @@ export async function propose(w: Stage, run: string, change: Change = {}, c = w.
 
 export const decide = (proposal: string | null, accept: boolean | null = true, reason: string | null = null,
   bearer?: Token | "the anon key") => rpc("memory_decide", { proposal, accept, reason }, bearer);
+
+export const getDecision = (proposal: string, reason: string) =>
+  asked({ method: "GET", bearer: session, path: "/rest/v1/rpc/memory_decide?" +
+    new URLSearchParams({ proposal, accept: "true", reason }) });
 
 export async function accept(w: Stage, run: string, change: Change = {}, version = 1) {
   const id = await propose(w, run, change);

@@ -58,8 +58,9 @@
     "foundation/tests/fixed/fixtures/the-guards-road.ts": "2b1c942fe30b666d572db4c25358f91f8138cd8d",
     "foundation/tests/fixed/fixtures/the-root.ts": "f4dfafb970a08ea62920a158c77d0f519490e5af",
     "foundation/tests/identity/fixtures/the-baseline.ts": "d5ae08a02ba6c9977b161938f0cdfb677ad05222",
+    "foundation/tests/identity/fixtures/the-decision.ts": "26d50f82c80b3b4e829a4e44a14370835c24324c",
     "foundation/tests/identity/fixtures/the-platform.ts": "6b707a4b0bf15ab627fcf8515abf6487a84be696",
-    "foundation/tests/identity/fixtures/the-start-up-list.ts": "58969a67d6437cd25384315678d2b1d77e972efd",
+    "foundation/tests/identity/fixtures/the-start-up-list.ts": "430b1a8c28025c402aaaf03aa8d9dc5a066c4e6e",
     "foundation/tests/identity/fixtures/the-topic-clients.ts": "e12589ba9fbe70353021e15c11a832bd43a7760b",
     "foundation/tests/law/fixtures/evidence.ts": "3aea214122c238534cd59851c29cda5a0ddab201",
     "foundation/tests/law/fixtures/moves.ts": "88eb20bce6a207cc00447083afe455dabb65cff5",
@@ -68,23 +69,24 @@
     "foundation/tests/law/fixtures/work.ts": "07713b6587b1f73ce478959cb92882fa6ae4b1d6",
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
-    "foundation/tests/memory/cases/boundary.ts": "adb35da588f5d20f09ac0e948f6c3cba11b31c3f",
-    "foundation/tests/memory/cases/catalogue.ts": "cadba13913a88061538710d7aa145fde07fddd0f",
-    "foundation/tests/memory/cases/decisions.ts": "502a14695f82defd9160e8645d5b961c597edfa3",
+    "foundation/tests/memory/cases/boundary.ts": "c1dd734a6aa3191ec436e311319a31936600457d",
+    "foundation/tests/memory/cases/catalogue.ts": "3a4ed8de6e08f36786b68cc297b32ad792d24604",
+    "foundation/tests/memory/cases/decisions.ts": "51fb5bfcf6714a3a0312a20267fca8cea9b1a237",
     "foundation/tests/memory/cases/events.ts": "28116e2421e66182b85a989a9a2d88f7fc6187d2",
-    "foundation/tests/memory/cases/net.ts": "f3c73307a31a2f49e41318182fcfb539e509316f",
+    "foundation/tests/memory/cases/net.ts": "fc0b1d62444f0c1a2ec47fd7350463102cce539a",
     "foundation/tests/memory/cases/permissions.ts": "4a8adf2d9f82522e4961c4e06fe76068c89d0585",
-    "foundation/tests/memory/cases/proposing.ts": "b66484d934a7c078f513de4835632c8fe726676a",
-    "foundation/tests/memory/cases/reading.ts": "302dd2ddd1322ae9f18e07db2ac5948f2bfde71c",
-    "foundation/tests/memory/cases/rows.ts": "ad443f267d4120fe2c8fe7e5140b053a79f49642",
+    "foundation/tests/memory/cases/proposing.ts": "05cd200df1ba37ecdf0b7116228c8ec339b51363",
+    "foundation/tests/memory/cases/reading.ts": "57390a3c7f0103f0b44f0bf2ef0cea2be7271c73",
+    "foundation/tests/memory/cases/rows.ts": "48f5d69e7c6fb6cbcd7f2e716e25ea70cb5cf89b",
     "foundation/tests/memory/cases/workers.ts": "4bc28497b21bd1f442a1b62ece554da8732b6c4c",
-    "foundation/tests/memory/fixtures/doors.ts": "c604f196cc5386115ad81a0e7d6b0e60398d05ba",
-    "foundation/tests/memory/fixtures/effects.ts": "51d81369a85bc2fd83519637afb35514f8c7e1ef",
+    "foundation/tests/memory/fixtures/comparisons.ts": "585235f165a4a0ea42859433939cb3f3b65b07f1",
+    "foundation/tests/memory/fixtures/doors.ts": "5a6daca8d4eceb10fc159d7c286817440ea3c9e0",
+    "foundation/tests/memory/fixtures/effects.ts": "1cbd21ad458288baaadbdb07f20f28f325391c18",
     "foundation/tests/memory/fixtures/reading.ts": "69650dd9520a51f96d35fc4c8430d075c7f7a671",
-    "foundation/tests/memory/fixtures/samples.ts": "3e729cc1aa1b537dbedc27ffa90c3feffd3d43c0",
-    "foundation/tests/memory/fixtures/source.ts": "1f98e6c4ea6875fcb3059b64a522f8e4c4334e7e",
+    "foundation/tests/memory/fixtures/samples.ts": "b879692aac93227532af2bf696b619a698b7fe88",
+    "foundation/tests/memory/fixtures/source.ts": "50b3737ef384415397bfa1c7769ad64e12cf7713",
     "foundation/tests/memory/on-a-fresh-instance.test.ts": "7de4f0b8b05e0f75267203db2cea267f217ddab5",
-    "foundation/tests/memory/without-the-bench.test.ts": "a171deca866d0a1025e6d2e494f841d650e2ba71",
+    "foundation/tests/memory/without-the-bench.test.ts": "6043d6b735cdce3d7acdc1c110df242de68ac003",
     "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
@@ -114,7 +116,7 @@
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "7a485a0f431784f8c0daafbafdd1cbde0c5c7e31",
     "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
-    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "9eadb43a7108032b8504ed5d4e9ab50b1222adfc",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "55e1487c73e728e2b79e737a840b36f684db6391",
     "foundation/tests/workers/fixtures/the-workers.ts": "b0210826057562f7c02b2d0be71ed17795bce3ee",
     "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
     "pnpm-lock.yaml": "13238157cfea59be323e9737ee344eb404d24d49",
@@ -132,6 +134,14 @@
     "foundation:verify": "node foundation/lock/src/cli.ts verify"
   },
   "cases": [
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "A A GET decides nothing, an array of decisions answers its first alone",
+      "count": 1
+    },
     {
       "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
       "suite": [
@@ -297,7 +307,15 @@
       "suite": [
         "piece 23 — memory"
       ],
-      "name": "A Withdrawal fences old proposals but a new job starts again at visible zero",
+      "name": "A Withdrawal fences old proposals, a new job reuses the name at zero and replays without history",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "B An omitted client with the company's id is invisible to both scopes inside a rollback",
       "count": 1
     },
     {
@@ -322,6 +340,14 @@
         "piece 23 — memory"
       ],
       "name": "B Six desks share a name and two versions across two companies and one common party",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "B The holding recalls its own fact by name and list, two other companies cannot",
       "count": 1
     },
     {
@@ -362,6 +388,14 @@
         "piece 23 — memory"
       ],
       "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "N A label ending the key or headline checks the body's first word and names the body",
       "count": 1
     },
     {
@@ -665,7 +699,7 @@
       "suite": [
         "piece 23 — memory"
       ],
-      "name": "R Byte order across kinds, hyphens and digits",
+      "name": "R Byte order across kinds, hyphens and digits, with cursors limited to the requested kind",
       "count": 1
     },
     {
@@ -769,6 +803,14 @@
       "suite": [
         "piece 23 — memory"
       ],
+      "name": "T The owner must use the kind's front flag, main, the short body and zero or base",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
       "name": "T Vocabulary after the reference pass, columns and keepers",
       "count": 1
     },
@@ -786,6 +828,22 @@
         "piece 23 — memory without the bench"
       ],
       "name": "L A record selected into a local carries the in-force proposal id",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/without-the-bench.test.ts",
+      "suite": [
+        "piece 23 — memory without the bench"
+      ],
+      "name": "L A scope inside a row stays in the last-version reader",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/without-the-bench.test.ts",
+      "suite": [
+        "piece 23 — memory without the bench"
+      ],
+      "name": "L COALESCE on either side exposes a second scope without treating a proposal id as scope",
       "count": 1
     },
     {
@@ -865,7 +923,23 @@
       "suite": [
         "piece 23 — memory without the bench"
       ],
+      "name": "L Row comparisons pair proposal ids only at the same position",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/without-the-bench.test.ts",
+      "suite": [
+        "piece 23 — memory without the bench"
+      ],
       "name": "L Row declarations do not read memory before the guards",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/without-the-bench.test.ts",
+      "suite": [
+        "piece 23 — memory without the bench"
+      ],
+      "name": "L USING reads each joined column without rejecting a join by name",
       "count": 1
     }
   ]

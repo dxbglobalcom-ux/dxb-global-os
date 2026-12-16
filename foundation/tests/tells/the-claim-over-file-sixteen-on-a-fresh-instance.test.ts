@@ -12,6 +12,7 @@ import { passesRoot } from "../passes/fixtures/passes-on-disk.ts";
 import { COMMAND_MS, DESTROY_MS, MAKE_MS } from "../roles/fixtures/the-run.ts";
 import { asTheOwner } from "../snapshot/fixtures/changes.ts";
 import { EXPECTED_REAL } from "../snapshot/fixtures/the-chains.ts";
+import { DESK, vocabulariesBeforeMemory } from "./fixtures/before-memory.ts";
 import { THE_ROOT } from "./fixtures/the-root.ts";
 
 // Piece 21 §5 M. The lock runs in a copy without Git. Only the three doors whose signatures
@@ -36,9 +37,8 @@ const SCHEMA = [
 ];
 const CHANGED = ["fn_event.sql", "job_transition.sql", "part_transition.sql"];
 const UNCHANGED = ["broadcast.sql", "fn_actor.sql", "fn_fixed.sql", "fn_is_ceo.sql", "fn_keep.sql", "fn_look.sql", "fn_moved.sql", "liveness_beat.sql"];
-const WORDS = ["channel_kinds.json", "event_types.json", "platforms.json", "relationship_kinds.json"];
 const CLAIM = "0017-runs-and-the-claim.sql";
-const DESK = "0018-the-desk.sql";
+const MEMORY = "0019-memory.sql";
 
 function atSixteen(): string {
   const files = (dir: string, names: string[]) => Object.fromEntries(names.map((name) => [name, readFileSync(join(THE_ROOT, dir, name))]));
@@ -46,7 +46,7 @@ function atSixteen(): string {
   return passesRoot({
     schema: files("schema", SCHEMA),
     functions: { ...files("functions", UNCHANGED), ...Object.fromEntries(earlier) },
-    reference: files("reference", WORDS),
+    reference: vocabulariesBeforeMemory(),
   });
 }
 
@@ -77,7 +77,7 @@ function contents(text: string) {
 
 const step = orderedSteps();
 
-describe("piece 21 — files 17 and 18 over a part and its events at file 16", () => {
+describe("piece 21 — files 17 through 19 over a part and its events at file 16", () => {
   afterAll(async () => {
     try {
       removeTheChainRoots();
@@ -126,7 +126,7 @@ describe("piece 21 — files 17 and 18 over a part and its events at file 16", (
     expect(await messages()).toEqual(sent);
   });
 
-  step("M the old door returns the part to ready, 0017 gives it 0 and 3, every earlier event has no run and 0018 adds only the undrawn sequence to the rows text", 5 * COMMAND_MS, async () => {
+  step("M the old door returns the part to ready, 0017 gives it 0 and 3, every earlier event has no run and 0018 and 0019 add only the two undrawn sequences to the rows text", 5 * COMMAND_MS, async () => {
     await asTheOwner(move("ready"));
     const target = { connectionString: connectionString() };
     const history = await onTheInstance(ledgerToTheInstant);
@@ -139,16 +139,17 @@ describe("piece 21 — files 17 and 18 over a part and its events at file 16", (
     for (const event of before.events) expect(event).not.toHaveProperty("run_id");
     expect(before.events.map((event) => event.type)).toEqual(["job.routed", "part.ready", "part.working", "part.ready"]);
     expect(await applyChain({ target, root: THE_ROOT })).toEqual({
-      state: "applied", applied: [CLAIM, DESK], standing: 18, functions: 27, reference: 4,
+      state: "applied", applied: [CLAIM, DESK, MEMORY], standing: 19, functions: 33, reference: 5,
     });
     const after = await onTheInstance(ledgerToTheInstant);
-    expect(after).toHaveLength(19);
-    if (after === "no ledger") throw new Error("the ledger disappeared after 0017");
-    expect(after.filter((entry) => !entry.includes(CLAIM) && !entry.includes(DESK))).toEqual(history);
+    expect(after).toHaveLength(20);
+    if (after === "no ledger") throw new Error("the ledger disappeared after 0017 through 0019");
+    expect(after.filter((entry) => !entry.includes(CLAIM) && !entry.includes(DESK) && !entry.includes(MEMORY))).toEqual(history);
     expect(contents(await rowsOf(target))).toEqual({
       parts: before.parts.map((row) => ({ ...row, attempts: 0, cap: 3 })),
       events: before.events.map((row) => ({ ...row, run_id: null })),
-      rest: before.rest.flatMap((line) => line.startsWith("sequence-position os.events_id_seq ") ? ["sequence-position os.desk_reads_id_seq 1 called f ascending t", line] : [line]),
+      rest: before.rest.flatMap((line) => line.startsWith("sequence-position os.events_id_seq ") ?
+        ["sequence-position os.desk_reads_id_seq 1 called f ascending t", line, "sequence-position os.memory_reads_id_seq 1 called f ascending t"] : [line]),
     });
     expect(await snapshotOf(target)).toBe(readFileSync(EXPECTED_REAL, "utf8"));
   });

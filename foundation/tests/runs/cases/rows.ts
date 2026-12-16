@@ -271,6 +271,8 @@ async function kept(w: Stage, table: string, id: string) {
     await refused(w, w.owner, call, { code: "23001", prefix: `os.fn_keep: os.${table} keeps what is written: DELETE` });
   }
   // Without CASCADE references can stop TRUNCATE before its own guard fires.
+  // From engines or runs this now reaches os.memory_proposals, os.memory_decisions,
+  // os.memory_entries and os.memory_reads. The named root must still refuse first.
   const call: Call = [`truncate os.${table} cascade`, []];
   await refused(w, w.owner, call, { code: "23001", prefix: `os.fn_keep: os.${table} keeps what is written: TRUNCATE` });
 }

@@ -2,7 +2,7 @@ import { expect } from "vitest";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import type { Step } from "../../roles/fixtures/the-run.ts";
 import { asTheInstaller, asTheOwner } from "../../snapshot/fixtures/changes.ts";
-import { THE_ACTOR_DOOR, THE_BROADCAST_DOOR, THE_CEO_DOOR, THE_GUARDS, THE_LOOK_DOOR, THE_DESK_DOORS, THE_REAL_CHAINS_DOOR, THE_RUN_DOORS, THE_TRANSITIONS, THE_WRITER_DOOR } from "../../snapshot/fixtures/the-chains.ts";
+import { THE_ACTOR_DOOR, THE_BROADCAST_DOOR, THE_CEO_DOOR, THE_GUARDS, THE_LOOK_DOOR, THE_DESK_DOORS, THE_MEMORY_DOORS, THE_REAL_CHAINS_DOOR, THE_RUN_DOORS, THE_TRANSITIONS, THE_WRITER_DOOR } from "../../snapshot/fixtures/the-chains.ts";
 import { rolledBack } from "../fixtures/attempts-forms.ts";
 import { COMMAND_MS, realText } from "../fixtures/text-check.ts";
 import { grantOf, linesOfKind } from "../fixtures/text-form.ts";
@@ -33,26 +33,28 @@ const routinesAsALineSpells = (): Promise<[string, boolean][]> =>
     }),
   );
 
-// Turned by piece 16: its ninth file grants EXECUTE on os.fn_is_ceo() to authenticated, a role no chain role — a grant
-// line inside, and so the first definer line the real text holds.
-export function oneDefinerLineStandsToday(step: Step): void {
-  step("C3 (piece 7b §9.1, turned by piece 16) one definer line stands today, by a query of the test's own: of the 33 SECURITY DEFINER routines of the database — the real chain's twenty-seven functions among them (twenty-four doors and three guards), the platform's six beside them — os.fn_is_ceo() alone is named by one of the real text's 85 grant function lines, its EXECUTE for authenticated; the text's one definer line is its own — each grant function line names a routine this reading spells the same way", COMMAND_MS, async () => {
+// Each EXECUTE that crosses from os to authenticated names its own definer, once.
+const HIS_DOORS = [THE_CEO_DOOR, "os.memory_decide(uuid,boolean,text)"];
+export function theRealDefinerLines(step: Step): void {
+  step("C3 (piece 7b §9.1) among the 39 SECURITY DEFINER routines — thirty doors, three guards and six platform routines — the 86 routines named by grant lines include exactly two definers, os.fn_is_ceo() and os.memory_decide(uuid,boolean,text), each executable by authenticated and each with one definer line", COMMAND_MS, async () => {
     const grants = linesOfKind(realText(), "grant").flatMap((line) => grantOf(line) ?? []);
     const named = new Set(grants.filter((grant) => grant.kind === "function").map((grant) => grant.object));
-    expect(named.size).toBe(85);
+    expect(named.size).toBe(86);
     const routines = await routinesAsALineSpells();
     const spelled = new Set(routines.map(([routine]) => routine));
     expect([...named].filter((routine) => !spelled.has(routine))).toEqual([]);
     const definers = routines.filter(([, definer]) => definer).map(([routine]) => routine);
-    expect(definers.length).toBe(33);
+    expect(definers.length).toBe(39);
     expect(definers).toContain(THE_REAL_CHAINS_DOOR);
     expect(definers).toContain(THE_BROADCAST_DOOR);
     expect(definers).toContain(THE_ACTOR_DOOR);
     expect(definers).toContain(THE_CEO_DOOR);
-    for (const routine of [THE_WRITER_DOOR, THE_LOOK_DOOR, ...THE_TRANSITIONS, ...THE_DESK_DOORS, ...THE_RUN_DOORS, ...THE_GUARDS]) expect(definers, routine).toContain(routine);
-    expect(definers.filter((routine) => named.has(routine))).toEqual([THE_CEO_DOOR]);
-    expect(grants.filter((grant) => grant.kind === "function" && grant.object === THE_CEO_DOOR).map((grant) => grant.grantee)).toEqual(["authenticated"]);
-    expect(linesOfKind(realText(), "definer")).toEqual([`definer function ${THE_CEO_DOOR} owner os_owner`]);
+    for (const routine of [THE_WRITER_DOOR, THE_LOOK_DOOR, ...THE_TRANSITIONS, ...THE_DESK_DOORS, ...THE_MEMORY_DOORS, ...THE_RUN_DOORS, ...THE_GUARDS]) expect(definers, routine).toContain(routine);
+    expect(definers.filter((routine) => named.has(routine)).sort()).toEqual(HIS_DOORS);
+    for (const door of HIS_DOORS) {
+      expect(grants.filter((grant) => grant.kind === "function" && grant.object === door).map((grant) => grant.grantee), door).toEqual(["authenticated"]);
+    }
+    expect(linesOfKind(realText(), "definer")).toEqual(HIS_DOORS.map((door) => `definer function ${door} owner os_owner`));
   });
 }
 

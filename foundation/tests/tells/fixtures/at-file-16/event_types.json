@@ -1,0 +1,15 @@
+[
+  { "slug": "job.cancelled" },
+  { "slug": "job.closed" },
+  { "slug": "job.delivered" },
+  { "slug": "job.failed" },
+  { "slug": "job.routed" },
+  { "slug": "job.waiting" },
+  { "slug": "job.working" },
+  { "slug": "part.blocked" },
+  { "slug": "part.done" },
+  { "slug": "part.failed" },
+  { "slug": "part.ready" },
+  { "slug": "part.waiting" },
+  { "slug": "part.working" }
+]

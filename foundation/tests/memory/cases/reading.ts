@@ -35,7 +35,7 @@ export function reading(test: Step) {
     ]) await deny(w, q, "22023");
   }));
 
-  test("R Byte order across kinds, hyphens and digits", 30_000, () => stage(async w => {
+  test("R Byte order across kinds, hyphens and digits, with cursors limited to the requested kind", 30_000, () => stage(async w => {
     const s = await open(w);
     const make = async (key: string, kind = fact) => item(
       await accept(w, s.run, { key, kind, body: "Omitted" }), key, "Blue", "Omitted", 1, kind);
@@ -50,6 +50,9 @@ export function reading(test: Step) {
     await list(w, s, [digit, material], 8, null, "client-fact/a-b");
     await list(w, s, [material], 4, null, "client-fact/a9");
     await list(w, s, [], 0, null, "client-material/a");
+    await list(w, s, [], 0, "client-material", "client-material/a");
+    await deny(w, read(s.run, fact, null, "client-material/a"), "22023");
+    await deny(w, read(s.run, "client-material", null, "client-fact/a"), "22023");
   }));
 
   test("R Pages of zero, fifty, fifty-one and 120 survive inserts and a withdrawn cursor", 150_000, () => stage(async w => {

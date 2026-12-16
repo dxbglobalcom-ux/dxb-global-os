@@ -4,17 +4,18 @@ import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { theOwnerSays } from "../../principals/fixtures/the-principals.ts";
 import { asked, hintOf, hisSession, say, spelled, type Request, type Token } from "../fixtures/the-platform.ts";
+import { decisionProbe } from "../fixtures/the-decision.ts";
 
-// Piece 16's SPEC §5 T1.5 (§1: `authenticated` may enter os and holds there only what a door's file grants it — today
-// fn_is_ceo()): nothing else of os is his over HTTP. As him — a session of his own password — the other three doors
-// of os are refused at the function (each called with its own arguments, so the name was found: without them the API
+// Piece 16's SPEC §5 T1.5, extended by piece 23: the API advertises exactly os.fn_is_ceo() and
+// os.memory_decide(uuid,boolean,text) to him. Three other doors from the ninth file's chain
+// refuse him at the function (each called with its own arguments, so the name was found: without them the API
 // does not find the function at all, which is no refusal of his); every relation of os the API could serve — every
 // ordinary table, read from the catalogue and none by name, and every view — is refused at itself; and the profiles
 // public and graphql_public are not served (SPEC §2 decision 2), nor is the GraphQL endpoint that rests on the second.
 // The instrument of the relations is seen to go red inside the case: the owner grants SELECT on the first table to
 // authenticated, the sweep names exactly that one as served, and the owner takes it back.
 
-/** The three other doors of os, each with the arguments its own file names. */
+/** Three doors outside his two, each with the arguments its own file names. */
 const THE_OTHER_DOORS: readonly (readonly [string, Record<string, unknown>])[] = [
   ["fn_actor", {}],
   ["liveness_beat", {}],
@@ -43,7 +44,7 @@ const eachAsHim = async (his: Token, relations: readonly { name: string }[]): Pr
 const refusedAtItself = ({ name, kind }: { name: string; kind: string }): string => `${name} 403 42501 permission denied for ${kind} ${name}`;
 
 export function nothingElseOfOs(aCase: Step): void {
-  aCase("T1.5 he is refused at each other door of os, each called with its own arguments — rpc/fn_actor, rpc/liveness_beat, rpc/broadcast: 403 42501 permission denied for function <its name>; called without its arguments, rpc/broadcast is not found at all (404 PGRST202): the name was found where it was refused", LOOK_MS, async () => {
+  aCase("T1.5 he is refused at three other doors of os, each called with its own arguments — rpc/fn_actor, rpc/liveness_beat, rpc/broadcast: 403 42501 permission denied for function <its name>; called without its arguments, rpc/broadcast is not found at all (404 PGRST202): the name was found where it was refused", LOOK_MS, async () => {
     const his = await hisSession();
     const calls: Request[] = THE_OTHER_DOORS.map(([door, body]) => ({ method: "POST", path: `/rest/v1/rpc/${door}`, bearer: his, body }));
     const answers = await Promise.all(calls.map(say));
@@ -75,17 +76,20 @@ export function nothingElseOfOs(aCase: Step): void {
     expect(await eachAsHim(his, relations), `${said}, the grant taken back`).toEqual(relations.map(refusedAtItself));
   });
 
-  aCase("T1.5 the profiles public and graphql_public are not served — asked to read by Accept-Profile and to call by Content-Profile, each 406 PGRST106 Invalid schema: <the profile>, the API's hint naming os alone — nor is the GraphQL endpoint (406, graphql_public); the API's own description, asked by him, names his door and nothing else of os: the paths / and /rpc/fn_is_ceo", LOOK_MS, async () => {
+  aCase("T1.5 the profiles public and graphql_public are not served — asked to read by Accept-Profile and to call fn_is_ceo and memory_decide by Content-Profile, each 406 PGRST106 Invalid schema: <the profile>, the API's hint naming os alone — nor is the GraphQL endpoint (406, graphql_public); the API's own description, asked by him, lists exactly /, /rpc/fn_is_ceo and /rpc/memory_decide", LOOK_MS, async () => {
     const his = await hisSession();
     const asks: Request[] = ["public", "graphql_public"].flatMap((profile): Request[] => [
       { method: "GET", path: "/rest/v1/principals?select=*", bearer: his, headers: { "Accept-Profile": profile } },
       { method: "POST", path: "/rest/v1/rpc/fn_is_ceo", bearer: his, body: {}, headers: { "Content-Profile": profile } },
+      decisionProbe({ bearer: his, headers: { "Content-Profile": profile } }),
     ]);
     asks.push({ method: "POST", path: "/graphql/v1", bearer: his, body: { query: "{ __typename }" } });
     const answers = await Promise.all(asks.map(asked));
     expect(answers.map(spelled)).toEqual([
       "406 PGRST106 Invalid schema: public",
       "406 PGRST106 Invalid schema: public",
+      "406 PGRST106 Invalid schema: public",
+      "406 PGRST106 Invalid schema: graphql_public",
       "406 PGRST106 Invalid schema: graphql_public",
       "406 PGRST106 Invalid schema: graphql_public",
       "406 PGRST106 Invalid schema: graphql_public",
@@ -93,6 +97,15 @@ export function nothingElseOfOs(aCase: Step): void {
     expect(answers.map(hintOf)).toEqual(answers.map(() => "Only the following schemas are exposed: os"));
     const description = await asked({ method: "GET", path: "/rest/v1/", bearer: his });
     expect(description.status).toBe(200);
-    expect(Object.keys((description.body as { paths?: Record<string, unknown> }).paths ?? {}).sort()).toEqual(["/", "/rpc/fn_is_ceo"]);
+    expect(Object.keys((description.body as { paths?: Record<string, unknown> }).paths ?? {}).sort()).toEqual(["/", "/rpc/fn_is_ceo", "/rpc/memory_decide"]);
+    // Two overloads would share one HTTP path. Count each signature the signed-in role can execute.
+    const doors = await onTheInstance(async (installer) => {
+      await installer.query("set search_path = ''");
+      return columnOf(installer, `select p.oid::pg_catalog.regprocedure::text
+        from pg_catalog.pg_proc p
+        where p.pronamespace = 'os'::pg_catalog.regnamespace
+          and pg_catalog.has_function_privilege('authenticated', p.oid, 'EXECUTE')`);
+    });
+    expect(doors.sort()).toEqual(["os.fn_is_ceo()", "os.memory_decide(uuid,boolean,text)"]);
   });
 }

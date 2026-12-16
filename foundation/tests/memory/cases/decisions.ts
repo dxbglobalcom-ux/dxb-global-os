@@ -4,14 +4,31 @@ import { expect } from "vitest";
 import { anAccountMade, signedIn, theAccountRemoved } from "../../identity/fixtures/the-platform.ts";
 import { call, move, one, stage } from "../../runs/fixtures/stage.ts";
 import {
-  accept, decide, deniedDecision, deny, denyDecision, fact, offer, open, propose, read, rpc, transaction,
+  accept, decide, deniedDecision, deny, denyDecision, fact, getDecision, offer, open, propose, read, rpc, transaction,
   unchanged, type Step,
 } from "../fixtures/doors.ts";
-import { badLines, edge, risky } from "../fixtures/samples.ts";
+import { badLines, edge, risky, tagged } from "../fixtures/samples.ts";
 import { item, list, named } from "../fixtures/reading.ts";
 import { beforeAct, event } from "../fixtures/effects.ts";
 
 export function decisions(test: Step) {
+  test("A A GET decides nothing, an array of decisions answers its first alone", 30_000, () => stage(async w => {
+    const { run } = await open(w);
+    const first = await propose(w, run);
+    const second = await propose(w, run, { key: "paper" });
+    const yes = { proposal: first, accept: true, reason: "Checked" };
+    const no = { proposal: second, accept: false, reason: "Duplicate" };
+    const decided = async () => (await w.reader.query(
+      "select proposal_id, accepted, reason from os.memory_decisions where proposal_id in ($1,$2)", [first, second])).rows;
+    const asked = await unchanged(w, () => getDecision(first, yes.reason));
+    expect(asked.status).toBe(405);
+    expect(await decided()).toEqual([]);
+    // The data API hands the door the first object of a list and drops the rest without a word.
+    expect(await rpc("memory_decide", [yes, no])).toEqual({ status: 200, body: 1 });
+    expect(await decided()).toEqual([{ proposal_id: first, accepted: true, reason: yes.reason }]);
+    expect(await rpc("memory_decide", no)).toEqual({ status: 200, body: null });
+  }));
+
   test("A A stranger gets one answer before shape or a locked proposal, forged claims fail", 60_000, () => stage(async w => {
     const s = await open(w);
     const id = await propose(w, s.run);
@@ -48,7 +65,9 @@ export function decisions(test: Step) {
     await denyDecision(w, null, true, null, "22023");
     await denyDecision(w, w.missing, true, null, "22023");
     await denyDecision(w, id, false, null, "22023");
-    for (const reason of [...badLines, "😀".repeat(301), " " + risky]) await denyDecision(w, id, true, reason, "22023");
+    for (const reason of [...badLines, ...tagged, "😀".repeat(301), " " + risky]) {
+      await denyDecision(w, id, true, reason, "22023");
+    }
     await denyDecision(w, w.missing, true, risky, "memory.looks_secret");
     const reason = "😀".repeat(300);
     expect(await decide(id, true, reason)).toEqual({ status: 200, body: 1 });
@@ -121,7 +140,7 @@ export function decisions(test: Step) {
     await denyDecision(w, id, false, "canary", "memory.decided");
   }));
 
-  test("A Withdrawal fences old proposals but a new job starts again at visible zero", 30_000, () => stage(async w => {
+  test("A Withdrawal fences old proposals, a new job reuses the name at zero and replays without history", 30_000, () => stage(async w => {
     const s = await open(w);
     await accept(w, s.run);
     const stale = await propose(w, s.run, { replaces: 1 });
@@ -137,9 +156,26 @@ export function decisions(test: Step) {
     }
     const request = w.id();
     const id = await accept(w, fresh.run, { request, headline: "New" }, 3);
-    expect(await one(w.reader, "select base from os.memory_proposals where id=$1", [id])).toEqual({ base: 2 });
-    expect(await unchanged(w, () => propose(w, fresh.run, { request, headline: "New" }))).toBe(id);
+    const replay = () => propose(w, fresh.run, { request, headline: "New", replaces: 0 });
+    expect(await unchanged(w, replay)).toBe(id);
     await deny(w, offer(w, fresh.run, { request, headline: "New", replaces: 2 }), "memory.request_reused");
     await named(w, fresh, item(id, "ink", "New", null, 3), 3);
+    await accept(w, fresh.run, { replaces: 3, headline: "Fourth" }, 4);
+    await accept(w, fresh.run, { replaces: 4, headline: "Fifth" }, 5);
+    expect(await unchanged(w, replay)).toBe(id);
+    for (const replaces of [2, 5]) {
+      await deny(w, offer(w, fresh.run, { request, headline: "New", replaces }), "memory.request_reused");
+    }
+    // The observer takes its snapshots outside the lock. A replay that
+    // consults the entry history will hit the engine's lock timeout.
+    await unchanged(w, () => transaction(w.owner, async () => {
+      await w.owner.query("lock table os.memory_entries in access exclusive mode");
+      await transaction(w.engine, async () => {
+        await w.engine.query("set local lock_timeout='1s'");
+        expect(await replay()).toBe(id);
+      });
+    }));
+    expect(await one(w.reader, "select base,replaces from os.memory_proposals where id=$1", [id]))
+      .toEqual({ base: 2, replaces: 0 });
   }));
 }
