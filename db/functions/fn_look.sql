@@ -34,4 +34,4 @@ begin
 end
 $door$;
 revoke all on function os.fn_look(pg_catalog.text) from public;
-comment on function os.fn_look(pg_catalog.text) is 'door of doors: says "look" on a topic of os and never undoes its caller''s work — it answers the code of a send that failed';
+comment on function os.fn_look(pg_catalog.text) is 'door of doors: says "look" and returns the code of an ordinary send failure. Class 40, cancellation and failed assertions (P0004) undo the caller''s work. Commit failures are outside this door';

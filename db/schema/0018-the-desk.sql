@@ -127,7 +127,7 @@ create table os.desk_reads (
     id >= 0 and desk_at >= 0 and entries >= 0 and characters >= 0 and
     (entry is null or entry between 0 and desk_at) and
     (section is null or section in ('spec', 'brief', 'decision', 'plan', 'handover', 'check_note',
-                                   'input', 'own_result', 'note', 'open_item', 'result', 'all')) and
+                                   'input', 'own_result', 'own_note', 'note', 'open_item', 'result', 'all')) and
     (budget is null or budget >= 0) and (left_out is null or left_out >= 0)),
   constraint desk_reads_time_check check (pg_catalog.isfinite(read_at))
 );

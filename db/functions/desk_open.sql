@@ -4,13 +4,14 @@ create or replace function os.desk_open(run pg_catalog.uuid, entry pg_catalog.in
   kind pg_catalog.text, part pg_catalog.uuid, from_part pg_catalog.uuid, outcome pg_catalog.text,
   stands pg_catalog.bool, written_at pg_catalog.timestamptz, headline pg_catalog.text, body pg_catalog.text,
   replaces pg_catalog.int4, replaced_by pg_catalog.int4, closes pg_catalog.bool,
-  inputs pg_catalog.int4[], places pg_catalog.text[], reasons pg_catalog.text[])
+  inputs pg_catalog.int4[], places pg_catalog.text[], reasons pg_catalog.text[], desk_at pg_catalog.int4)
   language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $door$
 declare
+  service pg_catalog.uuid;
+  opener pg_catalog.uuid;
   parent pg_catalog.uuid;
   child  pg_catalog.uuid;
-  last_number pg_catalog.int4;
   input_cost pg_catalog.int4;
 begin
   if desk_open.run is null or desk_open.entry is null or desk_open.entry < 1 then
@@ -19,14 +20,18 @@ begin
   if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
     raise exception 'os.desk_open: law.read_committed: use a read committed transaction' using errcode = 'OS001';
   end if;
-  if os.fn_actor() is null then
+  service := os.fn_actor();
+  if service is null then
     raise exception 'os.desk_open: the session has no principal' using errcode = 'insufficient_privilege';
   end if;
 
-  -- Only the fixed job key is safe to carry across these waits.
-  select r.job_id into parent from os.runs r where r.id = desk_open.run;
+  -- Job and opener are fixed. Refuse a foreign run before waiting for either row.
+  select r.job_id, r.opened_by into parent, opener from os.runs r where r.id = desk_open.run;
   if not found then
     raise exception 'os.desk_open: the run has no row' using errcode = 'invalid_parameter_value';
+  end if;
+  if opener <> service then
+    raise exception 'os.desk_open: run.not_yours: another service opened this run' using errcode = 'OS001';
   end if;
   perform j.id from os.jobs j where j.id = parent for no key update;
   begin
@@ -70,9 +75,9 @@ begin
          coalesce(pg_catalog.sum(80 + coalesce(pg_catalog.char_length(i.place), 0) + pg_catalog.char_length(i.why)), 0)
     into desk_open.inputs, desk_open.places, desk_open.reasons, input_cost
     from os.desk_inputs i where i.job_id = parent and i.spec = desk_open.entry and desk_open.kind = 'spec';
-  select pg_catalog.max(e.number) into last_number from os.desk_entries e where e.job_id = parent;
+  select pg_catalog.max(e.number) into desk_open.desk_at from os.desk_entries e where e.job_id = parent;
   insert into os.desk_reads (job_id, part_id, run_id, what, desk_at, entries, characters, entry, read_at)
-  values (parent, child, desk_open.run, 'entry', last_number, 1,
+  values (parent, child, desk_open.run, 'entry', desk_open.desk_at, 1,
           80 + pg_catalog.char_length(desk_open.headline) + coalesce(pg_catalog.char_length(desk_open.body), 0) + input_cost,
           desk_open.entry, pg_catalog.clock_timestamp());
   return next;

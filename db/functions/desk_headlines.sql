@@ -8,6 +8,8 @@ create or replace function os.desk_headlines(run pg_catalog.uuid, section pg_cat
   language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $door$
 declare
+  service pg_catalog.uuid;
+  opener pg_catalog.uuid;
   parent pg_catalog.uuid;
   child pg_catalog.uuid;
   checking pg_catalog.bool;
@@ -19,21 +21,25 @@ declare
 begin
   if desk_headlines.run is null or requested is null or cursor_at is null or cursor_at < 0 or
      requested not in ('spec', 'brief', 'decision', 'plan', 'handover', 'check_note', 'input',
-                       'own_result', 'note', 'open_item', 'result', 'all') then
+                       'own_result', 'own_note', 'note', 'open_item', 'result', 'all') then
     raise exception 'os.desk_headlines: name a run, a section and a nonnegative starting point'
       using errcode = 'invalid_parameter_value';
   end if;
   if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
     raise exception 'os.desk_headlines: law.read_committed: use a read committed transaction' using errcode = 'OS001';
   end if;
-  if os.fn_actor() is null then
+  service := os.fn_actor();
+  if service is null then
     raise exception 'os.desk_headlines: the session has no principal' using errcode = 'insufficient_privilege';
   end if;
 
-  -- Only the fixed job key is safe to carry across these waits.
-  select r.job_id into parent from os.runs r where r.id = desk_headlines.run;
+  -- Job and opener are fixed. Refuse a foreign run before waiting for either row.
+  select r.job_id, r.opened_by into parent, opener from os.runs r where r.id = desk_headlines.run;
   if not found then
     raise exception 'os.desk_headlines: the run has no row' using errcode = 'invalid_parameter_value';
+  end if;
+  if opener <> service then
+    raise exception 'os.desk_headlines: run.not_yours: another service opened this run' using errcode = 'OS001';
   end if;
   perform j.id from os.jobs j where j.id = parent for no key update;
   begin
@@ -91,6 +97,14 @@ begin
                            where s.job_id = parent and s.replaces = e.number and s.replaces > cursor_at)
         order by e.number limit 50)
       union all
+      (select 'own_note', e.number, e.number, null, null, null, null, null
+         from os.desk_entries e
+        where e.job_id = parent and e.from_part_id = child and e.kind = 'note' and not e.closes
+          and requested = 'own_note' and e.number > cursor_at
+          and not exists (select 1 from os.desk_entries s
+                           where s.job_id = parent and s.replaces = e.number and s.replaces > cursor_at)
+        order by e.number limit 50)
+      union all
       -- Follow only the lines the spec names. The keys give at most one next step
       -- and each step increases the number, even when it ends in a withdrawal.
       select 'input', i.number, i.entry, null, i.place, i.why, last_link.num, last_link.terminated
@@ -119,7 +133,9 @@ begin
     ), detailed as materialized (
       select w.label, w.pos, w.needed, w.location, w.reason, w.newest, w.terminated,
              e.number, e.kind, e.headline,
-             case when e.kind = 'note' then e.from_part_id else e.part_id end as subject,
+             case when w.label = 'own_note' then e.part_id
+                  when e.kind in ('note', 'open_item') then e.from_part_id
+                  else e.part_id end as subject,
              case when e.kind in ('result', 'handover') then r.outcome end as outcome,
              case when e.kind = 'result' then
                not e.closes and not exists (
@@ -155,7 +171,12 @@ begin
     return next;
   end loop;
 
-  -- Reaching the end is a reading too.
+  -- A missing spec, brief or result still ran the loop and cost 80.
+  -- With no iteration only desk_at has a value, and neither count advances.
+  if not found then
+    return next;
+  end if;
+
   insert into os.desk_reads (job_id, part_id, run_id, what, desk_at, entries, characters, section, read_at)
   values (parent, child, desk_headlines.run, 'headlines', desk_headlines.desk_at, handed, used, requested,
           pg_catalog.clock_timestamp());

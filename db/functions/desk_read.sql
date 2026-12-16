@@ -9,6 +9,8 @@ create or replace function os.desk_read(run pg_catalog.uuid, budget pg_catalog.i
   language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $door$
 declare
+  service pg_catalog.uuid;
+  opener pg_catalog.uuid;
   parent pg_catalog.uuid;
   child pg_catalog.uuid;
   acting pg_catalog.uuid;
@@ -32,14 +34,18 @@ begin
   if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
     raise exception 'os.desk_read: law.read_committed: use a read committed transaction' using errcode = 'OS001';
   end if;
-  if os.fn_actor() is null then
+  service := os.fn_actor();
+  if service is null then
     raise exception 'os.desk_read: the session has no principal' using errcode = 'insufficient_privilege';
   end if;
 
-  -- Only the fixed job key is safe to carry across these waits.
-  select r.job_id into parent from os.runs r where r.id = desk_read.run;
+  -- Job and opener are fixed. Refuse a foreign run before waiting for either row.
+  select r.job_id, r.opened_by into parent, opener from os.runs r where r.id = desk_read.run;
   if not found then
     raise exception 'os.desk_read: the run has no row' using errcode = 'invalid_parameter_value';
+  end if;
+  if opener <> service then
+    raise exception 'os.desk_read: run.not_yours: another service opened this run' using errcode = 'OS001';
   end if;
   perform j.id from os.jobs j where j.id = parent for no key update;
   begin
@@ -58,7 +64,7 @@ begin
   select e.number into instructions from os.desk_entries e
    where e.job_id = parent and e.part_id = child and e.kind = 'spec' order by e.number desc limit 1;
 
-  -- Six possible notices cost at most 480. Charge them separately at the end.
+  -- Seven possible notices cost at most 560. Charge them separately at the end.
   available := desk_read.budget - 600;
   for item in
     -- The single lines cannot close or fork, so the newest entry is in force.
@@ -91,6 +97,12 @@ begin
           and not exists (select 1 from os.desk_entries s
                            where s.job_id = parent and s.replaces = e.number))
       union all
+      (select 'own_note', e.number, e.number, null, null, null, null, null
+         from os.desk_entries e
+        where e.job_id = parent and e.from_part_id = child and e.kind = 'note' and not e.closes
+          and not exists (select 1 from os.desk_entries s
+                           where s.job_id = parent and s.replaces = e.number))
+      union all
       -- Follow only the lines the spec names. The keys give at most one next step
       -- and each step increases the number, even when it ends in a withdrawal.
       select 'input', i.number, i.entry, null, i.place, i.why, last_link.num, last_link.terminated
@@ -117,8 +129,10 @@ begin
         ) d
     ), detailed as materialized (
       select w.label, w.pos, w.needed, w.location, w.reason, w.newest, w.terminated,
-             e.number, e.kind, e.headline, e.body,
-             case when e.kind = 'note' then e.from_part_id else e.part_id end as subject,
+             e.number, e.kind, pg_catalog.char_length(e.headline) as headline_size,
+             case when w.label = 'own_note' then e.part_id
+                  when e.kind in ('note', 'open_item') then e.from_part_id
+                  else e.part_id end as subject,
              case when e.kind in ('result', 'handover') then r.outcome end as outcome,
              case when e.kind = 'result' then
                not e.closes and not exists (
@@ -138,8 +152,7 @@ begin
       select d.label, d.pos, d.location, d.reason, d.newest, d.terminated, coalesce(d.needed, d.subject) as subject,
              case when d.needed is null or d.stands then d.number end as num,
              case when d.needed is null or d.stands then d.kind end as kind,
-             case when d.needed is null or d.stands then d.headline end as headline,
-             case when d.needed is null or d.stands then d.body end as body,
+             case when d.needed is null or d.stands then d.headline_size end as headline_size,
              case when d.needed is null or d.stands then d.outcome end as outcome,
              case when d.needed is null or d.stands then d.stands end as stands
         from detailed d
@@ -147,17 +160,20 @@ begin
       select t.*, case t.label
                when 'spec' then 1 when 'brief' then 2 when 'decision' then 3 when 'plan' then 4
                when 'handover' then 5 when 'check_note' then 6 when 'input' then 7 when 'own_result' then 8
-               when 'note' then 9 when 'open_item' then 10 when 'result' then 11
+               when 'own_note' then 9 when 'note' then 10 when 'open_item' then 11 when 'result' then 12
              end as priority,
-             80 + coalesce(pg_catalog.char_length(t.headline), 0) + coalesce(pg_catalog.char_length(t.location), 0)
+             80 + coalesce(t.headline_size, 0) + coalesce(pg_catalog.char_length(t.location), 0)
                 + coalesce(pg_catalog.char_length(t.reason), 0) as cost
         from shown t
-    ), marked as (
+    ), occurrences as (
       select o.*, pg_catalog.min(o.priority) over same_entry as first_at,
-             pg_catalog.max(o.priority) over same_entry as last_at,
-             o.priority <= 5 or (o.label = 'check_note' and
-               pg_catalog.row_number() over (partition by o.priority order by o.pos desc) <= 25) as sheltered
+             pg_catalog.max(o.priority) over same_entry as last_at
         from ordered o window same_entry as (partition by o.num)
+    ), marked as (
+      -- Use the sums' reverse order. A check note is sheltered unless 25 newer ones precede it.
+      select o.*, o.priority <= 5 or (o.label = 'check_note' and
+             pg_catalog.lag(o.priority, 25) over backwards is distinct from o.priority) as sheltered
+        from occurrences o window backwards as (order by o.priority desc, o.pos desc)
     )
     -- Add backwards, stopping just before the current row. The sums are wide
     -- enough for every headline even when almost none can be handed.
@@ -169,35 +185,38 @@ begin
              behind as (backwards rows between unbounded preceding and 1 preceding)
      order by m.priority, m.pos
   loop
-    -- First means first in the uncut list. Only a named input can occur twice,
-    -- so the list of bodies to remember holds at most twenty numbers.
-    body_size := null;
-    if item.priority = item.first_at and item.newest is null and item.body is not null then
-      body_size := pg_catalog.char_length(item.body);
-    end if;
-    desk_read.body := null;
-    if body_size is not null and used + item.cost + body_size +
-       greatest(item.protected_after, least(item.all_after, available / 2)) <= available then
-      desk_read.body := item.body;
-      used := used + body_size;
-      if item.first_at <> item.last_at then
-        remembered_bodies := pg_catalog.array_append(remembered_bodies, item.num);
-      end if;
-    end if;
-
+    -- A body can fit only if the headline fits. Keep both texts out of the
+    -- walk and measure no body for a row we cannot hand. Entries never change.
     if item.sheltered or used + item.cost + item.protected_after <= available then
       used := used + item.cost;
+      desk_read.headline := null;
+      desk_read.body := null;
+      desk_read.whole := null;
       if item.num is not null then
         handed := handed + 1;
+        -- First means first in the uncut list, even if that row was omitted.
+        select e.headline, e.body is null,
+               case when item.priority = item.first_at and item.newest is null
+                    then pg_catalog.char_length(e.body) end
+          into strict desk_read.headline, desk_read.whole, body_size
+          from os.desk_entries e where e.job_id = parent and e.number = item.num;
+        if body_size is not null and used + body_size +
+           greatest(item.protected_after, least(item.all_after, available / 2)) <= available then
+          select e.body into strict desk_read.body
+            from os.desk_entries e where e.job_id = parent and e.number = item.num;
+          used := used + body_size;
+          -- Only a named input can occur twice, at most twenty numbers.
+          if item.first_at <> item.last_at then
+            remembered_bodies := pg_catalog.array_append(remembered_bodies, item.num);
+          end if;
+        end if;
+        desk_read.whole := desk_read.whole or desk_read.body is not null or item.num = any(remembered_bodies);
       end if;
       desk_read.section := item.label;
       desk_read.ordinal := item.pos;
       desk_read.entry := item.num;
       desk_read.kind := item.kind;
       desk_read.part := item.subject;
-      desk_read.headline := item.headline;
-      desk_read.whole := case when item.num is not null then
-        item.body is null or desk_read.body is not null or item.num = any(remembered_bodies) end;
       desk_read.place := item.location;
       desk_read.why := item.reason;
       desk_read.outcome := item.outcome;

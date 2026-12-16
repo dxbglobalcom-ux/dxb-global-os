@@ -1,12 +1,13 @@
 -- A worker names only its run. Judge its authority afresh even on a retry.
--- A check can settle its own findings. The owner can settle other ordinary notes
--- but can never put its words in another part's line.
+-- The owner may close another part's open item or non-check note in its own words, but never replace it.
 create or replace function os.desk_write(run pg_catalog.uuid, request pg_catalog.uuid, kind pg_catalog.text,
   part pg_catalog.uuid, headline pg_catalog.text, body pg_catalog.text, replaces pg_catalog.int4,
   closes pg_catalog.bool, inputs pg_catalog.int4[], places pg_catalog.text[], reasons pg_catalog.text[]) returns pg_catalog.int4
   language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $door$
 declare
+  service pg_catalog.uuid;
+  opener pg_catalog.uuid;
   controls constant pg_catalog.text := E'[\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029]';
   edges    constant pg_catalog.text := E'[\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]';
   location pg_catalog.text;
@@ -65,14 +66,18 @@ begin
   if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
     raise exception 'os.desk_write: law.read_committed: use a read committed transaction' using errcode = 'OS001';
   end if;
-  if os.fn_actor() is null then
+  service := os.fn_actor();
+  if service is null then
     raise exception 'os.desk_write: the session has no principal' using errcode = 'insufficient_privilege';
   end if;
 
-  -- Only the fixed job key is safe to carry across these waits.
-  select r.job_id into parent from os.runs r where r.id = desk_write.run;
+  -- Job and opener are fixed. Refuse a foreign run before waiting for either row.
+  select r.job_id, r.opened_by into parent, opener from os.runs r where r.id = desk_write.run;
   if not found then
     raise exception 'os.desk_write: the run has no row' using errcode = 'invalid_parameter_value';
+  end if;
+  if opener <> service then
+    raise exception 'os.desk_write: run.not_yours: another service opened this run' using errcode = 'OS001';
   end if;
   perform j.id from os.jobs j where j.id = parent for no key update;
   begin
