@@ -63,8 +63,8 @@ describe("piece 8 — the liveness table and the first door on a fresh instance:
   });
 
   // Hold the real chain's counts against the first run, before the cases change anything.
-  aCase("the real chain is seventeen schema files, twenty-two function files and four vocabularies: the set-up's chain up said CHAIN_GREEN applied=17 standing=17 functions=22 reference=4", LOOK_MS, async () => {
-    expect(theChainSaidAtFirst).toBe("CHAIN_GREEN applied=17 standing=17 functions=22 reference=4");
+  aCase("the real chain is eighteen schema files, twenty-seven function files and four vocabularies: the set-up's chain up said CHAIN_GREEN applied=18 standing=18 functions=27 reference=4", LOOK_MS, async () => {
+    expect(theChainSaidAtFirst).toBe("CHAIN_GREEN applied=18 standing=18 functions=27 reference=4");
   });
 
   everyDoorInTheHouseForm(aCase);

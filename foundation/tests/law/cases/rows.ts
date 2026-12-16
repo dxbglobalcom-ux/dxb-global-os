@@ -123,9 +123,20 @@ export async function kept(w: Work, table: string, verb: "DELETE" | "UPDATE" | "
   const sql = verb === "TRUNCATE" ? "truncate " + target + (cascade ? " cascade" : "")
     : (verb === "DELETE" ? "delete from " + target : "update " + target + " set needs_id = needs_id") + " where " + key + " = $1";
   const error = await refused(w, [sql, id ? [id] : []], { code: "23001", prefix: "os.fn_keep:" });
-  // Both roots reach runs through parts, and attempts and calls through runs.
-  const reached = cascade ? [
-    "os.jobs", "os.parts", "os.part_dependencies", "os.events", "os.alerts", "os.runs", "os.run_attempts", "os.tool_calls",
-  ] : [target];
-  expect(reached.map((name) => THE_KEEPER.refused(name, verb))).toContain(error.code + " " + error.message);
+  if (cascade) {
+    // Both roots reach the same cycle through events. UNION visits each table once.
+    const { rows } = await w.reader.query<{ name: string }>(`
+      with recursive reached(id) as (
+        select $1::regclass::oid
+        union
+        select c.conrelid from pg_constraint c join reached r on r.id = c.confrelid where c.contype = 'f'
+      )
+      select n.nspname || '.' || t.relname as name from reached r
+      join pg_class t on t.oid = r.id join pg_namespace n on n.oid = t.relnamespace`, [target]);
+    expect(rows.map((r) => r.name).sort()).toEqual([
+      "os.alerts", "os.desk_entries", "os.desk_inputs", "os.desk_reads", "os.events", "os.jobs",
+      "os.part_dependencies", "os.parts", "os.run_attempts", "os.runs", "os.tool_calls",
+    ]);
+  }
+  expect(error.code + " " + error.message).toBe(THE_KEEPER.refused(target, verb));
 }

@@ -47,7 +47,8 @@ const road = aRoad();
 let theDeliveryStood = false;
 const aCase = gated(() => theDeliveryStood, "the delivery");
 
-/** The position of the log's identity the delivery brings — piece 19's 0015 makes os.events_id_seq — at its start, never drawn (the rows' form, piece 6b). */
+/** The two identity sequences added since file 11, neither drawn. */
+const THE_DESK_SEQUENCE_UNDRAWN = "sequence-position os.desk_reads_id_seq 1 called f ascending t";
 const THE_LOGS_SEQUENCE_UNDRAWN = "sequence-position os.events_id_seq 1 called f ascending t";
 
 /** The door of the data API a signed-in client may call, asked as piece 16's cases ask it. */
@@ -69,7 +70,7 @@ describe("piece 18 — the first change over rows that stand, on a fresh instanc
 
   theRoadToFileEleven(step, road);
 
-  step(`T3 the delivery: chain up (the repository's db/, no --root) → ${DELIVERED}, exit 0 — the twelfth to seventeenth files applied over the rows that stand`, COMMAND_MS, async () => {
+  step(`T3 the delivery: chain up (the repository's db/, no --root) → ${DELIVERED}, exit 0 — the twelfth to eighteenth files applied over the rows that stand`, COMMAND_MS, async () => {
     theChainSaid(await chainCommand([...CHAIN_UP], COMMAND_MS), [DELIVERED], 0);
     theDeliveryStood = true;
   });
@@ -87,12 +88,12 @@ describe("piece 18 — the first change over rows that stand, on a fresh instanc
     expect(rowsWithoutHim(after, road.bound), "the six as the contract writes them").toEqual(THE_SIX_AFTER);
   });
 
-  aCase('T3 the rows\' text after the delivery differs from the text before in nothing but "agent_id": null as the last key of each principals\' line, and the log\'s sequence the delivery brings (piece 19\'s 0015), never drawn: of the lines the two texts hold, those only before are exactly the six principals\' lines as they stood, those only after exactly the same six lines each ending , "agent_id": null} and the line of os.events_id_seq at its start — every other line held by both; his sign-in said <bound> in both', COMMAND_MS, async () => {
+  aCase('T3 the rows\' text after the delivery differs from the text before in nothing but "agent_id": null as the last key of each principals\' line, and the two sequences the delivery brings, never drawn: of the lines the two texts hold, those only before are exactly the six principals\' lines as they stood, those only after exactly the same six lines each ending , "agent_id": null} and the lines of os.desk_reads_id_seq and os.events_id_seq at their start — every other line held by both; his sign-in said <bound> in both', COMMAND_MS, async () => {
     const after = await rowsPrinted();
     expect(after.code, withoutHim(after.stderr.slice(-1_500), road.bound)).toBe(0);
     expect(compared(withoutHim(road.before, road.bound), withoutHim(after.stdout, road.bound))).toEqual({
       onlyExpected: [...THE_SIX_LINES_AT_FILE_ELEVEN],
-      onlyInTheDatabase: [...THE_SIX_LINES_AFTER, THE_LOGS_SEQUENCE_UNDRAWN],
+      onlyInTheDatabase: [...THE_SIX_LINES_AFTER, THE_DESK_SEQUENCE_UNDRAWN, THE_LOGS_SEQUENCE_UNDRAWN],
     });
   });
 

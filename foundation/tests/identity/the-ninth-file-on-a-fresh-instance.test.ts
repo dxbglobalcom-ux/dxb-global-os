@@ -120,9 +120,9 @@ describe("piece 16's audit — around the chain's ninth file on a fresh instance
     }, THE_FIVE_BEFORE_0012);
   });
 
-  step("chain up (the real chain) → CHAIN_GREEN applied=8 standing=17 functions=22 reference=4 — its tenth to seventeenth files, its twenty-two function files and its vocabularies beside the nine: the functions pass gives the doors their bodies", COMMAND_MS, async () => {
+  step("chain up (the real chain) → CHAIN_GREEN applied=9 standing=18 functions=27 reference=4 — its tenth to eighteenth files, its twenty-seven function files and its vocabularies beside the nine: the functions pass gives the doors their bodies", COMMAND_MS, async () => {
     const chain = await chainCommand(["up"], COMMAND_MS);
-    expect(chain.lines.at(-1), `${chain.lines.join("\n")}\n${chain.stderr.slice(-1_500)}`).toBe("CHAIN_GREEN applied=8 standing=17 functions=22 reference=4");
+    expect(chain.lines.at(-1), `${chain.lines.join("\n")}\n${chain.stderr.slice(-1_500)}`).toBe("CHAIN_GREEN applied=9 standing=18 functions=27 reference=4");
   });
 
   aCase("the later good run opens the way: the CEO's door has its file's body and os.fn_actor() stands; the same claims on the API's login switched to authenticated are answered true while they stand, false once a transaction that said them is rolled back", LOOK_MS, async () => {

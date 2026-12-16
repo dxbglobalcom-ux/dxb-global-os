@@ -36,7 +36,7 @@ const SCHEMA = [
 ];
 const VOCABULARIES = ["channel_kinds.json", "platforms.json", "relationship_kinds.json"];
 const AT_FIFTEEN = "CHAIN_GREEN applied=15 standing=15 reference=4";
-const DELIVERED = "CHAIN_GREEN applied=2 standing=17 functions=22 reference=4";
+const DELIVERED = "CHAIN_GREEN applied=3 standing=18 functions=27 reference=4";
 
 function rootAtFifteen(): string {
   const files = (directory: string, names: string[]) => Object.fromEntries(names.map((name) => [name, readFileSync(join(THE_ROOT, directory, name))]));
@@ -96,7 +96,7 @@ const readBack = () => asTheOwner(async (owner) => ({
 
 const step = orderedSteps();
 
-describe("piece 20 — files 16 and 17 over committed events and alerts at file 15", () => {
+describe("piece 20 — files 16 through 18 over committed events and alerts at file 15", () => {
   afterAll(async () => {
     try {
       removeTheChainRoots();

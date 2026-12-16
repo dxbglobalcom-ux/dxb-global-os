@@ -1,6 +1,6 @@
 // Where the snapshot's tests find what they judge with, and the fixture chain as a run is given it (SPEC §6).
 //
-// The fixture chain is the real chain's seventeen schema files byte for byte, then the fixture's own. The seventeen are
+// The fixture chain is the real chain's eighteen schema files byte for byte, then the fixture's own. The eighteen are
 // READ FROM db/schema AT RUN TIME, not copied here: one copy of them stands in the repository, and an edit to any
 // reaches the fixture's run as it reaches the real one — its expected text carries their ledger hashes, so both
 // texts go red together. Every root a run is given is assembled in a temporary directory outside the repository
@@ -14,7 +14,7 @@
 // fixture texts too.
 //
 // Its functions/ is the fixture's own files and, since piece 16, the real chain's doors a schema file's own object
-// rests on, read from db/functions at run time the same way (REAL_FUNCTION_FILES). The triggers in files 14–17 use three guards.
+// rests on, read from db/functions at run time the same way (REAL_FUNCTION_FILES). The triggers in files 14–18 use three guards.
 // The real chain's ninth file makes os.fn_is_ceo() in its first form and names it in the broadcast's read
 // rule on realtime.messages (the-chain.md §3: "the function has its file in db/functions/ from the same commit"). Measured on a bench instance, 2026-12-08: the fixture chain from nothing with
 // its own three function files alone → OFFENCE orphan fn_is_ceo(), CHAIN_RED manifest offences=1 applied=11; the
@@ -35,7 +35,7 @@ export const EXPECTED_FIXTURE = fileURLToPath(new URL("../expected/fixture.snaps
 /** The fixture's own files: schema/9003…, schema/9004…, functions/, reference/. */
 export const FIXTURE_FILES = fileURLToPath(new URL("./chain/", import.meta.url));
 
-/** The real chain's seventeen schema files that open the fixture chain, by name. */
+/** The real chain's eighteen schema files that open the fixture chain, by name. */
 export const REAL_SCHEMA_FILES = [
   "0001-roles.sql",
   "0002-os.sql",
@@ -54,6 +54,7 @@ export const REAL_SCHEMA_FILES = [
   "0015-what-the-system-tells.sql",
   "0016-jobs-parts-and-the-law.sql",
   "0017-runs-and-the-claim.sql",
+  "0018-the-desk.sql",
 ] as const;
 
 /**
@@ -149,6 +150,22 @@ export const THE_RUN_DOORS_IDENTIFIED = [
   "os.run_renew(pg_catalog.uuid)",
 ] as const;
 
+/** Only the real chain has the desk doors. The catalogue qualifies the types in their comments. */
+export const THE_DESK_DOORS = [
+  "os.desk_headlines(uuid,text,integer)",
+  "os.desk_open(uuid,integer)",
+  "os.desk_read(uuid,integer)",
+  "os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[])",
+  "os.fn_desk_write(uuid,uuid,uuid,uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[])",
+] as const;
+export const THE_DESK_DOORS_IDENTIFIED = [
+  "os.desk_headlines(pg_catalog.uuid,pg_catalog.text,integer)",
+  "os.desk_open(pg_catalog.uuid,integer)",
+  "os.desk_read(pg_catalog.uuid,integer)",
+  "os.desk_write(pg_catalog.uuid,pg_catalog.uuid,pg_catalog.text,pg_catalog.uuid,pg_catalog.text,pg_catalog.text,integer,boolean,integer[],pg_catalog.text[],pg_catalog.text[])",
+  "os.fn_desk_write(pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.text,pg_catalog.uuid,pg_catalog.text,pg_catalog.text,integer,boolean,integer[],pg_catalog.text[],pg_catalog.text[])",
+] as const;
+
 /** The fixture's own schema files, in the chain's order; the last is the one SPEC §6 C.1 leaves out. */
 export const FIXTURE_SCHEMA_FILES = ["9003-inside.sql", "9004-outside.sql"] as const;
 export const LAST_SCHEMA_FILE = "9004-outside.sql";
@@ -187,7 +204,7 @@ const filesOfThePass = (pass: "functions" | "reference"): string[] => [
 ];
 
 /**
- * A root holding the fixture chain, but what `leftOut` names: schema/ with the real seventeen files and the fixture's,
+ * A root holding the fixture chain, but what `leftOut` names: schema/ with the real eighteen files and the fixture's,
  * functions/ with the fixture's files and the real chain's five (REAL_FUNCTION_FILES), reference/ with the fixture's
  * file and the real chain's four (REAL_REFERENCE_FILES). A directory whose every file is left out still stands, empty.
  */

@@ -1,4 +1,4 @@
-// Pieces 20 and 21 §5 M. A second connection cannot see an uncommitted row. On the bench's superuser connection alone
+// Pieces 20–22 §5 M. A second connection cannot see an uncommitted row. On the bench's superuser connection alone
 // the owner plants the kept rows and the same transaction reads them under each identity. No grant changes and
 // no keeper is disabled. The auditor also reads every relation over its own TCP connection in cases/it-reads.ts.
 import { AUDITOR } from "./the-lists.ts";
@@ -26,6 +26,9 @@ const COUNTS = `
          (select count(*) from os.runs),
          (select count(*) from os.run_attempts),
          (select count(*) from os.tool_calls),
+         (select count(*) from os.desk_entries),
+         (select count(*) from os.desk_inputs),
+         (select count(*) from os.desk_reads),
          (select count(*) from os.jobs where id = '${JOB}'),
          (select count(*) from os.parts where id in ('${FIRST}', '${SECOND}')),
          (select count(*) from os.part_dependencies where part_id = '${SECOND}' and needs_id = '${FIRST}'),
@@ -35,7 +38,10 @@ const COUNTS = `
          (select count(*) from os.engines where principal_id = '${ENGINE}'),
          (select count(*) from os.runs where id = '${RUN}' and part_id = '${FIRST}' and opened_by = '${ENGINE}'),
          (select count(*) from os.run_attempts where id = '${ATTEMPT}' and run_id = '${RUN}'),
-         (select count(*) from os.tool_calls where id = '${CALL}' and run_id = '${RUN}');`;
+         (select count(*) from os.tool_calls where id = '${CALL}' and run_id = '${RUN}'),
+         (select count(*) from os.desk_entries where job_id = '${JOB}' and number in (1, 2)),
+         (select count(*) from os.desk_inputs where job_id = '${JOB}' and spec = 2 and number = 1 and entry = 1),
+         (select count(*) from os.desk_reads where job_id = '${JOB}' and part_id = '${FIRST}' and run_id = '${RUN}' and entry = 1);`;
 
 export const READ_THE_KEPT_ROWS = [
   `
@@ -56,6 +62,13 @@ export const READ_THE_KEPT_ROWS = [
     values ('${ATTEMPT}', '${RUN}', '${JOB_PARENTS.model}', now());
   insert into os.tool_calls (id, run_id, tool_id, started_at)
     values ('${CALL}', '${RUN}', '${JOB_PARENTS.tool}', now());
+  insert into os.desk_entries (job_id, number, request_id, kind, part_id, actor_id, closes, headline, body, written_at)
+    values ('${JOB}', 1, 'a0d0a0d0-0000-4000-8000-000000000047', 'brief', null, '${JOB_PARENTS.principal}', false, 'Brief', 'Check the reading.', now()),
+           ('${JOB}', 2, 'a0d0a0d0-0000-4000-8000-000000000048', 'spec', '${FIRST}', '${JOB_PARENTS.principal}', false, 'Spec', 'Read the brief.', now());
+  insert into os.desk_inputs (job_id, spec, number, entry, why)
+    values ('${JOB}', 2, 1, 1, 'Check the original request.');
+  insert into os.desk_reads (job_id, part_id, run_id, what, desk_at, entries, characters, entry, read_at)
+    values ('${JOB}', '${FIRST}', '${RUN}', 'entry', 2, 1, 103, 1, now());
   insert into os.event_types (slug) values ('${WORD}');
   insert into os.events (type, actor_id, company_id, client_id, job_id, part_id, run_id, payload)
     values ('${WORD}', '${JOB_PARENTS.principal}', '${JOB_PARENTS.company}', '${JOB_PARENTS.client}', '${JOB}', '${SECOND}', '${RUN}', '{}');

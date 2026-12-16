@@ -24,12 +24,17 @@ const REACHING_A_KEEPER = {
 /** Statements the keeper refuses even where no row matches. */
 const kept = (table: string) => ({ DELETE: keptBy(table, "DELETE"), TRUNCATE: keptBy(table, "TRUNCATE") });
 
+const keptWhole = (table: string) => ({ ...kept(table), UPDATE: keptBy(table, "UPDATE") });
+
 export const KEPT_FROM_ITS_OWNER: Readonly<Record<string, Partial<Record<"UPDATE" | "DELETE" | "TRUNCATE", string>>>> = {
   "os.alerts": kept("alerts"),
+  "os.desk_entries": keptWhole("desk_entries"),
+  "os.desk_inputs": keptWhole("desk_inputs"),
+  "os.desk_reads": keptWhole("desk_reads"),
   "os.engines": kept("engines"),
-  "os.events": { ...kept("events"), UPDATE: keptBy("events", "UPDATE") },
+  "os.events": keptWhole("events"),
   "os.jobs": kept("jobs"),
-  "os.part_dependencies": { ...kept("part_dependencies"), UPDATE: keptBy("part_dependencies", "UPDATE") },
+  "os.part_dependencies": keptWhole("part_dependencies"),
   "os.parts": kept("parts"),
   "os.run_attempts": kept("run_attempts"),
   "os.runs": kept("runs"),

@@ -21,8 +21,8 @@ import { clientsRow, company, inserted, keysOf, party, relationship, removalOf, 
 const VOCABULARIES = ["relationship_kinds", "platforms", "channel_kinds"] as const;
 type Vocabulary = (typeof VOCABULARIES)[number];
 
-/** `chain up` on an instance the root built, with the root or a copy of it: nothing to apply, seventeen files standing, twenty-two function files run and all four vocabularies reconciled. */
-const THE_RUN_AGAIN = "CHAIN_GREEN applied=0 standing=17 functions=22 reference=4";
+/** `chain up` on an instance the root built, with the root or a copy of it: nothing to apply, eighteen files standing, twenty-seven function files run and all four vocabularies reconciled. */
+const THE_RUN_AGAIN = "CHAIN_GREEN applied=0 standing=18 functions=27 reference=4";
 
 /** The chain's command, when a copy's relationship_kinds.json lacks a kind a relationship still names: the server's refusal at that file, and the run red. */
 const SUPPLIER_STILL_NAMED = [

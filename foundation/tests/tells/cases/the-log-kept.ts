@@ -115,7 +115,7 @@ export function theLogKept(aCase: Step): void {
         ["MERGE's delete", ["merge into os.events e using (select $1::pg_catalog.int8 as id) s on e.id = s.id when matched then delete", [made]], refusedOnTheLog("DELETE")],
         ["truncate os.events cascade", "truncate os.events cascade", refusedOnTheLog("TRUNCATE")],
         ["os.events and os.alerts truncated together, cascade", "truncate os.events, os.alerts cascade", refusedOnTheLog("TRUNCATE")],
-        ["the log and every referencing table together", "truncate os.events, os.alerts, os.jobs, os.parts, os.part_dependencies, os.runs, os.run_attempts, os.tool_calls", refusedOnTheLog("TRUNCATE")],
+        ["the log and every referencing table together", "truncate os.events, os.alerts, os.jobs, os.parts, os.part_dependencies, os.runs, os.run_attempts, os.tool_calls, os.desk_entries, os.desk_inputs, os.desk_reads", refusedOnTheLog("TRUNCATE")],
         // These cascades reach kept leaves without reaching the event log.
         ["model makers", "truncate os.model_makers cascade", THE_KEEPER.refused("os.run_attempts", "TRUNCATE")],
         ["models", "truncate os.models cascade", THE_KEEPER.refused("os.run_attempts", "TRUNCATE")],

@@ -56,8 +56,8 @@ const THE_SENDER: Named = ["os", "broadcast"];
 const THE_VIEW: Named = ["os", "realtime_messages"];
 const THE_PLATFORMS_TABLE: Named = ["realtime", /^messages(_\w+)?$/];
 
-/** The twenty-two files of db/functions as piece 21 leaves them: a reading that did not read them read nothing. */
-const THE_TWENTY_TWO = ["attempt_end.sql", "attempt_start.sql", "broadcast.sql", "call_end.sql", "call_start.sql", "engine_start.sql", "engine_sweep.sql", "fn_actor.sql", "fn_event.sql", "fn_fixed.sql", "fn_is_ceo.sql", "fn_keep.sql", "fn_look.sql", "fn_moved.sql", "fn_run_may_act.sql", "fn_run_over.sql", "job_transition.sql", "liveness_beat.sql", "part_transition.sql", "run_claim.sql", "run_end.sql", "run_renew.sql"];
+/** The twenty-seven files of db/functions as piece 22 leaves them: a reading that did not read them read nothing. */
+const THE_FUNCTION_FILES = ["attempt_end.sql", "attempt_start.sql", "broadcast.sql", "call_end.sql", "call_start.sql", "desk_headlines.sql", "desk_open.sql", "desk_read.sql", "desk_write.sql", "engine_start.sql", "engine_sweep.sql", "fn_actor.sql", "fn_desk_write.sql", "fn_event.sql", "fn_fixed.sql", "fn_is_ceo.sql", "fn_keep.sql", "fn_look.sql", "fn_moved.sql", "fn_run_may_act.sql", "fn_run_over.sql", "job_transition.sql", "liveness_beat.sql", "part_transition.sql", "run_claim.sql", "run_end.sql", "run_renew.sql"];
 
 /** A made-up function file in the house's form, one statement in its body: what a control hands the reading. */
 const aFileOf = (statement: string): string =>
@@ -176,7 +176,7 @@ const THE_REVOKES: readonly (readonly [directory: "schema" | "functions", file: 
 
 describe("piece 19 — what the system tells, read from its files, without the bench", () => {
   it("T4.10 one sender: no file of db/functions calls os.broadcast, in any spelling the server takes for it, but fn_look.sql — which calls it once — and broadcast.sql, which makes it; and none but broadcast.sql writes into a relation a message row is written through — it inserts into the view os.realtime_messages, and none names the platform's table realtime.messages or a day's partition of it. The instrument: the sender's call under twelve spellings of its name by three forms of the call, and a write of the view, of the table and of a partition under twelve spellings by seven statements, each found; a comment's mention, a nested comment's, pg_catalog's own broadcast and another schema's are no call, and a literal's is", () => {
-    expect(filesOf("functions")).toEqual(THE_TWENTY_TWO);
+    expect(filesOf("functions")).toEqual(THE_FUNCTION_FILES);
     expect(filesWhere("functions", (text) => callsOf(text, THE_SENDER) > 0)).toEqual(["functions/broadcast.sql", "functions/fn_look.sql"]);
     expect(callsOf(textOf("functions", "fn_look.sql"), THE_SENDER)).toBe(1);
     const writers = (relation: Named): string[] => filesWhere("functions", (text) => verbsWriting(text, relation).length > 0);

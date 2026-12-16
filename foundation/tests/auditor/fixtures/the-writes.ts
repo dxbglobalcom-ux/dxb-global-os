@@ -13,13 +13,14 @@
 //
 // Since piece 19 the owner is refused on tables too, where a guard refuses everyone (its SPEC §2 decision 4): the log,
 // os.events, keeps every UPDATE, DELETE and TRUNCATE from it, before a row is touched — `where false` too; an alert is
-// kept from leaving; pieces 20 and 21 keep jobs, parts, dependencies, engines, runs, attempts and calls. A sequence — the log's
-// identity, os.events_id_seq — takes no statement of a table's: its owner is refused each by the kind of the relation,
+// kept from leaving. Jobs, parts, dependencies, engines, runs, attempts, calls and the three desk tables have keepers too.
+// The identities of events and desk reads are sequences. Their owner is refused a table's statements by the kind of relation,
 // and the auditor before that, at its privilege, where the server asks the privilege first.
 import type { Client } from "pg";
 import { DatabaseError } from "pg";
 import { KEPT_FROM_ITS_OWNER } from "./the-keepers.ts";
 import { AUDITOR, FUNCTIONS, RELATIONS, SCHEMAS, THE_CHAINS_ROLES, THE_ENUM, signatureOf, type Owner, type Relation, type Routine, type Schema } from "./the-lists.ts";
+import { ITS_OWN_ANSWER, ITS_OWN_DROP } from "./the-routines.ts";
 
 /** Where an object's ACL is read: a catalogue and the object's oid, as SQL spells it. */
 export type Acl = { catalogue: "pg_class" | "pg_namespace" | "pg_proc" | "pg_type"; column: "relacl" | "nspacl" | "proacl" | "typacl"; oid: string };
@@ -52,6 +53,11 @@ const aclOfRelation = (relation: Relation): Acl => ({ catalogue: "pg_class", col
 const aclOfRoutine = (routine: Routine): Acl => ({ catalogue: "pg_proc", column: "proacl", oid: `'${signatureOf(routine)}'::pg_catalog.regprocedure` });
 const aclOfSchema = (schema: Schema): Acl => ({ catalogue: "pg_namespace", column: "nspacl", oid: `'${schema.name}'::pg_catalog.regnamespace` });
 
+const IDENTITY_OF: Readonly<Record<string, string>> = {
+  "os.desk_reads_id_seq": "os.desk_reads",
+  "os.events_id_seq": "os.events",
+};
+
 /** What the owner is answered on a relation, statement by statement, where it is not simply allowed — by the relation's kind. */
 type OwnersAnswers = { insert: string; update: string; delete: string; truncate: string; lock: string; drop: string; policy: string; index: string };
 
@@ -65,7 +71,7 @@ function ownersAnswers(relation: Relation): OwnersAnswers {
   if (word === "sequence") {
     // A sequence's privileges are USAGE, SELECT and UPDATE: its owner holds no INSERT or DELETE to be asked first.
     const noSuchPrivilege = `42501 permission denied for sequence ${bare}`;
-    return { insert: noSuchPrivilege, update: `42809 cannot change sequence "${bare}"`, delete: noSuchPrivilege, truncate: notATable, lock: `42809 cannot lock rows in sequence "${bare}"`, drop: `2BP01 cannot drop sequence ${name} because column id of table os.events requires it`, policy: notATable, index: noIndex };
+    return { insert: noSuchPrivilege, update: `42809 cannot change sequence "${bare}"`, delete: noSuchPrivilege, truncate: notATable, lock: `42809 cannot lock rows in sequence "${bare}"`, drop: `2BP01 cannot drop sequence ${name} because column id of table ${IDENTITY_OF[name]} requires it`, policy: notATable, index: noIndex };
   }
   const kept = KEPT_FROM_ITS_OWNER[name] ?? {};
   return { insert: ALLOWED, update: kept.UPDATE ?? ALLOWED, delete: kept.DELETE ?? ALLOWED, truncate: kept.TRUNCATE ?? ALLOWED, lock: ALLOWED, drop: ALLOWED, policy: ALLOWED, index: ALLOWED };
@@ -96,56 +102,6 @@ function onARelation(relation: Relation): Write[] {
     write("REVOKE", `revoke select on ${name} from ${AUDITOR}`, `warned 01006 no privileges could be revoked for "${bare}"${AS_BEFORE}`, `${ALLOWED}${CHANGED}`, aclOfRelation(relation)),
   ];
 }
-
-/**
- * What each function answers its owner when called with a NULL of every argument's type: past EXECUTE, its own answer.
- * os.fn_actor takes none: said in the installer's session become os_owner, it answers the principal of the session's
- * login, postgres, which has none — NULL, no refusal. os.fn_is_ceo takes none either and asks os.fn_actor of the same
- * session: nobody, so false — no refusal (piece 16). Piece 19's writer and look refuse an empty argument by name; its
- * two guards and piece 20's third can be called only as triggers.
- */
-const ITS_OWN_ANSWER: Readonly<Record<string, string>> = {
-  "os.attempt_end": "22023 os.attempt_end: name an attempt and a valid outcome",
-  "os.attempt_start": "22023 os.attempt_start: name a run and a model",
-  "os.broadcast": "22023 os.broadcast: the topic NULL is not a topic of os",
-  "os.call_end": "22023 os.call_end: name a call and a valid outcome",
-  "os.call_start": "22023 os.call_start: name a run and a tool",
-  "os.engine_start": "42501 os.engine_start: the session has no principal",
-  "os.engine_sweep": "22023 os.engine_sweep: name an engine life",
-  "os.fn_actor": ALLOWED,
-  "os.fn_event": "22023 os.fn_event: an event names its type",
-  "os.fn_fixed": "0A000 trigger functions can only be called as triggers",
-  "os.fn_is_ceo": ALLOWED,
-  "os.fn_keep": "0A000 trigger functions can only be called as triggers",
-  "os.fn_look": "22023 os.fn_look: NULL is not a topic of os",
-  "os.fn_moved": "0A000 trigger functions can only be called as triggers",
-  "os.fn_run_may_act": "22023 os.fn_run_may_act: name a run",
-  "os.fn_run_over": "22023 os.fn_run_over: name a run and a valid outcome",
-  "os.job_transition": "22023 os.job_transition: name a job, a valid status and an actor",
-  "os.liveness_beat": "P0002 liveness_beat: the login postgres has no row in os.liveness",
-  "os.part_transition": "22023 os.part_transition: name a part, a valid status and an actor",
-  "os.run_claim": "22023 os.run_claim: name a valid lane and an engine life",
-  "os.run_end": "22023 os.run_end: name a run and a valid worker outcome",
-  "os.run_renew": "22023 os.run_renew: name a run",
-  "os_clock.create_queue": '23502 null value in column "name" of relation "queue" violates not-null constraint',
-  "os_clock.delete_queue": "22004 null values cannot be formatted as an SQL identifier",
-  "os_clock.job_table_format": ALLOWED,
-  "os_clock.job_table_run": "22004 query string argument of EXECUTE is null",
-  "os_clock.job_table_run_async": '23502 null value in column "name" of relation "bam" violates not-null constraint',
-};
-
-/**
- * Where the owner's DROP of a function is refused too: a policy names it. The broadcast's read rule on realtime.messages
- * asks os.fn_is_ceo() since the ninth file (piece 16; measured on the bench 2026-12-08: the owner's drop → 2BP01, the
- * policy os_broadcast_read depends on it); and all three guards, on which the triggers rest. Every
- * other function its owner drops.
- */
-const ITS_OWN_DROP: Readonly<Record<string, string>> = {
-  "os.fn_fixed": "2BP01 cannot drop function os.fn_fixed() because other objects depend on it",
-  "os.fn_is_ceo": "2BP01 cannot drop function os.fn_is_ceo() because other objects depend on it",
-  "os.fn_keep": "2BP01 cannot drop function os.fn_keep() because other objects depend on it",
-  "os.fn_moved": "2BP01 cannot drop function os.fn_moved() because other objects depend on it",
-};
 
 function onARoutine(routine: Routine): Write[] {
   const { name, bare, args } = routine;

@@ -18,6 +18,7 @@ const references = [
 const primaryAndUnique = [
   "engines - PRIMARY KEY (principal_id)",
   "runs - PRIMARY KEY (id)",
+  "runs runs_job_part_id_key UNIQUE (job_id, part_id, id)",
   "runs runs_part_number_key UNIQUE (part_id, number)",
   "run_attempts - PRIMARY KEY (id)",
   "run_attempts - UNIQUE (run_id, id)",
@@ -117,7 +118,7 @@ export function structure(test: Step) {
     await indexes(w);
   }));
 
-  test("R Every reference is immediate and RESTRICT, primary and unique pairs", LOOK_MS, () => stage(async (w) => {
+  test("R Every reference is immediate and RESTRICT, primary and unique keys including the run's job and part", LOOK_MS, () => stage(async (w) => {
     await w.reader.query("set search_path = pg_catalog, pg_temp");
     const { rows } = await w.reader.query(`
       select t.relname || ' ' || case when
