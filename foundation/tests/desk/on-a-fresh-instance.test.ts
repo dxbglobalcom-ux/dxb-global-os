@@ -6,6 +6,8 @@ import { writers } from "./cases/writers.ts";
 import { validation } from "./cases/validation.ts";
 import { requests } from "./cases/requests.ts";
 import { slice } from "./cases/slice.ts";
+import { history } from "./cases/history.ts";
+import { notes } from "./cases/notes.ts";
 import { separation } from "./cases/separation.ts";
 import { expired } from "./cases/expired.ts";
 import { races } from "./cases/races.ts";
@@ -18,6 +20,8 @@ describe("piece 22 — the desk", () => instance((test, sysid) => {
   validation(test);
   requests(test);
   slice(test);
+  notes(test);
+  history(test);
   separation(test);
   expired(test);
   races(test);

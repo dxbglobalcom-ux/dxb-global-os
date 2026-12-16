@@ -4,6 +4,14 @@ import { call, one, type Stage } from "../../runs/fixtures/stage.ts";
 export type Reader = { job: string; part: string; run: string };
 export type Row = Record<string, any>;
 
+export const sections = ["spec", "brief", "decision", "plan", "handover", "check_note", "input",
+  "own_result", "own_note", "note", "open_item", "result"];
+
+// Missing entries still have an ordinal and cost 80. Only the end of a page is free.
+export function lastPage(at: number) {
+  return [asHeadline(line("", at, {}))];
+}
+
 const letters = (words: string | null) => Array.from(words ?? "").length;
 
 // Recount the actual answer, independently of any decision about what fits.
@@ -11,6 +19,7 @@ const letters = (words: string | null) => Array.from(words ?? "").length;
 export function cost(rows: Row[]) {
   let total = 0;
   for (const row of rows) {
+    if (row.ordinal === null && !("section" in row)) continue;
     total += 80 + letters(row.headline) + letters(row.body) + letters(row.place) + letters(row.why);
     for (let i = 0; i < (row.inputs?.length ?? 0); i++) {
       total += 80 + letters(row.places[i]) + letters(row.reasons[i]);
@@ -38,6 +47,10 @@ async function answer(w: Stage, r: Reader, deskAt: number, question: Question) {
     ) select job_id, part_id, run_id, what, desk_at, entries, characters, entry, section, budget,
              left_out, isfinite(read_at) as finite, (select count(*) from realtime.messages) messages
         from os.desk_reads join added using (id)`, [before.ids]);
+  if (question.what === "headlines") {
+    expect(rows.length).toBeGreaterThan(0);
+    if (rows.some((row) => row.ordinal == null)) expect(rows).toEqual(lastPage(deskAt));
+  }
   const characters = cost(rows);
   expect(after).toEqual({
     job_id: r.job, part_id: r.part, run_id: r.run, what: question.what, desk_at: deskAt,
@@ -50,7 +63,7 @@ async function answer(w: Stage, r: Reader, deskAt: number, question: Question) {
   });
   expect(w.wakes).toEqual(wakes);
   if (question.what === "slice") expect(characters).toBeLessThanOrEqual(question.budget);
-  if (question.what !== "entry") for (const row of rows) expect(row.desk_at).toBe(deskAt);
+  for (const row of rows) expect(row.desk_at).toBe(deskAt);
   return rows;
 }
 

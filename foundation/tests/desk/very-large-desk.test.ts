@@ -2,10 +2,8 @@ import { describe, expect } from "vitest";
 import { instance } from "../runs/fixtures/instance.ts";
 import { move, needs, part, ready, scalar, stage, take, type Stage } from "../runs/fixtures/stage.ts";
 import { brief, start, write, type Entry } from "./fixtures/desk.ts";
-import { asHeadline, cost, line, open, page, read, type Reader, type Row } from "./fixtures/slice.ts";
+import { asHeadline, cost, lastPage, line, open, page, read, sections, type Reader, type Row } from "./fixtures/slice.ts";
 
-const sections = ["spec", "brief", "decision", "plan", "handover", "check_note", "input",
-  "own_result", "note", "open_item", "result"];
 const text = (label: string, size: number) => label.padEnd(size, "ç");
 type Target = { part: string; size: number; rows: Row[] };
 
@@ -60,7 +58,7 @@ async function grow(w: Stage) {
     for (const target of targets) await needs(w, job, target.part, id);
   }
   const item = await put(owner.run, { kind: "open_item" }, 1_000);
-  shared.push(line("open_item", 0, { ...item, ordinal: item.entry }));
+  shared.push(line("open_item", 0, { ...item, ordinal: item.entry, part: owner.part }));
   const readers = [];
   for (const target of targets) {
     const id = target.part;
@@ -75,6 +73,8 @@ async function grow(w: Stage) {
     const run = await take(w, id);
     const handover = await put(run, { kind: "handover" }, 8_000);
     const own = await put(run, { kind: "result" }, 2_000);
+    const note = await put(run, { kind: "note", part: owner.part }, 4_000);
+    target.rows.push(line("own_note", 0, { ...note, ordinal: note.entry, part: owner.part }));
     target.rows.push(line("handover", 0, { ...handover, ordinal: 1, part: id }),
       line("own_result", 0, { ...own, ordinal: 1, part: id, stands: false }));
     readers.push({ ...target, job, run });
@@ -134,7 +134,7 @@ function checkAnswer(rows: Row[], expected: Map<string, Row[]>, at: number, budg
   expect(index).toBe(rows.length);
   expect(rows.reduce((sum, row) => sum + (row.left_out ?? 0), 0)).toBe(left);
   expect(cost(rows)).toBeLessThanOrEqual(budget);
-  // At most 376*280 + 20*780 + 250*80 = 140,880 without bodies.
+  // At most 377*280 + 20*780 + 250*80 = 141,160 without bodies.
   // Under half of A, so the walk always reserves every later headline here.
   if (budget === 400_000) expect(left).toBe(0);
   if (size === 1 || (size === 8_000 && budget === 400_000)) expect(rows[0].whole).toBe(true);
@@ -160,7 +160,7 @@ async function recover(w: Stage, r: Reader, at: number, expected: Map<string, Ro
       }
       after = found.at(-1)!.ordinal;
     }
-    expect(await page(w, r, at, section, after)).toEqual([]);
+    expect(await page(w, r, at, section, after)).toEqual(lastPage(at));
   }
   expect(omitted.size).toBe(0);
 }
@@ -175,7 +175,7 @@ describe("piece 22 — a very large desk", () => instance((test) => {
           const rows: Row[] = [...r.rows, ...desk.shared].map((x) => ({ ...x, desk_at: at }));
           const expected = new Map(sections.map((s) => [s, rows.filter((x) => x.section === s)]));
           expect([...expected.values()].map((list) => list.length))
-            .toEqual([1, 1, 40, 1, 1, count, r.size ? 20 : 0, 1, 50, 1, 500]);
+            .toEqual([1, 1, 40, 1, 1, count, r.size ? 20 : 0, 1, 1, 50, 1, 500]);
           expect(expected.get("result")!.filter((x) => x.entry === null)).toHaveLength(250);
           if (count === 20) {
             const brief = expected.get("brief")![0];
@@ -192,6 +192,15 @@ describe("piece 22 — a very large desk", () => instance((test) => {
             const answer = await read(w, r, at, budget);
             const left = checkAnswer(answer, expected, at, budget, omitted, r.size);
             if (budget === 20_000) expect(left).toBeGreaterThan(0);
+            if (budget === 20_000 && count === 30 && r.size === 1) {
+              // 69 * 280 + 1 leaves 79 of 19,400. Even a missing result costs 80.
+              const notices = answer.filter((row) => row.left_out !== null);
+              expect(notices.map((row) => [row.section, row.left_out])).toEqual([
+                ["check_note", 5], ["input", 20], ["own_result", 1], ["own_note", 1],
+                ["note", 50], ["open_item", 1], ["result", 500],
+              ]);
+              expect(cost(answer)).toBe(19_321 + 7 * 80);
+            }
           }
           await recover(w, r, at, expected, omitted);
         }

@@ -31,7 +31,7 @@ const blocked = `
   select count(distinct waiter)::int as n from queue where blocker=$2`;
 
 export async function together<T>(w: Stage, holder: Client, waiters: Client[], end: End,
-  act: (c: Client, index: number) => Promise<T>, during?: () => Promise<void>, untilAnswer = false) {
+  act: (c: Client, index: number) => Promise<T>, during?: () => Promise<void>, untilAnswer: boolean | "cancel" = false) {
   const blocker = await pid(holder);
   const pids = await Promise.all(waiters.map(pid));
   expect(new Set([blocker, ...pids]).size).toBe(1 + waiters.length);
@@ -41,7 +41,9 @@ export async function together<T>(w: Stage, holder: Client, waiters: Client[], e
   const replies = Promise.all(tasks);
   replies.catch(() => undefined);
   try {
-    const deadline = performance.now() + 5_000;
+    // A cancelled send has no race against a clock. Its trigger stays
+    // blocked until the observer signals it or the holder rolls back.
+    const deadline = untilAnswer === "cancel" ? Infinity : performance.now() + 5_000;
     for (;;) {
       const row = await one(w.reader, blocked, [pids, blocker]);
       if (row.n === pids.length) break;
@@ -63,9 +65,31 @@ export async function together<T>(w: Stage, holder: Client, waiters: Client[], e
 }
 
 export async function meet<T>(w: Stage, holder: Client, waiter: Client, end: End,
-  act: () => Promise<T>, during?: () => Promise<void>, untilAnswer = false) {
+  act: () => Promise<T>, during?: () => Promise<void>, untilAnswer: boolean | "cancel" = false) {
   const [answer] = await together(w, holder, [waiter], end, act, during, untilAnswer);
   return answer;
+}
+
+// Keep the job locked through the answer and its independent snapshot.
+// On a regression, observe the wait itself and free the caller in cleanup.
+export async function withoutWaiting<T>(w: Stage, job: string, act: () => Promise<T>) {
+  const caller = await pid(w.engine);
+  let settled: Promise<unknown> | undefined;
+  await w.owner.query("begin");
+  try {
+    await one(w.owner, "select id from os.jobs where id=$1 for update", [job]);
+    let finished = false;
+    const reply = act().finally(() => { finished = true; });
+    settled = Promise.allSettled([reply]);
+    while (!finished) {
+      const row = await one(w.owner, "select pg_backend_pid() = any(pg_blocking_pids($1)) as waiting", [caller]);
+      expect(row.waiting, "the foreign caller queued on the job").toBe(false);
+    }
+    return await reply;
+  } finally {
+    await w.owner.query("rollback");
+    await settled;
+  }
 }
 
 // A committed winner can legitimately change the second session's view.

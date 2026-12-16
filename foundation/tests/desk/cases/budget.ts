@@ -61,7 +61,7 @@ function half(test: Step) {
       for (let n = 2; n <= 37; n++) {
         const headline = String(n).padEnd(n === 37 ? 100 : 200, "i");
         expect(await write(w, r.run, { kind: "open_item", headline })).toBe(n);
-        items.push(line("open_item", 37, { ordinal: n, entry: n, kind: "open_item", headline, whole: true }));
+        items.push(line("open_item", 37, { ordinal: n, entry: n, kind: "open_item", part: r.part, headline, whole: true }));
       }
       const spec = line("spec", 37, { ordinal: 1 });
       const giver = line("brief", 37, { ordinal: 1, entry: 1, kind: "brief", headline: "B", body, whole: true });
@@ -205,6 +205,24 @@ function newest(test: Step) {
     await exact(read(w, r, 70, 20_002), [...before, { ...notes[0], whole: false }, ...notes.slice(1)], 19_402);
     // 12,321+82+7,000=19,403 fits the body too.
     await exact(read(w, r, 70, 20_003), [...before, { ...notes[0], body: "ç" }, ...notes.slice(1)], 19_403);
+
+    // Three equally costly rows compete for one slot, then two. H now
+    // includes all three, so even the older check's body stays back.
+    expect(await write(w, r.run, { kind: "result", headline: "R" })).toBe(71);
+    expect(await write(w, r.run, { kind: "note", part: owner.part, headline: "O" })).toBe(72);
+    expect(await write(w, owner.run, { kind: "note", part: r.part, headline: "N" })).toBe(73);
+    const prefix = [...before, { ...notes[0], whole: false }, ...notes.slice(1)].map((x) => ({ ...x, desk_at: 73 }));
+    const result = line("own_result", 73, { ordinal: 1, entry: 71, kind: "result", part: r.part,
+      headline: "R", whole: true, stands: false });
+    const own = line("own_note", 73, { ordinal: 72, entry: 72, kind: "note", part: owner.part,
+      headline: "O", whole: true });
+    const skipped = line("note", 73, { left_out: 1 });
+    // 19,402 + 81 = 19,483. Two notices add 160. Another 81 admits only the outgoing note.
+    await exact(read(w, r, 73, 20_083), [...prefix, result, line("own_note", 73, { left_out: 1 }), skipped], 19_643);
+    await recover(w, r, own);
+    await exact(read(w, r, 73, 20_164), [...prefix, result, own, skipped], 19_644);
+    await recover(w, r, line("note", 73, { ordinal: 73, entry: 73, kind: "note", part: owner.part,
+      headline: "N", whole: true }));
   }));
 }
 

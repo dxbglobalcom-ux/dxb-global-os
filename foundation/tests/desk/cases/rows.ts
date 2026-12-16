@@ -2,6 +2,7 @@ import { DatabaseError } from "pg";
 import { expect } from "vitest";
 import { insert, one, part, ready, stage, take, type Stage } from "../../runs/fixtures/stage.ts";
 import { brief, refused, snapshot, type Step } from "../fixtures/desk.ts";
+import { sections } from "../fixtures/slice.ts";
 import { catalogue } from "./rows-catalogue.ts";
 
 type Row = Record<string, unknown>;
@@ -268,8 +269,7 @@ async function readRows(w: Stage) {
   }
   await invalid(w, reads, { ...open, desk_at: 0 }, "desk_reads_shape_check");
   await isolated(w, reads, ["entry_fkey"], insert(reads, { ...open, entry: -1 }), "desk_reads_shape_check");
-  for (const section of ["spec", "brief", "decision", "plan", "handover", "check_note", "input",
-    "own_result", "note", "open_item", "result", "all"]) {
+  for (const section of [...sections, "all"]) {
     await accepted(w, reads, { ...page, section, desk_at: 0 });
   }
 }

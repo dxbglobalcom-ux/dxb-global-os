@@ -2,7 +2,7 @@ import { expect } from "vitest";
 import {
   call, move, one, ready, scalar, stage, sweep, take, tick, written, type Stage,
 } from "../../runs/fixtures/stage.ts";
-import { endings, meet, pair, refusedAfterWait } from "../fixtures/barrier.ts";
+import { endings, meet, pair, refusedAfterWait, withoutWaiting } from "../fixtures/barrier.ts";
 import { args, deny, start, write, type Step } from "../fixtures/desk.ts";
 
 const original = { kind: "plan", headline: "private_original", body: "private_original" };
@@ -84,36 +84,55 @@ function successor(test: Step) {
   }));
 }
 
+async function withForeignRun(w: Stage, act: (job: string, run: string) => Promise<void>) {
+  const { job } = await working(w);
+  const { part } = await ready(w, job);
+  const service = w.id();
+  const run = w.id();
+  await written(w, "principals", {
+    id: service, kind: "service", agent_id: null, is_ceo: false, sign_in: null,
+    login: "desk_other_engine_" + w.slug.replaceAll("-", "_"),
+  });
+  // No other service may claim here. Give it the same life and a real
+  // active agent so only the service's identity can refuse the act.
+  await w.owner.query(`insert into os.engines(principal_id,life,looks,started_at,looked_at)
+    values ($1,$2,0,now(),now())`, [service, w.life]);
+  await w.owner.query(`insert into os.runs(id,job_id,part_id,number,agent_id,opened_by,life,claimed_at,renewed_at,
+    renewed_look,ended_at,outcome) values ($1,$2,$3,1,$4,$5,$6,now(),now(),0,null,null)`,
+  [run, job, part, w.agent, service, w.life]);
+  try {
+    await move(w, "part", part, "working", run);
+    await act(job, run);
+  } finally {
+    await move(w, "job", job, "cancelled");
+    await w.owner.query("update os.runs set outcome='job_ended',ended_at=now() where id=$1", [run]);
+  }
+  return run;
+}
+
+const doors = ["desk_write", "desk_read", "desk_headlines", "desk_open"] as const;
+
 function service(test: Step) {
   test("E Owner writes another service's live run, all four doors refuse it even after it ends", 30_000, () =>
     stage(async (w) => {
-      const { job } = await working(w);
-      const { part } = await ready(w, job);
-      const service = w.id();
-      const run = w.id();
-      await written(w, "principals", {
-        id: service, kind: "service", agent_id: null, is_ceo: false, sign_in: null, login: "desk_other_engine",
-      });
-      // No other service may claim here. Give it the same life and a real
-      // active agent so only the service's identity can refuse the act.
-      await w.owner.query(`insert into os.engines(principal_id,life,looks,started_at,looked_at)
-        values ($1,$2,0,now(),now())`, [service, w.life]);
-      await w.owner.query(`insert into os.runs(id,job_id,part_id,number,agent_id,opened_by,life,claimed_at,renewed_at,
-        renewed_look,ended_at,outcome) values ($1,$2,$3,1,$4,$5,$6,now(),now(),0,null,null)`,
-      [run, job, part, w.agent, service, w.life]);
-      try {
-        await move(w, "part", part, "working", run);
-        await barred(w, run, "run.not_yours");
-      } finally {
-        await move(w, "job", job, "cancelled");
-        await w.owner.query("update os.runs set outcome='job_ended',ended_at=now() where id=$1", [run]);
-      }
-      await barred(w, run, "run.not_yours");
+      const ended = await withForeignRun(w, (_, run) => barred(w, run, "run.not_yours"));
+      await barred(w, ended, "run.not_yours");
     }));
+
+  for (const door of doors) {
+    test(`C ${door} refuses another service's run while its job is locked`, 30_000, () =>
+      stage(async (w) => {
+        await withForeignRun(w, async (job, run) => {
+          const values = questions(w, run)[door];
+          const error = await withoutWaiting(w, job, () => deny(w, door, values, "run.not_yours"));
+          expect(error.message).not.toMatch(/private_original|private_attempt/i);
+        });
+      }));
+  }
 }
 
 function whileWaiting(test: Step) {
-  for (const door of ["desk_write", "desk_read", "desk_headlines", "desk_open"] as const) {
+  for (const door of doors) {
     for (const table of ["jobs", "runs"] as const) for (const end of endings) {
       const group = table === "jobs" ? "C" : "E";
       pair(test, `${group} ${door} waits on ${table} across a restart, holder ${end}`, async (w, other) => {

@@ -1,7 +1,7 @@
 import { DatabaseError } from "pg";
 import { expect } from "vitest";
 import { call, engine, move, one, part, ready, stage, take, type Stage } from "../../runs/fixtures/stage.ts";
-import { args, birth, deny, snapshot, start, write, type Entry, type Step } from "../fixtures/desk.ts";
+import { args, birth, brief, deny, refused, snapshot, start, write, type Entry, type Step } from "../fixtures/desk.ts";
 import { meet } from "../fixtures/barrier.ts";
 
 async function announced(w: Stage, parent: string, act: () => Promise<number>) {
@@ -88,46 +88,95 @@ function retries(test: Step) {
   }));
 }
 
-function delivery(test: Step) {
-  for (const cancel of [false, true]) {
-    const title = cancel ? "T Cancellation during the send undoes the spec and inputs"
-      : "T A blocked send times out without losing the spec or inputs";
-    test(title, 30_000, () => stage(async (w) => {
-      const a = await start(w);
-      await write(w, a.run, { kind: "decision" });
-      const e = { kind: "spec", part: await part(w, a.job), request: w.id(), body: "read",
-        inputs: [1], places: [null], reasons: ["why"] };
-      const before = await snapshot(w);
-      await w.owner.query("begin");
+async function specToSend(w: Stage) {
+  const { run, job } = await start(w);
+  expect(await write(w, run, { kind: "decision" })).toBe(1);
+  const entry = { kind: "spec", part: await part(w, job), request: w.id(), body: "read",
+    inputs: [1], places: [null], reasons: ["why"] };
+  return { run, job, entry };
+}
+
+// Pause only inside the actual send, after the spec and its input exist.
+// fn_look bounds ordinary lock waits. Remove that bound only in the trigger.
+async function cancelSend(w: Stage, run: string, entry: Entry) {
+  const { pid } = await one(w.engine, "select pg_backend_pid() as pid");
+  await w.owner.query(`create function os.wait_in_desk_send_for_test() returns trigger
+    language plpgsql set lock_timeout = 0 as $$
+    begin
+      if exists (select 1 from os.desk_entries e join os.desk_inputs i
+          on i.job_id=e.job_id and i.spec=e.number
+          where new.topic='os:job:' || e.job_id and e.kind='spec' and e.number=2 and i.entry=1) then
+        perform pg_advisory_xact_lock(pg_backend_pid()::bigint);
+      end if;
+      return new;
+    end $$;
+    create trigger wait_in_desk_send_for_test instead of insert on os.realtime_messages
+      for each row execute function os.wait_in_desk_send_for_test()`);
+  try {
+    await w.engine.query("set statement_timeout = 0; set lock_timeout = 0");
+    await w.owner.query("begin");
+    await w.owner.query("select pg_advisory_xact_lock($1::bigint)", [pid]);
+    const cancel = async () => {
+      expect(await one(w.reader, `select pg_cancel_backend($1) as sent
+        where exists (select from pg_locks where pid=$1 and locktype='advisory' and not granted)`, [pid]))
+        .toEqual({ sent: true });
+    };
+    const error = await meet(w, w.owner, w.engine, "rollback", async () => {
       try {
-        await w.owner.query("set local role none");
-        await w.owner.query("set local lock_timeout = '5s'");
-        await w.owner.query("lock table realtime.messages in access exclusive mode");
-        if (cancel) await w.engine.query("set statement_timeout = '160ms'");
-        const reply = await meet(w, w.owner, w.engine, "rollback", async () => {
-          try {
-            return await write(w, a.run, e);
-          } catch (error) {
-            if (!(error instanceof DatabaseError)) throw error;
-            return error.code;
-          }
-        }, undefined, true);
-        expect(reply).toBe(cancel ? "57014" : 2);
-      } finally {
-        await w.owner.query("rollback");
-        await w.engine.query("set statement_timeout = '12s'");
+        await write(w, run, entry);
+      } catch (caught) {
+        if (caught instanceof DatabaseError) return caught;
+        throw caught;
       }
-      const after = await snapshot(w);
-      if (cancel) expect(after).toEqual(before);
-      else {
-        expect(after).toEqual({ ...before, desk_entries: after.desk_entries, desk_inputs: after.desk_inputs });
-        expect(await one(w.reader, `select e.number,e.request_id,e.body,i.entry,i.why from os.desk_entries e
-          join os.desk_inputs i on i.job_id=e.job_id and i.spec=e.number where e.job_id=$1`, [a.job]))
-          .toEqual({ number: 2, request_id: e.request, body: "read", entry: 1, why: "why" });
-        await replay(w, a.run, e, 2);
-      }
-    }));
+      throw new Error("the cancelled write returned a number");
+    }, cancel, "cancel");
+    expect(error.code, error.message).toBe("57014");
+  } finally {
+    await w.owner.query("rollback");
+    await w.owner.query(`drop trigger wait_in_desk_send_for_test on os.realtime_messages;
+      drop function os.wait_in_desk_send_for_test()`);
+    await w.engine.query("set statement_timeout = '12s'; reset lock_timeout");
   }
+}
+
+function delivery(test: Step) {
+  test("T Cancellation during the send undoes the spec and inputs", 30_000, () => stage(async (w) => {
+    const { run, job, entry } = await specToSend(w);
+    const before = await snapshot(w);
+    await cancelSend(w, run, entry);
+    expect(await snapshot(w)).toEqual(before);
+    expect(await announced(w, job, () => write(w, run, entry))).toBe(2);
+  }));
+
+  test("T A blocked send times out without losing the spec or inputs", 30_000, () => stage(async (w) => {
+    const { run, job, entry } = await specToSend(w);
+    const before = await snapshot(w);
+    await w.owner.query("begin");
+    try {
+      await w.owner.query("set local role none");
+      await w.owner.query("set local lock_timeout = '5s'");
+      await w.owner.query("lock table realtime.messages in access exclusive mode");
+      expect(await meet(w, w.owner, w.engine, "rollback", () => write(w, run, entry), undefined, true)).toBe(2);
+    } finally {
+      await w.owner.query("rollback");
+    }
+    const after = await snapshot(w);
+    expect(after).toEqual({ ...before, desk_entries: after.desk_entries, desk_inputs: after.desk_inputs });
+    expect(await one(w.reader, `select e.number,e.request_id,e.body,i.entry,i.why from os.desk_entries e
+      join os.desk_inputs i on i.job_id=e.job_id and i.spec=e.number where e.job_id=$1`, [job]))
+      .toEqual({ number: 2, request_id: entry.request, body: "read", entry: 1, why: "why" });
+    await replay(w, run, entry, 2);
+  }));
+
+  test("T Inner writer refuses a second first brief with desk.one_stands", 30_000, () => stage(async (w) => {
+    const { job } = await start(w);
+    expect(await announced(w, job, () => brief(w, job, "given", "unabridged"))).toBe(1);
+    await birth(w, async (name) => {
+      const second = call(name, job, null, null, w.giver, w.id(), "brief", null,
+        "canary_second", "canary_body", null, false, null, null, null);
+      await refused(w, w.engine, second, { code: "OS001", prefix: "os.fn_desk_write: desk.one_stands:" });
+    });
+  }));
 
   test("T Inner writer waits on the job and numbers a birth after the committed write", 30_000, () => stage(async (w) => {
     const a = await start(w);

@@ -1,7 +1,7 @@
 import { expect } from "vitest";
 import { call, move, needs, part, ready, scalar, stage, sweep, take, tick, type Stage } from "../../runs/fixtures/stage.ts";
 import { brief, snapshot, start, write, type Entry, type Step } from "../fixtures/desk.ts";
-import { asHeadline, cost, line, open, page, read, type Reader, type Row } from "../fixtures/slice.ts";
+import { asHeadline, cost, lastPage, line, open, page, read, sections as sliceSections, type Reader, type Row } from "../fixtures/slice.ts";
 import { budget } from "./budget.ts";
 import { pages } from "./pages.ts";
 
@@ -71,8 +71,9 @@ async function sections(w: Stage) {
   const neighbour = await begin(w, j, await part(w, j));
   await put(33, "note", { part: target }, neighbour.run);
   await put(34, "note", { part: target, replaces: 33, closes: true }, neighbour.run);
+  await put(35, "note", { part: other }, r.run);
   const full = (section: string, ordinal: number, n: number, values: Row = {}) =>
-    line(section, 34, { ordinal, entry: n, kind: section, headline: "h" + n, body: "b" + n, whole: true, ...values });
+    line(section, 35, { ordinal, entry: n, kind: section, headline: "h" + n, body: "b" + n, whole: true, ...values });
   const expected = [
     full("spec", 1, 28, { part: target }),
     full("brief", 1, 2),
@@ -84,25 +85,26 @@ async function sections(w: Stage) {
     full("input", 1, 24, { kind: "result", part: high, outcome: "done", stands: true, why: "a" }),
     full("input", 2, 6, { kind: "decision", body: null, place: "p", why: "bc" }),
     full("own_result", 1, 32, { kind: "result", part: target, stands: false }),
+    full("own_note", 35, 35, { kind: "note", part: other }),
     full("note", 16, 16, { part: owner.part }),
-    full("open_item", 10, 10),
+    full("open_item", 10, 10, { part: owner.part }),
     full("result", 1, 25, { part: low, outcome: "done", stands: true }),
     full("result", 2, 24, { part: high, outcome: "done", stands: true, body: null }),
   ];
-  // All fit. 14*80 + (4*2+10*3) headlines + (3*2+9*3) bodies + (1+1+2) input words = 1,195.
-  const rows = await read(w, r, 34);
+  // All fit. 15*80 + (4*2+11*3) headlines + (3*2+10*3) bodies + (1+1+2) input words = 1,281.
+  const rows = await read(w, r, 35);
   expect(rows).toEqual(expected);
-  expect(cost(rows)).toBe(1_195);
+  expect(cost(rows)).toBe(1_281);
   for (const section of new Set(expected.map((x) => x.section))) {
-    expect(await page(w, r, 34, section)).toEqual(expected.filter((x) => x.section === section).map(asHeadline));
+    expect(await page(w, r, 35, section)).toEqual(expected.filter((x) => x.section === section).map(asHeadline));
   }
-  expect(await open(w, r, 34, 28)).toMatchObject({ ...names, from_part: owner.part, replaces: 27, replaced_by: null });
-  expect(await open(w, r, 34, 27)).toMatchObject({ inputs: [13], places: [null], reasons: ["old"], replaced_by: 28 });
-  expect(await open(w, r, 34, 26)).toMatchObject({ inputs: null, places: null, reasons: null });
-  expect(await open(w, r, 34, 16)).toMatchObject({ part: target, from_part: owner.part, replaces: 15 });
-  expect(await open(w, r, 34, 32)).toMatchObject({ outcome: null, stands: false });
+  expect(await open(w, r, 35, 28)).toMatchObject({ ...names, from_part: owner.part, replaces: 27, replaced_by: null });
+  expect(await open(w, r, 35, 27)).toMatchObject({ inputs: [13], places: [null], reasons: ["old"], replaced_by: 28 });
+  expect(await open(w, r, 35, 26)).toMatchObject({ inputs: null, places: null, reasons: null });
+  expect(await open(w, r, 35, 16)).toMatchObject({ part: target, from_part: owner.part, replaces: 15 });
+  expect(await open(w, r, 35, 32)).toMatchObject({ outcome: null, stands: false });
   for (const reader of [check, walk]) {
-    expect((await read(w, reader, 34)).filter((x) => x.section === "open_item")).toEqual([]);
+    expect((await read(w, reader, 35)).filter((x) => x.section === "open_item")).toEqual([]);
   }
 }
 
@@ -125,7 +127,7 @@ async function oldInputs(w: Stage) {
   expect(await put({ kind: "decision", replaces: 4, closes: true })).toBe(11);
   const expected = [
     line("input", 11, { ordinal: 1, entry: 4, kind: "decision", headline: "Four", why: "IV", latest: 11, ended: true, whole: true }),
-    line("input", 11, { ordinal: 2, entry: 3, kind: "open_item", headline: "Three", place: "B", why: "III",
+    line("input", 11, { ordinal: 2, entry: 3, kind: "open_item", part: owner.part, headline: "Three", place: "B", why: "III",
       latest: 10, ended: true, whole: false }),
     line("input", 11, { ordinal: 3, entry: 2, kind: "decision", headline: "Two", place: "A", why: "II",
       latest: 8, ended: false, whole: false }),
@@ -264,7 +266,7 @@ async function undo(w: Stage) {
   const empty = await read(w, r, 0);
   expect(empty).toEqual([line("spec", 0, { ordinal: 1 }), line("brief", 0, { ordinal: 1 })]);
   expect(cost(empty)).toBe(160);
-  expect(await page(w, r, 0, "all")).toEqual([]);
+  expect(await page(w, r, 0, "all")).toEqual(lastPage(0));
   expect(await write(w, r.run, { kind: "decision" })).toBe(1);
   for (const ask of [call("desk_open", r.run, 1), call("desk_headlines", r.run, "decision", 0),
     call("desk_read", r.run, 24_000)]) {
@@ -302,6 +304,9 @@ async function isolated(w: Stage, section: string) {
     r = await begin(w, owner.job, target);
     expected = [line("spec", at, { ...entry, kind: "spec", entry: at, part: target }), { ...giver, desk_at: at }];
     if (named) expected.push(line("input", 2, { ...entry, kind: "handover", part: owner.part, why: "a" }));
+  } else if (section === "own_note") {
+    expect(await write(w, owner.run, { ...words, kind: "note", part: target })).toBe(1);
+    row = { ...row, kind: "note", part: target };
   } else if (section === "note" || section === "check_note") {
     const from = section === "note" ? owner : await begin(w, owner.job, await part(w, owner.job, { kind: "check" }));
     expect(await write(w, from.run, { ...words, kind: "note", part: target })).toBe(1);
@@ -317,7 +322,7 @@ async function isolated(w: Stage, section: string) {
       row = { ...row, part: owner.part, stands: true, outcome: "done" };
     }
     if (section === "own_result") row = { ...row, kind, part: owner.part, stands: false };
-    if (section === "handover") row = { ...row, part: owner.part };
+    if (section === "handover" || section === "open_item") row = { ...row, part: owner.part };
   }
   expected ??= [spec, giver, row];
   const rows = await read(w, r, section === "input" ? 2 : 1);
@@ -329,10 +334,9 @@ async function isolated(w: Stage, section: string) {
 
 export function slice(test: Step) {
   test("S Each section on its own minimal desk", 90_000, async () => {
-    for (const section of ["spec", "brief", "decision", "plan", "handover", "check_note", "input",
-      "own_result", "note", "open_item", "result"]) await stage((w) => isolated(w, section));
+    for (const section of sliceSections) await stage((w) => isolated(w, section));
   });
-  test("S All eleven sections in order, live lines, direct needs and inputs in spec order", 60_000, () => stage(sections));
+  test("S All twelve sections in order, live lines, direct needs and inputs in spec order", 60_000, () => stage(sections));
   test("S Old inputs name their original, last successor and closure without stale bodies", 30_000, () => stage(oldInputs));
   for (const end of ["broken", "lost", "done"]) {
     test("S Handover and result after " + end + " retain their outcome", 30_000, () => stage((w) => earlier(w, end)));

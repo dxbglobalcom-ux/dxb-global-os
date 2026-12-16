@@ -25,7 +25,7 @@ export function readRaces(test: Step) {
         expect(await snapshot(w)).toEqual(before);
       } else {
         const reply = await meet(w, w.engine, other, end, ask);
-        expect(reply.rows).toMatchObject([{ kind: "plan", headline: "new", body: "second", replaced_by: null }]);
+        expect(reply.rows).toMatchObject([{ kind: "plan", headline: "new", body: "second", desk_at: 1, replaced_by: null }]);
         expect(await one(w.reader, "select run_id,entry,desk_at,characters from os.desk_reads where job_id=$1", [job]))
           .toEqual({ run_id: reader, entry: 1, desk_at: 1, characters: 89 }); // 80 + 3 + 6
       }
@@ -64,7 +64,7 @@ export function readRaces(test: Step) {
         const headline = newPlan ? "new" : "old";
         if (what === "entry") {
           // Entry 1 stays readable. Only its successor changed.
-          expect(reply).toMatchObject([{ kind: "plan", headline: "old", body: "first", replaced_by: newPlan ? 2 : null }]);
+          expect(reply).toMatchObject([{ kind: "plan", headline: "old", body: "first", desk_at: at, replaced_by: newPlan ? 2 : null }]);
         } else if (what === "headlines") {
           expect(reply).toMatchObject([{ entry: at, ordinal: 1, headline, desk_at: at }]);
         } else {

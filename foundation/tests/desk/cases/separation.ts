@@ -1,10 +1,10 @@
 import { expect } from "vitest";
-import { job, move, needs, one, part, ready, scalar, stage, take, type Stage } from "../../runs/fixtures/stage.ts";
+import { call, job, move, needs, one, part, ready, scalar, stage, take, type Stage } from "../../runs/fixtures/stage.ts";
 import { args, brief, deny, serverFields, snapshot, write, type Entry, type Step } from "../fixtures/desk.ts";
 import { asHeadline, line, open, page, read, type Reader, type Row } from "../fixtures/slice.ts";
 
 type Desk = Reader & {
-  mark: string; author: string; check: string; source: string; spare: string; request: string;
+  mark: string; planner: Reader; check: string; source: string; spare: string; request: string;
 };
 
 // Same service, same owner, same request identifiers, same positions and kinds.
@@ -38,7 +38,7 @@ async function mirror(w: Stage, company_id: string, client_id: string | null, ma
   const run = await take(w, target);
   await put(9, run, { kind: "handover" });
   await put(10, run, { kind: "result" });
-  return { job: parent, part: target, run, mark, spare, author: planner.part, check: inspector.part,
+  return { job: parent, part: target, run, mark, spare, planner, check: inspector.part,
     source: maker.part, request: ids[10] };
 }
 
@@ -48,19 +48,19 @@ function expected(d: Desk, at: number) {
       body: d.mark + "b" + n, whole: true, ...values });
   }
   const done = { kind: "result", part: d.source, outcome: "done", stands: true };
-  const extra = row("open_item", 11, 11);
+  const extra = row("open_item", 11, 11, { part: d.part });
   const rows = [
     row("spec", 1, 5, { part: d.part }), row("brief", 1, 1), row("decision", 2, 2), row("plan", 1, 3),
     row("handover", 1, 9, { part: d.part }), row("check_note", 6, 6, { kind: "note", part: d.check }),
     row("input", 1, 4, { ...done, why: d.mark + "a" }),
     row("input", 2, 2, { kind: "decision", place: d.mark + "p", why: d.mark + "z", body: null }),
     row("own_result", 1, 10, { kind: "result", part: d.part, stands: false }),
-    row("note", 7, 7, { part: d.author }), row("open_item", 8, 8),
+    row("note", 7, 7, { part: d.planner.part }), row("open_item", 8, 8, { part: d.planner.part }),
     ...(at === 11 ? [extra] : []), row("result", 1, 4, { ...done, body: null }),
   ];
   const all = [row("brief", 1, 1), row("decision", 2, 2), row("plan", 3, 3), row("result", 4, 4, done),
-    row("spec", 5, 5, { part: d.part }), row("note", 6, 6, { part: d.check }), row("note", 7, 7, { part: d.author }),
-    row("open_item", 8, 8), row("handover", 9, 9, { part: d.part }),
+    row("spec", 5, 5, { part: d.part }), row("note", 6, 6, { part: d.check }), row("note", 7, 7, { part: d.planner.part }),
+    row("open_item", 8, 8, { part: d.planner.part }), row("handover", 9, 9, { part: d.part }),
     row("result", 10, 10, { part: d.part, stands: false }), ...(at === 11 ? [extra] : [])];
   return { rows, all };
 }
@@ -73,6 +73,12 @@ async function observe(w: Stage, d: Desk, at: number, other: Desk) {
     expect(await page(w, d, at, section)).toEqual(rows.filter((r) => r.section === section).map(asHeadline));
   }
   expect(await page(w, d, at, "all")).toEqual(all.map(asHeadline));
+  // The planner sees the same note from the other side. Both jobs have a
+  // note numbered 7, each addressed to a different part.
+  const sent = line("own_note", at, { ordinal: 7, entry: 7, kind: "note", part: d.part,
+    headline: d.mark + 7, body: d.mark + "b7", whole: true });
+  expect((await read(w, d.planner, at)).filter((row) => row.section === "own_note")).toEqual([sent]);
+  expect(await page(w, d.planner, at, "own_note")).toEqual([asHeadline(sent)]);
   const opened = [];
   for (const row of all) {
     const answer = await open(w, d, at, row.entry);
@@ -129,9 +135,57 @@ async function pair(w: Stage, company: string, client: string | null) {
     .toEqual({ headline: "canary_east12" });
 }
 
+// Keep the numbers aligned while the two lines have different successors.
+async function differentLines(w: Stage, company_id: string, client_id: string | null) {
+  async function desk(company_id: string, client_id: string | null, mark: string) {
+    const parent = await job(w, { company_id, client_id, owner_id: w.worker });
+    await move(w, "job", parent, "routed");
+    const planner = await ready(w, parent, { company_id, agent_id: w.agent });
+    const run = await take(w, planner.part);
+    const put = (n: number, replaces?: number) =>
+      write(w, run, { kind: "decision", replaces, headline: mark + n, body: mark });
+    expect(await put(1)).toBe(1);
+    return { ...planner, run, mark, put };
+  }
+  const east = await desk(w.company, w.client, "east");
+  const west = await desk(company_id, client_id, "west");
+  expect(await east.put(2, 1)).toBe(2);
+  expect(await west.put(2)).toBe(2);
+
+  async function inspect(d: typeof east, at: number, live: number[], successor: number | null) {
+    const expected = live.map((n) => line("decision", at, { ordinal: n, entry: n, kind: "decision",
+      headline: d.mark + n, body: d.mark, whole: true }));
+    expect(await read(w, d, at)).toEqual([
+      line("spec", at, { ordinal: 1 }), line("brief", at, { ordinal: 1 }), ...expected,
+    ]);
+    for (const section of ["decision", "all"]) {
+      expect(await page(w, d, at, section)).toEqual(expected.map(asHeadline));
+    }
+    expect(await one(w.engine, ...call("desk_open", d.run, 1))).toMatchObject({
+      kind: "decision", headline: d.mark + 1, body: d.mark, from_part: d.part, replaced_by: successor,
+    });
+  }
+
+  await inspect(east, 2, [2], 2);
+  await inspect(west, 2, [1, 2], null);
+  await deny(w, "desk_write", args(w, east.run, { kind: "decision", replaces: 1 }), "desk.not_in_force");
+  expect(await west.put(3, 1)).toBe(3);
+  await inspect(east, 2, [2], 2);
+  expect(await east.put(3, 2)).toBe(3);
+  await inspect(east, 3, [3], 2);
+  await inspect(west, 3, [2, 3], 3);
+}
+
 export function separation(test: Step) {
   test("D Same company, different clients", 120_000, () => stage((w) => pair(w, w.company, w.neighbour)));
   test("D Different companies", 120_000, () => stage((w) => pair(w, w.otherCompany, w.foreign)));
   test("D Different jobs of one client", 120_000, () => stage((w) => pair(w, w.company, w.client)));
   test("D Company work beside a client's job", 120_000, () => stage((w) => pair(w, w.company, null)));
+  for (const scope of ["different clients", "different companies", "one client", "company and client"]) {
+    test("D Equal numbers, separate replacements across " + scope, 60_000, () => stage((w) => {
+      if (scope === "different companies") return differentLines(w, w.otherCompany, w.foreign);
+      const client = scope === "different clients" ? w.neighbour : scope === "one client" ? w.client : null;
+      return differentLines(w, w.company, client);
+    }));
+  }
 }
