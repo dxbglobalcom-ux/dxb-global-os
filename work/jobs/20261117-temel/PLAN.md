@@ -28,6 +28,8 @@ checker comes from a different model maker than its author (§4, rule 3).
 A sentence marked **[1h]** entered with the contract of stage 1's piece 20 on 2026-12-15, under the same order: what
 the writing of jobs, parts and the law decided that this plan had left open (`stage-1/piece-20/SPEC.md`; listed in
 §10, item x).
+A sentence marked **[1i]** entered with the contract of stage 1's piece 21 on 2026-12-16, under the same order: the two
+words, *run* and *attempt*, and the lease counted in the engine's looks.
 
 ## 0. What this is, in one paragraph
 
@@ -378,7 +380,10 @@ possible are there. What is built now is the boundary a seat meets (C).
 - **Three resident processes:** the engine (claims parts, runs seats, the clock), the outbox executor (alone with
   the outward credentials) and the intake (alone with the credentials that read the outside — N.5). The voice daemon, when B12 builds it, is a process of its own. Each starts after the database and restarts by itself.
 - **Wake.** The engine LISTENs; a sweep once a minute covers a lost notification — one query, no model.
-- **Ownership protocol.** The first claim is atomic. Every claim creates a new attempt (its run); renewing the
+- **Ownership protocol.** (**[1i]** *Named adaptation, 2026-12-16, piece 21: one taking of a part is a* run*, one call of a
+  model inside it an* attempt*; where this plan says "the part's current attempt" of a claim, a lease or the cap, it is
+  the part's open run. The lease is counted in the engine's looks — four since the worker's last beat — and never in
+  time, so a sleep or an outage cannot be taken for a silence.*) The first claim is atomic. Every claim creates a new attempt (its run); renewing the
   lease, writing to the desk, using a tool, requesting an outward act and finishing are accepted only from the part's
   current attempt. A worker that returns after its lease passed to a successor is refused everywhere; after a handover
   only the successor can act. Cancelling reaches work in flight the same way. At its start the engine ends the seat
@@ -837,7 +842,7 @@ What he is shown is derived by the reader, on the reader's own clock, in this or
 overdue; a run still open on it is shown as stranded work, never as "working"; **failed link** — the process beats
 and its probe failed; **working**; **resting**; **unknown** — never observed, or the probe could not tell. Zero and
 unknown are different answers. A dead writer sends no last notification: the surface's own timer and its slow reread
-find the overdue beat. The attempt row keeps the time of its last lease renewal — a working seat's beat.
+find the overdue beat. The run's row keeps the time of its last lease renewal — a working seat's beat.
 
 *The limit, written into the contract:* with no model call at rest the system knows that its gateway answers and what
 the subscription window last read — not that a provider's model would answer. *Unmeasured:* the beat interval; what a
@@ -1761,6 +1766,7 @@ company database still stood is read as a duty of the company's first install.
 | 18 | what who works, the menu and the register leave open **[1e]**: a book's row, a model's maker and name, a tool's slug and a principal's kind and agent changed after they are written (closed by piece 19's mechanism, 2026-12-14 **[1g]**); a signed version's needs added to or removed, and whose seat a need is (piece 24's contract, before piece 30 seeds a row); the seat role of an agent nothing names, an agent's status moved in any direction, a model's tier and status; a tool declared `door` that reaches the machine; a row of the menu given the slug `unclear`; a second row for one handler under another slug | stage 2 — the lifecycle door and the policy doors; pieces 19 and 24 for what they are named for; the runner of pieces 32 and 39 for a tool's real reach; stage 3's register | each held as a case named OPEN in `foundation/tests/workers`, turned by the piece that closes it |
 | 19 | what the guards, the events and the writer leave open **[1g]**: the owner changing a table and not a row — a trigger switched off or dropped, a function replaced (no door does; an event trigger that refused it is a superuser's); an event's keys onto a company and a client under NO ACTION; what a company's or a client's row says changing under an event that names it; a topic given to the guarded send by a direct caller; one send for one event, with no window; the service's own limit past a burst; a standing condition that alerts again | piece 20 for the two keys and the first words; piece 22 for a topic's grammar; stage 2 for the window, the change doors and an alert's assignment and muting; stage 5 (§6) for the event trigger | each as `stage-1/piece-19/SPEC.md` §7 has it, with its case in `foundation/tests/tells` and `fixed` where §7 names one |
 | 20 | what jobs, parts and the law leave open **[1h]**: a wait ended by whoever asks; a job delivered with no mandatory part; what a repaired failure left blocked, woken by nobody; code of the owner's that writes the right event and then the status; a part or a dependency opened wrongly; a part of an ended job still `working` | pieces 24 to 27 for the waits; 30 and 40 for the checks a class fixes; 33 and 40 for what a failure left behind; stage 2 for corrections, cancelling and the stop; stage 5 for a second authority over the status | each as `stage-1/piece-20/SPEC.md` §7 and §8 have it |
+| 21 | what runs and the claim leave open **[1i]** (SPEC §7): a runner that renews for a dead seat keeps the part; the database ends a run, not a process; a claim whose answer was lost is a loss four looks later; a provider that is down burns a part's three losses; a ready part nobody can take raises nothing | 32 and 39 for the runner; 33 for the process, the standing part and its alert; 37 for the provider; the watcher, stage 2 |
 
 ## 13. What the board's rows ask since the scan, and where each lands [1b]
 

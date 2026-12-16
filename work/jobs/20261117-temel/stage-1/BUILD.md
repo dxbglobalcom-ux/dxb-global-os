@@ -448,6 +448,31 @@ over five hundred parts timed, are this piece's. What Astra at max proved goes i
 What the pg-boss trial found for this engine: `work/jobs/20261214-pgboss-tezgah/REPORT.md`, "What the
 trial found for the plan's OWN engine".
 
+*Done 2026-12-16* (`piece-21/SPEC.md`: §9 what the passes before the code gave, §10 the two codes and their audit; tests
+`1b987b23` and `6e12126f`, code `08c98a8f`). Seventeen schema files, twenty-two functions; the first nine doors a login may
+call. **The contract's blind pass, Astra at max:** nine findings that blocked and eleven smaller, before a line was
+written; Sol at xhigh had found nine and thirteen in piece 20's. What differs is what came after: piece 20's build audit
+still found three faults of the law, this one's none that stands today — two that a later piece would have met.
+The cases' reading by another maker: two more. **The two codes, the same brief:**
+
+| | Astra, high | Astra, max |
+|---|---|---|
+| Minutes, tokens | 13, 236 thousand | 21, 354 thousand |
+| First run on the server | 264 of 264 | 264 of 264 |
+| Found by the three auditors, beside the test gaps | two faults of its own code, both the other's too | the same two, and two of its own: a run's end that could end nothing in silence, and a false word that strands a part |
+| Chosen by Fable 5.2, Opus 5.5, Sol, none knowing which was which | all three | none |
+
+**So Astra writes code at high.** One measurement of one piece. Whether max reads a contract better than high was not
+measured — one contract, one reader —, so the door gets no sentence about it. The
+audit's 36 cases: twenty red on the code as audited, all green on the corrected. The trial of five workers on one job:
+1.3 seconds, about 57 claims a second; one failure over five hundred parts: 0.13 seconds; a claim with a hundred thousand
+finished runs behind it: 2.3 ms (`evidence/scale.md`). **The generator** moved 722 lines in one call; of 35 moved test
+files one was red, on a file's name the first by the alphabet. **The verdict** at `08c98a8f`: the typecheck, `tools:test` 995 of 995, all nineteen locks green at one commit — fourteen in the first run; five could not start their server there and are green run again, the same commit (`piece-21/evidence/verdict/`).
+**What it cost:** two lead sessions; nine Astra sessions, 2.1 million tokens with the contract's reading — the GPT week from
+9 to 17 %, other sessions' use in it; Sol once, 203 thousand; Opus at max once, 31 minutes; Fable 5.2 once, 6; seven Opus hands. **For the next chain
+piece:** a lock commit holds tests and locks alone (a paper beside them turns the judge red); the bench's port 54522 lies among the
+ports the machine lends to any outgoing connection, and one that held it for a quarter of an hour kept the server from starting.
+
 **22 — the desk.** [F-h] `desk_entries`, append-only, in two layers — the record, and what is in force. The write
 door limits a result's length. `desk_read(job, part)` — code — hands a seat the brief, the plan and the decisions
 in force, its part's spec, the short results of what it depends on and the notes addressed to it, **plus** the
@@ -795,3 +820,17 @@ verdict:** the author of each SPEC reads the finding at its line in `ASTRA.md` (
 | piece 20, §8 | the delivery's receipt as the condition of `working → delivered`; a late outcome after a wait changed | 41 |
 | piece 20, §8 | a part's `cancelled`, with the recorded replacement of a part and of a dependency; cancel reaching the parts of an ended job; the rule table and the key from `parts.rule`; the doors that change an owner, a tier, a priority, an agent, each keeping what stood before; the door that types an unclear job; his override of a refusal by its rule's name; the "look" window | stage 2 |
 | piece 20, §8 | a second authority that alone may write a status, weighed with the install | stage 5 |
+| piece 21, §8 | a desk entry that holds its run to its job by key needs a unique `(job_id, id)` on `os.runs` | 22 |
+| piece 21, §8 | `fn_run_may_act` before every act, the job's row taken before it where the act needs the job; each door its own case of a run that is over | 22, 23, 26, 27, 39 |
+| piece 21, §8 | *what can be taken* stands twice in `run_claim`, before the lock and after it: a new condition goes into both | 24, 40 |
+| piece 21, §8 | the job's needs check is asked at `routed → working`, which the claim makes: its condition is a candidate's condition too, so that one job that lacks a tool never stops the claim of others; a part's `cap` and its 0 said at birth; an `own` part names its owner's agent and a `called` one another agent than its owner's, for the claim gives an unnamed part to any agent of its seat role | 24 |
+| piece 21, §8 | the screening part has a run, so its job is routed before it is screened; nothing else of the job is opened until it is done | 25 |
+| piece 21, §8 | the pause: an end word of its own that counts nothing, and what a part waits on — changed together with its status, so `part_transition` and `fn_run_over` each take one more argument | 27 |
+| piece 21, §8 | a run that answers a turn (decision 2): both columns loosened, one check, its scope, topic and authority; the source message's key; the sweep, `fn_run_may_act` and `fn_run_over` join the job and would pass such a run over in silence, the spend's and the call's "look" has no job's topic, and the one-open-run index holds nothing for an empty part | 29 |
+| piece 21, §8 | the runner renews every thirty seconds, says `broken` when its seat ends without an answer, and is bound in code to the one run it was started with — another run's id under the same login is its case; a call begins only after its row is committed; a tool refused to a seat is recorded by the outer door | 32, 39 |
+| piece 21, §8 | `engine_start` after the dead engine's seats are ended, its life carried to every claim and sweep; a seat started only after its claim is committed; the seat of a run the sweep ended is ended before the next claim; the sweep every thirty seconds, a minute at most, until it answers anything but `ended`; `again` never asked in a closed loop; the window's limit counted by the one loop that claims; a read of its own for what stands still — a ready part nobody can take, a due time, a `waiting` part that may be ready — with one standing alert; **a part the cap blocked (`attempts` at `cap`) is never returned by it, only one a dependency blocked**; when it wakes next, as a column of its row | 33 |
+| piece 21, §8 | an open run is stranded where its job has ended, its life is an earlier one, or the liveness row of its `opened_by`'s login is overdue — asked in this order, so that a new engine's beat never shows a dead one's workers as working | 34 |
+| piece 21, §8 | who works a part, since when and the last renewal from the open run; an attempt open under an ended run shown as not known | 35 |
+| piece 21, §8 | the attempt's row committed before the provider is called, and an answer that was lost reconciled before it is asked again; what tokens mean for each carrier; the choice of a brain with its reason — columns, the two guards said again, one argument more; `stub`; a subscription's quota; a provider that is down, told apart from a seat that broke, without a part taken again at once for ever | 37 |
+| piece 21, §8 | the handover's end word, its run closed and the successor's a new one that counts nothing; the gate inside `run_end`'s `done`; a check never given to the agent that made what it checks — a condition of the claim's worker; an index of `tool_calls` by run, where the gate reads them | 40 |
+| piece 21, §8 | his stop and the lane's capacity as the claim's first statements, by a fair lock; time under his stop an outage's; cancel reaching an open run; ageing in the order; the attempt's cost booked | stage 2 |

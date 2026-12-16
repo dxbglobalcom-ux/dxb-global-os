@@ -1,0 +1,2 @@
+rev=08c98a8fee53baf128bc74ddc2852a3e5f34cec8 typecheck=0 tools=0 (Tests 995 passed (995)) verify=1 (LOCKS_RED pieces=19 red=5 owed=0)
+five of nineteen could not start their server (port 54522 in use, 29 refusals); run again alone at the same commit: LOCK_GREEN piece=piece-3 LOCK_GREEN piece=piece-4 LOCK_GREEN piece=piece-5 LOCK_GREEN piece=piece-6 LOCK_GREEN piece=piece-7
