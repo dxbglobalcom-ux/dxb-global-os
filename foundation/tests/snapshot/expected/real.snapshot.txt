@@ -405,7 +405,7 @@ comment function os.fn_event(pg_catalog.text,pg_catalog.uuid,pg_catalog.uuid,pg_
 comment function os.fn_fixed() 00001|guard: the columns a trigger names are fixed once written, and an end is written once, never ahead
 comment function os.fn_is_ceo() 00001|door: whether the calling session is the CEO's — true or false, never nothing
 comment function os.fn_keep() 00001|guard: the statement its trigger names — UPDATE, DELETE, TRUNCATE — is refused for everyone
-comment function os.fn_look(pg_catalog.text) 00001|door of doors: says "look" on a topic of os and never undoes its caller's work — it answers the code of a send that failed
+comment function os.fn_look(pg_catalog.text) 00001|door of doors: says "look" and returns the code of an ordinary send failure. Class 40, cancellation and failed assertions (P0004) undo the caller's work. Commit failures are outside this door
 comment function os.fn_moved() 00001|guard: a job or part changes status only with the event of that move in this transaction
 comment function os.fn_run_may_act(pg_catalog.uuid) 00001|door of doors: hold a current run and answer which job, part and principal it serves
 comment function os.fn_run_over(pg_catalog.uuid,pg_catalog.text) 00001|door of doors: close the held run, move its part through the law and count only a worker loss
@@ -563,7 +563,7 @@ constraint os.desk_inputs desk_inputs_words_check type c deferrable f deferred f
 constraint os.desk_reads desk_reads_entry_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, entry) REFERENCES os.desk_entries(job_id, number) ON DELETE RESTRICT
 constraint os.desk_reads desk_reads_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
 constraint os.desk_reads desk_reads_run_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, part_id, run_id) REFERENCES os.runs(job_id, part_id, id) ON DELETE RESTRICT
-constraint os.desk_reads desk_reads_shape_check type c deferrable f deferred f validated t def CHECK ((((entry IS NOT NULL) = (what = 'entry'::text)) AND ((section IS NOT NULL) = (what = 'headlines'::text)) AND ((budget IS NOT NULL) = (what = 'slice'::text)) AND ((left_out IS NOT NULL) = (what = 'slice'::text)) AND (id >= 0) AND (desk_at >= 0) AND (entries >= 0) AND (characters >= 0) AND ((entry IS NULL) OR ((entry >= 0) AND (entry <= desk_at))) AND ((section IS NULL) OR (section = ANY (ARRAY['spec'::text, 'brief'::text, 'decision'::text, 'plan'::text, 'handover'::text, 'check_note'::text, 'input'::text, 'own_result'::text, 'note'::text, 'open_item'::text, 'result'::text, 'all'::text]))) AND ((budget IS NULL) OR (budget >= 0)) AND ((left_out IS NULL) OR (left_out >= 0))))
+constraint os.desk_reads desk_reads_shape_check type c deferrable f deferred f validated t def CHECK ((((entry IS NOT NULL) = (what = 'entry'::text)) AND ((section IS NOT NULL) = (what = 'headlines'::text)) AND ((budget IS NOT NULL) = (what = 'slice'::text)) AND ((left_out IS NOT NULL) = (what = 'slice'::text)) AND (id >= 0) AND (desk_at >= 0) AND (entries >= 0) AND (characters >= 0) AND ((entry IS NULL) OR ((entry >= 0) AND (entry <= desk_at))) AND ((section IS NULL) OR (section = ANY (ARRAY['spec'::text, 'brief'::text, 'decision'::text, 'plan'::text, 'handover'::text, 'check_note'::text, 'input'::text, 'own_result'::text, 'own_note'::text, 'note'::text, 'open_item'::text, 'result'::text, 'all'::text]))) AND ((budget IS NULL) OR (budget >= 0)) AND ((left_out IS NULL) OR (left_out >= 0))))
 constraint os.desk_reads desk_reads_time_check type c deferrable f deferred f validated t def CHECK (isfinite(read_at))
 constraint os.desk_reads desk_reads_what_check type c deferrable f deferred f validated t def CHECK ((what = ANY (ARRAY['slice'::text, 'headlines'::text, 'entry'::text])))
 constraint os.engines engines_life_check type c deferrable f deferred f validated t def CHECK ((life > 0))
@@ -768,7 +768,7 @@ function os.broadcast(text,text,jsonb) kind f owner os_owner language plpgsql re
 function os.call_end(uuid,text,text) kind f owner os_owner language plpgsql returns void definer t volatility v strict f parallel u leakproof f cost 100 rows 0
 function os.call_start(uuid,uuid) kind f owner os_owner language plpgsql returns uuid definer t volatility v strict f parallel u leakproof f cost 100 rows 0
 function os.desk_headlines(uuid,text,integer) kind f owner os_owner language plpgsql returns TABLE(ordinal integer, entry integer, kind text, part uuid, headline text, place text, why text, outcome text, stands boolean, latest integer, ended boolean, desk_at integer) definer t volatility v strict f parallel u leakproof f cost 100 rows 1000
-function os.desk_open(uuid,integer) kind f owner os_owner language plpgsql returns TABLE(kind text, part uuid, from_part uuid, outcome text, stands boolean, written_at timestamp with time zone, headline text, body text, replaces integer, replaced_by integer, closes boolean, inputs integer[], places text[], reasons text[]) definer t volatility v strict f parallel u leakproof f cost 100 rows 1000
+function os.desk_open(uuid,integer) kind f owner os_owner language plpgsql returns TABLE(kind text, part uuid, from_part uuid, outcome text, stands boolean, written_at timestamp with time zone, headline text, body text, replaces integer, replaced_by integer, closes boolean, inputs integer[], places text[], reasons text[], desk_at integer) definer t volatility v strict f parallel u leakproof f cost 100 rows 1000
 function os.desk_read(uuid,integer) kind f owner os_owner language plpgsql returns TABLE(section text, ordinal integer, entry integer, kind text, part uuid, headline text, body text, whole boolean, place text, why text, outcome text, stands boolean, latest integer, ended boolean, left_out integer, desk_at integer) definer t volatility v strict f parallel u leakproof f cost 100 rows 1000
 function os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) kind f owner os_owner language plpgsql returns integer definer t volatility v strict f parallel u leakproof f cost 100 rows 0
 function os.engine_start() kind f owner os_owner language plpgsql returns bigint definer t volatility v strict f parallel u leakproof f cost 100 rows 0
@@ -1023,557 +1023,608 @@ function-body os.call_start(uuid,uuid) 00041|end
 function-body os.call_start(uuid,uuid) 00042|
 function-body os.desk_headlines(uuid,text,integer) 00001|
 function-body os.desk_headlines(uuid,text,integer) 00002|declare
-function-body os.desk_headlines(uuid,text,integer) 00003|  parent pg_catalog.uuid;
-function-body os.desk_headlines(uuid,text,integer) 00004|  child pg_catalog.uuid;
-function-body os.desk_headlines(uuid,text,integer) 00005|  checking pg_catalog.bool;
-function-body os.desk_headlines(uuid,text,integer) 00006|  instructions pg_catalog.int4;
-function-body os.desk_headlines(uuid,text,integer) 00007|  requested pg_catalog.text := desk_headlines.section;
-function-body os.desk_headlines(uuid,text,integer) 00008|  cursor_at pg_catalog.int4 := desk_headlines.after;
-function-body os.desk_headlines(uuid,text,integer) 00009|  handed pg_catalog.int4 := 0;
-function-body os.desk_headlines(uuid,text,integer) 00010|  used pg_catalog.int4 := 0;
-function-body os.desk_headlines(uuid,text,integer) 00011|begin
-function-body os.desk_headlines(uuid,text,integer) 00012|  if desk_headlines.run is null or requested is null or cursor_at is null or cursor_at < 0 or
-function-body os.desk_headlines(uuid,text,integer) 00013|     requested not in ('spec', 'brief', 'decision', 'plan', 'handover', 'check_note', 'input',
-function-body os.desk_headlines(uuid,text,integer) 00014|                       'own_result', 'note', 'open_item', 'result', 'all') then
-function-body os.desk_headlines(uuid,text,integer) 00015|    raise exception 'os.desk_headlines: name a run, a section and a nonnegative starting point'
-function-body os.desk_headlines(uuid,text,integer) 00016|      using errcode = 'invalid_parameter_value';
-function-body os.desk_headlines(uuid,text,integer) 00017|  end if;
-function-body os.desk_headlines(uuid,text,integer) 00018|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
-function-body os.desk_headlines(uuid,text,integer) 00019|    raise exception 'os.desk_headlines: law.read_committed: use a read committed transaction' using errcode = 'OS001';
-function-body os.desk_headlines(uuid,text,integer) 00020|  end if;
-function-body os.desk_headlines(uuid,text,integer) 00021|  if os.fn_actor() is null then
-function-body os.desk_headlines(uuid,text,integer) 00022|    raise exception 'os.desk_headlines: the session has no principal' using errcode = 'insufficient_privilege';
-function-body os.desk_headlines(uuid,text,integer) 00023|  end if;
-function-body os.desk_headlines(uuid,text,integer) 00024|
-function-body os.desk_headlines(uuid,text,integer) 00025|  -- Only the fixed job key is safe to carry across these waits.
-function-body os.desk_headlines(uuid,text,integer) 00026|  select r.job_id into parent from os.runs r where r.id = desk_headlines.run;
-function-body os.desk_headlines(uuid,text,integer) 00027|  if not found then
-function-body os.desk_headlines(uuid,text,integer) 00028|    raise exception 'os.desk_headlines: the run has no row' using errcode = 'invalid_parameter_value';
-function-body os.desk_headlines(uuid,text,integer) 00029|  end if;
-function-body os.desk_headlines(uuid,text,integer) 00030|  perform j.id from os.jobs j where j.id = parent for no key update;
-function-body os.desk_headlines(uuid,text,integer) 00031|  begin
-function-body os.desk_headlines(uuid,text,integer) 00032|    select a.part into strict child from os.fn_run_may_act(desk_headlines.run) a;
-function-body os.desk_headlines(uuid,text,integer) 00033|  exception when sqlstate 'OS001' or invalid_parameter_value or insufficient_privilege then
-function-body os.desk_headlines(uuid,text,integer) 00034|    raise exception using errcode = sqlstate,
-function-body os.desk_headlines(uuid,text,integer) 00035|      message = pg_catalog.replace(sqlerrm, 'os.fn_run_may_act:', 'os.desk_headlines:');
-function-body os.desk_headlines(uuid,text,integer) 00036|  end;
-function-body os.desk_headlines(uuid,text,integer) 00037|
-function-body os.desk_headlines(uuid,text,integer) 00038|  select p.kind in ('check', 'walk') into strict checking from os.parts p where p.job_id = parent and p.id = child;
-function-body os.desk_headlines(uuid,text,integer) 00039|  select coalesce(pg_catalog.max(e.number), 0) into desk_headlines.desk_at from os.desk_entries e where e.job_id = parent;
-function-body os.desk_headlines(uuid,text,integer) 00040|  if requested in ('spec', 'input') then
-function-body os.desk_headlines(uuid,text,integer) 00041|    select e.number into instructions from os.desk_entries e
-function-body os.desk_headlines(uuid,text,integer) 00042|     where e.job_id = parent and e.part_id = child and e.kind = 'spec' order by e.number desc limit 1;
-function-body os.desk_headlines(uuid,text,integer) 00043|  end if;
-function-body os.desk_headlines(uuid,text,integer) 00044|
-function-body os.desk_headlines(uuid,text,integer) 00045|  for desk_headlines.ordinal, desk_headlines.entry, desk_headlines.kind, desk_headlines.part,
-function-body os.desk_headlines(uuid,text,integer) 00046|      desk_headlines.headline, desk_headlines.place, desk_headlines.why, desk_headlines.outcome,
-function-body os.desk_headlines(uuid,text,integer) 00047|      desk_headlines.stands, desk_headlines.latest, desk_headlines.ended in
-function-body os.desk_headlines(uuid,text,integer) 00048|    -- The single lines cannot close or fork, so the newest entry is in force.
-function-body os.desk_headlines(uuid,text,integer) 00049|    -- Keep section numbers and the result test in step with the other reading doors.
-function-body os.desk_headlines(uuid,text,integer) 00050|    with singles(label, num) as (
-function-body os.desk_headlines(uuid,text,integer) 00051|      values ('spec', instructions),
-function-body os.desk_headlines(uuid,text,integer) 00052|             ('brief', (select e.number from os.desk_entries e where e.job_id = parent and e.kind = 'brief'
-function-body os.desk_headlines(uuid,text,integer) 00053|                         order by e.number desc limit 1)),
-function-body os.desk_headlines(uuid,text,integer) 00054|             ('plan', (select e.number from os.desk_entries e where e.job_id = parent and e.kind = 'plan'
-function-body os.desk_headlines(uuid,text,integer) 00055|                        order by e.number desc limit 1)),
-function-body os.desk_headlines(uuid,text,integer) 00056|             ('handover', (select e.number from os.desk_entries e where e.job_id = parent and e.part_id = child
-function-body os.desk_headlines(uuid,text,integer) 00057|                            and e.kind = 'handover' order by e.number desc limit 1)),
-function-body os.desk_headlines(uuid,text,integer) 00058|             ('own_result', (select e.number from os.desk_entries e where e.job_id = parent and e.part_id = child
-function-body os.desk_headlines(uuid,text,integer) 00059|                              and e.kind = 'result' order by e.number desc limit 1))
-function-body os.desk_headlines(uuid,text,integer) 00060|    ), wanted(label, pos, num, needed, location, reason, newest, terminated) as (
-function-body os.desk_headlines(uuid,text,integer) 00061|      select v.label, 1, v.num, null::pg_catalog.uuid, null::pg_catalog.text, null::pg_catalog.text,
-function-body os.desk_headlines(uuid,text,integer) 00062|             null::pg_catalog.int4, null::pg_catalog.bool
-function-body os.desk_headlines(uuid,text,integer) 00063|        from singles v where (v.num is not null or v.label in ('brief', 'spec'))
-function-body os.desk_headlines(uuid,text,integer) 00064|         and v.label = requested and cursor_at < 1
-function-body os.desk_headlines(uuid,text,integer) 00065|      union all
-function-body os.desk_headlines(uuid,text,integer) 00066|      (select requested, e.number, e.number, null, null, null, null, null
-function-body os.desk_headlines(uuid,text,integer) 00067|         from os.desk_entries e
-function-body os.desk_headlines(uuid,text,integer) 00068|        where e.job_id = parent and requested in ('all', 'decision', 'open_item') and (
-function-body os.desk_headlines(uuid,text,integer) 00069|          (requested = 'all' and (not checking or e.kind <> 'handover' or e.part_id = child)) or
-function-body os.desk_headlines(uuid,text,integer) 00070|          e.kind = requested
-function-body os.desk_headlines(uuid,text,integer) 00071|        ) and not e.closes and e.number > cursor_at
-function-body os.desk_headlines(uuid,text,integer) 00072|          and not exists (select 1 from os.desk_entries s
-function-body os.desk_headlines(uuid,text,integer) 00073|                           where s.job_id = parent and s.replaces = e.number and s.replaces > cursor_at)
-function-body os.desk_headlines(uuid,text,integer) 00074|        order by e.number limit 50)
-function-body os.desk_headlines(uuid,text,integer) 00075|      union all
-function-body os.desk_headlines(uuid,text,integer) 00076|      (select case when p.kind in ('check', 'walk') then 'check_note' else 'note' end,
-function-body os.desk_headlines(uuid,text,integer) 00077|              e.number, e.number, null, null, null, null, null
-function-body os.desk_headlines(uuid,text,integer) 00078|         from os.desk_entries e join os.parts p on p.job_id = parent and p.id = e.from_part_id
-function-body os.desk_headlines(uuid,text,integer) 00079|        where e.job_id = parent and e.part_id = child and e.kind = 'note' and not e.closes and e.number > cursor_at
-function-body os.desk_headlines(uuid,text,integer) 00080|          and requested in ('check_note', 'note')
-function-body os.desk_headlines(uuid,text,integer) 00081|          and (p.kind in ('check', 'walk')) = (requested = 'check_note')
-function-body os.desk_headlines(uuid,text,integer) 00082|          and not exists (select 1 from os.desk_entries s
-function-body os.desk_headlines(uuid,text,integer) 00083|                           where s.job_id = parent and s.replaces = e.number and s.replaces > cursor_at)
-function-body os.desk_headlines(uuid,text,integer) 00084|        order by e.number limit 50)
-function-body os.desk_headlines(uuid,text,integer) 00085|      union all
-function-body os.desk_headlines(uuid,text,integer) 00086|      -- Follow only the lines the spec names. The keys give at most one next step
-function-body os.desk_headlines(uuid,text,integer) 00087|      -- and each step increases the number, even when it ends in a withdrawal.
-function-body os.desk_headlines(uuid,text,integer) 00088|      select 'input', i.number, i.entry, null, i.place, i.why, last_link.num, last_link.terminated
-function-body os.desk_headlines(uuid,text,integer) 00089|        from os.desk_inputs i
-function-body os.desk_headlines(uuid,text,integer) 00090|        left join lateral (
-function-body os.desk_headlines(uuid,text,integer) 00091|          with recursive successors(num, terminated) as (
-function-body os.desk_headlines(uuid,text,integer) 00092|            select s.number, s.closes from os.desk_entries s where s.job_id = parent and s.replaces = i.entry
-function-body os.desk_headlines(uuid,text,integer) 00093|            union all
-function-body os.desk_headlines(uuid,text,integer) 00094|            select s.number, s.closes from successors t
-function-body os.desk_headlines(uuid,text,integer) 00095|              join os.desk_entries s on s.job_id = parent and s.replaces = t.num
-function-body os.desk_headlines(uuid,text,integer) 00096|          )
-function-body os.desk_headlines(uuid,text,integer) 00097|          select t.num, t.terminated from successors t order by t.num desc limit 1
-function-body os.desk_headlines(uuid,text,integer) 00098|        ) last_link on true
-function-body os.desk_headlines(uuid,text,integer) 00099|       where i.job_id = parent and i.spec = instructions and requested = 'input' and i.number > cursor_at
-function-body os.desk_headlines(uuid,text,integer) 00100|      union all
-function-body os.desk_headlines(uuid,text,integer) 00101|      -- The dependency owns the position even when its maker left no usable result.
-function-body os.desk_headlines(uuid,text,integer) 00102|      select 'result', d.pos,
-function-body os.desk_headlines(uuid,text,integer) 00103|             (select e.number from os.desk_entries e where e.job_id = parent and e.part_id = d.needs_id
-function-body os.desk_headlines(uuid,text,integer) 00104|               and e.kind = 'result' order by e.number desc limit 1),
-function-body os.desk_headlines(uuid,text,integer) 00105|             d.needs_id, null, null, null, null
-function-body os.desk_headlines(uuid,text,integer) 00106|        from (
-function-body os.desk_headlines(uuid,text,integer) 00107|          select n.needs_id, pg_catalog.row_number() over (order by n.needs_id)::pg_catalog.int4 as pos
-function-body os.desk_headlines(uuid,text,integer) 00108|            from os.part_dependencies n where n.job_id = parent and n.part_id = child and requested = 'result'
-function-body os.desk_headlines(uuid,text,integer) 00109|           order by n.needs_id limit 50 offset cursor_at
-function-body os.desk_headlines(uuid,text,integer) 00110|        ) d
-function-body os.desk_headlines(uuid,text,integer) 00111|    ), detailed as materialized (
-function-body os.desk_headlines(uuid,text,integer) 00112|      select w.label, w.pos, w.needed, w.location, w.reason, w.newest, w.terminated,
-function-body os.desk_headlines(uuid,text,integer) 00113|             e.number, e.kind, e.headline,
-function-body os.desk_headlines(uuid,text,integer) 00114|             case when e.kind = 'note' then e.from_part_id else e.part_id end as subject,
-function-body os.desk_headlines(uuid,text,integer) 00115|             case when e.kind in ('result', 'handover') then r.outcome end as outcome,
-function-body os.desk_headlines(uuid,text,integer) 00116|             case when e.kind = 'result' then
-function-body os.desk_headlines(uuid,text,integer) 00117|               not e.closes and not exists (
-function-body os.desk_headlines(uuid,text,integer) 00118|                 select 1 from os.desk_entries s where s.job_id = parent and s.replaces = e.number
-function-body os.desk_headlines(uuid,text,integer) 00119|               ) and r.outcome is not distinct from 'done' and exists (
-function-body os.desk_headlines(uuid,text,integer) 00120|                 select 1 from os.parts p where p.job_id = parent and p.id = e.part_id and p.status = 'done'
-function-body os.desk_headlines(uuid,text,integer) 00121|               ) and not exists (
-function-body os.desk_headlines(uuid,text,integer) 00122|                 select 1 from os.runs later where later.job_id = parent and later.part_id = e.part_id
-function-body os.desk_headlines(uuid,text,integer) 00123|                  and later.number > r.number
-function-body os.desk_headlines(uuid,text,integer) 00124|               )
-function-body os.desk_headlines(uuid,text,integer) 00125|             end as stands
-function-body os.desk_headlines(uuid,text,integer) 00126|        from wanted w
-function-body os.desk_headlines(uuid,text,integer) 00127|        left join os.desk_entries e on e.job_id = parent and e.number = w.num
-function-body os.desk_headlines(uuid,text,integer) 00128|        left join os.runs r on r.job_id = parent and r.id = e.run_id and e.kind in ('result', 'handover')
-function-body os.desk_headlines(uuid,text,integer) 00129|       where not checking or e.kind is distinct from 'handover' or e.part_id = child
-function-body os.desk_headlines(uuid,text,integer) 00130|    ), shown as (
-function-body os.desk_headlines(uuid,text,integer) 00131|      select d.label, d.pos, d.location, d.reason, d.newest, d.terminated, coalesce(d.needed, d.subject) as subject,
-function-body os.desk_headlines(uuid,text,integer) 00132|             case when d.needed is null or d.stands then d.number end as num,
-function-body os.desk_headlines(uuid,text,integer) 00133|             case when d.needed is null or d.stands then d.kind end as kind,
-function-body os.desk_headlines(uuid,text,integer) 00134|             case when d.needed is null or d.stands then d.headline end as headline,
-function-body os.desk_headlines(uuid,text,integer) 00135|             case when d.needed is null or d.stands then d.outcome end as outcome,
-function-body os.desk_headlines(uuid,text,integer) 00136|             case when d.needed is null or d.stands then d.stands end as stands
-function-body os.desk_headlines(uuid,text,integer) 00137|        from detailed d
-function-body os.desk_headlines(uuid,text,integer) 00138|    )
-function-body os.desk_headlines(uuid,text,integer) 00139|    select t.pos, t.num, t.kind, t.subject, t.headline, t.location, t.reason, t.outcome, t.stands, t.newest, t.terminated
-function-body os.desk_headlines(uuid,text,integer) 00140|      from shown t order by t.pos limit 50
-function-body os.desk_headlines(uuid,text,integer) 00141|  loop
-function-body os.desk_headlines(uuid,text,integer) 00142|    if desk_headlines.entry is not null then
-function-body os.desk_headlines(uuid,text,integer) 00143|      handed := handed + 1;
-function-body os.desk_headlines(uuid,text,integer) 00144|    end if;
-function-body os.desk_headlines(uuid,text,integer) 00145|    used := used + 80 + coalesce(pg_catalog.char_length(desk_headlines.headline), 0)
-function-body os.desk_headlines(uuid,text,integer) 00146|            + coalesce(pg_catalog.char_length(desk_headlines.place), 0) + coalesce(pg_catalog.char_length(desk_headlines.why), 0);
-function-body os.desk_headlines(uuid,text,integer) 00147|    return next;
-function-body os.desk_headlines(uuid,text,integer) 00148|  end loop;
-function-body os.desk_headlines(uuid,text,integer) 00149|
-function-body os.desk_headlines(uuid,text,integer) 00150|  -- Reaching the end is a reading too.
-function-body os.desk_headlines(uuid,text,integer) 00151|  insert into os.desk_reads (job_id, part_id, run_id, what, desk_at, entries, characters, section, read_at)
-function-body os.desk_headlines(uuid,text,integer) 00152|  values (parent, child, desk_headlines.run, 'headlines', desk_headlines.desk_at, handed, used, requested,
-function-body os.desk_headlines(uuid,text,integer) 00153|          pg_catalog.clock_timestamp());
-function-body os.desk_headlines(uuid,text,integer) 00154|end
-function-body os.desk_headlines(uuid,text,integer) 00155|
+function-body os.desk_headlines(uuid,text,integer) 00003|  service pg_catalog.uuid;
+function-body os.desk_headlines(uuid,text,integer) 00004|  opener pg_catalog.uuid;
+function-body os.desk_headlines(uuid,text,integer) 00005|  parent pg_catalog.uuid;
+function-body os.desk_headlines(uuid,text,integer) 00006|  child pg_catalog.uuid;
+function-body os.desk_headlines(uuid,text,integer) 00007|  checking pg_catalog.bool;
+function-body os.desk_headlines(uuid,text,integer) 00008|  instructions pg_catalog.int4;
+function-body os.desk_headlines(uuid,text,integer) 00009|  requested pg_catalog.text := desk_headlines.section;
+function-body os.desk_headlines(uuid,text,integer) 00010|  cursor_at pg_catalog.int4 := desk_headlines.after;
+function-body os.desk_headlines(uuid,text,integer) 00011|  handed pg_catalog.int4 := 0;
+function-body os.desk_headlines(uuid,text,integer) 00012|  used pg_catalog.int4 := 0;
+function-body os.desk_headlines(uuid,text,integer) 00013|begin
+function-body os.desk_headlines(uuid,text,integer) 00014|  if desk_headlines.run is null or requested is null or cursor_at is null or cursor_at < 0 or
+function-body os.desk_headlines(uuid,text,integer) 00015|     requested not in ('spec', 'brief', 'decision', 'plan', 'handover', 'check_note', 'input',
+function-body os.desk_headlines(uuid,text,integer) 00016|                       'own_result', 'own_note', 'note', 'open_item', 'result', 'all') then
+function-body os.desk_headlines(uuid,text,integer) 00017|    raise exception 'os.desk_headlines: name a run, a section and a nonnegative starting point'
+function-body os.desk_headlines(uuid,text,integer) 00018|      using errcode = 'invalid_parameter_value';
+function-body os.desk_headlines(uuid,text,integer) 00019|  end if;
+function-body os.desk_headlines(uuid,text,integer) 00020|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
+function-body os.desk_headlines(uuid,text,integer) 00021|    raise exception 'os.desk_headlines: law.read_committed: use a read committed transaction' using errcode = 'OS001';
+function-body os.desk_headlines(uuid,text,integer) 00022|  end if;
+function-body os.desk_headlines(uuid,text,integer) 00023|  service := os.fn_actor();
+function-body os.desk_headlines(uuid,text,integer) 00024|  if service is null then
+function-body os.desk_headlines(uuid,text,integer) 00025|    raise exception 'os.desk_headlines: the session has no principal' using errcode = 'insufficient_privilege';
+function-body os.desk_headlines(uuid,text,integer) 00026|  end if;
+function-body os.desk_headlines(uuid,text,integer) 00027|
+function-body os.desk_headlines(uuid,text,integer) 00028|  -- Job and opener are fixed. Refuse a foreign run before waiting for either row.
+function-body os.desk_headlines(uuid,text,integer) 00029|  select r.job_id, r.opened_by into parent, opener from os.runs r where r.id = desk_headlines.run;
+function-body os.desk_headlines(uuid,text,integer) 00030|  if not found then
+function-body os.desk_headlines(uuid,text,integer) 00031|    raise exception 'os.desk_headlines: the run has no row' using errcode = 'invalid_parameter_value';
+function-body os.desk_headlines(uuid,text,integer) 00032|  end if;
+function-body os.desk_headlines(uuid,text,integer) 00033|  if opener <> service then
+function-body os.desk_headlines(uuid,text,integer) 00034|    raise exception 'os.desk_headlines: run.not_yours: another service opened this run' using errcode = 'OS001';
+function-body os.desk_headlines(uuid,text,integer) 00035|  end if;
+function-body os.desk_headlines(uuid,text,integer) 00036|  perform j.id from os.jobs j where j.id = parent for no key update;
+function-body os.desk_headlines(uuid,text,integer) 00037|  begin
+function-body os.desk_headlines(uuid,text,integer) 00038|    select a.part into strict child from os.fn_run_may_act(desk_headlines.run) a;
+function-body os.desk_headlines(uuid,text,integer) 00039|  exception when sqlstate 'OS001' or invalid_parameter_value or insufficient_privilege then
+function-body os.desk_headlines(uuid,text,integer) 00040|    raise exception using errcode = sqlstate,
+function-body os.desk_headlines(uuid,text,integer) 00041|      message = pg_catalog.replace(sqlerrm, 'os.fn_run_may_act:', 'os.desk_headlines:');
+function-body os.desk_headlines(uuid,text,integer) 00042|  end;
+function-body os.desk_headlines(uuid,text,integer) 00043|
+function-body os.desk_headlines(uuid,text,integer) 00044|  select p.kind in ('check', 'walk') into strict checking from os.parts p where p.job_id = parent and p.id = child;
+function-body os.desk_headlines(uuid,text,integer) 00045|  select coalesce(pg_catalog.max(e.number), 0) into desk_headlines.desk_at from os.desk_entries e where e.job_id = parent;
+function-body os.desk_headlines(uuid,text,integer) 00046|  if requested in ('spec', 'input') then
+function-body os.desk_headlines(uuid,text,integer) 00047|    select e.number into instructions from os.desk_entries e
+function-body os.desk_headlines(uuid,text,integer) 00048|     where e.job_id = parent and e.part_id = child and e.kind = 'spec' order by e.number desc limit 1;
+function-body os.desk_headlines(uuid,text,integer) 00049|  end if;
+function-body os.desk_headlines(uuid,text,integer) 00050|
+function-body os.desk_headlines(uuid,text,integer) 00051|  for desk_headlines.ordinal, desk_headlines.entry, desk_headlines.kind, desk_headlines.part,
+function-body os.desk_headlines(uuid,text,integer) 00052|      desk_headlines.headline, desk_headlines.place, desk_headlines.why, desk_headlines.outcome,
+function-body os.desk_headlines(uuid,text,integer) 00053|      desk_headlines.stands, desk_headlines.latest, desk_headlines.ended in
+function-body os.desk_headlines(uuid,text,integer) 00054|    -- The single lines cannot close or fork, so the newest entry is in force.
+function-body os.desk_headlines(uuid,text,integer) 00055|    -- Keep section numbers and the result test in step with the other reading doors.
+function-body os.desk_headlines(uuid,text,integer) 00056|    with singles(label, num) as (
+function-body os.desk_headlines(uuid,text,integer) 00057|      values ('spec', instructions),
+function-body os.desk_headlines(uuid,text,integer) 00058|             ('brief', (select e.number from os.desk_entries e where e.job_id = parent and e.kind = 'brief'
+function-body os.desk_headlines(uuid,text,integer) 00059|                         order by e.number desc limit 1)),
+function-body os.desk_headlines(uuid,text,integer) 00060|             ('plan', (select e.number from os.desk_entries e where e.job_id = parent and e.kind = 'plan'
+function-body os.desk_headlines(uuid,text,integer) 00061|                        order by e.number desc limit 1)),
+function-body os.desk_headlines(uuid,text,integer) 00062|             ('handover', (select e.number from os.desk_entries e where e.job_id = parent and e.part_id = child
+function-body os.desk_headlines(uuid,text,integer) 00063|                            and e.kind = 'handover' order by e.number desc limit 1)),
+function-body os.desk_headlines(uuid,text,integer) 00064|             ('own_result', (select e.number from os.desk_entries e where e.job_id = parent and e.part_id = child
+function-body os.desk_headlines(uuid,text,integer) 00065|                              and e.kind = 'result' order by e.number desc limit 1))
+function-body os.desk_headlines(uuid,text,integer) 00066|    ), wanted(label, pos, num, needed, location, reason, newest, terminated) as (
+function-body os.desk_headlines(uuid,text,integer) 00067|      select v.label, 1, v.num, null::pg_catalog.uuid, null::pg_catalog.text, null::pg_catalog.text,
+function-body os.desk_headlines(uuid,text,integer) 00068|             null::pg_catalog.int4, null::pg_catalog.bool
+function-body os.desk_headlines(uuid,text,integer) 00069|        from singles v where (v.num is not null or v.label in ('brief', 'spec'))
+function-body os.desk_headlines(uuid,text,integer) 00070|         and v.label = requested and cursor_at < 1
+function-body os.desk_headlines(uuid,text,integer) 00071|      union all
+function-body os.desk_headlines(uuid,text,integer) 00072|      (select requested, e.number, e.number, null, null, null, null, null
+function-body os.desk_headlines(uuid,text,integer) 00073|         from os.desk_entries e
+function-body os.desk_headlines(uuid,text,integer) 00074|        where e.job_id = parent and requested in ('all', 'decision', 'open_item') and (
+function-body os.desk_headlines(uuid,text,integer) 00075|          (requested = 'all' and (not checking or e.kind <> 'handover' or e.part_id = child)) or
+function-body os.desk_headlines(uuid,text,integer) 00076|          e.kind = requested
+function-body os.desk_headlines(uuid,text,integer) 00077|        ) and not e.closes and e.number > cursor_at
+function-body os.desk_headlines(uuid,text,integer) 00078|          and not exists (select 1 from os.desk_entries s
+function-body os.desk_headlines(uuid,text,integer) 00079|                           where s.job_id = parent and s.replaces = e.number and s.replaces > cursor_at)
+function-body os.desk_headlines(uuid,text,integer) 00080|        order by e.number limit 50)
+function-body os.desk_headlines(uuid,text,integer) 00081|      union all
+function-body os.desk_headlines(uuid,text,integer) 00082|      (select case when p.kind in ('check', 'walk') then 'check_note' else 'note' end,
+function-body os.desk_headlines(uuid,text,integer) 00083|              e.number, e.number, null, null, null, null, null
+function-body os.desk_headlines(uuid,text,integer) 00084|         from os.desk_entries e join os.parts p on p.job_id = parent and p.id = e.from_part_id
+function-body os.desk_headlines(uuid,text,integer) 00085|        where e.job_id = parent and e.part_id = child and e.kind = 'note' and not e.closes and e.number > cursor_at
+function-body os.desk_headlines(uuid,text,integer) 00086|          and requested in ('check_note', 'note')
+function-body os.desk_headlines(uuid,text,integer) 00087|          and (p.kind in ('check', 'walk')) = (requested = 'check_note')
+function-body os.desk_headlines(uuid,text,integer) 00088|          and not exists (select 1 from os.desk_entries s
+function-body os.desk_headlines(uuid,text,integer) 00089|                           where s.job_id = parent and s.replaces = e.number and s.replaces > cursor_at)
+function-body os.desk_headlines(uuid,text,integer) 00090|        order by e.number limit 50)
+function-body os.desk_headlines(uuid,text,integer) 00091|      union all
+function-body os.desk_headlines(uuid,text,integer) 00092|      (select 'own_note', e.number, e.number, null, null, null, null, null
+function-body os.desk_headlines(uuid,text,integer) 00093|         from os.desk_entries e
+function-body os.desk_headlines(uuid,text,integer) 00094|        where e.job_id = parent and e.from_part_id = child and e.kind = 'note' and not e.closes
+function-body os.desk_headlines(uuid,text,integer) 00095|          and requested = 'own_note' and e.number > cursor_at
+function-body os.desk_headlines(uuid,text,integer) 00096|          and not exists (select 1 from os.desk_entries s
+function-body os.desk_headlines(uuid,text,integer) 00097|                           where s.job_id = parent and s.replaces = e.number and s.replaces > cursor_at)
+function-body os.desk_headlines(uuid,text,integer) 00098|        order by e.number limit 50)
+function-body os.desk_headlines(uuid,text,integer) 00099|      union all
+function-body os.desk_headlines(uuid,text,integer) 00100|      -- Follow only the lines the spec names. The keys give at most one next step
+function-body os.desk_headlines(uuid,text,integer) 00101|      -- and each step increases the number, even when it ends in a withdrawal.
+function-body os.desk_headlines(uuid,text,integer) 00102|      select 'input', i.number, i.entry, null, i.place, i.why, last_link.num, last_link.terminated
+function-body os.desk_headlines(uuid,text,integer) 00103|        from os.desk_inputs i
+function-body os.desk_headlines(uuid,text,integer) 00104|        left join lateral (
+function-body os.desk_headlines(uuid,text,integer) 00105|          with recursive successors(num, terminated) as (
+function-body os.desk_headlines(uuid,text,integer) 00106|            select s.number, s.closes from os.desk_entries s where s.job_id = parent and s.replaces = i.entry
+function-body os.desk_headlines(uuid,text,integer) 00107|            union all
+function-body os.desk_headlines(uuid,text,integer) 00108|            select s.number, s.closes from successors t
+function-body os.desk_headlines(uuid,text,integer) 00109|              join os.desk_entries s on s.job_id = parent and s.replaces = t.num
+function-body os.desk_headlines(uuid,text,integer) 00110|          )
+function-body os.desk_headlines(uuid,text,integer) 00111|          select t.num, t.terminated from successors t order by t.num desc limit 1
+function-body os.desk_headlines(uuid,text,integer) 00112|        ) last_link on true
+function-body os.desk_headlines(uuid,text,integer) 00113|       where i.job_id = parent and i.spec = instructions and requested = 'input' and i.number > cursor_at
+function-body os.desk_headlines(uuid,text,integer) 00114|      union all
+function-body os.desk_headlines(uuid,text,integer) 00115|      -- The dependency owns the position even when its maker left no usable result.
+function-body os.desk_headlines(uuid,text,integer) 00116|      select 'result', d.pos,
+function-body os.desk_headlines(uuid,text,integer) 00117|             (select e.number from os.desk_entries e where e.job_id = parent and e.part_id = d.needs_id
+function-body os.desk_headlines(uuid,text,integer) 00118|               and e.kind = 'result' order by e.number desc limit 1),
+function-body os.desk_headlines(uuid,text,integer) 00119|             d.needs_id, null, null, null, null
+function-body os.desk_headlines(uuid,text,integer) 00120|        from (
+function-body os.desk_headlines(uuid,text,integer) 00121|          select n.needs_id, pg_catalog.row_number() over (order by n.needs_id)::pg_catalog.int4 as pos
+function-body os.desk_headlines(uuid,text,integer) 00122|            from os.part_dependencies n where n.job_id = parent and n.part_id = child and requested = 'result'
+function-body os.desk_headlines(uuid,text,integer) 00123|           order by n.needs_id limit 50 offset cursor_at
+function-body os.desk_headlines(uuid,text,integer) 00124|        ) d
+function-body os.desk_headlines(uuid,text,integer) 00125|    ), detailed as materialized (
+function-body os.desk_headlines(uuid,text,integer) 00126|      select w.label, w.pos, w.needed, w.location, w.reason, w.newest, w.terminated,
+function-body os.desk_headlines(uuid,text,integer) 00127|             e.number, e.kind, e.headline,
+function-body os.desk_headlines(uuid,text,integer) 00128|             case when w.label = 'own_note' then e.part_id
+function-body os.desk_headlines(uuid,text,integer) 00129|                  when e.kind in ('note', 'open_item') then e.from_part_id
+function-body os.desk_headlines(uuid,text,integer) 00130|                  else e.part_id end as subject,
+function-body os.desk_headlines(uuid,text,integer) 00131|             case when e.kind in ('result', 'handover') then r.outcome end as outcome,
+function-body os.desk_headlines(uuid,text,integer) 00132|             case when e.kind = 'result' then
+function-body os.desk_headlines(uuid,text,integer) 00133|               not e.closes and not exists (
+function-body os.desk_headlines(uuid,text,integer) 00134|                 select 1 from os.desk_entries s where s.job_id = parent and s.replaces = e.number
+function-body os.desk_headlines(uuid,text,integer) 00135|               ) and r.outcome is not distinct from 'done' and exists (
+function-body os.desk_headlines(uuid,text,integer) 00136|                 select 1 from os.parts p where p.job_id = parent and p.id = e.part_id and p.status = 'done'
+function-body os.desk_headlines(uuid,text,integer) 00137|               ) and not exists (
+function-body os.desk_headlines(uuid,text,integer) 00138|                 select 1 from os.runs later where later.job_id = parent and later.part_id = e.part_id
+function-body os.desk_headlines(uuid,text,integer) 00139|                  and later.number > r.number
+function-body os.desk_headlines(uuid,text,integer) 00140|               )
+function-body os.desk_headlines(uuid,text,integer) 00141|             end as stands
+function-body os.desk_headlines(uuid,text,integer) 00142|        from wanted w
+function-body os.desk_headlines(uuid,text,integer) 00143|        left join os.desk_entries e on e.job_id = parent and e.number = w.num
+function-body os.desk_headlines(uuid,text,integer) 00144|        left join os.runs r on r.job_id = parent and r.id = e.run_id and e.kind in ('result', 'handover')
+function-body os.desk_headlines(uuid,text,integer) 00145|       where not checking or e.kind is distinct from 'handover' or e.part_id = child
+function-body os.desk_headlines(uuid,text,integer) 00146|    ), shown as (
+function-body os.desk_headlines(uuid,text,integer) 00147|      select d.label, d.pos, d.location, d.reason, d.newest, d.terminated, coalesce(d.needed, d.subject) as subject,
+function-body os.desk_headlines(uuid,text,integer) 00148|             case when d.needed is null or d.stands then d.number end as num,
+function-body os.desk_headlines(uuid,text,integer) 00149|             case when d.needed is null or d.stands then d.kind end as kind,
+function-body os.desk_headlines(uuid,text,integer) 00150|             case when d.needed is null or d.stands then d.headline end as headline,
+function-body os.desk_headlines(uuid,text,integer) 00151|             case when d.needed is null or d.stands then d.outcome end as outcome,
+function-body os.desk_headlines(uuid,text,integer) 00152|             case when d.needed is null or d.stands then d.stands end as stands
+function-body os.desk_headlines(uuid,text,integer) 00153|        from detailed d
+function-body os.desk_headlines(uuid,text,integer) 00154|    )
+function-body os.desk_headlines(uuid,text,integer) 00155|    select t.pos, t.num, t.kind, t.subject, t.headline, t.location, t.reason, t.outcome, t.stands, t.newest, t.terminated
+function-body os.desk_headlines(uuid,text,integer) 00156|      from shown t order by t.pos limit 50
+function-body os.desk_headlines(uuid,text,integer) 00157|  loop
+function-body os.desk_headlines(uuid,text,integer) 00158|    if desk_headlines.entry is not null then
+function-body os.desk_headlines(uuid,text,integer) 00159|      handed := handed + 1;
+function-body os.desk_headlines(uuid,text,integer) 00160|    end if;
+function-body os.desk_headlines(uuid,text,integer) 00161|    used := used + 80 + coalesce(pg_catalog.char_length(desk_headlines.headline), 0)
+function-body os.desk_headlines(uuid,text,integer) 00162|            + coalesce(pg_catalog.char_length(desk_headlines.place), 0) + coalesce(pg_catalog.char_length(desk_headlines.why), 0);
+function-body os.desk_headlines(uuid,text,integer) 00163|    return next;
+function-body os.desk_headlines(uuid,text,integer) 00164|  end loop;
+function-body os.desk_headlines(uuid,text,integer) 00165|
+function-body os.desk_headlines(uuid,text,integer) 00166|  -- A missing spec, brief or result still ran the loop and cost 80.
+function-body os.desk_headlines(uuid,text,integer) 00167|  -- With no iteration only desk_at has a value, and neither count advances.
+function-body os.desk_headlines(uuid,text,integer) 00168|  if not found then
+function-body os.desk_headlines(uuid,text,integer) 00169|    return next;
+function-body os.desk_headlines(uuid,text,integer) 00170|  end if;
+function-body os.desk_headlines(uuid,text,integer) 00171|
+function-body os.desk_headlines(uuid,text,integer) 00172|  insert into os.desk_reads (job_id, part_id, run_id, what, desk_at, entries, characters, section, read_at)
+function-body os.desk_headlines(uuid,text,integer) 00173|  values (parent, child, desk_headlines.run, 'headlines', desk_headlines.desk_at, handed, used, requested,
+function-body os.desk_headlines(uuid,text,integer) 00174|          pg_catalog.clock_timestamp());
+function-body os.desk_headlines(uuid,text,integer) 00175|end
+function-body os.desk_headlines(uuid,text,integer) 00176|
 function-body os.desk_open(uuid,integer) 00001|
 function-body os.desk_open(uuid,integer) 00002|declare
-function-body os.desk_open(uuid,integer) 00003|  parent pg_catalog.uuid;
-function-body os.desk_open(uuid,integer) 00004|  child  pg_catalog.uuid;
-function-body os.desk_open(uuid,integer) 00005|  last_number pg_catalog.int4;
-function-body os.desk_open(uuid,integer) 00006|  input_cost pg_catalog.int4;
-function-body os.desk_open(uuid,integer) 00007|begin
-function-body os.desk_open(uuid,integer) 00008|  if desk_open.run is null or desk_open.entry is null or desk_open.entry < 1 then
-function-body os.desk_open(uuid,integer) 00009|    raise exception 'os.desk_open: name a run and a positive entry number' using errcode = 'invalid_parameter_value';
-function-body os.desk_open(uuid,integer) 00010|  end if;
-function-body os.desk_open(uuid,integer) 00011|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
-function-body os.desk_open(uuid,integer) 00012|    raise exception 'os.desk_open: law.read_committed: use a read committed transaction' using errcode = 'OS001';
-function-body os.desk_open(uuid,integer) 00013|  end if;
-function-body os.desk_open(uuid,integer) 00014|  if os.fn_actor() is null then
-function-body os.desk_open(uuid,integer) 00015|    raise exception 'os.desk_open: the session has no principal' using errcode = 'insufficient_privilege';
-function-body os.desk_open(uuid,integer) 00016|  end if;
-function-body os.desk_open(uuid,integer) 00017|
-function-body os.desk_open(uuid,integer) 00018|  -- Only the fixed job key is safe to carry across these waits.
-function-body os.desk_open(uuid,integer) 00019|  select r.job_id into parent from os.runs r where r.id = desk_open.run;
-function-body os.desk_open(uuid,integer) 00020|  if not found then
-function-body os.desk_open(uuid,integer) 00021|    raise exception 'os.desk_open: the run has no row' using errcode = 'invalid_parameter_value';
-function-body os.desk_open(uuid,integer) 00022|  end if;
-function-body os.desk_open(uuid,integer) 00023|  perform j.id from os.jobs j where j.id = parent for no key update;
-function-body os.desk_open(uuid,integer) 00024|  begin
-function-body os.desk_open(uuid,integer) 00025|    select a.part into strict child from os.fn_run_may_act(desk_open.run) a;
-function-body os.desk_open(uuid,integer) 00026|  exception when sqlstate 'OS001' or invalid_parameter_value or insufficient_privilege then
-function-body os.desk_open(uuid,integer) 00027|    raise exception using errcode = sqlstate,
-function-body os.desk_open(uuid,integer) 00028|      message = pg_catalog.replace(sqlerrm, 'os.fn_run_may_act:', 'os.desk_open:');
-function-body os.desk_open(uuid,integer) 00029|  end;
-function-body os.desk_open(uuid,integer) 00030|
-function-body os.desk_open(uuid,integer) 00031|  -- Keep the result test identical in all three readings. A later run can finish
-function-body os.desk_open(uuid,integer) 00032|  -- without ever replacing the earlier result.
-function-body os.desk_open(uuid,integer) 00033|  select e.kind, e.part_id, e.from_part_id, e.written_at, e.headline, e.body, e.replaces,
-function-body os.desk_open(uuid,integer) 00034|         (select s.number from os.desk_entries s where s.job_id = parent and s.replaces = e.number),
-function-body os.desk_open(uuid,integer) 00035|         e.closes,
-function-body os.desk_open(uuid,integer) 00036|             case when e.kind in ('result', 'handover') then r.outcome end as outcome,
-function-body os.desk_open(uuid,integer) 00037|             case when e.kind = 'result' then
-function-body os.desk_open(uuid,integer) 00038|               not e.closes and not exists (
-function-body os.desk_open(uuid,integer) 00039|                 select 1 from os.desk_entries s where s.job_id = parent and s.replaces = e.number
-function-body os.desk_open(uuid,integer) 00040|               ) and r.outcome is not distinct from 'done' and exists (
-function-body os.desk_open(uuid,integer) 00041|                 select 1 from os.parts p where p.job_id = parent and p.id = e.part_id and p.status = 'done'
-function-body os.desk_open(uuid,integer) 00042|               ) and not exists (
-function-body os.desk_open(uuid,integer) 00043|                 select 1 from os.runs later where later.job_id = parent and later.part_id = e.part_id
-function-body os.desk_open(uuid,integer) 00044|                  and later.number > r.number
-function-body os.desk_open(uuid,integer) 00045|               )
-function-body os.desk_open(uuid,integer) 00046|             end as stands
-function-body os.desk_open(uuid,integer) 00047|    into desk_open.kind, desk_open.part, desk_open.from_part, desk_open.written_at, desk_open.headline,
-function-body os.desk_open(uuid,integer) 00048|         desk_open.body, desk_open.replaces, desk_open.replaced_by, desk_open.closes, desk_open.outcome, desk_open.stands
-function-body os.desk_open(uuid,integer) 00049|    from os.desk_entries e left join os.runs r on r.job_id = parent and r.id = e.run_id
-function-body os.desk_open(uuid,integer) 00050|   where e.job_id = parent and e.number = desk_open.entry;
-function-body os.desk_open(uuid,integer) 00051|  if not found then
-function-body os.desk_open(uuid,integer) 00052|    raise exception 'os.desk_open: desk.no_such_entry: this desk has no such entry' using errcode = 'OS001';
-function-body os.desk_open(uuid,integer) 00053|  end if;
-function-body os.desk_open(uuid,integer) 00054|  if desk_open.kind = 'handover' and desk_open.part <> child and exists (
-function-body os.desk_open(uuid,integer) 00055|    select 1 from os.parts p where p.job_id = parent and p.id = child and p.kind in ('check', 'walk')
-function-body os.desk_open(uuid,integer) 00056|  ) then
-function-body os.desk_open(uuid,integer) 00057|    raise exception 'os.desk_open: desk.not_yours: a check cannot read another part''s handover' using errcode = 'OS001';
+function-body os.desk_open(uuid,integer) 00003|  service pg_catalog.uuid;
+function-body os.desk_open(uuid,integer) 00004|  opener pg_catalog.uuid;
+function-body os.desk_open(uuid,integer) 00005|  parent pg_catalog.uuid;
+function-body os.desk_open(uuid,integer) 00006|  child  pg_catalog.uuid;
+function-body os.desk_open(uuid,integer) 00007|  input_cost pg_catalog.int4;
+function-body os.desk_open(uuid,integer) 00008|begin
+function-body os.desk_open(uuid,integer) 00009|  if desk_open.run is null or desk_open.entry is null or desk_open.entry < 1 then
+function-body os.desk_open(uuid,integer) 00010|    raise exception 'os.desk_open: name a run and a positive entry number' using errcode = 'invalid_parameter_value';
+function-body os.desk_open(uuid,integer) 00011|  end if;
+function-body os.desk_open(uuid,integer) 00012|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
+function-body os.desk_open(uuid,integer) 00013|    raise exception 'os.desk_open: law.read_committed: use a read committed transaction' using errcode = 'OS001';
+function-body os.desk_open(uuid,integer) 00014|  end if;
+function-body os.desk_open(uuid,integer) 00015|  service := os.fn_actor();
+function-body os.desk_open(uuid,integer) 00016|  if service is null then
+function-body os.desk_open(uuid,integer) 00017|    raise exception 'os.desk_open: the session has no principal' using errcode = 'insufficient_privilege';
+function-body os.desk_open(uuid,integer) 00018|  end if;
+function-body os.desk_open(uuid,integer) 00019|
+function-body os.desk_open(uuid,integer) 00020|  -- Job and opener are fixed. Refuse a foreign run before waiting for either row.
+function-body os.desk_open(uuid,integer) 00021|  select r.job_id, r.opened_by into parent, opener from os.runs r where r.id = desk_open.run;
+function-body os.desk_open(uuid,integer) 00022|  if not found then
+function-body os.desk_open(uuid,integer) 00023|    raise exception 'os.desk_open: the run has no row' using errcode = 'invalid_parameter_value';
+function-body os.desk_open(uuid,integer) 00024|  end if;
+function-body os.desk_open(uuid,integer) 00025|  if opener <> service then
+function-body os.desk_open(uuid,integer) 00026|    raise exception 'os.desk_open: run.not_yours: another service opened this run' using errcode = 'OS001';
+function-body os.desk_open(uuid,integer) 00027|  end if;
+function-body os.desk_open(uuid,integer) 00028|  perform j.id from os.jobs j where j.id = parent for no key update;
+function-body os.desk_open(uuid,integer) 00029|  begin
+function-body os.desk_open(uuid,integer) 00030|    select a.part into strict child from os.fn_run_may_act(desk_open.run) a;
+function-body os.desk_open(uuid,integer) 00031|  exception when sqlstate 'OS001' or invalid_parameter_value or insufficient_privilege then
+function-body os.desk_open(uuid,integer) 00032|    raise exception using errcode = sqlstate,
+function-body os.desk_open(uuid,integer) 00033|      message = pg_catalog.replace(sqlerrm, 'os.fn_run_may_act:', 'os.desk_open:');
+function-body os.desk_open(uuid,integer) 00034|  end;
+function-body os.desk_open(uuid,integer) 00035|
+function-body os.desk_open(uuid,integer) 00036|  -- Keep the result test identical in all three readings. A later run can finish
+function-body os.desk_open(uuid,integer) 00037|  -- without ever replacing the earlier result.
+function-body os.desk_open(uuid,integer) 00038|  select e.kind, e.part_id, e.from_part_id, e.written_at, e.headline, e.body, e.replaces,
+function-body os.desk_open(uuid,integer) 00039|         (select s.number from os.desk_entries s where s.job_id = parent and s.replaces = e.number),
+function-body os.desk_open(uuid,integer) 00040|         e.closes,
+function-body os.desk_open(uuid,integer) 00041|             case when e.kind in ('result', 'handover') then r.outcome end as outcome,
+function-body os.desk_open(uuid,integer) 00042|             case when e.kind = 'result' then
+function-body os.desk_open(uuid,integer) 00043|               not e.closes and not exists (
+function-body os.desk_open(uuid,integer) 00044|                 select 1 from os.desk_entries s where s.job_id = parent and s.replaces = e.number
+function-body os.desk_open(uuid,integer) 00045|               ) and r.outcome is not distinct from 'done' and exists (
+function-body os.desk_open(uuid,integer) 00046|                 select 1 from os.parts p where p.job_id = parent and p.id = e.part_id and p.status = 'done'
+function-body os.desk_open(uuid,integer) 00047|               ) and not exists (
+function-body os.desk_open(uuid,integer) 00048|                 select 1 from os.runs later where later.job_id = parent and later.part_id = e.part_id
+function-body os.desk_open(uuid,integer) 00049|                  and later.number > r.number
+function-body os.desk_open(uuid,integer) 00050|               )
+function-body os.desk_open(uuid,integer) 00051|             end as stands
+function-body os.desk_open(uuid,integer) 00052|    into desk_open.kind, desk_open.part, desk_open.from_part, desk_open.written_at, desk_open.headline,
+function-body os.desk_open(uuid,integer) 00053|         desk_open.body, desk_open.replaces, desk_open.replaced_by, desk_open.closes, desk_open.outcome, desk_open.stands
+function-body os.desk_open(uuid,integer) 00054|    from os.desk_entries e left join os.runs r on r.job_id = parent and r.id = e.run_id
+function-body os.desk_open(uuid,integer) 00055|   where e.job_id = parent and e.number = desk_open.entry;
+function-body os.desk_open(uuid,integer) 00056|  if not found then
+function-body os.desk_open(uuid,integer) 00057|    raise exception 'os.desk_open: desk.no_such_entry: this desk has no such entry' using errcode = 'OS001';
 function-body os.desk_open(uuid,integer) 00058|  end if;
-function-body os.desk_open(uuid,integer) 00059|
-function-body os.desk_open(uuid,integer) 00060|  select pg_catalog.array_agg(i.entry order by i.number), pg_catalog.array_agg(i.place order by i.number),
-function-body os.desk_open(uuid,integer) 00061|         pg_catalog.array_agg(i.why order by i.number),
-function-body os.desk_open(uuid,integer) 00062|         coalesce(pg_catalog.sum(80 + coalesce(pg_catalog.char_length(i.place), 0) + pg_catalog.char_length(i.why)), 0)
-function-body os.desk_open(uuid,integer) 00063|    into desk_open.inputs, desk_open.places, desk_open.reasons, input_cost
-function-body os.desk_open(uuid,integer) 00064|    from os.desk_inputs i where i.job_id = parent and i.spec = desk_open.entry and desk_open.kind = 'spec';
-function-body os.desk_open(uuid,integer) 00065|  select pg_catalog.max(e.number) into last_number from os.desk_entries e where e.job_id = parent;
-function-body os.desk_open(uuid,integer) 00066|  insert into os.desk_reads (job_id, part_id, run_id, what, desk_at, entries, characters, entry, read_at)
-function-body os.desk_open(uuid,integer) 00067|  values (parent, child, desk_open.run, 'entry', last_number, 1,
-function-body os.desk_open(uuid,integer) 00068|          80 + pg_catalog.char_length(desk_open.headline) + coalesce(pg_catalog.char_length(desk_open.body), 0) + input_cost,
-function-body os.desk_open(uuid,integer) 00069|          desk_open.entry, pg_catalog.clock_timestamp());
-function-body os.desk_open(uuid,integer) 00070|  return next;
-function-body os.desk_open(uuid,integer) 00071|end
-function-body os.desk_open(uuid,integer) 00072|
+function-body os.desk_open(uuid,integer) 00059|  if desk_open.kind = 'handover' and desk_open.part <> child and exists (
+function-body os.desk_open(uuid,integer) 00060|    select 1 from os.parts p where p.job_id = parent and p.id = child and p.kind in ('check', 'walk')
+function-body os.desk_open(uuid,integer) 00061|  ) then
+function-body os.desk_open(uuid,integer) 00062|    raise exception 'os.desk_open: desk.not_yours: a check cannot read another part''s handover' using errcode = 'OS001';
+function-body os.desk_open(uuid,integer) 00063|  end if;
+function-body os.desk_open(uuid,integer) 00064|
+function-body os.desk_open(uuid,integer) 00065|  select pg_catalog.array_agg(i.entry order by i.number), pg_catalog.array_agg(i.place order by i.number),
+function-body os.desk_open(uuid,integer) 00066|         pg_catalog.array_agg(i.why order by i.number),
+function-body os.desk_open(uuid,integer) 00067|         coalesce(pg_catalog.sum(80 + coalesce(pg_catalog.char_length(i.place), 0) + pg_catalog.char_length(i.why)), 0)
+function-body os.desk_open(uuid,integer) 00068|    into desk_open.inputs, desk_open.places, desk_open.reasons, input_cost
+function-body os.desk_open(uuid,integer) 00069|    from os.desk_inputs i where i.job_id = parent and i.spec = desk_open.entry and desk_open.kind = 'spec';
+function-body os.desk_open(uuid,integer) 00070|  select pg_catalog.max(e.number) into desk_open.desk_at from os.desk_entries e where e.job_id = parent;
+function-body os.desk_open(uuid,integer) 00071|  insert into os.desk_reads (job_id, part_id, run_id, what, desk_at, entries, characters, entry, read_at)
+function-body os.desk_open(uuid,integer) 00072|  values (parent, child, desk_open.run, 'entry', desk_open.desk_at, 1,
+function-body os.desk_open(uuid,integer) 00073|          80 + pg_catalog.char_length(desk_open.headline) + coalesce(pg_catalog.char_length(desk_open.body), 0) + input_cost,
+function-body os.desk_open(uuid,integer) 00074|          desk_open.entry, pg_catalog.clock_timestamp());
+function-body os.desk_open(uuid,integer) 00075|  return next;
+function-body os.desk_open(uuid,integer) 00076|end
+function-body os.desk_open(uuid,integer) 00077|
 function-body os.desk_read(uuid,integer) 00001|
 function-body os.desk_read(uuid,integer) 00002|declare
-function-body os.desk_read(uuid,integer) 00003|  parent pg_catalog.uuid;
-function-body os.desk_read(uuid,integer) 00004|  child pg_catalog.uuid;
-function-body os.desk_read(uuid,integer) 00005|  acting pg_catalog.uuid;
-function-body os.desk_read(uuid,integer) 00006|  checking pg_catalog.bool;
-function-body os.desk_read(uuid,integer) 00007|  owns_job pg_catalog.bool;
-function-body os.desk_read(uuid,integer) 00008|  instructions pg_catalog.int4;
-function-body os.desk_read(uuid,integer) 00009|  available pg_catalog.int4;
-function-body os.desk_read(uuid,integer) 00010|  used pg_catalog.int4 := 0;
-function-body os.desk_read(uuid,integer) 00011|  handed pg_catalog.int4 := 0;
-function-body os.desk_read(uuid,integer) 00012|  omitted pg_catalog.int4 := 0;
-function-body os.desk_read(uuid,integer) 00013|  omitted_here pg_catalog.int4 := 0;
-function-body os.desk_read(uuid,integer) 00014|  notices pg_catalog.int4 := 0;
-function-body os.desk_read(uuid,integer) 00015|  item pg_catalog.record;
-function-body os.desk_read(uuid,integer) 00016|  body_size pg_catalog.int4;
-function-body os.desk_read(uuid,integer) 00017|  remembered_bodies pg_catalog.int4[] := '{}';
-function-body os.desk_read(uuid,integer) 00018|begin
-function-body os.desk_read(uuid,integer) 00019|  if desk_read.run is null or desk_read.budget is null or desk_read.budget not between 20000 and 400000 then
-function-body os.desk_read(uuid,integer) 00020|    raise exception 'os.desk_read: name a run and a budget of 20000 to 400000 characters'
-function-body os.desk_read(uuid,integer) 00021|      using errcode = 'invalid_parameter_value';
-function-body os.desk_read(uuid,integer) 00022|  end if;
-function-body os.desk_read(uuid,integer) 00023|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
-function-body os.desk_read(uuid,integer) 00024|    raise exception 'os.desk_read: law.read_committed: use a read committed transaction' using errcode = 'OS001';
-function-body os.desk_read(uuid,integer) 00025|  end if;
-function-body os.desk_read(uuid,integer) 00026|  if os.fn_actor() is null then
-function-body os.desk_read(uuid,integer) 00027|    raise exception 'os.desk_read: the session has no principal' using errcode = 'insufficient_privilege';
-function-body os.desk_read(uuid,integer) 00028|  end if;
-function-body os.desk_read(uuid,integer) 00029|
-function-body os.desk_read(uuid,integer) 00030|  -- Only the fixed job key is safe to carry across these waits.
-function-body os.desk_read(uuid,integer) 00031|  select r.job_id into parent from os.runs r where r.id = desk_read.run;
-function-body os.desk_read(uuid,integer) 00032|  if not found then
-function-body os.desk_read(uuid,integer) 00033|    raise exception 'os.desk_read: the run has no row' using errcode = 'invalid_parameter_value';
-function-body os.desk_read(uuid,integer) 00034|  end if;
-function-body os.desk_read(uuid,integer) 00035|  perform j.id from os.jobs j where j.id = parent for no key update;
-function-body os.desk_read(uuid,integer) 00036|  begin
-function-body os.desk_read(uuid,integer) 00037|    select a.part, a.actor into strict child, acting from os.fn_run_may_act(desk_read.run) a;
-function-body os.desk_read(uuid,integer) 00038|  exception when sqlstate 'OS001' or invalid_parameter_value or insufficient_privilege then
-function-body os.desk_read(uuid,integer) 00039|    raise exception using errcode = sqlstate,
-function-body os.desk_read(uuid,integer) 00040|      message = pg_catalog.replace(sqlerrm, 'os.fn_run_may_act:', 'os.desk_read:');
-function-body os.desk_read(uuid,integer) 00041|  end;
-function-body os.desk_read(uuid,integer) 00042|
-function-body os.desk_read(uuid,integer) 00043|  select p.kind in ('check', 'walk'), r.agent_id is not null and j.owner_id = acting and p.kind not in ('check', 'walk')
-function-body os.desk_read(uuid,integer) 00044|    into strict checking, owns_job
-function-body os.desk_read(uuid,integer) 00045|    from os.jobs j join os.runs r on r.job_id = j.id
-function-body os.desk_read(uuid,integer) 00046|    join os.parts p on p.job_id = j.id and p.id = r.part_id
-function-body os.desk_read(uuid,integer) 00047|   where j.id = parent and r.id = desk_read.run;
-function-body os.desk_read(uuid,integer) 00048|  select coalesce(pg_catalog.max(e.number), 0) into desk_read.desk_at from os.desk_entries e where e.job_id = parent;
-function-body os.desk_read(uuid,integer) 00049|  select e.number into instructions from os.desk_entries e
-function-body os.desk_read(uuid,integer) 00050|   where e.job_id = parent and e.part_id = child and e.kind = 'spec' order by e.number desc limit 1;
-function-body os.desk_read(uuid,integer) 00051|
-function-body os.desk_read(uuid,integer) 00052|  -- Six possible notices cost at most 480. Charge them separately at the end.
-function-body os.desk_read(uuid,integer) 00053|  available := desk_read.budget - 600;
-function-body os.desk_read(uuid,integer) 00054|  for item in
-function-body os.desk_read(uuid,integer) 00055|    -- The single lines cannot close or fork, so the newest entry is in force.
-function-body os.desk_read(uuid,integer) 00056|    -- Keep section numbers and the result test in step with the other reading doors.
-function-body os.desk_read(uuid,integer) 00057|    with singles(label, num) as (
-function-body os.desk_read(uuid,integer) 00058|      values ('spec', instructions),
-function-body os.desk_read(uuid,integer) 00059|             ('brief', (select e.number from os.desk_entries e where e.job_id = parent and e.kind = 'brief'
-function-body os.desk_read(uuid,integer) 00060|                         order by e.number desc limit 1)),
-function-body os.desk_read(uuid,integer) 00061|             ('plan', (select e.number from os.desk_entries e where e.job_id = parent and e.kind = 'plan'
-function-body os.desk_read(uuid,integer) 00062|                        order by e.number desc limit 1)),
-function-body os.desk_read(uuid,integer) 00063|             ('handover', (select e.number from os.desk_entries e where e.job_id = parent and e.part_id = child
-function-body os.desk_read(uuid,integer) 00064|                            and e.kind = 'handover' order by e.number desc limit 1)),
-function-body os.desk_read(uuid,integer) 00065|             ('own_result', (select e.number from os.desk_entries e where e.job_id = parent and e.part_id = child
-function-body os.desk_read(uuid,integer) 00066|                              and e.kind = 'result' order by e.number desc limit 1))
-function-body os.desk_read(uuid,integer) 00067|    ), wanted(label, pos, num, needed, location, reason, newest, terminated) as (
-function-body os.desk_read(uuid,integer) 00068|      select v.label, 1, v.num, null::pg_catalog.uuid, null::pg_catalog.text, null::pg_catalog.text,
-function-body os.desk_read(uuid,integer) 00069|             null::pg_catalog.int4, null::pg_catalog.bool
-function-body os.desk_read(uuid,integer) 00070|        from singles v where (v.num is not null or v.label in ('brief', 'spec'))
-function-body os.desk_read(uuid,integer) 00071|      union all
-function-body os.desk_read(uuid,integer) 00072|      (select e.kind, e.number, e.number, null, null, null, null, null
-function-body os.desk_read(uuid,integer) 00073|         from os.desk_entries e
-function-body os.desk_read(uuid,integer) 00074|        where e.job_id = parent and (e.kind = 'decision' or (e.kind = 'open_item' and owns_job)) and not e.closes
-function-body os.desk_read(uuid,integer) 00075|          and not exists (select 1 from os.desk_entries s
-function-body os.desk_read(uuid,integer) 00076|                           where s.job_id = parent and s.replaces = e.number))
+function-body os.desk_read(uuid,integer) 00003|  service pg_catalog.uuid;
+function-body os.desk_read(uuid,integer) 00004|  opener pg_catalog.uuid;
+function-body os.desk_read(uuid,integer) 00005|  parent pg_catalog.uuid;
+function-body os.desk_read(uuid,integer) 00006|  child pg_catalog.uuid;
+function-body os.desk_read(uuid,integer) 00007|  acting pg_catalog.uuid;
+function-body os.desk_read(uuid,integer) 00008|  checking pg_catalog.bool;
+function-body os.desk_read(uuid,integer) 00009|  owns_job pg_catalog.bool;
+function-body os.desk_read(uuid,integer) 00010|  instructions pg_catalog.int4;
+function-body os.desk_read(uuid,integer) 00011|  available pg_catalog.int4;
+function-body os.desk_read(uuid,integer) 00012|  used pg_catalog.int4 := 0;
+function-body os.desk_read(uuid,integer) 00013|  handed pg_catalog.int4 := 0;
+function-body os.desk_read(uuid,integer) 00014|  omitted pg_catalog.int4 := 0;
+function-body os.desk_read(uuid,integer) 00015|  omitted_here pg_catalog.int4 := 0;
+function-body os.desk_read(uuid,integer) 00016|  notices pg_catalog.int4 := 0;
+function-body os.desk_read(uuid,integer) 00017|  item pg_catalog.record;
+function-body os.desk_read(uuid,integer) 00018|  body_size pg_catalog.int4;
+function-body os.desk_read(uuid,integer) 00019|  remembered_bodies pg_catalog.int4[] := '{}';
+function-body os.desk_read(uuid,integer) 00020|begin
+function-body os.desk_read(uuid,integer) 00021|  if desk_read.run is null or desk_read.budget is null or desk_read.budget not between 20000 and 400000 then
+function-body os.desk_read(uuid,integer) 00022|    raise exception 'os.desk_read: name a run and a budget of 20000 to 400000 characters'
+function-body os.desk_read(uuid,integer) 00023|      using errcode = 'invalid_parameter_value';
+function-body os.desk_read(uuid,integer) 00024|  end if;
+function-body os.desk_read(uuid,integer) 00025|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
+function-body os.desk_read(uuid,integer) 00026|    raise exception 'os.desk_read: law.read_committed: use a read committed transaction' using errcode = 'OS001';
+function-body os.desk_read(uuid,integer) 00027|  end if;
+function-body os.desk_read(uuid,integer) 00028|  service := os.fn_actor();
+function-body os.desk_read(uuid,integer) 00029|  if service is null then
+function-body os.desk_read(uuid,integer) 00030|    raise exception 'os.desk_read: the session has no principal' using errcode = 'insufficient_privilege';
+function-body os.desk_read(uuid,integer) 00031|  end if;
+function-body os.desk_read(uuid,integer) 00032|
+function-body os.desk_read(uuid,integer) 00033|  -- Job and opener are fixed. Refuse a foreign run before waiting for either row.
+function-body os.desk_read(uuid,integer) 00034|  select r.job_id, r.opened_by into parent, opener from os.runs r where r.id = desk_read.run;
+function-body os.desk_read(uuid,integer) 00035|  if not found then
+function-body os.desk_read(uuid,integer) 00036|    raise exception 'os.desk_read: the run has no row' using errcode = 'invalid_parameter_value';
+function-body os.desk_read(uuid,integer) 00037|  end if;
+function-body os.desk_read(uuid,integer) 00038|  if opener <> service then
+function-body os.desk_read(uuid,integer) 00039|    raise exception 'os.desk_read: run.not_yours: another service opened this run' using errcode = 'OS001';
+function-body os.desk_read(uuid,integer) 00040|  end if;
+function-body os.desk_read(uuid,integer) 00041|  perform j.id from os.jobs j where j.id = parent for no key update;
+function-body os.desk_read(uuid,integer) 00042|  begin
+function-body os.desk_read(uuid,integer) 00043|    select a.part, a.actor into strict child, acting from os.fn_run_may_act(desk_read.run) a;
+function-body os.desk_read(uuid,integer) 00044|  exception when sqlstate 'OS001' or invalid_parameter_value or insufficient_privilege then
+function-body os.desk_read(uuid,integer) 00045|    raise exception using errcode = sqlstate,
+function-body os.desk_read(uuid,integer) 00046|      message = pg_catalog.replace(sqlerrm, 'os.fn_run_may_act:', 'os.desk_read:');
+function-body os.desk_read(uuid,integer) 00047|  end;
+function-body os.desk_read(uuid,integer) 00048|
+function-body os.desk_read(uuid,integer) 00049|  select p.kind in ('check', 'walk'), r.agent_id is not null and j.owner_id = acting and p.kind not in ('check', 'walk')
+function-body os.desk_read(uuid,integer) 00050|    into strict checking, owns_job
+function-body os.desk_read(uuid,integer) 00051|    from os.jobs j join os.runs r on r.job_id = j.id
+function-body os.desk_read(uuid,integer) 00052|    join os.parts p on p.job_id = j.id and p.id = r.part_id
+function-body os.desk_read(uuid,integer) 00053|   where j.id = parent and r.id = desk_read.run;
+function-body os.desk_read(uuid,integer) 00054|  select coalesce(pg_catalog.max(e.number), 0) into desk_read.desk_at from os.desk_entries e where e.job_id = parent;
+function-body os.desk_read(uuid,integer) 00055|  select e.number into instructions from os.desk_entries e
+function-body os.desk_read(uuid,integer) 00056|   where e.job_id = parent and e.part_id = child and e.kind = 'spec' order by e.number desc limit 1;
+function-body os.desk_read(uuid,integer) 00057|
+function-body os.desk_read(uuid,integer) 00058|  -- Seven possible notices cost at most 560. Charge them separately at the end.
+function-body os.desk_read(uuid,integer) 00059|  available := desk_read.budget - 600;
+function-body os.desk_read(uuid,integer) 00060|  for item in
+function-body os.desk_read(uuid,integer) 00061|    -- The single lines cannot close or fork, so the newest entry is in force.
+function-body os.desk_read(uuid,integer) 00062|    -- Keep section numbers and the result test in step with the other reading doors.
+function-body os.desk_read(uuid,integer) 00063|    with singles(label, num) as (
+function-body os.desk_read(uuid,integer) 00064|      values ('spec', instructions),
+function-body os.desk_read(uuid,integer) 00065|             ('brief', (select e.number from os.desk_entries e where e.job_id = parent and e.kind = 'brief'
+function-body os.desk_read(uuid,integer) 00066|                         order by e.number desc limit 1)),
+function-body os.desk_read(uuid,integer) 00067|             ('plan', (select e.number from os.desk_entries e where e.job_id = parent and e.kind = 'plan'
+function-body os.desk_read(uuid,integer) 00068|                        order by e.number desc limit 1)),
+function-body os.desk_read(uuid,integer) 00069|             ('handover', (select e.number from os.desk_entries e where e.job_id = parent and e.part_id = child
+function-body os.desk_read(uuid,integer) 00070|                            and e.kind = 'handover' order by e.number desc limit 1)),
+function-body os.desk_read(uuid,integer) 00071|             ('own_result', (select e.number from os.desk_entries e where e.job_id = parent and e.part_id = child
+function-body os.desk_read(uuid,integer) 00072|                              and e.kind = 'result' order by e.number desc limit 1))
+function-body os.desk_read(uuid,integer) 00073|    ), wanted(label, pos, num, needed, location, reason, newest, terminated) as (
+function-body os.desk_read(uuid,integer) 00074|      select v.label, 1, v.num, null::pg_catalog.uuid, null::pg_catalog.text, null::pg_catalog.text,
+function-body os.desk_read(uuid,integer) 00075|             null::pg_catalog.int4, null::pg_catalog.bool
+function-body os.desk_read(uuid,integer) 00076|        from singles v where (v.num is not null or v.label in ('brief', 'spec'))
 function-body os.desk_read(uuid,integer) 00077|      union all
-function-body os.desk_read(uuid,integer) 00078|      (select case when p.kind in ('check', 'walk') then 'check_note' else 'note' end,
-function-body os.desk_read(uuid,integer) 00079|              e.number, e.number, null, null, null, null, null
-function-body os.desk_read(uuid,integer) 00080|         from os.desk_entries e join os.parts p on p.job_id = parent and p.id = e.from_part_id
-function-body os.desk_read(uuid,integer) 00081|        where e.job_id = parent and e.part_id = child and e.kind = 'note' and not e.closes
-function-body os.desk_read(uuid,integer) 00082|          and not exists (select 1 from os.desk_entries s
-function-body os.desk_read(uuid,integer) 00083|                           where s.job_id = parent and s.replaces = e.number))
-function-body os.desk_read(uuid,integer) 00084|      union all
-function-body os.desk_read(uuid,integer) 00085|      -- Follow only the lines the spec names. The keys give at most one next step
-function-body os.desk_read(uuid,integer) 00086|      -- and each step increases the number, even when it ends in a withdrawal.
-function-body os.desk_read(uuid,integer) 00087|      select 'input', i.number, i.entry, null, i.place, i.why, last_link.num, last_link.terminated
-function-body os.desk_read(uuid,integer) 00088|        from os.desk_inputs i
-function-body os.desk_read(uuid,integer) 00089|        left join lateral (
-function-body os.desk_read(uuid,integer) 00090|          with recursive successors(num, terminated) as (
-function-body os.desk_read(uuid,integer) 00091|            select s.number, s.closes from os.desk_entries s where s.job_id = parent and s.replaces = i.entry
-function-body os.desk_read(uuid,integer) 00092|            union all
-function-body os.desk_read(uuid,integer) 00093|            select s.number, s.closes from successors t
-function-body os.desk_read(uuid,integer) 00094|              join os.desk_entries s on s.job_id = parent and s.replaces = t.num
-function-body os.desk_read(uuid,integer) 00095|          )
-function-body os.desk_read(uuid,integer) 00096|          select t.num, t.terminated from successors t order by t.num desc limit 1
-function-body os.desk_read(uuid,integer) 00097|        ) last_link on true
-function-body os.desk_read(uuid,integer) 00098|       where i.job_id = parent and i.spec = instructions
-function-body os.desk_read(uuid,integer) 00099|      union all
-function-body os.desk_read(uuid,integer) 00100|      -- The dependency owns the position even when its maker left no usable result.
-function-body os.desk_read(uuid,integer) 00101|      select 'result', d.pos,
-function-body os.desk_read(uuid,integer) 00102|             (select e.number from os.desk_entries e where e.job_id = parent and e.part_id = d.needs_id
-function-body os.desk_read(uuid,integer) 00103|               and e.kind = 'result' order by e.number desc limit 1),
-function-body os.desk_read(uuid,integer) 00104|             d.needs_id, null, null, null, null
-function-body os.desk_read(uuid,integer) 00105|        from (
-function-body os.desk_read(uuid,integer) 00106|          select n.needs_id, pg_catalog.row_number() over (order by n.needs_id)::pg_catalog.int4 as pos
-function-body os.desk_read(uuid,integer) 00107|            from os.part_dependencies n where n.job_id = parent and n.part_id = child
-function-body os.desk_read(uuid,integer) 00108|        ) d
-function-body os.desk_read(uuid,integer) 00109|    ), detailed as materialized (
-function-body os.desk_read(uuid,integer) 00110|      select w.label, w.pos, w.needed, w.location, w.reason, w.newest, w.terminated,
-function-body os.desk_read(uuid,integer) 00111|             e.number, e.kind, e.headline, e.body,
-function-body os.desk_read(uuid,integer) 00112|             case when e.kind = 'note' then e.from_part_id else e.part_id end as subject,
-function-body os.desk_read(uuid,integer) 00113|             case when e.kind in ('result', 'handover') then r.outcome end as outcome,
-function-body os.desk_read(uuid,integer) 00114|             case when e.kind = 'result' then
-function-body os.desk_read(uuid,integer) 00115|               not e.closes and not exists (
-function-body os.desk_read(uuid,integer) 00116|                 select 1 from os.desk_entries s where s.job_id = parent and s.replaces = e.number
-function-body os.desk_read(uuid,integer) 00117|               ) and r.outcome is not distinct from 'done' and exists (
-function-body os.desk_read(uuid,integer) 00118|                 select 1 from os.parts p where p.job_id = parent and p.id = e.part_id and p.status = 'done'
-function-body os.desk_read(uuid,integer) 00119|               ) and not exists (
-function-body os.desk_read(uuid,integer) 00120|                 select 1 from os.runs later where later.job_id = parent and later.part_id = e.part_id
-function-body os.desk_read(uuid,integer) 00121|                  and later.number > r.number
-function-body os.desk_read(uuid,integer) 00122|               )
-function-body os.desk_read(uuid,integer) 00123|             end as stands
-function-body os.desk_read(uuid,integer) 00124|        from wanted w
-function-body os.desk_read(uuid,integer) 00125|        left join os.desk_entries e on e.job_id = parent and e.number = w.num
-function-body os.desk_read(uuid,integer) 00126|        left join os.runs r on r.job_id = parent and r.id = e.run_id and e.kind in ('result', 'handover')
-function-body os.desk_read(uuid,integer) 00127|       where not checking or e.kind is distinct from 'handover' or e.part_id = child
-function-body os.desk_read(uuid,integer) 00128|    ), shown as (
-function-body os.desk_read(uuid,integer) 00129|      select d.label, d.pos, d.location, d.reason, d.newest, d.terminated, coalesce(d.needed, d.subject) as subject,
-function-body os.desk_read(uuid,integer) 00130|             case when d.needed is null or d.stands then d.number end as num,
-function-body os.desk_read(uuid,integer) 00131|             case when d.needed is null or d.stands then d.kind end as kind,
-function-body os.desk_read(uuid,integer) 00132|             case when d.needed is null or d.stands then d.headline end as headline,
-function-body os.desk_read(uuid,integer) 00133|             case when d.needed is null or d.stands then d.body end as body,
-function-body os.desk_read(uuid,integer) 00134|             case when d.needed is null or d.stands then d.outcome end as outcome,
-function-body os.desk_read(uuid,integer) 00135|             case when d.needed is null or d.stands then d.stands end as stands
-function-body os.desk_read(uuid,integer) 00136|        from detailed d
-function-body os.desk_read(uuid,integer) 00137|    ), ordered as (
-function-body os.desk_read(uuid,integer) 00138|      select t.*, case t.label
-function-body os.desk_read(uuid,integer) 00139|               when 'spec' then 1 when 'brief' then 2 when 'decision' then 3 when 'plan' then 4
-function-body os.desk_read(uuid,integer) 00140|               when 'handover' then 5 when 'check_note' then 6 when 'input' then 7 when 'own_result' then 8
-function-body os.desk_read(uuid,integer) 00141|               when 'note' then 9 when 'open_item' then 10 when 'result' then 11
-function-body os.desk_read(uuid,integer) 00142|             end as priority,
-function-body os.desk_read(uuid,integer) 00143|             80 + coalesce(pg_catalog.char_length(t.headline), 0) + coalesce(pg_catalog.char_length(t.location), 0)
-function-body os.desk_read(uuid,integer) 00144|                + coalesce(pg_catalog.char_length(t.reason), 0) as cost
-function-body os.desk_read(uuid,integer) 00145|        from shown t
-function-body os.desk_read(uuid,integer) 00146|    ), marked as (
-function-body os.desk_read(uuid,integer) 00147|      select o.*, pg_catalog.min(o.priority) over same_entry as first_at,
-function-body os.desk_read(uuid,integer) 00148|             pg_catalog.max(o.priority) over same_entry as last_at,
-function-body os.desk_read(uuid,integer) 00149|             o.priority <= 5 or (o.label = 'check_note' and
-function-body os.desk_read(uuid,integer) 00150|               pg_catalog.row_number() over (partition by o.priority order by o.pos desc) <= 25) as sheltered
-function-body os.desk_read(uuid,integer) 00151|        from ordered o window same_entry as (partition by o.num)
-function-body os.desk_read(uuid,integer) 00152|    )
-function-body os.desk_read(uuid,integer) 00153|    -- Add backwards, stopping just before the current row. The sums are wide
-function-body os.desk_read(uuid,integer) 00154|    -- enough for every headline even when almost none can be handed.
-function-body os.desk_read(uuid,integer) 00155|    select m.*, coalesce(pg_catalog.sum(m.cost) over behind, 0) as all_after,
-function-body os.desk_read(uuid,integer) 00156|           coalesce(pg_catalog.sum(m.cost) filter (where m.sheltered) over behind, 0) as protected_after,
-function-body os.desk_read(uuid,integer) 00157|           pg_catalog.lag(m.priority) over backwards is distinct from m.priority as last_here
-function-body os.desk_read(uuid,integer) 00158|      from marked m
-function-body os.desk_read(uuid,integer) 00159|      window backwards as (order by m.priority desc, m.pos desc),
-function-body os.desk_read(uuid,integer) 00160|             behind as (backwards rows between unbounded preceding and 1 preceding)
-function-body os.desk_read(uuid,integer) 00161|     order by m.priority, m.pos
-function-body os.desk_read(uuid,integer) 00162|  loop
-function-body os.desk_read(uuid,integer) 00163|    -- First means first in the uncut list. Only a named input can occur twice,
-function-body os.desk_read(uuid,integer) 00164|    -- so the list of bodies to remember holds at most twenty numbers.
-function-body os.desk_read(uuid,integer) 00165|    body_size := null;
-function-body os.desk_read(uuid,integer) 00166|    if item.priority = item.first_at and item.newest is null and item.body is not null then
-function-body os.desk_read(uuid,integer) 00167|      body_size := pg_catalog.char_length(item.body);
-function-body os.desk_read(uuid,integer) 00168|    end if;
-function-body os.desk_read(uuid,integer) 00169|    desk_read.body := null;
-function-body os.desk_read(uuid,integer) 00170|    if body_size is not null and used + item.cost + body_size +
-function-body os.desk_read(uuid,integer) 00171|       greatest(item.protected_after, least(item.all_after, available / 2)) <= available then
-function-body os.desk_read(uuid,integer) 00172|      desk_read.body := item.body;
-function-body os.desk_read(uuid,integer) 00173|      used := used + body_size;
-function-body os.desk_read(uuid,integer) 00174|      if item.first_at <> item.last_at then
-function-body os.desk_read(uuid,integer) 00175|        remembered_bodies := pg_catalog.array_append(remembered_bodies, item.num);
-function-body os.desk_read(uuid,integer) 00176|      end if;
-function-body os.desk_read(uuid,integer) 00177|    end if;
-function-body os.desk_read(uuid,integer) 00178|
-function-body os.desk_read(uuid,integer) 00179|    if item.sheltered or used + item.cost + item.protected_after <= available then
-function-body os.desk_read(uuid,integer) 00180|      used := used + item.cost;
-function-body os.desk_read(uuid,integer) 00181|      if item.num is not null then
-function-body os.desk_read(uuid,integer) 00182|        handed := handed + 1;
-function-body os.desk_read(uuid,integer) 00183|      end if;
-function-body os.desk_read(uuid,integer) 00184|      desk_read.section := item.label;
-function-body os.desk_read(uuid,integer) 00185|      desk_read.ordinal := item.pos;
-function-body os.desk_read(uuid,integer) 00186|      desk_read.entry := item.num;
-function-body os.desk_read(uuid,integer) 00187|      desk_read.kind := item.kind;
-function-body os.desk_read(uuid,integer) 00188|      desk_read.part := item.subject;
-function-body os.desk_read(uuid,integer) 00189|      desk_read.headline := item.headline;
-function-body os.desk_read(uuid,integer) 00190|      desk_read.whole := case when item.num is not null then
-function-body os.desk_read(uuid,integer) 00191|        item.body is null or desk_read.body is not null or item.num = any(remembered_bodies) end;
-function-body os.desk_read(uuid,integer) 00192|      desk_read.place := item.location;
-function-body os.desk_read(uuid,integer) 00193|      desk_read.why := item.reason;
-function-body os.desk_read(uuid,integer) 00194|      desk_read.outcome := item.outcome;
-function-body os.desk_read(uuid,integer) 00195|      desk_read.stands := item.stands;
-function-body os.desk_read(uuid,integer) 00196|      desk_read.latest := item.newest;
-function-body os.desk_read(uuid,integer) 00197|      desk_read.ended := item.terminated;
-function-body os.desk_read(uuid,integer) 00198|      return next;
-function-body os.desk_read(uuid,integer) 00199|    else
-function-body os.desk_read(uuid,integer) 00200|      omitted_here := omitted_here + 1;
-function-body os.desk_read(uuid,integer) 00201|    end if;
-function-body os.desk_read(uuid,integer) 00202|
-function-body os.desk_read(uuid,integer) 00203|    if item.last_here and omitted_here > 0 then
-function-body os.desk_read(uuid,integer) 00204|      return query select item.label, null::pg_catalog.int4, null::pg_catalog.int4, null::pg_catalog.text,
-function-body os.desk_read(uuid,integer) 00205|                          null::pg_catalog.uuid, null::pg_catalog.text, null::pg_catalog.text, null::pg_catalog.bool,
-function-body os.desk_read(uuid,integer) 00206|                          null::pg_catalog.text, null::pg_catalog.text, null::pg_catalog.text, null::pg_catalog.bool,
-function-body os.desk_read(uuid,integer) 00207|                          null::pg_catalog.int4, null::pg_catalog.bool, omitted_here, desk_read.desk_at;
-function-body os.desk_read(uuid,integer) 00208|      omitted := omitted + omitted_here;
-function-body os.desk_read(uuid,integer) 00209|      notices := notices + 1;
-function-body os.desk_read(uuid,integer) 00210|      omitted_here := 0;
-function-body os.desk_read(uuid,integer) 00211|    end if;
-function-body os.desk_read(uuid,integer) 00212|  end loop;
-function-body os.desk_read(uuid,integer) 00213|
-function-body os.desk_read(uuid,integer) 00214|  insert into os.desk_reads (job_id, part_id, run_id, what, desk_at, entries, characters, budget, left_out, read_at)
-function-body os.desk_read(uuid,integer) 00215|  values (parent, child, desk_read.run, 'slice', desk_read.desk_at, handed, used + 80 * notices,
-function-body os.desk_read(uuid,integer) 00216|          desk_read.budget, omitted, pg_catalog.clock_timestamp());
-function-body os.desk_read(uuid,integer) 00217|end
-function-body os.desk_read(uuid,integer) 00218|
+function-body os.desk_read(uuid,integer) 00078|      (select e.kind, e.number, e.number, null, null, null, null, null
+function-body os.desk_read(uuid,integer) 00079|         from os.desk_entries e
+function-body os.desk_read(uuid,integer) 00080|        where e.job_id = parent and (e.kind = 'decision' or (e.kind = 'open_item' and owns_job)) and not e.closes
+function-body os.desk_read(uuid,integer) 00081|          and not exists (select 1 from os.desk_entries s
+function-body os.desk_read(uuid,integer) 00082|                           where s.job_id = parent and s.replaces = e.number))
+function-body os.desk_read(uuid,integer) 00083|      union all
+function-body os.desk_read(uuid,integer) 00084|      (select case when p.kind in ('check', 'walk') then 'check_note' else 'note' end,
+function-body os.desk_read(uuid,integer) 00085|              e.number, e.number, null, null, null, null, null
+function-body os.desk_read(uuid,integer) 00086|         from os.desk_entries e join os.parts p on p.job_id = parent and p.id = e.from_part_id
+function-body os.desk_read(uuid,integer) 00087|        where e.job_id = parent and e.part_id = child and e.kind = 'note' and not e.closes
+function-body os.desk_read(uuid,integer) 00088|          and not exists (select 1 from os.desk_entries s
+function-body os.desk_read(uuid,integer) 00089|                           where s.job_id = parent and s.replaces = e.number))
+function-body os.desk_read(uuid,integer) 00090|      union all
+function-body os.desk_read(uuid,integer) 00091|      (select 'own_note', e.number, e.number, null, null, null, null, null
+function-body os.desk_read(uuid,integer) 00092|         from os.desk_entries e
+function-body os.desk_read(uuid,integer) 00093|        where e.job_id = parent and e.from_part_id = child and e.kind = 'note' and not e.closes
+function-body os.desk_read(uuid,integer) 00094|          and not exists (select 1 from os.desk_entries s
+function-body os.desk_read(uuid,integer) 00095|                           where s.job_id = parent and s.replaces = e.number))
+function-body os.desk_read(uuid,integer) 00096|      union all
+function-body os.desk_read(uuid,integer) 00097|      -- Follow only the lines the spec names. The keys give at most one next step
+function-body os.desk_read(uuid,integer) 00098|      -- and each step increases the number, even when it ends in a withdrawal.
+function-body os.desk_read(uuid,integer) 00099|      select 'input', i.number, i.entry, null, i.place, i.why, last_link.num, last_link.terminated
+function-body os.desk_read(uuid,integer) 00100|        from os.desk_inputs i
+function-body os.desk_read(uuid,integer) 00101|        left join lateral (
+function-body os.desk_read(uuid,integer) 00102|          with recursive successors(num, terminated) as (
+function-body os.desk_read(uuid,integer) 00103|            select s.number, s.closes from os.desk_entries s where s.job_id = parent and s.replaces = i.entry
+function-body os.desk_read(uuid,integer) 00104|            union all
+function-body os.desk_read(uuid,integer) 00105|            select s.number, s.closes from successors t
+function-body os.desk_read(uuid,integer) 00106|              join os.desk_entries s on s.job_id = parent and s.replaces = t.num
+function-body os.desk_read(uuid,integer) 00107|          )
+function-body os.desk_read(uuid,integer) 00108|          select t.num, t.terminated from successors t order by t.num desc limit 1
+function-body os.desk_read(uuid,integer) 00109|        ) last_link on true
+function-body os.desk_read(uuid,integer) 00110|       where i.job_id = parent and i.spec = instructions
+function-body os.desk_read(uuid,integer) 00111|      union all
+function-body os.desk_read(uuid,integer) 00112|      -- The dependency owns the position even when its maker left no usable result.
+function-body os.desk_read(uuid,integer) 00113|      select 'result', d.pos,
+function-body os.desk_read(uuid,integer) 00114|             (select e.number from os.desk_entries e where e.job_id = parent and e.part_id = d.needs_id
+function-body os.desk_read(uuid,integer) 00115|               and e.kind = 'result' order by e.number desc limit 1),
+function-body os.desk_read(uuid,integer) 00116|             d.needs_id, null, null, null, null
+function-body os.desk_read(uuid,integer) 00117|        from (
+function-body os.desk_read(uuid,integer) 00118|          select n.needs_id, pg_catalog.row_number() over (order by n.needs_id)::pg_catalog.int4 as pos
+function-body os.desk_read(uuid,integer) 00119|            from os.part_dependencies n where n.job_id = parent and n.part_id = child
+function-body os.desk_read(uuid,integer) 00120|        ) d
+function-body os.desk_read(uuid,integer) 00121|    ), detailed as materialized (
+function-body os.desk_read(uuid,integer) 00122|      select w.label, w.pos, w.needed, w.location, w.reason, w.newest, w.terminated,
+function-body os.desk_read(uuid,integer) 00123|             e.number, e.kind, pg_catalog.char_length(e.headline) as headline_size,
+function-body os.desk_read(uuid,integer) 00124|             case when w.label = 'own_note' then e.part_id
+function-body os.desk_read(uuid,integer) 00125|                  when e.kind in ('note', 'open_item') then e.from_part_id
+function-body os.desk_read(uuid,integer) 00126|                  else e.part_id end as subject,
+function-body os.desk_read(uuid,integer) 00127|             case when e.kind in ('result', 'handover') then r.outcome end as outcome,
+function-body os.desk_read(uuid,integer) 00128|             case when e.kind = 'result' then
+function-body os.desk_read(uuid,integer) 00129|               not e.closes and not exists (
+function-body os.desk_read(uuid,integer) 00130|                 select 1 from os.desk_entries s where s.job_id = parent and s.replaces = e.number
+function-body os.desk_read(uuid,integer) 00131|               ) and r.outcome is not distinct from 'done' and exists (
+function-body os.desk_read(uuid,integer) 00132|                 select 1 from os.parts p where p.job_id = parent and p.id = e.part_id and p.status = 'done'
+function-body os.desk_read(uuid,integer) 00133|               ) and not exists (
+function-body os.desk_read(uuid,integer) 00134|                 select 1 from os.runs later where later.job_id = parent and later.part_id = e.part_id
+function-body os.desk_read(uuid,integer) 00135|                  and later.number > r.number
+function-body os.desk_read(uuid,integer) 00136|               )
+function-body os.desk_read(uuid,integer) 00137|             end as stands
+function-body os.desk_read(uuid,integer) 00138|        from wanted w
+function-body os.desk_read(uuid,integer) 00139|        left join os.desk_entries e on e.job_id = parent and e.number = w.num
+function-body os.desk_read(uuid,integer) 00140|        left join os.runs r on r.job_id = parent and r.id = e.run_id and e.kind in ('result', 'handover')
+function-body os.desk_read(uuid,integer) 00141|       where not checking or e.kind is distinct from 'handover' or e.part_id = child
+function-body os.desk_read(uuid,integer) 00142|    ), shown as (
+function-body os.desk_read(uuid,integer) 00143|      select d.label, d.pos, d.location, d.reason, d.newest, d.terminated, coalesce(d.needed, d.subject) as subject,
+function-body os.desk_read(uuid,integer) 00144|             case when d.needed is null or d.stands then d.number end as num,
+function-body os.desk_read(uuid,integer) 00145|             case when d.needed is null or d.stands then d.kind end as kind,
+function-body os.desk_read(uuid,integer) 00146|             case when d.needed is null or d.stands then d.headline_size end as headline_size,
+function-body os.desk_read(uuid,integer) 00147|             case when d.needed is null or d.stands then d.outcome end as outcome,
+function-body os.desk_read(uuid,integer) 00148|             case when d.needed is null or d.stands then d.stands end as stands
+function-body os.desk_read(uuid,integer) 00149|        from detailed d
+function-body os.desk_read(uuid,integer) 00150|    ), ordered as (
+function-body os.desk_read(uuid,integer) 00151|      select t.*, case t.label
+function-body os.desk_read(uuid,integer) 00152|               when 'spec' then 1 when 'brief' then 2 when 'decision' then 3 when 'plan' then 4
+function-body os.desk_read(uuid,integer) 00153|               when 'handover' then 5 when 'check_note' then 6 when 'input' then 7 when 'own_result' then 8
+function-body os.desk_read(uuid,integer) 00154|               when 'own_note' then 9 when 'note' then 10 when 'open_item' then 11 when 'result' then 12
+function-body os.desk_read(uuid,integer) 00155|             end as priority,
+function-body os.desk_read(uuid,integer) 00156|             80 + coalesce(t.headline_size, 0) + coalesce(pg_catalog.char_length(t.location), 0)
+function-body os.desk_read(uuid,integer) 00157|                + coalesce(pg_catalog.char_length(t.reason), 0) as cost
+function-body os.desk_read(uuid,integer) 00158|        from shown t
+function-body os.desk_read(uuid,integer) 00159|    ), occurrences as (
+function-body os.desk_read(uuid,integer) 00160|      select o.*, pg_catalog.min(o.priority) over same_entry as first_at,
+function-body os.desk_read(uuid,integer) 00161|             pg_catalog.max(o.priority) over same_entry as last_at
+function-body os.desk_read(uuid,integer) 00162|        from ordered o window same_entry as (partition by o.num)
+function-body os.desk_read(uuid,integer) 00163|    ), marked as (
+function-body os.desk_read(uuid,integer) 00164|      -- Use the sums' reverse order. A check note is sheltered unless 25 newer ones precede it.
+function-body os.desk_read(uuid,integer) 00165|      select o.*, o.priority <= 5 or (o.label = 'check_note' and
+function-body os.desk_read(uuid,integer) 00166|             pg_catalog.lag(o.priority, 25) over backwards is distinct from o.priority) as sheltered
+function-body os.desk_read(uuid,integer) 00167|        from occurrences o window backwards as (order by o.priority desc, o.pos desc)
+function-body os.desk_read(uuid,integer) 00168|    )
+function-body os.desk_read(uuid,integer) 00169|    -- Add backwards, stopping just before the current row. The sums are wide
+function-body os.desk_read(uuid,integer) 00170|    -- enough for every headline even when almost none can be handed.
+function-body os.desk_read(uuid,integer) 00171|    select m.*, coalesce(pg_catalog.sum(m.cost) over behind, 0) as all_after,
+function-body os.desk_read(uuid,integer) 00172|           coalesce(pg_catalog.sum(m.cost) filter (where m.sheltered) over behind, 0) as protected_after,
+function-body os.desk_read(uuid,integer) 00173|           pg_catalog.lag(m.priority) over backwards is distinct from m.priority as last_here
+function-body os.desk_read(uuid,integer) 00174|      from marked m
+function-body os.desk_read(uuid,integer) 00175|      window backwards as (order by m.priority desc, m.pos desc),
+function-body os.desk_read(uuid,integer) 00176|             behind as (backwards rows between unbounded preceding and 1 preceding)
+function-body os.desk_read(uuid,integer) 00177|     order by m.priority, m.pos
+function-body os.desk_read(uuid,integer) 00178|  loop
+function-body os.desk_read(uuid,integer) 00179|    -- A body can fit only if the headline fits. Keep both texts out of the
+function-body os.desk_read(uuid,integer) 00180|    -- walk and measure no body for a row we cannot hand. Entries never change.
+function-body os.desk_read(uuid,integer) 00181|    if item.sheltered or used + item.cost + item.protected_after <= available then
+function-body os.desk_read(uuid,integer) 00182|      used := used + item.cost;
+function-body os.desk_read(uuid,integer) 00183|      desk_read.headline := null;
+function-body os.desk_read(uuid,integer) 00184|      desk_read.body := null;
+function-body os.desk_read(uuid,integer) 00185|      desk_read.whole := null;
+function-body os.desk_read(uuid,integer) 00186|      if item.num is not null then
+function-body os.desk_read(uuid,integer) 00187|        handed := handed + 1;
+function-body os.desk_read(uuid,integer) 00188|        -- First means first in the uncut list, even if that row was omitted.
+function-body os.desk_read(uuid,integer) 00189|        select e.headline, e.body is null,
+function-body os.desk_read(uuid,integer) 00190|               case when item.priority = item.first_at and item.newest is null
+function-body os.desk_read(uuid,integer) 00191|                    then pg_catalog.char_length(e.body) end
+function-body os.desk_read(uuid,integer) 00192|          into strict desk_read.headline, desk_read.whole, body_size
+function-body os.desk_read(uuid,integer) 00193|          from os.desk_entries e where e.job_id = parent and e.number = item.num;
+function-body os.desk_read(uuid,integer) 00194|        if body_size is not null and used + body_size +
+function-body os.desk_read(uuid,integer) 00195|           greatest(item.protected_after, least(item.all_after, available / 2)) <= available then
+function-body os.desk_read(uuid,integer) 00196|          select e.body into strict desk_read.body
+function-body os.desk_read(uuid,integer) 00197|            from os.desk_entries e where e.job_id = parent and e.number = item.num;
+function-body os.desk_read(uuid,integer) 00198|          used := used + body_size;
+function-body os.desk_read(uuid,integer) 00199|          -- Only a named input can occur twice, at most twenty numbers.
+function-body os.desk_read(uuid,integer) 00200|          if item.first_at <> item.last_at then
+function-body os.desk_read(uuid,integer) 00201|            remembered_bodies := pg_catalog.array_append(remembered_bodies, item.num);
+function-body os.desk_read(uuid,integer) 00202|          end if;
+function-body os.desk_read(uuid,integer) 00203|        end if;
+function-body os.desk_read(uuid,integer) 00204|        desk_read.whole := desk_read.whole or desk_read.body is not null or item.num = any(remembered_bodies);
+function-body os.desk_read(uuid,integer) 00205|      end if;
+function-body os.desk_read(uuid,integer) 00206|      desk_read.section := item.label;
+function-body os.desk_read(uuid,integer) 00207|      desk_read.ordinal := item.pos;
+function-body os.desk_read(uuid,integer) 00208|      desk_read.entry := item.num;
+function-body os.desk_read(uuid,integer) 00209|      desk_read.kind := item.kind;
+function-body os.desk_read(uuid,integer) 00210|      desk_read.part := item.subject;
+function-body os.desk_read(uuid,integer) 00211|      desk_read.place := item.location;
+function-body os.desk_read(uuid,integer) 00212|      desk_read.why := item.reason;
+function-body os.desk_read(uuid,integer) 00213|      desk_read.outcome := item.outcome;
+function-body os.desk_read(uuid,integer) 00214|      desk_read.stands := item.stands;
+function-body os.desk_read(uuid,integer) 00215|      desk_read.latest := item.newest;
+function-body os.desk_read(uuid,integer) 00216|      desk_read.ended := item.terminated;
+function-body os.desk_read(uuid,integer) 00217|      return next;
+function-body os.desk_read(uuid,integer) 00218|    else
+function-body os.desk_read(uuid,integer) 00219|      omitted_here := omitted_here + 1;
+function-body os.desk_read(uuid,integer) 00220|    end if;
+function-body os.desk_read(uuid,integer) 00221|
+function-body os.desk_read(uuid,integer) 00222|    if item.last_here and omitted_here > 0 then
+function-body os.desk_read(uuid,integer) 00223|      return query select item.label, null::pg_catalog.int4, null::pg_catalog.int4, null::pg_catalog.text,
+function-body os.desk_read(uuid,integer) 00224|                          null::pg_catalog.uuid, null::pg_catalog.text, null::pg_catalog.text, null::pg_catalog.bool,
+function-body os.desk_read(uuid,integer) 00225|                          null::pg_catalog.text, null::pg_catalog.text, null::pg_catalog.text, null::pg_catalog.bool,
+function-body os.desk_read(uuid,integer) 00226|                          null::pg_catalog.int4, null::pg_catalog.bool, omitted_here, desk_read.desk_at;
+function-body os.desk_read(uuid,integer) 00227|      omitted := omitted + omitted_here;
+function-body os.desk_read(uuid,integer) 00228|      notices := notices + 1;
+function-body os.desk_read(uuid,integer) 00229|      omitted_here := 0;
+function-body os.desk_read(uuid,integer) 00230|    end if;
+function-body os.desk_read(uuid,integer) 00231|  end loop;
+function-body os.desk_read(uuid,integer) 00232|
+function-body os.desk_read(uuid,integer) 00233|  insert into os.desk_reads (job_id, part_id, run_id, what, desk_at, entries, characters, budget, left_out, read_at)
+function-body os.desk_read(uuid,integer) 00234|  values (parent, child, desk_read.run, 'slice', desk_read.desk_at, handed, used + 80 * notices,
+function-body os.desk_read(uuid,integer) 00235|          desk_read.budget, omitted, pg_catalog.clock_timestamp());
+function-body os.desk_read(uuid,integer) 00236|end
+function-body os.desk_read(uuid,integer) 00237|
 function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00001|
 function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00002|declare
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00003|  controls constant pg_catalog.text := E'[\\\\u0001-\\\\u001f\\\\u007f-\\\\u009f\\\\u2028\\\\u2029]';
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00004|  edges    constant pg_catalog.text := E'[\\\\u0020\\\\u00a0\\\\u00ad\\\\u061c\\\\u1680\\\\u180e\\\\u2000-\\\\u200f\\\\u202a-\\\\u202f\\\\u205f-\\\\u206f\\\\u3000\\\\ufeff]';
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00005|  location pg_catalog.text;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00006|  reason   pg_catalog.text;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00007|  parent   pg_catalog.uuid;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00008|  child    pg_catalog.uuid;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00009|  acting   pg_catalog.uuid;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00010|  owns_job pg_catalog.bool;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00011|  target   pg_catalog.uuid;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00012|begin
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00013|  if desk_write.run is null or desk_write.kind = 'brief' or
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00014|     (desk_write.part is not null) <> (desk_write.kind in ('spec', 'note')) then
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00015|    raise exception 'os.desk_write: name a run and give a part only for a spec or note'
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00016|      using errcode = 'invalid_parameter_value';
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00017|  end if;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00018|  -- Both callers must be able to reject bad words and lists from the arguments alone.
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00019|  if desk_write.request is null or desk_write.kind is null or desk_write.closes is null or
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00020|     desk_write.kind not in ('brief', 'plan', 'decision', 'spec', 'result', 'handover', 'note', 'open_item') or
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00021|     (desk_write.closes and (desk_write.kind not in ('decision', 'note', 'open_item') or desk_write.replaces is null)) or
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00022|     (desk_write.replaces is not null and desk_write.replaces < 1) then
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00023|    raise exception 'os.desk_write: name a request, a valid kind and a valid change' using errcode = 'invalid_parameter_value';
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00024|  end if;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00025|  if desk_write.headline is null or pg_catalog.char_length(desk_write.headline) not between 1 and 200 or
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00026|     desk_write.headline collate pg_catalog."C" ~ controls or
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00027|     (pg_catalog.left(desk_write.headline, 1) || pg_catalog.right(desk_write.headline, 1)) collate pg_catalog."C" ~ edges or
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00028|     (desk_write.body is null and desk_write.kind in ('brief', 'plan', 'spec')) or
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00029|     (desk_write.body is not null and desk_write.body collate pg_catalog."C" !~ E'[^\\\\u0001-\\\\u001f\\\\u007f-\\\\u009f\\\\u2028\\\\u2029\\\\u0020\\\\u00a0\\\\u00ad\\\\u061c\\\\u1680\\\\u180e\\\\u2000-\\\\u200f\\\\u202a-\\\\u202f\\\\u205f-\\\\u206f\\\\u3000\\\\ufeff]') then
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00030|    raise exception 'os.desk_write: give a single visible headline and a nonblank body where required'
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00031|      using errcode = 'invalid_parameter_value';
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00032|  end if;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00033|  if desk_write.inputs is not null or desk_write.places is not null or desk_write.reasons is not null then
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00034|    if desk_write.kind <> 'spec' or desk_write.inputs is null or desk_write.places is null or desk_write.reasons is null or
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00035|       pg_catalog.cardinality(desk_write.inputs) not between 1 and 20 or
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00036|       pg_catalog.array_ndims(desk_write.inputs) <> 1 or pg_catalog.array_lower(desk_write.inputs, 1) <> 1 or
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00037|       pg_catalog.array_dims(desk_write.places) is distinct from pg_catalog.array_dims(desk_write.inputs) or
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00038|       pg_catalog.array_dims(desk_write.reasons) is distinct from pg_catalog.array_dims(desk_write.inputs) then
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00039|      raise exception 'os.desk_write: give three matching lists of one to twenty inputs for a spec'
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00040|        using errcode = 'invalid_parameter_value';
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00041|    end if;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00042|    for i in 1 .. pg_catalog.cardinality(desk_write.inputs) loop
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00043|      location := desk_write.places[i];
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00044|      reason := desk_write.reasons[i];
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00045|      if desk_write.inputs[i] is null or desk_write.inputs[i] < 1 or
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00046|         pg_catalog.array_position(desk_write.inputs, desk_write.inputs[i]) <> i or
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00047|         (location is not null and (pg_catalog.char_length(location) not between 1 and 200 or
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00048|           location collate pg_catalog."C" ~ controls or
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00049|           (pg_catalog.left(location, 1) || pg_catalog.right(location, 1)) collate pg_catalog."C" ~ edges)) or
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00050|         reason is null or pg_catalog.char_length(reason) not between 1 and 300 or
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00051|         reason collate pg_catalog."C" ~ controls or
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00052|         (pg_catalog.left(reason, 1) || pg_catalog.right(reason, 1)) collate pg_catalog."C" ~ edges then
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00053|        raise exception 'os.desk_write: name each input once with a reason and an optional place'
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00054|          using errcode = 'invalid_parameter_value';
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00055|      end if;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00056|    end loop;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00057|  end if;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00058|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00059|    raise exception 'os.desk_write: law.read_committed: use a read committed transaction' using errcode = 'OS001';
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00060|  end if;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00061|  if os.fn_actor() is null then
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00062|    raise exception 'os.desk_write: the session has no principal' using errcode = 'insufficient_privilege';
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00063|  end if;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00064|
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00065|  -- Only the fixed job key is safe to carry across these waits.
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00066|  select r.job_id into parent from os.runs r where r.id = desk_write.run;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00067|  if not found then
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00068|    raise exception 'os.desk_write: the run has no row' using errcode = 'invalid_parameter_value';
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00069|  end if;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00070|  perform j.id from os.jobs j where j.id = parent for no key update;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00071|  begin
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00072|    select a.part, a.actor into strict child, acting from os.fn_run_may_act(desk_write.run) a;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00073|  exception when sqlstate 'OS001' or invalid_parameter_value or insufficient_privilege then
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00074|    raise exception using errcode = sqlstate,
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00075|      message = pg_catalog.replace(sqlerrm, 'os.fn_run_may_act:', 'os.desk_write:');
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00076|  end;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00077|
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00078|  select r.agent_id is not null and j.owner_id = acting and p.kind not in ('check', 'walk')
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00079|    into strict owns_job
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00080|    from os.jobs j join os.runs r on r.job_id = j.id
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00081|    join os.parts p on p.job_id = j.id and p.id = r.part_id
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00082|   where j.id = parent and r.id = desk_write.run;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00083|  if desk_write.kind in ('plan', 'decision', 'spec') and not owns_job then
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00084|    raise exception 'os.desk_write: desk.not_the_owner: only the job owner may give these instructions'
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00085|      using errcode = 'OS001';
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00086|  end if;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00087|  -- Leave a missing entry or a different kind for the writer to judge in reference order.
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00088|  if desk_write.replaces is not null and desk_write.kind in ('result', 'handover', 'note', 'open_item') and exists (
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00089|    select 1 from os.desk_entries e join os.parts p on p.job_id = e.job_id and p.id = e.from_part_id
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00090|     where e.job_id = parent and e.number = desk_write.replaces and e.kind = desk_write.kind
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00091|       and e.from_part_id <> child
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00092|       and not (owns_job and desk_write.closes and (e.kind = 'open_item' or
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00093|                (e.kind = 'note' and p.kind not in ('check', 'walk'))))
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00094|  ) then
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00095|    raise exception 'os.desk_write: desk.not_yours: this part cannot change that line' using errcode = 'OS001';
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00096|  end if;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00097|
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00098|  target := case when desk_write.kind in ('result', 'handover') then child else desk_write.part end;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00099|  begin
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00100|    return os.fn_desk_write(parent, child, desk_write.run, acting, desk_write.request, desk_write.kind,
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00101|      target, desk_write.headline, desk_write.body, desk_write.replaces, desk_write.closes,
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00102|      desk_write.inputs, desk_write.places, desk_write.reasons);
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00103|  exception when sqlstate 'OS001' or invalid_parameter_value or insufficient_privilege then
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00104|    raise exception using errcode = sqlstate,
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00105|      message = pg_catalog.replace(sqlerrm, 'os.fn_desk_write:', 'os.desk_write:');
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00106|  end;
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00107|end
-function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00108|
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00003|  service pg_catalog.uuid;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00004|  opener pg_catalog.uuid;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00005|  controls constant pg_catalog.text := E'[\\\\u0001-\\\\u001f\\\\u007f-\\\\u009f\\\\u2028\\\\u2029]';
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00006|  edges    constant pg_catalog.text := E'[\\\\u0020\\\\u00a0\\\\u00ad\\\\u061c\\\\u1680\\\\u180e\\\\u2000-\\\\u200f\\\\u202a-\\\\u202f\\\\u205f-\\\\u206f\\\\u3000\\\\ufeff]';
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00007|  location pg_catalog.text;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00008|  reason   pg_catalog.text;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00009|  parent   pg_catalog.uuid;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00010|  child    pg_catalog.uuid;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00011|  acting   pg_catalog.uuid;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00012|  owns_job pg_catalog.bool;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00013|  target   pg_catalog.uuid;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00014|begin
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00015|  if desk_write.run is null or desk_write.kind = 'brief' or
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00016|     (desk_write.part is not null) <> (desk_write.kind in ('spec', 'note')) then
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00017|    raise exception 'os.desk_write: name a run and give a part only for a spec or note'
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00018|      using errcode = 'invalid_parameter_value';
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00019|  end if;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00020|  -- Both callers must be able to reject bad words and lists from the arguments alone.
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00021|  if desk_write.request is null or desk_write.kind is null or desk_write.closes is null or
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00022|     desk_write.kind not in ('brief', 'plan', 'decision', 'spec', 'result', 'handover', 'note', 'open_item') or
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00023|     (desk_write.closes and (desk_write.kind not in ('decision', 'note', 'open_item') or desk_write.replaces is null)) or
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00024|     (desk_write.replaces is not null and desk_write.replaces < 1) then
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00025|    raise exception 'os.desk_write: name a request, a valid kind and a valid change' using errcode = 'invalid_parameter_value';
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00026|  end if;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00027|  if desk_write.headline is null or pg_catalog.char_length(desk_write.headline) not between 1 and 200 or
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00028|     desk_write.headline collate pg_catalog."C" ~ controls or
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00029|     (pg_catalog.left(desk_write.headline, 1) || pg_catalog.right(desk_write.headline, 1)) collate pg_catalog."C" ~ edges or
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00030|     (desk_write.body is null and desk_write.kind in ('brief', 'plan', 'spec')) or
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00031|     (desk_write.body is not null and desk_write.body collate pg_catalog."C" !~ E'[^\\\\u0001-\\\\u001f\\\\u007f-\\\\u009f\\\\u2028\\\\u2029\\\\u0020\\\\u00a0\\\\u00ad\\\\u061c\\\\u1680\\\\u180e\\\\u2000-\\\\u200f\\\\u202a-\\\\u202f\\\\u205f-\\\\u206f\\\\u3000\\\\ufeff]') then
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00032|    raise exception 'os.desk_write: give a single visible headline and a nonblank body where required'
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00033|      using errcode = 'invalid_parameter_value';
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00034|  end if;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00035|  if desk_write.inputs is not null or desk_write.places is not null or desk_write.reasons is not null then
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00036|    if desk_write.kind <> 'spec' or desk_write.inputs is null or desk_write.places is null or desk_write.reasons is null or
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00037|       pg_catalog.cardinality(desk_write.inputs) not between 1 and 20 or
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00038|       pg_catalog.array_ndims(desk_write.inputs) <> 1 or pg_catalog.array_lower(desk_write.inputs, 1) <> 1 or
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00039|       pg_catalog.array_dims(desk_write.places) is distinct from pg_catalog.array_dims(desk_write.inputs) or
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00040|       pg_catalog.array_dims(desk_write.reasons) is distinct from pg_catalog.array_dims(desk_write.inputs) then
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00041|      raise exception 'os.desk_write: give three matching lists of one to twenty inputs for a spec'
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00042|        using errcode = 'invalid_parameter_value';
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00043|    end if;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00044|    for i in 1 .. pg_catalog.cardinality(desk_write.inputs) loop
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00045|      location := desk_write.places[i];
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00046|      reason := desk_write.reasons[i];
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00047|      if desk_write.inputs[i] is null or desk_write.inputs[i] < 1 or
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00048|         pg_catalog.array_position(desk_write.inputs, desk_write.inputs[i]) <> i or
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00049|         (location is not null and (pg_catalog.char_length(location) not between 1 and 200 or
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00050|           location collate pg_catalog."C" ~ controls or
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00051|           (pg_catalog.left(location, 1) || pg_catalog.right(location, 1)) collate pg_catalog."C" ~ edges)) or
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00052|         reason is null or pg_catalog.char_length(reason) not between 1 and 300 or
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00053|         reason collate pg_catalog."C" ~ controls or
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00054|         (pg_catalog.left(reason, 1) || pg_catalog.right(reason, 1)) collate pg_catalog."C" ~ edges then
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00055|        raise exception 'os.desk_write: name each input once with a reason and an optional place'
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00056|          using errcode = 'invalid_parameter_value';
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00057|      end if;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00058|    end loop;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00059|  end if;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00060|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00061|    raise exception 'os.desk_write: law.read_committed: use a read committed transaction' using errcode = 'OS001';
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00062|  end if;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00063|  service := os.fn_actor();
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00064|  if service is null then
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00065|    raise exception 'os.desk_write: the session has no principal' using errcode = 'insufficient_privilege';
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00066|  end if;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00067|
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00068|  -- Job and opener are fixed. Refuse a foreign run before waiting for either row.
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00069|  select r.job_id, r.opened_by into parent, opener from os.runs r where r.id = desk_write.run;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00070|  if not found then
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00071|    raise exception 'os.desk_write: the run has no row' using errcode = 'invalid_parameter_value';
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00072|  end if;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00073|  if opener <> service then
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00074|    raise exception 'os.desk_write: run.not_yours: another service opened this run' using errcode = 'OS001';
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00075|  end if;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00076|  perform j.id from os.jobs j where j.id = parent for no key update;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00077|  begin
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00078|    select a.part, a.actor into strict child, acting from os.fn_run_may_act(desk_write.run) a;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00079|  exception when sqlstate 'OS001' or invalid_parameter_value or insufficient_privilege then
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00080|    raise exception using errcode = sqlstate,
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00081|      message = pg_catalog.replace(sqlerrm, 'os.fn_run_may_act:', 'os.desk_write:');
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00082|  end;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00083|
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00084|  select r.agent_id is not null and j.owner_id = acting and p.kind not in ('check', 'walk')
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00085|    into strict owns_job
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00086|    from os.jobs j join os.runs r on r.job_id = j.id
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00087|    join os.parts p on p.job_id = j.id and p.id = r.part_id
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00088|   where j.id = parent and r.id = desk_write.run;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00089|  if desk_write.kind in ('plan', 'decision', 'spec') and not owns_job then
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00090|    raise exception 'os.desk_write: desk.not_the_owner: only the job owner may give these instructions'
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00091|      using errcode = 'OS001';
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00092|  end if;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00093|  -- Leave a missing entry or a different kind for the writer to judge in reference order.
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00094|  if desk_write.replaces is not null and desk_write.kind in ('result', 'handover', 'note', 'open_item') and exists (
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00095|    select 1 from os.desk_entries e join os.parts p on p.job_id = e.job_id and p.id = e.from_part_id
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00096|     where e.job_id = parent and e.number = desk_write.replaces and e.kind = desk_write.kind
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00097|       and e.from_part_id <> child
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00098|       and not (owns_job and desk_write.closes and (e.kind = 'open_item' or
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00099|                (e.kind = 'note' and p.kind not in ('check', 'walk'))))
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00100|  ) then
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00101|    raise exception 'os.desk_write: desk.not_yours: this part cannot change that line' using errcode = 'OS001';
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00102|  end if;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00103|
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00104|  target := case when desk_write.kind in ('result', 'handover') then child else desk_write.part end;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00105|  begin
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00106|    return os.fn_desk_write(parent, child, desk_write.run, acting, desk_write.request, desk_write.kind,
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00107|      target, desk_write.headline, desk_write.body, desk_write.replaces, desk_write.closes,
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00108|      desk_write.inputs, desk_write.places, desk_write.reasons);
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00109|  exception when sqlstate 'OS001' or invalid_parameter_value or insufficient_privilege then
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00110|    raise exception using errcode = sqlstate,
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00111|      message = pg_catalog.replace(sqlerrm, 'os.fn_desk_write:', 'os.desk_write:');
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00112|  end;
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00113|end
+function-body os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]) 00114|
 function-body os.engine_start() 00001|
 function-body os.engine_start() 00002|declare
 function-body os.engine_start() 00003|  service pg_catalog.uuid;
@@ -3499,7 +3550,7 @@ ledger 14 0014-what-stands-fixed.sql schema a0051a02507babbfe0fd79a40e4e7bbd0f75
 ledger 15 0015-what-the-system-tells.sql schema f7a6231cd70088721e7b221e070b78d14a53a8bdd1c80f93a2cee04d6f7467ad runner 1
 ledger 16 0016-jobs-parts-and-the-law.sql schema fd5d0f26ca17c6fc915e3d4ce4322bd01a05101e1dea9cf5110907ae84ab5d18 runner 1
 ledger 17 0017-runs-and-the-claim.sql schema ebf131795e379a05807ed24dfc2fafdfd232d3ad9ca40dbdafcaee46897a3d3d runner 1
-ledger 18 0018-the-desk.sql schema 2cb254398840b721659e518a467aa761b08a0fc640d04a5796674d6a5066a45c runner 1
+ledger 18 0018-the-desk.sql schema 9fcd7de5b884138eaeafe09ce710e1589f82de4017a5082956763deb03ff7539 runner 1
 ledger 2 0002-os.sql schema 5b814cb9fd1e86a0a7f68ae70c7938c86afc578f0964ffa2f8f0630de45a2d0f runner 1
 ledger 3 0003-definer-functions-closed.sql schema 3af9f1be460c727cc9ef75dc2eb5cd0ebd356806ee9d255ef7a2ee697642f72c runner 1
 ledger 4 0004-liveness.sql schema 25d7cecd04fc20ab7d6ae6755a3b4a445a065f7b8e4f4e525ed827ea3917df88 runner 1

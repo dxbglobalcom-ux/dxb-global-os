@@ -60,9 +60,9 @@
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
     "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
-    "foundation/tests/principals/expected/real.clean.rows.txt": "dadbb7f80bba5d21bba66bc0e433af70932f1ca5",
-    "foundation/tests/principals/expected/real.upgrade.difference.txt": "ed584ebb4dced1ad0a93d3f5d6a68716629cee5f",
-    "foundation/tests/principals/expected/real.upgraded.rows.txt": "ef816ef6685bfe08809ba29d9f48b318210f0509",
+    "foundation/tests/principals/expected/real.clean.rows.txt": "f7954bd6002bd3c79dd830e6675c597c6a68c4db",
+    "foundation/tests/principals/expected/real.upgrade.difference.txt": "a6397de060d130de8576a3c172a4113508e141b1",
+    "foundation/tests/principals/expected/real.upgraded.rows.txt": "fef09cb71ba42c543c9e28d87082ffc3d87d0d06",
     "foundation/tests/principals/fixtures/the-claims.ts": "3e2990e68e37a48a1c0a9556587a122b0305d7a7",
     "foundation/tests/principals/fixtures/the-comparison.ts": "6ddb45db3a67ee96e6ab4098bf5b44df01315761",
     "foundation/tests/principals/fixtures/the-principals.ts": "862f7e9c47741b52f8d36f2d992a4d282a1d51d0",
@@ -89,17 +89,17 @@
     "foundation/tests/shape/fixtures/the-owners-acts.ts": "d1440ad01b1d10681abd71343643af5befab74b5",
     "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
     "foundation/tests/shape/fixtures/the-shape.ts": "b086471f67eb4fea79c222bb06638e2334ad909a",
-    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "d367e866154377622ad84f6524c469d3bd5f4be7",
-    "foundation/tests/snapshot/expected/real.snapshot.txt": "f564ea4d64cc4f089e0f14646fd6b160e90a4053",
-    "foundation/tests/snapshot/fixtures/changes.ts": "702bed031bcbfcd0d54e872e4ff09b618c9e8338",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "f3ff5587572f5c0b0b83f5e342d4729a87d0b6f7",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "cc723ef3def433db537b3b0f3992ba4ed03ab894",
+    "foundation/tests/snapshot/fixtures/changes.ts": "96faf461e70901e06d9ce6df4291e94056907e33",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "44351e65e2fc66d165ae52100e9a652f4e549d34",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "e86bc8421e6a68f0721dec382476d20a5f562886",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "b5c0219398c506127e4573a8d797ce9ec3cd560a",
     "foundation/tests/upgrade/fixtures/a-repository.ts": "7f008d2f08401a310932b7e1359aa5f7bd9310d6",
     "foundation/tests/upgrade/fixtures/rows.sql": "a7cd48dcf6c6cd90cd21415e38d833edaf300c20",
-    "foundation/tests/upgrade/fixtures/the-roots.ts": "5f1f46e75db51c107391cbc5c5c67b4a1649edbf",
+    "foundation/tests/upgrade/fixtures/the-roots.ts": "0bc4a96fac4af540dedad271a1e3b5d357290943",
     "foundation/tests/upgrade/fixtures/the-rows-form.ts": "6ff045f60d8662aa57f0454d1e91da9952f2e0ca",
     "foundation/tests/upgrade/fixtures/the-rows-given.ts": "4dec541124a03736e3e7329d7aa215cb645385c7",
     "foundation/tests/upgrade/fixtures/the-rows.ts": "9697bd9194148028963f1c0163ff60f16e4f3b53",
@@ -128,13 +128,13 @@
     "foundation/tests/workers/expected/the-chain-at-file-11.snapshot.txt": "08de20c5b3ff07ffe51ec8e061f83abdd911906d",
     "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "7a485a0f431784f8c0daafbafdd1cbde0c5c7e31",
     "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
-    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "800b3eab212b2c2ff532b2805ba2e85990f11e5e",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "9eadb43a7108032b8504ed5d4e9ab50b1222adfc",
     "foundation/tests/workers/fixtures/the-workers.ts": "b0210826057562f7c02b2d0be71ed17795bce3ee",
     "foundation/tests/workers/the-agents-principal-on-a-fresh-instance.test.ts": "dc802231a1804547563f67156f044d1d40fcd995",
-    "foundation/tests/workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts": "b29a48b788156bac34ff67af550c4a4a592cf6ab",
+    "foundation/tests/workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts": "56034e46b88047db27b6716dce7e724b4b12cdb5",
     "foundation/tests/workers/the-menu-and-the-register-on-a-fresh-instance.test.ts": "2252a34b13a68a0c2fff682eb24827821b4f59f2",
-    "foundation/tests/workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts": "4fc9a2f6e6ecfae9e22b03bb4c9e0c71b82641e3",
-    "foundation/tests/workers/the-rows-that-stand-without-the-bench.test.ts": "80f3497bf710b45117605dcd0715ab744383298f",
+    "foundation/tests/workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts": "ee12f6f312e67ca1228b9d4fa4c57cc4d7c3c764",
+    "foundation/tests/workers/the-rows-that-stand-without-the-bench.test.ts": "2ab1918b76b5af2e109b4650a403a5b0660b398f",
     "foundation/tests/workers/who-works-on-a-fresh-instance.test.ts": "6f7d259650b7a5e5462e1ae25d2b8330ec8be4f2",
     "foundation/tests/workers/without-the-bench.test.ts": "dd7bc8bf465a06e8dad0cd0d7f27e1b267395da9",
     "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
@@ -158,7 +158,7 @@
       "suite": [
         "piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot is red at that check's line"
       ],
-      "name": "T3 red twin two: a copy of the whole root — every file of db/, in a temporary directory — whose 0012 differs from the true file in ONE place, its line 90: the rewritten check is added not valid (  end) not valid;); chain up --root <the copy> → CHAIN_GREEN applied=6 standing=17 functions=22 reference=4, exit 0 — the chain alone does not see it",
+      "name": "T3 red twin two: a copy of the whole root — every file of db/, in a temporary directory — whose 0012 differs from the true file in ONE place, its line 90: the rewritten check is added not valid (  end) not valid;); chain up --root <the copy> → CHAIN_GREEN applied=7 standing=18 functions=27 reference=4, exit 0 — the chain alone does not see it",
       "count": 1
     },
     {
@@ -262,7 +262,7 @@
       "suite": [
         "piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it"
       ],
-      "name": "T3 red twin one, after the true files: the snapshot equals today's committed text — snapshot --check foundation/tests/snapshot/expected/real.snapshot.txt → SNAPSHOT_EQUAL lines=2768, exit 0, and nothing else",
+      "name": "T3 red twin one, after the true files: the snapshot equals today's committed text — snapshot --check foundation/tests/snapshot/expected/real.snapshot.txt → SNAPSHOT_EQUAL lines=3717, exit 0, and nothing else",
       "count": 1
     },
     {
@@ -278,7 +278,7 @@
       "suite": [
         "piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it"
       ],
-      "name": "T3 red twin one, then the true files go up over it: chain up (the repository's db/, no --root) → CHAIN_GREEN applied=6 standing=17 functions=22 reference=4, exit 0",
+      "name": "T3 red twin one, then the true files go up over it: chain up (the repository's db/, no --root) → CHAIN_GREEN applied=7 standing=18 functions=27 reference=4, exit 0",
       "count": 1
     },
     {
@@ -422,7 +422,7 @@
       "suite": [
         "piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it"
       ],
-      "name": "T3 the delivery: chain up (the repository's db/, no --root) → CHAIN_GREEN applied=6 standing=17 functions=22 reference=4, exit 0 — the twelfth to seventeenth files applied over the rows that stand",
+      "name": "T3 the delivery: chain up (the repository's db/, no --root) → CHAIN_GREEN applied=7 standing=18 functions=27 reference=4, exit 0 — the twelfth to eighteenth files applied over the rows that stand",
       "count": 1
     },
     {
@@ -454,7 +454,7 @@
       "suite": [
         "piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it"
       ],
-      "name": "T3 the rows' text after the delivery differs from the text before in nothing but \"agent_id\": null as the last key of each principals' line, and the log's sequence the delivery brings (piece 19's 0015), never drawn: of the lines the two texts hold, those only before are exactly the six principals' lines as they stood, those only after exactly the same six lines each ending , \"agent_id\": null} and the line of os.events_id_seq at its start — every other line held by both; his sign-in said <bound> in both",
+      "name": "T3 the rows' text after the delivery differs from the text before in nothing but \"agent_id\": null as the last key of each principals' line, and the two sequences the delivery brings, never drawn: of the lines the two texts hold, those only before are exactly the six principals' lines as they stood, those only after exactly the same six lines each ending , \"agent_id\": null} and the lines of os.desk_reads_id_seq and os.events_id_seq at their start — every other line held by both; his sign-in said <bound> in both",
       "count": 1
     },
     {
@@ -462,7 +462,7 @@
       "suite": [
         "piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it"
       ],
-      "name": "T3 the snapshot equals the committed text: snapshot --check foundation/tests/snapshot/expected/real.snapshot.txt → SNAPSHOT_EQUAL lines=2768, exit 0, and nothing else — the delivery over rows leaves the database the clean build's",
+      "name": "T3 the snapshot equals the committed text: snapshot --check foundation/tests/snapshot/expected/real.snapshot.txt → SNAPSHOT_EQUAL lines=3717, exit 0, and nothing else — the delivery over rows leaves the database the clean build's",
       "count": 1
     },
     {
@@ -790,7 +790,7 @@
       "suite": [
         "piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written"
       ],
-      "name": "the real chain is seventeen schema files, twenty-two function files and four vocabularies: the set-up's chain up said CHAIN_GREEN applied=17 standing=17 functions=22 reference=4",
+      "name": "the real chain is eighteen schema files, twenty-seven function files and four vocabularies: the set-up's chain up said CHAIN_GREEN applied=18 standing=18 functions=27 reference=4",
       "count": 1
     },
     {

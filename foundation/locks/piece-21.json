@@ -91,7 +91,7 @@
     "foundation/tests/runs/cases/private-ends.ts": "777692f8927ea03e88098441f8112e7f7db2d5e5",
     "foundation/tests/runs/cases/rows.ts": "8e151ea070bd23f625c391e4cdc23f4298ed93e1",
     "foundation/tests/runs/cases/spending.ts": "984151525b8cdb7e33acda655ab1c065c55d6926",
-    "foundation/tests/runs/cases/structure.ts": "3f69673ae563f35f8599d4275031ce8e463231ad",
+    "foundation/tests/runs/cases/structure.ts": "6e8d36c11423b40346d0320de9a40c1affd4a384",
     "foundation/tests/runs/five-workers.test.ts": "117941e0599291f7df3ccb63363503a2004abac5",
     "foundation/tests/runs/fixtures/explanation.ts": "3f5c84f0688ca36684da6bb501514cc2e5477da7",
     "foundation/tests/runs/fixtures/instance.ts": "155ad88cb0d6cf02dac06962f8161fbea48690d5",
@@ -114,15 +114,15 @@
     "foundation/tests/shape/fixtures/the-owners-acts.ts": "d1440ad01b1d10681abd71343643af5befab74b5",
     "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
     "foundation/tests/shape/fixtures/the-shape.ts": "b086471f67eb4fea79c222bb06638e2334ad909a",
-    "foundation/tests/snapshot/fixtures/changes.ts": "702bed031bcbfcd0d54e872e4ff09b618c9e8338",
+    "foundation/tests/snapshot/fixtures/changes.ts": "96faf461e70901e06d9ce6df4291e94056907e33",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "44351e65e2fc66d165ae52100e9a652f4e549d34",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "e86bc8421e6a68f0721dec382476d20a5f562886",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "7a485a0f431784f8c0daafbafdd1cbde0c5c7e31",
     "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
-    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "800b3eab212b2c2ff532b2805ba2e85990f11e5e",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "9eadb43a7108032b8504ed5d4e9ab50b1222adfc",
     "foundation/tests/workers/fixtures/the-workers.ts": "b0210826057562f7c02b2d0be71ed17795bce3ee",
     "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
     "pnpm-lock.yaml": "13238157cfea59be323e9737ee344eb404d24d49",
@@ -1489,7 +1489,7 @@
       "suite": [
         "piece 21 — runs, attempts and the claim"
       ],
-      "name": "R Every reference is immediate and RESTRICT, primary and unique pairs",
+      "name": "R Every reference is immediate and RESTRICT, primary and unique keys including the run's job and part",
       "count": 1
     },
     {

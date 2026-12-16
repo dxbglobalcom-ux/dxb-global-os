@@ -565,7 +565,7 @@ constraint os.desk_inputs desk_inputs_words_check type c deferrable f deferred f
 constraint os.desk_reads desk_reads_entry_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, entry) REFERENCES os.desk_entries(job_id, number) ON DELETE RESTRICT
 constraint os.desk_reads desk_reads_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
 constraint os.desk_reads desk_reads_run_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, part_id, run_id) REFERENCES os.runs(job_id, part_id, id) ON DELETE RESTRICT
-constraint os.desk_reads desk_reads_shape_check type c deferrable f deferred f validated t def CHECK ((((entry IS NOT NULL) = (what = 'entry'::text)) AND ((section IS NOT NULL) = (what = 'headlines'::text)) AND ((budget IS NOT NULL) = (what = 'slice'::text)) AND ((left_out IS NOT NULL) = (what = 'slice'::text)) AND (id >= 0) AND (desk_at >= 0) AND (entries >= 0) AND (characters >= 0) AND ((entry IS NULL) OR ((entry >= 0) AND (entry <= desk_at))) AND ((section IS NULL) OR (section = ANY (ARRAY['spec'::text, 'brief'::text, 'decision'::text, 'plan'::text, 'handover'::text, 'check_note'::text, 'input'::text, 'own_result'::text, 'note'::text, 'open_item'::text, 'result'::text, 'all'::text]))) AND ((budget IS NULL) OR (budget >= 0)) AND ((left_out IS NULL) OR (left_out >= 0))))
+constraint os.desk_reads desk_reads_shape_check type c deferrable f deferred f validated t def CHECK ((((entry IS NOT NULL) = (what = 'entry'::text)) AND ((section IS NOT NULL) = (what = 'headlines'::text)) AND ((budget IS NOT NULL) = (what = 'slice'::text)) AND ((left_out IS NOT NULL) = (what = 'slice'::text)) AND (id >= 0) AND (desk_at >= 0) AND (entries >= 0) AND (characters >= 0) AND ((entry IS NULL) OR ((entry >= 0) AND (entry <= desk_at))) AND ((section IS NULL) OR (section = ANY (ARRAY['spec'::text, 'brief'::text, 'decision'::text, 'plan'::text, 'handover'::text, 'check_note'::text, 'input'::text, 'own_result'::text, 'own_note'::text, 'note'::text, 'open_item'::text, 'result'::text, 'all'::text]))) AND ((budget IS NULL) OR (budget >= 0)) AND ((left_out IS NULL) OR (left_out >= 0))))
 constraint os.desk_reads desk_reads_time_check type c deferrable f deferred f validated t def CHECK (isfinite(read_at))
 constraint os.desk_reads desk_reads_what_check type c deferrable f deferred f validated t def CHECK ((what = ANY (ARRAY['slice'::text, 'headlines'::text, 'entry'::text])))
 constraint os.engines engines_life_check type c deferrable f deferred f validated t def CHECK ((life > 0))
@@ -1760,7 +1760,7 @@ ledger 14 0014-what-stands-fixed.sql schema a0051a02507babbfe0fd79a40e4e7bbd0f75
 ledger 15 0015-what-the-system-tells.sql schema f7a6231cd70088721e7b221e070b78d14a53a8bdd1c80f93a2cee04d6f7467ad runner 1
 ledger 16 0016-jobs-parts-and-the-law.sql schema fd5d0f26ca17c6fc915e3d4ce4322bd01a05101e1dea9cf5110907ae84ab5d18 runner 1
 ledger 17 0017-runs-and-the-claim.sql schema ebf131795e379a05807ed24dfc2fafdfd232d3ad9ca40dbdafcaee46897a3d3d runner 1
-ledger 18 0018-the-desk.sql schema 2cb254398840b721659e518a467aa761b08a0fc640d04a5796674d6a5066a45c runner 1
+ledger 18 0018-the-desk.sql schema 9fcd7de5b884138eaeafe09ce710e1589f82de4017a5082956763deb03ff7539 runner 1
 ledger 19 9003-inside.sql schema 13a3302273963eb8556b39a167fdad49fb0a448839ef2daeb595455e45be9560 runner 1
 ledger 2 0002-os.sql schema 5b814cb9fd1e86a0a7f68ae70c7938c86afc578f0964ffa2f8f0630de45a2d0f runner 1
 ledger 20 9004-outside.sql schema bd7fbc6021beec85907e9cdbf3e84ceca8e4e1f3db47648a68fb66db9a538eed runner 1

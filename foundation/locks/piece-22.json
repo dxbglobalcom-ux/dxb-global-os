@@ -49,27 +49,29 @@
     "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
     "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
     "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
-    "foundation/tests/desk/cases/budget.ts": "40d8dc6144717690e3d20cf8179e5a3c5f443cab",
-    "foundation/tests/desk/cases/doors.ts": "a24a1a3bb98e1f5e91364347f3f0ffe1638f17b2",
-    "foundation/tests/desk/cases/expired.ts": "8a09b754810a6606ed455db845903805371b1a9e",
-    "foundation/tests/desk/cases/pages.ts": "3be1d946254d1b4167f74e0704e7883930d90821",
+    "foundation/tests/desk/cases/budget.ts": "86570cf422ae199ba2b0778e47a89e57e5d298f1",
+    "foundation/tests/desk/cases/doors.ts": "1924794e340ecd41a36c4455bef55b15af14afc7",
+    "foundation/tests/desk/cases/expired.ts": "ac34b9f365f4897d30e7398470e0c79d9b0594b7",
+    "foundation/tests/desk/cases/history.ts": "d69c9be9269facdc5771908e6b594b044ecdbd5d",
+    "foundation/tests/desk/cases/notes.ts": "8a6b3c762d1074bbc21e3e55fd2b372067356ea6",
+    "foundation/tests/desk/cases/pages.ts": "f2a41c7174417f6865ef5852889426742d825e39",
     "foundation/tests/desk/cases/permissions.ts": "0a0349f5dd7bb4e6aebb686b647628e7b8ad4425",
     "foundation/tests/desk/cases/races-claim.ts": "3b9a1f853a920cd5ea7e0df475cae766404d5abd",
-    "foundation/tests/desk/cases/races-read.ts": "edd54a3c560096a7f1f82f6f37cd0711d9df4a83",
+    "foundation/tests/desk/cases/races-read.ts": "698f4bfa6037934fe152254edecfa48fcd83075a",
     "foundation/tests/desk/cases/races.ts": "035f805c685a0fb61e30211499bcb41a207b9547",
-    "foundation/tests/desk/cases/requests.ts": "f717b3fa526c442414295d5881b33c19378210f1",
+    "foundation/tests/desk/cases/requests.ts": "38aaa977613a515ff1fd06efa5f9bf32b4092544",
     "foundation/tests/desk/cases/rows-catalogue.ts": "83c1ac5d99e82e08006bc1c4b1c4b5aec5640da9",
-    "foundation/tests/desk/cases/rows.ts": "781c7ab6ac8d1ce2c1ba88555962d4b5d61808aa",
-    "foundation/tests/desk/cases/separation.ts": "c0bec1627de1d881cb14b956e689037abe775b9d",
-    "foundation/tests/desk/cases/slice.ts": "4961001bcfbd4ea40f53d03df125a1440f48586e",
+    "foundation/tests/desk/cases/rows.ts": "62bb9d75a47aa0f161020ab6976179d42eec180b",
+    "foundation/tests/desk/cases/separation.ts": "5053c043545ed0e4de84d43dac94affc6749effc",
+    "foundation/tests/desk/cases/slice.ts": "e0d1895d6cb239bc7f1bdbc1cc35f733d7371baa",
     "foundation/tests/desk/cases/validation.ts": "537cabe44e3eeba38ad26b32f49290145e392172",
     "foundation/tests/desk/cases/writers.ts": "6fa5feeae60d0d10d4018a257c2820ef1c59eb31",
-    "foundation/tests/desk/fixtures/barrier.ts": "4209d58743114ea9bd643b21642fc4bea98cabc2",
+    "foundation/tests/desk/fixtures/barrier.ts": "1fce3ca982672457cb663b01709b2e95c7942c8b",
     "foundation/tests/desk/fixtures/desk.ts": "e6dc75d0923bb0567429570e2f160f81596cadde",
-    "foundation/tests/desk/fixtures/slice.ts": "60b3669c4de0fb9b81ffd6a1e0f0224957de9692",
+    "foundation/tests/desk/fixtures/slice.ts": "51c5d406d6143bb9f4704c8d99326521775185af",
     "foundation/tests/desk/fixtures/source.ts": "f0631f56fa530a47adf772e11d84472045bb7db2",
-    "foundation/tests/desk/on-a-fresh-instance.test.ts": "b056fb7b3f0bc94f38022cec07527bf5463a6a0c",
-    "foundation/tests/desk/very-large-desk.test.ts": "21975744249f5d389f4581b97229ec8a16a9dc88",
+    "foundation/tests/desk/on-a-fresh-instance.test.ts": "2ae14758cc9ef556bd2ef7a08332373e7ebc675a",
+    "foundation/tests/desk/very-large-desk.test.ts": "c342df7409e82fc5f648aef067f60804a8fcfc33",
     "foundation/tests/desk/without-the-bench.test.ts": "1c03b57b5698c4177ef0a435af51f2d3a9cbb38f",
     "foundation/tests/fixed/fixtures/one-row-of-each.ts": "f56cc77b3c5e88e781b8f43829eaa117f3fbb01c",
     "foundation/tests/fixed/fixtures/reading-the-catalogue.ts": "41252cc9b5fc98d68090ebeb7e191f031929e6c4",
@@ -112,15 +114,15 @@
     "foundation/tests/shape/fixtures/the-owners-acts.ts": "d1440ad01b1d10681abd71343643af5befab74b5",
     "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
     "foundation/tests/shape/fixtures/the-shape.ts": "b086471f67eb4fea79c222bb06638e2334ad909a",
-    "foundation/tests/snapshot/fixtures/changes.ts": "702bed031bcbfcd0d54e872e4ff09b618c9e8338",
+    "foundation/tests/snapshot/fixtures/changes.ts": "96faf461e70901e06d9ce6df4291e94056907e33",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "44351e65e2fc66d165ae52100e9a652f4e549d34",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "e86bc8421e6a68f0721dec382476d20a5f562886",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "7a485a0f431784f8c0daafbafdd1cbde0c5c7e31",
     "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
-    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "800b3eab212b2c2ff532b2805ba2e85990f11e5e",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "9eadb43a7108032b8504ed5d4e9ab50b1222adfc",
     "foundation/tests/workers/fixtures/the-workers.ts": "b0210826057562f7c02b2d0be71ed17795bce3ee",
     "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
     "pnpm-lock.yaml": "13238157cfea59be323e9737ee344eb404d24d49",
@@ -607,6 +609,14 @@
       "suite": [
         "piece 22 — the desk"
       ],
+      "name": "C desk_headlines refuses another service's run while its job is locked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/desk/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 22 — the desk"
+      ],
       "name": "C desk_headlines waits on jobs across a restart, holder commit",
       "count": 1
     },
@@ -639,6 +649,14 @@
       "suite": [
         "piece 22 — the desk"
       ],
+      "name": "C desk_open refuses another service's run while its job is locked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/desk/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 22 — the desk"
+      ],
       "name": "C desk_open waits on jobs across a restart, holder commit",
       "count": 1
     },
@@ -655,6 +673,14 @@
       "suite": [
         "piece 22 — the desk"
       ],
+      "name": "C desk_read refuses another service's run while its job is locked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/desk/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 22 — the desk"
+      ],
       "name": "C desk_read waits on jobs across a restart, holder commit",
       "count": 1
     },
@@ -664,6 +690,14 @@
         "piece 22 — the desk"
       ],
       "name": "C desk_read waits on jobs across a restart, holder rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/desk/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 22 — the desk"
+      ],
+      "name": "C desk_write refuses another service's run while its job is locked",
       "count": 1
     },
     {
@@ -784,6 +818,38 @@
         "piece 22 — the desk"
       ],
       "name": "D Different jobs of one client",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/desk/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 22 — the desk"
+      ],
+      "name": "D Equal numbers, separate replacements across company and client",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/desk/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 22 — the desk"
+      ],
+      "name": "D Equal numbers, separate replacements across different clients",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/desk/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 22 — the desk"
+      ],
+      "name": "D Equal numbers, separate replacements across different companies",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/desk/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 22 — the desk"
+      ],
+      "name": "D Equal numbers, separate replacements across one client",
       "count": 1
     },
     {
@@ -1191,6 +1257,14 @@
       "suite": [
         "piece 22 — the desk"
       ],
+      "name": "S A later run by number takes away standing even when its clock goes backwards",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/desk/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 22 — the desk"
+      ],
       "name": "S A left-out input cannot give its body in the later result row",
       "count": 1
     },
@@ -1207,7 +1281,31 @@
       "suite": [
         "piece 22 — the desk"
       ],
-      "name": "S All eleven sections in order, live lines, direct needs and inputs in spec order",
+      "name": "S After rework the next check run closes the note handed to it in own_note",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/desk/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 22 — the desk"
+      ],
+      "name": "S After rework the next walk run closes the note handed to it in own_note",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/desk/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 22 — the desk"
+      ],
+      "name": "S After rework the next work run closes the note handed to it in own_note",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/desk/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 22 — the desk"
+      ],
+      "name": "S All twelve sections in order, live lines, direct needs and inputs in spec order",
       "count": 1
     },
     {
@@ -1263,6 +1361,14 @@
       "suite": [
         "piece 22 — the desk"
       ],
+      "name": "S Fifty hidden handovers leave room for a decision and stay private after replacement",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/desk/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 22 — the desk"
+      ],
       "name": "S Handover and result after broken retain their outcome",
       "count": 1
     },
@@ -1280,6 +1386,22 @@
         "piece 22 — the desk"
       ],
       "name": "S Handover and result after lost retain their outcome",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/desk/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 22 — the desk"
+      ],
+      "name": "S Last page reports the new desk_at after a decision changes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/desk/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 22 — the desk"
+      ],
+      "name": "S Last page reports the new desk_at after a plan changes",
       "count": 1
     },
     {
@@ -1320,6 +1442,14 @@
         "piece 22 — the desk"
       ],
       "name": "S Only owner slices include open items, even when the service owns the job",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/desk/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 22 — the desk"
+      ],
+      "name": "S Opening the same entry before and after an unrelated write reports the current desk_at",
       "count": 1
     },
     {
@@ -1432,6 +1562,14 @@
         "piece 22 — the desk"
       ],
       "name": "T Handover inputs stop at both kinds of check after existence is judged",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/desk/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 22 — the desk"
+      ],
+      "name": "T Inner writer refuses a second first brief with desk.one_stands",
       "count": 1
     },
     {

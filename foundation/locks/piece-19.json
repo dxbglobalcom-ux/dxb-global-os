@@ -72,6 +72,11 @@
     "foundation/tests/fixed/fixtures/the-root.ts": "f4dfafb970a08ea62920a158c77d0f519490e5af",
     "foundation/tests/fixed/what-stands-fixed-on-a-fresh-instance.test.ts": "69347c48c2c07f6a91fe46ae82c099a9400aeffe",
     "foundation/tests/fixed/without-the-bench.test.ts": "dc33485ff35dd7057e01f06e5a45286bd1f8dc97",
+    "foundation/tests/law/fixtures/evidence.ts": "3aea214122c238534cd59851c29cda5a0ddab201",
+    "foundation/tests/law/fixtures/moves.ts": "88eb20bce6a207cc00447083afe455dabb65cff5",
+    "foundation/tests/law/fixtures/owner-run.ts": "30c5c9ecaf5419896193b3e83a295e0d15012692",
+    "foundation/tests/law/fixtures/source.ts": "ba20dd8ec1805f2c6a76ccfef83c0d4e2cde8a99",
+    "foundation/tests/law/fixtures/work.ts": "07713b6587b1f73ce478959cb92882fa6ae4b1d6",
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
     "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
@@ -88,6 +93,10 @@
     "foundation/tests/roles/fixtures/tcp-logins.ts": "dc5f5391f93b3ba8b70619b1dae6ebfe0fb0ff7c",
     "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
     "foundation/tests/roles/fixtures/the-run.ts": "365a3c6d83e4ac1b302d43ff520784a410e55132",
+    "foundation/tests/runs/fixtures/explanation.ts": "3f5c84f0688ca36684da6bb501514cc2e5477da7",
+    "foundation/tests/runs/fixtures/instance.ts": "155ad88cb0d6cf02dac06962f8161fbea48690d5",
+    "foundation/tests/runs/fixtures/source.ts": "d833ebfa1da8b2a61debde5a05c9e5c3abc404f5",
+    "foundation/tests/runs/fixtures/stage.ts": "c4de2f4012d9d81cd04fc9c1a8e7832b4f6e01ae",
     "foundation/tests/separation/expected/real.separation.txt": "e1dcb0ccc37eeac7e7f52fdf0ad131df9071bff9",
     "foundation/tests/separation/fixtures/attempts-catalogue.ts": "c5101873e1d89412a228ea2fe90c15f6175e2682",
     "foundation/tests/separation/fixtures/attempts-cells.ts": "8e0074a29139d69404fa66ae7ee81d65185a45b3",
@@ -104,11 +113,11 @@
     "foundation/tests/shape/fixtures/the-owners-acts.ts": "d1440ad01b1d10681abd71343643af5befab74b5",
     "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
     "foundation/tests/shape/fixtures/the-shape.ts": "b086471f67eb4fea79c222bb06638e2334ad909a",
-    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "d367e866154377622ad84f6524c469d3bd5f4be7",
-    "foundation/tests/snapshot/expected/real.snapshot.txt": "f564ea4d64cc4f089e0f14646fd6b160e90a4053",
-    "foundation/tests/snapshot/fixtures/changes.ts": "702bed031bcbfcd0d54e872e4ff09b618c9e8338",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "f3ff5587572f5c0b0b83f5e342d4729a87d0b6f7",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "cc723ef3def433db537b3b0f3992ba4ed03ab894",
+    "foundation/tests/snapshot/fixtures/changes.ts": "96faf461e70901e06d9ce6df4291e94056907e33",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "44351e65e2fc66d165ae52100e9a652f4e549d34",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "e86bc8421e6a68f0721dec382476d20a5f562886",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/tells/cases/a-burst.ts": "ada969be74ab6f6beafd0de6baa6e20e74b92721",
@@ -120,7 +129,7 @@
     "foundation/tests/tells/cases/delivery.ts": "5c04999800f06d68d1bbee357f6c1e101d88efb0",
     "foundation/tests/tells/cases/nobody-but-the-owner.ts": "00d7ba15b79123af2dd75ae8911aca6bbd43d1e8",
     "foundation/tests/tells/cases/the-catalogue.ts": "141c1be76583c8d22e457a120c1a0e27a581d13c",
-    "foundation/tests/tells/cases/the-log-kept.ts": "1f718eed6e260091b69bace62cb4d050f45fa079",
+    "foundation/tests/tells/cases/the-log-kept.ts": "2fa5bcff9915288ec2b4306f27da2854b993398c",
     "foundation/tests/tells/cases/the-triggers.ts": "e1c81fa6e000c0265a334709a2d11616fdc34a08",
     "foundation/tests/tells/cases/the-writer.ts": "bdfd6032ac5b06f1f7e613afb0e5221934ca8c0e",
     "foundation/tests/tells/cases/what-the-owner-can-still-do.ts": "a10d835e5edd8e207e5358bf40c4093b56e27b7d",
@@ -134,11 +143,12 @@
     "foundation/tests/tells/fixtures/the-root.ts": "bdce158fbe3d24d16f67a436f2a9fb63c13fd996",
     "foundation/tests/tells/fixtures/the-rows.ts": "5d98e49cbd66f4d72d9961387fa7619b8b5cd6ac",
     "foundation/tests/tells/fixtures/the-writer.ts": "c7ddf76c9cbd8a0b1e8d23ca22844c56154dd15d",
-    "foundation/tests/tells/the-claim-over-file-sixteen-on-a-fresh-instance.test.ts": "04e217aead4ab9d94fd2e1e60169199f2149f1dd",
-    "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts": "18dee3c915771ec1356ec5b24f40aef69b47fdf3",
+    "foundation/tests/tells/the-claim-over-file-sixteen-on-a-fresh-instance.test.ts": "1fa7d4a62572560b0e1fcc60840067503111a73d",
+    "foundation/tests/tells/the-desk-over-file-seventeen-on-a-fresh-instance.test.ts": "8c87b7a2de2e008293a7ce980b0029ddd573355c",
+    "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts": "e66f2d9a704820b9d4215747b1e7f6936de3007d",
     "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts": "c2611ac898549ab538c78d32a6efb2c26d0c65b1",
     "foundation/tests/tells/what-the-system-tells-on-a-fresh-instance.test.ts": "c89c200c9887af00af01e8f1e6830337e57db42e",
-    "foundation/tests/tells/without-the-bench.test.ts": "eb87f94cffaf4034577f23d328b0e9f3869943e2",
+    "foundation/tests/tells/without-the-bench.test.ts": "d9c320d6a6dd216aee5fa7c48b8c5ceccaac8dab",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tests/workers/cases/no-session-is-answered-an-agents-row.ts": "c3720955a15501878c59aaaefd2d4bea6bcbcbc6",
     "foundation/tests/workers/cases/nobody-but-the-owner-over-every-login.ts": "5c8be67a21217fc96b3a210f2198a65b54043350",
@@ -161,7 +171,7 @@
     "foundation/tests/workers/cases/what-stays-open.ts": "8a2becec714b94a49558276174cd4933191944b8",
     "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "7a485a0f431784f8c0daafbafdd1cbde0c5c7e31",
     "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
-    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "800b3eab212b2c2ff532b2805ba2e85990f11e5e",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "9eadb43a7108032b8504ed5d4e9ab50b1222adfc",
     "foundation/tests/workers/fixtures/the-workers.ts": "b0210826057562f7c02b2d0be71ed17795bce3ee",
     "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
     "pnpm-lock.yaml": "13238157cfea59be323e9737ee344eb404d24d49",
@@ -382,7 +392,7 @@
     {
       "file": "foundation/tests/tells/the-claim-over-file-sixteen-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 21 — file 17 over a part and its events at file 16"
+        "piece 21 — files 17 and 18 over a part and its events at file 16"
       ],
       "name": "M a working part refuses 0017 at that file, leaving the ledger, catalogue, rows and sequence unchanged",
       "count": 1
@@ -390,31 +400,47 @@
     {
       "file": "foundation/tests/tells/the-claim-over-file-sixteen-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 21 — file 17 over a part and its events at file 16"
+        "piece 21 — files 17 and 18 over a part and its events at file 16"
       ],
-      "name": "M the old door returns the part to ready, 0017 gives it 0 and 3, every earlier event has no run and nothing else moves",
+      "name": "M the old door returns the part to ready, 0017 gives it 0 and 3, every earlier event has no run and 0018 adds only the undrawn sequence to the rows text",
       "count": 1
     },
     {
       "file": "foundation/tests/tells/the-claim-over-file-sixteen-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 21 — file 17 over a part and its events at file 16"
+        "piece 21 — files 17 and 18 over a part and its events at file 16"
       ],
       "name": "fresh instance, file 16 with its own doors, a routed job and a working part",
       "count": 1
     },
     {
-      "file": "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts",
+      "file": "foundation/tests/tells/the-desk-over-file-seventeen-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 20 — files 16 and 17 over committed events and alerts at file 15"
+        "piece 22 — file 18 over a run claimed at file 17"
       ],
-      "name": "M upgrade over rows — two committed events, one with a client, and both alerts survive CHAIN_GREEN applied=2 standing=17 functions=22 reference=4, job, part and run absent, own derived, one new signature",
+      "name": "M 0018 adds the desk over an open run without rewriting it or changing any earlier row or sequence",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/tells/the-desk-over-file-seventeen-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 22 — file 18 over a run claimed at file 17"
+      ],
+      "name": "fresh instance, file 17 with its own doors and four logins",
       "count": 1
     },
     {
       "file": "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 20 — files 16 and 17 over committed events and alerts at file 15"
+        "piece 20 — files 16 through 18 over committed events and alerts at file 15"
+      ],
+      "name": "M upgrade over rows — two committed events, one with a client, and both alerts survive CHAIN_GREEN applied=3 standing=18 functions=27 reference=4, job, part and run absent, own derived, one new signature",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — files 16 through 18 over committed events and alerts at file 15"
       ],
       "name": "T4.3 at file 15 the catalogue is empty and equal to its file — CHAIN_GREEN applied=15 standing=15 reference=4. A word written inside a transaction appears and rolls back",
       "count": 1
@@ -422,7 +448,7 @@
     {
       "file": "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 20 — files 16 and 17 over committed events and alerts at file 15"
+        "piece 20 — files 16 through 18 over committed events and alerts at file 15"
       ],
       "name": "down → INSTANCE_DOWN",
       "count": 1
@@ -430,7 +456,7 @@
     {
       "file": "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 20 — files 16 and 17 over committed events and alerts at file 15"
+        "piece 20 — files 16 through 18 over committed events and alerts at file 15"
       ],
       "name": "fresh makes an instance: INSTANCE_UP, listed",
       "count": 1
