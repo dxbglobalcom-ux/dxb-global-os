@@ -97,7 +97,7 @@ Earlier days: `.planning/STATE-ARCHIVE.md` § "Moved out of STATE.md on 2026-11-
 
 ## Next
 
-00000. (2026-12-16, the foundation) Next is piece 23, memory's door and the plain store (`stage-1/BUILD.md` §6; what earlier pieces hand it: §11): its contract first, with the piece's weight said there. Grouping starts with the ordinary pieces. Still owed to him: a small three-sided trial for the comparison (Opus, Astra, Fable on one small test job, the work shown as A, B, C).
+00000. (2026-12-16, the foundation) Next is piece 23, memory's door and the plain store (`stage-1/BUILD.md` §6; what earlier pieces hand it: §11): its contract first, with the piece's weight said there (the hand-over: `work/jobs/20261117-temel/stage-1/DEVIR-2026-12-16-c.md`). Grouping starts with the ordinary pieces. Still owed to him: a small three-sided trial for the comparison (Opus, Astra, Fable on one small test job, the work shown as A, B, C).
 
 000w3. (2026-12-15) The web office's plan of 2026-12-10 is set aside on his word <!-- CEO-OK: web-office-plan-set-aside-until-fable-and-astra-work-it-2026-12-15 -->: Opus 5.5 wrote it, Sol audited it, Astra never worked it. When he opens it, Fable and Astra rework it from `work/jobs/20261210-web-studio-sistemi/PLAN.md`; its four questions, prices and spending come to him with the reworked plan, not before.
 
