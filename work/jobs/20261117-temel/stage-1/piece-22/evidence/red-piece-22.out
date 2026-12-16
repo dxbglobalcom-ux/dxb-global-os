@@ -1,0 +1,185 @@
+JUDGE extracted lock=a65b357fd1ebb242faf8557247ed106c40edf256
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C A claim passes a writer for the second job, writer commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C A claim passes a writer for the second job, writer rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C A spec against its own part's claim, claim first, commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C A spec against its own part's claim, claim first, rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C A spec against its own part's claim, spec first, commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C A spec against its own part's claim, spec first, rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Five writers and a sixth claiming, claim first, commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Five writers and a sixth claiming, claim first, rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Five writers and a sixth claiming, write first, commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Five writers and a sixth claiming, write first, rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_headlines before write, one run, first commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_headlines before write, one run, first rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_headlines before write, two runs, first commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_headlines before write, two runs, first rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_open before write, one run, first commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_open before write, one run, first rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_open before write, two runs, first commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_open before write, two runs, first rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_read before write, one run, first commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_read before write, one run, first rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_read before write, two runs, first commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, desk_read before write, two runs, first rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_headlines, one run, first commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_headlines, one run, first rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_headlines, two runs, first commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_headlines, two runs, first rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_open, one run, first commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_open, one run, first rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_open, two runs, first commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_open, two runs, first rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_read, one run, first commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_read, one run, first rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_read, two runs, first commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Plan change, write before desk_read, two runs, first rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C The only job held by a writer gives again at the bound, writer commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C The only job held by a writer gives again at the bound, writer rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, decision forty, alpha first, commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, decision forty, alpha first, rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, decision forty, beta first, commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, decision forty, beta first, rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, first number, alpha first, commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, first number, alpha first, rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, first number, beta first, commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, first number, beta first, rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, one plan, alpha first, commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, one plan, alpha first, rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, one plan, beta first, commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, one plan, beta first, rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, same request with new words, alpha first, commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, same request with new words, alpha first, rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, same request with new words, beta first, commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, same request with new words, beta first, rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, same request, alpha first, commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, same request, alpha first, rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, same request, beta first, commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C Two writers, same request, beta first, rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C cancellation before write, first commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C cancellation before write, first rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_headlines waits on jobs across a restart, holder commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_headlines waits on jobs across a restart, holder rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_open asks for the writer's uncommitted number, writer commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_open asks for the writer's uncommitted number, writer rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_open waits on jobs across a restart, holder commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_open waits on jobs across a restart, holder rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_read waits on jobs across a restart, holder commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_read waits on jobs across a restart, holder rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_write waits on jobs across a restart, holder commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C desk_write waits on jobs across a restart, holder rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C fourth sweep before write, first commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C fourth sweep before write, first rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C owner change before write, first commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C owner change before write, first rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C write before cancellation, first commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C write before cancellation, first rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C write before fourth sweep, first commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C write before fourth sweep, first rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C write before owner change, first commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > C write before owner change, first rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > D Company work beside a client's job
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > D Different companies
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > D Different jobs of one client
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > D Same company, different clients
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E A lost run cannot replay its request or replace its successor's result
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E All four doors refuse an ended run or one no row holds
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E Four doors refuse an open run from an earlier life before any sweep
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E Four doors refuse an open run whose job is cancelled
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E Four doors refuse an open run whose job is failed
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E Four doors refuse suspension, job end precedes it and a restart precedes both
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E Owner writes another service's live run, all four doors refuse it even after it ends
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_headlines can still act after a restart rolled back during its wait
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_headlines waits on runs across a restart, holder commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_headlines waits on runs across a restart, holder rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_open can still act after a restart rolled back during its wait
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_open waits on runs across a restart, holder commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_open waits on runs across a restart, holder rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_read can still act after a restart rolled back during its wait
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_read waits on runs across a restart, holder commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_read waits on runs across a restart, holder rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_write can still act after a restart rolled back during its wait
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_write waits on runs across a restart, holder commit
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > E desk_write waits on runs across a restart, holder rollback
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > P Five signatures and ordered answers
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > P Four real logins are refused at the schema, table or private function
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > P One write and three reads with PUBLIC denied advisory locks and pg_notify
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > P Only os_engine can execute the four doors, no grant on the fifth or the tables
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > P Shape before isolation before actor before run lookup at all four doors
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > P Signed-in HTTP gets 403 42501 at each named function and table
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R A replacement line never branches, loops, changes desk, kind or part, or continues after closing
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R All references are immediate RESTRICT, with the primary and unique keys
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R Columns, generated fields, identity, three partial indexes and always-on keepers
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R Entry identity, finite time, actor, job, part and run scope
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R Input ordinals, older entries, uniqueness and same-desk references
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R No catalogue check answers unknown on any combination of nullable fields
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R Owner update, delete and three-table truncate meet the first named keeper
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R Read shapes, section vocabulary, optional pairs, counts, time and references
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R body — Unicode edges, controls, joined emoji and visibility
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R brief with and without part, run, body and closing successor
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R decision with and without part, run, body and closing successor
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R handover with and without part, run, body and closing successor
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R headline — Unicode edges, controls, joined emoji and visibility
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R note with and without part, run, body and closing successor
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R open_item with and without part, run, body and closing successor
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R place — Unicode edges, controls, joined emoji and visibility
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R plan with and without part, run, body and closing successor
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R result with and without part, run, body and closing successor
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R spec with and without part, run, body and closing successor
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > R why — Unicode edges, controls, joined emoji and visibility
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S A held input body stays held when a later row has room for it
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S A left-out input cannot give its body in the later result row
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S A result taken back keeps its outcome and loses standing everywhere
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S All eleven sections in order, live lines, direct needs and inputs in spec order
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S An input pays for its own place and reason as well as the next input
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S An older check yields exactly the room of the newest twenty-five
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Budget H includes the later input words, with a body at the last character and one past
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Each section on its own minimal desk
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Empty desk, budget endpoints, invalid sections, cursors and entry numbers
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Empty desk, empty page and rollback of each reading
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Handover and result after broken retain their outcome
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Handover and result after done retain their outcome
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Handover and result after lost retain their outcome
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Maker history withheld, own history and maker result visible to check
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Maker history withheld, own history and maker result visible to walk
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Odd half leaves room past a skipped headline for the shorter one behind it
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Old inputs name their original, last successor and closure without stale bodies
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Only owner slices include open items, even when the service owns the job
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in all
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in decision
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in note
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in open_item
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Sheltered M holds back one more character and frees the later rows
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > S Sheltered M leaves exactly 7840 for the spec
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T A blocked send times out without losing the spec or inputs
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T A new owner takes over the plan, decision and spec, including on retry
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T A planted 42501 at the inner insert names os.desk_write
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Arrays are all present, one-based, flat, aligned and name distinct inputs
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Cancellation during the send undoes the spec and inputs
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Character limits, joined emoji and a hundred thousand letter brief
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Forty decisions, replacement at capacity, withdrawal and reuse of the slot
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Handover inputs stop at both kinds of check after existence is judged
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Inner writer waits on the job and numbers a birth after the committed write
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Later runs of the same part replace and close the open item
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Later runs of the same part replace and close the ordinary note
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Later runs of the same part replace the handover
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T One request, one private look, rollback, retry and changed words
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Only the author part settles a check note on its next run
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Only the author part settles a walk note on its next run
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Owner may settle but never rewrite another part's ordinary note or open item
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Owner powers and personal lines for checker
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Owner powers and personal lines for owner on check
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Owner powers and personal lines for owner on walk
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Owner powers and personal lines for service
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Owner powers and personal lines for worker
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Request equality includes the target and every input in order
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Required words, part, body, closing and positive numbers by kind
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Shape, length, retry, references, worked part, force and uniqueness in order
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Spec changes follow the part through all six statuses
+OFFENCE case-not-passed foundation/tests/desk/on-a-fresh-instance.test.ts > piece 22 — the desk > T Three plans, one standing, no implicit replacement
+OFFENCE case-not-passed foundation/tests/desk/very-large-desk.test.ts > piece 22 — a very large desk > S Five hundred needs, three spec sizes, 20 to 30 checks and every omission recovered
+OFFENCE case-not-passed foundation/tests/desk/without-the-bench.test.ts > piece 22 — desk without the bench > L Real files have all and only the permitted direct writers and ordered job locks
+OFFENCE file-failed foundation/tests/desk/on-a-fresh-instance.test.ts
+OFFENCE file-failed foundation/tests/desk/very-large-desk.test.ts
+OFFENCE file-failed foundation/tests/desk/without-the-bench.test.ts
+OFFENCE exit-nonzero 1
+LOCK_RED piece=piece-22 lock=a65b357fd1ebb242faf8557247ed106c40edf256 candidate=d9b3ac39d0eac4d6191b1fb4cb6f8d2d67a2b010 offences=183
