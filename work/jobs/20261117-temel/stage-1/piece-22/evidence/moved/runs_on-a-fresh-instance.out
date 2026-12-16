@@ -1,0 +1,46 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ runs/on-a-fresh-instance.test.ts (192 tests) 73277ms
+   ✓ piece 21 — runs, attempts and the claim > Fresh instance  28650ms
+   ✓ piece 21 — runs, attempts and the claim > Real chain and four logins  820ms
+   ✓ piece 21 — runs, attempts and the claim > E Missing and empty ids, invalid worker ends, shape before current life  497ms
+   ✓ piece 21 — runs, attempts and the claim > E Fenced at every act, late records alone survive one start  308ms
+   ✓ piece 21 — runs, attempts and the claim > E Fenced at every act, late records alone survive two starts  322ms
+   ✓ piece 21 — runs, attempts and the claim > E job_ended before four looks, done  374ms
+   ✓ piece 21 — runs, attempts and the claim > E job_ended before four looks, failed  375ms
+   ✓ piece 21 — runs, attempts and the claim > E job_ended before four looks, broken  378ms
+   ✓ piece 21 — runs, attempts and the claim > E job_ended before four looks, sweep  374ms
+   ✓ piece 21 — runs, attempts and the claim > E withdrawn before four looks, done  385ms
+   ✓ piece 21 — runs, attempts and the claim > E withdrawn before four looks, failed  380ms
+   ✓ piece 21 — runs, attempts and the claim > E withdrawn before four looks, broken  380ms
+   ✓ piece 21 — runs, attempts and the claim > E withdrawn before four looks, sweep  393ms
+   ✓ piece 21 — runs, attempts and the claim > E Job end precedes suspension, earlier life precedes both for the worker  301ms
+   ✓ piece 21 — runs, attempts and the claim > S Overlap, replacement, failed spend and unknown spend, one look per act  377ms
+   ✓ piece 21 — runs, attempts and the claim > S Four model statuses, only this seat's tool, model before replacement  360ms
+   ✓ piece 21 — runs, attempts and the claim > S End shapes, finite positive spend, each counter and the failure code  759ms
+   ✓ piece 21 — runs, attempts and the claim > S attempt_end keeps its record when realtime.messages is locked  404ms
+   ✓ piece 21 — runs, attempts and the claim > S call_end keeps its record when realtime.messages is locked  403ms
+   ✓ piece 21 — runs, attempts and the claim > S Owner writes another service's run, no act, spend or sweep crosses services  603ms
+   ✓ piece 21 — runs, attempts and the claim > C Two held jobs give again after one bounded wait on the first  1102ms
+   ✓ piece 21 — runs, attempts and the claim > C The one-second wait gives again and restores the caller's lock_timeout  1113ms
+   ✓ piece 21 — runs, attempts and the claim > C A timeout on the part is an error, never again  1124ms
+   ✓ piece 21 — runs, attempts and the claim > P Four real logins denied at the schema or the named table and private doors  1907ms
+   ✓ piece 21 — runs, attempts and the claim > P His signed-in HTTP session receives 403 42501 at each of fourteen doors and four tables  3202ms
+   ✓ piece 21 — runs, attempts and the claim > P Nine doors require READ COMMITTED and an actor, with shape before isolation and isolation before actor  1625ms
+   ✓ piece 21 — runs, attempts and the claim > P Empty ids precede isolation and actor, missing rows follow both  1060ms
+   ✓ piece 21 — runs, attempts and the claim > R Engines — keys, life, looks and finite times  574ms
+   ✓ piece 21 — runs, attempts and the claim > R Owner writes runs — one open, number per part, identity, scope and references  582ms
+   ✓ piece 21 — runs, attempts and the claim > R Owner writes runs — seven ends, life, number, look and reversed times  537ms
+   ✓ piece 21 — runs, attempts and the claim > R run_attempts — words, paired end, failure, time, identity and references  928ms
+   ✓ piece 21 — runs, attempts and the claim > R tool_calls — words, paired end, failure, time, identity and references  1236ms
+   ✓ piece 21 — runs, attempts and the claim > R Attempts — zero counts, unknown spend, positive finite cost with currency  756ms
+   ✓ piece 21 — runs, attempts and the claim > R Owner writes an ended run — fixed columns, end, beat and removal  586ms
+   ✓ piece 21 — runs, attempts and the claim > R Attempts and calls — fixed columns, every field written at the end and removal  1060ms
+   ✓ piece 21 — runs, attempts and the claim > Instance down  1519ms
+
+ Test Files  1 passed (1)
+      Tests  192 passed (192)
+   Start at  10:23:43
+   Duration  73.66s (transform 194ms, setup 0ms, collect 266ms, tests 73.28s, environment 0ms, prepare 30ms)
+

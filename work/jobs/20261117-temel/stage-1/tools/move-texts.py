@@ -144,7 +144,7 @@ def read_rev(git, rev):
 # the four the committed texts show in both places (measured 2026-12-15); any other type leaves the function by hand.
 TYPES = {"pg_catalog.text": ("text", "pg_catalog.text"), "pg_catalog.uuid": ("uuid", "pg_catalog.uuid"),
          "pg_catalog.jsonb": ("jsonb", "pg_catalog.jsonb"), "pg_catalog.bool": ("boolean", "boolean")}
-DECL = re.compile(r"create or replace function os\.(\w+)\((.*?)\) returns (\S+)(.*?)\bas \$(\w*)\$(.*?)\$\5\$;(.*)", re.S)
+DECL = re.compile(r"create or replace function os\.(\w+)\((.*?)\)\s+returns (\S+)(.*?)\bas \$(\w*)\$(.*?)\$\5\$;(.*)", re.S)
 DERIVED = ("function-body", "comment function", "function-arguments")   # from the file alone
 CATALOGUE = ("function", "function-setting", "grant function")         # the server's; carried, never made
 
@@ -153,6 +153,7 @@ class Function:
     def __init__(self, name, sql):
         m = DECL.search(sql)
         self.ok = bool(m and m[1] == name)
+        self.returns = None   # a file the pattern does not read is still counted, and goes by hand
         if not self.ok: return
         args = [a.split() for a in m[2].split(",")] if m[2].strip() else []
         self.signature, self.returns = " ".join(m[2].split()), m[3]

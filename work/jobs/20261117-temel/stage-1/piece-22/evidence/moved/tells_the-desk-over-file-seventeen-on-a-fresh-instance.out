@@ -1,0 +1,12 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ tells/the-desk-over-file-seventeen-on-a-fresh-instance.test.ts (2 tests) 30913ms
+   ✓ piece 22 — file 18 over a run claimed at file 17 > fresh instance, file 17 with its own doors and four logins  28850ms
+   ✓ piece 22 — file 18 over a run claimed at file 17 > M 0018 adds the desk over an open run without rewriting it or changing any earlier row or sequence  417ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  10:21:40
+   Duration  31.30s (transform 198ms, setup 0ms, collect 274ms, tests 30.91s, environment 0ms, prepare 30ms)
+

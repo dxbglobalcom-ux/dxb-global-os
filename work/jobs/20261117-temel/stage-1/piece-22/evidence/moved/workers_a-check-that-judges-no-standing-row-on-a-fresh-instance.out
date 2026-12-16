@@ -1,0 +1,14 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ workers/a-check-that-judges-no-standing-row-on-a-fresh-instance.test.ts (7 tests) 34352ms
+   ✓ piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot is red at that check's line > fresh makes an instance: INSTANCE_UP, listed  28271ms
+   ✓ piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot is red at that check's line > T3 the chain as it stood at file 11: chain up --root <its eleven schema files, four function files and three vocabulary files, each listed by name, read from db/> → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3, exit 0; the bench's stack says its API address and keys, and the data API serves the schema os — waited for, 30000 ms at most; logins → LOGINS_SET logins=4; ceo → CEO_BOUND sign_in=<uuid> sysid=<the instance's>, exit 0 — the CEO's row bound by the install step  3496ms
+   ✓ piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot is red at that check's line > T3 red twin two: a copy of the whole root — every file of db/, in a temporary directory — whose 0012 differs from the true file in ONE place, its line 90: the rewritten check is added not valid (  end) not valid;); chain up --root <the copy> → CHAIN_GREEN applied=7 standing=18 functions=27 reference=4, exit 0 — the chain alone does not see it  432ms
+   ✓ piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot is red at that check's line > down → INSTANCE_DOWN  1533ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  10:34:35
+   Duration  34.63s (transform 122ms, setup 0ms, collect 169ms, tests 34.35s, environment 0ms, prepare 30ms)
+

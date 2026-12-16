@@ -1,0 +1,85 @@
+// Piece 22, contract §3: what the true doors cost on a desk of 200,000 entries. Written, not asserted.
+// scale-run.sh copies this file into foundation/tests/scale-of-the-desk/ for one run and takes it away again.
+import { writeFileSync } from "node:fs";
+import { describe, expect } from "vitest";
+import { instance } from "../runs/fixtures/instance.ts";
+import { call, move, needs, part, stage, take, type Stage } from "../runs/fixtures/stage.ts";
+import { start } from "../desk/fixtures/desk.ts";
+
+const OUT = process.env.SCALE_OUT!;
+const lines: string[] = [];
+const say = (s: string) => { lines.push(s); writeFileSync(OUT, lines.join("\n") + "\n"); };
+const TIMES = 10;
+
+async function grow(w: Stage, total: number, plans: number, live: number, deps: number) {
+  const me = await start(w);
+  const check = await part(w, me.job, { kind: "check" });
+  await move(w, "part", check, "ready");
+  const other = await take(w, check);
+  for (let i = 0; i < deps; i++) await needs(w, me.job, me.part, await part(w, me.job));
+  const put = (kind: string, from: number, to: number, o: { part?: string; by?: "check"; replaces?: string; body: number }) =>
+    w.owner.query(`insert into os.desk_entries (job_id, number, request_id, kind, part_id, run_id, from_part_id, actor_id,
+        replaces, closes, headline, body, written_at)
+      select $1, n, gen_random_uuid(), '${kind}', $2::uuid, $3::uuid, $4::uuid, $5,
+        ${o.replaces ?? "null::int"}, false, rpad('${kind} ' || n, 120, 'h'), repeat('x', ${o.body}), now()
+      from generate_series(${from}, ${to}) n`,
+    [me.job, o.part ?? null, kind === "brief" ? null : o.by ? other : me.run, kind === "brief" ? null : o.by ? check : me.part, w.worker]);
+  await put("brief", 1, 1, { body: 64_000 });
+  await put("plan", 2, 2, { body: 16_000 });
+  await put("spec", 3, 3, { part: me.part, body: 8_000 });
+  await w.owner.query("insert into os.desk_inputs (job_id, spec, number, entry, why) values ($1, 3, 1, 2, 'the first plan')", [me.job]);
+  let at = 3;
+  await put("plan", at + 1, at + plans, { body: 4_000, replaces: "case when n = 4 then 2 else n - 1 end" }); at += plans;
+  await put("decision", at + 1, at + 39, { body: 1_000 }); at += 39;
+  await put("note", at + 1, at + 200, { part: me.part, by: "check", body: 1_000 }); at += 200;
+  const first = at;
+  await put("open_item", first + 1, total, { body: 1_000, replaces: `case when n > ${first + live} then n - ${live} end` });
+  await w.owner.query("analyze os.desk_entries");
+  return { ...me, check, other, last: total };
+}
+
+async function measure(w: Stage, name: string, args: unknown[], label: string) {
+  const [sql, values] = call(name, ...args);
+  const took: number[] = [];
+  let rows = 0;
+  for (let i = 0; i < TIMES; i++) {
+    await w.engine.query("begin");
+    const t = performance.now();
+    rows = (await w.engine.query(sql, values)).rows.length;
+    took.push(performance.now() - t);
+    await w.engine.query("rollback");
+  }
+  const s = [...took].sort((a, b) => a - b);
+  say(`| ${label} | ${rows} | ${((s[4] + s[5]) / 2).toFixed(1)} | ${s[9].toFixed(1)} | ${took[0].toFixed(1)} |`);
+}
+
+async function all(w: Stage, d: Awaited<ReturnType<typeof grow>>, title: string) {
+  say(`\n${title}\n\n| Call | rows | median ms | worst ms | first ms |\n|---|---|---|---|---|`);
+  const temp = async () => Number((await w.owner.query("select temp_bytes from pg_stat_database where datname = current_database()")).rows[0].temp_bytes);
+  const before = await temp();
+  for (const b of [20_000, 24_000, 400_000]) await measure(w, "desk_read", [d.run, b], `slice, the owner's, ${b}`);
+  await measure(w, "desk_read", [d.other, 24_000], "slice, a check's, 24000");
+  for (const s of ["spec", "brief", "plan", "decision", "input", "result", "check_note", "note", "open_item", "all"])
+    await measure(w, "desk_headlines", [d.run, s, 0], `page ${s}, from 0`);
+  await measure(w, "desk_headlines", [d.run, "all", d.last - 100], "page all, at its end");
+  await measure(w, "desk_headlines", [d.other, "all", 0], "page all, a check's, from 0");
+  await measure(w, "desk_headlines", [d.run, "open_item", d.last - 100], "page open_item, at its end");
+  await measure(w, "desk_open", [d.run, 1], "open, the brief");
+  await measure(w, "desk_write", [d.run, w.id(), "open_item", null, "one more", null, null, false, null, null, null], "write, an open item");
+  await measure(w, "desk_write", [d.run, w.id(), "decision", null, "one more", null, null, false, null, null, null], "write, a decision");
+  await measure(w, "desk_write", [d.other, w.id(), "note", d.part, "x", null, null, false, null, null, null].map((v) => v), "write, a note (refused)").catch((e) => say(`| write, a note | ${e.message} | | | |`));
+  await w.engine.query("rollback");
+  await new Promise((r) => setTimeout(r, 1_500));
+  say(`\ntemporary files written: ${(await temp()) - before} bytes`);
+}
+
+describe("the desk's cost", () => instance((step) => {
+  step("grown and measured", 900_000, () => stage(async (w) => {
+    for (const c of [w.owner, w.engine, w.reader]) await c.query("set statement_timeout = '600s'");
+    const small = await grow(w, 400, 5, 100, 5);
+    await all(w, small, "A desk of 400 entries, 100 open items in force, a plan replaced 5 times, 5 needed parts");
+    const big = await grow(w, 200_000, 5_000, 20_000, 500);
+    await all(w, big, "A desk of 200,000 entries, 20,000 open items in force, a plan replaced 5,000 times (the spec names the first), 500 needed parts");
+    expect(lines.length).toBeGreaterThan(10);
+  }));
+}));
