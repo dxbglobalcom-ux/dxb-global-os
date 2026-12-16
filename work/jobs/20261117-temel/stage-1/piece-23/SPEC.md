@@ -303,7 +303,7 @@ by the proposal's id that `fn_memory_in_force` gave; each of the four tables has
 asked of `fn_looks_secret`; the scope's comparison stands in `fn_memory_last` alone. Red while the files are absent; each rule with a planted control, a join by kind
 and key among them.
 
-**M — what moves**, bound and proven before the code's commit, and again after a fix. The counts and texts of the-chain §8, by the generator where they are mechanical; the upgrade over rows. **A first writing door of his own makes
+**M — what moves**, bound while the auditors read the committed code, as at piece 22, and again after a fix; the chain's proof runs before the verdict. The counts and texts of the-chain §8, by the generator where they are mechanical; the upgrade over rows. **A first writing door of his own makes
 four standing cases untrue as they are worded**, and they are said anew and not only counted: `identity/cases/nothing-else-of-os.ts`,
 `separation/cases/text-definer.ts`, `text-real.ts` and `attempts-other-direction.ts`, each of which says that `os.fn_is_ceo()` alone is his. They go on naming
 every door that is his, one by one, so that a third turns them red.
@@ -314,6 +314,8 @@ every door that is his, one by one, so that a third turns them red.
   for none at all (piece 22, §7).
 - **What a person is, no code can read from a sentence.** A personal request of his, or someone's private details, worded as a `company-fact`
   would be kept as a proposal even where he refuses it. What stops it is the instruction of the tool (39) and his own eye, not the code.
+- **The owner's own hand could write an entry that leaves out its client, where that client's id were its company's id too**: no door makes
+  such a row and no such pair of ids exists; `fn_memory_last` passes over one all the same.
 - **`origin` is what the proposer says.** It tells him where to look harder; it proves nothing.
 - **What is accepted is not proven true.** It was accepted, by whom and on what evidence, is what is kept.
 - **A person's data stays until the erasure's door exists** (PLAN §2 A): the keeper refuses the owner as well. §7 names every place it finds.
@@ -343,8 +345,8 @@ note; and §11's rows:
 1. This contract, read blind by GPT-6.3 Astra at max; §3 measured on the bench by a hand at the same time; both taken in by the lead.
 2. The tests B to L by one Astra session at high, seen red, locked and committed.
 3. The code by another Astra session at high, from this contract and those tests.
-4. M and the chain's proof, then the code's commit. 5. Fable 5.2, Opus 5.5 at max and Sol at once, blind to each other; the fixes,
-   each on its own case, M again; the verdict; the records.
+4. The code's commit after its first green run; M by an Astra session at the same time as the audit. 5. Fable 5.2, Opus 5.5 at max and Sol at once, blind to each other; the fixes,
+   each on its own case, M again and the chain's proof; the verdict; the records.
 
 ## 9. The contract's blind pass, and what was taken (2026-12-16)
 
