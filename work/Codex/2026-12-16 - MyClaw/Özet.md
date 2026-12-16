@@ -2,6 +2,8 @@
 
 16 Aralık 2026 · [Maliyet incelemesi](Maliyet.md) · [Fiyatı ve iş sayısını değiştirin](Fiyat.xlsx)
 
+[Abone ikinci ay neden geri gelir?](Pazarlama.md) · Web Ofisi’nin siparişli işleri ile dijital ofis aboneliğini ayırdım. 53 becerilik mevcut pazarlama kütüphanesinden yararlandım. İlk aday, sık ürün değiştiren ve birden fazla kanalda çalışan işletmeler. Üç işletme sahibinin açık paylaşımlarını ve rakiplerin güncel ürünlerini kontrol ettim. Müşteri görüşmesi, satış veya ürün geliştirme başlamadı.
+
 **H9’un ürünü, kişinin veya şirketin kendi yönettiği hazır dijital ofis.** Teklif takibi bir kullanım örneği. Kâr hedefini toplam maliyetin en az %100’ü, mümkünse %200–300’ü olarak ele aldım. [Yeni hesapta](Maliyet.md#hazır-ofis-için-kâr-hedefi) 25 dolar maliyetin karşılığını ve 100 abonede üç fiyatın taşıyacağı gideri karşılaştırdım. 100 dolara satışta %300 kâr için toplam gider en çok 25 dolar olabilir. Önceki gider varsayımlarımız bu sınırı aşıyor.
 
 Kâr ve gider sınırlarını tekrar hesapladım. Aşağıdaki Excel çalışması önceki doğrudan katkı karşılaştırmasını gösterir. Gerçek hizmet maliyeti ve müşterinin ödeyeceği fiyat henüz bilinmiyor.
