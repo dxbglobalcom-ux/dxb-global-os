@@ -97,7 +97,7 @@ Earlier days: `.planning/STATE-ARCHIVE.md` § "Moved out of STATE.md on 2026-11-
 
 ## Next
 
-00000. (2026-12-16, the foundation) Piece 22 — the desk: what a seat is handed before it works, and where it writes what it found (`stage-1/BUILD.md` §6 and the rows for 22 in §11). It stays alone; its contract first, written at xhigh; its weight said there. Grouping starts with the ordinary pieces after it. Still owed to him: a small three-sided trial for the comparison (Opus, Astra, Fable on one small test job, the work shown as A, B, C).
+00000. (2026-12-16, the foundation) Piece 22 — the desk: what a seat is handed before it works, and where it writes what it found (the hand-over: `work/jobs/20261117-temel/stage-1/DEVIR-2026-12-16.md`; `stage-1/BUILD.md` §6 and the rows for 22 in §11). It stays alone; its contract first, written at xhigh; its weight said there. Grouping starts with the ordinary pieces after it. Still owed to him: a small three-sided trial for the comparison (Opus, Astra, Fable on one small test job, the work shown as A, B, C).
 
 000w3. (2026-12-15) The web office's plan of 2026-12-10 is set aside on his word <!-- CEO-OK: web-office-plan-set-aside-until-fable-and-astra-work-it-2026-12-15 -->: Opus 5.5 wrote it, Sol audited it, Astra never worked it. When he opens it, Fable and Astra rework it from `work/jobs/20261210-web-studio-sistemi/PLAN.md`; its four questions, prices and spending come to him with the reworked plan, not before.
 
