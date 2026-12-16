@@ -170,9 +170,10 @@ class Function:
     def lines(self, head=None, qhead=None, arguments=None):
         head, qhead = head or self.head, qhead or self.qhead
         arguments = self.arguments if arguments is None else arguments
-        out = [f"function-body {head} {i:05d}|{l}" for i, l in enumerate(self.body.split("\n"), 1)]
+        said = lambda t: t.replace("\\", "\\\\")   # the snapshot writes a backslash twice
+        out = [f"function-body {head} {i:05d}|{said(l)}" for i, l in enumerate(self.body.split("\n"), 1)]
         if self.comment is not None:
-            out += [f"comment function {qhead} {i:05d}|{l}" for i, l in enumerate(self.comment.split("\n"), 1)]
+            out += [f"comment function {qhead} {i:05d}|{said(l)}" for i, l in enumerate(self.comment.split("\n"), 1)]
         return out + ([f"function-arguments {head} {arguments}"] if arguments else [])
 
 

@@ -30,6 +30,8 @@ the writing of jobs, parts and the law decided that this plan had left open (`st
 §10, item x).
 A sentence marked **[1i]** entered with the contract of stage 1's piece 21 on 2026-12-16, under the same order: the two
 words, *run* and *attempt*, and the lease counted in the engine's looks.
+A sentence marked **[1j]** entered with the contract of stage 1's piece 22 on 2026-12-16, under the same order: how a
+worker asks its desk, and that no other desk can be named.
 
 ## 0. What this is, in one paragraph
 
@@ -337,7 +339,11 @@ possible are there. What is built now is the boundary a seat meets (C).
 - **The desk**: `desk_entries`, append-only — the brief (the giver's words verbatim, the "done" criteria, the value
   tier, the expected output and its success measure, the budget estimate, the due date), the plan, each decision, each part's spec and result, check notes, handovers, open items. It is written
   whole and read in slices (§3): `desk_read(job, part)` — code, not a model — assembles what a seat needs and is
-  allowed, inside a budget.
+  allowed, inside a budget. **[1j]** *Named adaptation, 2026-12-16, piece 22:* it is asked by the run,
+  `desk_read(run, budget)`: the run says which job and part. An entry is known by its number on its own desk, so another
+  job's entry — another client's or the same client's — cannot be named, as an input or otherwise, and "refused without a grant" is
+  true of every one; what lasts beyond a job goes through memory. What a slice left out is found by a second door,
+  `desk_headlines`, and opened one entry at a time by `desk_open`. A reading sends no "look" (N.2): it changes nothing a screen shows.
 - `runs` and `run_attempts` (G); `tool_calls` with outcome and duration.
 - `job_types`, `job_patterns` (versioned), `inbound_messages`, one conversation store for chat and voice.
 - `lines`: the line card — recurring work with its standing owner, schedule or event, budget, target and autonomy
@@ -1712,6 +1718,11 @@ what was done with it is `stage-1/adapt-1c/WEIGHED.md` §2, and the text here is
   arrives with stage 2's controls and the recorded replacement of what was cancelled. Neither door is granted to a
   login: each piece that lets someone act brings its own outer door, which checks who acts and calls the law.
 
+- y. **What [1j] decides** (the contract of stage 1's piece 22, 2026-12-16; the lead's, under the same order; read blind twice
+  before its tests, its tests read, and its code audited by three at once — `stage-1/piece-22/SPEC.md` §9 to §12): the
+  **[1j]** sentences of §2 D. The key that holds an entry to its run is the triple `(job, part, run)` on `os.runs`, in the place of the
+  pair BUILD §11 had asked for.
+
 Not asked now: the order of the board's rows on these stages — `reorder/ORDER.md` stands as he approved it.
 
 ## 11. Not in this job
@@ -1767,6 +1778,7 @@ company database still stood is read as a duty of the company's first install.
 | 19 | what the guards, the events and the writer leave open **[1g]**: the owner changing a table and not a row — a trigger switched off or dropped, a function replaced (no door does; an event trigger that refused it is a superuser's); an event's keys onto a company and a client under NO ACTION; what a company's or a client's row says changing under an event that names it; a topic given to the guarded send by a direct caller; one send for one event, with no window; the service's own limit past a burst; a standing condition that alerts again | piece 20 for the two keys and the first words; piece 22 for a topic's grammar; stage 2 for the window, the change doors and an alert's assignment and muting; stage 5 (§6) for the event trigger | each as `stage-1/piece-19/SPEC.md` §7 has it, with its case in `foundation/tests/tells` and `fixed` where §7 names one |
 | 20 | what jobs, parts and the law leave open **[1h]**: a wait ended by whoever asks; a job delivered with no mandatory part; what a repaired failure left blocked, woken by nobody; code of the owner's that writes the right event and then the status; a part or a dependency opened wrongly; a part of an ended job still `working` | pieces 24 to 27 for the waits; 30 and 40 for the checks a class fixes; 33 and 40 for what a failure left behind; stage 2 for corrections, cancelling and the stop; stage 5 for a second authority over the status | each as `stage-1/piece-20/SPEC.md` §7 and §8 have it |
 | 21 | what runs and the claim leave open **[1i]** (SPEC §7): a runner that renews for a dead seat keeps the part; the database ends a run, not a process; a claim whose answer was lost is a loss four looks later; a provider that is down burns a part's three losses; a ready part nobody can take raises nothing | 32 and 39 for the runner; 33 for the process, the standing part and its alert; 37 for the provider; the watcher, stage 2 |
+| 22 | what the desk leaves open **[1j]** (SPEC §7): it holds what was written, not what is true; a secret written there stays; a decision that comes or is withdrawn after a worker read its slice reaches it only if it asks again; on a part that needs hundreds most results are reached by pages; the budget and the lengths are starting values, unmeasured | 40 for what changed under a worker and for what is true; 38 for the outside words, the pages and the budget; 39 for the tool's answer; groups, stage 2 |
 
 ## 13. What the board's rows ask since the scan, and where each lands [1b]
 
