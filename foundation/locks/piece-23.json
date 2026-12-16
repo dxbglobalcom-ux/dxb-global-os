@@ -1,0 +1,872 @@
+{
+  "format": 1,
+  "piece": "piece-23",
+  "dirs": [
+    "foundation/tests/memory"
+  ],
+  "config": "foundation/tests/vitest.config.ts",
+  "protected": {
+    "foundation/lock/package.json": "316e09cba247d64cb1cc67639817acace64873f2",
+    "foundation/lock/src/cli.ts": "af930d9805467a66ee2171ab13d54cea64670814",
+    "foundation/lock/src/git.ts": "b8978b350d30003160cd20cfe96e8da1444f6e3e",
+    "foundation/lock/src/imports.ts": "64e10b98c57d6be4ceb84ba51faca6ee3b040e47",
+    "foundation/lock/src/index.ts": "b5179372cae18290678308253f8ab6163fa2abbd",
+    "foundation/lock/src/judge.ts": "0d59a528b977f26e61cf6183b9c6e83563e8b5ab",
+    "foundation/lock/src/lock.ts": "621c84f16c963889d3b0848be23f7bbc55a731f5",
+    "foundation/lock/src/lockfile.ts": "d0357a107f00536601d3f516f8c0aa78230fc5b9",
+    "foundation/lock/src/making.ts": "80fd03acd1adb8b3469d97ee66cf0cfddda13b6b",
+    "foundation/lock/src/reporter.mjs": "8ae67b88bbeb6b1f5ebf14daaa5375c9b16c796b",
+    "foundation/lock/src/run.ts": "77798b19de637ba750b25eb4804c23834f9f2ee1",
+    "foundation/lock/src/runner.ts": "c5a77fa68d888c33a4eb16206dc93cb8bd301bf5",
+    "foundation/lock/src/shape.ts": "e27b19d1bb9342576b9e8f9293d06c25a07c2c04",
+    "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
+    "foundation/lock/src/verify.ts": "186cd50c79244d6d955fadca656ad49d8ef29694",
+    "foundation/lock/src/whole.ts": "d9a5946eeb3f6ef31b50b5fddcb75c3cb13fcc7c",
+    "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
+    "foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts": "cf422d8b76084b6444b51dca93af8dfa03239eb4",
+    "foundation/tests/bench/fixtures/a-module-run-by-itself.ts": "d07c6731dc746a97862876e729ad690feea4f52d",
+    "foundation/tests/bench/fixtures/a-server-that-stops.ts": "d09f70083f633b3008ac847ba510a0344b84a81e",
+    "foundation/tests/bench/fixtures/a-session-nobody-guards.ts": "5375ad073ad38645d97720be968b50e8e7487747",
+    "foundation/tests/bench/fixtures/a-sibling-sign-in-service.ts": "6475e9bc115be01f3741b2c5a77d00286d3f7d7c",
+    "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
+    "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
+    "foundation/tests/bench/fixtures/package-sources.ts": "ec954b67914283b1e9cbe200a038e073124389c6",
+    "foundation/tests/bench/fixtures/real-bench.ts": "3bd80d0b56c7db62b587712c6b2a76ebb9d0998d",
+    "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
+    "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
+    "foundation/tests/bench/fixtures/the-callers-shell.ts": "64b2a41901304499a777a73f6e237a7f197907a8",
+    "foundation/tests/bench/fixtures/the-ceo-step-proved.ts": "11b86b70f75d9d5ef4be6cceb98335848323745b",
+    "foundation/tests/bench/fixtures/the-ceo-step.ts": "41fcae760204e35e404ef74e46efefbfe569c510",
+    "foundation/tests/bench/fixtures/the-names-the-server-sees.ts": "9f39f78af6e6e961ac5567987dd89bff43121190",
+    "foundation/tests/bench/fixtures/unchecked-removals.ts": "f8ae8015a0983528c85258a1f2b122bf1cefec60",
+    "foundation/tests/bench/fixtures/where-a-connect-stopped.ts": "3a457c08bcf6eba69a07a027bd7c48a5e0a864bd",
+    "foundation/tests/chain/fixtures/a-run-in-its-own-process.ts": "c7b305c6eb8551d997855aa2bb15c27ac5931749",
+    "foundation/tests/chain/fixtures/by-hand.ts": "27c839f7a9dfbf0d77fec4fcc3d11c40dba7c16b",
+    "foundation/tests/chain/fixtures/chain-files.ts": "df35f0ef85e4539c6e3b80d2994f3f2a773cb7aa",
+    "foundation/tests/chain/fixtures/chain-on-disk.ts": "63e37be2666bec3d664d68c7a2c017f2b5731d4e",
+    "foundation/tests/chain/fixtures/command.ts": "79d67190dcc6f8b53fb9b2529181d79bf0655a24",
+    "foundation/tests/chain/fixtures/looking.ts": "8ef727b11eec523c3a6108af72d349c052de2f4c",
+    "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
+    "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
+    "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
+    "foundation/tests/desk/fixtures/barrier.ts": "1fce3ca982672457cb663b01709b2e95c7942c8b",
+    "foundation/tests/desk/fixtures/desk.ts": "e6dc75d0923bb0567429570e2f160f81596cadde",
+    "foundation/tests/desk/fixtures/slice.ts": "51c5d406d6143bb9f4704c8d99326521775185af",
+    "foundation/tests/desk/fixtures/source.ts": "f0631f56fa530a47adf772e11d84472045bb7db2",
+    "foundation/tests/fixed/fixtures/one-row-of-each.ts": "f56cc77b3c5e88e781b8f43829eaa117f3fbb01c",
+    "foundation/tests/fixed/fixtures/reading-the-catalogue.ts": "41252cc9b5fc98d68090ebeb7e191f031929e6c4",
+    "foundation/tests/fixed/fixtures/the-guards-road.ts": "2b1c942fe30b666d572db4c25358f91f8138cd8d",
+    "foundation/tests/fixed/fixtures/the-root.ts": "f4dfafb970a08ea62920a158c77d0f519490e5af",
+    "foundation/tests/identity/fixtures/the-baseline.ts": "d5ae08a02ba6c9977b161938f0cdfb677ad05222",
+    "foundation/tests/identity/fixtures/the-platform.ts": "6b707a4b0bf15ab627fcf8515abf6487a84be696",
+    "foundation/tests/identity/fixtures/the-start-up-list.ts": "58969a67d6437cd25384315678d2b1d77e972efd",
+    "foundation/tests/identity/fixtures/the-topic-clients.ts": "e12589ba9fbe70353021e15c11a832bd43a7760b",
+    "foundation/tests/law/fixtures/evidence.ts": "3aea214122c238534cd59851c29cda5a0ddab201",
+    "foundation/tests/law/fixtures/moves.ts": "88eb20bce6a207cc00447083afe455dabb65cff5",
+    "foundation/tests/law/fixtures/owner-run.ts": "30c5c9ecaf5419896193b3e83a295e0d15012692",
+    "foundation/tests/law/fixtures/source.ts": "ba20dd8ec1805f2c6a76ccfef83c0d4e2cde8a99",
+    "foundation/tests/law/fixtures/work.ts": "07713b6587b1f73ce478959cb92882fa6ae4b1d6",
+    "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
+    "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
+    "foundation/tests/memory/cases/boundary.ts": "adb35da588f5d20f09ac0e948f6c3cba11b31c3f",
+    "foundation/tests/memory/cases/catalogue.ts": "cadba13913a88061538710d7aa145fde07fddd0f",
+    "foundation/tests/memory/cases/decisions.ts": "502a14695f82defd9160e8645d5b961c597edfa3",
+    "foundation/tests/memory/cases/events.ts": "28116e2421e66182b85a989a9a2d88f7fc6187d2",
+    "foundation/tests/memory/cases/net.ts": "f3c73307a31a2f49e41318182fcfb539e509316f",
+    "foundation/tests/memory/cases/permissions.ts": "4a8adf2d9f82522e4961c4e06fe76068c89d0585",
+    "foundation/tests/memory/cases/proposing.ts": "b66484d934a7c078f513de4835632c8fe726676a",
+    "foundation/tests/memory/cases/reading.ts": "302dd2ddd1322ae9f18e07db2ac5948f2bfde71c",
+    "foundation/tests/memory/cases/rows.ts": "ad443f267d4120fe2c8fe7e5140b053a79f49642",
+    "foundation/tests/memory/cases/workers.ts": "4bc28497b21bd1f442a1b62ece554da8732b6c4c",
+    "foundation/tests/memory/fixtures/doors.ts": "c604f196cc5386115ad81a0e7d6b0e60398d05ba",
+    "foundation/tests/memory/fixtures/effects.ts": "51d81369a85bc2fd83519637afb35514f8c7e1ef",
+    "foundation/tests/memory/fixtures/reading.ts": "69650dd9520a51f96d35fc4c8430d075c7f7a671",
+    "foundation/tests/memory/fixtures/samples.ts": "3e729cc1aa1b537dbedc27ffa90c3feffd3d43c0",
+    "foundation/tests/memory/fixtures/source.ts": "1f98e6c4ea6875fcb3059b64a522f8e4c4334e7e",
+    "foundation/tests/memory/on-a-fresh-instance.test.ts": "7de4f0b8b05e0f75267203db2cea267f217ddab5",
+    "foundation/tests/memory/without-the-bench.test.ts": "a171deca866d0a1025e6d2e494f841d650e2ba71",
+    "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
+    "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
+    "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
+    "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
+    "foundation/tests/roles/fixtures/tcp-logins.ts": "dc5f5391f93b3ba8b70619b1dae6ebfe0fb0ff7c",
+    "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
+    "foundation/tests/roles/fixtures/the-run.ts": "365a3c6d83e4ac1b302d43ff520784a410e55132",
+    "foundation/tests/runs/fixtures/explanation.ts": "3f5c84f0688ca36684da6bb501514cc2e5477da7",
+    "foundation/tests/runs/fixtures/instance.ts": "155ad88cb0d6cf02dac06962f8161fbea48690d5",
+    "foundation/tests/runs/fixtures/source.ts": "d833ebfa1da8b2a61debde5a05c9e5c3abc404f5",
+    "foundation/tests/runs/fixtures/stage.ts": "c4de2f4012d9d81cd04fc9c1a8e7832b4f6e01ae",
+    "foundation/tests/separation/fixtures/attempts-catalogue.ts": "c5101873e1d89412a228ea2fe90c15f6175e2682",
+    "foundation/tests/separation/fixtures/attempts-cells.ts": "8e0074a29139d69404fa66ae7ee81d65185a45b3",
+    "foundation/tests/separation/fixtures/attempts-classes.ts": "032db1d9ed00eaaeb739952c10c3af771ad04cbd",
+    "foundation/tests/separation/fixtures/attempts-fixtures.ts": "9bf97e9c27bc7277162a4ab6bce80d576142e611",
+    "foundation/tests/separation/fixtures/attempts-forms.ts": "496822fd61d132ae67ed7f7636ad6af37ff0d211",
+    "foundation/tests/separation/fixtures/attempts-other-databases.ts": "7cb91d5dc274b7b636559b1372ae8bb1127a3662",
+    "foundation/tests/separation/fixtures/attempts-outside.ts": "abc23a3f4935dd91edadd9e836397801d55dfdd5",
+    "foundation/tests/separation/fixtures/attempts-sweep.ts": "ea26c8fa7381d420702de7da4c01435d006b21bf",
+    "foundation/tests/separation/fixtures/text-check.ts": "4a43438041b7915becbc57531301ac25f407b473",
+    "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
+    "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
+    "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
+    "foundation/tests/shape/fixtures/the-owners-acts.ts": "d1440ad01b1d10681abd71343643af5befab74b5",
+    "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
+    "foundation/tests/shape/fixtures/the-shape.ts": "b086471f67eb4fea79c222bb06638e2334ad909a",
+    "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
+    "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "7a485a0f431784f8c0daafbafdd1cbde0c5c7e31",
+    "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "9eadb43a7108032b8504ed5d4e9ab50b1222adfc",
+    "foundation/tests/workers/fixtures/the-workers.ts": "b0210826057562f7c02b2d0be71ed17795bce3ee",
+    "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
+    "pnpm-lock.yaml": "13238157cfea59be323e9737ee344eb404d24d49",
+    "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
+  },
+  "scripts": {
+    "foundation:additions": "node foundation/additions/src/cli.ts",
+    "foundation:bench": "node foundation/bench-command/src/cli.ts",
+    "foundation:chain": "node foundation/chain/src/cli.ts",
+    "foundation:instance": "node foundation/bench/src/cli.ts",
+    "foundation:lock": "node foundation/lock/src/cli.ts lock",
+    "foundation:seat-trial": "node foundation/seat/src/trial.ts",
+    "foundation:test": "vitest run --config foundation/tests/vitest.config.ts",
+    "foundation:typecheck": "tsc -p foundation/tsconfig.json",
+    "foundation:verify": "node foundation/lock/src/cli.ts verify"
+  },
+  "cases": [
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "A A stranger gets one answer before shape or a locked proposal, forged claims fail",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "A Decision shape, reason length, privacy and order before lookup and replay",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "A Decisions survive job end and replay their original answer after two newer versions",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "A His data request in repeatable read judges shape before isolation and isolation before the net",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "A One proposal, no then opposite, first commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "A One proposal, no then opposite, first rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "A One proposal, no then same, first commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "A One proposal, no then same, first rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "A One proposal, yes then opposite, first commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "A One proposal, yes then opposite, first rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "A One proposal, yes then same, first commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "A One proposal, yes then same, first rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "A Same base in client, left leads commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "A Same base in client, left leads rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "A Same base in client, right leads commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "A Same base in client, right leads rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "A Same base in company, left leads commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "A Same base in company, left leads rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "A Same base in company, right leads commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "A Same base in company, right leads rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "A Withdrawal fences old proposals but a new job starts again at visible zero",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "B Foreign, pending, refused, withdrawn and unknown names have identical server fields",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "B Six desks share a name and two versions across two companies and one common party",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "E All three events with a failed send",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "E All three events with one private look each",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "E Proposal, acceptance and refusal roll back with their events and sends",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "N Each caught form at each possible input leaves no trace or four private characters",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "N Ordinary sentences and short forms pass through the writing doors",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "N Seven forms, each prefix, word, boundary, checksum and ordinary text",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P Concurrent retry with changed words, first commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P Concurrent retry with changed words, first rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P Concurrent retry with same words, first commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P Concurrent retry with same words, first rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P Only an active master proposes, every live seat reads",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P R Ended, missing, suspended, cancelled and previous-life runs lose both doors",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P R Job before run, run before memory for entry",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P R Job before run, run before memory for list",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P R Job before run, run before memory for propose",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P R Owner supplies the other service's run, refused before the job lock even when ended",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P R Shape precedes isolation, then caller, then run lookup",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P R entry sees the acceptance committed during its job wait",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P R entry with cancellation, cancel first commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P R entry with cancellation, cancel first rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P R entry with cancellation, worker first commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P R entry with cancellation, worker first rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P R list sees the acceptance committed during its job wait",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P R list with cancellation, cancel first commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P R list with cancellation, cancel first rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P R list with cancellation, worker first commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P R list with cancellation, worker first rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P R propose sees the acceptance committed during its job wait",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P R propose with cancellation, cancel first commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P R propose with cancellation, cancel first rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P R propose with cancellation, worker first commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P R propose with cancellation, worker first rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P Replay binds every argument and the run, including after rollback and later change",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P Shape, multibyte limits and all five short front kinds",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P The job sort, net, evidence and version speak in order",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P Twentieth place, first run leads commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P Twentieth place, first run leads rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P Twentieth place, second run leads commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P Twentieth place, second run leads rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "P Twenty pending per job, a decision frees one place",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "R Byte order across kinds, hyphens and digits",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "R Invalid name, list and cursor shapes leave no reading",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "R Only the latest accepted words at one, two and five, including origin and front",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "R Pages of zero, fifty, fifty-one and 120 survive inserts and a withdrawn cursor",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "T Four real logins cannot read tables, decide or call private doors",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "T Named unique and foreign keys, delete restrictions and the deferred link",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "T No check answers unknown for any nullable combination",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "T Other decider, reason, accepted pair and deferred entry at commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "T Owner update, delete and truncate meet each keeper first",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "T Read shape, counts, finite time, run and entry references",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "T Six signatures, answer columns, direct grants and effective rights",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "T The owner cannot branch, skip version two or change a proposal's place",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "T Vocabulary after the reference pass, columns and keepers",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 23 — memory"
+      ],
+      "name": "T Vocabulary and proposal checks, required values and isolated scope keys",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/without-the-bench.test.ts",
+      "suite": [
+        "piece 23 — memory without the bench"
+      ],
+      "name": "L A record selected into a local carries the in-force proposal id",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/without-the-bench.test.ts",
+      "suite": [
+        "piece 23 — memory without the bench"
+      ],
+      "name": "L Deciding locks the owning row by id without repeating the scope comparison",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/without-the-bench.test.ts",
+      "suite": [
+        "piece 23 — memory without the bench"
+      ],
+      "name": "L Dynamic SQL and escaped identifiers fail closed, harmless comments and reads pass",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/without-the-bench.test.ts",
+      "suite": [
+        "piece 23 — memory without the bench"
+      ],
+      "name": "L Each free text input reaches the net and his decision asks who acts",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/without-the-bench.test.ts",
+      "suite": [
+        "piece 23 — memory without the bench"
+      ],
+      "name": "L Empty scans and missing files fail, complete planted files pass",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/without-the-bench.test.ts",
+      "suite": [
+        "piece 23 — memory without the bench"
+      ],
+      "name": "L Job lock and run check precede any reading of memory",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/without-the-bench.test.ts",
+      "suite": [
+        "piece 23 — memory without the bench"
+      ],
+      "name": "L One direct writer for each table in either chain directory",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/without-the-bench.test.ts",
+      "suite": [
+        "piece 23 — memory without the bench"
+      ],
+      "name": "L One scope comparison, both writers and the in-force reader ask for the last version",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/without-the-bench.test.ts",
+      "suite": [
+        "piece 23 — memory without the bench"
+      ],
+      "name": "L Proposal readers and joins follow the in-force proposal id",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/without-the-bench.test.ts",
+      "suite": [
+        "piece 23 — memory without the bench"
+      ],
+      "name": "L Real memory files, readers, writers, scope and ordered guards",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/memory/without-the-bench.test.ts",
+      "suite": [
+        "piece 23 — memory without the bench"
+      ],
+      "name": "L Row declarations do not read memory before the guards",
+      "count": 1
+    }
+  ]
+}
