@@ -19,7 +19,7 @@ begin
   -- name and walk the version key backwards for a single row.
   if fn_memory_last.wanted_key is not null then
     return query
-      select e.proposal_id, e.kind, e.key, e.version, k.front, p.withdraws
+      select e.proposal_id, e.kind, e.key, e.version, p.front, p.withdraws
         from (
           select m.proposal_id, m.kind, m.key, m.version, m.client_id
             from os.memory_entries m
@@ -28,11 +28,10 @@ begin
              and m.company_id = fn_memory_last.company and m.client_id is not distinct from fn_memory_last.client
            order by m.version desc limit 1
         ) e
-        join os.memory_proposals p on p.id = e.proposal_id and p.own = (e.client_id is null)
-        join os.memory_kinds k on k.slug = e.kind;
+        join os.memory_proposals p on p.id = e.proposal_id and p.own = (e.client_id is null);
   else
     return query
-      select e.proposal_id, e.kind, e.key, e.version, k.front, p.withdraws
+      select e.proposal_id, e.kind, e.key, e.version, p.front, p.withdraws
         from (
           select distinct on (m.kind, m.key) m.proposal_id, m.kind, m.key, m.version, m.client_id
             from os.memory_entries m
@@ -40,8 +39,7 @@ begin
              and m.company_id = fn_memory_last.company and m.client_id is not distinct from fn_memory_last.client
            order by m.kind desc, m.key desc, m.version desc
         ) e
-        join os.memory_proposals p on p.id = e.proposal_id and p.own = (e.client_id is null)
-        join os.memory_kinds k on k.slug = e.kind;
+        join os.memory_proposals p on p.id = e.proposal_id and p.own = (e.client_id is null);
   end if;
 end
 $door$;

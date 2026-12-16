@@ -7,7 +7,7 @@ create table os.memory_kinds (
   about pg_catalog.text not null,
   front pg_catalog.bool not null,
   store pg_catalog.text not null,
-  constraint memory_kinds_about_key unique (slug, about),
+  constraint memory_kinds_about_key unique (slug, about, front),
   constraint memory_kinds_slug_check check (slug collate pg_catalog."C" ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
   constraint memory_kinds_about_check check (about in ('client', 'company')),
   constraint memory_kinds_front_check check (not front or about = 'client'),
@@ -27,8 +27,10 @@ create table os.memory_proposals (
   own         pg_catalog.bool generated always as (client_id is null) stored,
   about       pg_catalog.text generated always as (case when client_id is null then 'company' else 'client' end) stored,
   kind        pg_catalog.text not null,
+  front       pg_catalog.bool not null,
   key         pg_catalog.text not null,
   base        pg_catalog.int4 not null,
+  replaces    pg_catalog.int4 not null,
   withdraws   pg_catalog.bool not null,
   headline    pg_catalog.text not null,
   body        pg_catalog.text,
@@ -50,20 +52,24 @@ create table os.memory_proposals (
     references os.jobs (id, client_id) on delete restrict,
   constraint memory_proposals_job_own_fkey foreign key (job_id, own)
     references os.jobs (id, own) on delete restrict,
-  constraint memory_proposals_kind_fkey foreign key (kind, about)
-    references os.memory_kinds (slug, about) on delete restrict,
+  constraint memory_proposals_kind_fkey foreign key (kind, about, front)
+    references os.memory_kinds (slug, about, front) on delete restrict,
   constraint memory_proposals_evidence_fkey foreign key (job_id, evidence)
     references os.desk_entries (job_id, number) on delete restrict,
+  constraint memory_proposals_front_check check (
+    not front or (key = 'main' and (body is null or pg_catalog.char_length(body) <= 1000))),
   constraint memory_proposals_key_check check (
     pg_catalog.char_length(key) between 1 and 64 and key collate pg_catalog."C" ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
   constraint memory_proposals_base_check check (base >= 0),
+  constraint memory_proposals_replaces_check check (replaces in (0, base)),
   constraint memory_proposals_withdraws_check check (not withdraws or base > 0),
   constraint memory_proposals_headline_check check (
     pg_catalog.char_length(headline) between 1 and 200 and
-    headline collate pg_catalog."C" !~ E'[\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029]' and
+    headline collate pg_catalog."C" !~ E'[\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\U000e0000-\\U000e007f]' and
     (pg_catalog.left(headline, 1) || pg_catalog.right(headline, 1)) collate pg_catalog."C" !~ E'[\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]'),
   constraint memory_proposals_body_check check (
     body is null or (not withdraws and pg_catalog.char_length(body) <= 4000 and
+      body collate pg_catalog."C" !~ E'[\\U000e0000-\\U000e007f]' and
       body collate pg_catalog."C" ~ E'[^\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]')),
   constraint memory_proposals_origin_check check (origin in ('inside', 'outside')),
   constraint memory_proposals_time_check check (pg_catalog.isfinite(proposed_at))
@@ -90,7 +96,7 @@ create table os.memory_decisions (
   constraint memory_decisions_reason_check check (
     (accepted or reason is not null) and
     (reason is null or (pg_catalog.char_length(reason) between 1 and 300 and
-      reason collate pg_catalog."C" !~ E'[\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029]' and
+      reason collate pg_catalog."C" !~ E'[\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\U000e0000-\\U000e007f]' and
       (pg_catalog.left(reason, 1) || pg_catalog.right(reason, 1)) collate pg_catalog."C" !~ E'[\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]'))),
   constraint memory_decisions_time_check check (pg_catalog.isfinite(decided_at))
 );
@@ -155,7 +161,7 @@ create table os.memory_reads (
     case what when 'entry' then entries = 1 when 'list' then entries between 0 and 50 else false end),
   constraint memory_reads_time_check check (pg_catalog.isfinite(read_at))
 );
-comment on table os.memory_reads is 'what a run received and the number of characters handed to it, even for an empty list';
+comment on table os.memory_reads is 'what the recall door answered and how many characters it returned, even for an empty list';
 
 create trigger memory_reads_kept before update or delete or truncate on os.memory_reads
   for each statement execute function os.fn_keep();

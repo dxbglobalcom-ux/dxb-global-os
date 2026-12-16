@@ -1,5 +1,5 @@
--- A run can ask only by name on its own job. A page resumes after a pair
--- of words, so changing or withdrawing an earlier entry cannot shift the page.
+-- A run can ask by name or by page for its own job's client, or for its
+-- company when the job has no client. A page resumes after a kind and key.
 create or replace function os.memory_recall(run pg_catalog.uuid, wanted_kind pg_catalog.text,
   wanted_key pg_catalog.text, after pg_catalog.text) returns table (
   kind pg_catalog.text, key pg_catalog.text, version pg_catalog.int4, front pg_catalog.bool,
@@ -37,6 +37,7 @@ begin
     after_kind := pg_catalog.split_part(memory_recall.after, '/', 1);
     after_key := pg_catalog.split_part(memory_recall.after, '/', 2);
     if memory_recall.after <> after_kind || '/' || after_key or
+       (memory_recall.wanted_kind is not null and after_kind <> memory_recall.wanted_kind) or
        pg_catalog.char_length(after_key) not between 1 and 64 or
        after_key collate pg_catalog."C" !~ '^[a-z0-9]+(-[a-z0-9]+)*$' or
        not exists (select 1 from os.memory_kinds k where k.slug = after_kind) then
@@ -106,4 +107,4 @@ end
 $door$;
 revoke all on function os.memory_recall(pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.text) from public;
 grant execute on function os.memory_recall(pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.text) to os_engine;
-comment on function os.memory_recall(pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.text) is 'door: hand a current run one entry or a page of headlines and count what it received';
+comment on function os.memory_recall(pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.text) is 'door: answer a current run with one entry or a page of headlines and count the characters returned';

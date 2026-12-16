@@ -5,7 +5,7 @@ create or replace function os.memory_decide(proposal pg_catalog.uuid, accept pg_
   language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $door$
 declare
-  controls constant pg_catalog.text := E'[\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029]';
+  controls constant pg_catalog.text := E'[\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\U000e0000-\\U000e007f]';
   edges    constant pg_catalog.text := E'[\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]';
   acting pg_catalog.uuid;
   offered pg_catalog.record;

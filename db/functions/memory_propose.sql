@@ -7,7 +7,7 @@ create or replace function os.memory_propose(run pg_catalog.uuid, request pg_cat
   language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $door$
 declare
-  controls constant pg_catalog.text := E'[\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029]';
+  controls constant pg_catalog.text := E'[\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\U000e0000-\\U000e007f]';
   edges    constant pg_catalog.text := E'[\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]';
   service pg_catalog.uuid;
   opener  pg_catalog.uuid;
@@ -19,6 +19,7 @@ declare
   owns_job pg_catalog.bool;
   original pg_catalog.record;
   on_front pg_catalog.bool;
+  first_word pg_catalog.text;
   stale    pg_catalog.bool;
   last_version pg_catalog.int4;
   in_force pg_catalog.int4;
@@ -41,6 +42,7 @@ begin
       using errcode = 'invalid_parameter_value';
   end if;
   if memory_propose.body is not null and (memory_propose.withdraws or pg_catalog.char_length(memory_propose.body) > 4000 or
+     memory_propose.body collate pg_catalog."C" ~ E'[\\U000e0000-\\U000e007f]' or
      memory_propose.body collate pg_catalog."C" !~ E'[^\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]') then
     raise exception 'os.memory_propose: a body must contain visible text, fit 4000 characters and be absent on a withdrawal'
       using errcode = 'invalid_parameter_value';
@@ -79,23 +81,12 @@ begin
       using errcode = 'OS001';
   end if;
 
-  select p.id, p.run_id, p.kind, p.key, p.withdraws, p.headline, p.body, p.origin, p.evidence, p.base
+  select p.id, p.run_id, p.kind, p.key, p.withdraws, p.headline, p.body, p.origin, p.evidence, p.replaces
     into original from os.memory_proposals p
    where p.job_id = parent and p.request_id = memory_propose.request;
   if found then
-    -- Recover what was visible then. Start at the authorized name and follow
-    -- its version key back to the original base, even after further changes.
-    in_force := original.base;
-    if original.base > 0 then
-      select case when p.withdraws then 0 else b.version end into in_force
-        from os.fn_memory_last(company, client, original.kind, original.key) m
-        join os.memory_entries h on h.proposal_id = m.proposal
-        join os.memory_entries b on (b.scope_id, b.kind, b.key, b.version) =
-                                    (h.scope_id, m.kind, m.key, original.base)
-        join os.memory_proposals p on p.id = b.proposal_id;
-    end if;
     if original.run_id = memory_propose.run and original.kind = memory_propose.kind and
-       original.key = memory_propose.key and in_force = memory_propose.replaces and
+       original.key = memory_propose.key and original.replaces = memory_propose.replaces and
        original.withdraws = memory_propose.withdraws and original.headline = memory_propose.headline and
        original.body is not distinct from memory_propose.body and original.origin = memory_propose.origin and
        original.evidence = memory_propose.evidence then
@@ -120,7 +111,16 @@ begin
     raise exception 'os.memory_propose: memory.looks_secret: change the key' using errcode = 'OS001';
   elsif os.fn_looks_secret(memory_propose.headline) then
     raise exception 'os.memory_propose: memory.looks_secret: change the headline' using errcode = 'OS001';
-  elsif os.fn_looks_secret(memory_propose.body) then
+  end if;
+
+  -- Only the first word can complete a label. Drop earlier assignments so
+  -- the added colon cannot extend a short value already in the headline.
+  first_word := pg_catalog.regexp_substr(memory_propose.body collate pg_catalog."C", E'[^\\u0009-\\u000d\\u0020\\u00a0]+');
+  if os.fn_looks_secret(memory_propose.body) or
+     (pg_catalog.char_length(first_word) >= 6 and (
+       os.fn_looks_secret(pg_catalog.replace(memory_propose.key, '-', ' ') || ':' || first_word) or
+       os.fn_looks_secret(pg_catalog.regexp_replace(memory_propose.headline collate pg_catalog."C", '^.*[:=]', '') ||
+                          ':' || first_word))) then
     raise exception 'os.memory_propose: memory.looks_secret: change the body' using errcode = 'OS001';
   end if;
 
@@ -151,9 +151,9 @@ begin
 
   made := pg_catalog.gen_random_uuid();
   insert into os.memory_proposals (id, job_id, part_id, run_id, request_id, proposed_by, company_id, client_id,
-                                   kind, key, base, withdraws, headline, body, origin, evidence, proposed_at)
+                                   kind, front, key, base, replaces, withdraws, headline, body, origin, evidence, proposed_at)
   values (made, parent, child, memory_propose.run, memory_propose.request, acting, company, client,
-          memory_propose.kind, memory_propose.key, coalesce(last_version, 0), memory_propose.withdraws,
+          memory_propose.kind, on_front, memory_propose.key, coalesce(last_version, 0), memory_propose.replaces, memory_propose.withdraws,
           memory_propose.headline, memory_propose.body, memory_propose.origin, memory_propose.evidence, pg_catalog.clock_timestamp());
   perform os.fn_event('memory.proposed', acting, null, null, parent, null, memory_propose.run,
                       pg_catalog.jsonb_build_object('proposal', made), false);
