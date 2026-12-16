@@ -27,7 +27,7 @@ not here. What is accepted is read from `ceo/ceo-approvals.json`, never from mem
 
 ## Where we left off
 
-2026-12-16 — The CEO asked to hear each piece through a concrete job, including the limits of the proof. Piece 22 discussion covered a hotel booking site, quota and a change of worker. See [discussion](Codex/2026-12-16%20-%20İş%20masası%20ve%20usta%20değişimi/Özet.md).
+2026-12-16 — The CEO asked for concrete jobs when discussing the pieces. [Desk discussion](Codex/2026-12-16%20-%20İş%20masası%20ve%20usta%20değişimi/Özet.md) followed by [the single master and continuity report](Codex/2026-12-16%20-%20Usta%20ve%20iş%20sürekliliği/Rapor.md). The report corrects the earlier diagram. PLAN §§3–4 and B85 already settle coupled production, independent help and fresh sessions. At his request B41 and the report record KLRIjQHptxo as field evidence for the shared working method, extended in DxB to holding-wide continuity. B83 records [H9](../library/REVENUE-OPPORTUNITIES.md#h9-abonelik). The [joint review](Codex/2026-12-16%20-%20MyClaw/Rapor.md) proposes separate subscriber operations, holding billing, and two birth checks. Fable reviewed the joint text and Sol checked the design blind. No foundation change.
 
 2026-12-16 (Fable 5.2 lead) — the foundation's piece 23, memory's door, is built and closed by the lead; not accepted by him: what a job learned of its client outlives the job, its master proposes it, the CEO alone answers, and it is handed only to a job of the same client. Piece 22, the desk, was closed the same day. Three auditors, blind, at once, on each; what they found is fixed; every lock green; numbers and cost in `work/jobs/20261117-temel/stage-1/BUILD.md` §6. Pieces 19 to 23 are built, audited and fixed, none accepted by him. Real screens are written for a CEO and will not look like piece 19's page. Who audits stands in the door `dxb-team3` <!-- CEO-OK: auditors-by-who-wrote-and-three-at-once-on-the-very-critical-2026-12-15 -->.
 
@@ -99,7 +99,7 @@ Earlier days: `.planning/STATE-ARCHIVE.md` § "Moved out of STATE.md on 2026-11-
 
 ## Next
 
-00000. (2026-12-16, the foundation) The build stops after piece 23 on his word of that day: he first looks at piece 22, perhaps 21, and asks his questions; neither piece 24, the birth door (`stage-1/BUILD.md` §6; what earlier pieces hand it: §11), nor a hand-over is opened before he says so. Still owed to him: a small three-sided trial for the comparison (Opus, Astra, Fable on one small test job, the work shown as A, B, C).
+00000. (2026-12-16, the foundation) The build stops after piece 23 on his word of that day: he is reviewing the desk and may also review piece 21. The existing forced handover trial still needs DxB’s own evidence. The desk report proposes a mid-edit interruption test. If he opens 24, consider stable source replay and fixed giver, contact and party binding at first reference (BUILD §11). Test durable intake at 28. Hosted offices, authority, recovery and unit costs remain proposals for §2 M and H9. No change to build order. Neither piece 24, the birth door (`stage-1/BUILD.md` §6; what earlier pieces hand it: §11), nor a hand-over is opened before he says so. Still owed to him: a small three-sided trial for the comparison (Opus, Astra, Fable on one small test job, the work shown as A, B, C).
 
 000w3. (2026-12-15) The web office's plan of 2026-12-10 is set aside on his word <!-- CEO-OK: web-office-plan-set-aside-until-fable-and-astra-work-it-2026-12-15 -->: Opus 5.5 wrote it, Sol audited it, Astra never worked it. When he opens it, Fable and Astra rework it from `work/jobs/20261210-web-studio-sistemi/PLAN.md`; its four questions, prices and spending come to him with the reworked plan, not before.
 
@@ -172,7 +172,7 @@ real product photos — the setting must belong to the product.
 
 ## Waiting on his approval
 
-- Foundation (2026-12-16). Pieces 19–23 await his review. The desk discussion records no acceptance.
+- Foundation (2026-12-16). Pieces 19–23 await his review. B41 records field use of the method. The joint H9 review awaits his eye. Hosting, release authority, pricing and launch remain undecided. The build remains paused.
 - Workstation (2026-12-15). Moving the earlier handover conversation still awaits the CEO’s choice. This concerns the older handover only. The restored workstation conversation requires no move.
 - Architecture (2026-12-14). Bringing the first screen forward still needs his decision because it changes his instruction of 2026-11-29. He set aside the question of opening lines for sale at the key turn alongside his instructions of 2026-12-10.
 - From the old hand-over notes (2026-12-10), each with the lead's recommendation told to him: the living office as a board row; how often skills are updated and pruned (B41); the older 'own card first' sentence in B43; GenHQ's three free forms; the red motion-graphics film test noted in B43.
