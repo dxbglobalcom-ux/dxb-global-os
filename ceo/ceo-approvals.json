@@ -4828,5 +4828,12 @@
     "verbatim": "Evet, max sol denetlesin. Opus max denetlesin. Şimdi 21. parçadan sonra yazılacak olan. Tamam, sen 21. parçayı yazıp Astra Max sınamasın mı şimdi?\" — then, at once: \"O max sol falan onu yanlış yazmışsın. Opus max demek istedim.\"",
     "conditions": "Said on the lead's proposal of the same evening, after: \"Ama çok önemli işlerde istiyorsan üçünü de birden çalıştır yani. … Üçü aynı anda ama tek tek değil.\" and \"Tabii şişirmeyecek şekilde\". He corrected the dictation himself: max is Opus's; Fable and Sol keep their levels.",
     "where": ".claude/skills/dxb-team3/SKILL.md §3, §4; hands.md; audit.md §4; tools/scripts/governance/fable-audit.sh; refuter.sh"
+  },
+  "stage-table-shown-first-in-every-piece-2026-12-16": {
+    "date": "2026-12-16",
+    "what": "In the work on a piece, the report opens with where the work stands: the stages, who does each and at which level, which one we are in, what is next — given first, without his asking.",
+    "verbatim": "İşte bu şekilde istiyorum ben. Bu kural olsun. Yani böyle bana hani parçayla ilgili kim ne yapacak, hangi aşamadayız lütfen bu şekilde en başta verilsin. Hani bileyim. Ben bu şekilde de öğreniyorum.",
+    "conditions": "Said after the stage table of piece 22 (stage, who, state). In the same message he accepted the lead's recommendation that the contract's correction is thought at xhigh and the rest of the piece is run at high.",
+    "where": ".claude/skills/dxb-team3/close.md §6"
   }
 }
