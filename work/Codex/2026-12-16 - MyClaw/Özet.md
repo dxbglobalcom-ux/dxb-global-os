@@ -1,6 +1,18 @@
 # H9 · Dijital ofis aboneliği
 
-16 Aralık 2026 · [Astra ve Fable’ın ortak incelemesi](Rapor.md) · [Teklif haritası](Teklif.html) · [Hesap](Abonelik.xlsx)
+16 Aralık 2026 · [Maliyet incelemesi](Maliyet.md) · [Fiyatı ve iş sayısını değiştirin](Fiyat.xlsx)
+
+**Muhittin Bey, hazır ofis satmak da teklif işini üstlenmek de teknik olarak mümkün görünüyor.** [MyClaw Pro](https://myclaw.ai/pricing) aylık 20 dolar. [Model ücreti ayrıca hesaplanıyor](https://myclaw.ai/compare/vs-openclaw). Bizim tek firmaya ayrı makine, yedek ve destek varsayımımızla aynı bedel ayda 6,10 dolar açık verir. 59 dolarda 31,73 dolar kalır. MyClaw’ın alış fiyatı bilinmiyor.
+
+Telefonunuzdaki sorunuz üzerine [API giderini adım adım](Maliyet.md#api-gideri-nereden-geliyor) hesapladım. Bir mobilyacı bir abone. Aynı otelin aynı teklifi için gelen fotoğraf, yeni ölçü ve takip tek talep. İlk örneğim 149 dolara ayda 50 talep. Hepsinde ek denetim ve model ücreti dahil. Doğrudan giderlerden sonra 89,10 dolar, sizin süreniz ve abone edinme payı da düşünce 29,10 dolar kalıyor. Ortak gider ve vergi henüz düşülmedi.
+
+**Hesabı kontrol ettim.** Sunucu ve model tarifelerini, denetim adımlarını ve 50, 150, 300 talepli ayları karşılaştırdım. Excel’de **Deneme** tüm talepleri ağır sayıyor. **Karar** farklı bir iş dağılımını gösteriyor. Fiyat ve miktarlar **Girdiler**, model ücretleri ve metin miktarları **Model** sayfasında. LibreOffice’te 207 sayısal değeri ve 12 girdi değişikliğini kontrol ettik. Sıfır fiyatta oran “Tanımsız” görünür. Microsoft Excel’de ayrıca sınanmadı.
+
+Gerçek kullanım, hata, ayrılan süre ve ikinci ay ödeme isteği ölçülmedi. 24 ve inşaat duruyor. Abonelik, satış, fiyat veya teslim yetkisi kararı alınmadı.
+
+## Ortak mimari inceleme
+
+[Astra ve Fable’ın ortak incelemesi](Rapor.md) · [Teklif haritası](Teklif.html) · [İlk hesap](Abonelik.xlsx)
 
 24. parçadan önce temelde neyin değişmesi gerektiğini inceledik. İş masası ve hafızayı koruyup iş açılırken temsilin sabit kalmasını ve tekrarlanan talebin tek iş üretmesini sınamayı önerdik. Firmanın günlük işi için ayrı ortam, anlaşma ve fatura için DxB öneriliyor.
 
