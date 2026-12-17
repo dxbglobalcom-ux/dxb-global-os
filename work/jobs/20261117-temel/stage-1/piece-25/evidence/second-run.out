@@ -1,0 +1,549 @@
+4b702f621a1019b5650cba3be57c2428edd32fcd
+ M db/functions/desk_headlines.sql
+ M db/functions/desk_read.sql
+ M db/functions/fn_desk_write.sql
+ M db/functions/fn_part_open.sql
+ M db/functions/job_open.sql
+ M db/functions/job_transition.sql
+ M db/functions/needs_sweep.sql
+ M db/functions/part_transition.sql
+ M db/reference/event_types.json
+?? db/functions/fn_answers.sql
+?? db/functions/fn_first_parts.sql
+?? db/functions/fn_order_screened.sql
+?? db/functions/fn_ruling_signed.sql
+?? db/functions/fn_rulings_in_force.sql
+?? db/functions/fn_screen.sql
+?? db/functions/fn_screen_form.sql
+?? db/functions/fn_screen_keep.sql
+?? db/functions/ruling_write.sql
+?? db/functions/rulings_read.sql
+?? db/functions/screen_decide.sql
+?? db/functions/screen_report.sql
+?? db/schema/0021-the-halal-screen.sql
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 28.9 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 28.5 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 28.4 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 28.2 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 28.8 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+ ✓ halal/migration-on-a-fresh-instance.test.ts (5 tests) 154979ms
+   ✓ piece 25 — 0021 over jobs at 0020 > T 0021 refuses each live status whole and preserves every ended status and an open screened job  32158ms
+   ✓ piece 25 — 0021 over jobs at 0020 > T 0021 waits before looking at a job writer, then sees its commit  30764ms
+   ✓ piece 25 — 0021 over jobs at 0020 > T A writer waits for the jobs lock through the file's commit  30571ms
+   ✓ piece 25 — 0021 over jobs at 0020 > T 0021 waits before looking at a job writer, then sees its rollback  30489ms
+   ✓ piece 25 — 0021 over jobs at 0020 > T A writer waits for the jobs lock through the file's rollback  30920ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.3 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.8 s
+ ✓ halal/worker-on-a-fresh-instance.test.ts (55 tests) 44931ms
+   ✓ piece 25 — a worker asks and only he decides > Fresh instance  28575ms
+   ✓ piece 25 — a worker asks and only he decides > Real chain and four logins  1036ms
+   ✓ piece 25 — a worker asks and only he decides > B His own sign-in reaches the data service  3064ms
+   ✓ piece 25 — a worker asks and only he decides > W2 Shape, isolation, lookup, authority and a private line  515ms
+   ✓ piece 25 — a worker asks and only he decides > W3 A clear stands once, another part, stale life, suspended and ended runs lose both doors  323ms
+   ✓ piece 25 — a worker asks and only he decides > W5 An allowed doubt stays answered only for the same question / named  320ms
+   ✓ piece 25 — a worker asks and only he decides > W5 An allowed doubt stays answered only for the same question / unnamed  328ms
+   ✓ piece 25 — a worker asks and only he decides > A1 Other account, nobody, installer, service and forged claims cannot answer  381ms
+   ✓ piece 25 — a worker asks and only he decides > A2 His shape before isolation, isolation before privacy, privacy before lookup or replay  547ms
+   ✓ piece 25 — a worker asks and only he decides > A12 Two allowances replace one desk line, shown second to both seats, never writable by either  449ms
+   ✓ piece 25 — a worker asks and only he decides > A13 Stop at the first overflow even when older short answers would fit  305ms
+   ✓ piece 25 — a worker asks and only he decides > A15 At 20000 the answer, forty decisions and twenty-two newest checks fit with exactly 603 spec characters  520ms
+   ✓ piece 25 — a worker asks and only he decides > Instance down  1514ms
+stdout | runs/five-workers.test.ts > piece 21 — five workers > C Five workers, forty parts, diamonds and silent losses
+DXB_RUNS_SEED=937028443
+
+stdout | runs/five-workers.test.ts > piece 21 — five workers > C Five workers, forty parts, diamonds and silent losses
+RUNS_TRIAL minutes=0.0137 claims_per_second=82.92
+
+stdout | runs/five-workers.test.ts > piece 21 — five workers > C Measure one failure across five hundred parts
+RUNS_FAILURE parts=500 result=failed blocked=499 milliseconds=128.1
+
+ ✓ runs/five-workers.test.ts (6 tests) 34789ms
+   ✓ piece 21 — five workers > Fresh instance  28884ms
+   ✓ piece 21 — five workers > Real chain and four logins  1033ms
+   ✓ piece 21 — five workers > C Five workers, forty parts, diamonds and silent losses  1087ms
+   ✓ piece 21 — five workers > C Measure one failure across five hundred parts  1883ms
+   ✓ piece 21 — five workers > Instance down  1563ms
+ ❯ workers/a-rule-a-standing-row-breaks-on-a-fresh-instance.test.ts (14 tests | 4 failed) 35486ms
+   ✓ piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > fresh makes an instance: INSTANCE_UP, listed  29102ms
+   ✓ piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > T3 the chain as it stood at file 11: chain up --root <its eleven schema files, four function files and three vocabulary files, each listed by name, read from db/> → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3, exit 0; the bench's stack says its API address and keys, and the data API serves the schema os — waited for, 30000 ms at most; logins → LOGINS_SET logins=4; ceo → CEO_BOUND sign_in=<uuid> sysid=<the instance's>, exit 0 — the CEO's row bound by the install step  3534ms
+   ✓ piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > T3 the rows that stand before the change: a second human's row — no login, a sign-in of the case's own, not the CEO, five columns as the table has them at file 11 — written and committed by the case, read back whole; the six rows read each by its own key, each whole: the five as 0008 seeded them, the CEO's with the sign-in the install bound (said <bound>), and the second human's, none with an agent; rows → the rows' text at file 11, exit 0: its eleven rows — the holding's, the three resident processes', the six principals', the clock's version — his sign-in said <bound>; kept for rows --kept in a file of a temporary directory. The second human's row is left standing: the instance is the file's own, and is removed with it 125ms
+   ✓ piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > T3 red twin one: a copy of the whole root — every file of db/, in a temporary directory — whose 0012 differs from the true file in ONE place, its line 86: the rewritten check asks an agent of a service's row (when 'service' then … and agent_id is not null); chain up --root <the copy> → FAILED 0012-who-works.sql check constraint "principals_stands_for_check" of relation "principals" is violated by some row, then CHAIN_RED file-failed applied=0, exit 1 — the delivery fails at that file 130ms
+   ✓ piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > T3 red twin one, after the refusal: the ledger holds positions 0 to 11 — its own row and the eleven schema files, each by its file and kind — and no row for 0012 and none after 11: the refused file's row was rolled back with it 6ms
+   ✓ piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > T3 red twin one, after the refusal: none of the ten tables stands — departments, tools, seat_roles, seat_role_tools, agents, job_types, books, book_tools, model_makers, models, each asked by its name in os — where os.principals, the instrument, does: 0012 was refused whole, and 0013 never ran 7ms
+   ✓ piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > T3 red twin one, after the refusal: os.principals is as 0008 left it — its columns id, kind, login, sign_in, is_ceo and no agent_id; its constraints 0008's seven, no principals_agent_id_key and no principals_agent_id_fkey; and its rule, principals_stands_for_check, validated and reading as 0008 wrote it — a service's row a login and no sign-in, a human's no login, else nothing 6ms
+   ✓ piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > T3 red twin one, after the refusal: the rows are kept — rows --kept <the rows' text taken at file 11> → ROWS_KEPT rows=11 sequences=0, exit 0, and nothing else 106ms
+   ✓ piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > T3 red twin one, after the refusal: the snapshot equals the chain's form at file 11 — snapshot --check foundation/tests/workers/expected/the-chain-at-file-11.snapshot.txt → SNAPSHOT_EQUAL lines=1018, exit 0, and nothing else 158ms
+   ✓ piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > T3 red twin one, its SQLSTATE apart: the chain's line carries the server's message and no code, so the twin's own 0012 is said again by the owner on the same instance, in a transaction rolled back — its statements before the rewritten rule taken whole, then its own alter table os.principals add constraint principals_stands_for_check refused 23514 at principals_stands_for_check, the constraint the delivery's FAILED line names; nothing of it stays: none of the ten tables stands after, where os.principals does 22ms
+   × piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > T3 red twin one, then the true files go up over it: chain up (the repository's db/, no --root) → CHAIN_GREEN applied=9 standing=20 functions=39 reference=5, exit 0 644ms
+     → [chain] disk: 21 files
+[chain] ledger: 11 files
+[chain] pending: 10 files
+[chain] 0012-who-works.sql …
+[chain] 0012-who-works.sql — 0.0 s
+[chain] 0013-the-menu-and-the-register.sql …
+[chain] 0013-the-menu-and-the-register.sql — 0.0 s
+[chain] 0014-what-stands-fixed.sql …
+[chain] 0014-what-stands-fixed.sql — 0.0 s
+[chain] 0015-what-the-system-tells.sql …
+[chain] 0015-what-the-system-tells.sql — 0.0 s
+[chain] 0016-jobs-parts-and-the-law.sql …
+[chain] 0016-jobs-parts-and-the-law.sql — 0.0 s
+[chain] 0017-runs-and-the-claim.sql …
+[chain] 0017-runs-and-the-claim.sql — 0.0 s
+[chain] 0018-the-desk.sql …
+[chain] 0018-the-desk.sql — 0.0 s
+[chain] 0019-memory.sql …
+[chain] 0019-memory.sql — 0.0 s
+[chain] 0020-the-birth.sql …
+[chain] 0020-the-birth.sql — 0.0 s
+[chain] 0021-the-halal-screen.sql …
+[chain] 0021-the-halal-screen.sql — 0.0 s
+[chain] functions …
+[chain] functions: 51 files
+[chain] reference …
+[chain] reference: 5 files
+: expected [ Array(1) ] to deeply equal [ Array(1) ]
+   × piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > T3 red twin one, after the true files: the rows are kept — rows --kept <the rows' text taken at file 11> → ROWS_KEPT rows=11 sequences=0, exit 0, and nothing else 0ms
+     → not run: the true files' delivery did not stand
+   × piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > T3 red twin one, after the true files: the snapshot equals today's committed text — snapshot --check foundation/tests/snapshot/expected/real.snapshot.txt → SNAPSHOT_EQUAL lines=5249, exit 0, and nothing else 0ms
+     → not run: the true files' delivery did not stand
+   × piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > down → INSTANCE_DOWN 0ms
+     → not run: the step "T3 red twin one, then the true files go up over it: chain up (the repository's db/, no --root) → CHAIN_GREEN applied=9 standing=20 functions=39 reference=5, exit 0" failed before it
+ ❯ workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts (11 tests | 8 failed) 34885ms
+   ✓ piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it > fresh makes an instance: INSTANCE_UP, listed  28982ms
+   ✓ piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it > T3 the chain as it stood at file 11: chain up --root <its eleven schema files, four function files and three vocabulary files, each listed by name, read from db/> → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3, exit 0; the bench's stack says its API address and keys, and the data API serves the schema os — waited for, 30000 ms at most; logins → LOGINS_SET logins=4; ceo → CEO_BOUND sign_in=<uuid> sysid=<the instance's>, exit 0 — the CEO's row bound by the install step  3515ms
+   ✓ piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it > T3 the rows that stand before the change: a second human's row — no login, a sign-in of the case's own, not the CEO, five columns as the table has them at file 11 — written and committed by the case, read back whole; the six rows read each by its own key, each whole: the five as 0008 seeded them, the CEO's with the sign-in the install bound (said <bound>), and the second human's, none with an agent; rows → the rows' text at file 11, exit 0: its eleven rows — the holding's, the three resident processes', the six principals', the clock's version — his sign-in said <bound>; kept for rows --kept in a file of a temporary directory. The second human's row is left standing: the instance is the file's own, and is removed with it 125ms
+   × piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it > T3 the delivery: chain up (the repository's db/, no --root) → CHAIN_GREEN applied=9 standing=20 functions=39 reference=5, exit 0 — the twelfth to twentieth files applied over the rows that stand 635ms
+     → [chain] disk: 21 files
+[chain] ledger: 11 files
+[chain] pending: 10 files
+[chain] 0012-who-works.sql …
+[chain] 0012-who-works.sql — 0.0 s
+[chain] 0013-the-menu-and-the-register.sql …
+[chain] 0013-the-menu-and-the-register.sql — 0.0 s
+[chain] 0014-what-stands-fixed.sql …
+[chain] 0014-what-stands-fixed.sql — 0.0 s
+[chain] 0015-what-the-system-tells.sql …
+[chain] 0015-what-the-system-tells.sql — 0.0 s
+[chain] 0016-jobs-parts-and-the-law.sql …
+[chain] 0016-jobs-parts-and-the-law.sql — 0.0 s
+[chain] 0017-runs-and-the-claim.sql …
+[chain] 0017-runs-and-the-claim.sql — 0.0 s
+[chain] 0018-the-desk.sql …
+[chain] 0018-the-desk.sql — 0.0 s
+[chain] 0019-memory.sql …
+[chain] 0019-memory.sql — 0.0 s
+[chain] 0020-the-birth.sql …
+[chain] 0020-the-birth.sql — 0.0 s
+[chain] 0021-the-halal-screen.sql …
+[chain] 0021-the-halal-screen.sql — 0.0 s
+[chain] functions …
+[chain] functions: 51 files
+[chain] reference …
+[chain] reference: 5 files
+: expected [ Array(1) ] to deeply equal [ Array(1) ]
+   × piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it > T3 the rows are kept: rows --kept <the rows' text taken at file 11> → ROWS_KEPT rows=11 sequences=0, exit 0, and nothing else 0ms
+     → not run: the delivery did not stand
+   × piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it > T3 each earlier row of os.principals reads as it did, with no agent: the five seeded rows and the second human's, each read whole by its own key after the delivery, are each the row it was before with agent_id and contact_id null added and nothing else — the CEO's sign-in the one the install bound (said <bound>, never shown) — and are as the contract writes them: the five as 0008 seeded them and the second human as written, each with agent_id and contact_id null 0ms
+     → not run: the delivery did not stand
+   × piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it > T3 the rows' text after the delivery differs from the text before in nothing but "agent_id": null and "contact_id": null as the last keys of each principals' line, and the three sequences the delivery brings, never drawn: of the lines the two texts hold, those only before are exactly the six principals' lines as they stood, those only after exactly the same six lines each ending , "agent_id": null, "contact_id": null} and the lines of os.desk_reads_id_seq, os.events_id_seq and os.memory_reads_id_seq at their start — every other line held by both; his sign-in said <bound> in both 0ms
+     → not run: the delivery did not stand
+   × piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it > T3 the rewritten rule holds for the rows that stood: six agents made by the case — a department, a walled seat role and the six agents in it, under keys of the case's own — and each of the six rows that stood before the delivery, the CEO's, the four logins' and the second human's, given an agent of its own, no other try's, is refused at the rule, each (23514 principals_stands_for_check): a try wrongly taken leaves the other five judged at the rule, not at the agent's unique key; every constraint asked; in a transaction rolled back, the six then read by their keys, each with no agent, and the six agents read back 0ms
+     → not run: the delivery did not stand
+   × piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it > T3 the snapshot equals the committed text: snapshot --check foundation/tests/snapshot/expected/real.snapshot.txt → SNAPSHOT_EQUAL lines=5249, exit 0, and nothing else — the delivery over rows leaves the database the clean build's 1ms
+     → not run: the delivery did not stand
+   × piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it > T3 his token is still answered at rpc/fn_is_ceo after the delivery: a session of his own, signed in with the password the install step keeps, 200 true, and reaches argument validation at rpc/memory_decide — the anon key is refused at the schema on both calls (401 42501 permission denied for schema os) 0ms
+     → not run: the delivery did not stand
+   × piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it > down → INSTANCE_DOWN 0ms
+     → not run: the step "T3 the delivery: chain up (the repository's db/, no --root) → CHAIN_GREEN applied=9 standing=20 functions=39 reference=5, exit 0 — the twelfth to twentieth files applied over the rows that stand" failed before it
+ ✓ workers/the-agents-principal-on-a-fresh-instance.test.ts (9 tests) 35541ms
+   ✓ piece 18 — the agent's principal, on a fresh instance: the seeded rows as they stand, an agent's principal and the rule that admits it, and no session answered an agent's row > fresh makes an instance: INSTANCE_UP, listed  29099ms
+   ✓ piece 18 — the agent's principal, on a fresh instance: the seeded rows as they stand, an agent's principal and the rule that admits it, and no session answered an agent's row > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; the bench's stack says its API address and keys, and the data API serves the schema os — waited for, 30000 ms at most; logins → LOGINS_SET logins=4; ceo → CEO_BOUND sign_in=<uuid> sysid=<the instance's>, exit 0  4191ms
+   ✓ piece 18 — the agent's principal, on a fresh instance: the seeded rows as they stand, an agent's principal and the rule that admits it, and no session answered an agent's row > T1.7 no session is answered an agent's row: an agent and its principal committed under keys of the case's own — the set-up judged before its commit, committed only whole — and removed by key in a finally, the principal first. Before it is written and while it stands, os.fn_actor() answers os_engine, os_executor and os_intake each its own seeded row; os_reader is refused at the schema (42501); the installer itself is refused the door (42501 permission denied for function fn_actor), and is answered nobody (null) only under set local role os_owner; over HTTP his token is answered 200 true at rpc/fn_is_ceo — his own row — and a second account 200 false. At rpc/memory_decide the same null proposal reaches validation for him (400 22023) and is refused for the second account (403 42501); the four rows are then removed, each removal saying it touched its one, and nothing stands under the case's keys — both judged after the finally whatever failed before it  430ms
+   ✓ piece 18 — the agent's principal, on a fresh instance: the seeded rows as they stand, an agent's principal and the rule that admits it, and no session answered an agent's row > down → INSTANCE_DOWN  1538ms
+ ❯ workers/a-check-that-judges-no-standing-row-on-a-fresh-instance.test.ts (7 tests | 4 failed) 35094ms
+   ✓ piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot shows the invalid check before 0020 replaces it > fresh makes an instance: INSTANCE_UP, listed  28852ms
+   ✓ piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot shows the invalid check before 0020 replaces it > T3 the chain as it stood at file 11: chain up --root <its eleven schema files, four function files and three vocabulary files, each listed by name, read from db/> → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3, exit 0; the bench's stack says its API address and keys, and the data API serves the schema os — waited for, 30000 ms at most; logins → LOGINS_SET logins=4; ceo → CEO_BOUND sign_in=<uuid> sysid=<the instance's>, exit 0 — the CEO's row bound by the install step  3515ms
+   ✓ piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot shows the invalid check before 0020 replaces it > T3 the rows that stand before the change: a second human's row — no login, a sign-in of the case's own, not the CEO, five columns as the table has them at file 11 — written and committed by the case, read back whole; the six rows read each by its own key, each whole: the five as 0008 seeded them, the CEO's with the sign-in the install bound (said <bound>), and the second human's, none with an agent; rows → the rows' text at file 11, exit 0: its eleven rows — the holding's, the three resident processes', the six principals', the clock's version — his sign-in said <bound>; kept for rows --kept in a file of a temporary directory. The second human's row is left standing: the instance is the file's own, and is removed with it 123ms
+   × piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot shows the invalid check before 0020 replaces it > T3 red twin two. The chain accepts the copy of 0012. At file 19 the snapshot still says NOT VALID and names the copy's hash 964ms
+     → expected { state: 'applied', …(4) } to deeply equal { Object (state, standing, ...) }
+   × piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot shows the invalid check before 0020 replaces it > T3 red twin two. File 20 replaces the invalid check. The snapshot differs from the real chain only at ledger line 12 1ms
+     → not run: the copy's delivery did not stand
+   × piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot shows the invalid check before 0020 replaces it > T3 red twin two: the rows are kept, as on the true road — rows --kept <the rows' text taken at file 11> → ROWS_KEPT rows=11 sequences=0, exit 0, and nothing else: no row tells the copy from the true files 0ms
+     → not run: the copy's delivery did not stand
+   × piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot shows the invalid check before 0020 replaces it > down → INSTANCE_DOWN 0ms
+     → not run: the step "T3 red twin two. The chain accepts the copy of 0012. At file 19 the snapshot still says NOT VALID and names the copy's hash" failed before it
+ ❯ birth/tables-on-a-fresh-instance.test.ts (18 tests | 1 failed) 34352ms
+   ✓ piece 24 — the tables and the grants > Fresh instance  28804ms
+   ✓ piece 24 — the tables and the grants > Real chain and four logins  1047ms
+   ✓ piece 24 — the tables and the grants > C Each subset of the seven outside fields on both paths  985ms
+   ✓ piece 24 — the tables and the grants > C The birth binds the job, client, work, deal, giver, authority, use and source 188ms
+   ✓ piece 24 — the tables and the grants > T The birth checks the key in bytes, digest, finite instants and their order 108ms
+   ✓ piece 24 — the tables and the grants > T Deal scope, words, tiers, due years and finite signing interval 130ms
+   ✓ piece 24 — the tables and the grants > G External means one contact and nothing else 90ms
+   ✓ piece 24 — the tables and the grants > T The account and a subscriber name have separate scopes 96ms
+   ✓ piece 24 — the tables and the grants > T Type parts and their earlier places obey the named checks and keys 177ms
+   ✓ piece 24 — the tables and the grants > T Book needs bind three ids and permit both legal walls in the signing transaction 57ms
+   ✓ piece 24 — the tables and the grants > T First terms and card are unique, runless, with a body required for terms 129ms
+   × piece 24 — the tables and the grants > T Fixed deals, contacts and channels, kept deals, sources and births 183ms
+     → os.job_open: birth.no_screening: begin with one independent screening
+   ✓ piece 24 — the tables and the grants > T Columns, generated fields, guard operations and new event words 35ms
+   ✓ piece 24 — the tables and the grants > T Ordered primary, unique and foreign keys, delete restrictions and the open jobs index 35ms
+   ✓ piece 24 — the tables and the grants > T No new check answers unknown on any combination of empty columns 48ms
+   ✓ piece 24 — the tables and the grants > T Six signatures, answer columns, direct grants and effective rights 34ms
+   ✓ piece 24 — the tables and the grants > T Four real logins cannot read the tables or call a private door  482ms
+   ✓ piece 24 — the tables and the grants > Instance down  1499ms
+ ✓ halal/tables-on-a-fresh-instance.test.ts (13 tests) 33309ms
+   ✓ piece 25 — the records and grants > Fresh instance  28943ms
+   ✓ piece 25 — the records and grants > Real chain and four logins  1031ms
+   ✓ piece 25 — the records and grants > T Brief and part fields, source, digest, scope, follow-up, one brief and one report  429ms
+   ✓ piece 25 — the records and grants > Instance down  1528ms
+ ❯ workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts (23 tests | 1 failed) 32929ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > fresh makes an instance: INSTANCE_UP, listed  29756ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  1023ms
+   × piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > the real chain is twenty schema files, thirty-nine function files and five vocabularies: the set-up's chain up said CHAIN_GREEN applied=20 standing=20 functions=39 reference=5 3ms
+     → expected 'CHAIN_GREEN applied=21 standing=21 fu…' to be 'CHAIN_GREEN applied=20 standing=20 fu…' // Object.is equality
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > T1.12 the reading, from the catalogue and the ledger with no table named — a table's pg_depend row on its schema, written in the transaction that made it, against the transactions of the ledger rows of the schema files numbered after 0011 and not after 0013, by xid's own equality: on this fresh instance it finds exactly the ten tables of SPEC §1; the others it reads are exactly the other ordinary tables of os, os.principals among them — given a column and two keys by 0012, still read as 0008's; an older table given a column and a grant in a transaction rolled back is still read older; and in a transaction rolled back, a table made in the transaction of a ledger row of a file numbered 0014 is not read as made by 0012 or 0013, where the reading without its upper bound reads it so — the bound keeps the next piece's tables out 46ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > T1.12 no DIRECT privilege on the ten for anyone but os_owner: each is owned by os_owner, and no entry of its ACL — read from pg_class.relacl through aclexplode — nor of a column of it names another role or PUBLIC; and nothing effective, by membership included, for the four chain logins, PUBLIC and the platform's four roles (anon, authenticated, service_role, authenticator): no privilege on a table, none on a column 11ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > T1.12 of every role of the cluster that can log in, and os_owner, asked has_table_privilege(role, table, 'select') of each of the ten — membership, pg_read_all_data and superuser counted as the server counts them: the roles that answer yes are exactly the roles the committed separation text says read everything (each `power <role> reads-all by …` line of foundation/tests/separation/expected/real.separation.txt, read when the case runs), the superusers the catalogue marks, and os_owner — each of all ten, and no other role of any 7ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > T1.12 in a real session of each of the four logins, a read of each of the ten tables is refused, 42501: at the table for os_engine, os_executor and os_intake, which may use os; at the schema for os_reader, which holds no USAGE on os — the ten being exactly the tables the catalogue reading finds 40ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > T1.12 os.principals holds what it held — as piece 15 states it: owned by os_owner, its ACL os_owner's alone, every privilege of a table granted by os_owner to itself and no other entry, no column carrying a grant — agent_id, 0012's new column, among them; by the catalogue nothing on the table or on a column of it for the four logins, PUBLIC and the platform's four roles, where os_owner holds every one 7ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > T1.12 red, apart: the owner grants SELECT on the first table of the reading to os_engine — the reading still finds the ten; what is held directly is exactly that grant (os.<table> os_engine holds select); what the nine hold is exactly os_engine's SELECT on that table and on its columns; and os_engine's own session reads it. The owner takes it back, in a finally — the reading is as before, and os_engine is refused at the table again 59ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > T1.12 over every login: of every role of the cluster that can log in, and os_owner, each privilege on each of the ten and on each of their columns, effective as the server counts it — has_table_privilege for select, insert, update, delete, truncate, references, trigger and maintain, has_column_privilege for select, insert, update and references, by membership too, a superuser holding all — is held exactly by: os_owner and the superusers the catalogue marks, every privilege; the roles the committed separation text says read everything (each `power <role> reads-all by …` line), select; the roles it says write everything (each `power <role> writes-all by …` line), insert, update and delete — each on all ten and every column of them, and by no other role, of any privilege, on any 10ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > T1.12 over every login, red apart: in a transaction rolled back, os_engine is given membership in os_owner with INHERIT — inside it the sweep finds os_engine holding every privilege on each of the ten and on each of their columns, beside what may be held and nothing else; rolled back, os_engine inherits nothing of os_owner and the sweep answers what may be held, as before 29ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > T1.14 OPEN until stage 2's lifecycle door (§2 decision 7): the seat role of an agent no part names is changed — an agent of the walled seat role moved to the unwalled one: accepted, every constraint asked and accepted, read back in the other seat role 11ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > T1.14 OPEN until stage 2's lifecycle door (§2 decision 9): an agent's status goes from archived to active — accepted, read back active 10ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > T1.14 held since piece 19, which holds a book's row whole — its job type, version, path and hash — fixed once written: a signed version's path and its hash changed after the row is written — the path refused, 23001, os.fn_fixed naming path of os.books; the hash refused, 23001, os.fn_fixed naming hash of os.books; read back with the path and the hash it was signed with 11ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > T1.14 held since piece 24. A signed version takes its machine need at signing. A later addition, change and removal are each refused 23001. The first need alone stands 20ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > T1.14 OPEN until stage 3's library (§7: a version is withdrawn by no row here — a newer one is signed): an unpinned version that names no need is removed — versions 1 and 2 of a type, version 1 naming a door's tool as a need and version 2 none: version 2 removed, accepted; version 1 alone stands, the type's highest again, read back; beside it, version 1 — unpinned too, but naming a need — is not removed (23503 book_tools_book_id_fkey): it stands with its need, read back 12ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > T1.14 OPEN until stage 2's policy doors (the register is his policy, §2 G): a model's tier and status are changed by the owner — an active model of tier 20 given tier 10, then turned retired, then testing with its tier emptied: each step accepted, touching its one row, and read back whole at once — active of tier 10, retired of tier 10, testing with no tier — so that a step that changed nothing is seen at that step; read back so at the end 9ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > T1.14 held since piece 19 (a principal's kind and agent, fixed once written — every actor column names the principal, §7): a principal's agent re-pointed to another agent — refused, 23001, os.fn_fixed naming agent_id of os.principals; and an agent's principal turned into a human's, its agent emptied — a change the table's own rule accepts — refused, 23001, os.fn_fixed naming kind of os.principals, the first fixed column it changes; each read back as it was written, an agent's principal naming its agent 13ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > T1.14 OPEN — decision 12's limit, the database holding the consistency of declarations and no more, until the runner of pieces 32 and 39 (a seat is given only what its rows name; a handler whose reach differs from its row stops the start) and stage 3's library, whose door changes a tool's row: a tool whose reach is the machine, given to a walled seat role, is needed by a signed book and turned door with its grant rows in one statement — accepted, touching its one grant; it is then given to an unwalled seat role — accepted; read back: the tool door, its grant to the walled role saying door, its grant to the unwalled role 15ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > T1.14 held since piece 19, which holds a book's row whole — its job type, version, path and hash — fixed once written: on a job's table of the case's own, as piece 20's will hold it (cases/what-a-job-will-point-at.ts), made in the transaction and rolled back, a job pins version 1 of a type's book, which has versions 1, 2 and 3; version 1 renumbered 9, a number no version of its type holds — refused, 23001, os.fn_fixed naming version of os.books; and version 3, which no job pins, moved to another job type — refused, 23001, os.fn_fixed naming job_type_id of os.books; then the pin still standing, read back as it was written, the three versions as written, and the type's highest version — the one in force — still version 3; the table does not stand after 21ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > T1.14 held since piece 19, which holds the identity a later record names fixed once written — an attempt names a model, which is known by its maker and the maker's own name for it (§2 decision 17): a model's maker changed after it is written, to another maker — refused, 23001, os.fn_fixed naming maker_id of os.models; then the maker's name for it changed, to another name — refused, 23001, os.fn_fixed naming maker_ref of os.models; read back as it was written 10ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > T1.14 held since piece 19, which holds the identity a later record names fixed once written — a tool's slug is the name its handler is registered under and a seat calls it by (§2 decision 11): a door's tool, granted to a walled seat role and named as a need by a version of a book, has its slug changed after it is written — refused, 23001, os.fn_fixed naming slug of os.tools; read back with its slug as written; the grant and the need still standing, each read back naming the tool 13ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > down → INSTANCE_DOWN  1571ms
+ ✓ workers/who-works-on-a-fresh-instance.test.ts (25 tests) 32306ms
+   ✓ piece 18 — who works, on a fresh instance: the departments, the tools, the seat roles, the grants and their wall, the agents, and the key a part will use > fresh makes an instance: INSTANCE_UP, listed  29227ms
+   ✓ piece 18 — who works, on a fresh instance: the departments, the tools, the seat roles, the grants and their wall, the agents, and the key a part will use > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  1047ms
+   ✓ piece 18 — who works, on a fresh instance: the departments, the tools, the seat roles, the grants and their wall, the agents, and the key a part will use > down → INSTANCE_DOWN  1556ms
+ ✓ workers/the-menu-and-the-register-on-a-fresh-instance.test.ts (16 tests) 32224ms
+   ✓ piece 18 — the menu and the register, on a fresh instance: the job types, the books and the key a job will use, what a book needs, and the models under their makers > fresh makes an instance: INSTANCE_UP, listed  29273ms
+   ✓ piece 18 — the menu and the register, on a fresh instance: the job types, the books and the key a job will use, what a book needs, and the models under their makers > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  1013ms
+   ✓ piece 18 — the menu and the register, on a fresh instance: the job types, the books and the key a job will use, what a book needs, and the models under their makers > down → INSTANCE_DOWN  1525ms
+ ✓ workers/the-rows-that-stand-without-the-bench.test.ts (4 tests) 20ms
+ ✓ workers/without-the-bench.test.ts (6 tests) 7ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  birth/tables-on-a-fresh-instance.test.ts > piece 24 — the tables and the grants > T Fixed deals, contacts and channels, kept deals, sources and births
+error: os.job_open: birth.no_screening: begin with one independent screening
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ born birth/fixtures/scene.ts:178:18
+ ❯ birth/cases/table-rows.ts:193:17
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯
+
+ FAIL  workers/a-check-that-judges-no-standing-row-on-a-fresh-instance.test.ts > piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot shows the invalid check before 0020 replaces it > T3 red twin two. The chain accepts the copy of 0012. At file 19 the snapshot still says NOT VALID and names the copy's hash
+AssertionError: expected { state: 'applied', …(4) } to deeply equal { Object (state, standing, ...) }
+
+- Expected
++ Received
+
+  {
+    "applied": [
+      "0020-the-birth.sql",
++     "0021-the-halal-screen.sql",
+    ],
+-   "functions": 39,
++   "functions": 51,
+    "reference": 5,
+-   "standing": 20,
++   "standing": 21,
+    "state": "applied",
+  }
+
+ ❯ workers/a-check-that-judges-no-standing-row-on-a-fresh-instance.test.ts:78:54
+     76|       line.startsWith("constraint os.principals principals_stands_for_…
+     77|     )).toEqual([theRulesLine("f", `${THE_RULE_AS_0012_REWRITES_IT} NOT…
+     78|     expect(await applyChain({ target, root: copy })).toEqual({
+       |                                                      ^
+     79|       state: "applied", standing: 20, functions: 39, reference: 5, app…
+     80|     });
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯
+
+ FAIL  workers/a-check-that-judges-no-standing-row-on-a-fresh-instance.test.ts > piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot shows the invalid check before 0020 replaces it > T3 red twin two. File 20 replaces the invalid check. The snapshot differs from the real chain only at ledger line 12
+ FAIL  workers/a-check-that-judges-no-standing-row-on-a-fresh-instance.test.ts > piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot shows the invalid check before 0020 replaces it > T3 red twin two: the rows are kept, as on the true road — rows --kept <the rows' text taken at file 11> → ROWS_KEPT rows=11 sequences=0, exit 0, and nothing else: no row tells the copy from the true files
+Error: not run: the copy's delivery did not stand
+ ❯ workers/cases/the-road-to-file-eleven.ts:40:27
+     38|   (name, timeoutMs, body) => {
+     39|     it(name, { timeout: timeoutMs }, async () => {
+     40|       if (!stood()) throw new Error(`not run: ${what} did not stand`);
+       |                           ^
+     41|       await body();
+     42|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/18]⎯
+
+ FAIL  workers/a-check-that-judges-no-standing-row-on-a-fresh-instance.test.ts > piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot shows the invalid check before 0020 replaces it > down → INSTANCE_DOWN
+Error: not run: the step "T3 red twin two. The chain accepts the copy of 0012. At file 19 the snapshot still says NOT VALID and names the copy's hash" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/18]⎯
+
+ FAIL  workers/a-rule-a-standing-row-breaks-on-a-fresh-instance.test.ts > piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > T3 red twin one, then the true files go up over it: chain up (the repository's db/, no --root) → CHAIN_GREEN applied=9 standing=20 functions=39 reference=5, exit 0
+AssertionError: [chain] disk: 21 files
+[chain] ledger: 11 files
+[chain] pending: 10 files
+[chain] 0012-who-works.sql …
+[chain] 0012-who-works.sql — 0.0 s
+[chain] 0013-the-menu-and-the-register.sql …
+[chain] 0013-the-menu-and-the-register.sql — 0.0 s
+[chain] 0014-what-stands-fixed.sql …
+[chain] 0014-what-stands-fixed.sql — 0.0 s
+[chain] 0015-what-the-system-tells.sql …
+[chain] 0015-what-the-system-tells.sql — 0.0 s
+[chain] 0016-jobs-parts-and-the-law.sql …
+[chain] 0016-jobs-parts-and-the-law.sql — 0.0 s
+[chain] 0017-runs-and-the-claim.sql …
+[chain] 0017-runs-and-the-claim.sql — 0.0 s
+[chain] 0018-the-desk.sql …
+[chain] 0018-the-desk.sql — 0.0 s
+[chain] 0019-memory.sql …
+[chain] 0019-memory.sql — 0.0 s
+[chain] 0020-the-birth.sql …
+[chain] 0020-the-birth.sql — 0.0 s
+[chain] 0021-the-halal-screen.sql …
+[chain] 0021-the-halal-screen.sql — 0.0 s
+[chain] functions …
+[chain] functions: 51 files
+[chain] reference …
+[chain] reference: 5 files
+: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "CHAIN_GREEN applied=9 standing=20 functions=39 reference=5",
++   "CHAIN_GREEN applied=10 standing=21 functions=51 reference=5",
+  ]
+
+ ❯ theChainSaid workers/fixtures/the-rows-that-stand.ts:198:49
+    196| /** A chain run said exactly these lines on stdout, with this exit — w…
+    197| export function theChainSaid(said: Said, lines: readonly string[], cod…
+    198|   expect(said.lines, said.stderr.slice(-1_500)).toEqual([...lines]);
+       |                                                 ^
+    199|   expect(said.code).toBe(code);
+    200| }
+ ❯ workers/a-rule-a-standing-row-breaks-on-a-fresh-instance.test.ts:155:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/18]⎯
+
+ FAIL  workers/a-rule-a-standing-row-breaks-on-a-fresh-instance.test.ts > piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > T3 red twin one, after the true files: the rows are kept — rows --kept <the rows' text taken at file 11> → ROWS_KEPT rows=11 sequences=0, exit 0, and nothing else
+ FAIL  workers/a-rule-a-standing-row-breaks-on-a-fresh-instance.test.ts > piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > T3 red twin one, after the true files: the snapshot equals today's committed text — snapshot --check foundation/tests/snapshot/expected/real.snapshot.txt → SNAPSHOT_EQUAL lines=5249, exit 0, and nothing else
+Error: not run: the true files' delivery did not stand
+ ❯ workers/cases/the-road-to-file-eleven.ts:40:27
+     38|   (name, timeoutMs, body) => {
+     39|     it(name, { timeout: timeoutMs }, async () => {
+     40|       if (!stood()) throw new Error(`not run: ${what} did not stand`);
+       |                           ^
+     41|       await body();
+     42|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/18]⎯
+
+ FAIL  workers/a-rule-a-standing-row-breaks-on-a-fresh-instance.test.ts > piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > down → INSTANCE_DOWN
+Error: not run: the step "T3 red twin one, then the true files go up over it: chain up (the repository's db/, no --root) → CHAIN_GREEN applied=9 standing=20 functions=39 reference=5, exit 0" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/18]⎯
+
+ FAIL  workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts > piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it > T3 the delivery: chain up (the repository's db/, no --root) → CHAIN_GREEN applied=9 standing=20 functions=39 reference=5, exit 0 — the twelfth to twentieth files applied over the rows that stand
+AssertionError: [chain] disk: 21 files
+[chain] ledger: 11 files
+[chain] pending: 10 files
+[chain] 0012-who-works.sql …
+[chain] 0012-who-works.sql — 0.0 s
+[chain] 0013-the-menu-and-the-register.sql …
+[chain] 0013-the-menu-and-the-register.sql — 0.0 s
+[chain] 0014-what-stands-fixed.sql …
+[chain] 0014-what-stands-fixed.sql — 0.0 s
+[chain] 0015-what-the-system-tells.sql …
+[chain] 0015-what-the-system-tells.sql — 0.0 s
+[chain] 0016-jobs-parts-and-the-law.sql …
+[chain] 0016-jobs-parts-and-the-law.sql — 0.0 s
+[chain] 0017-runs-and-the-claim.sql …
+[chain] 0017-runs-and-the-claim.sql — 0.0 s
+[chain] 0018-the-desk.sql …
+[chain] 0018-the-desk.sql — 0.0 s
+[chain] 0019-memory.sql …
+[chain] 0019-memory.sql — 0.0 s
+[chain] 0020-the-birth.sql …
+[chain] 0020-the-birth.sql — 0.0 s
+[chain] 0021-the-halal-screen.sql …
+[chain] 0021-the-halal-screen.sql — 0.0 s
+[chain] functions …
+[chain] functions: 51 files
+[chain] reference …
+[chain] reference: 5 files
+: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "CHAIN_GREEN applied=9 standing=20 functions=39 reference=5",
++   "CHAIN_GREEN applied=10 standing=21 functions=51 reference=5",
+  ]
+
+ ❯ theChainSaid workers/fixtures/the-rows-that-stand.ts:198:49
+    196| /** A chain run said exactly these lines on stdout, with this exit — w…
+    197| export function theChainSaid(said: Said, lines: readonly string[], cod…
+    198|   expect(said.lines, said.stderr.slice(-1_500)).toEqual([...lines]);
+       |                                                 ^
+    199|   expect(said.code).toBe(code);
+    200| }
+ ❯ workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts:76:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/18]⎯
+
+ FAIL  workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts > piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it > T3 the rows are kept: rows --kept <the rows' text taken at file 11> → ROWS_KEPT rows=11 sequences=0, exit 0, and nothing else
+ FAIL  workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts > piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it > T3 each earlier row of os.principals reads as it did, with no agent: the five seeded rows and the second human's, each read whole by its own key after the delivery, are each the row it was before with agent_id and contact_id null added and nothing else — the CEO's sign-in the one the install bound (said <bound>, never shown) — and are as the contract writes them: the five as 0008 seeded them and the second human as written, each with agent_id and contact_id null
+ FAIL  workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts > piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it > T3 the rows' text after the delivery differs from the text before in nothing but "agent_id": null and "contact_id": null as the last keys of each principals' line, and the three sequences the delivery brings, never drawn: of the lines the two texts hold, those only before are exactly the six principals' lines as they stood, those only after exactly the same six lines each ending , "agent_id": null, "contact_id": null} and the lines of os.desk_reads_id_seq, os.events_id_seq and os.memory_reads_id_seq at their start — every other line held by both; his sign-in said <bound> in both
+ FAIL  workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts > piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it > T3 the rewritten rule holds for the rows that stood: six agents made by the case — a department, a walled seat role and the six agents in it, under keys of the case's own — and each of the six rows that stood before the delivery, the CEO's, the four logins' and the second human's, given an agent of its own, no other try's, is refused at the rule, each (23514 principals_stands_for_check): a try wrongly taken leaves the other five judged at the rule, not at the agent's unique key; every constraint asked; in a transaction rolled back, the six then read by their keys, each with no agent, and the six agents read back
+ FAIL  workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts > piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it > T3 the snapshot equals the committed text: snapshot --check foundation/tests/snapshot/expected/real.snapshot.txt → SNAPSHOT_EQUAL lines=5249, exit 0, and nothing else — the delivery over rows leaves the database the clean build's
+ FAIL  workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts > piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it > T3 his token is still answered at rpc/fn_is_ceo after the delivery: a session of his own, signed in with the password the install step keeps, 200 true, and reaches argument validation at rpc/memory_decide — the anon key is refused at the schema on both calls (401 42501 permission denied for schema os)
+Error: not run: the delivery did not stand
+ ❯ workers/cases/the-road-to-file-eleven.ts:40:27
+     38|   (name, timeoutMs, body) => {
+     39|     it(name, { timeout: timeoutMs }, async () => {
+     40|       if (!stood()) throw new Error(`not run: ${what} did not stand`);
+       |                           ^
+     41|       await body();
+     42|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/18]⎯
+
+ FAIL  workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts > piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it > down → INSTANCE_DOWN
+Error: not run: the step "T3 the delivery: chain up (the repository's db/, no --root) → CHAIN_GREEN applied=9 standing=20 functions=39 reference=5, exit 0 — the twelfth to twentieth files applied over the rows that stand" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/18]⎯
+
+ FAIL  workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts > piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > the real chain is twenty schema files, thirty-nine function files and five vocabularies: the set-up's chain up said CHAIN_GREEN applied=20 standing=20 functions=39 reference=5
+AssertionError: expected 'CHAIN_GREEN applied=21 standing=21 fu…' to be 'CHAIN_GREEN applied=20 standing=20 fu…' // Object.is equality
+
+Expected: "CHAIN_GREEN applied=20 standing=20 functions=39 reference=5"
+Received: "CHAIN_GREEN applied=21 standing=21 functions=51 reference=5"
+
+ ❯ workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts:63:33
+
+ ❯ workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts:33:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/18]⎯
+
+
+ Test Files  5 failed | 9 passed (14)
+      Tests  18 failed | 194 passed (212)
+   Start at  07:28:41
+   Duration  543.31s (transform 461ms, setup 0ms, collect 1.07s, tests 540.85s, environment 1ms, prepare 418ms)
+
