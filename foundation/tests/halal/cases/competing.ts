@@ -1,5 +1,5 @@
 import { expect } from "vitest";
-import type { Scene, Step } from "../../birth/fixtures/scene.ts";
+import { deal, type Scene, type Step } from "../../birth/fixtures/scene.ts";
 import { give, revoke, version } from "../../birth/fixtures/work.ts";
 import { endings, meet, withoutWaiting } from "../../desk/fixtures/barrier.ts";
 import { refusal, rejected, transaction } from "../../memory/fixtures/doors.ts";
@@ -8,6 +8,7 @@ import {
   ask, beforeLooks, clear, decide, denied, looks, nothing, readRules, report, resumed, seated,
   speak, status, worker, type Seat,
 } from "../fixtures/answers.ts";
+import { record } from "../fixtures/record.ts";
 import { blocked, gate, rolledBack } from "../fixtures/gate.ts";
 import { writeRuling } from "../fixtures/rulings.ts";
 import { still, watch } from "../fixtures/watch.ts";
@@ -41,12 +42,26 @@ async function locked(w: Scene, table: string, id: string) {
   await one(w.owner, q + "key share nowait", [id]);
 }
 
+const orderRows = [
+  { place: 1, name: "headline", words: "Venoxa" },
+  { place: 2, name: "words", words: "Zorv" },
+  { place: 3, name: "output", words: "Vora" },
+  { place: 4, name: "done", words: "Lexti" },
+  { place: 5, name: "measure", words: "Meyru" },
+];
+
+async function readingSeat(w: Scene) {
+  const commission = await deal(w, { output: "Vora", done: "Lexti", measure: "Meyru" });
+  return seated(w, w.slug, { deal: commission });
+}
+
 function workerLocks(test: Step) {
-  for (const door of ["rulings_read", "screen_report"]) {
-    const read = door === "rulings_read";
-    const query = (s: Seat) => read ? readRules(s) : report(s, clear);
-    worker(test, "W7 Job before run, no engine row and a fresh reading / " + door, async w => {
-      let s = await seated(w);
+  for (const door of ["rulings_read", "order_read", "screen_report"]) {
+    const order = door === "order_read";
+    const read = door !== "screen_report";
+    const query = (s: Seat) => order ? call("order_read", s.run) : read ? readRules(s) : report(s, clear);
+    worker(test, "W7 Job before run, no engine row" + (order ? "" : " and a fresh reading") + " / " + door, async w => {
+      let s = await readingSeat(w);
       for (const [table, id, base] of [["jobs", s.job, 1], ["runs", s.run, 2]] as const) {
         const q = query(s);
         await w.owner.query("begin");
@@ -59,13 +74,14 @@ function workerLocks(test: Step) {
           read ? (await w.engine.query(...q)).rows : rejected(w.engine, q), async () => {
           if (table === "jobs") await one(w.owner, "select id from os.runs where id=$1 for update nowait", [s.run]);
           else await locked(w, "jobs", s.job);
-          const changed = await writeRuling(w.owner, s.key, [], { base, covers });
+          const changed = await writeRuling(w.owner, s.key, base === 1 ? [["zorv", "word"]] : [], { base, covers });
           s = { ...s, at: changed.number, ruling: changed.id };
           changedState = await watch(w);
         });
         expect(await watch(w)).toEqual(changedState);
-        if (Array.isArray(value)) {
-          expect(value).toEqual([{ ruling_at: s.at, key: s.key, version: base + 1, covers }]);
+        if (order) expect(value).toEqual(orderRows);
+        else if (Array.isArray(value)) {
+          expect(value).toEqual([{ ruling_at: s.at, key: s.key, version: base + 1, covers, refuses: false, marked: base === 1 }]);
         } else refusal(door, "screen.rulings_moved", value);
       }
       await still(w, () => transaction(w.engine, async () => {
@@ -80,11 +96,12 @@ function workerLocks(test: Step) {
 
     for (const end of endings) for (const actFirst of [true, false]) {
       worker(test, "W8 " + door + " with a broken seat / " + (actFirst ? "worker " : "end ") + end, async w => {
-        const s = await seated(w);
+        const s = await readingSeat(w);
         const q = query(s);
         const act = async () => {
           if (!read) return speak(w, s, clear);
-          expect(await one(w.engine, ...q)).toEqual({ ruling_at: s.at, key: s.key, version: 1, covers: "Zevro" });
+          if (order) return expect((await w.engine.query(...q)).rows).toEqual(orderRows);
+          expect(await one(w.engine, ...q)).toEqual({ ruling_at: s.at, key: s.key, version: 1, covers: "Zevro", refuses: true, marked: false });
         };
         await engine(async other => {
           const finish = async () => expect(await scalar(other, "run_end", s.run, "broken")).toBe("ready");
@@ -203,8 +220,48 @@ function answerRaces(test: Step) {
   }
 }
 
+function racingReports(test: Step) {
+  for (const end of endings) for (const same of [true, false]) for (const reverse of [false, true]) {
+    const title = "W27 A refusal meets " + (same ? "the same report" : "another quotation") +
+      " / " + (reverse ? "right " : "left ") + end;
+    worker(test, title, async w => {
+      const s = await seated(w, w.slug, { words: "Quennit Tiv" });
+      const before = await watch(w);
+      const messages = await beforeLooks(w);
+      const [left, right] = reverse ? ["Quennit Tiv", "Quennit"] : ["Quennit", "Quennit Tiv"];
+      const first = report(s, { answer: "refuse", quote: left });
+      const second = report(s, { answer: "refuse", quote: same ? left : right });
+      await engine(async other => transaction(w.engine, async () => {
+        expect(Object.values(await one(w.engine, ...first))).toEqual(["refused"]);
+        const { pid } = await one(w.engine, "select pg_backend_pid() pid");
+        await meet(w, w.engine, other, end, async () => {
+          if (!same && end === "commit") {
+            refusal("screen_report", "screen.reported", await rejected(other, second));
+          } else expect(Object.values(await one(other, ...second))).toEqual(["refused"]);
+        }, async () => {
+          await blocked(w, pid, "os.jobs");
+          expect(await watch(w)).toEqual(before);
+        });
+      }));
+      const after = await watch(w);
+      for (const [table, previous] of Object.entries(before)) {
+        if (!["jobs", "events", "messages", "screenings", "screening_rulings"].includes(table)) {
+          expect(after[table], table).toEqual(previous);
+        }
+      }
+      await record(w, s, { answer: "refused", about: "Ziv torva", quote: same || end === "commit" ? left : right,
+        links: [{ ruling_id: s.ruling, named: true, term: 1 }] });
+      await status(w, s.job, "cancelled");
+      await looks(w, s.job, messages, 2);
+      expect((await w.reader.query("select type from os.events where run_id=$1 and type in ('screen.refused','job.cancelled') order by type",
+        [s.run])).rows).toEqual([{ type: "job.cancelled" }, { type: "screen.refused" }]);
+    });
+  }
+}
+
 export function competing(test: Step) {
   workerLocks(test);
+  racingReports(test);
   answerRaces(test);
   for (const end of endings) {
     worker(test, "A16 The next question appears between the sweep's two readings / " + end, async w => {

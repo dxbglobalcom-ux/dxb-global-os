@@ -6,16 +6,16 @@ import { check, type Step } from "../../birth/fixtures/scene.ts";
 import { denied, tables } from "../fixtures/columns.ts";
 
 const signatures = [
-  "ruling_write(key text,base integer,covers text,reach text,withdraws boolean,phrases text[],matches text[],effects text[]) integer",
+  "ruling_write(key text,base integer,covers text,reach text,refuses boolean,withdraws boolean,phrases text[],matches text[]) integer",
   "screen_decide(screening uuid,allow boolean,words text) text",
-  "rulings_read(run uuid) ruling_at bigint,key text,version integer,covers text",
-  "screen_report(run uuid,answer text,ruling_at bigint,ruling text,about text) text",
+  "rulings_read(run uuid) ruling_at bigint,key text,version integer,covers text,refuses boolean,marked boolean",
+  "order_read(run uuid) place integer,name text,words text",
+  "screen_report(run uuid,answer text,ruling_at bigint,ruling text,about text,quote text) text",
   "fn_screen_form(words text) text",
-  "fn_rulings_in_force() id uuid,number bigint,key text,version integer,covers text,reach text",
-  "fn_screen(words text[],own boolean) answer text,ruling_at bigint,rulings uuid[],terms integer[]",
+  "fn_rulings_in_force() id uuid,number bigint,key text,version integer,covers text,reach text,refuses boolean",
+  "fn_screen(words text[],own boolean) reaches boolean,ruling_at bigint,rulings uuid[],terms integer[]",
   "fn_answers(job uuid) headline text,body text",
-  "fn_order_screened(actor uuid,run uuid,came_through text,source uuid,source_key text,company uuid,client uuid,message text,words text,headline text,output text,done text,measure text,budget text,assumptions text[]) answer text,ruling_at bigint,digest text,follows uuid,rulings uuid[],terms integer[]",
-  "fn_screen_keep(what text,answer text,ruling_at bigint,company uuid,client uuid,job uuid,part uuid,run uuid,came_through text,source uuid,source_key text,digest text,follows uuid,about text,actor uuid,rulings uuid[],terms integer[]) uuid",
+  "fn_order_texts(job uuid) place integer,name text,words text",
   "fn_first_parts(job uuid,actor uuid,run uuid,parts os.job_type_parts[],needs os.job_type_part_needs[]) void",
   "fn_ruling_signed() trigger",
 ];
@@ -77,12 +77,13 @@ export function permissions(test: Step) {
     for (const row of rows) {
       expect(row.secured, row.proname).toBe(true);
       if (row.proname === "fn_screen_form") expect(row.provolatile).toBe("i");
-      if (["fn_screen", "fn_rulings_in_force"].includes(row.proname)) expect(row.provolatile).toBe("s");
-      if (["fn_rulings_in_force", "rulings_read"].includes(row.proname)) expect(row.proretset).toBe(true);
+      if (["fn_screen", "fn_rulings_in_force", "fn_order_texts"].includes(row.proname)) expect(row.provolatile).toBe("s");
+      if (["fn_rulings_in_force", "rulings_read", "fn_order_texts", "order_read"].includes(row.proname)) expect(row.proretset).toBe(true);
     }
     const roles = [...services, "authenticated", "anon", "service_role"];
     const grants = await w.reader.query(privileges, [objects, names, roles, roles]);
     expect(grants.rows.map(r => r.line).sort()).toEqual([
+      "order_read os_engine EXECUTE false", "order_read os_engine effective",
       "ruling_write authenticated EXECUTE false", "ruling_write authenticated effective",
       "rulings_read os_engine EXECUTE false", "rulings_read os_engine effective",
       "screen_decide authenticated EXECUTE false", "screen_decide authenticated effective",
@@ -99,13 +100,13 @@ export function permissions(test: Step) {
         const queries = [
           ...objects.map(t => ["select * from os." + t + " limit 1", [] as unknown[]] as const),
           call("fn_rulings_in_force"), call("fn_screen_form", "ziv"), call("fn_screen", ["ziv"], true),
-          call("fn_answers", w.missing), call("ruling_write", "ziv", 0, "Torva", "all", false, null, null, null),
-          call("fn_order_screened", w.worker, w.missing, "ceo", null, "zor", w.company, null, null,
-            "Ziv", "Qen", "Vel", "Nuf", "Vuli", null, null),
+          call("fn_answers", w.missing), call("ruling_write", "ziv", 0, "Torva", "all", false, false, null, null),
+          call("fn_order_texts", w.missing),
+          call("fn_first_parts", w.missing, w.worker, null, null, null),
           call("screen_decide", w.missing, true, null),
         ];
-        if (login !== "os_engine") queries.push(call("rulings_read", w.missing),
-          call("screen_report", w.missing, "clear", 1, null, null));
+        if (login !== "os_engine") queries.push(call("order_read", w.missing), call("rulings_read", w.missing),
+          call("screen_report", w.missing, "clear", 1, null, null, null));
         for (const q of queries) {
           const error = await denied(w, q, "42501", undefined, c);
           expect(error.message, login).toMatch(/^permission denied for (schema|table|function) /);

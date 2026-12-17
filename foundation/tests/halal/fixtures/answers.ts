@@ -37,15 +37,15 @@ export function worker(test: Step, title: string, body: (w: Scene) => Promise<vo
 }
 
 export async function seated(w: Scene, key = w.slug, changes: Row = {}): Promise<Seat> {
-  const { number: at, id: ruling } = await writeRuling(w.owner, key, [["quennit", "word", "refuse"]], { covers: "Zevro" });
+  const { number: at, id: ruling } = await writeRuling(w.owner, key, [["quennit", "word"]], { covers: "Zevro", refuses: true });
   const job = await born(w, { ...mail(w), headline: "Venoxa", words: "Zorv", ...changes });
   const { id: part } = await one(w.reader, "select id from os.parts where job_id=$1 and rule='halal.screen'", [job]);
   return { job, part, run: await take(w, part), key, at, ruling };
 }
 
 export const report = (s: Seat, change: Row = {}) => {
-  const p = { run: s.run, answer: "doubt", ruling_at: s.at, ruling: s.key, about: "Ziv torva", ...change };
-  return call("screen_report", p.run, p.answer, p.ruling_at, p.ruling, p.about);
+  const p = { run: s.run, answer: "doubt", ruling_at: s.at, ruling: s.key, about: "Ziv torva", quote: null, ...change };
+  return call("screen_report", p.run, p.answer, p.ruling_at, p.ruling, p.about, p.quote);
 };
 export const clear = { answer: "clear", ruling: null, about: null };
 export const readRules = (s: Seat) => call("rulings_read", s.run);
@@ -83,7 +83,7 @@ export async function resumed(w: Scene, job: string) {
 export async function clearRun(w: Scene, run: string) {
   const reading = await w.engine.query(...call("rulings_read", run));
   expect(reading.rows.length).toBeGreaterThan(0);
-  expect(await scalar(w.engine, "screen_report", run, "clear", reading.rows[0].ruling_at, null, null)).toBe("passed");
+  expect(await scalar(w.engine, "screen_report", run, "clear", reading.rows[0].ruling_at, null, null, null)).toBe("passed");
 }
 
 export async function done(w: Scene, s: Seat) {

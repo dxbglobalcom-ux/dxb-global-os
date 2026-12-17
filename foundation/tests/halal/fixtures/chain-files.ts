@@ -7,12 +7,12 @@ export const migration = "schema/0021-the-halal-screen.sql";
 export const guard = pathOf("fn_ruling_signed");
 export const write = pathOf("ruling_write"), decide = pathOf("screen_decide");
 export const read = pathOf("rulings_read"), report = pathOf("screen_report"), screen = pathOf("fn_screen");
-export const order = pathOf("fn_order_screened"), keep = pathOf("fn_screen_keep");
-export const required = [migration, guard, write, decide, read, report, screen, order, keep,
+export const order = pathOf("order_read");
+export const required = [migration, guard, write, decide, read, report, screen, order, pathOf("fn_order_texts"),
   ...["fn_screen_form", "fn_answers", "fn_rulings_in_force", "fn_first_parts", "part_transition"].map(pathOf)];
 export const writers = new Map([
-  ["rulings", [write]], ["ruling_terms", [write]], ["screenings", [keep]],
-  ["screening_rulings", [keep]], ["screening_answers", [decide]],
+  ["rulings", [write]], ["ruling_terms", [write]], ["screenings", [report]],
+  ["screening_rulings", [report]], ["screening_answers", [decide]],
 ]);
 
 // Use the birth lexer's name, comment, escape and quote rules. Pass the
@@ -37,7 +37,7 @@ function scan(file: string, text: string, issues: Set<string>) {
   for (const { table } of creations(sql)) target(table);
   for (const [i, word] of sql.entries()) {
     if (word.startsWith("'")) {
-      if (/ruling|screen|\bexecute\b/i.test(word)) {
+      if (/ruling|screen|\b(?:effects?|execute)\b/i.test(word)) {
         const definition = sql.slice(sql.lastIndexOf(";", i) + 1, i).join(" ");
         const firstGuard = file === migration && /^create (?:or replace )?function os \. fn_ruling_signed \( \).* as$/.test(definition);
         scan(firstGuard ? guard : file, word.slice(1), issues);
@@ -49,8 +49,7 @@ function scan(file: string, text: string, issues: Set<string>) {
       && (file.startsWith("functions/") || file >= migration)) issues.add("unresolved");
     if (word === "ruling_write" && sql[i + 1] === "(" && file !== write &&
         (sql[i - 1] !== "." || sql[i - 2] === "os")) issues.add("ruling call");
-    if (word === "fn_screen_keep" && sql[i + 1] === "(" && ![keep, order, open, report].includes(file) &&
-        file.startsWith("functions/") && (sql[i - 1] !== "." || sql[i - 2] === "os")) issues.add("keeper call");
+    if (["effect", "effects"].includes(word) && (file === write || sql.includes("ruling_terms"))) issues.add("removed");
     if (word === "ruling_terms" && ![write, screen, guard].includes(file) &&
         (sql[i - 1] !== "." || sql[i - 2] === "os")) {
       // The schema declares the table, its keys, triggers and comments.
@@ -110,7 +109,8 @@ function checked(sql: string[], door: string, arg: string, position: number) {
   return false;
 }
 
-function locks(sql: string[], table: string) {
+function locks(sql: string[], table: string, strength = "for no key update") {
+  const size = strength.split(" ").length;
   for (const [i, t] of sql.entries()) {
     if (!["from", "join", ","].includes(t)) continue;
     const { table: name, at } = relation(sql, i + 1);
@@ -120,9 +120,9 @@ function locks(sql: string[], table: string) {
     for (let j = at; j < sql.length && sql[j] !== ";"; j++) {
       if (sql[j] === "(") depth++;
       if (sql[j] === ")" && --depth < 0) break;
-      if (depth || sql[j] !== "for" || sql.slice(j, j + 4).join(" ") !== "for no key update") continue;
-      if (sql[j + 4] !== "of") return j;
-      for (let k = j + 5; k < sql.length; k += 2) {
+      if (depth || sql[j] !== "for" || sql.slice(j, j + size).join(" ") !== strength) continue;
+      if (sql[j + size] !== "of") return j;
+      for (let k = j + size + 1; k < sql.length; k += 2) {
         if ([alias, name].includes(sql[k])) return j;
         if (sql[k + 1] !== ",") break;
       }
@@ -131,35 +131,46 @@ function locks(sql: string[], table: string) {
   return -1;
 }
 
+// Any of these locks on a life would put it ahead of the job.
+const lockingClauses = ["for no key update", "for update", "for share", "for key share"];
+
 // Read the identity twice. A SELECT that also waits for a row still sees
 // the old snapshot. The second reading must start after the last wait.
 function authority(sql: string[], file: string, issues: Set<string>) {
-  const waits = file === write ? [locks(sql, "principals")] :
-    ["screenings", "jobs", "message_sources", "principals"].map(t => locks(sql, t));
-  const [first, job, source, principal] = waits;
-  if (file === write) {
-    if (first < 0) issues.add("principal lock");
-  } else {
-    if (first < 0 || job < first) issues.add("question lock");
-    if (source < first || principal < first || source < 0 || principal < 0) issues.add("message lock");
+  const principal = locks(sql, "principals", file === write ? "for no key update" : "for key share");
+  const first = file === write ? principal : locks(sql, "screenings");
+  if (principal < 0) issues.add("principal lock");
+  if (file === decide) {
+    const job = locks(sql, "jobs");
+    if (first < 0 || job <= first) issues.add("question lock");
+    if (principal <= job) issues.add("principal lock");
   }
   const identity = (stmt: string[]) => ["fn_actor", "fn_is_ceo"].every(name =>
     stmt.some((_, i) => call(stmt, i, name)));
   if (!separate(sql.slice(0, sql.lastIndexOf(";", first) + 1), ";").some(identity)) issues.add("actor");
-  const after = sql.indexOf(";", Math.max(...waits)) + 1;
-  const before = sql.lastIndexOf(";", sql.indexOf("insert")) + 1;
+  const after = sql.indexOf(";", principal) + 1;
+  const before = sql.lastIndexOf(";", creations(sql)[0]?.start ?? sql.length) + 1;
   if (!after || !separate(sql.slice(after, before), ";").some(identity)) issues.add("actor after wait");
 }
 
 export function inspect(file: string, text: string) {
   const issues = new Set<string>();
+  const names = file + " " + text;
+  if (/\b(?:fn_order_screened|fn_screen_keep|ruling_terms_effect_check|screening_rulings_term_check)\b/i.test(names) ||
+      /\bscreenings_(?:company|client|job|job_own|job_client|source)_fkey\b/i.test(names) ||
+      /\bscreenings_(?:message_idx|one_brief_idx|follows_fkey|kind_key|what_check|shape_check)\b/i.test(names)) issues.add("removed");
   if (file.endsWith(".json")) {
     const rows = JSON.parse(text);
     if (/\/(rulings|ruling_terms)\.json$/.test(file) && (!Array.isArray(rows) || rows.length)) issues.add("seed");
     if (Array.isArray(rows) && rows.some(r => r && typeof r === "object" &&
         (("withdraws" in r && "key" in r && "reach" in r) ||
-         ("phrase" in r && "effect" in r && "match" in r)))) issues.add("seed");
+         ("phrase" in r && "match" in r)))) issues.add("seed");
     return [...issues];
+  }
+  // Even the writer's file must not install data before or after its
+  // dollar-quoted function definition.
+  if (file === write && creations(tokens(text)).some(row => ["rulings", "ruling_terms"].includes(row.table))) {
+    issues.add("seed");
   }
   scan(file, text, issues);
   const sql = body(text);
@@ -169,38 +180,34 @@ export function inspect(file: string, text: string) {
   }
   const uses = (name: string) => sql.findIndex((_, i) => call(sql, i, name));
   if (file === write || file === decide) authority(sql, file, issues);
-  const fields: [string, number][] = file === write ? [["covers", 3], ["phrases", 6]]
+  const fields: [string, number][] = file === write ? [["covers", 3], ["phrases", 7]]
     : file === report ? [["about", 5]] : file === decide ? [["words", 3]] : [];
   for (const [field, n] of fields) {
     if (!checked(sql, file.slice(10, -4), field, n)) issues.add("net " + field);
   }
-  if (file === report || file === read) {
+  if ([order, report, read].includes(file)) {
     const job = locks(sql, "jobs");
     if (job < 0 || uses("fn_run_may_act") < job) issues.add("job lock");
-    if (locks(sql, "engines") >= 0) issues.add("engine lock");
+    if (lockingClauses.some(mode => locks(sql, "engines", mode) >= 0)) issues.add("engine lock");
   }
-  if (file === order || file === decide) {
-    // On the nullable second column this spelling leaves only the road
-    // as an index condition. Client comparisons are independent of it.
-    const lookup = sql.join(" ");
-    if (/\bsource_id is not distinct from\b|\bis not distinct from (?:\w+ \. )*source_id\b/.test(lookup)) {
-      issues.add("message lookup");
-    }
+  if (file === screen) {
+    if (uses("fn_rulings_in_force") < 0) issues.add("in force");
+    if (!sql.some((word, i) => ["from", "join", ",", "table"].includes(word) &&
+        relation(sql, i + 1).table === "ruling_terms")) issues.add("terms");
   }
-  if ([read, report, screen].includes(file) && uses("fn_rulings_in_force") < 0 &&
-      !(file === report && uses("rulings_read") >= 0)) issues.add("in force");
-  if (file === screen && !sql.includes("ruling_terms")) issues.add("terms");
-  if (file === order && uses("fn_screen") < 0) issues.add("code step");
+  if (file === read && uses("fn_screen") < 0) issues.add("marks");
+  if (file === report && uses("fn_screen") < 0 && uses("rulings_read") < 0) issues.add("marks");
   if (file === open) {
-    const judged = uses("fn_order_screened"), first = sql.indexOf("insert");
-    if (judged < 0 || (first >= 0 && first < judged)) issues.add("code step");
-    if (judged >= 0) {
-      const args = separate(sql.slice(judged + 2, close(sql, judged + 1)));
-      const run = args.find(arg => arg[0] === "run" && arg[1] === "=" && arg[2] === ">")?.slice(3) ?? args[1];
-      if (args.length !== 15 || !run?.some(t => t === "run" || t === "$2")) issues.add("ordering run");
+    // No quoted sample or late query can stand in for the test. The
+    // runtime cases distinguish own/client, absence and withdrawal.
+    const first = creations(sql)[0]?.start ?? sql.length;
+    const before = sql.slice(0, first);
+    const asks = (name: string) => before.some((_, i) => call(before, i, name));
+    if (!(asks("fn_rulings_in_force") && before.includes("reach")) &&
+        !(asks("fn_screen") && before.includes("reaches"))) {
+      issues.add("reach before insert");
     }
   }
-  if ([order, open, report].includes(file) && uses("fn_screen_keep") < 0) issues.add("screening kept");
   return [...issues];
 }
 
@@ -215,7 +222,7 @@ export function review(files: Map<string, string>) {
   const prior = birth(files);
   const missing = prior.missing.concat(required.filter(f => !files.get(f)?.trim()));
   const issues = prior.issues.concat([...files].flatMap(([file, text]) =>
-    text.trim() ? inspect(file, text).map(i => file + ": " + i) : []));
+    file.endsWith(".json") && !text.trim() ? [] : inspect(file, text).map(i => file + ": " + i)));
   const a = signed(files.get(migration) ?? ""), b = signed(files.get(guard) ?? "");
   if (a.length !== 1 || b.length !== 1 || a[0] !== b[0]) issues.push("fn_ruling_signed first form");
   return { missing, issues };

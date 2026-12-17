@@ -7,27 +7,26 @@ import {
   joinRows, last, lock, net, schema, spellings,
 } from "../birth/fixtures/files-controls.ts";
 import {
-  decide, guard, inspect, keep, migration, order, read, report, required, review, screen, write, writers,
+  decide, guard, inspect, migration, order, read, report, required, review, screen, write, writers,
 } from "./fixtures/chain-files.ts";
 
 const signed = "function os.fn_ruling_signed() returns trigger language plpgsql as $g$ begin return new; end $g$;";
 const actor = "select case when os.fn_is_ceo() then os.fn_actor() end into who;";
 const question = "select s.id,s.job_id into r from os.screenings s where s.id=screening for no key update;";
 const principal = "perform 1 from os.principals p where p.id=who for no key update;";
-const source = "perform 1 from os.message_sources m where m.id=r.source_id for no key update;";
+const share = "perform 1 from os.principals p where p.id=who for key share;";
 const again = "select os.fn_is_ceo() and os.fn_actor()=who into permitted;";
-const lookup = "perform 1 from os.screenings s where s.source_id=src or (s.source_id is null and src is null);";
 const force = "select * from os.fn_rulings_in_force();";
 const look = "perform * from os.ruling_terms;";
 const hit = insert("screenings") + insert("screening_rulings");
-const step = "perform os.fn_screen(words,true);";
-const judged = "perform * from os.fn_order_screened(actor,run,road,src,k,c,u,d,w,h,o,x,m,b,a);";
-const kept = "perform os.fn_screen_keep(job);";
+const step = "perform * from os.fn_screen(words,true);";
+const reach = "perform 1 from os.fn_rulings_in_force() f where f.reach in ('all','own');";
 const samples = new Map([
   [write, actor + net("covers") + net("phrases[i]") + principal + again + insert("rulings") + insert("ruling_terms")],
-  [decide, actor + net("words") + question + lock + source + principal + again + lookup + insert("screening_answers")],
-  [open, judged + examples.get(open)! + kept], [order, step + lookup + kept], [keep, hit], [read, lock + ask + force],
-  [report, lock + ask + net("about") + force + kept], [screen, force + look],
+  [decide, actor + net("words") + question + lock + share + again + insert("screening_answers")],
+  [open, reach + examples.get(open)!], [order, lock + ask + "select * from os.fn_order_texts(j);"],
+  [read, lock + ask + force + step],
+  [report, lock + ask + net("about") + force + step + hit], [screen, force + look],
 ]);
 
 function planted() {
@@ -75,13 +74,15 @@ describe("piece 25 — the files", () => {
           "truncate table other.rows, " + t + ";", "truncate " + t + ";",
           "merge into " + t + " d using s on true when matched then update set a=1;"];
         for (const sql of [...adds, ...changes]) {
-          for (const f of [extra, guard, read, schema, migration, ...[open, write, decide, report, order, keep].filter(d => !doors.includes(d))]) {
+          for (const f of [extra, guard, read, schema, migration, ...[open, write, decide, report, order].filter(d => !doors.includes(d))]) {
             for (const text of [sql, body(sql), body("perform $s$" + sql + "$s$;"), body("perform '" + sql + "';")]) {
               expect(inspect(f, text), f + " " + sql).toContain("writer " + name);
             }
           }
         }
         for (const sql of ["perform * from " + t + " for no key update;", "copy " + t + " to stdout;",
+          "select f.x,f.y into r from " + t + " f;", "declare r " + t + "%rowtype;", "declare r " + t + ";",
+          "select f.id into r from " + t + " f where f.id=x for no key update of f;",
           "copy (select * from " + t + ") to stdout;", "insert into other.rows select * from " + t + ";"]) {
           expect(inspect(extra, body(sql))).not.toContain("writer " + name);
         }
@@ -107,7 +108,7 @@ describe("piece 25 — the files", () => {
       for (const sql of ["perform * from " + t + ";", "select f.x,f.y into r from " + t + " f;",
         "declare r " + t + "%rowtype;", "declare r " + t + ";", "table " + t + ";",
         "perform $s$select 1 from " + t + "$s$;", "copy " + t + " to stdout;"]) {
-        for (const file of [open, read, report, decide, extra]) expect(inspect(file, body(sql))).toContain("term reader");
+        for (const file of [open, order, read, report, decide, extra]) expect(inspect(file, body(sql))).toContain("term reader");
         for (const file of [screen, write, guard]) expect(inspect(file, body(sql))).not.toContain("term reader");
       }
       expect(inspect(schema, "create view x as select * from " + t)).toContain("term reader");
@@ -117,8 +118,13 @@ describe("piece 25 — the files", () => {
     }
     for (const table of ["rulings", "ruling_terms"]) {
       expect(inspect("reference/" + table + ".json", "[{}]")).toEqual(["seed"]);
+      for (const t of spellings(table)) {
+        const seed = "insert into " + t + " default values;";
+        const functionOnly = body(samples.get(write)!);
+        for (const sql of [seed + functionOnly, functionOnly + seed]) expect(inspect(write, sql)).toContain("seed");
+      }
     }
-    for (const row of [{ phrase: "zorblat", effect: "ask", match: "word" }, { key: "q", withdraws: false, reach: "all" }]) {
+    for (const row of [{ phrase: "zorblat", match: "word" }, { key: "q", withdraws: false, reach: "all" }]) {
       expect(inspect("reference/other.json", JSON.stringify([row]))).toEqual(["seed"]);
     }
     for (const safe of ['insert into "OS".rulings default values;', 'insert into os."Rulings" default values;',
@@ -127,13 +133,13 @@ describe("piece 25 — the files", () => {
     }
   });
 
-  it("L Kept words, principal, job and question locks, the in-force reading and the code step", () => {
+  it("L Kept words, principal, job and question locks, the in-force reading and the marks", () => {
     for (const f of [write, decide]) {
       expect(inspect(f, body(samples.get(f)!.replace(actor, "perform os.fn_is_ceo();perform os.fn_actor();"))))
         .toContain("actor");
     }
     for (const expr of [
-      "perform os.fn_looks_secret($6[i]);",
+      "perform os.fn_looks_secret($7[i]);",
       "perform os.fn_looks_secret(t.p) from unnest(ruling_write.phrases) as t(p);",
       "foreach p in array phrases loop perform os.fn_looks_secret(p); end loop;",
       "p := phrases[i]; perform os.fn_looks_secret(p);",
@@ -151,17 +157,17 @@ describe("piece 25 — the files", () => {
     for (const [f, removed, issue] of [
       [write, actor, "actor"], [decide, actor, "actor"], [write, principal, "principal lock"],
       [read, ask, "job lock"], [report, lock, "job lock"], [decide, question, "question lock"],
-      [open, judged, "code step"], [order, step, "code step"], [open, kept, "screening kept"],
-      [order, kept, "screening kept"], [report, kept, "screening kept"], [read, force, "in force"], [report, force, "in force"],
+      [order, lock, "job lock"], [report, step, "marks"], [read, step, "marks"],
       [screen, force, "in force"], [screen, look, "terms"],
     ]) expect(inspect(f, body(samples.get(f)!.replace(removed, "")))).toContain(issue);
-    // A judgement after the first insert would leave a refused order's rows behind.
-    expect(inspect(open, body(samples.get(open)!.replace(judged, "") + judged))).toContain("code step");
-    for (const f of [read, decide, screen, extra]) expect(inspect(f, body(kept))).toContain("keeper call");
-    for (const f of [read, report]) {
+    expect(inspect(write, body(samples.get(write)!.replace(net("phrases[i]"), net("$6[i]"))))).toContain("net phrases");
+    for (const f of [read, report, order]) {
       const example = samples.get(f)!;
       expect(inspect(f, body(example.replace(lock + ask, ask + lock)))).toContain("job lock");
-      expect(inspect(f, body(lock.replace("jobs", "engines") + example))).toContain("engine lock");
+      for (const mode of ["update", "no key update", "share", "key share"]) {
+        const wait = lock.replace("jobs", "engines").replace("no key update", mode);
+        expect(inspect(f, body(wait + example))).toContain("engine lock");
+      }
       expect(inspect(f, body(example.replace(lock, lock.replace("jobs j", "jobs j join os.parts p on true")
         .replace("update", "update of p"))))).toContain("job lock");
     }
@@ -179,45 +185,66 @@ describe("piece 25 — the files", () => {
     }
   });
 
-  it("L The birth hands the ordering run to the screen after the actor", () => {
-    const sample = samples.get(open)!;
-    for (const pair of ["actor", "actor,null", "run,actor", "actor,/* run */ null"]) {
-      expect(inspect(open, body(sample.replace("actor,run", pair)))).toContain("ordering run");
+  it("L A ruling must reach the order before the first insert at birth", () => {
+    const base = examples.get(open)!;
+    for (const fn of spellings("fn_rulings_in_force")) {
+      const probe = reach.replace("os.fn_rulings_in_force", fn);
+      expect(inspect(open, body(probe + base))).toEqual([]);
+      for (const wrong of [base, base + probe, "/* " + probe + " */" + base, force + base,
+        insert("principals") + probe + base, "perform $x$" + probe + "$x$;" + base]) {
+        expect(inspect(open, body(wrong))).toContain("reach before insert");
+      }
     }
-    for (const run of ["job_open.run", "$2"]) {
-      expect(inspect(open, body(sample.replace(",run,", "," + run + ",")))).toEqual([]);
+    const loop = "for r in select * from os.fn_rulings_in_force() loop if r.reach='own' then exit; end if; end loop;";
+    expect(inspect(open, body(loop + base))).toEqual([]);
+    expect(inspect(open, body("select f.reaches into ok from os.fn_screen(array[''],own) f;" + base))).toEqual([]);
+    expect(inspect(open, body(step + base))).toContain("reach before insert");
+  });
+
+  it("L No chain file names a removed door, column, check or index", () => {
+    for (const name of ["fn_order_screened", "fn_screen_keep"]) {
+      expect(inspect("functions/" + name + ".sql", "-- present")).toContain("removed");
+      expect(review(planted().set("functions/" + name + ".sql", "")).issues).toContain("functions/" + name + ".sql: removed");
+      for (const fn of spellings(name)) {
+        expect(inspect(extra, body("perform " + fn + "(x);"))).toContain("removed");
+      }
+      expect(inspect(migration, "-- " + name)).toContain("removed");
+    }
+    for (const t of spellings("ruling_terms")) {
+      expect(inspect(write, body('select r."effect" from ' + t + " r;"))).toContain("removed");
+    }
+    for (const name of ["ruling_terms_effect_check", "screenings_message_idx", "screenings_one_brief_idx",
+      "screenings_follows_fkey", "screenings_kind_key", "screenings_what_check", "screenings_shape_check",
+      "screenings_company_fkey", "screenings_client_fkey", "screenings_job_fkey", "screenings_job_own_fkey",
+      "screenings_job_client_fkey", "screenings_source_fkey",
+      "screening_rulings_term_check"]) {
+      expect(inspect(migration, "alter table os.screenings drop constraint " + name)).toContain("removed");
     }
   });
 
-  it("L Each message lock follows the question and both doors read his right anew after waiting", () => {
+  it("L The principal follows the job by key share and both doors read his right anew after waiting", () => {
     const sample = samples.get(decide)!;
-    for (const wait of [principal, source]) {
-      const missing = sample.replace(wait, "");
-      for (const wrong of [missing, missing.replace(question, wait + question),
-        sample.replace(wait, wait.replace("no key update", "key share"))]) {
-        expect(inspect(decide, body(wrong))).toContain("message lock");
+    const without = sample.replace(share, "");
+    for (const wrong of [without, without.replace(question, share + question), without.replace(lock, share + lock),
+      sample.replace(share, principal)]) expect(inspect(decide, body(wrong))).toContain("principal lock");
+    for (const table of spellings("principals")) {
+      for (const [file, hold, mode] of [[write, principal, "no key update"], [decide, share, "key share"]]) {
+        const byId = "select p.id into seen from " + table + " as p where p.id=who for " + mode + " of p;";
+        const replace = (s: string) => inspect(file, body(samples.get(file)!.replace(hold, s)));
+        expect(replace(byId)).toEqual([]);
+        expect(replace(byId.replace("of p", "of x"))).toContain("principal lock");
       }
     }
     for (const f of [decide, write]) {
+      const wait = f === decide ? share : principal;
       const original = samples.get(f)!;
       const missing = original.replace(again, "");
-      for (const wrong of [missing, missing + again, missing.replace(principal, again + principal),
+      for (const wrong of [missing, missing + again, missing.replace(wait, again + wait),
         original.replace(again, "/* " + again + " */"), original.replace(again, "perform os.fn_is_ceo();"),
         original.replace(again, "perform os.fn_actor();"),
-        missing.replace(principal, principal.replace("1", "os.fn_is_ceo(),os.fn_actor()"))]) {
+        missing.replace(wait, wait.replace("1", "os.fn_is_ceo(),os.fn_actor()"))]) {
         expect(inspect(f, body(wrong))).toContain("actor after wait");
       }
-    }
-  });
-
-  it("L Neither message lookup loses the source column of the index to a null-safe comparison", () => {
-    for (const f of [order, decide]) {
-      const sample = samples.get(f)!;
-      for (const test of ["s.source_id is not distinct from src", 'src is NOT distinct /*x*/ from s."source_id"']) {
-        expect(inspect(f, body(sample.replace(lookup, "perform 1 from os.screenings s where " + test + ";"))))
-          .toContain("message lookup");
-      }
-      expect(inspect(f, body(sample + "/* source_id is not distinct from src */"))).toEqual([]);
     }
   });
 

@@ -11,7 +11,7 @@ import { still, watch } from "../fixtures/watch.ts";
 type Body = ReturnType<typeof request>;
 const write = (q: Body) => rpc("ruling_write", q);
 const ok = (body: number) => ({ status: 200, body });
-const terms: Term[] = [["zildor", "word", "ask"], ["vexta", "anywhere", "refuse"]];
+const terms: Term[] = [["zildor", "word"], ["vexta", "anywhere"]];
 
 async function before(w: Scene) {
   const prior = await watch(w);
@@ -28,13 +28,13 @@ async function written(w: Scene, snapshot: Awaited<ReturnType<typeof before>>, q
   for (const [table, previous] of Object.entries(prior)) {
     if (!["rulings", "ruling_terms", "messages", "events"].includes(table)) expect(after[table], table).toEqual(previous);
   }
-  const row = await one(w.reader, `select id,number,key,base,version,before,withdraws,covers,reach,written_by,
+  const row = await one(w.reader, `select id,number,key,base,version,before,withdraws,covers,reach,refuses,written_by,
     isfinite(written_at) finite from os.rulings where id<>all($1::uuid[])`, [ids.rulings]);
   const { id, number } = row;
   expect(row).toEqual({ id: expect.any(String), number: expect.any(String), key: q.key, base: q.base, version,
-    before: q.base || null, withdraws: q.withdraws, covers: q.covers, reach: q.reach, written_by: w.ceo, finite: true });
-  const expected = (q.phrases ?? []).map((phrase, i) => ({ number: i + 1, phrase, match: q.matches![i], effect: q.effects![i] }));
-  expect((await w.reader.query("select number,phrase,match,effect from os.ruling_terms where ruling_id=$1 order by number",
+    before: q.base || null, withdraws: q.withdraws, covers: q.covers, reach: q.reach, refuses: q.refuses, written_by: w.ceo, finite: true });
+  const expected = (q.phrases ?? []).map((phrase, i) => ({ number: i + 1, phrase, match: q.matches![i] }));
+  expect((await w.reader.query("select number,phrase,match from os.ruling_terms where ruling_id=$1 order by number",
     [id])).rows).toEqual(expected);
   expect(await one(w.reader, "select count(*)::int n from os.ruling_terms")).toEqual({ n: ids.terms + expected.length });
   expect(await one(w.reader, `select type,actor_id,job_id,company_id,client_id,part_id,run_id,payload,look_failed
@@ -44,7 +44,7 @@ async function written(w: Scene, snapshot: Awaited<ReturnType<typeof before>>, q
     from realtime.messages where id<>all($1::uuid[])`, [ids.messages]);
   expect(look).toEqual({ id: expect.any(String), topic: "os:shared", event: "look",
     private: true, extension: "broadcast", payload: { id: look.id } });
-  return { id, number, key: q.key, version, covers: q.covers, reach: q.reach };
+  return { id, number, key: q.key, version, covers: q.covers, reach: q.reach, refuses: q.refuses };
 }
 
 function lifecycle(test: Step) {
@@ -76,15 +76,15 @@ function lifecycle(test: Step) {
       // original form but different letters, as does QENLU for Qenlu.
       { covers: "QENLU" }, { phrases: ["Zildor", "vexta"] },
       { covers: "Zoq" }, { reach: "client" }, { phrases: ["ZILDOR", "vexta"] },
-      { matches: ["start", "anywhere"] }, { effects: ["refuse", "refuse"] },
+      { matches: ["start", "anywhere"] }, { refuses: true },
     ]) await moved({ ...original, ...changes });
     await moved(request(key, [terms[1], terms[0]]));
     await moved(request(key));
     await moved(request(key, terms, { base: 2 }));
     await inForce(first);
-    const second = await next(request(key, [], { base: 1, reach: "own" }), 2);
+    const second = await next(request(key, [], { base: 1, reach: "own", refuses: true }), 2);
     await moved(original);
-    await moved(request(key, terms, { base: 1, reach: "own" }));
+    await moved(request(key, terms, { base: 1, reach: "own", refuses: true }));
     await inForce(second);
     const withdrawn = request(key, [], { base: 2, withdraws: true });
     await next(withdrawn, 3);
@@ -99,7 +99,7 @@ function lifecycle(test: Step) {
 
   check(test, "R6 A signed list takes a savepoint, never a later term or a term on a withdrawal", async w => {
     const term = (ruling_id: string, number: number) => insert("ruling_terms",
-      { ruling_id, number, phrase: "qival", match: "word", effect: "refuse" });
+      { ruling_id, number, phrase: "qival", match: "word" });
     const guarded = async (query: ReturnType<typeof term>) => {
       const error = await still(w, () => rejected(w.owner, query));
       expect(error).toMatchObject({ code: "23001", where: expect.stringMatching(/\bfn_ruling_signed\(\)/) });
@@ -125,8 +125,8 @@ function lifecycle(test: Step) {
       await guarded(term(withdrawal.id, 1));
     });
     for (const change of [-1, 1]) {
-      await guarded([`insert into os.rulings(id,key,base,version,withdraws,covers,reach,written_by,written_at,signed_in)
-        values(gen_random_uuid(),$1,0,1,false,'Qov','all',$2,now(),(pg_current_xact_id()::text::bigint+$3::int)::text::xid8)`,
+      await guarded([`insert into os.rulings(id,key,base,version,withdraws,covers,reach,refuses,written_by,written_at,signed_in)
+        values(gen_random_uuid(),$1,0,1,false,'Qov','all',true,$2,now(),(pg_current_xact_id()::text::bigint+$3::int)::text::xid8)`,
         [w.id(), w.ceo, change]]);
     }
   });

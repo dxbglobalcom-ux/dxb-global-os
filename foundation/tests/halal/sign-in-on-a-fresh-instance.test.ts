@@ -1,19 +1,18 @@
 import { describe, expect } from "vitest";
-import { mail, own, type Scene } from "../birth/fixtures/scene.ts";
+import { type Scene } from "../birth/fixtures/scene.ts";
 import { endings } from "../desk/fixtures/barrier.ts";
 import { anAccountMade, theAccountRemoved, type Answer } from "../identity/fixtures/the-platform.ts";
 import { refusal, rpc, signIn } from "../memory/fixtures/doors.ts";
 import { instance } from "../runs/fixtures/instance.ts";
 import { one } from "../runs/fixtures/stage.ts";
 import { ask, decide, seated, worker } from "./fixtures/answers.ts";
-import { hit } from "./fixtures/brief.ts";
 import { blocked } from "./fixtures/gate.ts";
-import { request, writeRuling } from "./fixtures/rulings.ts";
+import { request } from "./fixtures/rulings.ts";
 import { still } from "./fixtures/watch.ts";
 
 type End = typeof endings[number];
 type Wait = {
-  table: "principals" | "screenings" | "jobs" | "message_sources";
+  table: "principals" | "screenings" | "jobs";
   id: string;
   call: () => Promise<Answer>;
 };
@@ -59,40 +58,30 @@ async function refused(w: Scene, wait: Wait, door: string) {
   refusal(door, "42501", reply.body as Record<string, unknown>);
 }
 
-const waits = ["part question", "job", "brief question", "client message", "own message"] as const;
+const waits = ["part question", "job", "principal"] as const;
 
 async function question(w: Scene, where: typeof waits[number]): Promise<{ screening: string; wait: Wait }> {
-  if (where === "part question" || where === "job") {
-    const seat = await seated(w);
-    const screening = await ask(w, seat);
-    const call = () => decide(screening);
-    return { screening, wait: where === "job"
-      ? { table: "jobs", id: seat.job, call }
-      : { table: "screenings", id: screening, call } };
-  }
-  const ruling = await writeRuling(w.owner, w.slug, [["quennit", "word", "ask"]]);
-  const order = where === "own message" ? own(w) : mail(w);
-  const screening = await hit(w, { ...order, words: "Quennit" }, "asked", [{ ruling_id: ruling.id, term: 1 }]);
-  const call = () => decide(screening);
+  const seat = await seated(w);
+  const screening = await ask(w, seat);
   const rows = {
-    "brief question": { table: "screenings", id: screening },
-    "client message": { table: "message_sources", id: w.source },
-    "own message": { table: "principals", id: w.ceo },
+    "part question": { table: "screenings", id: screening },
+    job: { table: "jobs", id: seat.job },
+    principal: { table: "principals", id: w.ceo },
   } as const;
-  return { screening, wait: { ...rows[where], call } };
+  return { screening, wait: { ...rows[where], call: () => decide(screening) } };
 }
 
 describe("piece 25 — his right after the last wait", () => instance((test, sysid) => {
   signIn(test, sysid);
   for (const end of endings) {
     worker(test, "R Sign-in changed while ruling_write waits for his principal / " + end, async w => {
-      const args = request(w.slug, [["quennit", "word", "ask"]]);
+      const args = request(w.slug, [["quennit", "word"]]);
       const wait: Wait = { table: "principals", id: w.ceo, call: () => rpc("ruling_write", args) };
       if (end === "commit") return refused(w, wait, "ruling_write");
       expect(await rebind(w, wait, end)).toEqual({ status: 200, body: 1 });
-      expect(await one(w.reader, `select r.version,r.written_by,t.number,t.phrase,t.match,t.effect
+      expect(await one(w.reader, `select r.version,r.written_by,t.number,t.phrase,t.match,r.refuses
         from os.rulings r join os.ruling_terms t on t.ruling_id=r.id where r.key=$1`, [w.slug]))
-        .toEqual({ version: 1, written_by: w.ceo, number: 1, phrase: "quennit", match: "word", effect: "ask" });
+        .toEqual({ version: 1, written_by: w.ceo, number: 1, phrase: "quennit", match: "word", refuses: false });
     });
     for (const where of waits) {
       worker(test, "A Sign-in changed while screen_decide waits for the " + where + " / " + end, async w => {

@@ -10,19 +10,12 @@ const keys = [
   "ruling_terms PRIMARY KEY (ruling_id, number)", "ruling_terms_phrase_key UNIQUE (ruling_id, phrase, match)",
   "ruling_terms_ruling_fkey (ruling_id) REFERENCES os.rulings(id)",
   "screenings PRIMARY KEY (id)", "screenings_number_key UNIQUE (number)", "screenings_answer_key UNIQUE (id, answer)",
-  "screenings_kind_key UNIQUE (id, what, answer)", "screenings_run_key UNIQUE (run_id)",
+  "screenings_run_key UNIQUE (run_id)",
   "screenings_ruling_at_fkey (ruling_at) REFERENCES os.rulings(number)",
-  "screenings_company_fkey (company_id) REFERENCES os.companies(id)",
-  "screenings_client_fkey (company_id, client_id) REFERENCES os.clients(company_id, id)",
-  "screenings_job_fkey (company_id, job_id) REFERENCES os.jobs(company_id, id)",
-  "screenings_job_own_fkey (job_id, own) REFERENCES os.jobs(id, own)",
-  "screenings_job_client_fkey (job_id, client_id) REFERENCES os.jobs(id, client_id)",
   "screenings_run_fkey (job_id, part_id, run_id) REFERENCES os.runs(job_id, part_id, id)",
-  "screenings_source_fkey (source_id) REFERENCES os.message_sources(id)",
-  "screenings_follows_fkey (follows, asked) REFERENCES os.screenings(id, answer)",
   "screenings_actor_fkey (screened_by) REFERENCES os.principals(id)",
   "screening_rulings PRIMARY KEY (screening_id, ruling_id)",
-  "screening_rulings_screening_fkey (screening_id, what, answer) REFERENCES os.screenings(id, what, answer)",
+  "screening_rulings_screening_fkey (screening_id, answer) REFERENCES os.screenings(id, answer)",
   "screening_rulings_ruling_fkey (ruling_id) REFERENCES os.rulings(id)",
   "screening_rulings_term_fkey (ruling_id, term) REFERENCES os.ruling_terms(ruling_id, number)",
   "screening_answers PRIMARY KEY (screening_id)",
@@ -71,10 +64,14 @@ export function catalogue(test: Step) {
     for (const r of rows) expect(r.convalidated && r.restricted, r.conname).toBe(true);
     expect(rows.map(r => (r.contype === "p" ? r.tab : r.conname) + " " +
       r.def.replaceAll('"', "").replace(/^FOREIGN KEY /, "").split(/ ON | DEFERRABLE/)[0]).sort()).toEqual([...keys].sort());
+    const deal = await one(w.reader, `select pg_get_constraintdef(oid) as def from pg_constraint
+      where conrelid='os.job_births'::regclass and conname='job_births_deal_key' and contype='u'`);
+    expect(deal.def.replaceAll('"', "").split(" DEFERRABLE")[0]).toBe("UNIQUE (deal_id, turn)");
+    expect(await one(w.reader, `select atttypid::regtype::text as type,attnotnull from pg_attribute
+      where attrelid='os.job_births'::regclass and attname='turn'`)).toEqual({ type: "integer", attnotnull: false });
     for (const [table, index, unique, fields] of [
-      ["screenings", "screenings_message_idx", false, ["came_through", "source_id", "source_key", "digest"]],
       ["screenings", "screenings_job_idx", false, ["job_id"]],
-      ["screenings", "screenings_one_brief_idx", true, ["job_id"]],
+      ["screening_rulings", "screening_rulings_named_idx", true, ["screening_id"]],
       ["desk_entries", "desk_entries_one_answer_idx", true, ["job_id"]],
     ] as const) {
       const row = await one(w.reader, `select indisunique,pg_get_expr(indpred,indrelid) predicate,
@@ -85,6 +82,13 @@ export function catalogue(test: Step) {
       expect(row.fields).toEqual(fields);
       if (unique) expect(row.predicate).toBeTypeOf("string");
       else expect(row.predicate).toBeNull();
+      if (table === "screening_rulings") {
+        const selected = await w.reader.query(`select id from (values
+          (1,'passed',false,1), (2,'asked',false,1), (3,'asked',true,null),
+          (4,'asked',true,1), (5,'refused',false,1), (6,'refused',true,1)
+          ) links(id,answer,named,term) where ${row.predicate} order by id`);
+        expect(selected.rows).toEqual([{ id: 3 }, { id: 4 }, { id: 6 }]);
+      }
     }
   });
 }
@@ -95,21 +99,20 @@ const ids = (list: string) => list.split(" ").map(name =>
   " cross join (values(null::uuid),(gen_random_uuid())) opt_" + name + "(" + name + ")").join("");
 const grids = {
   rulings: `select gen_random_uuid() id,1::bigint number,'zor'::text key,base,base+1 as version,nullif(base,0) as before,
-    withdraws,covers,reach,gen_random_uuid() written_by,now() written_at,pg_current_xact_id() signed_in
+    withdraws,covers,reach,refuses,gen_random_uuid() written_by,now() written_at,pg_current_xact_id() signed_in
     from (values(0),(1)) b(base) cross join (values(true),(false)) w(withdraws)
+    cross join (values(null::boolean),(true),(false)) f(refuses)
     cross join (values(null::text),('zor')) c(covers) cross join (values(null::text),('client'),('own'),('all')) r(reach)`,
-  ruling_terms: `select gen_random_uuid() ruling_id,1 number,'zor'::text phrase,'word'::text as match,'ask'::text effect`,
-  screenings: `select gen_random_uuid() id,1::bigint number,what,answer,1::bigint ruling_at,gen_random_uuid() company_id,client_id,
-    client_id is null as own,job_id,part_id,run_id,came_through,source_id,source_key,digest,follows,
-    case when follows is not null then 'asked' end as asked,about,gen_random_uuid() screened_by,now() screened_at
-    from (values('brief'),('part'),('other')) w(what)
-    cross join (values('passed'),('asked'),('refused'),('allowed'),('other')) a(answer)
-    cross join (values(null::text),('ceo'),('client'),('clock'),('revenue'),('owner')) t(came_through)
-    cross join (values(null::text),('zor')) k(source_key)
-    cross join (values(null::text),(repeat('a',64))) d(digest)
-    cross join (values(null::text),('zor')) b(about)` + ids("client_id job_id part_id run_id source_id follows"),
-  screening_rulings: `select gen_random_uuid() screening_id,gen_random_uuid() ruling_id,what,answer,term
-    from (values('brief'),('part')) w(what) cross join (values('passed'),('asked'),('refused'),('allowed')) a(answer)
+  ruling_terms: `select gen_random_uuid() ruling_id,1 number,'zor'::text phrase,'word'::text as match`,
+  screenings: `select gen_random_uuid() id,1::bigint number,answer,1::bigint ruling_at,
+    gen_random_uuid() job_id,gen_random_uuid() part_id,gen_random_uuid() run_id,
+    about,quote,gen_random_uuid() screened_by,now() screened_at
+    from (values('passed'),('asked'),('refused'),('other')) a(answer)
+    cross join (values(null::text),('zor')) b(about)
+    cross join (values(null::text),('torva')) q(quote)`,
+  screening_rulings: `select gen_random_uuid() screening_id,gen_random_uuid() ruling_id,answer,named,term
+    from (values('passed'),('asked'),('refused')) a(answer)
+    cross join (values(true),(false)) n(named)
     cross join (values(null::int),(1)) t(term)`,
   screening_answers: `select gen_random_uuid() screening_id,'asked'::text asked,allowed,words,gen_random_uuid() decided_by,
     now() decided_at from (values(true),(false)) a(allowed) cross join (values(null::text),('zor')) w(words)`,

@@ -6,7 +6,6 @@ import { args, write } from "../../desk/fixtures/desk.ts";
 import { asHeadline, cost, lastPage, line, open, page, read, type Reader } from "../../desk/fixtures/slice.ts";
 import { call, one, scalar, take } from "../../runs/fixtures/stage.ts";
 import { again, ask, clearRun, decide, deny, done, master, resumed, seated, worker, type Seat } from "../fixtures/answers.ts";
-import { hit } from "../fixtures/brief.ts";
 import { writeRuling } from "../fixtures/rulings.ts";
 
 async function allow(w: Scene, s: Seat, about: string, words: string | null, named = true) {
@@ -107,13 +106,36 @@ function bodies(test: Step) {
     await visible(w, await master(w, s.job), 13, headline, body);
   });
 
+  for (const fits of [true, false]) {
+    worker(test, "A26 The two-answer limit in characters / " + (fits ? "fits" : "over"), async w => {
+      const key = fits ? "zuva" : "vuza";
+      const first = await seated(w, key);
+      const older = { about: "T".repeat(300), words: "V" + "\x01".repeat(999), rulings: [key] };
+      const a = await allow(w, first, older.about, older.words);
+      await done(w, first);
+      await resumed(w, first.job);
+      const next = await again(w, first);
+      const newer = { about: "L".repeat(300), rulings: [key],
+        words: "\x01".repeat(39) + '"'.repeat(fits ? 4 : 6) + "Ö".repeat(fits ? 957 : 955) };
+      const b = await allow(w, next, newer.about, newer.words);
+      const body = await current(w, next.job, 7, 6, "Answered by the CEO: 2");
+      // Compact or spaced array commas give 7,999 or 8,000 characters
+      // in the first case, 8,001 or 8,002 in the second.
+      const last = { ...newer, at: b };
+      if (fits) {
+        expect([7_999, 8_000]).toContain(body.length);
+        expect(JSON.parse(body)).toEqual({ answers: [last, { ...older, at: a }], more: 0 });
+      } else expect(JSON.parse(body)).toEqual({ answers: [last], more: 1 });
+    });
+  }
+
   worker(test, "A14 A fresh question at the same desk number of a sibling job is independent", async w => {
     const first = await seated(w, "xorva");
     await allow(w, first, "Plexa", "Rin");
     await done(w, first);
     await resumed(w, first.job);
     const left = await master(w, first.job);
-    const second = await seated(w, first.key, { deal: await deal(w), words: "Zorvi" });
+    const second = await seated(w, first.key, { deal: await deal(w) });
     // Same ruling, subject of the worker's question, client and headline.
     expect(second.ruling).toBe(first.ruling);
     await allow(w, second, "Plexa", "Vule");
@@ -131,23 +153,17 @@ function bodies(test: Step) {
 
 export function slices(test: Step) {
   bodies(test);
-  worker(test, "A17 The first worker doubt keeps the birth allowance and its two ruling names", async w => {
-    const later = await writeRuling(w.owner, "vex0", [["jellu", "word", "ask"]]);
-    const earlier = await writeRuling(w.owner, "vex-a", [["jellu", "word", "ask"]]);
-    const q = { ...mail(w), words: "Jellu", headline: "Venoxa" };
-    const id = await hit(w, q, "asked", [{ ruling_id: earlier.id, term: 1 }, { ruling_id: later.id, term: 1 }]);
-    expect(await decide(id, true, "Vino")).toEqual({ status: 200, body: "allowed" });
-    const job = await born(w, q);
-    const { id: part } = await one(w.reader, "select id from os.parts where job_id=$1 and rule='halal.screen'", [job]);
-    const s = { job, part, run: await take(w, part), key: "vex0", ruling: later.id, at: earlier.number };
-    const headline = "Answered by the CEO: 2";
+  worker(test, "A17 Both marks reach the desk in byte order even when only one was named", async w => {
+    const first = await seated(w, "vex0", { words: "Quennit" });
+    const earlier = await writeRuling(w.owner, "vex-a", [["quennit", "word"]]);
+    const s = { ...first, at: earlier.number };
     const at = await allow(w, s, "Jiv", "Pexo");
-    const body = await current(w, job, 7, 4, headline);
+    const headline = "Answered by the CEO: 1";
+    const body = await current(w, s.job, 6, null, headline);
     expect(JSON.parse(body)).toEqual({ answers: [
-      { about: "Jiv", words: "Pexo", rulings: ["vex0"], at },
-      { about: null, words: "Vino", rulings: ["vex-a", "vex0"], at: expect.stringMatching(/\.\d{6}Z$/) },
+      { about: "Jiv", words: "Pexo", rulings: ["vex-a", "vex0"], at },
     ], more: 0 });
-    await visible(w, s, 7, headline, body);
+    await visible(w, s, 6, headline, body);
   });
 
   worker(test, "A15 At 20000 exactly 603 spec characters fit and only the oldest check costs a notice", async w => {
@@ -231,30 +247,31 @@ export function slices(test: Step) {
   worker(test, "A19 A single oversized allowance keeps every ruling and his escaped words until a newer answer", async w => {
     // 125 quoted 64-character keys and their commas alone take 8,374 characters.
     const keys = Array.from({ length: 125 }, (_, i) => "zel" + "x".repeat(58) + String(i).padStart(3, "0"));
-    const links = [];
-    for (const key of keys) {
-      const ruling = await writeRuling(w.owner, key, [["venqu", "word", "ask"]]);
-      links.push({ ruling_id: ruling.id, term: 1 });
-    }
-    const q = { ...mail(w), words: "Venqu" };
-    const id = await hit(w, q, "asked", links);
-    const words = 'Ziv "Torva" \\ Vora\nQuell';
-    expect(await decide(id, true, words)).toEqual({ status: 200, body: "allowed" });
-    const job = await born(w, q);
+    for (const key of keys) await writeRuling(w.owner, key, [["venqu", "word"]]);
+    const job = await born(w, { ...mail(w), words: "Venqu" });
     const { id: part } = await one(w.reader, "select id from os.parts where job_id=$1 and rule='halal.screen'", [job]);
-    const s = { job, part, run: await take(w, part) };
+    const run = await take(w, part);
+    const { ruling_at: at } = await one(w.engine, "select distinct ruling_at from os.rulings_read($1)", [run]);
+    const { id: ruling } = await one(w.reader, "select id from os.rulings where key=$1", [keys[0]]);
+    const s = { job, part, run, key: keys[0], at, ruling };
+    const words = 'Ziv "Torva" \\ Vora\nQuell';
+    const first = await allow(w, s, "Jiv", words);
     const headline = "Answered by the CEO: 1";
-    const body = await current(w, job, 4, null, headline, "oversized");
+    const body = await current(w, job, 6, null, headline, "oversized");
     expect(JSON.parse(body)).toEqual({ answers: [
-      { about: null, words, rulings: keys, at: expect.stringMatching(/\.\d{6}Z$/) },
+      { about: "Jiv", words, rulings: keys, at: first },
     ], more: 0 });
-    expect(await open(w, s, 6, 4)).toMatchObject({ headline, body });
-    expect((await read(w, s, 6, 400_000))[1]).toMatchObject({ section: "answer", entry: 4, body, whole: true });
-
-    const { ruling_at: at } = await one(w.engine, "select distinct ruling_at from os.rulings_read($1)", [s.run]);
-    const when = await allow(w, { ...s, ruling: links[0].ruling_id, at, key: keys[0] }, "Kiva", words);
-    const next = await current(w, job, 7, 4, "Answered by the CEO: 2");
+    expect(await open(w, s, 6, 6)).toMatchObject({ headline, body });
+    expect((await read(w, s, 6, 400_000))[1]).toMatchObject({ section: "answer", entry: 6, body, whole: true });
+    await done(w, s);
+    await resumed(w, job);
+    // Keep only one live mark. The first question still has all 125.
+    for (const key of keys.slice(1)) await writeRuling(w.owner, key, [], { base: 1, withdraws: true });
+    const fresh = await again(w, s);
+    const reading = await one(w.engine, ...call("rulings_read", fresh.run));
+    const when = await allow(w, { ...fresh, at: reading.ruling_at }, "Kiva", words);
+    const next = await current(w, job, 7, 6, "Answered by the CEO: 2");
     expect(JSON.parse(next)).toEqual({ answers: [{ about: "Kiva", words, rulings: [keys[0]], at: when }], more: 1 });
-    expect(await open(w, s, 7, 4)).toMatchObject({ body, replaced_by: 7 });
+    expect(await open(w, fresh, 7, 6)).toMatchObject({ body, replaced_by: 7 });
   });
 }

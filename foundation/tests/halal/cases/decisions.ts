@@ -96,7 +96,7 @@ function permission(test: Step) {
     const s = await seated(w);
     await speak(w, s, clear);
     const rows = await w.reader.query("select id from os.screenings where job_id=$1 and answer='passed'", [s.job]);
-    expect(rows.rows).toHaveLength(2);
+    expect(rows.rows).toHaveLength(1);
     for (const { id } of rows.rows) {
       await rejectedAnswer(w, id, true, null, "22023");
       expect(await still(w, () => rejected(w.owner, [
@@ -125,22 +125,23 @@ function waits(test: Step) {
     await deny(w, working, "job.ruling_open", w.owner);
     await done(w, s);
     await nothing(w);
-    await revoke(w);
     await revoke(w, w.otherSeat);
     try {
-      expect((await w.owner.query(...call("fn_needs_unmet", book))).rowCount).toBe(2);
-      await deny(w, working, "job.ruling_open", w.owner);
-      expect(await decide(id)).toEqual({ status: 200, body: "allowed" });
-      expect(await one(w.reader, `select e.payload from os.events e join os.alerts a on a.event_id=e.id
-        where e.job_id=$1 and e.type='screen.answered'`, [s.job]))
-        .toEqual({ payload: { screening: id, rulings: 1, allowed: true, lacking: 2 } });
-      await deny(w, working, "job.need_unmet", w.owner);
+      await revoke(w);
+      try {
+        expect((await w.owner.query(...call("fn_needs_unmet", book))).rowCount).toBe(2);
+        await deny(w, working, "job.ruling_open", w.owner);
+        expect(await decide(id)).toEqual({ status: 200, body: "allowed" });
+        expect(await one(w.reader, `select e.payload from os.events e join os.alerts a on a.event_id=e.id
+          where e.job_id=$1 and e.type='screen.answered'`, [s.job]))
+          .toEqual({ payload: { screening: id, rulings: 1, allowed: true, lacking: 2 } });
+        await deny(w, working, "job.need_unmet", w.owner);
+        await nothing(w);
+        await status(w, s.job, "waiting", "ruling");
+      } finally { await give(w); }
       await nothing(w);
       await status(w, s.job, "waiting", "ruling");
-    } finally { await give(w); }
-    await nothing(w);
-    await status(w, s.job, "waiting", "ruling");
-    await give(w, w.otherSeat);
+    } finally { await give(w, w.otherSeat); }
     await resumed(w, s.job);
     await deny(w, waiting, "job.no_question", w.owner);
     await move(w, "job", s.job, "cancelled");
