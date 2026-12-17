@@ -1,0 +1,41 @@
+{
+ "label": "q3s-turn",
+ "ended": "to-its-end",
+ "total_ms": 2197,
+ "turns": [
+  {
+   "firstAssistant": 2140,
+   "end": 2180,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 1,
+   "cost": 0.00058407,
+   "tools": [],
+   "denials": [],
+== kill9: runner 620816, session bwrap 620880; units: m2bC-620816-1.scope=active/running m2bC-620816-2.scope=active/running 
+   before: shell-box sleep: 620816(node) 623108(bwrap) 623109(bwrap) 623110(bash) 623111(sleep)  session box: 620262(bash) 620880(bwrap) 620904(bwrap) 620906(socat) 620964(socat)
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-session.sh: line 26: 620816 Killed                     node "$C/runner.mjs" "{\"label\":\"$lab\",\"launch\":\"scope\",\"scopeProps\":$P,\"maxTurns\":3,\"prompts\":[\"Call the tool mcp__ws__bash once with the command: sleep $n ; then report its exit code.\"]$extra}" > $L/$lab.out 2>&1
+   +1s: runner gone; shell-box sleep: none; session box: 620262(bash); units: 
+   +4s: shell-box sleep: none; session box: 620262(bash); proxy: 620855(python3); units: 
+   (cleanup: killed 620855(python3))
+== term: runner 640040, session bwrap 640051; units: m2bC-640040-1.scope=active/running m2bC-640040-2.scope=active/running 
+   before: shell-box sleep: 640040(node) 640305(bwrap) 640306(bwrap) 640307(bash) 640308(sleep)  session box: 620262(bash) 640051(bwrap) 640052(bwrap) 640054(socat) 640092(socat)
+   +1s: runner gone; shell-box sleep: none; session box: 620262(bash); units: 
+   +4s: shell-box sleep: none; session box: 620262(bash); proxy: 640050(python3); units: 
+   (cleanup: killed 640050(python3))
+== crash: runner 659814, session bwrap 659840; units: m2bC-659814-1.scope=active/running m2bC-659814-2.scope=active/running 
+   before: shell-box sleep: 659814(node) 659949(bwrap) 659950(bwrap) 659951(bash) 659952(sleep)  session box: 659840(bwrap) 659841(bwrap) 659843(socat) 659867(socat)
+   runner ended by its own error: planned uncaught error
+   +1s: runner gone; shell-box sleep: none; session box: none; units: 
+   +4s: shell-box sleep: none; session box: none; proxy: 659839(python3); units: 
+   (cleanup: killed 659839(python3))
+{
+ "label": "q3s-mem100",
+ "ended": "broken",
+ "error": "Claude Code process exited with code 137",
+ "total_ms": 271,
+ "turns": [
+  {
+   "firstAssistant": null,
+stderr: 
+events: 71 query 79 session-box-spawned 81 turn-start 269 session-box-exit 271 error 

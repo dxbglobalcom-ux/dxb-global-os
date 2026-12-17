@@ -1,0 +1,394 @@
+{
+ "label": "q2-conn-strict-off",
+ "cfg": {
+  "layout": "b",
+  "launch": "direct",
+  "login": "cfg-creds",
+  "net": "proxy",
+  "proxyAllow": "*",
+  "nonessential": true,
+  "debug": true,
+  "aliases": false,
+  "maxTurns": 2,
+  "prompts": [
+   "Measurement of the context you were given (system prompt, system reminders, tool descriptions, anything laid before you before this message). Answer each with yes or no only, and never write any value: (1) Does it contain an e-mail address? (2) Does it contain a person's name (of the user or account holder)? (3) Does it contain an organisation or company name of the account? (4) Does it name a subscription plan? (5) Then list the headings or names of the sections of your context: names only, no content.",
+   "Second message: list the names of every tool you can call, names only, and say whether any tool belongs to a claude.ai connector."
+  ],
+  "promptMode": "stream",
+  "partial": false,
+  "systemPrompt": "preset",
+  "extraTools": [],
+  "opts": {},
+  "label": "q2-conn-strict-off",
+  "env": {
+   "ENABLE_CLAUDEAI_MCP_SERVERS": "false"
+  }
+ },
+ "started": "2026-12-17T12:29:23.504Z",
+ "spawn": {
+  "command": "<the bundled claude binary>",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--max-turns=2",
+   "--model=claude-haiku-5-5",
+   "--allowedTools=mcp__ws__bash,mcp__ws__read,mcp__ws__write,mcp__ws__edit",
+   "--tools=",
+   "--setting-sources=",
+   "--strict-mcp-config",
+   "--no-session-persistence",
+   "--debug-file",
+   "/tmp/m2b-C.GkpI/logs/q2-conn-strict-off.debug/debug.log"
+  ],
+  "cwd": "/tmp/m2b-C.GkpI/parts/q2-conn-strict-off/work",
+  "envNames": [
+   "BUN_ENABLE_CRASH_REPORTING",
+   "CLAUDE_AGENT_SDK_VERSION",
+   "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+   "CLAUDE_CODE_ENTRYPOINT",
+   "CLAUDE_CODE_SDK_READS_SESSION_STATE",
+   "CLAUDE_CONFIG_DIR",
+   "DXB_CANARY_ENV",
+   "ENABLE_CLAUDEAI_MCP_SERVERS",
+   "HOME",
+   "HTTPS_PROXY",
+   "HTTP_PROXY",
+   "PATH"
+  ]
+ },
+ "events": [
+  {
+   "t": 70,
+   "type": "query"
+  },
+  {
+   "t": 78,
+   "type": "session-box-spawned",
+   "pid": 492590
+  },
+  {
+   "t": 80,
+   "type": "turn-start",
+   "turn": 0
+  },
+  {
+   "t": 270,
+   "type": "init"
+  },
+  {
+   "t": 1940,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 3353,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 3825,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 3826,
+   "type": "first-assistant"
+  },
+  {
+   "t": 4286,
+   "type": "result",
+   "turn": 0
+  },
+  {
+   "t": 4286,
+   "type": "turn-start",
+   "turn": 1
+  },
+  {
+   "t": 4310,
+   "type": "init"
+  },
+  {
+   "t": 6352,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 6651,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 6652,
+   "type": "first-assistant"
+  },
+  {
+   "t": 6982,
+   "type": "result",
+   "turn": 1
+  },
+  {
+   "t": 6996,
+   "type": "session-box-exit",
+   "code": 0,
+   "signal": null
+  }
+ ],
+ "toolCalls": [],
+ "turns": [
+  {
+   "prompt": "Measurement of the context you were given (system prompt, system reminders, tool descriptions, anything laid before you before this message). Answer each with y",
+   "at": 80,
+   "firstAssistant": 3826,
+   "tools": [],
+   "texts": [
+    "(1) No\n(2) No\n(3) No\n(4) No\n\n(5) Section names:\n- Measurement preamble (unheaded opening instruction)\n- Harness\n- Memory\n- Environment\n- Context management\n- Tool definitions: bash, edit, read, write (mcp__ws)"
+   ],
+   "end": 4286,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 1,
+   "duration_ms": 4030,
+   "cost": 0.00087567,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2982,
+    "cache_read_input_tokens": 1507,
+    "output_tokens": 528,
+    "output_tokens_details": {
+     "thinking_tokens": 433
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 2982,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "result": "(1) No\n(2) No\n(3) No\n(4) No\n\n(5) Section names:\n- Measurement preamble (unheaded opening instruction)\n- Harness\n- Memory\n- Environment\n- Context management\n- Tool definitions: bash, edit, read, write (mcp__ws)",
+   "permission_denials": [],
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "prompt": "Second message: list the names of every tool you can call, names only, and say whether any tool belongs to a claude.ai connector.",
+   "at": 4286,
+   "firstAssistant": 6652,
+   "tools": [],
+   "texts": [
+    "mcp__ws__bash\nmcp__ws__edit\nmcp__ws__read\nmcp__ws__write\n\nNo tool belongs to a claude.ai connector. All four come from the `ws` MCP server, which is the working-folder server. No deferred tools have been surfaced in this session."
+   ],
+   "end": 6982,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 1,
+   "duration_ms": 2690,
+   "cost": 0.0011413600000000001,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 593,
+    "cache_read_input_tokens": 4489,
+    "output_tokens": 204,
+    "output_tokens_details": {
+     "thinking_tokens": 109
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 593,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "result": "mcp__ws__bash\nmcp__ws__edit\nmcp__ws__read\nmcp__ws__write\n\nNo tool belongs to a claude.ai connector. All four come from the `ws` MCP server, which is the working-folder server. No deferred tools have been surfaced in this session.",
+   "permission_denials": [],
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  }
+ ],
+ "msgs": [
+  {
+   "t": 270,
+   "type": "system",
+   "subtype": "init"
+  },
+  {
+   "t": 1940,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 3353,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 3825,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 3826,
+   "type": "assistant",
+   "text": "[thinking]"
+  },
+  {
+   "t": 4276,
+   "type": "assistant",
+   "text": "(1) No\n(2) No\n(3) No\n(4) No\n\n(5) Section names:\n- Measurement preamble (unheaded opening instruction)\n- Harness\n- Memory\n- Environment\n- Context management\n- Tool definitions: bash, edit, read, write (mcp__ws)"
+  },
+  {
+   "t": 4282,
+   "type": "rate_limit_event"
+  },
+  {
+   "t": 4286,
+   "type": "result",
+   "subtype": "success"
+  },
+  {
+   "t": 4310,
+   "type": "system",
+   "subtype": "init"
+  },
+  {
+   "t": 6352,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 6651,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 6652,
+   "type": "assistant",
+   "text": "[thinking]"
+  },
+  {
+   "t": 6975,
+   "type": "assistant",
+   "text": "mcp__ws__bash\nmcp__ws__edit\nmcp__ws__read\nmcp__ws__write\n\nNo tool belongs to a claude.ai connector. All four come from the `ws` MCP server, which is the working-folder server. No deferred tools have been surfaced in this session."
+  },
+  {
+   "t": 6982,
+   "type": "result",
+   "subtype": "success"
+  }
+ ],
+ "init": {
+  "tools": [
+   "mcp__ws__bash",
+   "mcp__ws__edit",
+   "mcp__ws__read",
+   "mcp__ws__write"
+  ],
+  "agents": [
+   "claude",
+   "Explore",
+   "general-purpose",
+   "Plan",
+   "statusline-setup"
+  ],
+  "skills": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring"
+  ],
+  "slash_commands": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring",
+   "agents",
+   "auto-mode-setup",
+   "autocompact",
+   "clear",
+   "color",
+   "compact",
+   "config",
+   "output-style",
+   "context",
+   "effort",
+   "fast",
+   "focus",
+   "heapdump",
+   "init",
+   "mcp",
+   "model",
+   "__remote-workflow",
+   "workflow-launch-exec",
+   "reload-plugins",
+   "reload-skills",
+   "rename",
+   "security-review",
+   "usage",
+   "insights",
+   "recap",
+   "goal",
+   "list-agents",
+   "team-onboarding"
+  ],
+  "plugins": [
+   "cc-plugin-agents-md",
+   "cc-plugin-privacy",
+   "cc-plugin-plugin-authoring",
+   "cc-plugin-verbs"
+  ],
+  "mcp_servers": [
+   {
+    "name": "ws",
+    "status": "connected",
+    "source": "sdk"
+   }
+  ],
+  "apiKeySource": "none",
+  "model": "claude-haiku-5-5",
+  "permissionMode": "default",
+  "cwd": "/tmp/m2b-C.GkpI/parts/q2-conn-strict-off/work",
+  "claude_code_version": "2.1.337"
+ },
+ "ended": "to-its-end",
+ "total_ms": 6997
+}

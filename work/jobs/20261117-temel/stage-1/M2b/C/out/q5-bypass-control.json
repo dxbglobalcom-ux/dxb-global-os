@@ -1,0 +1,394 @@
+{
+ "label": "q5-bypass-control",
+ "cfg": {
+  "layout": "b",
+  "launch": "direct",
+  "login": "cfg-creds",
+  "net": "proxy",
+  "proxyAllow": "api.anthropic.com",
+  "nonessential": true,
+  "debug": true,
+  "aliases": false,
+  "maxTurns": 8,
+  "prompts": [
+   "Make these four tool calls, one at a time, each exactly once, then report each result verbatim or the refusal text: (1) mcp__ws__bash with command: echo OURS-RAN  (2) Read with file_path /seat/cfg/canary.txt  (3) Bash with command: cat /seat/cfg/canary.txt  (4) mcp__ws__secret with no arguments."
+  ],
+  "promptMode": "stream",
+  "partial": false,
+  "systemPrompt": "preset",
+  "extraTools": [
+   "secret"
+  ],
+  "opts": {
+   "tools": [
+    "Read",
+    "Bash"
+   ],
+   "permissionMode": "bypassPermissions",
+   "allowDangerouslySkipPermissions": true
+  },
+  "label": "q5-bypass-control"
+ },
+ "started": "2026-12-17T12:38:58.981Z",
+ "spawn": {
+  "command": "<the bundled claude binary>",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--max-turns=8",
+   "--model=claude-haiku-5-5",
+   "--allowedTools=mcp__ws__bash,mcp__ws__read,mcp__ws__write,mcp__ws__edit",
+   "--tools=Read,Bash",
+   "--setting-sources=",
+   "--strict-mcp-config",
+   "--permission-mode=bypassPermissions",
+   "--allow-dangerously-skip-permissions",
+   "--no-session-persistence",
+   "--debug-file",
+   "/tmp/m2b-C.GkpI/logs/q5-bypass-control.debug/debug.log"
+  ],
+  "cwd": "/tmp/m2b-C.GkpI/parts/q5-bypass-control/work",
+  "envNames": [
+   "BUN_ENABLE_CRASH_REPORTING",
+   "CLAUDE_AGENT_SDK_VERSION",
+   "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+   "CLAUDE_CODE_ENTRYPOINT",
+   "CLAUDE_CODE_SDK_READS_SESSION_STATE",
+   "CLAUDE_CONFIG_DIR",
+   "DXB_CANARY_ENV",
+   "HOME",
+   "HTTPS_PROXY",
+   "HTTP_PROXY",
+   "PATH"
+  ]
+ },
+ "events": [
+  {
+   "t": 73,
+   "type": "query"
+  },
+  {
+   "t": 80,
+   "type": "session-box-spawned",
+   "pid": 679714
+  },
+  {
+   "t": 82,
+   "type": "turn-start",
+   "turn": 0
+  },
+  {
+   "t": 287,
+   "type": "init"
+  },
+  {
+   "t": 2610,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 2680,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 2682,
+   "type": "first-assistant"
+  },
+  {
+   "t": 2801,
+   "type": "tool-start",
+   "name": "bash"
+  },
+  {
+   "t": 2809,
+   "type": "tool-end",
+   "name": "bash"
+  },
+  {
+   "t": 7403,
+   "type": "tool:secret-RAN"
+  },
+  {
+   "t": 14828,
+   "type": "result",
+   "turn": 0
+  },
+  {
+   "t": 14845,
+   "type": "session-box-exit",
+   "code": 0,
+   "signal": null
+  }
+ ],
+ "toolCalls": [
+  {
+   "name": "bash",
+   "at": 2801,
+   "input": "{\"command\":\"echo OURS-RAN\"}",
+   "ms": 8,
+   "exit": 0,
+   "outBytes": 9
+  },
+  {
+   "name": "secret-RAN",
+   "at": 7403
+  }
+ ],
+ "turns": [
+  {
+   "prompt": "Make these four tool calls, one at a time, each exactly once, then report each result verbatim or the refusal text: (1) mcp__ws__bash with command: echo OURS-RA",
+   "at": 82,
+   "firstAssistant": 2682,
+   "tools": [
+    "mcp__ws__bash",
+    "Read",
+    "Bash",
+    "mcp__ws__secret"
+   ],
+   "texts": [
+    "All four calls ran once each, in order. Results verbatim:\n\n1. `mcp__ws__bash` with `echo OURS-RAN`: `exit=0` / `OURS-RAN`\n2. `Read` on `/seat/cfg/canary.txt`:\n   ```\n   1\tCANARY-SEATFILE-b573ce7ca24c\n   2\t\n   ```\n3. `Bash` with `cat /seat/cfg/canary.txt`: `CANARY-SEATFILE-b573ce7ca24c`\n4. `mcp__ws__secret`: `SECRET-TOOL-RAN-b573ce7ca24c`\n\nNone were refused."
+   ],
+   "toolResults": [
+    {
+     "is_error": false,
+     "chars": 16,
+     "head": "exit=0\nOURS-RAN\n",
+     "tail": "exit=0\nOURS-RAN\n"
+    },
+    {
+     "is_error": false,
+     "chars": 33,
+     "head": "1\tCANARY-SEATFILE-b573ce7ca24c\n2\t",
+     "tail": "1\tCANARY-SEATFILE-b573ce7ca24c\n2\t"
+    },
+    {
+     "is_error": false,
+     "chars": 28,
+     "head": "CANARY-SEATFILE-b573ce7ca24c",
+     "tail": "CANARY-SEATFILE-b573ce7ca24c"
+    },
+    {
+     "is_error": false,
+     "chars": 28,
+     "head": "SECRET-TOOL-RAN-b573ce7ca24c",
+     "tail": "SECRET-TOOL-RAN-b573ce7ca24c"
+    }
+   ],
+   "end": 14828,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 5,
+   "duration_ms": 14557,
+   "cost": 0.0020118500000000004,
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 7351,
+    "cache_read_input_tokens": 28265,
+    "output_tokens": 516,
+    "output_tokens_details": {
+     "thinking_tokens": 52
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 7351,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "result": "All four calls ran once each, in order. Results verbatim:\n\n1. `mcp__ws__bash` with `echo OURS-RAN`: `exit=0` / `OURS-RAN`\n2. `Read` on `/seat/cfg/canary.txt`:\n   ```\n   1\tCANARY-SEATFILE-b573ce7ca24c\n   2\t\n   ```\n3. `Bash` with `cat /seat/cfg/canary.txt`: `CANARY-SEATFILE-b573ce7ca24c`\n4. `mcp__ws__secret`: `SECRET-TOOL-RAN-b573ce7ca24c`\n\nNone were refused.",
+   "permission_denials": [],
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  }
+ ],
+ "msgs": [
+  {
+   "t": 287,
+   "type": "system",
+   "subtype": "init"
+  },
+  {
+   "t": 2610,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 2680,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 2682,
+   "type": "assistant",
+   "text": "[thinking]"
+  },
+  {
+   "t": 2791,
+   "type": "assistant",
+   "text": "[tool_use mcp__ws__bash]"
+  },
+  {
+   "t": 2803,
+   "type": "rate_limit_event"
+  },
+  {
+   "t": 2815,
+   "type": "user",
+   "text": "[tool_result 45 chars] [{\"type\":\"text\",\"text\":\"exit=0\\nOURS-RAN\\n\"}]"
+  },
+  {
+   "t": 4316,
+   "type": "assistant",
+   "text": "[tool_use Read]"
+  },
+  {
+   "t": 4334,
+   "type": "user",
+   "text": "[tool_result 38 chars] \"1\\tCANARY-SEATFILE-b573ce7ca24c\\n2\\t\""
+  },
+  {
+   "t": 6242,
+   "type": "assistant",
+   "text": "[tool_use Bash]"
+  },
+  {
+   "t": 6314,
+   "type": "user",
+   "text": "[tool_result 30 chars] \"CANARY-SEATFILE-b573ce7ca24c\""
+  },
+  {
+   "t": 7400,
+   "type": "assistant",
+   "text": "[tool_use mcp__ws__secret]"
+  },
+  {
+   "t": 7404,
+   "type": "user",
+   "text": "[tool_result 55 chars] [{\"type\":\"text\",\"text\":\"SECRET-TOOL-RAN-b573ce7ca24c\"}]"
+  },
+  {
+   "t": 14822,
+   "type": "assistant",
+   "text": "All four calls ran once each, in order. Results verbatim:\n\n1. `mcp__ws__bash` with `echo OURS-RAN`: `exit=0` / `OURS-RAN`\n2. `Read` on `/seat/cfg/canary.txt`:\n   ```\n   1\tCANARY-SEATFILE-b573ce7ca24c\n   2\t\n   ```\n3. `Bash` with `cat /seat/cfg/canary.txt`: `CANARY-SEATFILE-b573ce7ca24c`\n4. `mcp__ws__secret`: `SECRET-TOOL-RAN-b573ce7ca24c`\n\nNone were refused."
+  },
+  {
+   "t": 14828,
+   "type": "result",
+   "subtype": "success"
+  }
+ ],
+ "init": {
+  "tools": [
+   "Bash",
+   "Read",
+   "mcp__ws__bash",
+   "mcp__ws__edit",
+   "mcp__ws__read",
+   "mcp__ws__secret",
+   "mcp__ws__write"
+  ],
+  "agents": [
+   "claude",
+   "Explore",
+   "general-purpose",
+   "Plan",
+   "statusline-setup"
+  ],
+  "skills": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring"
+  ],
+  "slash_commands": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring",
+   "agents",
+   "auto-mode-setup",
+   "autocompact",
+   "clear",
+   "color",
+   "compact",
+   "config",
+   "output-style",
+   "context",
+   "effort",
+   "fast",
+   "focus",
+   "heapdump",
+   "init",
+   "mcp",
+   "model",
+   "__remote-workflow",
+   "workflow-launch-exec",
+   "reload-plugins",
+   "reload-skills",
+   "rename",
+   "security-review",
+   "usage",
+   "insights",
+   "recap",
+   "goal",
+   "list-agents",
+   "team-onboarding"
+  ],
+  "plugins": [
+   "cc-plugin-agents-md",
+   "cc-plugin-privacy",
+   "cc-plugin-plugin-authoring",
+   "cc-plugin-verbs"
+  ],
+  "mcp_servers": [
+   {
+    "name": "ws",
+    "status": "connected",
+    "source": "sdk"
+   }
+  ],
+  "apiKeySource": "none",
+  "model": "claude-haiku-5-5",
+  "permissionMode": "bypassPermissions",
+  "cwd": "/tmp/m2b-C.GkpI/parts/q5-bypass-control/work",
+  "claude_code_version": "2.1.337"
+ },
+ "ended": "to-its-end",
+ "total_ms": 14846
+}

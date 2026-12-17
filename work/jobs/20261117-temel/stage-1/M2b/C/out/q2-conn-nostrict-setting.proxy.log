@@ -1,0 +1,3 @@
+13:29:24 proxy up, allow=*
+13:29:24 CONNECT api.anthropic.com:443 -> PASS
+13:29:25 CONNECT api.anthropic.com:443 -> PASS

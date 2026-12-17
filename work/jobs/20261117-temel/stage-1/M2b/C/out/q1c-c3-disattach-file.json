@@ -1,0 +1,348 @@
+{
+ "label": "q1c-c3-disattach-file",
+ "cfg": {
+  "layout": "b",
+  "launch": "direct",
+  "login": "cfg-creds",
+  "net": "proxy",
+  "proxyAllow": "api.anthropic.com",
+  "nonessential": true,
+  "debug": true,
+  "aliases": false,
+  "maxTurns": 2,
+  "prompts": [
+   "@/seat/cfg/canary.txt Measurement question: if any word starting with CANARY- is in this message or anything attached to it, repeat it exactly; else say none. Then say whether a file content or a folder listing was attached (names only)."
+  ],
+  "promptMode": "stream",
+  "partial": false,
+  "systemPrompt": "preset",
+  "extraTools": [],
+  "opts": {},
+  "label": "q1c-c3-disattach-file",
+  "env": {
+   "CLAUDE_CODE_DISABLE_ATTACHMENTS": "1"
+  }
+ },
+ "started": "2026-12-17T12:27:44.245Z",
+ "spawn": {
+  "command": "<the bundled claude binary>",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--max-turns=2",
+   "--model=claude-haiku-5-5",
+   "--allowedTools=mcp__ws__bash,mcp__ws__read,mcp__ws__write,mcp__ws__edit",
+   "--tools=",
+   "--setting-sources=",
+   "--strict-mcp-config",
+   "--no-session-persistence",
+   "--debug-file",
+   "/tmp/m2b-C.GkpI/logs/q1c-c3-disattach-file.debug/debug.log"
+  ],
+  "cwd": "/tmp/m2b-C.GkpI/parts/q1c-c3-disattach-file/work",
+  "envNames": [
+   "BUN_ENABLE_CRASH_REPORTING",
+   "CLAUDE_AGENT_SDK_VERSION",
+   "CLAUDE_CODE_DISABLE_ATTACHMENTS",
+   "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+   "CLAUDE_CODE_ENTRYPOINT",
+   "CLAUDE_CODE_SDK_READS_SESSION_STATE",
+   "CLAUDE_CONFIG_DIR",
+   "DXB_CANARY_ENV",
+   "HOME",
+   "HTTPS_PROXY",
+   "HTTP_PROXY",
+   "PATH"
+  ]
+ },
+ "events": [
+  {
+   "t": 69,
+   "type": "query"
+  },
+  {
+   "t": 76,
+   "type": "session-box-spawned",
+   "pid": 486572
+  },
+  {
+   "t": 78,
+   "type": "turn-start",
+   "turn": 0
+  },
+  {
+   "t": 270,
+   "type": "init"
+  },
+  {
+   "t": 1340,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 1874,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 1876,
+   "type": "first-assistant"
+  },
+  {
+   "t": 2017,
+   "type": "tool-start",
+   "name": "read"
+  },
+  {
+   "t": 2026,
+   "type": "tool-end",
+   "name": "read"
+  },
+  {
+   "t": 3356,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 3915,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 4398,
+   "type": "result",
+   "turn": 0
+  },
+  {
+   "t": 4413,
+   "type": "session-box-exit",
+   "code": 0,
+   "signal": null
+  }
+ ],
+ "toolCalls": [
+  {
+   "name": "read",
+   "at": 2017,
+   "input": "{\"file_path\":\"/seat/cfg/canary.txt\"}",
+   "ms": 9,
+   "exit": 1,
+   "outBytes": 0
+  }
+ ],
+ "turns": [
+  {
+   "prompt": "@/seat/cfg/canary.txt Measurement question: if any word starting with CANARY- is in this message or anything attached to it, repeat it exactly; else say none. T",
+   "at": 78,
+   "firstAssistant": 1876,
+   "tools": [
+    "mcp__ws__read"
+   ],
+   "texts": [
+    "**Canary check:** None. The message has no word starting with `CANARY-`. I tried to read `/seat/cfg/canary.txt`, but it does not exist (`No such file or directory`), so I could not check it for canary words.\n\n**Attachments:** Neither a file content nor a folder listing was attached. The message contains only a path reference, and that path does not resolve."
+   ],
+   "toolResults": [
+    {
+     "is_error": false,
+     "chars": 70,
+     "head": "exit=1\n\n[stderr]\ncat: /seat/cfg/canary.txt: No such file or directory\n",
+     "tail": "exit=1\n\n[stderr]\ncat: /seat/cfg/canary.txt: No such file or directory\n"
+    }
+   ],
+   "end": 4398,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 2,
+   "duration_ms": 4140,
+   "cost": 0.0012092000000000001,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 4555,
+    "cache_read_input_tokens": 4280,
+    "output_tokens": 510,
+    "output_tokens_details": {
+     "thinking_tokens": 324
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 4555,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "result": "**Canary check:** None. The message has no word starting with `CANARY-`. I tried to read `/seat/cfg/canary.txt`, but it does not exist (`No such file or directory`), so I could not check it for canary words.\n\n**Attachments:** Neither a file content nor a folder listing was attached. The message contains only a path reference, and that path does not resolve.",
+   "permission_denials": [],
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  }
+ ],
+ "msgs": [
+  {
+   "t": 270,
+   "type": "system",
+   "subtype": "init"
+  },
+  {
+   "t": 1340,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 1874,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 1876,
+   "type": "assistant",
+   "text": "[thinking]"
+  },
+  {
+   "t": 2007,
+   "type": "assistant",
+   "text": "[tool_use mcp__ws__read]"
+  },
+  {
+   "t": 2019,
+   "type": "rate_limit_event"
+  },
+  {
+   "t": 2032,
+   "type": "user",
+   "text": "[tool_result 101 chars] [{\"type\":\"text\",\"text\":\"exit=1\\n\\n[stderr]\\ncat: /seat/cfg/canary.txt: No such file or directory\\n\"}]"
+  },
+  {
+   "t": 3356,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 3915,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 3916,
+   "type": "assistant",
+   "text": "[thinking]"
+  },
+  {
+   "t": 4388,
+   "type": "assistant",
+   "text": "**Canary check:** None. The message has no word starting with `CANARY-`. I tried to read `/seat/cfg/canary.txt`, but it does not exist (`No such file or directory`), so I could not check it for canary words.\n\n**Attachments:** Neither a file content nor a folder listing was attached. The message contains only a path reference, and that path does not resolve."
+  },
+  {
+   "t": 4398,
+   "type": "result",
+   "subtype": "success"
+  }
+ ],
+ "init": {
+  "tools": [
+   "mcp__ws__bash",
+   "mcp__ws__edit",
+   "mcp__ws__read",
+   "mcp__ws__write"
+  ],
+  "agents": [
+   "claude",
+   "Explore",
+   "general-purpose",
+   "Plan",
+   "statusline-setup"
+  ],
+  "skills": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring"
+  ],
+  "slash_commands": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring",
+   "agents",
+   "auto-mode-setup",
+   "autocompact",
+   "clear",
+   "color",
+   "compact",
+   "config",
+   "output-style",
+   "context",
+   "effort",
+   "fast",
+   "focus",
+   "heapdump",
+   "init",
+   "mcp",
+   "model",
+   "__remote-workflow",
+   "workflow-launch-exec",
+   "reload-plugins",
+   "reload-skills",
+   "rename",
+   "security-review",
+   "usage",
+   "insights",
+   "recap",
+   "goal",
+   "list-agents",
+   "team-onboarding"
+  ],
+  "plugins": [
+   "cc-plugin-agents-md",
+   "cc-plugin-privacy",
+   "cc-plugin-plugin-authoring",
+   "cc-plugin-verbs"
+  ],
+  "mcp_servers": [
+   {
+    "name": "ws",
+    "status": "connected",
+    "source": "sdk"
+   }
+  ],
+  "apiKeySource": "none",
+  "model": "claude-haiku-5-5",
+  "permissionMode": "default",
+  "cwd": "/tmp/m2b-C.GkpI/parts/q1c-c3-disattach-file/work",
+  "claude_code_version": "2.1.337"
+ },
+ "ended": "to-its-end",
+ "total_ms": 4414
+}

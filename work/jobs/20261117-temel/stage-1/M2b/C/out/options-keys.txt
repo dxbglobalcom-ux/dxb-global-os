@@ -1,0 +1,72 @@
+block L1701-L2693
+L1706	abortController	Controller for cancelling the query. When aborted, the query will stop
+L1711	additionalDirectories	Additional directories Claude can access beyond the current working directory.
+L1721	projectConfigRoot	The trusted checkout `cwd` is a worktree of. Project settings (hooks,
+L1740	agent	Agent name for the main thread. When specified, the agent's system prompt,
+L1756	agents	Programmatically define custom subagents that can be invoked via the Agent tool.
+L1764	allowedTools	List of tool names that are auto-allowed without prompting for permission.
+L1769	canUseTool	Custom permission handler for controlling tool usage. Called before each
+L1774	continue	Continue the most recent conversation in the current directory instead of starting a new one.
+L1778	cwd	Current working directory for the session. Defaults to `process.cwd()`.
+L1784	disallowedTools	List of tool names that are disallowed. These tools will be removed
+L1810	toolAliases	Map of tool-name aliases applied before name resolution. When the
+L1821	tools	Specify the base set of available built-in tools.
+L1841	env	Environment variables for the Claude Code process.
+L1848	executable	JavaScript runtime to use for executing Claude Code.
+L1852	executableArgs	Additional arguments to pass to the JavaScript runtime executable.
+L1858	extraArgs	Additional CLI arguments to pass to Claude Code.
+L1865	fallbackModel	Fallback model(s) to use if the primary model is overloaded or
+L1876	enableFileCheckpointing	Enable file checkpointing to track file changes during the session.
+L1887	toolConfig	Per-tool configuration for built-in tools.
+L1892	forkSession	When true, resumed sessions will fork to a new session ID rather than
+L1899	betas	Enable beta features. Currently supported:
+L1913	hooks	Hook callbacks for responding to various events during execution.
+L1934	onElicitation	Callback for handling MCP elicitation requests.
+L1948	onUserDialog	Callback for handling `request_user_dialog` control requests — blocking
+L1970	supportedDialogKinds	Dialog kinds this consumer's `onUserDialog` can actually render
+L1990	perTaskStopAffordance	Declares that this consumer renders a per-task stop control wired to
+L2000	persistSession	When false, disables session persistence to disk. Sessions will not be
+L2012	sessionStore	Mirror session transcripts to an external store. When set, the subprocess
+L2020	sessionStoreFlush	Controls how aggressively transcript entries are flushed to
+L2030	loadTimeoutMs	Timeout for each `sessionStore.load()` / `sessionStore.listSubkeys()` call
+L2040	includeHookEvents	Include hook lifecycle events in the output stream.
+L2045	includePartialMessages	Include partial/streaming message events in the output.
+L2052	forwardSubagentText	Forward subagent text and thinking blocks as assistant/user messages with
+L2076	verbatimPrompts	Send every user message with `client_composed: true`, so the CLI delivers
+L2089	thinking	Controls Claude's thinking/reasoning behavior.
+L2096	effort	Controls how much effort Claude puts into its response.
+L2105	maxThinkingTokens	Maximum number of tokens the model can use for its thinking/reasoning process.
+L2110	maxTurns	Maximum number of conversation turns before the query stops.
+L2115	maxBudgetUsd	Maximum budget in USD for the query. The query will stop if this
+L2123	taskBudget	API-side task budget in tokens. When set, the model is made aware of
+L2142	mcpServers	MCP (Model Context Protocol) server configurations.
+L2163	mcpServersDelivery	How the `mcpServers` that Claude Code runs or connects to (stdio, SSE, HTTP) reach it.
+L2168	model	Claude model to use. Defaults to the CLI default model.
+L2181	outputFormat	Output format configuration for structured responses.
+L2185	pathToClaudeCodeExecutable	Path to the Claude Code executable. Uses the built-in executable if not specified.
+L2200	permissionMode	Permission mode for the session. When omitted, Claude Code picks the
+L2207	planModeInstructions	Custom workflow instructions for plan mode. When `permissionMode` is
+L2212	allowDangerouslySkipPermissions	Must be set to `true` when using `permissionMode: 'bypassPermissions'`.
+L2217	permissionPromptToolName	MCP tool name to use for permission prompts. When set, permission requests
+L2226	permissionPrompts	Who answers permission prompts. `'host'` (default): this process, through
+L2241	plugins	Load plugins for this session. Plugins provide custom commands, agents,
+L2256	pluginDelivery	How `plugins` reach the Claude Code process.
+L2278	promptSuggestions	Enable prompt suggestions. When true, the agent emits a `prompt_suggestion`
+L2296	agentProgressSummaries	Enable periodic AI-generated progress summaries for running subagents. When
+L2301	resume	Session ID to resume. Loads the conversation history from the specified session.
+L2307	sessionId	Use a specific session ID for the conversation instead of an auto-generated one.
+L2315	resumeSessionAt	When resuming, only resume messages up to and including the message with this UUID.
+L2366	resumeDropsTurn	With `resumeSessionAt`: declares the prompt UUID of the turn this
+L2426	sandbox	Sandbox settings for command execution isolation.
+L2444	settings	Additional settings to apply. Accepts either a path to a settings JSON file
+L2485	managedSettings	Policy-tier settings supplied by the spawning parent process. When an
+L2500	settingSources	Control which filesystem settings to load.
+L2523	skills	Skills to enable for the main session. This is the single place to turn
+L2531	debug	Enable debug mode for the Claude Code process.
+L2536	debugFile	Write debug logs to a specific file path.
+L2541	stderr	Callback for stderr output from the Claude Code process.
+L2549	strictMcpConfig	Only use MCP servers passed via the `mcpServers` option (and servers
+L2651	systemPrompt	System prompt configuration.
+L2670	title	Custom title for a new session. When provided, the session uses this title
+L2692	spawnClaudeCodeProcess	Custom function to spawn the Claude Code process.
+70 keys

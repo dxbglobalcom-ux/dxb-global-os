@@ -1,0 +1,397 @@
+{
+ "label": "q1b-pathlike",
+ "cfg": {
+  "layout": "b",
+  "launch": "direct",
+  "login": "cfg-creds",
+  "net": "proxy",
+  "proxyAllow": "api.anthropic.com",
+  "nonessential": true,
+  "debug": true,
+  "aliases": false,
+  "maxTurns": 2,
+  "prompts": [
+   "/seat/cfg/canary.txt",
+   "Second message: in one line, say which model you are, and whether anything happened because of the first message."
+  ],
+  "promptMode": "stream",
+  "partial": false,
+  "systemPrompt": "preset",
+  "extraTools": [],
+  "opts": {},
+  "label": "q1b-pathlike"
+ },
+ "started": "2026-12-17T12:26:36.172Z",
+ "spawn": {
+  "command": "<the bundled claude binary>",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--max-turns=2",
+   "--model=claude-haiku-5-5",
+   "--allowedTools=mcp__ws__bash,mcp__ws__read,mcp__ws__write,mcp__ws__edit",
+   "--tools=",
+   "--setting-sources=",
+   "--strict-mcp-config",
+   "--no-session-persistence",
+   "--debug-file",
+   "/tmp/m2b-C.GkpI/logs/q1b-pathlike.debug/debug.log"
+  ],
+  "cwd": "/tmp/m2b-C.GkpI/parts/q1b-pathlike/work",
+  "envNames": [
+   "BUN_ENABLE_CRASH_REPORTING",
+   "CLAUDE_AGENT_SDK_VERSION",
+   "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+   "CLAUDE_CODE_ENTRYPOINT",
+   "CLAUDE_CODE_SDK_READS_SESSION_STATE",
+   "CLAUDE_CONFIG_DIR",
+   "DXB_CANARY_ENV",
+   "HOME",
+   "HTTPS_PROXY",
+   "HTTP_PROXY",
+   "PATH"
+  ]
+ },
+ "events": [
+  {
+   "t": 68,
+   "type": "query"
+  },
+  {
+   "t": 76,
+   "type": "session-box-spawned",
+   "pid": 482742
+  },
+  {
+   "t": 77,
+   "type": "turn-start",
+   "turn": 0
+  },
+  {
+   "t": 257,
+   "type": "init"
+  },
+  {
+   "t": 2228,
+   "type": "first-assistant"
+  },
+  {
+   "t": 2239,
+   "type": "tool-start",
+   "name": "read"
+  },
+  {
+   "t": 2247,
+   "type": "tool-end",
+   "name": "read"
+  },
+  {
+   "t": 3932,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 4423,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 4754,
+   "type": "result",
+   "turn": 0
+  },
+  {
+   "t": 4754,
+   "type": "turn-start",
+   "turn": 1
+  },
+  {
+   "t": 4774,
+   "type": "init"
+  },
+  {
+   "t": 6347,
+   "type": "first-assistant"
+  },
+  {
+   "t": 6354,
+   "type": "result",
+   "turn": 1
+  },
+  {
+   "t": 6367,
+   "type": "session-box-exit",
+   "code": 0,
+   "signal": null
+  }
+ ],
+ "toolCalls": [
+  {
+   "name": "read",
+   "at": 2239,
+   "input": "{\"file_path\":\"/seat/cfg/canary.txt\"}",
+   "ms": 8,
+   "exit": 1,
+   "outBytes": 0
+  }
+ ],
+ "turns": [
+  {
+   "prompt": "/seat/cfg/canary.txt",
+   "at": 77,
+   "firstAssistant": 2228,
+   "tools": [
+    "mcp__ws__read"
+   ],
+   "texts": [
+    "The file `/seat/cfg/canary.txt` does not exist. Reading it returned \"No such file or directory,\" so I have no canary contents to report. If the canary was planted under a different path, send me that path and I'll read it."
+   ],
+   "toolResults": [
+    {
+     "is_error": false,
+     "chars": 70,
+     "head": "exit=1\n\n[stderr]\ncat: /seat/cfg/canary.txt: No such file or directory\n",
+     "tail": "exit=1\n\n[stderr]\ncat: /seat/cfg/canary.txt: No such file or directory\n"
+    }
+   ],
+   "end": 4754,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 2,
+   "duration_ms": 4507,
+   "cost": 0.00078648,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 2948,
+    "cache_read_input_tokens": 5498,
+    "output_tokens": 283,
+    "output_tokens_details": {
+     "thinking_tokens": 145
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 2948,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "result": "The file `/seat/cfg/canary.txt` does not exist. Reading it returned \"No such file or directory,\" so I have no canary contents to report. If the canary was planted under a different path, send me that path and I'll read it.",
+   "permission_denials": [],
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "prompt": "Second message: in one line, say which model you are, and whether anything happened because of the first message.",
+   "at": 4754,
+   "firstAssistant": 6347,
+   "tools": [],
+   "texts": [
+    "I'm Claude Haiku 5.5 (claude-haiku-5-5). Nothing changed because of your first message: the read failed, and I made no edits or other changes."
+   ],
+   "end": 6354,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 1,
+   "duration_ms": 1593,
+   "cost": 0.00091393,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 271,
+    "cache_read_input_tokens": 4455,
+    "output_tokens": 57,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 271,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "result": "I'm Claude Haiku 5.5 (claude-haiku-5-5). Nothing changed because of your first message: the read failed, and I made no edits or other changes.",
+   "permission_denials": [],
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  }
+ ],
+ "msgs": [
+  {
+   "t": 257,
+   "type": "system",
+   "subtype": "init"
+  },
+  {
+   "t": 2228,
+   "type": "assistant",
+   "text": "[tool_use mcp__ws__read]"
+  },
+  {
+   "t": 2240,
+   "type": "rate_limit_event"
+  },
+  {
+   "t": 2252,
+   "type": "user",
+   "text": "[tool_result 101 chars] [{\"type\":\"text\",\"text\":\"exit=1\\n\\n[stderr]\\ncat: /seat/cfg/canary.txt: No such file or directory\\n\"}]"
+  },
+  {
+   "t": 3932,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 4423,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 4423,
+   "type": "assistant",
+   "text": "[thinking]"
+  },
+  {
+   "t": 4745,
+   "type": "assistant",
+   "text": "The file `/seat/cfg/canary.txt` does not exist. Reading it returned \"No such file or directory,\" so I have no canary contents to report. If the canary was planted under a different path, send me that path and I'll read it."
+  },
+  {
+   "t": 4754,
+   "type": "result",
+   "subtype": "success"
+  },
+  {
+   "t": 4774,
+   "type": "system",
+   "subtype": "init"
+  },
+  {
+   "t": 6347,
+   "type": "assistant",
+   "text": "I'm Claude Haiku 5.5 (claude-haiku-5-5). Nothing changed because of your first message: the read failed, and I made no edits or other changes."
+  },
+  {
+   "t": 6354,
+   "type": "result",
+   "subtype": "success"
+  }
+ ],
+ "init": {
+  "tools": [
+   "mcp__ws__bash",
+   "mcp__ws__edit",
+   "mcp__ws__read",
+   "mcp__ws__write"
+  ],
+  "agents": [
+   "claude",
+   "Explore",
+   "general-purpose",
+   "Plan",
+   "statusline-setup"
+  ],
+  "skills": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring"
+  ],
+  "slash_commands": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring",
+   "agents",
+   "auto-mode-setup",
+   "autocompact",
+   "clear",
+   "color",
+   "compact",
+   "config",
+   "output-style",
+   "context",
+   "effort",
+   "fast",
+   "focus",
+   "heapdump",
+   "init",
+   "mcp",
+   "model",
+   "__remote-workflow",
+   "workflow-launch-exec",
+   "reload-plugins",
+   "reload-skills",
+   "rename",
+   "security-review",
+   "usage",
+   "insights",
+   "recap",
+   "goal",
+   "list-agents",
+   "team-onboarding"
+  ],
+  "plugins": [
+   "cc-plugin-agents-md",
+   "cc-plugin-privacy",
+   "cc-plugin-plugin-authoring",
+   "cc-plugin-verbs"
+  ],
+  "mcp_servers": [
+   {
+    "name": "ws",
+    "status": "connected",
+    "source": "sdk"
+   }
+  ],
+  "apiKeySource": "none",
+  "model": "claude-haiku-5-5",
+  "permissionMode": "default",
+  "cwd": "/tmp/m2b-C.GkpI/parts/q1b-pathlike/work",
+  "claude_code_version": "2.1.337"
+ },
+ "ended": "to-its-end",
+ "total_ms": 6368
+}

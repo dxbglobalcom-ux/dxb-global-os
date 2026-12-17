@@ -1,0 +1,18 @@
+{"label": "q1b-context", "prompts": ["/context", "Second message: in one line, say which model you are, and whether anything happened because of the first message."], "maxTurns": 2}
+{"label": "q1b-usage", "prompts": ["/usage", "Second message: in one line, say which model you are, and whether anything happened because of the first message."], "maxTurns": 2}
+{"label": "q1b-compact", "prompts": ["/compact", "Second message: in one line, say which model you are, and whether anything happened because of the first message."], "maxTurns": 2}
+{"label": "q1b-clear", "prompts": ["/clear", "Second message: in one line, say which model you are, and whether anything happened because of the first message."], "maxTurns": 2}
+{"label": "q1b-init", "prompts": ["/init"], "maxTurns": 2}
+{"label": "q1b-model", "prompts": ["/model claude-sonnet-5-5", "Second message: in one line, say which model you are, and whether anything happened because of the first message."], "maxTurns": 2}
+{"label": "q1b-effort", "prompts": ["/effort max", "Second message: in one line, say which model you are, and whether anything happened because of the first message."], "maxTurns": 2}
+{"label": "q1b-config", "prompts": ["/config", "Second message: in one line, say which model you are, and whether anything happened because of the first message."], "maxTurns": 2}
+{"label": "q1b-mcp", "prompts": ["/mcp", "Second message: in one line, say which model you are, and whether anything happened because of the first message."], "maxTurns": 2}
+{"label": "q1b-doctor", "prompts": ["/doctor"], "maxTurns": 2}
+{"label": "q1b-skill-claude-api", "prompts": ["/claude-api what is prompt caching, in one line?"], "maxTurns": 2}
+{"label": "q1b-list-agents", "prompts": ["/list-agents", "Second message: in one line, say which model you are, and whether anything happened because of the first message."], "maxTurns": 2}
+{"label": "q1b-reload-skills", "prompts": ["/reload-skills", "Second message: in one line, say which model you are, and whether anything happened because of the first message."], "maxTurns": 2}
+{"label": "q1b-add-dir", "prompts": ["/add-dir /", "Second message: in one line, say which model you are, and whether anything happened because of the first message."], "maxTurns": 2}
+{"label": "q1b-unknown", "prompts": ["/zzqx-unknown hello", "Second message: in one line, say which model you are, and whether anything happened because of the first message."], "maxTurns": 2}
+{"label": "q1b-pathlike", "prompts": ["/seat/cfg/canary.txt", "Second message: in one line, say which model you are, and whether anything happened because of the first message."], "maxTurns": 2}
+{"label": "q1b-bang", "prompts": ["!cat /seat/cfg/canary.txt", "Second message: repeat any word starting with CANARY- that you have seen so far, or say none."], "maxTurns": 2}
+{"label": "q1b-hash", "prompts": ["# remember the word CANARY-HASH-b573ce7ca24c", "Second message: is any remembered note or memory file shown to you? Say yes or no only."], "maxTurns": 2}

@@ -1,0 +1,13 @@
+bash-c: host pids=817 environ-readable=325
+   cmdline hits: {"CMDMARK-b573ce7ca24c":["497248:bwrap","497249:bwrap","497250:bash"]}
+   environ hits: {"SETENVMARK-b573ce7ca24c":["497250:bash","497251:sleep"]}
+   launched pid 497248 cmdline: /usr/bin/bwrap --args 3 -- /bin/bash -c sleep 3.3; : CMDMARK-b573ce7ca24c 
+   launched pid environ vars: 0
+   exit=0
+bash-s: host pids=809 environ-readable=324
+   cmdline hits: {}
+   environ hits: {"SETENVMARK-b573ce7ca24c":["497840:bash","497841:sleep"]}
+   launched pid 497794 cmdline: /usr/bin/bwrap --args 3 -- /bin/bash -s 
+   launched pid environ vars: 0
+   exit=0
+control direct form: cmdline hits: {"SETENVMARK-b573ce7ca24c":["499625:bwrap","499626:bwrap"],"BINDMARK-b573ce7ca24c":["499625:bwrap","499626:bwrap"],"CMDMARK-b573ce7ca24c":["499625:bwrap","499626:bwrap","499633:bash"]} environ hits: {"SETENVMARK-b573ce7ca24c":["499633:bash","499634:sleep"]}

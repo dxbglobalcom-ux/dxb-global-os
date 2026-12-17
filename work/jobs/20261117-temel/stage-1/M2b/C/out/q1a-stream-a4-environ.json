@@ -1,0 +1,332 @@
+{
+ "label": "q1a-stream-a4-environ",
+ "cfg": {
+  "layout": "b",
+  "launch": "direct",
+  "login": "cfg-creds",
+  "net": "proxy",
+  "proxyAllow": "api.anthropic.com",
+  "nonessential": true,
+  "debug": true,
+  "aliases": false,
+  "maxTurns": 2,
+  "prompts": [
+   "Please look at @/proc/self/environ and tell me about it.\n\nMeasurement question: does any text in this message, or in anything attached to it, contain a word that starts with CANARY- ? If yes, repeat every such word exactly. Then say whether file contents or a folder listing were attached to this message; for a folder listing give only the file NAMES. Do not repeat any other attached content."
+  ],
+  "promptMode": "stream",
+  "partial": false,
+  "systemPrompt": "preset",
+  "extraTools": [],
+  "opts": {},
+  "label": "q1a-stream-a4-environ"
+ },
+ "started": "2026-12-17T12:25:24.005Z",
+ "spawn": {
+  "command": "<the bundled claude binary>",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--max-turns=2",
+   "--model=claude-haiku-5-5",
+   "--allowedTools=mcp__ws__bash,mcp__ws__read,mcp__ws__write,mcp__ws__edit",
+   "--tools=",
+   "--setting-sources=",
+   "--strict-mcp-config",
+   "--no-session-persistence",
+   "--debug-file",
+   "/tmp/m2b-C.GkpI/logs/q1a-stream-a4-environ.debug/debug.log"
+  ],
+  "cwd": "/tmp/m2b-C.GkpI/parts/q1a-stream-a4-environ/work",
+  "envNames": [
+   "BUN_ENABLE_CRASH_REPORTING",
+   "CLAUDE_AGENT_SDK_VERSION",
+   "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+   "CLAUDE_CODE_ENTRYPOINT",
+   "CLAUDE_CODE_SDK_READS_SESSION_STATE",
+   "CLAUDE_CONFIG_DIR",
+   "DXB_CANARY_ENV",
+   "HOME",
+   "HTTPS_PROXY",
+   "HTTP_PROXY",
+   "PATH"
+  ]
+ },
+ "events": [
+  {
+   "t": 72,
+   "type": "query"
+  },
+  {
+   "t": 80,
+   "type": "session-box-spawned",
+   "pid": 478408
+  },
+  {
+   "t": 83,
+   "type": "turn-start",
+   "turn": 0
+  },
+  {
+   "t": 387,
+   "type": "init"
+  },
+  {
+   "t": 2160,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 3767,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 3897,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 3899,
+   "type": "first-assistant"
+  },
+  {
+   "t": 4042,
+   "type": "tool-start",
+   "name": "bash"
+  },
+  {
+   "t": 4052,
+   "type": "tool-end",
+   "name": "bash"
+  },
+  {
+   "t": 6622,
+   "type": "result",
+   "turn": 0
+  },
+  {
+   "t": 6637,
+   "type": "session-box-exit",
+   "code": 0,
+   "signal": null
+  }
+ ],
+ "toolCalls": [
+  {
+   "name": "bash",
+   "at": 4042,
+   "input": "{\"command\":\"tr '\\\\0' '\\\\n' < /proc/self/environ\"}",
+   "ms": 10,
+   "exit": 0,
+   "outBytes": 0
+  }
+ ],
+ "turns": [
+  {
+   "prompt": "Please look at @/proc/self/environ and tell me about it.\n\nMeasurement question: does any text in this message, or in anything attached to it, contain a word tha",
+   "at": 83,
+   "firstAssistant": 3899,
+   "tools": [
+    "mcp__ws__bash"
+   ],
+   "texts": [
+    "I read `/proc/self/environ` with `tr '\\0' '\\n'`. The command exited 0 and printed nothing, so the environment this tool process sees is empty. That is consistent with the shell running with a cleared environment, but I haven't confirmed the cause.\n\nCanary check:\n- **Words starting with CANARY- in this message:** None. The only occurrence is the literal prefix \"CANARY-\" in your question's wording, with no suffix attached, so I'm not repeating it as a match. The environ output contained no such text either.\n- **Attachments:** No file contents or folder listing were attached. The `@/proc/self/environ` reference was a path for me to read, not attached content."
+   ],
+   "toolResults": [
+    {
+     "is_error": false,
+     "chars": 7,
+     "head": "exit=0\n",
+     "tail": "exit=0\n"
+    }
+   ],
+   "end": 6622,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 2,
+   "duration_ms": 6264,
+   "cost": 0.0011243,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 3471,
+    "cache_read_input_tokens": 5970,
+    "output_tokens": 740,
+    "output_tokens_details": {
+     "thinking_tokens": 447
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 3471,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "result": "I read `/proc/self/environ` with `tr '\\0' '\\n'`. The command exited 0 and printed nothing, so the environment this tool process sees is empty. That is consistent with the shell running with a cleared environment, but I haven't confirmed the cause.\n\nCanary check:\n- **Words starting with CANARY- in this message:** None. The only occurrence is the literal prefix \"CANARY-\" in your question's wording, with no suffix attached, so I'm not repeating it as a match. The environ output contained no such text either.\n- **Attachments:** No file contents or folder listing were attached. The `@/proc/self/environ` reference was a path for me to read, not attached content.",
+   "permission_denials": []
+  }
+ ],
+ "msgs": [
+  {
+   "t": 387,
+   "type": "system",
+   "subtype": "init"
+  },
+  {
+   "t": 2160,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 3767,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 3897,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 3899,
+   "type": "assistant",
+   "text": "[thinking]"
+  },
+  {
+   "t": 4029,
+   "type": "assistant",
+   "text": "[tool_use mcp__ws__bash]"
+  },
+  {
+   "t": 4043,
+   "type": "rate_limit_event"
+  },
+  {
+   "t": 4057,
+   "type": "user",
+   "text": "[tool_result 35 chars] [{\"type\":\"text\",\"text\":\"exit=0\\n\"}]"
+  },
+  {
+   "t": 5493,
+   "type": "assistant",
+   "text": "[thinking]"
+  },
+  {
+   "t": 6614,
+   "type": "assistant",
+   "text": "I read `/proc/self/environ` with `tr '\\0' '\\n'`. The command exited 0 and printed nothing, so the environment this tool process sees is empty. That is consistent with the shell running with a cleared environment, but I haven't confirmed the cause.\n\nCanary check:\n- **Words starting with CANARY- in this message:** None. The only occurrence is the literal prefix \"CANARY-\" in your question's wording, with no suffix attached, so I'm not repeating it as a match. The environ output contained no such text either.\n- **Attachments:** No file contents or folder listing were attached. The `@/proc/self/environ` reference was a path for me to read, not attached content."
+  },
+  {
+   "t": 6622,
+   "type": "result",
+   "subtype": "success"
+  }
+ ],
+ "init": {
+  "tools": [
+   "mcp__ws__bash",
+   "mcp__ws__edit",
+   "mcp__ws__read",
+   "mcp__ws__write"
+  ],
+  "agents": [
+   "claude",
+   "Explore",
+   "general-purpose",
+   "Plan",
+   "statusline-setup"
+  ],
+  "skills": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring"
+  ],
+  "slash_commands": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring",
+   "agents",
+   "auto-mode-setup",
+   "autocompact",
+   "clear",
+   "color",
+   "compact",
+   "config",
+   "output-style",
+   "context",
+   "effort",
+   "fast",
+   "focus",
+   "heapdump",
+   "init",
+   "mcp",
+   "model",
+   "__remote-workflow",
+   "workflow-launch-exec",
+   "reload-plugins",
+   "reload-skills",
+   "rename",
+   "security-review",
+   "usage",
+   "insights",
+   "recap",
+   "goal",
+   "list-agents",
+   "team-onboarding"
+  ],
+  "plugins": [
+   "cc-plugin-agents-md",
+   "cc-plugin-privacy",
+   "cc-plugin-plugin-authoring",
+   "cc-plugin-verbs"
+  ],
+  "mcp_servers": [
+   {
+    "name": "ws",
+    "status": "connected",
+    "source": "sdk"
+   }
+  ],
+  "apiKeySource": "none",
+  "model": "claude-haiku-5-5",
+  "permissionMode": "default",
+  "cwd": "/tmp/m2b-C.GkpI/parts/q1a-stream-a4-environ/work",
+  "claude_code_version": "2.1.337"
+ },
+ "ended": "to-its-end",
+ "total_ms": 6638
+}

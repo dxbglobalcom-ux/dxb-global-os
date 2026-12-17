@@ -1,0 +1,103 @@
+{
+ "label": "q3s-mem100",
+ "cfg": {
+  "layout": "b",
+  "launch": "scope",
+  "login": "cfg-creds",
+  "net": "proxy",
+  "proxyAllow": "api.anthropic.com",
+  "nonessential": true,
+  "debug": true,
+  "aliases": false,
+  "maxTurns": 4,
+  "prompts": [
+   "Say ready."
+  ],
+  "promptMode": "stream",
+  "partial": false,
+  "systemPrompt": "preset",
+  "extraTools": [],
+  "opts": {},
+  "label": "q3s-mem100",
+  "scopeProps": {
+   "MemoryMax": "100M",
+   "MemorySwapMax": "0",
+   "TasksMax": "256"
+  }
+ },
+ "started": "2026-12-17T12:37:54.379Z",
+ "spawn": {
+  "command": "<the bundled claude binary>",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--max-turns=4",
+   "--model=claude-haiku-5-5",
+   "--allowedTools=mcp__ws__bash,mcp__ws__read,mcp__ws__write,mcp__ws__edit",
+   "--tools=",
+   "--setting-sources=",
+   "--strict-mcp-config",
+   "--no-session-persistence",
+   "--debug-file",
+   "/tmp/m2b-C.GkpI/logs/q3s-mem100.debug/debug.log"
+  ],
+  "cwd": "/tmp/m2b-C.GkpI/parts/q3s-mem100/work",
+  "envNames": [
+   "BUN_ENABLE_CRASH_REPORTING",
+   "CLAUDE_AGENT_SDK_VERSION",
+   "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+   "CLAUDE_CODE_ENTRYPOINT",
+   "CLAUDE_CODE_SDK_READS_SESSION_STATE",
+   "CLAUDE_CONFIG_DIR",
+   "DXB_CANARY_ENV",
+   "HOME",
+   "HTTPS_PROXY",
+   "HTTP_PROXY",
+   "PATH"
+  ]
+ },
+ "events": [
+  {
+   "t": 71,
+   "type": "query"
+  },
+  {
+   "t": 79,
+   "type": "session-box-spawned",
+   "pid": 677006
+  },
+  {
+   "t": 81,
+   "type": "turn-start",
+   "turn": 0
+  },
+  {
+   "t": 269,
+   "type": "session-box-exit",
+   "code": 137,
+   "signal": null
+  },
+  {
+   "t": 271,
+   "type": "error"
+  }
+ ],
+ "toolCalls": [],
+ "turns": [
+  {
+   "prompt": "Say ready.",
+   "at": 81,
+   "firstAssistant": null,
+   "tools": [],
+   "texts": []
+  }
+ ],
+ "msgs": [],
+ "init": null,
+ "ended": "broken",
+ "error": "Claude Code process exited with code 137",
+ "total_ms": 271
+}

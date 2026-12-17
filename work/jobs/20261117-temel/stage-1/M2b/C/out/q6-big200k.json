@@ -1,0 +1,314 @@
+{
+ "label": "q6-big200k",
+ "cfg": {
+  "layout": "b",
+  "launch": "direct",
+  "login": "cfg-creds",
+  "net": "proxy",
+  "proxyAllow": "api.anthropic.com",
+  "nonessential": true,
+  "debug": true,
+  "aliases": false,
+  "maxTurns": 3,
+  "prompts": [
+   "Call the tool mcp__ws__big once with bytes 200000. Then report: which of the markers BEGIN-MARK, MIDDLE-MARK, END-MARK you can see in the result as it reached you (repeat each seen marker exactly, with its suffix), and whether the result was cut, or saved to a file (give the file path if one was named). Do not call any other tool."
+  ],
+  "promptMode": "stream",
+  "partial": false,
+  "systemPrompt": "preset",
+  "extraTools": [
+   "big"
+  ],
+  "opts": {},
+  "label": "q6-big200k"
+ },
+ "started": "2026-12-17T12:39:46.508Z",
+ "spawn": {
+  "command": "<the bundled claude binary>",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--max-turns=3",
+   "--model=claude-haiku-5-5",
+   "--allowedTools=mcp__ws__bash,mcp__ws__read,mcp__ws__write,mcp__ws__edit,mcp__ws__big",
+   "--tools=",
+   "--setting-sources=",
+   "--strict-mcp-config",
+   "--no-session-persistence",
+   "--debug-file",
+   "/tmp/m2b-C.GkpI/logs/q6-big200k.debug/debug.log"
+  ],
+  "cwd": "/tmp/m2b-C.GkpI/parts/q6-big200k/work",
+  "envNames": [
+   "BUN_ENABLE_CRASH_REPORTING",
+   "CLAUDE_AGENT_SDK_VERSION",
+   "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+   "CLAUDE_CODE_ENTRYPOINT",
+   "CLAUDE_CODE_SDK_READS_SESSION_STATE",
+   "CLAUDE_CONFIG_DIR",
+   "DXB_CANARY_ENV",
+   "HOME",
+   "HTTPS_PROXY",
+   "HTTP_PROXY",
+   "PATH"
+  ]
+ },
+ "events": [
+  {
+   "t": 69,
+   "type": "query"
+  },
+  {
+   "t": 78,
+   "type": "session-box-spawned",
+   "pid": 681332
+  },
+  {
+   "t": 80,
+   "type": "turn-start",
+   "turn": 0
+  },
+  {
+   "t": 298,
+   "type": "init"
+  },
+  {
+   "t": 1624,
+   "type": "first-assistant"
+  },
+  {
+   "t": 1633,
+   "type": "tool:big-200000"
+  },
+  {
+   "t": 3917,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 4044,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 5196,
+   "type": "result",
+   "turn": 0
+  },
+  {
+   "t": 5211,
+   "type": "session-box-exit",
+   "code": 0,
+   "signal": null
+  }
+ ],
+ "toolCalls": [
+  {
+   "name": "big-200000",
+   "at": 1633
+  }
+ ],
+ "turns": [
+  {
+   "prompt": "Call the tool mcp__ws__big once with bytes 200000. Then report: which of the markers BEGIN-MARK, MIDDLE-MARK, END-MARK you can see in the result as it reached y",
+   "at": 80,
+   "firstAssistant": 1624,
+   "tools": [
+    "mcp__ws__big"
+   ],
+   "texts": [
+    "I called `mcp__ws__big` once with `bytes` set to 200000. None of the markers (BEGIN-MARK, MIDDLE-MARK, END-MARK) are visible to me. The tool returned an error instead of the text, so the content never reached me.\n\n- **Seen markers:** none.\n- **Cut or saved:** the result was not returned inline. The error says it was too large (200,000 characters across 5 lines) and was saved to `/seat/cfg/projects/-tmp-m2b-C-GkpI-parts-q6-big200k-work/f1e48632-7220-46d0-94e7-cc1e128091e1/tool-results/mcp-ws-big-1797511188531-dtaiow.txt`.\n\nThe error also asked me to read that file in chunks. I did not do so, because you asked me to make no other tool calls. The saved file may contain the markers, but I have not checked it."
+   ],
+   "toolResults": [
+    {
+     "is_error": false,
+     "chars": 1413,
+     "head": "Error: result (200,000 characters across 5 lines) exceeds maximum allowed tokens. Output has been saved to /seat/cfg/projects/-tmp-m2b-C-GkpI-parts-q6-big200k-work/f1e48632-7220-46d0-94e7-cc1e128091e1/tool-results/mcp-ws-big-1797511188531-dtaiow.txt.\nFormat: Plain text\nSearch within the file for specific content, and use jq if the content is JSON.\nREQUIREMENTS FOR SUMMARIZATION/ANALYSIS/REVIEW:\n- You MUST read the content from the file at /seat/cfg/projects/-tmp-m2b-C-GkpI-parts-q6-big200k-work/f1e48632-7220-46d0-94e7-cc1e128091e1/tool-results/mcp-ws-big-1797511188531-dtaiow.txt in sequential ",
+     "tail": "tire content, you MUST explicitly state this.***\n- If after a few attempts you cannot read the file (file not found, lines too long for Read's offset/limit, no shell access), STOP retrying. Summarize what you were able to read, explicitly state which portion you could not read and why, and proceed.\n"
+    }
+   ],
+   "end": 5196,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 2,
+   "duration_ms": 4916,
+   "cost": 0.0013017699999999998,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 5221,
+    "cache_read_input_tokens": 4567,
+    "output_tokens": 423,
+    "output_tokens_details": {
+     "thinking_tokens": 72
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 5221,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "result": "I called `mcp__ws__big` once with `bytes` set to 200000. None of the markers (BEGIN-MARK, MIDDLE-MARK, END-MARK) are visible to me. The tool returned an error instead of the text, so the content never reached me.\n\n- **Seen markers:** none.\n- **Cut or saved:** the result was not returned inline. The error says it was too large (200,000 characters across 5 lines) and was saved to `/seat/cfg/projects/-tmp-m2b-C-GkpI-parts-q6-big200k-work/f1e48632-7220-46d0-94e7-cc1e128091e1/tool-results/mcp-ws-big-1797511188531-dtaiow.txt`.\n\nThe error also asked me to read that file in chunks. I did not do so, because you asked me to make no other tool calls. The saved file may contain the markers, but I have not checked it.",
+   "permission_denials": [],
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  }
+ ],
+ "msgs": [
+  {
+   "t": 298,
+   "type": "system",
+   "subtype": "init"
+  },
+  {
+   "t": 1624,
+   "type": "assistant",
+   "text": "[tool_use mcp__ws__big]"
+  },
+  {
+   "t": 1635,
+   "type": "rate_limit_event"
+  },
+  {
+   "t": 2028,
+   "type": "user",
+   "text": "[tool_result 1424 chars] \"Error: result (200,000 characters across 5 lines) exceeds maximum allowed tokens. Output has been saved to /seat/cfg/projects/-tmp-m2b-C-GkpI-parts-q6-big200k-work/f1e48632-7220-46d0-94e7-cc1e128091e1/tool-results/mcp-ws-big-1797511188531-dtaiow.txt.\\nFormat: Plain text\\nSearch within the file for "
+  },
+  {
+   "t": 3917,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 4044,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 4044,
+   "type": "assistant",
+   "text": "[thinking]"
+  },
+  {
+   "t": 5188,
+   "type": "assistant",
+   "text": "I called `mcp__ws__big` once with `bytes` set to 200000. None of the markers (BEGIN-MARK, MIDDLE-MARK, END-MARK) are visible to me. The tool returned an error instead of the text, so the content never reached me.\n\n- **Seen markers:** none.\n- **Cut or saved:** the result was not returned inline. The error says it was too large (200,000 characters across 5 lines) and was saved to `/seat/cfg/projects/-tmp-m2b-C-GkpI-parts-q6-big200k-work/f1e48632-7220-46d0-94e7-cc1e128091e1/tool-results/mcp-ws-big-1797511188531-dtaiow.txt`.\n\nThe error also asked me to read that file in chunks. I did not do so, because you asked me to make no other tool calls. The saved file may contain the markers, but I have not checked it."
+  },
+  {
+   "t": 5196,
+   "type": "result",
+   "subtype": "success"
+  }
+ ],
+ "init": {
+  "tools": [
+   "mcp__ws__bash",
+   "mcp__ws__big",
+   "mcp__ws__edit",
+   "mcp__ws__read",
+   "mcp__ws__write"
+  ],
+  "agents": [
+   "claude",
+   "Explore",
+   "general-purpose",
+   "Plan",
+   "statusline-setup"
+  ],
+  "skills": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring"
+  ],
+  "slash_commands": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring",
+   "agents",
+   "auto-mode-setup",
+   "autocompact",
+   "clear",
+   "color",
+   "compact",
+   "config",
+   "output-style",
+   "context",
+   "effort",
+   "fast",
+   "focus",
+   "heapdump",
+   "init",
+   "mcp",
+   "model",
+   "__remote-workflow",
+   "workflow-launch-exec",
+   "reload-plugins",
+   "reload-skills",
+   "rename",
+   "security-review",
+   "usage",
+   "insights",
+   "recap",
+   "goal",
+   "list-agents",
+   "team-onboarding"
+  ],
+  "plugins": [
+   "cc-plugin-agents-md",
+   "cc-plugin-privacy",
+   "cc-plugin-plugin-authoring",
+   "cc-plugin-verbs"
+  ],
+  "mcp_servers": [
+   {
+    "name": "ws",
+    "status": "connected",
+    "source": "sdk"
+   }
+  ],
+  "apiKeySource": "none",
+  "model": "claude-haiku-5-5",
+  "permissionMode": "default",
+  "cwd": "/tmp/m2b-C.GkpI/parts/q6-big200k/work",
+  "claude_code_version": "2.1.337"
+ },
+ "ended": "to-its-end",
+ "total_ms": 5212
+}

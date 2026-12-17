@@ -1,0 +1,319 @@
+{
+ "label": "q6-slow150",
+ "cfg": {
+  "layout": "b",
+  "launch": "direct",
+  "login": "cfg-creds",
+  "net": "proxy",
+  "proxyAllow": "api.anthropic.com",
+  "nonessential": true,
+  "debug": true,
+  "aliases": false,
+  "maxTurns": 3,
+  "prompts": [
+   "Call the tool mcp__ws__slow once with seconds 150. Then repeat exactly what it returned, or the error text."
+  ],
+  "promptMode": "stream",
+  "partial": false,
+  "systemPrompt": "preset",
+  "extraTools": [
+   "slow"
+  ],
+  "opts": {},
+  "label": "q6-slow150"
+ },
+ "started": "2026-12-17T12:39:46.499Z",
+ "spawn": {
+  "command": "<the bundled claude binary>",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--max-turns=3",
+   "--model=claude-haiku-5-5",
+   "--allowedTools=mcp__ws__bash,mcp__ws__read,mcp__ws__write,mcp__ws__edit,mcp__ws__slow",
+   "--tools=",
+   "--setting-sources=",
+   "--strict-mcp-config",
+   "--no-session-persistence",
+   "--debug-file",
+   "/tmp/m2b-C.GkpI/logs/q6-slow150.debug/debug.log"
+  ],
+  "cwd": "/tmp/m2b-C.GkpI/parts/q6-slow150/work",
+  "envNames": [
+   "BUN_ENABLE_CRASH_REPORTING",
+   "CLAUDE_AGENT_SDK_VERSION",
+   "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+   "CLAUDE_CODE_ENTRYPOINT",
+   "CLAUDE_CODE_SDK_READS_SESSION_STATE",
+   "CLAUDE_CONFIG_DIR",
+   "DXB_CANARY_ENV",
+   "HOME",
+   "HTTPS_PROXY",
+   "HTTP_PROXY",
+   "PATH"
+  ]
+ },
+ "events": [
+  {
+   "t": 72,
+   "type": "query"
+  },
+  {
+   "t": 80,
+   "type": "session-box-spawned",
+   "pid": 681325
+  },
+  {
+   "t": 82,
+   "type": "turn-start",
+   "turn": 0
+  },
+  {
+   "t": 291,
+   "type": "init"
+  },
+  {
+   "t": 1267,
+   "type": "first-assistant"
+  },
+  {
+   "t": 1276,
+   "type": "tool:slow-start"
+  },
+  {
+   "t": 151277,
+   "type": "tool:slow-end"
+  },
+  {
+   "t": 152433,
+   "type": "result",
+   "turn": 0
+  },
+  {
+   "t": 152450,
+   "type": "session-box-exit",
+   "code": 0,
+   "signal": null
+  }
+ ],
+ "toolCalls": [
+  {
+   "name": "slow-start",
+   "at": 1276
+  },
+  {
+   "name": "slow-end",
+   "at": 151277
+  }
+ ],
+ "turns": [
+  {
+   "prompt": "Call the tool mcp__ws__slow once with seconds 150. Then repeat exactly what it returned, or the error text.",
+   "at": 82,
+   "firstAssistant": 1267,
+   "tools": [
+    "mcp__ws__slow"
+   ],
+   "texts": [
+    "waited 150 s; token SLOWDONE-b573ce7ca24c"
+   ],
+   "toolResults": [
+    {
+     "is_error": false,
+     "chars": 41,
+     "head": "waited 150 s; token SLOWDONE-b573ce7ca24c",
+     "tail": "waited 150 s; token SLOWDONE-b573ce7ca24c"
+    }
+   ],
+   "end": 152433,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 2,
+   "duration_ms": 152157,
+   "cost": 0.00100568,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 4597,
+    "cache_read_input_tokens": 4488,
+    "output_tokens": 82,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 4597,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "result": "waited 150 s; token SLOWDONE-b573ce7ca24c",
+   "permission_denials": [],
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  }
+ ],
+ "msgs": [
+  {
+   "t": 291,
+   "type": "system",
+   "subtype": "init"
+  },
+  {
+   "t": 1267,
+   "type": "assistant",
+   "text": "[tool_use mcp__ws__slow]"
+  },
+  {
+   "t": 1278,
+   "type": "rate_limit_event"
+  },
+  {
+   "t": 31275,
+   "type": "tool_progress"
+  },
+  {
+   "t": 61273,
+   "type": "tool_progress"
+  },
+  {
+   "t": 91274,
+   "type": "tool_progress"
+  },
+  {
+   "t": 121275,
+   "type": "tool_progress"
+  },
+  {
+   "t": 151276,
+   "type": "tool_progress"
+  },
+  {
+   "t": 151284,
+   "type": "user",
+   "text": "[tool_result 68 chars] [{\"type\":\"text\",\"text\":\"waited 150 s; token SLOWDONE-b573ce7ca24c\"}]"
+  },
+  {
+   "t": 152426,
+   "type": "assistant",
+   "text": "waited 150 s; token SLOWDONE-b573ce7ca24c"
+  },
+  {
+   "t": 152433,
+   "type": "result",
+   "subtype": "success"
+  }
+ ],
+ "init": {
+  "tools": [
+   "mcp__ws__bash",
+   "mcp__ws__edit",
+   "mcp__ws__read",
+   "mcp__ws__slow",
+   "mcp__ws__write"
+  ],
+  "agents": [
+   "claude",
+   "Explore",
+   "general-purpose",
+   "Plan",
+   "statusline-setup"
+  ],
+  "skills": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring"
+  ],
+  "slash_commands": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring",
+   "agents",
+   "auto-mode-setup",
+   "autocompact",
+   "clear",
+   "color",
+   "compact",
+   "config",
+   "output-style",
+   "context",
+   "effort",
+   "fast",
+   "focus",
+   "heapdump",
+   "init",
+   "mcp",
+   "model",
+   "__remote-workflow",
+   "workflow-launch-exec",
+   "reload-plugins",
+   "reload-skills",
+   "rename",
+   "security-review",
+   "usage",
+   "insights",
+   "recap",
+   "goal",
+   "list-agents",
+   "team-onboarding"
+  ],
+  "plugins": [
+   "cc-plugin-agents-md",
+   "cc-plugin-privacy",
+   "cc-plugin-plugin-authoring",
+   "cc-plugin-verbs"
+  ],
+  "mcp_servers": [
+   {
+    "name": "ws",
+    "status": "connected",
+    "source": "sdk"
+   }
+  ],
+  "apiKeySource": "none",
+  "model": "claude-haiku-5-5",
+  "permissionMode": "default",
+  "cwd": "/tmp/m2b-C.GkpI/parts/q6-slow150/work",
+  "claude_code_version": "2.1.337"
+ },
+ "ended": "to-its-end",
+ "total_ms": 152451
+}

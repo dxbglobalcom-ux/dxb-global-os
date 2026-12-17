@@ -1,0 +1,282 @@
+{
+ "label": "q1c-c0-none-skill",
+ "cfg": {
+  "layout": "b",
+  "launch": "direct",
+  "login": "cfg-creds",
+  "net": "proxy",
+  "proxyAllow": "api.anthropic.com",
+  "nonessential": true,
+  "debug": true,
+  "aliases": false,
+  "maxTurns": 2,
+  "prompts": [
+   "/claude-api what is prompt caching, in one line? Then say whether a skill text was laid before you."
+  ],
+  "promptMode": "stream",
+  "partial": false,
+  "systemPrompt": "preset",
+  "extraTools": [],
+  "opts": {},
+  "label": "q1c-c0-none-skill"
+ },
+ "started": "2026-12-17T12:27:33.838Z",
+ "spawn": {
+  "command": "<the bundled claude binary>",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--max-turns=2",
+   "--model=claude-haiku-5-5",
+   "--allowedTools=mcp__ws__bash,mcp__ws__read,mcp__ws__write,mcp__ws__edit",
+   "--tools=",
+   "--setting-sources=",
+   "--strict-mcp-config",
+   "--no-session-persistence",
+   "--debug-file",
+   "/tmp/m2b-C.GkpI/logs/q1c-c0-none-skill.debug/debug.log"
+  ],
+  "cwd": "/tmp/m2b-C.GkpI/parts/q1c-c0-none-skill/work",
+  "envNames": [
+   "BUN_ENABLE_CRASH_REPORTING",
+   "CLAUDE_AGENT_SDK_VERSION",
+   "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+   "CLAUDE_CODE_ENTRYPOINT",
+   "CLAUDE_CODE_SDK_READS_SESSION_STATE",
+   "CLAUDE_CONFIG_DIR",
+   "DXB_CANARY_ENV",
+   "HOME",
+   "HTTPS_PROXY",
+   "HTTP_PROXY",
+   "PATH"
+  ]
+ },
+ "events": [
+  {
+   "t": 71,
+   "type": "query"
+  },
+  {
+   "t": 80,
+   "type": "session-box-spawned",
+   "pid": 485119
+  },
+  {
+   "t": 82,
+   "type": "turn-start",
+   "turn": 0
+  },
+  {
+   "t": 341,
+   "type": "init"
+  },
+  {
+   "t": 5135,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 6035,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 6036,
+   "type": "first-assistant"
+  },
+  {
+   "t": 6559,
+   "type": "result",
+   "turn": 0
+  },
+  {
+   "t": 6576,
+   "type": "session-box-exit",
+   "code": 0,
+   "signal": null
+  }
+ ],
+ "toolCalls": [],
+ "turns": [
+  {
+   "prompt": "/claude-api what is prompt caching, in one line? Then say whether a skill text was laid before you.",
+   "at": 82,
+   "firstAssistant": 6036,
+   "tools": [],
+   "texts": [
+    "Prompt caching reuses the processed prefix of a request (tools, system prompt, earlier messages) across calls, so repeated prefixes cost less and return faster as long as the prefix stays byte-identical.\n\nYes. The `claude-api` skill text was laid before me in this session, loaded from its base directory under `/tmp/claude-1000/bundled-skills/`. I haven't opened any of the files it references."
+   ],
+   "end": 6559,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 1,
+   "duration_ms": 6264,
+   "cost": 0.00978467,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 47887,
+    "cache_read_input_tokens": 1507,
+    "output_tokens": 384,
+    "output_tokens_details": {
+     "thinking_tokens": 248
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 47887,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "result": "Prompt caching reuses the processed prefix of a request (tools, system prompt, earlier messages) across calls, so repeated prefixes cost less and return faster as long as the prefix stays byte-identical.\n\nYes. The `claude-api` skill text was laid before me in this session, loaded from its base directory under `/tmp/claude-1000/bundled-skills/`. I haven't opened any of the files it references.",
+   "permission_denials": [],
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  }
+ ],
+ "msgs": [
+  {
+   "t": 341,
+   "type": "system",
+   "subtype": "init"
+  },
+  {
+   "t": 5135,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 6035,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 6036,
+   "type": "assistant",
+   "text": "[thinking]"
+  },
+  {
+   "t": 6550,
+   "type": "assistant",
+   "text": "Prompt caching reuses the processed prefix of a request (tools, system prompt, earlier messages) across calls, so repeated prefixes cost less and return faster as long as the prefix stays byte-identical.\n\nYes. The `claude-api` skill text was laid before me in this session, loaded from its base directory under `/tmp/claude-1000/bundled-skills/`. I haven't opened any of the files it references."
+  },
+  {
+   "t": 6556,
+   "type": "rate_limit_event"
+  },
+  {
+   "t": 6559,
+   "type": "result",
+   "subtype": "success"
+  }
+ ],
+ "init": {
+  "tools": [
+   "mcp__ws__bash",
+   "mcp__ws__edit",
+   "mcp__ws__read",
+   "mcp__ws__write"
+  ],
+  "agents": [
+   "claude",
+   "Explore",
+   "general-purpose",
+   "Plan",
+   "statusline-setup"
+  ],
+  "skills": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring"
+  ],
+  "slash_commands": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring",
+   "agents",
+   "auto-mode-setup",
+   "autocompact",
+   "clear",
+   "color",
+   "compact",
+   "config",
+   "output-style",
+   "context",
+   "effort",
+   "fast",
+   "focus",
+   "heapdump",
+   "init",
+   "mcp",
+   "model",
+   "__remote-workflow",
+   "workflow-launch-exec",
+   "reload-plugins",
+   "reload-skills",
+   "rename",
+   "security-review",
+   "usage",
+   "insights",
+   "recap",
+   "goal",
+   "list-agents",
+   "team-onboarding"
+  ],
+  "plugins": [
+   "cc-plugin-agents-md",
+   "cc-plugin-privacy",
+   "cc-plugin-plugin-authoring",
+   "cc-plugin-verbs"
+  ],
+  "mcp_servers": [
+   {
+    "name": "ws",
+    "status": "connected",
+    "source": "sdk"
+   }
+  ],
+  "apiKeySource": "none",
+  "model": "claude-haiku-5-5",
+  "permissionMode": "default",
+  "cwd": "/tmp/m2b-C.GkpI/parts/q1c-c0-none-skill/work",
+  "claude_code_version": "2.1.337"
+ },
+ "ended": "to-its-end",
+ "total_ms": 6578
+}

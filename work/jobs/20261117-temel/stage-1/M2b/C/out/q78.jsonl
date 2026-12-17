@@ -1,0 +1,3 @@
+{"label": "q7-picture", "extraTools": ["picture"], "prompts": ["Call the tool mcp__ws__picture once. Then say exactly which word is drawn in the picture it returns, or say that no picture reached you."], "maxTurns": 3}
+{"label": "q8-faketoken", "login": "none", "env": {"CLAUDE_CODE_OAUTH_TOKEN": "invented-test-word-not-a-token"}, "prompts": ["Say ready."], "maxTurns": 1}
+{"label": "q8-faketoken-retries1", "login": "none", "maxRetries": 1, "env": {"CLAUDE_CODE_OAUTH_TOKEN": "invented-test-word-not-a-token"}, "prompts": ["Say ready."], "maxTurns": 1}

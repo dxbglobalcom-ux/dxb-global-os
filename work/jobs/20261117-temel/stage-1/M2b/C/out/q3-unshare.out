@@ -1,0 +1,4 @@
+unshare=all launch=direct: exit=0 own namespaces: user,ipc,pid,net,uts,cgroup,mnt | shared with host: none 
+unshare=all launch=scope: exit=0 own namespaces: user,ipc,pid,net,uts,cgroup,mnt | shared with host: none 
+unshare=explicit launch=direct: exit=0 own namespaces: user,ipc,pid,net,uts,cgroup,mnt | shared with host: none 
+unshare=explicit launch=scope: exit=0 own namespaces: user,ipc,pid,net,uts,cgroup,mnt | shared with host: none 

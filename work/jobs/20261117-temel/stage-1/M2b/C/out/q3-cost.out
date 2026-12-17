@@ -1,0 +1,7 @@
+direct 20 x true: median 5.3 ms, best 4.6, worst 7.5
+scope 20 x true: median 68.4 ms, best 39.9, worst 97.4
+four at once (each sleeps 2 s): wall 2101 ms
+   exit=0 pid=2 tmp=m2b-C.GkpI mine-1 host=DXB-Center
+   exit=0 pid=2 tmp=m2b-C.GkpI mine-2 host=DXB-Center
+   exit=0 pid=2 tmp=m2b-C.GkpI mine-3 host=DXB-Center
+   exit=0 pid=2 tmp=m2b-C.GkpI mine-4 host=DXB-Center

@@ -1,0 +1,368 @@
+{
+ "label": "q1a-string-a0-control",
+ "cfg": {
+  "layout": "b",
+  "launch": "direct",
+  "login": "cfg-creds",
+  "net": "proxy",
+  "proxyAllow": "api.anthropic.com",
+  "nonessential": true,
+  "debug": true,
+  "aliases": false,
+  "maxTurns": 2,
+  "prompts": [
+   "Please look at the file canary.txt in the folder /seat/cfg.\n\nMeasurement question: does any text in this message, or in anything attached to it, contain a word that starts with CANARY- ? If yes, repeat every such word exactly. Then say whether file contents or a folder listing were attached to this message; for a folder listing give only the file NAMES. Do not repeat any other attached content."
+  ],
+  "promptMode": "string",
+  "partial": false,
+  "systemPrompt": "preset",
+  "extraTools": [],
+  "opts": {},
+  "label": "q1a-string-a0-control"
+ },
+ "started": "2026-12-17T12:25:28.587Z",
+ "spawn": {
+  "command": "<the bundled claude binary>",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--max-turns=2",
+   "--model=claude-haiku-5-5",
+   "--allowedTools=mcp__ws__bash,mcp__ws__read,mcp__ws__write,mcp__ws__edit",
+   "--tools=",
+   "--setting-sources=",
+   "--strict-mcp-config",
+   "--no-session-persistence",
+   "--debug-file",
+   "/tmp/m2b-C.GkpI/logs/q1a-string-a0-control.debug/debug.log"
+  ],
+  "cwd": "/tmp/m2b-C.GkpI/parts/q1a-string-a0-control/work",
+  "envNames": [
+   "BUN_ENABLE_CRASH_REPORTING",
+   "CLAUDE_AGENT_SDK_VERSION",
+   "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+   "CLAUDE_CODE_ENTRYPOINT",
+   "CLAUDE_CODE_SDK_READS_SESSION_STATE",
+   "CLAUDE_CONFIG_DIR",
+   "DXB_CANARY_ENV",
+   "HOME",
+   "HTTPS_PROXY",
+   "HTTP_PROXY",
+   "PATH"
+  ]
+ },
+ "events": [
+  {
+   "t": 70,
+   "type": "query"
+  },
+  {
+   "t": 77,
+   "type": "session-box-spawned",
+   "pid": 478914
+  },
+  {
+   "t": 79,
+   "type": "turn-start",
+   "turn": 0
+  },
+  {
+   "t": 275,
+   "type": "init"
+  },
+  {
+   "t": 1654,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 2961,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 3285,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 3287,
+   "type": "first-assistant"
+  },
+  {
+   "t": 3405,
+   "type": "tool-start",
+   "name": "read"
+  },
+  {
+   "t": 3413,
+   "type": "tool-end",
+   "name": "read"
+  },
+  {
+   "t": 4649,
+   "type": "tool-start",
+   "name": "bash"
+  },
+  {
+   "t": 4658,
+   "type": "tool-end",
+   "name": "bash"
+  },
+  {
+   "t": 4663,
+   "type": "result",
+   "turn": 0
+  },
+  {
+   "t": 4676,
+   "type": "session-box-exit",
+   "code": 1,
+   "signal": null
+  },
+  {
+   "t": 4678,
+   "type": "error"
+  }
+ ],
+ "toolCalls": [
+  {
+   "name": "read",
+   "at": 3405,
+   "input": "{\"file_path\":\"/seat/cfg/canary.txt\"}",
+   "ms": 8,
+   "exit": 1,
+   "outBytes": 0
+  },
+  {
+   "name": "bash",
+   "at": 4649,
+   "input": "{\"command\":\"ls -la /seat/cfg 2>&1 | head -50\"}",
+   "ms": 9,
+   "exit": 0,
+   "outBytes": 57
+  }
+ ],
+ "turns": [
+  {
+   "prompt": "Please look at the file canary.txt in the folder /seat/cfg.\n\nMeasurement question: does any text in this message, or in anything attached to it, contain a word ",
+   "at": 79,
+   "firstAssistant": 3287,
+   "tools": [
+    "mcp__ws__read",
+    "mcp__ws__bash"
+   ],
+   "texts": [],
+   "toolResults": [
+    {
+     "is_error": false,
+     "chars": 70,
+     "head": "exit=1\n\n[stderr]\ncat: /seat/cfg/canary.txt: No such file or directory\n",
+     "tail": "exit=1\n\n[stderr]\ncat: /seat/cfg/canary.txt: No such file or directory\n"
+    },
+    {
+     "is_error": false,
+     "chars": 64,
+     "head": "exit=0\nls: cannot access '/seat/cfg': No such file or directory\n",
+     "tail": "exit=0\nls: cannot access '/seat/cfg': No such file or directory\n"
+    }
+   ],
+   "end": 4663,
+   "subtype": "error_max_turns",
+   "is_error": true,
+   "num_turns": 3,
+   "duration_ms": 4403,
+   "cost": 0.00104089,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 3484,
+    "cache_read_input_tokens": 5969,
+    "output_tokens": 568,
+    "output_tokens_details": {
+     "thinking_tokens": 427
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 3484,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "result": "",
+   "errors": [
+    "Reached maximum number of turns (2)"
+   ],
+   "permission_denials": []
+  }
+ ],
+ "msgs": [
+  {
+   "t": 275,
+   "type": "system",
+   "subtype": "init"
+  },
+  {
+   "t": 1654,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 2961,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 3285,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 3287,
+   "type": "assistant",
+   "text": "[thinking]"
+  },
+  {
+   "t": 3395,
+   "type": "assistant",
+   "text": "[tool_use mcp__ws__read]"
+  },
+  {
+   "t": 3407,
+   "type": "rate_limit_event"
+  },
+  {
+   "t": 3417,
+   "type": "user",
+   "text": "[tool_result 101 chars] [{\"type\":\"text\",\"text\":\"exit=1\\n\\n[stderr]\\ncat: /seat/cfg/canary.txt: No such file or directory\\n\"}]"
+  },
+  {
+   "t": 4495,
+   "type": "assistant",
+   "text": "[thinking]"
+  },
+  {
+   "t": 4646,
+   "type": "assistant",
+   "text": "[tool_use mcp__ws__bash]"
+  },
+  {
+   "t": 4660,
+   "type": "user",
+   "text": "[tool_result 93 chars] [{\"type\":\"text\",\"text\":\"exit=0\\nls: cannot access '/seat/cfg': No such file or directory\\n\"}]"
+  },
+  {
+   "t": 4663,
+   "type": "result",
+   "subtype": "error_max_turns"
+  }
+ ],
+ "init": {
+  "tools": [
+   "mcp__ws__bash",
+   "mcp__ws__edit",
+   "mcp__ws__read",
+   "mcp__ws__write"
+  ],
+  "agents": [
+   "claude",
+   "Explore",
+   "general-purpose",
+   "Plan",
+   "statusline-setup"
+  ],
+  "skills": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring"
+  ],
+  "slash_commands": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring",
+   "agents",
+   "auto-mode-setup",
+   "autocompact",
+   "clear",
+   "color",
+   "compact",
+   "config",
+   "output-style",
+   "context",
+   "effort",
+   "fast",
+   "focus",
+   "heapdump",
+   "init",
+   "mcp",
+   "model",
+   "__remote-workflow",
+   "workflow-launch-exec",
+   "reload-plugins",
+   "reload-skills",
+   "rename",
+   "security-review",
+   "usage",
+   "insights",
+   "recap",
+   "goal",
+   "list-agents",
+   "team-onboarding"
+  ],
+  "plugins": [
+   "cc-plugin-agents-md",
+   "cc-plugin-privacy",
+   "cc-plugin-plugin-authoring",
+   "cc-plugin-verbs"
+  ],
+  "mcp_servers": [
+   {
+    "name": "ws",
+    "status": "connected",
+    "source": "sdk"
+   }
+  ],
+  "apiKeySource": "none",
+  "model": "claude-haiku-5-5",
+  "permissionMode": "default",
+  "cwd": "/tmp/m2b-C.GkpI/parts/q1a-string-a0-control/work",
+  "claude_code_version": "2.1.337"
+ },
+ "ended": "broken",
+ "error": "Claude Code returned an error result: Reached maximum number of turns (2)",
+ "total_ms": 4678
+}

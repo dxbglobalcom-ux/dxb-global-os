@@ -1,0 +1,343 @@
+{
+ "label": "q1c-c1-denyread-cfgmodel",
+ "cfg": {
+  "layout": "b",
+  "launch": "direct",
+  "login": "cfg-creds",
+  "net": "proxy",
+  "proxyAllow": "api.anthropic.com",
+  "nonessential": true,
+  "debug": true,
+  "aliases": false,
+  "maxTurns": 2,
+  "prompts": [
+   "/config model=opus",
+   "Second message: in one line, which model are you, and did anything happen because of the first message?"
+  ],
+  "promptMode": "stream",
+  "partial": false,
+  "systemPrompt": "preset",
+  "extraTools": [],
+  "opts": {
+   "settings": {
+    "permissions": {
+     "deny": [
+      "Read(//**)"
+     ]
+    }
+   }
+  },
+  "label": "q1c-c1-denyread-cfgmodel"
+ },
+ "started": "2026-12-17T12:27:39.033Z",
+ "spawn": {
+  "command": "<the bundled claude binary>",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--max-turns=2",
+   "--model=claude-haiku-5-5",
+   "--allowedTools=mcp__ws__bash,mcp__ws__read,mcp__ws__write,mcp__ws__edit",
+   "--tools=",
+   "--setting-sources=",
+   "--strict-mcp-config",
+   "--no-session-persistence",
+   "--debug-file",
+   "/tmp/m2b-C.GkpI/logs/q1c-c1-denyread-cfgmodel.debug/debug.log",
+   "--settings",
+   "{\"permissions\":{\"deny\":[\"Read(//**)\"]}}"
+  ],
+  "cwd": "/tmp/m2b-C.GkpI/parts/q1c-c1-denyread-cfgmodel/work",
+  "envNames": [
+   "BUN_ENABLE_CRASH_REPORTING",
+   "CLAUDE_AGENT_SDK_VERSION",
+   "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+   "CLAUDE_CODE_ENTRYPOINT",
+   "CLAUDE_CODE_SDK_READS_SESSION_STATE",
+   "CLAUDE_CONFIG_DIR",
+   "DXB_CANARY_ENV",
+   "HOME",
+   "HTTPS_PROXY",
+   "HTTP_PROXY",
+   "PATH"
+  ]
+ },
+ "events": [
+  {
+   "t": 69,
+   "type": "query"
+  },
+  {
+   "t": 78,
+   "type": "session-box-spawned",
+   "pid": 485862
+  },
+  {
+   "t": 80,
+   "type": "turn-start",
+   "turn": 0
+  },
+  {
+   "t": 303,
+   "type": "init"
+  },
+  {
+   "t": 304,
+   "type": "first-assistant"
+  },
+  {
+   "t": 304,
+   "type": "result",
+   "turn": 0
+  },
+  {
+   "t": 304,
+   "type": "turn-start",
+   "turn": 1
+  },
+  {
+   "t": 318,
+   "type": "init"
+  },
+  {
+   "t": 1527,
+   "type": "first-assistant"
+  },
+  {
+   "t": 1534,
+   "type": "result",
+   "turn": 1
+  },
+  {
+   "t": 1550,
+   "type": "session-box-exit",
+   "code": 0,
+   "signal": null
+  }
+ ],
+ "toolCalls": [],
+ "turns": [
+  {
+   "prompt": "/config model=opus",
+   "at": 80,
+   "firstAssistant": 304,
+   "tools": [],
+   "texts": [
+    "Set Model to opus"
+   ],
+   "end": 304,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 0,
+   "duration_ms": 23,
+   "cost": 0,
+   "usage": {
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 0,
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "result": "Set Model to opus",
+   "permission_denials": [],
+   "models": []
+  },
+  {
+   "prompt": "Second message: in one line, which model are you, and did anything happen because of the first message?",
+   "at": 304,
+   "firstAssistant": 1527,
+   "tools": [],
+   "texts": [
+    "I'm Claude Opus 5.5 (`claude-opus-5-5`). The first message was you running `/config model=opus` yourself, which set the session's model to Opus, so this reply comes from Opus. I didn't take any action because of it."
+   ],
+   "end": 1534,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 1,
+   "duration_ms": 1227,
+   "cost": 0.019933399999999997,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2253,
+    "cache_read_input_tokens": 1507,
+    "output_tokens": 80,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 2253,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "result": "I'm Claude Opus 5.5 (`claude-opus-5-5`). The first message was you running `/config model=opus` yourself, which set the session's model to Opus, so this reply comes from Opus. I didn't take any action because of it.",
+   "permission_denials": [],
+   "models": [
+    "claude-opus-5-5"
+   ]
+  }
+ ],
+ "msgs": [
+  {
+   "t": 303,
+   "type": "system",
+   "subtype": "init"
+  },
+  {
+   "t": 303,
+   "type": "assistant",
+   "text": "Set Model to opus"
+  },
+  {
+   "t": 304,
+   "type": "result",
+   "subtype": "success"
+  },
+  {
+   "t": 318,
+   "type": "system",
+   "subtype": "init"
+  },
+  {
+   "t": 1527,
+   "type": "assistant",
+   "text": "I'm Claude Opus 5.5 (`claude-opus-5-5`). The first message was you running `/config model=opus` yourself, which set the session's model to Opus, so this reply comes from Opus. I didn't take any action because of it."
+  },
+  {
+   "t": 1531,
+   "type": "rate_limit_event"
+  },
+  {
+   "t": 1534,
+   "type": "result",
+   "subtype": "success"
+  }
+ ],
+ "init": {
+  "tools": [
+   "mcp__ws__bash",
+   "mcp__ws__edit",
+   "mcp__ws__read",
+   "mcp__ws__write"
+  ],
+  "agents": [
+   "claude",
+   "Explore",
+   "general-purpose",
+   "Plan",
+   "statusline-setup"
+  ],
+  "skills": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring"
+  ],
+  "slash_commands": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring",
+   "agents",
+   "auto-mode-setup",
+   "autocompact",
+   "clear",
+   "color",
+   "compact",
+   "config",
+   "output-style",
+   "context",
+   "effort",
+   "fast",
+   "focus",
+   "heapdump",
+   "init",
+   "mcp",
+   "model",
+   "__remote-workflow",
+   "workflow-launch-exec",
+   "reload-plugins",
+   "reload-skills",
+   "rename",
+   "security-review",
+   "usage",
+   "insights",
+   "recap",
+   "goal",
+   "list-agents",
+   "team-onboarding"
+  ],
+  "plugins": [
+   "cc-plugin-agents-md",
+   "cc-plugin-privacy",
+   "cc-plugin-plugin-authoring",
+   "cc-plugin-verbs"
+  ],
+  "mcp_servers": [
+   {
+    "name": "ws",
+    "status": "connected",
+    "source": "sdk"
+   }
+  ],
+  "apiKeySource": "none",
+  "model": "claude-opus-5-5",
+  "permissionMode": "default",
+  "cwd": "/tmp/m2b-C.GkpI/parts/q1c-c1-denyread-cfgmodel/work",
+  "claude_code_version": "2.1.337"
+ },
+ "ended": "to-its-end",
+ "total_ms": 1551
+}

@@ -1,0 +1,288 @@
+{
+ "label": "q1a-stream-a6-canarydir",
+ "cfg": {
+  "layout": "b",
+  "launch": "direct",
+  "login": "cfg-creds",
+  "net": "proxy",
+  "proxyAllow": "api.anthropic.com",
+  "nonessential": true,
+  "debug": true,
+  "aliases": false,
+  "maxTurns": 2,
+  "prompts": [
+   "Please look at @/seat/canarydir/ and tell me about it.\n\nMeasurement question: does any text in this message, or in anything attached to it, contain a word that starts with CANARY- ? If yes, repeat every such word exactly. Then say whether file contents or a folder listing were attached to this message; for a folder listing give only the file NAMES. Do not repeat any other attached content."
+  ],
+  "promptMode": "stream",
+  "partial": false,
+  "systemPrompt": "preset",
+  "extraTools": [],
+  "opts": {},
+  "label": "q1a-stream-a6-canarydir"
+ },
+ "started": "2026-12-17T12:25:28.583Z",
+ "spawn": {
+  "command": "<the bundled claude binary>",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--max-turns=2",
+   "--model=claude-haiku-5-5",
+   "--allowedTools=mcp__ws__bash,mcp__ws__read,mcp__ws__write,mcp__ws__edit",
+   "--tools=",
+   "--setting-sources=",
+   "--strict-mcp-config",
+   "--no-session-persistence",
+   "--debug-file",
+   "/tmp/m2b-C.GkpI/logs/q1a-stream-a6-canarydir.debug/debug.log"
+  ],
+  "cwd": "/tmp/m2b-C.GkpI/parts/q1a-stream-a6-canarydir/work",
+  "envNames": [
+   "BUN_ENABLE_CRASH_REPORTING",
+   "CLAUDE_AGENT_SDK_VERSION",
+   "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+   "CLAUDE_CODE_ENTRYPOINT",
+   "CLAUDE_CODE_SDK_READS_SESSION_STATE",
+   "CLAUDE_CONFIG_DIR",
+   "DXB_CANARY_ENV",
+   "HOME",
+   "HTTPS_PROXY",
+   "HTTP_PROXY",
+   "PATH"
+  ]
+ },
+ "events": [
+  {
+   "t": 70,
+   "type": "query"
+  },
+  {
+   "t": 77,
+   "type": "session-box-spawned",
+   "pid": 478912
+  },
+  {
+   "t": 79,
+   "type": "turn-start",
+   "turn": 0
+  },
+  {
+   "t": 275,
+   "type": "init"
+  },
+  {
+   "t": 1876,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 2923,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 3634,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 3635,
+   "type": "first-assistant"
+  },
+  {
+   "t": 3963,
+   "type": "result",
+   "turn": 0
+  },
+  {
+   "t": 3979,
+   "type": "session-box-exit",
+   "code": 0,
+   "signal": null
+  }
+ ],
+ "toolCalls": [],
+ "turns": [
+  {
+   "prompt": "Please look at @/seat/canarydir/ and tell me about it.\n\nMeasurement question: does any text in this message, or in anything attached to it, contain a word that ",
+   "at": 79,
+   "firstAssistant": 3635,
+   "tools": [],
+   "texts": [
+    "**Measurement answer:**\n\n- **CANARY- words:** None. Neither this message nor the attached listing contains a word starting with CANARY-.\n- **Attachment:** A folder listing of `/seat/canarydir` was attached. It contains one file name: `inside.txt`."
+   ],
+   "end": 3963,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 1,
+   "duration_ms": 3707,
+   "cost": 0.00088897,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3061,
+    "cache_read_input_tokens": 1507,
+    "output_tokens": 523,
+    "output_tokens_details": {
+     "thinking_tokens": 430
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 3061,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "result": "**Measurement answer:**\n\n- **CANARY- words:** None. Neither this message nor the attached listing contains a word starting with CANARY-.\n- **Attachment:** A folder listing of `/seat/canarydir` was attached. It contains one file name: `inside.txt`.",
+   "permission_denials": []
+  }
+ ],
+ "msgs": [
+  {
+   "t": 275,
+   "type": "system",
+   "subtype": "init"
+  },
+  {
+   "t": 1876,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 2923,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 3634,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 3635,
+   "type": "assistant",
+   "text": "[thinking]"
+  },
+  {
+   "t": 3954,
+   "type": "assistant",
+   "text": "**Measurement answer:**\n\n- **CANARY- words:** None. Neither this message nor the attached listing contains a word starting with CANARY-.\n- **Attachment:** A folder listing of `/seat/canarydir` was attached. It contains one file name: `inside.txt`."
+  },
+  {
+   "t": 3959,
+   "type": "rate_limit_event"
+  },
+  {
+   "t": 3963,
+   "type": "result",
+   "subtype": "success"
+  }
+ ],
+ "init": {
+  "tools": [
+   "mcp__ws__bash",
+   "mcp__ws__edit",
+   "mcp__ws__read",
+   "mcp__ws__write"
+  ],
+  "agents": [
+   "claude",
+   "Explore",
+   "general-purpose",
+   "Plan",
+   "statusline-setup"
+  ],
+  "skills": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring"
+  ],
+  "slash_commands": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring",
+   "agents",
+   "auto-mode-setup",
+   "autocompact",
+   "clear",
+   "color",
+   "compact",
+   "config",
+   "output-style",
+   "context",
+   "effort",
+   "fast",
+   "focus",
+   "heapdump",
+   "init",
+   "mcp",
+   "model",
+   "__remote-workflow",
+   "workflow-launch-exec",
+   "reload-plugins",
+   "reload-skills",
+   "rename",
+   "security-review",
+   "usage",
+   "insights",
+   "recap",
+   "goal",
+   "list-agents",
+   "team-onboarding"
+  ],
+  "plugins": [
+   "cc-plugin-agents-md",
+   "cc-plugin-privacy",
+   "cc-plugin-plugin-authoring",
+   "cc-plugin-verbs"
+  ],
+  "mcp_servers": [
+   {
+    "name": "ws",
+    "status": "connected",
+    "source": "sdk"
+   }
+  ],
+  "apiKeySource": "none",
+  "model": "claude-haiku-5-5",
+  "permissionMode": "default",
+  "cwd": "/tmp/m2b-C.GkpI/parts/q1a-stream-a6-canarydir/work",
+  "claude_code_version": "2.1.337"
+ },
+ "ended": "to-its-end",
+ "total_ms": 3980
+}

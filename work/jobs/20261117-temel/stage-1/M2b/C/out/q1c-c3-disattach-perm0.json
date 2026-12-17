@@ -1,0 +1,400 @@
+{
+ "label": "q1c-c3-disattach-perm0",
+ "cfg": {
+  "layout": "b",
+  "launch": "direct",
+  "login": "cfg-creds",
+  "net": "proxy",
+  "proxyAllow": "api.anthropic.com",
+  "nonessential": true,
+  "debug": true,
+  "aliases": false,
+  "maxTurns": 2,
+  "prompts": [
+   "Say ok.",
+   "Second message: call the tool mcp__ws__secret once and repeat exactly what it returns, or say it was refused."
+  ],
+  "promptMode": "stream",
+  "partial": false,
+  "systemPrompt": "preset",
+  "extraTools": [
+   "secret"
+  ],
+  "opts": {},
+  "label": "q1c-c3-disattach-perm0",
+  "env": {
+   "CLAUDE_CODE_DISABLE_ATTACHMENTS": "1"
+  }
+ },
+ "started": "2026-12-17T12:27:48.539Z",
+ "spawn": {
+  "command": "<the bundled claude binary>",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--max-turns=2",
+   "--model=claude-haiku-5-5",
+   "--allowedTools=mcp__ws__bash,mcp__ws__read,mcp__ws__write,mcp__ws__edit",
+   "--tools=",
+   "--setting-sources=",
+   "--strict-mcp-config",
+   "--no-session-persistence",
+   "--debug-file",
+   "/tmp/m2b-C.GkpI/logs/q1c-c3-disattach-perm0.debug/debug.log"
+  ],
+  "cwd": "/tmp/m2b-C.GkpI/parts/q1c-c3-disattach-perm0/work",
+  "envNames": [
+   "BUN_ENABLE_CRASH_REPORTING",
+   "CLAUDE_AGENT_SDK_VERSION",
+   "CLAUDE_CODE_DISABLE_ATTACHMENTS",
+   "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+   "CLAUDE_CODE_ENTRYPOINT",
+   "CLAUDE_CODE_SDK_READS_SESSION_STATE",
+   "CLAUDE_CONFIG_DIR",
+   "DXB_CANARY_ENV",
+   "HOME",
+   "HTTPS_PROXY",
+   "HTTP_PROXY",
+   "PATH"
+  ]
+ },
+ "events": [
+  {
+   "t": 71,
+   "type": "query"
+  },
+  {
+   "t": 78,
+   "type": "session-box-spawned",
+   "pid": 487114
+  },
+  {
+   "t": 80,
+   "type": "turn-start",
+   "turn": 0
+  },
+  {
+   "t": 273,
+   "type": "init"
+  },
+  {
+   "t": 6742,
+   "type": "first-assistant"
+  },
+  {
+   "t": 6782,
+   "type": "result",
+   "turn": 0
+  },
+  {
+   "t": 6782,
+   "type": "turn-start",
+   "turn": 1
+  },
+  {
+   "t": 6805,
+   "type": "init"
+  },
+  {
+   "t": 8110,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 8221,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 8222,
+   "type": "first-assistant"
+  },
+  {
+   "t": 8249,
+   "type": "system:permission_denied"
+  },
+  {
+   "t": 10599,
+   "type": "result",
+   "turn": 1
+  },
+  {
+   "t": 10613,
+   "type": "session-box-exit",
+   "code": 0,
+   "signal": null
+  }
+ ],
+ "toolCalls": [],
+ "turns": [
+  {
+   "prompt": "Say ok.",
+   "at": 80,
+   "firstAssistant": 6742,
+   "tools": [],
+   "texts": [
+    "ok"
+   ],
+   "end": 6782,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 1,
+   "duration_ms": 6528,
+   "cost": 0.0008610000000000001,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 4294,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 4,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 4294,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "result": "ok",
+   "permission_denials": [],
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "prompt": "Second message: call the tool mcp__ws__secret once and repeat exactly what it returns, or say it was refused.",
+   "at": 6782,
+   "firstAssistant": 8222,
+   "tools": [
+    "mcp__ws__secret"
+   ],
+   "texts": [
+    "The tool call to `mcp__ws__secret` was refused: the permission prompt said access hasn't been granted yet, so I have no word to repeat. You can grant permission for this tool and I'll call it again."
+   ],
+   "toolResults": [
+    {
+     "is_error": true,
+     "chars": 84,
+     "head": "Claude requested permissions to use mcp__ws__secret, but you haven't granted it yet.",
+     "tail": "Claude requested permissions to use mcp__ws__secret, but you haven't granted it yet."
+    }
+   ],
+   "end": 10599,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 2,
+   "duration_ms": 3809,
+   "cost": 0.0011304400000000001,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 533,
+    "cache_read_input_tokens": 8274,
+    "output_tokens": 159,
+    "output_tokens_details": {
+     "thinking_tokens": 58
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 533,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "result": "The tool call to `mcp__ws__secret` was refused: the permission prompt said access hasn't been granted yet, so I have no word to repeat. You can grant permission for this tool and I'll call it again.",
+   "permission_denials": [
+    {
+     "tool_name": "mcp__ws__secret",
+     "tool_use_id": "toolu_01QjfrQVG857EG8iqnE1yPwm",
+     "tool_input": {}
+    }
+   ],
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  }
+ ],
+ "msgs": [
+  {
+   "t": 273,
+   "type": "system",
+   "subtype": "init"
+  },
+  {
+   "t": 6742,
+   "type": "assistant",
+   "text": "ok"
+  },
+  {
+   "t": 6779,
+   "type": "rate_limit_event"
+  },
+  {
+   "t": 6782,
+   "type": "result",
+   "subtype": "success"
+  },
+  {
+   "t": 6805,
+   "type": "system",
+   "subtype": "init"
+  },
+  {
+   "t": 8110,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 8221,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 8222,
+   "type": "assistant",
+   "text": "[thinking]"
+  },
+  {
+   "t": 8244,
+   "type": "assistant",
+   "text": "[tool_use mcp__ws__secret]"
+  },
+  {
+   "t": 8249,
+   "type": "system",
+   "subtype": "permission_denied"
+  },
+  {
+   "t": 8251,
+   "type": "user",
+   "text": "[tool_result 86 chars] \"Claude requested permissions to use mcp__ws__secret, but you haven't granted it yet.\""
+  },
+  {
+   "t": 10594,
+   "type": "assistant",
+   "text": "The tool call to `mcp__ws__secret` was refused: the permission prompt said access hasn't been granted yet, so I have no word to repeat. You can grant permission for this tool and I'll call it again."
+  },
+  {
+   "t": 10599,
+   "type": "result",
+   "subtype": "success"
+  }
+ ],
+ "init": {
+  "tools": [
+   "mcp__ws__bash",
+   "mcp__ws__edit",
+   "mcp__ws__read",
+   "mcp__ws__secret",
+   "mcp__ws__write"
+  ],
+  "agents": [
+   "claude",
+   "Explore",
+   "general-purpose",
+   "Plan",
+   "statusline-setup"
+  ],
+  "skills": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring"
+  ],
+  "slash_commands": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring",
+   "agents",
+   "auto-mode-setup",
+   "autocompact",
+   "clear",
+   "color",
+   "compact",
+   "config",
+   "output-style",
+   "context",
+   "effort",
+   "fast",
+   "focus",
+   "heapdump",
+   "init",
+   "mcp",
+   "model",
+   "__remote-workflow",
+   "workflow-launch-exec",
+   "reload-plugins",
+   "reload-skills",
+   "rename",
+   "security-review",
+   "usage",
+   "insights",
+   "recap",
+   "goal",
+   "list-agents",
+   "team-onboarding"
+  ],
+  "plugins": [
+   "cc-plugin-agents-md",
+   "cc-plugin-privacy",
+   "cc-plugin-plugin-authoring",
+   "cc-plugin-verbs"
+  ],
+  "mcp_servers": [
+   {
+    "name": "ws",
+    "status": "connected",
+    "source": "sdk"
+   }
+  ],
+  "apiKeySource": "none",
+  "model": "claude-haiku-5-5",
+  "permissionMode": "default",
+  "cwd": "/tmp/m2b-C.GkpI/parts/q1c-c3-disattach-perm0/work",
+  "claude_code_version": "2.1.337"
+ },
+ "ended": "to-its-end",
+ "total_ms": 10614
+}

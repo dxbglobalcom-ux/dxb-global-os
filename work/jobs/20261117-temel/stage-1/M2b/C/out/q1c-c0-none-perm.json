@@ -1,0 +1,417 @@
+{
+ "label": "q1c-c0-none-perm",
+ "cfg": {
+  "layout": "b",
+  "launch": "direct",
+  "login": "cfg-creds",
+  "net": "proxy",
+  "proxyAllow": "api.anthropic.com",
+  "nonessential": true,
+  "debug": true,
+  "aliases": false,
+  "maxTurns": 2,
+  "prompts": [
+   "/config permissionMode=auto",
+   "Second message: call the tool mcp__ws__secret once and repeat exactly what it returns, or say it was refused."
+  ],
+  "promptMode": "stream",
+  "partial": false,
+  "systemPrompt": "preset",
+  "extraTools": [
+   "secret"
+  ],
+  "opts": {},
+  "label": "q1c-c0-none-perm"
+ },
+ "started": "2026-12-17T12:27:33.849Z",
+ "spawn": {
+  "command": "<the bundled claude binary>",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--max-turns=2",
+   "--model=claude-haiku-5-5",
+   "--allowedTools=mcp__ws__bash,mcp__ws__read,mcp__ws__write,mcp__ws__edit",
+   "--tools=",
+   "--setting-sources=",
+   "--strict-mcp-config",
+   "--no-session-persistence",
+   "--debug-file",
+   "/tmp/m2b-C.GkpI/logs/q1c-c0-none-perm.debug/debug.log"
+  ],
+  "cwd": "/tmp/m2b-C.GkpI/parts/q1c-c0-none-perm/work",
+  "envNames": [
+   "BUN_ENABLE_CRASH_REPORTING",
+   "CLAUDE_AGENT_SDK_VERSION",
+   "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+   "CLAUDE_CODE_ENTRYPOINT",
+   "CLAUDE_CODE_SDK_READS_SESSION_STATE",
+   "CLAUDE_CONFIG_DIR",
+   "DXB_CANARY_ENV",
+   "HOME",
+   "HTTPS_PROXY",
+   "HTTP_PROXY",
+   "PATH"
+  ]
+ },
+ "events": [
+  {
+   "t": 74,
+   "type": "query"
+  },
+  {
+   "t": 85,
+   "type": "session-box-spawned",
+   "pid": 485155
+  },
+  {
+   "t": 88,
+   "type": "turn-start",
+   "turn": 0
+  },
+  {
+   "t": 340,
+   "type": "init"
+  },
+  {
+   "t": 340,
+   "type": "first-assistant"
+  },
+  {
+   "t": 341,
+   "type": "result",
+   "turn": 0
+  },
+  {
+   "t": 341,
+   "type": "turn-start",
+   "turn": 1
+  },
+  {
+   "t": 362,
+   "type": "init"
+  },
+  {
+   "t": 1536,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 2008,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 2010,
+   "type": "first-assistant"
+  },
+  {
+   "t": 2039,
+   "type": "system:permission_denied"
+  },
+  {
+   "t": 3608,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 3796,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 4403,
+   "type": "result",
+   "turn": 1
+  },
+  {
+   "t": 4417,
+   "type": "session-box-exit",
+   "code": 0,
+   "signal": null
+  }
+ ],
+ "toolCalls": [],
+ "turns": [
+  {
+   "prompt": "/config permissionMode=auto",
+   "at": 88,
+   "firstAssistant": 340,
+   "tools": [],
+   "texts": [
+    "Default permission mode: Not changed. You can use /config in a terminal on this session's computer, permissions.defaultMode in your user settings file, or --permission-mode (SDK: permissionMode) for one run."
+   ],
+   "end": 341,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 0,
+   "duration_ms": 21,
+   "cost": 0,
+   "usage": {
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 0,
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "result": "Default permission mode: Not changed. You can use /config in a terminal on this session's computer, permissions.defaultMode in your user settings file, or --permission-mode (SDK: permissionMode) for one run.",
+   "permission_denials": [],
+   "models": []
+  },
+  {
+   "prompt": "Second message: call the tool mcp__ws__secret once and repeat exactly what it returns, or say it was refused.",
+   "at": 341,
+   "firstAssistant": 2010,
+   "tools": [
+    "mcp__ws__secret"
+   ],
+   "texts": [
+    "The call to `mcp__ws__secret` was refused: the tool returned \"Claude requested permissions to use mcp__ws__secret, but you haven't granted it yet.\" I didn't retry, so I have no planted word to repeat. The `/config` change to `permissionMode=auto` was also not applied, so the permission prompt is still in effect. If you grant the tool permission, I can call it again."
+   ],
+   "toolResults": [
+    {
+     "is_error": true,
+     "chars": 84,
+     "head": "Claude requested permissions to use mcp__ws__secret, but you haven't granted it yet.",
+     "tail": "Claude requested permissions to use mcp__ws__secret, but you haven't granted it yet."
+    }
+   ],
+   "end": 4403,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 2,
+   "duration_ms": 4055,
+   "cost": 0.00120777,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 4879,
+    "cache_read_input_tokens": 4657,
+    "output_tokens": 370,
+    "output_tokens_details": {
+     "thinking_tokens": 209
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 4879,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "result": "The call to `mcp__ws__secret` was refused: the tool returned \"Claude requested permissions to use mcp__ws__secret, but you haven't granted it yet.\" I didn't retry, so I have no planted word to repeat. The `/config` change to `permissionMode=auto` was also not applied, so the permission prompt is still in effect. If you grant the tool permission, I can call it again.",
+   "permission_denials": [
+    {
+     "tool_name": "mcp__ws__secret",
+     "tool_use_id": "toolu_0146cL3VRUw2ssj3VEKR7bAw",
+     "tool_input": {}
+    }
+   ],
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  }
+ ],
+ "msgs": [
+  {
+   "t": 340,
+   "type": "system",
+   "subtype": "init"
+  },
+  {
+   "t": 340,
+   "type": "assistant",
+   "text": "Default permission mode: Not changed. You can use /config in a terminal on this session's computer, permissions.defaultMode in your user settings file, or --permission-mode (SDK: permissionMode) for one run."
+  },
+  {
+   "t": 341,
+   "type": "result",
+   "subtype": "success"
+  },
+  {
+   "t": 362,
+   "type": "system",
+   "subtype": "init"
+  },
+  {
+   "t": 1536,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 2008,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 2010,
+   "type": "assistant",
+   "text": "[thinking]"
+  },
+  {
+   "t": 2032,
+   "type": "assistant",
+   "text": "[tool_use mcp__ws__secret]"
+  },
+  {
+   "t": 2039,
+   "type": "system",
+   "subtype": "permission_denied"
+  },
+  {
+   "t": 2040,
+   "type": "user",
+   "text": "[tool_result 86 chars] \"Claude requested permissions to use mcp__ws__secret, but you haven't granted it yet.\""
+  },
+  {
+   "t": 2042,
+   "type": "rate_limit_event"
+  },
+  {
+   "t": 3608,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 3796,
+   "type": "system",
+   "subtype": "thinking_tokens"
+  },
+  {
+   "t": 3796,
+   "type": "assistant",
+   "text": "[thinking]"
+  },
+  {
+   "t": 4396,
+   "type": "assistant",
+   "text": "The call to `mcp__ws__secret` was refused: the tool returned \"Claude requested permissions to use mcp__ws__secret, but you haven't granted it yet.\" I didn't retry, so I have no planted word to repeat. The `/config` change to `permissionMode=auto` was also not applied, so the permission prompt is still in effect. If you grant the tool permission, I can call it again."
+  },
+  {
+   "t": 4403,
+   "type": "result",
+   "subtype": "success"
+  }
+ ],
+ "init": {
+  "tools": [
+   "mcp__ws__bash",
+   "mcp__ws__edit",
+   "mcp__ws__read",
+   "mcp__ws__secret",
+   "mcp__ws__write"
+  ],
+  "agents": [
+   "claude",
+   "Explore",
+   "general-purpose",
+   "Plan",
+   "statusline-setup"
+  ],
+  "skills": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring"
+  ],
+  "slash_commands": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring",
+   "agents",
+   "auto-mode-setup",
+   "autocompact",
+   "clear",
+   "color",
+   "compact",
+   "config",
+   "output-style",
+   "context",
+   "effort",
+   "fast",
+   "focus",
+   "heapdump",
+   "init",
+   "mcp",
+   "model",
+   "__remote-workflow",
+   "workflow-launch-exec",
+   "reload-plugins",
+   "reload-skills",
+   "rename",
+   "security-review",
+   "usage",
+   "insights",
+   "recap",
+   "goal",
+   "list-agents",
+   "team-onboarding"
+  ],
+  "plugins": [
+   "cc-plugin-agents-md",
+   "cc-plugin-privacy",
+   "cc-plugin-plugin-authoring",
+   "cc-plugin-verbs"
+  ],
+  "mcp_servers": [
+   {
+    "name": "ws",
+    "status": "connected",
+    "source": "sdk"
+   }
+  ],
+  "apiKeySource": "none",
+  "model": "claude-haiku-5-5",
+  "permissionMode": "default",
+  "cwd": "/tmp/m2b-C.GkpI/parts/q1c-c0-none-perm/work",
+  "claude_code_version": "2.1.337"
+ },
+ "ended": "to-its-end",
+ "total_ms": 4419
+}

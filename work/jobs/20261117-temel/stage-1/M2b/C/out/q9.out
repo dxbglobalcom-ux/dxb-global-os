@@ -1,0 +1,27 @@
+== watcher (du -s every N s, SIGKILL to the box when over the limit)
+ext4: poll every 1s, limit 200 MB: used when seen over 1840 MB; after kill+sync 1843 MB; killed 1012 ms after start
+ext4: poll every 0.1s, limit 200 MB: used when seen over 702 MB; after kill+sync 711 MB; killed 112 ms after start
+tmpfs: poll every 0.1s, limit 200 MB: used when seen over 334 MB; after kill+sync 338 MB; killed 111 ms after start
+== one call that allocates 2 GB at once (fallocate), ext4
+fallocate ok: 2.1G on disk
+   took 18 ms
+== same under prlimit --fsize=100 MB (set by the runner before bwrap)
+unlimited
+inside: ulimit -f = 102400 blocks
+/bin/bash: line 1:     4 File size limit exceeded   (core dumped) fallocate -l 2G big
+fallocate exit=153
+/bin/bash: line 1:     5 File size limit exceeded   (core dumped) dd if=/dev/zero of=big2 bs=1M count=300 status=none
+dd exit=153 size=104857600
+/bin/bash: line 1:     9 File size limit exceeded   (core dumped) truncate -s 100G sparse
+truncate exit=153
+-rw-rw-r--+ 1 1000 1000         0 Dec 17 12:43 big
+-rw-rw-r--+ 1 1000 1000 104857600 Dec 17 12:43 big2
+-rw-rw-r--+ 1 1000 1000         0 Dec 17 12:43 sparse
+== reading the use of 50 000 small files
+   ext4 pass 1: du -s = 196 MB in 80 ms; find counts 50000 files in 31 ms (creating them took 1518 ms)
+   ext4 pass 2: du -s = 196 MB in 80 ms; find counts 50000 files in 27 ms (creating them took 1518 ms)
+   removing them: 625 ms
+   tmpfs pass 1: du -s = 195 MB in 81 ms; find counts 50000 files in 21 ms (creating them took 555 ms)
+   tmpfs pass 2: du -s = 195 MB in 81 ms; find counts 50000 files in 24 ms (creating them took 555 ms)
+   removing them: 225 ms
+left behind: ls: cannot access '/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q9-disk': No such file or directory ls: cannot access '/tmp/m2b-C.GkpI/q9-disk': No such file or directory 

@@ -1,0 +1,26 @@
+== uncaught error at 3s: runner 563707 bwrap 563715 ppid 563707 unit m2bC-563707-1.scope; at 1.5s: 563715(bwrap) 563716(bwrap) 563717(bash) 563718(sleep)
+   at 5s (runner ended at 3s): runner gone alive: none unit: inactive
+== event loop ends at 3s: runner 569673 bwrap 569681 ppid 569673 unit m2bC-569673-1.scope; at 1.5s: 569681(bwrap) 569682(bwrap) 569683(bash) 569684(sleep)
+   at 5s (runner ended at 3s): runner gone alive: none unit: inactive
+== race: runner exit(0) 5 ms after start, scope: at 2s alive: 576043(bwrap) 576044(bwrap) 576045(bash) 576046(sleep) unit: active
+   (cleanup: killed 576043(bwrap))
+   (cleanup: killed 576044(bwrap))
+   (cleanup: killed 576045(bash))
+   (cleanup: killed 576046(sleep))
+== race: runner kill -9 5 ms after start, scope: at 2s alive: 579345(bwrap) 579346(bwrap) 579347(bash) 579348(sleep) unit: active
+   (cleanup: killed 579345(bwrap))
+   (cleanup: killed 579346(bwrap))
+   (cleanup: killed 579347(bash))
+   (cleanup: killed 579348(sleep))
+== race: runner exit(0) 20 ms after start, scope: at 2s alive: 583584(bwrap) 583585(bwrap) 583586(bash) 583587(sleep) unit: active
+   (cleanup: killed 583584(bwrap))
+   (cleanup: killed 583585(bwrap))
+   (cleanup: killed 583586(bash))
+   (cleanup: killed 583587(sleep))
+== race: runner kill -9 20 ms after start, scope: at 2s alive: none unit: inactive
+== race: runner exit(0) 60 ms after start, scope: at 2s alive: none unit: inactive
+== race: runner kill -9 60 ms after start, scope: at 2s alive: none unit: inactive
+== race: runner exit(0) 150 ms after start, scope: at 2s alive: none unit: inactive
+== race: runner kill -9 150 ms after start, scope: at 2s alive: none unit: inactive
+== race: runner kill -9 5 ms after start, direct: at 2s alive: none unit: n/a
+== race: runner exit(0) 5 ms after start, direct: at 2s alive: none unit: n/a

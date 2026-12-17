@@ -1,0 +1,353 @@
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506701/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/509753/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/509754/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/509788/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/509967/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/509968/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/509983/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/509995/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/509996/cmdline: No such file or directory
+== runner kill -9: runner 508393, launched bwrap 508401 (ppid 508393), unit m2bC-508393-1.scope, sleep-3311 before: 508401(bwrap) 508402(bwrap) 508403(bash) 508404(sleep)
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 12: 508393 Killed                     node "$C/q3-kid.mjs" $mode $n $launch
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506878/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506888/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506889/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506890/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506892/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506893/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506894/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506895/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506897/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506898/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506899/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506900/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506901/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506902/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506903/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506904/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506905/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506906/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506907/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506908/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506909/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506910/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506911/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506912/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506913/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506914/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506915/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506916/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506917/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506918/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506919/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506920/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506921/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506922/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506923/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506924/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506925/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506926/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506927/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506928/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506929/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506930/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506931/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506932/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506933/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506934/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506935/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506936/cmdline: No such file or directory
+   +1s alive: none  runner: gone  unit: inactive
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/513865/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/513866/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/513871/cmdline: No such file or directory
+   +4s alive: none  unit: inactive
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506156/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506168/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/506183/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/510534/cmdline: No such file or directory
+== runner SIGTERM: runner 517652, launched bwrap 517673 (ppid 517652), unit m2bC-517652-1.scope, sleep-3312 before: 517673(bwrap) 517676(bwrap) 517682(bash) 517683(sleep)
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/508010/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/517528/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/517559/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/517562/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518654/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518655/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518657/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518659/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518661/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518663/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518664/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518665/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518667/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518668/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518669/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518671/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518672/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518673/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518676/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518678/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518679/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518681/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518682/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518683/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518684/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518686/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518687/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518689/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518690/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518693/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518694/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518695/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518697/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518698/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518699/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518700/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518701/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518703/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518705/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518706/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518707/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518708/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518709/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518710/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518711/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518713/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518715/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518716/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518717/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/520234/cmdline: No such file or directory
+   +1s alive: none  runner: gone  unit: inactive
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/515935/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/516984/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/522088/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/522089/cmdline: No such file or directory
+   +4s alive: none  unit: inactive
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/517952/cmdline: No such file or directory
+file:///home/dxb/DxB%20Global%20OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kid.mjs:13
+if (mode.startsWith("throw")) setTimeout(() => { throw new Error("planned uncaught error"); }, 1000);
+                                                 ^
+
+Error: planned uncaught error
+    at Timeout._onTimeout (file:///home/dxb/DxB%20Global%20OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kid.mjs:13:56)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+
+Node.js v22.23.3
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525480/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525597/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525598/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525631/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525705/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525706/cmdline: No such file or directory
+== runner uncaught error: runner 525357, launched bwrap 525365 (ppid ), unit m2bC-525357-1.scope, sleep-3313 before: none
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525373/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/527676/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/527699/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/527727/cmdline: No such file or directory
+   +1s alive: none  runner: gone  unit: inactive
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525414/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525424/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525425/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525426/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525428/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525429/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525430/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525431/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525433/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525434/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525435/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525437/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525438/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525439/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525440/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525441/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525442/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525443/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525444/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525445/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525446/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525447/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525448/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525449/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525450/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525451/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525452/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525453/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525454/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525455/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525456/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525457/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525458/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525459/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525460/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525461/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525462/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525463/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525464/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525465/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525466/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525467/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525468/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525469/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525470/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525471/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525472/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/525473/cmdline: No such file or directory
+   +4s alive: none  unit: inactive
+== runner event loop ends: runner 534800, launched bwrap 534808 (ppid 2508), unit m2bC-534800-1.scope, sleep-3314 before: 534808(bwrap) 534809(bwrap) 534810(bash) 534811(sleep)
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518560/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518616/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518733/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/518779/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/520345/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/520346/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/520355/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/520357/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/520358/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/520359/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/520360/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/529215/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/529266/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/529342/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/529380/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/529946/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/530101/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/530807/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/530857/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/530895/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/530992/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/531001/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/531025/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/531110/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/531288/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/531292/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/531363/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/531378/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/531379/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/531380/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/531381/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/531382/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/531384/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/531385/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/531386/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/531387/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/531388/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/531389/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/531390/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/536809/cmdline: No such file or directory
+   +1s alive: 534808(bwrap) 534809(bwrap) 534810(bash) 534811(sleep)  runner: gone  unit: active
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/537092/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/537123/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/537334/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539230/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539232/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539233/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539235/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539236/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539237/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539239/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539240/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539241/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539243/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539244/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539245/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539246/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539248/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539249/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539250/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539252/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539253/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539254/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539255/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539257/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539258/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539259/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539260/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539262/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539263/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539264/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539266/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539267/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539268/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539269/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539270/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539271/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539272/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539273/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539274/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539275/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539276/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539277/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539278/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539279/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539280/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539281/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539282/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539284/cmdline: No such file or directory
+   +4s alive: 534808(bwrap) 534809(bwrap) 534810(bash) 534811(sleep)  unit: active
+   (cleanup: killed 534808(bwrap))
+   (cleanup: killed 534809(bwrap))
+   (cleanup: killed 534810(bash))
+   (cleanup: killed 534811(sleep))
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/537046/cmdline: No such file or directory
+== CONTROL no die-with-parent, kill -9: runner 542860, launched bwrap 542868 (ppid 542860), unit m2bC-542860-1.scope, sleep-3315 before: 542868(bwrap) 542869(bwrap) 542870(bash) 542871(sleep)
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 12: 542860 Killed                     node "$C/q3-kid.mjs" $mode $n $launch
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/491108/cmdline: No such file or directory
+   +1s alive: 542868(bwrap) 542869(bwrap) 542870(bash) 542871(sleep)  runner: gone  unit: active
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/546976/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/546999/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/547026/cmdline: No such file or directory
+   +4s alive: 542868(bwrap) 542869(bwrap) 542870(bash) 542871(sleep)  unit: active
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/543183/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/550170/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/550182/cmdline: No such file or directory
+   (cleanup: killed 542868(bwrap))
+   (cleanup: killed 542869(bwrap))
+   (cleanup: killed 542870(bash))
+   (cleanup: killed 542871(sleep))
+== direct form, kill -9 (B's): runner 552415, launched bwrap 552423 (ppid 552415), unit -, sleep-3316 before: 552423(bwrap) 552424(bwrap) 552425(bash) 552426(sleep)
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 12: 552415 Killed                     node "$C/q3-kid.mjs" $mode $n $launch
+   +1s alive: none  runner: gone  unit: n/a
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539194/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539218/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539293/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539309/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539544/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539545/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539547/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539548/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539549/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539550/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/539551/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/548562/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/548612/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/548687/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/548725/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/549262/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/549464/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/550157/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/550209/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/550291/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/550359/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/550469/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/550519/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/550666/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/551565/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/551581/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/552169/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/552170/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/552195/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/552196/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/552197/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/552201/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/552202/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/552203/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/552205/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/552207/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/552234/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/552236/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/556242/cmdline: No such file or directory
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/556265/cmdline: No such file or directory
+   +4s alive: none  unit: n/a
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/C/q3-kill.sh: line 5: /proc/558488/cmdline: No such file or directory
