@@ -71,3 +71,7 @@ construction's sessions and their hands, the two blind auditors' command-line ru
 (the film tool, the studio's recipes, the site and video tools and their tests) and the scripts under `scripts/`.
 The studios' production tools are named in their own rows (B43, B84), where each is weighed with its paid twin
 as the fallback.
+
+Shared writing skill, 2026-12-18. Humanizer 5.0.0 (MIT, [source](https://github.com/blader/humanizer/tree/a7d8ee075f06e624024beac0d4485b179a5e16ab)) edits client replies for specificity and natural wording. One local copy serves Claude and Astra. See [B84](../board/rows/B84.md) for the office trial.
+
+H7 local voice rehearsal, 2026-12-18. Reuse the workstation's faster-whisper 1.2.1 with the cached Systran faster-whisper-small model (536b0662742c02347bc0e980a01041f333bce120), CPU int8 and local files only. Transcribe a supplied, bounded test attachment without recording the microphone or calling a service. See the [sales desk](../work/jobs/20261217-teklif-ve-site-paketi/sales-desk/SKILL.md).

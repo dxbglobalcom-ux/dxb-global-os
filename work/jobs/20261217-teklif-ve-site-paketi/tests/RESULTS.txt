@@ -1,0 +1,62 @@
+Python 3.14.4
+python3 -B -m unittest discover -s work/jobs/20261217-teklif-ve-site-paketi/tests -v
+test_bad_rows (test_learn.OutcomeTests.test_bad_rows) ... ok
+test_horizon_and_optional_uptake (test_learn.OutcomeTests.test_horizon_and_optional_uptake) ... ok
+test_no_claim_of_actual_profit_before_reconciliation (test_learn.OutcomeTests.test_no_claim_of_actual_profit_before_reconciliation) ... ok
+test_no_observations (test_learn.OutcomeTests.test_no_observations) ... ok
+test_summary (test_learn.OutcomeTests.test_summary) ... ok
+test_bad_catalog_shapes_source_and_duplicates (test_offer.OfferTests.test_bad_catalog_shapes_source_and_duplicates) ... ok
+test_base_only_and_no_recurring_spend (test_offer.OfferTests.test_base_only_and_no_recurring_spend) ... ok
+test_below_floor_or_below_cost_each_prevents_offer (test_offer.OfferTests.test_below_floor_or_below_cost_each_prevents_offer) ... ok
+test_dates_are_inclusive_and_all_drafts_stay_offline (test_offer.OfferTests.test_dates_are_inclusive_and_all_drafts_stay_offline) ... ok
+test_filter_before_cap_and_do_not_repeat (test_offer.OfferTests.test_filter_before_cap_and_do_not_repeat) ... ok
+test_invalid_even_if_both_sides_agree (test_offer.OfferTests.test_invalid_even_if_both_sides_agree) ... ok
+test_invalid_or_expired_dates (test_offer.OfferTests.test_invalid_or_expired_dates) ... ok
+test_minor_units_only_even_when_python_accepts_boolean_as_int (test_offer.OfferTests.test_minor_units_only_even_when_python_accepts_boolean_as_int) ... ok
+test_missing_fields_never_default_to_permission (test_offer.OfferTests.test_missing_fields_never_default_to_permission) ... ok
+test_monthly_primary_is_not_hardcoded_to_web (test_offer.OfferTests.test_monthly_primary_is_not_hardcoded_to_web) ... ok
+test_no_internal_fields_in_customer_projection (test_offer.OfferTests.test_no_internal_fields_in_customer_projection) ... ok
+test_no_screen_clearance_no_offer (test_offer.OfferTests.test_no_screen_clearance_no_offer) ... ok
+test_unavailable_primary_and_invalid_item_data (test_offer.OfferTests.test_unavailable_primary_and_invalid_item_data) ... ok
+test_whole_holding_one_offer (test_offer.OfferTests.test_whole_holding_one_offer) ... ok
+test_wrong_identity_currency_or_scope (test_offer.OfferTests.test_wrong_identity_currency_or_scope) ... ok
+test_zero_is_valid_and_floor_is_inclusive (test_offer.OfferTests.test_zero_is_valid_and_floor_is_inclusive) ... ok
+test_cross_seller_order_and_multiple_hits (test_portfolio.PortfolioTests.test_cross_seller_order_and_multiple_hits) ... ok
+test_eligibility_before_suggesting (test_portfolio.PortfolioTests.test_eligibility_before_suggesting) ... ok
+test_held_main_is_never_sellable (test_portfolio.PortfolioTests.test_held_main_is_never_sellable) ... ok
+test_invalid_directory_and_conflicting_ids (test_portfolio.PortfolioTests.test_invalid_directory_and_conflicting_ids) ... ok
+test_missing_fields_and_invalid_controls (test_portfolio.PortfolioTests.test_missing_fields_and_invalid_controls) ... ok
+test_new_kind_and_company_are_data (test_portfolio.PortfolioTests.test_new_kind_and_company_are_data) ... ok
+test_opt_out_and_exact_matching (test_portfolio.PortfolioTests.test_opt_out_and_exact_matching) ... ok
+test_bad_catalogue (test_portfolio_pricing.PortfolioPricing.test_bad_catalogue) ... ok
+test_embargo_and_unavailable_bundle (test_portfolio_pricing.PortfolioPricing.test_embargo_and_unavailable_bundle) ... ok
+test_entire_trial_directory_as_main (test_portfolio_pricing.PortfolioPricing.test_entire_trial_directory_as_main) ... ok
+test_only_dated_trial_directory (test_portfolio_pricing.PortfolioPricing.test_only_dated_trial_directory) ... ok
+test_private_review_missing_or_disagreeing_terms (test_portfolio_pricing.PortfolioPricing.test_private_review_missing_or_disagreeing_terms) ... ok
+test_publishing (test_portfolio_pricing.PortfolioPricing.test_publishing) ... ok
+test_seller_conflict (test_portfolio_pricing.PortfolioPricing.test_seller_conflict) ... ok
+test_trial_cli (test_portfolio_pricing.PortfolioPricing.test_trial_cli) ... ok
+test_unknown_earning_method (test_portfolio_pricing.PortfolioPricing.test_unknown_earning_method) ... ok
+test_conflict_blocks_the_whole_draft (test_requested.RequestedTests.test_conflict_blocks_the_whole_draft) ... ok
+test_direct_requests_before_any_cross_sell (test_requested.RequestedTests.test_direct_requests_before_any_cross_sell) ... ok
+test_included_requests_cost_nothing_extra (test_requested.RequestedTests.test_included_requests_cost_nothing_extra) ... ok
+test_one_offer_and_explicit_rehearsal_label (test_requested.RequestedTests.test_one_offer_and_explicit_rehearsal_label) ... ok
+test_two_required_services_share_a_component (test_requested.RequestedTests.test_two_required_services_share_a_component) ... ok
+test_customer_cli (test_requested.WorksheetChecks.test_customer_cli) ... ok
+test_internal (test_requested.WorksheetChecks.test_internal) ... ok
+test_invalid_basis_or_unsupported_proof (test_requested.WorksheetChecks.test_invalid_basis_or_unsupported_proof) ... ok
+test_duration_cap_below_size_limit (test_voice.VoiceTests.test_duration_cap_below_size_limit) ... ok
+test_invalid_audio (test_voice.VoiceTests.test_invalid_audio) ... ok
+test_link_to_valid_order_is_refused (test_voice.VoiceTests.test_link_to_valid_order_is_refused) ... ok
+test_local_files_only (test_voice.VoiceTests.test_local_files_only) ... ok
+test_missing_argument (test_voice.VoiceTests.test_missing_argument) ... ok
+test_missing_file (test_voice.VoiceTests.test_missing_file) ... ok
+test_ogg_opus_inquiry (test_voice.VoiceTests.test_ogg_opus_inquiry) ... ok
+test_silence_never_becomes_a_request (test_voice.VoiceTests.test_silence_never_becomes_a_request) ... ok
+test_size_cap_on_short_recording (test_voice.VoiceTests.test_size_cap_on_short_recording) ... ok
+test_synthetic_order_requires_confirmation (test_voice.VoiceTests.test_synthetic_order_requires_confirmation) ... ok
+
+----------------------------------------------------------------------
+Ran 55 tests in 6.884s
+
+OK

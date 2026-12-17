@@ -1,0 +1,10 @@
+{
+  "source": "trial",
+  "currency": "EUR",
+  "horizon": "2026-12",
+  "records": [
+    {"id": 1, "state": "win", "reason": "fit", "offered": ["shop", "film"], "optional": ["film"], "sold": ["shop", "film"], "proof": "shoe-demo", "proof_kind": "demo", "reconciled": true, "net_profit": 10000, "forecast_profit": {"once": 15000}, "model_calls": 2, "model_cost": 0},
+    {"id": 2, "state": "loss", "reason": "price", "offered": ["site", "film"], "optional": ["film"], "sold": [], "proof": "film-demo", "proof_kind": "concept", "reconciled": true, "net_profit": -100, "forecast_profit": {"once": 10000}, "model_calls": 2},
+    {"id": 3, "state": "open", "reason": "unknown", "offered": ["site", "care"], "optional": ["care"], "sold": [], "proof": null, "proof_kind": null, "reconciled": false, "net_profit": null, "forecast_profit": {"month": 8000}}
+  ]
+}

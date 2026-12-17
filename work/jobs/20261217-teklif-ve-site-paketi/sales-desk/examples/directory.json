@@ -1,0 +1,20 @@
+{"source":"trial","valid_from":"2026-12-01","valid_until":"2026-12-31","rows":[
+  {"id":"lead-site","seller":"demo","office":"Local leads","kind":"site-rental","markets":["DE"],"tags":["local-enquiries"],"ready":true},
+  {"id":"directory","seller":"demo","office":"Directories","kind":"listing","markets":["DE"],"tags":["local-enquiries","listing"],"ready":true},
+  {"id":"guide","seller":"demo","office":"Publishing","kind":"digital-product","markets":["DE","GB"],"tags":["training-guide"],"ready":true},
+  {"id":"sponsor","seller":"publisher","office":"Channels","kind":"sponsorship","markets":["DE"],"tags":["sponsor-placement"],"ready":true},
+  {"id":"shop","seller":"demo","office":"Web","kind":"project","markets":["DE"],"tags":["online-checkout"],"ready":true},
+  {"id":"site","seller":"demo","office":"Web","kind":"project","markets":["DE"],"tags":["company-page"],"ready":true},
+  {"id":"booking","seller":"demo","office":"Web","kind":"project","markets":["DE"],"tags":["booking"],"ready":true},
+  {"id":"film","seller":"demo","office":"Media","kind":"production","markets":["DE"],"tags":["launch-video"],"ready":true},
+  {"id":"photos","seller":"demo","office":"Media","kind":"production","markets":["DE"],"tags":["missing-product-images"],"ready":true},
+  {"id":"ads","seller":"demo","office":"Advertising","kind":"monthly-management","markets":["DE"],"tags":["paid-campaign"],"ready":true},
+  {"id":"care","seller":"demo","office":"Web","kind":"support","markets":["DE"],"tags":["ongoing-care"],"ready":true},
+  {"id":"search","seller":"demo","office":"Web","kind":"editorial","markets":["DE"],"tags":["ongoing-search"],"ready":true},
+  {"id":"reception","seller":"demo","office":"Customer desk","kind":"per-appointment","markets":["DE"],"tags":["missed-calls"],"ready":true},
+  {"id":"dub","seller":"demo","office":"Localisation","kind":"dubbing","markets":["DE","GB"],"tags":["local-voice"],"ready":true},
+  {"id":"office","seller":"demo","office":"Digital office","kind":"subscription","markets":["DE"],"tags":["hosted-office"],"ready":false},
+  {"id":"bags","seller":"outlet-example","office":"Trade","kind":"goods","markets":["DE"],"tags":["bags"],"ready":true},
+  {"id":"rights","seller":"demo","office":"Publishing","kind":"licence","markets":["DE","GB"],"tags":["team-rights"],"ready":true},
+  {"id":"course","seller":"demo","office":"Training","kind":"workshop","markets":["GB"],"tags":["training"],"ready":true}
+]}

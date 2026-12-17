@@ -1,0 +1,180 @@
+{
+  "company": "demo",
+  "market": "DE",
+  "currency": "EUR",
+  "source": "trial",
+  "valid_until": "2026-12-31",
+  "items": [
+    {
+      "id": "site",
+      "title": "Single-language company site, up to five pages",
+      "office": "Web",
+      "price": 150000,
+      "cost": 73000,
+      "floor": 110000,
+      "period": "once",
+      "triggers": [],
+      "includes": [],
+      "available": true,
+      "proof": null,
+      "proof_kind": null
+    },
+    {
+      "id": "shop",
+      "title": "Single-language store with size selection, cart and checkout, up to 20 styles",
+      "office": "Web",
+      "price": 310000,
+      "cost": 145000,
+      "floor": 220000,
+      "period": "once",
+      "triggers": [],
+      "includes": [],
+      "available": true,
+      "proof": "shoe-demo",
+      "proof_kind": "demo"
+    },
+    {
+      "id": "booking",
+      "title": "Appointment site with availability, booking and confirmation",
+      "office": "Web",
+      "price": 210000,
+      "cost": 93000,
+      "floor": 150000,
+      "period": "once",
+      "triggers": [],
+      "includes": [],
+      "available": true,
+      "proof": null,
+      "proof_kind": null
+    },
+    {
+      "id": "photos",
+      "title": "Two product images per style, up to 20 styles",
+      "office": "Media",
+      "price": 65000,
+      "cost": 32000,
+      "floor": 48000,
+      "period": "once",
+      "triggers": [
+        "missing-product-images"
+      ],
+      "includes": [],
+      "available": true,
+      "proof": null,
+      "proof_kind": null
+    },
+    {
+      "id": "film",
+      "title": "One 15-second vertical product film",
+      "office": "Media",
+      "price": 80000,
+      "cost": 41000,
+      "floor": 60000,
+      "period": "once",
+      "triggers": [
+        "launch-video"
+      ],
+      "includes": [],
+      "available": true,
+      "proof": "film-demo",
+      "proof_kind": "concept"
+    },
+    {
+      "id": "ads",
+      "title": "Manage one campaign, media spend excluded",
+      "office": "Advertising",
+      "price": 42000,
+      "cost": 20500,
+      "floor": 31000,
+      "period": "month",
+      "triggers": [
+        "paid-campaign"
+      ],
+      "includes": [],
+      "available": true,
+      "proof": null,
+      "proof_kind": null
+    },
+    {
+      "id": "care",
+      "title": "Maintenance, weekly backup and monthly restore test",
+      "office": "Web",
+      "price": 16000,
+      "cost": 8000,
+      "floor": 12000,
+      "period": "month",
+      "triggers": [
+        "ongoing-care"
+      ],
+      "includes": [],
+      "available": true,
+      "proof": null,
+      "proof_kind": null
+    },
+    {
+      "id": "search",
+      "title": "Monthly search review and two new articles",
+      "office": "Web",
+      "price": 46000,
+      "cost": 23000,
+      "floor": 33000,
+      "period": "month",
+      "triggers": [
+        "ongoing-search"
+      ],
+      "includes": [],
+      "available": true,
+      "proof": null,
+      "proof_kind": null
+    },
+    {
+      "id": "guide",
+      "title": "Digital guide, one copy",
+      "office": "Publishing",
+      "price": 4000,
+      "cost": 1000,
+      "floor": 2500,
+      "period": "once",
+      "triggers": [
+        "training-guide"
+      ],
+      "includes": [],
+      "available": true,
+      "proof": null,
+      "proof_kind": null
+    },
+    {
+      "id": "rights",
+      "title": "Distribution licence, up to ten named readers",
+      "office": "Publishing",
+      "price": 14000,
+      "cost": 3500,
+      "floor": 10000,
+      "period": "once",
+      "triggers": [
+        "team-rights"
+      ],
+      "includes": [],
+      "available": true,
+      "proof": null,
+      "proof_kind": null
+    },
+    {
+      "id": "dub",
+      "title": "German narration of one two-minute companion video, subject to rights",
+      "office": "Localisation",
+      "price": 24000,
+      "cost": 11500,
+      "floor": 19000,
+      "period": "once",
+      "triggers": [
+        "local-voice"
+      ],
+      "includes": [],
+      "available": true,
+      "proof": null,
+      "proof_kind": null
+    }
+  ],
+  "tax_basis": "net_excluding_tax"
+}

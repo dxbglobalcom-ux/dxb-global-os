@@ -1,0 +1,5 @@
+{
+  "company":"demo","market":"DE","currency":"EUR","as_of":"2026-12-18",
+  "channel":"direct","scope":"One German store for 12 shoe styles. Photos supplied, launch video missing. Client explicitly asks us to manage a paid campaign.",
+  "screen":"clear","main":"shop","required":["ads"],"extras":true,"needs":["launch-video","paid-campaign"],"exclude":["photos"]
+}

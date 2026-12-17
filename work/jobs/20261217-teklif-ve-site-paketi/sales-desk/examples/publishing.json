@@ -1,0 +1,6 @@
+{
+  "company":"demo","market":"DE","currency":"EUR","as_of":"2026-12-18",
+  "channel":"direct","scope":"Digital guide for a ten-person team with distribution rights. Buyer may need a German narration.",
+  "screen":"clear","main":"guide","required":["rights"],"extras":true,
+  "needs":["team-rights","local-voice","training","hosted-office"],"exclude":[]
+}
