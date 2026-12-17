@@ -1,0 +1,221 @@
+// Exercise the real pre-commit hook in a disposable repository. In particular,
+// git commit --only supplies a temporary index that differs from the user's.
+import { spawnSync } from "node:child_process";
+import {
+  copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync,
+  rmSync, symlinkSync, writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+
+const checkout = join(import.meta.dirname, "../../..");
+const generator = "tools/scripts/governance/sync-codex-mirror.sh";
+const guard = "tools/scripts/governance/check-staged-mirror.py";
+const hook = "tools/scripts/hooks/pre-commit";
+const source = ".claude/skills/example/SKILL.md";
+const mirror = ".agents/skills/example/SKILL.md";
+const scratch: string[] = [];
+
+afterEach(() => {
+  for (const dir of scratch.splice(0)) rmSync(dir, { recursive: true, force: true });
+});
+
+function fixture() {
+  const home = mkdtempSync(join(tmpdir(), "staged mirror "));
+  scratch.push(home);
+  const cwd = join(home, "repo");
+  const path = (file: string) => join(cwd, file);
+  const read = (file: string) => readFileSync(path(file), "utf8");
+  function write(file: string, text: string, mode = 0o644) {
+    mkdirSync(dirname(path(file)), { recursive: true });
+    writeFileSync(path(file), text, { mode });
+  }
+  function run(program: string, ...args: string[]) {
+    // Never inherit the outer commit's GIT_DIR, GIT_INDEX_FILE or hooks path.
+    const result = spawnSync(program, args, {
+      cwd, encoding: "utf8",
+      env: { HOME: home, TMPDIR: home, PATH: process.env.PATH, GIT_CONFIG_NOSYSTEM: "1" },
+    });
+    if (result.error) throw result.error;
+    return result;
+  }
+  function git(...args: string[]) {
+    const result = run("git", ...args);
+    expect(result.status, result.stderr).toBe(0);
+    return result.stdout;
+  }
+  function blocked(...paths: string[]) {
+    const head = git("rev-parse", "HEAD");
+    const staged = git("write-tree");
+    const result = run("git", "commit", "-qm", "attempt", ...(paths.length ? ["--only", "--", ...paths] : []));
+    expect(result.status, result.stderr).toBe(1);
+    expect(git("rev-parse", "HEAD")).toBe(head);
+    expect(git("write-tree")).toBe(staged);
+    return result.stderr + result.stdout;
+  }
+
+  write(".claude/CLAUDE.md", "# Core\n");
+  write(source, "Read .claude/CLAUDE.md\n");
+  write(".claude/skills/other/SKILL.md", "Other\n");
+  write(".claude/hooks/order.sh", "#!/bin/sh\nexit 0\n", 0o755);
+  write("unrelated", "original\n");
+  // Only the other gates are stand-ins, all confined to the scratch home.
+  write("../.local/bin/gitleaks", "#!/bin/sh\nexit 0\n", 0o755);
+  write("tools/scripts/hooks/file-size-ratchet.mjs", "");
+  write("tools/tests/hooks/opening-budget.ts", "");
+  mkdirSync(dirname(path(generator)), { recursive: true });
+  for (const file of [generator, hook]) copyFileSync(join(checkout, file), path(file));
+  // A missing guard should fail at the hook, not during fixture setup.
+  if (existsSync(join(checkout, guard))) copyFileSync(join(checkout, guard), path(guard));
+  git("init", "-q");
+  git("config", "user.name", "Mirror test");
+  git("config", "user.email", "mirror@example.invalid");
+  const made = run("bash", generator);
+  expect(made.status, made.stderr).toBe(0);
+  git("add", ".");
+  git("commit", "-qm", "clean mirror");
+  git("config", "core.hooksPath", dirname(hook));
+  return { path, read, write, git, blocked };
+}
+
+describe("staged Codex mirror", () => {
+  it("does not invoke the guard for an unrelated commit with a local source edit", () => {
+    const { write, read, path, git } = fixture();
+    rmSync(path(guard), { force: true });
+    write(source, "local revision\n");
+    write("unrelated", "new revision\n");
+    git("add", "unrelated");
+    git("commit", "-qm", "unrelated");
+    expect(git("show", "HEAD:unrelated")).toBe("new revision\n");
+    expect(read(mirror)).toBe("Read AGENTS.md\n");
+  });
+
+  it("blocks a stale source, repairs only the clean worktree mirror and permits an explicit retry", () => {
+    const { write, read, git, blocked } = fixture();
+    write(source, "See .claude/skills/example/\n");
+    write("unrelated", "another writer\n");
+    git("add", source, "unrelated");
+    expect(blocked()).toContain(mirror);
+    expect(read(mirror)).toBe("See .agents/skills/example/\n");
+    expect(git("show", ":" + mirror)).toBe("Read AGENTS.md\n");
+    git("commit", "-qm", "pair", "--only", "--", source, mirror);
+    expect(git("show", "HEAD:" + mirror)).toBe(read(mirror));
+    expect(git("diff", "--cached", "--name-only")).toBe("unrelated\n");
+  });
+
+  it("checks the commit's temporary index even when both the ordinary index and worktree match", () => {
+    const { write, git, blocked } = fixture();
+    write(source, "new\n");
+    write(mirror, "new\n");
+    git("add", source, mirror);
+    expect(blocked(source)).toContain(mirror);
+    git("commit", "-qm", "both");
+    expect(git("show", "HEAD:" + mirror)).toBe("new\n");
+  });
+
+  it("uses the staged generator for the core and leaves an unrelated local mirror edit alone", () => {
+    const { read, write, git, blocked } = fixture();
+    write(generator, read(generator) + "\necho 'new banner' >> AGENTS.md\n");
+    write(mirror, "local edit\n");
+    git("add", generator);
+    expect(blocked()).toContain("AGENTS.md");
+    expect(read("AGENTS.md")).toContain("new banner");
+    expect(read(mirror)).toBe("local edit\n");
+  });
+
+  it("permits matching staged files while preserving a later unstaged source revision", () => {
+    const { read, write, git } = fixture();
+    write(source, "first\n");
+    write(mirror, "first\n");
+    git("add", source, mirror);
+    write(source, "second\n");
+    git("commit", "-qm", "first pair");
+    expect(git("show", "HEAD:" + source)).toBe("first\n");
+    expect(git("show", "HEAD:" + mirror)).toBe("first\n");
+    expect(read(source)).toBe("second\n");
+    expect(read(mirror)).toBe("first\n");
+  });
+
+  it.each([
+    [".claude/CLAUDE.md", "AGENTS.md"],
+    [".claude/hooks/order.sh", ".codex/hooks/order.sh"],
+    [".claude/skills/example/nested/page.md", ".agents/skills/example/nested/page.md"],
+  ])("detects a change to %s alone and prepares its counterpart", (input, output) => {
+    const { read, write, git, blocked } = fixture();
+    write(input, "See .claude/CLAUDE.md\n");
+    git("add", input);
+    expect(blocked()).toContain(output);
+    expect(read(output)).toContain("See AGENTS.md\n");
+  });
+
+  it("updates the core and names both ends of a renamed hook, including a space", () => {
+    const { read, write, git, path, blocked } = fixture();
+    const oldHook = ".codex/hooks/order.sh";
+    const newHook = ".codex/hooks/new order.sh";
+    git("mv", ".claude/hooks/order.sh", ".claude/hooks/new order.sh");
+    write(".claude/CLAUDE.md", "Run .claude/hooks/new order.sh\n");
+    git("add", ".claude/CLAUDE.md");
+    const output = blocked();
+    for (const file of ["AGENTS.md", oldHook, newHook]) expect(output).toContain(file);
+    expect(read("AGENTS.md")).toContain("Run .codex/hooks/new order.sh\n");
+    expect(existsSync(path(oldHook))).toBe(false);
+    expect(read(newHook)).toBe("#!/bin/sh\nexit 0\n");
+    expect(lstatSync(path(newHook)).mode & 0o100).toBe(0o100);
+    git("add", "AGENTS.md", oldHook, newHook);
+    git("commit", "-qm", "rename pair");
+  });
+
+  it("catches a source moved out of the watched paths even with rename detection", () => {
+    const { git, path, blocked } = fixture();
+    git("mv", source, "archived.md");
+    expect(blocked()).toContain(mirror);
+    expect(existsSync(path(mirror))).toBe(false);
+  });
+
+  it("refuses a staged mirror edit without erasing it or a later worktree edit", () => {
+    const { write, read, git, blocked } = fixture();
+    write(mirror, "staged edit\n");
+    git("add", mirror);
+    expect(blocked()).toContain(mirror);
+    expect(read(mirror)).toBe("staged edit\n");
+    write(mirror, "later edit\n");
+    expect(blocked()).toContain(mirror);
+    expect(read(mirror)).toBe("later edit\n");
+  });
+
+  it.each([source, mirror])("leaves a partially staged pair untouched when %s has a local edit", (file) => {
+    const { read, write, git, blocked } = fixture();
+    write(source, "staged revision\n");
+    git("add", source);
+    write(file, "later edit\n");
+    const before = [read(source), read(mirror)];
+    expect(blocked()).toContain(mirror);
+    expect([read(source), read(mirror)]).toEqual(before);
+  });
+
+  it("preserves an untracked file at a newly generated destination", () => {
+    const { read, write, git, blocked } = fixture();
+    const extra = ".agents/skills/example/nested/page.md";
+    write(".claude/skills/example/nested/page.md", "new page\n");
+    write(extra, "local page\n");
+    git("add", ".claude/skills/example/nested/page.md");
+    expect(blocked()).toContain(extra);
+    expect(read(extra)).toBe("local page\n");
+  });
+
+  it.each(["leaf", "directory"])("never follows a %s symlink even when its target matches HEAD", (kind) => {
+    const { read, write, git, path, blocked } = fixture();
+    const link = kind === "leaf" ? mirror : dirname(mirror);
+    const target = kind === "leaf" ? "../outside/SKILL.md" : "../outside";
+    const original = read(mirror);
+    write("../outside/SKILL.md", original);
+    rmSync(path(link), { recursive: true });
+    symlinkSync(path(target), path(link));
+    write(source, "new source\n");
+    git("add", source);
+    expect(blocked()).toContain(mirror);
+    expect(lstatSync(path(link)).isSymbolicLink()).toBe(true);
+    expect(read("../outside/SKILL.md")).toBe(original);
+  });
+});

@@ -41,6 +41,17 @@ if ! node "$(dirname "$0")/file-size-ratchet.mjs"; then
   exit 1
 fi
 
+# (2c) A shared rule and its generated copies travel in the same commit.
+# Include both ends of a move, even if one end is outside these trees.
+git diff --cached --quiet --no-renames -- .claude/CLAUDE.md .claude/skills \
+  ':(glob).claude/hooks/*.sh' AGENTS.md .agents/skills ':(glob).codex/hooks/*.sh' \
+  tools/scripts/governance/sync-codex-mirror.sh
+case $? in
+  0) ;;
+  1) python3 -I "$(dirname "$0")/../governance/check-staged-mirror.py" || exit 1 ;;
+  *) exit 1 ;;
+esac
+
 # (3) THE CLASS'S RULER RUNS BEFORE THE COMMIT — the CEO's ruling of 2026-09-15
 #     (ceo-approvals.json, `ruler-table-holding-wide-2026-09-15`): "every commit runs its
 #     class's ruler automatically — no ruler green, no commit". The research engine is a class
