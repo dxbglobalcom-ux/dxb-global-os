@@ -1,0 +1,12 @@
+✓ verify.test.ts (6 tests) 35173ms
+✓ 0022 preparation only, no 0023 profiles and no decision > Fresh instance  28503ms
+✓ 0022 preparation only, no 0023 profiles and no decision > Real chain and four logins  1152ms
+✓ 0022 preparation only, no 0023 profiles and no decision > B His own sign-in reaches the data service  3022ms
+✓ 0022 preparation only, no 0023 profiles and no decision > Actual graph through pick, merge, six checks and reader claim, distinct final false  305ms
+✓ 0022 preparation only, no 0023 profiles and no decision > Actual graph through pick, merge, six checks and reader claim, distinct final true  312ms
+✓ 0022 preparation only, no 0023 profiles and no decision > Instance down  1624ms
+Test Files  1 passed (1)
+Tests  6 passed (6)
+Duration  35.55s (transform 186ms, setup 0ms, collect 260ms, tests 35.17s, environment 0ms, prepare 33ms)
+INSTANCE_ABSENT
+exit=0

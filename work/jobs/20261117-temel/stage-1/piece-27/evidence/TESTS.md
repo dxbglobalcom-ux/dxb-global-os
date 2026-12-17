@@ -1,0 +1,18 @@
+# Piece 27 before implementation
+
+The independent test commit is `09f6d459`. It changes only the [tests](../../../../../../foundation/tests/outward/) and their [lock](../../../../../../foundation/locks/piece-27.json) and inventory. No migration or product code was installed. Synthetic inputs only. No real send.
+
+## What was observed
+
+- Starting at `25725dd7`, run `pnpm -s --dir foundation/tests exec vitest run --config vitest.config.ts --no-cache --allowOnly=false --retry=0 outward/` with the bench absent. The [first run](first-red.out) exited 1 in 396.80 s. 14 files, 216 steps, 43 passed including setup and cleanup, 173 failed. The old chain has 22 files and five vocabularies. Of the 173 failures, 148 stopped at the missing completion profiles and six at missing action requests. These failures establish the missing prerequisites only. Reach the individual assertions on 0023 before claiming the behaviour. The bench ended at `INSTANCE_ABSENT`.
+- At `31f89ead`, with the same database and foundation code, [rerun authority](authority-corrected.out) after replacing an invalid assumption about installer superuser rights. The negative fixture now uses the real engine login for both submission and the rollback and drops its scoped test helper. The 35 steps yielded the same 31 failures and four passes. The old chain still stops before the new helper. Check its restoration on 0023.
+- The scanner identified the Git blob id of a test fixture as a possible key. Its value matched `git hash-object` for that file. Renamed that fixture to `installation-bindings.ts`, updated its import and [reran installation](install-renamed.out). The same nine failures and four passes. Both reruns ended at `INSTANCE_ABSENT`. The two affected suites and the unchanged files account for the full frozen set. No blanket exception or scanner override.
+- `pnpm -s foundation:typecheck` exited 0. The unchecked-removal guard passed 24 cases. `pnpm -s foundation:lock piece-27 foundation/tests/outward` returned `LOCK_WRITTEN piece=piece-27 cases=216 protected=208`. The titles and multiplicities agree with Vitest collection. All 49 test files are in the protected set. No test is marked skipped or expected to fail.
+
+## Independent preparation controls
+
+Two temporary, cold, isolated 0022 controls exercised only the existing steps of the test fixture. They omitted the unavailable profile and commission rows, with no change to the checked-in tests or the chain. [Six steps](graph-control.out) reached the actual reader claim after a choice, merge and six positive checks in both the sample and distinct-final graphs. [Five more steps](history-control.out) exercised the scale setup with a real service writer. 200,000 decisions with 40 current entries took 67.698 s to prepare. The slice returned 52 rows in a rollback-only EXPLAIN ANALYZE at 68.723 ms and 400,144 measured visits across table and indexes. This control does not cover the new permission transaction.
+
+## Next proof
+
+Separate implementation writers start from the [contract](../SPEC.md) and locked tests. Resolve the specific refusal names and private interfaces left to the implementation against the contract. Keep historical 0022 doors and event types in the test fixtures when changed. Run the new chain from the anchor and 0022, regenerate types from the real catalogue, rebind the affected older tests and snapshots per the-chain §8 and prove `foundation:bench --only proof` before the code commit. Check the real decision under eight seconds, sustained contention, separate binary binds and log privacy. One bench. No live input. The code review and later pieces 28, 31 and 41 remain separate.

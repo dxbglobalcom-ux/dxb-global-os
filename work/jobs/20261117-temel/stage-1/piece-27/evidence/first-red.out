@@ -1,0 +1,406 @@
+base=25725dd798c58500be032789e161a1d845ebc7b9
+❯ outward/delivery-scale-on-a-fresh-instance.test.ts (6 tests | 2 failed) 34662ms
+✓ piece 27 — history and sustained contention > Fresh instance  28534ms
+✓ piece 27 — history and sustained contention > Real chain and four logins  1173ms
+✓ piece 27 — history and sustained contention > B His own sign-in reaches the data service  2920ms
+× piece 27 — history and sustained contention > I6 Forty healthy decisions across 200,000 records 108ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — history and sustained contention > I7 An unaffected prefix and twelve held jobs cannot starve the next stale head 93ms
+→ relation "os.completion_profiles" does not exist
+✓ piece 27 — history and sustained contention > Instance down  1578ms
+❯ outward/installation-on-a-fresh-instance.test.ts (13 tests | 9 failed) 35953ms
+✓ piece 27 — the installed chain > Fresh instance  28393ms
+✓ piece 27 — the installed chain > Real chain and four logins  1132ms
+× piece 27 — the installed chain > A Fresh application reaches the full snapshot and privileges, a second pass changes nothing 880ms
+→ expected { state: 'applied', applied: [], …(3) } to match object { state: 'applied', applied: [], …(2) }
+× piece 27 — the installed chain > A Installed seeds, chain ownership, reference rows, row security and protections 9ms
+→ expected [] to deeply equal [ 'action_handlers', …(21) ]
+× piece 27 — the installed chain > A Exact signatures, null defaults, closed helpers and effective privileges 8ms
+→ expected [ 'artifact_ask', …(19) ] to include 'action_request'
+× piece 27 — the installed chain > A Service connections cannot read or insert directly or call another role's door 6ms
+→ os_engine: expected error: relation "os.action_handlers" does… { …(15) } to match object { code: '42501', …(1) }
+× piece 27 — the installed chain > A The owner cannot update, delete or truncate even an empty kept table 7ms
+→ relation "os.action_rules" does not exist
+× piece 27 — the installed chain > A Exact versions, run, desk, approval, decision and receipt bindings and lookup indexes 6ms
+→ relation "os.action_handlers" does not exist
+✓ piece 27 — the installed chain > B His own sign-in reaches the data service  2979ms
+× piece 27 — the installed chain > A A probe cannot acquire a payload, a false release or a second classifier 130ms
+→ desk_read returns a slice_key for every row: expected undefined to deeply equal StringMatching{…}
+× piece 27 — the installed chain > A One missing delivery member, foreign identity, malformed digest or nonfinite clock stops the request 95ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — the installed chain > A Reference cannot silently remove the used handler or action word, including previous changes of that pass 454ms
+→ expected { state: 'pass-failed', …(4) } to match object { state: 'pass-failed', …(4) }
+✓ piece 27 — the installed chain > Instance down  1601ms
+❯ outward/installation-upgrade-on-a-fresh-instance.test.ts (5 tests | 2 failed) 35299ms
+✓ piece 27 — preserve a populated 0022, including historical choice and order rows > A Fresh instance at the unchanged seven-file anchor  28525ms
+✓ piece 27 — preserve a populated 0022, including historical choice and order rows > A Install the complete earlier chain through 0022 before any new functions  943ms
+✓ piece 27 — preserve a populated 0022, including historical choice and order rows > B His own sign-in reaches the data service  3029ms
+× piece 27 — preserve a populated 0022, including historical choice and order rows > A Each reserved class collides on an open job, an existing client gate without an ask remains legal 82ms
+→ 0023-the-outward-path.sql: expected undefined to be type of 'string'
+× piece 27 — preserve a populated 0022, including historical choice and order rows > A Refuse a release wait and stranded delivery, then preserve the original closed job and its history 1042ms
+→ expected { state: 'applied', applied: [], …(3) } to deeply equal { state: 'file-failed', …(3) }
+❯ outward/installation-without-the-bench.test.ts (5 tests | 3 failed) 16ms
+✓ piece 27 — installation files > A The complete file-22 fixture is independent of later schema, routine and reference additions 3ms
+✓ piece 27 — installation files > K The writer check sees nested SQL, quoted names and hidden copies but ignores readings and comments 5ms
+× piece 27 — installation files > A Only test is installed through reference, all five new event names occur exactly once 3ms
+→ expected null to deeply equal [ { slug: 'test' } ]
+× piece 27 — installation files > K Every trigger installed in 0023 has its full live definition before the functions pass 1ms
+→ 0023-the-outward-path.sql: expected undefined to be type of 'string'
+× piece 27 — installation files > K A single writer for each kept fact and no production receipt, ingress, case or policy writer 1ms
+→ expected [] to deeply equal [ '0023-the-outward-path.sql' ]
+❯ outward/installation-live-on-a-fresh-instance.test.ts (4 tests | 1 failed) 34780ms
+✓ piece 27 — retain the obligations of a real live 0022 job > A Fresh instance at the unchanged seven-file anchor  28372ms
+✓ piece 27 — retain the obligations of a real live 0022 job > A Install the complete earlier chain through 0022 before any new functions  957ms
+✓ piece 27 — retain the obligations of a real live 0022 job > B His own sign-in reaches the data service  2707ms
+× piece 27 — retain the obligations of a real live 0022 job > A L Only a reviewed one-to-one mapping installs, then a distinct check and use permit closure 972ms
+→ expected { state: 'applied', applied: [], …(3) } to deeply equal { state: 'file-failed', …(3) }
+✓ outward/authority-vectors.test.ts (2 tests) 2ms
+❯ outward/installation-blockers-on-a-fresh-instance.test.ts (5 tests | 2 failed) 36034ms
+✓ piece 27 — refuse incompatible file-22 questions before changing the schema > A Fresh instance at the unchanged seven-file anchor  28364ms
+✓ piece 27 — refuse incompatible file-22 questions before changing the schema > A Install the complete earlier chain through 0022 before any new functions  965ms
+✓ piece 27 — refuse incompatible file-22 questions before changing the schema > B His own sign-in reaches the data service  2947ms
+× piece 27 — refuse incompatible file-22 questions before changing the schema > A An old open screening question lacks its event binding, a real answer removes that obstacle 1012ms
+→ expected { state: 'applied', applied: [], …(3) } to deeply equal { state: 'file-failed', …(3) }
+× piece 27 — refuse incompatible file-22 questions before changing the schema > A An actual old approval ask has no sending, even after cancellation, and acquires no invented receipt 1020ms
+→ expected { state: 'applied', applied: [], …(3) } to deeply equal { state: 'file-failed', …(3) }
+❯ outward/installation-anchor-on-a-fresh-instance.test.ts (2 tests | 1 failed) 30831ms
+✓ piece 27 — direct upgrade from the empty anchor > A Fresh instance at the unchanged seven-file anchor  28415ms
+× piece 27 — direct upgrade from the empty anchor > A All files after the anchor in one run, old ledger and rows retained, both passes repeat exactly 729ms
+→ expected { state: 'applied', …(4) } to match object { Object (state, standing, ...) }
+✓ outward/delivery-copy.test.ts (1 test) 11ms
+❯ outward/authority-on-a-fresh-instance.test.ts (35 tests | 31 failed) 37748ms
+✓ piece 27 — authority, identity and atomic release > Fresh instance  28896ms
+✓ piece 27 — authority, identity and atomic release > Real chain and four logins  1156ms
+✓ piece 27 — authority, identity and atomic release > B His own sign-in reaches the data service  2960ms
+× piece 27 — authority, identity and atomic release > B7 Neither a missing locked rule nor a missing handler falls through to the harmless effect 108ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B10 Another client’s channel, a different seat and a substitute worker cannot speak for the owner 57ms
+→ relation "os.action_requests" does not exist
+× piece 27 — authority, identity and atomic release > B11 Only the owner gate may submit the reviewed version 95ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B8 Only the assigned sending-capable use counts despite another open use / reader 96ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B8 Only the assigned sending-capable use counts despite another open use / staff 95ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B8 Only the assigned sending-capable use counts despite another open use / manager 96ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B8 Only the assigned sending-capable use counts despite another open use / owner 96ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B9 A historical birth cannot replace a live recipient / authority 95ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B9 A historical birth cannot replace a live recipient / relationship 95ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B9 A historical birth cannot replace a live recipient / use 94ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B9 A historical birth cannot replace a live recipient / deal 93ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B9 A historical birth cannot replace a live recipient / erased 94ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B9 A historical birth cannot replace a live recipient / absent 95ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B1 G1 No file, no recipient and no release, one fixed machine effect survives worker end 121ms
+→ desk_read returns a slice_key for every row: expected undefined to deeply equal StringMatching{…}
+× piece 27 — authority, identity and atomic release > B2 Shape, isolation, unknown service, foreign opener, suspended actor / order 95ms
+→ relation "os.action_requests" does not exist
+× piece 27 — authority, identity and atomic release > B3 No new acts after run end, cancellation or engine replacement / order 94ms
+→ relation "os.action_requests" does not exist
+× piece 27 — authority, identity and atomic release > B2 Shape, isolation, unknown service, foreign opener, suspended actor / delivery 95ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B3 No new acts after run end, cancellation or engine replacement / delivery 93ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B2 Shape, isolation, unknown service, foreign opener, suspended actor / gate 94ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B3 No new acts after run end, cancellation or engine replacement / gate 110ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B4 Service logins cannot bypass the doors or sign in by setting claims 96ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > F4 B6 Multibyte route, real evidence and a misleading label still require the one exact release 46ms
+→ column "route_generation" does not exist
+× piece 27 — authority, identity and atomic release > F5 The head survives a stale base, another label, a prior answer and duplicate receipt 93ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > G2 One immutable signed answer, even after a lost reply / yes 94ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > G2 One immutable signed answer, even after a lost reply / no 92ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > G3 Each answer write can fail independently, including loss of identity after insertion 93ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B5 Sign-in removed while waiting ends both first decision and historical replay 93ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > F3 Two blocked engines, one normalized delivery and one question 94ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > G5 A cancelled call and a timed-out call leave a fresh question 93ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > G4 Eight real callers behind one decision / rollback 92ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > G4 Eight real callers behind one decision / commit 91ms
+→ relation "os.completion_profiles" does not exist
+✓ piece 27 — authority, identity and atomic release > Instance down  1600ms
+❯ outward/delivery-on-a-fresh-instance.test.ts (53 tests | 49 failed) 38710ms
+✓ piece 27 — exact deliveries > Fresh instance  28207ms
+✓ piece 27 — exact deliveries > Real chain and four logins  1167ms
+✓ piece 27 — exact deliveries > B His own sign-in reaches the data service  2940ms
+× piece 27 — exact deliveries > D1 One client, two concurrent deals and a later deal after the load shifts 112ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > D2 One mandatory round cannot borrow another check / none 101ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > D2 One mandatory round cannot borrow another check / wrong 96ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > D2 One mandatory round cannot borrow another check / partial 96ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > D2 One mandatory round cannot borrow another check / failed 95ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > D2 One mandatory round cannot borrow another check / lost 96ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > D3 Only the checked merge stands. Identical bytes under a later number require new checks 95ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > D4 H1 J1 Rejection, same bytes revised, sample receipt, client yes and a distinct final 110ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > E1 The actual latest slice is required. An opening or a lookup cannot refresh it 96ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > E2 Reviewed input ceases to stand / entry / request 97ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > E2 Reviewed input ceases to stand / entry / dispatch 94ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > E2 Reviewed input ceases to stand / result / request 99ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > E2 Reviewed input ceases to stand / result / dispatch 98ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > E2 Reviewed input ceases to stand / artifact / request 90ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > E2 Reviewed input ceases to stand / artifact / dispatch 92ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > E3 A superseded decision restored in words still voids an outstanding permission 90ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > E4 Keep the newest release whole, count omissions, withhold client text and protect the answer 94ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > H2 A routed job and a working job without a delivery question cannot wait for release 79ms
+→ relation "os.action_requests" does not exist
+× piece 27 — exact deliveries > H3 A pause at cap minus one survives later accounting and cannot be bypassed 89ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > H4 A missing tool delays resumption only / removed before decision 93ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > H4 A missing tool delays resumption only / removed after decision 94ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > H5 A finished final needs no tool to resume. A rejected one must regain it 110ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > H6 A held job is skipped and its decision is applied only once after release 89ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > H6b A prior rejected request on the same gate cannot replace the live wait 89ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > H7 The request pointer and its event must move together, including inside a savepoint 90ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > I1 authority ends before request 91ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > I1 authority ends before decision 91ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > I1 authority ends before dispatch 94ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > I1 new ruling then withdrawal before request 92ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > I1 new ruling then withdrawal before decision 91ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > I1 new ruling then withdrawal before dispatch 89ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > I1 cancelled before request 89ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > I1 cancelled before decision 90ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > I1 cancelled before dispatch 91ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > I1 new version before request 88ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > I1 new version before dispatch 89ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > I1 new failed inspection before request 92ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > I1 new failed inspection before dispatch 91ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > I2 An unapproved or voided sending cannot acquire a receipt, even at its original address 89ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > I3 Cancellation wins under the job lock while the signed answer waits 90ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > I3b The signed decision wins, a sweep skips it in flight and cancellation preserves history 90ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > I4 A replacement retracted after release cannot restore its permission 87ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > I5 Blocked sending / sent / repair after reconciliation 90ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > I5 Blocked sending / sent / repair before reconciliation 88ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > I5 Blocked sending / not sent / repair after reconciliation 88ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > I5 Blocked sending / not sent / repair before reconciliation 85ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > J2 A fast reply before the question is valid after actual dispatch, even with a newer unsent file 88ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > J3 A second confirmed sample eclipses the earlier yes before its own question 93ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — exact deliveries > J4 A client no remains on this job and only the revised sample can be accepted 89ms
+→ relation "os.completion_profiles" does not exist
+✓ piece 27 — exact deliveries > Instance down  1606ms
+❯ outward/content-on-a-fresh-instance.test.ts (47 tests | 43 failed) 38337ms
+✓ piece 27 — reading one exact delivery > Fresh instance  28153ms
+✓ piece 27 — reading one exact delivery > Real chain and four logins  1224ms
+✓ piece 27 — reading one exact delivery > B His own sign-in reaches the data service  2908ms
+× piece 27 — reading one exact delivery > C1 A delivery report cannot change version, even to its byte-identical twin 110ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C2 Order-only signatures still work and the first reader cannot act as a quality checker 98ms
+→ relation "os.action_requests" does not exist
+× piece 27 — reading one exact delivery > C3 A verified manifest is complete, dense, in order and rechecked even on replay 99ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C4 The same local number on another real job cannot supply bytes 95ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C5 A cancelled first read leaves no binding and a clean retry succeeds 97ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C6 Two witnesses refuse only the delivery / text 95ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C6 Two witnesses refuse only the delivery / beside a picture 96ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C7 Neither marks nor quotations span files. A marked clear needs a reason 112ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C8 The named mark outside the quotation needs his answer / no 97ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C8 The named mark outside the quotation needs his answer / allow 93ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C9 No automatic clearance without substantive text / image 94ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C9 No automatic clearance without substantive text / mixed 99ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C9 No automatic clearance without substantive text / unknown 96ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C9 No automatic clearance without substantive text / zero 94ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C9 No automatic clearance without substantive text / punctuation 92ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C9 No automatic clearance without substantive text / empty 91ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C10 A delivery answer cannot settle the next order question or return the deal 94ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C11 A broken reader leaves its question open. A replacement must report anew 95ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C12 A moved ruling requires a new run, even after his answer 93ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C27 The same delivery under the same ruling set cannot evade a prior refused 95ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C27 The same delivery under the same ruling set cannot evade a prior no 94ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C13 Strict UTF-8 reads all four formats and counts characters across file boundaries 98ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C14 One more character, even across files, leaves no partial mark or pass 94ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C15 Two thousand separate binary parameters at exactly 16 MiB, then an extra file 104ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C16 A valid stored version one byte over the inspection limit is not readable 95ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C17 Text decoding fails closed / incomplete 89ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C17 Text decoding fails closed / overlong 95ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C17 Text decoding fails closed / isolated surrogate 93ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C17 Text decoding fails closed / out of Unicode range 92ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C18 A missing copy alerts the owner. A changed file needs a fresh production round 101ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C19 A newer verification failure hides the old pass until this exact version is re-read 94ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C20 Only one report or fault can win the job lock / pass 93ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C20 Only one report or fault can win the job lock / fault 91ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C21 No ruling reaches the delivery. Restoring one permits a new first read 94ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C22 A new ruling between binding and report requires a fresh reader 97ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C23 A changed ruling revokes the exact request / after yes 91ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C23 A changed ruling revokes the exact request / before decision 94ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C24 A generated canary in the final file cannot reach a mark, record or log / plain 94ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C24 A generated canary in the final file cannot reach a mark, record or log / zero 92ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C24 A generated canary in the final file cannot reach a mark, record or log / binary 92ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C24 A generated canary in the final file cannot reach a mark, record or log / boundary 96ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — reading one exact delivery > C25 Secret paths stop at the manifest writer before storage 152ms
+→ relation "os.action_requests" does not exist
+× piece 27 — reading one exact delivery > C26 Successful reads, caught substitutions and report errors never expose words or marked terms 91ms
+→ relation "os.completion_profiles" does not exist
+✓ piece 27 — reading one exact delivery > Instance down  1631ms
+❯ outward/completion-site-on-a-fresh-instance.test.ts (22 tests | 18 failed) 36053ms
+✓ piece 27 — site acceptance and client corrections > Fresh instance  28484ms
+✓ piece 27 — site acceptance and client corrections > Real chain and four logins  1145ms
+✓ piece 27 — site acceptance and client corrections > B His own sign-in reaches the data service  2898ms
+× piece 27 — site acceptance and client corrections > L21 Birth compares every required site rule and direct obligation to the pinned profile 106ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — site acceptance and client corrections > L22 Accepted version closes after restart despite an unsent revision, never through a bare move 98ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — site acceptance and client corrections > L23 Failure between delivered and closed rolls back the proof. Only one sweep may commit 97ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — site acceptance and client corrections > L24 Intake owns the job before the sweep and blocks closure through restart 94ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — site acceptance and client corrections > L25 Closure wins the race against an incoming message. Late review cannot spend the deal again 97ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — site acceptance and client corrections > L26 A competing job lock postpones proof, then closure succeeds without a new wake 91ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — site acceptance and client corrections > L34 Source and real answer serialized with an intervening sweep / source first 89ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — site acceptance and client corrections > L34 Source and real answer serialized with an intervening sweep / answer first 91ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — site acceptance and client corrections > L27 A bound reader alone may resume after an outage during approval 91ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — site acceptance and client corrections > L27 A bound reader alone may resume after an outage during release 90ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — site acceptance and client corrections > L28 A hold before the question permits the question but cannot settle the job 87ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — site acceptance and client corrections > L29 An unresolved message defers dispatch. Clarification preserves the exact positive permission 91ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — site acceptance and client corrections > L30 Verified correction and first no are atomic and replay together 92ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — site acceptance and client corrections > L31 A late correction stops a live dependent, returns work in reverse order and requires rebind 89ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — site acceptance and client corrections > L32 A second correction between release and dispatch supersedes the first covered set 90ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — site acceptance and client corrections > L33 The hold alone blocks dependent claims and a clarification restores them 93ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — site acceptance and client corrections > L35 An unresolved new message suspends a proposal and then a release without consuming either 105ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — site acceptance and client corrections > L36 New instructions must cover a correction received after the producer finished 88ms
+→ relation "os.completion_profiles" does not exist
+✓ piece 27 — site acceptance and client corrections > Instance down  1584ms
+❯ outward/completion-program-on-a-fresh-instance.test.ts (16 tests | 12 failed) 35606ms
+✓ piece 27 — the program checked, used or accepted > Fresh instance  28912ms
+✓ piece 27 — the program checked, used or accepted > Real chain and four logins  1147ms
+✓ piece 27 — the program checked, used or accepted > B His own sign-in reaches the data service  2947ms
+× piece 27 — the program checked, used or accepted > L1 Internal terms require the active assigned recipient. A client job and a choice are forbidden 79ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — the program checked, used or accepted > L2 Invalid call, failed call, tool and grant substitution, report replay and comparison 68ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — the program checked, used or accepted > L3 Identical programs on two live jobs cannot exchange a run, call or checker 63ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — the program checked, used or accepted > L4 The installed case and actual bytes bind all three digests even if a row is corrupted before insert 63ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — the program checked, used or accepted > L5 A broken checker does not reject the program. Its late report and its call cannot survive retry 66ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — the program checked, used or accepted > L6 The check cannot double as use. A wrong use total and a stale proof cannot close a job 66ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — the program checked, used or accepted > L7 Revocation during publication is observed after the job lock, with the original use as control 65ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — the program checked, used or accepted > L8 Only a sweep can close. Failure after proof rolls back, restart and two contenders close exactly once 62ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — the program checked, used or accepted > L11 An ordinary checker cannot perform the recipient's use even with a valid tool grant 65ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — the program checked, used or accepted > L12 An unrelated autonomous operation blocks internal closure only while unresolved 64ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — the program checked, used or accepted > L9 No design choice for commissioned software. Only its checked and accepted confirmed sample closes it 62ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — the program checked, used or accepted > L10 Wrong total is a completed negative check. Repair binds the revised instructions and case before use 62ms
+→ relation "os.completion_profiles" does not exist
+✓ piece 27 — the program checked, used or accepted > Instance down  1552ms
+Test Files  12 failed | 2 passed (14)
+Tests  173 failed | 43 passed (216)
+Duration  396.80s (transform 459ms, setup 0ms, collect 1.31s, tests 394.04s, environment 1ms, prepare 433ms)
+INSTANCE_ABSENT
+exit=1

@@ -1,0 +1,29 @@
+base=31f89ead71ab05c2c343ce3786dfc040f6bd3e78
+❯ outward/installation-on-a-fresh-instance.test.ts (13 tests | 9 failed) 36273ms
+✓ piece 27 — the installed chain > Fresh instance  28616ms
+✓ piece 27 — the installed chain > Real chain and four logins  1145ms
+× piece 27 — the installed chain > A Fresh application reaches the full snapshot and privileges, a second pass changes nothing 925ms
+→ expected { state: 'applied', applied: [], …(3) } to match object { state: 'applied', applied: [], …(2) }
+× piece 27 — the installed chain > A Installed seeds, chain ownership, reference rows, row security and protections 10ms
+→ expected [] to deeply equal [ 'action_handlers', …(21) ]
+× piece 27 — the installed chain > A Exact signatures, null defaults, closed helpers and effective privileges 8ms
+→ expected [ 'artifact_ask', …(19) ] to include 'action_request'
+× piece 27 — the installed chain > A Service connections cannot read or insert directly or call another role's door 8ms
+→ os_engine: expected error: relation "os.action_handlers" does… { …(15) } to match object { code: '42501', …(1) }
+× piece 27 — the installed chain > A The owner cannot update, delete or truncate even an empty kept table 7ms
+→ relation "os.action_rules" does not exist
+× piece 27 — the installed chain > A Exact versions, run, desk, approval, decision and receipt bindings and lookup indexes 7ms
+→ relation "os.action_handlers" does not exist
+✓ piece 27 — the installed chain > B His own sign-in reaches the data service  2850ms
+× piece 27 — the installed chain > A A probe cannot acquire a payload, a false release or a second classifier 130ms
+→ desk_read returns a slice_key for every row: expected undefined to deeply equal StringMatching{…}
+× piece 27 — the installed chain > A One missing delivery member, foreign identity, malformed digest or nonfinite clock stops the request 98ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — the installed chain > A Reference cannot silently remove the used handler or action word, including previous changes of that pass 471ms
+→ expected { state: 'pass-failed', …(4) } to match object { state: 'pass-failed', …(4) }
+✓ piece 27 — the installed chain > Instance down  1732ms
+Test Files  1 failed (1)
+Tests  9 failed | 4 passed (13)
+Duration  36.77s (transform 277ms, setup 0ms, collect 386ms, tests 36.27s, environment 0ms, prepare 31ms)
+INSTANCE_ABSENT
+exit=1

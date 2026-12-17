@@ -1,0 +1,73 @@
+base=31f89ead71ab05c2c343ce3786dfc040f6bd3e78
+❯ outward/authority-on-a-fresh-instance.test.ts (35 tests | 31 failed) 38569ms
+✓ piece 27 — authority, identity and atomic release > Fresh instance  29544ms
+✓ piece 27 — authority, identity and atomic release > Real chain and four logins  1140ms
+✓ piece 27 — authority, identity and atomic release > B His own sign-in reaches the data service  3209ms
+× piece 27 — authority, identity and atomic release > B7 Neither a missing locked rule nor a missing handler falls through to the harmless effect 107ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B10 Another client’s channel, a different seat and a substitute worker cannot speak for the owner 57ms
+→ relation "os.action_requests" does not exist
+× piece 27 — authority, identity and atomic release > B11 Only the owner gate may submit the reviewed version 93ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B8 Only the assigned sending-capable use counts despite another open use / reader 93ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B8 Only the assigned sending-capable use counts despite another open use / staff 91ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B8 Only the assigned sending-capable use counts despite another open use / manager 96ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B8 Only the assigned sending-capable use counts despite another open use / owner 95ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B9 A historical birth cannot replace a live recipient / authority 93ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B9 A historical birth cannot replace a live recipient / relationship 89ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B9 A historical birth cannot replace a live recipient / use 94ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B9 A historical birth cannot replace a live recipient / deal 92ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B9 A historical birth cannot replace a live recipient / erased 91ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B9 A historical birth cannot replace a live recipient / absent 89ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B1 G1 No file, no recipient and no release, one fixed machine effect survives worker end 118ms
+→ desk_read returns a slice_key for every row: expected undefined to deeply equal StringMatching{…}
+× piece 27 — authority, identity and atomic release > B2 Shape, isolation, unknown service, foreign opener, suspended actor / order 93ms
+→ relation "os.action_requests" does not exist
+× piece 27 — authority, identity and atomic release > B3 No new acts after run end, cancellation or engine replacement / order 96ms
+→ relation "os.action_requests" does not exist
+× piece 27 — authority, identity and atomic release > B2 Shape, isolation, unknown service, foreign opener, suspended actor / delivery 92ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B3 No new acts after run end, cancellation or engine replacement / delivery 88ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B2 Shape, isolation, unknown service, foreign opener, suspended actor / gate 91ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B3 No new acts after run end, cancellation or engine replacement / gate 91ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B4 Service logins cannot bypass the doors or sign in by setting claims 93ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > F4 B6 Multibyte route, real evidence and a misleading label still require the one exact release 45ms
+→ column "route_generation" does not exist
+× piece 27 — authority, identity and atomic release > F5 The head survives a stale base, another label, a prior answer and duplicate receipt 93ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > G2 One immutable signed answer, even after a lost reply / yes 94ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > G2 One immutable signed answer, even after a lost reply / no 90ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > G3 Each answer write can fail independently, including loss of identity after insertion 91ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > B5 Sign-in removed while waiting ends both first decision and historical replay 89ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > F3 Two blocked engines, one normalized delivery and one question 95ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > G5 A cancelled call and a timed-out call leave a fresh question 90ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > G4 Eight real callers behind one decision / rollback 91ms
+→ relation "os.completion_profiles" does not exist
+× piece 27 — authority, identity and atomic release > G4 Eight real callers behind one decision / commit 89ms
+→ relation "os.completion_profiles" does not exist
+✓ piece 27 — authority, identity and atomic release > Instance down  1610ms
+Test Files  1 failed (1)
+Tests  31 failed | 4 passed (35)
+Duration  38.98s (transform 207ms, setup 0ms, collect 290ms, tests 38.57s, environment 0ms, prepare 39ms)
+INSTANCE_ABSENT
+exit=1

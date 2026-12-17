@@ -23,3 +23,7 @@ Kontrol son yanıttaki aşama tablosuna bakar. Tablonun hiç yazılmamasını ve
 [Opus 5.5](../../jobs/20261217-codex-ortak-kurallar/opus-audit.md) üç düzeltme istedi. Başka çalışanın açık taslağı artık ilgisiz dosyanın yenilenmesini engellemiyor. Taşınan becerinin yalnızca boş kalan klasörleri temizleniyor. Güncelleme aracında henüz kaydedilmemiş bir değişiklik varsa doğru dosya çifti korunuyor. Dört başarısız deneme düzeltmelerden sonra geçti.
 
 **Açık sınır** Otomatik Git birleştirmesi kayıt öncesi kontrolü atlayabilir. Bu nedenle devirde iki tarafın eşitliği ayrıca kontrol edilir. [Kontrol kaydı](../../jobs/20261217-codex-ortak-kurallar/CHECKS.md).
+
+## Yönetici düzeyi ve sade görünüm
+
+[Deneme kaydı](../../jobs/20261217-codex-ortak-kurallar/persistent/CHECKS.md) yeni oturumda ve yeniden bağlantıda Persistent seçiminin korunduğunu gösteriyor. İki uygulamanın kullandığı tablo kontrolü 11 örneği geçti. Birden çok model adının karşısında kaç düzey yazıldığını otomatik saymıyor. Holding raporları yalnız sistemin iş aşamalarını gösterir. Aynı sekmede uzun komut çıktıları kapatıldı. Codex kısa bir işlem özeti göstermeye devam ediyor.
