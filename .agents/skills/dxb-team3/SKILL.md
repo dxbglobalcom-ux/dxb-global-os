@@ -46,6 +46,12 @@ FIX       a fork or a writing helper fixes; the lead verifies; no second audit r
 COMMIT the fixes → TELL him in a few lines (§6) → STATE, when nothing is left in hand
 ```
 
+**The stage table, in every session** <!-- CEO-OK: stage-table-shown-first-in-every-piece-2026-12-16 --> <!-- CEO-OK: stage-table-in-every-session-who-does-what-2026-12-17 -->:
+the session's first report on a job — a successor's too — and each one after a stage changes opens with a short
+table in his language, always in this form, the level a column of its own <!-- CEO-OK: stage-table-names-model-and-level-every-session-2026-12-17 -->:
+`| Aşama | Kim | Seviye | Ne yapıyor | Durum |`. Kim is the model by name; Seviye is medium, high, xhigh or max, one for each model in the row;
+Durum is done, running now or next. A table without its level is not sent. He does not have to ask for it.
+
 **What reaches him as a question:** starting a job, its plan (once), money out, a contract, an identity
 step, the Islamic boundaries, a discovery that would change the scope he approved, the architecture or
 the data's integrity (the work stops at it), and an order of his that truly reads two ways — each with a
@@ -79,14 +85,14 @@ Before the first turn of a job whose level you choose: read `effort.md` — the 
 - **Lead** — the session — the level the turn needs (§2)
 - **Fork** — `subagent_type: "fork"` — the lead's own copy
 - **Writing helper** — `helper-writer` — Fable 5.2 · `medium` for an important piece; `high` for a very important one
-- **Opus writer** — a `claude` hand with `model: opus` — Opus 5.5 · `max`, `xhigh` or `high`
+- **Opus writer** — a `claude` hand with `model: opus` — Opus 5.5 · `high` or `xhigh`; `max` only for a very important thing <!-- CEO-OK: opus-max-only-for-the-very-important-otherwise-high-or-xhigh-2026-12-17 -->
 - **Easy writer** — `easy-writer` — Opus 5.5 · `medium`
-- **Helper** — `helper` — Opus 5.5 · `high` or `max` in the foundation's build; its own `medium`, or Sonnet 5.5 · `high`, for simple reading
+- **Helper** — `helper` — Opus 5.5 · `high` or `xhigh` in the foundation's build; its own `medium`, or Sonnet 5.5 · `high`, for simple reading
 - **Gatherer** — `gatherer` — Sonnet 5.5 · `medium`
 - **Reader** — a one-shot `scout` or `Explore`
-- **Stand-in planner** — the `Plan` agent — Opus 5.5 · `high` or `max`
+- **Stand-in planner** — the `Plan` agent — Opus 5.5 · `high` or `xhigh`
 - **Auditor** — `tools/scripts/governance/refuter.sh` — GPT-6.2 Sol · `high` or `xhigh`, for what an Anthropic model wrote
-- **Auditor** — `tools/scripts/governance/fable-audit.sh` — Opus 5.5 · `max`, for what Astra wrote; Fable 5.2 · `high`, the third on a very critical piece
+- **Auditor** — `tools/scripts/governance/fable-audit.sh` — Opus 5.5 · `xhigh`, for what Astra wrote; Fable 5.2 · `high`, the third on a very critical piece
 
 Before you open the first hand of a job, write a brief, or write the first line of code yourself: read `hands.md` — what each seat does and never does, who writes by weight, the rules of a brief, the principles a writer writes by, a failing piece's step up, the four prompts. Every brief, a hand's and an auditor's alike — in a job with no plan too — is written by step 1 of `plan.md`: read it before the first brief.
 
@@ -160,7 +166,7 @@ Before the commit and before you tell him: read `close.md` — the commit, the r
 - **The successor weighs before it carries on** <!-- CEO-OK: careful-build-rhythm-and-handover-every-session-2026-11-22 -->. After this door, its first act is its own reading of
   what it inherits — against the holding's written purpose (the core, already loaded), the approved plan's part for
   the piece, and his words of the job at their source in the predecessor's transcript, not only as the note quotes
-  them. Its first reply tells him, in five lines at most, what it inherits and where it sees weakness; then it
+  them. Its first reply opens with the stage table (§1) and tells him, in five lines at most, what it inherits and where it sees weakness; then it
   carries on. A note's "next" is the predecessor's reading, not an order.
 - **The handover** is done by the engineer, never the CEO
   <!-- CEO-OK: handover-at-50-without-asking-2026-10-01 -->, at the break: the note's form, the steps that open the

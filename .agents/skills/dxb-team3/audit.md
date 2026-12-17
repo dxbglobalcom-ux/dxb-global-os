@@ -9,11 +9,12 @@ alone (STATE, the board) is checked by the rulers on commit instead.
 
 - **The pieces of a build, by weight** <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->: in a build cut
   into pieces the piece's weight decides, and the lead says it at the piece's contract. **Heavy** — it carries money,
-  the approval gate or security, a record only when it carries one of them <!-- CEO-OK: heavy-piece-is-money-gate-or-security-not-every-record-2026-12-14 -->: all three at once, with the suite run at that piece before them. **Any other piece** — its
-  one auditor, handed the piece's own tests and typecheck; the suite once, at the end of its group of such pieces.
+  the approval gate or security, a record only when it carries one of them <!-- CEO-OK: heavy-piece-is-money-gate-or-security-not-every-record-2026-12-14 -->: all three at once. **Any other piece** — its
+  one auditor. Both are handed the piece's own tests, the older tests the change reaches and the typecheck;
+  the suite runs once a day (§5).
 - **Launch:** Sol: `tools/scripts/governance/refuter.sh [--effort medium|high|xhigh] "<brief>"` — `high` by default; `xhigh` usually for
   money, a database, security, approval, governance or the agents; `medium` for a text-only change. Opus:
-  `tools/scripts/governance/fable-audit.sh <job> <brief-file> max opus`; Fable: the same script with `high`. One brief for all, the same form and the same A/B/C; the lead makes one list of them. An audit can run long: launch each as the background command itself (a small
+  `tools/scripts/governance/fable-audit.sh <job> <brief-file> xhigh opus`; Fable: the same script with `high`. One brief for all, the same form and the same A/B/C; the lead makes one list of them. An audit can run long: launch each as the background command itself (a small
   script, its output to the job folder), so that its own exit wakes the lead — never a loop that waits for
   a line in a file.
 - **The brief — blind, not in the dark:** it opens like the plan's brief (the holding reminder, the line's
@@ -45,6 +46,10 @@ alone (STATE, the board) is checked by the rulers on commit instead.
   never go red — one that recomputes its expected value the way the code does — is a defect.
 - After each piece, its own tests — run by the hand that wrote it; trials and filtered runs are a hand's. After
   the auditor's fixes, the touched tests again.
+- **In a build cut into pieces the suite runs once a day, at night** <!-- CEO-OK: whole-foundation-run-once-a-day-at-night-not-after-every-piece-2026-12-17 -->, at a commit
+  where no piece stands half-way, and once more before the stage ends; the next day's first act is its verdict, and a red
+  one is mended before anything new. A piece closes on its own tests, the older ones its change reaches — after the audit's
+  fixes, once — its locks made again and the typecheck. What follows holds for every other job.
 - **Code changed → `pnpm foundation:typecheck`, then the suite, before the auditor** — the auditor reads its output instead of
   marking it unverified
   <!-- CEO-OK: dxb-team2-overall-look-fixes-2026-10-06 -->; again after the fixes when a fix changed code. A heavy
