@@ -23,6 +23,8 @@ only then installed. A paid thing is his click.
 | pg-boss | 12.25.1 | the clock, in its own schema `os_clock`: **system routines only** — never the queue of work (PLAN §2 F) |
 | @anthropic-ai/claude-agent-sdk | 0.3.337 (its runtime binary: `claude` 2.1.337) | Anthropic's session runtime — a seat on that subscription runs through it (PLAN §2 G); installed 2026-12-07 for the seat's trial (stage 0, piece 12), in `foundation/seat` |
 | zod | 4.6.7 | the session runtime's peer: the shape of a tool's input at the tool door |
+| bubblewrap | 0.11.1 (the workstation's own, `/usr/bin/bwrap`) | the two boxes of a seat, its head and its hands (`foundation/wall`, piece 32); each box in a scope of the user's service manager (systemd 259), without root |
+| socat | 1.8.1.1 (the workstation's own, `/usr/bin/socat`) | inside the head's box alone: hands its one road to the runner's socket (`foundation/wall`) |
 
 Versions are pinned in the catalogue of `pnpm-workspace.yaml`; every foundation lock hashes that file and
 `pnpm-lock.yaml`, so a version changes only as a piece of its own, with its locks made again on purpose.
