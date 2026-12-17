@@ -1,0 +1,9 @@
+start() rejected after 6.6ms: Error "pg-boss database requires migrations" code undefined
+pool after the refusal: total 1 idle 1 ended false | server sessions {"n":1,"s":"idle"}
++2s: pool total 1 | server {"n":1,"s":"idle"}
++12s: pool total 0 | server {"n":0,"s":null}
+events []
+stop() after the refusal: resolved in 0.1ms; pool ended false
+second refusal: "pg-boss database requires migrations"
+handles now: ["Socket","Socket","Socket"]
+process ended by itself 9998ms after the second refusal, nothing called

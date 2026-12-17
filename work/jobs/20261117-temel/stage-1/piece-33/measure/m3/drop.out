@@ -1,0 +1,7 @@
+scenario drop: lo set down at seq 3; listener sessions the server sees before: 4
+server still holds the listeners' sessions after 60s: {"n":4,"s":"idle,idle,idle,idle"}
+L1 keepAlive10s passive: events ["20.24s error ETIMEDOUT read ETIMEDOUT","20.24s error  Connection terminated unexpectedly","20.24s end"]; received 3 of 62; last received 3
+L2 keepAlive10s + bounded probe: events []; received 3 of 62; last received 3
+   probes ["1.98s no answer in 2s","6.98s no answer in 2s","11.98s no answer in 2s","16.98s no answer in 2s"] … 12 probes
+L3 no keepAlive passive: events []; received 3 of 62; last received 3
+L4 keepAlive, delay 0 (the driver's default): events []; received 3 of 62; last received 3

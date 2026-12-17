@@ -1,0 +1,48 @@
+form=direct end=sigkill grand=true runs=20
+  parent exit after action: min 1.5 median 1.8 max 2.5 (n=20)
+  child gone after action:  min 0.1 median 2.8 max 4.2 (n=20); ALIVE after 3s: 0
+  child gone after parent exit: min -2.4 median 1.1 max 2.2 (n=20)
+  descendants per run 3; all gone after action: min 1.4 median 3.8 max 4.3 (n=20); ALIVE: 0
+  survivors killed by pid: 0; scopes left and stopped: 0
+form=direct end=sigterm grand=true runs=20
+  parent exit after action: min 1.5 median 1.8 max 2.7 (n=20)
+  child gone after action:  min 0.4 median 2.8 max 4.1 (n=20); ALIVE after 3s: 0
+  child gone after parent exit: min -2.3 median 1.1 max 2.2 (n=20)
+  descendants per run 3; all gone after action: min 1.2 median 3.1 max 5 (n=20); ALIVE: 0
+  survivors killed by pid: 0; scopes left and stopped: 0
+form=direct end=throw grand=true runs=20
+  parent exit after action: min 2.5 median 2.9 max 4.1 (n=20)
+  child gone after action:  min 1.2 median 3.9 max 5.4 (n=20); ALIVE after 3s: 0
+  child gone after parent exit: min -1.6 median 1.1 max 2.2 (n=20)
+  descendants per run 3; all gone after action: min 2.3 median 4.8 max 5.7 (n=20); ALIVE: 0
+  survivors killed by pid: 0; scopes left and stopped: 0
+form=direct end=drain grand=true runs=20
+  parent exit after action: min 2.9 median 3.3 max 4.2 (n=20)
+  child gone after action:  min 2.3 median 4.1 max 5.6 (n=20); ALIVE after 3s: 0
+  child gone after parent exit: min -1.1 median 1.1 max 2.2 (n=20)
+  descendants per run 3; all gone after action: min 3.1 median 5.3 max 5.7 (n=20); ALIVE: 0
+  survivors killed by pid: 0; scopes left and stopped: 0
+form=scope end=sigkill grand=true runs=20
+  parent exit after action: min 1.5 median 1.8 max 2.8 (n=20)
+  child gone after action:  min 1.2 median 2.8 max 4.1 (n=20); ALIVE after 3s: 0
+  child gone after parent exit: min -0.7 median 1.1 max 2.3 (n=20)
+  descendants per run 3; all gone after action: min 1.2 median 3.1 max 4.2 (n=20); ALIVE: 0
+  survivors killed by pid: 0; scopes left and stopped: 0
+form=scope end=sigterm grand=true runs=20
+  parent exit after action: min 1.6 median 1.8 max 3.1 (n=20)
+  child gone after action:  min 1.2 median 1.8 max 4 (n=20); ALIVE after 3s: 0
+  child gone after parent exit: min -1.9 median -0.1 max 2.2 (n=20)
+  descendants per run 3; all gone after action: min 1.2 median 2.8 max 5.2 (n=20); ALIVE: 0
+  survivors killed by pid: 0; scopes left and stopped: 0
+form=scope end=throw grand=true runs=20
+  parent exit after action: min 2.6 median 2.9 max 3.8 (n=20)
+  child gone after action:  min 2.3 median 4 max 5.2 (n=20); ALIVE after 3s: 0
+  child gone after parent exit: min -1 median 1.1 max 2.2 (n=20)
+  descendants per run 3; all gone after action: min 2.3 median 5 max 6.2 (n=20); ALIVE: 0
+  survivors killed by pid: 0; scopes left and stopped: 0
+form=scope end=drain grand=true runs=20
+  parent exit after action: min 2.9 median 3.3 max 4.5 (n=20)
+  child gone after action:  min 2.3 median 4.8 max 6.7 (n=20); ALIVE after 3s: 0
+  child gone after parent exit: min -1.2 median 1.2 max 2.3 (n=20)
+  descendants per run 3; all gone after action: min 3.5 median 5.3 max 6.7 (n=20); ALIVE: 0
+  survivors killed by pid: 0; scopes left and stopped: 0

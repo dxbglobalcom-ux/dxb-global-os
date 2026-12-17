@@ -1,0 +1,35 @@
+[rest300] before: version [{"version":36,"cron_on":"2026-12-17T14:22:07.065Z","bam_on":null,"flow_on":"2026-12-17T14:22:27.058Z","xmin":"1002"}] queues [{"name":"__pgboss__send-it","monitor_on":null,"maintain_on":null,"xmin":"997"}]
+[rest300] start() resolved in 10ms
+[rest300] samples=299 pool.total histogram {"1":10,"2":270,"3":19} server sessions histogram {"1":10,"2":270,"3":19} max waiting 0 max active 0
+[rest300] after: version [{"version":36,"cron_on":"2026-12-17T14:27:29.661Z","bam_on":null,"flow_on":"2026-12-17T14:27:54.676Z","xmin":"1065"}] queues [{"name":"__pgboss__send-it","monitor_on":"2026-12-17T14:26:59.657Z","maintain_on":"2026-12-17T14:23:59.661Z","xmin":"1054"}]
+[rest300] table counters [{"relname":"queue","ins":"0","upd":"9","hot":"9","del":"0","dead":"9"},{"relname":"version","ins":"0","upd":"54","hot":"54","del":"0","dead":"54"}]
+[rest300] stmt calls=60 rows=45 mean=0.03ms UPDATE os_clock.version SET flow_on = now() WHERE EXTRACT( $1 FROM (now() - COALESCE(flow_on, now() - interval $2) ) ) > $3 RETU
+[rest300] stmt calls=60 rows=0 mean=0.00ms WITH next AS ( SELECT j.id FROM os_clock.job_common j WHERE j.name = $1 AND j
+[rest300] stmt calls=56 rows=56 mean=0.01ms SELECT q.name, q.policy, q.retry_limit as "retryLimit", q.retry_delay as "retryDelay", q.retry_backoff as "ret
+[rest300] stmt calls=45 rows=45 mean=0.01ms WITH locked_parents AS ( SELECT j.name, j.id FROM os_clock.job_common j WHERE j.blocking AND j.state = $2 
+[rest300] stmt calls=11 rows=0 mean=0.00ms SET LOCAL lock_timeout = 30000
+[rest300] stmt calls=11 rows=0 mean=0.00ms COMMIT
+[rest300] stmt calls=11 rows=0 mean=0.00ms SET LOCAL idle_in_transaction_session_timeout = 30000
+[rest300] stmt calls=11 rows=11 mean=0.01ms SELECT pg_advisory_xact_lock( ($1 || encode(sha224((current_database() || $2)::bytea), $3))::bit(64)::bigint )
+[rest300] stmt calls=11 rows=0 mean=0.00ms BEGIN
+[rest300] stmt calls=10 rows=9 mean=0.50ms UPDATE os_clock.version SET cron_on = now() WHERE EXTRACT( $1 FROM (now() - COALESCE(cron_on, now() - interval $2) ) ) > $3 RETU
+[rest300] stmt calls=9 rows=0 mean=0.01ms SELECT * FROM os_clock.schedule ORDER BY name, key
+[rest300] stmt calls=5 rows=5 mean=0.10ms UPDATE os_clock.queue SET monitor_on = now() WHERE name = ANY($1::text[]) AND EXTRACT( $2 FROM (now() - COALESCE(monitor_on, n
+[rest300] stmt calls=4 rows=1 mean=0.02ms UPDATE os_clock.queue SET maintain_on = now() WHERE name = ANY($1::text[]) AND EXTRACT( $2 FROM (now() - COALESCE(maintain_on,
+[rest300] stmt calls=4 rows=4 mean=0.01ms WITH deleted_jobs AS ( DELETE FROM os_clock.job_common WHERE state = $1 AND (started_on + expire_seconds * interval 
+[rest300] stmt calls=4 rows=4 mean=0.04ms WITH stats AS ( SELECT name, "deferredCount", "queuedCount", GREATEST("queuedCount" - "deferredCount", $
+[rest300] stmt calls=1 rows=1 mean=0.00ms SELECT q.name, q.policy, q.retry_limit as "retryLimit", q.retry_delay as "retryDelay", q.retry_backoff as "ret
+[rest300] stmt calls=1 rows=1 mean=0.04ms SELECT to_regclass($1) as name
+[rest300] stmt calls=1 rows=1 mean=0.47ms SELECT os_clock.create_queue($1, $2::jsonb)
+[rest300] stmt calls=1 rows=0 mean=0.00ms DELETE FROM os_clock.job_common WHERE name = ANY(ARRAY[$1]::text[]) AND ( (deletion_seconds > $2 AND completed_on + 
+[rest300] stmt calls=1 rows=1 mean=0.01ms SELECT version from os_clock.version
+[rest300] stmt calls=1 rows=1 mean=0.00ms SELECT version()
+[rest300] stmt calls=1 rows=1 mean=0.03ms SELECT round(date_part($1, now()) * $2) as time
+[rest300] stmt calls=1 rows=0 mean=0.00ms DELETE FROM os_clock.job_dependency WHERE (child_name = ANY(ARRAY[$1]::text[]) AND NOT EXISTS ( SELECT $2 FROM os_clock.jo
+[rest300] errors 0 []
+[rest300] stop() resolved in 20ms; pool.total=0 ended=true
+[rest300] +0ms after stop: os_engine sessions=0
+[rest300] +1000ms after stop: os_engine sessions=0
+[rest300] +11000ms after stop: os_engine sessions=0
+[rest300] active handles after admin.end: []
+[rest300] process exits on its own 1ms after the last line

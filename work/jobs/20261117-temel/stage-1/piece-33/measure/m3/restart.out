@@ -1,0 +1,8 @@
+scenario restart: disruption at seq 2
+docker restart returned at 0.48s (0.5s)
+sender: 27 tried, ok seqs after the disruption: ["4@1.48s","5@2.48s","6@3.48s","7@4.48s","8@5.48s","9@6.48s","10@7.48s","11@8.49s","12@9.49s","13@10.49s","14@11.49s","15@12.49s","16@13.49s","17@14.49s","18@15.49s","19@16.49s","20@17.49s","21@18.49s","22@19.49s","23@20.49s","24@21.50s","25@22.50s","26@23.50s","27@24.50s"]
+sender failures: ["3@0.48s:Client has encountered a connection error and is not queryable"]
+L1 keepAlive10s passive: events ["0.48s error 57P01 terminating connection due to administrator command","0.48s error  Connection terminated unexpectedly","0.48s end"]; received 2 of 26 sent ok; missing [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27]
+L2 keepAlive10s + bounded probe: events ["0.48s error 57P01 terminating connection due to administrator command","0.48s error  Connection terminated unexpectedly","0.48s end"]; received 2 of 26 sent ok; missing [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27]
+   probes ["2.00s error Client has encountered a connection error and is not queryable","7.00s error Client has encountered a connection error and is not queryable","12.00s error Client has encountered a connection error and is not queryable","17.00s error Client has encountered a connection error and is not queryable","22.00s error Client has encountered a connection error and is not queryable"]
+L3 no keepAlive passive: events ["0.48s error 57P01 terminating connection due to administrator command","0.48s error  Connection terminated unexpectedly","0.48s end"]; received 2 of 26 sent ok; missing [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27]

@@ -1,0 +1,12 @@
+form=outer end=sigkill grand=true runs=20
+  parent exit after action: min 1.6 median 1.8 max 3 (n=20)
+  child gone after action:  min 1.2 median 2.9 max 4.1 (n=20); ALIVE after 3s: 0
+  child gone after parent exit: min -0.7 median 1.1 max 2.2 (n=20)
+  descendants per run 3; all gone after action: min 1.2 median 3.8 max 4.2 (n=20); ALIVE: 0
+  survivors killed by pid: 0; scopes left and stopped: 0
+form=outer end=drain grand=true runs=20
+  parent exit after action: min 2.6 median 3.1 max 3.7 (n=20)
+  child gone after action:  min 2.3 median 4.2 max 5.5 (n=20); ALIVE after 3s: 0
+  child gone after parent exit: min -1.1 median 1.1 max 2.3 (n=20)
+  descendants per run 3; all gone after action: min 3.1 median 4.9 max 5.7 (n=20); ALIVE: 0
+  survivors killed by pid: 0; scopes left and stopped: 0

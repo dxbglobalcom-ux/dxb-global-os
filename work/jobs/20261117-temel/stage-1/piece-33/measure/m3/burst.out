@@ -1,0 +1,9 @@
+1000 identical payloads in one transaction: arrived 1, first look, last look, in order true
+1000 distinct payloads in one transaction: arrived 1000, first look:0, last look:999, in order true
+1000 identical payloads by pg_notify in one statement: arrived 1, first look, last look, in order true
+   (took 64ms)
+1000 identical payloads, each its own transaction, within one second: arrived 1000, first look, last look, in order true
+1000 distinct payloads, each its own transaction: arrived 1000, first look:0, last look:999, in order true
+one notify in a rolled-back transaction: arrived 0
+   before the listener's commit: 0
+notify while the listener sits inside an open transaction (delivered at its commit?): arrived 1, first during-tx, last during-tx, in order true

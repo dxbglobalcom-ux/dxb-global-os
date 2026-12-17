@@ -1,0 +1,7 @@
+scenario terminate: disruption at seq 2
+sender: 11 tried, ok seqs after the disruption: ["3@0.00s","4@1.00s","5@2.00s","6@3.00s","7@4.00s","8@5.00s","9@6.00s","10@7.00s","11@8.01s"]
+sender failures: []
+L1 keepAlive10s passive: events ["0.01s error 57P01 terminating connection due to administrator command","0.01s error  Connection terminated unexpectedly","0.01s end"]; received 3 of 11 sent ok; missing [4,5,6,7,8,9,10,11]
+L2 keepAlive10s + bounded probe: events ["0.01s error 57P01 terminating connection due to administrator command","0.01s error  Connection terminated unexpectedly","0.01s end"]; received 3 of 11 sent ok; missing [4,5,6,7,8,9,10,11]
+   probes ["2.00s error Client has encountered a connection error and is not queryable","7.00s error Client has encountered a connection error and is not queryable"]
+L3 no keepAlive passive: events ["0.01s error 57P01 terminating connection due to administrator command","0.01s error  Connection terminated unexpectedly","0.01s end"]; received 3 of 11 sent ok; missing [4,5,6,7,8,9,10,11]

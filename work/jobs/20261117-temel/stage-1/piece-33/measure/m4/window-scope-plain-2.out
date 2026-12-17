@@ -1,0 +1,4 @@
+form=scope variant=plain runs=60 lived-on=9 at d(ms)=[0,1,2,3,9,11,14,18,23]
+  runs whose parent saw the child's first line before it died: 21; the earliest d with a first line: 39
+  spawn() returned after: min 1.57 median 1.67 max 2.02 ms
+  survivors killed by pid: 9; scopes stopped afterwards: 0

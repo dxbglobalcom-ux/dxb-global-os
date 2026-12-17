@@ -1,0 +1,6 @@
+constructed: pool.total 0 server 0
+after one query: pool.total 1 idle 1 server 1
+25 concurrent queries: pool.total 10 waiting 15 server 10
+after the burst: pool.total 10 idle 10 server 10
+10.5 s idle later: pool.total 0 server 0
+one Client connected: server 1

@@ -1,0 +1,21 @@
+// Q1: a pg.Pool at rest and at its most, and a Client. Default options (max 10, idleTimeoutMillis 10000).
+import { createRequire } from "node:module";
+const pg = createRequire("/home/dxb/DxB Global OS/foundation/tests/package.json")("pg");
+const cfg = { host: "127.0.0.1", port: 54990, database: "postgres", user: "os_reader", password: "p33reader" };
+const admin = new pg.Client({ ...cfg, user: "supabase_admin", password: "p33local" }); await admin.connect();
+const server = async () => (await admin.query("select count(*)::int n from pg_stat_activity where usename='os_reader'")).rows[0].n;
+const pool = new pg.Pool(cfg);
+console.log("constructed: pool.total", pool.totalCount, "server", await server());
+await pool.query("select 1");
+console.log("after one query: pool.total", pool.totalCount, "idle", pool.idleCount, "server", await server());
+const burst = Array.from({ length: 25 }, () => pool.query("select pg_sleep(0.3)"));
+await new Promise((r) => setTimeout(r, 100));
+console.log("25 concurrent queries: pool.total", pool.totalCount, "waiting", pool.waitingCount, "server", await server());
+await Promise.all(burst);
+console.log("after the burst: pool.total", pool.totalCount, "idle", pool.idleCount, "server", await server());
+await new Promise((r) => setTimeout(r, 10500));
+console.log("10.5 s idle later: pool.total", pool.totalCount, "server", await server());
+await pool.end();
+const c = new pg.Client(cfg); await c.connect();
+console.log("one Client connected: server", await server()); await c.end();
+await admin.end();

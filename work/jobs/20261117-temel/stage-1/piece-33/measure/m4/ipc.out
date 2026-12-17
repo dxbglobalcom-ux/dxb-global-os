@@ -1,0 +1,19 @@
+form=direct deathsig=KILL
+  hello {"hello":1657791,"ppid":1657784} ppid==parent true echo true heard [] alive after 1s false
+  hello {"hello":1657890,"ppid":1657883} ppid==parent true echo true heard [] alive after 1s false
+  hello {"hello":1657978,"ppid":1657971} ppid==parent true echo true heard [] alive after 1s false
+form=direct deathsig=TERM
+  hello {"hello":1658383,"ppid":1658376} ppid==parent true echo true heard ["SIGTERM+0ms"] alive after 1s false
+  hello {"hello":1658732,"ppid":1658695} ppid==parent true echo true heard ["SIGTERM+1ms"] alive after 1s false
+  hello {"hello":1658970,"ppid":1658963} ppid==parent true echo true heard ["disconnect+2ms","SIGTERM+2ms"] alive after 1s false
+form=scope deathsig=KILL
+  hello {"hello":1660851,"ppid":1660844} ppid==parent true echo true heard [] alive after 1s false
+  hello {"hello":1660944,"ppid":1660937} ppid==parent true echo true heard [] alive after 1s false
+  hello {"hello":1661000,"ppid":1660993} ppid==parent true echo true heard [] alive after 1s false
+form=scope deathsig=TERM
+  hello {"hello":1661088,"ppid":1661081} ppid==parent true echo true heard ["disconnect+2ms","SIGTERM+2ms"] alive after 1s false
+  hello {"hello":1661182,"ppid":1661175} ppid==parent true echo true heard ["disconnect+2ms","SIGTERM+2ms"] alive after 1s false
+  hello {"hello":1661660,"ppid":1661650} ppid==parent true echo true heard ["SIGTERM+0ms"] alive after 1s false
+form=outer deathsig=KILL
+  hello {"hello":2449237,"ppid":2449230} ppid==parent true echo true heard [] alive after 1s false
+  hello {"hello":2449467,"ppid":2449459} ppid==parent true echo true heard [] alive after 1s false

@@ -1,0 +1,19 @@
+pg 8.22.0
+before (seen by admin): { n: 8, clients: 1 }
+non-superuser connections admitted: 97 then: {
+  ok: false,
+  code: '53300',
+  msg: 'remaining connection slots are reserved for roles with the SUPERUSER attribute',
+  sev: 'FATAL',
+  ms: 2.2,
+  cls: 'DatabaseError'
+}
+again: 53300 2.3ms
+again: 53300 2.1ms
+again: 53300 2.4ms
+superuser refused after 3 : 53300 sorry, too many clients already 0.8ms
+at full (admin's view): { total: 105, clients: 98, reader: 97 }
+limit 2, try 3: 53300 "too many connections for role \"os_reader\"" 2ms FATAL
+limit 2, try 4: 53300 "too many connections for role \"os_reader\"" 2.2ms FATAL
+admitted under limit 2: 2
+pool.query with the login full: 53300 "too many connections for role \"os_reader\"" 2.7ms totalCount 0
