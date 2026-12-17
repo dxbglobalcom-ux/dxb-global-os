@@ -126,14 +126,17 @@ begin
         ) last_link on true
        where i.job_id = parent and i.spec = instructions
       union all
-      -- The dependency owns the position even when its maker left no usable result.
+      -- The screen makes no result. Number the other dependencies even
+      -- when their makers left no usable result.
       select 'result', d.pos,
              (select e.number from os.desk_entries e where e.job_id = parent and e.part_id = d.needs_id
                and e.kind = 'result' order by e.number desc limit 1),
              d.needs_id, null, null, null, null
         from (
           select n.needs_id, pg_catalog.row_number() over (order by n.needs_id)::pg_catalog.int4 as pos
-            from os.part_dependencies n where n.job_id = parent and n.part_id = child
+            from os.part_dependencies n join os.parts p on p.job_id = n.job_id and p.id = n.needs_id
+           where n.job_id = parent and n.part_id = child
+             and p.rule is distinct from 'halal.screen'
         ) d
     ), detailed as materialized (
       select w.label, w.pos, w.needed, w.location, w.reason, w.newest, w.terminated,

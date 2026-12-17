@@ -1,5 +1,6 @@
 -- The caller supplies the judgement. Only a question calls for attention.
--- A brief speaks for the company before any job or part exists.
+-- A run can bring a brief, but only a part's report uses up that run's
+-- one screening row. Both kinds of event name the run that acted.
 create or replace function os.fn_screen_keep(what pg_catalog.text, answer pg_catalog.text, ruling_at pg_catalog.int8,
   company pg_catalog.uuid, client pg_catalog.uuid, job pg_catalog.uuid, part pg_catalog.uuid, run pg_catalog.uuid,
   came_through pg_catalog.text, source pg_catalog.uuid, source_key pg_catalog.text, digest pg_catalog.text,
@@ -13,7 +14,8 @@ declare
 begin
   insert into os.screenings (id, what, answer, ruling_at, company_id, client_id, job_id, part_id, run_id,
     came_through, source_id, source_key, digest, follows, about, screened_by, screened_at)
-  values (made, fn_screen_keep.what, fn_screen_keep.answer, fn_screen_keep.ruling_at, company, client, job, part, run,
+  values (made, fn_screen_keep.what, fn_screen_keep.answer, fn_screen_keep.ruling_at, company, client, job, part,
+    case when fn_screen_keep.what = 'part' then fn_screen_keep.run end,
     fn_screen_keep.came_through, source, fn_screen_keep.source_key, fn_screen_keep.digest,
     fn_screen_keep.follows, fn_screen_keep.about, actor, pg_catalog.clock_timestamp());
   insert into os.screening_rulings (screening_id, ruling_id, what, answer, term)

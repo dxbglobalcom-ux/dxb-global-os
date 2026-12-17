@@ -55,12 +55,11 @@ begin
     raise exception 'os.job_transition: job.no_question: no question awaits an answer' using errcode = 'OS001';
   end if;
   if waiting_for = 'ruling' and job_transition.status = 'working' and (
-    not exists (select 1 from os.screenings s where s.job_id = job and s.answer = 'asked') or exists (
-      select 1 from os.screenings s where s.job_id = job and s.answer = 'asked'
-         and not exists (select 1 from os.screening_answers a where a.screening_id = s.id)
-    )
-  ) then
-    raise exception 'os.job_transition: job.ruling_open: the wait needs an answered question' using errcode = 'OS001';
+    select pg_catalog.bool_and(a.allowed is true)
+      from os.screenings s left join os.screening_answers a on a.screening_id = s.id
+     where s.job_id = job and s.answer = 'asked'
+  ) is not true then
+    raise exception 'os.job_transition: job.ruling_open: resume only after the CEO allows every question' using errcode = 'OS001';
   end if;
   -- Returning from a release wait after the last part needs no tools.
   if job_transition.status = 'working' and pinned is not null and exists (

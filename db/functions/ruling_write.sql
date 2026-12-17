@@ -91,9 +91,21 @@ begin
       using errcode = 'OS001';
   end if;
 
+  if 'clear' = any(effects) and exists (
+    select 1 from pg_catalog.generate_subscripts(forms, 1) n(i)
+     group by forms[n.i]
+    having pg_catalog.bool_or(effects[n.i] = 'clear')
+       and pg_catalog.bool_or(effects[n.i] <> 'clear' and matches[n.i] = 'word')
+  ) then
+    raise exception 'os.ruling_write: ruling.clears_whole: a clear would silence a whole word everywhere'
+      using errcode = 'OS001';
+  end if;
+
   perform p.id from os.principals p where p.id = acting for no key update;
+  -- The sign-in could have changed while we waited. Take a fresh snapshot.
+  perform 1 where os.fn_is_ceo() and os.fn_actor() = acting;
   if not found then
-    raise exception 'os.ruling_write: the principal no longer exists' using errcode = 'insufficient_privilege';
+    raise exception 'os.ruling_write: the same CEO must still be signed in' using errcode = 'insufficient_privilege';
   end if;
   select r.* into latest from os.rulings r where r.key = ruling_write.key order by r.version desc limit 1;
   if latest.version = ruling_write.base + 1 and latest.withdraws = ruling_write.withdraws and

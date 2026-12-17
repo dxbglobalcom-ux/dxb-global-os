@@ -1,4 +1,4 @@
--- No existing job may continue past this change without its screening part.
+-- No earlier job has been screened, whatever its parts were called.
 -- Hold off new births and moves until the whole file stands.
 set local role os_owner;
 lock table os.jobs in access exclusive mode;
@@ -6,9 +6,8 @@ do $upgrade$
 begin
   if exists (
     select 1 from os.jobs j where j.status in ('received', 'routed', 'working', 'waiting')
-       and not exists (select 1 from os.parts p where p.job_id = j.id and p.rule = 'halal.screen')
   ) then
-    raise exception '0021: an open job has no screening part' using errcode = 'object_not_in_prerequisite_state';
+    raise exception '0021: an open job predates screening' using errcode = 'object_not_in_prerequisite_state';
   end if;
 end
 $upgrade$;
@@ -140,6 +139,7 @@ create table os.screenings (
         part_id is null and run_id is null and about is null and
         came_through is not null and came_through in ('client', 'ceo', 'clock', 'revenue', 'owner') and
         (source_id is not null) = (came_through = 'client') and
+        (came_through <> 'client' or client_id is not null) and
         source_key is not null and pg_catalog.octet_length(source_key) between 1 and 1000 and
         source_key collate pg_catalog."C" !~ E'[\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029]' and
         digest is not null and digest collate pg_catalog."C" ~ '^[0-9a-f]{64}$'

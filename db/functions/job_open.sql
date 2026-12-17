@@ -236,7 +236,7 @@ begin
   if first_is_screen is not true then
     raise exception 'os.job_open: birth.no_screening: begin with one independent screening' using errcode = 'OS001';
   end if;
-  select * into strict screened from os.fn_order_screened(job_open.actor, job_open.came_through,
+  select * into strict screened from os.fn_order_screened(job_open.actor, job_open.run, job_open.came_through,
     job_open.source, job_open.source_key, job_open.company, client, job_open.digest, job_open.words,
     job_open.headline, job_open.output, job_open.done, job_open.measure, job_open.budget, job_open.assumptions);
   if screened.answer in ('refused', 'asked') then

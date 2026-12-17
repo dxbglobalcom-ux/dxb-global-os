@@ -44,6 +44,8 @@ begin
   -- so move it to a space in the same pass that sets the letter aside.
   folded := pg_catalog.translate(folded, E'\u0001I', E' \u0001');
   folded := pg_catalog.translate(pg_catalog.lower(folded collate pg_catalog.pg_c_utf8), E'\u0001ς', 'Iσ');
+  -- Some capitals compose only after lowering, as with J and a caron.
+  folded := pg_catalog.normalize(folded, 'NFKC');
   folded := pg_catalog.regexp_replace(folded collate pg_catalog."C", marks, '', 'g');
   folded := pg_catalog.btrim(pg_catalog.regexp_replace(
     pg_catalog.replace(folded, 'ʼ', ' ') collate pg_catalog.pg_c_utf8, '[^[:alnum:]]+', ' ', 'g'));

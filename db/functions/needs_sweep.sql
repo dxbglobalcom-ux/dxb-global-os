@@ -1,6 +1,6 @@
 -- A missing tool holds only unfinished work between runs. A need wait
--- ends when every need is met or no part is open. A ruling wait needs
--- his allowance too, even if the worker has already left.
+-- ends when every need is met or no part is open. Resume a ruling wait
+-- on the same terms once he has allowed every question of the job.
 create or replace function os.needs_sweep() returns table (answer pg_catalog.text, job pg_catalog.uuid)
   language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $door$
@@ -18,8 +18,8 @@ begin
   end if;
 
   answer := 'nothing';
-  -- Resume a need wait exactly when work is no longer held. For routed
-  -- and working jobs we want the opposite.
+  -- Resume a need wait or an allowed ruling wait when no need holds
+  -- the work. For routed and working jobs we want the opposite.
   for candidate in
     select j.id from os.jobs j
      where j.status in ('received', 'routed', 'working', 'waiting')
@@ -45,7 +45,7 @@ begin
       continue;
     end if;
 
-    -- Recheck the wait, runs, grants and parts after taking the job.
+    -- Recheck the wait, allowances, runs, grants and parts after taking the job.
     select j.status = 'waiting' into resume from os.jobs j
      where j.id = candidate
        and (j.status = 'routed' or (j.status = 'waiting' and
@@ -81,4 +81,4 @@ end
 $door$;
 revoke all on function os.needs_sweep() from public;
 grant execute on function os.needs_sweep() to os_engine;
-comment on function os.needs_sweep() is 'door: pause unfinished work missing a tool or resume a job no longer held by a need';
+comment on function os.needs_sweep() is 'door: pause work missing a tool or, when no need holds it, resume a need wait or a ruling wait with every question allowed';
