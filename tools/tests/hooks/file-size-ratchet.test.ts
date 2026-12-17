@@ -114,6 +114,30 @@ describe('file-size ratchet — on real staged changes', () => {
     return dir;
   };
 
+  it('keeps a numbered, atomic schema migration intact and still stops oversized functions beside it', () => {
+    const dir = repo();
+    const migration = 'db/schema/0023-the-outward-path.sql';
+    const routine = 'db/functions/action_request.sql';
+    try {
+      mkdirSync(join(dir, 'db/schema'), { recursive: true });
+      mkdirSync(join(dir, 'db/functions'));
+      writeFileSync(join(dir, migration), '-- migrate\n'.repeat(2200));
+      git(dir, 'add', migration);
+      expect(run(dir).status).toBe(0);
+      writeFileSync(join(dir, routine), '-- function\n'.repeat(2200));
+      git(dir, 'add', routine);
+      const blocked = run(dir);
+      expect(blocked.status).toBe(1);
+      expect(blocked.stderr).toContain(routine);
+      expect(blocked.stderr).not.toContain(migration);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+    for (const p of ['db/schema/x.sql', 'db/schema/0001-X.sql', 'db/schema/0001-x.ts',
+      'db/schema/more/0001-x.sql', 'db/schema/0001-x.sql.js', 'src/db/schema/0001-x.sql',
+      'db/functions/0001-x.sql']) expect(judged(p), p).toBe(true);
+  });
+
   it('passes a small edit, blocks a large new file even in the very first commit, and the escape is explicit', () => {
     const fresh = mkdtempSync(join(tmpdir(), 'ratchet-'));
     git(fresh, 'init', '-q');
