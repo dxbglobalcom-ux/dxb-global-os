@@ -1,0 +1,30 @@
+rev=cec11984992fc60e6116dc555ed5ad7d15586a4d
+pnpm exec vitest run --config foundation/tests/vitest.config.ts store/damage.test.ts store/entries.test.ts store/lists.test.ts store/package.test.ts store/paths.test.ts store/races.test.ts --expect.requireAssertions --retry=0 --allowOnly=false --no-cache
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ store/races.test.ts (17 tests) 4546ms
+   ✓ grows during a witnessed read  305ms
+   ✓ grows during a witnessed read beside every Q4 trap  334ms
+   ✓ two writers of the same new bytes 1  391ms
+   ✓ one destination has one whole winner 1  302ms
+   ✓ two writers of the same new bytes 2  368ms
+   ✓ two writers of the same new bytes 3  368ms
+   ✓ one destination has one whole winner 3  304ms
+   ✓ layOut appears whole while take runs  342ms
+   ✓ file size limit during layOut leaves no partial delivery  320ms
+ ✓ store/paths.test.ts (38 tests) 1002ms
+ ✓ store/lists.test.ts (38 tests) 39843ms
+   ✓ 2000 files fit and one more refuses the whole  27451ms
+   ✓ the total fits at 2 GiB and fails one byte later across two files  10316ms
+ ✓ store/package.test.ts (6 tests) 460ms
+   ✓ one source pass, full file sync, hard link, directory sync before reply and on reuse  406ms
+ ✓ store/entries.test.ts (26 tests) 3666ms
+ ✓ store/damage.test.ts (15 tests) 1195ms
+
+ Test Files  6 passed (6)
+      Tests  140 passed (140)
+   Start at  21:02:51
+   Duration  51.77s (transform 86ms, setup 0ms, collect 402ms, tests 50.71s, environment 0ms, prepare 195ms)
+
+exit=0

@@ -1,0 +1,271 @@
+pnpm -s foundation:verify piece-26 --rev cec11984
+JUDGE extracted lock=cec11984992fc60e6116dc555ed5ad7d15586a4d
+Scope: all 12 workspace projects
+✓ Lockfile passes supply-chain policies (verified 4h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 561ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-PPnd5x/candidate/foundation/tests
+
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 28.1 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] the logins' verifiers …
+[bench] the logins' verifiers — 0.0 s
+[bench] each login comes in …
+[bench] each login comes in — 0.0 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+ ✓ artifacts/tables-upgrade-on-a-fresh-instance.test.ts (1 test) 32020ms
+   ✓ piece 26 — the twenty-second file over standing rows > T 0022 refuses both orphan waits and both live gates, locks in order, keeps the desk and bears a client job  30537ms
+ ✓ artifacts/without-the-bench.test.ts (6 tests) 522ms
+ ✓ store/races.test.ts (17 tests) 4627ms
+   ✓ grows during a witnessed read beside every Q4 trap  352ms
+   ✓ two writers of the same new bytes 1  386ms
+   ✓ two writers of the same new bytes 2  386ms
+   ✓ one destination has one whole winner 2  317ms
+   ✓ two writers of the same new bytes 3  376ms
+   ✓ one destination has one whole winner 3  304ms
+   ✓ layOut appears whole while take runs  360ms
+   ✓ file size limit during layOut leaves no partial delivery  327ms
+ ✓ store/paths.test.ts (38 tests) 1153ms
+ ✓ store/lists.test.ts (38 tests) 33881ms
+   ✓ 2000 files fit and one more refuses the whole  22738ms
+   ✓ the total fits at 2 GiB and fails one byte later across two files  9030ms
+ ✓ store/package.test.ts (6 tests) 480ms
+   ✓ one source pass, full file sync, hard link, directory sync before reply and on reuse  428ms
+ ✓ store/entries.test.ts (26 tests) 3641ms
+ ✓ store/damage.test.ts (15 tests) 1192ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.1 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.6 s
+ ✓ artifacts/foreign-on-a-fresh-instance.test.ts (6 tests) 34239ms
+   ✓ piece 26 — another service opens the run > Fresh instance  28337ms
+   ✓ piece 26 — another service opens the run > Real chain and four logins  1158ms
+   ✓ piece 26 — another service opens the run > B His own sign-in reaches the data service  2657ms
+   ✓ piece 26 — another service opens the run > Instance down  1515ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.2 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ✓ artifacts/versions-on-a-fresh-instance.test.ts (32 tests) 43026ms
+   ✓ piece 26 — the bytes, their makers and their checks > Fresh instance  28293ms
+   ✓ piece 26 — the bytes, their makers and their checks > Real chain and four logins  1137ms
+   ✓ piece 26 — the bytes, their makers and their checks > B His own sign-in reaches the data service  2836ms
+   ✓ piece 26 — the bytes, their makers and their checks > V2 One malformed list or path refuses the entire hand-in  441ms
+   ✓ piece 26 — the bytes, their makers and their checks > V3 Slug, base, line and private markers in each field  412ms
+   ✓ piece 26 — the bytes, their makers and their checks > V4 Open, broken, ready, retried and overtaken versions retain their numbers  365ms
+   ✓ piece 26 — the bytes, their makers and their checks > V7 Put replay compares each argument even after the run and job end  313ms
+   ✓ piece 26 — the bytes, their makers and their checks > V8 Twin desks keep the same names and numbers local to each client  372ms
+   ✓ piece 26 — the bytes, their makers and their checks > C1 A word is bound to the run and version, even after delivery  404ms
+   ✓ piece 26 — the bytes, their makers and their checks > C2 Shape before privacy, checker before lookup, force before maker  587ms
+   ✓ piece 26 — the bytes, their makers and their checks > C3 A standing failure wins, until retaken / fail first  427ms
+   ✓ piece 26 — the bytes, their makers and their checks > C3 A standing failure wins, until retaken / pass first  440ms
+   ✓ piece 26 — the bytes, their makers and their checks > V9 The worker doors require a principal and READ COMMITTED, after shape  1088ms
+   ✓ piece 26 — the bytes, their makers and their checks > V10 A suspended, ended or previous-life run cannot read or act  589ms
+   ✓ piece 26 — the bytes, their makers and their checks > V12 Screening, planning, checking, walking and making have distinct rights  409ms
+   ✓ piece 26 — the bytes, their makers and their checks > Instance down  1524ms
+ ✓ artifacts/tables-on-a-fresh-instance.test.ts (14 tests) 34016ms
+   ✓ piece 26 — the rows and grants > Fresh instance  28225ms
+   ✓ piece 26 — the rows and grants > Real chain and four logins  1131ms
+   ✓ piece 26 — the rows and grants > T Four real logins cannot read the tables or call a door without its grant  583ms
+   ✓ piece 26 — the rows and grants > T Clean birth and the version's predecessor, run, number, maker and hash  361ms
+   ✓ piece 26 — the rows and grants > T Check and verdict identities, versions, actors, words, levels and requests  359ms
+   ✓ piece 26 — the rows and grants > T Questions, place, kind and offered version bind each choice  492ms
+   ✓ piece 26 — the rows and grants > T Every approval member binds its question, deal, authority, source and use  543ms
+   ✓ piece 26 — the rows and grants > Instance down  1507ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.1 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.6 s
+ ✓ artifacts/versions-racing-on-a-fresh-instance.test.ts (63 tests) 44666ms
+   ✓ piece 26 — the worker doors while another session acts > Fresh instance  28528ms
+   ✓ piece 26 — the worker doors while another session acts > Real chain and four logins  1121ms
+   ✓ piece 26 — the worker doors while another session acts > B His own sign-in reaches the data service  2740ms
+   ✓ piece 26 — the worker doors while another session acts > Instance down  1601ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.3 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.6 s
+ ✓ artifacts/gates-on-a-fresh-instance.test.ts (47 tests) 45604ms
+   ✓ piece 26 — gates > Fresh instance  28378ms
+   ✓ piece 26 — gates > Real chain and four logins  1238ms
+   ✓ piece 26 — gates > B His own sign-in reaches the data service  2918ms
+   ✓ piece 26 — gates > A1 No dependent on any lane before the answer or after a negative / choice  371ms
+   ✓ piece 26 — gates > A8 A fault after each write sending the gate back to ready or waiting / choice  332ms
+   ✓ piece 26 — gates > A4 Only the owner seat and work kind, no silent end / choice  342ms
+   ✓ piece 26 — gates > A1 No dependent on any lane before the answer or after a negative / approval  525ms
+   ✓ piece 26 — gates > A8 A fault after each write sending the gate back to ready or waiting / approval  407ms
+   ✓ piece 26 — gates > A4 Only the owner seat and work kind, no silent end / approval  461ms
+   ✓ piece 26 — gates > A6 Only the current merge instructions count / 2  439ms
+   ✓ piece 26 — gates > A6 Only the current merge instructions count / 1,2  461ms
+   ✓ piece 26 — gates > A12 Failed cannot swallow a gate's question / approval  303ms
+   ✓ piece 26 — gates > Instance down  1571ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.2 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ✓ artifacts/races-on-a-fresh-instance.test.ts (41 tests) 41792ms
+   ✓ piece 26 — races > Fresh instance  28664ms
+   ✓ piece 26 — races > Real chain and four logins  1136ms
+   ✓ piece 26 — races > B His own sign-in reaches the data service  2849ms
+   ✓ piece 26 — races > Instance down  1571ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.1 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ✓ artifacts/answers-client-on-a-fresh-instance.test.ts (25 tests) 40135ms
+   ✓ piece 26 — the client’s words > Fresh instance  28230ms
+   ✓ piece 26 — the client’s words > Real chain and four logins  1123ms
+   ✓ piece 26 — the client’s words > B His own sign-in reaches the data service  2736ms
+   ✓ piece 26 — the client’s words > K1 Only the sender changes, including either side of the authority interval  417ms
+   ✓ piece 26 — the client’s words > K2 Use, deal, version and instant vary alone, then together in refusal order  556ms
+   ✓ piece 26 — the client’s words > K5 A quick yes survives replay and the job ending, all arguments matter  459ms
+   ✓ piece 26 — the client’s words > K15 The data API denies approval to the CEO, a stranger and an anonymous caller  399ms
+   ✓ piece 26 — the client’s words > K8 Shape, isolation, private text, permissions and faults at every write  872ms
+   ✓ piece 26 — the client’s words > Instance down  1592ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.2 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.6 s
+ ✓ artifacts/answers-his-on-a-fresh-instance.test.ts (16 tests) 37731ms
+   ✓ piece 26 — his choice and verdict > Fresh instance  28124ms
+   ✓ piece 26 — his choice and verdict > Real chain and four logins  1157ms
+   ✓ piece 26 — his choice and verdict > B His own sign-in reaches the data service  2737ms
+   ✓ piece 26 — his choice and verdict > H2 Only an offered number of this question, no first choice after cancellation  374ms
+   ✓ piece 26 — his choice and verdict > H5 A fresh request alone makes a new verdict, replay never becomes newest  474ms
+   ✓ piece 26 — his choice and verdict > H7 Verdict shape, private words and faults at every write  393ms
+   ✓ piece 26 — his choice and verdict > H8 Strangers, the service and forged claims / choice_decide  439ms
+   ✓ piece 26 — his choice and verdict > H9 Shape before repeatable read before private words / choice_decide  322ms
+   ✓ piece 26 — his choice and verdict > H8 Strangers, the service and forged claims / verdict_write  453ms
+   ✓ piece 26 — his choice and verdict > H9 Shape before repeatable read before private words / verdict_write  323ms
+   ✓ piece 26 — his choice and verdict > Instance down  1544ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.2 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.6 s
+ ✓ artifacts/answers-races-on-a-fresh-instance.test.ts (70 tests) 50395ms
+   ✓ piece 26 — answers at once > Fresh instance  28463ms
+   ✓ piece 26 — answers at once > Real chain and four logins  1116ms
+   ✓ piece 26 — answers at once > B His own sign-in reaches the data service  2874ms
+   ✓ piece 26 — answers at once > K10 Two messages for one question / no other source rollback  301ms
+   ✓ piece 26 — answers at once > Instance down  1547ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.1 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.6 s
+ ✓ artifacts/questions-on-a-fresh-instance.test.ts (17 tests) 37288ms
+   ✓ piece 26 — questions > Fresh instance  28391ms
+   ✓ piece 26 — questions > Real chain and four logins  1129ms
+   ✓ piece 26 — questions > B His own sign-in reaches the data service  2626ms
+   ✓ piece 26 — questions > Q1 Shape before isolation before text before the run, ten places in caller order  365ms
+   ✓ piece 26 — questions > Q4 One wait, exact replay through both ends, unfinished work may finish / choice  331ms
+   ✓ piece 26 — questions > Q4 One wait, exact replay through both ends, unfinished work may finish / approval  375ms
+   ✓ piece 26 — questions > Q5 The question, answer and restored tool are all necessary / approval  330ms
+   ✓ piece 26 — questions > Instance down  1541ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.1 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ✓ artifacts/letters-on-a-fresh-instance.test.ts (11 tests) 35788ms
+   ✓ piece 26 — letters > Fresh instance  28075ms
+   ✓ piece 26 — letters > Real chain and four logins  1158ms
+   ✓ piece 26 — letters > B His own sign-in reaches the data service  2854ms
+   ✓ piece 26 — letters > D6 Four voices in event order despite reversed clocks, client text confined to its row  381ms
+   ✓ piece 26 — letters > D7 Stop at the first overflow, keep an oversized newest verdict whole  301ms
+   ✓ piece 26 — letters > D9 Two verdicts measured in characters / 8001  304ms
+   ✓ piece 26 — letters > Instance down  1557ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.2 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ✓ artifacts/inputs-on-a-fresh-instance.test.ts (10 tests) 35582ms
+   ✓ piece 26 — inputs > Fresh instance  28291ms
+   ✓ piece 26 — inputs > Real chain and four logins  1118ms
+   ✓ piece 26 — inputs > B His own sign-in reaches the data service  2829ms
+   ✓ piece 26 — inputs > D1 Exactly one kind per position and all four lists compared on replay  525ms
+   ✓ piece 26 — inputs > Instance down  1566ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.1 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.8 s
+ ✓ artifacts/story-on-a-fresh-instance.test.ts (6 tests) 34441ms
+   ✓ piece 26 — story > Fresh instance  28055ms
+   ✓ piece 26 — story > Real chain and four logins  1121ms
+   ✓ piece 26 — story > B His own sign-in reaches the data service  2944ms
+   ✓ piece 26 — story > S1 Three designs, the chosen input, a checked merge and an unchecked successor  310ms
+   ✓ piece 26 — story > Instance down  1559ms
+
+ Test Files  21 passed (21)
+      Tests  505 passed (505)
+   Start at  21:17:46
+   Duration  596.01s (transform 554ms, setup 0ms, collect 1.61s, tests 592.22s, environment 2ms, prepare 656ms)
+
+NOTE lock-remade 1 Use Vitest to assert store behavior in the strict lock runner. Keep every case and the assertions requirement.
+LOCK_GREEN piece=piece-26 lock=cec11984992fc60e6116dc555ed5ad7d15586a4d candidate=655c7041e155809446acb7f4e622567f934ae29e cases=505
