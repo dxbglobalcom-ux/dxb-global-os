@@ -23,7 +23,7 @@ Holds §6 of the door (`SKILL.md`).
   finished and waits for his eye, what is next, what waits on him. No conversation, no quotes, no
   hashes or counts beyond the one that names a job.
 - **The job folder** (`work/jobs/<date>-<slug>/`) holds the auditor's report and the raw evidence — only
-  for a job that went to the auditor. The auditor's raw dump (`*.raw`) and its brief (`*brief*.txt`, his words verbatim)
+  for a job that went to the auditor. The auditor's raw dump (`*.raw`) and its brief (`*brief*.txt`, see `plan.md` step 1)
   stay on the disk and out of git (`.gitignore`), and leave the disk after 90 days
   (`tools/scripts/governance/sol-dump-sweep.sh`, run after every commit)
   <!-- CEO-OK: sol-dumps-swept-after-90-days-2026-10-06 -->; `SOL.md`, the verdict, is committed

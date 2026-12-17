@@ -14,7 +14,10 @@ denied (`--deny-read`); it first writes, from the brief alone, the conditions an
 plan's errors and what it lacks. The lead fixes what it found and signs; no second round.
 1. The lead writes the brief once. It opens with the holding reminder — the per-turn line's THE HOLDING text
    <!-- CEO-OK: holding-reminder-every-turn-and-brief-2026-11-09 --> — and, when the
-   job belongs to a business line, that line's mission and vision; then his words verbatim, the scope, the facts measured.
+   job belongs to a business line, that line's mission and vision. In English, give his request including corrections,
+   the scope and the measured facts. Identify the exact source by ledger entry or relevant message lines where
+   accessible. Keep original wording at its source. Give a blind reviewer the full request in English without
+   exposing private conversations or granting access outside the review. Include the core's background-work instruction.
    Every brief, a hand's and an auditor's alike, carries the boundary in one line: the system is built from zero, and
    nothing of the earlier build is opened, read, compared with or drawn on (the core, §2)
    <!-- CEO-OK: built-from-zero-nothing-of-the-earlier-build-2026-11-30 -->.

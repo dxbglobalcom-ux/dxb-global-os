@@ -1,6 +1,8 @@
 # The handover — the note's form and the steps that open the successor
 
-Read at the clean break (`dxb-team3` §7), not before. The text below stood in the door until 2026-12-09, word for word.
+Read at the clean break (`dxb-team3` §7). In both clients, write the note, launch instructions and
+messages to other sessions in English. Identify the original messages and corrections by source and line
+in the private handover. The successor reads those lines. Keep quotations at their source.
 
 For a transfer between Fable and Astra or a sudden quota stop, use `continuity.md`. The same-model
 terminal and clipboard steps below apply only to an ordinary Claude-to-Claude successor.
@@ -71,7 +73,7 @@ terminal without `resume`. Use `resume UUID` only to reconnect to the same conte
   <!-- CEO-OK: handover-at-50-without-asking-2026-10-01 -->. A note in the scratchpad, in the author's
   own voice, whose first line tells the successor to open this door — `Skill("dxb-team3")` — before
   anything else: it carries the job on as its lead, the orchestrator, not as a fresh session
-  <!-- CEO-OK: successor-opens-dxb-team2-2026-10-09 -->; then the job's place in the whole, then his words of this job verbatim, every phase with
+  <!-- CEO-OK: successor-opens-dxb-team2-2026-10-09 -->; then the job's place in the whole, then his request and source lines, every phase with
   status and commit, under four headings <!-- CEO-OK: team3-one-answer-steps-are-code-handover-done-apart-from-said-2026-11-17 --> <!-- CEO-OK: careful-build-rhythm-and-handover-every-session-2026-11-22 --> —
   **Done**: what a command's decisive output shows (a commit shows that a file changed, never that it works);
   **Said**: what was planned, promised or told to him and not measured; **Unsure**: the author's own readings and judgements, and where it may have misread
@@ -80,10 +82,7 @@ terminal without `resume`. Use `resume UUID` only to reconnect to the same conte
   as such; last, the path of this session's own conversation —
   `~/.claude/projects/-home-dxb-DxB-Global-OS/$CLAUDE_CODE_SESSION_ID.jsonl` — with the line *if
   anything here is unclear, read the part you need there*
-  <!-- CEO-OK: handover-carries-transcript-2026-10-03 -->, `wl-copy`'d. He is quoted verbatim — from
-  the ledger, or from this conversation marked so
-  <!-- CEO-OK: handover-quotes-conversation-verbatim-2026-10-03 --> — never composed in his first
-  person. The successor opens with the same model at his saved default effort, in a VS Code
+  <!-- CEO-OK: handover-carries-transcript-2026-10-03 -->, `wl-copy`'d. Never compose his words in the first person. The successor opens with the same model at his saved default effort, in a VS Code
   editor-area terminal, through `operator` (look first; if the CEO is typing, wait):
   `operator key ctrl+shift+p` → `operator type "Terminal: Create New Terminal in Editor Area"` →
   `operator key Return` → `operator shot` → paste with `operator key ctrl+shift+v` (`ctrl+v` does not

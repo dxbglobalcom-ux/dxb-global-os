@@ -14,6 +14,29 @@ and `dxb-close-row`.
 
 ## 1. The flow
 
+**Start from his job in either client.** Apply the purpose, mission, vision and principle in the
+core. Read his current request and corrections together. Recover the subject of a short follow-up
+from the conversation and the exact assignment. If necessary use `continuity.md` and the existing
+job folder. Check the owning plan, relevant directive, `ceo/00-CEO-WISHES.md` and the decisions
+the work rests on in `ceo/ceo-approvals.json`. Read the relevant entries in full, including
+conditions and the records they name. Search for later changes to the same decision, including
+exceptions, even when a summary or transcript seems clear. Check both clients' actual roles. If he asks who said or chose something,
+check the original exchange and distinguish a request, a question, a suggestion or an example from
+the engineer's choice. Attribute each separately. Verify recipient and time before naming them.
+For a pronoun alone, stay with this conversation. Never substitute a similar job from another session.
+
+A date alone cannot establish that an order replaces another. Compare the same job, subject,
+stage and scope. Apply the latest applicable correction only where it changes the earlier order.
+Keep unrelated decisions intact. An example, a reminder, an earlier assignment or a memory
+match cannot authorize work. A missing hint is inconclusive. Use the records before asking him
+to repeat himself. When a rule and his request conflict, apply the core's authority order.
+
+The two clients share this process. Use the actual assignment and tools for the current client.
+Claude-specific seat names and controls describe Claude Code. For Astra see `effort.md` and
+`continuity.md`. A generated copy or an installed hook alone does not establish that it ran.
+If the two-line reminder is missing, read `.claude/hooks/no-laziness.sh` for the standard and
+holding text. Apply the same standard to the work and use the holding text in the brief.
+
 ```
 THE CEO'S JOB, in one sentence he would sign
    │
@@ -29,7 +52,7 @@ PLAN      the talk turns to plan, design or architecture → the lead sets its o
           his "plan konuşacağız" opens this door at once, the job is asked inside it
           the lead writes the plan
           → the lead checks it and signs (below); a plan on money, security, the approval gate or the halal boundary gets one blind auditor pass first; every other audit comes after the build (§4)
-          the plan goes to him once, in his language → his yes
+          the lead presents the plan once in Turkish conversation → his yes
    │
 ARRANGE   the lead chooses the hands (§3) and says it in one line
    │
@@ -49,11 +72,14 @@ COMMIT the fixes → TELL him in a few lines (§6) → STATE, when nothing is le
 **The stage table, in every session** <!-- CEO-OK: stage-table-shown-first-in-every-piece-2026-12-16 --> <!-- CEO-OK: stage-table-in-every-session-who-does-what-2026-12-17 -->:
 Report the work he commissioned. For the holding, show only the stages of the system being built.
 Session settings, handover mechanics and routine updates do not count as stages. Answer questions directly.
-The first job report, a successor's report and a change of stage open with a short table in his language,
-the level a column of its own <!-- CEO-OK: stage-table-names-model-and-level-every-session-2026-12-17 -->:
+The first job report, a successor's report and a change of stage open with the current position.
+Give the piece number where applicable, its plain Turkish name and what it does for the holding.
+Before details, give the full table in Turkish with a separate level column <!-- CEO-OK: stage-table-names-model-and-level-every-session-2026-12-17 -->:
 `| Aşama | Kim | Seviye | Ne yapıyor | Durum |`. Kim names the model. Seviye gives the actual level of each
 model in order (low, medium, high, xhigh, max or Persistent). Durum gives the result, current work or next step.
-A table without its level is not sent. He does not have to ask for it.
+Cover the whole job. Separate tests, build, independent review, fixes and verification where relevant.
+Mark **Şu an** and **Sırada**. Include versions when known. Distinguish assignments from measured work.
+Put future work with no assigned model or level below the table. Never guess a level.
 
 **What reaches him as a question:** starting a job, its plan (once), money out, a contract, an identity
 step, the Islamic boundaries, a discovery that would change the scope he approved, the architecture or
@@ -64,7 +90,7 @@ His plan words open the door; the hook reminds the lead, it cannot open it
 <!-- CEO-OK: plan-words-open-dxb-team2-2026-10-09 -->.
 
 **The plan**, when there is one, names the scope, what it touches, the ordered steps, how it is verified,
-and the risks — in his language, as long as the job needs and no longer, and comes with an Archify map (`~/.claude/skills/archify`, the Turkish
+and the risks. Write the plan in English, as long as the job needs and no longer. Include an Archify map (`~/.claude/skills/archify`, the Turkish
 catalogue `archify-tr.json` beside this door as `meta.translations`) opened in his Chrome
 <!-- CEO-OK: every-plan-comes-with-an-archify-map-2026-11-09 -->; not who writes, which the lead chooses after his yes (§3)
 <!-- CEO-OK: plan-names-no-arrangement-2026-10-08 -->. No file changes before his yes.
@@ -168,9 +194,10 @@ Before the commit and before you tell him: read `close.md` — the commit, the r
   adds each author's reading to the last one's; a session that starts from the records does not.
 - **The successor weighs before it carries on** <!-- CEO-OK: careful-build-rhythm-and-handover-every-session-2026-11-22 -->. After this door, its first act is its own reading of
   what it inherits — against the holding's written purpose (the core, already loaded), the approved plan's part for
-  the piece, and his words of the job at their source in the predecessor's transcript, not only as the note quotes
-  them. Its first reply opens with the stage table (§1) and tells him, in five lines at most, what it inherits and where it sees weakness; then it
-  carries on. A note's "next" is the predecessor's reading, not an order.
+  the piece, and his original messages including corrections at the source lines the predecessor identified.
+  Check the shared instructions against the source with `tools/scripts/governance/sync-codex-mirror.sh --check`.
+  Follow §1 for the opening. In up to five lines beside the full table, say what was inherited and where it
+  looks weak. Continue within the assigned ownership. A note's "next" is the predecessor's reading, not an order.
 - **The handover** is done by the engineer, never the CEO
   <!-- CEO-OK: handover-at-50-without-asking-2026-10-01 -->, at the break: the note's form, the steps that open the
   successor and what is done when he is away are in `handover.md` beside this door — read it then.

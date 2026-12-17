@@ -15,7 +15,8 @@ import time
 
 from dxb_continuity import Conflict, Registry, ROOT, identity
 from dxb_context_usage import thread_usage
-from dxb_project_memory import project_references
+from dxb_project_memory import project_references, project_reminder
+from dxb_decisions import follow_up
 from dxb_effort import apply_turn, selection
 from dxb_recall import suggestions
 from dxb_standby import fable_prompt, wake_standby
@@ -207,6 +208,17 @@ def test_counts(data):
     return None
 
 
+def _references(registry, owner, prompt):
+    if follow_up(prompt):
+        try:
+            jobs = list(registry.snapshot(owner=owner).values())
+            if len(jobs) == 1 and jobs[0]["phase"] == "active" and jobs[0]["owner"] == owner:
+                return project_references(prompt, registry.root, jobs[0].get("paths", []))
+        except REGISTRY_ERRORS:
+            pass
+    return project_references(prompt, registry.root)
+
+
 def handle(client, data, registry):
     """Prepare context and the session eligible for a reminder, if any."""
     if (not isinstance(data, dict) or data.get("agent_id") or data.get("agent_type")
@@ -224,7 +236,7 @@ def handle(client, data, registry):
         prompt = data.get("prompt")
         valid = isinstance(prompt, str) and 0 < len(prompt) <= 32768
         if client == "fable":
-            refs = project_references(prompt, registry.root) if valid else ""
+            refs = _references(registry, owner, prompt) if valid else ""
             warning = ""
             try:
                 warning = fable_prompt(registry, owner, data.get("prompt_id"))
@@ -255,6 +267,10 @@ def handle(client, data, registry):
             return context[0], None
         if offered:
             context.append(FROZEN)
+        if reminder := project_reminder(registry.root):
+            context.append(reminder)
+        if refs := _references(registry, owner, prompt):
+            context.append(refs)
         if not unavailable:
             try:
                 if related := registry.related(prompt):
@@ -263,8 +279,6 @@ def handle(client, data, registry):
                 unavailable = True
         if unavailable:
             context.append(UNAVAILABLE)
-        if refs := project_references(prompt, registry.root):
-            context.append(refs)
         if hint := suggestions(prompt, registry.root):
             context.append(hint)
         return "\n".join(context), sid

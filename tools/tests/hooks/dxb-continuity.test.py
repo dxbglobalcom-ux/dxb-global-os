@@ -17,9 +17,10 @@ from dxb_continuity import Conflict, Registry, identity
 from dxb_session import main
 from dxb_handover_cases import HandoverCases
 from dxb_standby_cases import StandbyCases
+from dxb_working_principles_cases import WorkingPrinciplesCases
 
 
-class Jobs(HandoverCases, StandbyCases, unittest.TestCase):
+class Jobs(HandoverCases, StandbyCases, WorkingPrinciplesCases, unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -69,6 +70,44 @@ class Jobs(HandoverCases, StandbyCases, unittest.TestCase):
         result = response["hookSpecificOutput"]
         self.assertEqual(result["hookEventName"], name)
         return result["additionalContext"]
+
+    def commit_reminder(self, script):
+        path = self.root / ".codex/hooks/no-laziness.sh"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(script)
+        for args in (["add", "--", ".codex/hooks/no-laziness.sh"], ["commit", "-qm", "Fixture reminder"]):
+            subprocess.run(["/usr/bin/git", "-c", "user.name=Test", "-c", "user.email=t@example.invalid",
+                            "-c", "core.hooksPath=/dev/null", *args], cwd=self.root, check=True,
+                           env={"HOME": str(self.root.parent), "GIT_CONFIG_NOSYSTEM": "1"})
+        return path
+
+    @patch("dxb_session.apply_turn", return_value=True)
+    def test_astra_receives_claudes_two_lines_once_per_interactive_prompt(self, _change):
+        repo = Path(__file__).resolve().parents[3]
+        expected = subprocess.check_output(["bash", repo / ".claude/hooks/no-laziness.sh"], text=True).strip()
+        self.assertEqual(2, len(expected.splitlines()))
+        path = self.commit_reminder((repo / ".codex/hooks/no-laziness.sh").read_text())
+        path.write_text("cat <<'EOF2'\nTHE STANDARD PRIVATE\nTHE HOLDING PRIVATE\nEOF2\n")
+        for prompt in ("Hello", "Second question"):
+            result = self.event(self.a, "UserPromptSubmit", prompt=prompt)
+            self.assertEqual(1, result.count(expected))
+            self.assertNotIn("PRIVATE", result)
+            self.assertNotIn(prompt, result)
+        for who, overrides in ((self.a, {"prompt": "WARM_PING (1/5)"}), (self.a, {"agent_id": "worker"}),
+                               (self.a, {"model": "other"}), (self.b, {})):
+            result = self.event(who, "UserPromptSubmit", **{"prompt": "Hello", **overrides})
+            self.assertNotIn("THE HOLDING", result)
+
+    @patch("dxb_session.apply_turn", return_value=True)
+    def test_malformed_reminder_is_never_run_or_echoed_and_does_not_hide_job_hints(self, _change):
+        marker = self.root / "executed"
+        self.commit_reminder(f"touch '{marker}'\ncat <<'EOF2'\nTHE STANDARD X\nPRIVATE\nTHE HOLDING X\nEOF2\n")
+        with patch("dxb_session.project_references", return_value="work/Codex/report"):
+            result = self.event(self.a, "UserPromptSubmit", prompt="Hello")
+        self.assertIn("work/Codex/report", result)
+        self.assertNotIn("PRIVATE", result)
+        self.assertNotIn("THE HOLDING", result)
+        self.assertFalse(marker.exists())
 
     def test_round_trip(self):
         self.assertEqual(self.reg.opening(), "")

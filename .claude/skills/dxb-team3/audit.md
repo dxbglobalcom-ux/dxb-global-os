@@ -18,7 +18,7 @@ alone (STATE, the board) is checked by the rulers on commit instead.
   script, its output to the job folder), so that its own exit wakes the lead — never a loop that waits for
   a line in a file.
 - **The brief — blind, not in the dark:** it opens like the plan's brief (the holding reminder, the line's
-  mission and vision); his words verbatim; the plan's decisions as facts ("this door
+  mission and vision), then his request and source as in `plan.md` step 1, the plan's decisions as facts ("this door
   is closed on purpose"); the range; where the raw test output lies. Never the lead's reasoning, a
   summary, "tests are green", or another auditor's verdict. Its first question: *does this do what he
   asked?*
