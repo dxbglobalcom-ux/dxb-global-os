@@ -11,6 +11,26 @@ async function replace(w: Scene, id: string, entry: number, kind: string, body: 
 }
 
 export function replay(test: Step) {
+  for (const end of ["cancelled", "failed"]) {
+    check(test, "K2b The same message is again after " + end, async w => {
+      const q = mail(w);
+      const job = await born(w, q);
+      await move(w, "job", job, end);
+      expect(await one(w.reader, "select status from os.jobs where id=$1", [job])).toEqual({ status: end });
+      await again(w, q, job);
+    });
+  }
+
+  check(test, "K3b His commissioned order compares headline, words, budget and assumptions separately", async w => {
+    const q = { ...order(w), budget: "10", assumptions: ["First", "Second"] };
+    const job = await born(w, q);
+    for (const change of [{ headline: "Amended" }, { words: "Please wait" },
+      { budget: "11" }, { assumptions: ["Second", "First"] }]) {
+      await refuse(w, { ...q, ...change }, "birth.source_reused");
+    }
+    await again(w, q, job);
+  });
+
   check(test, "K1 A mailbox counts once", async w => {
     const a = { ...mail(w), source_key: "42" };
     const b = await neighbour(w);

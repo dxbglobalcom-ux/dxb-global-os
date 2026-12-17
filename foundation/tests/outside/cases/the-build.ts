@@ -107,8 +107,8 @@ export function theBuild(step: Step, run: TheRun): void {
 
   beforeTheThirdFile(step, run);
 
-  step("B.2 chain up (the real chain) → CHAIN_GREEN, its third to nineteenth files applied, its thirty-three functions made — thirty doors and three guards — and its five vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in", 4 * COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up"], COMMAND_MS), "CHAIN_GREEN applied=17 standing=19 functions=33 reference=5", 0);
+  step("B.2 chain up (the real chain) → CHAIN_GREEN, its third to twentieth files applied, its thirty-nine functions made — thirty-five doors and four guards — and its five vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in", 4 * COMMAND_MS, async () => {
+    expectChainSaid(await chainCommand(["up"], COMMAND_MS), "CHAIN_GREEN applied=18 standing=20 functions=39 reference=5", 0);
     const printed = await printedBy(["outside", "--before", run.fresh]);
     expect(printed.stdout, printed.stderr.slice(-1_500)).toBe(textOf(EXPECTED_REAL));
     expect(printed.code).toBe(0);
@@ -128,9 +128,9 @@ export function theBuild(step: Step, run: TheRun): void {
   afterTheFifthFile(step);
   afterTheNinthFile(step);
 
-  step("B.3 the owner drops the twenty-eight doors with no fixture file, keeping os.fn_actor(), os.fn_is_ceo() and the three guards; chain up --root <the fixture chain> → CHAIN_GREEN; --check expected/fixture.outside.txt → OUTSIDE_EQUAL; what 9003 makes in os is read, marked in, and no line of the text", 4 * COMMAND_MS, async () => {
+  step("B.3 the owner drops the thirty-three doors with no fixture file, keeping os.fn_actor(), os.fn_is_ceo() and the four guards; chain up --root <the fixture chain> → CHAIN_GREEN; --check expected/fixture.outside.txt → OUTSIDE_EQUAL; what 9003 makes in os is read, marked in, and no line of the text", 4 * COMMAND_MS, async () => {
     await dropTheRealChainsDoors();
-    expectChainSaid(await chainCommand(["up", "--root", fixtureRoot()], COMMAND_MS), "CHAIN_GREEN applied=2 standing=21 functions=8 reference=6", 0);
+    expectChainSaid(await chainCommand(["up", "--root", fixtureRoot()], COMMAND_MS), "CHAIN_GREEN applied=2 standing=22 functions=9 reference=6", 0);
     await expectOutsideEqual(run.fresh, EXPECTED_FIXTURE);
     const now = await inventoryPrinted();
     for (const made of MADE_IN_OS_BY_9003) {
@@ -145,12 +145,12 @@ export function theBuild(step: Step, run: TheRun): void {
   step("B.4 the rows of 6b given; chain up --root <B> → CHAIN_GREEN; --check expected/fixture.outside.txt still OUTSIDE_EQUAL: an upgrade that changes only os adds no line", 4 * COMMAND_MS, async () => {
     await giveTheRows();
     await expectOutsideEqual(run.fresh, EXPECTED_FIXTURE);
-    expectChainSaid(await chainCommand(["up", "--root", rootB()], COMMAND_MS), "CHAIN_GREEN applied=1 standing=22 functions=8 reference=6", 0);
+    expectChainSaid(await chainCommand(["up", "--root", rootB()], COMMAND_MS), "CHAIN_GREEN applied=1 standing=23 functions=9 reference=6", 0);
     await expectOutsideEqual(run.fresh, EXPECTED_FIXTURE);
   });
 
   step("B.5 chain up --root <B with 9006> → CHAIN_GREEN; --check expected/further.outside.txt → OUTSIDE_EQUAL; the built inventory kept aside, and against it nothing", 4 * COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up", "--root", rootFurther()], COMMAND_MS), "CHAIN_GREEN applied=1 standing=23 functions=8 reference=6", 0);
+    expectChainSaid(await chainCommand(["up", "--root", rootFurther()], COMMAND_MS), "CHAIN_GREEN applied=1 standing=24 functions=9 reference=6", 0);
     await expectOutsideEqual(run.fresh, EXPECTED_FURTHER);
     run.built = keptAside("built.inventory.txt", await inventoryPrinted());
     await expectOutsideEqual(run.built, run.nothing);

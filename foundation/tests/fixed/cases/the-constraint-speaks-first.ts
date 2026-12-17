@@ -1,6 +1,6 @@
 import { expect } from "vitest";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
-import { byKeys, rowsOf, stands } from "../../shape/fixtures/the-owners-acts.ts";
+import { byKeys, signedHere, rowsOf, stands } from "../../shape/fixtures/the-owners-acts.ts";
 import { JAN, MAR, authority, channel, clientsRow, company, contact, inserted as aRowOfTheShape, party, relationship, use } from "../../shape/fixtures/the-shape.ts";
 import { aJob, aJobsTable } from "../../workers/cases/what-a-job-will-point-at.ts";
 import { agent, book, department, inserted as aRowOfWhoWorks, jobType, maker, model, principal, seatRole, slugsOf, tool } from "../../workers/fixtures/the-workers.ts";
@@ -20,7 +20,7 @@ import { ACCEPTED, actedOut, keysOf, type Act } from "../fixtures/the-guards-roa
 const JOBS = "os.t1_5_jobs";
 
 export function theConstraintSpeaksFirst(aCase: Step): void {
-  aCase(`T1.5 the constraint speaks first — a fixed column changed to a value a check, a unique key or a foreign key refuses is refused at that constraint, by its name, never at the guard, on each of the eight tables: relationships (its kind no word of the vocabulary, 23503 relationships_kind_fkey; a client relationship turned partner, 23514 relationships_client_id_check, and its client emptied too, 23503 clients_relationship_fkey; its start after its end, 23514 relationships_ends_check), contact_authorities (its party alone, 23503 contact_authorities_contact_fkey), channel_uses (its serves alone, 23514 channel_uses_client_check; its role none of the four, 23514 channel_uses_role_check; its company none, 23503 channel_uses_company_id_fkey), principals (an agent's row turned human alone, and a human given an agent, 23514 principals_stands_for_check; a login another service holds, 23505 principals_login_key; an agent none, 23503 principals_agent_id_fkey), tools (a slug out of form, 23514 tools_slug_check; another tool's slug, 23505 tools_slug_key), books (a pinned version moved to another type, 23503 t1_5_jobs_fkey, the job table of the case's own as piece 20's will hold it; version 0, 23514 books_version_check; another version's number, 23505 books_job_type_version_key; a hash out of form, 23514 books_hash_check), model_makers (another maker's slug, 23505 model_makers_slug_key), models (a maker none, 23503 models_maker_id_fkey; an empty name, 23514 models_ref_check) — the four standing cases' answers among them, which is why those cases stand as they are; every row read back as written; the job table does not stand after`, LOOK_MS, async () => {
+  aCase(`T1.5 the constraint speaks first — a fixed column changed to a value a check, a unique key or a foreign key refuses is refused at that constraint, by its name, never at the guard, on each of the eight tables: relationships (its kind no word of the vocabulary, 23503 relationships_kind_fkey; a client relationship turned partner, 23514 relationships_client_id_check, and its client emptied too, 23503 clients_relationship_fkey; its start after its end, 23514 relationships_ends_check), contact_authorities (its party alone, 23503 contact_authorities_relationship_fkey, and its contact alone, 23503 contact_authorities_contact_fkey), channel_uses (its serves alone, 23514 channel_uses_client_check; its role none of the four, 23514 channel_uses_role_check; its company none, 23503 channel_uses_company_id_fkey), principals (an agent's row turned human alone, and a human given an agent, 23514 principals_stands_for_check; a login another service holds, 23505 principals_login_key; an agent none, 23503 principals_agent_id_fkey), tools (a slug out of form, 23514 tools_slug_check; another tool's slug, 23505 tools_slug_key), books (a pinned version moved to another type, 23503 t1_5_jobs_fkey, the job table of the case's own as piece 20's will hold it; version 0, 23514 books_version_check; another version's number, 23505 books_job_type_version_key; a hash out of form, 23514 books_hash_check), model_makers (another maker's slug, 23505 model_makers_slug_key), models (a maker none, 23503 models_maker_id_fkey; an empty name, 23514 models_ref_check) — the four standing cases' answers among them, which is why those cases stand as they are; every row read back as written; the job table does not stand after`, LOOK_MS, async () => {
     const K = keysOf(5, 1);
     const { slug, toolSlug } = slugsOf(5, 1);
     const clientOf = relationship(K(5), K(1), K(3), "client", K(5));
@@ -72,7 +72,9 @@ export function theConstraintSpeaksFirst(aCase: Step): void {
       ["the client relationship turned partner, its client emptied", ["update os.relationships set kind = 'partner', client_id = null where id = $1", [K(5)]], "23503 clients_relationship_fkey"],
       ["the partnership's start moved after its end — April", ["update os.relationships set starts_at = '2026-04-01T00:00:00+00:00' where id = $1", [K(6)]], "23514 relationships_ends_check"],
       // os.contact_authorities
-      ["the authority's party changed alone, to the client", ["update os.contact_authorities set party_id = $2 where id = $1", [K(9), K(3)]], "23503 contact_authorities_contact_fkey"],
+      // Both keys bind party_id. 0020 recreates the contact key after the relationship key.
+      ["the authority's party changed alone, to the client", ["update os.contact_authorities set party_id = $2 where id = $1", [K(9), K(3)]], "23503 contact_authorities_relationship_fkey"],
+      ["a contact no row holds", ["update os.contact_authorities set contact_id = $2 where id = $1", [K(9), noRowHoldsIt]], "23503 contact_authorities_contact_fkey"],
       // os.channel_uses
       ["the use's serves changed alone, to a client's", ["update os.channel_uses set serves = 'client' where id = $1", [K(11)]], "23514 channel_uses_client_check"],
       ["the use's role none of the four", ["update os.channel_uses set role = 'boss' where id = $1", [K(11)]], "23514 channel_uses_role_check"],
@@ -103,7 +105,7 @@ export function theConstraintSpeaksFirst(aCase: Step): void {
       expect(await byKeys(owner, "os.channel_uses", [K(11)])).toEqual([theUse]);
       expect(await byKeys(owner, "os.principals", [K(16), K(17), K(18)])).toEqual([agentsRow, human, service]);
       expect(await byKeys(owner, "os.tools", [K(20)])).toEqual([deskRead]);
-      expect(await byKeys(owner, "os.books", [K(23)])).toEqual([pinned]);
+      expect(await byKeys(owner, "os.books", [K(23)])).toEqual(await signedHere(owner, [pinned]));
       expect(await byKeys(owner, "os.model_makers", [K(25)])).toEqual([maker(K(25), slug("anthropic"))]);
       expect(await byKeys(owner, "os.models", [K(27)])).toEqual([theModel]);
       expect(await rowsOf(owner, JOBS, "t.book_id = $1", [K(23)])).toEqual([{ job_type_id: K(22), book_id: K(23) }]);

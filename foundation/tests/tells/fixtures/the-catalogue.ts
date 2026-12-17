@@ -5,12 +5,13 @@ import { expect } from "vitest";
 import { asTheOwner, rowsOf } from "../../shape/fixtures/the-owners-acts.ts";
 import { THE_ROOT } from "./the-root.ts";
 
-// Piece 20, decision 6, and piece 23, decision 13. The t4.* words follow these in byte order.
+// Pieces 20, 23 and 24. The t4.* words follow these in byte order.
 export const THE_WORDS = [
   { slug: "job.cancelled" },
   { slug: "job.closed" },
   { slug: "job.delivered" },
   { slug: "job.failed" },
+  { slug: "job.opened" },
   { slug: "job.routed" },
   { slug: "job.waiting" },
   { slug: "job.working" },
@@ -20,6 +21,7 @@ export const THE_WORDS = [
   { slug: "part.blocked" },
   { slug: "part.done" },
   { slug: "part.failed" },
+  { slug: "part.opened" },
   { slug: "part.ready" },
   { slug: "part.waiting" },
   { slug: "part.working" },

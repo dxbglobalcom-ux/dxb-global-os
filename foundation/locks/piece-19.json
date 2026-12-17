@@ -57,28 +57,43 @@
     "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
     "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
     "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
-    "foundation/tests/fixed/cases/a-removal.ts": "89362322a596596c5348365f45530331a3b2f972",
+    "foundation/tests/desk/fixtures/barrier.ts": "1fce3ca982672457cb663b01709b2e95c7942c8b",
+    "foundation/tests/desk/fixtures/desk.ts": "45b6e6036bc4fcc5d5cefb41a09ae9ab725398c3",
+    "foundation/tests/desk/fixtures/slice.ts": "47ea273b152db0c92c294ecb84e44c28f991935b",
+    "foundation/tests/desk/fixtures/source.ts": "f0631f56fa530a47adf772e11d84472045bb7db2",
+    "foundation/tests/fixed/cases/a-removal.ts": "50273abce5ce0ea7e9704aafb12f8507594003ec",
     "foundation/tests/fixed/cases/a-row-that-stood-before-its-guard.ts": "223a831552b392699b60ca28e6a4746e94aeaf2b",
-    "foundation/tests/fixed/cases/always.ts": "7b9bc9e1e5dc33ef2b3318ec5bd9b049a5b04c49",
+    "foundation/tests/fixed/cases/always.ts": "1e5c54e027714d4a5c576a17957dbe721be5c859",
     "foundation/tests/fixed/cases/an-end.ts": "1a211ae1068f47a3febd16b0a5c4566aa6f8c2a4",
     "foundation/tests/fixed/cases/each-fixed-column-of-the-shape.ts": "b4209dfd6d0bffdf5527ba5031131b6f18fa4bf2",
-    "foundation/tests/fixed/cases/each-fixed-column-of-who-works.ts": "57a2109b7b1c966af2d3702e1d0eccca007f9b2d",
+    "foundation/tests/fixed/cases/each-fixed-column-of-who-works.ts": "169b52f27ed476b1beea9cee347c3382a0a82923",
     "foundation/tests/fixed/cases/nobody-but-the-owner.ts": "d7a6074ee2a1ccecdb69fc33cb6c41af3df0c558",
-    "foundation/tests/fixed/cases/the-constraint-speaks-first.ts": "edbd8e4da991aa72926ae6519acd6d524344d2b0",
+    "foundation/tests/fixed/cases/the-constraint-speaks-first.ts": "b8053ba6195347793e4e7562db910c2ffc1b5f10",
     "foundation/tests/fixed/cases/the-guard-hung-wrongly.ts": "ed907bdfb397a85f6f77562131078f56fb302892",
     "foundation/tests/fixed/fixtures/one-row-of-each.ts": "f56cc77b3c5e88e781b8f43829eaa117f3fbb01c",
     "foundation/tests/fixed/fixtures/reading-the-catalogue.ts": "41252cc9b5fc98d68090ebeb7e191f031929e6c4",
-    "foundation/tests/fixed/fixtures/the-guards-road.ts": "2b1c942fe30b666d572db4c25358f91f8138cd8d",
+    "foundation/tests/fixed/fixtures/the-guards-road.ts": "eeb74ede2d7058c629d72e90de279a7a48b373ed",
     "foundation/tests/fixed/fixtures/the-root.ts": "f4dfafb970a08ea62920a158c77d0f519490e5af",
     "foundation/tests/fixed/what-stands-fixed-on-a-fresh-instance.test.ts": "69347c48c2c07f6a91fe46ae82c099a9400aeffe",
     "foundation/tests/fixed/without-the-bench.test.ts": "dc33485ff35dd7057e01f06e5a45286bd1f8dc97",
+    "foundation/tests/identity/fixtures/the-baseline.ts": "d5ae08a02ba6c9977b161938f0cdfb677ad05222",
+    "foundation/tests/identity/fixtures/the-decision.ts": "26d50f82c80b3b4e829a4e44a14370835c24324c",
+    "foundation/tests/identity/fixtures/the-platform.ts": "6b707a4b0bf15ab627fcf8515abf6487a84be696",
+    "foundation/tests/identity/fixtures/the-start-up-list.ts": "430b1a8c28025c402aaaf03aa8d9dc5a066c4e6e",
+    "foundation/tests/identity/fixtures/the-topic-clients.ts": "e12589ba9fbe70353021e15c11a832bd43a7760b",
     "foundation/tests/law/fixtures/evidence.ts": "3aea214122c238534cd59851c29cda5a0ddab201",
-    "foundation/tests/law/fixtures/moves.ts": "88eb20bce6a207cc00447083afe455dabb65cff5",
+    "foundation/tests/law/fixtures/moves.ts": "7e30f190dd6dd77e34efb3a783b6b199fb5796dc",
     "foundation/tests/law/fixtures/owner-run.ts": "30c5c9ecaf5419896193b3e83a295e0d15012692",
     "foundation/tests/law/fixtures/source.ts": "ba20dd8ec1805f2c6a76ccfef83c0d4e2cde8a99",
-    "foundation/tests/law/fixtures/work.ts": "07713b6587b1f73ce478959cb92882fa6ae4b1d6",
+    "foundation/tests/law/fixtures/work.ts": "ed9a69f2b4ea5c0d9a3a5645a1424edd3d722402",
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
+    "foundation/tests/memory/fixtures/comparisons.ts": "585235f165a4a0ea42859433939cb3f3b65b07f1",
+    "foundation/tests/memory/fixtures/doors.ts": "5a6daca8d4eceb10fc159d7c286817440ea3c9e0",
+    "foundation/tests/memory/fixtures/effects.ts": "1cbd21ad458288baaadbdb07f20f28f325391c18",
+    "foundation/tests/memory/fixtures/reading.ts": "69650dd9520a51f96d35fc4c8430d075c7f7a671",
+    "foundation/tests/memory/fixtures/samples.ts": "b879692aac93227532af2bf696b619a698b7fe88",
+    "foundation/tests/memory/fixtures/source.ts": "ac2609350c233e7b91b56d8b577a98a0b935e398",
     "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
     "foundation/tests/passes/fixtures/a-role-of-its-own.ts": "3673c52e2de5c87fe6d759db26b0b309abf0c843",
     "foundation/tests/passes/fixtures/looking-at-os.ts": "f0b4d4a6fd1de625ffdf6a8235fb2a9d5605ff5a",
@@ -96,7 +111,7 @@
     "foundation/tests/runs/fixtures/explanation.ts": "3f5c84f0688ca36684da6bb501514cc2e5477da7",
     "foundation/tests/runs/fixtures/instance.ts": "155ad88cb0d6cf02dac06962f8161fbea48690d5",
     "foundation/tests/runs/fixtures/source.ts": "d833ebfa1da8b2a61debde5a05c9e5c3abc404f5",
-    "foundation/tests/runs/fixtures/stage.ts": "c4de2f4012d9d81cd04fc9c1a8e7832b4f6e01ae",
+    "foundation/tests/runs/fixtures/stage.ts": "a62850335b1a230fbdde64ed0bebc64695f8b91c",
     "foundation/tests/separation/expected/real.separation.txt": "ca0bf325dfef33e3d20c4f790935f3ef4bd62f65",
     "foundation/tests/separation/fixtures/attempts-catalogue.ts": "c5101873e1d89412a228ea2fe90c15f6175e2682",
     "foundation/tests/separation/fixtures/attempts-cells.ts": "8e0074a29139d69404fa66ae7ee81d65185a45b3",
@@ -110,72 +125,81 @@
     "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
     "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
     "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
-    "foundation/tests/shape/fixtures/the-owners-acts.ts": "d1440ad01b1d10681abd71343643af5befab74b5",
+    "foundation/tests/shape/fixtures/the-owners-acts.ts": "7f362e7dfa51195be6f21855b00245a56e38779a",
     "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
     "foundation/tests/shape/fixtures/the-shape.ts": "b086471f67eb4fea79c222bb06638e2334ad909a",
-    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "eb78718e118d9eda2f5a2dac7f0730e99e0e723d",
-    "foundation/tests/snapshot/expected/real.snapshot.txt": "af654b042effb4cac847ffdf6655eea29b479057",
-    "foundation/tests/snapshot/fixtures/changes.ts": "b3615d1ac8407650309639e3494af6709f593602",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "f17e9736f2ec8ca4cdb4dd8172b2e15cdfd0f10c",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "8102ca2a1b0f6fbc59a3f3524db5d5ad60859c93",
+    "foundation/tests/snapshot/fixtures/changes.ts": "f3d0b7bab3ed01ab2c32447f350921306279bc79",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "61106aff98e91756197d5acbcd339645dd944f00",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "06645c3c731527057c472e6cb08a5acceb7799d1",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/tells/cases/a-burst.ts": "ada969be74ab6f6beafd0de6baa6e20e74b92721",
     "foundation/tests/tells/cases/a-failed-send-committed.ts": "0f1fda065c9a26642882d6f1fb51d0a4fe67cff8",
     "foundation/tests/tells/cases/a-send-that-fails.ts": "beb90970578a9d6b21e7187749448f14044d8897",
     "foundation/tests/tells/cases/a-stand-in-sender.ts": "65a39ba588a986acb771e59d995c83adb9a6ba84",
-    "foundation/tests/tells/cases/a-word-an-event-names.ts": "cfc4ddf93051a158a4105bf20ba483fff9de8d99",
-    "foundation/tests/tells/cases/an-events-rules.ts": "697bf8a3975057e33163bdfb1a6c4c2333d65268",
+    "foundation/tests/tells/cases/a-word-an-event-names.ts": "5e180ceb6398e39ac4fb433bfe5bef2e459f8ef9",
+    "foundation/tests/tells/cases/an-events-rules.ts": "235aab6f03fd1e1abf45b939e26e2f4087a55cd3",
     "foundation/tests/tells/cases/delivery.ts": "5c04999800f06d68d1bbee357f6c1e101d88efb0",
     "foundation/tests/tells/cases/nobody-but-the-owner.ts": "00d7ba15b79123af2dd75ae8911aca6bbd43d1e8",
-    "foundation/tests/tells/cases/the-catalogue.ts": "58753cf47cd9045c9249912e7f6222aaa43a27ec",
-    "foundation/tests/tells/cases/the-log-kept.ts": "2c1257ee8547a3b974beb215af5aaad5f4d43fbd",
-    "foundation/tests/tells/cases/the-triggers.ts": "29a876edb2eec084de1227c1eb2ede27a82bbcb6",
+    "foundation/tests/tells/cases/the-catalogue.ts": "bd54c5ddebecf584fa1fb8ff75daec57d58c7a6f",
+    "foundation/tests/tells/cases/the-log-kept.ts": "6ae24696ce5c9149df6089f26eeca0a1814ef4f8",
+    "foundation/tests/tells/cases/the-triggers.ts": "e734c280e8b0a25a1bdff2860d035f820c114947",
     "foundation/tests/tells/cases/the-writer.ts": "bdfd6032ac5b06f1f7e613afb0e5221934ca8c0e",
-    "foundation/tests/tells/cases/what-the-owner-can-still-do.ts": "0ddd33aa0c195ea03c7c0d3ec2a952dbd2e865fe",
+    "foundation/tests/tells/cases/what-the-owner-can-still-do.ts": "780d70096fa1b5989aa7c12389704bad9df4ca87",
     "foundation/tests/tells/fixtures/at-file-16/event_types.json": "4cf9dbc325acb6cdd0b5dc3c8f67c8d7ffa7e127",
     "foundation/tests/tells/fixtures/at-file-16/fn_event.sql": "38dd0138521b4d5110c05415c51065c8777baeff",
+    "foundation/tests/tells/fixtures/at-file-16/fn_look.sql": "3ec63890904432e5ee1e71dc1f58bfe458877214",
     "foundation/tests/tells/fixtures/at-file-16/job_transition.sql": "a35fee5e973d2cb81c442a3c1078a466493f1560",
     "foundation/tests/tells/fixtures/at-file-16/part_transition.sql": "ae09e887705c29df2d1f5f2bae5bb36a3b226ff7",
-    "foundation/tests/tells/fixtures/before-memory.ts": "32e2264cc36acbeebe1e69c4e50276d26e5e68a3",
+    "foundation/tests/tells/fixtures/at-file-19/desk_headlines.sql": "3bc64178327ef08e8842944ac392759e884cdafc",
+    "foundation/tests/tells/fixtures/at-file-19/desk_read.sql": "e783a5b3198db9efe08ed1266af58fe53765c77f",
+    "foundation/tests/tells/fixtures/at-file-19/event_types.json": "29f13e19dc53e0532174c453e0f09c1c1d9dda09",
+    "foundation/tests/tells/fixtures/at-file-19/fn_desk_write.sql": "5f805dff36a8d0ad1aec65732e5b5fa5f1350a81",
+    "foundation/tests/tells/fixtures/at-file-19/job_transition.sql": "c6c482120885165db91c89b32e86fa721df5a300",
+    "foundation/tests/tells/fixtures/at-file-19/run_claim.sql": "ada88ccb429c7ef0e94a888b582b7013b52477a2",
+    "foundation/tests/tells/fixtures/before-memory.ts": "f25a0866cf749f735caf09b5597c678d20b17c4c",
     "foundation/tests/tells/fixtures/reading-a-function-file.ts": "3bb6ec6862459e4c7b02ac764af883b22eeccd46",
-    "foundation/tests/tells/fixtures/the-catalogue.ts": "416f2f42c31ca40b116fea10ea019921a47ea20d",
+    "foundation/tests/tells/fixtures/the-catalogue.ts": "be256f861d0a818b516332aba13bb23a742fc7bd",
     "foundation/tests/tells/fixtures/the-keeper.ts": "88a81c6b1a92d2f7a5b5412a078440fed38f5f60",
     "foundation/tests/tells/fixtures/the-looks.ts": "92766f5d124e553219798e7e2054af36229ed853",
     "foundation/tests/tells/fixtures/the-root.ts": "bdce158fbe3d24d16f67a436f2a9fb63c13fd996",
     "foundation/tests/tells/fixtures/the-rows.ts": "5d98e49cbd66f4d72d9961387fa7619b8b5cd6ac",
+    "foundation/tests/tells/fixtures/the-upgrade.ts": "de020e4d0cb93828ec825affc8a2795e3a57f663",
     "foundation/tests/tells/fixtures/the-writer.ts": "c7ddf76c9cbd8a0b1e8d23ca22844c56154dd15d",
-    "foundation/tests/tells/the-claim-over-file-sixteen-on-a-fresh-instance.test.ts": "ae13c248cb29fcd8eeb2612ea592058c9564d9a0",
-    "foundation/tests/tells/the-desk-over-file-seventeen-on-a-fresh-instance.test.ts": "7a084d6c82e82086db30d7e870d89d098ad7754b",
-    "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts": "dae7e1744d3a2271f9066b1ca77a8aee91281e4a",
-    "foundation/tests/tells/the-memory-over-file-eighteen-on-a-fresh-instance.test.ts": "0c9b209b2cedff370cc6143d88b0e59afd281b33",
+    "foundation/tests/tells/the-birth-over-file-nineteen-on-a-fresh-instance.test.ts": "e2c61c9534c33673f2eb4fa34220f980bad0a5b4",
+    "foundation/tests/tells/the-claim-over-file-sixteen-on-a-fresh-instance.test.ts": "94f402625d9f718b6456be6b2d108063b28bd868",
+    "foundation/tests/tells/the-desk-over-file-seventeen-on-a-fresh-instance.test.ts": "01bf8534ebf5a1dbef0a275bf5654ac4659de95d",
+    "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts": "5d8d30e0de2b69ba8dca589dc785fb0f9d26d66c",
+    "foundation/tests/tells/the-memory-over-file-eighteen-on-a-fresh-instance.test.ts": "8f8b9c9c94cdd53f5f101f623167322016b45648",
     "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts": "c2611ac898549ab538c78d32a6efb2c26d0c65b1",
     "foundation/tests/tells/what-the-system-tells-on-a-fresh-instance.test.ts": "c89c200c9887af00af01e8f1e6830337e57db42e",
-    "foundation/tests/tells/without-the-bench.test.ts": "a9a0d54549dbf2084d244574b8875ca6022e5f19",
+    "foundation/tests/tells/without-the-bench.test.ts": "e02c5ebb1947725a35a5c5256539efbaf42ba050",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tests/workers/cases/no-session-is-answered-an-agents-row.ts": "9d99a6125cc420cae2178881dec5c98aabf13c28",
     "foundation/tests/workers/cases/nobody-but-the-owner-over-every-login.ts": "5c8be67a21217fc96b3a210f2198a65b54043350",
     "foundation/tests/workers/cases/nobody-but-the-owner.ts": "59353b680d9bd0e7916b3bfffe2a30fa8d65a77c",
-    "foundation/tests/workers/cases/the-agents-principal.ts": "6307c12a93fd0fa261596315e8a47520a8ee21be",
+    "foundation/tests/workers/cases/the-agents-principal.ts": "e0bd097e3ffc9dcaeec2721c7a62c3971957c4e7",
     "foundation/tests/workers/cases/the-agents.ts": "0ea87b83891b4d1add94516044ee9cc226642019",
-    "foundation/tests/workers/cases/the-books.ts": "4d2a4258da1587654f338b4463ae7f504216d04c",
+    "foundation/tests/workers/cases/the-books.ts": "54a0c305a6871917d20e01dd54b4f69c387e9174",
     "foundation/tests/workers/cases/the-departments.ts": "a8d9695769e52848a840172df0e37b4eaaad4f44",
-    "foundation/tests/workers/cases/the-empty-columns-and-the-doubles.ts": "264e94a16cae35bb08867ac08f4f431fcb836d83",
-    "foundation/tests/workers/cases/the-grants.ts": "87ca833316823338f769eea29dad270d34beaa5a",
+    "foundation/tests/workers/cases/the-empty-columns-and-the-doubles.ts": "60f7a35f50a57f5417be01072321394daf8abc5e",
+    "foundation/tests/workers/cases/the-grants.ts": "b8800e9169190e0ac85251252296136c966f11bb",
     "foundation/tests/workers/cases/the-job-types.ts": "43a1fc925afc6f3e3f111176be7860f3aa8c8ee0",
     "foundation/tests/workers/cases/the-register.ts": "ba8f5a791558d14ee7a16fa7b5dc633f3985244e",
     "foundation/tests/workers/cases/the-road-to-file-eleven.ts": "4cb69ac38d17f5660bd9783ca52911fa18a811af",
     "foundation/tests/workers/cases/the-seat-roles.ts": "37b9e16db13fce02d85cb39209a2665b214a5978",
     "foundation/tests/workers/cases/the-tools.ts": "214952e4899d5170ff364d9dd5946cdd80ca59ca",
-    "foundation/tests/workers/cases/what-a-book-needs.ts": "163094d4a4cab230b5c87ab2747d5f8dd16f3922",
-    "foundation/tests/workers/cases/what-a-job-will-point-at.ts": "98abce6ad548e90a60e20d9ac7bdc9bd900f2bd4",
+    "foundation/tests/workers/cases/what-a-book-needs.ts": "a9eb80394d799f86195e50adee65540684c840ac",
+    "foundation/tests/workers/cases/what-a-job-will-point-at.ts": "57ebe86d043474044b1d76b22e7b9925928a47b1",
     "foundation/tests/workers/cases/what-a-part-will-point-at.ts": "0d7b9fb2440fe96c5249cf8cc380f61d458f7f71",
-    "foundation/tests/workers/cases/what-stays-open-once-written.ts": "23a66e033ad6e15b2e38c844674871f151a7b1f7",
-    "foundation/tests/workers/cases/what-stays-open.ts": "8a2becec714b94a49558276174cd4933191944b8",
-    "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "7a485a0f431784f8c0daafbafdd1cbde0c5c7e31",
+    "foundation/tests/workers/cases/what-stays-open-once-written.ts": "2b915e1add516d6908361d371628eb9d4a003a17",
+    "foundation/tests/workers/cases/what-stays-open.ts": "7653f7579e0a51e8160c614ab228b4e29aa14f92",
+    "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "2d46fcfbff529c48d3c1c88f6030c200b24f9ddd",
     "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
-    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "55e1487c73e728e2b79e737a840b36f684db6391",
-    "foundation/tests/workers/fixtures/the-workers.ts": "b0210826057562f7c02b2d0be71ed17795bce3ee",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "9b60eacfd462d8b387e32ef22728558599b7a2c3",
+    "foundation/tests/workers/fixtures/the-workers.ts": "0b7262594868079374ec47253bcc67c2099c6ba0",
     "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
     "pnpm-lock.yaml": "13238157cfea59be323e9737ee344eb404d24d49",
     "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
@@ -197,7 +221,7 @@
       "suite": [
         "piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner"
       ],
-      "name": "T1.1 and T1.2 os.books — decision 6's list, a signed version fixed whole, each changed alone to a value the table's rules accept: id (another key), job_type_id (another job type), version (2), path (another path), hash (another hash) — each refused 23001 by os.fn_fixed, naming that column of os.books; beside them, every column written again with its value and written as itself, accepted; the version read back as written, nothing under the key it was not given",
+      "name": "T1.1 and T1.2 os.books — decision 6's list, a signed version fixed whole, each changed alone to a value the table's rules accept: id (another key), job_type_id (another job type), version (2), path (another path), hash (another hash), signed_in (a different transaction) — each refused 23001 by os.fn_fixed, naming that column of os.books; beside them, every column written again with its value and written as itself, accepted; the version read back as written, nothing under the key it was not given",
       "count": 1
     },
     {
@@ -237,7 +261,7 @@
       "suite": [
         "piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner"
       ],
-      "name": "T1.1 and T1.2 os.principals — decision 6's list: id (another key) and login (another login), changed alone on a service's row, agent_id (another agent) on an agent's row — each refused 23001 by os.fn_fixed, naming that column of os.principals; its kind, which the stands-for rule binds, changed together with its agent — an agent's row turned a human's, its agent emptied — refused 23001 naming kind, on the owner's road and again with the replication role set aside; beside them, every column written again with its value and written as itself, accepted; what stays free, accepted and read back — a human's sign-in changed, and an agent's status turned suspended (os.agents carries no guard); the rows read back, on both roads",
+      "name": "T1.1 and T1.2 os.principals — decision 6's list: id (another key) and login (another login), changed alone on a service's row, agent_id (another agent) on an agent's row, and since piece 24 contact_id on an external row — each refused 23001 by os.fn_fixed, naming that column of os.principals; its kind, which the stands-for rule binds, changed together with its agent — an agent's row turned a human's, its agent emptied — refused 23001 naming kind, on the owner's road and again with the replication role set aside; beside them, every column written again with its value and written as itself, accepted; what stays free, accepted and read back — a human's sign-in changed, and an agent's status turned suspended (os.agents carries no guard); the rows read back, on both roads",
       "count": 1
     },
     {
@@ -309,7 +333,7 @@
       "suite": [
         "piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner"
       ],
-      "name": "T1.4 the six keys read from the catalogue against a list spelled from 0014, each whole — its table, its name, its delete action RESTRICT (r) and its definition ending ON DELETE RESTRICT; and decision 7's rule for every later piece, read over every foreign key of the database onto a table a trigger of os.fn_fixed() stands on, none named: each reads RESTRICT, the six among them. The instrument: in a transaction rolled back, models_maker_id_fkey said again with no delete action — both readings see it, NO ACTION (a), at that key alone",
+      "name": "T1.4 the six keys read from the catalogue against a list spelled from 0014 and 0020, each whole — its table, its name, its delete action RESTRICT (r) and its definition ending ON DELETE RESTRICT; and decision 7's rule for every later piece, read over every foreign key of the database onto a table a trigger of os.fn_fixed() stands on, none named: each reads RESTRICT, the six among them. The instrument: in a transaction rolled back, models_maker_id_fkey said again with no delete action — both readings see it, NO ACTION (a), at that key alone",
       "count": 1
     },
     {
@@ -317,7 +341,7 @@
       "suite": [
         "piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner"
       ],
-      "name": "T1.5 the constraint speaks first — a fixed column changed to a value a check, a unique key or a foreign key refuses is refused at that constraint, by its name, never at the guard, on each of the eight tables: relationships (its kind no word of the vocabulary, 23503 relationships_kind_fkey; a client relationship turned partner, 23514 relationships_client_id_check, and its client emptied too, 23503 clients_relationship_fkey; its start after its end, 23514 relationships_ends_check), contact_authorities (its party alone, 23503 contact_authorities_contact_fkey), channel_uses (its serves alone, 23514 channel_uses_client_check; its role none of the four, 23514 channel_uses_role_check; its company none, 23503 channel_uses_company_id_fkey), principals (an agent's row turned human alone, and a human given an agent, 23514 principals_stands_for_check; a login another service holds, 23505 principals_login_key; an agent none, 23503 principals_agent_id_fkey), tools (a slug out of form, 23514 tools_slug_check; another tool's slug, 23505 tools_slug_key), books (a pinned version moved to another type, 23503 t1_5_jobs_fkey, the job table of the case's own as piece 20's will hold it; version 0, 23514 books_version_check; another version's number, 23505 books_job_type_version_key; a hash out of form, 23514 books_hash_check), model_makers (another maker's slug, 23505 model_makers_slug_key), models (a maker none, 23503 models_maker_id_fkey; an empty name, 23514 models_ref_check) — the four standing cases' answers among them, which is why those cases stand as they are; every row read back as written; the job table does not stand after",
+      "name": "T1.5 the constraint speaks first — a fixed column changed to a value a check, a unique key or a foreign key refuses is refused at that constraint, by its name, never at the guard, on each of the eight tables: relationships (its kind no word of the vocabulary, 23503 relationships_kind_fkey; a client relationship turned partner, 23514 relationships_client_id_check, and its client emptied too, 23503 clients_relationship_fkey; its start after its end, 23514 relationships_ends_check), contact_authorities (its party alone, 23503 contact_authorities_relationship_fkey, and its contact alone, 23503 contact_authorities_contact_fkey), channel_uses (its serves alone, 23514 channel_uses_client_check; its role none of the four, 23514 channel_uses_role_check; its company none, 23503 channel_uses_company_id_fkey), principals (an agent's row turned human alone, and a human given an agent, 23514 principals_stands_for_check; a login another service holds, 23505 principals_login_key; an agent none, 23503 principals_agent_id_fkey), tools (a slug out of form, 23514 tools_slug_check; another tool's slug, 23505 tools_slug_key), books (a pinned version moved to another type, 23503 t1_5_jobs_fkey, the job table of the case's own as piece 20's will hold it; version 0, 23514 books_version_check; another version's number, 23505 books_job_type_version_key; a hash out of form, 23514 books_hash_check), model_makers (another maker's slug, 23505 model_makers_slug_key), models (a maker none, 23503 models_maker_id_fkey; an empty name, 23514 models_ref_check) — the four standing cases' answers among them, which is why those cases stand as they are; every row read back as written; the job table does not stand after",
       "count": 1
     },
     {
@@ -333,7 +357,7 @@
       "suite": [
         "piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner"
       ],
-      "name": "T1.7 each of the eight triggers, read from the catalogue whole — every trigger not the server's own on the eight tables decision 6 names — against the list spelled from 0014: books_fixed, channel_uses_fixed, contact_authorities_fixed, model_makers_fixed, models_fixed, principals_fixed, relationships_fixed, tools_fixed, each AFTER, FOR EACH ROW, on INSERT OR UPDATE where the table has an end and on UPDATE where it has none, os.fn_fixed with decision 6's columns in order, no when clause, enabled A. The instrument: in a transaction rolled back, tools_fixed said again with a when clause — the reading shows the clause and the letter O at that line alone",
+      "name": "T1.7 the eight fixed guards and books_signed after insert, read from the catalogue whole — every trigger not the server's own on the eight tables decision 6 names — against the list spelled from 0014 and 0020 for os.fn_fixed: books_fixed, channel_uses_fixed, contact_authorities_fixed, model_makers_fixed, models_fixed, principals_fixed, relationships_fixed, tools_fixed, each AFTER, FOR EACH ROW, on INSERT OR UPDATE where the table has an end and on UPDATE where it has none, os.fn_fixed with decision 6's columns in order, no when clause, enabled A. The instrument: in a transaction rolled back, tools_fixed said again with a when clause — the reading shows the clause and the letter O at that line alone",
       "count": 1
     },
     {
@@ -393,9 +417,33 @@
       "count": 1
     },
     {
+      "file": "foundation/tests/tells/the-birth-over-file-nineteen-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth over a job, run, desk and accepted memory at file 19"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/tells/the-birth-over-file-nineteen-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth over a job, run, desk and accepted memory at file 19"
+      ],
+      "name": "M 0020 keeps the live job, claim, evidence and memory, every earlier value and each sequence position",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/tells/the-birth-over-file-nineteen-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth over a job, run, desk and accepted memory at file 19"
+      ],
+      "name": "fresh instance, file 19 with its own doors and four logins",
+      "count": 1
+    },
+    {
       "file": "foundation/tests/tells/the-claim-over-file-sixteen-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 21 — files 17 through 19 over a part and its events at file 16"
+        "piece 21 — files 17 through 20 over a part and its events at file 16"
       ],
       "name": "M a working part refuses 0017 at that file, leaving the ledger, catalogue, rows and sequence unchanged",
       "count": 1
@@ -403,15 +451,15 @@
     {
       "file": "foundation/tests/tells/the-claim-over-file-sixteen-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 21 — files 17 through 19 over a part and its events at file 16"
+        "piece 21 — files 17 through 20 over a part and its events at file 16"
       ],
-      "name": "M the old door returns the part to ready, 0017 gives it 0 and 3, every earlier event has no run and 0018 and 0019 add only the two undrawn sequences to the rows text",
+      "name": "M the old door returns the part to ready, 0017 gives it 0 and 3, every earlier event has no run and 0018 and 0019 add two undrawn sequences and 0020 adds only a null contact",
       "count": 1
     },
     {
       "file": "foundation/tests/tells/the-claim-over-file-sixteen-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 21 — files 17 through 19 over a part and its events at file 16"
+        "piece 21 — files 17 through 20 over a part and its events at file 16"
       ],
       "name": "fresh instance, file 16 with its own doors, a routed job and a working part",
       "count": 1
@@ -419,15 +467,15 @@
     {
       "file": "foundation/tests/tells/the-desk-over-file-seventeen-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 22 — files 18 and 19 over a run claimed at file 17"
+        "piece 22 — files 18 through 20 over a run claimed at file 17"
       ],
-      "name": "M 0018 and 0019 add the desk and memory over an open run without rewriting it or changing any earlier row or sequence",
+      "name": "M 0018–0020 add the desk, memory and birth over an open run without rewriting it or changing any earlier value or sequence",
       "count": 1
     },
     {
       "file": "foundation/tests/tells/the-desk-over-file-seventeen-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 22 — files 18 and 19 over a run claimed at file 17"
+        "piece 22 — files 18 through 20 over a run claimed at file 17"
       ],
       "name": "fresh instance, file 17 with its own doors and four logins",
       "count": 1
@@ -435,15 +483,15 @@
     {
       "file": "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 20 — files 16 through 19 over committed events and alerts at file 15"
+        "piece 20 — files 16 through 20 over committed events and alerts at file 15"
       ],
-      "name": "M upgrade over rows — two committed events, one with a client, and both alerts survive CHAIN_GREEN applied=4 standing=19 functions=33 reference=5, job, part and run absent, own derived, one new signature",
+      "name": "M upgrade over rows — two committed events, one with a client, and both alerts survive CHAIN_GREEN applied=5 standing=20 functions=39 reference=5, job, part and run absent, own derived, one new signature",
       "count": 1
     },
     {
       "file": "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 20 — files 16 through 19 over committed events and alerts at file 15"
+        "piece 20 — files 16 through 20 over committed events and alerts at file 15"
       ],
       "name": "T4.3 at file 15 the catalogue is empty and equal to its file — CHAIN_GREEN applied=15 standing=15 reference=4. A word written inside a transaction appears and rolls back",
       "count": 1
@@ -451,7 +499,7 @@
     {
       "file": "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 20 — files 16 through 19 over committed events and alerts at file 15"
+        "piece 20 — files 16 through 20 over committed events and alerts at file 15"
       ],
       "name": "down → INSTANCE_DOWN",
       "count": 1
@@ -459,7 +507,7 @@
     {
       "file": "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 20 — files 16 through 19 over committed events and alerts at file 15"
+        "piece 20 — files 16 through 20 over committed events and alerts at file 15"
       ],
       "name": "fresh makes an instance: INSTANCE_UP, listed",
       "count": 1
@@ -467,15 +515,15 @@
     {
       "file": "foundation/tests/tells/the-memory-over-file-eighteen-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 23 — memory over a run and a desk entry at file 18"
+        "piece 23 — files 19 and 20 over a run and a desk entry at file 18"
       ],
-      "name": "M 0019 preserves the open run, its committed result, every earlier row and each sequence position",
+      "name": "M 0019 and 0020 preserve the open run, its committed result, every earlier row and each sequence position",
       "count": 1
     },
     {
       "file": "foundation/tests/tells/the-memory-over-file-eighteen-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 23 — memory over a run and a desk entry at file 18"
+        "piece 23 — files 19 and 20 over a run and a desk entry at file 18"
       ],
       "name": "fresh instance, file 18 with its own doors and four logins",
       "count": 1
@@ -485,7 +533,7 @@
       "suite": [
         "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
-      "name": "T4 §7 TRUNCATE CASCADE of tools reaches tool_calls, and of principals reaches events. Without the path to tool_calls the tool and its RESTRICT grant both go",
+      "name": "T4 §7 TRUNCATE CASCADE of tools reaches book_tools then tool_calls, and of principals reaches events and job_births. Without both tool paths the tool and its RESTRICT grant both go",
       "count": 1
     },
     {
@@ -525,7 +573,7 @@
       "suite": [
         "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
-      "name": "T4.1 the log is kept, as the owner — an event the writer wrote, with its alert, resting on a row of each of the ten tables SPEC §3 lists: an UPDATE of it and a DELETE of it, each also where no row matches; an INSERT that would turn into an UPDATE (its own number, on conflict do update); MERGE's update and MERGE's delete; truncate os.events cascade; os.events and os.alerts truncated together with cascade, and with every referencing table, including memory proposals, decisions, entries and reads, without cascade; and truncate … cascade of each table whose cascade reaches the log — agents → parts, books → jobs, clients → events, companies → events, departments → parts, engines → engines, event_types → events, job_types → jobs, jobs → jobs, parties → events, parts → parts, principals → events, relationship_kinds → events, relationships → events, runs → runs, seat_roles → parts — each refused 23001 by os.fn_keep naming the first kept table and the statement; and truncate os.events alone, without cascade, refused before the guard is asked, by the alerts' key: 0A000, Table \"alerts\" references \"events\"; the pair alone stopped by the key from jobs; the event and its alert, and every row it rests on, read back as they were",
+      "name": "T4.1 the log is kept, as the owner — an event the writer wrote, with its alert, resting on a row of each of the ten tables SPEC §3 lists: an UPDATE of it and a DELETE of it, each also where no row matches; an INSERT that would turn into an UPDATE (its own number, on conflict do update); MERGE's update and MERGE's delete; truncate os.events cascade; os.events and os.alerts truncated together with cascade, and with every referencing table, including memory proposals, decisions, entries, reads and job_births, without cascade; and truncate … cascade of each table whose cascade reaches the log — agents → parts, books → book_tools, clients → events, companies → events, contacts → events, departments → parts, engines → engines, event_types → events, job_types → jobs, jobs → jobs, parties → message_sources, parts → parts, principals → events, relationship_kinds → events, relationships → events, runs → runs, seat_roles → book_tools — each refused 23001 by os.fn_keep naming the first kept table and the statement; and truncate os.events alone, without cascade, refused before the guard is asked, by the alerts' key: 0A000, Table \"alerts\" references \"events\"; the pair alone stopped by the key from jobs; the event and its alert, and every row it rests on, read back as they were",
       "count": 1
     },
     {
@@ -557,7 +605,7 @@
       "suite": [
         "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
-      "name": "T4.3 after a clean build the catalogue is equal to its file: db/reference/event_types.json has the thirteen words of the law and the three of memory, none taken by the form case, and os.event_types has exactly those rows in byte order. The instrument: in a transaction rolled back, a word written — the same reading finds it",
+      "name": "T4.3 after a clean build the catalogue is equal to its file: db/reference/event_types.json has the thirteen words of the law, the three of memory and the two of birth, none taken by the form case, and os.event_types has exactly those rows in byte order. The instrument: in a transaction rolled back, a word written — the same reading finds it",
       "count": 1
     },
     {
@@ -653,7 +701,7 @@
       "suite": [
         "piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him"
       ],
-      "name": "T4.3 a word an event names cannot leave: an event naming t4.happened committed by the writer; chain up of the real root — whose event_types.json omits both test words — → FAILED reference/event_types.json update or delete on table \"event_types\" violates foreign key constraint \"events_type_fkey\" on table \"events\", then CHAIN_RED reference-failed applied=0, exit 1; os.event_types, read whole, as it was — the sixteen file words, t4.happened and t4.never_named, which no event names and the failed pass did not take either; the event read back as it was written",
+      "name": "T4.3 a word an event names cannot leave: an event naming t4.happened committed by the writer; chain up of the real root — whose event_types.json omits both test words — → FAILED reference/event_types.json update or delete on table \"event_types\" violates foreign key constraint \"events_type_fkey\" on table \"events\", then CHAIN_RED reference-failed applied=0, exit 1; os.event_types, read whole, as it was — the eighteen file words, t4.happened and t4.never_named, which no event names and the failed pass did not take either; the event read back as it was written",
       "count": 1
     },
     {

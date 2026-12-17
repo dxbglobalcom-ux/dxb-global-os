@@ -48,8 +48,13 @@ export async function birth<T>(w: Stage, body: (name: string) => Promise<T>) {
 }
 
 export function brief(w: Stage, parent: string, headline: string, body: string, replaces?: number) {
+  return birthEntry(w, parent, "brief", headline, body, replaces);
+}
+
+export function birthEntry(w: Stage, parent: string, kind: "brief" | "terms" | "card",
+  headline: string, body: string, replaces?: number) {
   return birth(w, (name) => number(w.engine, name, [
-    parent, null, null, w.giver, w.id(), "brief", null, headline, body, replaces ?? null, false, null, null, null,
+    parent, null, null, w.giver, w.id(), kind, null, headline, body, replaces ?? null, false, null, null, null,
   ]));
 }
 

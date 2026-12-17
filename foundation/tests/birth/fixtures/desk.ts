@@ -1,10 +1,21 @@
 import { expect } from "vitest";
-import { job, move, one, scalar, take } from "../../runs/fixtures/stage.ts";
+import { job, move, one, take } from "../../runs/fixtures/stage.ts";
+import { opened } from "./part-opening.ts";
 import { born, deal, order, type Scene } from "./scene.ts";
 
 export const termsTitle = "What is owed, and when it is done"; // 33
 export const terms = '{"output" : "Ship", "done" : "Delivered", "measure" : "Receipt", "value" : "normal", "due" : null, "budget" : null, "assumptions" : []}'; // 135
 export const longWords = "  " + terms + "\r\n\tÖ🌍\n" + "ş".repeat(199_855) + "  "; // 200,000
+
+// Keep the raw body at 1,000 characters. Against the one-letter sample,
+// a quote adds one extra encoded character and U+0001 adds five.
+export function fillCard(sampleSize: number, target: number) {
+  const extra = target - sampleSize - 999;
+  const body = ("\x01".repeat(Math.floor(extra / 5)) + '"'.repeat(extra % 5)).padEnd(1_000, "x");
+  expect(body).toHaveLength(1_000);
+  expect(sampleSize + JSON.stringify(body).length - JSON.stringify("x").length).toBe(target);
+  return body;
+}
 
 export async function master(w: Scene, job: string) {
   const { id } = await one(w.reader, "select id from os.parts where job_id=$1", [job]);
@@ -14,8 +25,7 @@ export async function master(w: Scene, job: string) {
 // The owner supplies a standing pre-0020 job, without birth entries.
 export async function olderDesk(w: Scene) {
   const old = await job(w, { owner_id: w.worker, giver_id: w.ceo });
-  await scalar(w.owner, "fn_part_open", old, w.worker, null,
-    "work", "own", null, null, true, "seat", null, null, 3, null);
+  await opened(w, old, {});
   await move(w, "job", old, "routed");
   return master(w, old);
 }

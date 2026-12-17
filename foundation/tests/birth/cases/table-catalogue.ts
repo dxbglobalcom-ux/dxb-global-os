@@ -12,7 +12,7 @@ const columns = {
   job_type_parts: "job_type_id:uuid place:integer kind:text origin:text rule:text? mandatory:bool lane:text " +
     "cap:int4 seat_role_id:uuid? headline:text body:text",
   job_type_part_needs: "job_type_id:uuid place:integer needs_place:integer",
-  book_tools: "book_id:uuid tool_id:uuid seat_role_id:uuid seat_role_wall:text tool_reach:text",
+  book_tools: "book_id:uuid tool_id:uuid seat_role_id:uuid",
 };
 const added = ["principals.contact_id:uuid?", "books.signed_in:xid8"];
 const keys = [
@@ -54,8 +54,8 @@ const keys = [
   "job_type_part_needs_needs_fkey (job_type_id, needs_place) REFERENCES os.job_type_parts(job_type_id, place)",
   "book_tools PRIMARY KEY (book_id, seat_role_id, tool_id)",
   "book_tools_book_id_fkey (book_id) REFERENCES os.books(id)",
-  "book_tools_seat_role_fkey (seat_role_id, seat_role_wall) REFERENCES os.seat_roles(id, wall)",
-  "book_tools_tool_id_fkey (tool_id, tool_reach) REFERENCES os.tools(id, reach)",
+  "book_tools_seat_role_fkey (seat_role_id) REFERENCES os.seat_roles(id)",
+  "book_tools_tool_id_fkey (tool_id) REFERENCES os.tools(id)",
 ];
 
 // The flag is "always", not just "enabled". A restored row must meet
@@ -71,6 +71,7 @@ const guards = [
   "deals deals_fixed fn_fixed 21", "deals deals_kept fn_keep 42",
   "principals principals_fixed fn_fixed 17", "channels channels_fixed fn_fixed 17",
   "contacts contacts_fixed fn_fixed 17", "books books_fixed fn_fixed 17",
+  "books books_signed fn_book_signed 5",
   "book_tools book_tools_signed fn_book_signed 5", "book_tools book_tools_kept fn_keep 58",
   "job_births * fn_keep 58", "message_sources message_sources_kept fn_keep 58",
 ];

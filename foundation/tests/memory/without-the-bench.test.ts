@@ -6,6 +6,7 @@ import { inspect, required, review } from "./fixtures/source.ts";
 const extra = "functions/another.sql";
 const schema = "schema/9999-sample.sql";
 const propose = "functions/memory_propose.sql";
+const card = "functions/fn_client_card.sql";
 const recall = "functions/memory_recall.sql";
 const decide = "functions/memory_decide.sql";
 const last = "functions/fn_memory_last.sql";
@@ -24,7 +25,7 @@ const authority = "perform os.fn_is_ceo();perform os.fn_actor();";
 const examples = new Map([
   [propose, lock + ask + screen + latest + insert("memory_proposals")],
   [decide, authority + net("reason") + latest + insert("memory_decisions") + insert("memory_entries")],
-  [recall, lock + ask + joinRows + insert("memory_reads")], [last, boundary], [force, latest],
+  [recall, lock + ask + joinRows + insert("memory_reads")], [last, boundary], [force, latest], [card, joinRows],
 ]);
 
 function complete() {
@@ -80,7 +81,7 @@ describe("piece 23 — memory without the bench", () => {
       for (const s of ["perform 1 from " + t + ";", "declare r " + t + "%rowtype;",
         "perform 'select * from " + t + "';", "perform $s$select * from " + t + "$s$;"]) {
         for (const f of [extra, force, "functions/fn_looks_secret.sql"]) expect(inspect(f, body(s))).toContain("reader");
-        for (const f of [propose, decide, recall, last]) expect(inspect(f, body(s))).not.toContain("reader");
+        for (const f of [propose, decide, recall, last, card]) expect(inspect(f, body(s))).not.toContain("reader");
       }
       for (const fn of spellings("fn_memory_in_force")) {
         const from = "select * from " + fn + "(c,u,k,n) as f inner join " + t + " as p on ";
@@ -101,6 +102,16 @@ describe("piece 23 — memory without the bench", () => {
     for (const bad of [joinRows.replace("fn_memory_in_force", "fn_memory_last"),
       joinRows.replace("os.fn_", "other.fn_"), "perform '" + joinRows + "';", ""]) {
       expect(inspect(recall, body(lock + ask + bad + insert("memory_reads")))).toContain("proposal join");
+    }
+  });
+
+  it("L The client card takes words only by the live proposal id through either CTE materialization choice", () => {
+    for (const mode of ["materialized", "not materialized"]) {
+      const sql = "with live as " + mode + " (select * from os.fn_memory_in_force(c,u,k,n)) " +
+        "select * from live v join os.memory_proposals p on p.id=v.proposal;";
+      expect(inspect(card, body(sql))).toEqual([]);
+      expect(inspect(card, body(sql.replace("v.proposal", "v.key")))).toEqual(["proposal join"]);
+      expect(inspect(extra, body(sql))).toEqual(["reader"]);
     }
   });
 

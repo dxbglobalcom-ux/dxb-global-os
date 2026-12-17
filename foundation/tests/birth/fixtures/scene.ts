@@ -12,7 +12,7 @@ export type Scene = Stage & {
   source: string; channel: string; use: string; deal: string;
 };
 
-async function installer<T>(body: (c: Client) => Promise<T>) {
+export async function installer<T>(body: (c: Client) => Promise<T>) {
   const c = new Client({ connectionString: connectionString(), connectionTimeoutMillis: 10_000 });
   await c.connect();
   try {

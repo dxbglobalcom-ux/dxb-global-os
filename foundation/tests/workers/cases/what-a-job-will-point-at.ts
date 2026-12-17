@@ -1,6 +1,6 @@
 import { expect } from "vitest";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
-import { ACCEPTED, actedOut, byKeys, rowsOf, stands, type Act } from "../../shape/fixtures/the-owners-acts.ts";
+import { ACCEPTED, actedOut, byKeys, signedHere, rowsOf, stands, type Act } from "../../shape/fixtures/the-owners-acts.ts";
 import { book, inserted, jobType, keysOf, seatRole, slugsOf } from "../fixtures/the-workers.ts";
 
 // Piece 18's SPEC §5 T1.9, its second half (§2 decision 15): the key a job will use — a job pins the version of its
@@ -66,7 +66,7 @@ export function whatAJobWillPointAt(aCase: Step): void {
         { job_type_id: logo, book_id: null },
       ]);
       expect(await rowsOf(owner, BARE, "true")).toEqual([{ job_type_id: null, book_id: K(11) }]);
-      expect(await byKeys(owner, "os.books", [K(10), K(11)])).toEqual([pinned, logosSecond]);
+      expect(await byKeys(owner, "os.books", [K(10), K(11)])).toEqual(await signedHere(owner, [pinned, logosSecond]));
     });
     expect({ whole: await stands(JOBS), bare: await stands(BARE) }).toEqual({ whole: false, bare: false });
   });

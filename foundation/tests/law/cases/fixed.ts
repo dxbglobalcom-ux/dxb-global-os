@@ -66,7 +66,7 @@ async function free(w: Work, table: string, row: Row, changes: Row) {
   for (const id of [String(row.id), w.missing]) await kept(w, table, "DELETE", id);
   await kept(w, table, "TRUNCATE");
   // Every direct reference blocks a plain truncate. The server reports just one.
-  const referencing = table === "jobs" ? ["desk_entries", "events", "memory_proposals", "parts"] : ["desk_entries", "events", "part_dependencies", "runs"];
+  const referencing = table === "jobs" ? ["desk_entries", "events", "job_births", "memory_proposals", "parts"] : ["desk_entries", "events", "part_dependencies", "runs"];
   const { rows } = await w.reader.query<{ name: string }>(`
     select distinct t.relname::text as name from pg_constraint c join pg_class t on t.oid = c.conrelid
     where c.contype = 'f' and c.confrelid = $1::regclass`, ["os." + table]);
@@ -133,7 +133,7 @@ export function fixedColumns(test: Step) {
     expect(await qualifiedLinesOf(owner, `
       select conname || ' ' || pg_get_constraintdef(oid) from pg_constraint
       where conrelid = any($1::regclass[]) and contype = 'u'`, [tables])).toEqual([
-        "jobs_company_id_key UNIQUE (company_id, id)", "jobs_id_client_key UNIQUE (id, client_id)",
+        "jobs_company_id_key UNIQUE (company_id, id)", "jobs_given_key UNIQUE (id, came_through, giver_id, job_type_id)", "jobs_id_client_key UNIQUE (id, client_id)",
         "jobs_id_own_key UNIQUE (id, own)", "parts_job_id_key UNIQUE (job_id, id)",
       ].sort());
   }));

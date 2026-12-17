@@ -13,6 +13,7 @@ import { inTheOwnersSession, rowsAlone, theOwnerSays, thePrincipals } from "../f
 // contract's file; the server's message names the constraint. Since piece 18 (db/schema/0012-who-works.sql) the
 // stands-for rule admits a row of kind agent that names an agent and no login and no sign-in — foundation/tests/workers'
 // case; the two agent rows here name none and are still refused by it, the one with a login breaking it twice.
+// An external principal now needs a contact (0020), absent from both external probes.
 
 /** A key no row of §4 holds, and a second for the one statement that writes two rows. */
 const NEW = "00000000-0000-4000-8000-0000000000f1";
@@ -51,7 +52,7 @@ const THE_RULES: readonly Rule[] = [
 ];
 
 export function theTablesRules(aCase: Step): void {
-  aCase("T1.2 the table's rules, as the owner, each alone and leaving nothing: a kind outside the four; a service without a login; a service with a sign-in; a human with a login; an agent row naming no agent and an external row, each with and without a login; an empty login; a second row of one login; a second row of one sign-in; a second CEO; a service flagged CEO — each refused by the constraint that says it, by name. A second human who is not the CEO is taken, and removed; the five rows stand as they stood", LOOK_MS, async () => {
+  aCase("T1.2 the table's rules, as the owner, each alone and leaving nothing: a kind outside the four; a service without a login; a service with a sign-in; a human with a login; an agent row naming no agent and an external row naming no contact, each with and without a login; an empty login; a second row of one login; a second row of one sign-in; a second CEO; a service flagged CEO — each refused by the constraint that says it, by name. A second human who is not the CEO is taken, and removed; the five rows stand as they stood", LOOK_MS, async () => {
     const before = await thePrincipals();
     // "As they stood" of no rows would say nothing.
     expect(before).toHaveLength(5);
@@ -64,7 +65,7 @@ export function theTablesRules(aCase: Step): void {
     // "Taken (and removed)", committed and seen: the second human stands beside the five, and is gone again.
     try {
       await theOwnerSays(row("id, kind", `'${NEW}', 'human'`));
-      expect(rowsAlone(await thePrincipals())).toEqual([...rowsAlone(before), { id: NEW, kind: "human", login: null, sign_in: null, is_ceo: false, agent_id: null }]);
+      expect(rowsAlone(await thePrincipals())).toEqual([...rowsAlone(before), { id: NEW, kind: "human", login: null, sign_in: null, is_ceo: false, agent_id: null, contact_id: null }]);
     } finally {
       await theOwnerSays("delete from os.principals where id = $1::pg_catalog.uuid", [NEW]);
     }

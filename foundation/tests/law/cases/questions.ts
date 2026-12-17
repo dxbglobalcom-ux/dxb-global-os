@@ -1,6 +1,10 @@
+import { expect } from "vitest";
+import { ACCEPTED, answered, type Act } from "../../fixed/fixtures/the-guards-road.ts";
+import { asExpected } from "../../shape/fixtures/the-owners-acts.ts";
+import { book, grant, inserted, need, tool } from "../../workers/fixtures/the-workers.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { ask, block, denied, jobDenied, jobMove, partDenied, partMove, reachJob, reachPart, type Family } from "../fixtures/moves.ts";
-import { job, needs, part, withWork, type Work } from "../fixtures/work.ts";
+import { insert, job, needs, part, withWork, type Work } from "../fixtures/work.ts";
 
 async function source(w: Work, family: Family) {
   const parent = await job(w);
@@ -129,6 +133,19 @@ export function questions(test: Step) {
   }));
 }
 
+async function jobWithNeed(w: Work) {
+  const [version, required] = [w.id(), w.id()];
+  const signing: Act[] = [
+    ["tool", inserted("tools", tool(required, w.slug.replaceAll("-", "_"), "door")), ACCEPTED],
+    ["version", inserted("books", book(version, w.type, 2, `law/${w.slug}/v2.md`)), ACCEPTED],
+    ["need", inserted("book_tools", need(version, w.seat, required)), ACCEPTED],
+  ];
+  await w.owner.query("begin");
+  expect(await answered(w.owner, signing)).toEqual(asExpected(signing));
+  await w.owner.query("commit");
+  return { id: await job(w, { book_id: version }), version, required };
+}
+
 export function delivery(test: Step) {
   test("L6 Unclear jobs cannot route but can fail or be cancelled", LOOK_MS, () => withWork(async (w) => {
     for (const end of ["failed", "cancelled"]) {
@@ -156,7 +173,30 @@ export function delivery(test: Step) {
     });
   });
 
-  test("L6 Choice holds delivery, all five waits resume without a record until their owning pieces", LOOK_MS, () => withWork(async (w) => {
+  test("L6 A choice cannot resume while an open part lacks a tool on the pinned book", LOOK_MS, () => withWork(async (w) => {
+    const { id } = await jobWithNeed(w);
+    await part(w, id);
+    await reachJob(w, id, "waiting");
+    await jobDenied(w, id, "working", "job.need_unmet");
+  }));
+
+  test("L6 After the last part finishes, losing its tool cannot hold release or delivery", LOOK_MS, () => withWork(async (w) => {
+    const { id, version, required } = await jobWithNeed(w);
+    const child = await part(w, id);
+    const give = grant(w.seat, "walled", required, "door");
+    expect((await w.owner.query(...insert("seat_role_tools", give))).rowCount).toBe(1);
+    await reachJob(w, id, "working");
+    await reachPart(w, child, "done");
+    await jobMove(w, id, "working", "waiting", "release");
+    expect((await w.owner.query("delete from os.seat_role_tools where seat_role_id=$1 and tool_id=$2",
+      [w.seat, required])).rowCount).toBe(1);
+    expect((await w.owner.query("select * from os.fn_needs_unmet($1)", [version])).rows)
+      .toEqual([{ book: version, seat_role: w.seat, tool: required }]);
+    await jobMove(w, id, "waiting", "working");
+    await jobMove(w, id, "working", "delivered");
+  }));
+
+  test("L6 Choice holds delivery. A need wait raises an alert. With an empty needs list all five waits resume", LOOK_MS, () => withWork(async (w) => {
     const id = await job(w);
     await reachJob(w, id, "working");
     for (const on of ["need", "ruling", "approval", "release", "choice"]) {

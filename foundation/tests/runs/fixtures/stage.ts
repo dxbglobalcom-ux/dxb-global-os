@@ -3,7 +3,7 @@ import { expect } from "vitest";
 import { checkExplanation } from "./explanation.ts";
 import { asItself } from "../../liveness/fixtures/the-callers.ts";
 import { withWork, job, part, insert } from "../../law/fixtures/work.ts";
-import { grant, maker, model, principal, tool, THE_LOGINS_ROWS } from "../../workers/fixtures/the-workers.ts";
+import { grant, maker, model, principal, principalBeforeBirth, tool, THE_LOGINS_ROWS } from "../../workers/fixtures/the-workers.ts";
 
 export { job, part, insert };
 export { written, needs } from "../../law/fixtures/work.ts";
@@ -120,7 +120,8 @@ async function retire(w: Stage) {
   for (const _ of open.rows) expect((await sweep(w)).answer, "cleanup sweep").toBe("ended");
 }
 
-export function stage(body: (w: Stage) => Promise<void>, start = true) {
+export function stage(body: (w: Stage) => Promise<void>, start = true, schema: "before birth" | "current" = "current") {
+  const beforeBirth = schema === "before birth";
   return withWork((base) => engine(async (client) => {
     const w: Stage = {
       ...base, engine: client, service: THE_LOGINS_ROWS.os_engine, life: "1",
@@ -134,7 +135,7 @@ export function stage(body: (w: Stage) => Promise<void>, start = true) {
     await w.owner.query("set statement_timeout = '12s'");
     const vendor = w.id();
     for (const [table, row] of [
-      ["principals", principal(w.worker, "agent", w.agent)],
+      ["principals", (beforeBirth ? principalBeforeBirth : principal)(w.worker, "agent", w.agent)],
       ["model_makers", maker(vendor, w.slug)],
       ["models", model(w.model, vendor, "main", "active", 10)],
       ["tools", tool(w.tool, w.slug.replaceAll("-", "_"), "door")],
@@ -146,5 +147,5 @@ export function stage(body: (w: Stage) => Promise<void>, start = true) {
     } finally {
       await retire(w);
     }
-  }));
+  }), beforeBirth);
 }

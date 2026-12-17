@@ -111,13 +111,16 @@ export function checkMove(before: RecordOfWork, after: RecordOfWork, actor: stri
       id: event, type: (isJob ? "job." : "part.") + to, actor_id: actor, happened_at: expect.any(String),
       company_id: parent.company_id, client_id: parent.client_id, own: parent.client_id === null,
       job_id: parent.id, part_id: isJob ? null : id, run_id: run, look_failed: lookResult,
-      payload: { from, ...(on ? { on } : {}), ...(i ? { after: asked.id } : {}) },
+      // These jobs have empty needs. A manual need wait still says how many lack.
+      payload: { from, ...(on ? { on } : {}), ...(i ? { after: asked.id } : {}),
+        ...(isJob && on === "need" ? { lacking: 0, seat_role: null, tool: null } : {}) },
     });
     if (i === 0) looks(before, after, jobTopic(String(parent.id)), order.length);
   }
-  if (family === "part" && asked.from === "working" && asked.to === "blocked") {
+  if ((family === "part" && asked.from === "working" && asked.to === "blocked") ||
+      (family === "job" && asked.on === "need")) {
     const alert = after.alerts.find((a) => a.event_id === made);
-    if (!alert) throw new Error("no alert for the asked block " + made);
+    if (!alert) throw new Error("no alert for event " + made);
     expect(alert.id).toEqual(expect.any(String));
     expected.alerts.push({ id: alert.id, event_id: made });
     expected.alerts.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);

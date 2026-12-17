@@ -101,19 +101,18 @@ export function tableRows(test: Step) {
     await reject(await primary(w, "job_type_part_needs"));
   });
 
-  check(test, "T Book needs bind the wall and reach in their signing transaction", async w => {
+  check(test, "T Book needs bind three ids and permit both legal walls in the signing transaction", async w => {
     const book_id = w.id();
     const seat = await add(w, "seat_roles", { slug: w.id(), name: "Read", does: "Read", wall: "unwalled" });
     const tool = await add(w, "tools", { slug: "file_" + w.slug.replaceAll("-", "_"), reach: "machine" });
-    const row = { book_id, seat_role_id: w.seat, seat_role_wall: "walled", tool_id: w.tool, tool_reach: "door" };
+    const row = { book_id, seat_role_id: w.seat, tool_id: w.tool };
     await w.owner.query("begin");
     try {
       await bookRow(w, book_id, 2);
       const bad = tries(w, "book_tools", row);
       const cases = [
-        ["_seat_role_fkey", { seat_role_wall: "unwalled" }],
-        ["_tool_id_fkey", { tool_reach: "machine" }],
-        ["_wall_check", { seat_role_id: seat, seat_role_wall: "unwalled", tool_id: tool, tool_reach: "machine" }],
+        ["_seat_role_fkey", { seat_role_id: w.missing }],
+        ["_tool_id_fkey", { tool_id: w.missing }],
         ["_book_id_fkey", { book_id: w.missing }],
       ] as const;
       for (const [constraint, changes] of cases) {
@@ -123,7 +122,8 @@ export function tableRows(test: Step) {
       }
       await put(w, "book_tools", row);
       await put(w, "book_tools", { ...row, seat_role_id: w.otherSeat });
-      await put(w, "book_tools", { ...row, tool_id: tool, tool_reach: "machine" });
+      await put(w, "book_tools", { ...row, seat_role_id: seat });
+      await put(w, "book_tools", { ...row, tool_id: tool });
       await bad(await primary(w, "book_tools"));
     } finally { await w.owner.query("rollback"); }
   });

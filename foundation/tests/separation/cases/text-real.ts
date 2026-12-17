@@ -1,3 +1,4 @@
+import { THE_BIRTH_DOORS } from "../../snapshot/fixtures/the-chains.ts";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { EXPECTED_REAL as THE_REAL_SNAPSHOT } from "../../snapshot/fixtures/the-chains.ts";
@@ -177,6 +178,18 @@ export function theRealTextCases(): void {
       expect(theirs.length).toBe(2);
       expect(linesOfKind(realText(), "default-acl").filter((line) => !theirs.includes(line))).toEqual(["default-acl for postgres in * on f to postgres EXECUTE option f"]);
       expect(theirs.filter((line) => !real().includes(line))).toEqual([]);
+    });
+
+    it("all six birth definers stay inside the chain, with only the sweep granted to os_engine", () => {
+      for (const door of ["os.fn_book_signed()", ...THE_BIRTH_DOORS]) {
+        const prefix = "grant function " + door + " ";
+        const roles = door === "os.needs_sweep()" ? ["os_engine", "os_owner"] : ["os_owner"];
+        expect(snapshot.filter(line => line.startsWith(prefix))).toEqual(
+          roles.map(role => prefix + "to " + role + " EXECUTE option f by os_owner stored"),
+        );
+        expect(snapshot.filter(line => line.startsWith("function " + door + " ") && line.includes(" definer t "))).toHaveLength(1);
+        expect(real().filter(line => line.startsWith(prefix) || line.startsWith("definer function " + door + " "))).toEqual([]);
+      }
     });
 
     it("its grant lines on the new side to a role that is not the chain's, and PUBLIC's on the database, are the real text's — no other grant of the real text is on the new side or on that database", () => {

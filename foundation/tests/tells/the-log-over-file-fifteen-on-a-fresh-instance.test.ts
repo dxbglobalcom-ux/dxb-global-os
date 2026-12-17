@@ -11,9 +11,10 @@ import { passesRoot } from "../passes/fixtures/passes-on-disk.ts";
 import { COMMAND_MS, DESTROY_MS, LOOK_MS, MAKE_MS } from "../roles/fixtures/the-run.ts";
 import { ACCEPTED, asExpected, asTheOwner, committed, rowsOf, type Act } from "../shape/fixtures/the-owners-acts.ts";
 import { FEB, JAN } from "../shape/fixtures/the-shape.ts";
+import { inserted, principalBeforeBirth } from "../workers/fixtures/the-workers.ts";
 import { THE_WORDS, expectCatalogue } from "./fixtures/the-catalogue.ts";
 import { CHAIN_UP, THE_ROOT } from "./fixtures/the-root.ts";
-import { aBrandAndALegalCompanysClient, aWord, keysOf, theActorWritten } from "./fixtures/the-rows.ts";
+import { aBrandAndALegalCompanysClient, aWord, keysOf } from "./fixtures/the-rows.ts";
 
 // Piece 20 §5 M. A catalogue-only root. The schema files give the triggers their guards.
 // No function pass at file 15, so no later writer or door can reach the old tables.
@@ -36,7 +37,7 @@ const SCHEMA = [
 ];
 const VOCABULARIES = ["channel_kinds.json", "platforms.json", "relationship_kinds.json"];
 const AT_FIFTEEN = "CHAIN_GREEN applied=15 standing=15 reference=4";
-const DELIVERED = "CHAIN_GREEN applied=4 standing=19 functions=33 reference=5";
+const DELIVERED = "CHAIN_GREEN applied=5 standing=20 functions=39 reference=5";
 
 function rootAtFifteen(): string {
   const files = (directory: string, names: string[]) => Object.fromEntries(names.map((name) => [name, readFileSync(join(THE_ROOT, directory, name))]));
@@ -71,7 +72,7 @@ const alerts = [{ id: K(6), event_id: 501 }, { id: K(7), event_id: 502 }];
 async function commitTheRows(): Promise<void> {
   const acts: Act[] = [
     ["the old signature", OLD_WRITER, ACCEPTED],
-    ["an actor", theActorWritten(K(1)), ACCEPTED],
+    ["an actor", inserted("principals", principalBeforeBirth(K(1), "human", null)), ACCEPTED],
     ...companies,
   ];
   for (const event of events) {
@@ -96,7 +97,7 @@ const readBack = () => asTheOwner(async (owner) => ({
 
 const step = orderedSteps();
 
-describe("piece 20 — files 16 through 19 over committed events and alerts at file 15", () => {
+describe("piece 20 — files 16 through 20 over committed events and alerts at file 15", () => {
   afterAll(async () => {
     try {
       removeTheChainRoots();

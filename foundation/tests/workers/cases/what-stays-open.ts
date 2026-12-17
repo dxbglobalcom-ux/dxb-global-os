@@ -1,15 +1,17 @@
 import { expect } from "vitest";
 import { ACCEPTED, THE_GUARD, actedOut, type Act } from "../../fixed/fixtures/the-guards-road.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
-import { byKeys, rowsOf } from "../../shape/fixtures/the-owners-acts.ts";
-import { ANOTHER_HASH, agent, book, changed, grant, inserted, jobType, keysOf, maker, model, need, principal, seatRole, slugsOf, theSeats, tool } from "../fixtures/the-workers.ts";
+import { asExpected, byKeys, signedHere, rowsOf } from "../../shape/fixtures/the-owners-acts.ts";
+import { THE_KEEPER } from "../../tells/fixtures/the-keeper.ts";
+import { committedWhole } from "../fixtures/rows-a-case-commits.ts";
+import { ANOTHER_HASH, agent, book, changed, grant, inserted, jobType, keysOf, maker, model, need, principal, seatRole, slugsOf, theSeats, tool, signedNeed } from "../fixtures/the-workers.ts";
 
 // Piece 18's SPEC §5 T1.14 and §7: what the database still takes after a row is written, held as it is — each case
 // named OPEN, with what closes it: stage 2's lifecycle door (an agent's seat role where nothing names the agent, an
 // agent's status in any direction), stage 2's policy doors (a model's tier and status), stage 3's library (a version
-// withdrawn), piece 24's contract (who keeps a signed version's needs, named before its needs check reads them), and —
+// withdrawn), and —
 // decision 12's limit — the runner of pieces 32 and 39 for a tool's reach, which here is what its row declares. Each is
-// the owner's act in a transaction rolled back: nothing of it stays. A case named OPEN is turned by the piece that
+// the owner's act. Only the signing case commits its setup on the module's disposable instance. A case named OPEN is turned by the piece that
 // closes it — into a refusal where the change must not be made, or into that door's own act where the change is a
 // rightful one (an agent suspended, archived or brought back by the lifecycle, decision 7; a model's tier and status
 // set by his policy) — so not every OPEN case becomes a refusal. Two were turned by piece 19 (its SPEC §5, "The turned
@@ -70,26 +72,35 @@ export function whatStaysOpen(aCase: Step): void {
       ["every constraint asked", "set constraints all immediate", ACCEPTED],
     ];
     await actedOut(acts, async (owner) => {
-      expect(await byKeys(owner, "os.books", [T.K(3)])).toEqual([T.signed]);
+      expect(await byKeys(owner, "os.books", [T.K(3)])).toEqual(await signedHere(owner, [T.signed]));
     });
   });
 
-  aCase("T1.14 OPEN until piece 24's contract, which names the keeper of a signed version's needs before its needs check reads them: a need is added to a version that stands, and a need is removed from one — a signed version that names a tool whose reach is the machine is given a door's tool as a second need: accepted, read back by its book and its tool; its first need then removed: accepted, touching its one row; read back, the version names the door's tool alone", LOOK_MS, async () => {
+  aCase("T1.14 held since piece 24. A signed version takes its machine need at signing. A later addition, change and removal are each refused 23001. The first need alone stands", LOOK_MS, async () => {
     const T = aTypeWithABook(14, 4);
     const { toolSlug } = slugsOf(14, 4);
-    const shell = tool(T.K(4), toolSlug("shell"), "machine");
-    const siteCheck = tool(T.K(5), toolSlug("site_check"), "door");
-    const acts: Act[] = [
+    const first = need(T.K(3), T.K(1), T.K(4));
+    // A savepoint still belongs to the signing transaction. Commit the version
+    // and its need together so the second insert must meet the signing guard.
+    const signing: Act[] = [
       ...T.acts,
-      ["set-up: a tool whose reach is the machine", inserted("tools", shell), ACCEPTED],
-      ["set-up: a door's tool", inserted("tools", siteCheck), ACCEPTED],
-      ["set-up: the signed version names the machine's tool", inserted("book_tools", need(T.K(3), T.K(4))), ACCEPTED],
-      ["a need added to the standing version: the door's tool", inserted("book_tools", need(T.K(3), T.K(5))), ACCEPTED],
-      ["a need removed from the standing version: the machine's tool", ["delete from os.book_tools where book_id = $1 and tool_id = $2", [T.K(3), T.K(4)]], ACCEPTED],
+      ["a machine tool", inserted("tools", tool(T.K(4), toolSlug("shell"), "machine")), ACCEPTED],
+      ["a door tool", inserted("tools", tool(T.K(5), toolSlug("site_check"), "door")), ACCEPTED],
+      ["the version needs the machine tool", inserted("book_tools", first), ACCEPTED],
       ["every constraint asked", "set constraints all immediate", ACCEPTED],
     ];
-    await actedOut(acts, async (owner) => {
-      expect(await rowsOf(owner, "os.book_tools", "t.book_id = $1", [T.K(3)])).toEqual([need(T.K(3), T.K(5))]);
+    expect(await committedWhole(signing)).toEqual([...asExpected(signing), "commit: accepted"]);
+    const attempts: Act[] = [
+      ["a door tool added later", inserted("book_tools", need(T.K(3), T.K(1), T.K(5))),
+        "23001 os.fn_book_signed: give the needs when signing the version"],
+      ["the tool changed", ["update os.book_tools set tool_id = $2 where book_id = $1", [T.K(3), T.K(5)]],
+        THE_KEEPER.refused("os.book_tools", "UPDATE")],
+      ["the need removed", ["delete from os.book_tools where book_id = $1 and tool_id = $2", [T.K(3), T.K(4)]],
+        THE_KEEPER.refused("os.book_tools", "DELETE")],
+      ["every constraint asked", "set constraints all immediate", ACCEPTED],
+    ];
+    await actedOut(attempts, async (owner) => {
+      expect(await rowsOf(owner, "os.book_tools", "t.book_id = $1", [T.K(3)])).toEqual([first]);
     });
   });
 
@@ -102,14 +113,14 @@ export function whatStaysOpen(aCase: Step): void {
       ...T.acts,
       ["set-up: its second version", inserted("books", second), ACCEPTED],
       ["set-up: a door's tool", inserted("tools", siteCheck), ACCEPTED],
-      ["set-up: version 1 names it as a need", inserted("book_tools", need(T.K(3), T.K(5))), ACCEPTED],
+      ["set-up: version 1 names it as a need", inserted("book_tools", need(T.K(3), T.K(1), T.K(5))), ACCEPTED],
       ["the second version, which names no need, removed", ["delete from os.books where id = $1", [T.K(4)]], ACCEPTED],
       ["the first version, which names a need, removed", ["delete from os.books where id = $1", [T.K(3)]], "23503 book_tools_book_id_fkey"],
       ["every constraint asked", "set constraints all immediate", ACCEPTED],
     ];
     await actedOut(acts, async (owner) => {
-      expect(await rowsOf(owner, "os.books", "t.job_type_id = $1 order by t.version", [T.K(2)])).toEqual([T.signed]);
-      expect(await rowsOf(owner, "os.book_tools", "t.book_id = $1", [T.K(3)])).toEqual([need(T.K(3), T.K(5))]);
+      expect(await rowsOf(owner, "os.books", "t.job_type_id = $1 order by t.version", [T.K(2)])).toEqual(await signedHere(owner, [T.signed]));
+      expect(await rowsOf(owner, "os.book_tools", "t.book_id = $1", [T.K(3)])).toEqual([need(T.K(3), T.K(1), T.K(5))]);
     });
   });
 
@@ -151,18 +162,21 @@ export function whatStaysOpen(aCase: Step): void {
     });
   });
 
-  aCase("T1.14 OPEN — decision 12's limit, the database holding the consistency of declarations and no more, until the runner of pieces 32 and 39 (a seat is given only what its rows name; a handler whose reach differs from its row stops the start) and stage 3's library, whose door changes a tool's row: a tool whose reach is the machine, given to a walled seat role, is turned door with its grant rows in one statement — accepted, touching its one grant; it is then given to an unwalled seat role — accepted; read back: the tool door, its grant to the walled role saying door, its grant to the unwalled role", LOOK_MS, async () => {
+  aCase("T1.14 OPEN — decision 12's limit, the database holding the consistency of declarations and no more, until the runner of pieces 32 and 39 (a seat is given only what its rows name; a handler whose reach differs from its row stops the start) and stage 3's library, whose door changes a tool's row: a tool whose reach is the machine, given to a walled seat role, is needed by a signed book and turned door with its grant rows in one statement — accepted, touching its one grant; it is then given to an unwalled seat role — accepted; read back: the tool door, its grant to the walled role saying door, its grant to the unwalled role", LOOK_MS, async () => {
     const S = theSeats(14, 8);
+    const signed = signedNeed(S, S.id.walled, S.id.shell);
     const DOOR_WITH_ITS_GRANTS =
       "with t as (update os.tools set reach = 'door' where id = $1 returning id) update os.seat_role_tools g set tool_reach = 'door' from t where g.tool_id = t.id";
     const acts: Act[] = [
       ...S.acts,
       ["set-up: the machine's tool given to the walled seat role", inserted("seat_role_tools", grant(S.id.walled, "walled", S.id.shell, "machine")), ACCEPTED],
+      ...signed.acts,
       ["the machine's tool turned door with its grant rows, in one statement", [DOOR_WITH_ITS_GRANTS, [S.id.shell]], ACCEPTED, 1],
       ["it is then given to the unwalled seat role", inserted("seat_role_tools", grant(S.id.unwalled, "unwalled", S.id.shell, "door")), ACCEPTED],
       ["every constraint asked", "set constraints all immediate", ACCEPTED],
     ];
     await actedOut(acts, async (owner) => {
+      expect(await rowsOf(owner, "os.book_tools", "t.book_id = $1", [signed.version])).toEqual([signed.row]);
       expect(await byKeys(owner, "os.tools", [S.id.shell])).toEqual([{ ...S.shell, reach: "door" }]);
       expect(await rowsOf(owner, "os.seat_role_tools", "t.tool_id = $1 order by t.seat_role_id", [S.id.shell])).toEqual([
         grant(S.id.walled, "walled", S.id.shell, "door"),

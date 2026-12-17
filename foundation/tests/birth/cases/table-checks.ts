@@ -30,8 +30,7 @@ const grids = {
     cross join (values(true),(false)) m(mandatory)
     cross join (values(null::text),('ink'),('')) r(rule)` + maybe("seat_role_id"),
   job_type_part_needs: "select gen_random_uuid() job_type_id,2 place,1 needs_place",
-  book_tools: `select gen_random_uuid() book_id,gen_random_uuid() tool_id,gen_random_uuid() seat_role_id,
-    'walled'::text seat_role_wall,'door'::text tool_reach`,
+  book_tools: "select gen_random_uuid() book_id,gen_random_uuid() tool_id,gen_random_uuid() seat_role_id",
   desk_entries: `select gen_random_uuid() job_id,2 number,gen_random_uuid() request_id,kind,part_id,run_id,from_part_id,
     gen_random_uuid() actor_id,replaces,closes,'Title'::text headline,body,now() written_at,not closes stands_open,
     case when replaces is not null then true end replaces_open
@@ -56,7 +55,9 @@ export function tableChecks(test: Step) {
       const checks = await w.reader.query(`select conname,convalidated,pg_get_expr(conbin,conrelid) expression
         from pg_constraint where conrelid=$1::regclass and contype='c'
           and (conrelid<>'os.principals'::regclass or conname='principals_stands_for_check')`, ["os." + table]);
-      expect(checks.rows.length, table).toBeGreaterThan(0);
+      // The book's wall test moved to the signing guard. Still exercise
+      // every CHECK here if the server finds any on the three ids.
+      if (table !== "book_tools") expect(checks.rows.length, table).toBeGreaterThan(0);
       for (const { conname, convalidated, expression } of checks.rows) {
         expect(convalidated, conname).toBe(true);
         const result = await one(w.reader, "select count(*)::int n from (" + grid + ") " + table +

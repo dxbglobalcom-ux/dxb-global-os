@@ -6,7 +6,7 @@ import { expect } from "vitest";
 import { valueOf } from "../../chain/fixtures/looking.ts";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import type { Step } from "../../roles/fixtures/the-run.ts";
-import { EXPECTED_FIXTURE, THE_BROADCAST_DOOR, THE_LOOK_DOOR, THE_DESK_DOORS, THE_MEMORY_DOORS, THE_REAL_CHAINS_DOOR, THE_RUN_DOORS, THE_TRANSITIONS, THE_WRITER_DOOR } from "./the-chains.ts";
+import { EXPECTED_FIXTURE, THE_BROADCAST_DOOR, THE_LOOK_DOOR, THE_DESK_DOORS, THE_BIRTH_DOORS, THE_MEMORY_DOORS, THE_REAL_CHAINS_DOOR, THE_RUN_DOORS, THE_TRANSITIONS, THE_WRITER_DOOR } from "./the-chains.ts";
 import { COMMAND_MS, expectEqual, expectRedBy } from "./the-check.ts";
 
 /** These statements as the installer, in one transaction. */
@@ -26,11 +26,11 @@ export const asTheInstaller = (...statements: string[]): Promise<void> =>
 export const asTheOwner = (...statements: string[]): Promise<void> => asTheInstaller("set local role os_owner", ...statements);
 
 /**
- * Drop the twenty-eight real doors the fixture would report as orphans. A missing door fails the drop.
- * The policy, the actor it asks and the triggers keep the other five functions on both chains.
+ * Drop the thirty-three real doors the fixture would report as orphans. A missing door fails the drop.
+ * The policy, the actor it asks and the triggers keep the other six functions on both chains.
  */
 export async function dropTheRealChainsDoors(): Promise<void> {
-  const doors = [...THE_MEMORY_DOORS, ...THE_DESK_DOORS, ...THE_RUN_DOORS, ...THE_TRANSITIONS, THE_WRITER_DOOR, THE_LOOK_DOOR, THE_BROADCAST_DOOR, THE_REAL_CHAINS_DOOR];
+  const doors = [...THE_BIRTH_DOORS, ...THE_MEMORY_DOORS, ...THE_DESK_DOORS, ...THE_RUN_DOORS, ...THE_TRANSITIONS, THE_WRITER_DOOR, THE_LOOK_DOOR, THE_BROADCAST_DOOR, THE_REAL_CHAINS_DOOR];
   await asTheOwner(...doors.map((door) => `drop function ${door}`));
   for (const door of doors) expect(await onTheInstance((installer) => valueOf(installer, "select pg_catalog.to_regprocedure($1) is null", [door])), door).toBe(true);
 }

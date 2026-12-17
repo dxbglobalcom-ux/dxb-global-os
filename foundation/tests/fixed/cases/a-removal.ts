@@ -1,7 +1,7 @@
 import type { Client } from "pg";
 import { expect } from "vitest";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
-import { asTheOwner, byKeys } from "../../shape/fixtures/the-owners-acts.ts";
+import { asTheOwner, byKeys, signedHere } from "../../shape/fixtures/the-owners-acts.ts";
 import { FEB, authority, clientsRow, company, contact, inserted as aRowOfTheShape, party, relationship } from "../../shape/fixtures/the-shape.ts";
 import { ANOTHER_HASH, HASH, book, grant, inserted as aRowOfWhoWorks, jobType, maker, model, need, seatRole, slugsOf, tool } from "../../workers/fixtures/the-workers.ts";
 import { THE_EIGHT, oneRowOfEach, type Guarded } from "../fixtures/one-row-of-each.ts";
@@ -21,7 +21,7 @@ import { qualifiedLinesOf } from "../fixtures/reading-the-catalogue.ts";
 /** The key aside from the one a row stands under, in the case's own keys: n + 20. */
 const ASIDE = 20;
 
-/** The six keys of decision 7, each as pg_get_constraintdef prints it with the table it stands on and its delete action — spelled by hand from 0014. */
+/** The six keys of decision 7, each as pg_get_constraintdef prints it with the table it stands on and its delete action — spelled by hand from 0014 and 0020. */
 const THE_SIX = [
   "os.book_tools book_tools_book_id_fkey r FOREIGN KEY (book_id) REFERENCES os.books(id) ON DELETE RESTRICT",
   "os.book_tools book_tools_tool_id_fkey r FOREIGN KEY (tool_id) REFERENCES os.tools(id) ON DELETE RESTRICT",
@@ -127,7 +127,7 @@ export function aRemoval(aCase: Step): void {
       ["set-up: another door's tool", aRowOfWhoWorks("tools", needed), ACCEPTED],
       ["set-up: a job type the seat role owns", aRowOfWhoWorks("job_types", jobType(K(11), slug("one-page-site"), K(8))), ACCEPTED],
       ["set-up: the type's book, version 1", aRowOfWhoWorks("books", version), ACCEPTED],
-      ["set-up: the version names the other tool as a need", aRowOfWhoWorks("book_tools", need(K(12), K(10))), ACCEPTED],
+      ["set-up: the version names the other tool as a need", aRowOfWhoWorks("book_tools", need(K(12), K(8), K(10))), ACCEPTED],
       ["set-up: a maker", aRowOfWhoWorks("model_makers", itsMaker), ACCEPTED],
       ["set-up: a model of it", aRowOfWhoWorks("models", model(K(14), K(13), "t4-2-model", "testing", null)), ACCEPTED],
       // Removed and written again under its key, in one statement: each refused at once at the key that names it.
@@ -151,12 +151,12 @@ export function aRemoval(aCase: Step): void {
       expect(await byKeys(owner, "os.relationships", [K(4), K(5), aside(4), aside(5)])).toEqual([clientOf, partnership]);
       expect(await byKeys(owner, "os.tools", [K(9), K(10), aside(9), aside(10)])).toEqual([granted, needed]);
       expect(await byKeys(owner, "os.tools", [K(9), aside(9)]), "after the writing that does not read the moving: the granted tool as it was, none under the key aside").toEqual([granted]);
-      expect(await byKeys(owner, "os.books", [K(12), aside(12)])).toEqual([version]);
+      expect(await byKeys(owner, "os.books", [K(12), aside(12)])).toEqual(await signedHere(owner, [version]));
       expect(await byKeys(owner, "os.model_makers", [K(13), aside(13)])).toEqual([itsMaker]);
     });
   });
 
-  aCase("T1.4 the six keys read from the catalogue against a list spelled from 0014, each whole — its table, its name, its delete action RESTRICT (r) and its definition ending ON DELETE RESTRICT; and decision 7's rule for every later piece, read over every foreign key of the database onto a table a trigger of os.fn_fixed() stands on, none named: each reads RESTRICT, the six among them. The instrument: in a transaction rolled back, models_maker_id_fkey said again with no delete action — both readings see it, NO ACTION (a), at that key alone", LOOK_MS, async () => {
+  aCase("T1.4 the six keys read from the catalogue against a list spelled from 0014 and 0020, each whole — its table, its name, its delete action RESTRICT (r) and its definition ending ON DELETE RESTRICT; and decision 7's rule for every later piece, read over every foreign key of the database onto a table a trigger of os.fn_fixed() stands on, none named: each reads RESTRICT, the six among them. The instrument: in a transaction rolled back, models_maker_id_fkey said again with no delete action — both readings see it, NO ACTION (a), at that key alone", LOOK_MS, async () => {
     const read = await asTheOwner(theKeysRead);
     expect(read.six).toEqual(THE_SIX);
     expect(read.onto.filter((line) => !line.endsWith(" r")), read.onto.join("\n")).toEqual([]);

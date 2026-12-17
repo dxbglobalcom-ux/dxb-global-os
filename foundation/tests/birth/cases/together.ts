@@ -69,6 +69,25 @@ async function independent(w: Scene, a: Row, b: Row, end: End) {
 }
 
 export function races(test: Step) {
+  for (const table of ["contact_authorities", "channel_uses", "contacts"]) {
+    check(test, "G12 A pending birth permits a concurrent change to " + table, async w => {
+      await asOwner(async rival => {
+        await w.owner.query("begin");
+        const job = await born(w, mail(w));
+        const expected = await one(w.owner, "select * from os.job_births where job_id=$1", [job]);
+        const id = table === "contacts" ? w.contact : table === "channel_uses" ? w.use : w.authority;
+        // An address is part of a key, so erasing one waits for any row that names the contact.
+        const change = table === "contacts" ? "name='Renamed'" : "ends_at=clock_timestamp()";
+        await rival.query("begin");
+        await one(rival, "select id from os." + table + " where id=$1 for no key update nowait", [id]);
+        await one(rival, "update os." + table + " set " + change + " where id=$1 returning id", [id]);
+        await rival.query("commit");
+        expect((await w.reader.query("select job_id from os.job_births where job_id=$1", [job])).rows).toEqual([]);
+        await w.owner.query("commit");
+        expect(await one(w.reader, "select * from os.job_births where job_id=$1", [job])).toEqual(expected);
+      });
+    });
+  }
   for (const end of endings) {
     for (const path of ["mail", "order"]) {
       check(test, "K11 The numbering row precedes the deal / " + path + " / " + end, async w => {

@@ -4,7 +4,7 @@ import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import { ACCEPTED, answered, type Act } from "../../fixed/fixtures/the-guards-road.ts";
 import { asExpected } from "../../shape/fixtures/the-owners-acts.ts";
 import { clientsRow, company, inserted, party, relationship, type Row } from "../../shape/fixtures/the-shape.ts";
-import { agent, book, department, inserted as worker, jobType, principal, seatRole } from "../../workers/fixtures/the-workers.ts";
+import { agent, book, bookBeforeBirth, department, inserted as worker, jobType, principal, principalBeforeBirth, seatRole } from "../../workers/fixtures/the-workers.ts";
 
 // Cases commit on their own instance. Each has its own principals, clients, slugs and paths.
 let serial = 0;
@@ -23,7 +23,9 @@ function addresses() {
 
 export type Work = ReturnType<typeof addresses> & { owner: Client; reader: Client };
 
-async function roots(w: Work) {
+async function roots(w: Work, beforeBirth: boolean) {
+  const version = beforeBirth ? bookBeforeBirth : book;
+  const who = beforeBirth ? principalBeforeBirth : principal;
   const acts: Act[] = [];
   for (const key of [w.company, w.otherCompany]) {
     acts.push(["company", inserted("companies", company(key, "legal", "EUR", "DE")), ACCEPTED]);
@@ -37,7 +39,7 @@ async function roots(w: Work) {
       ["client", inserted("clients", clientsRow(key, unit, person)), ACCEPTED],
     );
   }
-  for (const key of [w.actor, w.giver, w.holder]) acts.push(["principal", worker("principals", principal(key, "human", null)), ACCEPTED]);
+  for (const key of [w.actor, w.giver, w.holder]) acts.push(["principal", worker("principals", who(key, "human", null)), ACCEPTED]);
   acts.push(["department", worker("departments", department(w.home, w.slug)), ACCEPTED]);
   for (const [seat, hand, type, volume, slug] of [
     [w.seat, w.agent, w.type, w.book, w.slug],
@@ -47,7 +49,7 @@ async function roots(w: Work) {
       ["seat", worker("seat_roles", seatRole(seat, slug, "walled")), ACCEPTED],
       ["agent", worker("agents", agent(hand, slug, seat, w.home, "active")), ACCEPTED],
       ["type", worker("job_types", jobType(type, slug, seat)), ACCEPTED],
-      ["book", worker("books", book(volume, type, 1, `law/${slug}/v1.md`)), ACCEPTED],
+      ["book", worker("books", version(volume, type, 1, `law/${slug}/v1.md`)), ACCEPTED],
     );
   }
   expect(await answered(w.owner, acts)).toEqual(asExpected(acts));
@@ -55,7 +57,7 @@ async function roots(w: Work) {
 
 // The observer is a separate guarded installer session. The owner normally acts in
 // single-statement transactions so even a refusal can be checked from outside.
-export const withWork = (body: (w: Work) => Promise<void>): Promise<void> =>
+export const withWork = (body: (w: Work) => Promise<void>, beforeBirth = false): Promise<void> =>
   onTheInstance((owner) => onTheInstance(async (reader) => {
     const w = { ...addresses(), owner, reader };
     await owner.query("set role os_owner");
@@ -64,7 +66,7 @@ export const withWork = (body: (w: Work) => Promise<void>): Promise<void> =>
     expect((await owner.query("select current_user as who")).rows).toEqual([{ who: "os_owner" }]);
     await owner.query("begin");
     try {
-      await roots(w);
+      await roots(w, beforeBirth);
       await owner.query("commit");
       await body(w);
     } finally {
@@ -103,7 +105,8 @@ export function newPart(w: Work, job: string, overrides: Row = {}) {
 export async function written(w: Work, table: string, row: Row, call = insert(table, row)) {
   const [sql, values] = call;
   expect((await w.owner.query(sql, values)).rowCount, sql).toBe(1);
-  const expected = table === "jobs" ? { ...row, own: row.client_id === null } : row;
+  const expected = table === "jobs" ? { ...row, own: row.client_id === null }
+    : table === "principals" ? { contact_id: null, ...row } : row;
   const where = table === "part_dependencies" ? "part_id = $1 and needs_id = $2" : "id = $1";
   const keys = table === "part_dependencies" ? [row.part_id, row.needs_id] : [row.id];
   expect((await w.owner.query(`select to_jsonb(t) as r from os.${table} t where ${where}`, keys)).rows).toEqual([{ r: expected }]);

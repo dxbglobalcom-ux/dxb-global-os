@@ -72,7 +72,7 @@ describe("piece 18 — the first change over rows that stand, on a fresh instanc
 
   theRoadToFileEleven(step, road);
 
-  step(`T3 the delivery: chain up (the repository's db/, no --root) → ${DELIVERED}, exit 0 — the twelfth to nineteenth files applied over the rows that stand`, COMMAND_MS, async () => {
+  step(`T3 the delivery: chain up (the repository's db/, no --root) → ${DELIVERED}, exit 0 — the twelfth to twentieth files applied over the rows that stand`, COMMAND_MS, async () => {
     theChainSaid(await chainCommand([...CHAIN_UP], COMMAND_MS), [DELIVERED], 0);
     theDeliveryStood = true;
   });
@@ -81,16 +81,16 @@ describe("piece 18 — the first change over rows that stand, on a fresh instanc
     await theRowsKept(road);
   });
 
-  aCase("T3 each earlier row of os.principals reads as it did, with no agent: the five seeded rows and the second human's, each read whole by its own key after the delivery, are each the row it was before with agent_id null added and nothing else — the CEO's sign-in the one the install bound (said <bound>, never shown) — and are as the contract writes them: the five as 0008 seeded them and the second human as written, each with agent_id null", LOOK_MS, async () => {
+  aCase("T3 each earlier row of os.principals reads as it did, with no agent: the five seeded rows and the second human's, each read whole by its own key after the delivery, are each the row it was before with agent_id and contact_id null added and nothing else — the CEO's sign-in the one the install bound (said <bound>, never shown) — and are as the contract writes them: the five as 0008 seeded them and the second human as written, each with agent_id and contact_id null", LOOK_MS, async () => {
     const after = await theSixRead();
     expect(after.map((row) => row.id), "each of the six read by its own key").toEqual([...THE_SIX_KEYS]);
     expect(after.find((row) => row.id === THE_CEOS)?.sign_in === road.bound, "the CEO's sign-in is the one the install bound").toBe(true);
-    const asItWas = road.sixBefore.map((row) => ({ ...row, agent_id: null }));
-    expect(rowsWithoutHim(after, road.bound), "each row as it was before, with agent_id null").toEqual(rowsWithoutHim(asItWas, road.bound));
+    const asItWas = road.sixBefore.map((row) => ({ ...row, agent_id: null, contact_id: null }));
+    expect(rowsWithoutHim(after, road.bound), "each row as it was before, with agent_id and contact_id null").toEqual(rowsWithoutHim(asItWas, road.bound));
     expect(rowsWithoutHim(after, road.bound), "the six as the contract writes them").toEqual(THE_SIX_AFTER);
   });
 
-  aCase('T3 the rows\' text after the delivery differs from the text before in nothing but "agent_id": null as the last key of each principals\' line, and the three sequences the delivery brings, never drawn: of the lines the two texts hold, those only before are exactly the six principals\' lines as they stood, those only after exactly the same six lines each ending , "agent_id": null} and the lines of os.desk_reads_id_seq, os.events_id_seq and os.memory_reads_id_seq at their start — every other line held by both; his sign-in said <bound> in both', COMMAND_MS, async () => {
+  aCase('T3 the rows\' text after the delivery differs from the text before in nothing but "agent_id": null and "contact_id": null as the last keys of each principals\' line, and the three sequences the delivery brings, never drawn: of the lines the two texts hold, those only before are exactly the six principals\' lines as they stood, those only after exactly the same six lines each ending , "agent_id": null, "contact_id": null} and the lines of os.desk_reads_id_seq, os.events_id_seq and os.memory_reads_id_seq at their start — every other line held by both; his sign-in said <bound> in both', COMMAND_MS, async () => {
     const after = await rowsPrinted();
     expect(after.code, withoutHim(after.stderr.slice(-1_500), road.bound)).toBe(0);
     expect(compared(withoutHim(road.before, road.bound), withoutHim(after.stdout, road.bound))).toEqual({

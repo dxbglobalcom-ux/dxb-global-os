@@ -14,7 +14,7 @@
 // Since piece 19 the owner is refused on tables too, where a guard refuses everyone (its SPEC §2 decision 4): the log,
 // os.events, keeps every UPDATE, DELETE and TRUNCATE from it, before a row is touched — `where false` too; an alert is
 // kept from leaving. Jobs, parts, dependencies, engines, runs, attempts, calls, the three desk tables and
-// the four memory logs have keepers too.
+// the four memory logs have keepers too. Piece 24 keeps book needs, deals, message sources and births.
 // The identities of events, desk reads and memory reads are sequences. Their owner is refused a table's statements by the kind of relation,
 // and the auditor before that, at its privilege, where the server asks the privilege first.
 import type { Client } from "pg";

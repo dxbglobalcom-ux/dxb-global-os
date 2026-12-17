@@ -1,6 +1,6 @@
 import { expect } from "vitest";
 import { move, needs, part, ready, scalar, stage, take, type Stage } from "../../runs/fixtures/stage.ts";
-import { brief, start, write, type Step } from "../fixtures/desk.ts";
+import { birthEntry, brief, start, write, type Step } from "../fixtures/desk.ts";
 import { asHeadline, cost, line, open, page, read, type Reader, type Row } from "../fixtures/slice.ts";
 
 async function exact(answer: Promise<Row[]>, expected: Row[], sum: number) {
@@ -157,7 +157,7 @@ function reserve(test: Step) {
 }
 
 function newest(test: Step) {
-  test("S An older check yields exactly the room of the newest twenty-five", 60_000, () => stage(async (w) => {
+  test("S An older check yields exactly the room of the newest twenty-three", 60_000, () => stage(async (w) => {
     const owner = await start(w);
     const target = await part(w, owner.job);
     const words = "w".repeat(1_000);
@@ -177,33 +177,37 @@ function newest(test: Step) {
     await move(w, "part", target, "ready");
     const r = { job: owner.job, part: target, run: await take(w, target) };
     await put(44, "handover", r.run);
+    expect(await birthEntry(w, owner.job, "terms", title(45), words)).toBe(45);
+    expect(await birthEntry(w, owner.job, "card", title(46), words)).toBe(46);
     const notes = [];
-    for (let n = 45; n <= 70; n++) {
+    for (let n = 47; n <= 70; n++) {
       const from = await ready(w, owner.job, { kind: n % 2 ? "check" : "walk" });
       const run = await take(w, from.part);
-      if (n === 45) {
+      if (n === 47) {
         expect(await write(w, run, { kind: "note", part: target, headline: "!", body: "ç" })).toBe(n);
       } else {
         await put(n, "note", run);
       }
       notes.push(line("check_note", 70, { ordinal: n, entry: n, kind: "note", part: from.part,
-        headline: n === 45 ? "!" : title(n), whole: true }));
+        headline: n === 47 ? "!" : title(n), whole: true }));
       expect(await scalar(w.engine, "run_end", run, "done")).toBe("done");
     }
     const before = [
       line("spec", 70, { ordinal: 1, entry: 2, kind: "spec", part: target, headline: title(2), body: "s", whole: true }),
+      line("card", 70, { ordinal: 1, entry: 46, kind: "card", headline: title(46), whole: false }),
       line("brief", 70, { ordinal: 1, entry: 1, kind: "brief", headline: title(1), whole: false }),
+      line("terms", 70, { ordinal: 1, entry: 45, kind: "terms", headline: title(45), whole: false }),
       ...decisions,
       line("plan", 70, { ordinal: 1, entry: 3, kind: "plan", headline: title(3), whole: false }),
       line("handover", 70, { ordinal: 1, entry: 44, kind: "handover", part: target, headline: title(44), whole: true }),
     ];
-    // Before #45: used = 44*280+1 = 12,321. M = 25*280 = 7,000.
-    // 12,321+81+7,000=19,402. At 19,401 give the notice after #70: 12,321+7,000+80=19,401.
+    // Before #47: used = 46*280+1 = 12,881. M = 23*280 = 6,440.
+    // 12,881+81+6,440=19,402. At 19,401 give the notice after #70: 12,881+6,440+80=19,401.
     await exact(read(w, r, 70, 20_001), [...before, ...notes.slice(1), line("check_note", 70, { left_out: 1 })], 19_401);
     await recover(w, r, { ...notes[0], body: "ç" });
-    // 12,321+81+7,000=19,402 leaves no room for "ç".
+    // 12,881+81+6,440=19,402 leaves no room for "ç".
     await exact(read(w, r, 70, 20_002), [...before, { ...notes[0], whole: false }, ...notes.slice(1)], 19_402);
-    // 12,321+82+7,000=19,403 fits the body too.
+    // 12,881+82+6,440=19,403 fits the body too.
     await exact(read(w, r, 70, 20_003), [...before, { ...notes[0], body: "ç" }, ...notes.slice(1)], 19_403);
 
     // Three equally costly rows compete for one slot, then two. H now

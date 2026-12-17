@@ -14,7 +14,7 @@ export async function expand(w: Scene) {
 }
 
 export const need = (w: Scene, book_id: string, seat_role_id: string, tool_id = w.tool) =>
-  insert("book_tools", { book_id, seat_role_id, tool_id, seat_role_wall: "walled", tool_reach: "door" });
+  insert("book_tools", { book_id, seat_role_id, tool_id });
 
 export async function version(w: Scene, seats: string[], number = 2) {
   const id = w.id();

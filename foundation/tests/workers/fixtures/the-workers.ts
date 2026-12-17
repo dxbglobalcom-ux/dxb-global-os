@@ -6,7 +6,7 @@
 // own (`keysOf`, `slugsOf`) — no two cases meet on a key, a slug, a book's path or a model's name, and none is a seeded
 // row's. The five rows the chain seeds in os.principals are written here by hand from 0008 and SPEC §2 decision 10 —
 // not taken from the principals' own fixture, whose rows piece 18's T2 brings up after these tests are written.
-import { ACCEPTED, type Act, type ReadBack, type Statement } from "../../shape/fixtures/the-owners-acts.ts";
+import { ACCEPTED, signingTransaction, type Act, type ReadBack, type Statement } from "../../shape/fixtures/the-owners-acts.ts";
 
 const digits = (n: number, width: number): string => String(n).padStart(width, "0");
 
@@ -35,7 +35,7 @@ const KEY_OF: Readonly<Record<string, readonly string[]>> = {
   principals: ["id"],
   job_types: ["id"],
   books: ["id"],
-  book_tools: ["book_id", "tool_id"],
+  book_tools: ["book_id", "seat_role_id", "tool_id"],
   model_makers: ["id"],
   models: ["id"],
 };
@@ -47,11 +47,11 @@ const leaving = (table: string, row: Row): ReadBack => {
   return { relation: `os.${table}`, key: Object.fromEntries(key.map((column) => [column, row[column]])), row };
 };
 
-/** The insert of `row` into os.<table>: its columns in the order written, each value a parameter — and the row it must leave, read back by the table's key when the insert is taken: the row as written. */
+/** The insert of `row` into os.<table>: its columns in the order written, each supplied value a parameter. Only the signing transaction comes from the default. */
 export const inserted = (table: string, row: Row): Statement => {
-  const columns = Object.keys(row);
+  const columns = Object.keys(row).filter((name) => row[name] !== signingTransaction);
   const sql = `insert into os.${table} (${columns.join(", ")}) values (${columns.map((_, at) => `$${at + 1}`).join(", ")})`;
-  return [sql, Object.values(row), leaving(table, row)];
+  return [sql, columns.map((name) => row[name]), leaving(table, row)];
 };
 
 /**
@@ -84,14 +84,19 @@ export const agent = (id: string, slug: string, seat_role_id: string | null, hom
   status,
 });
 
-/** A principal, every column written: the agent it stands for, and the login, the sign-in and the CEO's flag a case gives. */
-export const principal = (id: string, kind: string, agent_id: string | null, login: string | null = null, sign_in: string | null = null, is_ceo: boolean = false): Row => ({
+/** A principal through file 19, every column written: the agent it stands for, and the login, the sign-in and the CEO's flag a case gives. */
+export const principalBeforeBirth = (id: string, kind: string, agent_id: string | null, login: string | null = null, sign_in: string | null = null, is_ceo: boolean = false): Row => ({
   id,
   kind,
   login,
   sign_in,
   is_ceo,
   agent_id,
+});
+
+export const principal = (...args: Parameters<typeof principalBeforeBirth>): Row => ({
+  ...principalBeforeBirth(...args),
+  contact_id: null,
 });
 
 export const jobType = (id: string, slug: string, owner_seat_role_id: string | null, name_en: string | null = "A kind of job", name_tr: string | null = "Bir iş türü"): Row => ({
@@ -106,9 +111,28 @@ export const jobType = (id: string, slug: string, owner_seat_role_id: string | n
 export const HASH = "0123456789abcdef".repeat(4);
 export const ANOTHER_HASH = "fedcba9876543210".repeat(4);
 
-export const book = (id: string, job_type_id: string, version: number | null, path: string | null, hash: string | null = HASH): Row => ({ id, job_type_id, version, path, hash });
+export const bookBeforeBirth = (id: string, job_type_id: string, version: number | null, path: string | null, hash: string | null = HASH): Row => ({ id, job_type_id, version, path, hash });
 
-export const need = (book_id: string | null, tool_id: string | null): Row => ({ book_id, tool_id });
+// Exercise the default. Read back the exact xid of the enclosing transaction.
+export const book = (...args: Parameters<typeof bookBeforeBirth>): Row => ({
+  ...bookBeforeBirth(...args), signed_in: signingTransaction,
+});
+
+export const need = (book_id: string | null, seat_role_id: string | null, tool_id: string | null): Row => ({
+  book_id, seat_role_id, tool_id,
+});
+
+/** Sign in the same transaction as the grants whose wall or reach will change. */
+export function signedNeed(s: ReturnType<typeof theSeats>, seat: string, tool: string) {
+  const type = s.K(8), version = s.K(9);
+  const row = need(version, seat, tool);
+  const acts: Act[] = [
+    ["the seat's type", inserted("job_types", jobType(type, s.slug("site"), seat)), ACCEPTED],
+    ["a signed version", inserted("books", book(version, type, 1, `offices/${s.slug("site")}/v1.md`)), ACCEPTED],
+    ["its need", inserted("book_tools", row), ACCEPTED],
+  ];
+  return { version, row, acts };
+}
 
 export const maker = (id: string, slug: string | null): Row => ({ id, slug });
 

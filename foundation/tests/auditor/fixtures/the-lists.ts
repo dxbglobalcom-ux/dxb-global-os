@@ -35,10 +35,11 @@ const ofOs = (bare: string, kind: Relation["kind"], column: string): Relation =>
 const ofTheClock = (bare: string, kind: "r" | "p", column: string): Relation => ({ name: `os_clock.${bare}`, schema: "os_clock", bare, word: "table", kind, column, owner: "os_owner" });
 
 /**
- * The fifty-seven relations (real.snapshot.txt, `relation` lines), in the text's order of bytes: os — 42 tables (piece 17
+ * The sixty-two relations (real.snapshot.txt, `relation` lines), in the text's order of bytes: os — 47 tables (piece 17
  * brought twelve: nine of the holding's shape and three vocabularies; piece 18 ten: who works, the menu and the register;
  * piece 19 three: the catalogue of event types, the log of events and its alerts; piece 20 three: jobs, parts and
- * dependencies; piece 21 four for the engine and its runs; piece 22 three for the desk; piece 23 five for memory),
+ * dependencies; piece 21 four for the engine and its runs; piece 22 three for the desk; piece 23 five for memory;
+ * piece 24 five for birth),
  * 1 view and 3 sequences.
  * os_chain holds the ledger and os_clock has 8 tables and 2 partitioned tables. The column is `id` where a table
  * has one, else the first column of its key. A sequence's column is `last_value`.
@@ -56,6 +57,7 @@ export const RELATIONS: readonly Relation[] = [
   ofOs("company_legal_homes", "r", "company_id"),
   ofOs("contact_authorities", "r", "id"),
   ofOs("contacts", "r", "id"),
+  ofOs("deals", "r", "id"),
   ofOs("departments", "r", "id"),
   ofOs("desk_entries", "r", "job_id"),
   ofOs("desk_inputs", "r", "job_id"),
@@ -65,6 +67,9 @@ export const RELATIONS: readonly Relation[] = [
   ofOs("event_types", "r", "slug"),
   ofOs("events", "r", "id"),
   ofOs("events_id_seq", "S", "last_value"),
+  ofOs("job_births", "r", "job_id"),
+  ofOs("job_type_part_needs", "r", "job_type_id"),
+  ofOs("job_type_parts", "r", "job_type_id"),
   ofOs("job_types", "r", "id"),
   ofOs("jobs", "r", "id"),
   ofOs("liveness", "r", "id"),
@@ -74,6 +79,7 @@ export const RELATIONS: readonly Relation[] = [
   ofOs("memory_proposals", "r", "id"),
   ofOs("memory_reads", "r", "id"),
   ofOs("memory_reads_id_seq", "S", "last_value"),
+  ofOs("message_sources", "r", "id"),
   ofOs("model_makers", "r", "id"),
   ofOs("models", "r", "id"),
   ofOs("part_dependencies", "r", "part_id"),
@@ -150,7 +156,7 @@ export const ITEMS_IN_THE_THREE: readonly string[] = [
   ...RELATIONS.map((relation) => `${cellOf(relation)} ${relation.name} SELECT to ${AUDITOR} by ${relation.owner} grantable=false`),
 ].sort();
 
-/** Every dependency of the cluster on the auditor (pg_shdepend): an ACL entry on each of these sixty, in this database, and nothing else — no owner's, no policy's, no other database's. */
+/** Every dependency of the cluster on the auditor (pg_shdepend): an ACL entry on each of these sixty-five, in this database, and nothing else — no owner's, no policy's, no other database's. */
 export const ITS_SHARED_DEPENDENCIES: readonly string[] = [
   ...SCHEMAS.map((schema) => `a schema ${schema.name}`),
   ...RELATIONS.map((relation) => `a ${relation.word} ${relation.name}`),

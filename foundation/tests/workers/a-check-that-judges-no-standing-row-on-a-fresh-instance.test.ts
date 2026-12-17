@@ -1,15 +1,17 @@
 import { afterAll, describe, expect } from "vitest";
-import { readInstances } from "@dxb-foundation/bench";
+import { copyFileSync } from "node:fs";
+import { join } from "node:path";
+import { applyChain } from "@dxb-foundation/chain";
+import { connectionString, readInstances } from "@dxb-foundation/bench";
 import { orderedSteps } from "../bench/fixtures/ordered-steps.ts";
 import { PROVED_GONE_MS, command, removeTheInstanceAndProveItGone, tail } from "../bench/fixtures/real-bench.ts";
 import { removeTheChainRoots } from "../chain/fixtures/chain-on-disk.ts";
-import { chainCommand } from "../chain/fixtures/command.ts";
+import { rootAt } from "../tells/fixtures/before-memory.ts";
 import { COMMAND_MS, DESTROY_MS, MAKE_MS } from "../roles/fixtures/the-run.ts";
 import { EXPECTED_REAL } from "../snapshot/fixtures/the-chains.ts";
-import { check, differenceSaid, shown } from "../snapshot/fixtures/the-check.ts";
+import { check, differenceSaid, shown, snapshotPrinted } from "../snapshot/fixtures/the-check.ts";
 import { gated, theRoadToFileEleven } from "./cases/the-road-to-file-eleven.ts";
 import {
-  DELIVERED,
   THE_CHECKS_END,
   THE_CHECKS_END_NOT_VALID,
   THE_RULE_AS_0012_REWRITES_IT,
@@ -18,7 +20,6 @@ import {
   aCopyOfTheWholeRoot,
   aRoad,
   ledgerTwelve,
-  theChainSaid,
   theRowsKept,
   theRulesLine,
   whereTheCopyDiffers,
@@ -29,10 +30,8 @@ import {
 // green file (cases/the-road-to-file-eleven.ts): the chain as it stood at file 11, the logins, the CEO's row bound, a
 // second human's written, the rows' text taken. Then a copy of the whole root, made by the case in a temporary
 // directory, whose 0012 adds its rewritten check `not valid` — the one place it differs from the true file — is
-// delivered: the chain alone does not see it, green; the snapshot against today's committed text does, red by two pairs
-// of lines, each written here whole — the rule's line, which the database prints `validated f` and `NOT VALID`, and
-// ledger line 12, which carries the copy's hash. Expected values from the contract, the committed text and
-// evidence/TRIAL-2.md. What the road does not prove is said in the green file.
+// delivered in two stages. File 19 still shows the invalid rule. File 20
+// replaces it, so the final snapshot differs only at the ledger hash of 0012.
 
 const step = orderedSteps();
 const road = aRoad();
@@ -40,9 +39,9 @@ let theDeliveryStood = false;
 const afterTheDelivery = gated(() => theDeliveryStood, "the copy's delivery");
 
 /** What the check says of the copy's database against today's committed text. */
-const RED_BY_TWO_PAIRS = "SNAPSHOT_RED expected_only=2 database_only=2";
+const RED_BY_ONE_PAIR = "SNAPSHOT_RED expected_only=1 database_only=1";
 
-describe("piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot is red at that check's line", () => {
+describe("piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot shows the invalid check before 0020 replaces it", () => {
   afterAll(async () => {
     removeTheChainRoots();
     await removeTheInstanceAndProveItGone(DESTROY_MS);
@@ -58,19 +57,36 @@ describe("piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten
 
   theRoadToFileEleven(step, road);
 
-  step(`T3 red twin two: a copy of the whole root — every file of db/, in a temporary directory — whose 0012 differs from the true file in ONE place, its line 90: the rewritten check is added not valid (  end) not valid;); chain up --root <the copy> → ${DELIVERED}, exit 0 — the chain alone does not see it`, COMMAND_MS, async () => {
+  step("T3 red twin two. The chain accepts the copy of 0012. At file 19 the snapshot still says NOT VALID and names the copy's hash", 2 * COMMAND_MS, async () => {
     const copy = aCopyOfTheWholeRoot(THE_CHECKS_END, THE_CHECKS_END_NOT_VALID);
     expect(whereTheCopyDiffers(copy), "the copy's 0012 against the true file").toEqual([`90 ${THE_CHECKS_END} → ${THE_CHECKS_END_NOT_VALID}`]);
-    theChainSaid(await chainCommand(["up", "--root", copy], COMMAND_MS), [DELIVERED], 0);
+    const root = rootAt(19);
+    const changed = "schema/0012-who-works.sql";
+    copyFileSync(join(copy, changed), join(root, changed));
+    const target = { connectionString: connectionString() };
+    expect(await applyChain({ target, root })).toEqual({
+      state: "applied", standing: 19, functions: 33, reference: 5,
+      applied: ["0012-who-works.sql", "0013-the-menu-and-the-register.sql", "0014-what-stands-fixed.sql",
+        "0015-what-the-system-tells.sql", "0016-jobs-parts-and-the-law.sql", "0017-runs-and-the-claim.sql",
+        "0018-the-desk.sql", "0019-memory.sql"],
+    });
+    const earlier = await snapshotPrinted();
+    expect(earlier.code).toBe(0);
+    expect(earlier.stdout.split("\n").filter((line) =>
+      line.startsWith("constraint os.principals principals_stands_for_check ") || line.startsWith("ledger 12 ")
+    )).toEqual([theRulesLine("f", `${THE_RULE_AS_0012_REWRITES_IT} NOT VALID`), ledgerTwelve(TWIN_TWOS_HASH)]);
+    expect(await applyChain({ target, root: copy })).toEqual({
+      state: "applied", standing: 20, functions: 39, reference: 5, applied: ["0020-the-birth.sql"],
+    });
     theDeliveryStood = true;
   });
 
-  afterTheDelivery(`T3 red twin two: snapshot --check foundation/tests/snapshot/expected/real.snapshot.txt is red — ${RED_BY_TWO_PAIRS}, exit 1 — by two pairs of lines, each line whole: principals_stands_for_check's, the committed one validated t, the database's validated f and its definition ending NOT VALID; and ledger line 12, the committed one with the true 0012's hash, the database's with the copy's`, COMMAND_MS, async () => {
+  afterTheDelivery("T3 red twin two. File 20 replaces the invalid check. The snapshot differs from the real chain only at ledger line 12", COMMAND_MS, async () => {
     const said = await check(EXPECTED_REAL);
-    expect(said.lines.at(-1), shown(said)).toBe(RED_BY_TWO_PAIRS);
+    expect(said.lines.at(-1), shown(said)).toBe(RED_BY_ONE_PAIR);
     expect(differenceSaid(said), shown(said)).toEqual({
-      expectedOnly: [theRulesLine("t", THE_RULE_AS_0012_REWRITES_IT), ledgerTwelve(THE_TRUE_FILES_HASH)],
-      actualOnly: [theRulesLine("f", `${THE_RULE_AS_0012_REWRITES_IT} NOT VALID`), ledgerTwelve(TWIN_TWOS_HASH)],
+      expectedOnly: [ledgerTwelve(THE_TRUE_FILES_HASH)],
+      actualOnly: [ledgerTwelve(TWIN_TWOS_HASH)],
     });
   });
 

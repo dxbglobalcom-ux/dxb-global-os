@@ -8,10 +8,12 @@ const writers = {
 };
 const tables = Object.keys(writers);
 const vocabulary = "memory_kinds";
-const readers = ["memory_propose", "memory_decide", "memory_recall", "fn_memory_last"];
+// The birth suite requires the card file. This suite owns the memory files.
+const memoryReaders = ["memory_propose", "memory_decide", "memory_recall", "fn_memory_last"];
+const readers = [...memoryReaders, "fn_client_card"];
 export const required = [
   "schema/0019-memory.sql", "reference/memory_kinds.json", "reference/event_types.json",
-  ...[...readers, "fn_memory_in_force", "fn_looks_secret"].map(n => "functions/" + n + ".sql"),
+  ...[...memoryReaders, "fn_memory_in_force", "fn_looks_secret"].map(n => "functions/" + n + ".sql"),
 ];
 
 // Same token boundaries as the runs reading. Keep literals out of the
@@ -256,7 +258,12 @@ function joinsById(sql: string[]) {
     sources.add(source);
     const pre = sql.slice(sql.lastIndexOf(";", i) + 1, i).map(nameOf);
     for (let j = 0; j < pre.length; j++) {
-      if (pre[j] === "as" && pre[j + 1] === "(") sources.add(pre[j - 1]);
+      if (pre[j] === "as") {
+        let open = j + 1;
+        if (pre[open] === "not" && pre[open + 1] === "materialized") open++;
+        if (pre[open] === "materialized") open++;
+        if (pre[open] === "(" && close(pre, open) >= pre.length) sources.add(pre[j - 1]);
+      }
       if (pre[j] === "for" && pre[j + 2] === "in") sources.add(pre[j + 1]);
       if (pre[j] !== "into") continue;
       const fields = pre.slice(pre.lastIndexOf("select", j) + 1, j);
@@ -370,7 +377,7 @@ export function inspect(file: string, text: string) {
   }
   const uses = (target: string) => sql.some((_, i) => callAt(sql, i, target));
   if (name === "memory_propose" || name === "memory_recall") order(sql, issues);
-  if (name === "memory_recall" && !joinsById(sql)) issues.push("proposal join");
+  if ((name === "memory_recall" || name === "fn_client_card") && !joinsById(sql)) issues.push("proposal join");
   if (name === "fn_memory_in_force" && !uses("fn_memory_last")) issues.push("last");
   if (name === "memory_decide") {
     const ceo = sql.findIndex((_, i) => callAt(sql, i, "fn_is_ceo"));

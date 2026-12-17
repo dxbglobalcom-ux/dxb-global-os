@@ -3,7 +3,8 @@ import { write, type Step } from "../../desk/fixtures/desk.ts";
 import { asHeadline, cost, lastPage, line, open, page, read, type Reader } from "../../desk/fixtures/slice.ts";
 import { accept } from "../../memory/fixtures/doors.ts";
 import { one, scalar, take } from "../../runs/fixtures/stage.ts";
-import { card, longWords, master, next, olderDesk, terms, termsTitle } from "../fixtures/desk.ts";
+import { card, fillCard, longWords, master, next, olderDesk, terms, termsTitle } from "../fixtures/desk.ts";
+import { opened } from "../fixtures/part-opening.ts";
 import { born, deal, mail, order, own, scene, type Scene } from "../fixtures/scene.ts";
 
 const specTitle = "S".repeat(200);
@@ -52,14 +53,10 @@ async function ceiling(w: Scene) {
   const sample = await one(w.owner, "select body from os.fn_client_card($1,$2)", [w.company, w.client]);
   expect(JSON.parse(sample.body)).toEqual({ front, names: [], more: 0 });
   // Measure the door's punctuation once. Versions 1, 2 and 3 occupy one character each.
-  // Growing "x" to 1,000 adds 999. Each U+0001 adds 5 more, each double quote 1.
   const measured = Array.from(sample.body).length;
   const last = front.pop()!;
   for (const [version, size] of [[2, 8_000], [3, 8_001]] as const) {
-    const extra = size - measured - 999;
-    const body = ("\x01".repeat(Math.floor(extra / 5)) + '"'.repeat(extra % 5)).padEnd(1_000, "x");
-    expect(body).toHaveLength(1_000);
-    expect(measured + JSON.stringify(body).length - JSON.stringify("x").length).toBe(size);
+    const body = fillCard(measured, size);
     await accept(w, run, { kind: last.kind, key: "main", headline: last.headline, body, replaces: version - 1 }, version);
     if (size === 8_000) {
       const text = await firstSlice(w, [...front, { ...last, version, body }]);
@@ -97,8 +94,7 @@ async function pages(w: Scene) {
     { ...asHeadline(cardRow), ordinal: 3 }, { ...asHeadline(spec), ordinal: 4 },
   ]);
 
-  const part = await scalar(w.owner, "fn_part_open", reader.job, w.worker, reader.run,
-    "work", "own", null, null, true, "seat", null, null, 3, null);
+  const part = await opened(w, reader.job, { run: reader.run });
   const inputs = { inputs: [2, 3], places: [null, "B"], reasons: ["A", "C"] };
   expect(await write(w, reader.run, { kind: "spec", part, headline: "S", body: "H", ...inputs })).toBe(5);
   const r = { job: reader.job, part, run: await take(w, part) };
@@ -140,8 +136,8 @@ const title = (n: number) => String(n).padEnd(200, "a");
 
 async function checks(w: Scene, r: Reader, firstNote: number) {
   for (let n = firstNote; n < firstNote + 25; n++) {
-    const part = await scalar(w.owner, "fn_part_open", r.job, w.worker, r.run,
-      n % 2 ? "check" : "walk", "class", null, "proof", true, "seat", w.seat, null, 3, null);
+    const part = await opened(w, r.job, { run: r.run, kind: n % 2 ? "check" : "walk",
+      origin: "class", rule: "proof", seat_role: w.seat });
     const run = await take(w, part);
     expect(await write(w, run, { kind: "note", part: r.part, headline: title(n) })).toBe(n);
     expect(await scalar(w.engine, "run_end", run, "done")).toBe("done");
@@ -215,6 +211,25 @@ async function older(w: Scene) {
 }
 
 export function slices(test: Step) {
+  test("D8c The longest terms withheld at 20000 open by the number beside their headline", 60_000, () => scene(async w => {
+    await seedFront(w, "ç".repeat(1_000));
+    await setSpec(w, specBody);
+    const sold = { output: "O".repeat(1_000), done: "D".repeat(1_000), measure: "M".repeat(1_000) };
+    const due = "9999-12-31T23:59:59.999999Z";
+    const budget = "B".repeat(200), assumptions = Array.from({ length: 20 }, (_, i) => String(i).padEnd(300, "a"));
+    const job = await born(w, { ...mail(w), deal: await deal(w, { ...sold, due_at: due }),
+      words: "G".repeat(2_600), budget, assumptions });
+    const reader = await master(w, job);
+    const rows = await read(w, reader, 4, 20_000);
+    expect(rows.map(r => r.section)).toEqual(["spec", "card", "brief", "terms"]);
+    expect(rows[1]).toMatchObject({ whole: true, body: expect.any(String) });
+    expect(rows[2]).toMatchObject({ whole: true, body: "G".repeat(2_600) });
+    expect(rows[3]).toEqual({ ...first("terms", 2, termsTitle, null), whole: false });
+    const entry = await open(w, reader, 4, rows[3].entry);
+    expect(entry).toMatchObject({ kind: "terms", headline: termsTitle });
+    expect(JSON.parse(entry.body)).toEqual({ ...sold, value: "normal", due, budget, assumptions });
+  }));
+
   test("D8 The longest spec and front reach the first slice beside 200000 characters at 20000", 60_000, () => scene(async w => {
     await firstSlice(w, (await seedFront(w, "ç".repeat(1_000))).front);
   }));

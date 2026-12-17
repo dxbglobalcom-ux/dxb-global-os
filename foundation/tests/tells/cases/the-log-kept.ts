@@ -25,21 +25,22 @@ import { itsAlerts, theEvent, told } from "../fixtures/the-writer.ts";
  * table reached, by distance and then creation order on a fresh instance. */
 const REACHING_THE_LOG = [
   ["agents", "parts"],
-  ["books", "jobs"],
+  ["books", "book_tools"],
   ["clients", "events"],
   ["companies", "events"],
+  ["contacts", "events"],
   ["departments", "parts"],
   ["engines", "engines"],
   ["event_types", "events"],
   ["job_types", "jobs"],
   ["jobs", "jobs"],
-  ["parties", "events"],
+  ["parties", "message_sources"],
   ["parts", "parts"],
   ["principals", "events"],
   ["relationship_kinds", "events"],
   ["relationships", "events"],
   ["runs", "runs"],
-  ["seat_roles", "parts"],
+  ["seat_roles", "book_tools"],
 ] as const;
 
 // Walk child to parent. UNION stops at a cycle, including the ones between jobs, parts and events.
@@ -92,7 +93,7 @@ async function expectEachStanding(owner: Client, under: readonly UnderTheEvent[]
 }
 
 export function theLogKept(aCase: Step): void {
-  aCase(`T4.1 the log is kept, as the owner — an event the writer wrote, with its alert, resting on a row of each of the ten tables SPEC §3 lists: an UPDATE of it and a DELETE of it, each also where no row matches; an INSERT that would turn into an UPDATE (its own number, on conflict do update); MERGE's update and MERGE's delete; truncate os.events cascade; os.events and os.alerts truncated together with cascade, and with every referencing table, including memory proposals, decisions, entries and reads, without cascade; and truncate … cascade of each table whose cascade reaches the log — ${REACHING_THE_LOG.map(([table, first]) => table + " → " + first).join(", ")} — each refused 23001 by os.fn_keep naming the first kept table and the statement; and truncate os.events alone, without cascade, refused before the guard is asked, by the alerts' key: 0A000, Table "alerts" references "events"; the pair alone stopped by the key from jobs; the event and its alert, and every row it rests on, read back as they were`, LOOK_MS, () =>
+  aCase(`T4.1 the log is kept, as the owner — an event the writer wrote, with its alert, resting on a row of each of the ten tables SPEC §3 lists: an UPDATE of it and a DELETE of it, each also where no row matches; an INSERT that would turn into an UPDATE (its own number, on conflict do update); MERGE's update and MERGE's delete; truncate os.events cascade; os.events and os.alerts truncated together with cascade, and with every referencing table, including memory proposals, decisions, entries, reads and job_births, without cascade; and truncate … cascade of each table whose cascade reaches the log — ${REACHING_THE_LOG.map(([table, first]) => table + " → " + first).join(", ")} — each refused 23001 by os.fn_keep naming the first kept table and the statement; and truncate os.events alone, without cascade, refused before the guard is asked, by the alerts' key: 0A000, Table "alerts" references "events"; the pair alone stopped by the key from jobs; the event and its alert, and every row it rests on, read back as they were`, LOOK_MS, () =>
     asTheOwner(async (owner) => {
       expect(await qualifiedLinesOf(owner, ANCESTORS)).toEqual(REACHING_THE_LOG.map(([table]) => `os.${table}`));
       const K = keysOf(1, 1);
@@ -115,12 +116,18 @@ export function theLogKept(aCase: Step): void {
         ["MERGE's delete", ["merge into os.events e using (select $1::pg_catalog.int8 as id) s on e.id = s.id when matched then delete", [made]], refusedOnTheLog("DELETE")],
         ["truncate os.events cascade", "truncate os.events cascade", refusedOnTheLog("TRUNCATE")],
         ["os.events and os.alerts truncated together, cascade", "truncate os.events, os.alerts cascade", refusedOnTheLog("TRUNCATE")],
-        ["the log and every referencing table together", "truncate os.events, os.alerts, os.jobs, os.parts, os.part_dependencies, os.runs, os.run_attempts, os.tool_calls, os.desk_entries, os.desk_inputs, os.desk_reads, os.memory_proposals, os.memory_decisions, os.memory_entries, os.memory_reads", refusedOnTheLog("TRUNCATE")],
+        ["the log and every referencing table together", "truncate os.events, os.alerts, os.jobs, os.parts, os.part_dependencies, os.runs, os.run_attempts, os.tool_calls, os.desk_entries, os.desk_inputs, os.desk_reads, os.memory_proposals, os.memory_decisions, os.memory_entries, os.memory_reads, os.job_births", refusedOnTheLog("TRUNCATE")],
         // These cascades reach kept leaves without reaching the event log.
         ["memory kinds", "truncate os.memory_kinds cascade", THE_KEEPER.refused("os.memory_proposals", "TRUNCATE")],
         ["model makers", "truncate os.model_makers cascade", THE_KEEPER.refused("os.run_attempts", "TRUNCATE")],
         ["models", "truncate os.models cascade", THE_KEEPER.refused("os.run_attempts", "TRUNCATE")],
-        ["tools", "truncate os.tools cascade", THE_KEEPER.refused("os.tool_calls", "TRUNCATE")],
+        ["tools", "truncate os.tools cascade", THE_KEEPER.refused("os.book_tools", "TRUNCATE")],
+        ["deals", "truncate os.deals cascade", THE_KEEPER.refused("os.deals", "TRUNCATE")],
+        ["authorities", "truncate os.contact_authorities cascade", THE_KEEPER.refused("os.job_births", "TRUNCATE")],
+        ["uses", "truncate os.channel_uses cascade", THE_KEEPER.refused("os.job_births", "TRUNCATE")],
+        ["channels", "truncate os.channels cascade", THE_KEEPER.refused("os.message_sources", "TRUNCATE")],
+        ["platforms", "truncate os.platforms cascade", THE_KEEPER.refused("os.message_sources", "TRUNCATE")],
+        ["channel kinds", "truncate os.channel_kinds cascade", THE_KEEPER.refused("os.message_sources", "TRUNCATE")],
         ...REACHING_THE_LOG.map(([table, first]): Act => [`truncate os.${table} cascade — its cascade reaches the log`, `truncate os.${table} cascade`, THE_KEEPER.refused(`os.${first}`, "TRUNCATE")]),
       ];
       expect(await answered(owner, acts)).toEqual(asExpected(acts));

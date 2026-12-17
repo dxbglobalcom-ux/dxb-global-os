@@ -1,10 +1,63 @@
+import { Socket } from "node:net";
+import { setTimeout as pause } from "node:timers/promises";
 import { expect } from "vitest";
 import { rejected } from "../../memory/fixtures/doors.ts";
 import { one } from "../../runs/fixtures/stage.ts";
-import { born, check, mail, opening, unchanged, type Step } from "../fixtures/scene.ts";
+import { again, born, check, installer, mail, opening, unchanged, type Step } from "../fixtures/scene.ts";
 import { expand, plant, version } from "../fixtures/work.ts";
 
 export function whole(test: Step) {
+  check(test, "W4 Server termination before COMMIT leaves nothing and redelivery is born", async w => {
+    const q = mail(w);
+    await unchanged(w, () => installer(async c => {
+      await c.query("set role os_owner; begin");
+      const { pid, xid } = await one(c, "select pg_backend_pid() as pid,pg_current_xact_id()::text as xid");
+      const job = await born(w, q, c);
+      expect(await one(c, "select status from os.jobs where id=$1", [job])).toEqual({ status: "routed" });
+      const errors: Error[] = [];
+      c.on("error", err => errors.push(err));
+      const ended = new Promise<void>(resolve => c.once("end", resolve));
+      expect(await one(w.reader, "select pg_terminate_backend($1,5000) as gone", [pid])).toEqual({ gone: true });
+      await ended;
+      expect(errors).toContainEqual(expect.objectContaining({ code: "57P01" }));
+      expect(await one(w.reader, "select pg_xact_status($1::xid8) as state", [xid])).toEqual({ state: "aborted" });
+    }));
+    await born(w, q);
+  });
+
+  check(test, "W5 Commit with an unread birth reply survives disconnect and redelivery is again", async w => {
+    const q = mail(w);
+    const job = await installer(async c => {
+      await c.query("set role os_owner; set statement_timeout='10s'");
+      const socket = c.connection.stream;
+      if (!(socket instanceof Socket)) throw new Error("expected a direct bench socket");
+      // Stop delivery to the driver before sending the autocommit call.
+      // Only a second session can tell us that the birth was committed.
+      socket.pause();
+      const reply = Promise.allSettled([c.query(...opening(q))]);
+      try {
+        const until = performance.now() + 8_000;
+        do {
+          const seen = await w.reader.query("select job_id from os.job_births where source_id=$1 and source_key=$2",
+            [q.source, q.source_key]);
+          if (seen.rows.length) {
+            expect(seen.rows).toHaveLength(1);
+            expect(socket.isPaused()).toBe(true);
+            return seen.rows[0].job_id as string;
+          }
+          await pause(5);
+        } while (performance.now() < until);
+        throw new Error("no committed birth while the caller was disconnected from its reply");
+      } finally {
+        // pg closes the socket immediately when a query is outstanding.
+        await c.end();
+        expect(socket.destroyed).toBe(true);
+        expect((await reply)[0].status).toBe("rejected");
+      }
+    });
+    await again(w, q, job);
+  });
+
   const steps = [
     ["principals", "new.kind='external'"], ["jobs", "new.status='received'"], ["job_births", "true"],
     ["events", "new.type='job.opened'"], ["events", "new.type='part.opened'"],

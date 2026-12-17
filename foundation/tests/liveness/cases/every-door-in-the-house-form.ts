@@ -67,7 +67,7 @@ select d.door || ': ' || coalesce(o.offence, 'in the house form') as verdict
 export const doorsJudged = (client: Client): Promise<string[]> => columnOf(client, THE_JUDGEMENT);
 
 /**
- * The house rule covers the thirty doors and all three trigger functions of os.
+ * The house rule covers the thirty-five doors and all four trigger functions of os.
  */
 const THE_REAL_CHAINS_DOORS = [
   "os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text): in the house form",
@@ -82,6 +82,8 @@ const THE_REAL_CHAINS_DOORS = [
   "os.engine_start(): in the house form",
   "os.engine_sweep(bigint): in the house form",
   "os.fn_actor(): in the house form",
+  "os.fn_book_signed(): in the house form",
+  "os.fn_client_card(uuid,uuid): in the house form",
   "os.fn_desk_write(uuid,uuid,uuid,uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]): in the house form",
   "os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean): in the house form",
   "os.fn_fixed(): in the house form",
@@ -92,13 +94,17 @@ const THE_REAL_CHAINS_DOORS = [
   "os.fn_memory_in_force(uuid,uuid,text,text): in the house form",
   "os.fn_memory_last(uuid,uuid,text,text): in the house form",
   "os.fn_moved(): in the house form",
+  "os.fn_needs_unmet(uuid): in the house form",
+  "os.fn_part_open(uuid,uuid,uuid,text,text,text,text,boolean,text,uuid,uuid,integer,uuid[],uuid[]): in the house form",
   "os.fn_run_may_act(uuid): in the house form",
   "os.fn_run_over(uuid,text): in the house form",
+  "os.job_open(uuid,uuid,text,uuid,uuid,uuid,uuid,uuid,uuid,text,text,timestamp with time zone,text,text,text,text,text,text,timestamp with time zone,text,text[]): in the house form",
   "os.job_transition(uuid,text,uuid,text,uuid): in the house form",
   "os.liveness_beat(): in the house form",
   "os.memory_decide(uuid,boolean,text): in the house form",
   "os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer): in the house form",
   "os.memory_recall(uuid,text,text,text): in the house form",
+  "os.needs_sweep(): in the house form",
   "os.part_transition(uuid,text,uuid,uuid): in the house form",
   "os.run_claim(text,bigint): in the house form",
   "os.run_end(uuid,text): in the house form",
@@ -153,6 +159,8 @@ const THE_VERDICTS_WITH_THE_PLANTED = [
   "os.engine_start(): in the house form",
   "os.engine_sweep(bigint): in the house form",
   "os.fn_actor(): in the house form",
+  "os.fn_book_signed(): in the house form",
+  "os.fn_client_card(uuid,uuid): in the house form",
   "os.fn_desk_write(uuid,uuid,uuid,uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[]): in the house form",
   "os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean): in the house form",
   "os.fn_fixed(): in the house form",
@@ -163,13 +171,17 @@ const THE_VERDICTS_WITH_THE_PLANTED = [
   "os.fn_memory_in_force(uuid,uuid,text,text): in the house form",
   "os.fn_memory_last(uuid,uuid,text,text): in the house form",
   "os.fn_moved(): in the house form",
+  "os.fn_needs_unmet(uuid): in the house form",
+  "os.fn_part_open(uuid,uuid,uuid,text,text,text,text,boolean,text,uuid,uuid,integer,uuid[],uuid[]): in the house form",
   "os.fn_run_may_act(uuid): in the house form",
   "os.fn_run_over(uuid,text): in the house form",
+  "os.job_open(uuid,uuid,text,uuid,uuid,uuid,uuid,uuid,uuid,text,text,timestamp with time zone,text,text,text,text,text,text,timestamp with time zone,text,text[]): in the house form",
   "os.job_transition(uuid,text,uuid,text,uuid): in the house form",
   "os.liveness_beat(): in the house form",
   "os.memory_decide(uuid,boolean,text): in the house form",
   "os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer): in the house form",
   "os.memory_recall(uuid,text,text,text): in the house form",
+  "os.needs_sweep(): in the house form",
   "os.part_transition(uuid,text,uuid,uuid): in the house form",
   "os.planted_any(anyelement): a login may call it, and argument 1 is anyelement",
   "os.planted_born_open(): PUBLIC may execute it",
@@ -205,11 +217,25 @@ const judgedWithThePlanted = (): Promise<string[]> =>
   });
 
 export function everyDoorInTheHouseForm(aCase: Step): void {
-  aCase("piece 14 §6.3 item 3: every function of os, read from the catalogue and none by name, keeps the house form — a definer, search_path=pg_catalog, pg_temp fixed, no EXECUTE for PUBLIC, no grant option, and where a login may call it no pseudo-type, reg* or refcursor argument: the real chain's thirty-three functions — its thirty doors and three guards — each in the form", LOOK_MS, async () => {
+  aCase("piece 14 §6.3 item 3: every function of os, read from the catalogue and none by name, keeps the house form — a definer, search_path=pg_catalog, pg_temp fixed, no EXECUTE for PUBLIC, no grant option, and where a login may call it no pseudo-type, reg* or refcursor argument: the real chain's thirty-nine functions — its thirty-five doors and four guards — each in the form", LOOK_MS, async () => {
     expect(await onTheInstance(doorsJudged)).toEqual(THE_REAL_CHAINS_DOORS);
   });
 
-  aCase("piece 14 §6.3 item 3: the same judgement goes red for each clause, on functions the owner of os plants in a transaction rolled back — not a definer; no search path fixed, an empty one, one without pg_temp, one that is a single quoted name; PUBLIC by a grant and by an ACL never written; a grant option; an anyelement, a regclass, a regclass[], a domain over regclass and a refcursor argument where a login may call it — and holds its limits: a second setting beside the right path, a regclass argument nobody may call; afterwards the real chain's thirty-three alone", LOOK_MS, async () => {
+  aCase("Piece 24 fixes custom plans on the claim and both large desk reads", LOOK_MS, async () => {
+    const settings = await onTheInstance((client) => columnOf(client, `
+      select p.oid::pg_catalog.regprocedure::text || ' ' || setting
+        from pg_catalog.pg_proc p cross join lateral pg_catalog.unnest(p.proconfig) setting
+       where p.pronamespace = 'os'::pg_catalog.regnamespace
+         and split_part(setting, '=', 1) = 'plan_cache_mode'
+       order by p.proname collate "C"`));
+    expect(settings).toEqual([
+      "os.desk_headlines(uuid,text,integer) plan_cache_mode=force_custom_plan",
+      "os.desk_read(uuid,integer) plan_cache_mode=force_custom_plan",
+      "os.run_claim(text,bigint) plan_cache_mode=force_custom_plan",
+    ]);
+  });
+
+  aCase("piece 14 §6.3 item 3: the same judgement goes red for each clause, on functions the owner of os plants in a transaction rolled back — not a definer; no search path fixed, an empty one, one without pg_temp, one that is a single quoted name; PUBLIC by a grant and by an ACL never written; a grant option; an anyelement, a regclass, a regclass[], a domain over regclass and a refcursor argument where a login may call it — and holds its limits: a second setting beside the right path, a regclass argument nobody may call; afterwards the real chain's thirty-nine alone", LOOK_MS, async () => {
     expect(await judgedWithThePlanted()).toEqual(THE_VERDICTS_WITH_THE_PLANTED);
     expect(await onTheInstance(doorsJudged)).toEqual(THE_REAL_CHAINS_DOORS);
   });

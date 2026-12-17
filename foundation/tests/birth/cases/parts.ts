@@ -1,22 +1,32 @@
 import { expect } from "vitest";
-import { call, claim, move, one, scalar, take } from "../../runs/fixtures/stage.ts";
+import { claim, job, move, one, scalar, take } from "../../runs/fixtures/stage.ts";
 import { refusal, rejected, transaction } from "../../memory/fixtures/doors.ts";
 import { endings, meet } from "../../desk/fixtures/barrier.ts";
 import {
   add, asOwner, born, check, deny, first, mail, order, own, pending, put, refuse, snapshot, typeRow,
-  type Row, type Scene, type Step,
+  type Scene, type Step,
 } from "../fixtures/scene.ts";
 import { expand, onlyPart } from "../fixtures/work.ts";
+import { called, open, opened } from "../fixtures/part-opening.ts";
+import { before } from "./before.ts";
 
-function open(w: Scene, job: string, change: Row = {}) {
-  const p = { job, actor: w.worker, run: null, kind: "work", origin: "own", reason: null, rule: null,
-    mandatory: true, lane: "seat", seat_role: null, agent: null, cap: 3, needs: null, ...change };
-  return call("fn_part_open", p.job, p.actor, p.run, p.kind, p.origin, p.reason, p.rule,
-    p.mandatory, p.lane, p.seat_role, p.agent, p.cap, p.needs);
+const ownerCalled = (w: Scene) => ({ ...called(w), seat_role: w.seat, agent: w.agent });
+
+async function secondMaster(w: Scene) {
+  // Opposite order to the scene's v4 ids, even if the random prefix ties.
+  const agent = "ffffffff-ffff-ffff-ffff-" + w.id().slice(-12);
+  const principal = "00000000-0000-0000-0000-" + w.id().slice(-12);
+  await put(w, "agents", { id: agent, slug: w.id(), name: "Second", seat_role_id: w.seat,
+    home_department_id: w.home, status: "active" });
+  await put(w, "principals", { id: principal, kind: "agent", agent_id: agent });
+  return { agent, principal };
 }
 
-const called = (w: Scene) => ({ origin: "called", reason: "Inspect", seat_role: w.otherSeat, agent: w.otherAgent });
-const ownerCalled = (w: Scene) => ({ ...called(w), seat_role: w.seat, agent: w.agent });
+async function master(w: Scene, id: string, principal: string, agent: string) {
+  expect(await one(w.reader, `select j.owner_id,p.agent_id,p.seat_role_id from os.jobs j
+    join os.parts p on p.job_id=j.id where j.id=$1 and p.origin='own'`, [id]))
+    .toEqual({ owner_id: principal, agent_id: agent, seat_role_id: w.seat });
+}
 
 export function parts(test: Step) {
   check(test, "P1 Three places to delivery", async w => {
@@ -89,10 +99,9 @@ export function parts(test: Step) {
     await deny(w, open(w, job, { needs: [w.missing] }), "part.no_such_need");
     const run = await take(w, part);
     expect(await scalar(w.engine, "run_end", run, "done")).toBe("done");
-    const helper = Object.values(await one(w.owner, ...open(w, job, { ...called(w), needs: [part] })));
-    expect(helper).toEqual([expect.any(String)]);
+    const helper = await opened(w, job, { ...called(w), needs: [part] });
     expect(await one(w.reader, `select p.status,p.agent_id,p.seat_role_id,d.needs_id,p.reason
-      from os.parts p join os.part_dependencies d on p.id=d.part_id where p.id=$1`, helper))
+      from os.parts p join os.part_dependencies d on p.id=d.part_id where p.id=$1`, [helper]))
       .toEqual({ status: "ready", agent_id: w.otherAgent, seat_role_id: w.otherSeat, needs_id: part, reason: "Inspect" });
     await move(w, "job", job, "cancelled");
     await deny(w, open(w, job, { needs: [] }), "22023");
@@ -108,8 +117,7 @@ export function parts(test: Step) {
     const part = await onlyPart(w, job);
     const other = await onlyPart(w, await born(w, own(w)));
     await deny(w, open(w, job, { needs: [other] }), "part.no_such_need");
-    const child = Object.values(await one(w.owner, ...open(w, job, { needs: [part] })))[0];
-    expect(child).toBeTypeOf("string");
+    const child = await opened(w, job, { needs: [part] });
     expect(await scalar(w.engine, "run_end", await take(w, part), "failed")).toBe("failed");
     expect(await one(w.reader, "select status from os.parts where id=$1", [child])).toEqual({ status: "blocked" });
     for (const needs of [[part], [child]]) await deny(w, open(w, job, { needs }), "part.dependency_broken");
@@ -138,24 +146,41 @@ export function parts(test: Step) {
     await first(w, { job_type_id: other });
     const a = await born(w, own(w));
     const b = await born(w, { ...own(w), job_type: other });
-    const owner = async (id: string, principal: string, agent: string) => {
-      expect(await one(w.reader, `select j.owner_id,p.agent_id,p.seat_role_id from os.jobs j
-        join os.parts p on p.job_id=j.id where j.id=$1 and p.origin='own'`, [id]))
-        .toEqual({ owner_id: principal, agent_id: agent, seat_role_id: w.seat });
-    };
-    await owner(a, w.worker, w.agent);
-    await owner(b, w.worker, w.agent);
-    // Opposite ordering of agent and principal ids discriminates the tie break.
-    const agent = "ffffffff-ffff-4fff-bfff-ffffffffffff";
-    const principal = "00000000-0000-4000-8000-000000000000";
-    await put(w, "agents", { id: agent, slug: w.id(), name: "Second", seat_role_id: w.seat,
-      home_department_id: w.home, status: "active" });
-    await put(w, "principals", { id: principal, kind: "agent", agent_id: agent });
+    await master(w, a, w.worker, w.agent);
+    await master(w, b, w.worker, w.agent);
+    const { principal, agent } = await secondMaster(w);
     await move(w, "job", a, "cancelled");
-    await owner(await born(w, own(w)), principal, agent);
-    await owner(await born(w, mail(w)), w.worker, w.agent);
+    await master(w, await born(w, own(w)), principal, agent);
+    await master(w, await born(w, mail(w)), w.worker, w.agent);
   });
 
+  for (const [status, counts] of [
+    ["received", true], ["routed", true], ["working", true], ["waiting", true],
+    ["delivered", false], ["closed", false], ["cancelled", false], ["failed", false],
+  ] as const) {
+    check(test, "P5 Master load / " + status, async w => {
+      // Only a standing job can still be received after commit. A birth routes it.
+      const prior = status === "received"
+        ? await job(w, { owner_id: w.worker, giver_id: w.ceo })
+        : await born(w, own(w));
+      if (status === "delivered" || status === "closed") {
+        const run = await take(w, await onlyPart(w, prior));
+        expect(await scalar(w.engine, "run_end", run, "done")).toBe("done");
+        await move(w, "job", prior, "delivered");
+        if (status === "closed") await move(w, "job", prior, "closed");
+      } else if (status !== "received" && status !== "routed") {
+        await move(w, "job", prior, status);
+      }
+      expect(await one(w.reader, "select status,owner_id from os.jobs where id=$1", [prior]))
+        .toEqual({ status, owner_id: w.worker });
+      const second = await secondMaster(w);
+      const next = await born(w, mail(w));
+      if (counts) await master(w, next, second.principal, second.agent);
+      else await master(w, next, w.worker, w.agent);
+    });
+  }
+
+  before(test);
   for (const end of endings) {
     check(test, "P6 The opening holds the job / " + end, async w => {
       const job = await born(w, mail(w));

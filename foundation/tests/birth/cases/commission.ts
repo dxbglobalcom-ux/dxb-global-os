@@ -3,7 +3,7 @@ import { job, move, one, take } from "../../runs/fixtures/stage.ts";
 import { onlyPart, version } from "../fixtures/work.ts";
 import { transaction } from "../../memory/fixtures/doors.ts";
 import {
-  born, check, client, deal, mail, order, own, put, refuse, type Row, type Scene, type Step,
+  asOwner, born, check, client, deal, mail, order, own, put, refuse, type Row, type Scene, type Step,
 } from "../fixtures/scene.ts";
 
 async function branch(w: Scene, mode: "client" | "order" | "own") {
@@ -55,6 +55,20 @@ const external = ["source", "use", "authority", "digest"];
 const common = ["actor", "came_through", "source_key", "said_at", "headline", "words"];
 export function commission(test: Step) {
   check(test, "C1 Signed mail", w => branch(w, "client"));
+  check(test, "C1c Signing and speech after BEGIN use the wall clock", async w => {
+    await w.owner.query("begin");
+    const { start } = await one(w.owner, "select transaction_timestamp()::text as start,pg_current_xact_id()");
+    const id = await asOwner(async owner => {
+      const { at } = await one(owner, "select clock_timestamp()::text as at");
+      return deal({ ...w, owner }, { signed_at: at });
+    });
+    const { said_at, later } = await one(w.owner,
+      "select clock_timestamp()::text as said_at,signed_at>$1 as later from os.deals where id=$2", [start, id]);
+    expect(later).toBe(true);
+    const job = await born(w, { ...mail(w), deal: id, said_at });
+    await w.owner.query("commit");
+    expect(await one(w.reader, "select job_id from os.job_births where deal_id=$1", [id])).toEqual({ job_id: job });
+  });
   check(test, "C1b Mail sent before signing is born once the deal is signed", async w => {
     const q = mail(w);
     await refuse(w, { ...q, deal: null }, "birth.no_commission");
@@ -171,6 +185,18 @@ export function commission(test: Step) {
       await refuse(w, { ...own(w), value_tier }, "birth.tier_closed");
     }
   });
+
+  for (const field of ["company", "job_type", "actor", "run", "service as agent", "agent as service"]) {
+    check(test, "C9 Invalid identity alone and before no_master / " + field, async w => {
+      const q = field === "agent as service" ? mail(w) : own(w);
+      const fault = field === "agent as service" ? { actor: w.worker }
+        : field === "service as agent" ? { actor: w.service } : { [field]: w.missing };
+      await refuse(w, { ...q, ...fault }, "22023");
+      await one(w.owner, "update os.agents set status='suspended' where id=$1 returning id", [w.agent]);
+      await refuse(w, q, "birth.no_master");
+      await refuse(w, { ...q, ...fault }, "22023");
+    });
+  }
 
   check(test, "C8 The first fault wins", async w => {
     const q = mail(w);

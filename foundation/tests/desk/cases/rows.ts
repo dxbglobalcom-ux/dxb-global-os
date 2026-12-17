@@ -82,6 +82,8 @@ async function isolated(w: Stage, table: string, omit: string[], call: Call, con
 
 const kinds = [
   ["brief", false, false, true, false],
+  ["terms", false, false, true, false],
+  ["card", false, false, false, false],
   ["plan", false, true, true, false],
   ["decision", false, true, false, true],
   ["spec", true, false, true, false],
@@ -98,7 +100,8 @@ function byKind(test: Step) {
       const addressed = kind === "note" ? d.other : d.part;
       const shape = { kind, part_id: hasPart ? addressed : null };
       const withRun = d.entry(1, shape);
-      const first = kind === "brief" ? { ...withRun, ...absent } : withRun;
+      const fromBirth = kind === "brief" || kind === "terms" || kind === "card";
+      const first = fromBirth ? { ...withRun, ...absent } : withRun;
       const check = (changes: Row, rule: string) =>
         invalid(w, entries, { ...first, ...changes }, "desk_entries_" + rule + "_check");
       const wrongPart = { ...first, part_id: hasPart ? null : addressed };
@@ -109,7 +112,7 @@ function byKind(test: Step) {
         await check({ ...withRun, [column]: null }, "run");
       }
       if (needsRun) await check(absent, "run");
-      if (kind === "brief") await check(withRun, "run");
+      if (fromBirth) await check(withRun, "run");
       if (kind === "result" || kind === "handover") await check({ part_id: d.other }, "run");
       if (kind === "note") await check({ part_id: d.part }, "run");
       if (needsBody) await check({ body: null }, "body");
@@ -117,7 +120,7 @@ function byKind(test: Step) {
 
       if (kind === "brief") expect(await brief(w, d.job, "İş", "Şimdi")).toBe(1);
       else await accepted(w, entries, needsRun ? first : { ...first, ...absent });
-      const successor = d.entry(2, { ...shape, replaces: 1, ...(kind === "brief" ? absent : {}) });
+      const successor = d.entry(2, { ...shape, replaces: 1, ...(fromBirth ? absent : {}) });
       if (!canClose) {
         await invalid(w, entries, { ...successor, closes: true }, "desk_entries_closes_check");
       }
@@ -125,8 +128,8 @@ function byKind(test: Step) {
         expect(await brief(w, d.job, "Second", "More", 1)).toBe(2);
       } else await accepted(w, entries, needsBody ? successor : { ...successor, body: null });
       if (canClose) await accepted(w, entries, d.entry(3, { ...shape, replaces: 2, closes: true }));
-      if (["brief", "plan", "spec", "result", "handover"].includes(kind)) {
-        const name = kind === "brief" || kind === "plan" ? kind : "of_a_part";
+      if (fromBirth || ["plan", "spec", "result", "handover"].includes(kind)) {
+        const name = fromBirth || kind === "plan" ? kind : "of_a_part";
         await invalid(w, entries, { ...first, request_id: w.id(), number: 4 }, "desk_entries_one_" + name + "_idx", "23505");
       } else await accepted(w, entries, d.entry(4, shape));
     }));

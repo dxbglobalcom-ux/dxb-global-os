@@ -7,15 +7,14 @@ import { onTheInstance } from "../chain/fixtures/throwaway-database.ts";
 import { COMMAND_MS } from "../roles/fixtures/the-run.ts";
 import { one, ready, stage, take } from "../runs/fixtures/stage.ts";
 import { EXPECTED_REAL } from "../snapshot/fixtures/the-chains.ts";
-import { DESK, instanceAt } from "./fixtures/before-memory.ts";
+import { BIRTH, DESK, MEMORY, instanceAt } from "./fixtures/before-memory.ts";
+import { expectDelivery, withBirthColumns } from "./fixtures/the-upgrade.ts";
 import { THE_ROOT } from "./fixtures/the-root.ts";
 
-const MEMORY = "0019-memory.sql";
-
-describe("piece 22 — files 18 and 19 over a run claimed at file 17", () => {
+describe("piece 22 — files 18 through 20 over a run claimed at file 17", () => {
   const step = instanceAt(17);
 
-  step("M 0018 and 0019 add the desk and memory over an open run without rewriting it or changing any earlier row or sequence", 5 * COMMAND_MS, () =>
+  step("M 0018–0020 add the desk, memory and birth over an open run without rewriting it or changing any earlier value or sequence", 5 * COMMAND_MS, () =>
     stage(async (w) => {
       const { job, part } = await ready(w);
       const run = await take(w, part);
@@ -31,17 +30,14 @@ describe("piece 22 — files 18 and 19 over a run claimed at file 17", () => {
       const events = "\nsequence-position os.events_id_seq 4 called t ascending t\n";
       expect(before.endsWith(events)).toBe(true);
       expect(await applyChain({ target, root: THE_ROOT })).toEqual({
-        state: "applied", applied: [DESK, MEMORY], standing: 19, functions: 33, reference: 5,
+        state: "applied", applied: [DESK, MEMORY, BIRTH], standing: 20, functions: 39, reference: 5,
       });
       expect(await readRun()).toEqual(claimed);
-      const after = await onTheInstance(ledgerToTheInstant);
-      expect(after).toHaveLength(20);
-      if (after === "no ledger") throw new Error("the ledger disappeared after 0018 and 0019");
-      expect(after.filter((entry) => !entry.includes(DESK) && !entry.includes(MEMORY))).toEqual(history);
+      await expectDelivery(history, [DESK, MEMORY, BIRTH]);
       // The two new identities sort on either side of the existing events sequence.
       const withDesk = before.replace(events, "\nsequence-position os.desk_reads_id_seq 1 called f ascending t" + events);
-      expect(await rowsOf(target)).toBe(withDesk + "sequence-position os.memory_reads_id_seq 1 called f ascending t\n");
+      expect(await rowsOf(target)).toBe(await withBirthColumns(withDesk + "sequence-position os.memory_reads_id_seq 1 called f ascending t\n"));
       expect(await snapshotOf(target)).toBe(readFileSync(EXPECTED_REAL, "utf8"));
-    }),
+    }, true, "before birth"),
   );
 });

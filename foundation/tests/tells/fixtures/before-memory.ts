@@ -11,8 +11,9 @@ import { loginsSaying } from "../../roles/fixtures/bench-command.ts";
 import { COMMAND_MS, DESTROY_MS, MAKE_MS } from "../../roles/fixtures/the-run.ts";
 import { THE_ROOT } from "./the-root.ts";
 
-// The locked copy has no Git. File 17 (a65b357f) and file 18 (d9ef910e) share
-// these files apart from the introductory comments of fn_look.
+// The locked copy has no Git. Files 17 (a65b357f) and 18 (d9ef910e) share
+// the earlier doors with 19 (8e8943d2), except for the fn_look comment at 17.
+// A door changed by 0020 always comes from the pinned file-19 copy.
 const SCHEMA = [
   "0001-roles.sql",
   "0002-os.sql",
@@ -57,7 +58,16 @@ const FUNCTIONS = [
   "run_renew.sql",
 ];
 export const DESK = "0018-the-desk.sql";
+export const MEMORY = "0019-memory.sql";
+export const BIRTH = "0020-the-birth.sql";
 const DESK_FUNCTIONS = ["desk_headlines.sql", "desk_open.sql", "desk_read.sql", "desk_write.sql", "fn_desk_write.sql"];
+
+const MEMORY_FUNCTIONS = [
+  "fn_looks_secret.sql", "fn_memory_in_force.sql", "fn_memory_last.sql",
+  "memory_decide.sql", "memory_propose.sql", "memory_recall.sql",
+];
+const CHANGED = new Set(["desk_headlines.sql", "desk_read.sql", "fn_desk_write.sql", "job_transition.sql", "run_claim.sql"]);
+const atNineteen = (name: string) => readFileSync(new URL(`./at-file-19/${name}`, import.meta.url));
 
 const files = (dir: string, names: string[]) =>
   Object.fromEntries(names.map((name) => [name, readFileSync(join(THE_ROOT, dir, name))]));
@@ -70,7 +80,29 @@ export function vocabulariesBeforeMemory() {
   };
 }
 
-export function instanceAt(file: 17 | 18) {
+type File = 17 | 18 | 19;
+const schemaAt = (file: File) => [...SCHEMA, ...[DESK, MEMORY].slice(0, file - 17)];
+
+export function rootAt(file: File) {
+  const functions = [...FUNCTIONS];
+  if (file >= 18) functions.push(...DESK_FUNCTIONS);
+  if (file === 19) functions.push(...MEMORY_FUNCTIONS);
+  function door(name: string) {
+    if (file === 17 && name === "fn_look.sql") return readFileSync(new URL("./at-file-16/fn_look.sql", import.meta.url));
+    if (CHANGED.has(name)) return atNineteen(name);
+    return readFileSync(join(THE_ROOT, "functions", name));
+  }
+  return passesRoot({
+    schema: files("schema", schemaAt(file)),
+    functions: Object.fromEntries(functions.map(name => [name, door(name)])),
+    reference: file === 19 ? {
+      ...files("reference", ["channel_kinds.json", "platforms.json", "relationship_kinds.json", "memory_kinds.json"]),
+      "event_types.json": atNineteen("event_types.json"),
+    } : vocabulariesBeforeMemory(),
+  });
+}
+
+export function instanceAt(file: File) {
   const step = orderedSteps();
   afterAll(async () => {
     try {
@@ -86,15 +118,10 @@ export function instanceAt(file: 17 | 18) {
     expect(fresh.code).toBe(0);
     const instances = readInstances();
     expect(instances).toHaveLength(1);
-    const schema = file === 17 ? SCHEMA : [...SCHEMA, DESK];
-    const functions = file === 17 ? FUNCTIONS : [...FUNCTIONS, ...DESK_FUNCTIONS];
-    const root = passesRoot({
-      schema: files("schema", schema),
-      functions: files("functions", functions),
-      reference: vocabulariesBeforeMemory(),
-    });
+    const root = rootAt(file);
     expect(await applyChain({ target: { connectionString: connectionString() }, root })).toEqual({
-      state: "applied", applied: schema, standing: file, functions: file === 17 ? 22 : 27, reference: 4,
+      state: "applied", applied: schemaAt(file), standing: file,
+      functions: { 17: 22, 18: 27, 19: 33 }[file], reference: file === 19 ? 5 : 4,
     });
     await loginsSaying(`LOGINS_SET logins=4 sysid=${instances[0].sysid}`, 0, COMMAND_MS);
   });

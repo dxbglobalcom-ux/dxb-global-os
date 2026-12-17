@@ -1,7 +1,7 @@
 import { describe, expect } from "vitest";
 import { instance } from "../runs/fixtures/instance.ts";
-import { move, needs, part, ready, scalar, stage, take, type Stage } from "../runs/fixtures/stage.ts";
-import { brief, start, write, type Entry } from "./fixtures/desk.ts";
+import { call, move, needs, part, ready, scalar, stage, take, type Stage } from "../runs/fixtures/stage.ts";
+import { birthEntry, brief, start, write, type Entry } from "./fixtures/desk.ts";
 import { asHeadline, cost, lastPage, line, open, page, read, sections, type Reader, type Row } from "./fixtures/slice.ts";
 
 const text = (label: string, size: number) => label.padEnd(size, "ç");
@@ -31,6 +31,11 @@ async function grow(w: Stage) {
   const headline = text("Brief", 200), body = text("Given", 64_000);
   expect(await brief(w, job, headline, body)).toBe(++at);
   shared.push(line("brief", 0, { ordinal: 1, entry: 2, kind: "brief", headline, body, whole: true }));
+  for (const kind of ["terms", "card"] as const) {
+    const headline = text(kind, 200), body = text(kind, 8_000);
+    expect(await birthEntry(w, job, kind, headline, body)).toBe(++at);
+    shared.push(line(kind, 0, { ordinal: 1, entry: at, kind, headline, body, whole: true }));
+  }
   let plan = await put(owner.run, { kind: "plan" }, 16_000);
   for (let i = 0; i < 200; i++) plan = await put(owner.run, { kind: "plan", replaces: plan.entry }, 16_000);
   shared.push(line("plan", 0, { ...plan, ordinal: 1 }));
@@ -121,20 +126,20 @@ function checkAnswer(rows: Row[], expected: Map<string, Row[]>, at: number, budg
       expect(row, section).toEqual(withheld ? { ...expectedRow, body: null, whole: false } : expectedRow);
     }
     if (count > 0) expect(rows[index++]).toEqual(line(section, at, { left_out: count }));
-    if (["spec", "brief", "decision", "plan", "handover"].includes(section)) expect(count, section).toBe(0);
+    if (["spec", "card", "brief", "terms", "decision", "plan", "handover"].includes(section)) expect(count, section).toBe(0);
     if (section === "check_note") {
-      for (const row of full.slice(-25)) expect(ordinals.has(row.ordinal), "newest " + row.entry).toBe(true);
-      // 69 * 280 = 19,320 leaves 80 at the smallest budget. Even without
-      // any body the first five cannot take a later finding's place.
+      for (const row of full.slice(-23)) expect(ordinals.has(row.ordinal), "newest " + row.entry).toBe(true);
+      // 46 headings including terms and card, plus 23 sheltered notes.
+      // 69 * 280 = 19,320 leaves 80. None of the first seven can take a later note's place.
       // Missing spec costs 80, saving 200. Then precisely one older note fits.
-      if (full.length === 30 && budget === 20_000) expect(count).toBe(size ? 5 : 4);
+      if (full.length === 30 && budget === 20_000) expect(count).toBe(size ? 7 : 6);
     }
     for (const row of full) if (!ordinals.has(row.ordinal) && row.entry !== null) omitted.add(row.entry);
   }
   expect(index).toBe(rows.length);
   expect(rows.reduce((sum, row) => sum + (row.left_out ?? 0), 0)).toBe(left);
   expect(cost(rows)).toBeLessThanOrEqual(budget);
-  // At most 377*280 + 20*780 + 250*80 = 141,160 without bodies.
+  // At most 379*280 + 20*780 + 250*80 = 141,720 without bodies.
   // Under half of A, so the walk always reserves every later headline here.
   if (budget === 400_000) expect(left).toBe(0);
   if (size === 1 || (size === 8_000 && budget === 400_000)) expect(rows[0].whole).toBe(true);
@@ -165,17 +170,52 @@ async function recover(w: Stage, r: Reader, at: number, expected: Map<string, Ro
   expect(omitted.size).toBe(0);
 }
 
+// A generic plan sees an average desk. Give it many small desks alongside
+// one long history of corrections, as in piece 24's scale trial. No other
+// job has a part to claim. All rows stay on this file's disposable instance.
+async function longHistory(w: Stage, reader: Reader) {
+  const at = 200_000, live = 100;
+  const small = await w.owner.query(`
+    with desks as (
+      insert into os.jobs (id, company_id, came_through, giver_id, owner_id, value_tier, priority, status)
+      select gen_random_uuid(), $1, 'ceo', $2, $3, 'normal', 0, 'received' from generate_series(1, 20000)
+      returning id, giver_id
+    )
+    insert into os.desk_entries (job_id, number, request_id, kind, actor_id, closes, headline, body, written_at)
+    select id, 1, gen_random_uuid(), 'brief', giver_id, false, 'Brief', 'Begin', now() from desks`,
+    [w.company, w.giver, w.worker]);
+  expect(small.rowCount).toBe(20_000);
+  const batch = 10_000;
+  for (let end = batch; end <= at; end += batch) {
+    const added = await w.owner.query(`
+      insert into os.desk_entries (job_id, number, request_id, kind, run_id, from_part_id, actor_id,
+                                    replaces, closes, headline, written_at)
+      select $1, n, gen_random_uuid(), 'open_item', $2, $3, $4,
+             case when n > $5::integer then n - $5 end, false, 'Item ' || n, now()
+        from generate_series($6::integer, $7::integer) n`,
+      [reader.job, reader.run, reader.part, w.worker, live, end - batch + 1, end]);
+    expect(added.rowCount).toBe(batch);
+  }
+  await w.owner.query("analyze os.desk_entries");
+  const items = Array.from({ length: live }, (_, i) => {
+    const entry = at - live + i + 1;
+    return line("open_item", at, { ordinal: entry, entry, kind: "open_item", part: reader.part,
+      headline: "Item " + entry, whole: true });
+  });
+  return { at, items };
+}
+
 describe("piece 22 — a very large desk", () => instance((test) => {
   test("S Five hundred needs, three spec sizes, 20 to 30 checks and every omission recovered", 420_000,
     () => stage(async (w) => {
       const desk = await grow(w);
-      for (const count of [20, 25, 30]) {
+      for (const count of [20, 23, 25, 30]) {
         const at = await desk.upTo(count);
         for (const r of desk.readers) {
           const rows: Row[] = [...r.rows, ...desk.shared].map((x) => ({ ...x, desk_at: at }));
           const expected = new Map(sections.map((s) => [s, rows.filter((x) => x.section === s)]));
           expect([...expected.values()].map((list) => list.length))
-            .toEqual([1, 1, 40, 1, 1, count, r.size ? 20 : 0, 1, 1, 50, 1, 500]);
+            .toEqual([1, 1, 1, 1, 40, 1, 1, count, r.size ? 20 : 0, 1, 1, 50, 1, 500]);
           expect(expected.get("result")!.filter((x) => x.entry === null)).toHaveLength(250);
           if (count === 20) {
             const brief = expected.get("brief")![0];
@@ -196,7 +236,7 @@ describe("piece 22 — a very large desk", () => instance((test) => {
               // 69 * 280 + 1 leaves 79 of 19,400. Even a missing result costs 80.
               const notices = answer.filter((row) => row.left_out !== null);
               expect(notices.map((row) => [row.section, row.left_out])).toEqual([
-                ["check_note", 5], ["input", 20], ["own_result", 1], ["own_note", 1],
+                ["check_note", 7], ["input", 20], ["own_result", 1], ["own_note", 1],
                 ["note", 50], ["open_item", 1], ["result", 500],
               ]);
               expect(cost(answer)).toBe(19_321 + 7 * 80);
@@ -204,6 +244,32 @@ describe("piece 22 — a very large desk", () => instance((test) => {
           }
           await recover(w, r, at, expected, omitted);
         }
+      }
+    }));
+
+  test("S The tenth slice and open-item page in one session stay within three times the initial median and under five seconds",
+    420_000, () => stage(async (w) => {
+      const reader = await start(w);
+      const { at, items } = await longHistory(w, reader);
+      await w.engine.query("set plan_cache_mode = auto");
+      const slice = [line("spec", at, { ordinal: 1 }), line("brief", at, { ordinal: 1 }), ...items];
+      const headings = items.slice(0, 50).map(asHeadline);
+      for (const [door, args, expected] of [
+        ["desk_read", [reader.run, 24_000], slice],
+        ["desk_headlines", [reader.run, "open_item", 0], headings],
+      ] as const) {
+        const query = call(door, ...args);
+        const times: number[] = [];
+        for (let i = 0; i < 10; i++) {
+          const startTime = performance.now();
+          const { rows } = await w.engine.query(...query);
+          times.push(performance.now() - startTime);
+          expect(rows, door).toEqual(expected);
+        }
+        const median = times.slice(0, 5).sort((a, b) => a - b)[2];
+        const label = door + " milliseconds " + times.join(", ");
+        expect(times[9], label).toBeLessThanOrEqual(3 * median);
+        expect(times[9], label).toBeLessThan(5_000);
       }
     }));
 }));

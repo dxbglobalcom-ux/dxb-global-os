@@ -66,6 +66,20 @@ describe("piece 24 — birth without the bench", () => {
     }
   });
 
+  it("L Both dependency directions have one maker even in separate inserts", () => {
+    const edge = (values: string) => "insert into os.part_dependencies(job_id,part_id,needs_id) values " + values + ";";
+    const incoming = edge("(j,existing,new_part)");
+    const outgoing = edge("(j,new_part,existing)");
+    for (const writes of [outgoing + incoming, incoming + outgoing, edge("(j,new_part,a),(j,b,new_part)")]) {
+      expect(inspect(part, body(insert("parts") + writes))).toEqual([]);
+      expect(inspect(extra, body(writes))).toContain("creator part_dependencies");
+    }
+    for (const other of [incoming, outgoing]) {
+      const files = complete().set(part, body(insert("parts") + incoming + outgoing)).set(extra, body(other));
+      expect(review(files).issues).toEqual([extra + ": creator part_dependencies"]);
+    }
+  });
+
   it("L The giver column takes the principal of the CEO or of the contact", () => {
     const check = (bindings: string, row = job, decl = "") => inspect(open, body(bindings + row + insert("job_births"), decl));
     for (const target of spellings("principals")) {
@@ -118,6 +132,25 @@ describe("piece 24 — birth without the bench", () => {
     expect(read(second)).toEqual([]);
     for (const missing of [worker, other, clause]) {
       expect(read(second.replace(missing, "")), missing).toContain("candidate tests");
+    }
+  });
+
+  it("L Paired needs predicates pass as NOT EXISTS or a fresh array on both reads", () => {
+    const query = "not exists (select 1 from os.fn_needs_unmet(null) m where m.book=j.book_id)";
+    for (const predicate of [
+      "not exists (select 1 from os.fn_needs_unmet(null) n where n.book = j.book_id)",
+      "(j.book_id is null or j.book_id <> all(array(select n.book from os.fn_needs_unmet(null) n)))",
+    ]) {
+      const first = eligible.replace(query, predicate);
+      expect(first).not.toBe(eligible);
+      const later = first + " and j.id=candidate";
+      const read = (next: string) => inspect(claim, body(candidates(first, next)));
+      expect(read(later)).toEqual([]);
+      const renamed = later.replace(predicate, predicate.replace(/\bn\b/g, "shortage"));
+      expect(read(renamed)).toEqual([]);
+      expect(read(renamed.replace("shortage.book", "shortage.tool"))).toContain("candidate tests");
+      expect(read(later.replace("n.book", "n.tool"))).toContain("candidate tests");
+      expect(read(later.replace("unmet(null)", "unmet(j.book_id)"))).toContain("candidate tests");
     }
   });
 

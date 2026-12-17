@@ -1,5 +1,5 @@
 // The rows a case of piece 18 commits (its SPEC §5 T1.7: a real session of a login sees no row no transaction has
-// committed) and takes back — the workers' own road for the one case of the directory that commits, beside the house's
+// committed) and takes back — the workers' own road for the cases of the directory that commit, beside the house's
 // one road for the owner's acts (shape/fixtures/the-owners-acts.ts, which this file calls and does not change). Two
 // things that road's `committed` leaves to its caller are held here (the blind build audit's #17): the set-up is judged
 // BEFORE its commit — a refused act, or any act that answers otherwise, takes the whole set-up back and nothing is

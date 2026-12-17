@@ -54,7 +54,7 @@ async function checkHistory(w: Stage, kind: string) {
   ]);
   expect(rows[3]).toMatchObject({ stands: true, outcome: "done", part: maker.part });
   for (const [section, entries] of Object.entries({
-    spec: [null], brief: [null], decision: [], plan: [], handover: [4], check_note: [], input: [],
+    spec: [null], card: [], brief: [null], terms: [], decision: [], plan: [], handover: [4], check_note: [], input: [],
     own_result: [], own_note: [], note: [], open_item: [3], result: [2], all: [2, 3, 4],
   })) {
     const headings = await page(w, check, 4, section);

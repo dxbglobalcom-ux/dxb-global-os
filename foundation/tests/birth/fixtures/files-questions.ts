@@ -179,8 +179,11 @@ function normaliseAliases(query: string[], outer = new Map<string, string>()): s
       nested.set(i, end);
       i = end;
     } else if (query[i] === "from" || query[i] === "join") {
-      const { table, at } = relation(query, i + 1);
-      if (!table || query[at] === "(") continue;
+      const { table, at: afterName } = relation(query, i + 1);
+      if (!table) continue;
+      // A set-returning function declares its alias after the arguments.
+      // Leave the arguments themselves in the predicate comparison.
+      const at = query[afterName] === "(" ? close(query, afterName) + 1 : afterName;
       const name = alias(query, at, table);
       let label = table;
       for (let n = 2; [...aliases.values()].includes(label); n++) label = table + "#" + n;

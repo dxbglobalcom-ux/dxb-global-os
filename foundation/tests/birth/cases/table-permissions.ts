@@ -10,7 +10,7 @@ const signatures = [
     "job_type uuid,source_key text,digest text,said_at timestamp with time zone,headline text,words text,output text," +
     "done text,measure text,value_tier text,due_at timestamp with time zone,budget text,assumptions text[]) answer text,job uuid",
   "fn_part_open(job uuid,actor uuid,run uuid,kind text,origin text,reason text,rule text,mandatory boolean,lane text," +
-    "seat_role uuid,agent uuid,cap integer,needs uuid[]) uuid",
+    "seat_role uuid,agent uuid,cap integer,needs uuid[],before uuid[]) uuid",
   "fn_needs_unmet(book uuid) book uuid,seat_role uuid,tool uuid",
   "fn_client_card(company uuid,client uuid) headline text,body text",
   "fn_book_signed() trigger",
@@ -96,7 +96,7 @@ export function tablePermissions(test: Step) {
         const queries = [
           ...objects.map(t => ["select * from os." + t + " limit 1", [] as unknown[]] as const),
           opening(mail(w)), call("fn_needs_unmet", w.book), call("fn_client_card", w.company, w.client),
-          call("fn_part_open", w.missing, w.worker, null, "work", "own", null, null, true, "seat", null, null, 1, null),
+          call("fn_part_open", w.missing, w.worker, null, "work", "own", null, null, true, "seat", null, null, 1, null, null),
         ];
         if (login !== "os_engine") queries.push(call("needs_sweep"));
         for (const q of queries) {

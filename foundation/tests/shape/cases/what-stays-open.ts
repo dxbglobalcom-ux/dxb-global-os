@@ -1,5 +1,6 @@
 import { expect } from "vitest";
 import { columnOf } from "../../chain/fixtures/looking.ts";
+import { THE_GUARD, actedOut as guarded } from "../../fixed/fixtures/the-guards-road.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { ACCEPTED, actedOut, byKeys, rowsOf, type Act } from "../fixtures/the-owners-acts.ts";
 import { APR, FEB, JAN, MAR, THE_HOLDING, authority, channel, clientsRow, company, contact, inserted, keysOf, party, relationship, use } from "../fixtures/the-shape.ts";
@@ -24,6 +25,25 @@ select (a.starts_at <= $2 and (a.ends_at is null or $2 < a.ends_at)) as the_auth
  where a.id = $1`;
 
 export function whatStaysOpen(aCase: Step): void {
+  // With no authority or use yet, only the guards can refuse either move.
+  aCase("T1.11 held since piece 24. A contact cannot move to another party and an account cannot move to another platform", LOOK_MS, async () => {
+    const K = keysOf(11, 24);
+    const person = contact(K(3), K(1), "Ali", null);
+    const site = channel(K(4), "web", "site.t1-11-24.example", "site", { party: K(1) });
+    await guarded([
+      ["the party", inserted("parties", party(K(1), "organisation")), ACCEPTED],
+      ["another party", inserted("parties", party(K(2), "organisation")), ACCEPTED],
+      ["a contact", inserted("contacts", person), ACCEPTED],
+      ["an account", inserted("channels", site), ACCEPTED],
+      ["the contact moved", ["update os.contacts set party_id = $2 where id = $1", [K(3), K(2)]], THE_GUARD.fixed("contacts", "party_id")],
+      ["the account moved", ["update os.channels set platform = 'mail' where id = $1", [K(4)]], THE_GUARD.fixed("channels", "platform")],
+      ["every constraint asked", "set constraints all immediate", ACCEPTED],
+    ], async (owner) => {
+      expect(await byKeys(owner, "os.contacts", [K(3)])).toEqual([person]);
+      expect(await byKeys(owner, "os.channels", [K(4)])).toEqual([site]);
+    });
+  });
+
   aCase("T1.11 OPEN until stage 2's ending door (§2 decision 8): two closed uses of one identity that overlap are accepted — the brand's own use of its site from January to March and again from February to April both stand, read back", LOOK_MS, async () => {
     const K = keysOf(11, 1);
     const early = use(K(10), K(3), K(1), "own", null, "manager", JAN, MAR);

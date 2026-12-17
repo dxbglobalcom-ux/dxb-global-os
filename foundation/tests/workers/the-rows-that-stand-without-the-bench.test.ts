@@ -12,7 +12,6 @@ import {
   THE_CHECKS_END_NOT_VALID,
   THE_ELEVEN_SCHEMA_FILES,
   THE_RULE_AS_0008_WROTE_IT,
-  THE_RULE_AS_0012_REWRITES_IT,
   THE_SERVICE_BRANCH,
   THE_SERVICE_BRANCH_ASKING_AN_AGENT,
   THE_TEN,
@@ -48,12 +47,16 @@ const opening = (line: string): string => line.split(" ").slice(0, 4).join(" ");
 /** The rule's line of a snapshot text. */
 const theRulesLines = (lines: readonly string[]): string[] => lines.filter((line) => line.startsWith("constraint os.principals principals_stands_for_check "));
 
+/** The principal rule 0020 leaves in the real snapshot. */
+const THE_RULE_AS_0020_REWRITES_IT =
+  "CHECK ((((kind = 'external'::text) = (contact_id IS NOT NULL)) AND\\nCASE kind\\n    WHEN 'service'::text THEN ((login IS NOT NULL) AND (sign_in IS NULL) AND (agent_id IS NULL))\\n    WHEN 'human'::text THEN ((login IS NULL) AND (agent_id IS NULL))\\n    WHEN 'agent'::text THEN ((agent_id IS NOT NULL) AND (login IS NULL) AND (sign_in IS NULL))\\n    WHEN 'external'::text THEN ((login IS NULL) AND (sign_in IS NULL) AND (agent_id IS NULL))\\n    ELSE false\\nEND))";
+
 describe("piece 18 — the first change over rows that stand, without the bench: the text of the chain's form at file 11, the hand-listed root and the bytes it reads, and the twins' copies", () => {
   afterAll(() => {
     removeTheChainRoots();
   });
 
-  it("T3 the text of the chain's form at file 11 — foundation/tests/workers/expected/the-chain-at-file-11.snapshot.txt — says what it is: its first line snapshot-format 1; 1018 lines, the text ending with its last; its ledger lines exactly positions 0 to 11 — its own row and the eleven schema files, by name and kind — each byte-equal to that line of today's committed text, which alone holds ledger 12 to 19; no line names one of the ten tables or agent_id, where today's names each; its rule's line principals_stands_for_check as 0008 wrote it, where today's holds the rule as 0012 rewrites it and ledger 12 with the true 0012's hash", () => {
+  it("T3 the text of the chain's form at file 11 — foundation/tests/workers/expected/the-chain-at-file-11.snapshot.txt — says what it is: its first line snapshot-format 1; 1018 lines, the text ending with its last; its ledger lines exactly positions 0 to 11 — its own row and the eleven schema files, by name and kind — each byte-equal to that line of today's committed text, which alone holds ledger 12 to 20; no line names one of the ten tables or agent_id, where today's names each; its rule's line principals_stands_for_check as 0008 wrote it, where today's holds the rule as 0020 rewrites it and ledger 12 with the true 0012's hash", () => {
     const text = readFileSync(THE_TEXT_AT_FILE_ELEVEN, "utf8");
     const lines = text.split("\n");
     const todaysLines = readFileSync(EXPECTED_REAL, "utf8").split("\n");
@@ -86,13 +89,14 @@ describe("piece 18 — the first change over rows that stand, without the bench:
       "ledger 17 0017-runs-and-the-claim.sql schema",
       "ledger 18 0018-the-desk.sql schema",
       "ledger 19 0019-memory.sql schema",
+      "ledger 20 0020-the-birth.sql schema",
     ]);
     const namesOneOfThem = (line: string): boolean => new RegExp(`\\b(${THE_TEN.join("|")}|agent_id)\\b`).test(line);
     expect(lines.filter(namesOneOfThem), "a line of the ten tables or of agent_id at file 11").toEqual([]);
     // The instrument: the same test finds each of them in today's text.
     expect([...THE_TEN, "agent_id"].filter((name) => !todaysLines.some((line) => new RegExp(`\\b${name}\\b`).test(line)))).toEqual([]);
     expect(theRulesLines(lines)).toEqual([theRulesLine("t", THE_RULE_AS_0008_WROTE_IT)]);
-    expect(theRulesLines(todaysLines)).toEqual([theRulesLine("t", THE_RULE_AS_0012_REWRITES_IT)]);
+    expect(theRulesLines(todaysLines)).toEqual([theRulesLine("t", THE_RULE_AS_0020_REWRITES_IT)]);
     expect(todaysLedger.filter((line) => line.startsWith("ledger 12 "))).toEqual([ledgerTwelve(THE_TRUE_FILES_HASH)]);
   });
 

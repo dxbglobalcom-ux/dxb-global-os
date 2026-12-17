@@ -88,35 +88,49 @@ const standing = `
     select gen_random_uuid(),c.company_id,c.id,b.job_type_id,b.id,'ceo',p.id,a.id,'normal',0,'received'
     from os.clients c,os.books b,os.principals p,os.principals a where p.is_ceo and a.kind='agent'`;
 
-const need = "insert into os.book_tools(book_id,tool_id) select b.id,t.id from os.books b,os.tools t";
+const book = `insert into os.books(id,job_type_id,version,path,hash)
+  select gen_random_uuid(),id,2,'books/b',repeat('1',64) from os.job_types returning id`;
 const refused = { state: "file-failed", file: "0020-the-birth.sql", applied: [] };
+const applied = { state: "applied", applied: ["0020-the-birth.sql"], standing: 20 };
 
-// A writer does not block a plain SELECT. A granted AccessShareLock before the
-// conflicting lock would let the file look at an empty table ahead of this commit.
-async function blockedByWriter(c: Client) {
+// Read the actual wait edge. A prior plain SELECT also leaves a granted
+// relation lock, even if the table looked empty to that statement.
+async function blocked(c: Client, table: string, blocker?: number, waiter?: number): Promise<number> {
   const end = Date.now() + 15_000;
   do {
-    const { rows } = await c.query(`select l.relation='os.book_tools'::regclass as at_tools,
-      exists(select from pg_locks h join pg_class t on t.oid=h.relation
+    const { rows } = await c.query(`select l.pid,l.relation=$1::regclass as expected,
+      array(select distinct t.relname::text from pg_locks h join pg_class t on t.oid=h.relation
         where h.pid=l.pid and h.granted and t.relnamespace='os'::regnamespace
-          and t.relkind='r') touched_table
+          and t.relkind='r') touched
       from pg_locks l where l.locktype='relation' and not l.granted
-        and pg_backend_pid()=any(pg_blocking_pids(l.pid))`);
+        and coalesce($2::int,pg_backend_pid())=any(pg_blocking_pids(l.pid))
+        and ($3::int is null or l.pid=$3)`, [table, blocker, waiter]);
     if (rows.length) {
-      expect(rows).toEqual([{ at_tools: true, touched_table: false }]);
-      return;
+      expect(rows).toHaveLength(1);
+      expect(rows[0].expected, table).toBe(true);
+      if (!waiter) expect(rows[0].touched).toEqual(table === "os.books" ? [] : ["books"]);
+      return rows[0].pid;
     }
   } while (Date.now() < end);
-  throw new Error("no wait at os.book_tools");
+  throw new Error("no wait at " + table);
+}
+
+async function signAfterFile(signer: Client, withNeed: boolean) {
+  const { rows: [{ id }] } = await signer.query(book);
+  if (withNeed) {
+    expect((await signer.query(`insert into os.book_tools(book_id,tool_id,seat_role_id)
+      select $1,t.id,s.id from os.tools t,os.seat_roles s`, [id])).rowCount).toBe(1);
+  }
+  const { rows: [{ xid }] } = await signer.query("select pg_current_xact_id()::text xid");
+  await signer.query("commit");
+  return { id, xid };
 }
 
 describe("piece 24 — file 0020 over the populated chain", () => {
   it("T 0020 preserves standing identities, the account, book and job", { timeout: 420_000 }, () =>
     atNineteen(async c => {
       const before = await rowsOf(target);
-      expect(await applyChain({ target, root })).toMatchObject({
-        state: "applied", applied: ["0020-the-birth.sql"], standing: 20,
-      });
+      expect(await applyChain({ target, root })).toMatchObject(applied);
       expect(keptOf(before, await rowsOf(target))).toMatchObject({ lost: [], back: [] });
       expect((await c.query(`select kind,count(*)::int n,count(contact_id)::int contacts
         from os.principals group by kind order by kind`)).rows).toEqual([
@@ -130,27 +144,78 @@ describe("piece 24 — file 0020 over the populated chain", () => {
       expect((await c.query("select signed_in is not null as signed from os.books")).rows).toEqual([{ signed: true }]);
     }));
 
-  it("T 0020 locks before looking and refuses a standing need whole", { timeout: 420_000 }, () =>
-    atNineteen(async c => {
-      const before = await snapshotOf(target);
-      await c.query("begin");
-      try {
-        expect((await c.query(need)).rowCount).toBe(1);
+  for (const withNeed of [true, false]) {
+    const kind = withNeed ? "with a need" : "without a need";
+    it("T 0020 waits first at books for a signer " + kind, { timeout: 420_000 }, () =>
+      atNineteen(async c => {
+        const before = await snapshotOf(target);
+        await c.query("begin");
+        const { rows: [{ id }] } = await c.query(book);
         const delivery = applyChain({ target, root });
+        const settled = Promise.allSettled([delivery]);
         try {
-          await blockedByWriter(c);
-        } finally {
+          await blocked(c, "os.books");
+          if (withNeed) {
+            expect((await c.query("insert into os.book_tools(book_id,tool_id) select $1,id from os.tools", [id]))
+              .rowCount).toBe(1);
+          }
           await c.query("commit");
-          expect(await delivery).toMatchObject(refused);
+        } finally {
+          await c.query("rollback");
+          await settled;
         }
-      } finally {
-        await c.query("rollback");
-      }
-      expect(await snapshotOf(target)).toEqual(before);
-      expect((await c.query("select * from os.book_tools")).rowCount).toBe(1);
-      const rows = await rowsOf(target);
-      expect(await applyChain({ target, root })).toMatchObject(refused);
-      expect(await snapshotOf(target)).toEqual(before);
-      expect(await rowsOf(target)).toEqual(rows);
-    }));
+        const result = await delivery;
+        if (!withNeed) {
+          expect(result).toMatchObject(applied);
+          expect((await c.query("select id from os.books where signed_in is not null and id=$1", [id])).rows)
+            .toEqual([{ id }]);
+          return;
+        }
+        expect(result).toMatchObject(refused);
+        expect(await snapshotOf(target)).toEqual(before);
+        expect((await c.query("select book_id from os.book_tools")).rows).toEqual([{ book_id: id }]);
+        const rows = await rowsOf(target);
+        // The same refusal in isolation rules out a deadlock victim.
+        expect(await applyChain({ target, root })).toEqual(result);
+        expect(await snapshotOf(target)).toEqual(before);
+        expect(await rowsOf(target)).toEqual(rows);
+      }));
+
+    it("T A signer " + kind + " waits at books behind 0020 locking book_tools", { timeout: 420_000 }, () =>
+      atNineteen(async c => {
+        const signer = new Client(target);
+        try {
+          await signer.connect();
+          await assertFoundationTarget(signer);
+          await signer.query("set role os_owner; begin");
+          const { rows: [{ pid }] } = await signer.query("select pg_backend_pid() pid");
+          // A separate holder stops the file immediately after its books lock.
+          await c.query("begin; lock table os.book_tools in row exclusive mode");
+          const delivery = applyChain({ target, root });
+          const settled = Promise.allSettled([delivery]);
+          try {
+            const file = await blocked(c, "os.book_tools");
+            const signing = signAfterFile(signer, withNeed);
+            const done = Promise.allSettled([signing]);
+            try {
+              await blocked(c, "os.books", file, pid);
+            } finally {
+              await c.query("rollback");
+              await done;
+            }
+            const { id, xid } = await signing;
+            expect(await delivery).toMatchObject(applied);
+            expect((await c.query("select signed_in::text xid from os.books where id=$1", [id])).rows)
+              .toEqual([{ xid }]);
+            expect((await c.query("select book_id from os.book_tools")).rows)
+              .toEqual(withNeed ? [{ book_id: id }] : []);
+          } finally {
+            await c.query("rollback");
+            await settled;
+          }
+        } finally {
+          await signer.end();
+        }
+      }));
+  }
 });

@@ -80,16 +80,16 @@ export function theChainAtFileEleven(): string {
 
 /** The chain at file 11, built from nothing (TRIAL-2). */
 export const AT_FILE_ELEVEN = "CHAIN_GREEN applied=11 standing=11 functions=4 reference=3";
-/** The whole chain delivered over it: its twelfth to nineteenth files, its thirty-three function files and its five vocabularies. */
-export const DELIVERED = "CHAIN_GREEN applied=8 standing=19 functions=33 reference=5";
+/** The whole chain delivered over it: its twelfth to twentieth files, its thirty-nine function files and its five vocabularies. */
+export const DELIVERED = "CHAIN_GREEN applied=9 standing=20 functions=39 reference=5";
 /** Every row the chain at file 11 holds once the second human is written — eleven — kept, and no sequence. */
 export const KEPT = "ROWS_KEPT rows=11 sequences=0";
 
 /** The chain's form at file 11: the real snapshot's committed text as this system's last commit before piece 18 holds it (`git show HEAD:foundation/tests/snapshot/expected/real.snapshot.txt`, 1018 lines). */
 export const THE_TEXT_AT_FILE_ELEVEN = fileURLToPath(new URL("../expected/the-chain-at-file-11.snapshot.txt", import.meta.url));
 export const EQUAL_AT_FILE_ELEVEN = "SNAPSHOT_EQUAL lines=1018";
-/** Today's committed text, the nineteen files' (foundation/tests/snapshot/expected/real.snapshot.txt). */
-export const EQUAL_TODAY = "SNAPSHOT_EQUAL lines=4412";
+/** Today's committed text, the twenty files' (foundation/tests/snapshot/expected/real.snapshot.txt). */
+export const EQUAL_TODAY = "SNAPSHOT_EQUAL lines=5249";
 
 /** The ten tables of SPEC §1, by name. */
 export const THE_TEN = ["departments", "tools", "seat_roles", "seat_role_tools", "agents", "job_types", "books", "book_tools", "model_makers", "models"] as const;
@@ -136,10 +136,10 @@ export const THE_SIX_AT_FILE_ELEVEN: readonly Record<string, unknown>[] = [
   THE_SECOND_HUMAN,
 ];
 
-/** The same six after 0012: each with agent_id null, and nothing else changed. */
+/** The same six after 0020: each with agent_id and contact_id null, and nothing else changed. */
 export const THE_SIX_AFTER: readonly Record<string, unknown>[] = [
   ...THE_FIVE.map((row) => (row.id === THE_CEOS ? { ...row, sign_in: BOUND } : row)),
-  { ...THE_SECOND_HUMAN, agent_id: null },
+  { ...THE_SECOND_HUMAN, agent_id: null, contact_id: null },
 ];
 
 /** The six, each read whole by its own key — one statement each, as the owner, in a transaction rolled back — in THE_SIX_KEYS's order. */
@@ -160,14 +160,14 @@ export const THE_SIX_LINES_AT_FILE_ELEVEN: readonly string[] = [
   `row os.principals {"id": "00330001-0018-4000-8000-000000000001", "kind": "human", "login": null, "is_ceo": false, "sign_in": "00330001-0018-4000-8000-000000000002"}`,
 ];
 
-/** The same six lines after 0012: each with "agent_id": null as its last key — the longest, to_jsonb's last (SPEC §3) — and nothing else changed. */
+/** The same six lines after 0020: each with "agent_id": null and "contact_id": null as its last keys (SPEC §3) — and nothing else changed. */
 export const THE_SIX_LINES_AFTER: readonly string[] = [
-  `row os.principals {"id": "00000000-0000-4000-8000-000000000001", "kind": "human", "login": null, "is_ceo": true, "sign_in": "<bound>", "agent_id": null}`,
-  `row os.principals {"id": "00000000-0000-4000-8000-000000000011", "kind": "service", "login": "os_engine", "is_ceo": false, "sign_in": null, "agent_id": null}`,
-  `row os.principals {"id": "00000000-0000-4000-8000-000000000012", "kind": "service", "login": "os_executor", "is_ceo": false, "sign_in": null, "agent_id": null}`,
-  `row os.principals {"id": "00000000-0000-4000-8000-000000000013", "kind": "service", "login": "os_intake", "is_ceo": false, "sign_in": null, "agent_id": null}`,
-  `row os.principals {"id": "00000000-0000-4000-8000-000000000014", "kind": "service", "login": "os_reader", "is_ceo": false, "sign_in": null, "agent_id": null}`,
-  `row os.principals {"id": "00330001-0018-4000-8000-000000000001", "kind": "human", "login": null, "is_ceo": false, "sign_in": "00330001-0018-4000-8000-000000000002", "agent_id": null}`,
+  `row os.principals {"id": "00000000-0000-4000-8000-000000000001", "kind": "human", "login": null, "is_ceo": true, "sign_in": "<bound>", "agent_id": null, "contact_id": null}`,
+  `row os.principals {"id": "00000000-0000-4000-8000-000000000011", "kind": "service", "login": "os_engine", "is_ceo": false, "sign_in": null, "agent_id": null, "contact_id": null}`,
+  `row os.principals {"id": "00000000-0000-4000-8000-000000000012", "kind": "service", "login": "os_executor", "is_ceo": false, "sign_in": null, "agent_id": null, "contact_id": null}`,
+  `row os.principals {"id": "00000000-0000-4000-8000-000000000013", "kind": "service", "login": "os_intake", "is_ceo": false, "sign_in": null, "agent_id": null, "contact_id": null}`,
+  `row os.principals {"id": "00000000-0000-4000-8000-000000000014", "kind": "service", "login": "os_reader", "is_ceo": false, "sign_in": null, "agent_id": null, "contact_id": null}`,
+  `row os.principals {"id": "00330001-0018-4000-8000-000000000001", "kind": "human", "login": null, "is_ceo": false, "sign_in": "00330001-0018-4000-8000-000000000002", "agent_id": null, "contact_id": null}`,
 ];
 
 /** The rows' text at file 11, the second human written, his sign-in said `<bound>`: the holding's row of 0010, the three resident processes' rows of 0004, the six principals, the clock's version row of 0006 — eleven rows, sorted by their bytes. */
@@ -251,7 +251,7 @@ export function whereTheCopyDiffers(copy: string): string[] {
 /** principals_stands_for_check as 0008 wrote it, as the snapshot writes pg_get_constraintdef — each line end `\n` (the text at file 11, its line 314). */
 export const THE_RULE_AS_0008_WROTE_IT =
   "CHECK (\\nCASE kind\\n    WHEN 'service'::text THEN ((login IS NOT NULL) AND (sign_in IS NULL))\\n    WHEN 'human'::text THEN (login IS NULL)\\n    ELSE false\\nEND)";
-/** The same rule as 0012 rewrites it (today's committed text, its line 406). */
+/** The same rule as 0012 rewrites it, until 0020. */
 export const THE_RULE_AS_0012_REWRITES_IT =
   "CHECK (\\nCASE kind\\n    WHEN 'service'::text THEN ((login IS NOT NULL) AND (sign_in IS NULL) AND (agent_id IS NULL))\\n    WHEN 'human'::text THEN ((login IS NULL) AND (agent_id IS NULL))\\n    WHEN 'agent'::text THEN ((agent_id IS NOT NULL) AND (login IS NULL) AND (sign_in IS NULL))\\n    ELSE false\\nEND)";
 

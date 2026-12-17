@@ -12,8 +12,8 @@ import { theAgentsPrincipal, whatTheCasesTookBack } from "./cases/the-agents-pri
 import { CHAIN_UP } from "./fixtures/the-root.ts";
 import { withNoSignIn } from "./fixtures/the-rows-that-stand.ts";
 
-// Piece 18's SPEC §5 T1.7 — the agent's principal: os.principals as db/schema/0012-who-works.sql leaves it, its rule
-// rewritten to admit an agent's principal, and no session answered an agent's row. One module on an instance made for
+// Piece 18's SPEC §5 T1.7 — the agent's principal: os.principals after 0012 and 0020, its rule
+// rewritten to admit an agent's principal and an external contact, and no session answered an agent's row. One module on an instance made for
 // it: it begins with `fresh` and ends with `down`. The set-up is piece 16's order on a new instance — `chain up`, the
 // platform's address and keys read from the bench's stack and the data API waited for until it serves os, `logins`,
 // `ceo` — so that his row is bound as the company's will be and his token can be asked over HTTP. It is ordered steps:

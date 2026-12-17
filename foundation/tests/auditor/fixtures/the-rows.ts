@@ -14,16 +14,17 @@
 // partly made — the owner's transaction without the installer's, or nothing — and the installer's half runs whatever
 // the owner's did. The installer's own count of the planted rows counts each thing planted once: as many as the plant
 // has statements, each of which plants one row or one table.
-// Who works, the menu and the register (piece 18): a row in each of its ten tables, none a vocabulary, each passing its
+// Who works, the menu and the register (piece 18): a removable row in nine of its ten tables, none a vocabulary, each passing its
 // checks and keys, written in the order the keys ask — a department, a door's tool, a walled seat role, the role's grant
 // of the tool carrying the role's wall and the tool's reach as their own rows say them, an active agent in that seat
-// homed in that department, a job type the seat role owns, the type's first book, the book's need of the tool; a
+// homed in that department, a job type the seat role owns, the type's first book without needs; a
 // maker, and a model of it in testing, which needs no tier. The principal planted above is a human and names no
 // agent. Taken out in the keys' reverse order, in the same transaction as the rest.
 // A kept row is never committed (§5 M). The job, parts, dependency, event, word, alert, engine, run, attempt, call,
 // desk entries, input, desk read, memory proposal, decision, entry and memory read are planted and read
 // in the rollback-only transaction in the-kept-rows.ts while their parents here stand. The reference pass
-// already populated memory_kinds.
+// already populated memory_kinds. Piece 24 keeps book_tools, so the rollback also covers the version
+// signed with its need, the contact's principal, deal, source, birth, type parts and dependency.
 import type { Client } from "pg";
 import { DatabaseError } from "pg";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
@@ -64,7 +65,11 @@ export const JOB_PARENTS = {
   seatRole: PLANTED_SEAT_ROLE,
   agent: PLANTED_AGENT,
   jobType: PLANTED_JOB_TYPE,
-  book: PLANTED_BOOK,
+  contact: PLANTED_CONTACT,
+  authority: PLANTED_AUTHORITY,
+  party: PLANTED_PARTY,
+  channel: PLANTED_CHANNEL,
+  use: PLANTED_USE,
   model: PLANTED_MODEL,
   tool: PLANTED_TOOL,
 } as const;
@@ -101,7 +106,6 @@ const AS_THE_OWNER = [
   `insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('${PLANTED_AGENT}', 'aud-planted', 'Aud planted', '${PLANTED_SEAT_ROLE}', '${PLANTED_DEPARTMENT}', 'active')`,
   `insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('${PLANTED_JOB_TYPE}', 'aud-planted', 'Aud planted', 'Aud planted', '${PLANTED_SEAT_ROLE}')`,
   `insert into os.books (id, job_type_id, version, path, hash) values ('${PLANTED_BOOK}', '${PLANTED_JOB_TYPE}', 1, 'aud/planted.md', repeat('a', 64))`,
-  `insert into os.book_tools (book_id, tool_id) values ('${PLANTED_BOOK}', '${PLANTED_TOOL}')`,
   `insert into os.model_makers (id, slug) values ('${PLANTED_MAKER}', 'aud-planted')`,
   `insert into os.models (id, maker_id, maker_ref, status) values ('${PLANTED_MODEL}', '${PLANTED_MAKER}', 'aud-planted', 'testing')`,
 ];
@@ -131,7 +135,6 @@ const TAKEN_OUT_BY_THE_OWNER = [
   `delete from os.company_legal_homes where company_id = '${PLANTED_COMPANY}'`,
   `delete from os.parties where id = '${PLANTED_PARTY}'`,
   `delete from os.companies where id = '${PLANTED_COMPANY}'`,
-  `delete from os.book_tools where book_id = '${PLANTED_BOOK}' and tool_id = '${PLANTED_TOOL}'`,
   `delete from os.books where id = '${PLANTED_BOOK}'`,
   `delete from os.job_types where id = '${PLANTED_JOB_TYPE}'`,
   `delete from os.agents where id = '${PLANTED_AGENT}'`,
@@ -215,7 +218,7 @@ export const plantedStillStanding = (): Promise<unknown> =>
              + (select count(*) from os.seat_roles where id = '${PLANTED_SEAT_ROLE}')
              + (select count(*) from os.seat_role_tools where seat_role_id = '${PLANTED_SEAT_ROLE}' and tool_id = '${PLANTED_TOOL}')
              + (select count(*) from os.agents where id = '${PLANTED_AGENT}') + (select count(*) from os.job_types where id = '${PLANTED_JOB_TYPE}')
-             + (select count(*) from os.books where id = '${PLANTED_BOOK}') + (select count(*) from os.book_tools where book_id = '${PLANTED_BOOK}' and tool_id = '${PLANTED_TOOL}')
+             + (select count(*) from os.books where id = '${PLANTED_BOOK}')
              + (select count(*) from os.model_makers where id = '${PLANTED_MAKER}') + (select count(*) from os.models where id = '${PLANTED_MODEL}')
              + (select count(*) from pg_catalog.pg_class where oid = pg_catalog.to_regclass($1)))::int as n`,
       [QUEUE_STATS_PARTITION],

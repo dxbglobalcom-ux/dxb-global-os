@@ -1,6 +1,6 @@
 import { expect } from "vitest";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
-import { ACCEPTED, actedOut, byKeys, type Act } from "../../shape/fixtures/the-owners-acts.ts";
+import { ACCEPTED, actedOut, byKeys, signedHere, type Act } from "../../shape/fixtures/the-owners-acts.ts";
 import { agent, book, department, inserted, jobType, keysOf, maker, model, seatRole, slugsOf, theSeats, tool, type Row } from "../fixtures/the-workers.ts";
 
 // Piece 18's SPEC §5 T1, what no other case of the directory tries — "every refusal names its constraint or index": a
@@ -54,7 +54,7 @@ export function theEmptyColumnsAndTheDoublesOfWhoWorks(aCase: Step): void {
 }
 
 export function theEmptyColumnsAndTheDoublesOfTheMenu(aCase: Step): void {
-  aCase("T1.8, T1.9, T1.11 a null refused in each NOT NULL column of 0013's tables no other case writes empty — job_types id, slug; books id, job_type_id, version, path; model_makers id; models id, maker_id, maker_ref — each 23502 at its column; nothing of them standing after", LOOK_MS, async () => {
+  aCase("T1.8, T1.9, T1.11 a null refused in each NOT NULL column of 0013's tables no other case writes empty — job_types id, slug; books id, job_type_id, version, path and (since 0020) signed_in; model_makers id; models id, maker_id, maker_ref — each 23502 at its column; nothing of them standing after", LOOK_MS, async () => {
     const K = keysOf(16, 1);
     const { slug } = slugsOf(16, 1);
     const acts: Act[] = [
@@ -62,7 +62,7 @@ export function theEmptyColumnsAndTheDoublesOfTheMenu(aCase: Step): void {
       ["set-up: a job type", inserted("job_types", jobType(K(2), slug("type"), K(1))), ACCEPTED],
       ["set-up: a maker", inserted("model_makers", maker(K(3), slug("maker"))), ACCEPTED],
       ...eachNull("job_types", jobType(K(10), slug("j10"), K(1)), ["id", "slug"]),
-      ...eachNull("books", book(K(11), K(2), 1, "offices/t16-1/books/v1.md"), ["id", "job_type_id", "version", "path"]),
+      ...eachNull("books", book(K(11), K(2), 1, "offices/t16-1/books/v1.md"), ["id", "job_type_id", "version", "path", "signed_in"]),
       ...eachNull("model_makers", maker(K(12), slug("m12")), ["id"]),
       ...eachNull("models", model(K(13), K(3), "t16-1-model", "testing", null), ["id", "maker_id", "maker_ref"]),
     ];
@@ -94,7 +94,7 @@ export function theEmptyColumnsAndTheDoublesOfTheMenu(aCase: Step): void {
     ];
     await actedOut(acts, async (owner) => {
       expect(await byKeys(owner, "os.job_types", [K(2)])).toEqual([theType]);
-      expect(await byKeys(owner, "os.books", [K(3)])).toEqual([theBook]);
+      expect(await byKeys(owner, "os.books", [K(3)])).toEqual(await signedHere(owner, [theBook]));
       expect(await byKeys(owner, "os.model_makers", [K(4)])).toEqual([theMaker]);
       expect(await byKeys(owner, "os.models", [K(5)])).toEqual([theModel]);
     });

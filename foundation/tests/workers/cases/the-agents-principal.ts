@@ -2,30 +2,31 @@ import { expect } from "vitest";
 import { UUID } from "../../bench/fixtures/the-ceo-step.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { ACCEPTED, actedOut, asTheOwner, byKeys, rowsOf, type Act } from "../../shape/fixtures/the-owners-acts.ts";
+import { contact, inserted as shape, party } from "../../shape/fixtures/the-shape.ts";
 import { BOUND, rowsWithoutHim } from "../fixtures/the-rows-that-stand.ts";
 import { THE_CEOS, THE_FIVE_KEYS, THE_LOGINS_ROWS, agent, inserted, principal, theSeats } from "../fixtures/the-workers.ts";
 
 // Piece 18's SPEC §5 T1.7, the table's half (§2 decision 10): a principal of kind agent stands for exactly one agent's
 // row — os.principals gains agent_id, unique and a key onto os.agents, and principals_stands_for_check its third branch:
 // an agent's principal names an agent and neither a login nor a sign-in; a human's and a service's name no agent;
-// someone outside is still refused. The five rows the chain seeds are read by their own keys, each whole. Each refused
+// since 0020 someone outside must name exactly one contact and no agent. The five rows the chain seeds are read by their own keys, each whole. Each refused
 // row breaks the one rule it is named for; the expected answers are written here by hand from the contract and settled
 // at evidence/trial-2-cases.txt. The owner's acts, in a transaction rolled back: the seeded rows stay as they stand.
 
-/** The five seeded rows after 0012, by key — the CEO's with the sign-in the install bound, said `<bound>`, each standing for no agent. */
+/** The five seeded rows after 0020, by key — the CEO's with the sign-in the install bound, said `<bound>`, each standing for no agent. */
 const THE_FIVE_AS_THEY_STAND = [
-  { id: THE_CEOS, kind: "human", login: null, sign_in: BOUND, is_ceo: true, agent_id: null },
-  { id: THE_LOGINS_ROWS.os_engine, kind: "service", login: "os_engine", sign_in: null, is_ceo: false, agent_id: null },
-  { id: THE_LOGINS_ROWS.os_executor, kind: "service", login: "os_executor", sign_in: null, is_ceo: false, agent_id: null },
-  { id: THE_LOGINS_ROWS.os_intake, kind: "service", login: "os_intake", sign_in: null, is_ceo: false, agent_id: null },
-  { id: THE_LOGINS_ROWS.os_reader, kind: "service", login: "os_reader", sign_in: null, is_ceo: false, agent_id: null },
+  { id: THE_CEOS, kind: "human", login: null, sign_in: BOUND, is_ceo: true, agent_id: null, contact_id: null },
+  { id: THE_LOGINS_ROWS.os_engine, kind: "service", login: "os_engine", sign_in: null, is_ceo: false, agent_id: null, contact_id: null },
+  { id: THE_LOGINS_ROWS.os_executor, kind: "service", login: "os_executor", sign_in: null, is_ceo: false, agent_id: null, contact_id: null },
+  { id: THE_LOGINS_ROWS.os_intake, kind: "service", login: "os_intake", sign_in: null, is_ceo: false, agent_id: null, contact_id: null },
+  { id: THE_LOGINS_ROWS.os_reader, kind: "service", login: "os_reader", sign_in: null, is_ceo: false, agent_id: null, contact_id: null },
 ];
 
 /** Rows read back as a case shows them: the bound sign-in said `<bound>` in every row and column, and the CEO's own said `<another sign-in>` where it is not the bound one (fixtures/the-rows-that-stand.ts) — no expectation here prints an account's key. */
 const withHisSignInSaid = rowsWithoutHim;
 
 export function theAgentsPrincipal(aCase: Step, hisSignIn: () => string): void {
-  aCase("T1.7 the five seeded rows as they stand, each with no agent — read by their own keys, each whole: the CEO's, a human with no login, the sign-in the install bound (said <bound>) and the CEO's flag; and os_engine's, os_executor's, os_intake's and os_reader's, each a service with its login, no sign-in, not the CEO — every one with agent_id null and no other column", LOOK_MS, async () => {
+  aCase("T1.7 the five seeded rows as they stand, each with no agent — read by their own keys, each whole: the CEO's, a human with no login, the sign-in the install bound (said <bound>) and the CEO's flag; and os_engine's, os_executor's, os_intake's and os_reader's, each a service with its login, no sign-in, not the CEO — every one with agent_id and contact_id null and no other column", LOOK_MS, async () => {
     const bound = hisSignIn();
     expect(UUID.test(bound), "the set-up kept the sign-in the install bound").toBe(true);
     const read = await asTheOwner((owner) => byKeys(owner, "os.principals", THE_FIVE_KEYS));
@@ -104,17 +105,22 @@ export function whatTheCasesTookBack(aCase: Step, hisSignIn: () => string, commi
 }
 
 function theOutsideTheRemovalAndTheCeo(aCase: Step): void {
-  aCase("T1.7 someone outside is still refused, with and without an agent (23514 principals_stands_for_check); an agent a principal stands for cannot be removed (23503 principals_agent_id_fkey); an agent's principal cannot be the CEO — flagged so at its making, or afterwards (23514 principals_ceo_check) — the agent and its principal read back as written", LOOK_MS, async () => {
+  aCase("T1.7 since piece 24 a contact alone admits an external principal. An external row without a contact or with an agent is refused (23514 principals_stands_for_check); an agent a principal stands for cannot be removed (23503 principals_agent_id_fkey); an agent's principal cannot be the CEO — flagged so at its making, or afterwards (23514 principals_ceo_check) — the agent and its principal read back as written", LOOK_MS, async () => {
     const S = theSeats(7, 4);
     const theAgent = agent(S.K(10), S.slug("a10"), S.id.walled, S.id.home, "active");
     const itsPrincipal = principal(S.K(20), "agent", S.K(10));
+    const external = { ...principal(S.K(24), "external", null), contact_id: S.K(31) };
     const acts: Act[] = [
       ...S.acts,
       ["set-up: an agent", inserted("agents", theAgent), ACCEPTED],
       ["set-up: a second agent", inserted("agents", agent(S.K(11), S.slug("a11"), S.id.walled, S.id.home, "active")), ACCEPTED],
       ["set-up: the first agent's principal", inserted("principals", itsPrincipal), ACCEPTED],
+      ["set-up: a party", shape("parties", party(S.K(30), "organisation")), ACCEPTED],
+      ["set-up: a contact", shape("contacts", contact(S.K(31), S.K(30), "Ali", null)), ACCEPTED],
       ["someone outside, standing for nothing", inserted("principals", principal(S.K(21), "external", null)), "23514 principals_stands_for_check"],
       ["someone outside, given an agent", inserted("principals", principal(S.K(22), "external", S.K(11))), "23514 principals_stands_for_check"],
+      ["a contact given an agent", inserted("principals", { ...external, id: S.K(25), agent_id: S.K(11) }), "23514 principals_stands_for_check"],
+      ["someone outside with a contact only", inserted("principals", external), ACCEPTED],
       ["the agent a principal stands for removed", ["delete from os.agents where id = $1", [S.K(10)]], "23503 principals_agent_id_fkey"],
       ["the second agent's principal flagged the CEO, at its making", inserted("principals", principal(S.K(23), "agent", S.K(11), null, null, true)), "23514 principals_ceo_check"],
       ["the first agent's principal flagged the CEO, afterwards", ["update os.principals set is_ceo = true where id = $1", [S.K(20)]], "23514 principals_ceo_check"],
@@ -122,7 +128,7 @@ function theOutsideTheRemovalAndTheCeo(aCase: Step): void {
     ];
     await actedOut(acts, async (owner) => {
       expect(await byKeys(owner, "os.agents", [S.K(10)])).toEqual([theAgent]);
-      expect(await byKeys(owner, "os.principals", [20, 21, 22, 23].map(S.K))).toEqual([itsPrincipal]);
+      expect(await byKeys(owner, "os.principals", [20, 21, 22, 23, 24, 25].map(S.K))).toEqual([itsPrincipal, external]);
     });
   });
 }

@@ -57,7 +57,8 @@ export function theTriggers(aCase: Step): void {
       ["the event's UPDATE", ["update os.events set look_failed = '42501' where actor_id = $1", [nobody]], THE_KEEPER.refused("os.events", "UPDATE")],
       ["the event's DELETE", ["delete from os.events where actor_id = $1", [nobody]], THE_KEEPER.refused("os.events", "DELETE")],
       // The path through jobs and runs to os.memory_proposals, os.memory_decisions,
-      // os.memory_entries and os.memory_reads still exists under the replica setting.
+      // os.memory_entries and os.memory_reads still exists under the replica setting,
+      // as does the path through jobs to os.job_births.
       ["truncate os.events cascade", "truncate os.events cascade", THE_KEEPER.refused("os.events", "TRUNCATE")],
       ["the alert's DELETE", ["delete from os.alerts where id = $1", [theAlert]], THE_KEEPER.refused("os.alerts", "DELETE")],
       ["truncate os.alerts", "truncate os.alerts", THE_KEEPER.refused("os.alerts", "TRUNCATE")],

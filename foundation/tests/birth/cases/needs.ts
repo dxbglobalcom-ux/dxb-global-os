@@ -8,25 +8,25 @@ import {
 } from "../fixtures/scene.ts";
 import { give, need, onlyPart, revoke, version } from "../fixtures/work.ts";
 
-const sweep = async (w: Scene, answer: string, job: string | null = null) =>
+export const sweep = async (w: Scene, answer: string, job: string | null = null) =>
   expect(await one(w.engine, ...call("needs_sweep"))).toEqual({ answer, job });
-const idle = (w: Scene, answer = "nothing") => unchanged(w, () => sweep(w, answer));
-const skipped = (w: Scene) => unchanged(w, async () => {
+export const idle = (w: Scene, answer = "nothing") => unchanged(w, () => sweep(w, answer));
+export const skipped = (w: Scene) => unchanged(w, async () => {
   expect(await claim(w)).toEqual({ answer: "nothing", job: null, run: null, part: null, agent: null });
 });
 
-async function jobState(w: Scene, id: string, book: string | null, status: string) {
+export async function jobState(w: Scene, id: string, book: string | null, status: string) {
   expect(await one(w.reader, "select book_id,status,waits_on from os.jobs where id=$1", [id]))
     .toEqual({ book_id: book, status, waits_on: status === "waiting" ? "need" : null });
 }
 
-async function waiting(w: Scene, id: string, seat: string, from = "routed", lacking = 1, alerts = 1) {
+export async function waiting(w: Scene, id: string, seat: string | null, from = "routed", lacking = 1, alerts = 1) {
   expect(await one(w.reader, `select e.payload,e.actor_id,e.type,
     (select count(*)::int from os.alerts a join os.events h on h.id=a.event_id where h.job_id=j.id) alerts
     from os.jobs j join os.events e on e.id=j.status_event_id and j.id=e.job_id
     join os.alerts a on a.event_id=e.id where j.id=$1 and j.status='waiting' and j.waits_on='need'`, [id]))
     .toEqual({ type: "job.waiting", actor_id: w.service, alerts,
-      payload: { from, on: "need", seat_role: seat, tool: w.tool, lacking } });
+      payload: { from, on: "need", seat_role: seat, tool: seat === null ? null : w.tool, lacking } });
 }
 
 async function unmet(w: Scene, book: string, seats: string[]) {
@@ -306,7 +306,7 @@ export function needs(test: Step) {
   }
 }
 
-async function onlyGrantChanged(w: Scene, prior: Awaited<ReturnType<typeof snapshot>>) {
+export async function onlyGrantChanged(w: Scene, prior: Awaited<ReturnType<typeof snapshot>>) {
   const after = await snapshot(w);
   expect(after.seat_role_tools).not.toEqual(prior.seat_role_tools);
   expect(after).toEqual({ ...prior, seat_role_tools: after.seat_role_tools });

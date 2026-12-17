@@ -111,6 +111,22 @@ describe("piece 20 — the law without the bench", () => {
     expect(() => judge({ ...after, alerts: [{ id: "alert", event_id: 4 }] })).toThrow();
   });
 
+  it("L6 A wait on need with no missing tools still names the count and raises an alert", () => {
+    const row = { id: "j", company_id: "c", client_id: null, status: "routed", status_event_id: 1, waits_on: null };
+    const before = { jobs: [row], parts: [], runs: [], edges: [], events: [], alerts: [], looks: [] };
+    const event = {
+      id: 2, type: "job.waiting", actor_id: "p", happened_at: "now", company_id: "c", client_id: null, own: true,
+      job_id: "j", part_id: null, run_id: null, look_failed: "55P03",
+      payload: { from: "routed", on: "need", lacking: 0, seat_role: null, tool: null },
+    };
+    const after = { ...before, jobs: [{ ...row, status: "waiting", status_event_id: 2, waits_on: "need" }],
+      events: [event], alerts: [{ id: "a", event_id: 2 }] };
+    const judge = (record: RecordOfWork) => checkMove(before, record, "p", 2, "job", move("j", "routed", "waiting", "need"));
+    judge(after);
+    expect(() => judge({ ...after, alerts: [] })).toThrow();
+    expect(() => judge({ ...after, events: [{ ...event, payload: { from: "routed", on: "need" } }] })).toThrow();
+  });
+
   it("L9 Missing files turn the reading red", () => {
     const all = new Map(required.map((path) => [path, "present"]));
     expect(absent(new Map())).toEqual(required);
@@ -267,8 +283,8 @@ describe("piece 20 — the law without the bench", () => {
     expect({ missing: absent(files), issues, signatures }).toEqual({ missing: [], issues: [], signatures: lawArguments });
   });
 
-  it("L9 The catalogue has exactly the thirteen move words and three memory words", () => {
+  it("L9 The catalogue has exactly the thirteen move words, three memory words and two opening words", () => {
     const data = JSON.parse(readFileSync(join(REAL_ROOT, "reference", "event_types.json"), "utf8")) as { slug: string }[];
-    expect(data.map((row) => row.slug).sort()).toEqual([...words, "memory.accepted", "memory.proposed", "memory.refused"].sort());
+    expect(data.map((row) => row.slug).sort()).toEqual([...words, "job.opened", "part.opened", "memory.accepted", "memory.proposed", "memory.refused"].sort());
   });
 });

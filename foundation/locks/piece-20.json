@@ -58,7 +58,7 @@
     "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
     "foundation/tests/fixed/fixtures/one-row-of-each.ts": "f56cc77b3c5e88e781b8f43829eaa117f3fbb01c",
     "foundation/tests/fixed/fixtures/reading-the-catalogue.ts": "41252cc9b5fc98d68090ebeb7e191f031929e6c4",
-    "foundation/tests/fixed/fixtures/the-guards-road.ts": "2b1c942fe30b666d572db4c25358f91f8138cd8d",
+    "foundation/tests/fixed/fixtures/the-guards-road.ts": "eeb74ede2d7058c629d72e90de279a7a48b373ed",
     "foundation/tests/fixed/fixtures/the-root.ts": "f4dfafb970a08ea62920a158c77d0f519490e5af",
     "foundation/tests/identity/fixtures/the-baseline.ts": "d5ae08a02ba6c9977b161938f0cdfb677ad05222",
     "foundation/tests/identity/fixtures/the-decision.ts": "26d50f82c80b3b4e829a4e44a14370835c24324c",
@@ -67,21 +67,21 @@
     "foundation/tests/identity/fixtures/the-topic-clients.ts": "e12589ba9fbe70353021e15c11a832bd43a7760b",
     "foundation/tests/law/cases/at-once.ts": "895f0302b86415da4d145a07d8a39c05b7888b91",
     "foundation/tests/law/cases/dependencies.ts": "7bacfe36dec0331bee3d6fba85d1d09e72d3bae8",
-    "foundation/tests/law/cases/fixed.ts": "024cef13e5e59bd8ba8a5f6889820bd357153e79",
+    "foundation/tests/law/cases/fixed.ts": "5f405e29d8d5a926ade21b92a2146bd44fd261ec",
     "foundation/tests/law/cases/guard.ts": "65d341d2bda1369a4a9707b02b8aeb1dd5b209c5",
     "foundation/tests/law/cases/owner.ts": "4603be70abc54dd3b55e295df9da2909e5b7c584",
     "foundation/tests/law/cases/pairs.ts": "f7b08eeab5f5ff1a7feed6c8a81d210804707e5c",
-    "foundation/tests/law/cases/questions.ts": "b5432095109f0c28f2084e4737f68c3ba59ffa92",
-    "foundation/tests/law/cases/rows.ts": "ef9a414a9c6c957e094719bedccd6fb6c91d8ac2",
+    "foundation/tests/law/cases/questions.ts": "f06a7114df3f7d025cffefcee2104ff9e8890274",
+    "foundation/tests/law/cases/rows.ts": "6939fc006c7b1b30859dad5a7ca61fa1824c9715",
     "foundation/tests/law/cases/story.ts": "41259dde4ae9de01b373a0f28db066cd2ef0b788",
     "foundation/tests/law/cases/writer.ts": "0885118e1254b9b5385c0061b5f637f7cef30547",
     "foundation/tests/law/fixtures/evidence.ts": "3aea214122c238534cd59851c29cda5a0ddab201",
-    "foundation/tests/law/fixtures/moves.ts": "88eb20bce6a207cc00447083afe455dabb65cff5",
+    "foundation/tests/law/fixtures/moves.ts": "7e30f190dd6dd77e34efb3a783b6b199fb5796dc",
     "foundation/tests/law/fixtures/owner-run.ts": "30c5c9ecaf5419896193b3e83a295e0d15012692",
     "foundation/tests/law/fixtures/source.ts": "ba20dd8ec1805f2c6a76ccfef83c0d4e2cde8a99",
-    "foundation/tests/law/fixtures/work.ts": "07713b6587b1f73ce478959cb92882fa6ae4b1d6",
+    "foundation/tests/law/fixtures/work.ts": "ed9a69f2b4ea5c0d9a3a5645a1424edd3d722402",
     "foundation/tests/law/on-a-fresh-instance.test.ts": "ae7160b89a28ec1350777775611b4bd1e107ec34",
-    "foundation/tests/law/without-the-bench.test.ts": "14797d2a5cf1b9f9ef5b865bc5caba8829580c03",
+    "foundation/tests/law/without-the-bench.test.ts": "8213844100eba6505cee934d0e94f65f1e9f3848",
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
     "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
@@ -103,22 +103,23 @@
     "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
     "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
     "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
-    "foundation/tests/shape/fixtures/the-owners-acts.ts": "d1440ad01b1d10681abd71343643af5befab74b5",
+    "foundation/tests/shape/fixtures/the-owners-acts.ts": "7f362e7dfa51195be6f21855b00245a56e38779a",
     "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
     "foundation/tests/shape/fixtures/the-shape.ts": "b086471f67eb4fea79c222bb06638e2334ad909a",
-    "foundation/tests/tells/fixtures/before-memory.ts": "32e2264cc36acbeebe1e69c4e50276d26e5e68a3",
+    "foundation/tests/tells/fixtures/before-memory.ts": "f25a0866cf749f735caf09b5597c678d20b17c4c",
     "foundation/tests/tells/fixtures/reading-a-function-file.ts": "3bb6ec6862459e4c7b02ac764af883b22eeccd46",
-    "foundation/tests/tells/fixtures/the-catalogue.ts": "416f2f42c31ca40b116fea10ea019921a47ea20d",
+    "foundation/tests/tells/fixtures/the-catalogue.ts": "be256f861d0a818b516332aba13bb23a742fc7bd",
     "foundation/tests/tells/fixtures/the-keeper.ts": "88a81c6b1a92d2f7a5b5412a078440fed38f5f60",
     "foundation/tests/tells/fixtures/the-looks.ts": "92766f5d124e553219798e7e2054af36229ed853",
     "foundation/tests/tells/fixtures/the-root.ts": "bdce158fbe3d24d16f67a436f2a9fb63c13fd996",
     "foundation/tests/tells/fixtures/the-rows.ts": "5d98e49cbd66f4d72d9961387fa7619b8b5cd6ac",
+    "foundation/tests/tells/fixtures/the-upgrade.ts": "de020e4d0cb93828ec825affc8a2795e3a57f663",
     "foundation/tests/tells/fixtures/the-writer.ts": "c7ddf76c9cbd8a0b1e8d23ca22844c56154dd15d",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
-    "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "7a485a0f431784f8c0daafbafdd1cbde0c5c7e31",
+    "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "2d46fcfbff529c48d3c1c88f6030c200b24f9ddd",
     "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
-    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "55e1487c73e728e2b79e737a840b36f684db6391",
-    "foundation/tests/workers/fixtures/the-workers.ts": "b0210826057562f7c02b2d0be71ed17795bce3ee",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "9b60eacfd462d8b387e32ef22728558599b7a2c3",
+    "foundation/tests/workers/fixtures/the-workers.ts": "0b7262594868079374ec47253bcc67c2099c6ba0",
     "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
     "pnpm-lock.yaml": "13238157cfea59be323e9737ee344eb404d24d49",
     "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
@@ -388,6 +389,22 @@
       "suite": [
         "piece 20 — jobs, parts and the law"
       ],
+      "name": "L6 A choice cannot resume while an open part lacks a tool on the pinned book",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L6 After the last part finishes, losing its tool cannot hold release or delivery",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
       "name": "L6 All 64 job pairs",
       "count": 1
     },
@@ -396,7 +413,7 @@
       "suite": [
         "piece 20 — jobs, parts and the law"
       ],
-      "name": "L6 Choice holds delivery, all five waits resume without a record until their owning pieces",
+      "name": "L6 Choice holds delivery. A need wait raises an alert. With an empty needs list all five waits resume",
       "count": 1
     },
     {
@@ -748,6 +765,14 @@
       "suite": [
         "piece 20 — the law without the bench"
       ],
+      "name": "L6 A wait on need with no missing tools still names the count and raises an alert",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/without-the-bench.test.ts",
+      "suite": [
+        "piece 20 — the law without the bench"
+      ],
       "name": "L6 L7 Event comparison rejects planted changes to a cascade",
       "count": 1
     },
@@ -820,7 +845,7 @@
       "suite": [
         "piece 20 — the law without the bench"
       ],
-      "name": "L9 The catalogue has exactly the thirteen move words and three memory words",
+      "name": "L9 The catalogue has exactly the thirteen move words, three memory words and two opening words",
       "count": 1
     },
     {

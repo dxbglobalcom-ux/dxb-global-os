@@ -134,7 +134,7 @@ export async function kept(w: Work, table: string, verb: "DELETE" | "UPDATE" | "
       select n.nspname || '.' || t.relname as name from reached r
       join pg_class t on t.oid = r.id join pg_namespace n on n.oid = t.relnamespace`, [target]);
     expect(rows.map((r) => r.name).sort()).toEqual([
-      "os.alerts", "os.desk_entries", "os.desk_inputs", "os.desk_reads", "os.events", "os.jobs",
+      "os.alerts", "os.desk_entries", "os.desk_inputs", "os.desk_reads", "os.events", "os.job_births", "os.jobs",
       "os.memory_decisions", "os.memory_entries", "os.memory_proposals", "os.memory_reads",
       "os.part_dependencies", "os.parts", "os.run_attempts", "os.runs", "os.tool_calls",
     ]);

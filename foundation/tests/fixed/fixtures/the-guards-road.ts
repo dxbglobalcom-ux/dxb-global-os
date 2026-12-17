@@ -13,7 +13,7 @@ import { expect } from "vitest";
 import { valueOf } from "../../chain/fixtures/looking.ts";
 import { LOGIN as INSTALLER, onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import { rolledBack, whoIs } from "../../separation/fixtures/attempts-forms.ts";
-import { ACCEPTED, asExpected, asTheOwner, rowsOf, type Act, type ReadBack, type Statement } from "../../shape/fixtures/the-owners-acts.ts";
+import { ACCEPTED, asExpected, asTheOwner, rowsOf, theSameRow, type Act, type ReadBack, type Statement } from "../../shape/fixtures/the-owners-acts.ts";
 import type { Row } from "../../shape/fixtures/the-shape.ts";
 
 export { ACCEPTED, type Act, type Row };
@@ -59,10 +59,6 @@ const refusalOf = (refusal: DatabaseError): string => `${refusal.code ?? "no SQL
 /** The commands whose rows an act is held to when it says no count: an UPDATE or a DELETE touches one. */
 const ONE_ROW_UNLESS_SAID = new Set(["UPDATE", "DELETE"]);
 
-/** One row, column for column the row it must be: the same columns, each the same value as JSON reads it. */
-const theSameRow = (read: Row, row: Row): boolean =>
-  Object.keys(read).length === Object.keys(row).length && Object.entries(row).every(([column, value]) => column in read && read[column] === value);
-
 /**
  * One statement in a savepoint of its own — the house's `tried`, but for the words of a refusal: ACCEPTED, and what it
  * did stays; or the refusal, undone. A taken statement is held to the rows it must touch — `touches`, or one for an
@@ -89,7 +85,7 @@ async function said(client: Client, statement: Statement, touches?: number): Pro
   const where = columns.map((column, at) => `t.${column} = $${at + 1}`).join(" and ");
   const read = await rowsOf(client, readBack.relation, where, Object.values(readBack.key));
   const [only] = read;
-  return read.length === 1 && only !== undefined && theSameRow(only, readBack.row) ? ACCEPTED : `${ACCEPTED}, but read back ${JSON.stringify(read)}`;
+  return read.length === 1 && only !== undefined && await theSameRow(client, only, readBack.row) ? ACCEPTED : `${ACCEPTED}, but read back ${JSON.stringify(read)}`;
 }
 
 /** Each act in order, said `<what>: <answer>`. */

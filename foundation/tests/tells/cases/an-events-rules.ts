@@ -158,7 +158,7 @@ export function anEventsRules(aCase: Step): void {
         ["an alert with no key, for the client's event", ["insert into os.alerts (id, event_id) select null, e.id from os.events e where e.client_id = $1", [client]], leftEmpty("alerts", "id")],
         [
           "the actor removed and written again under its key, in one statement",
-          ["with gone as (delete from os.principals where id = $1 returning id, kind, login, sign_in, is_ceo, agent_id) insert into os.principals (id, kind, login, sign_in, is_ceo, agent_id) select * from gone", [K(1)]],
+          ["with gone as (delete from os.principals where id = $1 returning id, kind, login, sign_in, is_ceo, agent_id, contact_id) insert into os.principals (id, kind, login, sign_in, is_ceo, agent_id, contact_id) select * from gone", [K(1)]],
           "23503 events_actor_id_fkey",
         ],
         ["the actor removed", ["delete from os.principals where id = $1", [K(1)]], "23503 events_actor_id_fkey"],

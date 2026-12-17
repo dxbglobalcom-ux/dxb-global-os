@@ -1,7 +1,7 @@
 import { expect } from "vitest";
 import { ACCEPTED, THE_GUARD, actedOut, type Act } from "../../fixed/fixtures/the-guards-road.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
-import { byKeys, rowsOf, stands } from "../../shape/fixtures/the-owners-acts.ts";
+import { byKeys, signedHere, rowsOf, stands } from "../../shape/fixtures/the-owners-acts.ts";
 import { book, grant, inserted, jobType, keysOf, maker, model, need, seatRole, slugsOf, theSeats } from "../fixtures/the-workers.ts";
 import { aJob, aJobsTable } from "./what-a-job-will-point-at.ts";
 
@@ -40,8 +40,8 @@ export function heldOnceWritten(aCase: Step): void {
     ];
     await actedOut(acts, async (owner) => {
       expect(await rowsOf(owner, JOBS, "true")).toEqual([{ job_type_id: site, book_id: K(10) }]);
-      expect(await byKeys(owner, "os.books", [K(10), K(11), K(12)])).toEqual([pinned, second, third]);
-      expect(await rowsOf(owner, "os.books", "t.job_type_id = $1 order by t.version desc limit 1", [site]), "the type's highest version, the one in force").toEqual([third]);
+      expect(await byKeys(owner, "os.books", [K(10), K(11), K(12)])).toEqual(await signedHere(owner, [pinned, second, third]));
+      expect(await rowsOf(owner, "os.books", "t.job_type_id = $1 order by t.version desc limit 1", [site]), "the type's highest version, the one in force").toEqual(await signedHere(owner, [third]));
     });
     expect(await stands(JOBS)).toBe(false);
   });
@@ -66,7 +66,7 @@ export function heldOnceWritten(aCase: Step): void {
   aCase("T1.14 held since piece 19, which holds the identity a later record names fixed once written — a tool's slug is the name its handler is registered under and a seat calls it by (§2 decision 11): a door's tool, granted to a walled seat role and named as a need by a version of a book, has its slug changed after it is written — refused, 23001, os.fn_fixed naming slug of os.tools; read back with its slug as written; the grant and the need still standing, each read back naming the tool", LOOK_MS, async () => {
     const S = theSeats(14, 11);
     const granted = grant(S.id.walled, "walled", S.id.deskRead, "door");
-    const needed = need(S.K(7), S.id.deskRead);
+    const needed = need(S.K(7), S.id.walled, S.id.deskRead);
     const acts: Act[] = [
       ...S.acts,
       ["set-up: the walled seat role given the door's tool", inserted("seat_role_tools", granted), ACCEPTED],

@@ -3,7 +3,7 @@ import { move, one, scalar } from "../../runs/fixtures/stage.ts";
 import { accept, decide, propose, type Step } from "../../memory/fixtures/doors.ts";
 import { item, named } from "../../memory/fixtures/reading.ts";
 import { born, client as addClient, mail, scene, type Scene } from "../fixtures/scene.ts";
-import { card, master, next } from "../fixtures/desk.ts";
+import { card, fillCard, master, next } from "../fixtures/desk.ts";
 
 const brand = { kind: "client-brand", key: "main", headline: "Ink", origin: "outside" };
 
@@ -102,6 +102,28 @@ async function escaped(w: Scene) {
 }
 
 export function cards(test: Step) {
+  test("D6b Names stop at the first that cannot fit even if the next one fits", 60_000, () => scene(async w => {
+    const { run } = await master(w, await born(w, mail(w)));
+    const names = ["a", "c"].map(key => ({ kind: "client-fact", key, version: 1 }));
+    for (const { key } of names) await accept(w, run, { key });
+    await accept(w, run, { ...brand, body: "x" });
+    // Measure punctuation with both short names. Escaping a control character
+    // costs six characters. Two front entries give enough room to tune the size.
+    const identity = { kind: "client-identity", key: "main", headline: "First", body: "x" + "\x01".repeat(900) };
+    await accept(w, run, identity);
+    const sample = await card(w, await next(w), "Kept of this client: 4");
+    const body = fillCard(Array.from(sample).length, 8_000);
+    await accept(w, run, { ...brand, body, replaces: 1 }, 2);
+    const full = await card(w, await next(w), "Kept of this client: 4");
+    expect(Array.from(full)).toHaveLength(8_000);
+    const { front } = JSON.parse(full);
+    expect(front.map((item: { body: string }) => item.body)).toEqual([identity.body, body]);
+    expect(JSON.parse(full)).toEqual({ front, names, more: 0 });
+    await accept(w, run, { key: "b".repeat(64) });
+    expect(JSON.parse(await card(w, await next(w), "Kept of this client: 5")))
+      .toEqual({ front, names: names.slice(0, 1), more: 2 });
+  }));
+
   test("D5 Three mirrored clients keep only their own accepted words at birth while recall moves on", 90_000,
     () => scene(mirrors));
   test("D6 Five front kinds and 51 names in byte order under both limits", 120_000, () => scene(fiftyOne));

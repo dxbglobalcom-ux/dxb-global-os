@@ -49,33 +49,33 @@
     "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
     "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
     "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
-    "foundation/tests/desk/cases/budget.ts": "86570cf422ae199ba2b0778e47a89e57e5d298f1",
+    "foundation/tests/desk/cases/budget.ts": "eeb3f30bcf19386a9a6d1b6b2ce414f76b59daa2",
     "foundation/tests/desk/cases/doors.ts": "1924794e340ecd41a36c4455bef55b15af14afc7",
     "foundation/tests/desk/cases/expired.ts": "ac34b9f365f4897d30e7398470e0c79d9b0594b7",
     "foundation/tests/desk/cases/history.ts": "d69c9be9269facdc5771908e6b594b044ecdbd5d",
     "foundation/tests/desk/cases/notes.ts": "8a6b3c762d1074bbc21e3e55fd2b372067356ea6",
-    "foundation/tests/desk/cases/pages.ts": "f2a41c7174417f6865ef5852889426742d825e39",
+    "foundation/tests/desk/cases/pages.ts": "2816cfe7be278e00a0a7bbd199367797aa189a9e",
     "foundation/tests/desk/cases/permissions.ts": "0a0349f5dd7bb4e6aebb686b647628e7b8ad4425",
     "foundation/tests/desk/cases/races-claim.ts": "3b9a1f853a920cd5ea7e0df475cae766404d5abd",
     "foundation/tests/desk/cases/races-read.ts": "698f4bfa6037934fe152254edecfa48fcd83075a",
     "foundation/tests/desk/cases/races.ts": "035f805c685a0fb61e30211499bcb41a207b9547",
     "foundation/tests/desk/cases/requests.ts": "38aaa977613a515ff1fd06efa5f9bf32b4092544",
-    "foundation/tests/desk/cases/rows-catalogue.ts": "83c1ac5d99e82e08006bc1c4b1c4b5aec5640da9",
-    "foundation/tests/desk/cases/rows.ts": "1d57d26e86d415ac86195dcdf2b96a5554082d38",
+    "foundation/tests/desk/cases/rows-catalogue.ts": "2b4032034774aa01a6565706a7e1d0340fdcacd9",
+    "foundation/tests/desk/cases/rows.ts": "b7b248487162611279b25ead30666ead9fbc0d9f",
     "foundation/tests/desk/cases/separation.ts": "5053c043545ed0e4de84d43dac94affc6749effc",
-    "foundation/tests/desk/cases/slice.ts": "e0d1895d6cb239bc7f1bdbc1cc35f733d7371baa",
+    "foundation/tests/desk/cases/slice.ts": "b9ed8f88d1127f28fb78988d6d6f4c420e86e975",
     "foundation/tests/desk/cases/validation.ts": "537cabe44e3eeba38ad26b32f49290145e392172",
     "foundation/tests/desk/cases/writers.ts": "6fa5feeae60d0d10d4018a257c2820ef1c59eb31",
     "foundation/tests/desk/fixtures/barrier.ts": "1fce3ca982672457cb663b01709b2e95c7942c8b",
-    "foundation/tests/desk/fixtures/desk.ts": "e6dc75d0923bb0567429570e2f160f81596cadde",
-    "foundation/tests/desk/fixtures/slice.ts": "51c5d406d6143bb9f4704c8d99326521775185af",
+    "foundation/tests/desk/fixtures/desk.ts": "45b6e6036bc4fcc5d5cefb41a09ae9ab725398c3",
+    "foundation/tests/desk/fixtures/slice.ts": "47ea273b152db0c92c294ecb84e44c28f991935b",
     "foundation/tests/desk/fixtures/source.ts": "f0631f56fa530a47adf772e11d84472045bb7db2",
     "foundation/tests/desk/on-a-fresh-instance.test.ts": "2ae14758cc9ef556bd2ef7a08332373e7ebc675a",
-    "foundation/tests/desk/very-large-desk.test.ts": "c342df7409e82fc5f648aef067f60804a8fcfc33",
+    "foundation/tests/desk/very-large-desk.test.ts": "0bb6024cd122372a451849b9bd33c93215d819b4",
     "foundation/tests/desk/without-the-bench.test.ts": "1c03b57b5698c4177ef0a435af51f2d3a9cbb38f",
     "foundation/tests/fixed/fixtures/one-row-of-each.ts": "f56cc77b3c5e88e781b8f43829eaa117f3fbb01c",
     "foundation/tests/fixed/fixtures/reading-the-catalogue.ts": "41252cc9b5fc98d68090ebeb7e191f031929e6c4",
-    "foundation/tests/fixed/fixtures/the-guards-road.ts": "2b1c942fe30b666d572db4c25358f91f8138cd8d",
+    "foundation/tests/fixed/fixtures/the-guards-road.ts": "eeb74ede2d7058c629d72e90de279a7a48b373ed",
     "foundation/tests/fixed/fixtures/the-root.ts": "f4dfafb970a08ea62920a158c77d0f519490e5af",
     "foundation/tests/identity/fixtures/the-baseline.ts": "d5ae08a02ba6c9977b161938f0cdfb677ad05222",
     "foundation/tests/identity/fixtures/the-decision.ts": "26d50f82c80b3b4e829a4e44a14370835c24324c",
@@ -83,10 +83,10 @@
     "foundation/tests/identity/fixtures/the-start-up-list.ts": "430b1a8c28025c402aaaf03aa8d9dc5a066c4e6e",
     "foundation/tests/identity/fixtures/the-topic-clients.ts": "e12589ba9fbe70353021e15c11a832bd43a7760b",
     "foundation/tests/law/fixtures/evidence.ts": "3aea214122c238534cd59851c29cda5a0ddab201",
-    "foundation/tests/law/fixtures/moves.ts": "88eb20bce6a207cc00447083afe455dabb65cff5",
+    "foundation/tests/law/fixtures/moves.ts": "7e30f190dd6dd77e34efb3a783b6b199fb5796dc",
     "foundation/tests/law/fixtures/owner-run.ts": "30c5c9ecaf5419896193b3e83a295e0d15012692",
     "foundation/tests/law/fixtures/source.ts": "ba20dd8ec1805f2c6a76ccfef83c0d4e2cde8a99",
-    "foundation/tests/law/fixtures/work.ts": "07713b6587b1f73ce478959cb92882fa6ae4b1d6",
+    "foundation/tests/law/fixtures/work.ts": "ed9a69f2b4ea5c0d9a3a5645a1424edd3d722402",
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
     "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
@@ -99,7 +99,7 @@
     "foundation/tests/runs/fixtures/explanation.ts": "3f5c84f0688ca36684da6bb501514cc2e5477da7",
     "foundation/tests/runs/fixtures/instance.ts": "155ad88cb0d6cf02dac06962f8161fbea48690d5",
     "foundation/tests/runs/fixtures/source.ts": "d833ebfa1da8b2a61debde5a05c9e5c3abc404f5",
-    "foundation/tests/runs/fixtures/stage.ts": "c4de2f4012d9d81cd04fc9c1a8e7832b4f6e01ae",
+    "foundation/tests/runs/fixtures/stage.ts": "a62850335b1a230fbdde64ed0bebc64695f8b91c",
     "foundation/tests/separation/fixtures/attempts-catalogue.ts": "c5101873e1d89412a228ea2fe90c15f6175e2682",
     "foundation/tests/separation/fixtures/attempts-cells.ts": "8e0074a29139d69404fa66ae7ee81d65185a45b3",
     "foundation/tests/separation/fixtures/attempts-classes.ts": "032db1d9ed00eaaeb739952c10c3af771ad04cbd",
@@ -112,19 +112,19 @@
     "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
     "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
     "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
-    "foundation/tests/shape/fixtures/the-owners-acts.ts": "d1440ad01b1d10681abd71343643af5befab74b5",
+    "foundation/tests/shape/fixtures/the-owners-acts.ts": "7f362e7dfa51195be6f21855b00245a56e38779a",
     "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
     "foundation/tests/shape/fixtures/the-shape.ts": "b086471f67eb4fea79c222bb06638e2334ad909a",
-    "foundation/tests/snapshot/fixtures/changes.ts": "b3615d1ac8407650309639e3494af6709f593602",
+    "foundation/tests/snapshot/fixtures/changes.ts": "f3d0b7bab3ed01ab2c32447f350921306279bc79",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "61106aff98e91756197d5acbcd339645dd944f00",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "06645c3c731527057c472e6cb08a5acceb7799d1",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
-    "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "7a485a0f431784f8c0daafbafdd1cbde0c5c7e31",
+    "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "2d46fcfbff529c48d3c1c88f6030c200b24f9ddd",
     "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
-    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "55e1487c73e728e2b79e737a840b36f684db6391",
-    "foundation/tests/workers/fixtures/the-workers.ts": "b0210826057562f7c02b2d0be71ed17795bce3ee",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "9b60eacfd462d8b387e32ef22728558599b7a2c3",
+    "foundation/tests/workers/fixtures/the-workers.ts": "0b7262594868079374ec47253bcc67c2099c6ba0",
     "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
     "pnpm-lock.yaml": "13238157cfea59be323e9737ee344eb404d24d49",
     "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
@@ -1098,7 +1098,7 @@
       "suite": [
         "piece 22 — the desk"
       ],
-      "name": "R Columns, generated fields, identity, three partial indexes and always-on keepers",
+      "name": "R Columns, generated fields, identity, five partial indexes and always-on keepers",
       "count": 1
     },
     {
@@ -1155,6 +1155,14 @@
         "piece 22 — the desk"
       ],
       "name": "R brief with and without part, run, body and closing successor",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/desk/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 22 — the desk"
+      ],
+      "name": "R card with and without part, run, body and closing successor",
       "count": 1
     },
     {
@@ -1234,6 +1242,14 @@
       "suite": [
         "piece 22 — the desk"
       ],
+      "name": "R terms with and without part, run, body and closing successor",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/desk/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 22 — the desk"
+      ],
       "name": "R why — Unicode edges, controls, joined emoji and visibility",
       "count": 1
     },
@@ -1306,7 +1322,7 @@
       "suite": [
         "piece 22 — the desk"
       ],
-      "name": "S All twelve sections in order, live lines, direct needs and inputs in spec order",
+      "name": "S All fourteen sections in order, live lines, direct needs and inputs in spec order",
       "count": 1
     },
     {
@@ -1322,7 +1338,7 @@
       "suite": [
         "piece 22 — the desk"
       ],
-      "name": "S An older check yields exactly the room of the newest twenty-five",
+      "name": "S An older check yields exactly the room of the newest twenty-three",
       "count": 1
     },
     {
@@ -1747,6 +1763,14 @@
         "piece 22 — a very large desk"
       ],
       "name": "S Five hundred needs, three spec sizes, 20 to 30 checks and every omission recovered",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/desk/very-large-desk.test.ts",
+      "suite": [
+        "piece 22 — a very large desk"
+      ],
+      "name": "S The tenth slice and open-item page in one session stay within three times the initial median and under five seconds",
       "count": 1
     },
     {

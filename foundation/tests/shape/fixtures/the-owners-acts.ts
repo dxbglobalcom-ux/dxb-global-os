@@ -51,9 +51,21 @@ async function underTheKey(client: Client, { relation, key }: ReadBack): Promise
   return rowsOf(client, relation, where, Object.values(key));
 }
 
+/** File 20 gives books a default that names the transaction, even in a savepoint. */
+export const signingTransaction = Symbol("the signing transaction");
+type Row = Readonly<Record<string, unknown>>;
+
+// xid8 is a string in to_jsonb. Ask the transaction, never the inserted row.
+export async function signedHere(client: Client, rows: readonly Row[]): Promise<Row[]> {
+  const { rows: [{ xid }] } = await client.query<{ xid: string }>("select pg_catalog.pg_current_xact_id()::text as xid");
+  return rows.map((row) => row.signed_in === signingTransaction ? { ...row, signed_in: xid } : row);
+}
+
 /** One row, column for column the same as the row it must be: the same columns, each the same value as JSON reads it. */
-const theSameRow = (read: Readonly<Record<string, unknown>>, row: Readonly<Record<string, unknown>>): boolean =>
-  Object.keys(read).length === Object.keys(row).length && Object.entries(row).every(([column, value]) => column in read && read[column] === value);
+export async function theSameRow(client: Client, read: Row, expected: Row): Promise<boolean> {
+  const row = expected.signed_in === signingTransaction ? (await signedHere(client, [expected]))[0] : expected;
+  return Object.keys(read).length === Object.keys(row).length && Object.entries(row).every(([column, value]) => column in read && read[column] === value);
+}
 
 /**
  * One statement in a savepoint of its own: ACCEPTED, and what it did stays; or the server's refusal, undone. A taken
@@ -81,7 +93,7 @@ export async function tried(client: Client, statement: Statement, touches?: numb
   if (readBack === undefined) return ACCEPTED;
   const read = await underTheKey(client, readBack);
   const [only] = read;
-  return read.length === 1 && only !== undefined && theSameRow(only, readBack.row) ? ACCEPTED : `${ACCEPTED}, but read back ${JSON.stringify(read)}`;
+  return read.length === 1 && only !== undefined && await theSameRow(client, only, readBack.row) ? ACCEPTED : `${ACCEPTED}, but read back ${JSON.stringify(read)}`;
 }
 
 /** Each act in order, said `<what>: <answer>`. */

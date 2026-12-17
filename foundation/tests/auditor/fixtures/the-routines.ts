@@ -1,7 +1,7 @@
-/** A function of the three schemas: its name, its bare name as a refusal names it, its argument types. All thirty-eight are os_owner's. */
+/** A function of the three schemas: its name, its bare name as a refusal names it, its argument types. All forty-four are os_owner's. */
 export type Routine = { name: string; bare: string; args: readonly string[] };
 
-/** The thirty-eight functions (real.snapshot.txt, `function` lines): only input arguments belong to the signature. */
+/** The forty-four functions (real.snapshot.txt, `function` lines): only input arguments belong to the signature. */
 export const FUNCTIONS: readonly Routine[] = [
   { name: "os.attempt_end", bare: "attempt_end", args: ["uuid", "text", "text", "bigint", "bigint", "bigint", "bigint", "numeric", "text"] },
   { name: "os.attempt_start", bare: "attempt_start", args: ["uuid", "uuid", "uuid"] },
@@ -15,6 +15,8 @@ export const FUNCTIONS: readonly Routine[] = [
   { name: "os.engine_start", bare: "engine_start", args: [] },
   { name: "os.engine_sweep", bare: "engine_sweep", args: ["bigint"] },
   { name: "os.fn_actor", bare: "fn_actor", args: [] },
+  { name: "os.fn_book_signed", bare: "fn_book_signed", args: [] },
+  { name: "os.fn_client_card", bare: "fn_client_card", args: ["uuid", "uuid"] },
   { name: "os.fn_desk_write", bare: "fn_desk_write", args: ["uuid", "uuid", "uuid", "uuid", "uuid", "text", "uuid", "text", "text", "integer", "boolean", "integer[]", "text[]", "text[]"] },
   { name: "os.fn_event", bare: "fn_event", args: ["text", "uuid", "uuid", "uuid", "uuid", "uuid", "uuid", "jsonb", "boolean"] },
   { name: "os.fn_fixed", bare: "fn_fixed", args: [] },
@@ -25,13 +27,17 @@ export const FUNCTIONS: readonly Routine[] = [
   { name: "os.fn_memory_in_force", bare: "fn_memory_in_force", args: ["uuid", "uuid", "text", "text"] },
   { name: "os.fn_memory_last", bare: "fn_memory_last", args: ["uuid", "uuid", "text", "text"] },
   { name: "os.fn_moved", bare: "fn_moved", args: [] },
+  { name: "os.fn_needs_unmet", bare: "fn_needs_unmet", args: ["uuid"] },
+  { name: "os.fn_part_open", bare: "fn_part_open", args: ["uuid", "uuid", "uuid", "text", "text", "text", "text", "boolean", "text", "uuid", "uuid", "integer", "uuid[]", "uuid[]"] },
   { name: "os.fn_run_may_act", bare: "fn_run_may_act", args: ["uuid"] },
   { name: "os.fn_run_over", bare: "fn_run_over", args: ["uuid", "text"] },
+  { name: "os.job_open", bare: "job_open", args: ["uuid", "uuid", "text", "uuid", "uuid", "uuid", "uuid", "uuid", "uuid", "text", "text", "timestamp with time zone", "text", "text", "text", "text", "text", "text", "timestamp with time zone", "text", "text[]"] },
   { name: "os.job_transition", bare: "job_transition", args: ["uuid", "text", "uuid", "text", "uuid"] },
   { name: "os.liveness_beat", bare: "liveness_beat", args: [] },
   { name: "os.memory_decide", bare: "memory_decide", args: ["uuid", "boolean", "text"] },
   { name: "os.memory_propose", bare: "memory_propose", args: ["uuid", "uuid", "text", "text", "integer", "boolean", "text", "text", "text", "integer"] },
   { name: "os.memory_recall", bare: "memory_recall", args: ["uuid", "text", "text", "text"] },
+  { name: "os.needs_sweep", bare: "needs_sweep", args: [] },
   { name: "os.part_transition", bare: "part_transition", args: ["uuid", "text", "uuid", "uuid"] },
   { name: "os.run_claim", bare: "run_claim", args: ["text", "bigint"] },
   { name: "os.run_end", bare: "run_end", args: ["uuid", "text"] },
@@ -53,8 +59,9 @@ const ALLOWED = "allowed";
  * os.fn_actor takes none: said in the installer's session become os_owner, it answers the principal of the session's
  * login, postgres, which has none — NULL, no refusal. os.fn_is_ceo takes none either and asks os.fn_actor of the same
  * session: nobody, so false — no refusal (piece 16). Piece 19's writer and look refuse an empty argument by name; its
- * two guards and piece 20's third can be called only as triggers. With no actor, memory_decide refuses
- * before judging its arguments. fn_looks_secret returns false for a NULL input.
+ * two guards, piece 20's third and piece 24's fourth can be called only as triggers. With no actor, memory_decide refuses
+ * before judging its arguments. fn_looks_secret returns false for a NULL input. A NULL book asks for every unmet need.
+ * needs_sweep asks for the session's principal even with no waiting jobs.
  */
 export const ITS_OWN_ANSWER: Readonly<Record<string, string>> = {
   "os.attempt_end": "22023 os.attempt_end: name an attempt and a valid outcome",
@@ -69,6 +76,8 @@ export const ITS_OWN_ANSWER: Readonly<Record<string, string>> = {
   "os.engine_start": "42501 os.engine_start: the session has no principal",
   "os.engine_sweep": "22023 os.engine_sweep: name an engine life",
   "os.fn_actor": ALLOWED,
+  "os.fn_book_signed": "0A000 trigger functions can only be called as triggers",
+  "os.fn_client_card": "22023 os.fn_client_card: name a company and its client",
   "os.fn_desk_write": "22023 os.fn_desk_write: name a job, an actor and the right parts for this entry",
   "os.fn_event": "22023 os.fn_event: an event names its type",
   "os.fn_fixed": "0A000 trigger functions can only be called as triggers",
@@ -79,13 +88,17 @@ export const ITS_OWN_ANSWER: Readonly<Record<string, string>> = {
   "os.fn_memory_in_force": "22023 os.fn_memory_in_force: give a company and either both parts of a name or neither",
   "os.fn_memory_last": "22023 os.fn_memory_last: give a company and either both parts of a name or neither",
   "os.fn_moved": "0A000 trigger functions can only be called as triggers",
+  "os.fn_needs_unmet": ALLOWED,
+  "os.fn_part_open": "22023 os.fn_part_open: give a job, actor and valid part instructions",
   "os.fn_run_may_act": "22023 os.fn_run_may_act: name a run",
   "os.fn_run_over": "22023 os.fn_run_over: name a run and a valid outcome",
+  "os.job_open": "22023 os.job_open: give the arguments required for this way of opening a job",
   "os.job_transition": "22023 os.job_transition: name a job, a valid status and an actor",
   "os.liveness_beat": "P0002 liveness_beat: the login postgres has no row in os.liveness",
   "os.memory_decide": "42501 os.memory_decide: only the CEO may decide",
   "os.memory_propose": "22023 os.memory_propose: give a run, request, kind, key, version, withdrawal choice, origin and desk number",
   "os.memory_recall": "22023 os.memory_recall: give a run and either an exact name or a list request",
+  "os.needs_sweep": "42501 os.needs_sweep: the session has no principal",
   "os.part_transition": "22023 os.part_transition: name a part, a valid status and an actor",
   "os.run_claim": "22023 os.run_claim: name a valid lane and an engine life",
   "os.run_end": "22023 os.run_end: name a run and a valid worker outcome",
@@ -100,10 +113,11 @@ export const ITS_OWN_ANSWER: Readonly<Record<string, string>> = {
 /**
  * Where the owner's DROP of a function is refused too: a policy names it. The broadcast's read rule on realtime.messages
  * asks os.fn_is_ceo() since the ninth file (piece 16; measured on the bench 2026-12-08: the owner's drop → 2BP01, the
- * policy os_broadcast_read depends on it); and all three guards, on which the triggers rest. Every
+ * policy os_broadcast_read depends on it); and all four guards, on which the triggers rest. Every
  * other function its owner drops.
  */
 export const ITS_OWN_DROP: Readonly<Record<string, string>> = {
+  "os.fn_book_signed": "2BP01 cannot drop function os.fn_book_signed() because other objects depend on it",
   "os.fn_fixed": "2BP01 cannot drop function os.fn_fixed() because other objects depend on it",
   "os.fn_is_ceo": "2BP01 cannot drop function os.fn_is_ceo() because other objects depend on it",
   "os.fn_keep": "2BP01 cannot drop function os.fn_keep() because other objects depend on it",

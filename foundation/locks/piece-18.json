@@ -51,7 +51,7 @@
     "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
     "foundation/tests/fixed/fixtures/one-row-of-each.ts": "f56cc77b3c5e88e781b8f43829eaa117f3fbb01c",
     "foundation/tests/fixed/fixtures/reading-the-catalogue.ts": "41252cc9b5fc98d68090ebeb7e191f031929e6c4",
-    "foundation/tests/fixed/fixtures/the-guards-road.ts": "2b1c942fe30b666d572db4c25358f91f8138cd8d",
+    "foundation/tests/fixed/fixtures/the-guards-road.ts": "eeb74ede2d7058c629d72e90de279a7a48b373ed",
     "foundation/tests/fixed/fixtures/the-root.ts": "f4dfafb970a08ea62920a158c77d0f519490e5af",
     "foundation/tests/identity/fixtures/the-baseline.ts": "d5ae08a02ba6c9977b161938f0cdfb677ad05222",
     "foundation/tests/identity/fixtures/the-decision.ts": "26d50f82c80b3b4e829a4e44a14370835c24324c",
@@ -61,12 +61,19 @@
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
     "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
-    "foundation/tests/principals/expected/real.clean.rows.txt": "7924b4d5e34fd3f653271aaf3da51293f55903f0",
-    "foundation/tests/principals/expected/real.upgrade.difference.txt": "490e4c68a7083b735bfe75fb0f97957383d3fc1a",
-    "foundation/tests/principals/expected/real.upgraded.rows.txt": "2fe44beb8ac34e5fcdbcedaeeba9d2f96828fdf1",
+    "foundation/tests/passes/fixtures/a-role-of-its-own.ts": "3673c52e2de5c87fe6d759db26b0b309abf0c843",
+    "foundation/tests/passes/fixtures/looking-at-os.ts": "f0b4d4a6fd1de625ffdf6a8235fb2a9d5605ff5a",
+    "foundation/tests/passes/fixtures/outcomes.ts": "05805276464a4be0d15a1db3a24c2bcd40e37602",
+    "foundation/tests/passes/fixtures/pass-files.ts": "14dd9351e612c696ccf11988bf21bd90a1a45fa7",
+    "foundation/tests/passes/fixtures/passes-on-disk.ts": "6f451c09d1ab18fbc07a8cf472bed43df58a8d94",
+    "foundation/tests/passes/fixtures/standing.ts": "1d3fae2df51f20763bccbed9a82e8ed8be99e392",
+    "foundation/tests/passes/fixtures/the-statements-of-a-file.ts": "29b62f49f9a0956623258b25cdae20426ea89714",
+    "foundation/tests/principals/expected/real.clean.rows.txt": "5ffff045ba8fddd868cb8449ae429bcf6b181118",
+    "foundation/tests/principals/expected/real.upgrade.difference.txt": "9fb3a94152a2233334c9acbc929a2eface6dcb02",
+    "foundation/tests/principals/expected/real.upgraded.rows.txt": "f01678d246fe150d8b95d51f92c4f0fc554260f1",
     "foundation/tests/principals/fixtures/the-claims.ts": "3e2990e68e37a48a1c0a9556587a122b0305d7a7",
     "foundation/tests/principals/fixtures/the-comparison.ts": "6ddb45db3a67ee96e6ab4098bf5b44df01315761",
-    "foundation/tests/principals/fixtures/the-principals.ts": "862f7e9c47741b52f8d36f2d992a4d282a1d51d0",
+    "foundation/tests/principals/fixtures/the-principals.ts": "2091807cda30d27b0ec720aef7f3bb4d1fda16a3",
     "foundation/tests/principals/fixtures/the-runs.ts": "aa1fd49de877e338d9a2946dacdf2845633152be",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
@@ -87,55 +94,69 @@
     "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
     "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
     "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
-    "foundation/tests/shape/fixtures/the-owners-acts.ts": "d1440ad01b1d10681abd71343643af5befab74b5",
+    "foundation/tests/shape/fixtures/the-owners-acts.ts": "7f362e7dfa51195be6f21855b00245a56e38779a",
     "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
     "foundation/tests/shape/fixtures/the-shape.ts": "b086471f67eb4fea79c222bb06638e2334ad909a",
-    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "eb78718e118d9eda2f5a2dac7f0730e99e0e723d",
-    "foundation/tests/snapshot/expected/real.snapshot.txt": "af654b042effb4cac847ffdf6655eea29b479057",
-    "foundation/tests/snapshot/fixtures/changes.ts": "b3615d1ac8407650309639e3494af6709f593602",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "f17e9736f2ec8ca4cdb4dd8172b2e15cdfd0f10c",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "8102ca2a1b0f6fbc59a3f3524db5d5ad60859c93",
+    "foundation/tests/snapshot/fixtures/changes.ts": "f3d0b7bab3ed01ab2c32447f350921306279bc79",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "61106aff98e91756197d5acbcd339645dd944f00",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "06645c3c731527057c472e6cb08a5acceb7799d1",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
+    "foundation/tests/tells/fixtures/at-file-16/event_types.json": "4cf9dbc325acb6cdd0b5dc3c8f67c8d7ffa7e127",
+    "foundation/tests/tells/fixtures/at-file-16/fn_event.sql": "38dd0138521b4d5110c05415c51065c8777baeff",
+    "foundation/tests/tells/fixtures/at-file-16/fn_look.sql": "3ec63890904432e5ee1e71dc1f58bfe458877214",
+    "foundation/tests/tells/fixtures/at-file-16/job_transition.sql": "a35fee5e973d2cb81c442a3c1078a466493f1560",
+    "foundation/tests/tells/fixtures/at-file-16/part_transition.sql": "ae09e887705c29df2d1f5f2bae5bb36a3b226ff7",
+    "foundation/tests/tells/fixtures/before-memory.ts": "f25a0866cf749f735caf09b5597c678d20b17c4c",
+    "foundation/tests/tells/fixtures/reading-a-function-file.ts": "3bb6ec6862459e4c7b02ac764af883b22eeccd46",
+    "foundation/tests/tells/fixtures/the-catalogue.ts": "be256f861d0a818b516332aba13bb23a742fc7bd",
+    "foundation/tests/tells/fixtures/the-keeper.ts": "88a81c6b1a92d2f7a5b5412a078440fed38f5f60",
+    "foundation/tests/tells/fixtures/the-looks.ts": "92766f5d124e553219798e7e2054af36229ed853",
+    "foundation/tests/tells/fixtures/the-root.ts": "bdce158fbe3d24d16f67a436f2a9fb63c13fd996",
+    "foundation/tests/tells/fixtures/the-rows.ts": "5d98e49cbd66f4d72d9961387fa7619b8b5cd6ac",
+    "foundation/tests/tells/fixtures/the-upgrade.ts": "de020e4d0cb93828ec825affc8a2795e3a57f663",
+    "foundation/tests/tells/fixtures/the-writer.ts": "c7ddf76c9cbd8a0b1e8d23ca22844c56154dd15d",
     "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "b5c0219398c506127e4573a8d797ce9ec3cd560a",
     "foundation/tests/upgrade/fixtures/a-repository.ts": "7f008d2f08401a310932b7e1359aa5f7bd9310d6",
     "foundation/tests/upgrade/fixtures/rows.sql": "a7cd48dcf6c6cd90cd21415e38d833edaf300c20",
-    "foundation/tests/upgrade/fixtures/the-roots.ts": "1630322578847c96a6d58134327a498290369142",
+    "foundation/tests/upgrade/fixtures/the-roots.ts": "55d0e4e03fcb5b2e2d646ca967b89bb45de77d52",
     "foundation/tests/upgrade/fixtures/the-rows-form.ts": "6ff045f60d8662aa57f0454d1e91da9952f2e0ca",
     "foundation/tests/upgrade/fixtures/the-rows-given.ts": "4dec541124a03736e3e7329d7aa215cb645385c7",
     "foundation/tests/upgrade/fixtures/the-rows.ts": "9697bd9194148028963f1c0163ff60f16e4f3b53",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
-    "foundation/tests/workers/a-check-that-judges-no-standing-row-on-a-fresh-instance.test.ts": "e4877d7f5a853abc7a635f76fbceebf4e5386f0d",
+    "foundation/tests/workers/a-check-that-judges-no-standing-row-on-a-fresh-instance.test.ts": "340814fcd0e5624787bf9976074250a95a7c8249",
     "foundation/tests/workers/a-rule-a-standing-row-breaks-on-a-fresh-instance.test.ts": "6691410eae4b87a9333a01675be7b52c41c055f1",
     "foundation/tests/workers/cases/no-session-is-answered-an-agents-row.ts": "9d99a6125cc420cae2178881dec5c98aabf13c28",
     "foundation/tests/workers/cases/nobody-but-the-owner-over-every-login.ts": "5c8be67a21217fc96b3a210f2198a65b54043350",
     "foundation/tests/workers/cases/nobody-but-the-owner.ts": "59353b680d9bd0e7916b3bfffe2a30fa8d65a77c",
-    "foundation/tests/workers/cases/the-agents-principal.ts": "6307c12a93fd0fa261596315e8a47520a8ee21be",
+    "foundation/tests/workers/cases/the-agents-principal.ts": "e0bd097e3ffc9dcaeec2721c7a62c3971957c4e7",
     "foundation/tests/workers/cases/the-agents.ts": "0ea87b83891b4d1add94516044ee9cc226642019",
-    "foundation/tests/workers/cases/the-books.ts": "4d2a4258da1587654f338b4463ae7f504216d04c",
+    "foundation/tests/workers/cases/the-books.ts": "54a0c305a6871917d20e01dd54b4f69c387e9174",
     "foundation/tests/workers/cases/the-departments.ts": "a8d9695769e52848a840172df0e37b4eaaad4f44",
-    "foundation/tests/workers/cases/the-empty-columns-and-the-doubles.ts": "264e94a16cae35bb08867ac08f4f431fcb836d83",
-    "foundation/tests/workers/cases/the-grants.ts": "87ca833316823338f769eea29dad270d34beaa5a",
+    "foundation/tests/workers/cases/the-empty-columns-and-the-doubles.ts": "60f7a35f50a57f5417be01072321394daf8abc5e",
+    "foundation/tests/workers/cases/the-grants.ts": "b8800e9169190e0ac85251252296136c966f11bb",
     "foundation/tests/workers/cases/the-job-types.ts": "43a1fc925afc6f3e3f111176be7860f3aa8c8ee0",
     "foundation/tests/workers/cases/the-register.ts": "ba8f5a791558d14ee7a16fa7b5dc633f3985244e",
     "foundation/tests/workers/cases/the-road-to-file-eleven.ts": "4cb69ac38d17f5660bd9783ca52911fa18a811af",
     "foundation/tests/workers/cases/the-seat-roles.ts": "37b9e16db13fce02d85cb39209a2665b214a5978",
     "foundation/tests/workers/cases/the-tools.ts": "214952e4899d5170ff364d9dd5946cdd80ca59ca",
-    "foundation/tests/workers/cases/what-a-book-needs.ts": "163094d4a4cab230b5c87ab2747d5f8dd16f3922",
-    "foundation/tests/workers/cases/what-a-job-will-point-at.ts": "98abce6ad548e90a60e20d9ac7bdc9bd900f2bd4",
+    "foundation/tests/workers/cases/what-a-book-needs.ts": "a9eb80394d799f86195e50adee65540684c840ac",
+    "foundation/tests/workers/cases/what-a-job-will-point-at.ts": "57ebe86d043474044b1d76b22e7b9925928a47b1",
     "foundation/tests/workers/cases/what-a-part-will-point-at.ts": "0d7b9fb2440fe96c5249cf8cc380f61d458f7f71",
-    "foundation/tests/workers/cases/what-stays-open-once-written.ts": "23a66e033ad6e15b2e38c844674871f151a7b1f7",
-    "foundation/tests/workers/cases/what-stays-open.ts": "8a2becec714b94a49558276174cd4933191944b8",
+    "foundation/tests/workers/cases/what-stays-open-once-written.ts": "2b915e1add516d6908361d371628eb9d4a003a17",
+    "foundation/tests/workers/cases/what-stays-open.ts": "7653f7579e0a51e8160c614ab228b4e29aa14f92",
     "foundation/tests/workers/expected/the-chain-at-file-11.snapshot.txt": "08de20c5b3ff07ffe51ec8e061f83abdd911906d",
-    "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "7a485a0f431784f8c0daafbafdd1cbde0c5c7e31",
+    "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "2d46fcfbff529c48d3c1c88f6030c200b24f9ddd",
     "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
-    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "55e1487c73e728e2b79e737a840b36f684db6391",
-    "foundation/tests/workers/fixtures/the-workers.ts": "b0210826057562f7c02b2d0be71ed17795bce3ee",
-    "foundation/tests/workers/the-agents-principal-on-a-fresh-instance.test.ts": "dc802231a1804547563f67156f044d1d40fcd995",
-    "foundation/tests/workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts": "c808930b28e921634bdfe67befc7a72b6ed4a1a0",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "9b60eacfd462d8b387e32ef22728558599b7a2c3",
+    "foundation/tests/workers/fixtures/the-workers.ts": "0b7262594868079374ec47253bcc67c2099c6ba0",
+    "foundation/tests/workers/the-agents-principal-on-a-fresh-instance.test.ts": "50dbe19c4260f20344328434bcaf97f3d792bbdb",
+    "foundation/tests/workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts": "f80af595308acdebeb8fbe6f29cc326459e0a231",
     "foundation/tests/workers/the-menu-and-the-register-on-a-fresh-instance.test.ts": "2252a34b13a68a0c2fff682eb24827821b4f59f2",
-    "foundation/tests/workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts": "42cd28e47e828cf9b809790be57a0f70b01acd8f",
-    "foundation/tests/workers/the-rows-that-stand-without-the-bench.test.ts": "3742881f7b6c89ee4ee9987129626cf362e5f4da",
+    "foundation/tests/workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts": "4fe932d5c5bdbc78c74a732c9c8290567541b6bf",
+    "foundation/tests/workers/the-rows-that-stand-without-the-bench.test.ts": "1d09e04e9a374ba06593fd7341da8bcaf9a380f5",
     "foundation/tests/workers/who-works-on-a-fresh-instance.test.ts": "6f7d259650b7a5e5462e1ae25d2b8330ec8be4f2",
     "foundation/tests/workers/without-the-bench.test.ts": "dd7bc8bf465a06e8dad0cd0d7f27e1b267395da9",
     "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
@@ -157,23 +178,23 @@
     {
       "file": "foundation/tests/workers/a-check-that-judges-no-standing-row-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot is red at that check's line"
+        "piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot shows the invalid check before 0020 replaces it"
       ],
-      "name": "T3 red twin two: a copy of the whole root — every file of db/, in a temporary directory — whose 0012 differs from the true file in ONE place, its line 90: the rewritten check is added not valid (  end) not valid;); chain up --root <the copy> → CHAIN_GREEN applied=8 standing=19 functions=33 reference=5, exit 0 — the chain alone does not see it",
+      "name": "T3 red twin two. File 20 replaces the invalid check. The snapshot differs from the real chain only at ledger line 12",
       "count": 1
     },
     {
       "file": "foundation/tests/workers/a-check-that-judges-no-standing-row-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot is red at that check's line"
+        "piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot shows the invalid check before 0020 replaces it"
       ],
-      "name": "T3 red twin two: snapshot --check foundation/tests/snapshot/expected/real.snapshot.txt is red — SNAPSHOT_RED expected_only=2 database_only=2, exit 1 — by two pairs of lines, each line whole: principals_stands_for_check's, the committed one validated t, the database's validated f and its definition ending NOT VALID; and ledger line 12, the committed one with the true 0012's hash, the database's with the copy's",
+      "name": "T3 red twin two. The chain accepts the copy of 0012. At file 19 the snapshot still says NOT VALID and names the copy's hash",
       "count": 1
     },
     {
       "file": "foundation/tests/workers/a-check-that-judges-no-standing-row-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot is red at that check's line"
+        "piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot shows the invalid check before 0020 replaces it"
       ],
       "name": "T3 red twin two: the rows are kept, as on the true road — rows --kept <the rows' text taken at file 11> → ROWS_KEPT rows=11 sequences=0, exit 0, and nothing else: no row tells the copy from the true files",
       "count": 1
@@ -181,7 +202,7 @@
     {
       "file": "foundation/tests/workers/a-check-that-judges-no-standing-row-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot is red at that check's line"
+        "piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot shows the invalid check before 0020 replaces it"
       ],
       "name": "T3 the chain as it stood at file 11: chain up --root <its eleven schema files, four function files and three vocabulary files, each listed by name, read from db/> → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3, exit 0; the bench's stack says its API address and keys, and the data API serves the schema os — waited for, 30000 ms at most; logins → LOGINS_SET logins=4; ceo → CEO_BOUND sign_in=<uuid> sysid=<the instance's>, exit 0 — the CEO's row bound by the install step",
       "count": 1
@@ -189,7 +210,7 @@
     {
       "file": "foundation/tests/workers/a-check-that-judges-no-standing-row-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot is red at that check's line"
+        "piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot shows the invalid check before 0020 replaces it"
       ],
       "name": "T3 the rows that stand before the change: a second human's row — no login, a sign-in of the case's own, not the CEO, five columns as the table has them at file 11 — written and committed by the case, read back whole; the six rows read each by its own key, each whole: the five as 0008 seeded them, the CEO's with the sign-in the install bound (said <bound>), and the second human's, none with an agent; rows → the rows' text at file 11, exit 0: its eleven rows — the holding's, the three resident processes', the six principals', the clock's version — his sign-in said <bound>; kept for rows --kept in a file of a temporary directory. The second human's row is left standing: the instance is the file's own, and is removed with it",
       "count": 1
@@ -197,7 +218,7 @@
     {
       "file": "foundation/tests/workers/a-check-that-judges-no-standing-row-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot is red at that check's line"
+        "piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot shows the invalid check before 0020 replaces it"
       ],
       "name": "down → INSTANCE_DOWN",
       "count": 1
@@ -205,7 +226,7 @@
     {
       "file": "foundation/tests/workers/a-check-that-judges-no-standing-row-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot is red at that check's line"
+        "piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot shows the invalid check before 0020 replaces it"
       ],
       "name": "fresh makes an instance: INSTANCE_UP, listed",
       "count": 1
@@ -263,7 +284,7 @@
       "suite": [
         "piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it"
       ],
-      "name": "T3 red twin one, after the true files: the snapshot equals today's committed text — snapshot --check foundation/tests/snapshot/expected/real.snapshot.txt → SNAPSHOT_EQUAL lines=4412, exit 0, and nothing else",
+      "name": "T3 red twin one, after the true files: the snapshot equals today's committed text — snapshot --check foundation/tests/snapshot/expected/real.snapshot.txt → SNAPSHOT_EQUAL lines=5249, exit 0, and nothing else",
       "count": 1
     },
     {
@@ -279,7 +300,7 @@
       "suite": [
         "piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it"
       ],
-      "name": "T3 red twin one, then the true files go up over it: chain up (the repository's db/, no --root) → CHAIN_GREEN applied=8 standing=19 functions=33 reference=5, exit 0",
+      "name": "T3 red twin one, then the true files go up over it: chain up (the repository's db/, no --root) → CHAIN_GREEN applied=9 standing=20 functions=39 reference=5, exit 0",
       "count": 1
     },
     {
@@ -351,7 +372,7 @@
       "suite": [
         "piece 18 — the agent's principal, on a fresh instance: the seeded rows as they stand, an agent's principal and the rule that admits it, and no session answered an agent's row"
       ],
-      "name": "T1.7 someone outside is still refused, with and without an agent (23514 principals_stands_for_check); an agent a principal stands for cannot be removed (23503 principals_agent_id_fkey); an agent's principal cannot be the CEO — flagged so at its making, or afterwards (23514 principals_ceo_check) — the agent and its principal read back as written",
+      "name": "T1.7 since piece 24 a contact alone admits an external principal. An external row without a contact or with an agent is refused (23514 principals_stands_for_check); an agent a principal stands for cannot be removed (23503 principals_agent_id_fkey); an agent's principal cannot be the CEO — flagged so at its making, or afterwards (23514 principals_ceo_check) — the agent and its principal read back as written",
       "count": 1
     },
     {
@@ -359,7 +380,7 @@
       "suite": [
         "piece 18 — the agent's principal, on a fresh instance: the seeded rows as they stand, an agent's principal and the rule that admits it, and no session answered an agent's row"
       ],
-      "name": "T1.7 the five seeded rows as they stand, each with no agent — read by their own keys, each whole: the CEO's, a human with no login, the sign-in the install bound (said <bound>) and the CEO's flag; and os_engine's, os_executor's, os_intake's and os_reader's, each a service with its login, no sign-in, not the CEO — every one with agent_id null and no other column",
+      "name": "T1.7 the five seeded rows as they stand, each with no agent — read by their own keys, each whole: the CEO's, a human with no login, the sign-in the install bound (said <bound>) and the CEO's flag; and os_engine's, os_executor's, os_intake's and os_reader's, each a service with its login, no sign-in, not the CEO — every one with agent_id and contact_id null and no other column",
       "count": 1
     },
     {
@@ -399,7 +420,7 @@
       "suite": [
         "piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it"
       ],
-      "name": "T3 each earlier row of os.principals reads as it did, with no agent: the five seeded rows and the second human's, each read whole by its own key after the delivery, are each the row it was before with agent_id null added and nothing else — the CEO's sign-in the one the install bound (said <bound>, never shown) — and are as the contract writes them: the five as 0008 seeded them and the second human as written, each with agent_id null",
+      "name": "T3 each earlier row of os.principals reads as it did, with no agent: the five seeded rows and the second human's, each read whole by its own key after the delivery, are each the row it was before with agent_id and contact_id null added and nothing else — the CEO's sign-in the one the install bound (said <bound>, never shown) — and are as the contract writes them: the five as 0008 seeded them and the second human as written, each with agent_id and contact_id null",
       "count": 1
     },
     {
@@ -423,7 +444,7 @@
       "suite": [
         "piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it"
       ],
-      "name": "T3 the delivery: chain up (the repository's db/, no --root) → CHAIN_GREEN applied=8 standing=19 functions=33 reference=5, exit 0 — the twelfth to nineteenth files applied over the rows that stand",
+      "name": "T3 the delivery: chain up (the repository's db/, no --root) → CHAIN_GREEN applied=9 standing=20 functions=39 reference=5, exit 0 — the twelfth to twentieth files applied over the rows that stand",
       "count": 1
     },
     {
@@ -455,7 +476,7 @@
       "suite": [
         "piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it"
       ],
-      "name": "T3 the rows' text after the delivery differs from the text before in nothing but \"agent_id\": null as the last key of each principals' line, and the three sequences the delivery brings, never drawn: of the lines the two texts hold, those only before are exactly the six principals' lines as they stood, those only after exactly the same six lines each ending , \"agent_id\": null} and the lines of os.desk_reads_id_seq, os.events_id_seq and os.memory_reads_id_seq at their start — every other line held by both; his sign-in said <bound> in both",
+      "name": "T3 the rows' text after the delivery differs from the text before in nothing but \"agent_id\": null and \"contact_id\": null as the last keys of each principals' line, and the three sequences the delivery brings, never drawn: of the lines the two texts hold, those only before are exactly the six principals' lines as they stood, those only after exactly the same six lines each ending , \"agent_id\": null, \"contact_id\": null} and the lines of os.desk_reads_id_seq, os.events_id_seq and os.memory_reads_id_seq at their start — every other line held by both; his sign-in said <bound> in both",
       "count": 1
     },
     {
@@ -463,7 +484,7 @@
       "suite": [
         "piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it"
       ],
-      "name": "T3 the snapshot equals the committed text: snapshot --check foundation/tests/snapshot/expected/real.snapshot.txt → SNAPSHOT_EQUAL lines=4412, exit 0, and nothing else — the delivery over rows leaves the database the clean build's",
+      "name": "T3 the snapshot equals the committed text: snapshot --check foundation/tests/snapshot/expected/real.snapshot.txt → SNAPSHOT_EQUAL lines=5249, exit 0, and nothing else — the delivery over rows leaves the database the clean build's",
       "count": 1
     },
     {
@@ -487,7 +508,7 @@
       "suite": [
         "piece 18 — the menu and the register, on a fresh instance: the job types, the books and the key a job will use, what a book needs, and the models under their makers"
       ],
-      "name": "T1.10 a version of a book names the tools it needs — a tool whose reach is the machine and a door's tool, each accepted and read back whole by its book and its tool; a tool named twice refused (23505 book_tools_pkey); a book no row holds (23503 book_tools_book_id_fkey) and a tool no row holds (23503 book_tools_tool_id_fkey) refused; no book and no tool refused (23502 at book_tools.book_id, book_tools.tool_id); a tool a book names cannot be removed (23503 book_tools_tool_id_fkey), nor the book that names it (23503 book_tools_book_id_fkey) — the book, the tools and the needs read back",
+      "name": "T1.10 a version of a book names the tools it needs — a tool whose reach is the machine and a door's tool, each accepted and read back whole by its book, seat role and tool; an unwalled role needing the machine refused by the signing guard (23514), a tool named twice for one role refused (23505 book_tools_pkey); a book no row holds (23503 book_tools_book_id_fkey) and a tool no row holds (23503 book_tools_tool_id_fkey) refused; no book and no tool refused (23502 at book_tools.book_id, book_tools.tool_id); a tool a book names cannot be removed (23503 book_tools_tool_id_fkey), nor the book that names it (23503 book_tools_book_id_fkey) — the book, the tools and the needs read back",
       "count": 1
     },
     {
@@ -543,7 +564,7 @@
       "suite": [
         "piece 18 — the menu and the register, on a fresh instance: the job types, the books and the key a job will use, what a book needs, and the models under their makers"
       ],
-      "name": "T1.8, T1.9, T1.11 a null refused in each NOT NULL column of 0013's tables no other case writes empty — job_types id, slug; books id, job_type_id, version, path; model_makers id; models id, maker_id, maker_ref — each 23502 at its column; nothing of them standing after",
+      "name": "T1.8, T1.9, T1.11 a null refused in each NOT NULL column of 0013's tables no other case writes empty — job_types id, slug; books id, job_type_id, version, path and (since 0020) signed_in; model_makers id; models id, maker_id, maker_ref — each 23502 at its column; nothing of them standing after",
       "count": 1
     },
     {
@@ -559,7 +580,7 @@
       "suite": [
         "piece 18 — the menu and the register, on a fresh instance: the job types, the books and the key a job will use, what a book needs, and the models under their makers"
       ],
-      "name": "T1.9 a first and a second version of one type accepted, each read back whole — its key, type, version, path and hash, no other column; one version twice for a type refused (23505 books_job_type_version_key) and the same number for another type accepted; version zero and below refused (23514 books_version_check); one path twice — under one type, and under two — refused (23505 books_path_key); a job type that has a book cannot be removed (23503 books_job_type_id_fkey)",
+      "name": "T1.9 a first and a second version of one type accepted, each read back whole — its key, type, version, path, hash and signing transaction, no other column; one version twice for a type refused (23505 books_job_type_version_key) and the same number for another type accepted; version zero and below refused (23514 books_version_check); one path twice — under one type, and under two — refused (23505 books_path_key); a job type that has a book cannot be removed (23503 books_job_type_id_fkey)",
       "count": 1
     },
     {
@@ -679,14 +700,6 @@
       "suite": [
         "piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written"
       ],
-      "name": "T1.14 OPEN until piece 24's contract, which names the keeper of a signed version's needs before its needs check reads them: a need is added to a version that stands, and a need is removed from one — a signed version that names a tool whose reach is the machine is given a door's tool as a second need: accepted, read back by its book and its tool; its first need then removed: accepted, touching its one row; read back, the version names the door's tool alone",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written"
-      ],
       "name": "T1.14 OPEN until stage 2's lifecycle door (§2 decision 7): the seat role of an agent no part names is changed — an agent of the walled seat role moved to the unwalled one: accepted, every constraint asked and accepted, read back in the other seat role",
       "count": 1
     },
@@ -719,7 +732,7 @@
       "suite": [
         "piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written"
       ],
-      "name": "T1.14 OPEN — decision 12's limit, the database holding the consistency of declarations and no more, until the runner of pieces 32 and 39 (a seat is given only what its rows name; a handler whose reach differs from its row stops the start) and stage 3's library, whose door changes a tool's row: a tool whose reach is the machine, given to a walled seat role, is turned door with its grant rows in one statement — accepted, touching its one grant; it is then given to an unwalled seat role — accepted; read back: the tool door, its grant to the walled role saying door, its grant to the unwalled role",
+      "name": "T1.14 OPEN — decision 12's limit, the database holding the consistency of declarations and no more, until the runner of pieces 32 and 39 (a seat is given only what its rows name; a handler whose reach differs from its row stops the start) and stage 3's library, whose door changes a tool's row: a tool whose reach is the machine, given to a walled seat role, is needed by a signed book and turned door with its grant rows in one statement — accepted, touching its one grant; it is then given to an unwalled seat role — accepted; read back: the tool door, its grant to the walled role saying door, its grant to the unwalled role",
       "count": 1
     },
     {
@@ -767,6 +780,14 @@
       "suite": [
         "piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written"
       ],
+      "name": "T1.14 held since piece 24. A signed version takes its machine need at signing. A later addition, change and removal are each refused 23001. The first need alone stands",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written"
+      ],
       "name": "chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4",
       "count": 1
     },
@@ -791,7 +812,7 @@
       "suite": [
         "piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written"
       ],
-      "name": "the real chain is nineteen schema files, thirty-three function files and five vocabularies: the set-up's chain up said CHAIN_GREEN applied=19 standing=19 functions=33 reference=5",
+      "name": "the real chain is twenty schema files, thirty-nine function files and five vocabularies: the set-up's chain up said CHAIN_GREEN applied=20 standing=20 functions=39 reference=5",
       "count": 1
     },
     {
@@ -823,7 +844,7 @@
       "suite": [
         "piece 18 — the first change over rows that stand, without the bench: the text of the chain's form at file 11, the hand-listed root and the bytes it reads, and the twins' copies"
       ],
-      "name": "T3 the text of the chain's form at file 11 — foundation/tests/workers/expected/the-chain-at-file-11.snapshot.txt — says what it is: its first line snapshot-format 1; 1018 lines, the text ending with its last; its ledger lines exactly positions 0 to 11 — its own row and the eleven schema files, by name and kind — each byte-equal to that line of today's committed text, which alone holds ledger 12 to 19; no line names one of the ten tables or agent_id, where today's names each; its rule's line principals_stands_for_check as 0008 wrote it, where today's holds the rule as 0012 rewrites it and ledger 12 with the true 0012's hash",
+      "name": "T3 the text of the chain's form at file 11 — foundation/tests/workers/expected/the-chain-at-file-11.snapshot.txt — says what it is: its first line snapshot-format 1; 1018 lines, the text ending with its last; its ledger lines exactly positions 0 to 11 — its own row and the eleven schema files, by name and kind — each byte-equal to that line of today's committed text, which alone holds ledger 12 to 20; no line names one of the ten tables or agent_id, where today's names each; its rule's line principals_stands_for_check as 0008 wrote it, where today's holds the rule as 0020 rewrites it and ledger 12 with the true 0012's hash",
       "count": 1
     },
     {
@@ -943,7 +964,7 @@
       "suite": [
         "piece 18 — who works, on a fresh instance: the departments, the tools, the seat roles, the grants and their wall, the agents, and the key a part will use"
       ],
-      "name": "T1.4 by one statement that moves the grant rows with it: a walled role that holds door's tools alone turned unwalled with its two grant rows — accepted, the statement touching the two; read back, the role unwalled, its two grants saying unwalled, the tools as they were; the same statement for a walled role that holds a tool whose reach is the machine — refused at the check (23514 seat_role_tools_wall_check), the role and its grants read back as they were",
+      "name": "T1.4 by one statement that moves the grant rows with it: a walled role that holds only door tools and has a signed need turned unwalled with its two grant rows — accepted, the statement touching the two; read back, the role unwalled, its two grants saying unwalled, the tools as they were; the same statement for a walled role that holds a tool whose reach is the machine — refused at the check (23514 seat_role_tools_wall_check), the role and its grants read back as they were",
       "count": 1
     },
     {

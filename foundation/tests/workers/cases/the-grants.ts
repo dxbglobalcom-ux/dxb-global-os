@@ -2,7 +2,7 @@ import type { Client } from "pg";
 import { expect } from "vitest";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { ACCEPTED, actedOut, byKeys, rowsOf, type Act } from "../../shape/fixtures/the-owners-acts.ts";
-import { grant, inserted, seatRole, theSeats, tool } from "../fixtures/the-workers.ts";
+import { grant, inserted, seatRole, theSeats, tool, signedNeed } from "../fixtures/the-workers.ts";
 
 // Piece 18's SPEC §5 T1.4: the grants — the tools a seat role is given (§2 decision 12). A grant row carries the role's
 // wall and the tool's reach under two composite keys, onto os.seat_roles (id, wall) and os.tools (id, reach), and a
@@ -86,8 +86,9 @@ export function theGrants(aCase: Step): void {
     });
   });
 
-  aCase("T1.4 by one statement that moves the grant rows with it: a walled role that holds door's tools alone turned unwalled with its two grant rows — accepted, the statement touching the two; read back, the role unwalled, its two grants saying unwalled, the tools as they were; the same statement for a walled role that holds a tool whose reach is the machine — refused at the check (23514 seat_role_tools_wall_check), the role and its grants read back as they were", LOOK_MS, async () => {
+  aCase("T1.4 by one statement that moves the grant rows with it: a walled role that holds only door tools and has a signed need turned unwalled with its two grant rows — accepted, the statement touching the two; read back, the role unwalled, its two grants saying unwalled, the tools as they were; the same statement for a walled role that holds a tool whose reach is the machine — refused at the check (23514 seat_role_tools_wall_check), the role and its grants read back as they were", LOOK_MS, async () => {
     const S = theSeats(4, 4);
+    const signed = signedNeed(S, S.K(6), S.id.deskRead);
     const doorsOnly = seatRole(S.K(6), S.slug("doors-only"), "walled");
     const deskWrite = tool(S.K(7), S.toolSlug("desk_write"), "door");
     const walledShell = grant(S.id.walled, "walled", S.id.shell, "machine");
@@ -100,11 +101,13 @@ export function theGrants(aCase: Step): void {
       ["set-up: that role given the second door's tool", inserted("seat_role_tools", grant(S.K(6), "walled", S.K(7), "door")), ACCEPTED],
       ["set-up: the walled role given the machine's tool", inserted("seat_role_tools", walledShell), ACCEPTED],
       ["set-up: the walled role given the door's tool", inserted("seat_role_tools", walledDesk), ACCEPTED],
+      ...signed.acts,
       ["the role that holds door's tools alone turned unwalled with its grant rows, in one statement", [UNWALLED_WITH_ITS_GRANTS, [S.K(6)]], ACCEPTED, 2],
       ["the role that holds the machine's tool turned unwalled with its grant rows, in one statement", [UNWALLED_WITH_ITS_GRANTS, [S.id.walled]], "23514 seat_role_tools_wall_check"],
       ["every constraint asked", "set constraints all immediate", ACCEPTED],
     ];
     await actedOut(acts, async (owner) => {
+      expect(await rowsOf(owner, "os.book_tools", "t.book_id = $1", [signed.version])).toEqual([signed.row]);
       expect(await byKeys(owner, "os.seat_roles", [S.id.walled, S.K(6)])).toEqual([S.walled, { ...doorsOnly, wall: "unwalled" }]);
       expect(await byKeys(owner, "os.tools", [S.id.shell, S.id.deskRead, S.K(7)])).toEqual([S.shell, S.deskRead, deskWrite]);
       expect(await grantsOf(owner, [S.id.walled, S.K(6)])).toEqual([

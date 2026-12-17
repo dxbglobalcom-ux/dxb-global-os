@@ -1,6 +1,6 @@
 import { expect } from "vitest";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
-import { ACCEPTED, actedOut, byKeys, type Act } from "../../shape/fixtures/the-owners-acts.ts";
+import { ACCEPTED, actedOut, byKeys, signedHere, type Act } from "../../shape/fixtures/the-owners-acts.ts";
 import { book, inserted, jobType, keysOf, seatRole, slugsOf } from "../fixtures/the-workers.ts";
 
 // Piece 18's SPEC §5 T1.9: the books — one row per signed version of a job type's book: the type, a version from 1, the
@@ -25,7 +25,7 @@ const theTypes = (item: number, nth: number) => {
 };
 
 export function theBooks(aCase: Step): void {
-  aCase("T1.9 a first and a second version of one type accepted, each read back whole — its key, type, version, path and hash, no other column; one version twice for a type refused (23505 books_job_type_version_key) and the same number for another type accepted; version zero and below refused (23514 books_version_check); one path twice — under one type, and under two — refused (23505 books_path_key); a job type that has a book cannot be removed (23503 books_job_type_id_fkey)", LOOK_MS, async () => {
+  aCase("T1.9 a first and a second version of one type accepted, each read back whole — its key, type, version, path, hash and signing transaction, no other column; one version twice for a type refused (23505 books_job_type_version_key) and the same number for another type accepted; version zero and below refused (23514 books_version_check); one path twice — under one type, and under two — refused (23505 books_path_key); a job type that has a book cannot be removed (23503 books_job_type_id_fkey)", LOOK_MS, async () => {
     const T = theTypes(9, 1);
     const [type, other] = [T.K(2), T.K(3)];
     const first = book(T.K(10), type, 1, T.place("site/v1.md"));
@@ -45,7 +45,7 @@ export function theBooks(aCase: Step): void {
       ["every constraint asked", "set constraints all immediate", ACCEPTED],
     ];
     await actedOut(acts, async (owner) => {
-      expect(await byKeys(owner, "os.books", Array.from({ length: 8 }, (_, at) => T.K(at + 10)))).toEqual([first, second, othersFirst]);
+      expect(await byKeys(owner, "os.books", Array.from({ length: 8 }, (_, at) => T.K(at + 10)))).toEqual(await signedHere(owner, [first, second, othersFirst]));
       expect((await byKeys(owner, "os.job_types", [type])).map((row) => row.id)).toEqual([type]);
     });
   });
@@ -67,7 +67,7 @@ export function theBooks(aCase: Step): void {
       ["every constraint asked", "set constraints all immediate", ACCEPTED],
     ];
     await actedOut(acts, async (owner) => {
-      expect(await byKeys(owner, "os.books", Array.from({ length: 7 }, (_, at) => T.K(at + 10)))).toEqual([sixtyFour]);
+      expect(await byKeys(owner, "os.books", Array.from({ length: 7 }, (_, at) => T.K(at + 10)))).toEqual(await signedHere(owner, [sixtyFour]));
     });
   });
 
@@ -112,7 +112,7 @@ export function theBooks(aCase: Step): void {
       ["every constraint asked", "set constraints all immediate", ACCEPTED],
     ];
     await actedOut(acts, async (owner) => {
-      expect(await byKeys(owner, "os.books", [...Array.from({ length: 9 }, (_, n) => T.K(11 + n)), ...refused.map((_, n) => T.K(30 + n))])).toEqual(accepted);
+      expect(await byKeys(owner, "os.books", [...Array.from({ length: 9 }, (_, n) => T.K(11 + n)), ...refused.map((_, n) => T.K(30 + n))])).toEqual(await signedHere(owner, accepted));
     });
   });
 }

@@ -17,7 +17,8 @@ import { CHAIN_UP } from "./fixtures/the-root.ts";
 // with `fresh` and ends with `down`. The set-up — the instance, the real chain, the logins — is ordered steps: once one
 // has failed, the later ones fail at once and do nothing. The cases are in order but are not steps of one another: each
 // runs once the set-up stood, and puts back what it changed — a grant it planted, inside a `finally` — or acts in
-// transactions it rolls back. So a case that fails stops no other, and without the piece's files each case is red by
+// transactions it rolls back. Only the signing case commits a kept need under its own keys until teardown.
+// So a case that fails stops no other, and without the piece's files each case is red by
 // itself and says why.
 
 const step = orderedSteps();
@@ -58,8 +59,8 @@ describe("piece 18 — the owner alone and what stays open, on a fresh instance:
   });
 
   // Not one of §5's items: SPEC §3's count of the real chain after the piece, said by the run that applied it.
-  aCase("the real chain is nineteen schema files, thirty-three function files and five vocabularies: the set-up's chain up said CHAIN_GREEN applied=19 standing=19 functions=33 reference=5", LOOK_MS, async () => {
-    expect(theChainSaidAtFirst).toBe("CHAIN_GREEN applied=19 standing=19 functions=33 reference=5");
+  aCase("the real chain is twenty schema files, thirty-nine function files and five vocabularies: the set-up's chain up said CHAIN_GREEN applied=20 standing=20 functions=39 reference=5", LOOK_MS, async () => {
+    expect(theChainSaidAtFirst).toBe("CHAIN_GREEN applied=20 standing=20 functions=39 reference=5");
   });
 
   nobodyButTheOwner(aCase);

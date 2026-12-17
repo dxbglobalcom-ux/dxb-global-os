@@ -12,7 +12,7 @@ import { theEvent, told } from "../fixtures/the-writer.ts";
 // it is not a statement over the log's rows (decision 4): the owner may switch the guard's trigger off and on inside one
 // transaction, and change and remove what it holds meanwhile; a table the owner makes to inherit from the log reads as
 // the log, and its rows are free; and TRUNCATE … CASCADE is held by no RESTRICT key — the owner's truncate of a tool
-// takes along the grant naming it once the path to the keeper on tool_calls is removed. No door
+// takes along the grant naming it once the paths to book_tools and tool_calls are removed. No door
 // says any of it; the snapshot sees a trigger, its letter and a table. Each is the owner's, in a transaction rolled back,
 // under keys of its own — keysOf(11, n): T4 has no item eleven.
 
@@ -66,7 +66,7 @@ export function whatTheOwnerCanStillDo(aCase: Step): void {
     expect(await stands("os.t4_heir")).toBe(false);
   });
 
-  aCase("T4 §7 TRUNCATE CASCADE of tools reaches tool_calls, and of principals reaches events. Without the path to tool_calls the tool and its RESTRICT grant both go", LOOK_MS, () =>
+  aCase("T4 §7 TRUNCATE CASCADE of tools reaches book_tools then tool_calls, and of principals reaches events and job_births. Without both tool paths the tool and its RESTRICT grant both go", LOOK_MS, () =>
     asTheOwner(async (owner) => {
       const K = keysOf(11, 3);
       const { slug, toolSlug } = slugsOf(4, 11);
@@ -74,8 +74,8 @@ export function whatTheOwnerCanStillDo(aCase: Step): void {
         ["set-up: a walled seat role", aRowOfWhoWorks("seat_roles", seatRole(K(1), slug("walled"), "walled")), ACCEPTED],
         ["set-up: a door's tool", aRowOfWhoWorks("tools", tool(K(2), toolSlug("desk_read"), "door")), ACCEPTED],
         ["set-up: the seat role given it", aRowOfWhoWorks("seat_role_tools", grant(K(1), "walled", K(2), "door")), ACCEPTED],
-        ["truncate os.tools cascade", "truncate os.tools cascade", THE_KEEPER.refused("os.tool_calls", "TRUNCATE")],
-        // Principals now also reach os.memory_proposals and os.memory_decisions directly,
+        ["truncate os.tools cascade", "truncate os.tools cascade", THE_KEEPER.refused("os.book_tools", "TRUNCATE")],
+        // Principals also reach os.job_births, os.memory_proposals and os.memory_decisions directly,
         // then os.memory_entries and os.memory_reads. The earlier events guard speaks first.
         ["truncate os.principals cascade", "truncate os.principals cascade", THE_KEEPER.refused("os.events", "TRUNCATE")],
       ];
@@ -83,8 +83,13 @@ export function whatTheOwnerCanStillDo(aCase: Step): void {
       expect(await byKeys(owner, "os.tools", [K(2)])).toEqual([tool(K(2), toolSlug("desk_read"), "door")]);
       expect(await rowsOf(owner, "os.seat_role_tools", "t.seat_role_id = $1", [K(1)])).toEqual([grant(K(1), "walled", K(2), "door")]);
 
-      // Remove only the new path for the positive control. The original RESTRICT key and
-      // tools_fixed still stand. This transaction rolls back the DDL with the planted rows.
+      // Remove the paths one at a time. The original RESTRICT grant and tools_fixed
+      // still stand. This transaction rolls back the DDL with the planted rows.
+      await owner.query("alter table os.book_tools drop constraint book_tools_tool_id_fkey");
+      const next: Act[] = [
+        ["tools still reach tool_calls", "truncate os.tools cascade", THE_KEEPER.refused("os.tool_calls", "TRUNCATE")],
+      ];
+      expect(await answered(owner, next)).toEqual(asExpected(next));
       await owner.query("alter table os.tool_calls drop constraint tool_calls_tool_id_fkey");
       await owner.query("truncate os.tools cascade");
       expect(await byKeys(owner, "os.tools", [K(2)])).toEqual([]);

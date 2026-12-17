@@ -7,15 +7,14 @@ import { onTheInstance } from "../chain/fixtures/throwaway-database.ts";
 import { COMMAND_MS } from "../roles/fixtures/the-run.ts";
 import { one, ready, stage, take } from "../runs/fixtures/stage.ts";
 import { EXPECTED_REAL } from "../snapshot/fixtures/the-chains.ts";
-import { instanceAt } from "./fixtures/before-memory.ts";
+import { BIRTH, MEMORY, instanceAt } from "./fixtures/before-memory.ts";
+import { expectDelivery, withBirthColumns } from "./fixtures/the-upgrade.ts";
 import { THE_ROOT } from "./fixtures/the-root.ts";
 
-const MEMORY = "0019-memory.sql";
-
-describe("piece 23 — memory over a run and a desk entry at file 18", () => {
+describe("piece 23 — files 19 and 20 over a run and a desk entry at file 18", () => {
   const step = instanceAt(18);
 
-  step("M 0019 preserves the open run, its committed result, every earlier row and each sequence position", 5 * COMMAND_MS, () =>
+  step("M 0019 and 0020 preserve the open run, its committed result, every earlier row and each sequence position", 5 * COMMAND_MS, () =>
     stage(async (w) => {
       const { job, part } = await ready(w);
       const run = await take(w, part);
@@ -41,15 +40,12 @@ describe("piece 23 — memory over a run and a desk entry at file 18", () => {
       ]);
 
       expect(await applyChain({ target, root: THE_ROOT })).toEqual({
-        state: "applied", applied: [MEMORY], standing: 19, functions: 33, reference: 5,
+        state: "applied", applied: [MEMORY, BIRTH], standing: 20, functions: 39, reference: 5,
       });
       expect(await readBoth()).toEqual(committed);
-      const after = await onTheInstance(ledgerToTheInstant);
-      expect(after).toHaveLength(20);
-      if (after === "no ledger") throw new Error("the ledger disappeared after 0019");
-      expect(after.filter((entry) => !entry.includes(MEMORY))).toEqual(history);
-      expect(await rowsOf(target)).toBe(before + "sequence-position os.memory_reads_id_seq 1 called f ascending t\n");
+      await expectDelivery(history, [MEMORY, BIRTH]);
+      expect(await rowsOf(target)).toBe(await withBirthColumns(before + "sequence-position os.memory_reads_id_seq 1 called f ascending t\n"));
       expect(await snapshotOf(target)).toBe(readFileSync(EXPECTED_REAL, "utf8"));
-    }),
+    }, true, "before birth"),
   );
 });
