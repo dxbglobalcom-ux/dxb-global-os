@@ -1,5 +1,7 @@
 import { expect } from "vitest";
 import { job, move, one, take } from "../../runs/fixtures/stage.ts";
+import { clear } from "./screened.ts";
+import { onlyPart } from "./work.ts";
 import { opened } from "./part-opening.ts";
 import { born, deal, order, type Scene } from "./scene.ts";
 
@@ -18,16 +20,17 @@ export function fillCard(sampleSize: number, target: number) {
 }
 
 export async function master(w: Scene, job: string) {
-  const { id } = await one(w.reader, "select id from os.parts where job_id=$1", [job]);
-  return { job, part: id as string, run: await take(w, id) };
+  await clear(w, job);
+  const part = await onlyPart(w, job);
+  return { job, part, run: await take(w, part) };
 }
 
 // The owner supplies a standing pre-0020 job, without birth entries.
 export async function olderDesk(w: Scene) {
   const old = await job(w, { owner_id: w.worker, giver_id: w.ceo });
-  await opened(w, old, {});
+  const part = await opened(w, old, {});
   await move(w, "job", old, "routed");
-  return master(w, old);
+  return { job: old, part, run: await take(w, part) };
 }
 
 // Each order has its own commission and its own number. Only the memory can travel.

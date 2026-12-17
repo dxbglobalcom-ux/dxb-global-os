@@ -8,6 +8,9 @@ const forms: [string | null, string][] = [
   [null, ""], ["", ""], ["\n! \ufe00\u20dd😶", ""], ["   ---z\t!  a.\nr  ", " z a r "],
   ["i İ I ı", " i i I ı "], ["I\u0307", " i "], ["ＩＩｉ", " IIi "],
   ["xŞx", " xşx "], ["xSx", " xsx "], ["xs\u0327x", " xşx "],
+  ["J\u030c j\u030c ǰ J", " ǰ ǰ ǰ j "],
+  ["H\u0331 h\u0331 ẖ H", " ẖ ẖ ẖ h "],
+  ["T\u0308 t\u0308 ẗ T", " ẗ ẗ ẗ t "],
   ["xs\u200b\u0327x", " xşx "], ["xs\u00ad\u0327x", " xşx "],
   ["z\ufe0fr\u{E0100}k", " zrk "], ["zo\u2800r\u3164v", " zorv "],
   ["z\u0301x\u20ddv", " źxv "], ["q\u0301x", " qx "],
@@ -43,7 +46,8 @@ export function form(test: Step) {
       // None normalizes to a mark or vanishes, so this adjacency test
       // includes all 627. F1 checks separators separately from removal.
       // Compare the entire set, including unexpected losses. For each
-      // ignorable also require composition through it, not just removal.
+      // ignorable require composition through it, both before lowering
+      // (s + cedilla) and where only the small letter composes (J + caron).
       await owner.query("set local statement_timeout='300s'");
       const pre = points(before);
       const lost = [...pre, ...points(after)].sort((a, b) => a - b);
@@ -51,8 +55,10 @@ export function form(test: Step) {
       const result = await one(owner, `select count(*)::int as tested,
         array_agg(cp order by cp) filter(where os.fn_screen_form('0'||chr(cp)||'1')=' 01 ') as lost,
         (select count(*)::int from unnest($1::int[]) i
-          where os.fn_screen_form('s'||chr(i)||chr(807))=' ş ') as composed
+          where os.fn_screen_form('s'||chr(i)||chr(807))=' ş ') as composed,
+        (select count(*)::int from unnest($1::int[]) i
+          where os.fn_screen_form('J'||chr(i)||chr(780))=' ǰ ') as recomposed
         from generate_series(1,1114111) cp where cp not between 55296 and 57343`, [pre]);
-      expect(result).toEqual({ tested: 1112063, lost, composed: 4175 });
+      expect(result).toEqual({ tested: 1112063, lost, composed: 4175, recomposed: 4175 });
     })));
 }

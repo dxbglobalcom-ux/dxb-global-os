@@ -14,7 +14,7 @@ const signatures = [
   "fn_rulings_in_force() id uuid,number bigint,key text,version integer,covers text,reach text",
   "fn_screen(words text[],own boolean) answer text,ruling_at bigint,rulings uuid[],terms integer[]",
   "fn_answers(job uuid) headline text,body text",
-  "fn_order_screened(actor uuid,came_through text,source uuid,source_key text,company uuid,client uuid,message text,words text,headline text,output text,done text,measure text,budget text,assumptions text[]) answer text,ruling_at bigint,digest text,follows uuid,rulings uuid[],terms integer[]",
+  "fn_order_screened(actor uuid,run uuid,came_through text,source uuid,source_key text,company uuid,client uuid,message text,words text,headline text,output text,done text,measure text,budget text,assumptions text[]) answer text,ruling_at bigint,digest text,follows uuid,rulings uuid[],terms integer[]",
   "fn_screen_keep(what text,answer text,ruling_at bigint,company uuid,client uuid,job uuid,part uuid,run uuid,came_through text,source uuid,source_key text,digest text,follows uuid,about text,actor uuid,rulings uuid[],terms integer[]) uuid",
   "fn_first_parts(job uuid,actor uuid,run uuid,parts os.job_type_parts[],needs os.job_type_part_needs[]) void",
   "fn_ruling_signed() trigger",
@@ -100,6 +100,8 @@ export function permissions(test: Step) {
           ...objects.map(t => ["select * from os." + t + " limit 1", [] as unknown[]] as const),
           call("fn_rulings_in_force"), call("fn_screen_form", "ziv"), call("fn_screen", ["ziv"], true),
           call("fn_answers", w.missing), call("ruling_write", "ziv", 0, "Torva", "all", false, null, null, null),
+          call("fn_order_screened", w.worker, w.missing, "ceo", null, "zor", w.company, null, null,
+            "Ziv", "Qen", "Vel", "Nuf", "Vuli", null, null),
           call("screen_decide", w.missing, true, null),
         ];
         if (login !== "os_engine") queries.push(call("rulings_read", w.missing),

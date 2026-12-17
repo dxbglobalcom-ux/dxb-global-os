@@ -10,7 +10,7 @@ import { COMMAND_MS, expectRedAmong } from "../fixtures/the-check.ts";
 // policy elsewhere naming a login.
 
 /** What chain up answers over the fixture chain when it applies no schema file. */
-const GREEN_AGAIN = "CHAIN_GREEN applied=0 standing=22 functions=9 reference=6";
+const GREEN_AGAIN = "CHAIN_GREEN applied=0 standing=23 functions=10 reference=6";
 
 /** The kinds an extension's members in os may be read as (SPEC §4.3: everything that stands in os has a line). */
 const AN_EXTENSIONS_KINDS = ["extension", "function", "function-arguments", "function-setting", "function-body", "type", "object", "grant", "comment"];

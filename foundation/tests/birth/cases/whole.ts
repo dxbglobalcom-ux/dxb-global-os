@@ -1,9 +1,10 @@
+import { check } from "../fixtures/screened.ts";
 import { Socket } from "node:net";
 import { setTimeout as pause } from "node:timers/promises";
 import { expect } from "vitest";
 import { rejected } from "../../memory/fixtures/doors.ts";
 import { one } from "../../runs/fixtures/stage.ts";
-import { again, born, check, installer, mail, opening, unchanged, type Step } from "../fixtures/scene.ts";
+import { again, born, installer, mail, opening, unchanged, type Step } from "../fixtures/scene.ts";
 import { expand, plant, version } from "../fixtures/work.ts";
 
 export function whole(test: Step) {
@@ -60,10 +61,15 @@ export function whole(test: Step) {
 
   const steps = [
     ["principals", "new.kind='external'"], ["jobs", "new.status='received'"], ["job_births", "true"],
-    ["events", "new.type='job.opened'"], ["events", "new.type='part.opened'"],
-    ...[1, 2, 3, 4, 5, 6].map(n => ["desk_entries", "new.number=" + n]),
-    ...[3, 4, 2].map(n => ["parts", "new.cap=" + n]),
-    ["part_dependencies", "true"], ["parts", "new.status='ready'", "update"],
+    ["screenings", "new.what='brief' and new.answer='passed'"],
+    ...["job.opened", "part.ready", "job.routed", "job.waiting"].map(type => ["events", "new.type='" + type + "'"]),
+    ...["check", "work"].map(kind => ["events", "new.type='part.opened' and new.payload->>'kind'='" + kind + "'"]),
+    ...[1, 2, 3, 4, 5, 6, 7].map(n => ["desk_entries", "new.number=" + n]),
+    ["parts", "new.rule='halal.screen'"],
+    ...[3, 4, 2].map(n => ["parts", "new.rule is distinct from 'halal.screen' and new.cap=" + n]),
+    // Fail on each opening that adds edges. The screen has none.
+    ...[3, 4, 2].map(n => ["part_dependencies", "(select cap from os.parts where id=new.part_id)=" + n]),
+    ["parts", "new.status='ready'", "update"],
     ["jobs", "new.status='routed'", "update"], ["jobs", "new.status='waiting'", "update"],
     ["alerts", "true"],
   ];
@@ -79,10 +85,11 @@ export function whole(test: Step) {
         });
       const job = await born(w, q);
       expect(await one(w.reader, `select status,waits_on,
+        (select count(*)::int from os.screenings where job_id=j.id and what='brief' and answer='passed') as screened,
         (select count(*)::int from os.parts where job_id=j.id) as parts,
         (select count(*)::int from os.desk_entries where job_id=j.id) as entries,
         (select count(*)::int from os.part_dependencies where job_id=j.id) as edges
-        from os.jobs j where id=$1`, [job])).toEqual({ status: "waiting", waits_on: "need", parts: 3, entries: 6, edges: 3 });
+        from os.jobs j where id=$1`, [job])).toEqual({ status: "waiting", waits_on: "need", screened: 1, parts: 4, entries: 7, edges: 6 });
     });
   }
 

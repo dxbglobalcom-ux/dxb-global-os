@@ -1,3 +1,4 @@
+import { checkFirstParts, firstParts } from "./cases/first-parts.ts";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -8,6 +9,8 @@ import {
 } from "./fixtures/files-controls.ts";
 
 describe("piece 24 — birth without the bench", () => {
+  firstParts();
+
   it("L Empty scans and missing files fail, the whole planted set passes", () => {
     expect(review(new Map()).missing).toEqual(required);
     expect(review(complete())).toEqual({ missing: [], issues: [] });
@@ -295,5 +298,6 @@ describe("piece 24 — birth without the bench", () => {
       if (name.endsWith(".sql") || required.includes(file)) files.set(file, readFileSync(join(root, file), "utf8"));
     }
     expect(review(files)).toEqual({ missing: [], issues: [] });
+    checkFirstParts(files);
   });
 });

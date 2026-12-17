@@ -1,4 +1,4 @@
-// Pieces 20–24 §5 M. A second connection cannot see an uncommitted row. On the bench's superuser connection alone
+// Pieces 20–25 §5 M. A second connection cannot see an uncommitted row. On the bench's superuser connection alone
 // the owner plants the kept rows and the same transaction reads them under each identity. No grant changes and
 // no keeper is disabled. The auditor also reads every relation over its own TCP connection in cases/it-reads.ts.
 import { AUDITOR } from "./the-lists.ts";
@@ -8,6 +8,8 @@ const BOOK = "a0d0a0d0-0000-4000-8000-000000000051";
 const GIVER = "a0d0a0d0-0000-4000-8000-000000000052";
 const DEAL = "a0d0a0d0-0000-4000-8000-000000000053";
 const SOURCE = "a0d0a0d0-0000-4000-8000-000000000054";
+const RULING = "a0d0a0d0-0000-4000-8000-000000000055";
+const QUESTION = "a0d0a0d0-0000-4000-8000-000000000056";
 const JOB = "a0d0a0d0-0000-4000-8000-000000000041";
 const FIRST = "a0d0a0d0-0000-4000-8000-000000000042";
 const SECOND = "a0d0a0d0-0000-4000-8000-000000000043";
@@ -45,6 +47,11 @@ const COUNTS = `
          (select count(*) from os.job_births),
          (select count(*) from os.job_type_parts),
          (select count(*) from os.job_type_part_needs),
+         (select count(*) from os.rulings),
+         (select count(*) from os.ruling_terms),
+         (select count(*) from os.screenings),
+         (select count(*) from os.screening_rulings),
+         (select count(*) from os.screening_answers),
          (select count(*) from os.jobs where id = '${JOB}'),
          (select count(*) from os.parts where id in ('${FIRST}', '${SECOND}')),
          (select count(*) from os.part_dependencies where part_id = '${SECOND}' and needs_id = '${FIRST}'),
@@ -69,7 +76,13 @@ const COUNTS = `
          (select count(*) from os.message_sources where id = '${SOURCE}' and channel_id = '${JOB_PARENTS.channel}'),
          (select count(*) from os.job_births where job_id = '${JOB}' and deal_id = '${DEAL}' and source_id = '${SOURCE}' and giver_id = '${GIVER}'),
          (select count(*) from os.job_type_parts where job_type_id = '${JOB_PARENTS.jobType}' and place in (1, 2)),
-         (select count(*) from os.job_type_part_needs where job_type_id = '${JOB_PARENTS.jobType}' and place = 2 and needs_place = 1);`;
+         (select count(*) from os.job_type_part_needs where job_type_id = '${JOB_PARENTS.jobType}' and place = 2 and needs_place = 1),
+         (select count(*) from os.rulings where id = '${RULING}' and version = 1 and written_by = '${CEO}'),
+         (select count(*) from os.ruling_terms where ruling_id = '${RULING}' and number = 1 and effect = 'ask'),
+         (select count(*) from os.screenings where id = '${QUESTION}' and answer = 'asked' and source_id = '${SOURCE}'
+            and ruling_at = (select number from os.rulings where id = '${RULING}')),
+         (select count(*) from os.screening_rulings where screening_id = '${QUESTION}' and ruling_id = '${RULING}' and term = 1),
+         (select count(*) from os.screening_answers where screening_id = '${QUESTION}' and allowed and decided_by = '${CEO}');`;
 
 export const READ_THE_KEPT_ROWS = [
   `
@@ -88,6 +101,19 @@ export const READ_THE_KEPT_ROWS = [
     values ('${DEAL}', '${JOB_PARENTS.company}', '${JOB_PARENTS.client}', '${JOB_PARENTS.jobType}',
             'Reply', 'Every question answered', 'Compare with brief', 'normal', now());
   insert into os.message_sources (id, channel_id, name) values ('${SOURCE}', '${JOB_PARENTS.channel}', 'account');
+  insert into os.rulings (id, key, base, version, withdraws, covers, reach, written_by, written_at)
+    values ('${RULING}', 'aud-invented', 0, 1, false, 'A test ruling', 'client', '${CEO}', now());
+  insert into os.ruling_terms (ruling_id, number, phrase, match, effect)
+    values ('${RULING}', 1, 'zorblat', 'word', 'ask');
+  insert into os.screenings (id, what, answer, ruling_at, company_id, client_id, came_through, source_id,
+                             source_key, digest, screened_by, screened_at)
+    select '${QUESTION}', 'brief', 'asked', number, '${JOB_PARENTS.company}', '${JOB_PARENTS.client}', 'client',
+           '${SOURCE}', 'aud-question', repeat('c', 64), '${ENGINE}', now()
+      from os.rulings where id = '${RULING}';
+  insert into os.screening_rulings (screening_id, ruling_id, what, answer, term)
+    values ('${QUESTION}', '${RULING}', 'brief', 'asked', 1);
+  insert into os.screening_answers (screening_id, asked, allowed, decided_by, decided_at)
+    values ('${QUESTION}', 'asked', true, '${CEO}', now());
   insert into os.jobs (id, company_id, client_id, job_type_id, book_id, came_through, giver_id, owner_id, value_tier, priority, status)
     values ('${JOB}', '${JOB_PARENTS.company}', '${JOB_PARENTS.client}', '${JOB_PARENTS.jobType}', '${BOOK}', 'client',
             '${GIVER}', '${JOB_PARENTS.principal}', 'normal', 1, 'received');

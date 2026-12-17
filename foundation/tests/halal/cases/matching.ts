@@ -72,6 +72,21 @@ function places(test: Step) {
     await judge(w, row.number, ["qsz"], "passed");
     await judge(w, row.number, ["qS\u200b\u0327z"], "refused", [row.id], [1]);
   }));
+
+  check(test, "F4 Capitals that compose only after lowering meet their small letters both ways", w => untilWithdrawn(w, async () => {
+    for (const [upper, lower, composed, plain] of [
+      ["J\u030c", "j\u030c", "ǰ", "j"], ["H\u0331", "h\u0331", "ẖ", "h"], ["T\u0308", "t\u0308", "ẗ", "t"],
+    ]) {
+      const row = await writeRuling(w.owner, w.id(), [
+        ["za" + composed, "word", "refuse"], ["quix " + upper + "ex", "word", "ask"],
+      ]);
+      for (const spelling of [upper, lower, composed]) {
+        await judge(w, row.number, ["za" + spelling], "refused", [row.id], [1]);
+        await judge(w, row.number, ["quix " + spelling + "ex"], "asked", [row.id], [2]);
+      }
+      await judge(w, row.number, ["za" + plain, "quix " + plain + "ex"], "passed");
+    }
+  }));
 }
 
 function coverage(test: Step) {
@@ -117,6 +132,30 @@ function coverage(test: Step) {
     const after = await writeRuling(w.owner, "vox",
       [...hits, ["xe xi", "word", "clear"], ["xi xo", "word", "clear"]], { base: 1 });
     await judge(w, after.number, ["xe xi xo"], "refused", [after.id], [1]);
+  }));
+
+  check(test, "S7 Hits and clear boundaries after two-, three- and four-byte letters", w => untilWithdrawn(w, async () => {
+    const r = await writeRuling(w.owner, "vexnu", [
+      ["zor", "word", "refuse"], ["qen", "start", "refuse"], ["taz", "anywhere", "ask"],
+      ["zor nuf", "word", "clear"], ["qen", "anywhere", "clear"], ["tazr", "anywhere", "clear"],
+    ]);
+    for (const letter of ["ş", "星", "𐐨"]) {
+      await judge(w, r.number, [letter + " zor nuf qen " + letter + "tazr"], "passed");
+      await judge(w, r.number, [letter + " zor nuf zor"], "refused", [r.id], [1]);
+      await judge(w, r.number, [letter + " qen qen" + letter], "refused", [r.id], [2]);
+      await judge(w, r.number, [letter + "tazr" + letter + "taz"], "asked", [r.id], [3]);
+    }
+  }));
+
+  check(test, "S8 Only capital I bridges the two small letters in a clear", w => untilWithdrawn(w, async () => {
+    const hits: Term[] = [["zorit", "word", "refuse"], ["zorıt", "word", "ask"]];
+    const r = await writeRuling(w.owner, "vexri", [...hits, ["zorıt nuf", "word", "clear"]]);
+    await judge(w, r.number, ["zorit nuf"], "refused", [r.id], [1]);
+    await judge(w, r.number, ["zorıt"], "asked", [r.id], [2]);
+    for (const text of ["zorıt nuf", "zorIt nuf"]) await judge(w, r.number, [text], "passed");
+    const next = await writeRuling(w.owner, "vexri", [...hits, ["zorIt nuf", "word", "clear"]], { base: 1 });
+    for (const text of ["zorit nuf", "zorıt nuf", "zorIt nuf"]) await judge(w, next.number, [text], "passed");
+    await judge(w, next.number, ["zorIt nuf zorıt"], "asked", [next.id], [2]);
   }));
 }
 

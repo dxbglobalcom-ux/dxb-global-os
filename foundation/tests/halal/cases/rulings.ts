@@ -173,8 +173,35 @@ function shapes(test: Step) {
   });
 }
 
+function clears(test: Step) {
+  check(test, "R9 A clear cannot silence a whole word refusal or question", async w => {
+    for (const effect of ["refuse", "ask"]) {
+      const hit: Term = ["zorblat", "word", effect];
+      // One form twice under one match is already a wrong shape.
+      for (const [match, rule] of [["start", "ruling.clears_whole"], ["anywhere", "ruling.clears_whole"], ["word", "22023"]]) {
+        const clear: Term = ["ZORBLAT!", match, "clear"];
+        await deny(w, request(w.id(), [hit, clear]), rule);
+        await deny(w, request(w.id(), [clear, hit]), rule);
+      }
+    }
+  });
+
+  check(test, "R10 A word clear can share its form with a start or anywhere hit", async w => {
+    for (const effect of ["refuse", "ask"]) {
+      for (const match of ["start", "anywhere"]) {
+        const q = request(w.id(), [["zorblat", match, effect], ["ZORBLAT!", "word", "clear"]]);
+        expect(await write(q)).toEqual({ status: 200, body: 1 });
+        const { rows } = await w.reader.query(`select t.match,t.effect from os.ruling_terms t
+          join os.rulings r on t.ruling_id=r.id where r.key=$1 order by t.number`, [q.key]);
+        expect(rows).toEqual([{ match, effect }, { match: "word", effect: "clear" }]);
+      }
+    }
+  });
+}
+
 export function rulings(test: Step) {
   permission(test);
   isolation(test);
   shapes(test);
+  clears(test);
 }

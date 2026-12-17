@@ -1,9 +1,10 @@
+import { check } from "../fixtures/screened.ts";
 import { expect } from "vitest";
 import { endings, meet, together } from "../../desk/fixtures/barrier.ts";
 import { refusal, rejected } from "../../memory/fixtures/doors.ts";
 import { one } from "../../runs/fixtures/stage.ts";
 import {
-  asOwner, born, check, deal, mail, opening, order, pending, snapshot, source, type Row, type Scene, type Step,
+  asOwner, born, deal, mail, opening, order, pending, snapshot, source, type Row, type Scene, type Step,
 } from "../fixtures/scene.ts";
 import { endAt, mailbox, neighbour } from "./givers.ts";
 

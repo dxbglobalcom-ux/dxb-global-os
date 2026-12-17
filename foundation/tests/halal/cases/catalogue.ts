@@ -73,6 +73,7 @@ export function catalogue(test: Step) {
       r.def.replaceAll('"', "").replace(/^FOREIGN KEY /, "").split(/ ON | DEFERRABLE/)[0]).sort()).toEqual([...keys].sort());
     for (const [table, index, unique, fields] of [
       ["screenings", "screenings_message_idx", false, ["came_through", "source_id", "source_key", "digest"]],
+      ["screenings", "screenings_job_idx", false, ["job_id"]],
       ["screenings", "screenings_one_brief_idx", true, ["job_id"]],
       ["desk_entries", "desk_entries_one_answer_idx", true, ["job_id"]],
     ] as const) {
@@ -83,6 +84,7 @@ export function catalogue(test: Step) {
       expect(row.indisunique).toBe(unique);
       expect(row.fields).toEqual(fields);
       if (unique) expect(row.predicate).toBeTypeOf("string");
+      else expect(row.predicate).toBeNull();
     }
   });
 }

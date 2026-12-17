@@ -1,9 +1,11 @@
+import { clearRun } from "../../halal/fixtures/answers.ts";
+import { check, clear, screening } from "../fixtures/screened.ts";
 import { DatabaseError } from "pg";
 import { expect } from "vitest";
 import { meet } from "../../desk/fixtures/barrier.ts";
 import { rejected } from "../../memory/fixtures/doors.ts";
-import { call, claim, move, one, scalar, take } from "../../runs/fixtures/stage.ts";
-import { born, check, first, mail, own, snapshot, type Scene, type Step } from "../fixtures/scene.ts";
+import { call, claim, one, scalar, take } from "../../runs/fixtures/stage.ts";
+import { born, first, mail, own, snapshot, type Scene, type Step } from "../fixtures/scene.ts";
 import { give, onlyPart, revoke, version } from "../fixtures/work.ts";
 import { idle, jobState, onlyGrantChanged, skipped, sweep, waiting } from "./needs.ts";
 
@@ -85,20 +87,26 @@ export function lastInstant(test: Step) {
     await idle(w);
     await give(w);
     await sweep(w, "resumed", job);
+    await clear(w, job);
     await take(w, await onlyPart(w, job));
   });
 
   for (const status of ["routed", "working"]) {
     check(test, "N26 Withdrawal at the claim event bars the next part / " + status, async w => {
       const book = await version(w, [w.seat]);
-      await first(w, { place: 2, headline: "Independent" });
+      await first(w, { place: 3, headline: "Independent" });
       const job = await born(w, own(w));
-      if (status === "working") await move(w, "job", job, "working");
+      // Routed: only the screen is ready. Working: the same lock race
+      // between the two independent work parts, after it has passed.
+      const routed = status === "routed";
+      const screen = await screening(w, job);
+      if (!routed) await clear(w, job);
       await jobState(w, job, book, status);
       const ready = async () => (await w.reader.query(
         "select id from os.parts where job_id=$1 and status='ready' order by id", [job])).rows.map(r => r.id);
       const parts = await ready();
-      expect(parts).toHaveLength(2);
+      if (routed) expect(parts).toEqual([screen]);
+      else expect(parts).toHaveLength(2);
       const prior = await snapshot(w);
       const result = await duringMove(w, async () => {
         try { return await claim(w); }
@@ -112,11 +120,12 @@ export function lastInstant(test: Step) {
       if (result === null) {
         await onlyGrantChanged(w, prior);
       } else {
-        expect(result).toEqual({ answer: "taken", job, part: expect.any(String), agent: w.agent, run: expect.any(String) });
+        expect(result).toEqual({ answer: "taken", job, part: expect.any(String), agent: routed ? w.otherAgent : w.agent, run: expect.any(String) });
         expect(parts).toContain(result.part);
         await jobState(w, job, book, "working");
         expect(await ready()).toEqual(parts.filter(id => id !== result.part));
         await skipped(w);
+        if (routed) await clearRun(w, result.run);
         expect(await scalar(w.engine, "run_end", result.run, "done")).toBe("done");
       }
       await skipped(w);
@@ -125,10 +134,17 @@ export function lastInstant(test: Step) {
       await give(w);
       await sweep(w, "resumed", job);
       const remaining = await ready();
-      expect(remaining).toHaveLength(result === null ? 2 : 1);
+      if (routed && result === null) expect(remaining).toEqual([screen]);
+      else expect(remaining).toHaveLength(routed || result === null ? 2 : 1);
       const restored = await claim(w);
       expect(restored).toMatchObject({ answer: "taken", job, run: expect.any(String) });
       expect(remaining).toContain(restored.part);
+      if (restored.part === screen) {
+        await clearRun(w, restored.run);
+        expect(await scalar(w.engine, "run_end", restored.run, "done")).toBe("done");
+        expect(await ready()).toHaveLength(2);
+        expect(await claim(w)).toMatchObject({ answer: "taken", job, agent: w.agent });
+      }
     });
   }
 }

@@ -1,8 +1,9 @@
+import { check, clear } from "../fixtures/screened.ts";
 import { expect } from "vitest";
 import { call, one, take } from "../../runs/fixtures/stage.ts";
 import { rejected, transaction } from "../../memory/fixtures/doors.ts";
 import { endings } from "../../desk/fixtures/barrier.ts";
-import { add, asOwner, bookRow, born, check, mail, own, put, unchanged, type Scene, type Step } from "../fixtures/scene.ts";
+import { add, asOwner, bookRow, born, mail, own, put, unchanged, type Scene, type Step } from "../fixtures/scene.ts";
 import { give, need, onlyPart, version } from "../fixtures/work.ts";
 
 async function closed(w: Scene, book: string, seat: string) {
@@ -134,6 +135,7 @@ export function signing(test: Step) {
     const later = await born(w, own(w));
     expect(await one(w.reader, "select book_id,status from os.jobs where id=$1", [later]))
       .toEqual({ book_id: newer, status: "waiting" });
+    await clear(w, job);
     await take(w, await onlyPart(w, job));
     expect(await one(w.reader, "select book_id,status from os.jobs where id=$1", [job]))
       .toEqual({ book_id: book, status: "working" });

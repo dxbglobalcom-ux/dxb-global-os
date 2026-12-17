@@ -34,7 +34,7 @@ const grids = {
   desk_entries: `select gen_random_uuid() job_id,2 number,gen_random_uuid() request_id,kind,part_id,run_id,from_part_id,
     gen_random_uuid() actor_id,replaces,closes,'Title'::text headline,body,now() written_at,not closes stands_open,
     case when replaces is not null then true end replaces_open
-    from unnest(array['terms','card','brief','plan','spec','result','handover','note','decision','open_item']) k(kind)
+    from unnest(array['answer','terms','card','brief','plan','spec','result','handover','note','decision','open_item']) k(kind)
     cross join (values(true),(false)) c(closes)
     cross join (values(null::text),('body'),('')) b(body)
     cross join (values(null::int),(1)) r(replaces)` + maybe("part_id from_part_id run_id"),
@@ -42,7 +42,7 @@ const grids = {
     what,1 desk_at,1 entries,1 characters,entry,section,budget,left_out,now() read_at
     from (values('entry'),('slice'),('headlines')) w(what)
     cross join (values(null::int),(1)) e(entry)
-    cross join (values(null::text),('terms'),('card'),('foreign')) s(section)
+    cross join (values(null::text),('terms'),('card'),('answer'),('foreign')) s(section)
     cross join (values(null::int),(20000)) b(budget)
     cross join (values(null::int),(0)) l(left_out)`,
 };

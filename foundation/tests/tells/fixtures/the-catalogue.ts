@@ -5,7 +5,7 @@ import { expect } from "vitest";
 import { asTheOwner, rowsOf } from "../../shape/fixtures/the-owners-acts.ts";
 import { THE_ROOT } from "./the-root.ts";
 
-// Pieces 20, 23 and 24. The t4.* words follow these in byte order.
+// Pieces 20, 23, 24 and 25. The t4.* words follow these in byte order.
 export const THE_WORDS = [
   { slug: "job.cancelled" },
   { slug: "job.closed" },
@@ -25,6 +25,10 @@ export const THE_WORDS = [
   { slug: "part.ready" },
   { slug: "part.waiting" },
   { slug: "part.working" },
+  { slug: "ruling.written" },
+  { slug: "screen.answered" },
+  { slug: "screen.asked" },
+  { slug: "screen.refused" },
 ];
 
 export const theCatalogueRows = (owner: Client) => rowsOf(owner, "os.event_types", 'true order by t.slug collate "C"');

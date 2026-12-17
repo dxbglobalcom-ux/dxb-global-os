@@ -1,8 +1,9 @@
+import { scene } from "../fixtures/screened.ts";
 import { expect } from "vitest";
 import { move, one, scalar } from "../../runs/fixtures/stage.ts";
 import { accept, decide, propose, type Step } from "../../memory/fixtures/doors.ts";
 import { item, named } from "../../memory/fixtures/reading.ts";
-import { born, client as addClient, mail, scene, type Scene } from "../fixtures/scene.ts";
+import { born, client as addClient, mail, type Scene } from "../fixtures/scene.ts";
 import { card, fillCard, master, next } from "../fixtures/desk.ts";
 
 const brand = { kind: "client-brand", key: "main", headline: "Ink", origin: "outside" };

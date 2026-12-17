@@ -2,6 +2,7 @@ import { afterAll, describe, expect, it } from "vitest";
 import { readInstances } from "@dxb-foundation/bench";
 import { orderedSteps } from "../bench/fixtures/ordered-steps.ts";
 import { PROVED_GONE_MS, command, removeTheInstanceAndProveItGone, tail } from "../bench/fixtures/real-bench.ts";
+import { signIn } from "../memory/fixtures/doors.ts";
 import { chainCommand } from "../chain/fixtures/command.ts";
 import { guarded, logins, tailOf } from "../roles/fixtures/bench-command.ts";
 import { COMMAND_MS, DESTROY_MS, MAKE_MS, type Step } from "../roles/fixtures/the-run.ts";
@@ -56,6 +57,7 @@ describe("piece 20 — jobs, parts and the law", () => {
   guard(test);
   pairs(test);
   questions(test);
+  signIn(test, () => sysid);
   delivery(test);
   dependencies(test);
   atOnce(test);

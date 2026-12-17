@@ -1,9 +1,10 @@
+import { check, clear } from "../fixtures/screened.ts";
 import { expect } from "vitest";
 import { job, move, one, take } from "../../runs/fixtures/stage.ts";
 import { onlyPart, version } from "../fixtures/work.ts";
 import { transaction } from "../../memory/fixtures/doors.ts";
 import {
-  asOwner, born, check, client, deal, mail, order, own, put, refuse, type Row, type Scene, type Step,
+  asOwner, born, client, deal, mail, order, own, put, refuse, type Row, type Scene, type Step,
 } from "../fixtures/scene.ts";
 
 async function branch(w: Scene, mode: "client" | "order" | "own") {
@@ -28,7 +29,7 @@ async function branch(w: Scene, mode: "client" | "order" | "own") {
     channel_id: outside ? w.channel : null, digest: args.digest, source_key: args.source_key,
     said_at: new Date("2022-01-01T00:00:00Z"), born_at: expect.any(Date) });
   expect((await w.reader.query("select type from os.events where job_id=$1 order by id", [id]))
-    .rows.map(e => e.type)).toEqual(["job.opened", "part.opened", "part.ready", "job.routed"]);
+    .rows.map(e => e.type)).toEqual(["job.opened", "part.opened", "part.ready", "part.opened", "job.routed"]);
   expect(await one(w.reader, `select actor_id,run_id,company_id,client_id,payload,look_failed
     from os.events where job_id=$1 and type='job.opened'`, [id])).toEqual({
     actor_id: args.actor, run_id: null, company_id: w.company, client_id: common.client_id,
@@ -36,17 +37,26 @@ async function branch(w: Scene, mode: "client" | "order" | "own") {
   });
   expect(await one(w.reader, "select type,payload from os.events where job_id=$1 and id=$2", [id, row.status_event_id]))
     .toEqual({ type: "job.routed", payload: { from: "received" } });
-  expect(await one(w.reader, "select status,attempts,agent_id from os.parts where job_id=$1", [id]))
-    .toEqual({ status: "ready", attempts: 0, agent_id: w.agent });
+  expect(await one(w.reader, `select what,answer,company_id,client_id,source_key,screened_by,
+    ruling_at=(select max(number) from os.rulings) as current from os.screenings where job_id=$1`, [id]))
+    .toEqual({ what: "brief", answer: "passed", company_id: w.company, client_id: common.client_id,
+      source_key: args.source_key, screened_by: args.actor, current: true });
+  const parts = await w.reader.query(`select p.id,p.rule,p.status,p.attempts,p.agent_id,d.needs_id
+    from os.parts p left join os.part_dependencies d on d.part_id=p.id
+    where p.job_id=$1 order by p.rule nulls last`, [id]);
+  expect(parts.rows).toEqual([
+    { id: expect.any(String), rule: "halal.screen", status: "ready", attempts: 0, agent_id: null, needs_id: null },
+    { id: expect.any(String), rule: null, status: "waiting", attempts: 0, agent_id: w.agent, needs_id: parts.rows[0].id },
+  ]);
   const kinds = (await w.reader.query("select kind from os.desk_entries where job_id=$1 order by number", [id]))
     .rows.map(r => r.kind);
-  expect(kinds).toEqual(personal ? ["brief", "terms", "spec"] : ["brief", "terms", "card", "spec"]);
+  expect(kinds).toEqual(personal ? ["brief", "terms", "spec", "spec"] : ["brief", "terms", "card", "spec", "spec"]);
   const messages = await w.reader.query(`select topic,count(*)::int as n,bool_and(event='look'
     and private and extension='broadcast' and payload=jsonb_build_object('id',id)) as clean
     from realtime.messages where topic=any($1) group by topic order by topic`, [["os:company:" + w.company, "os:job:" + id]]);
   expect(messages.rows).toEqual([
     { topic: "os:company:" + w.company, n: 1, clean: true },
-    { topic: "os:job:" + id, n: personal ? 7 : 8, clean: true },
+    { topic: "os:job:" + id, n: personal ? 9 : 10, clean: true },
   ]);
 }
 
@@ -78,13 +88,14 @@ export function commission(test: Step) {
   check(test, "C2 His commissioned order", w => branch(w, "order"));
   check(test, "C2b The CEO gives the order and the answering master acts on every birth event", async w => {
     const parent = await born(w, own(w));
+    await clear(w, parent);
     const run = await take(w, await onlyPart(w, parent));
     await version(w, [w.otherSeat]);
     const id = await born(w, { ...order(w), actor: w.worker, run });
     expect(await one(w.reader, `select j.giver_id,b.giver_id as recorded from os.jobs j
       join os.job_births b on b.job_id=j.id where j.id=$1`, [id])).toEqual({ giver_id: w.ceo, recorded: w.ceo });
     const events = await w.reader.query("select type,actor_id,run_id from os.events where job_id=$1 order by id", [id]);
-    expect(events.rows).toEqual(["job.opened", "part.opened", "part.ready", "job.routed", "job.waiting"]
+    expect(events.rows).toEqual(["job.opened", "part.opened", "part.ready", "part.opened", "job.routed", "job.waiting"]
       .map(type => ({ type, actor_id: w.worker, run_id: run })));
   });
 
@@ -105,7 +116,8 @@ export function commission(test: Step) {
     await refuse(w, { ...mail(w), ...own(w), came_through: "client", actor: w.service,
       source: w.source, use: w.use, authority: w.authority, digest: yes.digest }, "22023");
     const parent = await born(w, own(w));
-    const { id } = await one(w.reader, "select id from os.parts where job_id=$1", [parent]);
+    await clear(w, parent);
+    const id = await onlyPart(w, parent);
     await refuse(w, { ...mail(w), run: await take(w, id) }, "22023");
   });
 
@@ -163,7 +175,8 @@ export function commission(test: Step) {
       expect(await noCommission({ ...q, deal: alternative })).toStrictEqual(missing);
     }
     const job = await born(w, q);
-    await take(w, (await one(w.reader, "select id from os.parts where job_id=$1", [job])).id);
+    await clear(w, job);
+    await take(w, await onlyPart(w, job));
     expect(await noCommission({ ...mail(w), deal: null })).toStrictEqual(missing);
     await refuse(w, mail(w), "birth.deal_has_a_job");
     await refuse(w, order(w), "birth.deal_has_a_job");
@@ -230,6 +243,9 @@ export function commission(test: Step) {
     await refuse(w, { ...order(w), deal: high }, "birth.deal_has_a_job");
     await w.owner.query("update os.agents set status='suspended' where id=$1", [w.agent]);
     await refuse(w, { ...own(w), value_tier: "simple" }, "birth.tier_closed");
+    // The screener now has a principal. Remove it only for this check:
+    // an active agent without a principal still cannot own a job.
+    await one(w.owner, "delete from os.principals where agent_id=$1 returning id", [w.otherAgent]);
     await refuse(w, { ...own(w), job_type: w.otherType }, "birth.no_master");
   });
 }

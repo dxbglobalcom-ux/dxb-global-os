@@ -1,9 +1,10 @@
+import { check, clear, copyPlaces } from "../fixtures/screened.ts";
 import { expect } from "vitest";
 import { claim, job, move, one, scalar, take } from "../../runs/fixtures/stage.ts";
 import { refusal, rejected, transaction } from "../../memory/fixtures/doors.ts";
 import { endings, meet } from "../../desk/fixtures/barrier.ts";
 import {
-  add, asOwner, born, check, deny, first, mail, order, own, pending, put, refuse, snapshot, typeRow,
+  add, asOwner, born, check as plain, deny, first, mail, order, own, pending, put, refuse, snapshot, typeRow,
   type Scene, type Step,
 } from "../fixtures/scene.ts";
 import { expand, onlyPart } from "../fixtures/work.ts";
@@ -29,9 +30,8 @@ async function master(w: Scene, id: string, principal: string, agent: string) {
 }
 
 export function parts(test: Step) {
-  check(test, "P1 Three places to delivery", async w => {
+  check(test, "P1 Screening and three places to delivery", async w => {
     await expand(w);
-    await add(w, "principals", { kind: "agent", agent_id: w.otherAgent });
     const job = await born(w, mail(w));
     const entries = (await w.reader.query(`select e.number,e.request_id,e.headline,e.body,p.id,p.status,p.attempts,p.cap,
       p.kind,p.origin,p.rule,p.reason,p.mandatory,p.lane,p.seat_role_id,p.agent_id
@@ -41,27 +41,32 @@ export function parts(test: Step) {
       rule: null, mandatory: true, reason: null, lane: "seat", seat_role_id: w.seat, agent_id: w.agent,
       status: "waiting", attempts: 0 };
     expect(entries).toEqual([
-      { ...base, number: 4, headline: "First", body: "First body", status: "ready", cap: 3 },
-      { ...base, number: 5, headline: "Middle", body: "Produce", lane: "studio", cap: 4 },
-      { ...base, number: 6, headline: "Last", body: "Inspect", kind: "check", origin: "class",
+      { ...base, number: 4, headline: "Vellun", body: "Dovren", kind: "check", origin: "class",
+        rule: "halal.screen", status: "ready", seat_role_id: w.otherSeat, agent_id: null, cap: 3 },
+      { ...base, number: 5, headline: "First", body: "First body", cap: 3 },
+      { ...base, number: 6, headline: "Middle", body: "Produce", lane: "studio", cap: 4 },
+      { ...base, number: 7, headline: "Last", body: "Inspect", kind: "check", origin: "class",
         rule: "quality.review", seat_role_id: w.otherSeat, agent_id: null, cap: 2 },
     ]);
-    expect(new Set(entries.map(e => e.request_id)).size).toBe(3);
-    const [a, b, c] = entries.map(e => e.id);
+    expect(new Set(entries.map(e => e.request_id)).size).toBe(4);
+    const [screen, a, b, c] = entries.map(e => e.id);
     expect((await w.reader.query(`select part_id,payload from os.events where job_id=$1 and type='part.opened'
       order by id`, [job])).rows).toEqual([
+      { part_id: screen, payload: { kind: "check", origin: "class" } },
       { part_id: a, payload: { kind: "work", origin: "own" } },
       { part_id: b, payload: { kind: "work", origin: "own" } },
       { part_id: c, payload: { kind: "check", origin: "class" } },
     ]);
     const edges = await w.reader.query("select part_id,needs_id from os.part_dependencies where job_id=$1", [job]);
-    expect(edges.rows).toHaveLength(3);
+    expect(edges.rows).toHaveLength(6);
     expect(edges.rows).toEqual(expect.arrayContaining([
+      { part_id: a, needs_id: screen }, { part_id: b, needs_id: screen }, { part_id: c, needs_id: screen },
       { part_id: b, needs_id: a }, { part_id: c, needs_id: a }, { part_id: c, needs_id: b },
     ]));
     await w.owner.query("update os.job_type_parts set headline='Revised' where job_type_id=$1", [w.type]);
     expect((await w.reader.query("select headline from os.desk_entries where job_id=$1 and kind='spec' order by number",
-      [job])).rows).toEqual([{ headline: "First" }, { headline: "Middle" }, { headline: "Last" }]);
+      [job])).rows).toEqual([{ headline: "Vellun" }, { headline: "First" }, { headline: "Middle" }, { headline: "Last" }]);
+    expect(await clear(w, job)).toBe(screen);
     for (const [part, lane, agent] of [[a, "seat", w.agent], [b, "studio", w.agent], [c, "seat", w.otherAgent]]) {
       const result = await claim(w, w.engine, lane);
       expect(result).toEqual({ answer: "taken", run: expect.any(String), job, part, agent });
@@ -97,12 +102,14 @@ export function parts(test: Step) {
     await deny(w, open(w, job, { ...ownerCalled(w), needs: [w.missing] }), "part.owner_called");
     await deny(w, open(w, job, { ...called(w), agent: null, needs: [w.missing] }), "22023");
     await deny(w, open(w, job, { needs: [w.missing] }), "part.no_such_need");
+    const screen = await clear(w, job);
     const run = await take(w, part);
     expect(await scalar(w.engine, "run_end", run, "done")).toBe("done");
     const helper = await opened(w, job, { ...called(w), needs: [part] });
-    expect(await one(w.reader, `select p.status,p.agent_id,p.seat_role_id,d.needs_id,p.reason
-      from os.parts p join os.part_dependencies d on p.id=d.part_id where p.id=$1`, [helper]))
-      .toEqual({ status: "ready", agent_id: w.otherAgent, seat_role_id: w.otherSeat, needs_id: part, reason: "Inspect" });
+    const edges = await w.reader.query(`select p.status,p.agent_id,p.seat_role_id,d.needs_id,p.reason
+      from os.parts p join os.part_dependencies d on p.id=d.part_id where p.id=$1 order by d.needs_id`, [helper]);
+    expect(edges.rows).toEqual([part, screen].sort().map(needs_id =>
+      ({ status: "ready", agent_id: w.otherAgent, seat_role_id: w.otherSeat, needs_id, reason: "Inspect" })));
     await move(w, "job", job, "cancelled");
     await deny(w, open(w, job, { needs: [] }), "22023");
     await deny(w, open(w, job, { ...called(w), agent: null }), "22023");
@@ -115,6 +122,7 @@ export function parts(test: Step) {
   check(test, "P3 Foreign and broken needs", async w => {
     const job = await born(w, mail(w));
     const part = await onlyPart(w, job);
+    await clear(w, job);
     const other = await onlyPart(w, await born(w, own(w)));
     await deny(w, open(w, job, { needs: [other] }), "part.no_such_need");
     const child = await opened(w, job, { needs: [part] });
@@ -124,7 +132,7 @@ export function parts(test: Step) {
     for (const needs of [[part, other], [other, part]]) await deny(w, open(w, job, { needs }), "part.no_such_need");
   });
 
-  check(test, "P4 Missing master or parts", async w => {
+  plain(test, "P4 Missing master or parts", async w => {
     const vacant = await add(w, "seat_roles", { name: "Vacant", wall: "walled", does: "Print", slug: w.id() });
     const noAgents = w.id();
     await typeRow(w, noAgents, vacant);
@@ -143,7 +151,7 @@ export function parts(test: Step) {
   check(test, "P5 Load across types, then agent id", async w => {
     const other = w.id();
     await typeRow(w, other);
-    await first(w, { job_type_id: other });
+    await copyPlaces(w, other);
     const a = await born(w, own(w));
     const b = await born(w, { ...own(w), job_type: other });
     await master(w, a, w.worker, w.agent);
@@ -164,6 +172,7 @@ export function parts(test: Step) {
         ? await job(w, { owner_id: w.worker, giver_id: w.ceo })
         : await born(w, own(w));
       if (status === "delivered" || status === "closed") {
+        await clear(w, prior);
         const run = await take(w, await onlyPart(w, prior));
         expect(await scalar(w.engine, "run_end", run, "done")).toBe("done");
         await move(w, "job", prior, "delivered");

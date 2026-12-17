@@ -120,6 +120,7 @@ export function probes(test: Step) {
     for (const client_id of [w.foreign, w.missing]) await bad("_client_fkey", { client_id });
     await bad("_ruling_at_fkey", { ruling_at: "-1" });
     await bad("_source_fkey", { source_id: w.missing });
+    await bad("_shape_check", { client_id: null });
     await bad("_answer_check", { answer: "torva" });
     // For unknown kinds the independent shape test may also fail.
     const { expression } = await one(w.reader, `select pg_get_expr(conbin,conrelid) expression from pg_constraint

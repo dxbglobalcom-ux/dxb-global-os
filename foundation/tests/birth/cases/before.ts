@@ -1,9 +1,10 @@
+import { check, clear } from "../fixtures/screened.ts";
 import { expect } from "vitest";
 import { write } from "../../desk/fixtures/desk.ts";
 import { transaction } from "../../memory/fixtures/doors.ts";
 import { claim, move, one, part, scalar, take } from "../../runs/fixtures/stage.ts";
 import { called, open, opened } from "../fixtures/part-opening.ts";
-import { add, born, check, deny, first, mail, own, put, type Scene, type Step } from "../fixtures/scene.ts";
+import { born, deny, first, mail, own, put, type Scene, type Step } from "../fixtures/scene.ts";
 import { onlyPart } from "../fixtures/work.ts";
 
 const state = (w: Scene, id: string) => one(w.reader,
@@ -21,25 +22,27 @@ async function done(w: Scene, run: string) {
 }
 
 async function classCheck(w: Scene) {
-  await one(w.owner, "update os.job_type_parts set kind='plan' where job_type_id=$1 and place=1 returning place", [w.type]);
-  await first(w, { place: 2, kind: "check", origin: "class", rule: "quality.review", seat_role_id: w.otherSeat,
+  await one(w.owner, "update os.job_type_parts set kind='plan' where job_type_id=$1 and place=2 returning place", [w.type]);
+  await first(w, { place: 3, kind: "check", origin: "class", rule: "quality.review", seat_role_id: w.otherSeat,
     headline: "Review", body: "Inspect merged work" });
-  await put(w, "job_type_part_needs", { job_type_id: w.type, place: 2, needs_place: 1 });
-  await add(w, "principals", { kind: "agent", agent_id: w.otherAgent });
+  await put(w, "job_type_part_needs", { job_type_id: w.type, place: 3, needs_place: 2 });
   const job = await born(w, mail(w));
   const { rows } = await w.reader.query(
-    "select id,kind,origin,status from os.parts where job_id=$1 order by kind", [job]);
+    "select id,kind,origin,status from os.parts where job_id=$1 order by kind,rule", [job]);
   expect(rows).toEqual([
+    { id: expect.any(String), kind: "check", origin: "class", status: "ready" },
     { id: expect.any(String), kind: "check", origin: "class", status: "waiting" },
-    { id: expect.any(String), kind: "plan", origin: "own", status: "ready" },
+    { id: expect.any(String), kind: "plan", origin: "own", status: "waiting" },
   ]);
-  const [review, plan] = rows.map(r => r.id as string);
-  await edges(w, job, review, [plan]);
-  return { job, review, plan, run: await take(w, plan) };
+  const [screen, review, plan] = rows.map(r => r.id as string);
+  await edges(w, job, review, [screen, plan]);
+  await edges(w, job, plan, [screen]);
+  expect(await clear(w, job)).toBe(screen);
+  return { job, screen, review, plan, run: await take(w, plan) };
 }
 
 async function deliver(w: Scene, withDesigns: boolean) {
-  const { job, review, plan, run } = await classCheck(w);
+  const { job, screen, review, plan, run } = await classCheck(w);
   const prior = await state(w, review);
   const designs: string[] = [];
   if (withDesigns) {
@@ -52,8 +55,8 @@ async function deliver(w: Scene, withDesigns: boolean) {
   }
   const merge = await opened(w, job, { run, needs: withDesigns ? designs : null, before: [review] });
   await write(w, run, { kind: "spec", part: merge, body: "Merge" });
-  await edges(w, job, merge, designs);
-  await edges(w, job, review, [plan, merge]);
+  await edges(w, job, merge, [screen, ...designs]);
+  await edges(w, job, review, [screen, plan, merge]);
   expect(await state(w, review)).toEqual(prior);
   expect((await state(w, merge)).status).toBe(withDesigns ? "waiting" : "ready");
   await done(w, run);
@@ -82,6 +85,7 @@ export function before(test: Step) {
 
   check(test, "P8 Two waiting parts retain their events and attempts", async w => {
     const job = await born(w, own(w));
+    const screen = await clear(w, job);
     const returned = await onlyPart(w, job);
     await done(w, await take(w, returned));
     const event = await move(w, "part", returned, "waiting");
@@ -89,7 +93,8 @@ export function before(test: Step) {
     const standing = await part(w, job, { attempts: 1, agent_id: w.agent });
     const waiting = [returned, standing];
     const merge = await opened(w, job, { before: waiting });
-    for (const id of waiting) await edges(w, job, id, [merge]);
+    await edges(w, job, returned, [screen, merge]);
+    await edges(w, job, standing, [merge]);
     expect(await state(w, returned)).toEqual({ status: "waiting", status_event_id: event, attempts: 0 });
     expect(await state(w, standing)).toEqual({ status: "waiting", status_event_id: null, attempts: 1 });
   });
@@ -108,6 +113,7 @@ export function before(test: Step) {
   for (const status of ["ready", "working", "done", "failed", "blocked"]) {
     check(test, "P9 Before refuses a part that is " + status, async w => {
       const job = await born(w, own(w));
+      await clear(w, job);
       const firstPart = await onlyPart(w, job);
       const target = status === "blocked" ? await opened(w, job, { needs: [firstPart] }) : firstPart;
       if (status !== "ready") {
@@ -142,6 +148,7 @@ export function before(test: Step) {
 
   check(test, "P10 Broken need, missing target, nonwaiting target, circle in that order", async w => {
     const job = await born(w, own(w));
+    await clear(w, job);
     const ready = await onlyPart(w, job);
     const target = await opened(w, job, { needs: [ready] });
     for (const before of [[ready, w.missing], [w.missing, ready]]) {

@@ -11,9 +11,8 @@ import { onTheInstance } from "../chain/fixtures/throwaway-database.ts";
 import { passesRoot } from "../passes/fixtures/passes-on-disk.ts";
 import { COMMAND_MS, DESTROY_MS, MAKE_MS } from "../roles/fixtures/the-run.ts";
 import { asTheOwner } from "../snapshot/fixtures/changes.ts";
-import { EXPECTED_REAL } from "../snapshot/fixtures/the-chains.ts";
-import { BIRTH, DESK, MEMORY, vocabulariesBeforeMemory } from "./fixtures/before-memory.ts";
-import { expectDelivery, withBirthColumns } from "./fixtures/the-upgrade.ts";
+import { BIRTH, DESK, MEMORY, vocabulariesBeforeMemory, rootAt } from "./fixtures/before-memory.ts";
+import { endBeforeScreen, expectDelivery, withBirthColumns } from "./fixtures/the-upgrade.ts";
 import { THE_ROOT } from "./fixtures/the-root.ts";
 
 // Piece 21 §5 M. The lock runs in a copy without Git. Pin the three changed signatures
@@ -126,7 +125,7 @@ describe("piece 21 — files 17 through 20 over a part and its events at file 16
     expect(await messages()).toEqual(sent);
   });
 
-  step("M the old door returns the part to ready, 0017 gives it 0 and 3, every earlier event has no run and 0018 and 0019 add two undrawn sequences and 0020 adds only a null contact", 5 * COMMAND_MS, async () => {
+  step("M the old door returns the part to ready, 0017 gives it 0 and 3, every earlier event has no run and 0018 and 0019 add two undrawn sequences and 0020 adds only a null contact. Cancel before 0021 because it refuses every open job", 5 * COMMAND_MS, async () => {
     await asTheOwner(move("ready"));
     const target = { connectionString: connectionString() };
     const history = await onTheInstance(ledgerToTheInstant);
@@ -138,7 +137,7 @@ describe("piece 21 — files 17 through 20 over a part and its events at file 16
     }
     for (const event of before.events) expect(event).not.toHaveProperty("run_id");
     expect(before.events.map((event) => event.type)).toEqual(["job.routed", "part.ready", "part.working", "part.ready"]);
-    expect(await applyChain({ target, root: THE_ROOT })).toEqual({
+    expect(await applyChain({ target, root: rootAt(20) })).toEqual({
       state: "applied", applied: [CLAIM, DESK, MEMORY, BIRTH], standing: 20, functions: 39, reference: 5,
     });
     await expectDelivery(history, [CLAIM, DESK, MEMORY, BIRTH]);
@@ -148,6 +147,6 @@ describe("piece 21 — files 17 through 20 over a part and its events at file 16
       rest: (await withBirthColumns(before.rest.join("\n"))).split("\n").flatMap((line) => line.startsWith("sequence-position os.events_id_seq ") ?
         ["sequence-position os.desk_reads_id_seq 1 called f ascending t", line, "sequence-position os.memory_reads_id_seq 1 called f ascending t"] : [line]),
     });
-    expect(await snapshotOf(target)).toBe(readFileSync(EXPECTED_REAL, "utf8"));
+    await endBeforeScreen(JOB);
   });
 });

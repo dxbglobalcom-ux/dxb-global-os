@@ -15,7 +15,8 @@
 // os.events, keeps every UPDATE, DELETE and TRUNCATE from it, before a row is touched — `where false` too; an alert is
 // kept from leaving. Jobs, parts, dependencies, engines, runs, attempts, calls, the three desk tables and
 // the four memory logs have keepers too. Piece 24 keeps book needs, deals, message sources and births.
-// The identities of events, desk reads and memory reads are sequences. Their owner is refused a table's statements by the kind of relation,
+// Piece 25 keeps every ruling, term, screening, ruling named and answer.
+// The identities of events, desk reads, memory reads, rulings and screenings are sequences. Their owner is refused a table's statements by the kind of relation,
 // and the auditor before that, at its privilege, where the server asks the privilege first.
 import type { Client } from "pg";
 import { DatabaseError } from "pg";
@@ -55,9 +56,11 @@ const aclOfRoutine = (routine: Routine): Acl => ({ catalogue: "pg_proc", column:
 const aclOfSchema = (schema: Schema): Acl => ({ catalogue: "pg_namespace", column: "nspacl", oid: `'${schema.name}'::pg_catalog.regnamespace` });
 
 const IDENTITY_OF: Readonly<Record<string, string>> = {
-  "os.desk_reads_id_seq": "os.desk_reads",
-  "os.events_id_seq": "os.events",
-  "os.memory_reads_id_seq": "os.memory_reads",
+  "os.desk_reads_id_seq": "column id of table os.desk_reads",
+  "os.events_id_seq": "column id of table os.events",
+  "os.memory_reads_id_seq": "column id of table os.memory_reads",
+  "os.rulings_number_seq": "column number of table os.rulings",
+  "os.screenings_number_seq": "column number of table os.screenings",
 };
 
 /** What the owner is answered on a relation, statement by statement, where it is not simply allowed — by the relation's kind. */
@@ -73,7 +76,7 @@ function ownersAnswers(relation: Relation): OwnersAnswers {
   if (word === "sequence") {
     // A sequence's privileges are USAGE, SELECT and UPDATE: its owner holds no INSERT or DELETE to be asked first.
     const noSuchPrivilege = `42501 permission denied for sequence ${bare}`;
-    return { insert: noSuchPrivilege, update: `42809 cannot change sequence "${bare}"`, delete: noSuchPrivilege, truncate: notATable, lock: `42809 cannot lock rows in sequence "${bare}"`, drop: `2BP01 cannot drop sequence ${name} because column id of table ${IDENTITY_OF[name]} requires it`, policy: notATable, index: noIndex };
+    return { insert: noSuchPrivilege, update: `42809 cannot change sequence "${bare}"`, delete: noSuchPrivilege, truncate: notATable, lock: `42809 cannot lock rows in sequence "${bare}"`, drop: `2BP01 cannot drop sequence ${name} because ${IDENTITY_OF[name]} requires it`, policy: notATable, index: noIndex };
   }
   const kept = KEPT_FROM_ITS_OWNER[name] ?? {};
   return { insert: ALLOWED, update: kept.UPDATE ?? ALLOWED, delete: kept.DELETE ?? ALLOWED, truncate: kept.TRUNCATE ?? ALLOWED, lock: ALLOWED, drop: ALLOWED, policy: ALLOWED, index: ALLOWED };

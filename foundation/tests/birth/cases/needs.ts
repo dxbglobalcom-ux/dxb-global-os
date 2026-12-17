@@ -1,9 +1,11 @@
+import { decide } from "../../halal/fixtures/answers.ts";
+import { check, clear, copyPlaces, doubt, scene } from "../fixtures/screened.ts";
 import { expect } from "vitest";
 import { call, claim, move, one, scalar, take } from "../../runs/fixtures/stage.ts";
 import { rejected, transaction } from "../../memory/fixtures/doors.ts";
 import { endings, meet, withoutWaiting } from "../../desk/fixtures/barrier.ts";
 import {
-  bookRow, born, check, deny, first, mail, own, put, scene, snapshot, typeRow, unchanged,
+  bookRow, born, deny, first, mail, own, put, snapshot, typeRow, unchanged,
   type Scene, type Step,
 } from "../fixtures/scene.ts";
 import { give, need, onlyPart, revoke, version } from "../fixtures/work.ts";
@@ -43,10 +45,15 @@ async function unmet(w: Scene, book: string, seats: string[]) {
 async function unbooked(w: Scene) {
   const id = w.id();
   await typeRow(w, id);
-  await first(w, { job_type_id: id });
+  await copyPlaces(w, id);
   const job = await born(w, { ...own(w), job_type: id });
   await jobState(w, job, null, "routed");
-  return onlyPart(w, job);
+  return job;
+}
+
+async function takeUnbooked(w: Scene, job: string) {
+  await clear(w, job);
+  await take(w, await onlyPart(w, job));
 }
 
 export function needs(test: Step) {
@@ -79,11 +86,12 @@ export function needs(test: Step) {
       .toEqual({ body: "Please begin" });
     await skipped(w);
     await idle(w);
-    await take(w, await unbooked(w));
+    await takeUnbooked(w, await unbooked(w));
     await give(w, w.otherSeat);
     await unmet(w, book, []);
     await sweep(w, "resumed", id);
     await jobState(w, id, book, "working");
+    await clear(w, id);
     await take(w, await onlyPart(w, id));
   });
 
@@ -98,6 +106,7 @@ export function needs(test: Step) {
     await unmet(w, master, [w.seat]);
     const waitingJob = await born(w, mail(w));
     await waiting(w, waitingJob, w.seat);
+    await clear(w, job);
     await take(w, await onlyPart(w, job));
     await skipped(w);
   });
@@ -144,25 +153,35 @@ export function needs(test: Step) {
     await waiting(w, await born(w, mail(w)), w.seat, "routed", 2);
   });
 
-  async function deniedMoves(w: Scene) {
+  async function deniedMoves(w: Scene, allow: boolean) {
     const book = await version(w, [w.seat]);
-    const routed = await born(w, own(w));
-    await jobState(w, routed, book, "routed");
     const held = [];
-    for (const wait of ["approval", "choice", "release", "ruling"]) {
+    let unanswered: string | undefined;
+    // The screening worker must get the first claim. Keep a real question
+    // pending for N5b, and let N5 reach the tool check after his answer.
+    for (const wait of ["ruling", "approval", "choice", "release"]) {
       const job = await born(w, own(w));
-      await scalar(w.owner, "job_transition", job, "waiting", w.service, wait, null);
+      if (wait === "ruling") {
+        await deny(w, call("job_transition", job, "waiting", w.service, wait, null), "job.no_question");
+        const question = await doubt(w, job);
+        await deny(w, call("job_transition", job, "working", w.service, null, null), "job.ruling_open");
+        if (allow) expect(await decide(question)).toEqual({ status: 200, body: "allowed" });
+        else unanswered = job;
+      } else await scalar(w.owner, "job_transition", job, "waiting", w.service, wait, null);
       const event = await one(w.reader, `select j.status,j.waits_on,j.status_event_id,a.event_id
         from os.jobs j left join os.alerts a on a.event_id=j.status_event_id where j.id=$1`, [job]);
       expect(event).toEqual({ status: "waiting", waits_on: wait, status_event_id: expect.any(String), event_id: null });
       held.push({ job, wait, event: event.status_event_id });
     }
+    const routed = await born(w, own(w));
+    await jobState(w, routed, book, "routed");
     const needJob = await born(w, own(w));
     await revoke(w);
     await scalar(w.owner, "job_transition", needJob, "waiting", w.service, "need", null);
     await jobState(w, needJob, book, "waiting");
     for (const job of [routed, ...held.map(h => h.job), needJob]) {
-      await deny(w, call("job_transition", job, "working", w.service, null, null), "job.need_unmet");
+      const rule = job === unanswered ? "job.ruling_open" : "job.need_unmet";
+      await deny(w, call("job_transition", job, "working", w.service, null, null), rule);
     }
     await move(w, "job", routed, "cancelled");
     await deny(w, call("job_transition", routed, "working", w.service, null, null), "job.no_such_move");
@@ -171,11 +190,11 @@ export function needs(test: Step) {
   }
 
   check(test, "N5 Working from routed and every wait", async w => {
-    await deniedMoves(w);
+    await deniedMoves(w, true);
   });
 
-  check(test, "N5b Restoring a tool resumes only need and keeps the approval gate shut", async w => {
-    const { book, held, needJob } = await deniedMoves(w);
+  check(test, "N5b Restoring a tool resumes need and leaves an unanswered ruling and the other waits alone", async w => {
+    const { book, held, needJob } = await deniedMoves(w, false);
     await give(w);
     await sweep(w, "resumed", needJob);
     await jobState(w, needJob, book, "working");
@@ -192,17 +211,19 @@ export function needs(test: Step) {
       const resumed = point === "resumed";
       if (resumed) await revoke(w);
       if (point === "between parts" || point === "open run") {
-        await first(w, { place: 2, headline: "Next" });
-        await put(w, "job_type_part_needs", { job_type_id: w.type, place: 2, needs_place: 1 });
+        await first(w, { place: 3, headline: "Next" });
+        await put(w, "job_type_part_needs", { job_type_id: w.type, place: 3, needs_place: 2 });
       }
       const job = await born(w, mail(w));
-      const part = (await one(w.reader, "select id from os.parts where job_id=$1 and status='ready'", [job])).id;
       if (resumed) {
         await waiting(w, job, w.seat);
         await give(w);
         await sweep(w, "resumed", job);
       }
-      const run = point === "between parts" || point === "open run" ? await take(w, part) : null;
+      const working = point === "between parts" || point === "open run";
+      if (working) await clear(w, job);
+      const part = (await one(w.reader, "select id from os.parts where job_id=$1 and status='ready'", [job])).id;
+      const run = working ? await take(w, part) : null;
       if (point === "between parts") expect(await scalar(w.engine, "run_end", run, "done")).toBe("done");
       await revoke(w);
       if (point === "open run") {
@@ -210,7 +231,7 @@ export function needs(test: Step) {
         expect(await scalar(w.engine, "run_end", run, "done")).toBe("done");
       }
       await skipped(w);
-      await take(w, await unbooked(w));
+      await takeUnbooked(w, await unbooked(w));
       await sweep(w, "waits", job);
       await waiting(w, job, w.seat, point === "routed" ? "routed" : "working", 1, resumed ? 2 : 1);
       await idle(w);
@@ -251,7 +272,7 @@ export function needs(test: Step) {
     check(test, "N8 A claim rereads after the job lock / " + end, async w => {
       await version(w, [w.seat]);
       const id = await born(w, own(w));
-      await move(w, "job", id, "working");
+      await clear(w, id);
       await w.owner.query("begin");
       await one(w.owner, "select id from os.jobs where id=$1 for no key update", [id]);
       // Invisible to the claimant until commit. Release as soon as the wait is observed.
@@ -282,7 +303,7 @@ export function needs(test: Step) {
         expect(result).toMatchObject({ code: "OS001",
           message: expect.stringMatching(/^os\.(?:job_transition|run_claim): job\.need_unmet: \S/) });
         await onlyGrantChanged(w, prior);
-        await take(w, next);
+        await takeUnbooked(w, next);
       } else expect(result).toMatchObject({ answer: "taken", job: id });
     });
 

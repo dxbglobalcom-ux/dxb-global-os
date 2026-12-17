@@ -1,13 +1,13 @@
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { jobMove, partMove, reachJob, reachPart, twoLosses } from "../fixtures/moves.ts";
+import { screen } from "../fixtures/screen.ts";
 import { job, needs, part, withWork } from "../fixtures/work.ts";
 
 export function story(test: Step) {
-  test("L12 Screening to close, a failed check and rework, then the cap road", 2 * LOOK_MS, () => withWork(async (w) => {
+  test("L12 Clear report through screening to close, a failed check and rework, then the cap road", 3 * LOOK_MS, () => withWork(async (w) => {
     const id = await job(w);
     await reachJob(w, id, "working");
-    const screening = await part(w, id, { kind: "check", origin: "class", rule: "screen" });
-    await reachPart(w, screening, "done");
+    const screening = await screen(w, id, "clear");
     const plan = await part(w, id, { kind: "plan" });
     await needs(w, id, plan, screening);
     await reachPart(w, plan, "done");

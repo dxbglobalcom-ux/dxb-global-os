@@ -1,3 +1,5 @@
+import { rootAt } from "../tells/fixtures/before-memory.ts";
+import { removeTheChainRoots } from "../chain/fixtures/chain-on-disk.ts";
 import { copyFileSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -11,7 +13,7 @@ import { applyChain, keptOf, rowsOf, snapshotOf } from "@dxb-foundation/chain";
 import { PROVED_GONE_MS, removeTheInstanceAndProveItGone } from "../bench/fixtures/real-bench.ts";
 import { DESTROY_MS } from "../roles/fixtures/the-run.ts";
 
-const root = fileURLToPath(new URL("../../../db/", import.meta.url));
+const real = fileURLToPath(new URL("../../../db/", import.meta.url));
 const schema = [
   "0001-roles.sql", "0002-os.sql", "0003-definer-functions-closed.sql", "0004-liveness.sql",
   "0005-broadcast.sql", "0006-clock.sql", "0007-clock-engine.sql", "0008-principals.sql",
@@ -23,7 +25,7 @@ const target = { connectionString: connectionString() };
 
 // Reach file 19 on a clean chain with the guards from its schema files. No
 // current door or new event word gets to prepare the data for its own upgrade.
-async function atNineteen(run: (owner: Client) => Promise<void>) {
+async function atNineteen(run: (owner: Client, root: string) => Promise<void>) {
   const lock = acquireHostLock();
   try {
     await destroyInstance(lock);
@@ -35,7 +37,7 @@ async function atNineteen(run: (owner: Client) => Promise<void>) {
           ["schema", schema], ["reference", ["channel_kinds.json", "platforms.json", "relationship_kinds.json"]],
         ] as const) {
           mkdirSync(join(old, dir));
-          for (const name of names) copyFileSync(join(root, dir, name), join(old, dir, name));
+          for (const name of names) copyFileSync(join(real, dir, name), join(old, dir, name));
         }
         expect(await applyChain({ root: old, target })).toEqual({
           state: "applied", standing: 19, applied: schema, reference: 3,
@@ -49,8 +51,10 @@ async function atNineteen(run: (owner: Client) => Promise<void>) {
         await assertFoundationTarget(c);
         await c.query("set role os_owner");
         await c.query(standing);
-        await run(c);
+        // Stop at 0020: 0021 refuses every open job, including this received one.
+        await run(c, rootAt(20));
       } finally {
+        removeTheChainRoots();
         await c.end();
       }
     } finally {
@@ -132,7 +136,7 @@ describe("piece 24 — file 0020 over the populated chain", () => {
   // Each case removes its own instance. This catches one whose process was cut short.
   afterAll(() => removeTheInstanceAndProveItGone(DESTROY_MS), DESTROY_MS + PROVED_GONE_MS);
   it("T 0020 preserves standing identities, the account, book and job", { timeout: 420_000 }, () =>
-    atNineteen(async c => {
+    atNineteen(async (c, root) => {
       const before = await rowsOf(target);
       expect(await applyChain({ target, root })).toMatchObject(applied);
       expect(keptOf(before, await rowsOf(target))).toMatchObject({ lost: [], back: [] });
@@ -151,7 +155,7 @@ describe("piece 24 — file 0020 over the populated chain", () => {
   for (const withNeed of [true, false]) {
     const kind = withNeed ? "with a need" : "without a need";
     it("T 0020 waits first at books for a signer " + kind, { timeout: 420_000 }, () =>
-      atNineteen(async c => {
+      atNineteen(async (c, root) => {
         const before = await snapshotOf(target);
         await c.query("begin");
         const { rows: [{ id }] } = await c.query(book);
@@ -186,7 +190,7 @@ describe("piece 24 — file 0020 over the populated chain", () => {
       }));
 
     it("T A signer " + kind + " waits at books behind 0020 locking book_tools", { timeout: 420_000 }, () =>
-      atNineteen(async c => {
+      atNineteen(async (c, root) => {
         const signer = new Client(target);
         try {
           await signer.connect();

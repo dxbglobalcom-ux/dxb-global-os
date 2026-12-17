@@ -1,15 +1,17 @@
+import { onlyPart } from "../fixtures/work.ts";
+import { scene, screening } from "../fixtures/screened.ts";
 import { expect } from "vitest";
 import { args, deny, write, type Step } from "../../desk/fixtures/desk.ts";
 import { one, scalar } from "../../runs/fixtures/stage.ts";
 import { page, read, lastPage } from "../../desk/fixtures/slice.ts";
 import { longWords, master, olderDesk, terms, termsTitle } from "../fixtures/desk.ts";
-import { born, deal, mail, order, own, scene, unchanged, type Scene } from "../fixtures/scene.ts";
+import { born, deal, mail, order, own, unchanged, type Scene } from "../fixtures/scene.ts";
 
 const dated = '{"output" : "Ship", "done" : "Delivered", "measure" : "Receipt", "value" : "normal", "due" : "2027-03-01T06:30:15.987654Z", "budget" : "€10", "assumptions" : ["A","B"]}'; // 168
 const due = "2027-03-01T12:15:15.987654+05:45";
 
 async function firstEntries(w: Scene, job: string, client: boolean, text: string, words: string, deadline: string | null = null) {
-  const { id } = await one(w.reader, "select id from os.parts where job_id=$1", [job]);
+  const id = await onlyPart(w, job);
   const entries = await w.reader.query(`select number, kind, headline, body, part_id, run_id, from_part_id, replaces, closes
     from os.desk_entries where job_id=$1 order by number`, [job]);
   const initial = { part_id: null, run_id: null, from_part_id: null, replaces: null, closes: false };
@@ -17,7 +19,9 @@ async function firstEntries(w: Scene, job: string, client: boolean, text: string
     { ...initial, number: 1, kind: "brief", headline: "G", body: words },
     { ...initial, number: 2, kind: "terms", headline: termsTitle, body: text },
     ...(client ? [{ ...initial, number: 3, kind: "card", headline: "Kept of this client: 0", body: null }] : []),
-    { ...initial, number: client ? 4 : 3, kind: "spec", headline: "First", body: "First body", part_id: id },
+    { ...initial, number: client ? 4 : 3, kind: "spec", headline: "Vellun", body: "Dovren",
+      part_id: await screening(w, job) },
+    { ...initial, number: client ? 5 : 4, kind: "spec", headline: "First", body: "First body", part_id: id },
   ]);
   expect(await one(w.reader, `select value_tier, due_at is not distinct from $2::timestamptz as same_due
     from os.jobs where id=$1`, [job, deadline])).toEqual({ value_tier: "normal", same_due: true });
@@ -69,7 +73,7 @@ export function words(test: Step) {
         await unchanged(w, () => deny(w, "desk_write", values, "22023"));
       }
     }
-    expect(await write(w, run, { kind: "decision", body: "Change" })).toBe(5);
+    expect(await write(w, run, { kind: "decision", body: "Change" })).toBe(6);
   }));
 
   test("D4 The inner writer has no second length ceiling for terms and card", 30_000, () => scene(async w => {
@@ -77,7 +81,7 @@ export function words(test: Step) {
     // Stand in for a subsequent inner caller. Keep the synthetic replacements out of the committed record.
     await w.owner.query("begin");
     try {
-      for (const [kind, original, n] of [["terms", 2, 5], ["card", 3, 6]] as const) {
+      for (const [kind, original, n] of [["terms", 2, 6], ["card", 3, 7]] as const) {
         expect(await scalar(w.owner, "fn_desk_write", job, null, null, w.worker, w.id(), kind, null,
           "Long", longWords, original, false, null, null, null)).toBe(n);
         expect(await one(w.owner, "select body from os.desk_entries where job_id=$1 and number=$2", [job, n]))

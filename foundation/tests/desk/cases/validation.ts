@@ -24,7 +24,9 @@ function shapes(test: Step) {
       await deny(w, "desk_write", values, "22023");
     }
     for (const kind of ["", "canary_unknown", "Decision"]) await reject(w, a.run, { kind });
-    await reject(w, a.run, { kind: "brief", body: "words" });
+    for (const kind of ["brief", "terms", "card", "answer"]) {
+      await reject(w, a.run, { kind, body: "words" });
+    }
     for (const kind of ["plan", "decision", "result", "handover", "open_item"]) {
       await reject(w, a.run, { kind, body: "text", part: target });
     }

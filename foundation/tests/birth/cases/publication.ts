@@ -1,15 +1,16 @@
+import { check } from "../fixtures/screened.ts";
 import { expect } from "vitest";
 import { meet } from "../../desk/fixtures/barrier.ts";
 import { one } from "../../runs/fixtures/stage.ts";
-import { asOwner, bookRow, born, check, first, mail, put, type Scene, type Step } from "../fixtures/scene.ts";
+import { asOwner, bookRow, born, first, mail, put, type Scene, type Step } from "../fixtures/scene.ts";
 import { need } from "../fixtures/work.ts";
 
 // All four writes belong to the same publication, including the edge.
 async function publish(w: Scene, book: string) {
   await bookRow(w, book, 2);
   expect((await w.owner.query(...need(w, book, w.otherSeat))).rowCount).toBe(1);
-  await first(w, { place: 2, kind: "check", origin: "class", rule: "quality.review", seat_role_id: w.otherSeat });
-  await put(w, "job_type_part_needs", { job_type_id: w.type, place: 2, needs_place: 1 });
+  await first(w, { place: 3, kind: "check", origin: "class", rule: "quality.review", seat_role_id: w.otherSeat });
+  await put(w, "job_type_part_needs", { job_type_id: w.type, place: 3, needs_place: 2 });
 }
 
 async function coherent(w: Scene, job: string, book: string, order: "old" | "new" | "either") {
@@ -18,15 +19,19 @@ async function coherent(w: Scene, job: string, book: string, order: "old" | "new
   expect(row).toEqual(fresh
     ? { book_id: book, status: "waiting", waits_on: "need" }
     : { book_id: w.book, status: "routed", waits_on: null });
-  const parts = await w.reader.query(`select kind,origin,status,mandatory,seat_role_id from os.parts
-    where job_id=$1 order by kind desc`, [job]);
+  const parts = await w.reader.query(`select kind,origin,rule,status,mandatory,seat_role_id from os.parts
+    where job_id=$1 order by kind desc,rule`, [job]);
   expect(parts.rows).toEqual([
-    { kind: "work", origin: "own", status: "ready", mandatory: true, seat_role_id: w.seat },
-    ...(fresh ? [{ kind: "check", origin: "class", status: "waiting", mandatory: true, seat_role_id: w.otherSeat }] : []),
+    { kind: "work", origin: "own", rule: null, status: "waiting", mandatory: true, seat_role_id: w.seat },
+    { kind: "check", origin: "class", rule: "halal.screen", status: "ready", mandatory: true, seat_role_id: w.otherSeat },
+    ...(fresh ? [{ kind: "check", origin: "class", rule: "quality.review", status: "waiting", mandatory: true, seat_role_id: w.otherSeat }] : []),
   ]);
-  const edges = await w.reader.query(`select p.kind, n.kind as needs from os.part_dependencies d
-    join os.parts p on p.id=d.part_id join os.parts n on n.id=d.needs_id where d.job_id=$1`, [job]);
-  expect(edges.rows).toEqual(fresh ? [{ kind: "check", needs: "work" }] : []);
+  const edges = await w.reader.query(`select coalesce(p.rule,p.kind) as kind, coalesce(n.rule,n.kind) as needs from os.part_dependencies d
+    join os.parts p on p.id=d.part_id join os.parts n on n.id=d.needs_id where d.job_id=$1 order by 1,2`, [job]);
+  expect(edges.rows).toEqual([
+    ...(fresh ? [{ kind: "quality.review", needs: "halal.screen" }, { kind: "quality.review", needs: "work" }] : []),
+    { kind: "work", needs: "halal.screen" },
+  ]);
   expect((await w.owner.query("select * from os.fn_needs_unmet($1)", [book])).rows)
     .toEqual([{ book, seat_role: w.otherSeat, tool: w.tool }]);
 }

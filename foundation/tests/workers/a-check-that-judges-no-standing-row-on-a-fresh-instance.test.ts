@@ -76,7 +76,7 @@ describe("piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten
       line.startsWith("constraint os.principals principals_stands_for_check ") || line.startsWith("ledger 12 ")
     )).toEqual([theRulesLine("f", `${THE_RULE_AS_0012_REWRITES_IT} NOT VALID`), ledgerTwelve(TWIN_TWOS_HASH)]);
     expect(await applyChain({ target, root: copy })).toEqual({
-      state: "applied", standing: 20, functions: 39, reference: 5, applied: ["0020-the-birth.sql"],
+      state: "applied", standing: 21, functions: 51, reference: 5, applied: ["0020-the-birth.sql", "0021-the-halal-screen.sql"],
     });
     theDeliveryStood = true;
   });

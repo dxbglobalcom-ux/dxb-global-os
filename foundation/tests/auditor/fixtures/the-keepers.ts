@@ -52,8 +52,13 @@ export const KEPT_FROM_ITS_OWNER: Readonly<Record<string, Partial<Record<"UPDATE
   "os.message_sources": keptWhole("message_sources"),
   "os.part_dependencies": keptWhole("part_dependencies"),
   "os.parts": kept("parts"),
+  "os.ruling_terms": keptWhole("ruling_terms"),
+  "os.rulings": keptWhole("rulings"),
   "os.run_attempts": kept("run_attempts"),
   "os.runs": kept("runs"),
+  "os.screening_answers": keptWhole("screening_answers"),
+  "os.screening_rulings": keptWhole("screening_rulings"),
+  "os.screenings": keptWhole("screenings"),
   "os.tool_calls": kept("tool_calls"),
   ...Object.fromEntries(Object.entries(REACHING_A_KEEPER).map(([table, first]) => [`os.${table}`, { TRUNCATE: keptBy(first, "TRUNCATE") }])),
 };

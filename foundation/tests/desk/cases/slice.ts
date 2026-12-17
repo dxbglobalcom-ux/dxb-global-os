@@ -74,10 +74,12 @@ async function sections(w: Stage) {
   await put(35, "note", { part: other }, r.run);
   expect(await birthEntry(w, j, "terms", "h36", "b36")).toBe(36);
   expect(await birthEntry(w, j, "card", "h37", "b37")).toBe(37);
+  expect(await birthEntry(w, j, "answer", "h38", "b38")).toBe(38);
   const full = (section: string, ordinal: number, n: number, values: Row = {}) =>
-    line(section, 37, { ordinal, entry: n, kind: section, headline: "h" + n, body: "b" + n, whole: true, ...values });
+    line(section, 38, { ordinal, entry: n, kind: section, headline: "h" + n, body: "b" + n, whole: true, ...values });
   const expected = [
     full("spec", 1, 28, { part: target }),
+    full("answer", 1, 38),
     full("card", 1, 37),
     full("brief", 1, 2),
     full("terms", 1, 36),
@@ -95,20 +97,20 @@ async function sections(w: Stage) {
     full("result", 1, 25, { part: low, outcome: "done", stands: true }),
     full("result", 2, 24, { part: high, outcome: "done", stands: true, body: null }),
   ];
-  // All fit. 17*80 + (4*2+13*3) headlines + (3*2+12*3) bodies + (1+1+2) input words = 1,453.
-  const rows = await read(w, r, 37);
+  // All fit. 18*80 + (4*2+14*3) headlines + (3*2+13*3) bodies + (1+1+2) input words = 1,539.
+  const rows = await read(w, r, 38);
   expect(rows).toEqual(expected);
-  expect(cost(rows)).toBe(1_453);
+  expect(cost(rows)).toBe(1_539);
   for (const section of new Set(expected.map((x) => x.section))) {
-    expect(await page(w, r, 37, section)).toEqual(expected.filter((x) => x.section === section).map(asHeadline));
+    expect(await page(w, r, 38, section)).toEqual(expected.filter((x) => x.section === section).map(asHeadline));
   }
-  expect(await open(w, r, 37, 28)).toMatchObject({ ...names, from_part: owner.part, replaces: 27, replaced_by: null });
-  expect(await open(w, r, 37, 27)).toMatchObject({ inputs: [13], places: [null], reasons: ["old"], replaced_by: 28 });
-  expect(await open(w, r, 37, 26)).toMatchObject({ inputs: null, places: null, reasons: null });
-  expect(await open(w, r, 37, 16)).toMatchObject({ part: target, from_part: owner.part, replaces: 15 });
-  expect(await open(w, r, 37, 32)).toMatchObject({ outcome: null, stands: false });
+  expect(await open(w, r, 38, 28)).toMatchObject({ ...names, from_part: owner.part, replaces: 27, replaced_by: null });
+  expect(await open(w, r, 38, 27)).toMatchObject({ inputs: [13], places: [null], reasons: ["old"], replaced_by: 28 });
+  expect(await open(w, r, 38, 26)).toMatchObject({ inputs: null, places: null, reasons: null });
+  expect(await open(w, r, 38, 16)).toMatchObject({ part: target, from_part: owner.part, replaces: 15 });
+  expect(await open(w, r, 38, 32)).toMatchObject({ outcome: null, stands: false });
   for (const reader of [check, walk]) {
-    expect((await read(w, reader, 37)).filter((x) => x.section === "open_item")).toEqual([]);
+    expect((await read(w, reader, 38)).filter((x) => x.section === "open_item")).toEqual([]);
   }
 }
 
@@ -296,9 +298,9 @@ async function isolated(w: Stage, section: string) {
   let r = owner;
   let row = line(section, 1, entry);
   let expected: Row[] | undefined;
-  if (section === "card" || section === "terms") {
+  if (section === "answer" || section === "card" || section === "terms") {
     expect(await birthEntry(w, owner.job, section, "T", "B")).toBe(1);
-    expected = section === "card" ? [spec, row, giver] : [spec, giver, row];
+    expected = section === "terms" ? [spec, giver, row] : [spec, row, giver];
   } else if (section === "brief") {
     expect(await brief(w, owner.job, "T", "B")).toBe(1);
     expected = [spec, row];
@@ -343,7 +345,7 @@ export function slice(test: Step) {
   test("S Each section on its own minimal desk", 90_000, async () => {
     for (const section of sliceSections) await stage((w) => isolated(w, section));
   });
-  test("S All fourteen sections in order, live lines, direct needs and inputs in spec order", 60_000, () => stage(sections));
+  test("S All fifteen sections in order, live lines, direct needs and inputs in spec order", 60_000, () => stage(sections));
   test("S Old inputs name their original, last successor and closure without stale bodies", 30_000, () => stage(oldInputs));
   for (const end of ["broken", "lost", "done"]) {
     test("S Handover and result after " + end + " retain their outcome", 30_000, () => stage((w) => earlier(w, end)));

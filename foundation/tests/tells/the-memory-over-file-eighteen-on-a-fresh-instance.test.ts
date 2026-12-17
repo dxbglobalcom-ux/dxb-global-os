@@ -1,20 +1,17 @@
-import { readFileSync } from "node:fs";
 import { describe, expect } from "vitest";
 import { connectionString } from "@dxb-foundation/bench";
-import { applyChain, rowsOf, snapshotOf } from "@dxb-foundation/chain";
+import { applyChain, rowsOf } from "@dxb-foundation/chain";
 import { ledgerToTheInstant } from "../chain/fixtures/looking.ts";
 import { onTheInstance } from "../chain/fixtures/throwaway-database.ts";
 import { COMMAND_MS } from "../roles/fixtures/the-run.ts";
 import { one, ready, stage, take } from "../runs/fixtures/stage.ts";
-import { EXPECTED_REAL } from "../snapshot/fixtures/the-chains.ts";
-import { BIRTH, MEMORY, instanceAt } from "./fixtures/before-memory.ts";
-import { expectDelivery, withBirthColumns } from "./fixtures/the-upgrade.ts";
-import { THE_ROOT } from "./fixtures/the-root.ts";
+import { BIRTH, MEMORY, instanceAt, rootAt } from "./fixtures/before-memory.ts";
+import { endBeforeScreen, expectDelivery, withBirthColumns } from "./fixtures/the-upgrade.ts";
 
 describe("piece 23 — files 19 and 20 over a run and a desk entry at file 18", () => {
   const step = instanceAt(18);
 
-  step("M 0019 and 0020 preserve the open run, its committed result, every earlier row and each sequence position", 5 * COMMAND_MS, () =>
+  step("M 0019 and 0020 preserve the open run, its committed result, every earlier row and each sequence position. Cancel before 0021 because it refuses every open job", 5 * COMMAND_MS, () =>
     stage(async (w) => {
       const { job, part } = await ready(w);
       const run = await take(w, part);
@@ -39,13 +36,13 @@ describe("piece 23 — files 19 and 20 over a run and a desk entry at file 18", 
         "sequence-position os.events_id_seq 4 called t ascending t",
       ]);
 
-      expect(await applyChain({ target, root: THE_ROOT })).toEqual({
+      expect(await applyChain({ target, root: rootAt(20) })).toEqual({
         state: "applied", applied: [MEMORY, BIRTH], standing: 20, functions: 39, reference: 5,
       });
       expect(await readBoth()).toEqual(committed);
       await expectDelivery(history, [MEMORY, BIRTH]);
       expect(await rowsOf(target)).toBe(await withBirthColumns(before + "sequence-position os.memory_reads_id_seq 1 called f ascending t\n"));
-      expect(await snapshotOf(target)).toBe(readFileSync(EXPECTED_REAL, "utf8"));
+      await endBeforeScreen(job);
     }, true, "before birth"),
   );
 });

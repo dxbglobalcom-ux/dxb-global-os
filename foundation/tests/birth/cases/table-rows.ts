@@ -1,3 +1,4 @@
+import { check as screened } from "../fixtures/screened.ts";
 import { expect } from "vitest";
 import { insert, one, ready, take } from "../../runs/fixtures/stage.ts";
 import { add, bookRow, born, channel, check, deal, mail, put, source, type Step } from "../fixtures/scene.ts";
@@ -151,7 +152,7 @@ export function tableRows(test: Step) {
     }
   });
 
-  check(test, "T Fixed deals, contacts and channels, kept deals, sources and births", async w => {
+  screened(test, "T Fixed deals, contacts and channels, kept deals, sources and births", async w => {
     const contact = await add(w, "contacts", { party_id: w.party, name: "No authority" });
     const other = await add(w, "parties", { kind: "organisation", name: "Elsewhere" });
     // A single statement deleting and putting the same key back would

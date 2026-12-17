@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { builtAtRunTime, callsOf, verbsWriting, type Named } from "./fixtures/reading-a-function-file.ts";
+import { THE_FUNCTION_FILES } from "./fixtures/the-function-files.ts";
 import { THE_ROOT } from "./fixtures/the-root.ts";
 
 // Piece 19's SPEC §5 T4.10 — one writer, one sender (§2 decision 19) and the guard's first form (decision 9) — and
@@ -55,9 +56,6 @@ const EVENT_TYPES: Named = ["os", "event_types"];
 const THE_SENDER: Named = ["os", "broadcast"];
 const THE_VIEW: Named = ["os", "realtime_messages"];
 const THE_PLATFORMS_TABLE: Named = ["realtime", /^messages(_\w+)?$/];
-
-/** All thirty-nine function files at piece 24. */
-const THE_FUNCTION_FILES = ["attempt_end.sql", "attempt_start.sql", "broadcast.sql", "call_end.sql", "call_start.sql", "desk_headlines.sql", "desk_open.sql", "desk_read.sql", "desk_write.sql", "engine_start.sql", "engine_sweep.sql", "fn_actor.sql", "fn_book_signed.sql", "fn_client_card.sql", "fn_desk_write.sql", "fn_event.sql", "fn_fixed.sql", "fn_is_ceo.sql", "fn_keep.sql", "fn_look.sql", "fn_looks_secret.sql", "fn_memory_in_force.sql", "fn_memory_last.sql", "fn_moved.sql", "fn_needs_unmet.sql", "fn_part_open.sql", "fn_run_may_act.sql", "fn_run_over.sql", "job_open.sql", "job_transition.sql", "liveness_beat.sql", "memory_decide.sql", "memory_propose.sql", "memory_recall.sql", "needs_sweep.sql", "part_transition.sql", "run_claim.sql", "run_end.sql", "run_renew.sql"];
 
 /** A made-up function file in the house's form, one statement in its body: what a control hands the reading. */
 const aFileOf = (statement: string): string =>

@@ -51,7 +51,7 @@ export function brief(w: Stage, parent: string, headline: string, body: string, 
   return birthEntry(w, parent, "brief", headline, body, replaces);
 }
 
-export function birthEntry(w: Stage, parent: string, kind: "brief" | "terms" | "card",
+export function birthEntry(w: Stage, parent: string, kind: "brief" | "terms" | "card" | "answer",
   headline: string, body: string, replaces?: number) {
   return birth(w, (name) => number(w.engine, name, [
     parent, null, null, w.giver, w.id(), kind, null, headline, body, replaces ?? null, false, null, null, null,

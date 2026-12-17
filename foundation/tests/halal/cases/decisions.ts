@@ -7,7 +7,7 @@ import { rejected, rpc, transaction } from "../../memory/fixtures/doors.ts";
 import { controls, edge, risky, tagged } from "../../memory/fixtures/samples.ts";
 import { call, move, one, scalar } from "../../runs/fixtures/stage.ts";
 import {
-  ask, beforeLooks, clear, decide, denied, deny, done, looks, nothing, resumed, seated, speak, status, worker,
+  again, ask, beforeLooks, clear, decide, denied, deny, done, looks, nothing, resumed, seated, speak, status, worker,
 } from "../fixtures/answers.ts";
 import { still } from "../fixtures/watch.ts";
 
@@ -193,6 +193,26 @@ function waits(test: Step) {
     await status(w, s.job, "waiting", "ruling");
     await deny(w, call("job_transition", s.job, "working", w.service, null, null), "job.ruling_open", w.owner);
     await nothing(w);
+  });
+
+  worker(test, "A25 One allowance and one owner-written no keep both resume paths closed", async w => {
+    const first = await seated(w);
+    expect(await decide(await ask(w, first))).toEqual({ status: 200, body: "allowed" });
+    await done(w, first);
+    await resumed(w, first.job);
+    const next = await again(w, first);
+    const id = await ask(w, next, { about: "Zevro" });
+    await done(w, next);
+    // Through the door a no would also cancel the job, hiding the law's own test.
+    await w.owner.query(`insert into os.screening_answers(screening_id,asked,allowed,words,decided_by,decided_at)
+      values ($1,'asked',false,'Vun',$2,clock_timestamp())`, [id, w.ceo]);
+    expect((await w.reader.query(`select a.allowed from os.screenings s
+      left join os.screening_answers a on a.screening_id=s.id
+      where s.job_id=$1 and s.answer='asked' order by s.number`, [first.job])).rows)
+      .toEqual([{ allowed: true }, { allowed: false }]);
+    await nothing(w);
+    await deny(w, call("job_transition", first.job, "working", w.service, null, null), "job.ruling_open", w.owner);
+    await status(w, first.job, "waiting", "ruling");
   });
 }
 

@@ -80,7 +80,7 @@ export function theCatalogue(aCase: Step): void {
     });
   });
 
-  aCase("T4.3 after a clean build the catalogue is equal to its file: db/reference/event_types.json has the thirteen words of the law, the three of memory and the two of birth, none taken by the form case, and os.event_types has exactly those rows in byte order. The instrument: in a transaction rolled back, a word written — the same reading finds it", LOOK_MS, async () => {
+  aCase("T4.3 after a clean build the catalogue is equal to its file: db/reference/event_types.json has the thirteen words of the law, the three of memory, the two of birth and the four of screening, none taken by the form case, and os.event_types has exactly those rows in byte order. The instrument: in a transaction rolled back, a word written — the same reading finds it", LOOK_MS, async () => {
     expect(THE_WORDS.filter(({ slug }) => TAKEN.includes(slug))).toEqual([]);
     await expectCatalogue(THE_WORDS);
   });

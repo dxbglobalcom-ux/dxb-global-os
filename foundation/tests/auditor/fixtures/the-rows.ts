@@ -25,6 +25,7 @@
 // in the rollback-only transaction in the-kept-rows.ts while their parents here stand. The reference pass
 // already populated memory_kinds. Piece 24 keeps book_tools, so the rollback also covers the version
 // signed with its need, the contact's principal, deal, source, birth, type parts and dependency.
+// The same transaction signs a ruling with its term, asks about a brief and records the answer.
 import type { Client } from "pg";
 import { DatabaseError } from "pg";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";

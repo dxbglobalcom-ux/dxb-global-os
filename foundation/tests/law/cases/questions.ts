@@ -1,4 +1,5 @@
 import { expect } from "vitest";
+import { screen } from "../fixtures/screen.ts";
 import { ACCEPTED, answered, type Act } from "../../fixed/fixtures/the-guards-road.ts";
 import { asExpected } from "../../shape/fixtures/the-owners-acts.ts";
 import { book, grant, inserted, need, tool } from "../../workers/fixtures/the-workers.ts";
@@ -196,10 +197,15 @@ export function delivery(test: Step) {
     await jobMove(w, id, "working", "delivered");
   }));
 
-  test("L6 Choice holds delivery. A need wait raises an alert. With an empty needs list all five waits resume", LOOK_MS, () => withWork(async (w) => {
+  test("L6 Choice holds delivery. Need raises an alert. Four waits resume freely, ruling needs a question and his answer", 60_000, () => withWork(async (w) => {
     const id = await job(w);
     await reachJob(w, id, "working");
-    for (const on of ["need", "ruling", "approval", "release", "choice"]) {
+    // A worker's doubt opens the ruling wait. Empty needs alone no longer suffice.
+    await jobDenied(w, id, "waiting", "job.no_question", "ruling");
+    await screen(w, id, "doubt");
+    await jobMove(w, id, "waiting", "working");
+    await jobDenied(w, id, "waiting", "job.no_question", "ruling");
+    for (const on of ["need", "approval", "release", "choice"]) {
       await jobMove(w, id, "working", "waiting", on);
       if (on === "choice") await jobDenied(w, id, "delivered", "job.no_such_move");
       await jobMove(w, id, "waiting", "working");

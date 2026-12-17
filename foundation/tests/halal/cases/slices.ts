@@ -5,7 +5,7 @@ import { opened } from "../../birth/fixtures/part-opening.ts";
 import { args, write } from "../../desk/fixtures/desk.ts";
 import { asHeadline, cost, lastPage, line, open, page, read, type Reader } from "../../desk/fixtures/slice.ts";
 import { call, one, scalar, take } from "../../runs/fixtures/stage.ts";
-import { again, ask, decide, deny, done, master, resumed, seated, worker, type Seat } from "../fixtures/answers.ts";
+import { again, ask, clearRun, decide, deny, done, master, resumed, seated, worker, type Seat } from "../fixtures/answers.ts";
 import { hit } from "../fixtures/brief.ts";
 import { writeRuling } from "../fixtures/rulings.ts";
 
@@ -18,7 +18,8 @@ async function allow(w: Scene, s: Seat, about: string, words: string | null, nam
   return at as string;
 }
 
-async function current(w: Scene, job: string, entry: number, replaces: number | null, headline: string) {
+async function current(w: Scene, job: string, entry: number, replaces: number | null, headline: string,
+  size: "bounded" | "oversized" = "bounded") {
   const row = await one(w.reader, `select e.number,e.kind,e.run_id,e.from_part_id,e.part_id,e.closes,e.replaces,e.headline,e.body
     from os.desk_entries e where e.job_id=$1 and e.kind='answer' and not exists
     (select 1 from os.desk_entries newer where newer.job_id=e.job_id and newer.replaces=e.number)`, [job]);
@@ -27,7 +28,9 @@ async function current(w: Scene, job: string, entry: number, replaces: number | 
   const result = await w.owner.query(...call("fn_answers", job));
   expect(result.fields.map(f => f.name)).toEqual(["headline", "body"]);
   expect(result.rows).toEqual([{ headline, body: row.body }]);
-  expect(Array.from(row.body).length).toBeLessThanOrEqual(8_000);
+  const length = Array.from(row.body).length;
+  if (size === "oversized") expect(length).toBeGreaterThan(8_000);
+  else expect(length).toBeLessThanOrEqual(8_000);
   return row.body as string;
 }
 
@@ -147,7 +150,7 @@ export function slices(test: Step) {
     await visible(w, s, 7, headline, body);
   });
 
-  worker(test, "A15 At 20000 the answer, forty decisions and twenty-two newest checks fit with exactly 603 spec characters", async w => {
+  worker(test, "A15 At 20000 exactly 603 spec characters fit and only the oldest check costs a notice", async w => {
     const title = "Z".repeat(200), spec = "Ü".repeat(603), long = "L".repeat(1_000);
     await one(w.owner, "update os.job_type_parts set headline=$1,body=$2 where job_type_id=$3 and place=2 returning place",
       [title, spec, w.type]);
@@ -176,18 +179,82 @@ export function slices(test: Step) {
     }
     const rows = await read(w, r, 71, 20_000);
     // 66*280 + 102 (answer) + 102 (card) + 113 (terms) = 18,797.
-    // 603 more is 19,400 exactly. Two omitted rows each need an 80 notice.
-    expect(cost(rows)).toBe(19_560);
+    // 603 more is 19,400 exactly. The oldest check alone costs an 80 notice.
+    expect(cost(rows)).toBe(19_480);
     expect(rows.filter(x => x.left_out == null).map(x => x.entry))
       .toEqual([5, 6, 3, 1, 2, ...decisions, 47, 48, ...checks.slice(1)]);
-    expect(rows.filter(x => x.left_out != null)).toEqual([
-      line("check_note", 71, { left_out: 1 }), line("result", 71, { left_out: 1 }),
-    ]);
+    expect(rows.filter(x => x.left_out != null)).toEqual([line("check_note", 71, { left_out: 1 })]);
     expect(rows[0]).toMatchObject({ section: "spec", body: spec, whole: true });
     expect(rows[1]).toEqual(line("answer", 71, { ordinal: 1, entry: 6, kind: "answer", headline, whole: false }));
     expect(await open(w, r, 71, 6)).toMatchObject({ headline, body });
     const large = await read(w, r, 71, 400_000);
     expect(large[1]).toMatchObject({ section: "answer", headline, body, whole: true });
     expect(large.filter(x => x.section === "check_note").map(x => x.entry)).toEqual(checks);
+    expect(large.filter(x => x.section === "result")).toEqual([]);
+    expect(await page(w, r, 71, "result")).toEqual(lastPage(71));
+  });
+
+  worker(test, "A18 The screen takes no result position beside a maker and a check with no result", async w => {
+    const s = await seated(w, "virzu");
+    await clearRun(w, s.run);
+    await done(w, s);
+    const maker = await master(w, s.job);
+    const made = { kind: "result", headline: "Vora", body: "Nuv" };
+    expect(await write(w, maker.run, made)).toBe(6);
+    expect(await scalar(w.engine, "run_end", maker.run, "done")).toBe("done");
+    const check = await opened(w, s.job, { kind: "check", origin: "class", rule: "vezo", seat_role: w.otherSeat });
+    expect(await scalar(w.engine, "run_end", await take(w, check), "done")).toBe("done");
+    const part = await opened(w, s.job, { needs: [maker.part, check] });
+    const r = { job: s.job, part, run: await take(w, part) };
+    const { needs } = await one(w.reader, "select array(select needs_id from os.part_dependencies where part_id=$1) needs", [part]);
+    expect(needs.sort()).toEqual([maker.part, check, s.part].sort());
+
+    const results = [maker.part, check].sort().map((id, i) => line("result", 6, {
+      ordinal: i + 1, part: id,
+      ...(id === maker.part ? { ...made, entry: 6, outcome: "done", stands: true, whole: true } : {}),
+    }));
+    const rows = await read(w, r, 6, 20_000);
+    expect(rows.filter(x => x.section === "result")).toEqual(results);
+    expect(rows.filter(x => x.left_out != null)).toEqual([]);
+    expect(await page(w, r, 6, "result")).toEqual(results.map(asHeadline));
+    expect(await page(w, r, 6, "result", 1)).toEqual([asHeadline(results[1])]);
+    expect(await page(w, r, 6, "result", 2)).toEqual(lastPage(6));
+    // All lists live desk entries, including the screen's spec, at their own numbers.
+    const all = await page(w, r, 6, "all");
+    expect(all.map(x => x.entry)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(all[3]).toMatchObject({ kind: "spec", part: s.part });
+    expect(all.filter(x => x.kind === "result")).toEqual([
+      asHeadline(line("result", 6, { ...made, ordinal: 6, entry: 6, part: maker.part, outcome: "done", stands: true })),
+    ]);
+  });
+
+  worker(test, "A19 A single oversized allowance keeps every ruling and his escaped words until a newer answer", async w => {
+    // 125 quoted 64-character keys and their commas alone take 8,374 characters.
+    const keys = Array.from({ length: 125 }, (_, i) => "zel" + "x".repeat(58) + String(i).padStart(3, "0"));
+    const links = [];
+    for (const key of keys) {
+      const ruling = await writeRuling(w.owner, key, [["venqu", "word", "ask"]]);
+      links.push({ ruling_id: ruling.id, term: 1 });
+    }
+    const q = { ...mail(w), words: "Venqu" };
+    const id = await hit(w, q, "asked", links);
+    const words = 'Ziv "Torva" \\ Vora\nQuell';
+    expect(await decide(id, true, words)).toEqual({ status: 200, body: "allowed" });
+    const job = await born(w, q);
+    const { id: part } = await one(w.reader, "select id from os.parts where job_id=$1 and rule='halal.screen'", [job]);
+    const s = { job, part, run: await take(w, part) };
+    const headline = "Answered by the CEO: 1";
+    const body = await current(w, job, 4, null, headline, "oversized");
+    expect(JSON.parse(body)).toEqual({ answers: [
+      { about: null, words, rulings: keys, at: expect.stringMatching(/\.\d{6}Z$/) },
+    ], more: 0 });
+    expect(await open(w, s, 6, 4)).toMatchObject({ headline, body });
+    expect((await read(w, s, 6, 400_000))[1]).toMatchObject({ section: "answer", entry: 4, body, whole: true });
+
+    const { ruling_at: at } = await one(w.engine, "select distinct ruling_at from os.rulings_read($1)", [s.run]);
+    const when = await allow(w, { ...s, ruling: links[0].ruling_id, at, key: keys[0] }, "Kiva", words);
+    const next = await current(w, job, 7, 4, "Answered by the CEO: 2");
+    expect(JSON.parse(next)).toEqual({ answers: [{ about: "Kiva", words, rulings: [keys[0]], at: when }], more: 1 });
+    expect(await open(w, s, 7, 4)).toMatchObject({ body, replaced_by: 7 });
   });
 }

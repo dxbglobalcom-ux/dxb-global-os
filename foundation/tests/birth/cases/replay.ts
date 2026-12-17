@@ -1,6 +1,8 @@
+import { onlyPart } from "../fixtures/work.ts";
+import { check, clear } from "../fixtures/screened.ts";
 import { expect } from "vitest";
 import { move, one, scalar, take } from "../../runs/fixtures/stage.ts";
-import { again, authority, born, check, deal, mail, order, own, put, refuse, source, use, type Scene, type Step } from "../fixtures/scene.ts";
+import { again, authority, born, deal, mail, order, own, refuse, source, use, type Scene, type Step } from "../fixtures/scene.ts";
 import { endAt, mailbox, neighbour } from "./givers.ts";
 
 async function replace(w: Scene, id: string, entry: number, kind: string, body: string) {
@@ -80,11 +82,11 @@ export function replay(test: Step) {
     await endAt(w, "contact_authorities", w.authority, q.said_at);
     await again(w, q, id);
     await refuse(w, { ...q, authority: await authority(w) }, "birth.source_reused");
-    await replace(w, id, 5, "terms", '{"output":"Later"}');
-    await replace(w, id, 6, "brief", "Different");
+    await replace(w, id, 6, "terms", '{"output":"Later"}');
+    await replace(w, id, 7, "brief", "Different");
     await again(w, q, id);
-    const part = await one(w.reader, "select id from os.parts where job_id=$1", [id]);
-    expect(await scalar(w.engine, "run_end", await take(w, part.id), "done")).toBe("done");
+    await clear(w, id);
+    expect(await scalar(w.engine, "run_end", await take(w, await onlyPart(w, id)), "done")).toBe("done");
     await move(w, "job", id, "delivered");
     await move(w, "job", id, "closed");
     await again(w, q, id);
@@ -99,15 +101,15 @@ export function replay(test: Step) {
     const q = { ...own(w), due_at: "2030-01-01T00:00:00Z", budget: "10", assumptions: ["One", "Two"] };
     const id = await born(w, q);
     await again(w, q, id);
-    const other = w.id();
-    await put(w, "principals", { id: other, kind: "agent", agent_id: w.otherAgent });
+    const { id: other } = await one(w.reader, "select id from os.principals where agent_id=$1", [w.otherAgent]);
     await again(w, { ...q, actor: other }, id);
     await again(w, { ...q, said_at: "2023-01-01T00:00:00Z" }, id);
-    const run = await take(w, (await one(w.reader, "select id from os.parts where job_id=$1", [id])).id);
+    await clear(w, id);
+    const run = await take(w, await onlyPart(w, id));
     await again(w, { ...q, run }, id);
-    await replace(w, id, 4, "terms",
+    await replace(w, id, 5, "terms",
       '{"output" : "Later", "done" : "Delivered", "measure" : "Receipt", "value" : "normal", "due" : "2030-01-01T00:00:00.000000Z", "budget" : "10", "assumptions" : ["One","Two"]}');
-    await replace(w, id, 5, "brief", "Later");
+    await replace(w, id, 6, "brief", "Later");
     await again(w, q, id);
     for (const change of [{ company: w.otherCompany }, { job_type: w.otherType }, { headline: "New headline" },
       { words: "Later" }, { output: "Later" }, { done: "Later" }, { measure: "Later" }, { value_tier: "simple" },

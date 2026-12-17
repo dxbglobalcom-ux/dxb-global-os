@@ -1,8 +1,9 @@
 // Unicode property data, generated once outside the repository. For each
 // scalar inserted between ASCII digits (no composition with either):
 // before = Default_Ignorable_Code_Point or braille blank
-// after  = remaining scalars whose entire NFKC is made of non-Alphabetic
-//          Mn or Me, or the explicit Hebrew/Arabic exceptions of §2.5.
+// after  = remaining scalars reduced to non-Alphabetic Mn or Me, or the
+//          Hebrew/Arabic exceptions of §2.5, by NFKC, lower and composition.
+//          The second composition leaves both sets unchanged between digits.
 // Perl Unicode::Normalize and Unicode::UCD 15.0. The characters added in
 // 15.1 are ideographs and ideographic description symbols. None alter
 // these sets. Using this data avoids the host's Unicode 16/17 additions.

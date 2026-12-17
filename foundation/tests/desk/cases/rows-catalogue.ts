@@ -35,7 +35,7 @@ const fields = {
   desk_reads: "id:int8! job_id:uuid part_id:uuid run_id:uuid what:text desk_at:int4 entries:int4 characters:int4 " +
     "entry:int4? section:text? budget:int4? left_out:int4? read_at:timestamptz",
 };
-const kinds = ["brief", "terms", "card", "plan", "decision", "spec", "result", "handover", "note", "open_item"];
+const kinds = ["brief", "terms", "card", "answer", "plan", "decision", "spec", "result", "handover", "note", "open_item"];
 
 async function indexes(w: Stage) {
   const { rows } = await w.reader.query(`
@@ -45,9 +45,10 @@ async function indexes(w: Stage) {
     from pg_index x join pg_class t on x.indrelid=t.oid join pg_class c on x.indexrelid=c.oid
     where t.oid=any($1::regclass[]) and not exists
       (select 1 from pg_constraint k where k.conindid=c.oid and k.contype in ('p','u'))`, [tables]);
-  expect(rows).toHaveLength(5);
+  expect(rows).toHaveLength(6);
   for (const [name, names, expected] of [
     ["desk_entries_one_brief_idx", ["job_id"], ["brief"]],
+    ["desk_entries_one_answer_idx", ["job_id"], ["answer"]],
     ["desk_entries_one_card_idx", ["job_id"], ["card"]],
     ["desk_entries_one_terms_idx", ["job_id"], ["terms"]],
     ["desk_entries_one_plan_idx", ["job_id"], ["plan"]],
@@ -86,7 +87,7 @@ async function twoValued(w: Stage) {
       1 desk_at, 1 entries, 80 characters, entry, section, budget, left_out, now() read_at
       from (values('entry'),('slice'),('headlines'),('unknown')) w(what)
       cross join (values(null::integer),(1),(2)) e(entry)
-      cross join (values(null::text),('plan'),('terms'),('card'),('bad')) s(section)
+      cross join (values(null::text),('plan'),('terms'),('card'),('answer'),('bad')) s(section)
       cross join (values(null::int),(24000),(-1)) b(budget)
       cross join (values(null::int),(0),(-1)) l(left_out)`,
   };
@@ -106,7 +107,7 @@ async function twoValued(w: Stage) {
 }
 
 export function catalogue(test: Step) {
-  test("R Columns, generated fields, identity, five partial indexes and always-on keepers", 30000, () => stage(async w => {
+  test("R Columns, generated fields, identity, six partial indexes and always-on keepers", 30000, () => stage(async w => {
     const { rows } = await w.reader.query(`
       select c.relname || '.' || a.attname || ':' || t.typname ||
         case when a.attgenerated='s' then '*' when a.attidentity='a' then '!'

@@ -1,6 +1,22 @@
 import type { Request } from "./the-platform.ts";
 
+type Caller = Pick<Request, "bearer" | "apikey" | "headers">;
+
 /** All three names reach the function. A null proposal cannot leave a decision, even as the CEO. */
-export const decisionProbe = ({ bearer, apikey, headers }: Pick<Request, "bearer" | "apikey" | "headers">): Request => ({
+export const decisionProbe = ({ bearer, apikey, headers }: Caller): Request => ({
   method: "POST", path: "/rest/v1/rpc/memory_decide", bearer, apikey, headers, body: { proposal: null, accept: true, reason: null },
 });
+
+// Supply every named argument so the API finds the intended signature.
+// A missing key or question makes a successful write impossible.
+const rulingProbe = ({ bearer, apikey, headers }: Caller): Request => ({
+  method: "POST", path: "/rest/v1/rpc/ruling_write", bearer, apikey, headers,
+  body: { key: null, base: 0, covers: "Qenlu", reach: "all", withdraws: false, phrases: null, matches: null, effects: null },
+});
+
+const answerProbe = ({ bearer, apikey, headers }: Caller): Request => ({
+  method: "POST", path: "/rest/v1/rpc/screen_decide", bearer, apikey, headers,
+  body: { screening: null, allow: true, words: null },
+});
+
+export const writeProbes = [decisionProbe, rulingProbe, answerProbe] as const;

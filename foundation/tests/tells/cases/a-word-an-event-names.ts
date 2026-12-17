@@ -20,7 +20,7 @@ const A_WORD_AN_EVENT_NAMES = [
 ];
 
 export function aWordAnEventNames(aCase: Step): void {
-  aCase(`T4.3 a word an event names cannot leave: an event naming ${THE_WORD} committed by the writer; chain up of the real root — whose event_types.json omits both test words — → ${A_WORD_AN_EVENT_NAMES.join(", then ")}, exit 1; os.event_types, read whole, as it was — the eighteen file words, ${THE_WORD} and ${THE_UNNAMED_WORD}, which no event names and the failed pass did not take either; the event read back as it was written`, 2 * COMMAND_MS, async () => {
+  aCase(`T4.3 a word an event names cannot leave: an event naming ${THE_WORD} committed by the writer; chain up of the real root — whose event_types.json omits both test words — → ${A_WORD_AN_EVENT_NAMES.join(", then ")}, exit 1; os.event_types, read whole, as it was — the twenty-two file words, ${THE_WORD} and ${THE_UNNAMED_WORD}, which no event names and the failed pass did not take either; the event read back as it was written`, 2 * COMMAND_MS, async () => {
     const said: Told = { type: THE_WORD, actor: THE_TESTS_ACTOR, company: null, client: null, payload: '{"case": "t4.3"}', alert: false };
     const made = await committedByTheOwner((owner) => told(owner, said));
     const chain = await chainCommand([...CHAIN_UP], COMMAND_MS);

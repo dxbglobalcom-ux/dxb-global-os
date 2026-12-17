@@ -131,6 +131,26 @@ function locks(sql: string[], table: string) {
   return -1;
 }
 
+// Read the identity twice. A SELECT that also waits for a row still sees
+// the old snapshot. The second reading must start after the last wait.
+function authority(sql: string[], file: string, issues: Set<string>) {
+  const waits = file === write ? [locks(sql, "principals")] :
+    ["screenings", "jobs", "message_sources", "principals"].map(t => locks(sql, t));
+  const [first, job, source, principal] = waits;
+  if (file === write) {
+    if (first < 0) issues.add("principal lock");
+  } else {
+    if (first < 0 || job < first) issues.add("question lock");
+    if (source < first || principal < first || source < 0 || principal < 0) issues.add("message lock");
+  }
+  const identity = (stmt: string[]) => ["fn_actor", "fn_is_ceo"].every(name =>
+    stmt.some((_, i) => call(stmt, i, name)));
+  if (!separate(sql.slice(0, sql.lastIndexOf(";", first) + 1), ";").some(identity)) issues.add("actor");
+  const after = sql.indexOf(";", Math.max(...waits)) + 1;
+  const before = sql.lastIndexOf(";", sql.indexOf("insert")) + 1;
+  if (!after || !separate(sql.slice(after, before), ";").some(identity)) issues.add("actor after wait");
+}
+
 export function inspect(file: string, text: string) {
   const issues = new Set<string>();
   if (file.endsWith(".json")) {
@@ -148,25 +168,23 @@ export function inspect(file: string, text: string) {
     if (doors.includes(file) && !direct.includes(table)) issues.add("missing " + table);
   }
   const uses = (name: string) => sql.findIndex((_, i) => call(sql, i, name));
-  const owner = file === write || file === decide;
-  if (owner && !separate(sql, ";").some(stmt =>
-    stmt.some((_, i) => call(stmt, i, "fn_actor")) && stmt.some((_, i) => call(stmt, i, "fn_is_ceo")))) {
-    issues.add("actor");
-  }
+  if (file === write || file === decide) authority(sql, file, issues);
   const fields: [string, number][] = file === write ? [["covers", 3], ["phrases", 6]]
     : file === report ? [["about", 5]] : file === decide ? [["words", 3]] : [];
   for (const [field, n] of fields) {
     if (!checked(sql, file.slice(10, -4), field, n)) issues.add("net " + field);
   }
-  if (file === write && locks(sql, "principals") < 0) issues.add("principal lock");
-  if (file === report || file === read || file === decide) {
+  if (file === report || file === read) {
     const job = locks(sql, "jobs");
-    if (file === decide) {
-      const question = locks(sql, "screenings");
-      if (question < 0 || job < question) issues.add("question lock");
-    } else {
-      if (job < 0 || uses("fn_run_may_act") < job) issues.add("job lock");
-      if (locks(sql, "engines") >= 0) issues.add("engine lock");
+    if (job < 0 || uses("fn_run_may_act") < job) issues.add("job lock");
+    if (locks(sql, "engines") >= 0) issues.add("engine lock");
+  }
+  if (file === order || file === decide) {
+    // On the nullable second column this spelling leaves only the road
+    // as an index condition. Client comparisons are independent of it.
+    const lookup = sql.join(" ");
+    if (/\bsource_id is not distinct from\b|\bis not distinct from (?:\w+ \. )*source_id\b/.test(lookup)) {
+      issues.add("message lookup");
     }
   }
   if ([read, report, screen].includes(file) && uses("fn_rulings_in_force") < 0 &&
@@ -176,6 +194,11 @@ export function inspect(file: string, text: string) {
   if (file === open) {
     const judged = uses("fn_order_screened"), first = sql.indexOf("insert");
     if (judged < 0 || (first >= 0 && first < judged)) issues.add("code step");
+    if (judged >= 0) {
+      const args = separate(sql.slice(judged + 2, close(sql, judged + 1)));
+      const run = args.find(arg => arg[0] === "run" && arg[1] === "=" && arg[2] === ">")?.slice(3) ?? args[1];
+      if (args.length !== 15 || !run?.some(t => t === "run" || t === "$2")) issues.add("ordering run");
+    }
   }
   if ([order, open, report].includes(file) && uses("fn_screen_keep") < 0) issues.add("screening kept");
   return [...issues];

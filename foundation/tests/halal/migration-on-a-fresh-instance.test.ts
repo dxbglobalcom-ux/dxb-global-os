@@ -56,6 +56,14 @@ async function atTwenty(run: (owner: Client, root: string) => Promise<void>) {
   }
 }
 
+async function refusesWhole(root: string, context: string) {
+  const before = await snapshotOf(target);
+  const rows = await rowsOf(target);
+  expect(await applyChain({ target, root }), context).toMatchObject(refused);
+  expect(await snapshotOf(target)).toEqual(before);
+  expect(await rowsOf(target)).toEqual(rows);
+}
+
 async function newJob(c: Client) {
   return (await one(c, `insert into os.jobs(id,company_id,job_type_id,came_through,giver_id,owner_id,value_tier,priority,status)
     select gen_random_uuid(),c.id,t.id,'ceo',p.id,p.id,'normal',0,'received'
@@ -103,16 +111,12 @@ describe("piece 25 — 0021 over jobs at 0020", () => {
     } finally { lock.release(); }
   }, 120_000);
 
-  it("T 0021 refuses each live status whole and preserves every ended status and an open screened job",
+  it("T 0021 refuses every open job even with a halal.screen part and preserves ended jobs",
     { timeout: 420_000 }, () => atTwenty(async (c, root) => {
       const job = await newJob(c);
       for (const status of ["received", "routed", "working", "waiting"]) {
         if (status !== "received") await move(c, job, status);
-        const before = await snapshotOf(target);
-        const rows = await rowsOf(target);
-        expect(await applyChain({ target, root }), status).toMatchObject(refused);
-        expect(await snapshotOf(target)).toEqual(before);
-        expect(await rowsOf(target)).toEqual(rows);
+        await refusesWhole(root, status);
       }
       await move(c, job, "cancelled");
       await move(c, await newJob(c), "failed");
@@ -121,18 +125,16 @@ describe("piece 25 — 0021 over jobs at 0020", () => {
         for (const state of ["routed", "working", "delivered"]) await move(c, id, state);
         if (close) await move(c, id, "closed");
       }
-      const screened = await newJob(c);
+      const labelled = await newJob(c);
       expect((await c.query(`insert into os.parts(id,job_id,company_id,kind,origin,rule,mandatory,lane,seat_role_id,status,attempts,cap)
         select gen_random_uuid(),j.id,j.company_id,'check','class','halal.screen',true,'seat',s.id,'waiting',0,3
-        from os.jobs j,os.seat_roles s where j.id=$1`, [screened])).rowCount).toBe(1);
-      // One screened neighbour must not stand in for every open job.
+        from os.jobs j,os.seat_roles s where j.id=$1`, [labelled])).rowCount).toBe(1);
+      // Neither a mixed set nor the labelled job alone may cross the upgrade.
       const bare = await newJob(c);
-      const before = await snapshotOf(target);
-      const mixed = await rowsOf(target);
-      expect(await applyChain({ target, root })).toMatchObject(refused);
-      expect(await snapshotOf(target)).toEqual(before);
-      expect(await rowsOf(target)).toEqual(mixed);
-      await move(c, bare, "cancelled");
+      for (const id of [bare, labelled]) {
+        await refusesWhole(root, id);
+        await move(c, id, "cancelled");
+      }
       const old = await rowsOf(target);
       expect(await applyChain({ target, root })).toMatchObject(applied);
       expect(keptOf(old, await rowsOf(target))).toMatchObject({ lost: [], back: [] });

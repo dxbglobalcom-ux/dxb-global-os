@@ -181,7 +181,8 @@ export async function born(w: Scene, args: Row, c = w.owner): Promise<string> {
   return result.job;
 }
 
-const extra = ["principals", "job_births", "books", "book_tools", "seat_role_tools"];
+const extra = ["principals", "job_births", "books", "book_tools", "seat_role_tools",
+  "screenings", "screening_rulings", "screening_answers"];
 const digests = "select " + extra.map(t =>
   "(select md5(string_agg(h,'' order by h)) from (select md5(to_jsonb(r)::text) h from os." + t + " r) s) as " + t
 ).join(", ");

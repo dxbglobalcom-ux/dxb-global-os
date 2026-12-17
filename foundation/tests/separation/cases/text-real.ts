@@ -1,7 +1,6 @@
-import { THE_BIRTH_DOORS } from "../../snapshot/fixtures/the-chains.ts";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { EXPECTED_REAL as THE_REAL_SNAPSHOT } from "../../snapshot/fixtures/the-chains.ts";
+import { EXPECTED_REAL as THE_REAL_SNAPSHOT, THE_BIRTH_DOORS, THE_SCREEN_DOORS } from "../../snapshot/fixtures/the-chains.ts";
 import { sortedByBytes } from "../../snapshot/fixtures/the-check.ts";
 import { checked, equalVerdict, realText } from "../fixtures/text-check.ts";
 import { FIRST_LINE, bodyOf, grantOf, grantsOf, isAChainRole, isOnTheNewSide, linesOfKind, offencesOf, ownerOf, schemaOf, wordsOf, type Grant } from "../fixtures/text-form.ts";
@@ -128,16 +127,18 @@ export function theRealTextCases(): void {
       expect(linesOfKind(realText(), "publishes")).toEqual([]);
     });
 
-    it("the definer line (piece 7b's SPEC §9.1 C3): the judge reads one of each form, an owner the server quoted among them; the real text names exactly os.fn_is_ceo() and os.memory_decide(uuid,boolean,text) as definers granted to authenticated and holds 240 lines on the platform's bare stack", () => {
+    it("the definer line (piece 7b's SPEC §9.1 C3): the judge reads one of each form, an owner the server quoted among them; the real text names exactly os.fn_is_ceo(), os.memory_decide, os.ruling_write and os.screen_decide as definers granted to authenticated and holds 244 lines on the platform's bare stack", () => {
       expect(offencesOf(`${FIRST_LINE}\ndefiner function public.ranked(text) owner postgres\ndefiner procedure os.closes(double precision) owner "my role"\n`)).toEqual([]);
       expect(linesOfKind(realText(), "definer")).toEqual([
         "definer function os.fn_is_ceo() owner os_owner",
         "definer function os.memory_decide(uuid,boolean,text) owner os_owner",
+        "definer function os.ruling_write(text,integer,text,text,boolean,text[],text[],text[]) owner os_owner",
+        "definer function os.screen_decide(uuid,boolean,text) owner os_owner",
       ]);
       expect(grantsOf(realText()).filter((grant) => grant.kind === "function" && grant.grantee === "authenticated").map((grant) => grant.object)).toEqual([
-        "os.fn_is_ceo()", "os.memory_decide(uuid,boolean,text)",
+        "os.fn_is_ceo()", "os.memory_decide(uuid,boolean,text)", "os.ruling_write(text,integer,text,text,boolean,text[],text[],text[])", "os.screen_decide(uuid,boolean,text)",
       ]);
-      expect(realText().split("\n").length - 1).toBe(240);
+      expect(realText().split("\n").length - 1).toBe(244);
     });
 
     it("the event-trigger lines are the six measured, the platform superuser's, each enabled", () => {
@@ -180,16 +181,36 @@ export function theRealTextCases(): void {
       expect(theirs.filter((line) => !real().includes(line))).toEqual([]);
     });
 
+    function expectDefiner(door: string, grantee?: "authenticated" | "os_engine"): void {
+      const prefix = `grant function ${door} `;
+      const grant = (role: string) => `${prefix}to ${role} EXECUTE option f by os_owner stored`;
+      const definer = `definer function ${door} `;
+      expect(snapshot.filter(line => line.startsWith(prefix))).toEqual(
+        grantee ? [grant(grantee), grant("os_owner")] : [grant("os_owner")],
+      );
+      expect(snapshot.filter(line => line.startsWith(`function ${door} `) && line.includes(" definer t "))).toHaveLength(1);
+      expect(real().filter(line => line.startsWith(prefix) || line.startsWith(definer))).toEqual(
+        grantee === "authenticated" ? [`${definer}owner os_owner`, grant(grantee)] : [],
+      );
+    }
+
     it("all six birth definers stay inside the chain, with only the sweep granted to os_engine", () => {
       for (const door of ["os.fn_book_signed()", ...THE_BIRTH_DOORS]) {
-        const prefix = "grant function " + door + " ";
-        const roles = door === "os.needs_sweep()" ? ["os_engine", "os_owner"] : ["os_owner"];
-        expect(snapshot.filter(line => line.startsWith(prefix))).toEqual(
-          roles.map(role => prefix + "to " + role + " EXECUTE option f by os_owner stored"),
-        );
-        expect(snapshot.filter(line => line.startsWith("function " + door + " ") && line.includes(" definer t "))).toHaveLength(1);
-        expect(real().filter(line => line.startsWith(prefix) || line.startsWith("definer function " + door + " "))).toEqual([]);
+        expectDefiner(door, door === "os.needs_sweep()" ? "os_engine" : undefined);
       }
+    });
+
+    it("twelve screening definers: two granted to authenticated, two to os_engine, eight to nobody else", () => {
+      const grants: Readonly<Record<string, "authenticated" | "os_engine">> = {
+        "os.ruling_write(text,integer,text,text,boolean,text[],text[],text[])": "authenticated",
+        "os.screen_decide(uuid,boolean,text)": "authenticated",
+        "os.rulings_read(uuid)": "os_engine",
+        "os.screen_report(uuid,text,bigint,text,text)": "os_engine",
+      };
+      const doors = ["os.fn_ruling_signed()", ...THE_SCREEN_DOORS];
+      expect(new Set(doors).size).toBe(12);
+      expect(doors.filter(door => grants[door]).sort()).toEqual(Object.keys(grants).sort());
+      for (const door of doors) expectDefiner(door, grants[door]);
     });
 
     it("its grant lines on the new side to a role that is not the chain's, and PUBLIC's on the database, are the real text's — no other grant of the real text is on the new side or on that database", () => {
@@ -200,8 +221,8 @@ export function theRealTextCases(): void {
         });
       // §4 leaves a type's USAGE out; outside, the real snapshot holds PUBLIC's items of its own database and no other.
       const theirs = grantLinesWhere(snapshot, ({ kind, object, grantee }) => kind !== "type" && (isOnTheNewSide(kind, object) ? !isAChainRole(grantee) : grantee === "PUBLIC"));
-      // Three grants to authenticated — USAGE on os and EXECUTE on os.fn_is_ceo() and os.memory_decide(uuid,boolean,text).
-      expect(theirs.length).toBe(15);
+      // Five grants to authenticated — USAGE on os and EXECUTE on os.fn_is_ceo(), os.memory_decide, os.ruling_write and os.screen_decide.
+      expect(theirs.length).toBe(17);
       expect(grantLinesWhere(real(), ({ kind, object }) => isOnTheNewSide(kind, object) || (kind === "database" && object === "postgres"))).toEqual(theirs);
     });
 

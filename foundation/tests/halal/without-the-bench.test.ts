@@ -14,15 +14,19 @@ const signed = "function os.fn_ruling_signed() returns trigger language plpgsql 
 const actor = "select case when os.fn_is_ceo() then os.fn_actor() end into who;";
 const question = "select s.id,s.job_id into r from os.screenings s where s.id=screening for no key update;";
 const principal = "perform 1 from os.principals p where p.id=who for no key update;";
+const source = "perform 1 from os.message_sources m where m.id=r.source_id for no key update;";
+const again = "select os.fn_is_ceo() and os.fn_actor()=who into permitted;";
+const lookup = "perform 1 from os.screenings s where s.source_id=src or (s.source_id is null and src is null);";
 const force = "select * from os.fn_rulings_in_force();";
 const look = "perform * from os.ruling_terms;";
 const hit = insert("screenings") + insert("screening_rulings");
 const step = "perform os.fn_screen(words,true);";
-const judged = "perform * from os.fn_order_screened(words);", kept = "perform os.fn_screen_keep(job);";
+const judged = "perform * from os.fn_order_screened(actor,run,road,src,k,c,u,d,w,h,o,x,m,b,a);";
+const kept = "perform os.fn_screen_keep(job);";
 const samples = new Map([
-  [write, actor + net("covers") + net("phrases[i]") + principal + insert("rulings") + insert("ruling_terms")],
-  [decide, actor + net("words") + question + lock + insert("screening_answers")],
-  [open, judged + examples.get(open)! + kept], [order, step + kept], [keep, hit], [read, lock + ask + force],
+  [write, actor + net("covers") + net("phrases[i]") + principal + again + insert("rulings") + insert("ruling_terms")],
+  [decide, actor + net("words") + question + lock + source + principal + again + lookup + insert("screening_answers")],
+  [open, judged + examples.get(open)! + kept], [order, step + lookup + kept], [keep, hit], [read, lock + ask + force],
   [report, lock + ask + net("about") + force + kept], [screen, force + look],
 ]);
 
@@ -172,6 +176,48 @@ describe("piece 25 — the files", () => {
     for (const sql of ["execute built;", "perform query_to_xml('x');", "perform ts_stat('x');",
       'insert into U&"os".rulings default values;']) {
       expect(review(planted().set(extra, body(sql))).issues).toContain(extra + ": unresolved");
+    }
+  });
+
+  it("L The birth hands the ordering run to the screen after the actor", () => {
+    const sample = samples.get(open)!;
+    for (const pair of ["actor", "actor,null", "run,actor", "actor,/* run */ null"]) {
+      expect(inspect(open, body(sample.replace("actor,run", pair)))).toContain("ordering run");
+    }
+    for (const run of ["job_open.run", "$2"]) {
+      expect(inspect(open, body(sample.replace(",run,", "," + run + ",")))).toEqual([]);
+    }
+  });
+
+  it("L Each message lock follows the question and both doors read his right anew after waiting", () => {
+    const sample = samples.get(decide)!;
+    for (const wait of [principal, source]) {
+      const missing = sample.replace(wait, "");
+      for (const wrong of [missing, missing.replace(question, wait + question),
+        sample.replace(wait, wait.replace("no key update", "key share"))]) {
+        expect(inspect(decide, body(wrong))).toContain("message lock");
+      }
+    }
+    for (const f of [decide, write]) {
+      const original = samples.get(f)!;
+      const missing = original.replace(again, "");
+      for (const wrong of [missing, missing + again, missing.replace(principal, again + principal),
+        original.replace(again, "/* " + again + " */"), original.replace(again, "perform os.fn_is_ceo();"),
+        original.replace(again, "perform os.fn_actor();"),
+        missing.replace(principal, principal.replace("1", "os.fn_is_ceo(),os.fn_actor()"))]) {
+        expect(inspect(f, body(wrong))).toContain("actor after wait");
+      }
+    }
+  });
+
+  it("L Neither message lookup loses the source column of the index to a null-safe comparison", () => {
+    for (const f of [order, decide]) {
+      const sample = samples.get(f)!;
+      for (const test of ["s.source_id is not distinct from src", 'src is NOT distinct /*x*/ from s."source_id"']) {
+        expect(inspect(f, body(sample.replace(lookup, "perform 1 from os.screenings s where " + test + ";"))))
+          .toContain("message lookup");
+      }
+      expect(inspect(f, body(sample + "/* source_id is not distinct from src */"))).toEqual([]);
     }
   });
 

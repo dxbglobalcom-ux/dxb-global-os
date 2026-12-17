@@ -58,9 +58,9 @@ function named(lines: readonly string[], start: string): boolean {
 }
 
 export function theFixture(step: Step): void {
-  step("B.6 the owner drops the thirty-three doors absent from the fixture chain; the fixture chain on top (chain up --root <fixture>) → CHAIN_GREEN; --check expected/fixture.snapshot.txt → SNAPSHOT_EQUAL", 3 * COMMAND_MS, async () => {
+  step("B.6 the owner drops the forty-four doors absent from the fixture chain; the fixture chain on top (chain up --root <fixture>) → CHAIN_GREEN; --check expected/fixture.snapshot.txt → SNAPSHOT_EQUAL", 3 * COMMAND_MS, async () => {
     await dropTheRealChainsDoors();
-    expectChainSaid(await chainCommand(["up", "--root", fixtureRoot()], COMMAND_MS), "CHAIN_GREEN applied=2 standing=22 functions=9 reference=6", 0);
+    expectChainSaid(await chainCommand(["up", "--root", fixtureRoot()], COMMAND_MS), "CHAIN_GREEN applied=2 standing=23 functions=10 reference=6", 0);
     await fixtureEqual();
   });
 

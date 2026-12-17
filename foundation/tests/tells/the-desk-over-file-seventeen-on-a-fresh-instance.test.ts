@@ -1,20 +1,17 @@
-import { readFileSync } from "node:fs";
 import { describe, expect } from "vitest";
 import { connectionString } from "@dxb-foundation/bench";
-import { applyChain, rowsOf, snapshotOf } from "@dxb-foundation/chain";
+import { applyChain, rowsOf } from "@dxb-foundation/chain";
 import { ledgerToTheInstant } from "../chain/fixtures/looking.ts";
 import { onTheInstance } from "../chain/fixtures/throwaway-database.ts";
 import { COMMAND_MS } from "../roles/fixtures/the-run.ts";
 import { one, ready, stage, take } from "../runs/fixtures/stage.ts";
-import { EXPECTED_REAL } from "../snapshot/fixtures/the-chains.ts";
-import { BIRTH, DESK, MEMORY, instanceAt } from "./fixtures/before-memory.ts";
-import { expectDelivery, withBirthColumns } from "./fixtures/the-upgrade.ts";
-import { THE_ROOT } from "./fixtures/the-root.ts";
+import { BIRTH, DESK, MEMORY, instanceAt, rootAt } from "./fixtures/before-memory.ts";
+import { endBeforeScreen, expectDelivery, withBirthColumns } from "./fixtures/the-upgrade.ts";
 
 describe("piece 22 — files 18 through 20 over a run claimed at file 17", () => {
   const step = instanceAt(17);
 
-  step("M 0018–0020 add the desk, memory and birth over an open run without rewriting it or changing any earlier value or sequence", 5 * COMMAND_MS, () =>
+  step("M 0018–0020 add the desk, memory and birth over an open run without rewriting it or changing any earlier value or sequence. Cancel before 0021 because it refuses every open job", 5 * COMMAND_MS, () =>
     stage(async (w) => {
       const { job, part } = await ready(w);
       const run = await take(w, part);
@@ -29,7 +26,7 @@ describe("piece 22 — files 18 through 20 over a run claimed at file 17", () =>
       // Routing, readiness and the two moves to working each wrote one event.
       const events = "\nsequence-position os.events_id_seq 4 called t ascending t\n";
       expect(before.endsWith(events)).toBe(true);
-      expect(await applyChain({ target, root: THE_ROOT })).toEqual({
+      expect(await applyChain({ target, root: rootAt(20) })).toEqual({
         state: "applied", applied: [DESK, MEMORY, BIRTH], standing: 20, functions: 39, reference: 5,
       });
       expect(await readRun()).toEqual(claimed);
@@ -37,7 +34,7 @@ describe("piece 22 — files 18 through 20 over a run claimed at file 17", () =>
       // The two new identities sort on either side of the existing events sequence.
       const withDesk = before.replace(events, "\nsequence-position os.desk_reads_id_seq 1 called f ascending t" + events);
       expect(await rowsOf(target)).toBe(await withBirthColumns(withDesk + "sequence-position os.memory_reads_id_seq 1 called f ascending t\n"));
-      expect(await snapshotOf(target)).toBe(readFileSync(EXPECTED_REAL, "utf8"));
+      await endBeforeScreen(job);
     }, true, "before birth"),
   );
 });

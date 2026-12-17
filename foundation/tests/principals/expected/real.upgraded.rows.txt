@@ -12,3 +12,5 @@ row os_clock.version {"bam_on": null, "cron_on": null, "flow_on": null, "version
 sequence-position os.desk_reads_id_seq 1 called f ascending t
 sequence-position os.events_id_seq 1 called f ascending t
 sequence-position os.memory_reads_id_seq 1 called f ascending t
+sequence-position os.rulings_number_seq 1 called f ascending t
+sequence-position os.screenings_number_seq 1 called f ascending t

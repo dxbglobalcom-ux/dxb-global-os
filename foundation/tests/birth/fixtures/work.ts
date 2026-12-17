@@ -8,7 +8,7 @@ export async function expand(w: Scene) {
   await first(w, { place: 20, kind: "check", origin: "class", rule: "quality.review", seat_role_id: w.otherSeat,
     headline: "Last", body: "Inspect", cap: 2 });
   await first(w, { place: 5, lane: "studio", headline: "Middle", body: "Produce", cap: 4 });
-  for (const [place, needs_place] of [[20, 1], [20, 5], [5, 1]]) {
+  for (const [place, needs_place] of [[20, 2], [20, 5], [5, 2]]) {
     await put(w, "job_type_part_needs", { job_type_id: w.type, place, needs_place });
   }
 }
@@ -45,7 +45,7 @@ export async function plant(w: Scene, action: string, table: string, body: strin
 }
 
 export async function onlyPart(w: Scene, job: string) {
-  const { id } = await one(w.reader, "select id from os.parts where job_id=$1", [job]);
+  const { id } = await one(w.reader, "select id from os.parts where job_id=$1 and rule is distinct from 'halal.screen'", [job]);
   expect(id).toBeTypeOf("string");
   return id as string;
 }

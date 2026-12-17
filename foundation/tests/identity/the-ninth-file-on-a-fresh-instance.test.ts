@@ -89,7 +89,7 @@ describe("piece 16's audit — around the chain's ninth file on a fresh instance
     expect(readInstances()).toHaveLength(1);
   });
 
-  step("before the chain, the API serves its fallback alone — the bench's stack says its API address and keys; for the anon key and for a signed-in client (an account made by the admin key, signed in with its password, removed after) alike: the profiles public, os, extensions and auth not served for reads or calls of fn_is_ceo or memory_decide (406 PGRST106), the hint naming graphql_public alone, GET /rest/v1/ listing / and /rpc/graphql alone, rpc/graphql answering that pg_graphql is not enabled, his door not found", COMMAND_MS + LOOK_MS, async () => {
+  step("before the chain, the API serves its fallback alone — the bench's stack says its API address and keys; for the anon key and for a signed-in client (an account made by the admin key, signed in with its password, removed after) alike: the profiles public, os, extensions and auth not served for reads or calls of fn_is_ceo, memory_decide, ruling_write or screen_decide (406 PGRST106), the hint naming graphql_public alone, GET /rest/v1/ listing / and /rpc/graphql alone, rpc/graphql answering that pg_graphql is not enabled, his door not found", COMMAND_MS + LOOK_MS, async () => {
     await thePlatformIsRead();
     const anAccount = await anAccountMade("before-the-chain");
     try {
@@ -120,9 +120,9 @@ describe("piece 16's audit — around the chain's ninth file on a fresh instance
     }, THE_FIVE_BEFORE_0012);
   });
 
-  step("chain up (the real chain) → CHAIN_GREEN applied=11 standing=20 functions=39 reference=5 — its tenth to twentieth files, its thirty-nine function files and its five vocabularies beside the nine: the functions pass gives the doors their bodies", COMMAND_MS, async () => {
+  step("chain up (the real chain) → CHAIN_GREEN applied=12 standing=21 functions=51 reference=5 — its tenth to twenty-first files, its fifty-one function files and its five vocabularies beside the nine: the functions pass gives the doors their bodies", COMMAND_MS, async () => {
     const chain = await chainCommand(["up"], COMMAND_MS);
-    expect(chain.lines.at(-1), `${chain.lines.join("\n")}\n${chain.stderr.slice(-1_500)}`).toBe("CHAIN_GREEN applied=11 standing=20 functions=39 reference=5");
+    expect(chain.lines.at(-1), `${chain.lines.join("\n")}\n${chain.stderr.slice(-1_500)}`).toBe("CHAIN_GREEN applied=12 standing=21 functions=51 reference=5");
   });
 
   aCase("the later good run opens the way: the CEO's door has its file's body and os.fn_actor() stands; the same claims on the API's login switched to authenticated are answered true while they stand, false once a transaction that said them is rolled back", LOOK_MS, async () => {

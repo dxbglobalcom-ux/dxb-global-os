@@ -1,23 +1,26 @@
+import { decide } from "../../halal/fixtures/answers.ts";
+import { check, clear, doubt } from "../fixtures/screened.ts";
 import { expect } from "vitest";
 import { call, claim, move, one, scalar, take } from "../../runs/fixtures/stage.ts";
-import { born, check, deny, first, own, put, type Scene, type Step } from "../fixtures/scene.ts";
+import { born, deny, first, own, put, type Scene, type Step } from "../fixtures/scene.ts";
 import { onlyPart, revoke, version } from "../fixtures/work.ts";
 import { idle, jobState, sweep, waiting } from "./needs.ts";
 
 async function completed(w: Scene, optional: boolean) {
   const book = await version(w, [w.seat]);
   if (optional) {
-    await first(w, { place: 2, mandatory: false });
-    await put(w, "job_type_part_needs", { job_type_id: w.type, place: 2, needs_place: 1 });
+    await first(w, { place: 3, mandatory: false });
+    await put(w, "job_type_part_needs", { job_type_id: w.type, place: 3, needs_place: 2 });
   }
   const job = await born(w, own(w));
+  await clear(w, job);
   for (const outcome of optional ? ["done", "failed"] : ["done"]) {
     const run = await claim(w);
     expect(run).toMatchObject({ answer: "taken", job });
     expect(await scalar(w.engine, "run_end", run.run, outcome)).toBe(outcome);
   }
   expect((await w.reader.query("select status,mandatory from os.parts where job_id=$1 order by mandatory desc", [job])).rows)
-    .toEqual([{ status: "done", mandatory: true }, ...(optional ? [{ status: "failed", mandatory: false }] : [])]);
+    .toEqual([{ status: "done", mandatory: true }, { status: "done", mandatory: true }, ...(optional ? [{ status: "failed", mandatory: false }] : [])]);
   expect((await w.reader.query("select id from os.runs where job_id=$1 and ended_at is null", [job])).rows).toEqual([]);
   await jobState(w, job, book, "working");
   return { job, book };
@@ -34,7 +37,28 @@ export function finished(test: Step) {
     });
   }
 
-  for (const wait of ["release", "approval", "choice", "ruling"]) {
+  check(test, "N21 Finished screening can resume without the tool only after his ruling", async w => {
+    // When the screen itself is all the work, reporting a doubt finishes
+    // the last open part without first requiring his answer.
+    const book = await version(w, [w.seat]);
+    await one(w.owner, "delete from os.job_type_parts where job_type_id=$1 and place=2 returning place", [w.type]);
+    const job = await born(w, own(w));
+    const question = await doubt(w, job);
+    expect((await w.reader.query("select status,mandatory from os.parts where job_id=$1", [job])).rows)
+      .toEqual([{ status: "done", mandatory: true }]);
+    expect((await w.reader.query("select id from os.runs where job_id=$1 and ended_at is null", [job])).rows).toEqual([]);
+    await revoke(w);
+    await idle(w);
+    expect(await one(w.reader, "select status,waits_on from os.jobs where id=$1", [job]))
+      .toEqual({ status: "waiting", waits_on: "ruling" });
+    await deny(w, call("job_transition", job, "working", w.service, null, null), "job.ruling_open");
+    expect(await decide(question)).toEqual({ status: 200, body: "allowed" });
+    await move(w, "job", job, "working");
+    await jobState(w, job, book, "working");
+    await move(w, "job", job, "delivered");
+  });
+
+  for (const wait of ["release", "approval", "choice"]) {
     check(test, "N21 Finished work can resume without the tool / " + wait, async w => {
       const { book, job } = await completed(w, false);
       await scalar(w.owner, "job_transition", job, "waiting", w.service, wait, null);
@@ -52,6 +76,7 @@ export function finished(test: Step) {
     check(test, "N22 A single open part still holds the job / " + status, async w => {
       const book = await version(w, [w.seat]);
       const job = await born(w, own(w));
+      await clear(w, job);
       const part = await onlyPart(w, job);
       if (status === "waiting") {
         expect(await scalar(w.engine, "run_end", await take(w, part), "done")).toBe("done");
@@ -74,6 +99,7 @@ export function finished(test: Step) {
   check(test, "N23 The last run ends during a need wait and the next sweep resumes", async w => {
     const book = await version(w, [w.seat]);
     const job = await born(w, own(w));
+    await clear(w, job);
     const run = await take(w, await onlyPart(w, job));
     await revoke(w);
     await scalar(w.owner, "job_transition", job, "waiting", w.service, "need", null);

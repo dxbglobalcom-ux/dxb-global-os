@@ -83,6 +83,7 @@ async function isolated(w: Stage, table: string, omit: string[], call: Call, con
 const kinds = [
   ["brief", false, false, true, false],
   ["terms", false, false, true, false],
+  ["answer", false, false, true, false],
   ["card", false, false, false, false],
   ["plan", false, true, true, false],
   ["decision", false, true, false, true],
@@ -100,7 +101,7 @@ function byKind(test: Step) {
       const addressed = kind === "note" ? d.other : d.part;
       const shape = { kind, part_id: hasPart ? addressed : null };
       const withRun = d.entry(1, shape);
-      const fromBirth = kind === "brief" || kind === "terms" || kind === "card";
+      const fromBirth = kind === "brief" || kind === "terms" || kind === "card" || kind === "answer";
       const first = fromBirth ? { ...withRun, ...absent } : withRun;
       const check = (changes: Row, rule: string) =>
         invalid(w, entries, { ...first, ...changes }, "desk_entries_" + rule + "_check");

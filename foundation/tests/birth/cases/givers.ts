@@ -1,8 +1,9 @@
+import { check } from "../fixtures/screened.ts";
 import { expect } from "vitest";
 import { one } from "../../runs/fixtures/stage.ts";
 import { rejected, transaction } from "../../memory/fixtures/doors.ts";
 import {
-  accountant, add, authority, born, channel, check, client, deal, mail, refuse, said, source,
+  accountant, add, authority, born, channel, client, deal, mail, refuse, said, source,
   unchanged, use, type Scene, type Step,
 } from "../fixtures/scene.ts";
 

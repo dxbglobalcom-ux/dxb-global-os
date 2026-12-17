@@ -4,7 +4,7 @@ import { call, one, type Stage } from "../../runs/fixtures/stage.ts";
 export type Reader = { job: string; part: string; run: string };
 export type Row = Record<string, any>;
 
-export const sections = ["spec", "card", "brief", "terms", "decision", "plan", "handover", "check_note", "input",
+export const sections = ["spec", "answer", "card", "brief", "terms", "decision", "plan", "handover", "check_note", "input",
   "own_result", "own_note", "note", "open_item", "result"];
 
 // Missing entries still have an ordinal and cost 80. Only the end of a page is free.

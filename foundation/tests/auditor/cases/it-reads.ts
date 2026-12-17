@@ -27,7 +27,8 @@ async function countsAsTheSuperuser(): Promise<string[]> {
 // two desk entries, one input, one desk read and a memory proposal with its decision, entry and read.
 // The signed second version has one need. The type has two parts and one dependency.
 // A contact's principal gives the job on one deal through one source, all named by the birth.
-// The last twenty-five counts pin the rows and the catalogue word.
+// A separate brief raises one question under the signed ruling and its term. He allows it.
+// The last thirty counts pin the rows and the catalogue word.
 // Rollback restores both the session identity and the rows.
 const EMPTY_WHILE_APART = [
   "os.alerts 0",
@@ -49,11 +50,16 @@ const EMPTY_WHILE_APART = [
   "os.message_sources 0",
   "os.part_dependencies 0",
   "os.parts 0",
+  "os.ruling_terms 0",
+  "os.rulings 0",
   "os.run_attempts 0",
   "os.runs 0",
+  "os.screening_answers 0",
+  "os.screening_rulings 0",
+  "os.screenings 0",
   "os.tool_calls 0",
 ];
-const WITH_THE_PLANT = "1|2|1|1|1|1|1|1|1|2|1|1|1|1|1|1|1|1|1|1|2|1|1|2|1|1|1|1|1|1|1|1|2|1|1|1|1|1|1|1|1|1|1|1|1|2|1";
+const WITH_THE_PLANT = "1|2|1|1|1|1|1|1|1|2|1|1|1|1|1|1|1|1|1|1|2|1|1|1|1|1|1|1|2|1|1|1|1|1|1|1|1|2|1|1|1|1|1|1|1|1|1|1|1|1|2|1|1|1|1|1|1";
 
 /** Keep the parents until the readings finish, and remove them even after a partial plant. */
 async function withThePlant(read: () => Promise<void>): Promise<void> {
@@ -64,7 +70,7 @@ async function withThePlant(read: () => Promise<void>): Promise<void> {
       rows: [
         `supabase_admin|supabase_admin|on|${WITH_THE_PLANT}`,
         `${AUDITOR}|${AUDITOR}|off|${WITH_THE_PLANT}`,
-        "supabase_admin|supabase_admin|on|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0",
+        "supabase_admin|supabase_admin|on|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0",
       ],
     });
     await read();
@@ -107,7 +113,7 @@ export function itReads(aCase: Step): void {
     expect(await countAsTheSuperuser(THE_VIEW)).toBe(AT_THE_OWNERS_HALF);
   });
 
-  aCase("§7.4 item 3 every function's definition, the enum's labels, the view's definition, every policy's text and every grant on the three schemas' objects — read by the auditor as the installer reads them: forty-four definitions, six labels, the view as its text says, the chain's three policies, an ACL of each schema and relation", LOOK_MS, async () => {
+  aCase("§7.4 item 3 every function's definition, the enum's labels, the view's definition, every policy's text and every grant on the three schemas' objects — read by the auditor as the installer reads them: fifty-six definitions, six labels, the view as its text says, the chain's three policies, an ACL of each schema and relation", LOOK_MS, async () => {
     const signatures = FUNCTIONS.map(signatureOf);
     const reading = async (client: Parameters<typeof definitionsOn>[0]) => ({
       definitions: await definitionsOn(client, signatures),

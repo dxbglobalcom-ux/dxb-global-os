@@ -31,7 +31,7 @@ async function grow(w: Stage) {
   const headline = text("Brief", 200), body = text("Given", 64_000);
   expect(await brief(w, job, headline, body)).toBe(++at);
   shared.push(line("brief", 0, { ordinal: 1, entry: 2, kind: "brief", headline, body, whole: true }));
-  for (const kind of ["terms", "card"] as const) {
+  for (const kind of ["terms", "card", "answer"] as const) {
     const headline = text(kind, 200), body = text(kind, 8_000);
     expect(await birthEntry(w, job, kind, headline, body)).toBe(++at);
     shared.push(line(kind, 0, { ordinal: 1, entry: at, kind, headline, body, whole: true }));
@@ -126,20 +126,20 @@ function checkAnswer(rows: Row[], expected: Map<string, Row[]>, at: number, budg
       expect(row, section).toEqual(withheld ? { ...expectedRow, body: null, whole: false } : expectedRow);
     }
     if (count > 0) expect(rows[index++]).toEqual(line(section, at, { left_out: count }));
-    if (["spec", "card", "brief", "terms", "decision", "plan", "handover"].includes(section)) expect(count, section).toBe(0);
+    if (["spec", "answer", "card", "brief", "terms", "decision", "plan", "handover"].includes(section)) expect(count, section).toBe(0);
     if (section === "check_note") {
-      for (const row of full.slice(-23)) expect(ordinals.has(row.ordinal), "newest " + row.entry).toBe(true);
-      // 46 headings including terms and card, plus 23 sheltered notes.
-      // 69 * 280 = 19,320 leaves 80. None of the first seven can take a later note's place.
+      for (const row of full.slice(-22)) expect(ordinals.has(row.ordinal), "newest " + row.entry).toBe(true);
+      // 47 headings including answer, terms and card, plus 22 sheltered notes.
+      // 69 * 280 = 19,320 leaves 80. None of the first eight can take a later note's place.
       // Missing spec costs 80, saving 200. Then precisely one older note fits.
-      if (full.length === 30 && budget === 20_000) expect(count).toBe(size ? 7 : 6);
+      if (full.length === 30 && budget === 20_000) expect(count).toBe(size ? 8 : 7);
     }
     for (const row of full) if (!ordinals.has(row.ordinal) && row.entry !== null) omitted.add(row.entry);
   }
   expect(index).toBe(rows.length);
   expect(rows.reduce((sum, row) => sum + (row.left_out ?? 0), 0)).toBe(left);
   expect(cost(rows)).toBeLessThanOrEqual(budget);
-  // At most 379*280 + 20*780 + 250*80 = 141,720 without bodies.
+  // At most 380*280 + 20*780 + 250*80 = 142,000 without bodies.
   // Under half of A, so the walk always reserves every later headline here.
   if (budget === 400_000) expect(left).toBe(0);
   if (size === 1 || (size === 8_000 && budget === 400_000)) expect(rows[0].whole).toBe(true);
@@ -209,13 +209,13 @@ describe("piece 22 — a very large desk", () => instance((test) => {
   test("S Five hundred needs, three spec sizes, 20 to 30 checks and every omission recovered", 420_000,
     () => stage(async (w) => {
       const desk = await grow(w);
-      for (const count of [20, 23, 25, 30]) {
+      for (const count of [20, 22, 23, 25, 30]) {
         const at = await desk.upTo(count);
         for (const r of desk.readers) {
           const rows: Row[] = [...r.rows, ...desk.shared].map((x) => ({ ...x, desk_at: at }));
           const expected = new Map(sections.map((s) => [s, rows.filter((x) => x.section === s)]));
           expect([...expected.values()].map((list) => list.length))
-            .toEqual([1, 1, 1, 1, 40, 1, 1, count, r.size ? 20 : 0, 1, 1, 50, 1, 500]);
+            .toEqual([1, 1, 1, 1, 1, 40, 1, 1, count, r.size ? 20 : 0, 1, 1, 50, 1, 500]);
           expect(expected.get("result")!.filter((x) => x.entry === null)).toHaveLength(250);
           if (count === 20) {
             const brief = expected.get("brief")![0];
@@ -236,7 +236,7 @@ describe("piece 22 — a very large desk", () => instance((test) => {
               // 69 * 280 + 1 leaves 79 of 19,400. Even a missing result costs 80.
               const notices = answer.filter((row) => row.left_out !== null);
               expect(notices.map((row) => [row.section, row.left_out])).toEqual([
-                ["check_note", 7], ["input", 20], ["own_result", 1], ["own_note", 1],
+                ["check_note", 8], ["input", 20], ["own_result", 1], ["own_note", 1],
                 ["note", 50], ["open_item", 1], ["result", 500],
               ]);
               expect(cost(answer)).toBe(19_321 + 7 * 80);
