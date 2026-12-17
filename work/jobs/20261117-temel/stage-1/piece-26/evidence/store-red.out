@@ -1,0 +1,1158 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ store/package.test.ts (6 tests | 2 failed) 20ms
+   ✓ no runtime packages 1ms
+   ✓ no database, network or child process imports 5ms
+   ✓ no removal or rewriting of stored objects 4ms
+   × reads copy, sync and hard link calls in the package 6ms
+     → Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    inverted: [],
++   operations: Set(0) {}
+-   operations: Set(3) {
+-     'copy',
+-     'link',
+-     'sync'
+-   }
+  }
+
+   ✓ publication control rejects reordered, incomplete and double reads 4ms
+   × one source pass, full file sync, hard link, directory sync before reply and on reuse 1ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+ ❯ store/lists.test.ts (38 tests | 38 failed) 12ms
+   × byte order, exact list and hash, one immutable copy per digest 4ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × 200 characters and a zero byte file 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × 2000 files fit and one more refuses the whole 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × the total fits at 2 GiB and fails one byte later across two files 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × a sparse file one byte over the limit refuses the whole 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — path ../x 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — path /x 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — path x/../y 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — path x//y 1ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — path .env 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — path -a 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — path p/.a 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — path p/-a 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — path a b 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — path ş 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — path x/ 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — path  0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — prefix 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — separated prefix 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — duplicate 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — order 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — empty 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — header 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — no LF 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — CR 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — capital hash 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — short hash 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — 201 characters 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — size 02 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — size -1 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — size 2.0 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — size 2147483649 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — size 100000000000 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — sum 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — wrong version hash 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — 2001 files 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut checks the entire list — 600001 bytes 1ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × even a matching object digest cannot excuse a false length 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+ ❯ store/entries.test.ts (26 tests | 26 failed) 11ms
+   × refuses alone — "link.txt" 4ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × refuses alone — "dirlink" 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × refuses alone — "nested/last" 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × refuses alone — "broken" 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × refuses alone — "a.txt" 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × refuses alone — "alias" 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × refuses alone — "pipe.html" 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × refuses alone — "sock.html" 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × refuses alone — "device" 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × refuses alone — "suid.sh" 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × refuses alone — "sgid.sh" 1ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × refuses alone — "closed" 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × refuses alone — "sparse.bin" 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × refuses alone — "bad\nname\u001b[31m.html" 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × refuses alone — ".hidden" 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × refuses alone — "-dash" 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × refuses alone — "a b" 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × refuses alone — "ş" 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × refuses alone — "p/.hidden" 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × refuses alone — "p/-dash" 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × refuses alone — "p/sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss" 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × refuses alone — "raw�" 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × refuses the whole beside ok.html — all Q4 entries 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × names exactly 100 distinct bad entries and counts the rest 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × an empty subfolder contributes nothing and empty input has no version 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × canary control finds a split marker and a nested answer 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+ ❯ store/paths.test.ts (36 tests | 36 failed) 11ms
+   × creates private folders and reopens them 3ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × root refuses link 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × root refuses file 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × root refuses group 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × root refuses others 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × root refuses absent 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × root refuses relative 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × objects refuses link 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × objects refuses file 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × objects refuses group 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × objects refuses others 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × incoming refuses link 1ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × incoming refuses file 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × incoming refuses group 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × incoming refuses others 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × place refuses final link 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × place refuses middle link 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × place refuses absent 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × place refuses file 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × place refuses escape 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × place refuses absolute 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × place refuses dot 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × place refuses double slash 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × place refuses relative room 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × place refuses linked room 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × place refuses inside store 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × into refuses empty 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × into refuses occupied 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × into refuses file 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × into refuses link 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × into refuses dangling 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × into refuses relative 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × into refuses open parent 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × into refuses inside store 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × into refuses inside objects 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × into refuses alias of store 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+ ❯ store/races.test.ts (17 tests | 17 failed) 10ms
+   × grows during a witnessed read 4ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × grows during a witnessed read beside every Q4 trap 1ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × judges the opened file after a last-moment swap 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × judges the opened file after a last-moment link swap 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × an open parent survives redirection of its name 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × file size limit interrupts a write and keeps its cause 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × kill with incoming present, keep old bytes and retry 1 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × two writers of the same new bytes 1 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × one destination has one whole winner 1 1ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × kill with incoming present, keep old bytes and retry 2 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × two writers of the same new bytes 2 1ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × one destination has one whole winner 2 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × kill with incoming present, keep old bytes and retry 3 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × two writers of the same new bytes 3 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × one destination has one whole winner 3 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × layOut appears whole while take runs 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × file size limit during layOut leaves no partial delivery 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+ ❯ store/damage.test.ts (15 tests | 15 failed) 8ms
+   × first object changed leaves no delivery 3ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × first object short leaves no delivery 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × first object long leaves no delivery 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × first object gone leaves no delivery 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × first object link to right bytes leaves no delivery 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × middle object changed leaves no delivery 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × middle object short leaves no delivery 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × middle object long leaves no delivery 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × middle object gone leaves no delivery 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × middle object link to right bytes leaves no delivery 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × last object changed leaves no delivery 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × last object short leaves no delivery 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × last object long leaves no delivery 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × last object gone leaves no delivery 1ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+   × last object link to right bytes leaves no delivery 0ms
+     → @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 134 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  store/damage.test.ts > first object changed leaves no delivery
+ FAIL  store/damage.test.ts > first object short leaves no delivery
+ FAIL  store/damage.test.ts > first object long leaves no delivery
+ FAIL  store/damage.test.ts > first object gone leaves no delivery
+ FAIL  store/damage.test.ts > first object link to right bytes leaves no delivery
+ FAIL  store/damage.test.ts > middle object changed leaves no delivery
+ FAIL  store/damage.test.ts > middle object short leaves no delivery
+ FAIL  store/damage.test.ts > middle object long leaves no delivery
+ FAIL  store/damage.test.ts > middle object gone leaves no delivery
+ FAIL  store/damage.test.ts > middle object link to right bytes leaves no delivery
+ FAIL  store/damage.test.ts > last object changed leaves no delivery
+ FAIL  store/damage.test.ts > last object short leaves no delivery
+ FAIL  store/damage.test.ts > last object long leaves no delivery
+ FAIL  store/damage.test.ts > last object gone leaves no delivery
+ FAIL  store/damage.test.ts > last object link to right bytes leaves no delivery
+ FAIL  store/entries.test.ts > refuses alone — "link.txt"
+ FAIL  store/entries.test.ts > refuses alone — "dirlink"
+ FAIL  store/entries.test.ts > refuses alone — "nested/last"
+ FAIL  store/entries.test.ts > refuses alone — "broken"
+ FAIL  store/entries.test.ts > refuses alone — "a.txt"
+ FAIL  store/entries.test.ts > refuses alone — "alias"
+ FAIL  store/entries.test.ts > refuses alone — "pipe.html"
+ FAIL  store/entries.test.ts > refuses alone — "sock.html"
+ FAIL  store/entries.test.ts > refuses alone — "device"
+ FAIL  store/entries.test.ts > refuses alone — "suid.sh"
+ FAIL  store/entries.test.ts > refuses alone — "sgid.sh"
+ FAIL  store/entries.test.ts > refuses alone — "closed"
+ FAIL  store/entries.test.ts > refuses alone — "sparse.bin"
+ FAIL  store/entries.test.ts > refuses alone — "bad\nname\u001b[31m.html"
+ FAIL  store/entries.test.ts > refuses alone — ".hidden"
+ FAIL  store/entries.test.ts > refuses alone — "-dash"
+ FAIL  store/entries.test.ts > refuses alone — "a b"
+ FAIL  store/entries.test.ts > refuses alone — "ş"
+ FAIL  store/entries.test.ts > refuses alone — "p/.hidden"
+ FAIL  store/entries.test.ts > refuses alone — "p/-dash"
+ FAIL  store/entries.test.ts > refuses alone — "p/sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+ FAIL  store/entries.test.ts > refuses alone — "raw�"
+ FAIL  store/entries.test.ts > refuses the whole beside ok.html — all Q4 entries
+ FAIL  store/entries.test.ts > names exactly 100 distinct bad entries and counts the rest
+ FAIL  store/entries.test.ts > an empty subfolder contributes nothing and empty input has no version
+ FAIL  store/entries.test.ts > canary control finds a split marker and a nested answer
+ FAIL  store/lists.test.ts > byte order, exact list and hash, one immutable copy per digest
+ FAIL  store/lists.test.ts > 200 characters and a zero byte file
+ FAIL  store/lists.test.ts > 2000 files fit and one more refuses the whole
+ FAIL  store/lists.test.ts > the total fits at 2 GiB and fails one byte later across two files
+ FAIL  store/lists.test.ts > a sparse file one byte over the limit refuses the whole
+ FAIL  store/lists.test.ts > layOut checks the entire list — path ../x
+ FAIL  store/lists.test.ts > layOut checks the entire list — path /x
+ FAIL  store/lists.test.ts > layOut checks the entire list — path x/../y
+ FAIL  store/lists.test.ts > layOut checks the entire list — path x//y
+ FAIL  store/lists.test.ts > layOut checks the entire list — path .env
+ FAIL  store/lists.test.ts > layOut checks the entire list — path -a
+ FAIL  store/lists.test.ts > layOut checks the entire list — path p/.a
+ FAIL  store/lists.test.ts > layOut checks the entire list — path p/-a
+ FAIL  store/lists.test.ts > layOut checks the entire list — path a b
+ FAIL  store/lists.test.ts > layOut checks the entire list — path ş
+ FAIL  store/lists.test.ts > layOut checks the entire list — path x/
+ FAIL  store/lists.test.ts > layOut checks the entire list — path 
+ FAIL  store/lists.test.ts > layOut checks the entire list — prefix
+ FAIL  store/lists.test.ts > layOut checks the entire list — separated prefix
+ FAIL  store/lists.test.ts > layOut checks the entire list — duplicate
+ FAIL  store/lists.test.ts > layOut checks the entire list — order
+ FAIL  store/lists.test.ts > layOut checks the entire list — empty
+ FAIL  store/lists.test.ts > layOut checks the entire list — header
+ FAIL  store/lists.test.ts > layOut checks the entire list — no LF
+ FAIL  store/lists.test.ts > layOut checks the entire list — CR
+ FAIL  store/lists.test.ts > layOut checks the entire list — capital hash
+ FAIL  store/lists.test.ts > layOut checks the entire list — short hash
+ FAIL  store/lists.test.ts > layOut checks the entire list — 201 characters
+ FAIL  store/lists.test.ts > layOut checks the entire list — size 02
+ FAIL  store/lists.test.ts > layOut checks the entire list — size -1
+ FAIL  store/lists.test.ts > layOut checks the entire list — size 2.0
+ FAIL  store/lists.test.ts > layOut checks the entire list — size 2147483649
+ FAIL  store/lists.test.ts > layOut checks the entire list — size 100000000000
+ FAIL  store/lists.test.ts > layOut checks the entire list — sum
+ FAIL  store/lists.test.ts > layOut checks the entire list — wrong version hash
+ FAIL  store/lists.test.ts > layOut checks the entire list — 2001 files
+ FAIL  store/lists.test.ts > layOut checks the entire list — 600001 bytes
+ FAIL  store/lists.test.ts > even a matching object digest cannot excuse a false length
+ FAIL  store/package.test.ts > one source pass, full file sync, hard link, directory sync before reply and on reuse
+ FAIL  store/paths.test.ts > creates private folders and reopens them
+ FAIL  store/paths.test.ts > root refuses link
+ FAIL  store/paths.test.ts > root refuses file
+ FAIL  store/paths.test.ts > root refuses group
+ FAIL  store/paths.test.ts > root refuses others
+ FAIL  store/paths.test.ts > root refuses absent
+ FAIL  store/paths.test.ts > root refuses relative
+ FAIL  store/paths.test.ts > objects refuses link
+ FAIL  store/paths.test.ts > objects refuses file
+ FAIL  store/paths.test.ts > objects refuses group
+ FAIL  store/paths.test.ts > objects refuses others
+ FAIL  store/paths.test.ts > incoming refuses link
+ FAIL  store/paths.test.ts > incoming refuses file
+ FAIL  store/paths.test.ts > incoming refuses group
+ FAIL  store/paths.test.ts > incoming refuses others
+ FAIL  store/paths.test.ts > place refuses final link
+ FAIL  store/paths.test.ts > place refuses middle link
+ FAIL  store/paths.test.ts > place refuses absent
+ FAIL  store/paths.test.ts > place refuses file
+ FAIL  store/paths.test.ts > place refuses escape
+ FAIL  store/paths.test.ts > place refuses absolute
+ FAIL  store/paths.test.ts > place refuses dot
+ FAIL  store/paths.test.ts > place refuses double slash
+ FAIL  store/paths.test.ts > place refuses relative room
+ FAIL  store/paths.test.ts > place refuses linked room
+ FAIL  store/paths.test.ts > place refuses inside store
+ FAIL  store/paths.test.ts > into refuses empty
+ FAIL  store/paths.test.ts > into refuses occupied
+ FAIL  store/paths.test.ts > into refuses file
+ FAIL  store/paths.test.ts > into refuses link
+ FAIL  store/paths.test.ts > into refuses dangling
+ FAIL  store/paths.test.ts > into refuses relative
+ FAIL  store/paths.test.ts > into refuses open parent
+ FAIL  store/paths.test.ts > into refuses inside store
+ FAIL  store/paths.test.ts > into refuses inside objects
+ FAIL  store/paths.test.ts > into refuses alias of store
+ FAIL  store/races.test.ts > grows during a witnessed read
+ FAIL  store/races.test.ts > grows during a witnessed read beside every Q4 trap
+ FAIL  store/races.test.ts > judges the opened file after a last-moment swap
+ FAIL  store/races.test.ts > judges the opened file after a last-moment link swap
+ FAIL  store/races.test.ts > an open parent survives redirection of its name
+ FAIL  store/races.test.ts > file size limit interrupts a write and keeps its cause
+ FAIL  store/races.test.ts > kill with incoming present, keep old bytes and retry 1
+ FAIL  store/races.test.ts > two writers of the same new bytes 1
+ FAIL  store/races.test.ts > one destination has one whole winner 1
+ FAIL  store/races.test.ts > kill with incoming present, keep old bytes and retry 2
+ FAIL  store/races.test.ts > two writers of the same new bytes 2
+ FAIL  store/races.test.ts > one destination has one whole winner 2
+ FAIL  store/races.test.ts > kill with incoming present, keep old bytes and retry 3
+ FAIL  store/races.test.ts > two writers of the same new bytes 3
+ FAIL  store/races.test.ts > one destination has one whole winner 3
+ FAIL  store/races.test.ts > layOut appears whole while take runs
+ FAIL  store/races.test.ts > file size limit during layOut leaves no partial delivery
+AssertionError: @dxb-foundation/store must export openStore
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ store/fixtures/trial.ts:12:12
+     10| export function trial(title: string, run: (site: Site, start: typeof o…
+     11|   it(title, { timeout: limits.test }, async () => {
+     12|     assert.equal(typeof open, "function", "@dxb-foundation/store must …
+       |            ^
+     13|     const base = mkdtempSync("/var/tmp/store26-");
+     14|     try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/134]⎯
+
+ FAIL  store/package.test.ts > reads copy, sync and hard link calls in the package
+AssertionError: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    inverted: [],
++   operations: Set(0) {}
+-   operations: Set(3) {
+-     'copy',
+-     'link',
+-     'sync'
+-   }
+  }
+
+
+- Expected
++ Received
+
+  {
+    "inverted": [],
+-   "operations": Set {
+-     "copy",
+-     "sync",
+-     "link",
+-   },
++   "operations": Set {},
+  }
+
+ ❯ store/package.test.ts:55:10
+     53|     assert.notDeepEqual(publicationSource([bad.join(";")]), required);
+     54|   }
+     55|   assert.deepEqual(publicationSource(files), required);
+       |          ^
+     56| });
+     57| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/134]⎯
+
+
+ Test Files  6 failed (6)
+      Tests  134 failed | 4 passed (138)
+   Start at  15:54:19
+   Duration  1.09s (transform 67ms, setup 0ms, collect 374ms, tests 72ms, environment 0ms, prepare 189ms)
+
