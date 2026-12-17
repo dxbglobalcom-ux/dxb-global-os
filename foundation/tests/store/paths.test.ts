@@ -120,3 +120,24 @@ for (const kind of ["empty", "occupied", "file", "link", "dangling", "relative",
     verifyCopy(s, clean);
   });
 }
+
+for (const operation of ["take", "layOut"]) {
+  trial(operation + " rejects a different private root until the original returns", async (s, open) => {
+    const store = await open(s.root);
+    if (operation === "layOut") assert.deepEqual(await store.take(s.room, s.place), clean);
+    const original = join(s.base, "original");
+    renameSync(s.root, original);
+    folder(s.root);
+    const act = () => operation === "take"
+      ? store.take(s.room, s.place)
+      : store.layOut(clean.files, clean.hash, s.into);
+    await fault(act(), "bad_root");
+    assert.deepEqual(readdirSync(s.root), []);
+    assert.deepEqual(readdirSync(s.parent), []);
+    renameSync(s.root, join(s.base, "replacement"));
+    renameSync(original, s.root);
+    if (operation === "take") assert.deepEqual(await act(), clean);
+    await store.layOut(clean.files, clean.hash, s.into);
+    verifyCopy(s, clean);
+  });
+}

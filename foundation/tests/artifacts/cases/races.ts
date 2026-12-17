@@ -3,7 +3,7 @@ import type { Scene, Step } from "../../birth/fixtures/scene.ts";
 import { endings, meet } from "../../desk/fixtures/barrier.ts";
 import { beforeLooks, looks, resumed, status } from "../../halal/fixtures/answers.ts";
 import { call, engine, one, scalar, take } from "../../runs/fixtures/stage.ts";
-import { barred, instruct, kinds, pair, respond, spec } from "../fixtures/decision.ts";
+import { barred, instruct, kinds, pair, respond, sentBack, spec } from "../fixtures/decision.ts";
 import { ask, check, deny, gate, make, open, rejected, refusal, still, watch } from "../fixtures/world.ts";
 
 const q = (run: string, ids = [2, 1]) => call("artifact_ask", run, "choice", "Choose", ids);
@@ -172,9 +172,11 @@ function handoff(test: Step) {
       const child = await open(w, job, { needs: [g.part] });
       const id = await ask(w, g.run, kind, kind === "choice" ? [2, 1] : [1]);
       await respond(w, kind, id, 1, true);
+      await sentBack(w, g.run);
       await resumed(w, job);
+      const hand = await take(w, g.part);
       const initial = await instruct(w, run, child, [1]);
-      const finish = call("run_end", g.run, "done");
+      const finish = call("run_end", hand, "done");
       const edit = spec(w, run, child, [2], initial);
       const [first, second] = editFirst ? [edit, finish] : [finish, edit];
       await engine(async other => {
@@ -206,7 +208,7 @@ function handoff(test: Step) {
       const finished = editFirst ? end === "rollback" : end === "commit";
       expect(await one(w.reader, `select g.status gate,c.status child,r.outcome from os.parts g
         join os.parts c on c.job_id=g.job_id join os.runs r on r.part_id=g.id
-        where r.id=$1 and c.id=$2`, [g.run, child])).toEqual(finished
+        where r.id=$1 and c.id=$2`, [hand, child])).toEqual(finished
         ? { gate: "done", child: "ready", outcome: "done" }
         : { gate: "working", child: "waiting", outcome: null });
       const current = async () => one(w.reader, `select d.number,array_agg(i.artifact order by i.number) inputs

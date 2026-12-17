@@ -2,10 +2,11 @@ import { expect } from "vitest";
 import {
   add, authority, channel, client, deal, order, source, use, type Scene, type Step, type Row,
 } from "../../birth/fixtures/scene.ts";
+import { plant } from "../../birth/fixtures/work.ts";
 import { beforeLooks, looks, resumed, status } from "../../halal/fixtures/answers.ts";
 import { anAccountMade, signedIn, theAccountRemoved } from "../../identity/fixtures/the-platform.ts";
 import { job, move, one, scalar, take } from "../../runs/fixtures/stage.ts";
-import { sentBack } from "../fixtures/decision.ts";
+import { held, met, sentBack } from "../fixtures/decision.ts";
 import { ask, check, end, gate, make, open, rejected, risky, rpc, start, still } from "../fixtures/world.ts";
 import {
   approval, datedDesigns, failAfter, give, message, neighbour, question, refuse, said,
@@ -30,8 +31,9 @@ async function record(w: Scene, seat: Question, q: Message) {
     contact_id: w.contact, party_id: w.party, given_by: w.giver, approved: q.approved, words: q.words,
     source_key: q.source_key, digest: q.digest, said_at: new Date(said), given_at: expect.any(Date),
   });
-  expect(await one(w.reader, `select actor_id,payload from os.events where job_id=$1 and type='approval.answered'`,
-    [seat.job])).toEqual({ actor_id: w.giver, payload: { ask: seat.id, approved: q.approved } });
+  expect(await one(w.reader, `select e.actor_id,e.payload,a.id as alert from os.events e
+    left join os.alerts a on a.event_id=e.id where e.job_id=$1 and e.type='approval.answered'`,
+    [seat.job])).toEqual({ actor_id: w.giver, alert: null, payload: { ask: seat.id, approved: q.approved } });
   expect(await one(w.reader, `select actor_id,headline,body::jsonb->'answers'->0 item from os.desk_entries
     where job_id=$1 and kind='answer'`, [seat.job])).toEqual({
     actor_id: w.giver, headline: "Answered by the CEO: 0, by the client: 1",
@@ -241,7 +243,71 @@ function replays(test: Step) {
   });
 }
 
+function chronology(test: Step) {
+  for (const [first, instant, label] of [
+    [false, early, "yes one microsecond before no"],
+    [false, said, "yes simultaneous with no"],
+    [false, late, "yes one microsecond after no"],
+    [true, early, "no one microsecond before yes"],
+  ] as const) {
+    check(test, "K16 Opposite answers on one version / " + label, async w => {
+      const seat = await question(w, "approval");
+      const original = { ...message(w, seat.id), approved: first, words: first ? null : "Revise" };
+      await sentBack(w, seat.run);
+      await record(w, seat, original);
+      const run = await take(w, seat.part);
+      const id = await ask(w, run, "approval", [2], "Again");
+      await sentBack(w, run);
+      const next = { ...message(w, id), approved: !first, words: first ? "Revise" : null, said_at: instant };
+      if (instant !== late) {
+        await refuse(w, next, {}, "approval.overtaken");
+        await held(w, seat.job, "approval");
+        await met(w, seat.part, null);
+        expect(await one(w.owner, "select approved from os.fn_artifacts($1) where number=2", [seat.job]))
+          .toEqual({ approved: first });
+      } else {
+        expect(await give(w, next)).toEqual(["approved"]);
+        expect(await still(w, () => give(w, next))).toEqual(["approved"]);
+        await resumed(w, seat.job);
+        await met(w, seat.part, 2);
+        expect(await one(w.owner, "select approved from os.fn_artifacts($1) where number=2", [seat.job]))
+          .toEqual({ approved: true });
+        await end(w, await take(w, seat.part));
+      }
+    });
+  }
+
+  for (const scope of ["another version", "another job"]) {
+    check(test, "K17 A later no stays with its job and version / " + scope, async w => {
+      const seat = await question(w, "approval");
+      await record(w, seat, { ...message(w, seat.id), approved: false, words: "Revise" });
+      let next: Message;
+      if (scope === "another version") {
+        const maker = await take(w, await open(w, seat.job));
+        await plant(w, "before insert", "artifacts", "new.made_at := '2023-01-01 01:00:00+00';", async () => {
+          expect(await make(w, maker, "green", 1, "Next")).toBe(4);
+        });
+        await end(w, maker);
+        await sentBack(w, seat.run);
+        const id = await ask(w, await take(w, seat.part), "approval", [4]);
+        next = { ...message(w, id), artifact: 4, said_at: early };
+      } else {
+        const other = { ...w, deal: await deal(w) };
+        const twin = await question(other, "approval", true);
+        next = { ...message(other, twin.id), said_at: early };
+      }
+      expect(await give(w, next)).toEqual(["approved"]);
+      expect(await still(w, () => give(w, next))).toEqual(["approved"]);
+      expect(await one(w.reader, "select artifact,approved from os.approvals where ask_id=$1", [next.ask]))
+        .toEqual({ artifact: next.artifact, approved: true });
+      expect(await one(w.owner, "select approved from os.fn_artifacts($1) where number=2", [seat.job]))
+        .toEqual({ approved: false });
+    });
+  }
+}
+
 export function clientAnswers(test: Step) {
+  chronology(test);
   conditions(test);
   replays(test);
   check(test, "K15 The data API denies approval to the CEO, a stranger and an anonymous caller", async w => {

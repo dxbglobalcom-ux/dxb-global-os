@@ -56,6 +56,27 @@ export function lists(test: Step) {
     await deny(w, send(run, 0, files), "22023");
   });
 
+  const third = "c/" + risky + ".txt";
+  const files = (last: string) => header + ["a", "b", third, "d", last]
+    .map(path => empty + " 0 " + path + "\n").join("");
+  for (const [field, name, line, list, expected] of [
+    ["name", risky, "Page", blank.files, /\bname\b/i],
+    ["line", "page", risky, blank.files, /\b(line|about|description)\b/i],
+    ["file 3 of 5", "page", "Page", files("e"), /\b(file|path)\s*#?\s*3\b/i],
+    ["files 3 and 5", "page", "Page", files("e/" + risky), /\b(file|path)\s*#?\s*3\b/i],
+  ] as const) {
+    check(test, "V3b Private marker located without disclosure / " + field, async w => {
+      const { run } = await start(w);
+      const error = await deny(w, call("artifact_put", run, name, 0, line, list), "artifact.looks_secret");
+      const reason = String(error.message).split("artifact.looks_secret:")[1];
+      expect(reason).toMatch(expected);
+      // A generic list of all possible fields would match the name and line individually.
+      expect([/\bname\b/i, /\b(line|about|description)\b/i, /\b(files?|paths?)\b/i]
+        .filter(location => location.test(reason))).toHaveLength(1);
+      expect(JSON.stringify(error).includes(third)).toBe(false);
+    });
+  }
+
   check(test, "V3 Slug, base, line and private markers in each field", async w => {
     const { run } = await start(w);
     const put = (name: string | null, base: number | null, about: string | null) =>

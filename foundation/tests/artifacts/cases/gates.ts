@@ -4,7 +4,7 @@ import { clear } from "../../birth/fixtures/screened.ts";
 import { plant } from "../../birth/fixtures/work.ts";
 import { write } from "../../desk/fixtures/desk.ts";
 import { resumed, status } from "../../halal/fixtures/answers.ts";
-import { call, move, one, sweep, take, tick } from "../../runs/fixtures/stage.ts";
+import { call, move, one, scalar, sweep, take, tick } from "../../runs/fixtures/stage.ts";
 import { barred, fault, held, idle, instruct, kinds, lanes, met, pair, pear, respond, sentBack } from "../fixtures/decision.ts";
 import { ask, check, deny, end, gate, make, open, opening, rules, type Kind } from "../fixtures/world.ts";
 
@@ -75,38 +75,92 @@ function repeat(test: Step, kind: Kind) {
   });
 }
 
-function recovery(test: Step, kind: Kind) {
-  for (const when of ["before", "after"]) {
-    check(test, "A2 Lost " + when + " the answer, one question survives / " + kind, async w => {
-      const job = await pair(w);
-      const g = await gate(w, job, kind);
-      const child = await open(w, job, { needs: [g.part] });
-      const id = await ask(w, g.run, kind, kind === "choice" ? [2, 1] : [1]);
-      if (when === "after") await respond(w, kind, id, 1, true);
-      for (let i = 0; i < 4; i++) {
-        await tick(w);
-        expect(await sweep(w)).toEqual(i === 3 ? { answer: "ended", run: g.run, became: "ready" }
-          : { answer: "none", run: null, became: null });
-      }
-      expect(await one(w.reader, "select outcome from os.runs where id=$1", [g.run])).toEqual({ outcome: "lost" });
-      if (when === "before") {
-        await held(w, job, kind);
-        await respond(w, kind, id, 1, true);
-      }
-      await resumed(w, job);
-      const next = await take(w, g.part);
-      const answer = (await w.engine.query(...call("desk_read", next, 20000))).rows.filter(x => x.section === "answer");
-      expect(answer).toHaveLength(1);
-      expect(JSON.parse(answer[0].body).answers).toEqual([expect.objectContaining(kind === "choice"
-        ? { of: kind, offered: [2, 1], picked: 1 } : { of: kind, approved: true, artifact: 1 })]);
-      await met(w, g.part, 1);
-      await instruct(w, next, child, [1]);
-      await end(w, next);
-      await end(w, await take(w, child));
-      expect((await w.reader.query("select id from os.asks where job_id=$1", [job])).rows).toEqual([{ id }]);
-      await idle(w);
-    });
+async function lost(w: Scene, run: string, became: "ready" | "blocked") {
+  for (let i = 0; i < 4; i++) {
+    await tick(w);
+    expect(await sweep(w)).toEqual(i === 3 ? { answer: "ended", run, became }
+      : { answer: "none", run: null, became: null });
   }
+}
+
+async function lossState(w: Scene, run: string) {
+  return one(w.reader, `select r.outcome,p.status,p.attempts,p.cap from os.runs r
+    join os.parts p on p.id=r.part_id where r.id=$1`, [run]);
+}
+
+async function blockedEvents(w: Scene, job: string) {
+  return (await w.reader.query(`select e.part_id,e.run_id,a.id as alert from os.events e
+    left join os.alerts a on a.event_id=e.id where e.job_id=$1 and e.type='part.blocked' order by e.id`, [job])).rows;
+}
+
+function recovery(test: Step, kind: Kind) {
+  for (const [outcome, cap] of [["lost", 3], ["lost", 1], ["broken", 1]] as const) {
+    for (const when of ["before", "after"]) {
+      const title = cap === 3 ? "A2 Lost " : "A2b Cap one / " + outcome + " ";
+      check(test, title + when + " the answer, one question survives / " + kind, async w => {
+        const job = await pair(w);
+        const g = await gate(w, job, kind, cap);
+        const child = await open(w, job, { needs: [g.part] });
+        const id = await ask(w, g.run, kind, kind === "choice" ? [2, 1] : [1]);
+        if (when === "after") await respond(w, kind, id, 1, true);
+        if (outcome === "lost") await lost(w, g.run, "ready");
+        else expect(await scalar(w.engine, "run_end", g.run, "broken")).toBe("ready");
+        expect(await lossState(w, g.run))
+          .toEqual({ outcome, status: "ready", attempts: 0, cap });
+        expect(await blockedEvents(w, job)).toEqual([]);
+        if (when === "before") {
+          await held(w, job, kind);
+          await respond(w, kind, id, 1, true);
+        }
+        await resumed(w, job);
+        const next = await take(w, g.part);
+        const answer = (await w.engine.query(...call("desk_read", next, 20000))).rows.filter(x => x.section === "answer");
+        expect(answer).toHaveLength(1);
+        expect(JSON.parse(answer[0].body).answers).toEqual([expect.objectContaining(kind === "choice"
+          ? { of: kind, offered: [2, 1], picked: 1 } : { of: kind, approved: true, artifact: 1 })]);
+        await met(w, g.part, 1);
+        await instruct(w, next, child, [1]);
+        await end(w, next);
+        await end(w, await take(w, child));
+        expect((await w.reader.query("select id from os.asks where job_id=$1", [job])).rows).toEqual([{ id }]);
+        await idle(w);
+      });
+    }
+  }
+
+  check(test, "A2d A broken asking run preserves an earlier loss / " + kind, async w => {
+    const job = await pair(w);
+    const g = await gate(w, job, kind, 2);
+    expect(await scalar(w.engine, "run_end", g.run, "broken")).toBe("ready");
+    expect(await lossState(w, g.run)).toEqual({ outcome: "broken", status: "ready", attempts: 1, cap: 2 });
+    const run = await take(w, g.part);
+    const id = await ask(w, run, kind, kind === "choice" ? [2, 1] : [1]);
+    await respond(w, kind, id, 1, true);
+    expect(await scalar(w.engine, "run_end", run, "broken")).toBe("ready");
+    expect(await lossState(w, run)).toEqual({ outcome: "broken", status: "ready", attempts: 1, cap: 2 });
+    expect(await blockedEvents(w, job)).toEqual([]);
+    await resumed(w, job);
+    await end(w, await take(w, g.part));
+  });
+
+  check(test, "A2c Lost at cap on the next run without a question blocks and alerts / " + kind, async w => {
+    const job = await pair(w);
+    const g = await gate(w, job, kind, 1);
+    const child = await open(w, job, { needs: [g.part] });
+    const id = await ask(w, g.run, kind, kind === "choice" ? [2, 1] : [1]);
+    await sentBack(w, g.run);
+    await respond(w, kind, id, 1, true);
+    await resumed(w, job);
+    const hand = await take(w, g.part);
+    await lost(w, hand, "blocked");
+    expect(await lossState(w, hand))
+      .toEqual({ outcome: "lost", status: "blocked", attempts: 1, cap: 1 });
+    expect(await blockedEvents(w, job)).toEqual([
+      { part_id: g.part, run_id: hand, alert: expect.any(String) },
+      { part_id: child, run_id: hand, alert: null },
+    ]);
+    await idle(w);
+  });
 }
 
 function separate(test: Step, kind: Kind) {
@@ -195,19 +249,21 @@ export function gates(test: Step) {
       const merge = await open(w, job, { needs: [g.part] });
       const id = await ask(w, g.run, "choice", [2, 1]);
       await respond(w, "choice", id, 2, true);
+      await sentBack(w, g.run);
       await resumed(w, job);
-      const finish = call("run_end", g.run, "done");
+      const hand = await take(w, g.part);
+      const finish = call("run_end", hand, "done");
       const refuse = () => barred(w, finish, "part_transition", "part.answer_not_handed_on");
       await refuse();
-      const plain = await write(w, g.run, { kind: "spec", part: merge, body: "Join" });
+      const plain = await write(w, hand, { kind: "spec", part: merge, body: "Join" });
       await refuse();
-      const old = await instruct(w, g.run, merge, [2], plain);
-      const wrong = await instruct(w, g.run, merge, [1], old);
+      const old = await instruct(w, hand, merge, [2], plain);
+      const wrong = await instruct(w, hand, merge, [1], old);
       await refuse();
-      await instruct(w, g.run, merge, selected, wrong);
+      await instruct(w, hand, merge, selected, wrong);
       for (const [table, condition] of [["runs", "new.outcome='done'"], ["parts", "new.status='done'"],
         ["events", "new.type='part.ready'"], ["parts", "new.status='ready'"]]) await fault(w, table, condition, finish);
-      await end(w, g.run);
+      await end(w, hand);
       await end(w, await take(w, merge));
       await idle(w);
     });

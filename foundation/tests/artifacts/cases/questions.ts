@@ -1,13 +1,14 @@
 import { expect } from "vitest";
-import { deal, type Step } from "../../birth/fixtures/scene.ts";
+import { deal, type Scene, type Step } from "../../birth/fixtures/scene.ts";
 import { screening } from "../../birth/fixtures/screened.ts";
 import { give, revoke, version } from "../../birth/fixtures/work.ts";
 import { withoutWaiting } from "../../desk/fixtures/barrier.ts";
 import { beforeLooks, looks, resumed, status } from "../../halal/fixtures/answers.ts";
 import { call, move, one, scalar, take } from "../../runs/fixtures/stage.ts";
 import { barred, fault, held, idle, kinds, pair, pear, missingNumber, respond, sentBack } from "../fixtures/decision.ts";
+import { approval, failAfter, give as approve, message, question as clientQuestion } from "../fixtures/answers.ts";
 import { foreign } from "../fixtures/versions.ts";
-import { ask, check, deny, end, gate, make, open, risky, rules, start, still } from "../fixtures/world.ts";
+import { ask, check, deny, end, gate, make, open, rejected, risky, rules, start, still, type Kind } from "../fixtures/world.ts";
 
 const question = (run: string | null, versions: unknown = [2, 1], line: string | null = "Choose", kind: string | null = "choice") =>
   call("artifact_ask", run, kind, line, versions);
@@ -74,6 +75,12 @@ function shapes(test: Step) {
   });
 }
 
+async function answerAlert(w: Scene, job: string, kind: Kind, payload: object) {
+  expect(await one(w.reader, `select e.payload,a.id as alert from os.events e
+    left join os.alerts a on a.event_id=e.id where e.type=$2 and e.job_id=$1`, [job, kind + ".answered"]))
+    .toEqual({ payload, alert: expect.any(String) });
+}
+
 function waits(test: Step) {
   for (const kind of kinds) {
     check(test, "Q4 One wait, exact replay through both ends, unfinished work may finish / " + kind, async w => {
@@ -134,10 +141,15 @@ function waits(test: Step) {
       await revoke(w);
       try {
         await deny(w, working, "job." + kind + "_open", w.owner);
-        await respond(w, kind, id, 2, true);
-        if (kind === "choice") expect(await one(w.reader, `select e.payload from os.events e
-          join os.alerts a on a.event_id=e.id where e.type='choice.answered' and e.job_id=$1`, [job]))
-          .toEqual({ payload: { ask: id, picked: 2, lacking: 1 } });
+        const { at } = await one(w.reader, "select clock_timestamp()::text as at");
+        const reply = { ...message(w, id), said_at: at };
+        const answer = kind === "choice" ? () => respond(w, kind, id, 2, true)
+          : async () => { expect(await approve(w, reply)).toEqual(["approved"]); };
+        const payload = kind === "choice" ? { ask: id, picked: 2, lacking: 1 } : { ask: id, approved: true, lacking: 1 };
+        await answer();
+        await answerAlert(w, job, kind, payload);
+        await still(w, answer);
+        await answerAlert(w, job, kind, payload);
         await deny(w, working, "job.need_unmet", w.owner);
         await held(w, job, kind);
       } finally { await give(w); }
@@ -178,6 +190,22 @@ function waits(test: Step) {
 export function questions(test: Step) {
   shapes(test);
   waits(test);
+  check(test, "Q5b A missing tool alerts on a client no, including rollback and retry", async w => {
+    await version(w, [w.seat]);
+    const seat = await clientQuestion(w, "approval");
+    const q = { ...message(w, seat.id), approved: false, words: "Revise" };
+    await revoke(w);
+    try {
+      await failAfter(w, "alerts", () => rejected(w.owner, approval(q)));
+      expect(await approve(w, q)).toEqual(["refused"]);
+      expect(await still(w, () => approve(w, q))).toEqual(["refused"]);
+      await answerAlert(w, seat.job, "approval", { ask: seat.id, approved: false, lacking: 1 });
+      await held(w, seat.job, "approval");
+    } finally { await give(w); }
+    await resumed(w, seat.job);
+    await sentBack(w, seat.run);
+  });
+
   check(test, "Q9 A taken-back screen waits for the choice before asking again", async w => {
     const job = await pair(w);
     const g = await gate(w, job, "choice");

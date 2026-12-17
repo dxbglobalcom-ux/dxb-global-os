@@ -1,0 +1,859 @@
+tree=/home/dxb/dxb-p26-red2
+d672075c5ae412c5ee8204021cb3815e89ddc6e3
+ M foundation/tests/artifacts/cases/answers-client.ts
+ M foundation/tests/artifacts/cases/gates.ts
+ M foundation/tests/artifacts/cases/questions.ts
+ M foundation/tests/artifacts/cases/races.ts
+ M foundation/tests/artifacts/cases/versions-lists.ts
+ M foundation/tests/artifacts/fixtures/world.ts
+ M foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts
+ M foundation/tests/auditor/cases/before-the-call.ts
+ M foundation/tests/auditor/cases/it-reads.ts
+ M foundation/tests/auditor/cases/who-it-is.ts
+ M foundation/tests/auditor/fixtures/the-growth.ts
+ M foundation/tests/auditor/fixtures/the-keepers.ts
+ M foundation/tests/auditor/fixtures/the-kept-rows.ts
+ M foundation/tests/auditor/fixtures/the-lists.ts
+ M foundation/tests/auditor/fixtures/the-routines.ts
+ M foundation/tests/auditor/fixtures/the-rows.ts
+ M foundation/tests/auditor/fixtures/the-writes.ts
+ M foundation/tests/auditor/without-the-bench.test.ts
+ M foundation/tests/bench/the-ceo-step-proves-what-it-binds.test.ts
+ M foundation/tests/birth/cases/desk.ts
+ M foundation/tests/birth/cases/needs-finished.ts
+ M foundation/tests/birth/cases/needs.ts
+ M foundation/tests/birth/cases/table-catalogue.ts
+ M foundation/tests/clock/on-a-platform-closed-to-public.test.ts
+ M foundation/tests/desk/cases/doors.ts
+ M foundation/tests/desk/cases/permissions.ts
+ M foundation/tests/desk/cases/rows-catalogue.ts
+ M foundation/tests/desk/cases/rows.ts
+ M foundation/tests/desk/cases/validation.ts
+ M foundation/tests/desk/fixtures/slice.ts
+ M foundation/tests/halal/cases/decisions.ts
+ M foundation/tests/halal/cases/reports.ts
+ M foundation/tests/halal/cases/slices.ts
+ M foundation/tests/identity/cases/nothing-else-of-os.ts
+ M foundation/tests/identity/cases/the-door-over-http.ts
+ M foundation/tests/identity/cases/the-start-up-list.ts
+ M foundation/tests/identity/fixtures/the-decision.ts
+ M foundation/tests/identity/fixtures/the-start-up-list.ts
+ M foundation/tests/identity/the-ninth-file-on-a-fresh-instance.test.ts
+ M foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts
+ M foundation/tests/law/cases/fixed.ts
+ M foundation/tests/law/cases/guard.ts
+ M foundation/tests/law/cases/questions.ts
+ M foundation/tests/law/cases/rows.ts
+ M foundation/tests/law/cases/story.ts
+ M foundation/tests/law/fixtures/moves.ts
+ M foundation/tests/law/fixtures/screen.ts
+ M foundation/tests/law/without-the-bench.test.ts
+ M foundation/tests/liveness/cases/every-door-in-the-house-form.ts
+ M foundation/tests/liveness/cases/the-chain-again.ts
+ M foundation/tests/liveness/on-a-fresh-instance.test.ts
+ M foundation/tests/outside/cases/pinned-limits.ts
+ M foundation/tests/outside/cases/the-build.ts
+ M foundation/tests/outside/cases/the-texts.ts
+ M foundation/tests/outside/cases/the-third-file-on-shapes.ts
+ M foundation/tests/principals/cases/the-chain-again.ts
+ M foundation/tests/principals/cases/the-rows-after-a-clean-build.ts
+ M foundation/tests/principals/expected/real.clean.rows.txt
+ M foundation/tests/principals/expected/real.upgrade.difference.txt
+ M foundation/tests/principals/expected/real.upgraded.rows.txt
+ M foundation/tests/principals/on-a-fresh-instance.test.ts
+ M foundation/tests/principals/upgraded.test.ts
+ M foundation/tests/runs/cases/claim-races.ts
+ M foundation/tests/runs/cases/claims.ts
+ M foundation/tests/runs/cases/law.ts
+ M foundation/tests/runs/cases/permissions.ts
+ M foundation/tests/runs/cases/rows.ts
+ M foundation/tests/runs/cases/spending.ts
+ M foundation/tests/runs/cases/structure.ts
+ M foundation/tests/runs/fixtures/stage.ts
+ M foundation/tests/separation/cases/attempts-other-direction.ts
+ M foundation/tests/separation/cases/text-clean.ts
+ M foundation/tests/separation/cases/text-definer.ts
+ M foundation/tests/separation/cases/text-real.ts
+ M foundation/tests/separation/expected/real.separation.txt
+ M foundation/tests/shape/cases/the-vocabularies.ts
+ M foundation/tests/shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts
+ M foundation/tests/snapshot/a-file-left-out.test.ts
+ M foundation/tests/snapshot/cases/clean.ts
+ M foundation/tests/snapshot/cases/routines-policies-grants.ts
+ M foundation/tests/snapshot/cases/the-fixture.ts
+ M foundation/tests/snapshot/cases/the-vocabulary-extension-outside.ts
+ M foundation/tests/snapshot/cases/what-the-chain-does-not-see.ts
+ M foundation/tests/snapshot/expected/fixture.snapshot.txt
+ M foundation/tests/snapshot/expected/real.snapshot.txt
+ M foundation/tests/snapshot/fixtures/changes.ts
+ M foundation/tests/snapshot/fixtures/the-chains.ts
+ M foundation/tests/snapshot/without-the-bench.test.ts
+ M foundation/tests/store/paths.test.ts
+ M foundation/tests/tells/cases/a-word-an-event-names.ts
+ M foundation/tests/tells/cases/the-catalogue.ts
+ M foundation/tests/tells/cases/the-log-kept.ts
+ M foundation/tests/tells/cases/the-triggers.ts
+ M foundation/tests/tells/fixtures/before-memory.ts
+ M foundation/tests/tells/fixtures/the-catalogue.ts
+ M foundation/tests/tells/fixtures/the-function-files.ts
+ M foundation/tests/tells/fixtures/the-upgrade.ts
+ M foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts
+ M foundation/tests/upgrade/cases/after-c5.ts
+ M foundation/tests/upgrade/cases/the-texts.ts
+ M foundation/tests/upgrade/clean.test.ts
+ M foundation/tests/upgrade/expected/a.rows.txt
+ M foundation/tests/upgrade/expected/b.rows.txt
+ M foundation/tests/upgrade/expected/b.snapshot.txt
+ M foundation/tests/upgrade/fixtures/the-roots.ts
+ M foundation/tests/upgrade/upgraded.test.ts
+ M foundation/tests/workers/a-check-that-judges-no-standing-row-on-a-fresh-instance.test.ts
+ M foundation/tests/workers/fixtures/the-rows-that-stand.ts
+ M foundation/tests/workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts
+ M foundation/tests/workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts
+ M foundation/tests/workers/the-rows-that-stand-without-the-bench.test.ts
+?? foundation/tests/artifacts/cases/gate-rounds.ts
+?? foundation/tests/birth/fixtures/offer.ts
+?? foundation/tests/law/fixtures/offer.ts
+?? foundation/tests/runs/fixtures/offer.ts
+?? foundation/tests/tells/fixtures/at-file-21/
+?? foundation/tests/tells/the-versions-over-file-twenty-one-on-a-fresh-instance.test.ts
+
+ RUN  v3.2.6 /home/dxb/dxb-p26-red2/foundation/tests
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.7 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.3 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.8 s
+ ❯ artifacts/versions-on-a-fresh-instance.test.ts (32 tests | 4 failed) 44277ms
+   ✓ piece 26 — the bytes, their makers and their checks > Fresh instance  29261ms
+   ✓ piece 26 — the bytes, their makers and their checks > Real chain and four logins  1161ms
+   ✓ piece 26 — the bytes, their makers and their checks > B His own sign-in reaches the data service  3215ms
+   ✓ piece 26 — the bytes, their makers and their checks > V1 Byte order, empty files, exact path, count and sum limits 197ms
+   ✓ piece 26 — the bytes, their makers and their checks > V2 One malformed list or path refuses the entire hand-in  436ms
+   ✓ piece 26 — the bytes, their makers and their checks > V2b A malformed 600001-byte list is refused (parse order untested) 121ms
+   × piece 26 — the bytes, their makers and their checks > V3b Private marker located without disclosure / name 123ms
+     → expected [ /\bname\b/i, …(2) ] to have a length of 1 but got 3
+   × piece 26 — the bytes, their makers and their checks > V3b Private marker located without disclosure / line 117ms
+     → expected [ /\bname\b/i, …(2) ] to have a length of 1 but got 3
+   × piece 26 — the bytes, their makers and their checks > V3b Private marker located without disclosure / file 3 of 5 117ms
+     → expected ' check the name, description and paths' to match /\b(file|path)\s*#?\s*3\b/i
+   × piece 26 — the bytes, their makers and their checks > V3b Private marker located without disclosure / files 3 and 5 121ms
+     → expected ' check the name, description and paths' to match /\b(file|path)\s*#?\s*3\b/i
+   ✓ piece 26 — the bytes, their makers and their checks > V3 Slug, base, line and private markers in each field  404ms
+   ✓ piece 26 — the bytes, their makers and their checks > V4 Open, broken, ready, retried and overtaken versions retain their numbers  360ms
+   ✓ piece 26 — the bytes, their makers and their checks > V5 A later success without that name releases it / broken 197ms
+   ✓ piece 26 — the bytes, their makers and their checks > V5 A later success without that name releases it / done 211ms
+   ✓ piece 26 — the bytes, their makers and their checks > V5 A later success without that name releases it / lost 211ms
+   ✓ piece 26 — the bytes, their makers and their checks > V6 Taking back the latest restores the previous one and its own part can mend it 209ms
+   ✓ piece 26 — the bytes, their makers and their checks > V7 Put replay compares each argument even after the run and job end  306ms
+   ✓ piece 26 — the bytes, their makers and their checks > V8 Twin desks keep the same names and numbers local to each client  368ms
+   ✓ piece 26 — the bytes, their makers and their checks > C1 A word is bound to the run and version, even after delivery  397ms
+   ✓ piece 26 — the bytes, their makers and their checks > C2 Shape before privacy, checker before lookup, force before maker  566ms
+   ✓ piece 26 — the bytes, their makers and their checks > C3 A standing failure wins, until retaken / fail first  432ms
+   ✓ piece 26 — the bytes, their makers and their checks > C3 A standing failure wins, until retaken / pass first  424ms
+   ✓ piece 26 — the bytes, their makers and their checks > C4 A broken pass never counts and a later check names only its own version 232ms
+   ✓ piece 26 — the bytes, their makers and their checks > C5 A tool may measure the open version and an older one, its record is fixed 257ms
+   ✓ piece 26 — the bytes, their makers and their checks > C8 A maker of a broken version cannot check a finished replacement 200ms
+   ✓ piece 26 — the bytes, their makers and their checks > V9 The worker doors require a principal and READ COMMITTED, after shape  1069ms
+   ✓ piece 26 — the bytes, their makers and their checks > V10 A suspended, ended or previous-life run cannot read or act  583ms
+   ✓ piece 26 — the bytes, their makers and their checks > V11 A cancelled job closes every worker door to the still open run 228ms
+   ✓ piece 26 — the bytes, their makers and their checks > V12 Screening, planning, checking, walking and making have distinct rights  409ms
+   ✓ piece 26 — the bytes, their makers and their checks > V13 A fault after each new row or event leaves no hand-in, check or call 263ms
+   ✓ piece 26 — the bytes, their makers and their checks > V21 Nonpositive version numbers never select a row 283ms
+   ✓ piece 26 — the bytes, their makers and their checks > Instance down  1571ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.3 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.8 s
+ ❯ artifacts/gates-on-a-fresh-instance.test.ts (47 tests | 26 failed) 44071ms
+   ✓ piece 26 — gates > Fresh instance  29366ms
+   ✓ piece 26 — gates > Real chain and four logins  1104ms
+   ✓ piece 26 — gates > B His own sign-in reaches the data service  3087ms
+   ✓ piece 26 — gates > A7 A gate born with its type, a new question replaces its earlier yes / choice 229ms
+   ✓ piece 26 — gates > A1 No dependent on any lane before the answer or after a negative / choice  364ms
+   × piece 26 — gates > A2 Lost before the answer, one question survives / choice 152ms
+     → expected { outcome: 'lost', …(3) } to deeply equal { outcome: 'lost', …(3) }
+   × piece 26 — gates > A2 Lost after the answer, one question survives / choice 158ms
+     → expected { outcome: 'lost', …(3) } to deeply equal { outcome: 'lost', …(3) }
+   × piece 26 — gates > A2b Cap one / lost before the answer, one question survives / choice 148ms
+     → expected { answer: 'ended', …(2) } to deeply equal { answer: 'ended', …(2) }
+   × piece 26 — gates > A2b Cap one / lost after the answer, one question survives / choice 158ms
+     → expected { answer: 'ended', …(2) } to deeply equal { answer: 'ended', …(2) }
+   × piece 26 — gates > A2b Cap one / broken before the answer, one question survives / choice 138ms
+     → expected 'blocked' to be 'ready' // Object.is equality
+   × piece 26 — gates > A2b Cap one / broken after the answer, one question survives / choice 143ms
+     → expected 'blocked' to be 'ready' // Object.is equality
+   × piece 26 — gates > A2d A broken asking run preserves an earlier loss / choice 145ms
+     → expected 'blocked' to be 'ready' // Object.is equality
+   ✓ piece 26 — gates > A2c Lost at cap on the next run without a question blocks and alerts / choice 182ms
+   ✓ piece 26 — gates > A3 Two gates of one kind have independent answers / choice 220ms
+   ✓ piece 26 — gates > A8 A fault after each write sending the gate back to ready or waiting / choice  319ms
+   ✓ piece 26 — gates > A4 Only the owner seat and work kind, no silent end / choice  331ms
+   ✓ piece 26 — gates > A7 A gate born with its type, a new question replaces its earlier yes / approval 263ms
+   ✓ piece 26 — gates > A1 No dependent on any lane before the answer or after a negative / approval  511ms
+   × piece 26 — gates > A2 Lost before the answer, one question survives / approval 144ms
+     → expected { outcome: 'lost', …(3) } to deeply equal { outcome: 'lost', …(3) }
+   × piece 26 — gates > A2 Lost after the answer, one question survives / approval 152ms
+     → expected { outcome: 'lost', …(3) } to deeply equal { outcome: 'lost', …(3) }
+   × piece 26 — gates > A2b Cap one / lost before the answer, one question survives / approval 149ms
+     → expected { answer: 'ended', …(2) } to deeply equal { answer: 'ended', …(2) }
+   × piece 26 — gates > A2b Cap one / lost after the answer, one question survives / approval 155ms
+     → expected { answer: 'ended', …(2) } to deeply equal { answer: 'ended', …(2) }
+   × piece 26 — gates > A2b Cap one / broken before the answer, one question survives / approval 142ms
+     → expected 'blocked' to be 'ready' // Object.is equality
+   × piece 26 — gates > A2b Cap one / broken after the answer, one question survives / approval 142ms
+     → expected 'blocked' to be 'ready' // Object.is equality
+   × piece 26 — gates > A2d A broken asking run preserves an earlier loss / approval 144ms
+     → expected 'blocked' to be 'ready' // Object.is equality
+   ✓ piece 26 — gates > A2c Lost at cap on the next run without a question blocks and alerts / approval 195ms
+   ✓ piece 26 — gates > A3 Two gates of one kind have independent answers / approval 240ms
+   ✓ piece 26 — gates > A8 A fault after each write sending the gate back to ready or waiting / approval  373ms
+   ✓ piece 26 — gates > A4 Only the owner seat and work kind, no silent end / approval  439ms
+   ✓ piece 26 — gates > A5 An internal job cannot be born with a client gate 94ms
+   × piece 26 — gates > A6 Only the current merge instructions count / 2 159ms
+     → os.part_transition: part.answer_not_handed_on: add the chosen version to each dependent work spec
+   × piece 26 — gates > A6 Only the current merge instructions count / 1,2 141ms
+     → os.part_transition: part.answer_not_handed_on: add the chosen version to each dependent work spec
+   × piece 26 — gates > A9 The merge keeps the answer through repair / failed / choice 204ms
+     → expected { …(38) } to deeply equal { …(38) }
+   × piece 26 — gates > A9 The merge keeps the answer through repair / blocked / choice 201ms
+     → expected { …(38) } to deeply equal { …(38) }
+   × piece 26 — gates > A10 Yes before the asking run ends / missing / choice 148ms
+     → os.part_transition: part.answer_not_handed_on: add the chosen version to each dependent work spec
+   ✓ piece 26 — gates > A10 Yes before the asking run ends / handed on / choice 193ms
+   ✓ piece 26 — gates > A10 Yes before the asking run ends / no dependent / choice 171ms
+   × piece 26 — gates > A11 Only this run's completed prerequisite counts as progress / choice 209ms
+     → os.fn_run_over: part.not_asked: ask a question or open the work needed first
+   × piece 26 — gates > A12 Failed cannot swallow a gate's question / choice 160ms
+     → expected { …(38) } to deeply equal { …(38) }
+   × piece 26 — gates > A9 The merge keeps the answer through repair / failed / approval 203ms
+     → expected { …(38) } to deeply equal { …(38) }
+   × piece 26 — gates > A9 The merge keeps the answer through repair / blocked / approval 214ms
+     → expected { …(38) } to deeply equal { …(38) }
+   × piece 26 — gates > A10 Yes before the asking run ends / missing / approval 150ms
+     → os.part_transition: part.answer_not_handed_on: add the chosen version to each dependent work spec
+   ✓ piece 26 — gates > A10 Yes before the asking run ends / handed on / approval 195ms
+   ✓ piece 26 — gates > A10 Yes before the asking run ends / no dependent / approval 180ms
+   × piece 26 — gates > A11 Only this run's completed prerequisite counts as progress / approval 216ms
+     → os.fn_run_over: part.not_asked: ask a question or open the work needed first
+   × piece 26 — gates > A12 Failed cannot swallow a gate's question / approval 170ms
+     → expected { …(38) } to deeply equal { …(38) }
+   ✓ piece 26 — gates > Instance down  1540ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.3 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ❯ artifacts/answers-client-on-a-fresh-instance.test.ts (25 tests | 3 failed) 40817ms
+   ✓ piece 26 — the client’s words > Fresh instance  28815ms
+   ✓ piece 26 — the client’s words > Real chain and four logins  1110ms
+   ✓ piece 26 — the client’s words > B His own sign-in reaches the data service  2974ms
+   × piece 26 — the client’s words > K16 Opposite answers on one version / yes one microsecond before no 204ms
+     → expected { …(38) } to deeply equal { …(38) }
+   × piece 26 — the client’s words > K16 Opposite answers on one version / yes simultaneous with no 202ms
+     → expected { …(38) } to deeply equal { …(38) }
+   ✓ piece 26 — the client’s words > K16 Opposite answers on one version / yes one microsecond after no 210ms
+   × piece 26 — the client’s words > K16 Opposite answers on one version / no one microsecond before yes 197ms
+     → expected { …(38) } to deeply equal { …(38) }
+   ✓ piece 26 — the client’s words > K17 A later no stays with its job and version / another version 218ms
+   ✓ piece 26 — the client’s words > K17 A later no stays with its job and version / another job 247ms
+   ✓ piece 26 — the client’s words > K11 Change just one fact, restore it, then resume / authority 189ms
+   ✓ piece 26 — the client’s words > K11 Change just one fact, restore it, then resume / use 189ms
+   ✓ piece 26 — the client’s words > K11 Change just one fact, restore it, then resume / deal 191ms
+   ✓ piece 26 — the client’s words > K11 Change just one fact, restore it, then resume / artifact 187ms
+   ✓ piece 26 — the client’s words > K1 Only the sender changes, including either side of the authority interval  413ms
+   ✓ piece 26 — the client’s words > K2 Use, deal, version and instant vary alone, then together in refusal order  557ms
+   ✓ piece 26 — the client’s words > K3 Relationship starts one microsecond after the message 178ms
+   ✓ piece 26 — the client’s words > K4 A client job with no birth cannot borrow a signed deal 242ms
+   ✓ piece 26 — the client’s words > K5 A quick yes survives replay and the job ending, all arguments matter  452ms
+   ✓ piece 26 — the client’s words > K6 One number on two sources, mirrored clients, only the offered job gets its answer 259ms
+   ✓ piece 26 — the client’s words > K14 A later version of the same name inherits no approval 209ms
+   ✓ piece 26 — the client’s words > K13 Latest answer for the version, separate answers for its two gates 226ms
+   ✓ piece 26 — the client’s words > K7 A no resumes the job with no approval, an ended job takes no first answer 291ms
+   ✓ piece 26 — the client’s words > K15 The data API denies approval to the CEO, a stranger and an anonymous caller  394ms
+   ✓ piece 26 — the client’s words > K8 Shape, isolation, private text, permissions and faults at every write  873ms
+   ✓ piece 26 — the client’s words > Instance down  1572ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.4 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ❯ artifacts/questions-on-a-fresh-instance.test.ts (17 tests | 2 failed) 37835ms
+   ✓ piece 26 — questions > Fresh instance  28707ms
+   ✓ piece 26 — questions > Real chain and four logins  1103ms
+   ✓ piece 26 — questions > B His own sign-in reaches the data service  3075ms
+   ✓ piece 26 — questions > Q1 Shape before isolation before text before the run, ten places in caller order  355ms
+   ✓ piece 26 — questions > Q2 Absent before stale, broken and superseded refused, another job cannot lend a number 243ms
+   ✓ piece 26 — questions > Q3 The run must be current and its agent active 165ms
+   ✓ piece 26 — questions > Q4 One wait, exact replay through both ends, unfinished work may finish / choice  323ms
+   ✓ piece 26 — questions > Q5 The question, answer and restored tool are all necessary / choice 296ms
+   ✓ piece 26 — questions > Q6 Neither resume path accepts a wait with no question / choice 151ms
+   ✓ piece 26 — questions > Q7 A fault after each question write leaves the job at work / choice 245ms
+   ✓ piece 26 — questions > Q4 One wait, exact replay through both ends, unfinished work may finish / approval  380ms
+   × piece 26 — questions > Q5 The question, answer and restored tool are all necessary / approval 229ms
+     → expected { payload: { …(2) }, alert: null } to deeply equal { payload: { …(3) }, …(1) }
+   ✓ piece 26 — questions > Q6 Neither resume path accepts a wait with no question / approval 158ms
+   ✓ piece 26 — questions > Q7 A fault after each question write leaves the job at work / approval 223ms
+   × piece 26 — questions > Q5b A missing tool alerts on a client no, including rollback and retry 181ms
+     → expected { …(38) } to deeply equal { …(38) }
+   ✓ piece 26 — questions > Q9 A taken-back screen waits for the choice before asking again 227ms
+   ✓ piece 26 — questions > Instance down  1550ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 35 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  artifacts/answers-client-on-a-fresh-instance.test.ts > piece 26 — the client’s words > K16 Opposite answers on one version / yes one microsecond before no
+ FAIL  artifacts/answers-client-on-a-fresh-instance.test.ts > piece 26 — the client’s words > K16 Opposite answers on one version / yes simultaneous with no
+ FAIL  artifacts/answers-client-on-a-fresh-instance.test.ts > piece 26 — the client’s words > K16 Opposite answers on one version / no one microsecond before yes
+AssertionError: expected { …(38) } to deeply equal { …(38) }
+
+- Expected
++ Received
+
+@@ -1,30 +1,30 @@
+  {
+    "alerts": null,
+-   "approvals": "da5d79a5134ac53d1bb9a7144f972d75",
++   "approvals": "d3d49d77b85377db0036f08901ca9a90",
+    "artifact_checks": null,
+    "artifacts": "a695c31caf87b841f29cbd834090bf84",
+    "ask_versions": "f930afaa93c0265ef1605b5a8b8399f5",
+    "asks": "08fda6fb189d55eb466c8ccda21f5586",
+    "book_tools": null,
+    "books": "93ebe137e1aad8d0f6e1a2839eab6e9e",
+    "choices": null,
+    "deals": "cea6cf9ee94c5a13627893b4bc203c1f",
+-   "desk_entries": "3babbf1a30aa3adf1d6d70f679252246",
++   "desk_entries": "a70d7cc45f2cd68d701a7b5b7c98c914",
+    "desk_inputs": null,
+    "desk_reads": null,
+    "engines": "af6ad31b44e5bb0dedc72a1b3ef28dd2",
+-   "events": "e742dfdd4c3104543b6efe7630cbcf6c",
++   "events": "6ea5e7b290ec57621173e5ef8205acca",
+    "job_births": "613b73bd07f29a7f6dfc297ee00d087b",
+    "jobs": "398401250bf416e97137be9a20e6bc7d",
+    "memory_decisions": null,
+    "memory_entries": null,
+    "memory_kinds": "0e4e129cdea54746f001641ff773007c",
+    "memory_proposals": null,
+    "memory_reads": null,
+    "message_sources": "b87b5336f9503aa2cf15328830fa78d8",
+-   "messages": "cfa99e71bd628cc6826108d4a51ed886",
++   "messages": "2a591513cd64582d34f0ddc43e3e51ed",
+    "part_dependencies": "91ba382b0d4a8d22a940b7840172a21f",
+    "parts": "9aaf295bb38fafc56c7419b4c68619a2",
+    "principals": "ee0232ba27ab990311bc186e2d3c546a",
+    "ruling_terms": null,
+    "rulings": "7473cbc4143349aa8478b8db93c07a15",
+@@ -62,8 +62,12 @@
+        "pid": 398,
+      },
+      {
+        "payload": "",
+        "pid": 398,
++     },
++     {
++       "payload": "",
++       "pid": 396,
+      },
+    ],
+  }
+
+ ❯ still artifacts/fixtures/world.ts:71:36
+     69|   const before = await watch(w);
+     70|   try { return await act(); }
+     71|   finally { expect(await watch(w)).toEqual(before); }
+       |                                    ^
+     72| }
+     73| 
+ ❯ deny artifacts/fixtures/world.ts:76:18
+ ❯ artifacts/cases/answers-client.ts:263:9
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/35]⎯
+
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A2 Lost before the answer, one question survives / choice
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A2 Lost after the answer, one question survives / choice
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A2 Lost before the answer, one question survives / approval
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A2 Lost after the answer, one question survives / approval
+AssertionError: expected { outcome: 'lost', …(3) } to deeply equal { outcome: 'lost', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "attempts": 0,
++   "attempts": 1,
+    "cap": 3,
+    "outcome": "lost",
+    "status": "ready",
+  }
+
+ ❯ artifacts/cases/gates.ts:109:12
+    107|         else expect(await scalar(w.engine, "run_end", g.run, "broken")…
+    108|         expect(await lossState(w, g.run))
+    109|           .toEqual({ outcome, status: "ready", attempts: 0, cap });
+       |            ^
+    110|         expect(await blockedEvents(w, job)).toEqual([]);
+    111|         if (when === "before") {
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/35]⎯
+
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A2b Cap one / lost before the answer, one question survives / choice
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A2b Cap one / lost after the answer, one question survives / choice
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A2b Cap one / lost before the answer, one question survives / approval
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A2b Cap one / lost after the answer, one question survives / approval
+AssertionError: expected { answer: 'ended', …(2) } to deeply equal { answer: 'ended', …(2) }
+
+- Expected
++ Received
+
+  {
+    "answer": "ended",
+-   "became": "ready",
++   "became": "blocked",
+    "run": "30bc5eb3-92bd-46c8-851e-5ecab52234c3",
+  }
+
+ ❯ lost artifacts/cases/gates.ts:81:28
+     79|   for (let i = 0; i < 4; i++) {
+     80|     await tick(w);
+     81|     expect(await sweep(w)).toEqual(i === 3 ? { answer: "ended", run, b…
+       |                            ^
+     82|       : { answer: "none", run: null, became: null });
+     83|   }
+ ❯ artifacts/cases/gates.ts:106:33
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/35]⎯
+
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A2b Cap one / broken before the answer, one question survives / choice
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A2b Cap one / broken after the answer, one question survives / choice
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A2b Cap one / broken before the answer, one question survives / approval
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A2b Cap one / broken after the answer, one question survives / approval
+AssertionError: expected 'blocked' to be 'ready' // Object.is equality
+
+Expected: "ready"
+Received: "blocked"
+
+ ❯ artifacts/cases/gates.ts:107:73
+    105|         if (when === "after") await respond(w, kind, id, 1, true);
+    106|         if (outcome === "lost") await lost(w, g.run, "ready");
+    107|         else expect(await scalar(w.engine, "run_end", g.run, "broken")…
+       |                                                                         ^
+    108|         expect(await lossState(w, g.run))
+    109|           .toEqual({ outcome, status: "ready", attempts: 0, cap });
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/35]⎯
+
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A2d A broken asking run preserves an earlier loss / choice
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A2d A broken asking run preserves an earlier loss / approval
+AssertionError: expected 'blocked' to be 'ready' // Object.is equality
+
+Expected: "ready"
+Received: "blocked"
+
+ ❯ artifacts/cases/gates.ts:139:62
+    137|     const id = await ask(w, run, kind, kind === "choice" ? [2, 1] : [1…
+    138|     await respond(w, kind, id, 1, true);
+    139|     expect(await scalar(w.engine, "run_end", run, "broken")).toBe("rea…
+       |                                                              ^
+    140|     expect(await lossState(w, run)).toEqual({ outcome: "broken", statu…
+    141|     expect(await blockedEvents(w, job)).toEqual([]);
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/35]⎯
+
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A6 Only the current merge instructions count / 2
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A6 Only the current merge instructions count / 1,2
+error: os.part_transition: part.answer_not_handed_on: add the chosen version to each dependent work spec
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ scalar runs/fixtures/stage.ts:34:32
+ ❯ sentBack artifacts/fixtures/decision.ts:54:10
+ ❯ artifacts/cases/gates.ts:252:7
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/35]⎯
+
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A9 The merge keeps the answer through repair / failed / choice
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A9 The merge keeps the answer through repair / blocked / choice
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A9 The merge keeps the answer through repair / failed / approval
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A9 The merge keeps the answer through repair / blocked / approval
+AssertionError: expected { …(38) } to deeply equal { …(38) }
+
+- Expected
++ Received
+
+@@ -7,12 +7,12 @@
+    "asks": "04698cdb82e5232584304c44045d0f18",
+    "book_tools": null,
+    "books": "47650969b63e02b94a92b2e8a9d5bb0b",
+    "choices": "2c27c338ed0b69a9dff492fa2a122aa5",
+    "deals": "06695cd965a94e8909e28ccfd0532711",
+-   "desk_entries": "4c6803597a70e7a573dc5ec330f6e2a1",
+-   "desk_inputs": "f191703763d4d1f2f0433641fc58b624",
++   "desk_entries": "79d60fae80a3571ddf3cbe1d4c10a39f",
++   "desk_inputs": "3ff53a49ac407e457e0737c263740098",
+    "desk_reads": null,
+    "engines": "537e0b4f498e2e29a2d11bfe94099a2e",
+    "events": "444e6c8c7720b48adf6e244451d42087",
+    "job_births": "cc4712b8b3fb738c35986a993ec27b5b",
+    "jobs": "859c54a3e6f237ab61495aad451a218e",
+@@ -20,11 +20,11 @@
+    "memory_entries": null,
+    "memory_kinds": "0e4e129cdea54746f001641ff773007c",
+    "memory_proposals": null,
+    "memory_reads": null,
+    "message_sources": "3533935752ab5568908e9183f9415a41",
+-   "messages": "b414b96d9e03e6da6d2cc51373f0afea",
++   "messages": "b95cfd41bce0a0f13f48679259bc297e",
+    "part_dependencies": "57b2d53d7a555d40d682289edfd5570e",
+    "parts": "0966f35fd2c31c161e1ea15eafdb6d94",
+    "principals": "c8d8af7e844a6d700edac4f506f9334e",
+    "ruling_terms": null,
+    "rulings": "840e109a8edfceefe74e66ad45cbbb98",
+
+ ❯ still artifacts/fixtures/world.ts:71:36
+     69|   const before = await watch(w);
+     70|   try { return await act(); }
+     71|   finally { expect(await watch(w)).toEqual(before); }
+       |                                    ^
+     72| }
+     73| 
+ ❯ deny artifacts/fixtures/world.ts:76:18
+ ❯ artifacts/cases/gate-rounds.ts:32:7
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/35]⎯
+
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A10 Yes before the asking run ends / missing / choice
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A10 Yes before the asking run ends / missing / approval
+error: os.part_transition: part.answer_not_handed_on: add the chosen version to each dependent work spec
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ scalar runs/fixtures/stage.ts:34:32
+ ❯ sentBack artifacts/fixtures/decision.ts:54:10
+ ❯ artifacts/cases/gate-rounds.ts:71:9
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/35]⎯
+
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A11 Only this run's completed prerequisite counts as progress / choice
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A11 Only this run's completed prerequisite counts as progress / approval
+error: os.fn_run_over: part.not_asked: ask a question or open the work needed first
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ scalar runs/fixtures/stage.ts:34:32
+ ❯ sentBack artifacts/fixtures/decision.ts:54:10
+ ❯ artifacts/cases/gate-rounds.ts:113:7
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/35]⎯
+
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A12 Failed cannot swallow a gate's question / choice
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A12 Failed cannot swallow a gate's question / approval
+AssertionError: expected { …(38) } to deeply equal { …(38) }
+
+- Expected
++ Received
+
+@@ -11,27 +11,27 @@
+    "deals": "45ad11ea4f8cab6fcb5d3899c0b54038",
+    "desk_entries": "c0de06f4ad21f78b434d830dda85e76f",
+    "desk_inputs": "8e55599512f9874306a3905026e5c241",
+    "desk_reads": null,
+    "engines": "a1e09b4a4fbfa88fc29fdf9ce9f12bc2",
+-   "events": "47a6c15fb7b64d00c459c48862b4abd2",
++   "events": "1be4866f5f07be04fe24ce53b4458fe6",
+    "job_births": "85ed8675e802b0092869d576cd81aca2",
+    "jobs": "ce640d252089e26da1dfb1655df413f0",
+    "memory_decisions": null,
+    "memory_entries": null,
+    "memory_kinds": "0e4e129cdea54746f001641ff773007c",
+    "memory_proposals": null,
+    "memory_reads": null,
+    "message_sources": "defdc269d18f79c1d4ded125230b068e",
+-   "messages": "609b332ea1764ad9fd9a6faadec573ab",
++   "messages": "afb20bafb8edec818e8ca8c54e17c22d",
+    "part_dependencies": "74c35d60e18009ed3529aac5ede1828c",
+-   "parts": "7ef8aee3b7ad9c22a85549d919f68a1c",
++   "parts": "29f744a7a66d3f5d8533746488312275",
+    "principals": "26c22e1ad8fde6a576ab96b1633d7979",
+    "ruling_terms": null,
+    "rulings": "840e109a8edfceefe74e66ad45cbbb98",
+    "run_attempts": null,
+-   "runs": "255f3f40889bb11def1e056b8756ec66",
++   "runs": "0d5856aa1bbfc56664f260708e0a27b0",
+    "screening_answers": null,
+    "screening_rulings": null,
+    "screenings": "1cacd95135533314ba614ecd3bbdf6b7",
+    "seat_role_tools": "e60483b0a3ad5decac0b5d960ec1e46d",
+    "tool_calls": null,
+
+ ❯ still artifacts/fixtures/world.ts:71:36
+     69|   const before = await watch(w);
+     70|   try { return await act(); }
+     71|   finally { expect(await watch(w)).toEqual(before); }
+       |                                    ^
+     72| }
+     73| 
+ ❯ barred artifacts/fixtures/decision.ts:62:23
+ ❯ fail artifacts/cases/gate-rounds.ts:125:9
+ ❯ artifacts/cases/gate-rounds.ts:131:7
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/35]⎯
+
+ FAIL  artifacts/questions-on-a-fresh-instance.test.ts > piece 26 — questions > Q5 The question, answer and restored tool are all necessary / approval
+AssertionError: expected { payload: { …(2) }, alert: null } to deeply equal { payload: { …(3) }, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "alert": Any<String>,
++   "alert": null,
+    "payload": {
+      "approved": true,
+      "ask": "58577cb4-e981-474c-9eb4-4215cf7ac1ed",
+-     "lacking": 1,
+    },
+  }
+
+ ❯ answerAlert artifacts/cases/questions.ts:81:6
+     79|   expect(await one(w.reader, `select e.payload,a.id as alert from os.e…
+     80|     left join os.alerts a on a.event_id=e.id where e.type=$2 and e.job…
+     81|     .toEqual({ payload, alert: expect.any(String) });
+       |      ^
+     82| }
+     83| 
+ ❯ artifacts/cases/questions.ts:150:9
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/35]⎯
+
+ FAIL  artifacts/questions-on-a-fresh-instance.test.ts > piece 26 — questions > Q5b A missing tool alerts on a client no, including rollback and retry
+AssertionError: expected { …(38) } to deeply equal { …(38) }
+
+- Expected
++ Received
+
+@@ -1,30 +1,30 @@
+  {
+    "alerts": "ae562722ee1e785d3d57a14d4fbc254d",
+-   "approvals": "b0fa9fa66678e860122b9a387f58aec9",
++   "approvals": "cabb3b1306f5f0a6c3b370995efdf206",
+    "artifact_checks": null,
+    "artifacts": "538674dd3c4ffc78bfeff10a925c4564",
+    "ask_versions": "8c260fe363ac4bb119ef0d4611631cd8",
+    "asks": "b75c21c9c03ab55bdc159afc4e94721a",
+    "book_tools": "3f21a797f17cde5db19710e9ad80b00c",
+    "books": "c863c7715cb46b794f825c7e87a9f06b",
+    "choices": "3872e2143fbbeac6b1a54c8428c68a47",
+    "deals": "279f52712548ba4363de8b501d410da3",
+-   "desk_entries": "6b666b972dd7fbaf9c6e34bfc07bd668",
++   "desk_entries": "70be99e889279a12fcb7d601442fd79d",
+    "desk_inputs": null,
+    "desk_reads": null,
+    "engines": "3ef02c91fc38f3e2b7b46f7c21b5a494",
+-   "events": "3f3cc554b41709a3771a68977a748575",
++   "events": "d14767c9ee83a247ebdfd8c819a73f4e",
+    "job_births": "86a2233415703a6b7d7da65d1fa2ded8",
+    "jobs": "268eccca7b211c644bd523e097aeff19",
+    "memory_decisions": null,
+    "memory_entries": null,
+    "memory_kinds": "0e4e129cdea54746f001641ff773007c",
+    "memory_proposals": null,
+    "memory_reads": null,
+    "message_sources": "437e9c538685fcc6686ad36387ba71b8",
+-   "messages": "f2cc305388fff96aefbf8c723e2225ae",
++   "messages": "6b776c7ae3b0346c5ea777c6942c4212",
+    "part_dependencies": "9cabd6797cf2a4046455c00e8e1f04db",
+    "parts": "5c08bf71c7f172dc1d90909de4fd594b",
+    "principals": "9ae2d0668e8edcb4305bdd46bea2c7a4",
+    "ruling_terms": null,
+    "rulings": "57d17ba3625c935b4b548f11c192fbc0",
+@@ -42,10 +42,14 @@
+        "pid": 432,
+      },
+      {
+        "payload": "",
+        "pid": 434,
++     },
++     {
++       "payload": "",
++       "pid": 432,
+      },
+      {
+        "payload": "",
+        "pid": 432,
+      },
+
+ ❯ still artifacts/fixtures/world.ts:71:36
+     69|   const before = await watch(w);
+     70|   try { return await act(); }
+     71|   finally { expect(await watch(w)).toEqual(before); }
+       |                                    ^
+     72| }
+     73| 
+ ❯ artifacts/fixtures/answers.ts:76:12
+ ❯ plant birth/fixtures/work.ts:41:9
+ ❯ failAfter artifacts/fixtures/answers.ts:75:3
+ ❯ artifacts/cases/questions.ts:199:7
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/35]⎯
+
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > V3b Private marker located without disclosure / name
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > V3b Private marker located without disclosure / line
+AssertionError: expected [ /\bname\b/i, …(2) ] to have a length of 1 but got 3
+
+- Expected
++ Received
+
+- 1
++ 3
+
+ ❯ artifacts/cases/versions-lists.ts:75:53
+     73|       // A generic list of all possible fields would match the name an…
+     74|       expect([/\bname\b/i, /\b(line|about|description)\b/i, /\b(files?…
+     75|         .filter(location => location.test(reason))).toHaveLength(1);
+       |                                                     ^
+     76|       expect(JSON.stringify(error).includes(third)).toBe(false);
+     77|     });
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/35]⎯
+
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > V3b Private marker located without disclosure / file 3 of 5
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > V3b Private marker located without disclosure / files 3 and 5
+AssertionError: expected ' check the name, description and paths' to match /\b(file|path)\s*#?\s*3\b/i
+
+- Expected: 
+/\b(file|path)\s*#?\s*3\b/i
+
++ Received: 
+" check the name, description and paths"
+
+ ❯ artifacts/cases/versions-lists.ts:72:22
+     70|       const error = await deny(w, call("artifact_put", run, name, 0, l…
+     71|       const reason = String(error.message).split("artifact.looks_secre…
+     72|       expect(reason).toMatch(expected);
+       |                      ^
+     73|       // A generic list of all possible fields would match the name an…
+     74|       expect([/\bname\b/i, /\b(line|about|description)\b/i, /\b(files?…
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/35]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  35 failed | 86 passed (121)
+   Start at  17:58:29
+   Duration  167.83s (transform 218ms, setup 0ms, collect 423ms, tests 167.00s, environment 0ms, prepare 118ms)
+
+seconds=169

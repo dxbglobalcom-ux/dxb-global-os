@@ -42,8 +42,8 @@ export async function end(w: Scene, run: string) {
   expect(await scalar(w.engine, "run_end", run, "done")).toBe("done");
 }
 
-export async function gate(w: Scene, job: string, kind: Kind) {
-  const part = await open(w, job, { origin: "class", rule: rules[kind], seat_role: w.seat });
+export async function gate(w: Scene, job: string, kind: Kind, cap = 3) {
+  const part = await open(w, job, { origin: "class", rule: rules[kind], seat_role: w.seat, cap });
   const run = await take(w, part);
   expect(await one(w.reader, "select agent_id from os.runs where id=$1", [run])).toEqual({ agent_id: w.agent });
   return { job, part, run };
