@@ -1,0 +1,34 @@
+# What the assembler can rely on
+
+Measured on 18 December 2026 in Berlin. Current-build inputs are from `1ee521d5`. The standing source and contracts are unchanged in the later concurrent commits through `1d9a061f`. The prospective reads are the required slice UUID in [piece 27 §13](../../piece-27/SPEC.md#13-the-slice) and the separate delivery preparation in §§8–10. The chain lead confirmed that it accompanies each returned row, including omissions, and that the ordinary single-argument screening reads remain valid. The same lead confirmed that delivery answers and order allowances are separate. A desk display alone proves no exact delivery allowance. No uncommitted changes under development were used as dependencies.
+
+## Readers
+
+`git show 1ee521d5:foundation/chain/src/doors.ts` gives the argument and result names. Cross-check at the same revision with `git show 1ee521d5:db/functions/<name>.sql` for each source below.
+
+| Question | Observed |
+|---|---|
+| What the slice can carry | `desk_read` lines 70–95 and 165–268 include answer, client card, terms, missing records, separate artifacts and section counts. The first eight sections and 22 newest check notes are protected. The reading records characters according to its own charge. The order can contain more than one reference to a single body. |
+| What a later read can prove | `desk_open` lines 43–84 returns no entry number. It can return an old entry. `desk_headlines` lines 165–200 distinguish empty pages from missing entries and artifact inputs. A current answer is one row. |
+| What is the client's | `fn_client_card` lines 22–73 copies front items and up to 50 pointers at birth. A complete card can contain an incomplete front item. `memory_recall` lines 24–46 and 61–105 looks up the current job's scope only and can return a newer version. A list has no bodies. |
+| What a screening run gets | `fn_order_texts` lines 13–39 returns separate original fields. `order_read` and `rulings_read` check a current screening run. The latter returns the global int8 number with every applicable ruling. `screen_report` validates the report and the quote again. `fn_answers` and `fn_answers_write` keep an overlapping series of snapshots with several answer kinds and a count omitted. |
+| How large an order can be | `job_open` lines 51–80 and `fn_desk_write` lines 88–93 leave original words without a character ceiling. A finite screen must refuse an overrun. A model call with a cut order would be a different test. |
+
+## Fixed inputs and limits
+
+- Node 22.23.3. Extract the body at the two [E1](../../E1/STANDING-TEXT.md) markers in §2 of the contract. Count Unicode characters by iteration, UTF-8 bytes with `Buffer.byteLength`, and the digest with `createHash("sha256")`. Result `STANDING 4103 4214 0fbba5367cb00fec5ca53f7740636cafcc5ae2a3e776ffc25d9e0f53e719012c`. E1 remains a draft.
+- `cmp piece-38/reader.txt piece-25/lists/reader/reader.txt` from stage 1 exited 0. `sha256sum piece-38/reader.txt` returned `400cb2845590d2b60eecca7a3938a843babff57bb41678b8f98e7d815cb75928`. The source instructions and the 129 trials are untracked at piece 25. Only the reusable instructions are supplied here. No trial orders, expected answers or term lists are copied.
+- A Node check of the JSON at `piece-25/lists/reader` found 129 distinct orders, 3 for the holding itself, 91 marked, and 29 draft rulings. Comparing sorted ID sets with `opus.jsonl` and `sonnet.jsonl` gave 119 in each, both equal to the first 119 inputs. The later check of 129 cannot be inferred from the 119.
+- Size probe in Node. Construct 69 rows in door order, one each of spec, answer, card, brief, terms, plan and handover, 40 decisions and 22 check notes. Give each a 200-character headline, entry and ordinal from 1 to 69 and a 36-character part on spec, handover and the notes. Serialize section, entry, ordinal, headline and any part as one JSON object per line, preceded by the slice label and LF. This deliberately measures just a sample of the fields. With an ordinary repeated letter the door charge is 19,320 characters and these records take 19,127. With 200 quotation marks per headline the same door charge becomes **32,927** on the wire. Substituting a four-byte character changes the bytes without changing the character count. This is why the assembler counts its own final delivery and has a separate overrun outcome.
+- The previous [wall measurement](../../piece-32/SPEC.md) holds only for the two prompt forms of `query`. [The SDK's TypeScript interface](https://code.claude.com/docs/en/agent-sdk/typescript) includes a single string form. [The alternative renderer](https://github.com/microsoft/vscode-prompt-tsx#readme) hands over a pruned tree of chat messages. Neither is a replacement for run-specific reads, receipts and the required order. No new dependency was installed in the project.
+
+## Isolation
+
+`git archive 1ee521d5 -- foundation package.json pnpm-lock.yaml pnpm-workspace.yaml work/jobs/20261117-temel/stage-1/E1/STANDING-TEXT.md` extracted the baseline to a private temporary directory. The first offline install there could not find a tarball because the filesystem selected a different store. `pnpm store path` showed different paths at the two roots. Selecting the existing workstation store for both installation and subsequent commands fixed it. With `pnpm_config_store_dir` set to the parent of the original versioned store, `pnpm -C "$copy" install --frozen-lockfile --offline --ignore-scripts --ignore-pnpmfile` reported `resolved 232, reused 232, downloaded 0, added 232`. SHA-256 of the copy's lockfile and the committed blob was `58e2cbbc233fc1c5e4a2f3df2cd31e23085d93988ce980c526db5eff4ccc05df`. `pnpm -C "$copy" foundation:typecheck` exited 0 before changes. This check uses no shared instance.
+
+
+## Recheck of the full protected set after review
+
+Repeat the size probe with the H layout from the signed contract. Start entry numbers at 2,147,483,500, use each entry number as its ordinal for a decision or a check note, set the other ordinals to 1, use a UUID for each part, use `open` as a four-character length sample, and repeat one character 200 times per heading. Node measured 278 characters for the longest row and **17,438** characters for the framed section with each of four samples (ordinary letters, U+1F3A5, double quotes and backslashes). The maximum fixed overhead of 79 also covers ten-digit ordinals plus an artifact marker. The signed test set must exercise the actual output with legitimate states.
+
+`tools/scripts/governance/refuter.sh --effort xhigh --deny-read … --ephemeral -` consumed the frozen brief and returned `CONTRACT_AUDIT_EXIT=0`, `AUDIT model=gpt-6.2-sol`. The [findings](../SOL-contract.md) are from this single pass. The local transcript and the external fixture data remain out of Git.
