@@ -1,9 +1,11 @@
 -- Order jobs without locking them. A join that also locks can return a part another worker
 -- has just taken, or hold a second job it never returned. Keep only the keys from that read.
 -- The stop and lane locks belong before the first row read when those controls arrive.
+-- Plan for the requested lane. A generic plan made even an empty lane expensive to check.
 create or replace function os.run_claim(lane pg_catalog.text, life pg_catalog.int8) returns table (
   answer pg_catalog.text, run pg_catalog.uuid, job pg_catalog.uuid, part pg_catalog.uuid, agent pg_catalog.uuid)
   language plpgsql security definer set search_path = pg_catalog, pg_temp set lock_timeout = '1s'
+  set plan_cache_mode = force_custom_plan
 as $door$
 declare
   service      pg_catalog.uuid;
@@ -44,7 +46,7 @@ begin
     )
     select j.id from os.jobs j join os.parts p on p.job_id = j.id
      where j.status in ('routed', 'working') and p.status = 'ready' and p.lane = run_claim.lane
-       and (j.book_id is null or j.book_id <> all(array(select n.book from os.fn_needs_unmet(null) n)::pg_catalog.uuid[]))
+       and (j.book_id is null or j.book_id not in (select n.book from os.fn_needs_unmet(null) n))
        and case when p.agent_id is not null then p.agent_id in (select w.id from workers w)
                 else p.lane <> 'seat' or p.seat_role_id in (select w.seat_role_id from workers w) end
        and not exists (
@@ -93,7 +95,7 @@ begin
         from os.jobs j join os.parts p on p.job_id = j.id
        where j.id = candidate
          and j.status in ('routed', 'working') and p.status = 'ready' and p.lane = run_claim.lane
-         and (j.book_id is null or j.book_id <> all(array(select n.book from os.fn_needs_unmet(null) n)::pg_catalog.uuid[]))
+         and (j.book_id is null or j.book_id not in (select n.book from os.fn_needs_unmet(null) n))
          and case when p.agent_id is not null then p.agent_id in (select w.id from workers w)
                   else p.lane <> 'seat' or p.seat_role_id in (select w.seat_role_id from workers w) end
          and not exists (

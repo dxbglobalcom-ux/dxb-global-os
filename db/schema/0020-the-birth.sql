@@ -1,7 +1,7 @@
 -- A need used to name only its tool. No row tells us which seat to give
 -- an old need to. Stop before changing anything, even beside a writer.
 set local role os_owner;
-lock table os.book_tools in access exclusive mode;
+lock table os.books, os.book_tools in access exclusive mode;
 do $upgrade$
 begin
   if exists (select 1 from os.book_tools) then
@@ -18,38 +18,49 @@ alter table os.books enable always trigger books_fixed;
 
 alter table os.book_tools
   add column seat_role_id pg_catalog.uuid not null,
-  add column seat_role_wall pg_catalog.text not null,
-  add column tool_reach pg_catalog.text not null,
   drop constraint book_tools_pkey,
-  drop constraint book_tools_tool_id_fkey,
   add constraint book_tools_pkey primary key (book_id, seat_role_id, tool_id),
-  add constraint book_tools_seat_role_fkey foreign key (seat_role_id, seat_role_wall)
-    references os.seat_roles (id, wall) on delete restrict,
-  add constraint book_tools_tool_id_fkey foreign key (tool_id, tool_reach)
-    references os.tools (id, reach) on delete restrict,
-  add constraint book_tools_wall_check check (seat_role_wall = 'walled' or tool_reach = 'door');
+  add constraint book_tools_seat_role_fkey foreign key (seat_role_id) references os.seat_roles (id) on delete restrict;
+comment on table os.book_tools is 'the tools each seat role needs for a version of a book';
 
 -- A savepoint still belongs to the signing transaction. Rewriting the book
 -- with its own values later changes its row version but never its signature.
-create function os.fn_book_signed() returns pg_catalog.trigger
+create or replace function os.fn_book_signed() returns pg_catalog.trigger
   language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $guard$
 begin
-  if TG_WHEN <> 'AFTER' or TG_LEVEL <> 'ROW' or TG_OP <> 'INSERT' or TG_NARGS <> 0 then
-    raise exception 'os.fn_book_signed: use an after insert trigger on each need'
+  if TG_WHEN <> 'AFTER' or TG_LEVEL <> 'ROW' or TG_OP <> 'INSERT' or TG_NARGS <> 0 or
+     TG_RELID not in ('os.books'::pg_catalog.regclass, 'os.book_tools'::pg_catalog.regclass) then
+    raise exception 'os.fn_book_signed: use an after insert trigger on each book or need'
       using errcode = 'trigger_protocol_violated';
+  end if;
+  if TG_RELID = 'os.books'::pg_catalog.regclass then
+    if new.signed_in is distinct from pg_catalog.pg_current_xact_id() then
+      raise exception 'os.fn_book_signed: sign the version in this transaction' using errcode = 'restrict_violation';
+    end if;
+    return null;
   end if;
   if not exists (
     select 1 from os.books b where b.id = new.book_id and b.signed_in = pg_catalog.pg_current_xact_id()
   ) then
     raise exception 'os.fn_book_signed: give the needs when signing the version' using errcode = 'restrict_violation';
   end if;
+  -- Judge the pair now. A later change of wall or reach can leave the need unmet.
+  if not exists (
+    select 1 from os.seat_roles s cross join os.tools t
+     where s.id = new.seat_role_id and t.id = new.tool_id and (s.wall = 'walled' or t.reach = 'door')
+  ) then
+    raise exception 'os.fn_book_signed: a machine tool needs a walled seat role' using errcode = 'check_violation';
+  end if;
   return null;
 end
 $guard$;
 revoke all on function os.fn_book_signed() from public;
-comment on function os.fn_book_signed() is 'guard: a version takes its needs only in the transaction that signs it';
+comment on function os.fn_book_signed() is 'guard: bind a version and its possible seat and tool pairs to the signing transaction';
 
+create trigger books_signed after insert on os.books
+  for each row execute function os.fn_book_signed();
+alter table os.books enable always trigger books_signed;
 create trigger book_tools_signed after insert on os.book_tools
   for each row execute function os.fn_book_signed();
 alter table os.book_tools enable always trigger book_tools_signed;

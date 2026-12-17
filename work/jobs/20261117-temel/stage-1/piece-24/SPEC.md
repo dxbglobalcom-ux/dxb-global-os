@@ -142,7 +142,7 @@ Not here, each named with its piece in §7: the record of a message and of a ref
    - **3, `card`: what is remembered of the client**, for every job of a client, also where nothing is. `os.fn_client_card(company uuid, client uuid)` returns `headline` and `body`, and is
      the one new reader of memory: it stands on `os.fn_memory_in_force` and takes the words by the proposal's id. The headline: `Kept of this client: <n>`, `n` every entry in force, shown or not. The body, empty (NULL) where `n` is 0, is the text of a JSON object: `front`, the kinds of the front in the order
      of decision 1 of piece 23, each with `kind`, `version`, `origin`, `headline`, `body`, `whole`; `names`, the others by `kind`, then `key`, byte by byte, fifty at most, each with `kind`, `key`, `version`; `more`, how many names it left out.
-     **The text is never longer than 8,000 characters**: an entry of the front whose body would pass it has `body` null and `whole` false, a name that would is counted in `more`. In-force is asked once, in one statement with the words: it costs 20 milliseconds where a client has 26,000 names (measured).
+     **The text is never longer than 8,000 characters**: an entry of the front whose body would pass it has `body` null and `whole` false, the names stop at the first that would, and it and the rest are counted in `more`. In-force is asked once, in one statement with the words: the card costs under a millisecond at 55 names, 7 at 2,000, 70 at 26,000 (measured on the real door).
      A worker opens one of them with `memory_recall`. It is the copy of that moment; a job with no client has none.
    - **Why JSON [choice]:** an outsider's sentence kept in memory could hold a line that looks like the next entry. Inside a quoted value it cannot.
    - `fn_desk_write` takes the two kinds without a limit of its own: their one writer keeps them short. `desk_write` refuses both, as it refuses a brief. A worker that replaces neither can do no harm to them.
@@ -201,7 +201,10 @@ On PostgreSQL 17.6, with the file and rough doors built by hand, first from the 
 - A key of 998 four-byte characters passes the index's limit and is refused by the server: so bytes are counted.
 - At a job's start, over 80,000 slices, the card's body was always handed: 17,120 of 19,400 at the worst. Decision 7's arithmetic over 6,000 desks at three budgets: no sum over the budget; with 25 notes 2,000 would pass it.
 
-**Not measured:** `signed_in`, chosen after the measurement that showed the `xmin` open (case N tries it); the slice and the pages on the server with the two kinds; the 8,000, the fifty names and the 1,000, until real seats work.
+**Over the real files** (e7dd70e6; `evidence/SCALE-report.md`; 220,000 births, 20,000 jobs open): a client's birth of three parts 5.5 milliseconds, a redelivery 0.2, through its index under either kind of plan. Two minutes of twelve sessions, some 15,000 births and 3,700 claims: no deadlock, and every check over the rows at zero.
+- The lacking books are asked by a hashed `not in`: as an array they were compared one by one, and 999 old lacking rows made an idle sweep fifteen times slower. The claim and the two reading doors of the desk plan each call anew (`plan_cache_mode`): with the plan PostgreSQL keeps after some calls in one session an empty lane cost 19 milliseconds in the place of 0.5, and a slice of a desk of 200,000 entries more than a minute in the place of a quarter of a second. The second is older than this piece and was found here.
+
+**Not measured before the build:** `signed_in`, chosen after the measurement that showed the `xmin` open (case N tries it); the slice and the pages on the server with the two kinds; the 8,000, the fifty names and the 1,000, until real seats work.
 
 ## 4. The files
 
@@ -246,6 +249,7 @@ The tool taken back between birth and claim; **after `resumed` and before the fi
 - **No limit on a brief**: one of 200,000 characters is handed by its headline and opened by its number.
 - **A secret in a giver's words is kept as it came** (piece 22, §7), and so are characters that show nothing on a screen and that a model reads (the-chain §3): a brief is the giver's, whole, and data.
 - **A birth inside the very transaction that signs a book** sees the list as far as it is written. No door does it; a version is signed in a transaction of its own.
+- **A version with no needs that no job names can still be removed by the owner's hand and written again** (piece 18's open case). It touches no job.
 - **One message, one transaction.** A caller that put several births into one could wait in a circle with another.
 
 ## 7. Done when
@@ -267,7 +271,7 @@ The tool taken back between birth and claim; **after `resumed` and before the fi
 | 44 | the arm without the book is the same job with the same version and needs, the book's text left out by the assembler |
 | stage 2 | a changed tier or due date writes the terms anew; a second job for a deal whose first was cancelled; the doors `clock`, `revenue`, `owner`; his rule on work before a deal; each of those doors brings its own numbering, or two lines' number 42 are one; a job of unclear type: `job_births.job_type_id` empty-able, and a second key on the job, its door and its giver, for a key with an empty member checks nothing |
 | the subscription (H9, the membership) | a running commitment is a second commission beside the deal: a column, `job_births_commission_check` said again, and one unit of its period's allowance held in the birth's own transaction, where the deal's row is held now; every birth's person, party, client, authority, account and key stand from the first row, for they cannot be rebuilt later |
-| stage 3 | the deal's signer, document, version, lines and money; one deal with several jobs, and lines of several types; a running commitment as a commission |
+| stage 3 | the door that ends a deal takes its row first and reads the clock after, or an end can stand a moment before the birth it waited for (measured); the deal's signer, document, version, lines and money; one deal with several jobs, and lines of several types; a running commitment as a commission |
 | the erasure's door | `os.job_births.source_key` may hold an address |
 | who brings connections, skills or data as needs | `fn_needs_unmet` answers a tool alone: its answer and the event's words grow |
 

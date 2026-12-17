@@ -159,7 +159,7 @@ begin
   if job_open.deal is not null then
     select d.id into locked_deal from os.deals d where d.id = job_open.deal for no key update;
   end if;
-  -- This one reading decides the birth. Authority and use belong to the
+  -- This reading decides authority, use and commission. The first two belong to the
   -- message's instant. A deal may have been signed since the message came.
   select s.channel_id, a.contact_id, a.party_id,
          r.kind = 'client' and c.erased_at is null and (s.party_id is null or s.party_id = a.party_id)
@@ -206,33 +206,32 @@ begin
     raise exception 'os.job_open: birth.tier_closed: this tier cannot be served yet' using errcode = 'OS001';
   end if;
 
-  -- Count across types. The agent's id breaks a tie even when its
-  -- principal was created much later.
-  select p.id into master
-    from os.job_types t join os.agents a on a.seat_role_id = t.owner_seat_role_id
-    join os.principals p on p.agent_id = a.id
-   where t.id = job_open.job_type and a.status = 'active'
-   order by (select pg_catalog.count(*) from os.jobs j where j.owner_id = p.id
-              and j.status in ('received', 'routed', 'working', 'waiting')), a.id limit 1;
+  -- Take one snapshot of the type, its book and its checks. Count open
+  -- jobs across all types and break ties by agent id.
+  select (select p.id from os.agents a join os.principals p on p.agent_id = a.id
+           where a.seat_role_id = t.owner_seat_role_id and a.status = 'active'
+           order by (select pg_catalog.count(*) from os.jobs j where j.owner_id = p.id
+                      and j.status in ('received', 'routed', 'working', 'waiting')), a.id limit 1),
+         (select b.id from os.books b where b.job_type_id = t.id order by b.version desc limit 1),
+         (select pg_catalog.array_agg(i) from os.job_type_parts i where i.job_type_id = t.id),
+         array(select n from os.job_type_part_needs n where n.job_type_id = t.id)
+    into master, pinned, initial_parts, edges_of_type
+    from os.job_types t
+   where t.id = job_open.job_type
+     and exists (select 1 from os.companies c where c.id = job_open.company)
+     and exists (select 1 from os.principals p where p.id = job_open.actor and
+                 p.kind = case when outside then 'service' else 'agent' end)
+     and (job_open.run is null or exists (select 1 from os.runs r where r.id = job_open.run));
   if not found then
+    raise exception 'os.job_open: give a valid company, type, acting principal and run where applicable'
+      using errcode = 'invalid_parameter_value';
+  end if;
+  if master is null then
     raise exception 'os.job_open: birth.no_master: the type has no active master' using errcode = 'OS001';
   end if;
-
-  -- Take the instructions and their edges together. No later edit to
-  -- the type can leave half the old pattern on this job.
-  select pg_catalog.array_agg(t), array(select n from os.job_type_part_needs n where n.job_type_id = job_open.job_type)
-    into initial_parts, edges_of_type from os.job_type_parts t where t.job_type_id = job_open.job_type;
   if initial_parts is null then
     raise exception 'os.job_open: birth.no_first_part: the type has no starting instructions' using errcode = 'OS001';
   end if;
-  if not exists (select 1 from os.companies c where c.id = job_open.company) or
-     not exists (select 1 from os.principals p where p.id = job_open.actor and
-                 p.kind = case when outside then 'service' else 'agent' end) or
-     (job_open.run is not null and not exists (select 1 from os.runs r where r.id = job_open.run)) then
-    raise exception 'os.job_open: give a company, acting principal and run where applicable'
-      using errcode = 'invalid_parameter_value';
-  end if;
-  select b.id into pinned from os.books b where b.job_type_id = job_open.job_type order by b.version desc limit 1;
   terms := pg_catalog.json_build_object('output', job_open.output, 'done', job_open.done, 'measure', job_open.measure,
     'value', job_open.value_tier, 'due', pg_catalog.to_char(job_open.due_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'),
     'budget', job_open.budget, 'assumptions', coalesce(job_open.assumptions, array[]::pg_catalog.text[]))::pg_catalog.text;
@@ -281,12 +280,13 @@ begin
     select pg_catalog.array_agg(opened[n.needs_place]) into required
       from pg_catalog.unnest(edges_of_type) n where n.place = template.place;
     child := os.fn_part_open(job_open.job, job_open.actor, job_open.run, template.kind, template.origin, null,
-      template.rule, template.mandatory, template.lane, template.seat_role_id, null, template.cap, required);
+      template.rule, template.mandatory, template.lane, template.seat_role_id, null, template.cap, required, null);
     opened[template.place] := child;
     perform os.fn_desk_write(job_open.job, null, null, job_open.actor, pg_catalog.gen_random_uuid(), 'spec',
       child, template.headline, template.body, null, false, null, null, null);
   end loop;
   perform os.job_transition(job_open.job, 'routed', job_open.actor, null, job_open.run);
+  -- Every birth has a part and all are still ready or waiting.
   if pinned is not null and exists (select 1 from os.fn_needs_unmet(pinned)) then
     perform os.job_transition(job_open.job, 'waiting', job_open.actor, 'need', job_open.run);
   end if;

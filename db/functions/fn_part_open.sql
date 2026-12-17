@@ -1,9 +1,9 @@
--- A dependency can point only to a part already here. Hold the job while
--- judging all of them and leave the new part waiting until they are done.
+-- Hold the job while fitting a new part between its prerequisites (needs)
+-- and the waiting parts that must now depend on it (before).
 create or replace function os.fn_part_open(job pg_catalog.uuid, actor pg_catalog.uuid, run pg_catalog.uuid,
   kind pg_catalog.text, origin pg_catalog.text, reason pg_catalog.text, rule pg_catalog.text,
   mandatory pg_catalog.bool, lane pg_catalog.text, seat_role pg_catalog.uuid, agent pg_catalog.uuid,
-  cap pg_catalog.int4, needs pg_catalog.uuid[]) returns pg_catalog.uuid
+  cap pg_catalog.int4, needs pg_catalog.uuid[], before pg_catalog.uuid[]) returns pg_catalog.uuid
   language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $door$
 declare
@@ -13,6 +13,7 @@ declare
   missing     pg_catalog.bool;
   broken      pg_catalog.bool;
   unfinished  pg_catalog.bool;
+  not_waiting pg_catalog.bool;
   made        pg_catalog.uuid;
 begin
   if fn_part_open.job is null or fn_part_open.actor is null or
@@ -35,12 +36,13 @@ begin
     raise exception 'os.fn_part_open: give the seat, worker and grounds required for this origin'
       using errcode = 'invalid_parameter_value';
   end if;
-  if fn_part_open.needs is not null and (pg_catalog.cardinality(fn_part_open.needs) = 0 or
-     pg_catalog.array_ndims(fn_part_open.needs) <> 1 or
-     pg_catalog.cardinality(fn_part_open.needs) <> (
-       select pg_catalog.count(distinct n.id) from pg_catalog.unnest(fn_part_open.needs) n(id)
-     )) then
-    raise exception 'os.fn_part_open: name each dependency once or omit the list' using errcode = 'invalid_parameter_value';
+  if exists (
+    select 1 from (values (fn_part_open.needs), (fn_part_open.before)) lists(ids)
+     where lists.ids is not null and (pg_catalog.cardinality(lists.ids) = 0 or
+           pg_catalog.array_ndims(lists.ids) <> 1 or pg_catalog.cardinality(lists.ids) <>
+           (select pg_catalog.count(distinct n.id) from pg_catalog.unnest(lists.ids) n(id)))
+  ) then
+    raise exception 'os.fn_part_open: name each part once per list or omit the list' using errcode = 'invalid_parameter_value';
   end if;
   if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
     raise exception 'os.fn_part_open: law.read_committed: use a read committed transaction' using errcode = 'OS001';
@@ -80,6 +82,30 @@ begin
   if broken then
     raise exception 'os.fn_part_open: part.dependency_broken: repair the dependency first' using errcode = 'OS001';
   end if;
+  if fn_part_open.before is not null then
+    select pg_catalog.bool_or(p.id is null), pg_catalog.bool_or(p.status <> 'waiting') into missing, not_waiting
+      from pg_catalog.unnest(fn_part_open.before) b(id)
+      left join os.parts p on p.job_id = fn_part_open.job and p.id = b.id;
+    if missing then
+      raise exception 'os.fn_part_open: part.no_such_need: a dependent is absent from this job' using errcode = 'OS001';
+    end if;
+    if not_waiting then
+      raise exception 'os.fn_part_open: part.not_waiting: only a waiting part can take a new need' using errcode = 'OS001';
+    end if;
+    -- Follow needs in their own direction. Visit each id once, even on a
+    -- diamond or a circle already present in the standing rows.
+    if exists (
+      with recursive required(id) as (
+        select n.id from pg_catalog.unnest(fn_part_open.needs) n(id)
+        union
+        select d.needs_id from required r join os.part_dependencies d on d.part_id = r.id
+         where d.job_id = fn_part_open.job
+      )
+      select 1 from required r where r.id = any(fn_part_open.before)
+    ) then
+      raise exception 'os.fn_part_open: part.circle: a part cannot depend on itself' using errcode = 'OS001';
+    end if;
+  end if;
   if not exists (select 1 from os.principals p where p.id = fn_part_open.actor) or
      (fn_part_open.run is not null and not exists (select 1 from os.runs r where r.id = fn_part_open.run)) then
     raise exception 'os.fn_part_open: name an existing actor and run where given' using errcode = 'invalid_parameter_value';
@@ -90,9 +116,11 @@ begin
                         seat_role_id, agent_id, status, attempts, cap)
   values (made, fn_part_open.job, parent.company_id, fn_part_open.kind, fn_part_open.origin, fn_part_open.reason,
           fn_part_open.rule, fn_part_open.mandatory, fn_part_open.lane, seat, assigned, 'waiting', 0, fn_part_open.cap);
-  if fn_part_open.needs is not null then
+  if fn_part_open.needs is not null or fn_part_open.before is not null then
     insert into os.part_dependencies (part_id, needs_id, job_id)
-    select made, n.id, fn_part_open.job from pg_catalog.unnest(fn_part_open.needs) n(id);
+    select made, n.id, fn_part_open.job from pg_catalog.unnest(fn_part_open.needs) n(id)
+    union all
+    select b.id, made, fn_part_open.job from pg_catalog.unnest(fn_part_open.before) b(id);
   end if;
   perform os.fn_event('part.opened', fn_part_open.actor, null, null, null, made, fn_part_open.run,
                       pg_catalog.jsonb_build_object('kind', fn_part_open.kind, 'origin', fn_part_open.origin), false);
@@ -102,5 +130,5 @@ begin
   return made;
 end
 $door$;
-revoke all on function os.fn_part_open(pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.text, pg_catalog.text, pg_catalog.bool, pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.int4, pg_catalog.uuid[]) from public;
-comment on function os.fn_part_open(pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.text, pg_catalog.text, pg_catalog.bool, pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.int4, pg_catalog.uuid[]) is 'door of doors: open one part with its dependencies and ready it only if they have finished';
+revoke all on function os.fn_part_open(pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.text, pg_catalog.text, pg_catalog.bool, pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.int4, pg_catalog.uuid[], pg_catalog.uuid[]) from public;
+comment on function os.fn_part_open(pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.text, pg_catalog.text, pg_catalog.bool, pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.int4, pg_catalog.uuid[], pg_catalog.uuid[]) is 'door of doors: open a part after its needs and before the waiting parts that depend on it';

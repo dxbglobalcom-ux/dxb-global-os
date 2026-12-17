@@ -1,12 +1,14 @@
 -- Charge for what the worker actually receives. Reserve the later headlines
 -- before spending on a body. The last twenty-three findings of checks have the
 -- same protection as the instructions, even if an older finding must give way.
+-- Plan for this desk. A generic plan held the job for over a minute on a large desk.
 create or replace function os.desk_read(run pg_catalog.uuid, budget pg_catalog.int4) returns table (
   section pg_catalog.text, ordinal pg_catalog.int4, entry pg_catalog.int4, kind pg_catalog.text,
   part pg_catalog.uuid, headline pg_catalog.text, body pg_catalog.text, whole pg_catalog.bool,
   place pg_catalog.text, why pg_catalog.text, outcome pg_catalog.text, stands pg_catalog.bool,
   latest pg_catalog.int4, ended pg_catalog.bool, left_out pg_catalog.int4, desk_at pg_catalog.int4)
   language plpgsql security definer set search_path = pg_catalog, pg_temp
+  set plan_cache_mode = force_custom_plan
 as $door$
 declare
   service pg_catalog.uuid;

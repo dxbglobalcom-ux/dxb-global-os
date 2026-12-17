@@ -46,8 +46,11 @@ begin
   ) then
     raise exception 'os.job_transition: job.no_such_move: the law allows no such move' using errcode = 'OS001';
   end if;
+  -- Returning from a release wait after the last part needs no tools.
   if job_transition.status = 'working' and pinned is not null and exists (
     select 1 from os.fn_needs_unmet(pinned)
+  ) and exists (
+    select 1 from os.parts p where p.job_id = job and p.status in ('waiting', 'ready', 'working', 'blocked')
   ) then
     raise exception 'os.job_transition: job.need_unmet: equip the seats before starting work' using errcode = 'OS001';
   end if;

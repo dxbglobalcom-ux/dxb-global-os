@@ -1,11 +1,13 @@
 -- A moving list resumes by entry number. Closing a line already seen cannot
 -- move an unseen one behind the cursor. Bound both sides of the replacement
 -- test so even a late page can start at its own place in the index.
+-- Plan for this section and cursor. A generic plan slows pages on large desks while the job is locked.
 create or replace function os.desk_headlines(run pg_catalog.uuid, section pg_catalog.text, after pg_catalog.int4)
   returns table (ordinal pg_catalog.int4, entry pg_catalog.int4, kind pg_catalog.text, part pg_catalog.uuid,
     headline pg_catalog.text, place pg_catalog.text, why pg_catalog.text, outcome pg_catalog.text,
     stands pg_catalog.bool, latest pg_catalog.int4, ended pg_catalog.bool, desk_at pg_catalog.int4)
   language plpgsql security definer set search_path = pg_catalog, pg_temp
+  set plan_cache_mode = force_custom_plan
 as $door$
 declare
   service pg_catalog.uuid;

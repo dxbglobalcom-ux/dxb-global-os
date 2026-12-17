@@ -1,5 +1,5 @@
--- A missing tool can hold a job between runs. It cannot interrupt work
--- already taken, and supplying it cannot answer any other kind of wait.
+-- A missing tool holds only unfinished work between runs. A need wait
+-- ends when every need is met or no part is open.
 create or replace function os.needs_sweep() returns table (answer pg_catalog.text, job pg_catalog.uuid)
   language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $door$
@@ -17,6 +17,8 @@ begin
   end if;
 
   answer := 'nothing';
+  -- Resume a need wait exactly when work is no longer held. For routed
+  -- and working jobs we want the opposite.
   for candidate in
     select j.id from os.jobs j
      where j.status in ('received', 'routed', 'working', 'waiting')
@@ -24,8 +26,12 @@ begin
             (j.status = 'working' and not exists (
               select 1 from os.runs r where r.job_id = j.id and r.ended_at is null
             )))
-       and (j.status = 'waiting') = (j.book_id is null or
-            j.book_id <> all(array(select n.book from os.fn_needs_unmet(null) n)::pg_catalog.uuid[]))
+       and (j.status = 'waiting') = (
+         j.book_id is null or j.book_id not in (select n.book from os.fn_needs_unmet(null) n)
+         or not exists (
+           select 1 from os.parts p where p.job_id = j.id and p.status in ('waiting', 'ready', 'working', 'blocked')
+         )
+       )
   loop
     perform j.id from os.jobs j where j.id = candidate for no key update skip locked;
     if not found then
@@ -33,17 +39,19 @@ begin
       continue;
     end if;
 
-    -- The wait, the runs and the grants may all have changed. Ask only
-    -- about the held job's version now.
+    -- Recheck the wait, runs, grants and parts after taking the job.
     select j.status = 'waiting' into resume from os.jobs j
      where j.id = candidate
        and (j.status = 'routed' or (j.status = 'waiting' and j.waits_on = 'need') or
             (j.status = 'working' and not exists (
               select 1 from os.runs r where r.job_id = j.id and r.ended_at is null
             )))
-       and (j.status = 'waiting') = (j.book_id is null or not exists (
-             select 1 from os.fn_needs_unmet(j.book_id)
-           ));
+       and (j.status = 'waiting') = (
+         j.book_id is null or j.book_id not in (select n.book from os.fn_needs_unmet(null) n)
+         or not exists (
+           select 1 from os.parts p where p.job_id = j.id and p.status in ('waiting', 'ready', 'working', 'blocked')
+         )
+       );
     if not found then
       continue;
     end if;
@@ -62,4 +70,4 @@ end
 $door$;
 revoke all on function os.needs_sweep() from public;
 grant execute on function os.needs_sweep() to os_engine;
-comment on function os.needs_sweep() is 'door: pause one job missing a tool or resume one whose seats are equipped';
+comment on function os.needs_sweep() is 'door: pause unfinished work missing a tool or resume a job no longer held by a need';
