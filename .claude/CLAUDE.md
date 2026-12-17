@@ -169,9 +169,10 @@ the date. `pnpm verify:ledger` fails on an unregistered approval claim.
 
 ## 3. Language
 
-Artifacts in English — specs, code, comments, migrations, commit messages, evidence.
-Conversation with the CEO in Turkish: the answer first, plain, short. Every CEO-visible surface is 100 % one locale, both
-locales at parity. Owner: `00-CEO-DIRECTIVE-LANGUAGE.md`.
+Speak Turkish only in direct conversation with the CEO. Answer first, plainly and briefly.
+Write everything else in English, including internal messages, handoffs, worker instructions, filenames,
+reports, code and records. Every CEO-visible surface uses one locale at a time, both at parity.
+See `00-CEO-DIRECTIVE-LANGUAGE.md`.
 
 ## 4. THE DOORS — open one when the job matches
 
