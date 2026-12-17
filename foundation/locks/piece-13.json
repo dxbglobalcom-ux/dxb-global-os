@@ -25,7 +25,7 @@
     "foundation/lock/src/whole.ts": "d9a5946eeb3f6ef31b50b5fddcb75c3cb13fcc7c",
     "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
     "foundation/tests/auditor/cases/before-the-call.ts": "ea228192086485b6d7f4ca2d80b0196b355cc4bb",
-    "foundation/tests/auditor/cases/it-reads.ts": "df27c844c3752518f6cf1ea10576f45ec5a08455",
+    "foundation/tests/auditor/cases/it-reads.ts": "508b3765b55eb6a5087655e095256ee878c222c2",
     "foundation/tests/auditor/cases/it-writes-nothing.ts": "2fc833c6bd84b49ed6d259121e54782b31636739",
     "foundation/tests/auditor/cases/outside.ts": "6ad8569fc6e09a091047bd0d66c4d57a211db8c2",
     "foundation/tests/auditor/cases/the-call.ts": "b99feaf2221dbf7f1427a739cf046630a44eadfc",
@@ -39,14 +39,14 @@
     "foundation/tests/auditor/fixtures/the-catalogue.ts": "72213362c95c60554e2b04eeaaa9df743504138e",
     "foundation/tests/auditor/fixtures/the-growth.ts": "e73bcbce0315a3ccae6f7cd3232d789a7361c829",
     "foundation/tests/auditor/fixtures/the-keepers.ts": "71cc69a0d322ce1789be180b924bbf7cc87df242",
-    "foundation/tests/auditor/fixtures/the-kept-rows.ts": "951d6a74b0ed355be3495d2e8f42a26f21a027e1",
+    "foundation/tests/auditor/fixtures/the-kept-rows.ts": "fad698b743f814ee3f40719d5b56853289d62fce",
     "foundation/tests/auditor/fixtures/the-lists.ts": "1894e2afff9a655265a97ca7f6cff33e9c3e5538",
     "foundation/tests/auditor/fixtures/the-module.ts": "2cc0e58dc4952c4189fc3518b0622533f5d552e1",
     "foundation/tests/auditor/fixtures/the-outside.ts": "fb5385b683d3f8034bc594e84779a2de0a6ce22d",
-    "foundation/tests/auditor/fixtures/the-routines.ts": "832266dd6eba79c51cf5f8b82e4b84336ba647a6",
-    "foundation/tests/auditor/fixtures/the-rows.ts": "ab1f3c694c3171f8e4a0d5e1c82b5cbf4c5a6e3d",
+    "foundation/tests/auditor/fixtures/the-routines.ts": "10740096be64313a1990738c10a5c4bcf4a8c318",
+    "foundation/tests/auditor/fixtures/the-rows.ts": "d242a0b3c0942fbaf0a2dcfd90e7ea1ca00bd766",
     "foundation/tests/auditor/fixtures/the-superuser.ts": "cbe4ca1a1370bad9c055c1753b8bcfabbec9330f",
-    "foundation/tests/auditor/fixtures/the-writes.ts": "22a05e02e0bf5e88331b791b30f1adcf903d97a6",
+    "foundation/tests/auditor/fixtures/the-writes.ts": "78d8e5c758e7468fb12de188deff00560017bbce",
     "foundation/tests/auditor/fixtures/throwaway-logins.ts": "d07a18df7b24828b5ceb35163d6f60f01f648335",
     "foundation/tests/auditor/on-a-fresh-instance.test.ts": "a288eaa5bf3ca17f1f03e7d7e0a1c77730adc7ce",
     "foundation/tests/auditor/without-the-bench.test.ts": "75ee0441052b0781c810c2c2531ac4b00d6707d8",
@@ -129,7 +129,7 @@
     "foundation/tests/outside/fixtures/the-outside.ts": "0b08032e47958b5b45147dda4dd1663d666fb351",
     "foundation/tests/outside/fixtures/the-routines.ts": "a79b236c87453b17e2809dedb2acbef936b46252",
     "foundation/tests/outside/fixtures/the-shapes.ts": "5cacedc0f6fc1b53431f49cd0825813ca4489d36",
-    "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
+    "foundation/tests/package.json": "60171635e923ac152bf2182d3814e56500ed0e11",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
     "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
@@ -148,11 +148,11 @@
     "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
     "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
     "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
-    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "09cc334a3a389b6d54c1519a4d037c14f16a17f7",
-    "foundation/tests/snapshot/expected/real.snapshot.txt": "8153fb923b7a31b76264bbaa64d99b21c2bb178a",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "340bdc53f767bd2d26ee4067d3900fd4f8144448",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "c7808306c040011fdc96dc8202d7cb2d2962eb79",
     "foundation/tests/snapshot/fixtures/changes.ts": "e3328718f1c8fa75f78661e92fac0b93e5287fdf",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "e9e06b0ef57084db4b0a71eccadc5549664651c8",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "9d9247832bc5791f22dc09c8deccd9c48b096f56",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "b5c0219398c506127e4573a8d797ce9ec3cd560a",
@@ -163,8 +163,8 @@
     "foundation/tests/upgrade/fixtures/the-rows-given.ts": "4dec541124a03736e3e7329d7aa215cb645385c7",
     "foundation/tests/upgrade/fixtures/the-rows.ts": "9697bd9194148028963f1c0163ff60f16e4f3b53",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
-    "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
-    "pnpm-lock.yaml": "13238157cfea59be323e9737ee344eb404d24d49",
+    "foundation/tsconfig.json": "95be71638e76a8fff7576bf542c2b3478b86bf92",
+    "pnpm-lock.yaml": "a2f13f80bc92800f36bb95c3e9e21afa90d247ff",
     "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
   },
   "scripts": {
@@ -880,7 +880,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.fn_order_screened(uuid, uuid, text, uuid, text, uuid, uuid, text, text, text, text, text, text, text, text[]) → 42501 must be owner of function fn_order_screened",
+      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.fn_order_texts(uuid) → 42501 must be owner of function fn_order_texts",
       "count": 1
     },
     {
@@ -937,14 +937,6 @@
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
       "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.fn_screen_form(text) → 42501 must be owner of function fn_screen_form",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
-      ],
-      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.fn_screen_keep(text, text, bigint, uuid, uuid, uuid, uuid, uuid, text, uuid, text, text, uuid, text, uuid, uuid[], integer[]) → 42501 must be owner of function fn_screen_keep",
       "count": 1
     },
     {
@@ -1128,6 +1120,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.order_read(uuid) → 42501 must be owner of function order_read",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.part_dependencies → 42501 must be owner of table part_dependencies",
       "count": 1
     },
@@ -1208,7 +1208,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.ruling_write(text, integer, text, text, boolean, text[], text[], text[]) → 42501 must be owner of function ruling_write",
+      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.ruling_write(text, integer, text, text, boolean, boolean, text[], text[]) → 42501 must be owner of function ruling_write",
       "count": 1
     },
     {
@@ -1288,7 +1288,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.screen_report(uuid, text, bigint, text, text) → 42501 must be owner of function screen_report",
+      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.screen_report(uuid, text, bigint, text, text, text) → 42501 must be owner of function screen_report",
       "count": 1
     },
     {
@@ -1904,7 +1904,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — COMMENT on os.fn_order_screened(uuid, uuid, text, uuid, text, uuid, uuid, text, text, text, text, text, text, text, text[]) → 42501 must be owner of function os.fn_order_screened",
+      "name": "§7.4 item 4 it writes nothing — COMMENT on os.fn_order_texts(uuid) → 42501 must be owner of function os.fn_order_texts",
       "count": 1
     },
     {
@@ -1961,14 +1961,6 @@
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
       "name": "§7.4 item 4 it writes nothing — COMMENT on os.fn_screen_form(text) → 42501 must be owner of function os.fn_screen_form",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
-      ],
-      "name": "§7.4 item 4 it writes nothing — COMMENT on os.fn_screen_keep(text, text, bigint, uuid, uuid, uuid, uuid, uuid, text, uuid, text, text, uuid, text, uuid, uuid[], integer[]) → 42501 must be owner of function os.fn_screen_keep",
       "count": 1
     },
     {
@@ -2152,6 +2144,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — COMMENT on os.order_read(uuid) → 42501 must be owner of function os.order_read",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — COMMENT on os.part_dependencies → 42501 must be owner of table part_dependencies",
       "count": 1
     },
@@ -2232,7 +2232,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — COMMENT on os.ruling_write(text, integer, text, text, boolean, text[], text[], text[]) → 42501 must be owner of function os.ruling_write",
+      "name": "§7.4 item 4 it writes nothing — COMMENT on os.ruling_write(text, integer, text, text, boolean, boolean, text[], text[]) → 42501 must be owner of function os.ruling_write",
       "count": 1
     },
     {
@@ -2312,7 +2312,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — COMMENT on os.screen_report(uuid, text, bigint, text, text) → 42501 must be owner of function os.screen_report",
+      "name": "§7.4 item 4 it writes nothing — COMMENT on os.screen_report(uuid, text, bigint, text, text, text) → 42501 must be owner of function os.screen_report",
       "count": 1
     },
     {
@@ -5288,7 +5288,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — DROP on os.fn_order_screened(uuid, uuid, text, uuid, text, uuid, uuid, text, text, text, text, text, text, text, text[]) → 42501 must be owner of function os.fn_order_screened",
+      "name": "§7.4 item 4 it writes nothing — DROP on os.fn_order_texts(uuid) → 42501 must be owner of function os.fn_order_texts",
       "count": 1
     },
     {
@@ -5345,14 +5345,6 @@
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
       "name": "§7.4 item 4 it writes nothing — DROP on os.fn_screen_form(text) → 42501 must be owner of function os.fn_screen_form",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
-      ],
-      "name": "§7.4 item 4 it writes nothing — DROP on os.fn_screen_keep(text, text, bigint, uuid, uuid, uuid, uuid, uuid, text, uuid, text, text, uuid, text, uuid, uuid[], integer[]) → 42501 must be owner of function os.fn_screen_keep",
       "count": 1
     },
     {
@@ -5536,6 +5528,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — DROP on os.order_read(uuid) → 42501 must be owner of function os.order_read",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — DROP on os.part_dependencies → 42501 must be owner of table part_dependencies",
       "count": 1
     },
@@ -5616,7 +5616,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — DROP on os.ruling_write(text, integer, text, text, boolean, text[], text[], text[]) → 42501 must be owner of function os.ruling_write",
+      "name": "§7.4 item 4 it writes nothing — DROP on os.ruling_write(text, integer, text, text, boolean, boolean, text[], text[]) → 42501 must be owner of function os.ruling_write",
       "count": 1
     },
     {
@@ -5696,7 +5696,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — DROP on os.screen_report(uuid, text, bigint, text, text) → 42501 must be owner of function os.screen_report",
+      "name": "§7.4 item 4 it writes nothing — DROP on os.screen_report(uuid, text, bigint, text, text, text) → 42501 must be owner of function os.screen_report",
       "count": 1
     },
     {
@@ -6120,7 +6120,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — EXECUTE on os.fn_order_screened(uuid, uuid, text, uuid, text, uuid, uuid, text, text, text, text, text, text, text, text[]) → 42501 permission denied for function fn_order_screened",
+      "name": "§7.4 item 4 it writes nothing — EXECUTE on os.fn_order_texts(uuid) → 42501 permission denied for function fn_order_texts",
       "count": 1
     },
     {
@@ -6184,14 +6184,6 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — EXECUTE on os.fn_screen_keep(text, text, bigint, uuid, uuid, uuid, uuid, uuid, text, uuid, text, text, uuid, text, uuid, uuid[], integer[]) → 42501 permission denied for function fn_screen_keep",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
-      ],
       "name": "§7.4 item 4 it writes nothing — EXECUTE on os.job_open(uuid, uuid, text, uuid, uuid, uuid, uuid, uuid, uuid, text, text, timestamp with time zone, text, text, text, text, text, text, timestamp with time zone, text, text[]) → 42501 permission denied for function job_open",
       "count": 1
     },
@@ -6248,6 +6240,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — EXECUTE on os.order_read(uuid) → 42501 permission denied for function order_read",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — EXECUTE on os.part_transition(uuid, text, uuid, uuid) → 42501 permission denied for function part_transition",
       "count": 1
     },
@@ -6256,7 +6256,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — EXECUTE on os.ruling_write(text, integer, text, text, boolean, text[], text[], text[]) → 42501 permission denied for function ruling_write",
+      "name": "§7.4 item 4 it writes nothing — EXECUTE on os.ruling_write(text, integer, text, text, boolean, boolean, text[], text[]) → 42501 permission denied for function ruling_write",
       "count": 1
     },
     {
@@ -6304,7 +6304,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — EXECUTE on os.screen_report(uuid, text, bigint, text, text) → 42501 permission denied for function screen_report",
+      "name": "§7.4 item 4 it writes nothing — EXECUTE on os.screen_report(uuid, text, bigint, text, text, text) → 42501 permission denied for function screen_report",
       "count": 1
     },
     {
@@ -7144,7 +7144,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — GRANT on os.fn_order_screened(uuid, uuid, text, uuid, text, uuid, uuid, text, text, text, text, text, text, text, text[]) → 42501 permission denied for function fn_order_screened",
+      "name": "§7.4 item 4 it writes nothing — GRANT on os.fn_order_texts(uuid) → 42501 permission denied for function fn_order_texts",
       "count": 1
     },
     {
@@ -7208,14 +7208,6 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — GRANT on os.fn_screen_keep(text, text, bigint, uuid, uuid, uuid, uuid, uuid, text, uuid, text, text, uuid, text, uuid, uuid[], integer[]) → 42501 permission denied for function fn_screen_keep",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
-      ],
       "name": "§7.4 item 4 it writes nothing — GRANT on os.job_open(uuid, uuid, text, uuid, uuid, uuid, uuid, uuid, uuid, text, text, timestamp with time zone, text, text, text, text, text, text, timestamp with time zone, text, text[]) → 42501 permission denied for function job_open",
       "count": 1
     },
@@ -7272,6 +7264,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — GRANT on os.order_read(uuid) → 42501 permission denied for function order_read",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — GRANT on os.part_transition(uuid, text, uuid, uuid) → 42501 permission denied for function part_transition",
       "count": 1
     },
@@ -7280,7 +7280,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — GRANT on os.ruling_write(text, integer, text, text, boolean, text[], text[], text[]) → 42501 permission denied for function ruling_write",
+      "name": "§7.4 item 4 it writes nothing — GRANT on os.ruling_write(text, integer, text, text, boolean, boolean, text[], text[]) → 42501 permission denied for function ruling_write",
       "count": 1
     },
     {
@@ -7328,7 +7328,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — GRANT on os.screen_report(uuid, text, bigint, text, text) → 42501 permission denied for function screen_report",
+      "name": "§7.4 item 4 it writes nothing — GRANT on os.screen_report(uuid, text, bigint, text, text, text) → 42501 permission denied for function screen_report",
       "count": 1
     },
     {
@@ -8328,7 +8328,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — REVOKE on os.fn_order_screened(uuid, uuid, text, uuid, text, uuid, uuid, text, text, text, text, text, text, text, text[]) → 42501 permission denied for function fn_order_screened",
+      "name": "§7.4 item 4 it writes nothing — REVOKE on os.fn_order_texts(uuid) → 42501 permission denied for function fn_order_texts",
       "count": 1
     },
     {
@@ -8385,14 +8385,6 @@
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
       "name": "§7.4 item 4 it writes nothing — REVOKE on os.fn_screen_form(text) → 42501 permission denied for function fn_screen_form",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
-      ],
-      "name": "§7.4 item 4 it writes nothing — REVOKE on os.fn_screen_keep(text, text, bigint, uuid, uuid, uuid, uuid, uuid, text, uuid, text, text, uuid, text, uuid, uuid[], integer[]) → 42501 permission denied for function fn_screen_keep",
       "count": 1
     },
     {
@@ -8576,6 +8568,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — REVOKE on os.order_read(uuid) → 42501 permission denied for function order_read",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — REVOKE on os.part_dependencies → warned 01006 no privileges could be revoked for \"part_dependencies\"; the ACL as before",
       "count": 1
     },
@@ -8656,7 +8656,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — REVOKE on os.ruling_write(text, integer, text, text, boolean, text[], text[], text[]) → 42501 permission denied for function ruling_write",
+      "name": "§7.4 item 4 it writes nothing — REVOKE on os.ruling_write(text, integer, text, text, boolean, boolean, text[], text[]) → 42501 permission denied for function ruling_write",
       "count": 1
     },
     {
@@ -8736,7 +8736,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — REVOKE on os.screen_report(uuid, text, bigint, text, text) → 42501 permission denied for function screen_report",
+      "name": "§7.4 item 4 it writes nothing — REVOKE on os.screen_report(uuid, text, bigint, text, text, text) → 42501 permission denied for function screen_report",
       "count": 1
     },
     {

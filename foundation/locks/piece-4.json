@@ -49,7 +49,7 @@
     "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
     "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
     "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
-    "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
+    "foundation/tests/package.json": "60171635e923ac152bf2182d3814e56500ed0e11",
     "foundation/tests/passes/answer.test.ts": "632e4d9f46bc10387a92ea256f63c8e2101175c8",
     "foundation/tests/passes/cases/functions-begin-with-their-own.ts": "4fc5e3478ed9e90bd5b38b648394716bc66ee47e",
     "foundation/tests/passes/cases/functions-built-and-replaced.ts": "691b2c7284941b50d21a28c326bddee623ad0163",
@@ -84,8 +84,8 @@
     "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
     "foundation/tests/roles/fixtures/the-run.ts": "365a3c6d83e4ac1b302d43ff520784a410e55132",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
-    "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
-    "pnpm-lock.yaml": "13238157cfea59be323e9737ee344eb404d24d49",
+    "foundation/tsconfig.json": "95be71638e76a8fff7576bf542c2b3478b86bf92",
+    "pnpm-lock.yaml": "a2f13f80bc92800f36bb95c3e9e21afa90d247ff",
     "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
   },
   "scripts": {

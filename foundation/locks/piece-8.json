@@ -51,7 +51,7 @@
     "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
     "foundation/tests/liveness/cases/a-process-beats.ts": "ea9f58c6fd639407c01755216567ab0d038212ef",
     "foundation/tests/liveness/cases/at-first.ts": "45b5c994ba5447d9f4566973cc74cc8740eaf9ca",
-    "foundation/tests/liveness/cases/every-door-in-the-house-form.ts": "0dc907553496d25ec815aa68a3ace8ef6473d346",
+    "foundation/tests/liveness/cases/every-door-in-the-house-form.ts": "10c0be1838c1e1c0d63b0f4664856e3400335d16",
     "foundation/tests/liveness/cases/names-nothing-borrows-no-one.ts": "1695317e24ec3534f7f18ea22c134d7cd0fb4996",
     "foundation/tests/liveness/cases/no-login-reaches-the-table.ts": "d6640f53275399138394d4a7b5e0235947a2f954",
     "foundation/tests/liveness/cases/the-chain-again.ts": "4fe63c440b9d5e28b4ab70d86e668b235a5ca247",
@@ -61,7 +61,7 @@
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
     "foundation/tests/liveness/on-a-fresh-instance.test.ts": "5113c6b9f2ee71bd51b52f3a6687c514d7335faa",
-    "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
+    "foundation/tests/package.json": "60171635e923ac152bf2182d3814e56500ed0e11",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
     "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
@@ -80,11 +80,11 @@
     "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
     "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
     "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
-    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "09cc334a3a389b6d54c1519a4d037c14f16a17f7",
-    "foundation/tests/snapshot/expected/real.snapshot.txt": "8153fb923b7a31b76264bbaa64d99b21c2bb178a",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "340bdc53f767bd2d26ee4067d3900fd4f8144448",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "c7808306c040011fdc96dc8202d7cb2d2962eb79",
     "foundation/tests/snapshot/fixtures/changes.ts": "e3328718f1c8fa75f78661e92fac0b93e5287fdf",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "e9e06b0ef57084db4b0a71eccadc5549664651c8",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "9d9247832bc5791f22dc09c8deccd9c48b096f56",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "b5c0219398c506127e4573a8d797ce9ec3cd560a",
@@ -95,8 +95,8 @@
     "foundation/tests/upgrade/fixtures/the-rows-given.ts": "4dec541124a03736e3e7329d7aa215cb645385c7",
     "foundation/tests/upgrade/fixtures/the-rows.ts": "9697bd9194148028963f1c0163ff60f16e4f3b53",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
-    "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
-    "pnpm-lock.yaml": "13238157cfea59be323e9737ee344eb404d24d49",
+    "foundation/tsconfig.json": "95be71638e76a8fff7576bf542c2b3478b86bf92",
+    "pnpm-lock.yaml": "a2f13f80bc92800f36bb95c3e9e21afa90d247ff",
     "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
   },
   "scripts": {
@@ -116,7 +116,7 @@
       "suite": [
         "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
       ],
-      "name": "Custom plans on the claim, both large desk reads and both screening message lookups",
+      "name": "Custom plans on the claim and both large desk reads",
       "count": 1
     },
     {
