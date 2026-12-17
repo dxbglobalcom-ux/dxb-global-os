@@ -4856,5 +4856,12 @@
     "verbatim": "bir parça için değil, iki parça birden çalıştıralım. Yani iki parçanın şöyle söyleyeyim, iki ayrı session, iki ayrı fable orkestratörü olur mu … Ya niye hep tek parça üzerinden gidiyoruz ki yani? … Hani bilmiyorum, sen mühendis olarak daha iyi bilirsin.",
     "conditions": "In the same message he left Opus's level as an auditor where it stood (max): 'Yok ya, devam edelim böyle, fark etmez.' Which pieces can run beside each other is the engineer's to judge.",
     "where": "work/jobs/20261117-temel/stage-1/BUILD.md §8; DEVIR-2026-12-17-hat2.md"
+  },
+  "stage-table-names-model-and-level-every-session-2026-12-17": {
+    "date": "2026-12-17",
+    "what": "A rule for every session: the stage table has a column of its own for the level at which each one works (medium, high, xhigh, max), beside who does what and its state; a table without it is not sent.",
+    "verbatim": "Arkadaşım en yukarıdan beri tamam mı şeyi yazmamışsınız şu tablolara. Hangi seviyede kim ne yapıyor? Kim ne yapıyor, ne aşamada falan yazmışsınız ama hangi seviyelerde yazmamışsınız? High mı, max mi, x high mı? Ya bu bütün session'larda böyle olacak ya. Bu kaide ya. Bunu kural olarak yazın ya. Yeter artık.",
+    "conditions": "The door already said 'at which level' inside a sentence, and the session of piece 25 left it out of its tables four times. It is now a fixed form with its own column, in the door and in the global instructions every session loads.",
+    "where": ".claude/skills/dxb-team3/SKILL.md §1; ~/.claude/CLAUDE.md 'Talking to the CEO'"
   }
 }
