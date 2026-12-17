@@ -33,6 +33,8 @@ kadar söylediklerinizin tek yerde toplanmış hâlidir. Siz bakmadan hiçbir ge
 9. **"Şimdilik helal" saydıklarınız** (26 Temmuz'un beş fırsatı; 2 Kasım'daki dört sistemden üçü): her biri önünüze
    geldiğinde yeniden konuşulur.
 10. **Yasak bir şeyin zararını anlatan iş (bilinçlendirme reklamı):** yapılır. Kim isterse istesin yapılır, o şeyi üreten firma da. Yalnız ne kadar kötü olduğu anlatılır; övülmez, satılmaz. Müstehcenlik gösterilmez: bulanıklaştırılır ya da gösterilmeden anlatılır.
+11. **Müşterinin yılbaşı, Noel ya da başka bir dinin bayramındaki indirimi:** ticarettir, şimdilik yapılır. Bayramın kutlaması ve bir dinin
+    reklamı yapılmaz. Böyle ilk müşteri geldiğinde sizinle yeniden değerlendirilir.
 
 ## C. Henüz hüküm vermedikleriniz — süzgeç ilk karşılaştığında durur ve size sorar; önceden sorulmaz
 
