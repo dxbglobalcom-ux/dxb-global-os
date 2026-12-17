@@ -1,0 +1,49 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/piece-27/measure
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.1 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.6 s
+stdout | wait.test.ts > piece 27 measurement on 0022 > real sign-in, lock order, timeout, interruption, nested write and rollback
+0022 lock lookup asks LockRows Index Scan { execution_ms: 0.033, hits: 3, reads: 0 }
+
+stdout | wait.test.ts > piece 27 measurement on 0022 > real sign-in, lock order, timeout, interruption, nested write and rollback
+0022 lock lookup jobs LockRows Index Scan { execution_ms: 0.01, hits: 4, reads: 0 }
+
+stdout | wait.test.ts > piece 27 measurement on 0022 > real sign-in, lock order, timeout, interruption, nested write and rollback
+0022 lock lookup principals LockRows Seq Scan { execution_ms: 0.009, hits: 2, reads: 0 }
+
+stdout | wait.test.ts > piece 27 measurement on 0022 > real sign-in, lock order, timeout, interruption, nested write and rollback
+0022 signed-in non-CEO { login_ms: 65.69, refusal_ms: 2.55, status: 403 }
+
+stdout | wait.test.ts > piece 27 measurement on 0022 > real sign-in, lock order, timeout, interruption, nested write and rollback
+0022 choice wait asks { barrier_ms: 3.42, http_ms: 5.48, status: 500 }
+
+stdout | wait.test.ts > piece 27 measurement on 0022 > real sign-in, lock order, timeout, interruption, nested write and rollback
+0022 choice wait jobs { barrier_ms: 2.79, http_ms: 8002.37, status: 500 }
+
+stdout | wait.test.ts > piece 27 measurement on 0022 > real sign-in, lock order, timeout, interruption, nested write and rollback
+0022 choice wait principals { barrier_ms: 2.83, http_ms: 11.41, status: 403 }
+
+stdout | wait.test.ts > piece 27 measurement on 0022 > real sign-in, lock order, timeout, interruption, nested write and rollback
+0022 nested verdict rollback { http_ms: 20.2, status: 500 }
+
+stdout | wait.test.ts > piece 27 measurement on 0022 > real sign-in, lock order, timeout, interruption, nested write and rollback
+0022 nested verdict commit { http_ms: 9.74, status: 200 }
+
+ ✓ wait.test.ts (5 tests) 42424ms
+   ✓ piece 27 measurement on 0022 > Fresh instance  28194ms
+   ✓ piece 27 measurement on 0022 > Real chain and four logins  1119ms
+   ✓ piece 27 measurement on 0022 > B His own sign-in reaches the data service  2654ms
+   ✓ piece 27 measurement on 0022 > real sign-in, lock order, timeout, interruption, nested write and rollback  8446ms
+   ✓ piece 27 measurement on 0022 > Instance down  1749ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  22:24:11
+   Duration  42.76s (transform 171ms, setup 0ms, collect 231ms, tests 42.42s, environment 0ms, prepare 31ms)

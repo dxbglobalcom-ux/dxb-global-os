@@ -1,0 +1,369 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/piece-27/measure
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.2 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+settings { revision: 22, guarded: 1, workMemBytes: 4194304 }
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+pg preparation { parameters: 2000, binary: 2000, hex: 0, bytes: 16777216, ms: 0.198 }
+pg preparation { parameters: 1, binary: 0, hex: 1, bytes: 33562433, ms: 24.88 }
+starting file count over { files: 2001, size: 16777216, chars: null }
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+file count over {
+  files: 2001,
+  size: 16777216,
+  chars: null,
+  hits: 0,
+  refusal: 1,
+  roundTripMs: [ 76.45, 59.151, 49.505 ],
+  medianMs: 59.151,
+  planningMs: 19.264,
+  executionMs: 6.802,
+  nodes: [
+    {
+      result: 1,
+      sort: 0,
+      rows: 1,
+      loops: 1,
+      tempRead: 0,
+      tempWritten: 0
+    }
+  ]
+}
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+starting bytes over { files: 2000, size: 16777217, chars: null }
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+bytes over {
+  files: 2000,
+  size: 16777217,
+  chars: null,
+  hits: 0,
+  refusal: 2,
+  roundTripMs: [ 43.635, 36.79, 40.126 ],
+  medianMs: 40.126,
+  planningMs: 13.682,
+  executionMs: 15.639,
+  nodes: [
+    {
+      result: 1,
+      sort: 0,
+      rows: 1,
+      loops: 1,
+      tempRead: 0,
+      tempWritten: 0
+    }
+  ]
+}
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+starting opaque single { files: 1, size: 16777216, chars: null }
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+opaque single {
+  files: 1,
+  size: 16777216,
+  chars: null,
+  hits: 0,
+  refusal: 0,
+  roundTripMs: [ 993.877, 984.172, 980.742 ],
+  medianMs: 984.172,
+  planningMs: 11.152,
+  executionMs: 953.006,
+  nodes: [
+    {
+      result: 1,
+      sort: 0,
+      rows: 1,
+      loops: 1,
+      tempRead: 0,
+      tempWritten: 0
+    }
+  ]
+}
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+starting opaque batch { files: 2000, size: 16777216, chars: null }
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+opaque batch {
+  files: 2000,
+  size: 16777216,
+  chars: null,
+  hits: 0,
+  refusal: 0,
+  roundTripMs: [ 679.364, 684.063, 669.512 ],
+  medianMs: 679.364,
+  planningMs: 13.572,
+  executionMs: 638.993,
+  nodes: [
+    {
+      result: 1,
+      sort: 0,
+      rows: 1,
+      loops: 1,
+      tempRead: 0,
+      tempWritten: 0
+    }
+  ]
+}
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+starting opaque last after NUL removal { files: 2000, size: 16777216, chars: null }
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+opaque last after NUL removal {
+  files: 2000,
+  size: 16777216,
+  chars: null,
+  hits: 1,
+  refusal: 0,
+  roundTripMs: [ 661.339, 665.789, 653.433 ],
+  medianMs: 661.339,
+  planningMs: 11.917,
+  executionMs: 641.027,
+  nodes: [
+    {
+      result: 1,
+      sort: 0,
+      rows: 1,
+      loops: 1,
+      tempRead: 0,
+      tempWritten: 0
+    }
+  ]
+}
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+starting text over { files: 1, size: 200001, chars: 200001 }
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+text over {
+  files: 1,
+  size: 200001,
+  chars: 200001,
+  hits: 0,
+  refusal: 3,
+  roundTripMs: [ 3.029, 0.652, 0.647 ],
+  medianMs: 0.652,
+  planningMs: 0.016,
+  executionMs: 0.399,
+  nodes: [
+    {
+      result: 1,
+      sort: 0,
+      rows: 1,
+      loops: 1,
+      tempRead: 0,
+      tempWritten: 0
+    }
+  ]
+}
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+starting full byte allowance rejected as text { files: 1, size: 16777216, chars: 16777216 }
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+full byte allowance rejected as text {
+  files: 1,
+  size: 16777216,
+  chars: 16777216,
+  hits: 0,
+  refusal: 3,
+  roundTripMs: [ 88.056, 82.096, 81.977 ],
+  medianMs: 82.096,
+  planningMs: 15.688,
+  executionMs: 58.966,
+  nodes: [
+    {
+      result: 1,
+      sort: 0,
+      rows: 1,
+      loops: 1,
+      tempRead: 0,
+      tempWritten: 0
+    }
+  ]
+}
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+starting text batch { files: 2000, size: 200000, chars: 200000 }
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+text batch {
+  files: 2000,
+  size: 200000,
+  chars: 200000,
+  hits: 2,
+  refusal: 0,
+  roundTripMs: [ 49.797, 44.625, 44.646 ],
+  medianMs: 44.646,
+  planningMs: 0.147,
+  executionMs: 41.961,
+  nodes: [
+    {
+      result: 1,
+      sort: 0,
+      rows: 1,
+      loops: 1,
+      tempRead: 0,
+      tempWritten: 0
+    }
+  ]
+}
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+starting marks guard { files: 1, size: 10002, chars: 5002 }
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+marks guard {
+  files: 1,
+  size: 10002,
+  chars: 5002,
+  hits: 1,
+  refusal: 0,
+  roundTripMs: [ 0.564, 0.412, 0.415 ],
+  medianMs: 0.415,
+  planningMs: 0.006,
+  executionMs: 0.251,
+  nodes: [
+    {
+      result: 1,
+      sort: 0,
+      rows: 1,
+      loops: 1,
+      tempRead: 0,
+      tempWritten: 0
+    }
+  ]
+}
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+starting dense { files: 1, size: 50000, chars: 50000 }
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+dense {
+  files: 1,
+  size: 50000,
+  chars: 50000,
+  hits: 2,
+  refusal: 0,
+  roundTripMs: [ 9.303, 9.051, 9.033 ],
+  medianMs: 9.051,
+  planningMs: 0.009,
+  executionMs: 8.664,
+  nodes: [
+    {
+      result: 1,
+      sort: 0,
+      rows: 1,
+      loops: 1,
+      tempRead: 0,
+      tempWritten: 0
+    }
+  ]
+}
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+starting dense { files: 1, size: 200000, chars: 200000 }
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+dense {
+  files: 1,
+  size: 200000,
+  chars: 200000,
+  hits: 2,
+  refusal: 0,
+  roundTripMs: [ 35.117, 35.219, 35.308 ],
+  medianMs: 35.219,
+  planningMs: 0.028,
+  executionMs: 34.401,
+  nodes: [
+    {
+      result: 1,
+      sort: 0,
+      rows: 1,
+      loops: 1,
+      tempRead: 0,
+      tempWritten: 0
+    }
+  ]
+}
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+dense { fourfoldRatio: 3.8911722461606453 }
+starting marks { files: 1, size: 99998, chars: 50000 }
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+marks {
+  files: 1,
+  size: 99998,
+  chars: 50000,
+  hits: 1,
+  refusal: 0,
+  roundTripMs: [ 1.376, 1.103, 1.057 ],
+  medianMs: 1.103,
+  planningMs: 0.011,
+  executionMs: 0.854,
+  nodes: [
+    {
+      result: 1,
+      sort: 0,
+      rows: 1,
+      loops: 1,
+      tempRead: 0,
+      tempWritten: 0
+    }
+  ]
+}
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+starting marks { files: 1, size: 399998, chars: 200000 }
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+marks {
+  files: 1,
+  size: 399998,
+  chars: 200000,
+  hits: 1,
+  refusal: 0,
+  roundTripMs: [ 3.266, 3.216, 3.227 ],
+  medianMs: 3.227,
+  planningMs: 0.029,
+  executionMs: 2.913,
+  nodes: [
+    {
+      result: 1,
+      sort: 0,
+      rows: 1,
+      loops: 1,
+      tempRead: 0,
+      tempWritten: 0
+    }
+  ]
+}
+
+stdout | bytes.test.ts > piece 27 synthetic byte and text measurements > bounded reads on 0022
+marks { fourfoldRatio: 2.925657298277425 }
+
+ ✓ bytes.test.ts (5 tests) 45084ms
+   ✓ piece 27 synthetic byte and text measurements > Fresh instance  28532ms
+   ✓ piece 27 synthetic byte and text measurements > Real chain and four logins  1198ms
+   ✓ piece 27 synthetic byte and text measurements > B His own sign-in reaches the data service  2846ms
+   ✓ piece 27 synthetic byte and text measurements > bounded reads on 0022  10604ms
+   ✓ piece 27 synthetic byte and text measurements > Instance down  1638ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  22:22:40
+   Duration  45.40s (transform 150ms, setup 0ms, collect 202ms, tests 45.08s, environment 0ms, prepare 32ms)
