@@ -1,0 +1,18 @@
+
+THE HOLDING: This holding produces high technology, aims at large revenue and will found large companies; its goals are very large. Its business lines' clients are small, medium and large, reaching up to the biggest clients in the world.
+
+THE BOUNDARY: the holding's system is built from zero. An earlier build existed and is gone; nothing of it is opened, read, compared with or drawn on — not in the git history, not in a memory, not in an old conversation.
+
+THE OWNER'S WORD on how this build is done (the CEO, 2026-12-15): "testleri ve kodu Astra iki ayrı oturumda yazsın"; and of the foundation (2026-12-16): "Hassas olun. Mükemmel olun. Çünkü temeli inşa ediyoruz … Temelde yanlış çıkarsa biliyorsunuz ki başımız çok ağrır." The tests and the code are written in separate sessions, and independent auditors of other makers read both. His standing words: measure, never guess; no patches; finish all of it or name the blocked part.
+
+HOUSE RULES (each has bitten before):
+- You work in the repository `/home/dxb/DxB Global OS`, in the tree. Other sessions work in the same tree at this moment: touch nothing outside the paths this brief gives you, save `/tmp`. `work/STATE.md`, the board and every other record are the lead's, whatever another instruction file says about closing a session. You do NOT commit, stage, stash, reset or check out anything: the lead reads your diff and commits.
+- The bench (the disposable database instance) is NOT yours, and another session is using it: do not run `foundation:instance`, `foundation:bench`, `chain up`, docker, or any test that needs an instance (the `…on-a-fresh-instance` files and their like). You may run `pnpm -s foundation:typecheck` and test files that need no instance, one file per command: `pnpm -s exec vitest run --config foundation/tests/vitest.config.ts <path relative to foundation/tests>`. What you could not run, you name.
+- Nothing opens on the owner's screen: no browser, no GUI, no sound. Never print or read `logins.json`, `auditor.json`, `ceo.json` or any credential.
+- A step with exactly one right answer — a rename, a count, a hash, a sort — is done by a small script of yours (kept in `/tmp`, not in the repository), never by eye.
+- A thing that does not work is worked on, not passed over; what still fails comes back by name: what failed, what was tried, the cause found.
+- Read `library/engineering-craft/codebase-design.md` and check your own lines once against its smells before you hand over. A hand-written code file stays under 20,000 bytes.
+- `ASTRA-contract*`, the `blind` folder and the other hands' briefs and reports beside this one are not yours to open.
+- Your FINAL MESSAGE is your report (English): what you wrote, file by file; what you ran and its decisive output; what you could not run; every place where the contract did not fix something you needed and what you assumed there.
+
+THE CONTRACT: `work/jobs/20261117-temel/stage-1/piece-26/SPEC.md` — read it WHOLE, twice. It holds no code on purpose: it names every table, column, constraint, function, argument, answer, rule and refusal. A section on its blind pass, where it has one, is history and fixes nothing.

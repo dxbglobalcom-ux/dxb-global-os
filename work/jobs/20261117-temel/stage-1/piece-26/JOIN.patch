@@ -1,0 +1,80 @@
+diff --git a/foundation/store/package.json b/foundation/store/package.json
+new file mode 100644
+index 0000000..b832c30
+--- /dev/null
++++ b/foundation/store/package.json
+@@ -0,0 +1,13 @@
++{
++  "name": "@dxb-foundation/store",
++  "version": "0.0.0",
++  "private": true,
++  "type": "module",
++  "exports": {
++    ".": "./src/index.ts"
++  },
++  "devDependencies": {
++    "@types/node": "catalog:",
++    "typescript": "catalog:"
++  }
++}
+diff --git a/foundation/store/src/index.ts b/foundation/store/src/index.ts
+new file mode 100644
+index 0000000..146cfce
+--- /dev/null
++++ b/foundation/store/src/index.ts
+@@ -0,0 +1,2 @@
++// The store of files under their hash (stage 1, piece 26). Its contract: work/jobs/20261117-temel/stage-1/piece-26/SPEC.md.
++export {};
+diff --git a/foundation/tests/package.json b/foundation/tests/package.json
+index 6017163..7adaac6 100644
+--- a/foundation/tests/package.json
++++ b/foundation/tests/package.json
+@@ -10,6 +10,7 @@
+     "@dxb-foundation/chain": "workspace:*",
+     "@dxb-foundation/clock": "workspace:*",
+     "@dxb-foundation/lock": "workspace:*",
++    "@dxb-foundation/store": "workspace:*",
+     "@dxb-foundation/wall": "workspace:*",
+     "@supabase/supabase-js": "catalog:",
+     "pg": "catalog:",
+diff --git a/foundation/tsconfig.json b/foundation/tsconfig.json
+index 95be716..b949b09 100644
+--- a/foundation/tsconfig.json
++++ b/foundation/tsconfig.json
+@@ -12,5 +12,5 @@
+     "skipLibCheck": true,
+     "types": ["node"]
+   },
+-  "include": ["additions/src/**/*.ts", "bench/src/**/*.ts", "bench-command/src/**/*.ts", "chain/src/**/*.ts", "clock/src/**/*.ts", "lock/src/**/*.ts", "seat/src/**/*.ts", "wall/src/**/*.ts", "tests/**/*.ts"]
++  "include": ["additions/src/**/*.ts", "bench/src/**/*.ts", "bench-command/src/**/*.ts", "chain/src/**/*.ts", "clock/src/**/*.ts", "lock/src/**/*.ts", "seat/src/**/*.ts", "store/src/**/*.ts", "wall/src/**/*.ts", "tests/**/*.ts"]
+ }
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index a2f13f8..976962c 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -152,6 +152,15 @@ importers:
+         specifier: 'catalog:'
+         version: 6.0.3
+ 
++  foundation/store:
++    devDependencies:
++      '@types/node':
++        specifier: 'catalog:'
++        version: 22.20.0
++      typescript:
++        specifier: 'catalog:'
++        version: 6.0.3
++
+   foundation/tests:
+     dependencies:
+       '@dxb-foundation/additions':
+@@ -172,6 +181,9 @@ importers:
+       '@dxb-foundation/lock':
+         specifier: workspace:*
+         version: link:../lock
++      '@dxb-foundation/store':
++        specifier: workspace:*
++        version: link:../store
+       '@dxb-foundation/wall':
+         specifier: workspace:*
+         version: link:../wall

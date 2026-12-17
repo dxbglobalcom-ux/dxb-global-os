@@ -1,0 +1,23 @@
+CODE HAND — the store of files (piece 26 of the foundation's stage 1)
+@HEAD@
+YOURS is decision 18 with decision 2's list. What a part can leave in its folder was measured on this machine: `work/jobs/20261117-temel/stage-1/M2b/B/RECEIPT.md`, Q4, and `M2b/B/q4.mjs`, yours to read; where they differ from the contract, the contract speaks.
+
+THE JOB. The store keeps every file the holding makes for a client. If it is wrong, a worker steered by a stranger's letter has the holding's passwords copied into a delivery, or a client is sent bytes nobody chose, and nobody knows. Its tests are committed and locked: `foundation/tests/store/`. YOU WRITE THE CODE, so that the contract is true, not only so that the tests are green: where the contract says a thing no test holds, it is still owed, and independent auditors of other makers read your files for exactly that.
+
+WRITE `foundation/store/src/` and NOTHING ELSE. No dependency but Node's own; no database, no network, no child process. You change no test, no lock, no contract, no record. A test you believe wrong is named in your report with the contract's sentence it breaks; you do not bend the code to it.
+
+THE FORM: `foundation/wall/src/` and `foundation/clock/src/` are the model: small files by subject, one way in, plain English comments that say why, the types strict, no `any`.
+
+WHERE CARE IS OWED:
+- Every judgement is made on the open file, never on a name that could by then mean another: opened without following a link and without waiting, then its kind, its links, its bits, its size asked of the descriptor. A folder on the way is held open and its entries reached through it, so that a folder swapped for a link leads nowhere.
+- What is hashed is what is written: one pass, one buffer, and the size and the times of the source the same before and after.
+- The order that survives a crash: the bytes into `incoming/`, made durable, its mode set, then the name under `objects/` by an act that fails where one stands, then the folder made durable, then the leftover name gone. Say in a comment what a crash leaves at each step.
+- A file that already stands is read against its hash and its size before it is believed; one that differs is `store.damaged`, never repaired in silence.
+- Every refusal of a folder is collected, not only the first; only a fault of the machine ends the walk.
+- The list is sorted by the bytes of the path, never by a locale, and its text is made in one place.
+- `layOut` trusts nothing of its argument: the list is judged whole before the first byte is written. A failure leaves `into` as it was, and tells its cause even where the tidying fails too.
+- No whole file in memory: 2 GiB passes through one small buffer.
+
+RUN the typecheck and `foundation/tests/store/`, all of it: it must end GREEN. Then measure and report, on `/var/tmp`: `take` and `layOut` of one file of 2 GiB and of 2,000 files of 20 KB, in seconds, with the process's highest memory; remove what you made.
+
+REPORT, beside the house form: for each sentence of decision 18 the file and the lines that hold it; what the contract left open and what you chose, with the reason; what no test would catch if you had got it wrong.
