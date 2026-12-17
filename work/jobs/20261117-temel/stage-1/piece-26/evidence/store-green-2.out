@@ -1,0 +1,25 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ store/lists.test.ts (38 tests) 39105ms
+   ✓ 2000 files fit and one more refuses the whole  28540ms
+   ✓ the total fits at 2 GiB and fails one byte later across two files  8539ms
+ ✓ store/races.test.ts (17 tests) 4648ms
+   ✓ grows during a witnessed read beside every Q4 trap  341ms
+   ✓ two writers of the same new bytes 1  388ms
+   ✓ two writers of the same new bytes 2  400ms
+   ✓ one destination has one whole winner 2  308ms
+   ✓ two writers of the same new bytes 3  375ms
+   ✓ layOut appears whole while take runs  354ms
+   ✓ file size limit during layOut leaves no partial delivery  329ms
+ ✓ store/entries.test.ts (26 tests) 3764ms
+ ✓ store/package.test.ts (6 tests) 479ms
+   ✓ one source pass, full file sync, hard link, directory sync before reply and on reuse  430ms
+ ✓ store/paths.test.ts (36 tests) 1081ms
+ ✓ store/damage.test.ts (15 tests) 1256ms
+
+ Test Files  6 passed (6)
+      Tests  138 passed (138)
+   Start at  16:33:08
+   Duration  51.34s (transform 85ms, setup 0ms, collect 392ms, tests 50.33s, environment 1ms, prepare 184ms)
+
