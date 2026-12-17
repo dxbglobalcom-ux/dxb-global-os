@@ -1,3 +1,4 @@
+import { AssertionError, deepStrictEqual, throws } from "node:assert/strict"
 import { test, expect, vi } from "vitest"
 import { ask, decoded, definition, leak, other, pinned, ports, product, prompt,
   refused, run, sections, size, standing, values, type Fields } from "./public.ts"
@@ -36,7 +37,16 @@ test("stable sections, canonical sets and object keys, changing jobs and clocks"
     const second = await api.openContext(Object.fromEntries(Object.entries(reversed).reverse()), reads)
     expect(prompt(api, await second.turn({}), other)).toBe(text)
     expect(packet.binding).toStrictEqual({run, sliceKey: null, deskAt: null, rulingAt: null})
-    expect(packet.tools).toStrictEqual(reversed.tools)
+    // Vitest 3 treats an own JSON "constructor" as the object's constructor.
+    deepStrictEqual(packet.tools, reversed.tools)
+    const properties = packet.tools[1].inputSchema.properties as Fields
+    expect(Object.getPrototypeOf(properties)).toBe(Object.prototype)
+    expect(Object.hasOwn(properties, "constructor")).toBe(true)
+    expect(Object.hasOwn(properties, "__proto__")).toBe(true)
+    const changed = structuredClone(reversed.tools)
+    const altered = changed[1].inputSchema.properties as {constructor: {type: string}}
+    altered.constructor.type = "string"
+    throws(() => deepStrictEqual(packet.tools, changed), AssertionError)
     expect(calls).toEqual([])
     expect(text).not.toContain(leak)
     expect(text).not.toContain("## Where each line comes from")
