@@ -1,0 +1,5 @@
+box sees: token-v1 (canary)
+host: rewritten in place -> host reads: token-v2 (canary, in place)
+box sees: token-v2 (canary, in place)
+host: replaced by rename -> host reads: token-v3 (canary, by rename)
+box sees: token-v2 (canary, in place)

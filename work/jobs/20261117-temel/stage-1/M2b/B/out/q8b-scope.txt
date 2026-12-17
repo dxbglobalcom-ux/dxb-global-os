@@ -1,0 +1,4 @@
+label: bwrap//&unpriv_bwrap (enforce)
+asked 100, started 100; processes seen at the peak: 39; fork error lines: 9
+(scope + box took 9045 ms including the 3 s sleeps)
+start cost of one scoped box running 'true': 33 ms

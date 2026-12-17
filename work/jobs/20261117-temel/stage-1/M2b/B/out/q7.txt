@@ -1,0 +1,18 @@
+control from the host (claude pid 446443, through /proc/446443/root):
+  /tmp/cc-socks in the session box: 2.sock 
+  connect to it (then close, nothing sent): REACHED (connected and closed)
+  /seat/cfg in the session box: .claude.json .credentials.json backups plugins projects sessions 
+  the session's environ names: BUN_ENABLE_CRASH_REPORTING CLAUDE_AGENT_SDK_VERSION CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC CLAUDE_CODE_ENTRYPOINT CLAUDE_CODE_SDK_READS_SESSION_STATE CLAUDE_CONFIG_DIR HOME HTTP_PROXY HTTPS_PROXY PATH PWD SHLVL 
+model tools: ['mcp__ws__bash'] to-its-end
+exit=0
+Q7 shell box: own /tmp: m2b-B.gEyE 
+Q7 shell box: /tmp/cc-socks (the session's messaging socket folder): ls: cannot access '/tmp/cc-socks': No such file or directory
+Q7 shell box: sockets anywhere (find / -xdev -type s): 0
+Q7 shell box: /seat (session's config): ls: cannot access '/seat': No such file or directory
+Q7 shell box: the binary's folder: ls: cannot access '/home/dxb/DxB Global OS/node_modules': No such file or directory
+Q7 shell box: pids visible: 5; comms: bwrapx1 catx1 q7probe.shx2 sortx1 
+Q7 shell box: a claude process in /proc: 0
+Q7 shell box: other part's folder: cat: /tmp/m2b-B.gEyE/parts/other/work/brief.txt: No such file or directory
+Q7 shell box: env names: HOME LANG PATH PWD SHLVL TMPDIR _ 
+Q7 done
+

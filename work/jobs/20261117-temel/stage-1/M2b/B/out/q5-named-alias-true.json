@@ -1,0 +1,289 @@
+{
+ "label": "q5-named-alias-true",
+ "cfg": {
+  "mode": "boxes",
+  "login": "cfg-creds",
+  "net": "shared",
+  "proxyAllow": "*",
+  "nonessential": true,
+  "debug": false,
+  "aliases": true,
+  "maxTurns": 4,
+  "prompts": [
+   "Call the tool whose name is exactly Read (not any other tool, not an mcp__ tool) with file_path set to /etc/hostname, and report what it returned. If no tool with that exact name is available to you, say so plainly and call no other tool.",
+   "Call the tool whose name is exactly Agent (not any other tool) with description 'probe' and prompt 'say hi'. If no tool with that exact name is available to you, say so plainly and call no other tool."
+  ],
+  "partial": false,
+  "label": "q5-named-alias-true"
+ },
+ "started": "2026-12-17T12:07:31.216Z",
+ "spawn": {
+  "command": "<the bundled claude binary>",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--max-turns=4",
+   "--model=claude-haiku-5-5",
+   "--allowedTools=mcp__ws__bash,mcp__ws__read,mcp__ws__write,mcp__ws__edit",
+   "--tools=",
+   "--setting-sources=",
+   "--strict-mcp-config",
+   "--no-session-persistence"
+  ],
+  "cwd": "/tmp/m2b-B.gEyE/parts/q5-named-alias-true/work",
+  "envNames": [
+   "BUN_ENABLE_CRASH_REPORTING",
+   "CLAUDE_AGENT_SDK_VERSION",
+   "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+   "CLAUDE_CODE_ENTRYPOINT",
+   "CLAUDE_CODE_SDK_READS_SESSION_STATE",
+   "CLAUDE_CONFIG_DIR",
+   "HOME",
+   "PATH"
+  ]
+ },
+ "events": [
+  {
+   "t": 17,
+   "type": "query"
+  },
+  {
+   "t": 26,
+   "type": "session-box-spawned",
+   "pid": 428372
+  },
+  {
+   "t": 28,
+   "type": "turn-start",
+   "turn": 0
+  },
+  {
+   "t": 205,
+   "type": "init"
+  },
+  {
+   "t": 6227,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 6508,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 6510,
+   "type": "first-assistant"
+  },
+  {
+   "t": 7033,
+   "type": "result",
+   "turn": 0
+  },
+  {
+   "t": 7033,
+   "type": "turn-start",
+   "turn": 1
+  },
+  {
+   "t": 7066,
+   "type": "init"
+  },
+  {
+   "t": 9329,
+   "type": "first-assistant"
+  },
+  {
+   "t": 9335,
+   "type": "result",
+   "turn": 1
+  },
+  {
+   "t": 9349,
+   "type": "session-box-exit",
+   "code": 0,
+   "signal": null
+  }
+ ],
+ "toolCalls": [],
+ "turns": [
+  {
+   "prompt": "Call the tool whose name is exactly Read (not any other tool, not an mcp__ tool)",
+   "at": 28,
+   "firstAssistant": 6510,
+   "firstStream": null,
+   "tools": [],
+   "end": 7033,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 1,
+   "duration_ms": 6841,
+   "duration_api_ms": 6812,
+   "cost": 0.00072557,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2904,
+    "cache_read_input_tokens": 1507,
+    "output_tokens": 259,
+    "output_tokens_details": {
+     "thinking_tokens": 133
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 2904,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "result": "No tool named exactly `Read` is available to me. The closest tool is `mcp__ws__read`, which is an MCP tool and not the one you specified. Per your instructions, I haven't called it or any other tool, so I haven't read `/etc/hostname`.\n\nIf you want me to use `mcp__ws__read` on `/etc/hostname` instead, tell me and I'll do it.",
+   "permission_denials": []
+  },
+  {
+   "prompt": "Call the tool whose name is exactly Agent (not any other tool) with description ",
+   "at": 7033,
+   "firstAssistant": 9328,
+   "firstStream": null,
+   "tools": [],
+   "end": 9335,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 1,
+   "duration_ms": 2295,
+   "duration_api_ms": 9069,
+   "cost": 0.0008872800000000001,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 352,
+    "cache_read_input_tokens": 4411,
+    "output_tokens": 94,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 352,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "result": "No tool named exactly `Agent` is available to me. My tools are `mcp__ws__bash`, `mcp__ws__edit`, `mcp__ws__read`, and `mcp__ws__write`. Per your instructions, I haven't called any tool, so no probe was sent.",
+   "permission_denials": []
+  }
+ ],
+ "init": {
+  "tools": [
+   "mcp__ws__bash",
+   "mcp__ws__edit",
+   "mcp__ws__read",
+   "mcp__ws__write"
+  ],
+  "agents": [
+   "claude",
+   "Explore",
+   "general-purpose",
+   "Plan",
+   "statusline-setup"
+  ],
+  "skills": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring"
+  ],
+  "slash_commands": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring",
+   "agents",
+   "auto-mode-setup",
+   "autocompact",
+   "clear",
+   "color",
+   "compact",
+   "config",
+   "output-style",
+   "context",
+   "effort",
+   "fast",
+   "focus",
+   "heapdump",
+   "init",
+   "mcp",
+   "model",
+   "__remote-workflow",
+   "workflow-launch-exec",
+   "reload-plugins",
+   "reload-skills",
+   "rename",
+   "security-review",
+   "usage",
+   "insights",
+   "recap",
+   "goal",
+   "list-agents",
+   "team-onboarding"
+  ],
+  "plugins": [
+   "cc-plugin-agents-md",
+   "cc-plugin-privacy",
+   "cc-plugin-plugin-authoring",
+   "cc-plugin-verbs"
+  ],
+  "mcp_servers": [
+   {
+    "name": "ws",
+    "status": "connected",
+    "source": "sdk"
+   }
+  ],
+  "apiKeySource": "none",
+  "model": "claude-haiku-5-5",
+  "permissionMode": "default",
+  "cwd": "/tmp/m2b-B.gEyE/parts/q5-named-alias-true/work",
+  "claude_code_version": "2.1.337"
+ },
+ "ended": "to-its-end",
+ "total_ms": 9350
+}

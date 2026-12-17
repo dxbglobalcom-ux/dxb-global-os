@@ -1,0 +1,21 @@
+python3 host pid: 352951
+--- (1) nsenter + env -i + aa-exec -p unpriv_bwrap:
+label: unpriv_bwrap (enforce)
+unshare -U -r: unshare: write failed /proc/self/uid_map: Operation not permitted
+env names: PATH PWD SHLVL _ 
+curl preview: <h1>preview canary page</h1>
+--- (1b) nsenter + env -i + aa-exec -p 'bwrap//&unpriv_bwrap':
+label: bwrap//&unpriv_bwrap (enforce)
+unshare -U -r: unshare: write failed /proc/self/uid_map: Operation not permitted
+--- (2) the command server inside the box, one call through the runner-only socket:
+label: bwrap//&unpriv_bwrap (enforce)
+unshare -U -r: unshare: write failed /proc/self/uid_map: Operation not permitted
+env names: HOME PATH PWD SHLVL SOCAT_PEERADDR SOCAT_PID SOCAT_PPID SOCAT_SOCKADDR SOCAT_VERSION _ 
+curl preview: <h1>preview canary page</h1>
+pids seen: 10
+call took 19 ms
+--- the runner's own view of the preview (no network shared): a forwarder in the box from 127.0.0.1:8000 to a socket in the ctl folder
+forwarder up
+runner: <h1>preview canary page</h1>
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/B/q3c.sh: line 23: 352941 Killed                     env -i /usr/bin/bwrap "${BOX[@]}" /bin/bash -c 'python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/srv.log 2>&1 & socat UNIX-LISTEN:/ctl/sock,fork EXEC:"/bin/bash -s",stderr & sleep 120'
+after kill -9 of the box's bwrap (+1 s): python3: gone; socat of mine alive: 0

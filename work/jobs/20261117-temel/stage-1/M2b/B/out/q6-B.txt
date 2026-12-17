@@ -1,0 +1,14 @@
+--- q6-B: tree before the kill (13:10:07):
+node,443232 /home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/B/runner.mjs...
+  |-bwrap,443253    /usr /usr 
+  |   `-bwrap,443254    /usr /usr 
+  |       `-claude,443255
+  |           |-socat,443256 TCP-LISTEN:3128,bind=127.0.0.1,fork,reuseaddr UNIX-CONNECT:/seat/proxy.sock
+  |           |   `-socat,443282 TCP-LISTEN:3128,bind=127.0.0.1,fork,reuseaddr UNIX-CONNECT:/seat/proxy.sock
+every process of the tree before the kill: bwrapx2 claudex1 nodex1 python3x1 socatx2 
+kill -9 runner 443232
++1 s alive:
+ 443250    2508 python3         python3 /home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/B/proxy.p
++4 s alive:
+ 443250    2508 python3         python3 /home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/B/proxy.p
+cleanup: kill -9 443250 (python3)

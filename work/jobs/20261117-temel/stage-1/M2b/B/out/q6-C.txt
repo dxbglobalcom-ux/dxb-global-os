@@ -1,0 +1,26 @@
+--- q6-C: tree before the kill (13:10:17):
+node,443730 /home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/B/runner.mjs...
+  |-bwrap,443744    /usr /usr 
+  |   `-bwrap,443745    /usr /usr 
+  |       `-claude,443746
+  |           |-socat,443747 TCP-LISTEN:3128,bind=127.0.0.1,fork,reuseaddr UNIX-CONNECT:/seat/proxy.sock
+  |           |   `-socat,443771 TCP-LISTEN:3128,bind=127.0.0.1,fork,reuseaddr UNIX-CONNECT:/seat/proxy.sock
+every process of the tree before the kill: bashx1 bwrapx4 claudex1 nodex1 python3x1 sleep 3043x1 socatx2 
+kill -9 session box bwrap 443744 (runner 443730 left alive)
++1 s alive:
+ 443730  443726 node            node /home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/B/runner.mjs
+ 443850  443730 bwrap           /usr/bin/bwrap --unshare-all --die-with-parent --new-session --ro-bind /usr /u
+ 443851  443850 bwrap           /usr/bin/bwrap --unshare-all --die-with-parent --new-session --ro-bind /usr /u
+ 443852  443851 bash            /bin/bash -c sleep 3043; echo done
+ 443853  443852 sleep           sleep 3043
++4 s alive:
+ 443730  443726 node            node /home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/B/runner.mjs
+ 443850  443730 bwrap           /usr/bin/bwrap --unshare-all --die-with-parent --new-session --ro-bind /usr /u
+ 443851  443850 bwrap           /usr/bin/bwrap --unshare-all --die-with-parent --new-session --ro-bind /usr /u
+ 443852  443851 bash            /bin/bash -c sleep 3043; echo done
+ 443853  443852 sleep           sleep 3043
+runner's record: ended=broken | Claude Code process terminated by signal SIGKILL | ['turn-start', 'init', 'first-assistant', 'tool-start', 'session-box-exit', 'error']
+runner stdout tail:  "broken",  "error": "Claude Code process terminated by signal SIGKILL",  "total_ms": 3701,  "turns": [   {    "firstAssistant": 1775,    "tools": [     "mcp__ws__bash"    ]   }  ],  "tools": [   "mcp__ws__bash",   "mcp__ws__edit",   "mcp__ws__read",   "mcp__ws__write"  ],  "apiKeySource": "none" } 
+cleanup: kill -9 443730 (node)
+cleanup: kill -9 443851 ()
+/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/M2b/B/q6.sh: line 18: kill: (443851) - No such process

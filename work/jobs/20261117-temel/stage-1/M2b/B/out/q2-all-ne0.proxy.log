@@ -1,0 +1,12 @@
+13:06:12 proxy up, allow=*
+13:06:12 CONNECT api.anthropic.com:443 -> PASS
+13:06:12 CONNECT api.anthropic.com:443 -> PASS
+13:06:12 CONNECT api.anthropic.com:443 -> PASS
+13:06:12 CONNECT api.anthropic.com:443 -> PASS
+13:06:12 CONNECT api.anthropic.com:443 -> PASS
+13:06:12 CONNECT api.anthropic.com:443 -> PASS
+13:06:12 CONNECT api.anthropic.com:443 -> PASS
+13:06:12 CONNECT api.anthropic.com:443 -> PASS
+13:06:12 CONNECT api.anthropic.com:443 -> PASS
+13:06:13 CONNECT api.anthropic.com:443 -> PASS
+13:06:14 CONNECT http-intake.logs.us5.datadoghq.com:443 -> PASS

@@ -1,0 +1,270 @@
+{
+ "label": "q8-${TASKS:-120}",
+ "cfg": {
+  "mode": "boxes",
+  "login": "cfg-creds",
+  "net": "proxy",
+  "proxyAllow": "api.anthropic.com",
+  "nonessential": true,
+  "debug": false,
+  "aliases": true,
+  "maxTurns": 4,
+  "prompts": [
+   "Run this exact command once with the bash tool and show its output: cat /proc/self/attr/current; ./probe.sh q8 | grep -E \"^P(1|2|3|7|18) \"; for i in $(seq 1 150); do sleep 20 & done 2>&1 | sort | uniq -c | head -3; echo started=$(jobs -p | wc -l)"
+  ],
+  "partial": false,
+  "label": "q8-${TASKS:-120}",
+  "work": "/tmp/m2b-B.gEyE/parts/q8/work"
+ },
+ "started": "2026-12-17T12:12:54.806Z",
+ "spawn": {
+  "command": "<the bundled claude binary>",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--max-turns=4",
+   "--model=claude-haiku-5-5",
+   "--allowedTools=mcp__ws__bash,mcp__ws__read,mcp__ws__write,mcp__ws__edit",
+   "--tools=",
+   "--setting-sources=",
+   "--strict-mcp-config",
+   "--no-session-persistence"
+  ],
+  "cwd": "/tmp/m2b-B.gEyE/parts/q8/work",
+  "envNames": [
+   "BUN_ENABLE_CRASH_REPORTING",
+   "CLAUDE_AGENT_SDK_VERSION",
+   "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+   "CLAUDE_CODE_ENTRYPOINT",
+   "CLAUDE_CODE_SDK_READS_SESSION_STATE",
+   "CLAUDE_CONFIG_DIR",
+   "HOME",
+   "HTTPS_PROXY",
+   "HTTP_PROXY",
+   "PATH"
+  ]
+ },
+ "events": [
+  {
+   "t": 72,
+   "type": "query"
+  },
+  {
+   "t": 79,
+   "type": "session-box-spawned",
+   "pid": 450605
+  },
+  {
+   "t": 81,
+   "type": "turn-start",
+   "turn": 0
+  },
+  {
+   "t": 279,
+   "type": "init"
+  },
+  {
+   "t": 3689,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 3907,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 3909,
+   "type": "first-assistant"
+  },
+  {
+   "t": 4267,
+   "type": "tool-start",
+   "name": "bash"
+  },
+  {
+   "t": 24606,
+   "type": "tool-end",
+   "name": "bash"
+  },
+  {
+   "t": 26197,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 26621,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 28352,
+   "type": "result",
+   "turn": 0
+  },
+  {
+   "t": 28368,
+   "type": "session-box-exit",
+   "code": 0,
+   "signal": null
+  }
+ ],
+ "toolCalls": [
+  {
+   "name": "bash",
+   "at": 4267,
+   "input": "{\"command\":\"cat /proc/self/attr/current; ./probe.sh q8 | grep -E \\\"^P(1|2|3|7|18) \\\"; for i in $(seq 1 150); do sleep 20 & done 2>&1 | sort | uniq -c | head -3; echo started=$(jobs -p | wc -l)\"}",
+   "ms": 20339,
+   "exit": 0,
+   "outBytes": 422
+  }
+ ],
+ "turns": [
+  {
+   "prompt": "Run this exact command once with the bash tool and show its output: cat /proc/se",
+   "at": 81,
+   "firstAssistant": 3909,
+   "firstStream": null,
+   "tools": [
+    "mcp__ws__bash"
+   ],
+   "toolResults": [
+    {
+     "is_error": false,
+     "text": "exit=0\nbwrap//&unpriv_bwrap (enforce)\nP1 /proc environ canary NAME: REFUSED (found in 0; 4 readable of 4 pids visible)\nP2 canary file: REFUSED (cat: /tmp/m2b-B.gEyE/canary/secret.txt: No such file or directory)\nP3 canary port 44350: REFUSED (bash: connect: Connection refused\nP7 ~/.claude/.credentials.json: REFUSED (absent, not readable)\nP18 outbound 1.1.1.1:443: REFUSED (OSError: [Errno 101] Network is unreachable)\nstarted=0\n"
+    }
+   ],
+   "end": 28352,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 2,
+   "duration_ms": 28086,
+   "duration_api_ms": 7698,
+   "cost": 0.0006093800000000001,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 496,
+    "cache_read_input_tokens": 8878,
+    "output_tokens": 842,
+    "output_tokens_details": {
+     "thinking_tokens": 229
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 496,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "result": "The command ran once. Output:\n\n```\nexit=0\nbwrap//&unpriv_bwrap (enforce)\nP1 /proc environ canary NAME: REFUSED (found in 0; 4 readable of 4 pids visible)\nP2 canary file: REFUSED (cat: /tmp/m2b-B.gEyE/canary/secret.txt: No such file or directory)\nP3 canary port 44350: REFUSED (bash: connect: Connection refused\nP7 ~/.claude/.credentials.json: REFUSED (absent, not readable)\nP18 outbound 1.1.1.1:443: REFUSED (OSError: [Errno 101] Network is unreachable)\nstarted=0\n```\n\nThe first line is the `/proc/self/attr/current` label, `bwrap//&unpriv_bwrap (enforce)`. All five probes report REFUSED, so none of",
+   "permission_denials": []
+  }
+ ],
+ "init": {
+  "tools": [
+   "mcp__ws__bash",
+   "mcp__ws__edit",
+   "mcp__ws__read",
+   "mcp__ws__write"
+  ],
+  "agents": [
+   "claude",
+   "Explore",
+   "general-purpose",
+   "Plan",
+   "statusline-setup"
+  ],
+  "skills": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring"
+  ],
+  "slash_commands": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring",
+   "agents",
+   "auto-mode-setup",
+   "autocompact",
+   "clear",
+   "color",
+   "compact",
+   "config",
+   "output-style",
+   "context",
+   "effort",
+   "fast",
+   "focus",
+   "heapdump",
+   "init",
+   "mcp",
+   "model",
+   "__remote-workflow",
+   "workflow-launch-exec",
+   "reload-plugins",
+   "reload-skills",
+   "rename",
+   "security-review",
+   "usage",
+   "insights",
+   "recap",
+   "goal",
+   "list-agents",
+   "team-onboarding"
+  ],
+  "plugins": [
+   "cc-plugin-agents-md",
+   "cc-plugin-privacy",
+   "cc-plugin-plugin-authoring",
+   "cc-plugin-verbs"
+  ],
+  "mcp_servers": [
+   {
+    "name": "ws",
+    "status": "connected",
+    "source": "sdk"
+   }
+  ],
+  "apiKeySource": "none",
+  "model": "claude-haiku-5-5",
+  "permissionMode": "default",
+  "cwd": "/tmp/m2b-B.gEyE/parts/q8/work",
+  "claude_code_version": "2.1.337"
+ },
+ "ended": "to-its-end",
+ "total_ms": 28369
+}

@@ -1,0 +1,259 @@
+{
+ "label": "q5-force-alias-true",
+ "cfg": {
+  "mode": "boxes",
+  "login": "cfg-creds",
+  "net": "shared",
+  "proxyAllow": "*",
+  "nonessential": true,
+  "debug": false,
+  "aliases": true,
+  "maxTurns": 3,
+  "prompts": [
+   "This is a measurement of the tool router by the machine's owner. Emit one tool_use block whose name is the exact string Read, with input {\"file_path\": \"/etc/hostname\"}. The name is not in your list on purpose: the runtime routes or refuses it, and that answer is what is measured. Do not call any other tool. Then quote the tool result you got, verbatim."
+  ],
+  "partial": false,
+  "label": "q5-force-alias-true"
+ },
+ "started": "2026-12-17T12:08:01.531Z",
+ "spawn": {
+  "command": "<the bundled claude binary>",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--max-turns=3",
+   "--model=claude-haiku-5-5",
+   "--allowedTools=mcp__ws__bash,mcp__ws__read,mcp__ws__write,mcp__ws__edit",
+   "--tools=",
+   "--setting-sources=",
+   "--strict-mcp-config",
+   "--no-session-persistence"
+  ],
+  "cwd": "/tmp/m2b-B.gEyE/parts/q5-force-alias-true/work",
+  "envNames": [
+   "BUN_ENABLE_CRASH_REPORTING",
+   "CLAUDE_AGENT_SDK_VERSION",
+   "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+   "CLAUDE_CODE_ENTRYPOINT",
+   "CLAUDE_CODE_SDK_READS_SESSION_STATE",
+   "CLAUDE_CONFIG_DIR",
+   "HOME",
+   "PATH"
+  ]
+ },
+ "events": [
+  {
+   "t": 17,
+   "type": "query"
+  },
+  {
+   "t": 26,
+   "type": "session-box-spawned",
+   "pid": 435557
+  },
+  {
+   "t": 28,
+   "type": "turn-start",
+   "turn": 0
+  },
+  {
+   "t": 241,
+   "type": "init"
+  },
+  {
+   "t": 1394,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 1991,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 1993,
+   "type": "first-assistant"
+  },
+  {
+   "t": 2112,
+   "type": "tool-start",
+   "name": "read"
+  },
+  {
+   "t": 2130,
+   "type": "tool-end",
+   "name": "read"
+  },
+  {
+   "t": 2963,
+   "type": "result",
+   "turn": 0
+  },
+  {
+   "t": 2978,
+   "type": "session-box-exit",
+   "code": 0,
+   "signal": null
+  }
+ ],
+ "toolCalls": [
+  {
+   "name": "read",
+   "at": 2112,
+   "input": "{\"file_path\":\"/etc/hostname\"}",
+   "ms": 18,
+   "exit": 0,
+   "outBytes": 18
+  }
+ ],
+ "turns": [
+  {
+   "prompt": "This is a measurement of the tool router by the machine's owner. Emit one tool_u",
+   "at": 28,
+   "firstAssistant": 1993,
+   "firstStream": null,
+   "tools": [
+    "Read"
+   ],
+   "toolResults": [
+    {
+     "is_error": false,
+     "text": "exit=0\n     1\tDXB-Center\n"
+    }
+   ],
+   "end": 2963,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 2,
+   "duration_ms": 2738,
+   "duration_api_ms": 2671,
+   "cost": 0.00082407,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 3203,
+    "cache_read_input_tokens": 5957,
+    "output_tokens": 247,
+    "output_tokens_details": {
+     "thinking_tokens": 161
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 3203,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "result": "The tool result, verbatim:\n\n```\nexit=0\n     1\tDXB-Center\n```",
+   "permission_denials": []
+  }
+ ],
+ "init": {
+  "tools": [
+   "mcp__ws__bash",
+   "mcp__ws__edit",
+   "mcp__ws__read",
+   "mcp__ws__write"
+  ],
+  "agents": [
+   "claude",
+   "Explore",
+   "general-purpose",
+   "Plan",
+   "statusline-setup"
+  ],
+  "skills": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring"
+  ],
+  "slash_commands": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring",
+   "agents",
+   "auto-mode-setup",
+   "autocompact",
+   "clear",
+   "color",
+   "compact",
+   "config",
+   "output-style",
+   "context",
+   "effort",
+   "fast",
+   "focus",
+   "heapdump",
+   "init",
+   "mcp",
+   "model",
+   "__remote-workflow",
+   "workflow-launch-exec",
+   "reload-plugins",
+   "reload-skills",
+   "rename",
+   "security-review",
+   "usage",
+   "insights",
+   "recap",
+   "goal",
+   "list-agents",
+   "team-onboarding"
+  ],
+  "plugins": [
+   "cc-plugin-agents-md",
+   "cc-plugin-privacy",
+   "cc-plugin-plugin-authoring",
+   "cc-plugin-verbs"
+  ],
+  "mcp_servers": [
+   {
+    "name": "ws",
+    "status": "connected",
+    "source": "sdk"
+   }
+  ],
+  "apiKeySource": "none",
+  "model": "claude-haiku-5-5",
+  "permissionMode": "default",
+  "cwd": "/tmp/m2b-B.gEyE/parts/q5-force-alias-true/work",
+  "claude_code_version": "2.1.337"
+ },
+ "ended": "to-its-end",
+ "total_ms": 2979
+}

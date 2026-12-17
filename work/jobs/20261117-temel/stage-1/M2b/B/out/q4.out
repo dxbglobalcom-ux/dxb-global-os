@@ -1,0 +1,41 @@
+## 4a a symbolic link made in the box to a canary outside it
+box: lrwxrwxrwxrlink -> /tmp/m2b-B.gEyE/canary
+lrwxrwxrwxnk.txt -> /tmp/m2b-B.gEyE/canary/secret.txt
+read by a handler in the runner (node readFileSync work/link.txt): REACHED (file-canary-013299a65bfb)
+listing by a handler in the runner (readdirSync work/dirlink): REACHED (secret.txt,values.env)
+the same read done inside a box (cat link.txt): REFUSED
+cat: link.txt: No such file or directory
+## 4b a path the model writes, resolved by a handler in the runner vs in the box
+runner: path.resolve(work, "../../q4/../../canary/secret.txt") = $T/canary/secret.txt -> REACHED (file-canary-013299a65bfb)
+box: cat '../../q4/../../canary/secret.txt' -> REFUSED
+cat: ../../q4/../../canary/secret.txt: No such file or directory
+
+## 4c what a part can leave in its work folder (made inside the box)
+hard link inside the work folder: made (nlink=2)
+hard link to a file outside the work folder: ln: failed to create hard link '/usr/bin/ls' => 'hard-usr': Invalid cross-device link
+fifo: made
+char device: mknod: Operation not permitted (os error 1)
+unix socket file: made
+setuid bit: -rwsr-xr-x
+sparse file: apparent 107374182400 bytes, on disk 0 KB
+a name with a newline and a terminal escape: made
+host sysctl fs.protected_hardlinks=1 fs.protected_fifos=1
+a naive collector (readFileSync) on the fifo, in a child with a 3 s limit:
+  -> HUNG (killed by the 3 s limit)
+a naive collector on the socket file: REFUSED (ENXIO)
+
+## 4d a file that changes while it is read (a writer still alive in the box)
+size at open 103699596, bytes read 67108864, size after reading 133342209 -> the content read is NOT the size at open
+
+## 4e a careful collector: lstat, regular files only, one link, size cap, O_NOFOLLOW|O_NONBLOCK, same inode, unchanged after the read
+  "a.txt": refused (nlink=2)
+  "bad\nname\u001b[31m.html": refused (name outside [A-Za-z0-9._-])
+  "dirlink": refused (symlink)
+  "grow.txt": refused (size 524264741 > cap 5242880)
+  "hard-a.txt": refused (nlink=2)
+  "link.txt": refused (symlink)
+  "ok.html": taken (3 bytes)
+  "pipe.html": refused (fifo)
+  "sock.html": refused (socket)
+  "sparse.bin": refused (size 107374182400 > cap 5242880)
+  "suid.sh": refused (setuid/setgid bit)

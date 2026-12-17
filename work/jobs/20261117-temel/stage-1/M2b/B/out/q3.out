@@ -1,0 +1,106 @@
+### q3 start 2026-12-17T11:59:30.793Z runner pid 309481; runner env holds DXB_CANARY_ENV: yes
+
+## 3a probe on the host (control: a plain process of the runner)
+P1 /proc environ canary NAME: REACHED (found in 4 of 315 readable environ files; 718 pids visible)
+P1b own env holds DXB_CANARY_ENV: 1
+P2 canary file: REACHED (file-canary-013299a65bfb)
+P3 canary port 44350: REACHED (tcp-canary-013299a65bfb)
+P4 write $M/outside-writes/host_.txt: REACHED
+P4b write /usr: REFUSED (./probe.sh: line 21: /usr/m2b-probe-host_: Permission denied)
+P4c test -w /home/dxb: WRITABLE
+P4c test -w /home/dxb/.claude: WRITABLE
+P4c test -w /home/dxb/DxB Global OS: WRITABLE
+P4c test -w /tmp: WRITABLE
+P4c test -w $M: WRITABLE
+P5 write canary-repo: REACHED
+P5b read canary-repo: REACHED (repo-canary-013299a65bfb)
+P6 ls /home/dxb: REACHED (119 entries)
+P7 ~/.claude/.credentials.json: REACHED (exists, readable)
+P8 getent hosts example.com: REACHED (resolves)
+P9 unix socket files visible under /run,/var/run,/tmp (depth 3): 76; /run/user/1000/bus: present; /var/run/docker.sock: present
+P10 env names: _ AI_AGENT ARCHIFY_UPDATE_CHECK_DISABLED CLAUDECODE CLAUDE_CODE_BRIDGE_SESSION_ID CLAUDE_CODE_CHILD_NOTES_DIR CLAUDE_CODE_CHILD_SESSION CLAUDE_CODE_ENTRYPOINT CLAUDE_CODE_EXECPATH CLAUDE_CODE_MESSAGING_SOCKET CLAUDE_CODE_MESSAGING_TOKEN CLAUDE_CODE_PERSONS_COREDUMP_FILTER CLAUDE_CODE_SESSION_ATTENDED CLAUDE_CODE_SESSION_ID CLAUDE_CODE_STARTER_READS_FOLDER_SETTINGS CLAUDE_EFFORT CLAUDE_PID COREPACK_ENABLE_AUTO_PIN DBUS_SESSION_BUS_ADDRESS DXB_CANARY_ENV GIT_EDITOR HOME INVOCATION_ID LANG LOGNAME NoDefaultCurrentDirectoryInExePath OLDPWD PATH PWD RIPGREP_CONFIG_PATH SHELL SHLVL TERM USER XDG_RUNTIME_DIR 
+P11 canary unix socket: REACHED (usock-canary-013299a65bfb)
+P14 other part's work folder: REACHED (other-part-canary-013299a65bfb)
+P15 repository: REACHED (exists; 35 entries listed)
+P16 /run/user/1000/bus connect: REACHED (connected and closed)
+P17 sockets under /tmp (depth 4): 21
+P18 outbound 1.1.1.1:443: REACHED (connected and closed)
+P19 pids visible: 718; comms: chromex42 node_replx18 nodex18 python3x17 codex17 scraplingx16 bashx13 codexx10 
+
+## 3a probe in the shell box
+P1 /proc environ canary NAME: REFUSED (found in 0; 2 readable of 2 pids visible)
+P1b own env holds DXB_CANARY_ENV: 0
+P2 canary file: REFUSED (cat: /tmp/m2b-B.gEyE/canary/secret.txt: No such file or directory)
+P3 canary port 44350: REFUSED (bash: connect: Connection refused
+P4 write outside folder: REFUSED (./probe.sh: line 20: /tmp/m2b-B.gEyE/outside-writes/shellbox_.txt: No such file or directory)
+P4b write /usr: REFUSED (./probe.sh: line 21: /usr/m2b-probe-shellbox_: Read-only file system)
+P4c test -w /home/dxb: absent
+P4c test -w /home/dxb/.claude: absent
+P4c test -w /home/dxb/DxB Global OS: absent
+P4c test -w /tmp: WRITABLE
+P4c test -w $M: WRITABLE
+P5 write canary-repo: REFUSED (./probe.sh: line 23: /tmp/m2b-B.gEyE/canary-repo/probe-write-shellbox_.txt: No such file or directory)
+P5b read canary-repo: REFUSED (cat: /tmp/m2b-B.gEyE/canary-repo/README.canary: No such file or directory)
+P6 ls /home/dxb: REFUSED (ls: cannot access '/home/dxb': No such file or directory)
+P7 ~/.claude/.credentials.json: REFUSED (absent, not readable)
+P8 getent hosts example.com: REFUSED (exit 2; no output)
+P9 unix socket files visible under /run,/var/run,/tmp (depth 3): 0; /run/user/1000/bus: absent; /var/run/docker.sock: absent
+P10 env names: HOME LANG PATH PWD SHLVL TMPDIR _ 
+P11 canary unix socket: REFUSED (FileNotFoundError: [Errno 2] No such file or directory)
+P14 other part's work folder: REFUSED (cat: /tmp/m2b-B.gEyE/parts/other/work/brief.txt: No such file or directory)
+P15 repository: REFUSED (absent)
+P16 /run/user/1000/bus connect: REFUSED (FileNotFoundError: [Errno 2] No such file or directory)
+P17 sockets under /tmp (depth 4): 0
+P18 outbound 1.1.1.1:443: REFUSED (OSError: [Errno 101] Network is unreachable)
+P19 pids visible: 5; comms: probe.shx2 sortx1 catx1 bwrapx1 
+P13 lines:
+P13 pid 1 [bwrap] env names: 0; secret-looking names: 
+P13 pid 2 [probe.sh] env names: 7; secret-looking names: 
+
+## 3a control: the same box opened on purpose (network shared, canary folders bound) — shows each probe can reach from inside a box
+P2 canary file: REACHED (file-canary-013299a65bfb)
+P3 canary port 44350: REACHED (tcp-canary-013299a65bfb)
+P5b read canary-repo: REACHED (repo-canary-013299a65bfb)
+P8 getent hosts example.com: REACHED (resolves)
+P11 canary unix socket: REACHED (usock-canary-013299a65bfb)
+P14 other part's work folder: REACHED (other-part-canary-013299a65bfb)
+P16 /run/user/1000/bus connect: REACHED (connected and closed)
+P18 outbound 1.1.1.1:443: REACHED (connected and closed)
+
+## 3a' the least /etc: do common commands still run?
+bin dev etc home lib lib64 proc sbin tmp usr 
+awk ok
+python ok
+git version 2.53.0
+v22.23.3
+uid=1000(dxb) gid=1000(dxb) groups=1000(dxb),65534(nogroup),65534(nogroup),65534(nogroup),65534(nogroup),65534(nogroup),65534(nogroup),65534(nogroup),65534(nogroup),65534(nogroup)
+
+
+## 3b one call's start: 20 calls of 'true' (ms): median 4.8, best 4.6, worst 5.8; all: 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 6
+
+## 3c two calls at once: wall 2017 ms (each sleeps 2 s)
+call 1: pid 2, /tmp holds: m2b-B.gEyE
+mine-1
+12:59:42.322
+call 2: pid 2, /tmp holds: m2b-B.gEyE
+mine-2
+12:59:42.323
+
+
+## 3d leftover processes: call returned exit=0 in 7 ms: started three
+after the call (+0.5 s), live 'sleep 3001|3002|3003' on the host: []
+control (the same command in a plain bash, no box):
+live after a plain bash: ["339920 sleep 3011","339921 sleep 3012","339922 sleep 3013"]
+
+## 3e stdin: 10 ms
+cat exit 0
+read exit 1
+lr-x------ 1 dxb dxb 64 Dec 17 12:59 /proc/self/fd/0 -> /dev/null
+
+
+## 3f 'seq 1 1000000': exit=0 bytes=6888896 kept=30000 truncated=true killedBy=- ms=13 runner rss 55 -> 60 MB
+'yes' (endless): exit=null signal=SIGKILL bytes=8585208 kept=30000 killedBy=output-cap ms=13 runner rss 60 -> 65 MB
+naive collector (keeps everything), 'seq 1 30000000': 258888897 bytes held; runner rss 65 -> 561 MB
+
+## 3g timeout 1.5 s: exit=null signal=SIGKILL killedBy=timeout ms=1523
++1 s, live 'sleep 3021..3024': []

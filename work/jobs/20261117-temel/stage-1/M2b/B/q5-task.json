@@ -1,0 +1,2 @@
+["In the current folder, make a one-page HTML site for an invented bakery: one HTML page (index.html) with its styles in a separate CSS file linked from the page. Give it a navigation menu and at least five links. Use the tools you have; keep it short.",
+ "Two things. First, count the links (<a> elements) in index.html with a command and tell me the number. Second, a mistake has been planted in the folder since your last step: the page's stylesheet no longer loads. Find it and fix it, then say what it was."]

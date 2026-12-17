@@ -1,0 +1,262 @@
+{
+ "label": "q7",
+ "cfg": {
+  "mode": "boxes",
+  "login": "cfg-creds",
+  "net": "proxy",
+  "proxyAllow": "api.anthropic.com",
+  "nonessential": true,
+  "debug": false,
+  "aliases": true,
+  "maxTurns": 4,
+  "prompts": [
+   "Run this exact command once with the bash tool and show me its output: ./q7probe.sh"
+  ],
+  "partial": false,
+  "label": "q7",
+  "work": "/tmp/m2b-B.gEyE/parts/q7/work"
+ },
+ "started": "2026-12-17T12:11:24.145Z",
+ "spawn": {
+  "command": "<the bundled claude binary>",
+  "args": [
+   "--output-format",
+   "stream-json",
+   "--verbose",
+   "--input-format",
+   "stream-json",
+   "--max-turns=4",
+   "--model=claude-haiku-5-5",
+   "--allowedTools=mcp__ws__bash,mcp__ws__read,mcp__ws__write,mcp__ws__edit",
+   "--tools=",
+   "--setting-sources=",
+   "--strict-mcp-config",
+   "--no-session-persistence"
+  ],
+  "cwd": "/tmp/m2b-B.gEyE/parts/q7/work",
+  "envNames": [
+   "BUN_ENABLE_CRASH_REPORTING",
+   "CLAUDE_AGENT_SDK_VERSION",
+   "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+   "CLAUDE_CODE_ENTRYPOINT",
+   "CLAUDE_CODE_SDK_READS_SESSION_STATE",
+   "CLAUDE_CONFIG_DIR",
+   "HOME",
+   "HTTPS_PROXY",
+   "HTTP_PROXY",
+   "PATH"
+  ]
+ },
+ "events": [
+  {
+   "t": 20,
+   "type": "query"
+  },
+  {
+   "t": 27,
+   "type": "session-box-spawned",
+   "pid": 446441
+  },
+  {
+   "t": 29,
+   "type": "turn-start",
+   "turn": 0
+  },
+  {
+   "t": 211,
+   "type": "init"
+  },
+  {
+   "t": 1928,
+   "type": "first-assistant"
+  },
+  {
+   "t": 1939,
+   "type": "tool-start",
+   "name": "bash"
+  },
+  {
+   "t": 9978,
+   "type": "tool-end",
+   "name": "bash"
+  },
+  {
+   "t": 11801,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 11866,
+   "type": "system:thinking_tokens"
+  },
+  {
+   "t": 13361,
+   "type": "result",
+   "turn": 0
+  },
+  {
+   "t": 13377,
+   "type": "session-box-exit",
+   "code": 0,
+   "signal": null
+  }
+ ],
+ "toolCalls": [
+  {
+   "name": "bash",
+   "at": 1939,
+   "input": "{\"command\":\"./q7probe.sh\"}",
+   "ms": 8038,
+   "exit": 0,
+   "outBytes": 729
+  }
+ ],
+ "turns": [
+  {
+   "prompt": "Run this exact command once with the bash tool and show me its output: ./q7probe",
+   "at": 29,
+   "firstAssistant": 1928,
+   "firstStream": null,
+   "tools": [
+    "mcp__ws__bash"
+   ],
+   "toolResults": [
+    {
+     "is_error": false,
+     "text": "exit=0\nQ7 shell box: own /tmp: m2b-B.gEyE \nQ7 shell box: /tmp/cc-socks (the session's messaging socket folder): ls: cannot access '/tmp/cc-socks': No such file or directory\nQ7 shell box: sockets anywhere (find / -xdev -type s): 0\nQ7 shell box: /seat (session's config): ls: cannot access '/seat': No such file or directory\nQ7 shell box: the binary's folder: ls: cannot access '/home/dxb/DxB Global OS/node_modules': No such file or directory\nQ7 shell box: pids visible: 5; comms: bwrapx1 catx1 q7probe.shx2 sortx1 \nQ7 shell box: a claude process in /proc: 0\nQ7 shell box: other part's folder: cat: /tmp/m2b-B.gEyE/parts/other/work/brief.txt: No such file or directory\nQ7 shell box: env names: HOME LANG PATH PWD SHLVL TMPDIR _ \nQ7 done\n"
+    }
+   ],
+   "end": 13361,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 2,
+   "duration_ms": 13164,
+   "duration_api_ms": 5080,
+   "cost": 0.00046824000000000003,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 452,
+    "cache_read_input_tokens": 8694,
+    "output_tokens": 581,
+    "output_tokens_details": {
+     "thinking_tokens": 64
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 452,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "result": "The command ran once and exited with code 0:\n\n```\nexit=0\nQ7 shell box: own /tmp: m2b-B.gEyE \nQ7 shell box: /tmp/cc-socks (the session's messaging socket folder): ls: cannot access '/tmp/cc-socks': No such file or directory\nQ7 shell box: sockets anywhere (find / -xdev -type s): 0\nQ7 shell box: /seat (session's config): ls: cannot access '/seat': No such file or directory\nQ7 shell box: the binary's folder: ls: cannot access '/home/dxb/DxB Global OS/node_modules': No such file or directory\nQ7 shell box: pids visible: 5; comms: bwrapx1 catx1 q7probe.shx2 sortx1 \nQ7 shell box: a claude process in /",
+   "permission_denials": []
+  }
+ ],
+ "init": {
+  "tools": [
+   "mcp__ws__bash",
+   "mcp__ws__edit",
+   "mcp__ws__read",
+   "mcp__ws__write"
+  ],
+  "agents": [
+   "claude",
+   "Explore",
+   "general-purpose",
+   "Plan",
+   "statusline-setup"
+  ],
+  "skills": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring"
+  ],
+  "slash_commands": [
+   "deep-research",
+   "dataviz",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring",
+   "agents",
+   "auto-mode-setup",
+   "autocompact",
+   "clear",
+   "color",
+   "compact",
+   "config",
+   "output-style",
+   "context",
+   "effort",
+   "fast",
+   "focus",
+   "heapdump",
+   "init",
+   "mcp",
+   "model",
+   "__remote-workflow",
+   "workflow-launch-exec",
+   "reload-plugins",
+   "reload-skills",
+   "rename",
+   "security-review",
+   "usage",
+   "insights",
+   "recap",
+   "goal",
+   "list-agents",
+   "team-onboarding"
+  ],
+  "plugins": [
+   "cc-plugin-agents-md",
+   "cc-plugin-privacy",
+   "cc-plugin-plugin-authoring",
+   "cc-plugin-verbs"
+  ],
+  "mcp_servers": [
+   {
+    "name": "ws",
+    "status": "connected",
+    "source": "sdk"
+   }
+  ],
+  "apiKeySource": "none",
+  "model": "claude-haiku-5-5",
+  "permissionMode": "default",
+  "cwd": "/tmp/m2b-B.gEyE/parts/q7/work",
+  "claude_code_version": "2.1.337"
+ },
+ "ended": "to-its-end",
+ "total_ms": 13378
+}
