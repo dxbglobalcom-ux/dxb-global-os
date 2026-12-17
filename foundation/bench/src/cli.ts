@@ -1,4 +1,4 @@
-// node foundation/bench/src/cli.ts <up|down|fresh|status|logins|auditor|ceo>
+// node foundation/bench/src/cli.ts <up|down|fresh|status|logins|auditor|ceo> or <golden|warm|forget> [--trial]
 //
 // Progress goes to stderr as the steps run; the last line on stdout is the
 // answer of SPEC §4's table, and the exit code is the one beside it — for
@@ -6,6 +6,7 @@
 // piece 16's SPEC §4.
 import { performance } from "node:perf_hooks";
 import { BENCH, acquireHostLock, answerOf, bindTheCeo, destroyInstance, instanceStatus, makeInstance, setLogins, setTheAuditor } from "./index.ts";
+import { forget, golden, warm } from "./warm.ts";
 import { oneLine, stopTheWork, toldToStopBy } from "./run.ts";
 
 type Answer = { line: string; exit: number };
@@ -13,7 +14,7 @@ type Answer = { line: string; exit: number };
 /** Told to stop, the command ends with a plain exit code — 128 and the signal's number (SPEC §5b.2). */
 const EXIT_WHEN_STOPPED = { SIGINT: 130, SIGTERM: 143 } as const;
 
-const CALLS = ["up", "down", "fresh", "status", "logins", "auditor", "ceo"] as const;
+const CALLS = ["up", "down", "fresh", "status", "logins", "auditor", "ceo", "golden", "warm", "forget"] as const;
 type Call = (typeof CALLS)[number];
 
 /** DXB_FOUNDATION_LOCK_WAIT: how long to wait for the host lock — a positive integer of seconds, or unset for not at all. */
@@ -39,7 +40,7 @@ async function status(): Promise<Answer> {
  * SIGTERM stops the child that makes or changes the stack, the make then removes
  * what it made, and the lock is let go last. A removal is never cut short.
  */
-async function underTheHostLock(call: Exclude<Call, "status">): Promise<Answer> {
+async function underTheHostLock(call: Exclude<Call, "status">, trial: boolean): Promise<Answer> {
   const started = performance.now();
   const lock = acquireHostLock({ waitSeconds: lockWaitSeconds() });
   for (const signal of ["SIGINT", "SIGTERM"] as const) process.on(signal, () => stopTheWork(signal));
@@ -56,11 +57,20 @@ async function underTheHostLock(call: Exclude<Call, "status">): Promise<Answer> 
       const { signIn, sysid } = await bindTheCeo(lock);
       return { line: `CEO_BOUND sign_in=${signIn} sysid=${sysid}`, exit: 0 };
     }
-    if (call !== "up") {
+    if (call === "forget") {
+      await forget(lock, trial);
+      return { line: "GOLDEN_ABSENT", exit: 0 };
+    }
+    if (call === "golden") {
+      const record = await golden(lock, trial);
+      const seconds = ((performance.now() - started) / 1_000).toFixed(1);
+      return { line: `GOLDEN_READY sysid=${record.sysid} containers=${record.containers.length} seconds=${seconds}`, exit: 0 };
+    }
+    if (call === "fresh" || call === "down") {
       const removal = await destroyInstance(lock);
       if (call === "down") return { line: removal === "destroyed" ? "INSTANCE_DOWN" : "INSTANCE_ABSENT", exit: 0 };
     }
-    const record = await makeInstance(lock);
+    const record = call === "warm" ? await warm(lock, trial) : await makeInstance(lock);
     const seconds = ((performance.now() - started) / 1_000).toFixed(1);
     return { line: `INSTANCE_UP sysid=${record.sysid} db=${BENCH.bind}:${BENCH.dbPort} seconds=${seconds}`, exit: 0 };
   } finally {
@@ -70,11 +80,15 @@ async function underTheHostLock(call: Exclude<Call, "status">): Promise<Answer> 
 
 async function answer(call: string | undefined): Promise<Answer> {
   const known = CALLS.find((name) => name === call);
-  if (known === undefined) return { line: `usage: cli.ts <${CALLS.join("|")}>`, exit: 1 };
+  const cache = known === "warm" || known === "golden" || known === "forget";
+  const trial = cache && process.argv.length === 4 && process.argv[3] === "--trial";
+  if (known === undefined || (process.argv.length !== 3 && !trial)) return { line: `usage: cli.ts <${CALLS.join("|")}>`, exit: 1 };
   try {
-    return await (known === "status" ? status() : underTheHostLock(known));
+    return await (known === "status" ? status() : underTheHostLock(known, trial));
   } catch (failure) {
     const refusal = answerOf(failure);
+    // The cold start and Docker can include private settings in their errors.
+    if (cache) return refusal.exit === 2 ? refusal : { line: `${known.toUpperCase()}_REFUSED`, exit: 1 };
     // A refusal is said in one line; anything else is shown whole to whoever reads the run.
     if (refusal.exit === 1) console.error(failure);
     else process.stderr.write(`[bench] ${oneLine(String(failure))}\n`);

@@ -14,6 +14,7 @@ import { readListFile, writeListFile } from "./instances.ts";
 import type { InstanceRecord } from "./instances.ts";
 import { assertTheHostLock, theHostLockDescriptor } from "./lock.ts";
 import type { HostLock } from "./lock.ts";
+import { waitForBenchPorts } from "./ports.ts";
 import { adoptedVolumes, selectRemovalTargets } from "./removal.ts";
 import type { PendingRecord } from "./removal.ts";
 import { assertNotToldToStop, oneLine, run, step } from "./run.ts";
@@ -152,14 +153,19 @@ async function identityOnBothPaths(database: BenchContainer, client: Queryable):
   return identity;
 }
 
-/** Steps 4 to 7: from the start to the record of the made instance. */
-async function startAndRecord(lock: HostLock, pending: PendingRecord): Promise<InstanceRecord> {
+async function coldStart(lock: HostLock): Promise<void> {
   const start = ["start", "--workdir", benchDirectory, "--network-id", BENCH.network];
   // The start makes the stack, so it is handed the host lock — killed, this process leaves the lock with it — and it is stopped with the command.
   await step("supabase start", () =>
     run(SUPABASE, start, { timeoutMs: START_MS, holdingTheLock: theHostLockDescriptor(lock), stoppedWithTheCommand: true }),
   );
+}
 
+/** A copied start must also answer the exact new identifier written on the stopped copy. */
+type Start = (lock: HostLock) => Promise<string | void>;
+
+async function startAndRecord(lock: HostLock, pending: PendingRecord, start: Start): Promise<InstanceRecord> {
+  const expected = await start(lock);
   const containers = await labelledContainers();
   assertNothingIsExposed(containers);
   const database = theDatabaseContainer(containers);
@@ -175,6 +181,8 @@ async function startAndRecord(lock: HostLock, pending: PendingRecord): Promise<I
   const identity = await overTcp((client) =>
     step("the identity, inside the container and over TCP", () => identityOnBothPaths(database, client)),
   );
+
+  if (expected !== undefined && expected !== identity.sysid) throw new Error("the copy answered a different cluster identifier");
 
   // Step 7. Only now is it a made instance (SPEC §5b.3). Nothing waits between this and the answer, so a
   // command told to stop either fails here, and step 8 removes what it made, or had already recorded it.
@@ -193,15 +201,21 @@ async function startAndRecord(lock: HostLock, pending: PendingRecord): Promise<I
 }
 
 /** Step 8. Removes what this run made, by the same authority as any removal. Its own failure is said and never thrown. */
-async function removeWhatThisRunMade(lock: HostLock): Promise<void> {
+async function removeWhatThisRunMade(lock: HostLock, privateOutput: boolean): Promise<void> {
   try {
     await step("removing what this run made", () => destroyInstance(lock));
   } catch (failure) {
+    if (privateOutput) return void process.stderr.write("[bench] could not remove the failed make\n");
     process.stderr.write(`[bench] the removal failed too, and what it left stands: ${oneLine(String(failure))}\n`);
   }
 }
 
-export async function makeInstance(lock: HostLock): Promise<InstanceRecord> {
+export function makeInstance(lock: HostLock): Promise<InstanceRecord> {
+  return makeWithStart(lock);
+}
+
+/** Shared lifecycle for the two private cache commands and the public cold make. */
+export async function makeWithStart(lock: HostLock, cache?: { beforePending: () => Promise<void>; start?: Start }): Promise<InstanceRecord> {
   assertTheHostLock(lock);
   assertTheConfigIsTheBench();
 
@@ -212,6 +226,10 @@ export async function makeInstance(lock: HostLock): Promise<InstanceRecord> {
   if (before.state === "standing") throw new InstanceStands(`the instance of cluster ${before.record.sysid} stands`);
   if (before.state === "foreign") throw new InstanceStands(before.detail);
 
+  await waitForBenchPorts();
+  await cache?.beforePending();
+  assertNotToldToStop();
+
   // Step 4 before step 3 (piece 14's SPEC §6.2 item 3): the pending record is written before anything is made — the
   // network among it — so that whatever this make leaves, a record explains and a removal may take.
   const pending: PendingRecord = { project: BENCH.project, pending: true, startedAt: new Date().toISOString() };
@@ -219,9 +237,9 @@ export async function makeInstance(lock: HostLock): Promise<InstanceRecord> {
   writeListFile({ instances: [], pending });
   try {
     await step(`the network ${BENCH.network}`, () => makeTheLoopbackNetwork(lock));
-    return await startAndRecord(lock, pending);
+    return await startAndRecord(lock, pending, cache?.start ?? coldStart);
   } catch (firstFailure) {
-    await removeWhatThisRunMade(lock);
+    await removeWhatThisRunMade(lock, cache !== undefined);
     throw firstFailure;
   }
 }
