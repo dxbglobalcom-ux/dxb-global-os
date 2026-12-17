@@ -1,0 +1,10 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ auditor/without-the-bench.test.ts (26 tests) 34ms
+
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+   Start at  03:16:49
+   Duration  283ms (transform 102ms, setup 0ms, collect 139ms, tests 34ms, environment 0ms, prepare 29ms)
+

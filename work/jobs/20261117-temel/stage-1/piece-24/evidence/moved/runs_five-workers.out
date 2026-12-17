@@ -1,0 +1,24 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+stdout | runs/five-workers.test.ts > piece 21 — five workers > C Five workers, forty parts, diamonds and silent losses
+DXB_RUNS_SEED=3066264033
+
+stdout | runs/five-workers.test.ts > piece 21 — five workers > C Five workers, forty parts, diamonds and silent losses
+RUNS_TRIAL minutes=0.0188 claims_per_second=71.10
+
+stdout | runs/five-workers.test.ts > piece 21 — five workers > C Measure one failure across five hundred parts
+RUNS_FAILURE parts=500 result=failed blocked=499 milliseconds=125.2
+
+ ✓ runs/five-workers.test.ts (6 tests) 35790ms
+   ✓ piece 21 — five workers > Fresh instance  29605ms
+   ✓ piece 21 — five workers > Real chain and four logins  940ms
+   ✓ piece 21 — five workers > C Five workers, forty parts, diamonds and silent losses  1385ms
+   ✓ piece 21 — five workers > C Measure one failure across five hundred parts  1941ms
+   ✓ piece 21 — five workers > Instance down  1576ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  02:59:53
+   Duration  36.07s (transform 121ms, setup 0ms, collect 167ms, tests 35.79s, environment 0ms, prepare 29ms)
+

@@ -1,0 +1,15 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ outside/the-third-file-on-a-fresh-instance.test.ts (8 tests) 32651ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  29166ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > C2 (a) an open definer function the bench's superuser owns: chain up (the real chain) → FAILED 0003-definer-functions-closed.sql, PUBLIC may still execute … public.out_shape_not_ours() and no other, CHAIN_RED file-failed applied=0; the ledger holds the first two files, no row written again; no routine's ACL, oid or owner moved — C1's still open; dropped and seen gone, the file's text is not refused  434ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > C2 (b) PUBLIC's item on a definer function of the installer's, granted by a role that holds the grant option — the owner's own revoked: chain up → FAILED 0003-definer-functions-closed.sql, PUBLIC may still execute … public.out_shape_lent_on() and no other, CHAIN_RED file-failed applied=0; the ledger holds the first two files; no routine's ACL moved — what the file's loop closed is open again; dropped with its role and seen gone, the file's text is not refused  348ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > C1 chain up (the real chain) → CHAIN_GREEN, its third to twentieth files applied, its thirty-nine functions made — thirty-five doors and four guards — and its five vocabularies filled; read again by the test's own query: the two procedures, the open form and the function and the procedure of one name — both of them, each as its own kind — are closed and handed by name to the platform's 16 roles and the quoted role, the function that was lent keeps authenticated's grant option; the restricted form, the invoker function, the function of os_chain and the one in os_owner's schema stand as they stood; the routines of the database that differ — ACL, oid or owner — are those six, the real chain's thirty-nine functions, new in os, and the clock's five functions, new in os_clock, and no other, each of the six keeping its oid  674ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > down → INSTANCE_DOWN  1518ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  02:53:28
+   Duration  32.92s (transform 115ms, setup 0ms, collect 157ms, tests 32.65s, environment 0ms, prepare 29ms)
+

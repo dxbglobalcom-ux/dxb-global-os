@@ -1,0 +1,20 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+stderr | bench/the-ceo-step-and-the-sign-in-service.test.ts > piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > T1.3 (piece 16's audit, Astra (d)) the sibling's clean-up removes only a container that carries this run's label, never one by its name alone: a container made by the case under the sibling's name with the fixture's label and another run's is left standing by the clean-up, and is then recognised as stale and removed; one under that name with no label at all is left standing by both — the case removes it by the id it was given
+a stale sibling of an earlier run was removed: dxb_foundation_test_open_sign_up of run an-earlier-run
+
+ ✓ bench/the-ceo-step-and-the-sign-in-service.test.ts (8 tests) 47759ms
+   ✓ piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > fresh makes an instance: INSTANCE_UP, listed  28619ms
+   ✓ piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > chain up → CHAIN_GREEN; logins → LOGINS_SET logins=4; the bench's stack says its API address and keys; the sign-in service says sign-up is disabled  1232ms
+   ✓ piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > T1.3 (piece 16's audit, Astra (d)) the sibling's clean-up removes only a container that carries this run's label, never one by its name alone: a container made by the case under the sibling's name with the fixture's label and another run's is left standing by the clean-up, and is then recognised as stale and removed; one under that name with no label at all is left standing by both — the case removes it by the id it was given  371ms
+   ✓ piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > T1.3 sign-up-open: the bench's own sign-in service off its network, still running, and a sibling of the same image and settings but sign-up opened at its address and names — the bench says INSTANCE_STANDING; the service behind the gateway says 200 disable_signup=false within 30000 ms, and an e-mail sign-up there is answered a session (the account it made then removed by the admin key); ceo → CEO_REFUSED sign-up-open, exit 6, and makes nothing: no account under his address, his row empty, the service's count of accounts and the file as they were. The bench's own put back says 200 disable_signup=true again, at its address with its aliases  1778ms
+   ✓ piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > T1.3 platform-refused when the sign-in service does not answer — the bench's own off its network, nothing in its place, the bench still INSTANCE_STANDING: ceo → CEO_REFUSED platform-refused, exit 6, within 60000 ms, and makes nothing; the bench's own put back says 200 disable_signup=true again  10953ms
+   ✓ piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > T1.3 once the bench's own is back — no container of the sibling's name stands — ceo → CEO_BOUND for this instance, exit 0, the one account under his address  3022ms
+   ✓ piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > down → INSTANCE_DOWN  1530ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  03:12:30
+   Duration  48.01s (transform 106ms, setup 0ms, collect 146ms, tests 47.76s, environment 0ms, prepare 30ms)
+

@@ -1,0 +1,86 @@
+8e8943d225b12e37d0fcfc1cc502830a3f4bbd58
+ M db/functions/desk_headlines.sql
+ M db/functions/desk_read.sql
+ M db/functions/fn_desk_write.sql
+ M db/functions/job_transition.sql
+ M db/functions/run_claim.sql
+ M db/reference/event_types.json
+?? db/functions/fn_book_signed.sql
+?? db/functions/fn_client_card.sql
+?? db/functions/fn_needs_unmet.sql
+?? db/functions/fn_part_open.sql
+?? db/functions/job_open.sql
+?? db/functions/needs_sweep.sql
+?? db/schema/0020-the-birth.sql
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 28.1 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 27.7 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+ ✓ birth/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts (2 tests) 60768ms
+   ✓ piece 24 — file 0020 over the populated chain > T 0020 preserves standing identities, the account, book and job  30635ms
+   ✓ piece 24 — file 0020 over the populated chain > T 0020 locks before looking and refuses a standing need whole  30132ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.3 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.6 s
+ ✓ birth/desk-on-a-fresh-instance.test.ts (17 tests) 36897ms
+   ✓ piece 24 — the first desk > Fresh instance  28395ms
+   ✓ piece 24 — the first desk > Real chain and four logins  938ms
+   ✓ piece 24 — the first desk > B His own sign-in reaches the data service  2770ms
+   ✓ piece 24 — the first desk > D5 Three mirrored clients keep only their own accepted words at birth while recall moves on  399ms
+   ✓ piece 24 — the first desk > D6 Five front kinds and 51 names in byte order under both limits  491ms
+   ✓ piece 24 — the first desk > D11 The 69 sheltered rows include exactly the newest 23 checks at the limit  495ms
+   ✓ piece 24 — the first desk > D11b An older desk without card or terms shelters the newest 23 of 25 check notes  408ms
+   ✓ piece 24 — the first desk > Instance down  1539ms
+ ✓ birth/on-a-fresh-instance.test.ts (99 tests) 41743ms
+   ✓ piece 24 — birth > Fresh instance  28168ms
+   ✓ piece 24 — birth > Real chain and four logins  945ms
+   ✓ piece 24 — birth > C4 Required and forbidden arguments  308ms
+   ✓ piece 24 — birth > C5 Text and list boundaries  340ms
+   ✓ piece 24 — birth > K3 His order compares the first record  326ms
+   ✓ piece 24 — birth > P2 Shape, seat and owner  1331ms
+   ✓ piece 24 — birth > Instance down  1530ms
+ ✓ birth/needs-on-a-fresh-instance.test.ts (28 tests) 33569ms
+   ✓ piece 24 — needs > Fresh instance  28433ms
+   ✓ piece 24 — needs > Real chain and four logins  943ms
+   ✓ piece 24 — needs > Instance down  1503ms
+ ✓ birth/tables-on-a-fresh-instance.test.ts (18 tests) 34598ms
+   ✓ piece 24 — the tables and the grants > Fresh instance  28547ms
+   ✓ piece 24 — the tables and the grants > Real chain and four logins  939ms
+   ✓ piece 24 — the tables and the grants > C Each subset of the seven outside fields on both paths  984ms
+   ✓ piece 24 — the tables and the grants > T Four real logins cannot read the tables or call a private door  504ms
+   ✓ piece 24 — the tables and the grants > Instance down  1991ms
+ ✓ birth/without-the-bench.test.ts (12 tests) 772ms
+
+ Test Files  6 passed (6)
+      Tests  176 passed (176)
+   Start at  01:24:00
+   Duration  209.58s (transform 354ms, setup 0ms, collect 612ms, tests 208.35s, environment 0ms, prepare 180ms)
+

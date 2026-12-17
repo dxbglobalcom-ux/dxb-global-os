@@ -1,0 +1,176 @@
+Fresh instance
+Real chain and four logins
+B His own sign-in reaches the data service
+D1 Giver bytes, empty terms fields and the empty client card
+D2 UTC microseconds and literal terms from a deal and an internal order in two zones
+D3 A worker cannot write or replace the brief, terms or card
+D4 The inner writer has no second length ceiling for terms and card
+D5 Three mirrored clients keep only their own accepted words at birth while recall moves on
+D6 Five front kinds and 51 names in byte order under both limits
+D7 Six-character JSON escapes leave every omitted front body named
+D8 The longest spec and front reach the first slice beside 200000 characters at 20000
+D8b An 8000-character card reaches the first slice beside the longest spec and 8001 drops the last body
+D9 Terms and card in each page, all, openings and spec inputs with recorded costs
+D10 Empty client card and absent internal card have different slices and costs
+D11 The 69 sheltered rows include exactly the newest 23 checks at the limit
+D11b An older desk without card or terms shelters the newest 23 of 25 check notes
+Instance down
+Fresh instance
+Real chain and four logins
+N1 Sweep needs a principal but no engine life
+N2 The named role lacks one of two
+N3 Checker equipped, master missing
+N4 Nobody equipped, first by id and total
+N4b The lower tool id breaks a seat tie
+N4c The lower seat id wins even with the higher tool id
+N5 Working from routed and every wait
+N5b Restoring a tool resumes only need and keeps the approval gate shut
+N6 Tool withdrawn / routed
+N6 Tool withdrawn / resumed
+N6 Tool withdrawn / between parts
+N6 Tool withdrawn / open run
+N7 One move, skip the held job and say again
+N8 A claim rereads after the job lock / commit
+N9 Tool lost at the claim's insert / commit
+N10 Sweep rechecks the locked candidate / commit
+N8 A claim rereads after the job lock / rollback
+N9 Tool lost at the claim's insert / rollback
+N10 Sweep rechecks the locked candidate / rollback
+N11 Signature survives savepoints and rewrites
+N12 A later transaction cannot extend a signed list
+N13 Independent signing / signing first / commit
+N13 Independent signing / birth first / commit
+N13 Independent signing / signing first / rollback
+N13 Independent signing / birth first / rollback
+Instance down
+Fresh instance
+Real chain and four logins
+C1 Signed mail
+C1b Mail sent before signing is born once the deal is signed
+C2 His commissioned order
+C2b The CEO gives the order and the answering master acts on every birth event
+C3 His own work
+C4 Required and forbidden arguments
+C5 Text and list boundaries
+C5b Due years at the door follow UTC across local New Year
+C6 One refusal for every missing commission
+C7 Closed producers and tiers
+C8 The first fault wins
+G1 Authority and use intervals
+G2 Relationship boundaries
+G3 Partner, erased contact and foreign source
+G4 A channel use has a scope
+G5 One accountant, two principals
+K1 A mailbox counts once
+K1b Subscribers share an entrance and replay their own committed 42
+K2 Replay survives closure and reassignment
+K3 His order compares the first record
+K4 Bytes at the index boundary
+K11 The numbering row precedes the deal / mail / commit
+K11 The numbering row precedes the deal / order / commit
+K5 A duplicate waits / commit
+K6 Three deliveries / commit
+K7 One mailbox, different clients / forward / commit
+K8 One deal, two messages / forward / commit
+K8 One deal, order and message / forward / commit
+G6 Same contact through two sources / forward / commit
+K9 Independent 42s / mailboxes / forward / commit
+K9 Independent 42s / subscribers / forward / commit
+K7 One mailbox, different clients / reverse / commit
+K8 One deal, two messages / reverse / commit
+K8 One deal, order and message / reverse / commit
+G6 Same contact through two sources / reverse / commit
+K9 Independent 42s / mailboxes / reverse / commit
+K9 Independent 42s / subscribers / reverse / commit
+G7 Read after the deal lock / contact_authorities / commit
+G7 Read after the deal lock / channel_uses / commit
+G7 Read after the deal lock / deals / commit
+G7 Read after the deal lock / contacts / commit
+G8 The end waits behind birth / commit
+K10 His repeated order waits / commit
+K11 The numbering row precedes the deal / mail / rollback
+K11 The numbering row precedes the deal / order / rollback
+K5 A duplicate waits / rollback
+K6 Three deliveries / rollback
+K7 One mailbox, different clients / forward / rollback
+K8 One deal, two messages / forward / rollback
+K8 One deal, order and message / forward / rollback
+G6 Same contact through two sources / forward / rollback
+K9 Independent 42s / mailboxes / forward / rollback
+K9 Independent 42s / subscribers / forward / rollback
+K7 One mailbox, different clients / reverse / rollback
+K8 One deal, two messages / reverse / rollback
+K8 One deal, order and message / reverse / rollback
+G6 Same contact through two sources / reverse / rollback
+K9 Independent 42s / mailboxes / reverse / rollback
+K9 Independent 42s / subscribers / reverse / rollback
+G7 Read after the deal lock / contact_authorities / rollback
+G7 Read after the deal lock / channel_uses / rollback
+G7 Read after the deal lock / deals / rollback
+G7 Read after the deal lock / contacts / rollback
+G8 The end waits behind birth / rollback
+K10 His repeated order waits / rollback
+W1 Rollback after principals / new.kind='external'
+W1 Rollback after jobs / new.status='received'
+W1 Rollback after job_births / true
+W1 Rollback after events / new.type='job.opened'
+W1 Rollback after events / new.type='part.opened'
+W1 Rollback after desk_entries / new.number=1
+W1 Rollback after desk_entries / new.number=2
+W1 Rollback after desk_entries / new.number=3
+W1 Rollback after desk_entries / new.number=4
+W1 Rollback after desk_entries / new.number=5
+W1 Rollback after desk_entries / new.number=6
+W1 Rollback after parts / new.cap=3
+W1 Rollback after parts / new.cap=4
+W1 Rollback after parts / new.cap=2
+W1 Rollback after part_dependencies / true
+W1 Rollback after parts / new.status='ready'
+W1 Rollback after jobs / new.status='routed'
+W1 Rollback after jobs / new.status='waiting'
+W1 Rollback after alerts / true
+W2 Company send / 55P03
+W2 Company send / 57014
+W2 Company send / 40001
+W2 Company send / 40P01
+W3 A failed job send has its own field
+P1 Three places to delivery
+P2 Shape, seat and owner
+P3 Foreign and broken needs
+P4 Missing master or parts
+P5 Load across types, then agent id
+P6 The opening holds the job / commit
+P6 The opening holds the job / rollback
+Instance down
+Fresh instance
+Real chain and four logins
+C Each subset of the seven outside fields on both paths
+C The birth binds the job, client, work, deal, giver, authority, use and source
+T The birth checks the key in bytes, digest, finite instants and their order
+T Deal scope, words, tiers, due years and finite signing interval
+G External means one contact and nothing else
+T The account and a subscriber name have separate scopes
+T Type parts and their earlier places obey the named checks and keys
+T Book needs bind the wall and reach in their signing transaction
+T First terms and card are unique, runless, with a body required for terms
+T Fixed deals, contacts and channels, kept deals, sources and births
+T Columns, generated fields, guard operations and new event words
+T Ordered primary, unique and foreign keys, delete restrictions and the open jobs index
+T No new check answers unknown on any combination of empty columns
+T Six signatures, answer columns, direct grants and effective rights
+T Four real logins cannot read the tables or call a private door
+Instance down
+T 0020 preserves standing identities, the account, book and job
+T 0020 locks before looking and refuses a standing need whole
+L Empty scans and missing files fail, the whole planted set passes
+L The signing guard has one identical first form through the closing tag
+L Only job_open creates jobs and births, only fn_part_open creates parts and dependencies
+L The giver column takes the principal of the CEO or of the contact
+L A fresh SELECT INTO replaces the giver binding, even inside a run branch
+L Reordering claim conditions preserves repeated aliases but dropping one condition fails
+L The claim tests the same candidates before and after the job lock
+L Card and recall join the in-force proposal by id, the card in one reading
+L Only five proposal readers, one writer for each memory table and no new scope comparison
+L Memory still checks its kept texts and guards, declarations and row locks pass
+L Built SQL fails closed, a formatted diagnostic passes
+L Real chain files have the sole creators, givers, memory readers and paired candidate tests

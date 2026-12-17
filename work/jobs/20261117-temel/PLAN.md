@@ -31,7 +31,7 @@ the writing of jobs, parts and the law decided that this plan had left open (`st
 A sentence marked **[1i]** entered with the contract of stage 1's piece 21 on 2026-12-16, under the same order: the two
 words, *run* and *attempt*, and the lease counted in the engine's looks.
 A sentence marked **[1j]** entered with the contract of stage 1's piece 22 on 2026-12-16, under the same order: how a
-worker asks its desk, and that no other desk can be named. One marked **[1k]** entered with piece 23's the same day: whose memory a job reaches.
+worker asks its desk, and that no other desk can be named. One marked **[1k]** entered with piece 23's the same day: whose memory a job reaches. One marked **[1l]** with piece 24's on 2026-12-17: what a job is born on.
 
 ## 0. What this is, in one paragraph
 
@@ -318,7 +318,7 @@ possible are there. What is built now is the boundary a seat meets (C).
   discipline carries; no key of the first tables changes for them.
 - **One birth door for every producer** — Hamza, Reception, the clock and a line, the revenue engine: `job_open`
   takes the source's own key, so the same mail or the same discovery never opens two jobs, and the job, its brief and
-  its first parts are born together or not at all. **[0b · B64]** `job_open` runs the halal screen on the brief
+  its first parts are born together or not at all. **[1l]** *Named adaptations, 2026-12-17, piece 24:* a key is unique within the numbering it belongs to (a mailbox's, a subscriber's own system's), said by a row of `message_sources` and never guessed from the sender, so two firms' order 42 are two jobs and one mailbox's 42 is one; what a job was born on (deal, source, use, authority, giver, digest) is a row of its own, `job_births`, kept whole; a type's first parts are rows of the type, so that no caller can forget a check; the giver's words are the brief alone, and what the holding holds itself to (`terms`) and what it remembers of the client (`card`) are entries of their own; a need names the seat role that has it, holds a job only while a part of it is open, and a version's needs are closed when it is signed. **[0b · B64]** `job_open` runs the halal screen on the brief
   before anything is born — its code step (§2 H); a hit refuses the birth and records the refusal with its source
   and key. Its screening part is the job's first part after `received`.
 - **What a job starts with is decided from separate inputs** — its type, its value tier, whether a registered pattern
@@ -328,7 +328,7 @@ possible are there. What is built now is the boundary a seat meets (C).
   message, a new site and client-bound work of unknown class get different checks.
 - `parts`: one table for what a seat does (plan, work, check, walk), what the studio's hands do and what Hermes does;
   lane, seat role, the named agent when the call sheet names one, attempts and their cap. `part_dependencies` is the
-  only place a dependency lives.
+  only place a dependency lives. **[1l]** It is written at a part's opening alone: what the new part needs, and which waiting parts shall need it, so that a check the class fixed at the birth waits for work opened later.
 - `artifacts`: what a job produces, versioned. A version is immutable: its bytes are kept under their hash in the
   artifact store and never rewritten — a file changed in a working folder after an approval is another version. The
   sender delivers the bytes of the released hash, verified at sending. A check, the CEO's choice, an approval and a
@@ -1727,6 +1727,9 @@ what was done with it is `stage-1/adapt-1c/WEIGHED.md` §2, and the text here is
   pair BUILD §11 had asked for.
 - z. **What [1k] decides** (the contract of stage 1's piece 23, 2026-12-16; the lead's, under the same order; read blind before its tests, its facts measured, its
   tests read, and its code audited by three at once — `stage-1/piece-23/SPEC.md` §9 and §10): the **[1k]** sentences of §2 I.
+- aa. **What [1l] decides** (the contract of stage 1's piece 24, 2026-12-17; the lead's, under the same order; read blind before its tests, its facts measured twice and once more on the real
+  files, its tests read by two, its code audited by three at once — `stage-1/piece-24/SPEC.md` §9 and §10): the **[1l]** sentences of §2 D. It carries the two birth checks of the
+  subscription's review (H9, `work/Codex/2026-12-16 - MyClaw/Rapor.md`): later ways of earning join as another commission beside the deal, without these tables being built again.
 
 Not asked now: the order of the board's rows on these stages — `reorder/ORDER.md` stands as he approved it.
 
@@ -1785,6 +1788,7 @@ company database still stood is read as a duty of the company's first install.
 | 21 | what runs and the claim leave open **[1i]** (SPEC §7): a runner that renews for a dead seat keeps the part; the database ends a run, not a process; a claim whose answer was lost is a loss four looks later; a provider that is down burns a part's three losses; a ready part nobody can take raises nothing | 32 and 39 for the runner; 33 for the process, the standing part and its alert; 37 for the provider; the watcher, stage 2 |
 | 22 | what the desk leaves open **[1j]** (SPEC §7): it holds what was written, not what is true; a secret written there stays; a decision that comes or is withdrawn after a worker read its slice reaches it only if it asks again; on a part that needs hundreds most results are reached by pages; the budget and the lengths are starting values, unmeasured | 40 for what changed under a worker and for what is true; 38 for the outside words, the pages and the budget; 39 for the tool's answer; groups, stage 2 |
 | 23 | what memory leaves open **[1k]** (SPEC §6): the net catches what looks like a secret, not every one; whose private matter a sentence is, no code reads; a person's words stay until the erasure's door; a page of a list reads its whole scope; a fact he tells outside any job, his own correction of an entry and the nightly dream have no way in yet | 39 for what a seat is told is no memory; 35 for what he must see before he answers; the erasure's door; B87 |
+| 24 | what the birth leaves open **[1l]** (SPEC §6): that a mail is genuine, and which deal it belongs to; a tool given is a row and not a tool that works; only `normal` work is born; a subscriber's own buyers must not be learned as the subscriber's memory | 28 for the mail and the deal; the part that uses the tool, 39; stage 2 for the other two values; the subscription's own design, an office for each subscriber |
 
 ## 13. What the board's rows ask since the scan, and where each lands [1b]
 

@@ -1,0 +1,10 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ separation/without-the-bench.test.ts (95 tests) 1919ms
+
+ Test Files  1 passed (1)
+      Tests  95 passed (95)
+   Start at  03:16:47
+   Duration  2.29s (transform 186ms, setup 0ms, collect 258ms, tests 1.92s, environment 0ms, prepare 30ms)
+

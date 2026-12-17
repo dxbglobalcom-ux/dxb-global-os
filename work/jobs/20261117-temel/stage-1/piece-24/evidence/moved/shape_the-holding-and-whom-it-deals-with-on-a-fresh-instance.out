@@ -1,0 +1,13 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts (21 tests) 32236ms
+   ✓ piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client > fresh makes an instance: INSTANCE_UP, listed  29127ms
+   ✓ piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  941ms
+   ✓ piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client > down → INSTANCE_DOWN  1644ms
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  03:06:23
+   Duration  32.51s (transform 117ms, setup 0ms, collect 163ms, tests 32.24s, environment 0ms, prepare 30ms)
+

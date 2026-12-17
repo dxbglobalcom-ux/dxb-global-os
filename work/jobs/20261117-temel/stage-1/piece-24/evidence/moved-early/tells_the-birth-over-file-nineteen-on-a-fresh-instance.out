@@ -1,0 +1,21 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p24-red/foundation/tests
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.1 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.6 s
+ ✓ tells/the-birth-over-file-nineteen-on-a-fresh-instance.test.ts (3 tests) 33846ms
+   ✓ piece 24 — birth over a job, run, desk and accepted memory at file 19 > fresh instance, file 19 with its own doors and four logins  29006ms
+   ✓ piece 24 — birth over a job, run, desk and accepted memory at file 19 > B His own sign-in reaches the data service  2659ms
+   ✓ piece 24 — birth over a job, run, desk and accepted memory at file 19 > M 0020 keeps the live job, claim, evidence and memory, every earlier value and each sequence position  554ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  02:18:28
+   Duration  34.26s (transform 216ms, setup 0ms, collect 297ms, tests 33.85s, environment 0ms, prepare 33ms)
+

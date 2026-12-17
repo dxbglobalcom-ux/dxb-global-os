@@ -1,0 +1,13 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ workers/the-menu-and-the-register-on-a-fresh-instance.test.ts (16 tests) 31712ms
+   ✓ piece 18 — the menu and the register, on a fresh instance: the job types, the books and the key a job will use, what a book needs, and the models under their makers > fresh makes an instance: INSTANCE_UP, listed  28870ms
+   ✓ piece 18 — the menu and the register, on a fresh instance: the job types, the books and the key a job will use, what a book needs, and the models under their makers > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  945ms
+   ✓ piece 18 — the menu and the register, on a fresh instance: the job types, the books and the key a job will use, what a book needs, and the models under their makers > down → INSTANCE_DOWN  1490ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  02:48:50
+   Duration  31.98s (transform 120ms, setup 0ms, collect 165ms, tests 31.71s, environment 0ms, prepare 29ms)
+

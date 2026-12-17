@@ -1,0 +1,13 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ workers/who-works-on-a-fresh-instance.test.ts (25 tests) 32019ms
+   ✓ piece 18 — who works, on a fresh instance: the departments, the tools, the seat roles, the grants and their wall, the agents, and the key a part will use > fresh makes an instance: INSTANCE_UP, listed  29080ms
+   ✓ piece 18 — who works, on a fresh instance: the departments, the tools, the seat roles, the grants and their wall, the agents, and the key a part will use > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  938ms
+   ✓ piece 18 — who works, on a fresh instance: the departments, the tools, the seat roles, the grants and their wall, the agents, and the key a part will use > down → INSTANCE_DOWN  1532ms
+
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+   Start at  03:05:51
+   Duration  32.29s (transform 120ms, setup 0ms, collect 165ms, tests 32.02s, environment 0ms, prepare 30ms)
+

@@ -1,0 +1,53 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ desk/on-a-fresh-instance.test.ts (199 tests) 98661ms
+   ✓ piece 22 — the desk > Fresh instance  28984ms
+   ✓ piece 22 — the desk > Real chain and four logins  935ms
+   ✓ piece 22 — the desk > R headline — Unicode edges, controls, joined emoji and visibility  619ms
+   ✓ piece 22 — the desk > R place — Unicode edges, controls, joined emoji and visibility  669ms
+   ✓ piece 22 — the desk > R why — Unicode edges, controls, joined emoji and visibility  719ms
+   ✓ piece 22 — the desk > R body — Unicode edges, controls, joined emoji and visibility  358ms
+   ✓ piece 22 — the desk > R Read shapes, section vocabulary, optional pairs, counts, time and references  362ms
+   ✓ piece 22 — the desk > P Shape before isolation before actor before run lookup at all four doors  314ms
+   ✓ piece 22 — the desk > T Required words, part, body, closing and positive numbers by kind  638ms
+   ✓ piece 22 — the desk > T Arrays are all present, one-based, flat, aligned and name distinct inputs  760ms
+   ✓ piece 22 — the desk > T Shape, length, retry, references, worked part, force and uniqueness in order  412ms
+   ✓ piece 22 — the desk > T One request, one private look, rollback, retry and changed words  326ms
+   ✓ piece 22 — the desk > T A blocked send times out without losing the spec or inputs  378ms
+   ✓ piece 22 — the desk > S Each section on its own minimal desk  1308ms
+   ✓ piece 22 — the desk > S All fourteen sections in order, live lines, direct needs and inputs in spec order  350ms
+   ✓ piece 22 — the desk > S A result taken back keeps its outcome and loses standing everywhere  307ms
+   ✓ piece 22 — the desk > S An input pays for its own place and reason as well as the next input  424ms
+   ✓ piece 22 — the desk > S An older check yields exactly the room of the newest twenty-three  598ms
+   ✓ piece 22 — the desk > S Page two keeps entry 51 after another run closes 1 in note  740ms
+   ✓ piece 22 — the desk > S Empty desk, budget endpoints, invalid sections, cursors and entry numbers  694ms
+   ✓ piece 22 — the desk > S Fifty hidden handovers leave room for a decision and stay private after replacement  1016ms
+   ✓ piece 22 — the desk > D Same company, different clients  3230ms
+   ✓ piece 22 — the desk > D Different companies  3354ms
+   ✓ piece 22 — the desk > D Different jobs of one client  3447ms
+   ✓ piece 22 — the desk > D Company work beside a client's job  3562ms
+   ✓ piece 22 — the desk > E All four doors refuse an ended run or one no row holds  905ms
+   ✓ piece 22 — the desk > E Four doors refuse an open run whose job is cancelled  317ms
+   ✓ piece 22 — the desk > E Four doors refuse an open run whose job is failed  316ms
+   ✓ piece 22 — the desk > E Four doors refuse an open run from an earlier life before any sweep  320ms
+   ✓ piece 22 — the desk > E Four doors refuse suspension, job end precedes it and a restart precedes both  794ms
+   ✓ piece 22 — the desk > E A lost run cannot replay its request or replace its successor's result  1069ms
+   ✓ piece 22 — the desk > E Owner writes another service's live run, all four doors refuse it even after it ends  575ms
+   ✓ piece 22 — the desk > C Two writers, decision forty, alpha first, commit  346ms
+   ✓ piece 22 — the desk > C Two writers, decision forty, beta first, commit  361ms
+   ✓ piece 22 — the desk > C The only job held by a writer gives again at the bound, writer commit  1190ms
+   ✓ piece 22 — the desk > C The only job held by a writer gives again at the bound, writer rollback  1192ms
+   ✓ piece 22 — the desk > C Five writers and a sixth claiming, claim first, commit  393ms
+   ✓ piece 22 — the desk > C Five writers and a sixth claiming, claim first, rollback  403ms
+   ✓ piece 22 — the desk > C Five writers and a sixth claiming, write first, commit  379ms
+   ✓ piece 22 — the desk > C Five writers and a sixth claiming, write first, rollback  360ms
+   ✓ piece 22 — the desk > P Four real logins are refused at the schema, table or private function  2341ms
+   ✓ piece 22 — the desk > P Signed-in HTTP gets 403 42501 at each named function and table  3696ms
+   ✓ piece 22 — the desk > Instance down  1534ms
+
+ Test Files  1 passed (1)
+      Tests  199 passed (199)
+   Start at  02:45:28
+   Duration  99.05s (transform 206ms, setup 0ms, collect 281ms, tests 98.66s, environment 0ms, prepare 29ms)
+

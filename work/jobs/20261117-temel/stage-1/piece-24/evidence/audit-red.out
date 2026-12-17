@@ -1,0 +1,1763 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p24-red/foundation/tests
+
+ ❯ birth/on-a-fresh-instance.test.ts (141 tests | 50 failed) 54608ms
+   ✓ piece 24 — birth > Fresh instance  28325ms
+   ✓ piece 24 — birth > Real chain and four logins  947ms
+   ✓ piece 24 — birth > C1 Signed mail 67ms
+   ✓ piece 24 — birth > C1c Signing and speech after BEGIN use the wall clock 65ms
+   ✓ piece 24 — birth > C1b Mail sent before signing is born once the deal is signed 65ms
+   ✓ piece 24 — birth > C2 His commissioned order 61ms
+   × piece 24 — birth > C2b The CEO gives the order and the answering master acts on every birth event 73ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   ✓ piece 24 — birth > C3 His own work 53ms
+   ✓ piece 24 — birth > C4 Required and forbidden arguments  319ms
+   ✓ piece 24 — birth > C5 Text and list boundaries  340ms
+   ✓ piece 24 — birth > C5b Due years at the door follow UTC across local New Year 99ms
+   ✓ piece 24 — birth > C6 One refusal for every missing commission 159ms
+   ✓ piece 24 — birth > C7 Closed producers and tiers 98ms
+   × piece 24 — birth > C9 Invalid identity alone and before no_master / company 64ms
+     → os.job_open:: expected 'OS001' to be '22023' // Object.is equality
+   × piece 24 — birth > C9 Invalid identity alone and before no_master / job_type 48ms
+     → os.job_open:: expected 'OS001' to be '22023' // Object.is equality
+   × piece 24 — birth > C9 Invalid identity alone and before no_master / actor 64ms
+     → os.job_open:: expected 'OS001' to be '22023' // Object.is equality
+   × piece 24 — birth > C9 Invalid identity alone and before no_master / run 63ms
+     → os.job_open:: expected 'OS001' to be '22023' // Object.is equality
+   × piece 24 — birth > C9 Invalid identity alone and before no_master / service as agent 63ms
+     → os.job_open:: expected 'OS001' to be '22023' // Object.is equality
+   × piece 24 — birth > C9 Invalid identity alone and before no_master / agent as service 66ms
+     → os.job_open:: expected 'OS001' to be '22023' // Object.is equality
+   ✓ piece 24 — birth > C8 The first fault wins 178ms
+   ✓ piece 24 — birth > G1 Authority and use intervals 139ms
+   ✓ piece 24 — birth > G2 Relationship boundaries 105ms
+   ✓ piece 24 — birth > G3 Partner, erased contact and foreign source 76ms
+   ✓ piece 24 — birth > G4 A channel use has a scope 110ms
+   ✓ piece 24 — birth > G5 One accountant, two principals 85ms
+   ✓ piece 24 — birth > K2b The same message is again after cancelled 67ms
+   ✓ piece 24 — birth > K2b The same message is again after failed 68ms
+   ✓ piece 24 — birth > K3b His commissioned order compares headline, words, budget and assumptions separately 104ms
+   ✓ piece 24 — birth > K1 A mailbox counts once 188ms
+   ✓ piece 24 — birth > K1b Subscribers share an entrance and replay their own committed 42 96ms
+   ✓ piece 24 — birth > K2 Replay survives closure and reassignment 192ms
+   ✓ piece 24 — birth > K3 His order compares the first record  359ms
+   ✓ piece 24 — birth > K4 Bytes at the index boundary 92ms
+   ✓ piece 24 — birth > G12 A pending birth permits a concurrent change to contact_authorities 66ms
+   ✓ piece 24 — birth > G12 A pending birth permits a concurrent change to channel_uses 64ms
+   × piece 24 — birth > G12 A pending birth permits a concurrent change to contacts 12058ms
+     → canceling statement due to statement timeout
+   ✓ piece 24 — birth > K11 The numbering row precedes the deal / mail / commit 69ms
+   ✓ piece 24 — birth > K11 The numbering row precedes the deal / order / commit 65ms
+   ✓ piece 24 — birth > K5 A duplicate waits / commit 88ms
+   ✓ piece 24 — birth > K6 Three deliveries / commit 93ms
+   ✓ piece 24 — birth > K7 One mailbox, different clients / forward / commit 92ms
+   ✓ piece 24 — birth > K8 One deal, two messages / forward / commit 91ms
+   ✓ piece 24 — birth > K8 One deal, order and message / forward / commit 85ms
+   ✓ piece 24 — birth > G6 Same contact through two sources / forward / commit 88ms
+   ✓ piece 24 — birth > K9 Independent 42s / mailboxes / forward / commit 92ms
+   ✓ piece 24 — birth > K9 Independent 42s / subscribers / forward / commit 90ms
+   ✓ piece 24 — birth > K7 One mailbox, different clients / reverse / commit 92ms
+   ✓ piece 24 — birth > K8 One deal, two messages / reverse / commit 91ms
+   ✓ piece 24 — birth > K8 One deal, order and message / reverse / commit 87ms
+   ✓ piece 24 — birth > G6 Same contact through two sources / reverse / commit 91ms
+   ✓ piece 24 — birth > K9 Independent 42s / mailboxes / reverse / commit 92ms
+   ✓ piece 24 — birth > K9 Independent 42s / subscribers / reverse / commit 89ms
+   ✓ piece 24 — birth > G7 Read after the deal lock / contact_authorities / commit 66ms
+   ✓ piece 24 — birth > G7 Read after the deal lock / channel_uses / commit 64ms
+   ✓ piece 24 — birth > G7 Read after the deal lock / deals / commit 66ms
+   ✓ piece 24 — birth > G7 Read after the deal lock / contacts / commit 67ms
+   ✓ piece 24 — birth > G8 The end waits behind birth / commit 66ms
+   ✓ piece 24 — birth > K10 His repeated order waits / commit 91ms
+   ✓ piece 24 — birth > K11 The numbering row precedes the deal / mail / rollback 65ms
+   ✓ piece 24 — birth > K11 The numbering row precedes the deal / order / rollback 66ms
+   ✓ piece 24 — birth > K5 A duplicate waits / rollback 93ms
+   ✓ piece 24 — birth > K6 Three deliveries / rollback 101ms
+   ✓ piece 24 — birth > K7 One mailbox, different clients / forward / rollback 97ms
+   ✓ piece 24 — birth > K8 One deal, two messages / forward / rollback 96ms
+   ✓ piece 24 — birth > K8 One deal, order and message / forward / rollback 93ms
+   ✓ piece 24 — birth > G6 Same contact through two sources / forward / rollback 87ms
+   ✓ piece 24 — birth > K9 Independent 42s / mailboxes / forward / rollback 85ms
+   ✓ piece 24 — birth > K9 Independent 42s / subscribers / forward / rollback 90ms
+   ✓ piece 24 — birth > K7 One mailbox, different clients / reverse / rollback 99ms
+   ✓ piece 24 — birth > K8 One deal, two messages / reverse / rollback 99ms
+   ✓ piece 24 — birth > K8 One deal, order and message / reverse / rollback 94ms
+   ✓ piece 24 — birth > G6 Same contact through two sources / reverse / rollback 86ms
+   ✓ piece 24 — birth > K9 Independent 42s / mailboxes / reverse / rollback 87ms
+   ✓ piece 24 — birth > K9 Independent 42s / subscribers / reverse / rollback 89ms
+   ✓ piece 24 — birth > G7 Read after the deal lock / contact_authorities / rollback 79ms
+   ✓ piece 24 — birth > G7 Read after the deal lock / channel_uses / rollback 80ms
+   ✓ piece 24 — birth > G7 Read after the deal lock / deals / rollback 80ms
+   ✓ piece 24 — birth > G7 Read after the deal lock / contacts / rollback 76ms
+   ✓ piece 24 — birth > G8 The end waits behind birth / rollback 58ms
+   ✓ piece 24 — birth > K10 His repeated order waits / rollback 95ms
+   × piece 24 — birth > G9 Publication before the deal lock clears gives the new policy 67ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — birth > G10b A birth commits before the pending publication and keeps the old policy 38ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — birth > G10 Publication at the job insert leaves the old policy 66ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — birth > G11 No mixed policy across a wait on contact principal 66ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — birth > G11 No mixed policy across a wait on books 64ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — birth > G11 No mixed policy across a wait on job_type_parts 63ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   ✓ piece 24 — birth > W4 Server termination before COMMIT leaves nothing and redelivery is born 206ms
+   ✓ piece 24 — birth > W5 Commit with an unread birth reply survives disconnect and redelivery is again 96ms
+   × piece 24 — birth > W1 Rollback after principals / new.kind='external' 42ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — birth > W1 Rollback after jobs / new.status='received' 43ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — birth > W1 Rollback after job_births / true 40ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — birth > W1 Rollback after events / new.type='job.opened' 38ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — birth > W1 Rollback after events / new.type='part.opened' 41ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — birth > W1 Rollback after desk_entries / new.number=1 40ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — birth > W1 Rollback after desk_entries / new.number=2 43ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — birth > W1 Rollback after desk_entries / new.number=3 38ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — birth > W1 Rollback after desk_entries / new.number=4 41ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — birth > W1 Rollback after desk_entries / new.number=5 41ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — birth > W1 Rollback after desk_entries / new.number=6 41ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — birth > W1 Rollback after parts / new.cap=3 41ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — birth > W1 Rollback after parts / new.cap=4 39ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — birth > W1 Rollback after parts / new.cap=2 43ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — birth > W1 Rollback after part_dependencies / true 39ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — birth > W1 Rollback after parts / new.status='ready' 40ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — birth > W1 Rollback after jobs / new.status='routed' 41ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — birth > W1 Rollback after jobs / new.status='waiting' 38ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — birth > W1 Rollback after alerts / true 40ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   ✓ piece 24 — birth > W2 Company send / 55P03 58ms
+   ✓ piece 24 — birth > W2 Company send / 57014 84ms
+   ✓ piece 24 — birth > W2 Company send / 40001 87ms
+   ✓ piece 24 — birth > W2 Company send / 40P01 87ms
+   ✓ piece 24 — birth > W3 A failed job send has its own field 57ms
+   ✓ piece 24 — birth > P1 Three places to delivery 105ms
+   × piece 24 — birth > P2 Shape, seat and owner 82ms
+     → os.fn_part_open:: expected '42883' to be '22023' // Object.is equality
+   × piece 24 — birth > P3 Foreign and broken needs 91ms
+     → os.fn_part_open: part.no_such_need:: expected '42883' to be 'OS001' // Object.is equality
+   ✓ piece 24 — birth > P4 Missing master or parts 151ms
+   ✓ piece 24 — birth > P5 Load across types, then agent id 83ms
+   ✓ piece 24 — birth > P5 Master load / received 61ms
+   ✓ piece 24 — birth > P5 Master load / routed 66ms
+   ✓ piece 24 — birth > P5 Master load / working 67ms
+   ✓ piece 24 — birth > P5 Master load / waiting 70ms
+   ✓ piece 24 — birth > P5 Master load / delivered 81ms
+   ✓ piece 24 — birth > P5 Master load / closed 84ms
+   ✓ piece 24 — birth > P5 Master load / cancelled 66ms
+   ✓ piece 24 — birth > P5 Master load / failed 73ms
+   × piece 24 — birth > P7 The class check waits past the plan for the new merge 78ms
+     → function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 24 — birth > P7 Three designs, merge, class check and delivery 80ms
+     → function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 24 — birth > P8 Two waiting parts retain their events and attempts 72ms
+     → function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 24 — birth > P9 Before rejects an empty, repeated, null or nested target before isolation 53ms
+     → function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 24 — birth > P9 Before refuses a part that is ready 86ms
+     → os.fn_part_open: part.not_waiting:: expected '42883' to be 'OS001' // Object.is equality
+   × piece 24 — birth > P9 Before refuses a part that is working 97ms
+     → os.fn_part_open: part.not_waiting:: expected '42883' to be 'OS001' // Object.is equality
+   × piece 24 — birth > P9 Before refuses a part that is done 100ms
+     → os.fn_part_open: part.not_waiting:: expected '42883' to be 'OS001' // Object.is equality
+   × piece 24 — birth > P9 Before refuses a part that is failed 98ms
+     → os.fn_part_open: part.not_waiting:: expected '42883' to be 'OS001' // Object.is equality
+   × piece 24 — birth > P9 Before refuses a part that is blocked 51ms
+     → function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 24 — birth > P9 Before refuses a missing part and a waiting part of another job 64ms
+     → function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 24 — birth > P10 Before refuses a circle through 0 other parts 50ms
+     → function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 24 — birth > P10 Before refuses a circle through 2 other parts 52ms
+     → function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 24 — birth > P10 Broken need, missing target, nonwaiting target, circle in that order 52ms
+     → function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 24 — birth > P6 The opening holds the job / commit 82ms
+     → os.fn_part_open: part.job_ended:: expected '42883' to be 'OS001' // Object.is equality
+   × piece 24 — birth > P6 The opening holds the job / rollback 61ms
+     → function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   ✓ piece 24 — birth > Instance down  1613ms
+ ❯ birth/needs-on-a-fresh-instance.test.ts (48 tests | 44 failed) 33072ms
+   ✓ piece 24 — needs > Fresh instance  28720ms
+   ✓ piece 24 — needs > Real chain and four logins  926ms
+   × piece 24 — needs > N1 Sweep needs a principal but no engine life 57ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N2 The named role lacks one of two 35ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N3 Checker equipped, master missing 40ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N4 Nobody equipped, first by id and total 36ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N4b The lower tool id breaks a seat tie 39ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N4c The lower seat id wins even with the higher tool id 40ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N5 Working from routed and every wait 35ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N5b Restoring a tool resumes only need and keeps the approval gate shut 35ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N6 Tool withdrawn / routed 37ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N6 Tool withdrawn / resumed 35ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N6 Tool withdrawn / between parts 37ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N6 Tool withdrawn / open run 36ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N7 One move, skip the held job and say again 35ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N8 A claim rereads after the job lock / commit 36ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N9 Tool lost at the claim's insert / commit 34ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N10 Sweep rechecks the locked candidate / commit 34ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N8 A claim rereads after the job lock / rollback 36ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N9 Tool lost at the claim's insert / rollback 32ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N10 Sweep rechecks the locked candidate / rollback 34ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N14 A book inserted with a written transaction number / later 49ms
+     → expected { …(24) } to deeply equal { …(24) }
+   × piece 24 — needs > N14 A book inserted with a written transaction number / earlier 43ms
+     → expected { …(24) } to deeply equal { …(24) }
+   ✓ piece 24 — needs > N14 A book inserted with a written transaction number / own 35ms
+   × piece 24 — needs > N15 The signing guard refuses a machine tool for an unwalled seat 36ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N16 A signed need survives a change with the grants and then holds the job / wall first 39ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N16 A signed need survives a change with the grants and then holds the job / reach first 40ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N11 Signature survives savepoints and rewrites 33ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N12 A later transaction cannot extend a signed list 42ms
+     → expected { …(19) } to match object { code: '23001', …(1) }
+(17 matching properties omitted from actual)
+   × piece 24 — needs > N13 Independent signing / signing first / commit 38ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N13 Independent signing / birth first / commit 58ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N13 Independent signing / signing first / rollback 38ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N13 Independent signing / birth first / rollback 56ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N20 Retired tool cannot hold delivery / all done 33ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N20 Retired tool cannot hold delivery / optional failed 32ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N21 Finished work can resume without the tool / release 36ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N21 Finished work can resume without the tool / approval 33ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N21 Finished work can resume without the tool / choice 33ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N21 Finished work can resume without the tool / ruling 33ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N22 A single open part still holds the job / waiting 34ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N22 A single open part still holds the job / ready 32ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N22 A single open part still holds the job / blocked 33ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N23 The last run ends during a need wait and the next sweep resumes 34ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N24 Grant between sweep and wait leaves zero lacking, then resumes 33ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N25 Withdrawal between sweep and resume loses only the grant 32ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N26 Withdrawal at the claim event bars the next part / routed 34ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   × piece 24 — needs > N26 Withdrawal at the claim event bars the next part / working 33ms
+     → null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+   ✓ piece 24 — needs > Instance down  1533ms
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 27.7 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 27.7 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 27.6 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 27.7 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.2 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 27.9 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+ ❯ birth/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts (5 tests | 4 failed) 151263ms
+   ✓ piece 24 — file 0020 over the populated chain > T 0020 preserves standing identities, the account, book and job  30292ms
+   × piece 24 — file 0020 over the populated chain > T 0020 waits first at books for a signer with a need 30242ms
+     → expected [ 'book_tools' ] to deeply equal []
+   × piece 24 — file 0020 over the populated chain > T A signer with a need waits at books behind 0020 locking book_tools 29997ms
+     → expected [] to deeply equal [ 'books' ]
+   × piece 24 — file 0020 over the populated chain > T 0020 waits first at books for a signer without a need 30266ms
+     → expected [ 'book_tools' ] to deeply equal []
+   × piece 24 — file 0020 over the populated chain > T A signer without a need waits at books behind 0020 locking book_tools 30465ms
+     → expected [] to deeply equal [ 'books' ]
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.4 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.1 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ❯ birth/desk-on-a-fresh-instance.test.ts (19 tests | 4 failed) 36298ms
+   ✓ piece 24 — the first desk > Fresh instance  28485ms
+   ✓ piece 24 — the first desk > Real chain and four logins  917ms
+   ✓ piece 24 — the first desk > B His own sign-in reaches the data service  2656ms
+   ✓ piece 24 — the first desk > D1 Giver bytes, empty terms fields and the empty client card 86ms
+   ✓ piece 24 — the first desk > D2 UTC microseconds and literal terms from a deal and an internal order in two zones 120ms
+   × piece 24 — the first desk > D3 A worker cannot write or replace the brief, terms or card 47ms
+     → function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   ✓ piece 24 — the first desk > D4 The inner writer has no second length ceiling for terms and card 69ms
+   ✓ piece 24 — the first desk > D6b Names stop at the first that cannot fit even if the next one fits 161ms
+   ✓ piece 24 — the first desk > D5 Three mirrored clients keep only their own accepted words at birth while recall moves on  389ms
+   ✓ piece 24 — the first desk > D6 Five front kinds and 51 names in byte order under both limits  498ms
+   ✓ piece 24 — the first desk > D7 Six-character JSON escapes leave every omitted front body named 119ms
+   ✓ piece 24 — the first desk > D8c The longest terms withheld at 20000 open by the number beside their headline 142ms
+   ✓ piece 24 — the first desk > D8 The longest spec and front reach the first slice beside 200000 characters at 20000 171ms
+   ✓ piece 24 — the first desk > D8b An 8000-character card reaches the first slice beside the longest spec and 8001 drops the last body 190ms
+   × piece 24 — the first desk > D9 Terms and card in each page, all, openings and spec inputs with recorded costs 138ms
+     → function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   ✓ piece 24 — the first desk > D10 Empty client card and absent internal card have different slices and costs 107ms
+   × piece 24 — the first desk > D11 The 69 sheltered rows include exactly the newest 23 checks at the limit 204ms
+     → function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 24 — the first desk > D11b An older desk without card or terms shelters the newest 23 of 25 check notes 40ms
+     → function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+   ✓ piece 24 — the first desk > Instance down  1542ms
+ ❯ birth/tables-on-a-fresh-instance.test.ts (18 tests | 6 failed) 34014ms
+   ✓ piece 24 — the tables and the grants > Fresh instance  28847ms
+   ✓ piece 24 — the tables and the grants > Real chain and four logins  938ms
+   ✓ piece 24 — the tables and the grants > C Each subset of the seven outside fields on both paths  979ms
+   ✓ piece 24 — the tables and the grants > C The birth binds the job, client, work, deal, giver, authority, use and source 184ms
+   ✓ piece 24 — the tables and the grants > T The birth checks the key in bytes, digest, finite instants and their order 107ms
+   ✓ piece 24 — the tables and the grants > T Deal scope, words, tiers, due years and finite signing interval 129ms
+   ✓ piece 24 — the tables and the grants > G External means one contact and nothing else 88ms
+   ✓ piece 24 — the tables and the grants > T The account and a subscriber name have separate scopes 96ms
+   ✓ piece 24 — the tables and the grants > T Type parts and their earlier places obey the named checks and keys 177ms
+   × piece 24 — the tables and the grants > T Book needs bind three ids and permit both legal walls in the signing transaction 49ms
+     → insert into os.book_tools (book_id, seat_role_id, tool_id) values ($1, $2, $3) null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint: expected '23502' to be '23503' // Object.is equality
+   ✓ piece 24 — the tables and the grants > T First terms and card are unique, runless, with a body required for terms 124ms
+   ✓ piece 24 — the tables and the grants > T Fixed deals, contacts and channels, kept deals, sources and births 244ms
+   × piece 24 — the tables and the grants > T Columns, generated fields, guard operations and new event words 36ms
+     → expected [ 'book_tools.book_id:uuid', …(53) ] to deeply equal [ 'book_tools.book_id:uuid', …(51) ]
+   × piece 24 — the tables and the grants > T Ordered primary, unique and foreign keys, delete restrictions and the open jobs index 34ms
+     → expected [ …(40) ] to deeply equal [ …(40) ]
+   × piece 24 — the tables and the grants > T No new check answers unknown on any combination of empty columns 47ms
+     → column "seat_role_wall" does not exist
+   × piece 24 — the tables and the grants > T Six signatures, answer columns, direct grants and effective rights 33ms
+     → expected [ 'fn_book_signed() trigger', …(5) ] to deeply equal [ 'fn_book_signed() trigger', …(5) ]
+   × piece 24 — the tables and the grants > T Four real logins cannot read the tables or call a private door 148ms
+     → select * from os.fn_part_open($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist: expected '42883' to be '42501' // Object.is equality
+   ✓ piece 24 — the tables and the grants > Instance down  1529ms
+ ✓ birth/without-the-bench.test.ts (14 tests) 780ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 108 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  birth/desk-on-a-fresh-instance.test.ts > piece 24 — the first desk > D3 A worker cannot write or replace the brief, terms or card
+error: function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ opened birth/fixtures/part-opening.ts:15:32
+ ❯ olderDesk birth/fixtures/desk.ts:28:3
+ ❯ birth/cases/desk.ts:62:22
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/108]⎯
+
+ FAIL  birth/desk-on-a-fresh-instance.test.ts > piece 24 — the first desk > D9 Terms and card in each page, all, openings and spec inputs with recorded costs
+error: function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ opened birth/fixtures/part-opening.ts:15:32
+ ❯ pages birth/cases/desk-slices.ts:97:16
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/108]⎯
+
+ FAIL  birth/desk-on-a-fresh-instance.test.ts > piece 24 — the first desk > D11 The 69 sheltered rows include exactly the newest 23 checks at the limit
+error: function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ opened birth/fixtures/part-opening.ts:15:32
+ ❯ checks birth/cases/desk-slices.ts:139:18
+ ❯ full birth/cases/desk-slices.ts:162:3
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/108]⎯
+
+ FAIL  birth/desk-on-a-fresh-instance.test.ts > piece 24 — the first desk > D11b An older desk without card or terms shelters the newest 23 of 25 check notes
+error: function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ opened birth/fixtures/part-opening.ts:15:32
+ ❯ olderDesk birth/fixtures/desk.ts:28:3
+ ❯ older birth/cases/desk-slices.ts:192:13
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N1 Sweep needs a principal but no engine life
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ version birth/fixtures/work.ts:24:31
+     22|   try {
+     23|     await bookRow(w, id, number);
+     24|     for (const seat of seats) await w.owner.query(...need(w, id, seat)…
+       |                               ^
+     25|     await w.owner.query("commit");
+     26|   } finally { await w.owner.query("rollback"); }
+ ❯ birth/cases/needs.ts:62:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N2 The named role lacks one of two
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ version birth/fixtures/work.ts:24:31
+     22|   try {
+     23|     await bookRow(w, id, number);
+     24|     for (const seat of seats) await w.owner.query(...need(w, id, seat)…
+       |                               ^
+     25|     await w.owner.query("commit");
+     26|   } finally { await w.owner.query("rollback"); }
+ ❯ birth/cases/needs.ts:72:18
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N3 Checker equipped, master missing
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ version birth/fixtures/work.ts:24:31
+     22|   try {
+     23|     await bookRow(w, id, number);
+     24|     for (const seat of seats) await w.owner.query(...need(w, id, seat)…
+       |                               ^
+     25|     await w.owner.query("commit");
+     26|   } finally { await w.owner.query("rollback"); }
+ ❯ birth/cases/needs.ts:93:21
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N4 Nobody equipped, first by id and total
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ version birth/fixtures/work.ts:24:31
+     22|   try {
+     23|     await bookRow(w, id, number);
+     24|     for (const seat of seats) await w.owner.query(...need(w, id, seat)…
+       |                               ^
+     25|     await w.owner.query("commit");
+     26|   } finally { await w.owner.query("rollback"); }
+ ❯ birth/cases/needs.ts:109:18
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N4b The lower tool id breaks a seat tie
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ twoTools birth/cases/needs.ts:129:82
+    127|       const higher = need(w, book, w.seat, high);
+    128|       // Insert the expected winner last in both orderings.
+    129|       for (const q of secondSeat === w.seat ? [higher, lower] : [lower…
+       |                                                                                  ^
+    130|       await w.owner.query("commit");
+    131|     } finally { await w.owner.query("rollback"); }
+ ❯ birth/cases/needs.ts:136:17
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N4c The lower seat id wins even with the higher tool id
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ twoTools birth/cases/needs.ts:129:82
+    127|       const higher = need(w, book, w.seat, high);
+    128|       // Insert the expected winner last in both orderings.
+    129|       for (const q of secondSeat === w.seat ? [higher, lower] : [lower…
+       |                                                                                  ^
+    130|       await w.owner.query("commit");
+    131|     } finally { await w.owner.query("rollback"); }
+ ❯ birth/cases/needs.ts:143:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N5 Working from routed and every wait
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ version birth/fixtures/work.ts:24:31
+     22|   try {
+     23|     await bookRow(w, id, number);
+     24|     for (const seat of seats) await w.owner.query(...need(w, id, seat)…
+       |                               ^
+     25|     await w.owner.query("commit");
+     26|   } finally { await w.owner.query("rollback"); }
+ ❯ deniedMoves birth/cases/needs.ts:148:18
+ ❯ birth/cases/needs.ts:174:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N5b Restoring a tool resumes only need and keeps the approval gate shut
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ version birth/fixtures/work.ts:24:31
+     22|   try {
+     23|     await bookRow(w, id, number);
+     24|     for (const seat of seats) await w.owner.query(...need(w, id, seat)…
+       |                               ^
+     25|     await w.owner.query("commit");
+     26|   } finally { await w.owner.query("rollback"); }
+ ❯ deniedMoves birth/cases/needs.ts:148:18
+ ❯ birth/cases/needs.ts:178:37
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N6 Tool withdrawn / routed
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N6 Tool withdrawn / resumed
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N6 Tool withdrawn / between parts
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N6 Tool withdrawn / open run
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ version birth/fixtures/work.ts:24:31
+     22|   try {
+     23|     await bookRow(w, id, number);
+     24|     for (const seat of seats) await w.owner.query(...need(w, id, seat)…
+       |                               ^
+     25|     await w.owner.query("commit");
+     26|   } finally { await w.owner.query("rollback"); }
+ ❯ birth/cases/needs.ts:191:7
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N7 One move, skip the held job and say again
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ version birth/fixtures/work.ts:24:31
+     22|   try {
+     23|     await bookRow(w, id, number);
+     24|     for (const seat of seats) await w.owner.query(...need(w, id, seat)…
+       |                               ^
+     25|     await w.owner.query("commit");
+     26|   } finally { await w.owner.query("rollback"); }
+ ❯ birth/cases/needs.ts:221:18
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N8 A claim rereads after the job lock / commit
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N8 A claim rereads after the job lock / rollback
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ version birth/fixtures/work.ts:24:31
+     22|   try {
+     23|     await bookRow(w, id, number);
+     24|     for (const seat of seats) await w.owner.query(...need(w, id, seat)…
+       |                               ^
+     25|     await w.owner.query("commit");
+     26|   } finally { await w.owner.query("rollback"); }
+ ❯ birth/cases/needs.ts:252:7
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N9 Tool lost at the claim's insert / commit
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N9 Tool lost at the claim's insert / rollback
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ version birth/fixtures/work.ts:24:31
+     22|   try {
+     23|     await bookRow(w, id, number);
+     24|     for (const seat of seats) await w.owner.query(...need(w, id, seat)…
+       |                               ^
+     25|     await w.owner.query("commit");
+     26|   } finally { await w.owner.query("rollback"); }
+ ❯ birth/cases/needs.ts:268:7
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N10 Sweep rechecks the locked candidate / commit
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N10 Sweep rechecks the locked candidate / rollback
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ version birth/fixtures/work.ts:24:31
+     22|   try {
+     23|     await bookRow(w, id, number);
+     24|     for (const seat of seats) await w.owner.query(...need(w, id, seat)…
+       |                               ^
+     25|     await w.owner.query("commit");
+     26|   } finally { await w.owner.query("rollback"); }
+ ❯ birth/cases/needs.ts:290:20
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N14 A book inserted with a written transaction number / later
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N14 A book inserted with a written transaction number / earlier
+AssertionError: expected { …(24) } to deeply equal { …(24) }
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  {
+    "alerts": null,
+    "book_tools": null,
+-   "books": "559004168e8dc44bf8aa5d1d89e600f3",
++   "books": "d7c1c4393d01120ced65d9175c003e49",
+    "desk_entries": null,
+    "desk_inputs": null,
+    "desk_reads": null,
+    "engines": "baf0fa5c36af9921332110ac4c1ceffd",
+    "events": null,
+
+ ❯ unchanged birth/fixtures/scene.ts:202:39
+    200|   const before = await snapshot(w);
+    201|   try { return await act(); }
+    202|   finally { expect(await snapshot(w)).toEqual(before); }
+       |                                       ^
+    203| }
+    204| export async function deny(w: Stage, q: ReturnType<typeof call>, rule:…
+ ❯ birth/cases/signing.ts:36:23
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N15 The signing guard refuses a machine tool for an unwalled seat
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ birth/cases/signing.ts:48:7
+     46|     await transaction(w.owner, async () => {
+     47|       await bookRow(w, book, 2);
+     48|       await w.owner.query(...need(w, book, w.seat, tool));
+       |       ^
+     49|       await w.owner.query(...need(w, book, w.otherSeat));
+     50|       const error = await unchanged(w, () => rejected(w.owner, need(w,…
+ ❯ transaction memory/fixtures/doors.ts:146:16
+ ❯ birth/cases/signing.ts:46:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N16 A signed need survives a change with the grants and then holds the job / wall first
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N16 A signed need survives a change with the grants and then holds the job / reach first
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ version birth/fixtures/work.ts:24:31
+     22|   try {
+     23|     await bookRow(w, id, number);
+     24|     for (const seat of seats) await w.owner.query(...need(w, id, seat)…
+       |                               ^
+     25|     await w.owner.query("commit");
+     26|   } finally { await w.owner.query("rollback"); }
+ ❯ birth/cases/signing.ts:60:20
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N11 Signature survives savepoints and rewrites
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ birth/cases/signing.ts:93:7
+     91|       const { xid } = await one(w.owner, "select pg_current_xact_id():…
+     92|       await bookRow(w, id, 2);
+     93|       await w.owner.query(...need(w, id, w.seat));
+       |       ^
+     94|       await w.owner.query("savepoint signing");
+     95|       await w.owner.query(...need(w, id, w.otherSeat));
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N12 A later transaction cannot extend a signed list
+AssertionError: expected { …(19) } to match object { code: '23001', …(1) }
+(17 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "code": "23001",
+-   "message": StringMatching /^os\.fn_book_signed: \S/,
++   "code": "23502",
++   "message": "null value in column \"seat_role_wall\" of relation \"book_tools\" violates not-null constraint",
+  }
+
+ ❯ closed birth/cases/signing.ts:10:15
+      8| async function closed(w: Scene, book: string, seat: string) {
+      9|   const err = await unchanged(w, () => rejected(w.owner, need(w, book,…
+     10|   expect(err).toMatchObject({ code: "23001", message: expect.stringMat…
+       |               ^
+     11| }
+     12| 
+ ❯ birth/cases/signing.ts:115:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N13 Independent signing / signing first / commit
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N13 Independent signing / signing first / rollback
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ sign birth/cases/signing.ts:152:13
+    150|             await writer.query("begin");
+    151|             await bookRow({ ...w, owner: writer }, book, 2);
+    152|             await writer.query(...need(w, book, w.otherSeat));
+       |             ^
+    153|           };
+    154|           if (signingFirst) await sign();
+ ❯ birth/cases/signing.ts:154:29
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/cases/signing.ts:146:9
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N13 Independent signing / birth first / commit
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N13 Independent signing / birth first / rollback
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ sign birth/cases/signing.ts:152:13
+    150|             await writer.query("begin");
+    151|             await bookRow({ ...w, owner: writer }, book, 2);
+    152|             await writer.query(...need(w, book, w.otherSeat));
+       |             ^
+    153|           };
+    154|           if (signingFirst) await sign();
+ ❯ birth/cases/signing.ts:159:13
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/cases/signing.ts:146:9
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N20 Retired tool cannot hold delivery / all done
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N20 Retired tool cannot hold delivery / optional failed
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ version birth/fixtures/work.ts:24:31
+     22|   try {
+     23|     await bookRow(w, id, number);
+     24|     for (const seat of seats) await w.owner.query(...need(w, id, seat)…
+       |                               ^
+     25|     await w.owner.query("commit");
+     26|   } finally { await w.owner.query("rollback"); }
+ ❯ completed birth/cases/needs-finished.ts:8:16
+ ❯ birth/cases/needs-finished.ts:29:29
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N21 Finished work can resume without the tool / release
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N21 Finished work can resume without the tool / approval
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N21 Finished work can resume without the tool / choice
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N21 Finished work can resume without the tool / ruling
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ version birth/fixtures/work.ts:24:31
+     22|   try {
+     23|     await bookRow(w, id, number);
+     24|     for (const seat of seats) await w.owner.query(...need(w, id, seat)…
+       |                               ^
+     25|     await w.owner.query("commit");
+     26|   } finally { await w.owner.query("rollback"); }
+ ❯ completed birth/cases/needs-finished.ts:8:16
+ ❯ birth/cases/needs-finished.ts:39:29
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N22 A single open part still holds the job / waiting
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N22 A single open part still holds the job / ready
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N22 A single open part still holds the job / blocked
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ version birth/fixtures/work.ts:24:31
+     22|   try {
+     23|     await bookRow(w, id, number);
+     24|     for (const seat of seats) await w.owner.query(...need(w, id, seat)…
+       |                               ^
+     25|     await w.owner.query("commit");
+     26|   } finally { await w.owner.query("rollback"); }
+ ❯ birth/cases/needs-finished.ts:53:20
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N23 The last run ends during a need wait and the next sweep resumes
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ version birth/fixtures/work.ts:24:31
+     22|   try {
+     23|     await bookRow(w, id, number);
+     24|     for (const seat of seats) await w.owner.query(...need(w, id, seat)…
+       |                               ^
+     25|     await w.owner.query("commit");
+     26|   } finally { await w.owner.query("rollback"); }
+ ❯ birth/cases/needs-finished.ts:75:18
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N24 Grant between sweep and wait leaves zero lacking, then resumes
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ version birth/fixtures/work.ts:24:31
+     22|   try {
+     23|     await bookRow(w, id, number);
+     24|     for (const seat of seats) await w.owner.query(...need(w, id, seat)…
+       |                               ^
+     25|     await w.owner.query("commit");
+     26|   } finally { await w.owner.query("rollback"); }
+ ❯ birth/cases/needs-races.ts:57:18
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N25 Withdrawal between sweep and resume loses only the grant
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ version birth/fixtures/work.ts:24:31
+     22|   try {
+     23|     await bookRow(w, id, number);
+     24|     for (const seat of seats) await w.owner.query(...need(w, id, seat)…
+       |                               ^
+     25|     await w.owner.query("commit");
+     26|   } finally { await w.owner.query("rollback"); }
+ ❯ birth/cases/needs-races.ts:73:18
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/108]⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N26 Withdrawal at the claim event bars the next part / routed
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N26 Withdrawal at the claim event bars the next part / working
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ version birth/fixtures/work.ts:24:31
+     22|   try {
+     23|     await bookRow(w, id, number);
+     24|     for (const seat of seats) await w.owner.query(...need(w, id, seat)…
+       |                               ^
+     25|     await w.owner.query("commit");
+     26|   } finally { await w.owner.query("rollback"); }
+ ❯ birth/cases/needs-races.ts:93:20
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/108]⎯
+
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > C2b The CEO gives the order and the answering master acts on every birth event
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ version birth/fixtures/work.ts:24:31
+     22|   try {
+     23|     await bookRow(w, id, number);
+     24|     for (const seat of seats) await w.owner.query(...need(w, id, seat)…
+       |                               ^
+     25|     await w.owner.query("commit");
+     26|   } finally { await w.owner.query("rollback"); }
+ ❯ birth/cases/commission.ts:82:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/108]⎯
+
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > C9 Invalid identity alone and before no_master / company
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > C9 Invalid identity alone and before no_master / actor
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > C9 Invalid identity alone and before no_master / run
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > C9 Invalid identity alone and before no_master / service as agent
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > C9 Invalid identity alone and before no_master / agent as service
+AssertionError: os.job_open:: expected 'OS001' to be '22023' // Object.is equality
+
+Expected: "22023"
+Received: "OS001"
+
+ ❯ refusal memory/fixtures/doors.ts:107:31
+    105|   const code = ["22023", "42501"].includes(rule) ? rule : "OS001";
+    106|   const prefix = "os." + door + ":" + (code === "OS001" ? " " + rule +…
+    107|   expect(fields.code, prefix).toBe(code);
+       |                               ^
+    108|   const message = String(fields.message);
+    109|   expect(message.startsWith(prefix) && message.slice(prefix.length).tr…
+ ❯ deny birth/fixtures/scene.ts:206:10
+ ❯ birth/cases/commission.ts:197:7
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/108]⎯
+
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > C9 Invalid identity alone and before no_master / job_type
+AssertionError: os.job_open:: expected 'OS001' to be '22023' // Object.is equality
+
+Expected: "22023"
+Received: "OS001"
+
+ ❯ refusal memory/fixtures/doors.ts:107:31
+    105|   const code = ["22023", "42501"].includes(rule) ? rule : "OS001";
+    106|   const prefix = "os." + door + ":" + (code === "OS001" ? " " + rule +…
+    107|   expect(fields.code, prefix).toBe(code);
+       |                               ^
+    108|   const message = String(fields.message);
+    109|   expect(message.startsWith(prefix) && message.slice(prefix.length).tr…
+ ❯ deny birth/fixtures/scene.ts:206:10
+ ❯ birth/cases/commission.ts:194:7
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/108]⎯
+
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > G12 A pending birth permits a concurrent change to contacts
+error: canceling statement due to statement timeout
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ birth/cases/together.ts:82:9
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/cases/together.ts:74:7
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/108]⎯
+
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > G9 Publication before the deal lock clears gives the new policy
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ publish birth/cases/publication.ts:10:11
+      8| async function publish(w: Scene, book: string) {
+      9|   await bookRow(w, book, 2);
+     10|   expect((await w.owner.query(...need(w, book, w.otherSeat))).rowCount…
+       |           ^
+     11|   await first(w, { place: 2, kind: "check", origin: "class", rule: "qu…
+     12|   await put(w, "job_type_part_needs", { job_type_id: w.type, place: 2,…
+ ❯ together desk/fixtures/barrier.ts:56:17
+ ❯ meet desk/fixtures/barrier.ts:69:20
+ ❯ birth/cases/publication.ts:40:19
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/cases/publication.ts:37:5
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/108]⎯
+
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > G10b A birth commits before the pending publication and keeps the old policy
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ publish birth/cases/publication.ts:10:11
+      8| async function publish(w: Scene, book: string) {
+      9|   await bookRow(w, book, 2);
+     10|   expect((await w.owner.query(...need(w, book, w.otherSeat))).rowCount…
+       |           ^
+     11|   await first(w, { place: 2, kind: "check", origin: "class", rule: "qu…
+     12|   await put(w, "job_type_part_needs", { job_type_id: w.type, place: 2,…
+ ❯ birth/cases/publication.ts:49:7
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/cases/publication.ts:47:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/108]⎯
+
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > G10 Publication at the job insert leaves the old policy
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > G11 No mixed policy across a wait on contact principal
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > G11 No mixed policy across a wait on books
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > G11 No mixed policy across a wait on job_type_parts
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ publish birth/cases/publication.ts:10:11
+      8| async function publish(w: Scene, book: string) {
+      9|   await bookRow(w, book, 2);
+     10|   expect((await w.owner.query(...need(w, book, w.otherSeat))).rowCount…
+       |           ^
+     11|   await first(w, { place: 2, kind: "check", origin: "class", rule: "qu…
+     12|   await put(w, "job_type_part_needs", { job_type_id: w.type, place: 2,…
+ ❯ birth/cases/publication.ts:83:11
+ ❯ together desk/fixtures/barrier.ts:56:17
+ ❯ meet desk/fixtures/barrier.ts:69:20
+ ❯ birth/cases/publication.ts:78:21
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/cases/publication.ts:64:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/108]⎯
+
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > W1 Rollback after principals / new.kind='external'
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > W1 Rollback after jobs / new.status='received'
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > W1 Rollback after job_births / true
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > W1 Rollback after events / new.type='job.opened'
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > W1 Rollback after events / new.type='part.opened'
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > W1 Rollback after desk_entries / new.number=1
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > W1 Rollback after desk_entries / new.number=2
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > W1 Rollback after desk_entries / new.number=3
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > W1 Rollback after desk_entries / new.number=4
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > W1 Rollback after desk_entries / new.number=5
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > W1 Rollback after desk_entries / new.number=6
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > W1 Rollback after parts / new.cap=3
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > W1 Rollback after parts / new.cap=4
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > W1 Rollback after parts / new.cap=2
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > W1 Rollback after part_dependencies / true
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > W1 Rollback after parts / new.status='ready'
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > W1 Rollback after jobs / new.status='routed'
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > W1 Rollback after jobs / new.status='waiting'
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > W1 Rollback after alerts / true
+error: null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ version birth/fixtures/work.ts:24:31
+     22|   try {
+     23|     await bookRow(w, id, number);
+     24|     for (const seat of seats) await w.owner.query(...need(w, id, seat)…
+       |                               ^
+     25|     await w.owner.query("commit");
+     26|   } finally { await w.owner.query("rollback"); }
+ ❯ birth/cases/whole.ts:73:7
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/108]⎯
+
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > P2 Shape, seat and owner
+AssertionError: os.fn_part_open:: expected '42883' to be '22023' // Object.is equality
+
+Expected: "22023"
+Received: "42883"
+
+ ❯ refusal memory/fixtures/doors.ts:107:31
+    105|   const code = ["22023", "42501"].includes(rule) ? rule : "OS001";
+    106|   const prefix = "os." + door + ":" + (code === "OS001" ? " " + rule +…
+    107|   expect(fields.code, prefix).toBe(code);
+       |                               ^
+    108|   const message = String(fields.message);
+    109|   expect(message.startsWith(prefix) && message.slice(prefix.length).tr…
+ ❯ deny birth/fixtures/scene.ts:206:10
+ ❯ birth/cases/parts.ts:87:8
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/108]⎯
+
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > P3 Foreign and broken needs
+AssertionError: os.fn_part_open: part.no_such_need:: expected '42883' to be 'OS001' // Object.is equality
+
+Expected: "OS001"
+Received: "42883"
+
+ ❯ refusal memory/fixtures/doors.ts:107:31
+    105|   const code = ["22023", "42501"].includes(rule) ? rule : "OS001";
+    106|   const prefix = "os." + door + ":" + (code === "OS001" ? " " + rule +…
+    107|   expect(fields.code, prefix).toBe(code);
+       |                               ^
+    108|   const message = String(fields.message);
+    109|   expect(message.startsWith(prefix) && message.slice(prefix.length).tr…
+ ❯ deny birth/fixtures/scene.ts:206:10
+ ❯ birth/cases/parts.ts:119:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/108]⎯
+
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > P7 The class check waits past the plan for the new merge
+error: function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ opened birth/fixtures/part-opening.ts:15:32
+ ❯ deliver birth/cases/before.ts:53:17
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/108]⎯
+
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > P7 Three designs, merge, class check and delivery
+error: function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ opened birth/fixtures/part-opening.ts:15:32
+ ❯ deliver birth/cases/before.ts:47:18
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/108]⎯
+
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > P8 Two waiting parts retain their events and attempts
+error: function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ opened birth/fixtures/part-opening.ts:15:32
+ ❯ birth/cases/before.ts:91:19
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/108]⎯
+
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > P9 Before rejects an empty, repeated, null or nested target before isolation
+error: function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ opened birth/fixtures/part-opening.ts:15:32
+ ❯ birth/cases/before.ts:99:20
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/108]⎯
+
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > P9 Before refuses a part that is ready
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > P9 Before refuses a part that is working
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > P9 Before refuses a part that is done
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > P9 Before refuses a part that is failed
+AssertionError: os.fn_part_open: part.not_waiting:: expected '42883' to be 'OS001' // Object.is equality
+
+Expected: "OS001"
+Received: "42883"
+
+ ❯ refusal memory/fixtures/doors.ts:107:31
+    105|   const code = ["22023", "42501"].includes(rule) ? rule : "OS001";
+    106|   const prefix = "os." + door + ":" + (code === "OS001" ? " " + rule +…
+    107|   expect(fields.code, prefix).toBe(code);
+       |                               ^
+    108|   const message = String(fields.message);
+    109|   expect(message.startsWith(prefix) && message.slice(prefix.length).tr…
+ ❯ deny birth/fixtures/scene.ts:206:10
+ ❯ birth/cases/before.ts:121:7
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/108]⎯
+
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > P9 Before refuses a part that is blocked
+error: function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ opened birth/fixtures/part-opening.ts:15:32
+ ❯ birth/cases/before.ts:112:45
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/108]⎯
+
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > P9 Before refuses a missing part and a waiting part of another job
+error: function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ opened birth/fixtures/part-opening.ts:15:32
+ ❯ birth/cases/before.ts:128:21
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/108]⎯
+
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > P10 Before refuses a circle through 0 other parts
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > P10 Before refuses a circle through 2 other parts
+error: function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ opened birth/fixtures/part-opening.ts:15:32
+ ❯ birth/cases/before.ts:136:22
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/108]⎯
+
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > P10 Broken need, missing target, nonwaiting target, circle in that order
+error: function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ opened birth/fixtures/part-opening.ts:15:32
+ ❯ birth/cases/before.ts:146:20
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/108]⎯
+
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > P6 The opening holds the job / commit
+AssertionError: os.fn_part_open: part.job_ended:: expected '42883' to be 'OS001' // Object.is equality
+
+Expected: "OS001"
+Received: "42883"
+
+ ❯ refusal memory/fixtures/doors.ts:107:31
+    105|   const code = ["22023", "42501"].includes(rule) ? rule : "OS001";
+    106|   const prefix = "os." + door + ":" + (code === "OS001" ? " " + rule +…
+    107|   expect(fields.code, prefix).toBe(code);
+       |                               ^
+    108|   const message = String(fields.message);
+    109|   expect(message.startsWith(prefix) && message.slice(prefix.length).tr…
+ ❯ birth/cases/parts.ts:193:58
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/108]⎯
+
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > P6 The opening holds the job / rollback
+error: function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/108]⎯
+
+ FAIL  birth/tables-on-a-fresh-instance.test.ts > piece 24 — the tables and the grants > T Book needs bind three ids and permit both legal walls in the signing transaction
+AssertionError: insert into os.book_tools (book_id, seat_role_id, tool_id) values ($1, $2, $3) null value in column "seat_role_wall" of relation "book_tools" violates not-null constraint: expected '23502' to be '23503' // Object.is equality
+
+Expected: "23503"
+Received: "23502"
+
+ ❯ refuses birth/fixtures/table-probes.ts:27:49
+     25|   expect(await state(w), sql).toEqual(before);
+     26|   if (!(error instanceof DatabaseError)) throw error ?? new Error("acc…
+     27|   expect(error.code, sql + " " + error.message).toBe(code);
+       |                                                 ^
+     28|   if (constraint) expect(error.constraint, sql + " " + error.message).…
+     29|   return error;
+ ❯ birth/fixtures/table-probes.ts:36:5
+ ❯ birth/cases/table-rows.ts:120:15
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/108]⎯
+
+ FAIL  birth/tables-on-a-fresh-instance.test.ts > piece 24 — the tables and the grants > T Columns, generated fields, guard operations and new event words
+AssertionError: expected [ 'book_tools.book_id:uuid', …(53) ] to deeply equal [ 'book_tools.book_id:uuid', …(51) ]
+
+- Expected
++ Received
+
+@@ -1,9 +1,11 @@
+  [
+    "book_tools.book_id:uuid",
+    "book_tools.seat_role_id:uuid",
++   "book_tools.seat_role_wall:text",
+    "book_tools.tool_id:uuid",
++   "book_tools.tool_reach:text",
+    "books.signed_in:xid8",
+    "deals.client_id:uuid",
+    "deals.company_id:uuid",
+    "deals.done:text",
+    "deals.due_at:timestamptz?",
+
+ ❯ birth/cases/table-catalogue.ts:90:43
+     88|         and (c.relname=any($1) or (c.relname,a.attname) in (('principa…
+     89|     [Object.keys(columns)]);
+     90|     expect(rows.map(r => r.field).sort()).toEqual([...added,
+       |                                           ^
+     91|       ...Object.entries(columns).flatMap(([t, text]) => text.split(" "…
+     92|     expect(await one(w.reader, `select pg_get_expr(d.adbin,d.adrelid) …
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/108]⎯
+
+ FAIL  birth/tables-on-a-fresh-instance.test.ts > piece 24 — the tables and the grants > T Ordered primary, unique and foreign keys, delete restrictions and the open jobs index
+AssertionError: expected [ …(40) ] to deeply equal [ …(40) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  [
+    "book_tools PRIMARY KEY (book_id, seat_role_id, tool_id)",
+    "book_tools_book_id_fkey (book_id) REFERENCES os.books(id)",
+-   "book_tools_seat_role_fkey (seat_role_id) REFERENCES os.seat_roles(id)",
+-   "book_tools_tool_id_fkey (tool_id) REFERENCES os.tools(id)",
++   "book_tools_seat_role_fkey (seat_role_id, seat_role_wall) REFERENCES os.seat_roles(id, wall)",
++   "book_tools_tool_id_fkey (tool_id, tool_reach) REFERENCES os.tools(id, reach)",
+    "channel_uses_channel_id_fkey (channel_id) REFERENCES os.channels(id)",
+    "channel_uses_channel_key UNIQUE (id, channel_id)",
+    "contact_authorities_contact_fkey (contact_id, party_id) REFERENCES os.contacts(id, party_id)",
+    "contact_authorities_person_key UNIQUE (id, contact_id, party_id)",
+    "deals PRIMARY KEY (id)",
+
+ ❯ birth/cases/table-catalogue.ts:126:100
+    124|     for (const r of rows) expect(r.convalidated && r.restricted, r.con…
+    125|     expect(rows.map(r => (r.contype === "p" ? r.tab : r.conname) + " "…
+    126|       r.def.replaceAll('"', "").replace(/^FOREIGN KEY /, "").split(/ O…
+       |                                                                                                    ^
+    127| 
+    128|     // 0011 already had this key. Now its target carries a fixed guard.
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/108]⎯
+
+ FAIL  birth/tables-on-a-fresh-instance.test.ts > piece 24 — the tables and the grants > T No new check answers unknown on any combination of empty columns
+error: column "seat_role_wall" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ birth/cases/table-checks.ts:63:24
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/108]⎯
+
+ FAIL  birth/tables-on-a-fresh-instance.test.ts > piece 24 — the tables and the grants > T Six signatures, answer columns, direct grants and effective rights
+AssertionError: expected [ 'fn_book_signed() trigger', …(5) ] to deeply equal [ 'fn_book_signed() trigger', …(5) ]
+
+- Expected
++ Received
+
+  [
+    "fn_book_signed() trigger",
+    "fn_client_card(company uuid,client uuid) headline text,body text",
+    "fn_needs_unmet(book uuid) book uuid,seat_role uuid,tool uuid",
+-   "fn_part_open(job uuid,actor uuid,run uuid,kind text,origin text,reason text,rule text,mandatory boolean,lane text,seat_role uuid,agent uuid,cap integer,needs uuid[],before uuid[]) uuid",
++   "fn_part_open(job uuid,actor uuid,run uuid,kind text,origin text,reason text,rule text,mandatory boolean,lane text,seat_role uuid,agent uuid,cap integer,needs uuid[]) uuid",
+    "job_open(actor uuid,run uuid,came_through text,source uuid,use uuid,authority uuid,company uuid,deal uuid,job_type uuid,source_key text,digest text,said_at timestamp with time zone,headline text,words text,output text,done text,measure text,value_tier text,due_at timestamp with time zone,budget text,assumptions text[]) answer text,job uuid",
+    "needs_sweep() answer text,job uuid",
+  ]
+
+ ❯ birth/cases/table-permissions.ts:75:47
+     73|     const names = signatures.map(s => s.split("(")[0]);
+     74|     const { rows } = await w.reader.query(catalogue, [names]);
+     75|     expect(rows.map(r => r.signature).sort()).toEqual([...signatures].…
+       |                                               ^
+     76|     for (const row of rows) {
+     77|       expect(row.secured, row.proname).toBe(true);
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/108]⎯
+
+ FAIL  birth/tables-on-a-fresh-instance.test.ts > piece 24 — the tables and the grants > T Four real logins cannot read the tables or call a private door
+AssertionError: select * from os.fn_part_open($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) function os.fn_part_open(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist: expected '42883' to be '42501' // Object.is equality
+
+Expected: "42501"
+Received: "42883"
+
+ ❯ refuses birth/fixtures/table-probes.ts:27:49
+     25|   expect(await state(w), sql).toEqual(before);
+     26|   if (!(error instanceof DatabaseError)) throw error ?? new Error("acc…
+     27|   expect(error.code, sql + " " + error.message).toBe(code);
+       |                                                 ^
+     28|   if (constraint) expect(error.constraint, sql + " " + error.message).…
+     29|   return error;
+ ❯ birth/cases/table-permissions.ts:103:25
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/108]⎯
+
+ FAIL  birth/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts > piece 24 — file 0020 over the populated chain > T 0020 waits first at books for a signer with a need
+ FAIL  birth/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts > piece 24 — file 0020 over the populated chain > T 0020 waits first at books for a signer without a need
+AssertionError: expected [ 'book_tools' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "book_tools",
++ ]
+
+ ❯ blocked birth/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts:111:44
+    109|       expect(rows).toHaveLength(1);
+    110|       expect(rows[0].expected, table).toBe(true);
+    111|       if (!waiter) expect(rows[0].touched).toEqual(table === "os.books…
+       |                                            ^
+    112|       return rows[0].pid;
+    113|     }
+ ❯ birth/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts:157:11
+ ❯ atNineteen birth/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts:50:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/108]⎯
+
+ FAIL  birth/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts > piece 24 — file 0020 over the populated chain > T A signer with a need waits at books behind 0020 locking book_tools
+ FAIL  birth/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts > piece 24 — file 0020 over the populated chain > T A signer without a need waits at books behind 0020 locking book_tools
+AssertionError: expected [] to deeply equal [ 'books' ]
+
+- Expected
++ Received
+
+- [
+-   "books",
+- ]
++ []
+
+ ❯ blocked birth/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts:111:44
+    109|       expect(rows).toHaveLength(1);
+    110|       expect(rows[0].expected, table).toBe(true);
+    111|       if (!waiter) expect(rows[0].touched).toEqual(table === "os.books…
+       |                                            ^
+    112|       return rows[0].pid;
+    113|     }
+ ❯ birth/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts:197:26
+ ❯ atNineteen birth/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts:50:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[60/108]⎯
+
+
+ Test Files  5 failed | 1 passed (6)
+      Tests  108 failed | 137 passed (245)
+   Start at  02:29:55
+   Duration  311.28s (transform 357ms, setup 0ms, collect 628ms, tests 310.03s, environment 0ms, prepare 180ms)
+

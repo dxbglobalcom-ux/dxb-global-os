@@ -1,0 +1,348 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p24-red/foundation/tests
+
+ ✓ birth/without-the-bench.test.ts (14 tests) 804ms
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 28.1 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 27.7 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 28.2 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 27.8 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.1 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 27.9 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+ ✓ birth/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts (5 tests) 152153ms
+   ✓ piece 24 — file 0020 over the populated chain > T 0020 preserves standing identities, the account, book and job  30638ms
+   ✓ piece 24 — file 0020 over the populated chain > T 0020 waits first at books for a signer with a need  30142ms
+   ✓ piece 24 — file 0020 over the populated chain > T A signer with a need waits at books behind 0020 locking book_tools  30684ms
+   ✓ piece 24 — file 0020 over the populated chain > T 0020 waits first at books for a signer without a need  30412ms
+   ✓ piece 24 — file 0020 over the populated chain > T A signer without a need waits at books behind 0020 locking book_tools  30275ms
+ ❯ birth/on-a-fresh-instance.test.ts (141 tests | 1 failed) 58079ms
+   ✓ piece 24 — birth > Fresh instance  27977ms
+   ✓ piece 24 — birth > Real chain and four logins  914ms
+   ✓ piece 24 — birth > C1 Signed mail 66ms
+   ✓ piece 24 — birth > C1c Signing and speech after BEGIN use the wall clock 62ms
+   ✓ piece 24 — birth > C1b Mail sent before signing is born once the deal is signed 63ms
+   ✓ piece 24 — birth > C2 His commissioned order 55ms
+   ✓ piece 24 — birth > C2b The CEO gives the order and the answering master acts on every birth event 81ms
+   ✓ piece 24 — birth > C3 His own work 55ms
+   ✓ piece 24 — birth > C4 Required and forbidden arguments  328ms
+   ✓ piece 24 — birth > C5 Text and list boundaries  344ms
+   ✓ piece 24 — birth > C5b Due years at the door follow UTC across local New Year 99ms
+   ✓ piece 24 — birth > C6 One refusal for every missing commission 155ms
+   ✓ piece 24 — birth > C7 Closed producers and tiers 100ms
+   ✓ piece 24 — birth > C9 Invalid identity alone and before no_master / company 59ms
+   ✓ piece 24 — birth > C9 Invalid identity alone and before no_master / job_type 60ms
+   ✓ piece 24 — birth > C9 Invalid identity alone and before no_master / actor 60ms
+   ✓ piece 24 — birth > C9 Invalid identity alone and before no_master / run 61ms
+   ✓ piece 24 — birth > C9 Invalid identity alone and before no_master / service as agent 60ms
+   ✓ piece 24 — birth > C9 Invalid identity alone and before no_master / agent as service 59ms
+   ✓ piece 24 — birth > C8 The first fault wins 173ms
+   ✓ piece 24 — birth > G1 Authority and use intervals 133ms
+   ✓ piece 24 — birth > G2 Relationship boundaries 98ms
+   ✓ piece 24 — birth > G3 Partner, erased contact and foreign source 72ms
+   ✓ piece 24 — birth > G4 A channel use has a scope 105ms
+   ✓ piece 24 — birth > G5 One accountant, two principals 77ms
+   ✓ piece 24 — birth > K2b The same message is again after cancelled 65ms
+   ✓ piece 24 — birth > K2b The same message is again after failed 66ms
+   ✓ piece 24 — birth > K3b His commissioned order compares headline, words, budget and assumptions separately 101ms
+   ✓ piece 24 — birth > K1 A mailbox counts once 178ms
+   ✓ piece 24 — birth > K1b Subscribers share an entrance and replay their own committed 42 96ms
+   ✓ piece 24 — birth > K2 Replay survives closure and reassignment 188ms
+   ✓ piece 24 — birth > K3 His order compares the first record  333ms
+   ✓ piece 24 — birth > K4 Bytes at the index boundary 88ms
+   ✓ piece 24 — birth > G12 A pending birth permits a concurrent change to contact_authorities 59ms
+   ✓ piece 24 — birth > G12 A pending birth permits a concurrent change to channel_uses 59ms
+   × piece 24 — birth > G12 A pending birth permits a concurrent change to contacts 12060ms
+     → canceling statement due to statement timeout
+   ✓ piece 24 — birth > K11 The numbering row precedes the deal / mail / commit 68ms
+   ✓ piece 24 — birth > K11 The numbering row precedes the deal / order / commit 68ms
+   ✓ piece 24 — birth > K5 A duplicate waits / commit 88ms
+   ✓ piece 24 — birth > K6 Three deliveries / commit 99ms
+   ✓ piece 24 — birth > K7 One mailbox, different clients / forward / commit 94ms
+   ✓ piece 24 — birth > K8 One deal, two messages / forward / commit 93ms
+   ✓ piece 24 — birth > K8 One deal, order and message / forward / commit 92ms
+   ✓ piece 24 — birth > G6 Same contact through two sources / forward / commit 96ms
+   ✓ piece 24 — birth > K9 Independent 42s / mailboxes / forward / commit 98ms
+   ✓ piece 24 — birth > K9 Independent 42s / subscribers / forward / commit 94ms
+   ✓ piece 24 — birth > K7 One mailbox, different clients / reverse / commit 94ms
+   ✓ piece 24 — birth > K8 One deal, two messages / reverse / commit 92ms
+   ✓ piece 24 — birth > K8 One deal, order and message / reverse / commit 90ms
+   ✓ piece 24 — birth > G6 Same contact through two sources / reverse / commit 90ms
+   ✓ piece 24 — birth > K9 Independent 42s / mailboxes / reverse / commit 91ms
+   ✓ piece 24 — birth > K9 Independent 42s / subscribers / reverse / commit 91ms
+   ✓ piece 24 — birth > G7 Read after the deal lock / contact_authorities / commit 67ms
+   ✓ piece 24 — birth > G7 Read after the deal lock / channel_uses / commit 65ms
+   ✓ piece 24 — birth > G7 Read after the deal lock / deals / commit 70ms
+   ✓ piece 24 — birth > G7 Read after the deal lock / contacts / commit 64ms
+   ✓ piece 24 — birth > G8 The end waits behind birth / commit 58ms
+   ✓ piece 24 — birth > K10 His repeated order waits / commit 81ms
+   ✓ piece 24 — birth > K11 The numbering row precedes the deal / mail / rollback 59ms
+   ✓ piece 24 — birth > K11 The numbering row precedes the deal / order / rollback 61ms
+   ✓ piece 24 — birth > K5 A duplicate waits / rollback 87ms
+   ✓ piece 24 — birth > K6 Three deliveries / rollback 94ms
+   ✓ piece 24 — birth > K7 One mailbox, different clients / forward / rollback 100ms
+   ✓ piece 24 — birth > K8 One deal, two messages / forward / rollback 94ms
+   ✓ piece 24 — birth > K8 One deal, order and message / forward / rollback 88ms
+   ✓ piece 24 — birth > G6 Same contact through two sources / forward / rollback 83ms
+   ✓ piece 24 — birth > K9 Independent 42s / mailboxes / forward / rollback 86ms
+   ✓ piece 24 — birth > K9 Independent 42s / subscribers / forward / rollback 90ms
+   ✓ piece 24 — birth > K7 One mailbox, different clients / reverse / rollback 101ms
+   ✓ piece 24 — birth > K8 One deal, two messages / reverse / rollback 97ms
+   ✓ piece 24 — birth > K8 One deal, order and message / reverse / rollback 91ms
+   ✓ piece 24 — birth > G6 Same contact through two sources / reverse / rollback 83ms
+   ✓ piece 24 — birth > K9 Independent 42s / mailboxes / reverse / rollback 87ms
+   ✓ piece 24 — birth > K9 Independent 42s / subscribers / reverse / rollback 86ms
+   ✓ piece 24 — birth > G7 Read after the deal lock / contact_authorities / rollback 76ms
+   ✓ piece 24 — birth > G7 Read after the deal lock / channel_uses / rollback 77ms
+   ✓ piece 24 — birth > G7 Read after the deal lock / deals / rollback 77ms
+   ✓ piece 24 — birth > G7 Read after the deal lock / contacts / rollback 81ms
+   ✓ piece 24 — birth > G8 The end waits behind birth / rollback 58ms
+   ✓ piece 24 — birth > K10 His repeated order waits / rollback 94ms
+   ✓ piece 24 — birth > G9 Publication before the deal lock clears gives the new policy 80ms
+   ✓ piece 24 — birth > G10b A birth commits before the pending publication and keeps the old policy 77ms
+   ✓ piece 24 — birth > G10 Publication at the job insert leaves the old policy 76ms
+   ✓ piece 24 — birth > G11 No mixed policy across a wait on contact principal 74ms
+   ✓ piece 24 — birth > G11 No mixed policy across a wait on books 75ms
+   ✓ piece 24 — birth > G11 No mixed policy across a wait on job_type_parts 76ms
+   ✓ piece 24 — birth > W4 Server termination before COMMIT leaves nothing and redelivery is born 213ms
+   ✓ piece 24 — birth > W5 Commit with an unread birth reply survives disconnect and redelivery is again 96ms
+   ✓ piece 24 — birth > W1 Rollback after principals / new.kind='external' 111ms
+   ✓ piece 24 — birth > W1 Rollback after jobs / new.status='received' 104ms
+   ✓ piece 24 — birth > W1 Rollback after job_births / true 104ms
+   ✓ piece 24 — birth > W1 Rollback after events / new.type='job.opened' 107ms
+   ✓ piece 24 — birth > W1 Rollback after events / new.type='part.opened' 108ms
+   ✓ piece 24 — birth > W1 Rollback after desk_entries / new.number=1 109ms
+   ✓ piece 24 — birth > W1 Rollback after desk_entries / new.number=2 108ms
+   ✓ piece 24 — birth > W1 Rollback after desk_entries / new.number=3 108ms
+   ✓ piece 24 — birth > W1 Rollback after desk_entries / new.number=4 110ms
+   ✓ piece 24 — birth > W1 Rollback after desk_entries / new.number=5 114ms
+   ✓ piece 24 — birth > W1 Rollback after desk_entries / new.number=6 114ms
+   ✓ piece 24 — birth > W1 Rollback after parts / new.cap=3 108ms
+   ✓ piece 24 — birth > W1 Rollback after parts / new.cap=4 107ms
+   ✓ piece 24 — birth > W1 Rollback after parts / new.cap=2 118ms
+   ✓ piece 24 — birth > W1 Rollback after part_dependencies / true 111ms
+   ✓ piece 24 — birth > W1 Rollback after parts / new.status='ready' 113ms
+   ✓ piece 24 — birth > W1 Rollback after jobs / new.status='routed' 113ms
+   ✓ piece 24 — birth > W1 Rollback after jobs / new.status='waiting' 121ms
+   ✓ piece 24 — birth > W1 Rollback after alerts / true 120ms
+   ✓ piece 24 — birth > W2 Company send / 55P03 63ms
+   ✓ piece 24 — birth > W2 Company send / 57014 98ms
+   ✓ piece 24 — birth > W2 Company send / 40001 97ms
+   ✓ piece 24 — birth > W2 Company send / 40P01 94ms
+   ✓ piece 24 — birth > W3 A failed job send has its own field 68ms
+   ✓ piece 24 — birth > P1 Three places to delivery 107ms
+   ✓ piece 24 — birth > P2 Shape, seat and owner  1493ms
+   ✓ piece 24 — birth > P3 Foreign and broken needs 253ms
+   ✓ piece 24 — birth > P4 Missing master or parts 191ms
+   ✓ piece 24 — birth > P5 Load across types, then agent id 100ms
+   ✓ piece 24 — birth > P5 Master load / received 68ms
+   ✓ piece 24 — birth > P5 Master load / routed 66ms
+   ✓ piece 24 — birth > P5 Master load / working 69ms
+   ✓ piece 24 — birth > P5 Master load / waiting 74ms
+   ✓ piece 24 — birth > P5 Master load / delivered 82ms
+   ✓ piece 24 — birth > P5 Master load / closed 83ms
+   ✓ piece 24 — birth > P5 Master load / cancelled 67ms
+   ✓ piece 24 — birth > P5 Master load / failed 66ms
+   ✓ piece 24 — birth > P7 The class check waits past the plan for the new merge 104ms
+   ✓ piece 24 — birth > P7 Three designs, merge, class check and delivery 144ms
+   ✓ piece 24 — birth > P8 Two waiting parts retain their events and attempts 77ms
+   ✓ piece 24 — birth > P9 Before rejects an empty, repeated, null or nested target before isolation 275ms
+   ✓ piece 24 — birth > P9 Before refuses a part that is ready 96ms
+   ✓ piece 24 — birth > P9 Before refuses a part that is working 108ms
+   ✓ piece 24 — birth > P9 Before refuses a part that is done 110ms
+   ✓ piece 24 — birth > P9 Before refuses a part that is failed 111ms
+   ✓ piece 24 — birth > P9 Before refuses a part that is blocked 113ms
+   ✓ piece 24 — birth > P9 Before refuses a missing part and a waiting part of another job 147ms
+   ✓ piece 24 — birth > P10 Before refuses a circle through 0 other parts 97ms
+   ✓ piece 24 — birth > P10 Before refuses a circle through 2 other parts 100ms
+   ✓ piece 24 — birth > P10 Broken need, missing target, nonwaiting target, circle in that order 276ms
+   ✓ piece 24 — birth > P6 The opening holds the job / commit 111ms
+   ✓ piece 24 — birth > P6 The opening holds the job / rollback 73ms
+   ✓ piece 24 — birth > Instance down  1589ms
+ ✓ birth/tables-on-a-fresh-instance.test.ts (18 tests) 33566ms
+   ✓ piece 24 — the tables and the grants > Fresh instance  28019ms
+   ✓ piece 24 — the tables and the grants > Real chain and four logins  922ms
+   ✓ piece 24 — the tables and the grants > C Each subset of the seven outside fields on both paths  1002ms
+   ✓ piece 24 — the tables and the grants > T Four real logins cannot read the tables or call a private door  500ms
+   ✓ piece 24 — the tables and the grants > Instance down  1539ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.2 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.6 s
+ ✓ birth/desk-on-a-fresh-instance.test.ts (19 tests) 37015ms
+   ✓ piece 24 — the first desk > Fresh instance  28221ms
+   ✓ piece 24 — the first desk > Real chain and four logins  926ms
+   ✓ piece 24 — the first desk > B His own sign-in reaches the data service  2754ms
+   ✓ piece 24 — the first desk > D5 Three mirrored clients keep only their own accepted words at birth while recall moves on  386ms
+   ✓ piece 24 — the first desk > D6 Five front kinds and 51 names in byte order under both limits  491ms
+   ✓ piece 24 — the first desk > D11 The 69 sheltered rows include exactly the newest 23 checks at the limit  508ms
+   ✓ piece 24 — the first desk > D11b An older desk without card or terms shelters the newest 23 of 25 check notes  442ms
+   ✓ piece 24 — the first desk > Instance down  1541ms
+ ❯ birth/needs-on-a-fresh-instance.test.ts (48 tests | 1 failed) 36583ms
+   ✓ piece 24 — needs > Fresh instance  29747ms
+   ✓ piece 24 — needs > Real chain and four logins  947ms
+   ✓ piece 24 — needs > N1 Sweep needs a principal but no engine life 86ms
+   ✓ piece 24 — needs > N2 The named role lacks one of two 108ms
+   ✓ piece 24 — needs > N3 Checker equipped, master missing 94ms
+   ✓ piece 24 — needs > N4 Nobody equipped, first by id and total 71ms
+   ✓ piece 24 — needs > N4b The lower tool id breaks a seat tie 61ms
+   ✓ piece 24 — needs > N4c The lower seat id wins even with the higher tool id 62ms
+   ✓ piece 24 — needs > N5 Working from routed and every wait 158ms
+   ✓ piece 24 — needs > N5b Restoring a tool resumes only need and keeps the approval gate shut 182ms
+   ✓ piece 24 — needs > N6 Tool withdrawn / routed 108ms
+   ✓ piece 24 — needs > N6 Tool withdrawn / resumed 114ms
+   ✓ piece 24 — needs > N6 Tool withdrawn / between parts 121ms
+   ✓ piece 24 — needs > N6 Tool withdrawn / open run 128ms
+   ✓ piece 24 — needs > N7 One move, skip the held job and say again 122ms
+   ✓ piece 24 — needs > N8 A claim rereads after the job lock / commit 76ms
+   ✓ piece 24 — needs > N9 Tool lost at the claim's insert / commit 98ms
+   ✓ piece 24 — needs > N10 Sweep rechecks the locked candidate / commit 74ms
+   ✓ piece 24 — needs > N8 A claim rereads after the job lock / rollback 76ms
+   ✓ piece 24 — needs > N9 Tool lost at the claim's insert / rollback 89ms
+   ✓ piece 24 — needs > N10 Sweep rechecks the locked candidate / rollback 64ms
+   ✓ piece 24 — needs > N14 A book inserted with a written transaction number / later 47ms
+   ✓ piece 24 — needs > N14 A book inserted with a written transaction number / earlier 46ms
+   ✓ piece 24 — needs > N14 A book inserted with a written transaction number / own 35ms
+   ✓ piece 24 — needs > N15 The signing guard refuses a machine tool for an unwalled seat 51ms
+   ✓ piece 24 — needs > N16 A signed need survives a change with the grants and then holds the job / wall first 69ms
+   ✓ piece 24 — needs > N16 A signed need survives a change with the grants and then holds the job / reach first 66ms
+   ✓ piece 24 — needs > N11 Signature survives savepoints and rewrites 81ms
+   ✓ piece 24 — needs > N12 A later transaction cannot extend a signed list 159ms
+   ✓ piece 24 — needs > N13 Independent signing / signing first / commit 81ms
+   ✓ piece 24 — needs > N13 Independent signing / birth first / commit 69ms
+   ✓ piece 24 — needs > N13 Independent signing / signing first / rollback 77ms
+   ✓ piece 24 — needs > N13 Independent signing / birth first / rollback 66ms
+   ✓ piece 24 — needs > N20 Retired tool cannot hold delivery / all done 85ms
+   ✓ piece 24 — needs > N20 Retired tool cannot hold delivery / optional failed 99ms
+   ✓ piece 24 — needs > N21 Finished work can resume without the tool / release 91ms
+   ✓ piece 24 — needs > N21 Finished work can resume without the tool / approval 91ms
+   ✓ piece 24 — needs > N21 Finished work can resume without the tool / choice 88ms
+   ✓ piece 24 — needs > N21 Finished work can resume without the tool / ruling 92ms
+   ✓ piece 24 — needs > N22 A single open part still holds the job / waiting 109ms
+   ✓ piece 24 — needs > N22 A single open part still holds the job / ready 107ms
+   ✓ piece 24 — needs > N22 A single open part still holds the job / blocked 124ms
+   ✓ piece 24 — needs > N23 The last run ends during a need wait and the next sweep resumes 110ms
+   ✓ piece 24 — needs > N24 Grant between sweep and wait leaves zero lacking, then resumes 79ms
+   × piece 24 — needs > N25 Withdrawal between sweep and resume loses only the grant 61ms
+     → expected { payload: { on: 'need', …(4) }, …(3) } to deeply equal { type: 'job.waiting', …(3) }
+   ✓ piece 24 — needs > N26 Withdrawal at the claim event bars the next part / routed 137ms
+   ✓ piece 24 — needs > N26 Withdrawal at the claim event bars the next part / working 139ms
+   ✓ piece 24 — needs > Instance down  1520ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  birth/needs-on-a-fresh-instance.test.ts > piece 24 — needs > N25 Withdrawal between sweep and resume loses only the grant
+AssertionError: expected { payload: { on: 'need', …(4) }, …(3) } to deeply equal { type: 'job.waiting', …(3) }
+
+- Expected
++ Received
+
+@@ -1,7 +1,7 @@
+  {
+-   "actor_id": "00000000-0000-4000-8000-000000000011",
++   "actor_id": "d1845ccd-a9a4-4145-b2c5-29d5e50e3d44",
+    "alerts": 1,
+    "payload": {
+      "from": "routed",
+      "lacking": 1,
+      "on": "need",
+
+ ❯ waiting birth/cases/needs.ts:28:6
+     26|     from os.jobs j join os.events e on e.id=j.status_event_id and j.id…
+     27|     join os.alerts a on a.event_id=e.id where j.id=$1 and j.status='wa…
+     28|     .toEqual({ type: "job.waiting", actor_id: w.service, alerts,
+       |      ^
+     29|       payload: { from, on: "need", seat_role: seat, tool: seat === nul…
+     30| }
+ ❯ birth/cases/needs-races.ts:76:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  birth/on-a-fresh-instance.test.ts > piece 24 — birth > G12 A pending birth permits a concurrent change to contacts
+error: canceling statement due to statement timeout
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ birth/cases/together.ts:82:9
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/cases/together.ts:74:7
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  2 failed | 243 passed (245)
+   Start at  02:24:36
+   Duration  319.44s (transform 362ms, setup 0ms, collect 631ms, tests 318.20s, environment 0ms, prepare 174ms)
+

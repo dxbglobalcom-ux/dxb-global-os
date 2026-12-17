@@ -1,0 +1,251 @@
+1fe48996a0dd12fd46cdcc7d101b994bc2f1911d
+ M foundation/contracts/the-chain.md
+ M foundation/tests/auditor/cases/before-the-call.ts
+ M foundation/tests/auditor/cases/it-reads.ts
+ M foundation/tests/auditor/cases/who-it-is.ts
+ M foundation/tests/auditor/fixtures/the-growth.ts
+ M foundation/tests/auditor/fixtures/the-keepers.ts
+ M foundation/tests/auditor/fixtures/the-kept-rows.ts
+ M foundation/tests/auditor/fixtures/the-lists.ts
+ M foundation/tests/auditor/fixtures/the-routines.ts
+ M foundation/tests/auditor/fixtures/the-rows.ts
+ M foundation/tests/auditor/fixtures/the-writes.ts
+ M foundation/tests/auditor/without-the-bench.test.ts
+ M foundation/tests/bench/the-ceo-step-proves-what-it-binds.test.ts
+ M foundation/tests/birth/cases/commission.ts
+ M foundation/tests/birth/cases/desk-cards.ts
+ M foundation/tests/birth/cases/desk-slices.ts
+ M foundation/tests/birth/cases/needs.ts
+ M foundation/tests/birth/cases/parts.ts
+ M foundation/tests/birth/cases/replay.ts
+ M foundation/tests/birth/cases/signing.ts
+ M foundation/tests/birth/cases/table-catalogue.ts
+ M foundation/tests/birth/cases/table-checks.ts
+ M foundation/tests/birth/cases/table-permissions.ts
+ M foundation/tests/birth/cases/table-rows.ts
+ M foundation/tests/birth/cases/together.ts
+ M foundation/tests/birth/cases/whole.ts
+ M foundation/tests/birth/fixtures/desk.ts
+ M foundation/tests/birth/fixtures/files-questions.ts
+ M foundation/tests/birth/fixtures/scene.ts
+ M foundation/tests/birth/fixtures/work.ts
+ M foundation/tests/birth/needs-on-a-fresh-instance.test.ts
+ M foundation/tests/birth/on-a-fresh-instance.test.ts
+ M foundation/tests/birth/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts
+ M foundation/tests/birth/without-the-bench.test.ts
+ M foundation/tests/clock/on-a-platform-closed-to-public.test.ts
+ M foundation/tests/desk/cases/budget.ts
+ M foundation/tests/desk/cases/pages.ts
+ M foundation/tests/desk/cases/rows-catalogue.ts
+ M foundation/tests/desk/cases/rows.ts
+ M foundation/tests/desk/cases/slice.ts
+ M foundation/tests/desk/fixtures/desk.ts
+ M foundation/tests/desk/fixtures/slice.ts
+ M foundation/tests/desk/very-large-desk.test.ts
+ M foundation/tests/fixed/cases/a-removal.ts
+ M foundation/tests/fixed/cases/always.ts
+ M foundation/tests/fixed/cases/each-fixed-column-of-who-works.ts
+ M foundation/tests/fixed/cases/the-constraint-speaks-first.ts
+ M foundation/tests/fixed/fixtures/the-guards-road.ts
+ M foundation/tests/identity/the-ninth-file-on-a-fresh-instance.test.ts
+ M foundation/tests/law/cases/fixed.ts
+ M foundation/tests/law/cases/questions.ts
+ M foundation/tests/law/cases/rows.ts
+ M foundation/tests/law/fixtures/moves.ts
+ M foundation/tests/law/fixtures/work.ts
+ M foundation/tests/law/without-the-bench.test.ts
+ M foundation/tests/liveness/cases/every-door-in-the-house-form.ts
+ M foundation/tests/liveness/cases/the-chain-again.ts
+ M foundation/tests/liveness/on-a-fresh-instance.test.ts
+ M foundation/tests/memory/fixtures/source.ts
+ M foundation/tests/memory/without-the-bench.test.ts
+ M foundation/tests/outside/cases/pinned-limits.ts
+ M foundation/tests/outside/cases/the-build.ts
+ M foundation/tests/outside/cases/the-texts.ts
+ M foundation/tests/outside/cases/the-third-file-on-shapes.ts
+ M foundation/tests/principals/cases/no-service-row-shadows-him.ts
+ M foundation/tests/principals/cases/the-chain-again.ts
+ M foundation/tests/principals/cases/the-comparison-goes-red.ts
+ M foundation/tests/principals/cases/the-tables-rules.ts
+ M foundation/tests/principals/expected/real.clean.rows.txt
+ M foundation/tests/principals/expected/real.upgrade.difference.txt
+ M foundation/tests/principals/expected/real.upgraded.rows.txt
+ M foundation/tests/principals/fixtures/the-principals.ts
+ M foundation/tests/principals/on-a-fresh-instance.test.ts
+ M foundation/tests/principals/upgraded.test.ts
+ M foundation/tests/runs/fixtures/stage.ts
+ M foundation/tests/separation/cases/text-clean.ts
+ M foundation/tests/separation/cases/text-definer.ts
+ M foundation/tests/separation/cases/text-real.ts
+ M foundation/tests/shape/cases/the-vocabularies.ts
+ M foundation/tests/shape/cases/what-stays-open.ts
+ M foundation/tests/shape/fixtures/the-owners-acts.ts
+ M foundation/tests/shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts
+ M foundation/tests/snapshot/a-file-left-out.test.ts
+ M foundation/tests/snapshot/cases/clean.ts
+ M foundation/tests/snapshot/cases/routines-policies-grants.ts
+ M foundation/tests/snapshot/cases/the-audit-reading.ts
+ M foundation/tests/snapshot/cases/the-fixture.ts
+ M foundation/tests/snapshot/cases/the-vocabulary-extension-outside.ts
+ M foundation/tests/snapshot/expected/fixture.snapshot.txt
+ M foundation/tests/snapshot/expected/real.snapshot.txt
+ M foundation/tests/snapshot/fixtures/changes.ts
+ M foundation/tests/snapshot/fixtures/the-chains.ts
+ M foundation/tests/snapshot/without-the-bench.test.ts
+ M foundation/tests/tells/cases/a-word-an-event-names.ts
+ M foundation/tests/tells/cases/an-events-rules.ts
+ M foundation/tests/tells/cases/the-catalogue.ts
+ M foundation/tests/tells/cases/the-log-kept.ts
+ M foundation/tests/tells/cases/the-triggers.ts
+ M foundation/tests/tells/cases/what-the-owner-can-still-do.ts
+ M foundation/tests/tells/fixtures/before-memory.ts
+ M foundation/tests/tells/fixtures/the-catalogue.ts
+ M foundation/tests/tells/the-claim-over-file-sixteen-on-a-fresh-instance.test.ts
+ M foundation/tests/tells/the-desk-over-file-seventeen-on-a-fresh-instance.test.ts
+ M foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts
+ M foundation/tests/tells/the-memory-over-file-eighteen-on-a-fresh-instance.test.ts
+ M foundation/tests/tells/without-the-bench.test.ts
+ M foundation/tests/upgrade/cases/after-c5.ts
+ M foundation/tests/upgrade/cases/the-texts.ts
+ M foundation/tests/upgrade/clean.test.ts
+ M foundation/tests/upgrade/expected/a.rows.txt
+ M foundation/tests/upgrade/expected/b.rows.txt
+ M foundation/tests/upgrade/expected/b.snapshot.txt
+ M foundation/tests/upgrade/fixtures/the-roots.ts
+ M foundation/tests/upgrade/upgraded.test.ts
+ M foundation/tests/workers/a-check-that-judges-no-standing-row-on-a-fresh-instance.test.ts
+ M foundation/tests/workers/cases/the-agents-principal.ts
+ M foundation/tests/workers/cases/the-books.ts
+ M foundation/tests/workers/cases/the-empty-columns-and-the-doubles.ts
+ M foundation/tests/workers/cases/the-grants.ts
+ M foundation/tests/workers/cases/what-a-book-needs.ts
+ M foundation/tests/workers/cases/what-a-job-will-point-at.ts
+ M foundation/tests/workers/cases/what-stays-open-once-written.ts
+ M foundation/tests/workers/cases/what-stays-open.ts
+ M foundation/tests/workers/fixtures/rows-a-case-commits.ts
+ M foundation/tests/workers/fixtures/the-rows-that-stand.ts
+ M foundation/tests/workers/fixtures/the-workers.ts
+ M foundation/tests/workers/the-agents-principal-on-a-fresh-instance.test.ts
+ M foundation/tests/workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts
+ M foundation/tests/workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts
+ M foundation/tests/workers/the-rows-that-stand-without-the-bench.test.ts
+?? foundation/tests/birth/cases/before.ts
+?? foundation/tests/birth/cases/needs-finished.ts
+?? foundation/tests/birth/cases/needs-races.ts
+?? foundation/tests/birth/cases/publication.ts
+?? foundation/tests/birth/fixtures/part-opening.ts
+?? foundation/tests/tells/fixtures/at-file-16/fn_look.sql
+?? foundation/tests/tells/fixtures/at-file-19/
+?? foundation/tests/tells/fixtures/the-upgrade.ts
+?? foundation/tests/tells/the-birth-over-file-nineteen-on-a-fresh-instance.test.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 28.3 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 27.8 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 28.1 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 27.6 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 27.7 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+ ✓ birth/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts (5 tests) 151948ms
+   ✓ piece 24 — file 0020 over the populated chain > T 0020 preserves standing identities, the account, book and job  30777ms
+   ✓ piece 24 — file 0020 over the populated chain > T 0020 waits first at books for a signer with a need  30231ms
+   ✓ piece 24 — file 0020 over the populated chain > T A signer with a need waits at books behind 0020 locking book_tools  30610ms
+   ✓ piece 24 — file 0020 over the populated chain > T 0020 waits first at books for a signer without a need  30108ms
+   ✓ piece 24 — file 0020 over the populated chain > T A signer without a need waits at books behind 0020 locking book_tools  30221ms
+ ✓ birth/on-a-fresh-instance.test.ts (141 tests) 46031ms
+   ✓ piece 24 — birth > Fresh instance  28264ms
+   ✓ piece 24 — birth > Real chain and four logins  946ms
+   ✓ piece 24 — birth > C4 Required and forbidden arguments  319ms
+   ✓ piece 24 — birth > C5 Text and list boundaries  353ms
+   ✓ piece 24 — birth > K3 His order compares the first record  339ms
+   ✓ piece 24 — birth > P2 Shape, seat and owner  1484ms
+   ✓ piece 24 — birth > Instance down  1541ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.7 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.5 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 1.0 s
+ ✓ birth/desk-on-a-fresh-instance.test.ts (19 tests) 37944ms
+   ✓ piece 24 — the first desk > Fresh instance  28356ms
+   ✓ piece 24 — the first desk > Real chain and four logins  929ms
+   ✓ piece 24 — the first desk > B His own sign-in reaches the data service  3572ms
+   ✓ piece 24 — the first desk > D5 Three mirrored clients keep only their own accepted words at birth while recall moves on  384ms
+   ✓ piece 24 — the first desk > D6 Five front kinds and 51 names in byte order under both limits  473ms
+   ✓ piece 24 — the first desk > D11 The 69 sheltered rows include exactly the newest 23 checks at the limit  521ms
+   ✓ piece 24 — the first desk > D11b An older desk without card or terms shelters the newest 23 of 25 check notes  441ms
+   ✓ piece 24 — the first desk > Instance down  1522ms
+ ✓ birth/tables-on-a-fresh-instance.test.ts (18 tests) 33965ms
+   ✓ piece 24 — the tables and the grants > Fresh instance  28239ms
+   ✓ piece 24 — the tables and the grants > Real chain and four logins  941ms
+   ✓ piece 24 — the tables and the grants > C Each subset of the seven outside fields on both paths  998ms
+   ✓ piece 24 — the tables and the grants > T Four real logins cannot read the tables or call a private door  501ms
+   ✓ piece 24 — the tables and the grants > Instance down  1616ms
+ ✓ birth/needs-on-a-fresh-instance.test.ts (48 tests) 35930ms
+   ✓ piece 24 — needs > Fresh instance  28898ms
+   ✓ piece 24 — needs > Real chain and four logins  940ms
+   ✓ piece 24 — needs > Instance down  1551ms
+ ✓ birth/without-the-bench.test.ts (14 tests) 805ms
+
+ Test Files  6 passed (6)
+      Tests  245 passed (245)
+   Start at  02:36:01
+   Duration  307.86s (transform 359ms, setup 0ms, collect 620ms, tests 306.62s, environment 0ms, prepare 179ms)
+

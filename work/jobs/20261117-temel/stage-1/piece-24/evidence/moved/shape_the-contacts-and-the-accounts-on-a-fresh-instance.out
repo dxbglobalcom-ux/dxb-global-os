@@ -1,0 +1,13 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts (38 tests) 32300ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > fresh makes an instance: INSTANCE_UP, listed  29161ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  935ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > down → INSTANCE_DOWN  1504ms
+
+ Test Files  1 passed (1)
+      Tests  38 passed (38)
+   Start at  02:50:35
+   Duration  32.59s (transform 128ms, setup 0ms, collect 178ms, tests 32.30s, environment 0ms, prepare 32ms)
+

@@ -1,0 +1,13 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ fixed/what-stands-fixed-on-a-fresh-instance.test.ts (23 tests) 31358ms
+   ✓ piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > fresh makes an instance: INSTANCE_UP, listed  28220ms
+   ✓ piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  923ms
+   ✓ piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > down → INSTANCE_DOWN  1566ms
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  02:43:35
+   Duration  31.67s (transform 151ms, setup 0ms, collect 204ms, tests 31.36s, environment 0ms, prepare 31ms)
+

@@ -1,0 +1,12 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ tells/the-claim-over-file-sixteen-on-a-fresh-instance.test.ts (3 tests) 31789ms
+   ✓ piece 21 — files 17 through 20 over a part and its events at file 16 > fresh instance, file 16 with its own doors, a routed job and a working part  29444ms
+   ✓ piece 21 — files 17 through 20 over a part and its events at file 16 > M the old door returns the part to ready, 0017 gives it 0 and 3, every earlier event has no run and 0018 and 0019 add two undrawn sequences and 0020 adds only a null contact  482ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  02:55:07
+   Duration  32.15s (transform 186ms, setup 0ms, collect 253ms, tests 31.79s, environment 0ms, prepare 29ms)
+
