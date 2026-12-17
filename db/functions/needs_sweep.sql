@@ -1,5 +1,6 @@
 -- A missing tool holds only unfinished work between runs. A need wait
--- ends when every need is met or no part is open.
+-- ends when every need is met or no part is open. A ruling wait needs
+-- his allowance too, even if the worker has already left.
 create or replace function os.needs_sweep() returns table (answer pg_catalog.text, job pg_catalog.uuid)
   language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $door$
@@ -22,7 +23,12 @@ begin
   for candidate in
     select j.id from os.jobs j
      where j.status in ('received', 'routed', 'working', 'waiting')
-       and (j.status = 'routed' or (j.status = 'waiting' and j.waits_on = 'need') or
+       and (j.status = 'routed' or (j.status = 'waiting' and
+            (j.waits_on = 'need' or (j.waits_on = 'ruling' and (
+              select pg_catalog.bool_and(a.allowed is true)
+                from os.screenings s left join os.screening_answers a on a.screening_id = s.id
+               where s.job_id = j.id and s.answer = 'asked'
+            )))) or
             (j.status = 'working' and not exists (
               select 1 from os.runs r where r.job_id = j.id and r.ended_at is null
             )))
@@ -42,7 +48,12 @@ begin
     -- Recheck the wait, runs, grants and parts after taking the job.
     select j.status = 'waiting' into resume from os.jobs j
      where j.id = candidate
-       and (j.status = 'routed' or (j.status = 'waiting' and j.waits_on = 'need') or
+       and (j.status = 'routed' or (j.status = 'waiting' and
+            (j.waits_on = 'need' or (j.waits_on = 'ruling' and (
+              select pg_catalog.bool_and(a.allowed is true)
+                from os.screenings s left join os.screening_answers a on a.screening_id = s.id
+               where s.job_id = j.id and s.answer = 'asked'
+            )))) or
             (j.status = 'working' and not exists (
               select 1 from os.runs r where r.job_id = j.id and r.ended_at is null
             )))

@@ -9,6 +9,7 @@ create or replace function os.job_transition(job pg_catalog.uuid, status pg_cata
 as $door$
 declare
   previous pg_catalog.text;
+  waiting_for pg_catalog.text;
   job_type pg_catalog.uuid;
   pinned   pg_catalog.uuid;
   missing  pg_catalog.record;
@@ -34,7 +35,8 @@ begin
   if not found then
     raise exception 'os.job_transition: the job has no row' using errcode = 'invalid_parameter_value';
   end if;
-  select j.status, j.job_type_id, j.book_id into previous, job_type, pinned from os.jobs j where j.id = job;
+  select j.status, j.job_type_id, j.book_id, j.waits_on into previous, job_type, pinned, waiting_for
+    from os.jobs j where j.id = job;
 
   if not (
     (previous = 'received' and job_transition.status = 'routed') or
@@ -45,6 +47,20 @@ begin
     (previous in ('received', 'routed', 'working', 'waiting') and job_transition.status in ('cancelled', 'failed'))
   ) then
     raise exception 'os.job_transition: job.no_such_move: the law allows no such move' using errcode = 'OS001';
+  end if;
+  if job_transition.waits_on = 'ruling' and not exists (
+    select 1 from os.screenings s where s.job_id = job and s.answer = 'asked'
+       and not exists (select 1 from os.screening_answers a where a.screening_id = s.id)
+  ) then
+    raise exception 'os.job_transition: job.no_question: no question awaits an answer' using errcode = 'OS001';
+  end if;
+  if waiting_for = 'ruling' and job_transition.status = 'working' and (
+    not exists (select 1 from os.screenings s where s.job_id = job and s.answer = 'asked') or exists (
+      select 1 from os.screenings s where s.job_id = job and s.answer = 'asked'
+         and not exists (select 1 from os.screening_answers a where a.screening_id = s.id)
+    )
+  ) then
+    raise exception 'os.job_transition: job.ruling_open: the wait needs an answered question' using errcode = 'OS001';
   end if;
   -- Returning from a release wait after the last part needs no tools.
   if job_transition.status = 'working' and pinned is not null and exists (

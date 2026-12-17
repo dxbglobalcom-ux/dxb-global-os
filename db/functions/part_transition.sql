@@ -12,6 +12,7 @@ declare
   parent         pg_catalog.uuid;
   job_status     pg_catalog.text;
   previous       pg_catalog.text;
+  screening      pg_catalog.bool;
   dependent_move pg_catalog.text;
   affected       pg_catalog.uuid[];
   moving         pg_catalog.uuid;
@@ -37,7 +38,7 @@ begin
   if not found then
     raise exception 'os.part_transition: the part has no job to lock' using errcode = 'invalid_parameter_value';
   end if;
-  select j.status, p.status into job_status, previous
+  select j.status, p.status, p.rule = 'halal.screen' into job_status, previous, screening
     from os.parts p join os.jobs j on j.id = p.job_id
    where p.id = part and p.job_id = parent;
   if not found then
@@ -69,6 +70,18 @@ begin
     select 1 from os.runs r where r.part_id = part and r.ended_at is null
   ) then
     raise exception 'os.part_transition: part.run_open: end the run before moving the part' using errcode = 'OS001';
+  end if;
+  if screening and previous = 'working' then
+    if part_transition.status = 'failed' then
+      raise exception 'os.part_transition: part.screen_cannot_fail: report a doubt or a broken seat' using errcode = 'OS001';
+    end if;
+    -- The run has just closed. An earlier report cannot finish this taking.
+    if part_transition.status = 'done' and not exists (
+      select 1 from os.screenings s where s.run_id = part_transition.run and s.part_id = part_transition.part
+         and s.run_id = (select r.id from os.runs r where r.part_id = part_transition.part order by r.number desc limit 1)
+    ) then
+      raise exception 'os.part_transition: part.not_screened: the latest run must report first' using errcode = 'OS001';
+    end if;
   end if;
   if previous = 'done' and exists (
     select 1 from os.part_dependencies d join os.parts p on p.id = d.part_id

@@ -16,5 +16,9 @@
   { "slug": "part.opened" },
   { "slug": "part.ready" },
   { "slug": "part.waiting" },
-  { "slug": "part.working" }
+  { "slug": "part.working" },
+  { "slug": "ruling.written" },
+  { "slug": "screen.answered" },
+  { "slug": "screen.asked" },
+  { "slug": "screen.refused" }
 ]

@@ -14,6 +14,7 @@ declare
   broken      pg_catalog.bool;
   unfinished  pg_catalog.bool;
   not_waiting pg_catalog.bool;
+  screening   pg_catalog.uuid;
   made        pg_catalog.uuid;
 begin
   if fn_part_open.job is null or fn_part_open.actor is null or
@@ -21,6 +22,8 @@ begin
      fn_part_open.origin is null or fn_part_open.origin not in ('own', 'class', 'called') or
      fn_part_open.lane is null or fn_part_open.lane not in ('seat', 'studio', 'machine') or
      fn_part_open.cap is null or fn_part_open.cap <= 0 or fn_part_open.mandatory is null or
+     (fn_part_open.rule = 'halal.screen' and
+       (fn_part_open.kind <> 'check' or fn_part_open.origin <> 'class' or fn_part_open.lane <> 'seat')) or
      (not fn_part_open.mandatory and (fn_part_open.kind = 'check' or fn_part_open.origin = 'class')) then
     raise exception 'os.fn_part_open: give a job, actor and valid part instructions' using errcode = 'invalid_parameter_value';
   end if;
@@ -70,6 +73,18 @@ begin
      )) then
     raise exception 'os.fn_part_open: the part needs a valid seat and any named agent must sit in it'
       using errcode = 'invalid_parameter_value';
+  end if;
+
+  -- Keep the dependency even after the screen finishes. Taking it back
+  -- must hold every part again, including a late addition.
+  select p.id into screening from os.parts p where p.job_id = fn_part_open.job and p.rule = 'halal.screen';
+  if found then
+    if fn_part_open.rule is not distinct from 'halal.screen' then
+      raise exception 'os.fn_part_open: part.screen_stands: this job already has its screening' using errcode = 'OS001';
+    end if;
+    if pg_catalog.array_position(fn_part_open.needs, screening) is null then
+      fn_part_open.needs := pg_catalog.array_append(fn_part_open.needs, screening);
+    end if;
   end if;
 
   select pg_catalog.bool_or(p.id is null), pg_catalog.bool_or(p.status in ('failed', 'blocked')),

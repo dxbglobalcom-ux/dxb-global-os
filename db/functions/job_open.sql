@@ -30,11 +30,8 @@ declare
   payload  pg_catalog.jsonb;
   initial_parts os.job_type_parts[];
   edges_of_type os.job_type_part_needs[];
-  position_in_list pg_catalog.int4;
-  template os.job_type_parts;
-  opened   pg_catalog.uuid[];
-  required pg_catalog.uuid[];
-  child    pg_catalog.uuid;
+  screened pg_catalog.record;
+  first_is_screen pg_catalog.bool;
 begin
   if job_open.actor is null or job_open.came_through is null or
      job_open.came_through not in ('client', 'ceo', 'clock', 'revenue', 'owner') or
@@ -214,8 +211,12 @@ begin
                       and j.status in ('received', 'routed', 'working', 'waiting')), a.id limit 1),
          (select b.id from os.books b where b.job_type_id = t.id order by b.version desc limit 1),
          (select pg_catalog.array_agg(i) from os.job_type_parts i where i.job_type_id = t.id),
-         array(select n from os.job_type_part_needs n where n.job_type_id = t.id)
-    into master, pinned, initial_parts, edges_of_type
+         array(select n from os.job_type_part_needs n where n.job_type_id = t.id),
+         (select pg_catalog.count(*) = 1 and pg_catalog.bool_and(
+            i.kind = 'check' and i.origin = 'class' and i.lane = 'seat' and i.seat_role_id <> t.owner_seat_role_id
+            and i.place = (select pg_catalog.min(x.place) from os.job_type_parts x where x.job_type_id = t.id))
+          from os.job_type_parts i where i.job_type_id = t.id and i.rule = 'halal.screen')
+    into master, pinned, initial_parts, edges_of_type, first_is_screen
     from os.job_types t
    where t.id = job_open.job_type
      and exists (select 1 from os.companies c where c.id = job_open.company)
@@ -231,6 +232,17 @@ begin
   end if;
   if initial_parts is null then
     raise exception 'os.job_open: birth.no_first_part: the type has no starting instructions' using errcode = 'OS001';
+  end if;
+  if first_is_screen is not true then
+    raise exception 'os.job_open: birth.no_screening: begin with one independent screening' using errcode = 'OS001';
+  end if;
+  select * into strict screened from os.fn_order_screened(job_open.actor, job_open.came_through,
+    job_open.source, job_open.source_key, job_open.company, client, job_open.digest, job_open.words,
+    job_open.headline, job_open.output, job_open.done, job_open.measure, job_open.budget, job_open.assumptions);
+  if screened.answer in ('refused', 'asked') then
+    job_open.answer := screened.answer;
+    return next;
+    return;
   end if;
   terms := pg_catalog.json_build_object('output', job_open.output, 'done', job_open.done, 'measure', job_open.measure,
     'value', job_open.value_tier, 'due', pg_catalog.to_char(job_open.due_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'),
@@ -255,6 +267,10 @@ begin
     job_open.source, job_open.use, facts.channel_id, job_open.authority, facts.contact_id, facts.party_id,
     job_open.source_key, job_open.digest, job_open.said_at, facts.at_birth);
 
+  perform os.fn_screen_keep('brief', screened.answer, screened.ruling_at, job_open.company, client, job_open.job,
+    null, null, job_open.came_through, job_open.source, job_open.source_key, screened.digest, screened.follows,
+    null, job_open.actor,
+    screened.rulings, screened.terms);
   failed := os.fn_look('os:company:' || job_open.company::pg_catalog.text);
   payload := pg_catalog.jsonb_build_object('through', job_open.came_through);
   if failed is not null then
@@ -272,19 +288,12 @@ begin
       null, card.headline, card.body, null, false, null, null, null);
   end if;
 
-  -- Sort the places alone. A type may leave gaps in its numbering.
-  for position_in_list in
-    select n.idx from pg_catalog.generate_subscripts(initial_parts, 1) n(idx) order by (initial_parts[n.idx]).place
-  loop
-    template := initial_parts[position_in_list];
-    select pg_catalog.array_agg(opened[n.needs_place]) into required
-      from pg_catalog.unnest(edges_of_type) n where n.place = template.place;
-    child := os.fn_part_open(job_open.job, job_open.actor, job_open.run, template.kind, template.origin, null,
-      template.rule, template.mandatory, template.lane, template.seat_role_id, null, template.cap, required, null);
-    opened[template.place] := child;
-    perform os.fn_desk_write(job_open.job, null, null, job_open.actor, pg_catalog.gen_random_uuid(), 'spec',
-      child, template.headline, template.body, null, false, null, null, null);
-  end loop;
+  if screened.follows is not null then
+    perform os.fn_desk_write(job_open.job, null, null, a.decided_by, pg_catalog.gen_random_uuid(), 'answer',
+      null, d.headline, d.body, null, false, null, null, null)
+      from os.screening_answers a cross join os.fn_answers(job_open.job) d where a.screening_id = screened.follows;
+  end if;
+  perform os.fn_first_parts(job_open.job, job_open.actor, job_open.run, initial_parts, edges_of_type);
   perform os.job_transition(job_open.job, 'routed', job_open.actor, null, job_open.run);
   -- Every birth has a part and all are still ready or waiting.
   if pinned is not null and exists (select 1 from os.fn_needs_unmet(pinned)) then

@@ -22,7 +22,7 @@ declare
   used pg_catalog.int4 := 0;
 begin
   if desk_headlines.run is null or requested is null or cursor_at is null or cursor_at < 0 or
-     requested not in ('spec', 'card', 'brief', 'terms', 'decision', 'plan', 'handover', 'check_note', 'input',
+     requested not in ('spec', 'answer', 'card', 'brief', 'terms', 'decision', 'plan', 'handover', 'check_note', 'input',
                        'own_result', 'own_note', 'note', 'open_item', 'result', 'all') then
     raise exception 'os.desk_headlines: name a run, a section and a nonnegative starting point'
       using errcode = 'invalid_parameter_value';
@@ -65,6 +65,8 @@ begin
     -- Keep section numbers and the result test in step with the other reading doors.
     with singles(label, num) as (
       values ('spec', instructions),
+             ('answer', (select e.number from os.desk_entries e where e.job_id = parent and e.kind = 'answer'
+                           order by e.number desc limit 1)),
              ('card', (select e.number from os.desk_entries e where e.job_id = parent and e.kind = 'card'
                          order by e.number desc limit 1)),
              ('brief', (select e.number from os.desk_entries e where e.job_id = parent and e.kind = 'brief'

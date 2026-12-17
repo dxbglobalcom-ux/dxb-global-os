@@ -1,5 +1,5 @@
 -- The caller answers for authority and supplies the part as it will be recorded.
--- The brief, terms, card and first specs can arrive before any run exists.
+-- The brief, terms, card, answer and first specs can arrive before any run exists.
 -- Hold the job even for that caller. A retry sees the previous answer before any
 -- judgement that could have changed since the first write.
 create or replace function os.fn_desk_write(job pg_catalog.uuid, from_part pg_catalog.uuid, run pg_catalog.uuid,
@@ -27,8 +27,8 @@ declare
   made pg_catalog.int4;
 begin
   if job is null or actor is null or (run is null) <> (from_part is null) or
-     (run is null and fn_desk_write.kind not in ('brief', 'terms', 'card', 'spec')) or
-     (run is not null and fn_desk_write.kind in ('brief', 'terms', 'card')) or
+     (run is null and fn_desk_write.kind not in ('brief', 'terms', 'card', 'answer', 'spec')) or
+     (run is not null and fn_desk_write.kind in ('brief', 'terms', 'card', 'answer')) or
      (part is not null) <> (fn_desk_write.kind in ('spec', 'note', 'result', 'handover')) or
      (fn_desk_write.kind in ('result', 'handover') and from_part is distinct from part) or
      (fn_desk_write.kind = 'note' and not fn_desk_write.closes and from_part = part) then
@@ -37,7 +37,7 @@ begin
   end if;
   -- Both callers must be able to reject bad words and lists from the arguments alone.
   if fn_desk_write.request is null or fn_desk_write.kind is null or fn_desk_write.closes is null or
-     fn_desk_write.kind not in ('brief', 'terms', 'card', 'plan', 'decision', 'spec', 'result', 'handover', 'note', 'open_item') or
+     fn_desk_write.kind not in ('brief', 'terms', 'card', 'answer', 'plan', 'decision', 'spec', 'result', 'handover', 'note', 'open_item') or
      (fn_desk_write.closes and (fn_desk_write.kind not in ('decision', 'note', 'open_item') or fn_desk_write.replaces is null)) or
      (fn_desk_write.replaces is not null and fn_desk_write.replaces < 1) then
     raise exception 'os.fn_desk_write: name a request, a valid kind and a valid change' using errcode = 'invalid_parameter_value';
@@ -45,7 +45,7 @@ begin
   if fn_desk_write.headline is null or pg_catalog.char_length(fn_desk_write.headline) not between 1 and 200 or
      fn_desk_write.headline collate pg_catalog."C" ~ controls or
      (pg_catalog.left(fn_desk_write.headline, 1) || pg_catalog.right(fn_desk_write.headline, 1)) collate pg_catalog."C" ~ edges or
-     (fn_desk_write.body is null and fn_desk_write.kind in ('brief', 'terms', 'plan', 'spec')) or
+     (fn_desk_write.body is null and fn_desk_write.kind in ('brief', 'terms', 'answer', 'plan', 'spec')) or
      (fn_desk_write.body is not null and fn_desk_write.body collate pg_catalog."C" !~ E'[^\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]') then
     raise exception 'os.fn_desk_write: give a single visible headline and a nonblank body where required'
       using errcode = 'invalid_parameter_value';
@@ -166,7 +166,7 @@ begin
   -- A line that cannot close still stands if it ever began. Notes can begin again,
   -- so look for a live note from this particular sender to this particular recipient.
   if fn_desk_write.replaces is null then
-    if (fn_desk_write.kind in ('brief', 'terms', 'card', 'plan') and exists (
+    if (fn_desk_write.kind in ('brief', 'terms', 'card', 'answer', 'plan') and exists (
       select 1 from os.desk_entries e where e.job_id = job and e.kind = fn_desk_write.kind
     )) or (fn_desk_write.kind in ('spec', 'result', 'handover') and exists (
       select 1 from os.desk_entries e where e.job_id = job and e.part_id = part and e.kind = fn_desk_write.kind
