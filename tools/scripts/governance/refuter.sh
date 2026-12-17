@@ -200,7 +200,7 @@ fi
 LOG_DIR="$HOME/.local/state/dxb"; mkdir -p "$LOG_DIR"
 echo "AUDIT effort=$EFFORT" >&2
 # Read from the installed profile, the one place the model is named (identical to the tracked copy, above).
-if [ ${#MODEL[@]} -eq 0 ]; then echo "AUDIT model=$(sed -n 's/^model *= *"\([^"]*\)".*/\1/p' "$INSTALLED")" >&2; else echo "AUDIT model=gpt-6.2-astra" >&2; fi
+if [ ${#MODEL[@]} -eq 0 ]; then echo "AUDIT model=$(sed -n 's/^model *= *"\([^"]*\)".*/\1/p' "$INSTALLED")" >&2; else echo "AUDIT model=gpt-6.3-astra" >&2; fi
 
 # OpenAI can answer "Selected model is at capacity" in the middle of an audit (measured 2026-10-01
 # 17:44, one of eight Sol 6.1 runs that day; Codex does not retry it). The CEO: "sol 6.1 normal şekilde
