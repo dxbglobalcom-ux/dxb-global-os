@@ -52,7 +52,7 @@ const OUTSIDE = [
   // work/, board/ and library/ hold what was .planning/; the three library/ folders that came from
   // references/ and docs/ (8fcc70a3) were judged before the move and still are.
   /^db\/migrations\//, /^db\/seed\//, /^\.agents\//, /^work\//, /^board\//,
-  // The chain applies each numbered migration in one transaction (foundation/chain/src/disk.ts).
+  // foundation/chain/src/disk.ts names each migration. run.ts applies it and its ledger row in one transaction.
   /^db\/schema\/[0-9]{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.sql$/,
   /^library\/(?!(design-direction|engineering-craft|kelam)\/)/, /(^|\/)node_modules\//,
   /(^|\/)fixtures?\//, /(^|\/)__snapshots__\//, /\.min\.(js|css)$/i,

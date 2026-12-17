@@ -133,7 +133,10 @@ describe('file-size ratchet — on real staged changes', () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
-    for (const p of ['db/schema/x.sql', 'db/schema/0001-X.sql', 'db/schema/0001-x.ts',
+    expect(judged('db/schema/0098-a1-2b.sql')).toBe(false);
+    for (const p of ['db/schema/001-x.sql', 'db/schema/00001-x.sql', 'db/schema/0001-x_y.sql',
+      'db/schema/0001-x-.sql', 'db/schema/0001--x.sql', 'db/schema/0001-.sql',
+      'db/schema/x.sql', 'db/schema/0001-X.sql', 'db/schema/0001-x.ts',
       'db/schema/more/0001-x.sql', 'db/schema/0001-x.sql.js', 'src/db/schema/0001-x.sql',
       'db/functions/0001-x.sql']) expect(judged(p), p).toBe(true);
   });
