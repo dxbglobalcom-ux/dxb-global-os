@@ -6,21 +6,21 @@ reject that sending. A release puts **one** item in the outbox. The client's ans
 that actually reached the client. A changed sample goes through the checks and the CEO again.
 
 **Heavy** under BUILD §6 and the construction door. This piece controls the approval gate. One blind review of this
-contract before any tests. Three independent reviews after the build. The required Fable review remains open. The proof of the build will be `pnpm foundation:verify piece-27 --rev <code-commit>`, typecheck, affected
+contract before any tests. Three independent reviews after the build. The required Fable build review remains open. The proof of the build will be `pnpm foundation:verify piece-27 --rev <code-commit>`, typecheck, affected
 older tests and regenerated locks under BUILD §3.12. This document contains no implementation.
 
 ## 1. Scope and commitments
 
-The governing sources are wishes §§8–9 and 12, PLAN §2 A, C, D, F, H, N.2–3, N.5, N.8–9 and §§4–6, BUILD §§1, 3–4,
+The governing sources are wishes §§8–9 and 12, PLAN §2 A, C, D, F, H, N.2–3, N.5, N.8–9, N.13 and §§4–6, BUILD §§1, 3–4,
 6 (27, 28, 30, 31, 35, 39–41), 7–8 and 11, the stage audit's A1 on the order of proofs, the standing chain through
-0022 and the handoffs in pieces 19–26. A **[choice]** is a design within that cut. The test job is the thin
-one-page site.
+0022 and the handoffs in pieces 19–26. A **[choice]** is a design within that cut. The live comparison is the thin
+one-page site. PLAN [1n] adds the client and internal software cases to piece 31 (§7.1).
 
 - 27 owns the database path from a current run to an immutable request, classification, one decision under the CEO's sign-in when
   gated, the outbox entry and its eligibility. It owns the link a verified receipt must have to the release and the
   question that uses it. All outcomes here are database records for a test receiver. No external service is contacted. An outbox entry proves enqueue only.
 - 41 owns dispatch, verification of the released files again, the receiver and its receipt writer, the outcome of
-  an interrupted effect and the receipt condition on the job's final move. 31 can script the database facts with a
+  an interrupted effect and real receipt evidence for the common completion law. 31 can script the database facts with a
   test fixture. 27 exposes no production path to invent a successful receipt.
 - Only a fixed harmless probe and a client delivery to the stage's test receiver. One handler vocabulary. Full
   policy, notify, standing grants, a lift, relay, overrides, money, identity, other card actions, expiry and
@@ -112,7 +112,7 @@ exact recipient through the request.
 
 ### 7. Permissions
 
-`os_engine` may execute `action_request`, `actions_read`, `delivery_unreadable` and the changed worker doors below.
+`os_engine` may execute `action_request`, `actions_read`, `delivery_unreadable`, §7.1's `program_report` and the changed worker doors below.
 `authenticated` alone may execute `action_decide`. No table access or new grant for the executor or another
 service. Helpers and guards execute for no caller directly. Use one function per name, no shadow overload, SECURITY
 DEFINER and the chain's exact search path. Shape faults use 22023, missing identity 42501, ordinary business
@@ -156,7 +156,7 @@ fresh run. The order never has to reopen to let the delivery be read.
   under the job lock, with indexes on (job, artifact, ordinal). A successful reading that has not yet produced a
   valid report cannot fall back to an older pass.
 
-### 9. [choice] Bounded input for the stage's test site
+### 9. [choice] Bounded input for the trial deliveries
 
 The trusted caller uses 26's `store.layOut` into a fresh private directory and reads that verified copy in manifest
 order. Pass all file contents as bound binary parameters, never literal SQL. Before allowing any real input prove
@@ -238,7 +238,9 @@ missing bytes, a secret, a failed quality check or an unverified rendering.
 
 ### 11. [choice] Who can ask
 
-The part is the mandatory owner seat in `client.approval` for the first built sample or a revision for approval.
+The mandatory owner part `client.approval` handles any version submitted for acceptance. The purpose `sample`
+includes a working program, a first sample and each correction pending acceptance. It requires no design choice
+unless the pinned type calls for one. The owner asks to release that version before the client sees it.
 For a distinct final delivery it is a terminal mandatory class work part `delivery.final`, pinned by `fn_part_open`
 to the same owner and seat as the existing two gates. Only the client's account owner, represented here by the job
 owner, can act. At most one owner part of each purpose per job in the trial. Enforce on the trial type at birth and
@@ -248,7 +250,7 @@ from that gate is awaiting publication. Existing non-delivery gate runs in 26 ke
 prevents a final requester publishing unreviewed output as it finishes. A final step has no dependents, cannot be
 added as the prerequisite of a later part and cannot succeed through ordinary `run_end` without its own recorded
 request. Never send the one-page sample a second time just to mark the job delivered. Only the latest confirmed
-sample receipt with its own affirmative answer can serve 41's final move on the one-page job, once that gate and
+sample receipt with its own affirmative answer can serve §7.1 on the one-page job, once that gate and
 all other mandatory work are done and no newer unresolved delivery exists.
 - For this trial take a client-originated job on its recorded deal, active from signing through the check instant,
   strictly before an end. Resolve its **one** recipient and route from `job_births`, the contact and its authority,
@@ -276,7 +278,7 @@ below. [choice] A gate's starting spec precedes creation of the version. A worki
 artifact binding in §3 and the owner's explicit selection at proposal, under the job lock. Reject a mismatching
 number. The owner never needs to write into a working part's spec. The quality result in `fn_artifacts` must be
 `passed`. Require a matching positive check on this exact number by a finished independent check part, other than
-either screening, and no counting negative. For the trial 30 makes each mandatory quality check or walk for that
+either screening, and no counting negative. For the site 30 and for the software fixtures 31 make each mandatory quality check or walk for that
 purpose a direct class prerequisite of the sending part, one distinct rule per required check. A revision repeats
 those rules on its new producer, keeping the previous rows. Use the set of direct mandatory quality rules,
 including earlier rounds. For each require a direct prerequisite with that rule, kind and seat that directly
@@ -288,6 +290,11 @@ incomplete. Checks behind the sample gate cannot hold the sample. A previously f
 tests of the final. Require at least one such quality dependency and a successful, independently read delivery
 screening under §3. Recheck the order screen. A pending question or a withdrawal cannot count. No check by the
 maker and no permission supplied by a deal, verdict, choice or client approval.
+- **[1n]** The pinned type and mandatory graph decide whether the choice proof applies. No caller flag or
+  missing part can disable a required choice. For the client program verify the actual checked producer and
+  its instructions directly. No `ceo.choice` part, alternative, ask or pick is permitted on either software
+  example. Encode zero choice rows in the evidence group. Preserve the client acceptance proof on the
+  commissioned program. The internal case takes §7.1 without requesting an outward act.
 - **[choice]** For this site, require a completed mandatory `ceo.choice` in the producer's dependency ancestry and
   its newest positive answer. Bind the actual picked number and question. For the trial the merged sample's
   producer directly needs the choice part and names its pick in the effective spec. A distinct final's producer
@@ -302,13 +309,18 @@ maker and no permission supplied by a deal, verdict, choice or client approval.
   themselves only in their own current run with no unresolved sending. Extend the working-gate exception in
   `fn_part_open` and the progress test in `fn_run_over` to `delivery.final` for that purpose. Open the revised
   producer if needed, matching quality checks and reader with their specs and dependencies in order, naming this
-  gate in `before`. 39 owns the outer call and 27 the private law. The producer's spec names the standing pick or
-  approved sample. The reader and checkers need the producer. This new work is recorded by the existing opening
+  gate in `before`. 39 owns the outer call and 27 the private law. A site merge names the standing pick, a distinct
+  final the approved sample. A program revision uses the pinned brief, prior version, findings and all open
+  corrections (§7.1), with no choice or prior approval. The reader and checkers need the producer. This new work is recorded by the existing opening
   events. The owner's run ends as preparation, never as final completion, leaving the gate waiting on new
   dependencies or ready if they already finished. Like 26's gate, no cap charge for recorded progress and no
   progress-free return to ready. The claim that follows takes a fresh slice, sees the exact checked number, and
   binds it by `action_request`. 27 proves this entire path through the real private doors. A partial failure rolls
   back the new group. A renewed reading alone can replace a stale report without changing valid quality evidence.
+- **[1n]** Pin the site's browser check, four distinct first-user walks and visual comparison rules in 30.
+  Compare to the pick and any applicable approved visual reference. Require all applicable results even if a
+  part was omitted. A completed inspection with negative findings ends `done` with `artifact_check(false)`
+  and notes, bars that version and allows owner rework. A failed checking process still blocks pending repair.
 
 ### 13. The slice
 
@@ -393,8 +405,11 @@ principal. Never infer current authority from a UUID, lease time alone or a resu
 evidence group order is `spec` (effective entry number), `inputs` (position, entry or absent, artifact or absent,
 producing run or absent), `decisions` (numbers), `gates` (part, ask, version, sending or absent), `work` (part,
 run, status event), `checks` (part, run, status event), `reading` (part, run, status event, screening, ruling
-number). Frame each group tag, row count and each field separately, including zero counts. Sort inputs by position,
-decisions numerically, other groups by part UUID then run UUID where present. Hash this sequence once. Use the same
+number), `corrections` (correction id, sending, message digest, producer spec number) and `executions`
+(case id, call, report digest). Order the last two groups by correction id and call respectively. Compare all
+open corrections to the producer's covered set at proposal, decision and dispatch (§7.1). Frame each group
+tag, row count and each field separately, including zero counts. Sort inputs by position,
+decisions numerically, remaining work and gate groups by part UUID then run UUID where present. Hash this sequence once. Use the same
 evidence for the frozen proposal and its recheck.
 - For an authorized repeat of an existing submission by its part, the same normalized effect, exact artifact number
   and original predecessor return that request, in any disposition, without another wait, event, enqueue or charge.
@@ -409,10 +424,11 @@ evidence for the frozen proposal and its recheck.
   with newly verified evidence and a new release. His rejection or the client's no requires a revised version.
   Reject any earlier rejected submission of this job and exact version, including a return to it after an
   intervening proposal. An open client question, a confirmed sample awaiting a question, or a yes still being
-  handed on cannot be displaced by another sample. An unknown, executing, pending or queued predecessor blocks a
+  handed on cannot be displaced by another sample. A verified correction under §7.1 withdraws the yes for
+  handoff and permits a corrected successor after reset. An unknown, executing, pending or queued predecessor blocks a
   new sending. Never invalidate the current act just because a conflicting call arrived.
 - For new work require a working job and part, no competing job question and all dependencies done. Also apply
-  §§3–4 to delivery. For the one-page trial alone require no other open run on that job at delivery submission.
+  §§3–4 to delivery. For the two client trials require no other open run on that job at delivery submission.
   Return a retryable `action.busy` before any write, while the other run can still finish. This does not limit
   concurrent work on other jobs. A probe requires its current slice and fixed harmless shape. Write request and
   `action.requested` by the acting worker. A probe immediately writes its outbox row with `outbox.queued` in that
@@ -512,7 +528,7 @@ fails. One outstanding question per job. Bind the exact request id in the job's 
 `status_event_id`. When resolving a wait, consult that immutable event and the newest delivery request under the
 job lock. Require agreement. **[choice]** As in 26 the job keeps no second mutable pointer. Add the event's request
 or screening identifier to the guard's checks for the corresponding waits. An old resume cannot clear a later wait.
-No other change to the choice and approval waits.
+The reply-only work in §7.1 preserves the approval wait until there is an answer.
 - A release yes, no or definitive void ends the decision wait. A yes alone leaves the sample part waiting for the
   receipt. Only `needs_sweep` resumes a job. Its candidate query, locked second look and `job_transition` use the
   same predicate. No need holds the CEO's decision or dispatch of finished work. If an open part lacks equipment
@@ -520,8 +536,8 @@ No other change to the choice and approval waits.
   refusal, confirmed non-send or void cannot strand its part behind a sweep that has already resumed the job.
   Process resolved part waits independently, including while a job is working. Reopen a rejected final before
   judging whether it still lacks equipment. A repair can release a resolved pointer once. A pending pointer never
-  moves to ready. Retain `needs_sweep`'s replies understood by `foundation/engine/src/loop.ts`. A changed job
-  returns `waits` or `resumed` as today. For part-only progress or materializing a void with no job move, notify
+  moves to ready. Retain `needs_sweep`'s replies understood by `foundation/engine/src/loop.ts`. Entering or
+  leaving a job wait returns `waits` or `resumed` as today. For §7.1 closure, part-only progress or materializing a void, notify
   once and return `again`. No work left returns `nothing`. Never return progress merely for finding a pending
   request.
 
@@ -595,12 +611,150 @@ compares the sending too.
   automatic decision from praise or a keyword in this piece.
 - **`fn_gate_met` for `client.approval`.** Compute the newest confirmed sample of this gate by its request number.
   Return a number only if its own unique question is the gate's newest, the receipt and offered version agree, and
-  the authorized answer to that question is yes. No confirmed receipt, unanswered latest sending, no, or a more
+  the authorized answer to that question is yes. Return nothing for a held reply or unresolved correction
+  affecting this gate, including one received after a yes. Test §7.1's resolution directly from the later
+  producing instructions, receipt and answer, without requiring the gate to be done first.
+  No confirmed receipt, unanswered latest sending, no, or a more
   recent unresolved sample request gives no result. Submission of another sample before resolution of the previous
   question is closed by decision 16. Check the newest confirmed sending independently even over a planted or future
   two-sending history. A newer artifact alone changes nothing. `fn_run_over`, `part_transition`, `fn_desk_write`,
-  the delivery ancestry check and 41's final condition all consume this rule. Keep the choice branch as in 26.
+  the delivery ancestry check and §7.1 all consume this rule. Keep the choice branch as in 26.
   `fn_artifacts.approved` remains a historical per-version fact, never evidence for a newer sending.
+
+### 7.1 When the job can end · [1n], 2026-12-17
+
+This is PLAN §2 N.13 items 3–4 in the common law. It changes the conditions for the two terminal moves.
+A delivery receipt is evidence for one act. **Writing it never sets the job to delivered.** The current
+`job_transition` admits only closed after delivered. Keep that protection and the guards on opening parts,
+moving them and taking client answers. All work and answers must therefore precede the terminal moves.
+
+**Obligations at birth.** Piece 27 creates the kept stores below under §2. Pieces 30 and 31 install the
+test definitions and inputs with the type, before birth. `completion_profiles` is keyed by company, type and
+book version, with the required graph and check rules, choice, acceptance, final act, and settlement condition.
+Bind the signed trial terms in `commission_terms` by deal and profile, including the agreed output, checks and
+correction rights. For the internal profile fix the recipient principal, active seat and company purpose at
+installation. No worker selects a profile. In `job_open`'s single snapshot, match the actual birth, terms and
+mandatory graph, including the recipient assignment. Copy the obligations once into `job_completion_terms`
+keyed by job with profile, company, book, type, client and deal where applicable. A replay uses that copy.
+Reject mismatches on trial births. Unconfigured types retain their birth path with an explicit unconfigured
+terms state that cannot complete. Stage 3 takes the terms per commissioned unit.
+
+| Trial | Choice | Required result |
+|---|---|---|
+| One-page site | Pick | Checked merge tracing to the pick, screened, released, sent and accepted for that sending. |
+| Client program | None | Checked program with the same screen, exact release, receipt and acceptance. |
+| Internal program | None | Checked program and distinct verified use by its assigned recipient. |
+
+For the two client trials a verified yes to the latest required sending settles the agreed round only when all
+covered corrections are satisfied. This is a fixture term. Missing or ambiguous terms, silence, elapsed time
+and a CEO verdict never establish client acceptance.
+
+**Receiving a reply.** Piece 28 owns `inbound_receive` and `inbound_messages`. Before acknowledging ingress,
+retain the source key, digest and trusted receipt time. Atomically put each matching message in 27's
+`reply_holds` keyed by (source, message key), with job, client, deal, sending and ask where known. Hold a
+possible reply on the identifiable job even before the question exists. Resolve uncertain routing at intake,
+without assigning it to a guessed job. A hold blocks settlement, dependent claims, proposal, release and dispatch pending interpretation.
+Keep holds
+and append one `reply_dispositions` row per hold on resolution with evidence, reader and time. A changed
+replay fails. An exact replay returns the retained disposition or pending hold even after closure. The account owner reviews superseded and post-close messages against the terms via 28's scoped
+intake record, escalating disputes to the CEO. Never alter a closed job, use its spent deal again or answer
+a different question. Further work outside the agreement takes the offer path.
+
+- **Lock order.** Take source, existing ask if present, then job, then the run and remaining locks of 21.
+  Recheck after each wait. If an ask appeared, retry from the source in a new transaction. Never hold a job
+  while acquiring a conflicting source or ask lock. The sweep reads committed holds under the job lock.
+  A winning intake blocks closure, a winning close leaves the incoming record for late review.
+- **28's restricted work.** On a live job only the private intake path may create a reserved class check
+  `reply.read` bound one-to-one to a hold and its authorized reader seat. In both `run_claim` scans and
+  `part_transition` allow this ready part during approval or release waits without changing them. Require the exact
+  hold, job, seat, active agent, lane, dependencies and grants under lock. Also process holds while working.
+  Allow the owner to ask about a confirmed sending if the message preceded its question. No ordinary claim
+  during a wait. Reject ordinary uses of this run in `fn_run_may_act` and every independent worker check.
+  28 grants only `os_engine` the scoped reply read and report calls, checking current opener, engine life,
+  agent and binding on every act. Permit
+  only that message's screening, interpretation, required run accounting and end. The reader login can file
+  intake only. Preserve normal lease loss, retry, cap and repair. Rescan unfinished holds after restart.
+- Screen the message separately before interpretation. Store a screening doubt on that message for the CEO,
+  without taking a second job wait. Refusal quarantines it without answering or cancelling the order.
+  Read free wording in context. A request for changes even with praise is no acceptance. Keep unclear meaning
+  for the CEO's interpretation or clarification from the client. Keep his reading separate from the screened
+  original. Neither doubt gives an answer. Persist the reader's finding keyed by hold and run before
+  ending that run. 28 adds `reply_reconcile()` for `os_engine` alone. Its engine loop calls this on wakes
+  and ordinary passes including restart, in a separate transaction before `needs_sweep`. Apply a completed
+  finding once the question and any clarification exist. Recheck the authorized binding and lock in the
+  order above. A pending hold alone never counts as progress.
+- **One answer.** For acceptance and every correction enforce decision 22's verified source, actual contact,
+  party, principal, authority, channel use, client, deal, sending, version, trusted time chain and contrary
+  message checks. Hold uncertain ordering. An unanswered question gets its one answer through
+  `fn_approval_give`. For a covered change write its no and one linked `job_corrections` row in the same
+  transaction as the disposition. Key a correction by id and unique hold, referencing that answer, job,
+  gate, sending, version and verified message facts. After an answer append only the later correction
+  referencing the existing answer. Preserve the yes as history. Never count the no and its correction twice.
+  Piece 27 supplies the private correction writer and guarded reads, 28 invokes it. Wake on commit.
+
+**Return to work.** From the hold onward, block dependent claims in both scans, new dependent effects and
+completion. A confirmed correction invalidates the gate immediately. After an answer the ordinary sweep can
+resume the job even on a no. Drain active affected runs without allowing stale publication. Preserve any
+unresolved request pointer through reconciliation. Under the job lock `needs_sweep` returns completed
+dependents in reverse dependency order, then the completed gate, through `part_transition` to waiting.
+A gate already ready stays available. Return a waiting gate to ready once its prerequisites and any request
+wait permit. Recheck after losses or repairs. Track the reset once per correction by linking its id to the
+gate's reset or existing ready event in `correction_returns`. Keep the owner assignment. Only its fresh gate
+run opens the next producer, checks and reader through decision 12 with `before` set to this gate. Rebind
+dependent specs to the new accepted number before finishing the gate.
+
+- The private opening path records each covered correction in `correction_inputs` keyed by job, producer
+  spec number and correction id. Require exactly the open set in the effective instructions and preserve the
+  previous rounds. A correction is satisfied only by a later producer naming it, a fresh checked, screened,
+  released and confirmed version from that producer and its own verified yes after that correction. Compute
+  this from the immutable chain. A new correction after release changes decision 16's evidence and prevents
+  dispatch. Apply decision 17 to void or reconcile. An already sent successor still needs its own answer.
+  A yes to work missing a late correction cannot clear it or prevent another revision. When the evidence
+  is otherwise unchanged, releasing a hold as unrelated leaves the original gate and permission intact.
+
+**Execution proof.** 27 defines `program_cases` keyed by case id with profile, purpose (check or use), revision
+instructions, expected recipient for use, authorized tool, fixture and independently fixed expected report.
+31 installs the invented cases including the corrected expectation. The private spec writer binds the case to the effective
+producer instructions and purpose in `program_inputs` keyed by job, spec and purpose before execution. The trusted runner in 31 and later 39–40 verifies the
+program copy against the manifest, supplies that exact fixture in isolation and captures the actual output
+itself. The worker cannot provide a report, select the expectation or call the database directly.
+
+- Under `os_engine`, call `program_report(run uuid, call uuid, case_id uuid, output bytea)` returning the
+  report digest after `call_end` commits and before `run_end`. Check decision 16's holder and current run,
+  job, exact assigned check or recipient part, actor, purpose, case, tool grant, successful call on that run
+  naming that program and its still-effective version. Require a separate current recipient run and call after
+  the independent pass, on its own use fixture. Keep `program_executions` keyed by call with these identities,
+  program number and manifest hash, exact input, expected and actual bytes and their digests, time and computed
+  match. Use bounded invented reports only. Return the original on exact authorized replay. Reject replacement.
+  This is the report's publication path. Keep `artifact_put` for work parts only.
+- Require the independent check's `artifact_check` to agree with its own execution comparison. A wrong total
+  is a successful execution with a negative check. Require the latest successful run of each required part
+  with a matching report at proposal and completion as applicable. A plain tool outcome proves neither.
+  For internal use require the effective checked version and the distinct successful use record, scoped to
+  the intended recipient and company. Internal completion needs no client receipt or release and creates none.
+  A legitimate completed external act is allowed. Open requests still block.
+
+**Who closes.** The existing `os_engine` grant on `needs_sweep` is the only runtime entry to private
+`fn_job_complete`. Extend both the candidate query and locked second look independently of need shortages
+and answered waits. On wakes and ordinary sweeps including startup, consider working jobs whose last part
+has finished, plus pending resets separately. Recheck after any wait under 21's nonblocking job lock. Resume
+answered waits first and revisit on the next pass. Skip ineligible rows without starving other jobs or
+reporting progress. On closure notify once and return `again` under decision 19. No executor is needed.
+
+- Require configured terms, the complete mandatory graph, no open part or run, no failed mandatory part and
+  no unresolved question, hold, correction, claim, dispatch or contractual obligation. For a client derive the
+  contracted result from its latest required confirmed receipt, exact release and applicable acceptance chain,
+  including the checks for that version. A newer unsent artifact alone neither replaces nor disqualifies it.
+  A real withdrawal or unresolved successor request blocks. A distinct `delivery.final` also needs the
+  completed sample gate and its own receipt. Use it only where no further acceptance or correction right attaches
+  to that final act. Otherwise use `sample`. Never resend an accepted result to close.
+- Insert one kept `job_completions` row keyed by job with company, version, manifest hash, proof kind and
+  references, actor and time. Enforce same-job composite keys throughout. In the same transaction call
+  `job_transition` for client `working → delivered → closed` with two events or internal `working → closed`
+  with one. Require that transaction's matching proof on each move and preserve the existing event guard.
+  Roll back proof and moves together. Exact replay returns the original, other evidence cannot replace it.
+  27 tests through the sweep with fixtures only for unavailable writers. 28 supplies real ingress and 41
+  the receipt writer. 31 proves the complete scripted paths through the authorized doors.
 
 ### 23. Upgrade and ownership
 
@@ -618,20 +772,33 @@ snapshot, privileges, lists, kept-row proofs, anchor-relative upgrade, fixture t
 `foundation/contracts/the-chain.md` §§3, 6–9, leaving the anchor where it stands. When moving a former positive
 case, supply the missing evidence and a negative twin. Do not waive it.
 
+**[1n] Existing jobs.** Preserve terminal rows and their events without inventing retrospective terms or
+completion records. Reject a stranded pre-upgrade `delivered` row. For live jobs with no terms, require a
+reviewed one-to-one mapping from the existing birth, book, graph and signed scope or internal assignment to
+an evidenced profile. Install that mapping with the upgrade before enabling closure. If evidence is missing,
+ambiguous or conflicting, refuse the upgrade atomically. Prove an empty anchor, a compatible populated 0022
+upgrade with later completion by sweep, unchanged terminal history and refusal without partial changes.
+Never infer completed work or default to internal use. Leave earlier migrations untouched.
+
 ### Files and interfaces for the two writers
 
 - `db/schema/0023-the-outward-path.sql`, `db/reference/action_handlers.json` and `db/reference/event_types.json`.
   New tables are `action_handlers`, `action_rules`, `action_requests`, `releases`, `outbox`, `action_voids`,
-  `delivery_receipts`, `delivery_reads`, `delivery_faults` and `delivery_accounts`. The two classifier rows are
+  `delivery_receipts`, `delivery_reads`, `delivery_faults`, `delivery_accounts` and §7.1's `completion_profiles`,
+  `commission_terms`, `job_completion_terms`, `reply_holds`, `reply_dispositions`, `job_corrections`,
+  `correction_returns`, `correction_inputs`, `program_cases`, `program_inputs`, `program_executions`
+  and `job_completions`.
+  28 links inbound messages to the hold keys and owns its restricted run bindings. The two classifier rows are
   installation data. The handler is reference data. Supply the seed and reference proofs independently.
-- `db/functions/` holds the four new public doors in §§3, 5 and 6. `delivery_unreadable` returns text.
+- `db/functions/` holds the five new public doors in §§3, 5, 6 and 7.1. `delivery_unreadable` returns text.
   `actions_read` returns the columns in §5 order, with text for effect, purpose, hashes, status and reason, integer
   for artifact, UUIDs for keys and timestamptz for receipt time. Use private helpers for the single classifier,
   byte checks, evidence calculation, eligibility, wait resolution, guards and voiding. No alternate writer. Revise
   `rulings_read`, `screen_report`, `screen_decide`, `job_open`, `artifact_check`, `artifact_ask`,
-  `fn_approval_give`, `fn_gate_met`, `fn_answers`, `desk_read`, `fn_part_open`, `job_transition`,
-  `part_transition`, `fn_moved`, `fn_run_over`, `run_claim` and `needs_sweep`. Keep the old public `run_end`
-  interface. Prove the existing order-only read, protected answer writer and input keeper still work. Leave
+  `fn_approval_give`, `fn_gate_met`, `fn_answers`, `desk_read`, `fn_desk_write`, `fn_part_open`, `job_transition`,
+  `part_transition`, `fn_moved`, `fn_run_over`, `run_claim` and `needs_sweep`. Add private
+  `fn_job_complete` called by the sweep, the completion guard, the correction writer and reset logic, and
+  engine-only `program_report`. Keep the old public `run_end` interface. Prove the existing order-only read, protected answer writer and input keeper still work. Leave
   `run_end`'s earlier lock-order issue at BUILD §11.
 - `foundation/tests/outward/` and the piece-27 lock. Include the real signed-in route and the standing upgrade and
   permission proofs. Regenerate `foundation/chain/src/doors.ts` from the measured catalogue. Check the engine's
@@ -662,6 +829,26 @@ client yes and distinct final before the proof is complete. Use invented terms a
 | J · Client | Seed confirmed receipts only under fixture authority. S1 yes with S2 confirmed before its question cannot close the gate. S2 unsent alone leaves S1 intact. S1 check does not need to name S2 or final F. Reject an answer later than verified receipt by intake. Asking too soon, later version now in force, another deal, recipient, job, part, version or sending, lost reply, old message, tie, quick answer before question, newer contrary message, second use of a receipt. A refused revision stays on this job. 31 proves the complete scripted story. 41 proves the test receiver count and bytes, deaths on either side, unknown parked, disabled executor and restart. |
 | K · Regression | All touched doors retain their prior refusal, successful and replay cases except the tightened prerequisites named here. Test the one writer of each protected fact, indexes, fresh application and real upgrade proof, older locks and generated types. No second queue or credential. |
 
+**L · Completion [1n].** Exercise the following through the actual grants, with the receiving and dispatch
+fixtures replaced in 28 and 41. The extra rounds are separate from 31's two-sending control.
+
+- Omit each site check, rule or pick individually. Prohibit choices on both programs. Isolate the negative
+  total check, then prepare its repair through the owner gate. Contrast a broken checker.
+- Verify the reply-only run during an approval wait, wrong actor, ordinary work denied, lost worker and
+  restart, early message, screening doubt, unclear meaning and later clarification. Reject wrong sender, use,
+  authority, deal, sending, version, time and changed replay separately on corrections too.
+- Replay a correction and count one no and one linked record. Repeat after a yes with a dependent running.
+  Show immediate gate failure, reverse return, owner claim, replacement and rebind. Cover two successive
+  correction rounds and a second late correction between release and dispatch. Reject stale or incomplete
+  inputs at each step. A newer unsent file alone still lets the accepted version close.
+- Race source, answer and sweep in both orders. Verify no deadlock, post-close account review without a new
+  job and no lost hold. Race two sweeps and interrupt between proof and events. Restart after the last fact
+  with no wake or executor. Assert one proof and exact moves on both paths. Try a bare terminal move and
+  the pre-upgrade cases in 23.
+- Substitute job, program, fixture, expectation, report, checker, recipient, run, tool and call independently.
+  Refuse a late or failed call, the independent check reused as use, stale proof, a client on the internal
+  path and any unresolved request. Permit an internal finish after an unrelated authorized act settles.
+
 **Measurements when free.** Record actual timings and query plans for the byte and text limits, repeated marks and
 a large rejected input, both normal and busy sweep with many unaffected jobs, effective evidence over a large desk,
 real sign-in timeout, lock order and interrupted waiting. Test rollback and a nested write. A timeout, quadratic
@@ -676,6 +863,8 @@ any of these as measured in this contract.
 - **30–31** fix the trial's class graph, account owner, choice → merge → independent check and delivery screening →
   sample gate. The one-page story uses its single successful sample receipt. Fixture release and receipt must
   follow the actual order. No real send.
+- **31 [1n]** also runs the small order-file program in both forms under BUILD §6. The release-free internal
+  order and the commissioned revision both close by §7.1. No choice question is asked for software.
 - **35–36** show the reviewed version, source of the request, exact recipient and full decision context from the
   held records in the CEO's language. Show a rejection, a void and an uncertain dispatch distinctly. No decision
   through a preview.
@@ -686,7 +875,7 @@ any of these as measured in this contract.
 - **41** checks registry equality, claims one eligible row under the job lock, commits executing before I/O,
   verifies the exact route, manifest, every file and absence of detectable secrets on the copy actually sent. No
   changed bytes sent. Uses this request's key at the receiver. Durable outcomes, unknown parked, no automatic
-  repetition, confirmed receipt and one wake, final job delivery condition. An executor must never consider a raw
+  repetition, confirmed receipt and one wake. The engine sweep alone applies §7.1. An executor must never consider a raw
   outbox row sufficient authorization.
 - **Stage 2 and later** retain N.8's expiry boundary and reconciliation, the wider policy and payment controls,
   approved changes as new acts, a trusted relay, erasure and backup. A new channel, media limit, alternate
@@ -701,7 +890,7 @@ records in the existing plan and BUILD. Only the CEO's own review can settle his
 
 A separate GPT-6.3 Astra session at max examined [the frozen input](blind/SPEC.md) in 554 seconds. [The
 report](ASTRA-contract.md) rejected that first draft. The changes below are the lead's treatment of every finding.
-These are requirements to prove. There is no second audit of this contract. Fable's separate review of the build
+These are requirements to prove. The later reviews below cover the [1n] amendment. Fable's separate review of the build
 remains outstanding.
 
 | Finding | Change in this contract | Proof group |
@@ -722,6 +911,19 @@ remains outstanding.
 | B6 | §5 separates probe eligibility from delivery proof. | B, G |
 | B7 | §8 pairs refusals with working controls and distinguishes authorization layers. | A–K |
 | C1 | Pre-existing `run_end` ownership lookup remains in BUILD §11, already identified by piece 22. No change to that door in 27. | K |
+
+**[1n] Amendment reviews.** [Astra](evidence/change-1n/ASTRA.md) and
+[Fable](evidence/change-1n/FABLE.md) reviewed the same amendment before these corrections. Both held it.
+The following are design changes and pending proofs, separate from the build review.
+
+| Findings | Disposition and proof |
+|---|---|
+| Astra A1, C1 | §7.1 and BUILD 28, §11 separate reply-only claims, screening and interpretation. L covers recovery. |
+| Astra A2, Fable A2, B1–3, B8 | Decisions 16, 21–22 and §7.1 bind the refusal, late correction, gate, permission, lock order and owner return. J and L include late review. |
+| Astra A3, C2–3 | Decision 12 and BUILD 30–31 specify negative checks, producer inputs, site coverage and lesson order. D and L. |
+| Astra A4, B4, Fable B4–5 | §7.1 and BUILD 31 separate execution and recipient use. L tests substitutions. PLAN N.13 defers the revenue assertion to stage 3. |
+| Astra A5, B3, Fable A1 | Decisions 19, 23 and §7.1 assign sweep closure, contractual version and upgrade proof. A and L. |
+| Astra B1–2, Fable B6–7, B9 | PLAN N.13, §6 and the revenue list assign B85 the project and installation trials and retain the accounting gap. |
 
 **Additional choices.** Only changes affecting the reviewed work invalidate it. The restriction on simultaneous
 runs is bounded to this trial's submission. The trial's byte and text limits, owner assignment, route and media

@@ -33,6 +33,8 @@ words, *run* and *attempt*, and the lease counted in the engine's looks.
 A sentence marked **[1j]** entered with the contract of stage 1's piece 22 on 2026-12-16, under the same order: how a
 worker asks its desk, and that no other desk can be named. One marked **[1k]** entered with piece 23's the same day: whose memory a job reaches. One marked **[1l]** with piece 24's on 2026-12-17: what a job is born on. One marked **[1m]** with piece 25's the same day: how the halal screen asks and refuses.
 
+**[1n]** is the named change of 2026-12-17 on finishing work and handing it on (§2 N.13 and §10 ac).
+
 ## 0. What this is, in one paragraph
 
 The holding's operating system is written from zero. There is no earlier code, schema, test or data to read, to carry
@@ -305,7 +307,8 @@ possible are there. What is built now is the boundary a seat meets (C).
 
 - `jobs`: company, client, job type (the menu, with "unclear"), the door it came through, the giver, the owner, the
   value tier, its priority, the pattern and book versions it started on (fixed for its life), due date, status
-  (`received → routed → working ⇄ waiting → delivered → closed`, or `cancelled`, `failed`) and what it waits on.
+  (`received → routed → working ⇄ waiting`, then `delivered → closed` for a client or directly `closed` for
+  a completed internal order under **[1n]** N.13, with `cancelled` and `failed` available as before) and what it waits on.
   **[1c]** A job's client is optional — a line's run on the company's own channel, a film for the company's own
   product, has none — and its scope is then the company's own (§2 C). **The birth door decides on the commission,
   not on a state:** a job for a client is born only on that client's signed deal or running commitment, or under
@@ -374,7 +377,8 @@ possible are there. What is built now is the boundary a seat meets (C).
   is answered, a no too, judged under the job's lock by the law and by the sweep, which alone resumes it; no key ties the
   job's wait to the record and no resume names its wait, for the records are kept whole and a late resume meets a job at
   work, a new question without its answer, or a wait that is truly over. The whole job waits, beside the part that holds
-  what depends on the answer.
+  what depends on the answer. **[1n]** One receipt proves one sending. The completion conditions for the whole
+  job and the transfer of accepted work between jobs are in N.13.
 
 ### E. What the system tells
 
@@ -614,7 +618,7 @@ decided and why. His own choice for an employee is never overwritten (N.11).
   **[1k]** *Named adaptation, 2026-12-16, piece 23:* no door takes a client: whose memory it is, the run's job says, so another's cannot be offered for or asked
   for, and "refused without a grant" is true of every one until one table of grants stands for the library, the channels and memory. The one read door hands a list of names too, for a
   name nobody can learn opens nothing. What is learned is proposed while the job is open, and answered whenever he likes.
-- The desk is not memory. At a job's close, lessons are proposed into the book's notes or into memory.
+- The desk is not memory. Before closing, the live owner run proposes lessons into the book's notes or memory.
 
 ### J. Money records
 
@@ -942,7 +946,8 @@ reader's scope is its channel's use (§2 B): the company, and the client where t
 - **Money in is booked automatically only from an authenticated feed** — a mail never books revenue or marks a deal
   paid. The authorised manual entry (§2 J) stays.
 - **A client's acceptance** counts only from an authorised contact of that client, on a verified channel, for that
-  deal and that artifact version.
+  deal and that artifact version. **[1n]** Match it to the actual sending too. A requested correction inside the
+  commission follows N.13 on this job, even after a successful send.
 - *What survives a down intake* is claimed per source, and only where that source's redelivery or backfill was tried;
   until then a webhook is named as able to lose.
 
@@ -1061,7 +1066,72 @@ stage 2, his explicit choice between two models of equal strength.
 | The invoice and the payment | B05; receipts from the provider's feed, on deal, instalment, company, client and job (N.5, N.10) |
 | What it cost | attempt rows (usage, model spend) and expense rows; realised net per job (§2 J) |
 | Hosting, a domain, a campaign after delivery | a line with its owner and budget (§2 D); ad spend by B28 (N.6) |
-| What was learned | proposed into the book's notes and memory at the close (§2 I) |
+| What was learned | the live owner proposes before closure, acceptance follows at or after closure (§2 I) |
+
+#### N.13 Finishing work and handing it on [1n] · 2026-12-17
+
+The four responsibilities below extend the current work model. Their owners build and prove them at the named
+stages. The underlying [inspection](../20261217-temel-her-ise-uyar-mi/REPORT.md) was read-only. The trials remain
+to be run. The decision covers the four gaps and the additional trial. The division into stages and the evidence
+below are the lead's design.
+
+1. **Software on a client's machines (B1).** B85 builds and proves the installation path in stage 4 with a
+   test-only software type under §2 M and stage 3's deal and access rights. A future office's master operates it.
+   Distinguish source, built package and running installation in the agreed result. Bind source revision,
+   dependencies, reproducible build and executable digest to the target, authorized channel and restore point.
+   Use §2 H for each effect, with permission specific to the target and operation, including migration and
+   restoration. Credentials remain with the client. Keep the installation identity, installed digest, independent
+   on-target check and authorized client acceptance together. A file receipt proves only the sending.
+   **Trial.** On an isolated target under the test client's control, reproduce the build, deny a wrong target,
+   wrong operation and revoked access, interrupt migration, restore program and data, then install and check
+   the corrected build. Accept it and bind a dependent job under item 2. Restore again. Invalidate the handoff
+   and block new claims even though the accepted file hash still matches. Review work already using it.
+   Stage 1 proves file delivery only. B86 still owns changes to the holding's own code.
+
+2. **Dependent jobs of a project (B2).** B85 builds the project dependency and handoff reader in stage 2
+   (§2 B, C, D, F) over separately authorized jobs. B85's stage 3 deal chain adds distinct authorized units
+   and accounting under one agreement (N.10). Never spend a stage-1 deal twice. Under the project lock, record
+   a pending requirement with project, company, client scope, producer and consumer jobs, result and acceptance
+   required. Check direction, scope, authority and cycles on the locked graph. No version is needed yet.
+   A separate binding names the exact version, hash, acceptance and §2 C grant for that consumer and use.
+   Require the client's contractual proof or, for an internal producer, its `job_completions` record. Both
+   require the grant. For an installation bind its current accepted installation identity too.
+   Serialize changes, withdrawals and dependent claims on the project, then affected jobs in id order.
+   Recheck the binding, current acceptance, target and grant before claim and on every read. Only a current
+   consumer run may use the handoff reader for that granted input. Keep ordinary artifact, desk and part
+   access job-local. A change requires a new binding. Withdrawal blocks further use and flags started work
+   for review. A failed prerequisite is visible.
+   Close the project only with evidence for all required jobs and handoffs, with no open dispute or blocked edge.
+   **Trial.** Training waits for the accepted installation while independent integration proceeds. Acceptance
+   releases training once. Test a new build, concurrent opposite edges, withdrawal during use, absent grant,
+   missing client or internal acceptance, another company and another client. Use a versioned stand-in in
+   stage 2, repeat with one agreement in stage 3 and connect the actual test installation in stage 4.
+
+3. **Internal completion (B3).** The job law owns the internal finish in stage 1. Piece 27 defines the guarded
+   move and piece 31 proves it. A job born for the company without a client or deal can go from working directly
+   to closed on a kept internal completion record for the exact result. Pin the intended recipient and use at
+   birth. The program needs an actual use by that recipient after its independent check. Require the same mandatory
+   work, independent checks and absence of unresolved obligations as at client completion. No fictitious
+   customer, deal, outward request, client answer, delivery receipt or earned revenue. Real external acts of a
+   company job still go through §2 H. **Trial.** Run the small program internally, reject closure with missing,
+   stale or wrong-company proof, then close once on the verified result with zero client or sending records.
+   B85 repeats this case against the accounting rows in stage 3 and verifies zero revenue.
+
+4. **Corrections and final acceptance (B4, A4).** The job law owns closure. In stage 1, piece 27 defines the
+   condition, 28 binds the incoming answer, 31 proves the cycle and 41 supplies dispatch evidence. The
+   signed terms and type fix what is owed, whether explicit acceptance is required and when correction rights
+   for this delivery are settled. Stage 3's deal chain carries those terms per commissioned unit. Missing or
+   ambiguous terms never imply acceptance. A confirmed sending is an immutable fact about one version. Keep the
+   job working or waiting while a response, correction or contractual obligation remains. A verified in-scope
+   correction continues on the same job, deal and desk. It answers an open question with a refusal. After
+   a yes it withdraws that answer's effect while preserving the original. Recheck the new version,
+   obtain a fresh CEO release where required, send once and take the client's answer for that sending. Outside
+   scope follows the existing offer path. The account owner remains the one voice.
+   **Trial.** Send a working version, receive a correction, reject premature closure and a stale yes, then
+   send the corrected version and close only on the evidence required by the terms. A duplicate receipt,
+   approval or correction creates no second effect. A send alone never moves the job to its terminal state.
+   Reserve `delivered → closed` for the whole commission after that check. The delivery of a file and the
+   CEO's verdict cannot substitute for the client's contractual acceptance.
 
 ### O. His control — the nineteen areas, each with its home **[lead, 2026-12-07]**
 
@@ -1075,7 +1145,7 @@ earlier to inherit, each area is given its home here; its screen is B32's, drawn
 | 3 | Masters and standing owners | the owning seat role of each job type; the owner of each line (§2 D) | stage 2 |
 | 4 | Specialist employees | `agents` — home department, extra assignments, status, model and effort; the lifecycle door HR works through | stage 2 |
 | 5 | Sub-agents | the runs opened for a separate hand the master called for an independent part (§4, rule 2 **[1b]**), each with the caller's reason (§2 D) — seen, stopped like any run, and bounded by which hands a job type's master may call | seen from stage 1; its stop at stage 2 |
-| 6 | Projects | `projects` — a company's, over jobs and lines, with budget and objective (§2 B, N.7) | stage 2 |
+| 6 | Projects | `projects` over jobs and lines, with budget, objective and accepted dependencies (§2 B, N.7, N.13) | stage 2, multi-job commission in stage 3 |
 | 7 | Tasks | jobs and parts — why each exists, who does it, on which model; priority, owner, stop, cancel (§2 D, §2 F) | thin at stage 1, full at stage 2 |
 | 8 | Model usage | attempts; the register, the router's rules, the per-employee choice (§2 G) | stage 2 |
 | 9 | Costs | attempt cost rows, expense rows, budgets and their thresholds (§2 J) | stage 3 |
@@ -1167,7 +1237,7 @@ liked, what it does not want — that reaches the master at every job's start; t
 (the logo file, approved work, correspondence) and is opened on need; the fixed things are asked of the client once,
 at its first job (his yes of 2026-12-07 night
 <!-- CEO-OK: three-links-additions-and-the-clients-card-his-yes-2026-12-07 -->; the form is input for B87's design). (2) **While the job runs, seats work from the desk;** memory is opened one entry at a time when
-a seat needs it. (3) **At the job's close what lasts is proposed into memory** — what was learned of the client into
+a seat needs it. (3) **The live owner proposes what lasts before closure** — what was learned of the client into
 memory, a lesson of the craft into the book's notes; the desk goes to the archive. Who accepts (the lead's rule,
 2026-11-28): what a job learned of a client is proposed by the job's master and accepted by Hamza, as a department's
 is; what touches the holding as a whole or his rules comes to the CEO; nothing is accepted by the seat that proposed
@@ -1213,7 +1283,9 @@ here in this plan's words, because the files that numbered them are gone:
    competes with it. Client work is checked by one seat that reads it and tries what runs; a second, blind check is
    added only on valuable or risky work and on money and contracts. Visual work is held beside what the client
    approved, difference by difference; new client web and app work is tried in a browser and walked by the four
-   first users. No visual draft goes to a client: the first delivery is a real built sample, and the rest follows
+   first users. **[1n]** The site trial requires separate evidence per walk and browser check, comparison to
+   the selected design and, once available, the client's approved visual reference. Omit each applicable
+   check in turn and refuse release. No visual draft goes to a client: the first delivery is a real built sample, and the rest follows
    the client's approval of it. A failed check returns the part to its owner with its notes. The author of a piece
    never approves it. **[1f]** And the seat that checks a piece runs on a model of a different maker than the
    seat that made it — the register names each model's maker (§2 G); where only one maker is connected, the check
@@ -1377,7 +1449,7 @@ are read first.
     it replaces the public history, in an independent clone of the new root: every new lock holds the same cases
     and the same expected texts as the lock it replaces (compared by content); the real upgrade runs from an
     ancestor revision with its rows; the bench command is green; and the cut plan's own checks pass.
-- **Stage 1 — one job, end to end, thin.** It opens with two things for his eye: the drawing of the first living
+- **Stage 1 — the site end to end and two software cases on paper.** It opens with two things for his eye: the drawing of the first living
   screen (B32 — each screen is drawn when its part is built) and the shared standing text (§2 I). The story: two
   example companies, each with two clients; a client's mail arrives at one; the right master is given the job; three
   designs are produced (a stubbed model first, then live); the CEO picks; the merged version is checked and
@@ -1387,10 +1459,10 @@ are read first.
   conversation with its turns (his order is a turn, the answer a run), memory's door with one plain store behind it —
   accepted entries, each with its company, client, kind and source job, found by exact key with no embedding, and
   accepted on the bench by his principal (Hamza, who accepts in the running holding, arrives at stage 3) — until B87
-  brings the stores (the read at a job's birth into the client's card, the proposal at the close, the
+  brings the stores (the read at a job's birth into the client's card, the live owner's proposal before closure, the
   company-and-client boundary),
   the request–decision–outbox path with a test handler, the liveness reader, one intake reader, one due time. Tried
-  inside that one job: a lease passing to a successor while the first worker returns late; two events committing in
+  in the site story: a lease passing to a successor while the first worker returns late; two events committing in
   reverse order; a crash after the outward act; the same mail twice; a wrong-company client; a seat asking for
   another client's desk and memory; a service login writing a table directly; a decision from someone who is not the
   CEO, with a real sign-in, and a stranger who tries to sign up; a desk grown very large, from which a new seat
@@ -1412,7 +1484,10 @@ are read first.
   the calendar of one refused to the other's job; one payment account used by two brands is one channel; a job
   with no client refused a client's desk, memory and channel, and a client's job refused the company's own
   without a grant; an active client without a new deal, and a signed prospect, at the birth door. The stage's own cut is `stage-1/BUILD.md`.
-- **Stage 2 — each part to its full contract:** rules and locked rules, the three carriers, relay and override, his
+  **[1n]** Before the first anchor move, piece 31 also runs a small order-file reconciliation program once for
+  a client and once as an internal order. Both use a single result per revision with zero CEO choices. The
+  client delivery still needs his release. Prove N.13 items 3–4. The live comparison stays on the site.
+- **Stage 2 — each part to its full contract.** **[1n]** Prove N.13's project dependencies with separately authorized jobs. This stage covers rules and locked rules, the three carriers, relay and override, his
   release at the outward door, the approval card's acts; the executor's retry and park; the proxy, the register,
   the router and attempts; capacity per lane; stop, cancel and his stop; patterns, value tiers and checks as parts;
   lines; the clock's catch-up; money's first rows — the attempt's cost row and the expense row — with the card's
@@ -1426,7 +1501,7 @@ are read first.
   client's standing instruction for a reply path. With the lines: a line's client, channel and the job's key to
   its line, an old job unmoved by a changed line. With the shape's full contract: the relationships' doors, the
   rule on work before a deal seeded for his look. With the measurement record: its subject.
-- **Stage 3 — the seams:** the tool door's full set and the tool register, the runner's gates in full, the assembler
+- **Stage 3 — the seams.** **[1n]** Prove N.13's multi-job deal and acceptance terms. This stage also covers the tool door's full set and the tool register, the runner's gates in full, the assembler
   with book and desk read, context measurement and handover with §3's measurement, memory's door to its full
   contract, conversations and Hamza's turns as runs, `surface_show` (a stale turn, another client's object, a
   preview that tries to navigate), the rest of the money records — revenue, commitments, budgets, objectives and the
@@ -1434,7 +1509,7 @@ are read first.
   payer, the payee and the seller, the two taxes, statement income, settlement and its door, the money facts of an
   account, attribution, and the rights a party gave. Accepted on the seven walks §13
   names, each calculated on paper before a table is written.
-- **Stage 4 — what joins.** Nothing is ported; there is nothing to port. Each of these is new work of its own row on
+- **Stage 4 — what joins.** **[1n]** B85 proves client-side installation and withdrawal with a test type under N.13 items 1–2. Nothing is ported; there is nothing to port. Each of these is new work of its own row on
   the doors that stand, and this stage is where the foundation's side of each is proven: the voice line (B12 —
   spoken and typed words on one path: voice turns in the one conversation store, runs through the model door, the
   voice daemon's own login and liveness row); HR's lifecycle and its daily lines (an agent's whole life through one
@@ -1759,6 +1834,11 @@ what was done with it is `stage-1/adapt-1c/WEIGHED.md` §2, and the text here is
 - ab. **What [1m] decides** (the contract of stage 1's piece 25, 2026-12-17; the lead's, under the same order, its deciding part said again the same day by his word; read blind
   twice before its tests, its facts measured, its code audited by three at once, twice — `stage-1/piece-25/SPEC.md` §9 to §12): the **[1m]** sentences of §2 D, §2 H and §6. The boundaries
   themselves are his and are not touched: no ruling stands in the chain until his look at E1.
+
+- ac. **[1n] Four responsibilities and a second trial type** (2026-12-17)
+  <!-- CEO-OK: foundation-carries-every-kind-of-work-four-gaps-into-the-plan-and-a-software-trial-2026-12-17 -->
+  §2 N.13 assigns the four gaps. §6 and `stage-1/BUILD.md` §6, piece 31, place the two software cases beside
+  the site. No existing piece is rebuilt and no commercial service is opened by this change.
 
 Not asked now: the order of the board's rows on these stages — `reorder/ORDER.md` stands as he approved it.
 

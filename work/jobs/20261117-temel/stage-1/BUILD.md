@@ -1,4 +1,4 @@
-# B85 — stage 1, one job end to end: the build cut
+# B85 — stage 1 · The site end to end and two software cases on paper
 
 **What will be on his screen when stage 1 closes:** the first living screen. He opens it and touches nothing: a
 sample client's mail arrives, becomes a job, its master is named and shown working, three designs appear, and the job
@@ -38,6 +38,8 @@ PLAN.md §6 names it; §5's table says which parts arrive thin. In one list:
 - **Memory's door** with one plain store behind it (part 15); **one conversation** with his turn and the answering
   run (N.3; part 21).
 - **The outward path:** request, class, his decision, outbox, the act — with his release of a delivery (§2 H, N.9).
+- **Completion [1n].** A sending has its own receipt. A client job remains open through agreed corrections.
+  An internal job closes on verified internal use. Piece 31 proves both against PLAN §2 N.13 before the anchor moves.
 - **The first office's place** (§2 M; part 24) and **the first living screen** on these rows (B32; part 25).
 - **Every trial of PLAN.md §6 and every row of §12 that names stage 1** — each has its piece in §7's tables.
 
@@ -74,7 +76,7 @@ piece of this cut fits a session — measured on pieces 15 and 16, and the cut i
 
 ## 3. Choices this cut makes [choice]
 
-1. **One story, three times.** The stage's story is one set of assertions, locked under `foundation/tests/story/`
+1. **The site story three times.** The site has one set of assertions, locked under `foundation/tests/story/`
    at piece 31 and passed three times: *on paper* (31 — every act through the real doors under the real logins,
    the actors scripted behind one interface), *by itself* (43 — the three processes and the seat runner act; the
    driver gives only what comes from outside and the acts that are a human's), and *live* (44 — real seats; the
@@ -92,13 +94,15 @@ piece of this cut fits a session — measured on pieces 15 and 16, and the cut i
    story on paper is green; then the lead moves it to that revision with the story's own rows, so that every chain
    file after it is carried over real rows; it moves again at the stage's verdict. Each move is a lock commit of
    its own with its reason.
-4. **The job type is a one-page site for a small business** (`reorder/ORDER.md`: "the thin site job"). Its office
+4. **The live job type is a one-page site for a small business** (`reorder/ORDER.md`: "the thin site job"). Its office
    folder is `offices/web-studio/`. It is B85's trial and never the web office's measure; its menu row is the
-   trial's and is renamed or removed before B84 joins.
+   trial's and is renamed or removed before B84 joins. **[1n]** The software cases in 31 use the same common doors
+   with two test-only sets of starting parts, for client and internal use of one program. There is no new office.
+   Keep the software assertions in the paper run and its regression coverage. Pieces 43 and 44 keep the site story.
 5. **Stage 1's reception is a rule in code.** A mail from an authorised contact of a client, through a use of
    the channel that is that company's and in force at the mail's instant (PLAN.md **[1c]**, §2 B) — where more than
    one such use is in force, the use decides nothing and only the mail's own thread or deal may —, that matches exactly one open signed deal without a job opens the deal's job; a second mail
-   on that deal goes to the open job's desk; anything unclear opens nothing and waits as an inbound message.
+   on that deal reaches the open job's desk only through 28's message screening and interpretation; anything unclear opens nothing and waits as an inbound message.
 6. **The one real reader reads a real mailbox protocol from a mail server the bench starts, on the loopback, with
    no credential of the holding's.** It proves the reader's isolation (decision 8). It does not prove a provider's
    origin check, rate limit or redelivery: those stay UNVERIFIED after the stage (§8 item 13). A reader on a
@@ -618,6 +622,13 @@ handler registry as a vocabulary. *Tests first:* a decision from a signed-in acc
 naming its own class; a delivery under another act's name; an approved row removed or edited; a release naming a
 version that then changed.
 
+**[1n] Completion belongs to the job law.** Piece 27 owns the distinction between sending and closing in
+`piece-27/SPEC.md` §7.1. Pin the obligations at birth. A version offered for acceptance uses the owner's
+`client.approval` path. Only a type that requires a choice can require a pick. An in-scope correction continues
+on this job. Bind verified internal use to its version and recipient separately from the check. The engine's
+`needs_sweep` rechecks and closes eligible jobs even after restart. 28 supplies verified inbound facts and
+41 supplies dispatch proof. Neither a receipt writer nor a worker closes a job.
+
 **28 — what comes in: the reader's login and the inbound record.** [F-h] The reader's login class (a fifth login:
 its chain file, its liveness row, the separation line, the bench's logins step, and the stage-0 locks it moves,
 named in the SPEC), the source token bound to its company and channel, `inbound_messages`, `inbound_receive` —
@@ -626,6 +637,15 @@ same mail twice; a reader filing for another source; two clients in one company;
 *Adapted 2026-12-09 (PLAN.md **[1c]**, §2 B, N.5):* the source token is bound to a channel's use — its company
 and, where the account serves one, its client. *Tests first, beside the above:* a record of a mailbox that
 serves one client never reaches the other client's desk.
+
+**[1n] Read replies while waiting.** Implement piece 27 §7.1's message holds, reply-only claims and decision
+path. Record the hold at intake. Lock source, existing question, then job for an answer or correction. Verify
+the actual sender, authority, use, commission, sending, version and times. Screen and interpret the whole
+message under its own restricted run, even during approval and release waits. A screening doubt and unclear meaning
+each go to the CEO separately, leaving the original question intact. A covered change gives an unanswered
+question its no and one linked correction. After a yes it invalidates that yes for use without rewriting it.
+Test lost workers, a refused screen, clarification, ordinary work denied during the wait, replay, concurrent
+closure, superseded sending and a closed job routed to its account owner. Keep the existing commission.
 
 **29 — what comes in: his turns.** [F-h] `conversations` and `turns` — the speaker's principal, the text, where he
 stood as the surface reported it, the run that answered, where the answer pointed; the door his turn enters by,
@@ -637,13 +657,46 @@ row in both locales, its owning seat role, the checks its class fixes as parts, 
 the thin form — the bar, the done-checks, the tools' places, what it needs, no steps; one check tool as a tool of
 the seat, so that the arm without the book has it too. The report of additions run on it; the subject grammar
 frozen (§12). *Tests first:* the menu row seeded once and not overwritten after a change; a job pinned to the
-book's version it started on; the report's receipt.
+book's version it started on; the report's receipt. **[1n]** Pin separate rules for the browser check,
+all four first-user walks and comparison against the chosen design and any applicable client-approved
+reference. One tool may serve several rules. Piece 31 omits each required result in turn and proves release
+is barred. Piece 40 proves actual coverage on each submitted version.
 
 **31 — the story on paper.** [the lead; M] The story's assertions, locked (§3, choice 1), and the scripted actors:
-the mail, the birth, the plan, three designs, his choice, the merge, the check by another seat, his release, the
-delivery recorded once, the close, the lesson proposed and accepted, the second job with its card; inside it every
-trial of PLAN.md §6 that needs no process. The bench command gains the story as a step. *Done when:* the whole
-bench command is green with the story inside it; C60's data read from the rows. Then the anchor's move (§3, 3).
+the mail, the birth, the plan, three designs, his choice, the merge, 30's checks by another seat, his release,
+one sending, the client's answer, the live owner's lesson proposal, closure, acceptance of the lesson and the
+second job with its card. Include every trial of PLAN.md §6 that needs no process. The bench command gains the story as a step.
+
+**[1n] Beside the site, before moving the anchor, run one small program twice.** The lead owns the locked
+cases under `foundation/tests/story/`. Script the actors and use the real database doors. Have an independent
+checker actually run the program in isolation. Use invented order lines with ids and integer amounts, including
+an invalid row, and an independently known expected total and rejected-row list. Keep the versioned program
+and use 27's trusted execution writer for the exact fixture, expected result and captured report. Reject each
+substitution separately. Use a known normal-value task. Both runs must show
+zero choice parts, choice questions or picks and no invented design alternatives. Use no live account or external send.
+
+1. **Commissioned.** One verified order, company, client, signed deal, desk and owner. Keep its job id. Run
+   version 1 with a deliberately wrong total. Finish the inspection with a negative check. Isolate that
+   refusal at proposal and let the owner open the repair in its gate run using the brief, failed version
+   and findings. Fix the program in version 2. Require fresh independent checks and delivery screening, the CEO's release of
+   exactly version 2 and one confirmed test sending. Record a contractual correction from the authorized client,
+   replay it and count one refusal and one linked correction with the job still open. Keep the job id and
+   earlier evidence. Bind version 3 to the correction and verify the revised report. A stale check, old
+   release or version-2 yes cannot settle it. Require new checks,
+   screening, release and a second distinct receipt. Accept the verified answer for version 3 alone. Only now
+   can the whole job reach delivered and closed. Assert one birth, two releases, two confirmed sendings and
+   no duplicate effect, including on replay of the final answer.
+2. **Internal.** Open a separate company order through the CEO's inside door with no client or deal. After a
+   passing independent execution, have the pinned recipient use that program on a distinct order file in a
+   second run and call. Verify both reports. Refuse the check alone, a wrong user or company and a substituted
+   version. Close once without an executor. Assert zero deals for the job, external recipients, release requests,
+   queue items, client approvals and delivery receipts. Stage 3 tests zero revenue against its accounting rows.
+
+Drive both closes through `os_engine` and `needs_sweep` after the last prerequisite, including recovery
+after a missed wake. Use the private test fixture for a receiver's confirmation until 41 supplies the actual writer. This proves
+the record's effect. Piece 41 proves the external effect on the test receiver. A file delivery proves no
+installation on a customer's machines. *Done when* the site and both cases pass, C60's data is read from the
+rows and the whole bench is green. Only then move the anchor (§3, choice 3).
 
 **32 — the seat's wall.** [F-h; its tests need no chain] `foundation/wall`, in the two layers M2 measured — the
 session's process and its shell: the part's working folder writable; the repository and the construction's home
@@ -718,8 +771,10 @@ actor; a tool the seat role was not given.
 **40 — the gates and the handover.** [F-h] The quality gate, code no flag skips: a part is not reported done
 unless its result names what was made, where it lies and how it was checked, and — where its seat has a check
 tool — the tool door's own row of that check, for that artifact version, passed; and the checks its class fixes
-exist as parts. A failed check returns the part to its owner with its notes. The author of a part never approves
-it. A handover, thin and forced: the successor continues from the desk and the old session can act no more.
+exist as parts. **[1n]** Distinguish a completed inspection with negative findings from a broken check.
+The former records the negative, returns the work to the owner with notes and bars release. The latter blocks
+until repaired. Pieces 39–40 bind each execution to piece 27's `program_report` where required. The author of
+a part never approves it. A handover, thin and forced: the successor continues from the desk and the old session can act no more.
 *Tests first:* a result without evidence; a check's row copied from another version; no argument, variable or
 setting of the runner that lets either pass (B70's proof, thin); a failed check's return; a handover in the middle
 of a part.
@@ -731,6 +786,9 @@ records the result; it refuses to start when its handlers and the registry diffe
 key, what it received and the digest of the bytes. *Tests first:* a death before the act and a death after it,
 told apart by the receiver's count — neither repeated by itself, the unknown one shown as unknown and parked; the
 same request once; a voided approval; the executor down and nothing lost.
+**[1n]** Replace the receiver fixture with the actual receipt writer. Exercise the engine sweep after a real
+test receipt and again after the owner finishes. A confirmed revision still
+requires its own answer. A late outcome cannot end a different wait. Internal completion needs no executor.
 
 **42 — the intake and its one reader.** [F-h] `foundation/intake`: the supervisor with its liveness, and one reader
 as its own child process with one credential and the login of piece 28. The provider is acknowledged only after
@@ -760,6 +818,7 @@ implies.
 
 | Trial of PLAN.md §6 | Piece |
 |---|---|
+| [1n] client correction on the same job, internal completion, both software runs with zero choices, alongside the site | 27, 28, 31, 41 |
 | a lease passing to a successor while the first worker returns late | 21; each later door its own stale case; again in 43 |
 | two events committing in reverse order | 21 |
 | a crash after the outward act | 41 |
@@ -862,7 +921,7 @@ verdict:** the author of each SPEC reads the finding at its line in `ASTRA.md` (
 | AS A3 | which class the three designs and the merge after his choice fall in; the input's version in the cases | 20 |
 | AS B4, B8 | the story red when a real reader or executor is down; the mail arriving untouched, the stop until his choice, choice and release apart — counted | 43 |
 | AS B6 | the executor's and the intake's start after the database and their restart, as cases; the unknown window as a case | 33, 41, 42 |
-| AS B10 | the one check tool is the site's real browser check | 30, 40 |
+| AS B10 | the real browser tool and separate evidence for each applicable check in piece 30, with omission cases | 30, 31, 40 |
 | piece 17, §3 | the fixture chains own `os.parts` (and `kinds`, `notes`, `parts_view`, `ticket_seq`, `mood`, `next_ticket`, `parts_touch`): the fixture's table is renamed first, in the tests' commit | 20 |
 | piece 17, §7, §11 | the rule of the `external` principal (`0008`: refused "until the file that brings those tables rewrites the rule") — rewritten where an outsider's act is first recorded, the client's approval; it changes a table that holds rows, so it carries the chain's second populated-table proof, after piece 18's (`foundation/tests/workers`, T3) and in its form; needs only `contacts (id)` (done by `0020`, said in piece 26's SPEC §1 (c), 2026-12-17) | 26 |
 | piece 17, §11 | beside append-only, the one mechanism holds named columns fixed and an end set once — `channel_uses` (channel, company, `serves`, client, role, start), `contact_authorities` (contact, relationship, party, start), `relationships` (company, party, kind, start) — and each case of `foundation/tests/shape` named OPEN for it is turned | 19 |
@@ -906,7 +965,7 @@ verdict:** the author of each SPEC reads the finding at its line in `ASTRA.md` (
 | piece 20, §8 | a `working` part of an ended job shown as ended work; the topics a screen opens and what a list needs (decision 8); beside a status, as separate facts: who opened the row, who works it, the last mover and when — the event `status_event_id` names — and what it waits on | 34, 35 |
 | piece 20, §8 | the tool door's outer doors for a part's result and new parts; `called` and its reason checked there | 39 |
 | piece 20, §8 | "a failed check returns the part" as `done → waiting` of the checked part, from the last part upward, and with it everything its failure had blocked, asked back to `waiting` from the top down — the law does not do that unasked — with the case "a repaired check, and what stood behind it runs"; whose it then is | 40 |
-| piece 20, §8 | the delivery's receipt as the condition of `working → delivered`; a late outcome after a wait changed | 41 |
+| piece 20, §8 · [1n] | A receipt proves one sending. Only settled obligations for the whole client job permit `working → delivered → closed`. An internal order requires its own completion evidence. Try a late outcome after a wait changed. | 27 law, 28 answer, 31 proof, 41 receipt |
 | piece 20, §8 | a part's `cancelled`, with the recorded replacement of a part and of a dependency; cancel reaching the parts of an ended job; the rule table and the key from `parts.rule`; the doors that change an owner, a tier, a priority, an agent, each keeping what stood before; the door that types an unclear job; his override of a refusal by its rule's name; the "look" window | stage 2 |
 | piece 20, §8 | a second authority that alone may write a status, weighed with the install | stage 5 |
 | piece 21, §8 | a desk entry that holds its run to its job by key needs a unique `(job_id, id)` on `os.runs` | 22 |
@@ -988,7 +1047,7 @@ verdict:** the author of each SPEC reads the finding at its line in `ASTRA.md` (
 | piece 32, §7 | his one approval in the browser for the maker's one-year sign-in for programs; then `{ file }` goes | 44 |
 | piece 32, §7 | a longer filter; a hard ceiling of a folder, which needs one step as root; other ceilings by seat role as columns of `os.seat_roles`, when a second kind of seat needs other ones | stage 2 |
 | piece 26, §7 | in force is not approved: a gate's own run may hand in a newer version after the yes; the release's record, with its one writer, the decision door, keyed onto `artifacts_exact_key (job_id, number, hash)`; `release` as a wait in the form of a choice's and an approval's — begun from `working` with a recorded question unanswered, ended only when the job's newest one is answered, resumed by `os.needs_sweep` once no need holds the job; a delivery asked only for a version in force; whether it must be checked; a picture or a film is text to no code step, and "no text" is never a pass; that an approval is asked only of a version that was sent, also when a newer one is in force by then; which sending an answer speaks of; the released files read for a secret | 27 |
-| piece 26, §7 | it calls `os.fn_approval_give` only after it has verified the message's origin: which question the message speaks of, the version and the deal it names, the contact's principal standing. **Whether a message approves is read from its meaning, never from a word** (his remark of 2026-12-17 that "wonderful" says no yes by itself): a worker reads the whole message, in any language; "wonderful" or "let's go on" approves as a "yes" does; praise with a change asked for is no approval of this version [the lead's proposal]; **an unclear one comes to him** (his word of the same day): nothing is recorded as an answer, the message stands before him with the question and the version, and he says what it is or that the client is asked back; the job waits meanwhile. The door takes today only what is clear: 28 says how his reading of a message is kept beside the client's own words; the client's words are screened and then reach the desk (today `os.fn_answers` shows them as `unread`), a yes with a wish beside it too; a changed mind is a later message and a question holds one answer: how a "wait, no" before the gate ends is taken; one message that answers two questions, for a message's key answers one | 28 |
+| piece 26, §7 | Verify origin, contact, commission and the question's exact sending before `os.fn_approval_give`. **Read meaning in any language.** Free wording can unambiguously accept that sending. Praise alone is inconclusive. A request to change it is no acceptance. Keep the screened original as data beside any interpretation. An unclear reply goes to the CEO with question and version for interpretation or clarification from the client. Never count the CEO's own words as client consent. Keep a single answer and apply piece 27 §7.1 to a later change of mind. Hold a message addressing two questions for clarification. | 28 |
 | piece 26, §7 | the site type's two gates, `ceo.choice` and `client.approval`, in its owner's seat role, one after the other — a second question while the first waits is refused —, what needs each of them, and the checks in another seat role than the makers' | 30 |
 | piece 26, §7 | the store's folder is given to no box; `store.take` runs after the part's last box is dead (`wall.close()` answered, never after `wall.still_alive`), then `os.artifact_put`, then `os.run_end`; which folder of the attempt's room is `place`, apart from what the worker was given; the worker is gone when `take` refuses, so its list of refused entries is told to the next attempt; `store.layOut` before a run that has versions as inputs; the version a tool measures, named by the runner in `os.call_start`'s last argument; a new part opened before the gate in the gate's own run, and of every new part, while a gate is open, whether it stands before it or after it; a part opened behind a gate that is done is `ready` at once, so its opening and its spec are one transaction, and nobody takes it without the version he picked (piece 32 is closed: the wall's side stands there) | 39 |
 | piece 26, §7 | his list of questions with the versions offered, a check's state beside each (`os.fn_artifacts`' `checked`), and what came in since — a newer version of the same name shown as newer, for he chooses what he saw; a verdict's three words, `praised`, `accepted`, `refused`, or none, on his screen, the level set by his own call alone | 35, 36 |
