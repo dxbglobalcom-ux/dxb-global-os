@@ -1,0 +1,87 @@
+HEAD f303c1a4554297b1a12567d6e8d5c2cab26311cc
+Scope: all 12 workspace projects
+✓ Lockfile passes supply-chain policies (verified 17m ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 560ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /var/tmp/p33-copy-UH8jvQ/foundation/tests
+
+ ❯ engine/without-the-bench.test.ts (5 tests | 3 failed) 227ms
+   ✓ wire reader separates a split startup and coalesced simple and extended questions 1ms
+   × only the clock imports pg-boss, and the engine uses the clock package 160ms
+     → expected false to be true // Object.is equality
+   × unit orders the database first, restarts with a rising delay to one minute and limits memory 0ms
+     → ENOENT: no such file or directory, open '/var/tmp/p33-copy-UH8jvQ/foundation/engine/unit/dxb-engine.service'
+   × ask shape, CLI shape, file mode and abstract name precede even a first connection 63ms
+     → ask shape and refusal code: expected 1 to be +0 // Object.is equality
+   ✓ relay distinguishes clock, LISTEN, seat and loop, withholds COMMIT and drops a split reply 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  engine/without-the-bench.test.ts > only the clock imports pg-boss, and the engine uses the clock package
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ engine/without-the-bench.test.ts:48:32
+     46|   }
+     47|   expect([...libraries]).toEqual(["clock"]);
+     48|   expect(clocks.has("engine")).toBe(true);
+       |                                ^
+     49| });
+     50| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  engine/without-the-bench.test.ts > unit orders the database first, restarts with a rising delay to one minute and limits memory
+Error: ENOENT: no such file or directory, open '/var/tmp/p33-copy-UH8jvQ/foundation/engine/unit/dxb-engine.service'
+ ❯ engine/without-the-bench.test.ts:52:16
+     50| 
+     51| it("unit orders the database first, restarts with a rising delay to on…
+     52|   const file = readFileSync(unit, "utf8").replace(/\\\n\s*/g, " ").rep…
+       |                ^
+     53|   const field = (key: string) => [...file.matchAll(new RegExp("^\\s*" …
+     54|   expect(/postgres(ql)?:\/\/|PGPASSWORD|DATABASE_URL/i.test(file), "in…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  engine/without-the-bench.test.ts > ask shape, CLI shape, file mode and abstract name precede even a first connection
+AssertionError: ask shape and refusal code: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ Child.ended engine/fixtures/process.ts:57:65
+     55|   async ended(code: number | string, label = "process end") {
+     56|     await until("process exit " + code, () => this.closed, limit.exit);
+     57|     expect(this.child.exitCode ?? this.child.signalCode, label).toBe(c…
+       |                                                                 ^
+     58|   }
+     59|   logs() {
+ ❯ engine/without-the-bench.test.ts:76:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed (5)
+   Start at  16:52:14
+   Duration  722ms (transform 97ms, setup 0ms, collect 380ms, tests 227ms, environment 0ms, prepare 32ms)
+
