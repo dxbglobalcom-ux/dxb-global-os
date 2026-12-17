@@ -1,0 +1,58 @@
+$ node foundation/lock/src/cli.ts verify piece-26b
+JUDGE extracted lock=8532fb096c2d746467ec6c7dba68da76e945d33f
+Scope: all 12 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 563ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-f8YxMQ/candidate/foundation/tests
+
+stdout | warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > golden publishes five services privately and leaves only one new volume
+golden seconds=42.6
+
+stdout | warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > cold has a new identity on both paths, no account and no leak before installation
+cold seconds=28.7
+
+stdout | warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > first copy has a new identity on both paths, no account and no leak before installation
+first copy seconds=4.0
+
+stdout | warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > second copy has a new identity on both paths, no account and no leak before installation
+second copy seconds=4.8
+
+ ✓ warm/equivalence.test.ts (15 tests) 107368ms
+   ✓ piece 26b — a private, independently identified copy of the real cold stack > an empty bench and no earlier trial, then all three commands respect the host lock  489ms
+   ✓ piece 26b — a private, independently identified copy of the real cold stack > missing cache refuses a copy, forget is safe and nothing is created  469ms
+   ✓ piece 26b — a private, independently identified copy of the real cold stack > golden publishes five services privately and leaves only one new volume  42920ms
+   ✓ piece 26b — a private, independently identified copy of the real cold stack > a second prepare and an altered manifest refuse use or deletion of the retained source  615ms
+   ✓ piece 26b — a private, independently identified copy of the real cold stack > a volume already at the destination is refused and left for its owner  951ms
+   ✓ piece 26b — a private, independently identified copy of the real cold stack > cold has a new identity on both paths, no account and no leak before installation  30599ms
+   ✓ piece 26b — a private, independently identified copy of the real cold stack > cold runs the chain and all four logins, matching inventory, snapshot, rows, access and platform  3178ms
+   ✓ piece 26b — a private, independently identified copy of the real cold stack > a live destination survives refused forget and invalid source replacement  2161ms
+   ✓ piece 26b — a private, independently identified copy of the real cold stack > first copy has a new identity on both paths, no account and no leak before installation  5883ms
+   ✓ piece 26b — a private, independently identified copy of the real cold stack > first copy runs the chain and all four logins, matching inventory, snapshot, rows, access and platform  3151ms
+   ✓ piece 26b — a private, independently identified copy of the real cold stack > ceo twice binds the same real account and both password sessions pass the HTTP door  4183ms
+   ✓ piece 26b — a private, independently identified copy of the real cold stack > detect a table and row, role, server, database and role settings and a platform row before replacement  376ms
+   ✓ piece 26b — a private, independently identified copy of the real cold stack > second copy has a new identity on both paths, no account and no leak before installation  6665ms
+   ✓ piece 26b — a private, independently identified copy of the real cold stack > second copy runs the chain and all four logins, matching inventory, snapshot, rows, access and platform  3167ms
+   ✓ piece 26b — a private, independently identified copy of the real cold stack > four distinct clusters, down proved, source forgotten twice and prior volumes unchanged  2286ms
+ ✓ warm/ports.test.ts (2 tests) 109315ms
+   ✓ piece 26b — the cold CLI waits before it makes anything > holds the host lock without a pending record on 54520, then makes the instance after release  31812ms
+   ✓ piece 26b — the cold CLI waits before it makes anything > refuses after a single 75 second wait on 54529, leaving the listener alive and no pending record or resources  77236ms
+ ✓ warm/selection.test.ts (5 tests) 2ms
+
+ Test Files  3 passed (3)
+      Tests  22 passed (22)
+   Start at  21:52:25
+   Duration  217.39s (transform 209ms, setup 0ms, collect 381ms, tests 216.68s, environment 0ms, prepare 94ms)
+
+LOCK_GREEN piece=piece-26b lock=8532fb096c2d746467ec6c7dba68da76e945d33f candidate=c50332bc864701947fd9051345c96ec73b277b48 cases=22

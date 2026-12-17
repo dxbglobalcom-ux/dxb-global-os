@@ -1,0 +1,33 @@
+Owner, paths and applicable STATE baseline match
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 27.8 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+INSTANCE_UP sysid=7720375471626932263 db=127.0.0.1:54522 seconds=28.1
+PGDATA_MODE 750
+data_directory_mode|0750
+server_version_num|170006
+wal_segment_size|16777216
+/supabase_rest_DxB_Foundation dxb_foundation_bench False [] {} None public.ecr.aws/supabase/postgrest:v14.14 sha256:d2009b5c9de
+/supabase_realtime_DxB_Foundation dxb_foundation_bench False [] {} 10000000000 public.ecr.aws/supabase/realtime:v2.112.1 sha256:90190912ee1
+/supabase_auth_DxB_Foundation dxb_foundation_bench False [] {} 10000000000 public.ecr.aws/supabase/gotrue:v2.192.0 sha256:b252efb680b
+/supabase_kong_DxB_Foundation dxb_foundation_bench False [] {'8000/tcp': [{'HostIp': '', 'HostPort': '54521'}]} 10000000000 public.ecr.aws/supabase/kong:2.8.1 sha256:1b53405d868
+/supabase_db_DxB_Foundation dxb_foundation_bench False [('volume', 'supabase_db_DxB_Foundation', '/var/lib/postgresql/data')] {'5432/tcp': [{'HostIp': '', 'HostPort': '54522'}]} 10000000000 public.ecr.aws/supabase/postgres:17.6.1.140 sha256:6501843661b
+CHAIN_GREEN applied=22 standing=22 functions=62 reference=5
+[bench] the logins' verifiers …
+[bench] the logins' verifiers — 0.0 s
+[bench] each login comes in …
+[bench] each login comes in — 0.0 s
+LOGINS_SET logins=4 sysid=7720375471626932263
+d19ebe19bc3952c9695bd2df00419e94e8461a93e5d2712f4c8cca2b7f152866  -
+08f53ea8424910ac4f616a34d456cb9aabe4ce2fa057b4ac35e88456dfba7e15  -
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+INSTANCE_DOWN
+INSTANCE_ABSENT

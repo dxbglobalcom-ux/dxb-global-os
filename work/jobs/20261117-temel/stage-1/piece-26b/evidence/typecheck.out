@@ -1,0 +1,2 @@
+$ tsc -p foundation/tsconfig.json
+foundation:typecheck exit=0

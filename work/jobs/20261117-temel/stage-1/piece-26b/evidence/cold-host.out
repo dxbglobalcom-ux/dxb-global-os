@@ -1,0 +1,46 @@
+NetworkMode dxb_foundation_bench
+Privileged False
+CapAdd None
+CapDrop None
+ReadonlyRootfs False
+SecurityOpt None
+CgroupnsMode private
+IpcMode private
+PidMode
+UTSMode
+UsernsMode
+ExtraHosts ['host.docker.internal:host-gateway']
+Dns None
+DnsOptions None
+DnsSearch None
+Links None
+RestartPolicy {'Name': 'unless-stopped', 'MaximumRetryCount': 0}
+AutoRemove False
+Runtime runc
+CpuShares 0
+CpuPeriod 0
+CpuQuota 0
+NanoCpus 0
+CpusetCpus
+Memory 0
+MemorySwap 0
+MemoryReservation 0
+ShmSize 67108864
+PidsLimit None
+Ulimits None
+Devices None
+DeviceRequests None
+Sysctls None
+OomKillDisable None
+GroupAdd None
+VolumesFrom None
+Init None
+Isolation
+MaskedPaths ['/proc/acpi', '/proc/asound', '/proc/interrupts', '/proc/kcore', '/proc/keys', '/proc/latency_stats', '/proc/sched_debug', '/proc/scsi', '/proc/timer_list', '/proc/timer_stats', '/sys/devices/virtual/powercap', '/sys/firmware']
+ReadonlyPaths ['/proc/bus', '/proc/fs', '/proc/irq', '/proc/sys', '/proc/sysrq-trigger']
+LogConfig {'Type': 'json-file', 'Config': {}}
+/supabase_rest_DxB_Foundation True  {} None
+/supabase_realtime_DxB_Foundation True  {} None
+/supabase_auth_DxB_Foundation True  {} None
+/supabase_kong_DxB_Foundation True  {'8000/tcp': [{'HostIp': '', 'HostPort': '54521'}]} []
+/supabase_db_DxB_Foundation True  {'5432/tcp': [{'HostIp': '', 'HostPort': '54522'}]} ['supabase_db_DxB_Foundation:/var/lib/postgresql/data']

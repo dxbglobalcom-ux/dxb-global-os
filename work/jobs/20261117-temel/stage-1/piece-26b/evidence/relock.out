@@ -1,0 +1,30 @@
+Scope: all 12 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 546ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-RLX96P/candidate/foundation/tests
+
+ ↓ warm/equivalence.test.ts (16 tests | 16 skipped)
+ ↓ warm/ports.test.ts (2 tests | 2 skipped)
+ ↓ warm/selection.test.ts (5 tests | 5 skipped)
+
+ Test Files  3 skipped (3)
+      Tests  23 skipped (23)
+   Start at  22:04:47
+   Duration  718ms (transform 213ms, setup 0ms, collect 389ms, tests 0ms, environment 0ms, prepare 97ms)
+
+CASE added foundation/tests/warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > a stopped recorded service leaves the first copy interrupted for warm to replace (count 1)
+PROTECTED changed foundation/tests/warm/equivalence.test.ts
+REMADE 1 Exercise interrupted replacement and cache cleanup, host parity and exact safe refusal reasons from the independent audit.
+LOCK_WRITTEN piece=piece-26b cases=23 protected=70

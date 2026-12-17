@@ -19,3 +19,28 @@ The existing Supabase CLI and Docker are the tools in use. The [trial](../../../
 ## Verification order
 
 Astra high writes tests first, another Astra high writes the implementation. Collect the tests without product code, commit with the locks alone and prove failure. Typecheck and verify piece-26b on a clean revision. This test fixture has one independent code and test audit by Opus 5.5 xhigh under BUILD §6. Prove fixes on the affected cases. The full cold bench in BUILD §3.12 includes every lock. Coordinate it with the once-daily run, preserving prior evidence. Do not repeat the 17 December night. The CEO's review remains separate.
+
+## Evidence before audit fixes
+
+`git rev-parse 780999a5^{tree}` returned `c50332bc864701947fd9051345c96ec73b277b48`, the candidate in both LOCK_GREEN results. [Piece 26b](evidence/verify.out) passed 22/22 in three files, measuring 28.7 s cold and 4.0 s and 4.8 s for the two trial copies. [Piece 1](evidence/verify-cold.out) passed 316/316 cold in 22 files. [Lock comparison](evidence/old-locks.out) preserved all 5,860 cases, protected paths and scripts across 23 older locks. Only the fixture hash and reason changed. The comparison did not execute all 5,860 cases.
+
+## Independent review and corrections
+
+One [Opus 5.5 xhigh review](build-audit/opus-audit.md) found no A and four B findings. The [clean reproduction at 65af1d54](evidence/audit-red.out) exposed all four in seven failing tests out of 16 and ended with INSTANCE_ABSENT. [The corrected lock](evidence/fix-verify.out) passed all 23 cases. The candidate tree b6a8fdf4aa7b97b9f785b97b22896986e8f8e44b is exactly the tree of a4f4e749. The [typecheck](evidence/fix-typecheck.out) exited 0. Cold took 28.1 s, the first copy 4.0 s and replacement of an interrupted copy 5.7 s.
+
+- **B1.** Cleanup failed with a pending record and volume or a manifest alone. Preparation now syncs a pending record before volume creation and publishes by rename. Forget checks generation and digest before deletion, removes the record last and refuses a volume without ownership evidence.
+- **B2.** A stopped recorded service blocked replacement. Warm now validates the source, uses the same checked removal as fresh and checks for remaining destinations.
+- **B3.** Both copies differed from cold on all five services. [Live cold inspection](evidence/cold-host.out) confirmed `host.docker.internal:host-gateway` and restart policy `unless-stopped`. Capture checks host settings, mounts and port bindings. Copies use fixed settings and older captures require renewal.
+- **B4.** Generic refusals failed the reason checks. The CLI now reports fixed reasons for cache, destination, startup and port failures without exposing service output.
+
+## Daytime use after verification
+
+Keep ordinary runs cold until the corrected lock passes and the independent review findings are resolved. Then, from the repository root with the bench absent, prepare once and run an eligible file. Repeat the Vitest command for later runs. Use the last command only when retiring the cache, with the instance absent.
+
+```sh
+node foundation/bench/src/cli.ts golden
+pnpm --dir foundation/tests exec vitest run --config warm/day.config.ts shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts
+node foundation/bench/src/cli.ts forget
+```
+
+Omit the explicit configuration for cold runs. Nightly locks always use the standard configuration.

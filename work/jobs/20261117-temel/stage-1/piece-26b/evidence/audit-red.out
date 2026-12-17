@@ -1,0 +1,426 @@
+65af1d54 clean export, default config
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/dxb-26b-baseline-5nyu8fag/foundation/tests
+
+ ✓ warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > an empty bench and no earlier trial, then all three commands respect the host lock 496ms
+stdout | warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > golden publishes five services privately and leaves only one new volume
+golden seconds=42.1
+
+ × warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > missing cache refuses a copy, forget is safe and nothing is created 480ms
+   → WARM_REFUSED missing-cache: expected false to be true // Object.is equality
+ ✓ warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > golden publishes five services privately and leaves only one new volume 42392ms
+ × warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > a second prepare and an altered manifest refuse use or deletion of the retained source 611ms
+   → GOLDEN_REFUSED cache-exists: expected false to be true // Object.is equality
+   → WARM_REFUSED invalid-cache: expected false to be true // Object.is equality
+   → FORGET_REFUSED invalid-cache: expected false to be true // Object.is equality
+ × warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > a volume already at the destination is refused and left for its owner 950ms
+   → WARM_REFUSED destination-exists: expected false to be true // Object.is equality
+stdout | warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > cold has a new identity on both paths, no account and no leak before installation
+cold seconds=28.0
+
+ ✓ warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > cold has a new identity on both paths, no account and no leak before installation 29926ms
+ ✓ warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > cold runs the chain and all four logins, matching inventory, snapshot, rows, access and platform 3212ms
+stdout | warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > first copy has a new identity on both paths, no account and no leak before installation
+first copy seconds=59.9
+
+ × warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > a live destination survives refused forget and invalid source replacement 2156ms
+   → FORGET_REFUSED instance-present: expected false to be true // Object.is equality
+   → WARM_REFUSED invalid-cache: expected false to be true // Object.is equality
+ × warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > first copy has a new identity on both paths, no account and no leak before installation 61737ms
+   → /supabase_rest_DxB_Foundation matches cold host settings: expected false to be true // Object.is equality
+   → /supabase_realtime_DxB_Foundation matches cold host settings: expected false to be true // Object.is equality
+   → /supabase_auth_DxB_Foundation matches cold host settings: expected false to be true // Object.is equality
+   → /supabase_kong_DxB_Foundation matches cold host settings: expected false to be true // Object.is equality
+   → /supabase_db_DxB_Foundation matches cold host settings: expected false to be true // Object.is equality
+ ✓ warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > first copy runs the chain and all four logins, matching inventory, snapshot, rows, access and platform 3151ms
+ ✓ warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > ceo twice binds the same real account and both password sessions pass the HTTP door 4299ms
+ ✓ warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > detect a table and row, role, server, database and role settings and a platform row before replacement 371ms
+ ✓ warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > a stopped recorded service leaves the first copy interrupted for warm to replace 416ms
+stdout | warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > second copy has a new identity on both paths, no account and no leak before installation
+second copy seconds=4.4
+
+ × warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > second copy has a new identity on both paths, no account and no leak before installation 8282ms
+   → warm must replace the interrupted copy itself: expected 1 to be +0 // Object.is equality
+   → /supabase_rest_DxB_Foundation matches cold host settings: expected false to be true // Object.is equality
+   → /supabase_realtime_DxB_Foundation matches cold host settings: expected false to be true // Object.is equality
+   → /supabase_auth_DxB_Foundation matches cold host settings: expected false to be true // Object.is equality
+   → /supabase_kong_DxB_Foundation matches cold host settings: expected false to be true // Object.is equality
+   → /supabase_db_DxB_Foundation matches cold host settings: expected false to be true // Object.is equality
+ ✓ warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > second copy runs the chain and all four logins, matching inventory, snapshot, rows, access and platform 3274ms
+ × warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > four distinct clusters, down proved, source forgotten twice and prior volumes unchanged 2199ms
+   → forget pending with volume: expected false to be true // Object.is equality
+   → pending removed: expected false to be true // Object.is equality
+   → retained volume removed: expected false to be true // Object.is equality
+   → forget manifest without volume: expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > missing cache refuses a copy, forget is safe and nothing is created
+AssertionError: WARM_REFUSED missing-cache: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ refused warm/equivalence.test.ts:52:44
+     50|   expect(code, `${call} must refuse`).toBeGreaterThan(0);
+     51|   const expected = `${call.toUpperCase()}_REFUSED ${reason}`;
+     52|   expect.soft(line === expected, expected).toBe(true);
+       |                                            ^
+     53| }
+     54|
+ ❯ warm/equivalence.test.ts:293:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/22]⎯
+
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > a second prepare and an altered manifest refuse use or deletion of the retained source
+AssertionError: GOLDEN_REFUSED cache-exists: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ refused warm/equivalence.test.ts:52:44
+     50|   expect(code, `${call} must refuse`).toBeGreaterThan(0);
+     51|   const expected = `${call.toUpperCase()}_REFUSED ${reason}`;
+     52|   expect.soft(line === expected, expected).toBe(true);
+       |                                            ^
+     53| }
+     54|
+ ❯ warm/equivalence.test.ts:315:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/22]⎯
+
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > a second prepare and an altered manifest refuse use or deletion of the retained source
+AssertionError: WARM_REFUSED invalid-cache: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ refused warm/equivalence.test.ts:52:44
+     50|   expect(code, `${call} must refuse`).toBeGreaterThan(0);
+     51|   const expected = `${call.toUpperCase()}_REFUSED ${reason}`;
+     52|   expect.soft(line === expected, expected).toBe(true);
+       |                                            ^
+     53| }
+     54|
+ ❯ warm/equivalence.test.ts:317:7
+ ❯ withAlteredManifest warm/equivalence.test.ts:176:7
+ ❯ warm/equivalence.test.ts:316:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/22]⎯
+
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > a second prepare and an altered manifest refuse use or deletion of the retained source
+AssertionError: FORGET_REFUSED invalid-cache: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ refused warm/equivalence.test.ts:52:44
+     50|   expect(code, `${call} must refuse`).toBeGreaterThan(0);
+     51|   const expected = `${call.toUpperCase()}_REFUSED ${reason}`;
+     52|   expect.soft(line === expected, expected).toBe(true);
+       |                                            ^
+     53| }
+     54|
+ ❯ warm/equivalence.test.ts:318:7
+ ❯ withAlteredManifest warm/equivalence.test.ts:176:7
+ ❯ warm/equivalence.test.ts:316:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/22]⎯
+
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > a volume already at the destination is refused and left for its owner
+AssertionError: WARM_REFUSED destination-exists: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ refused warm/equivalence.test.ts:52:44
+     50|   expect(code, `${call} must refuse`).toBeGreaterThan(0);
+     51|   const expected = `${call.toUpperCase()}_REFUSED ${reason}`;
+     52|   expect.soft(line === expected, expected).toBe(true);
+       |                                            ^
+     53| }
+     54|
+ ❯ warm/equivalence.test.ts:327:7
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/22]⎯
+
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > a live destination survives refused forget and invalid source replacement
+AssertionError: FORGET_REFUSED instance-present: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ refused warm/equivalence.test.ts:52:44
+     50|   expect(code, `${call} must refuse`).toBeGreaterThan(0);
+     51|   const expected = `${call.toUpperCase()}_REFUSED ${reason}`;
+     52|   expect.soft(line === expected, expected).toBe(true);
+       |                                            ^
+     53| }
+     54|
+ ❯ warm/equivalence.test.ts:370:9
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/22]⎯
+
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > a live destination survives refused forget and invalid source replacement
+AssertionError: WARM_REFUSED invalid-cache: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ refused warm/equivalence.test.ts:52:44
+     50|   expect(code, `${call} must refuse`).toBeGreaterThan(0);
+     51|   const expected = `${call.toUpperCase()}_REFUSED ${reason}`;
+     52|   expect.soft(line === expected, expected).toBe(true);
+       |                                            ^
+     53| }
+     54|
+ ❯ withAlteredManifest warm/equivalence.test.ts:176:7
+ ❯ warm/equivalence.test.ts:371:9
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/22]⎯
+
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > first copy has a new identity on both paths, no account and no leak before installation
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > second copy has a new identity on both paths, no account and no leak before installation
+AssertionError: /supabase_rest_DxB_Foundation matches cold host settings: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ warm/equivalence.test.ts:351:98
+    349|       if (name === "cold") coldHost = settings;
+    350|       else for (const [service, expected] of coldHost) {
+    351|         expect.soft(settings.get(service) === expected, `${service} ma…
+       |                                                                                                  ^
+    352|       }
+    353|       expect(privateManifest().equals(original)).toBe(true);
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/22]⎯
+
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > first copy has a new identity on both paths, no account and no leak before installation
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > second copy has a new identity on both paths, no account and no leak before installation
+AssertionError: /supabase_realtime_DxB_Foundation matches cold host settings: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ warm/equivalence.test.ts:351:98
+    349|       if (name === "cold") coldHost = settings;
+    350|       else for (const [service, expected] of coldHost) {
+    351|         expect.soft(settings.get(service) === expected, `${service} ma…
+       |                                                                                                  ^
+    352|       }
+    353|       expect(privateManifest().equals(original)).toBe(true);
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/22]⎯
+
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > first copy has a new identity on both paths, no account and no leak before installation
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > second copy has a new identity on both paths, no account and no leak before installation
+AssertionError: /supabase_auth_DxB_Foundation matches cold host settings: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ warm/equivalence.test.ts:351:98
+    349|       if (name === "cold") coldHost = settings;
+    350|       else for (const [service, expected] of coldHost) {
+    351|         expect.soft(settings.get(service) === expected, `${service} ma…
+       |                                                                                                  ^
+    352|       }
+    353|       expect(privateManifest().equals(original)).toBe(true);
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/22]⎯
+
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > first copy has a new identity on both paths, no account and no leak before installation
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > second copy has a new identity on both paths, no account and no leak before installation
+AssertionError: /supabase_kong_DxB_Foundation matches cold host settings: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ warm/equivalence.test.ts:351:98
+    349|       if (name === "cold") coldHost = settings;
+    350|       else for (const [service, expected] of coldHost) {
+    351|         expect.soft(settings.get(service) === expected, `${service} ma…
+       |                                                                                                  ^
+    352|       }
+    353|       expect(privateManifest().equals(original)).toBe(true);
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/22]⎯
+
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > first copy has a new identity on both paths, no account and no leak before installation
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > second copy has a new identity on both paths, no account and no leak before installation
+AssertionError: /supabase_db_DxB_Foundation matches cold host settings: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ warm/equivalence.test.ts:351:98
+    349|       if (name === "cold") coldHost = settings;
+    350|       else for (const [service, expected] of coldHost) {
+    351|         expect.soft(settings.get(service) === expected, `${service} ma…
+       |                                                                                                  ^
+    352|       }
+    353|       expect(privateManifest().equals(original)).toBe(true);
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/22]⎯
+
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > second copy has a new identity on both paths, no account and no leak before installation
+AssertionError: warm must replace the interrupted copy itself: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ replaceInterruptedCopy warm/equivalence.test.ts:216:77
+    214| async function replaceInterruptedCopy(): Promise<Awaited<ReturnType<ty…
+    215|   const result = await trial("warm");
+    216|   expect.soft(result.code, "warm must replace the interrupted copy its…
+       |                                                                             ^
+    217|   if (result.code === 0) return result;
+    218|   // Keep the failure above and let the independent isolation and forg…
+ ❯ warm/equivalence.test.ts:338:55
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/22]⎯
+
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > four distinct clusters, down proved, source forgotten twice and prior volumes unchanged
+AssertionError: forget pending with volume: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ forgetInterrupted warm/equivalence.test.ts:123:101
+    121|   try {
+    122|     const result = await trial("forget");
+    123|     expect.soft(result.code === 0 && result.line === "GOLDEN_ABSENT", …
+       |                                                                                                     ^
+    124|     expect.soft(absent(), "pending removed").toBe(true);
+    125|     expect.soft(JSON.stringify(await volumes()) === JSON.stringify(bef…
+ ❯ warm/equivalence.test.ts:394:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/22]⎯
+
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > four distinct clusters, down proved, source forgotten twice and prior volumes unchanged
+AssertionError: pending removed: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ forgetInterrupted warm/equivalence.test.ts:124:46
+    122|     const result = await trial("forget");
+    123|     expect.soft(result.code === 0 && result.line === "GOLDEN_ABSENT", …
+    124|     expect.soft(absent(), "pending removed").toBe(true);
+       |                                              ^
+    125|     expect.soft(JSON.stringify(await volumes()) === JSON.stringify(bef…
+    126|   } finally {
+ ❯ warm/equivalence.test.ts:394:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/22]⎯
+
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > four distinct clusters, down proved, source forgotten twice and prior volumes unchanged
+AssertionError: retained volume removed: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ forgetInterrupted warm/equivalence.test.ts:125:104
+    123|     expect.soft(result.code === 0 && result.line === "GOLDEN_ABSENT", …
+    124|     expect.soft(absent(), "pending removed").toBe(true);
+    125|     expect.soft(JSON.stringify(await volumes()) === JSON.stringify(bef…
+       |                                                                                                        ^
+    126|   } finally {
+    127|     const cleanup = acquireHostLock();
+ ❯ warm/equivalence.test.ts:394:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/22]⎯
+
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > four distinct clusters, down proved, source forgotten twice and prior volumes unchanged
+AssertionError: forget manifest without volume: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ forgetInterrupted warm/equivalence.test.ts:152:100
+    150|   try {
+    151|     const result = await trial("forget");
+    152|     expect(result.code === 0 && result.line === "GOLDEN_ABSENT", "forg…
+       |                                                                                                    ^
+    153|     expect(absent()).toBe(true);
+    154|   } finally {
+ ❯ warm/equivalence.test.ts:394:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/22]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 9 passed (16)
+   Start at  22:05:28
+   Duration  164.77s (transform 202ms, setup 0ms, collect 276ms, tests 164.37s, environment 0ms, prepare 30ms)
+
+INSTANCE_ABSENT

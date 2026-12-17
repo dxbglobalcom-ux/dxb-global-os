@@ -1,0 +1,39 @@
+Owner, paths and applicable STATE baseline match
+Done in 553ms using pnpm v11.10.0
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 28.6 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+INSTANCE_UP sysid=7720377031199457319 db=127.0.0.1:54522 seconds=28.9
+_realtime|extensions|id|uuid
+_realtime|extensions|inserted_at|timestamp
+_realtime|extensions|tenant_external_id|text
+_realtime|extensions|updated_at|timestamp
+_realtime|schema_migrations|inserted_at|timestamp
+_realtime|tenants|id|uuid
+_realtime|tenants|inserted_at|timestamp
+_realtime|tenants|updated_at|timestamp
+realtime|schema_migrations|inserted_at|timestamp
+supabase_functions|migrations|inserted_at|timestamptz
+t
+CHAIN_GREEN applied=22 standing=22 functions=62 reference=5
+[bench] the logins' verifiers …
+[bench] the logins' verifiers — 0.0 s
+[bench] each login comes in …
+[bench] each login comes in — 0.0 s
+LOGINS_SET logins=4 sysid=7720377031199457319
+t|t|t
+133|12
+|24
+data_directory_mode|0750
+work_mem|4096
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+INSTANCE_DOWN
+INSTANCE_ABSENT

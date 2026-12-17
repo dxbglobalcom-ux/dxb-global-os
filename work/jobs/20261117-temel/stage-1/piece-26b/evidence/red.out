@@ -1,0 +1,127 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ warm/equivalence.test.ts (15 tests | 15 failed) 530ms
+   × piece 26b — a private, independently identified copy of the real cold stack > an empty bench and no earlier trial, then all three commands respect the host lock 291ms
+     → golden: expected false to be true // Object.is equality
+   × piece 26b — a private, independently identified copy of the real cold stack > missing cache refuses a copy, forget is safe and nothing is created 0ms
+     → not run: the step "an empty bench and no earlier trial, then all three commands respect the host lock" failed before it
+   × piece 26b — a private, independently identified copy of the real cold stack > golden publishes five services privately and leaves only one new volume 0ms
+     → not run: the step "an empty bench and no earlier trial, then all three commands respect the host lock" failed before it
+   × piece 26b — a private, independently identified copy of the real cold stack > a second prepare and an altered manifest refuse use or deletion of the retained source 0ms
+     → not run: the step "an empty bench and no earlier trial, then all three commands respect the host lock" failed before it
+   × piece 26b — a private, independently identified copy of the real cold stack > a volume already at the destination is refused and left for its owner 0ms
+     → not run: the step "an empty bench and no earlier trial, then all three commands respect the host lock" failed before it
+   × piece 26b — a private, independently identified copy of the real cold stack > cold has a new identity on both paths, no account and no leak before installation 0ms
+     → not run: the step "an empty bench and no earlier trial, then all three commands respect the host lock" failed before it
+   × piece 26b — a private, independently identified copy of the real cold stack > cold runs the chain and all four logins, matching inventory, snapshot, rows, access and platform 0ms
+     → not run: the step "an empty bench and no earlier trial, then all three commands respect the host lock" failed before it
+   × piece 26b — a private, independently identified copy of the real cold stack > a live destination survives refused forget and invalid source replacement 0ms
+     → not run: the step "an empty bench and no earlier trial, then all three commands respect the host lock" failed before it
+   × piece 26b — a private, independently identified copy of the real cold stack > first copy has a new identity on both paths, no account and no leak before installation 0ms
+     → not run: the step "an empty bench and no earlier trial, then all three commands respect the host lock" failed before it
+   × piece 26b — a private, independently identified copy of the real cold stack > first copy runs the chain and all four logins, matching inventory, snapshot, rows, access and platform 0ms
+     → not run: the step "an empty bench and no earlier trial, then all three commands respect the host lock" failed before it
+   × piece 26b — a private, independently identified copy of the real cold stack > ceo twice binds the same real account and both password sessions pass the HTTP door 0ms
+     → not run: the step "an empty bench and no earlier trial, then all three commands respect the host lock" failed before it
+   × piece 26b — a private, independently identified copy of the real cold stack > detect a table and row, role, server, database and role settings and a platform row before replacement 0ms
+     → not run: the step "an empty bench and no earlier trial, then all three commands respect the host lock" failed before it
+   × piece 26b — a private, independently identified copy of the real cold stack > second copy has a new identity on both paths, no account and no leak before installation 0ms
+     → not run: the step "an empty bench and no earlier trial, then all three commands respect the host lock" failed before it
+   × piece 26b — a private, independently identified copy of the real cold stack > second copy runs the chain and all four logins, matching inventory, snapshot, rows, access and platform 0ms
+     → not run: the step "an empty bench and no earlier trial, then all three commands respect the host lock" failed before it
+   × piece 26b — a private, independently identified copy of the real cold stack > four distinct clusters, down proved, source forgotten twice and prior volumes unchanged 0ms
+     → not run: the step "an empty bench and no earlier trial, then all three commands respect the host lock" failed before it
+ ❯ warm/ports.test.ts (2 tests | 2 failed) 60115ms
+   × piece 26b — the cold CLI waits before it makes anything > holds the host lock without a pending record on 54520, then makes the instance after release 28504ms
+     → expected [ Array(1) ] to deeply equal []
+   × piece 26b — the cold CLI waits before it makes anything > refuses after a single 75 second wait on 54529, leaving the listener alive and no pending record or resources 29970ms
+     → expected +0 not to be +0 // Object.is equality
+ ✓ warm/selection.test.ts (5 tests) 3ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > an empty bench and no earlier trial, then all three commands respect the host lock
+AssertionError: golden: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ warm/equivalence.test.ts:164:75
+    162|       for (const call of ["golden", "warm", "forget"] as const) {
+    163|         const answer = await trial(call);
+    164|         expect(answer.code === 2 && answer.line === "LOCK_REFUSED", ca…
+       |                                                                           ^
+    165|       }
+    166|     } finally {
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > missing cache refuses a copy, forget is safe and nothing is created
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > golden publishes five services privately and leaves only one new volume
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > a second prepare and an altered manifest refuse use or deletion of the retained source
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > a volume already at the destination is refused and left for its owner
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > cold has a new identity on both paths, no account and no leak before installation
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > cold runs the chain and all four logins, matching inventory, snapshot, rows, access and platform
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > a live destination survives refused forget and invalid source replacement
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > first copy has a new identity on both paths, no account and no leak before installation
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > first copy runs the chain and all four logins, matching inventory, snapshot, rows, access and platform
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > ceo twice binds the same real account and both password sessions pass the HTTP door
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > detect a table and row, role, server, database and role settings and a platform row before replacement
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > second copy has a new identity on both paths, no account and no leak before installation
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > second copy runs the chain and all four logins, matching inventory, snapshot, rows, access and platform
+ FAIL  warm/equivalence.test.ts > piece 26b — a private, independently identified copy of the real cold stack > four distinct clusters, down proved, source forgotten twice and prior volumes unchanged
+Error: not run: the step "an empty bench and no earlier trial, then all three commands respect the host lock" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  warm/ports.test.ts > piece 26b — the cold CLI waits before it makes anything > holds the host lock without a pending record on 54520, then makes the instance after release
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "ff48752cee7e9e6362c1b633573f7fdedd01d7bb7e58e0b65a459c4aaf9e9604",
++ ]
+
+ ❯ expectNothingStands bench/fixtures/real-bench.ts:253:35
+    251| /** Nothing of the bench stands: no container, no volume by label or b…
+    252| export async function expectNothingStands(): Promise<void> {
+    253|   expect(await benchContainers()).toEqual([]);
+       |                                   ^
+    254|   expect(await benchVolumes()).toEqual([]);
+    255|   expect(await benchNetwork()).toEqual([]);
+ ❯ warm/ports.test.ts:70:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  warm/ports.test.ts > piece 26b — the cold CLI waits before it makes anything > refuses after a single 75 second wait on 54529, leaving the listener alive and no pending record or resources
+AssertionError: expected +0 not to be +0 // Object.is equality
+ ❯ warm/ports.test.ts:93:33
+     91|         const result = await command("up", bound + 15_000);
+     92|         const elapsed = performance.now() - start;
+     93|         expect(result.code).not.toBe(0);
+       |                                 ^
+     94|         expect(result.output.includes("54529")).toBe(true);
+     95|         expect(elapsed).toBeGreaterThanOrEqual(bound - 500);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  17 failed | 5 passed (22)
+   Start at  21:44:08
+   Duration  61.35s (transform 220ms, setup 0ms, collect 398ms, tests 60.65s, environment 0ms, prepare 92ms)

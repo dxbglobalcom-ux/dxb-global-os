@@ -1,0 +1,21 @@
+Owner, paths and applicable STATE baseline match
+Done in 568ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/dxb-26b-types-1ciqhhrp/foundation/tests
+
+ ✓ warm/control.test.ts (1 test) 68304ms
+   ✓ compare typed checks on two independent cold controls  68303ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  21:47:27
+   Duration  68.65s (transform 171ms, setup 0ms, collect 231ms, tests 68.30s, environment 0ms, prepare 30ms)
+
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+INSTANCE_DOWN
+INSTANCE_ABSENT
