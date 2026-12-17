@@ -11,11 +11,11 @@ THE FORM: `foundation/wall/src/` and `foundation/clock/src/` are the model: smal
 WHERE CARE IS OWED:
 - Every judgement is made on the open file, never on a name that could by then mean another: opened without following a link and without waiting, then its kind, its links, its bits, its size asked of the descriptor. A folder on the way is held open and its entries reached through it, so that a folder swapped for a link leads nowhere.
 - What is hashed is what is written: one pass, one buffer, and the size and the times of the source the same before and after.
-- The order that survives a crash: the bytes into `incoming/`, made durable, its mode set, then the name under `objects/` by an act that fails where one stands, then the folder made durable, then the leftover name gone. Say in a comment what a crash leaves at each step.
+- The order that survives a crash is the contract's, step by step, for the one who finds the name taken too. A rename replaces what stands and is not used for a stored file. Say in a comment what a crash leaves at each step.
 - A file that already stands is read against its hash and its size before it is believed; one that differs is `store.damaged`, never repaired in silence.
 - Every refusal of a folder is collected, not only the first; only a fault of the machine ends the walk.
 - The list is sorted by the bytes of the path, never by a locale, and its text is made in one place.
-- `layOut` trusts nothing of its argument: the list is judged whole before the first byte is written. A failure leaves `into` as it was, and tells its cause even where the tidying fails too.
+- `layOut` trusts nothing of its argument: the list is judged whole before the first byte is written. A failure leaves no `into` and nothing beside it, and tells its cause even where the tidying fails too. Two for one `into`: think through what the last act does when the other's stands.
 - No whole file in memory: 2 GiB passes through one small buffer.
 
 RUN the typecheck and `foundation/tests/store/`, all of it: it must end GREEN. Then measure and report, on `/var/tmp`: `take` and `layOut` of one file of 2 GiB and of 2,000 files of 20 KB, in seconds, with the process's highest memory; remove what you made.
