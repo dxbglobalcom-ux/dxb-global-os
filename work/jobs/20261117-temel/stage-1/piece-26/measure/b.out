@@ -1,0 +1,21 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/piece-26/measure
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.3 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ✓ b.test.ts (3 tests) 39605ms
+   ✓ piece 26 measure B > fresh instance, file 21 with its own doors and four logins  29190ms
+   ✓ piece 26 measure B > B His own sign-in reaches the data service  2871ms
+   ✓ piece 26 measure B > B number 4  5888ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  19:21:30
+   Duration  40.05s (transform 243ms, setup 0ms, collect 337ms, tests 39.60s, environment 0ms, prepare 29ms)
+

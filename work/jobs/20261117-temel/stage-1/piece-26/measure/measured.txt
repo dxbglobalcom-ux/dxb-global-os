@@ -1,0 +1,754 @@
+### file a 2026-12-17T18:14:09Z
+### file a 2026-12-17T18:14:57Z
+server PostgreSQL 17.6 on x86_64-pc-linux-gnu
+1. volatility: convert_to(text,name)=s encode(bytea,text)=i sha256(bytea)=i
+1. stands as: CHECK ((hash = encode(sha256(convert_to(files, 'UTF8'::name)), 'hex'::text)))
+
+== ordinary: 2000 paths, path length 199, list 546011 bytes, separators per path 3
+  locks of the call at 300 ms (idle, xmin null): none
+  2/3 ordinary artifact_put whole: median 63.9 ms [302.9, 63.9, 63.9]
+  2 ordinary loop to line 2000 (refused there): median 16.3 ms [18.2, 16.3, 15.5] ERR os.artifact_put: check the total size, paths and their order
+  3 ordinary loop + folder sort (refused there): median 19.2 ms [19.2, 19.3, 18.8] ERR os.artifact_put: a file cannot also be a folder
+  3 ordinary os.fn_looks_secret x 2000: median 34.3 ms [35.3, 34.3, 33.8]
+  3 ordinary one fn_looks_secret call, slowest of 50: 0.00 ms
+  1 ordinary files check + hash expression: median 7.0 ms [8.8, 6.2, 7.0]
+  1 ordinary hash expression alone: median 1.0 ms [1.6, 1.0, 1.0]
+
+== slashes: 2000 paths, path length 198, list 544011 bytes, separators per path 97
+  locks of the call at 300 ms (idle, xmin null): none
+  2/3 slashes artifact_put whole: median 54.1 ms [302.6, 54.1, 50.0]
+  2 slashes loop to line 2000 (refused there): median 16.4 ms [16.4, 17.0, 15.4] ERR os.artifact_put: check the total size, paths and their order
+  3 slashes loop + folder sort (refused there): median 18.9 ms [19.3, 18.9, 18.9] ERR os.artifact_put: a file cannot also be a folder
+  3 slashes os.fn_looks_secret x 2000: median 24.6 ms [24.6, 24.4, 24.9]
+  3 slashes one fn_looks_secret call, slowest of 50: 0.00 ms
+  1 slashes files check + hash expression: median 5.8 ms [6.0, 5.7, 5.8]
+  1 slashes hash expression alone: median 1.0 ms [1.7, 1.0, 1.0]
+
+== dashes: 2000 paths, path length 195, list 538011 bytes, separators per path 0
+  locks of the call at 300 ms (active, xmin 1299): virtualxid::ExclusiveLock
+  2/3 dashes artifact_put whole: median 1566.0 ms [1554.4, 1566.0, 1571.8]
+  2 dashes loop to line 2000 (refused there): median 16.2 ms [17.0, 16.2, 15.8] ERR os.artifact_put: check the total size, paths and their order
+  3 dashes loop + folder sort (refused there): median 19.5 ms [19.5, 18.9, 19.9] ERR os.artifact_put: a file cannot also be a folder
+  3 dashes os.fn_looks_secret x 2000: median 1571.0 ms [1543.5, 1571.0, 1572.3]
+  3 dashes one fn_looks_secret call, slowest of 50: 0.00 ms
+  1 dashes files check + hash expression: median 5.9 ms [5.9, 6.2, 5.7]
+  1 dashes hash expression alone: median 1.0 ms [1.3, 1.0, 1.0]
+
+versions made on the run: 9, bytes 4884099
+a one-file put after them: 5.9 ms 
+### file c 2026-12-17T18:16:28Z
+5. jobs 2000 parts 6000 runs 2000 asks 2000
+5. jobs waiting on a choice: 2001
+5. needs_sweep, 0 answered: median 4.0 ms [5.3, 4.0, 4.0]
+   reply {"answer":"nothing","job":null}
+   candidate query plan:
+    Seq Scan on jobs j  (cost=12.75..114702.11 rows=5 width=16) (actual time=4.030..4.030 rows=0 loops=1)
+      Filter: ((status = ANY ('{received,routed,working,waiting}'::text[])) AND ((status = 'waiting'::text) = ((book_id IS NULL) OR (NOT (ANY (book_id = (hashed SubPlan 9).col1))) OR (NOT EXISTS(SubPlan 10)))) AND ((status = 'routed'::text) OR ((status = 'waiting'::text) AND ((waits_on = 'need'::text) OR ((waits_on = 'ruling'::text) AND (SubPlan 1)) OR ((waits_on = ANY ('{choice,approval}'::text[])) AND (SubPlan 6)))) OR ((status = 'working'::text) AND (NOT (ANY (id = (hashed SubPlan 8).col1))))))
+      Rows Removed by Filter: 2001
+      Buffers: shared hit=10055
+      SubPlan 9
+        ->  Function Scan on fn_needs_unmet n  (cost=0.25..10.25 rows=1000 width=16) (actual time=0.068..0.068 rows=0 loops=1)
+              Buffers: shared hit=1
+      SubPlan 10
+        ->  Bitmap Heap Scan on parts p  (cost=4.31..14.94 rows=1 width=0) (never executed)
+              Recheck Cond: (job_id = j.id)
+              Filter: (status = ANY ('{waiting,ready,working,blocked}'::text[]))
+              ->  Bitmap Index Scan on parts_job_id_key  (cost=0.00..4.30 rows=3 width=0) (never executed)
+                    Index Cond: (job_id = j.id)
+      SubPlan 1
+        ->  Aggregate  (cost=17.71..17.72 rows=1 width=1) (never executed)
+              ->  Nested Loop Left Join  (cost=4.31..17.70 rows=1 width=1) (never executed)
+                    ->  Bitmap Heap Scan on screenings s  (cost=4.16..9.51 rows=1 width=16) (never executed)
+                          Recheck Cond: (job_id = j.id)
+                          Filter: (answer = 'asked'::text)
+                          ->  Bitmap Index Scan on screenings_job_idx  (cost=0.00..4.16 rows=2 width=0) (never executed)
+                                Index Cond: (job_id = j.id)
+                    ->  Index Scan using screening_answers_pkey on screening_answers a  (cost=0.15..8.17 rows=1 width=17) (never executed)
+                          Index Cond: (screening_id = s.id)
+      SubPlan 6
+        ->  Limit  (cost=0.28..16.46 rows=1 width=9) (actual time=0.002..0.002 rows=1 loops=2001)
+              Buffers: shared hit=10005
+              ->  Index Scan Backward using asks_job_idx on asks q  (cost=0.28..16.46 rows=1 width=9) (actual time=0.001..0.001 rows=1 loops=2001)
+                    Index Cond: ((job_id = j.id) AND (kind = j.waits_on))
+                    Buffers: shared hit=10005
+                    SubPlan 2
+                      ->  Seq Scan on choices c  (cost=0.00..0.00 rows=1 width=0) (actual time=0.000..0.000 rows=0 loops=2001)
+                            Filter: (ask_id = q.id)
+                    SubPlan 4
+                      ->  Index Only Scan using approvals_pkey on approvals a_1  (cost=0.14..8.16 rows=1 width=0) (actual time=0.000..0.000 rows=0 loops=2001)
+                            Index Cond: (ask_id = q.id)
+                            Heap Fetches: 0
+                            Buffers: shared hit=4002
+      SubPlan 8
+        ->  Index Scan using runs_one_open_idx on runs r  (cost=0.12..8.14 rows=1 width=16) (never executed)
+    Planning:
+      Buffers: shared hit=236
+    Planning Time: 0.448 ms
+    Execution Time: 4.062 ms
+5. needs_sweep, 1 answered (the last copy): median 5.4 ms [6.9, 5.4, 5.4]
+   reply {"answer":"resumed","job":"cb5036c1-2248-4863-9284-ce60dd93ea64"}
+   candidate query plan:
+    Seq Scan on jobs j  (cost=12.75..118203.86 rows=5 width=16) (actual time=4.324..4.325 rows=1 loops=1)
+      Filter: ((status = ANY ('{received,routed,working,waiting}'::text[])) AND ((status = 'waiting'::text) = ((book_id IS NULL) OR (NOT (ANY (book_id = (hashed SubPlan 9).col1))) OR (NOT EXISTS(SubPlan 10)))) AND ((status = 'routed'::text) OR ((status = 'waiting'::text) AND ((waits_on = 'need'::text) OR ((waits_on = 'ruling'::text) AND (SubPlan 1)) OR ((waits_on = ANY ('{choice,approval}'::text[])) AND (SubPlan 6)))) OR ((status = 'working'::text) AND (NOT (ANY (id = (hashed SubPlan 8).col1))))))
+      Rows Removed by Filter: 2000
+      Buffers: shared hit=12054
+      SubPlan 9
+        ->  Function Scan on fn_needs_unmet n  (cost=0.25..10.25 rows=1000 width=16) (actual time=0.064..0.064 rows=0 loops=1)
+              Buffers: shared hit=1
+      SubPlan 10
+        ->  Bitmap Heap Scan on parts p  (cost=4.31..14.94 rows=1 width=0) (never executed)
+              Recheck Cond: (job_id = j.id)
+              Filter: (status = ANY ('{waiting,ready,working,blocked}'::text[]))
+              ->  Bitmap Index Scan on parts_job_id_key  (cost=0.00..4.30 rows=3 width=0) (never executed)
+                    Index Cond: (job_id = j.id)
+      SubPlan 1
+        ->  Aggregate  (cost=17.71..17.72 rows=1 width=1) (never executed)
+              ->  Nested Loop Left Join  (cost=4.31..17.70 rows=1 width=1) (never executed)
+                    ->  Bitmap Heap Scan on screenings s  (cost=4.16..9.51 rows=1 width=16) (never executed)
+                          Recheck Cond: (job_id = j.id)
+                          Filter: (answer = 'asked'::text)
+                          ->  Bitmap Index Scan on screenings_job_idx  (cost=0.00..4.16 rows=2 width=0) (never executed)
+                                Index Cond: (job_id = j.id)
+                    ->  Index Scan using screening_answers_pkey on screening_answers a  (cost=0.15..8.17 rows=1 width=17) (never executed)
+                          Index Cond: (screening_id = s.id)
+      SubPlan 6
+        ->  Limit  (cost=0.28..18.21 rows=1 width=9) (actual time=0.002..0.002 rows=1 loops=2001)
+              Buffers: shared hit=12004
+              ->  Index Scan Backward using asks_job_idx on asks q  (cost=0.28..18.21 rows=1 width=9) (actual time=0.002..0.002 rows=1 loops=2001)
+                    Index Cond: ((job_id = j.id) AND (kind = j.waits_on))
+                    Buffers: shared hit=12004
+                    SubPlan 2
+                      ->  Seq Scan on choices c  (cost=0.00..1.75 rows=1 width=0) (actual time=0.000..0.000 rows=0 loops=2001)
+                            Filter: (ask_id = q.id)
+                            Rows Removed by Filter: 1
+                            Buffers: shared hit=2001
+                    SubPlan 4
+                      ->  Index Only Scan using approvals_pkey on approvals a_1  (cost=0.14..8.16 rows=1 width=0) (actual time=0.000..0.000 rows=0 loops=2000)
+                            Index Cond: (ask_id = q.id)
+                            Heap Fetches: 0
+                            Buffers: shared hit=4000
+      SubPlan 8
+        ->  Index Scan using runs_one_open_idx on runs r  (cost=0.12..8.14 rows=1 width=16) (never executed)
+    Planning:
+      Buffers: shared hit=8
+    Planning Time: 0.214 ms
+    Execution Time: 4.350 ms
+5. needs_sweep, 2000 answered: median 1.5 ms [2.0, 1.5, 1.5]
+   reply {"answer":"resumed","job":"7de9e642-309d-4267-b6d9-8deb2b01b38e"}
+   candidate query plan:
+    Seq Scan on jobs j  (cost=12.75..131300.40 rows=5 width=16) (actual time=0.091..3.461 rows=2000 loops=1)
+      Filter: ((status = ANY ('{received,routed,working,waiting}'::text[])) AND ((status = 'waiting'::text) = ((book_id IS NULL) OR (NOT (ANY (book_id = (hashed SubPlan 9).col1))) OR (NOT EXISTS(SubPlan 10)))) AND ((status = 'routed'::text) OR ((status = 'waiting'::text) AND ((waits_on = 'need'::text) OR ((waits_on = 'ruling'::text) AND (SubPlan 1)) OR ((waits_on = ANY ('{choice,approval}'::text[])) AND (SubPlan 6)))) OR ((status = 'working'::text) AND (NOT (ANY (id = (hashed SubPlan 8).col1))))))
+      Rows Removed by Filter: 1
+      Buffers: shared hit=12057
+      SubPlan 9
+        ->  Function Scan on fn_needs_unmet n  (cost=0.25..10.25 rows=1000 width=16) (actual time=0.068..0.068 rows=0 loops=1)
+              Buffers: shared hit=1
+      SubPlan 10
+        ->  Bitmap Heap Scan on parts p  (cost=4.31..14.94 rows=1 width=0) (never executed)
+              Recheck Cond: (job_id = j.id)
+              Filter: (status = ANY ('{waiting,ready,working,blocked}'::text[]))
+              ->  Bitmap Index Scan on parts_job_id_key  (cost=0.00..4.30 rows=3 width=0) (never executed)
+                    Index Cond: (job_id = j.id)
+      SubPlan 1
+        ->  Aggregate  (cost=17.71..17.72 rows=1 width=1) (never executed)
+              ->  Nested Loop Left Join  (cost=4.31..17.70 rows=1 width=1) (never executed)
+                    ->  Bitmap Heap Scan on screenings s  (cost=4.16..9.51 rows=1 width=16) (never executed)
+                          Recheck Cond: (job_id = j.id)
+                          Filter: (answer = 'asked'::text)
+                          ->  Bitmap Index Scan on screenings_job_idx  (cost=0.00..4.16 rows=2 width=0) (never executed)
+                                Index Cond: (job_id = j.id)
+                    ->  Index Scan using screening_answers_pkey on screening_answers a  (cost=0.15..8.17 rows=1 width=17) (never executed)
+                          Index Cond: (screening_id = s.id)
+      SubPlan 6
+        ->  Limit  (cost=0.28..24.75 rows=1 width=9) (actual time=0.001..0.001 rows=1 loops=2001)
+              Buffers: shared hit=12007
+              ->  Index Scan Backward using asks_job_idx on asks q  (cost=0.28..24.75 rows=1 width=9) (actual time=0.001..0.001 rows=1 loops=2001)
+                    Index Cond: ((job_id = j.id) AND (kind = j.waits_on))
+                    Buffers: shared hit=12007
+                    SubPlan 2
+                      ->  Index Only Scan using choices_pkey on choices c  (cost=0.28..8.29 rows=1 width=0) (actual time=0.000..0.000 rows=1 loops=2001)
+                            Index Cond: (ask_id = q.id)
+                            Heap Fetches: 2000
+                            Buffers: shared hit=6002
+                    SubPlan 4
+                      ->  Index Only Scan using approvals_pkey on approvals a_1  (cost=0.14..8.16 rows=1 width=0) (actual time=0.001..0.001 rows=0 loops=1)
+                            Index Cond: (ask_id = q.id)
+                            Heap Fetches: 0
+                            Buffers: shared hit=2
+      SubPlan 8
+        ->  Index Scan using runs_one_open_idx on runs r  (cost=0.12..8.14 rows=1 width=16) (never executed)
+    Planning:
+      Buffers: shared hit=7
+    Planning Time: 0.214 ms
+    Execution Time: 3.546 ms
+### file c 2026-12-17T18:17:25Z
+5. jobs 2000 parts 6000 runs 2000 asks 2000
+5. jobs waiting on a choice: 2001
+5. needs_sweep, 0 answered: median 4.8 ms [5.4, 4.8, 4.5]
+   reply {"answer":"nothing","job":null}
+   candidate query plan:
+    Seq Scan on jobs j  (cost=12.75..114710.25 rows=5 width=16) (actual time=4.398..4.398 rows=0 loops=1)
+      Filter: ((status = ANY ('{received,routed,working,waiting}'::text[])) AND ((status = 'waiting'::text) = ((book_id IS NULL) OR (NOT (ANY (book_id = (hashed SubPlan 9).col1))) OR (NOT EXISTS(SubPlan 10)))) AND ((status = 'routed'::text) OR ((status = 'waiting'::text) AND ((waits_on = 'need'::text) OR ((waits_on = 'ruling'::text) AND (SubPlan 1)) OR ((waits_on = ANY ('{choice,approval}'::text[])) AND (SubPlan 6)))) OR ((status = 'working'::text) AND (NOT (ANY (id = (hashed SubPlan 8).col1))))))
+      Rows Removed by Filter: 2001
+      Buffers: shared hit=10055
+      SubPlan 9
+        ->  Function Scan on fn_needs_unmet n  (cost=0.25..10.25 rows=1000 width=16) (actual time=0.068..0.068 rows=0 loops=1)
+              Buffers: shared hit=1
+      SubPlan 10
+        ->  Bitmap Heap Scan on parts p  (cost=4.31..14.94 rows=1 width=0) (never executed)
+              Recheck Cond: (job_id = j.id)
+              Filter: (status = ANY ('{waiting,ready,working,blocked}'::text[]))
+              ->  Bitmap Index Scan on parts_job_id_key  (cost=0.00..4.30 rows=3 width=0) (never executed)
+                    Index Cond: (job_id = j.id)
+      SubPlan 1
+        ->  Aggregate  (cost=17.71..17.72 rows=1 width=1) (never executed)
+              ->  Nested Loop Left Join  (cost=4.31..17.70 rows=1 width=1) (never executed)
+                    ->  Bitmap Heap Scan on screenings s  (cost=4.16..9.51 rows=1 width=16) (never executed)
+                          Recheck Cond: (job_id = j.id)
+                          Filter: (answer = 'asked'::text)
+                          ->  Bitmap Index Scan on screenings_job_idx  (cost=0.00..4.16 rows=2 width=0) (never executed)
+                                Index Cond: (job_id = j.id)
+                    ->  Index Scan using screening_answers_pkey on screening_answers a  (cost=0.15..8.17 rows=1 width=17) (never executed)
+                          Index Cond: (screening_id = s.id)
+      SubPlan 6
+        ->  Limit  (cost=0.28..16.46 rows=1 width=9) (actual time=0.002..0.002 rows=1 loops=2001)
+              Buffers: shared hit=10005
+              ->  Index Scan Backward using asks_job_idx on asks q  (cost=0.28..16.46 rows=1 width=9) (actual time=0.002..0.002 rows=1 loops=2001)
+                    Index Cond: ((job_id = j.id) AND (kind = j.waits_on))
+                    Buffers: shared hit=10005
+                    SubPlan 2
+                      ->  Seq Scan on choices c  (cost=0.00..0.00 rows=1 width=0) (actual time=0.000..0.000 rows=0 loops=2001)
+                            Filter: (ask_id = q.id)
+                    SubPlan 4
+                      ->  Index Only Scan using approvals_pkey on approvals a_1  (cost=0.14..8.16 rows=1 width=0) (actual time=0.000..0.000 rows=0 loops=2001)
+                            Index Cond: (ask_id = q.id)
+                            Heap Fetches: 0
+                            Buffers: shared hit=4002
+      SubPlan 8
+        ->  Index Scan using runs_one_open_idx on runs r  (cost=0.12..8.14 rows=1 width=16) (never executed)
+    Planning:
+      Buffers: shared hit=236
+    Planning Time: 0.532 ms
+    Execution Time: 4.438 ms
+5. needs_sweep, 1 answered (the last copy): median 6.1 ms [6.7, 6.1, 5.4]
+   reply {"answer":"resumed","job":"19c54ef1-b92c-40aa-b5de-961643d98b97"}
+   candidate query plan:
+    Seq Scan on jobs j  (cost=12.75..118212.00 rows=5 width=16) (actual time=4.311..4.312 rows=1 loops=1)
+      Filter: ((status = ANY ('{received,routed,working,waiting}'::text[])) AND ((status = 'waiting'::text) = ((book_id IS NULL) OR (NOT (ANY (book_id = (hashed SubPlan 9).col1))) OR (NOT EXISTS(SubPlan 10)))) AND ((status = 'routed'::text) OR ((status = 'waiting'::text) AND ((waits_on = 'need'::text) OR ((waits_on = 'ruling'::text) AND (SubPlan 1)) OR ((waits_on = ANY ('{choice,approval}'::text[])) AND (SubPlan 6)))) OR ((status = 'working'::text) AND (NOT (ANY (id = (hashed SubPlan 8).col1))))))
+      Rows Removed by Filter: 2000
+      Buffers: shared hit=12054
+      SubPlan 9
+        ->  Function Scan on fn_needs_unmet n  (cost=0.25..10.25 rows=1000 width=16) (actual time=0.064..0.064 rows=0 loops=1)
+              Buffers: shared hit=1
+      SubPlan 10
+        ->  Bitmap Heap Scan on parts p  (cost=4.31..14.94 rows=1 width=0) (never executed)
+              Recheck Cond: (job_id = j.id)
+              Filter: (status = ANY ('{waiting,ready,working,blocked}'::text[]))
+              ->  Bitmap Index Scan on parts_job_id_key  (cost=0.00..4.30 rows=3 width=0) (never executed)
+                    Index Cond: (job_id = j.id)
+      SubPlan 1
+        ->  Aggregate  (cost=17.71..17.72 rows=1 width=1) (never executed)
+              ->  Nested Loop Left Join  (cost=4.31..17.70 rows=1 width=1) (never executed)
+                    ->  Bitmap Heap Scan on screenings s  (cost=4.16..9.51 rows=1 width=16) (never executed)
+                          Recheck Cond: (job_id = j.id)
+                          Filter: (answer = 'asked'::text)
+                          ->  Bitmap Index Scan on screenings_job_idx  (cost=0.00..4.16 rows=2 width=0) (never executed)
+                                Index Cond: (job_id = j.id)
+                    ->  Index Scan using screening_answers_pkey on screening_answers a  (cost=0.15..8.17 rows=1 width=17) (never executed)
+                          Index Cond: (screening_id = s.id)
+      SubPlan 6
+        ->  Limit  (cost=0.28..18.21 rows=1 width=9) (actual time=0.002..0.002 rows=1 loops=2001)
+              Buffers: shared hit=12004
+              ->  Index Scan Backward using asks_job_idx on asks q  (cost=0.28..18.21 rows=1 width=9) (actual time=0.002..0.002 rows=1 loops=2001)
+                    Index Cond: ((job_id = j.id) AND (kind = j.waits_on))
+                    Buffers: shared hit=12004
+                    SubPlan 2
+                      ->  Seq Scan on choices c  (cost=0.00..1.75 rows=1 width=0) (actual time=0.000..0.000 rows=0 loops=2001)
+                            Filter: (ask_id = q.id)
+                            Rows Removed by Filter: 1
+                            Buffers: shared hit=2001
+                    SubPlan 4
+                      ->  Index Only Scan using approvals_pkey on approvals a_1  (cost=0.14..8.16 rows=1 width=0) (actual time=0.000..0.000 rows=0 loops=2000)
+                            Index Cond: (ask_id = q.id)
+                            Heap Fetches: 0
+                            Buffers: shared hit=4000
+      SubPlan 8
+        ->  Index Scan using runs_one_open_idx on runs r  (cost=0.12..8.14 rows=1 width=16) (never executed)
+    Planning:
+      Buffers: shared hit=8
+    Planning Time: 0.213 ms
+    Execution Time: 4.335 ms
+5. needs_sweep, 2000 answered: median 1.6 ms [2.3, 1.6, 1.6]
+   reply {"answer":"resumed","job":"2a00510f-535b-49c5-8851-5605dc96bd9d"}
+   candidate query plan:
+    Seq Scan on jobs j  (cost=12.75..131308.54 rows=5 width=16) (actual time=0.107..3.725 rows=2000 loops=1)
+      Filter: ((status = ANY ('{received,routed,working,waiting}'::text[])) AND ((status = 'waiting'::text) = ((book_id IS NULL) OR (NOT (ANY (book_id = (hashed SubPlan 9).col1))) OR (NOT EXISTS(SubPlan 10)))) AND ((status = 'routed'::text) OR ((status = 'waiting'::text) AND ((waits_on = 'need'::text) OR ((waits_on = 'ruling'::text) AND (SubPlan 1)) OR ((waits_on = ANY ('{choice,approval}'::text[])) AND (SubPlan 6)))) OR ((status = 'working'::text) AND (NOT (ANY (id = (hashed SubPlan 8).col1))))))
+      Rows Removed by Filter: 1
+      Buffers: shared hit=12057
+      SubPlan 9
+        ->  Function Scan on fn_needs_unmet n  (cost=0.25..10.25 rows=1000 width=16) (actual time=0.079..0.079 rows=0 loops=1)
+              Buffers: shared hit=1
+      SubPlan 10
+        ->  Bitmap Heap Scan on parts p  (cost=4.31..14.94 rows=1 width=0) (never executed)
+              Recheck Cond: (job_id = j.id)
+              Filter: (status = ANY ('{waiting,ready,working,blocked}'::text[]))
+              ->  Bitmap Index Scan on parts_job_id_key  (cost=0.00..4.30 rows=3 width=0) (never executed)
+                    Index Cond: (job_id = j.id)
+      SubPlan 1
+        ->  Aggregate  (cost=17.71..17.72 rows=1 width=1) (never executed)
+              ->  Nested Loop Left Join  (cost=4.31..17.70 rows=1 width=1) (never executed)
+                    ->  Bitmap Heap Scan on screenings s  (cost=4.16..9.51 rows=1 width=16) (never executed)
+                          Recheck Cond: (job_id = j.id)
+                          Filter: (answer = 'asked'::text)
+                          ->  Bitmap Index Scan on screenings_job_idx  (cost=0.00..4.16 rows=2 width=0) (never executed)
+                                Index Cond: (job_id = j.id)
+                    ->  Index Scan using screening_answers_pkey on screening_answers a  (cost=0.15..8.17 rows=1 width=17) (never executed)
+                          Index Cond: (screening_id = s.id)
+      SubPlan 6
+        ->  Limit  (cost=0.28..24.75 rows=1 width=9) (actual time=0.001..0.001 rows=1 loops=2001)
+              Buffers: shared hit=12007
+              ->  Index Scan Backward using asks_job_idx on asks q  (cost=0.28..24.75 rows=1 width=9) (actual time=0.001..0.001 rows=1 loops=2001)
+                    Index Cond: ((job_id = j.id) AND (kind = j.waits_on))
+                    Buffers: shared hit=12007
+                    SubPlan 2
+                      ->  Index Only Scan using choices_pkey on choices c  (cost=0.28..8.29 rows=1 width=0) (actual time=0.000..0.000 rows=1 loops=2001)
+                            Index Cond: (ask_id = q.id)
+                            Heap Fetches: 2000
+                            Buffers: shared hit=6002
+                    SubPlan 4
+                      ->  Index Only Scan using approvals_pkey on approvals a_1  (cost=0.14..8.16 rows=1 width=0) (actual time=0.001..0.001 rows=0 loops=1)
+                            Index Cond: (ask_id = q.id)
+                            Heap Fetches: 0
+                            Buffers: shared hit=2
+      SubPlan 8
+        ->  Index Scan using runs_one_open_idx on runs r  (cost=0.12..8.14 rows=1 width=16) (never executed)
+    Planning:
+      Buffers: shared hit=7
+    Planning Time: 0.272 ms
+    Execution Time: 3.820 ms
+### file c 2026-12-17T18:18:13Z
+5. jobs 2000 parts 6000 runs 2000 asks 2000
+5. jobs waiting on a choice: 2001
+5. needs_sweep, 0 answered: median 4.4 ms [5.5, 4.2, 4.4]
+   reply {"answer":"nothing","job":null}
+   candidate query plan:
+    Seq Scan on jobs j  (cost=12.75..114711.62 rows=5 width=16) (actual time=4.094..4.094 rows=0 loops=1)
+      Filter: ((status = ANY ('{received,routed,working,waiting}'::text[])) AND ((status = 'waiting'::text) = ((book_id IS NULL) OR (NOT (ANY (book_id = (hashed SubPlan 9).col1))) OR (NOT EXISTS(SubPlan 10)))) AND ((status = 'routed'::text) OR ((status = 'waiting'::text) AND ((waits_on = 'need'::text) OR ((waits_on = 'ruling'::text) AND (SubPlan 1)) OR ((waits_on = ANY ('{choice,approval}'::text[])) AND (SubPlan 6)))) OR ((status = 'working'::text) AND (NOT (ANY (id = (hashed SubPlan 8).col1))))))
+      Rows Removed by Filter: 2001
+      Buffers: shared hit=10055
+      SubPlan 9
+        ->  Function Scan on fn_needs_unmet n  (cost=0.25..10.25 rows=1000 width=16) (actual time=0.068..0.068 rows=0 loops=1)
+              Buffers: shared hit=1
+      SubPlan 10
+        ->  Bitmap Heap Scan on parts p  (cost=4.31..14.94 rows=1 width=0) (never executed)
+              Recheck Cond: (job_id = j.id)
+              Filter: (status = ANY ('{waiting,ready,working,blocked}'::text[]))
+              ->  Bitmap Index Scan on parts_job_id_key  (cost=0.00..4.30 rows=3 width=0) (never executed)
+                    Index Cond: (job_id = j.id)
+      SubPlan 1
+        ->  Aggregate  (cost=17.71..17.72 rows=1 width=1) (never executed)
+              ->  Nested Loop Left Join  (cost=4.31..17.70 rows=1 width=1) (never executed)
+                    ->  Bitmap Heap Scan on screenings s  (cost=4.16..9.51 rows=1 width=16) (never executed)
+                          Recheck Cond: (job_id = j.id)
+                          Filter: (answer = 'asked'::text)
+                          ->  Bitmap Index Scan on screenings_job_idx  (cost=0.00..4.16 rows=2 width=0) (never executed)
+                                Index Cond: (job_id = j.id)
+                    ->  Index Scan using screening_answers_pkey on screening_answers a  (cost=0.15..8.17 rows=1 width=17) (never executed)
+                          Index Cond: (screening_id = s.id)
+      SubPlan 6
+        ->  Limit  (cost=0.28..16.46 rows=1 width=9) (actual time=0.002..0.002 rows=1 loops=2001)
+              Buffers: shared hit=10005
+              ->  Index Scan Backward using asks_job_idx on asks q  (cost=0.28..16.46 rows=1 width=9) (actual time=0.001..0.001 rows=1 loops=2001)
+                    Index Cond: ((job_id = j.id) AND (kind = j.waits_on))
+                    Buffers: shared hit=10005
+                    SubPlan 2
+                      ->  Seq Scan on choices c  (cost=0.00..0.00 rows=1 width=0) (actual time=0.000..0.000 rows=0 loops=2001)
+                            Filter: (ask_id = q.id)
+                    SubPlan 4
+                      ->  Index Only Scan using approvals_pkey on approvals a_1  (cost=0.14..8.16 rows=1 width=0) (actual time=0.000..0.000 rows=0 loops=2001)
+                            Index Cond: (ask_id = q.id)
+                            Heap Fetches: 0
+                            Buffers: shared hit=4002
+      SubPlan 8
+        ->  Index Scan using runs_one_open_idx on runs r  (cost=0.12..8.14 rows=1 width=16) (never executed)
+    Planning:
+      Buffers: shared hit=236
+    Planning Time: 0.722 ms
+    Execution Time: 4.133 ms
+5. needs_sweep, 1 answered (the last copy): median 5.4 ms [6.6, 5.4, 5.3]
+   reply {"answer":"resumed","job":"dfe4b7ab-5880-400c-accc-87c1788048bd"}
+   candidate query plan:
+    Seq Scan on jobs j  (cost=12.75..118213.37 rows=5 width=16) (actual time=4.350..4.350 rows=1 loops=1)
+      Filter: ((status = ANY ('{received,routed,working,waiting}'::text[])) AND ((status = 'waiting'::text) = ((book_id IS NULL) OR (NOT (ANY (book_id = (hashed SubPlan 9).col1))) OR (NOT EXISTS(SubPlan 10)))) AND ((status = 'routed'::text) OR ((status = 'waiting'::text) AND ((waits_on = 'need'::text) OR ((waits_on = 'ruling'::text) AND (SubPlan 1)) OR ((waits_on = ANY ('{choice,approval}'::text[])) AND (SubPlan 6)))) OR ((status = 'working'::text) AND (NOT (ANY (id = (hashed SubPlan 8).col1))))))
+      Rows Removed by Filter: 2000
+      Buffers: shared hit=12054
+      SubPlan 9
+        ->  Function Scan on fn_needs_unmet n  (cost=0.25..10.25 rows=1000 width=16) (actual time=0.062..0.062 rows=0 loops=1)
+              Buffers: shared hit=1
+      SubPlan 10
+        ->  Bitmap Heap Scan on parts p  (cost=4.31..14.94 rows=1 width=0) (never executed)
+              Recheck Cond: (job_id = j.id)
+              Filter: (status = ANY ('{waiting,ready,working,blocked}'::text[]))
+              ->  Bitmap Index Scan on parts_job_id_key  (cost=0.00..4.30 rows=3 width=0) (never executed)
+                    Index Cond: (job_id = j.id)
+      SubPlan 1
+        ->  Aggregate  (cost=17.71..17.72 rows=1 width=1) (never executed)
+              ->  Nested Loop Left Join  (cost=4.31..17.70 rows=1 width=1) (never executed)
+                    ->  Bitmap Heap Scan on screenings s  (cost=4.16..9.51 rows=1 width=16) (never executed)
+                          Recheck Cond: (job_id = j.id)
+                          Filter: (answer = 'asked'::text)
+                          ->  Bitmap Index Scan on screenings_job_idx  (cost=0.00..4.16 rows=2 width=0) (never executed)
+                                Index Cond: (job_id = j.id)
+                    ->  Index Scan using screening_answers_pkey on screening_answers a  (cost=0.15..8.17 rows=1 width=17) (never executed)
+                          Index Cond: (screening_id = s.id)
+      SubPlan 6
+        ->  Limit  (cost=0.28..18.21 rows=1 width=9) (actual time=0.002..0.002 rows=1 loops=2001)
+              Buffers: shared hit=12004
+              ->  Index Scan Backward using asks_job_idx on asks q  (cost=0.28..18.21 rows=1 width=9) (actual time=0.002..0.002 rows=1 loops=2001)
+                    Index Cond: ((job_id = j.id) AND (kind = j.waits_on))
+                    Buffers: shared hit=12004
+                    SubPlan 2
+                      ->  Seq Scan on choices c  (cost=0.00..1.75 rows=1 width=0) (actual time=0.000..0.000 rows=0 loops=2001)
+                            Filter: (ask_id = q.id)
+                            Rows Removed by Filter: 1
+                            Buffers: shared hit=2001
+                    SubPlan 4
+                      ->  Index Only Scan using approvals_pkey on approvals a_1  (cost=0.14..8.16 rows=1 width=0) (actual time=0.000..0.000 rows=0 loops=2000)
+                            Index Cond: (ask_id = q.id)
+                            Heap Fetches: 0
+                            Buffers: shared hit=4000
+      SubPlan 8
+        ->  Index Scan using runs_one_open_idx on runs r  (cost=0.12..8.14 rows=1 width=16) (never executed)
+    Planning:
+      Buffers: shared hit=8
+    Planning Time: 0.216 ms
+    Execution Time: 4.375 ms
+5. needs_sweep, 2000 answered: median 1.5 ms [2.4, 1.5, 1.5]
+   reply {"answer":"resumed","job":"6b242c84-6a17-47cf-8c35-2873b770b46a"}
+   candidate query plan:
+    Seq Scan on jobs j  (cost=12.75..131309.91 rows=5 width=16) (actual time=0.088..3.515 rows=2000 loops=1)
+      Filter: ((status = ANY ('{received,routed,working,waiting}'::text[])) AND ((status = 'waiting'::text) = ((book_id IS NULL) OR (NOT (ANY (book_id = (hashed SubPlan 9).col1))) OR (NOT EXISTS(SubPlan 10)))) AND ((status = 'routed'::text) OR ((status = 'waiting'::text) AND ((waits_on = 'need'::text) OR ((waits_on = 'ruling'::text) AND (SubPlan 1)) OR ((waits_on = ANY ('{choice,approval}'::text[])) AND (SubPlan 6)))) OR ((status = 'working'::text) AND (NOT (ANY (id = (hashed SubPlan 8).col1))))))
+      Rows Removed by Filter: 1
+      Buffers: shared hit=12057
+      SubPlan 9
+        ->  Function Scan on fn_needs_unmet n  (cost=0.25..10.25 rows=1000 width=16) (actual time=0.064..0.064 rows=0 loops=1)
+              Buffers: shared hit=1
+      SubPlan 10
+        ->  Bitmap Heap Scan on parts p  (cost=4.31..14.94 rows=1 width=0) (never executed)
+              Recheck Cond: (job_id = j.id)
+              Filter: (status = ANY ('{waiting,ready,working,blocked}'::text[]))
+              ->  Bitmap Index Scan on parts_job_id_key  (cost=0.00..4.30 rows=3 width=0) (never executed)
+                    Index Cond: (job_id = j.id)
+      SubPlan 1
+        ->  Aggregate  (cost=17.71..17.72 rows=1 width=1) (never executed)
+              ->  Nested Loop Left Join  (cost=4.31..17.70 rows=1 width=1) (never executed)
+                    ->  Bitmap Heap Scan on screenings s  (cost=4.16..9.51 rows=1 width=16) (never executed)
+                          Recheck Cond: (job_id = j.id)
+                          Filter: (answer = 'asked'::text)
+                          ->  Bitmap Index Scan on screenings_job_idx  (cost=0.00..4.16 rows=2 width=0) (never executed)
+                                Index Cond: (job_id = j.id)
+                    ->  Index Scan using screening_answers_pkey on screening_answers a  (cost=0.15..8.17 rows=1 width=17) (never executed)
+                          Index Cond: (screening_id = s.id)
+      SubPlan 6
+        ->  Limit  (cost=0.28..24.75 rows=1 width=9) (actual time=0.001..0.001 rows=1 loops=2001)
+              Buffers: shared hit=12007
+              ->  Index Scan Backward using asks_job_idx on asks q  (cost=0.28..24.75 rows=1 width=9) (actual time=0.001..0.001 rows=1 loops=2001)
+                    Index Cond: ((job_id = j.id) AND (kind = j.waits_on))
+                    Buffers: shared hit=12007
+                    SubPlan 2
+                      ->  Index Only Scan using choices_pkey on choices c  (cost=0.28..8.29 rows=1 width=0) (actual time=0.000..0.000 rows=1 loops=2001)
+                            Index Cond: (ask_id = q.id)
+                            Heap Fetches: 2000
+                            Buffers: shared hit=6002
+                    SubPlan 4
+                      ->  Index Only Scan using approvals_pkey on approvals a_1  (cost=0.14..8.16 rows=1 width=0) (actual time=0.001..0.001 rows=0 loops=1)
+                            Index Cond: (ask_id = q.id)
+                            Heap Fetches: 0
+                            Buffers: shared hit=2
+      SubPlan 8
+        ->  Index Scan using runs_one_open_idx on runs r  (cost=0.12..8.14 rows=1 width=16) (never executed)
+    Planning:
+      Buffers: shared hit=7
+    Planning Time: 0.214 ms
+    Execution Time: 3.597 ms
+
+6. events inserted 205000; in the table 205020, of the job 5100, its answers 50
+6. fn_answers with events_job_idx: median 2.5 ms [4.0, 2.5, 2.5]
+   headline Answered by the CEO: 50
+   loop query plan:
+    Sort  (cost=3995.19..3995.19 rows=1 width=134) (actual time=1.359..1.360 rows=50 loops=1)
+      Sort Key: id DESC
+      Sort Method: quicksort  Memory: 29kB
+      Buffers: shared hit=3378
+      ->  WindowAgg  (cost=159.38..3995.18 rows=1 width=134) (actual time=1.346..1.353 rows=50 loops=1)
+            Buffers: shared hit=3378
+            ->  Bitmap Heap Scan on events e  (cost=159.38..3995.15 rows=1 width=27) (actual time=0.391..1.336 rows=50 loops=1)
+                  Recheck Cond: (job_id = '6b242c84-6a17-47cf-8c35-2873b770b46a'::uuid)
+                  Filter: ((type = ANY ('{choice.answered,verdict.given,approval.answered}'::text[])) OR ((type = 'screen.answered'::text) AND ((payload ->> 'allowed'::text) = 'true'::text)))
+                  Rows Removed by Filter: 5050
+                  Heap Blocks: exact=3331
+                  Buffers: shared hit=3378
+                  ->  Bitmap Index Scan on events_job_idx  (cost=0.00..159.38 rows=4661 width=0) (actual time=0.189..0.190 rows=5103 loops=1)
+                        Index Cond: (job_id = '6b242c84-6a17-47cf-8c35-2873b770b46a'::uuid)
+                        Buffers: shared hit=47
+    Planning Time: 0.036 ms
+    Execution Time: 1.372 ms
+6. fn_answers without the index: median 9.9 ms [10.0, 9.6, 9.9]
+   loop query plan without:
+    Sort  (cost=6564.98..6564.98 rows=1 width=134) (actual time=5.722..7.503 rows=50 loops=1)
+      Sort Key: id DESC
+      Sort Method: quicksort  Memory: 29kB
+      Buffers: shared hit=3536
+      ->  WindowAgg  (cost=1000.00..6564.97 rows=1 width=134) (actual time=5.708..7.494 rows=50 loops=1)
+            Buffers: shared hit=3536
+            ->  Gather  (cost=1000.00..6564.94 rows=1 width=27) (actual time=0.157..7.476 rows=50 loops=1)
+                  Workers Planned: 2
+                  Workers Launched: 2
+                  Buffers: shared hit=3536
+                  ->  Parallel Seq Scan on events e  (cost=0.00..5564.84 rows=1 width=27) (actual time=0.144..3.597 rows=17 loops=3)
+                        Filter: ((job_id = '6b242c84-6a17-47cf-8c35-2873b770b46a'::uuid) AND ((type = ANY ('{choice.answered,verdict.given,approval.answered}'::text[])) OR ((type = 'screen.answered'::text) AND ((payload ->> 'allowed'::text) = 'true'::text))))
+                        Rows Removed by Filter: 68323
+                        Buffers: shared hit=3536
+    Planning Time: 0.031 ms
+    Execution Time: 7.517 ms
+
+7. versions of other jobs 200000; of the job 200
+7. fn_artifacts: median 1.9 ms [3.0, 1.9, 1.4]
+   rows 200
+   query plan:
+    Merge Left Join  (cost=831.20..833.91 rows=207 width=153) (actual time=0.302..0.344 rows=200 loops=1)
+      Merge Cond: (v.number = a.artifact)
+      Buffers: shared hit=59
+      CTE finished
+        ->  Nested Loop  (cost=4.58..31.57 rows=2 width=16) (actual time=0.005..0.008 rows=2 loops=1)
+              Buffers: shared hit=9
+              ->  Bitmap Heap Scan on parts p_1  (cost=4.31..14.93 rows=2 width=16) (actual time=0.002..0.003 rows=2 loops=1)
+                    Recheck Cond: (job_id = '4bff694a-1e5b-4222-a8af-18579274c5f9'::uuid)
+                    Filter: (status = 'done'::text)
+                    Rows Removed by Filter: 1
+                    Heap Blocks: exact=1
+                    Buffers: shared hit=3
+                    ->  Bitmap Index Scan on parts_job_id_key  (cost=0.00..4.30 rows=3 width=0) (actual time=0.001..0.001 rows=3 loops=1)
+                          Index Cond: (job_id = '4bff694a-1e5b-4222-a8af-18579274c5f9'::uuid)
+                          Buffers: shared hit=2
+              ->  Subquery Scan on last_run  (cost=0.28..8.31 rows=1 width=16) (actual time=0.002..0.002 rows=1 loops=2)
+                    Filter: (last_run.outcome = 'done'::text)
+                    Buffers: shared hit=6
+                    ->  Limit  (cost=0.28..8.29 rows=1 width=25) (actual time=0.001..0.002 rows=1 loops=2)
+                          Buffers: shared hit=6
+                          ->  Index Scan Backward using runs_part_number_key on runs r  (cost=0.28..8.29 rows=1 width=25) (actual time=0.001..0.001 rows=1 loops=2)
+                                Index Cond: (part_id = p_1.id)
+                                Buffers: shared hit=6
+      ->  Merge Left Join  (cost=791.31..792.95 rows=207 width=154) (actual time=0.300..0.329 rows=200 loops=1)
+            Merge Cond: (v.number = c.artifact)
+            Buffers: shared hit=59
+            ->  Merge Left Join  (cost=791.24..792.30 rows=207 width=122) (actual time=0.299..0.316 rows=200 loops=1)
+                  Merge Cond: (v.number = (os.fn_gate_met(p.id)))
+                  Buffers: shared hit=59
+                  ->  Sort  (cost=776.05..776.56 rows=207 width=118) (actual time=0.188..0.194 rows=200 loops=1)
+                        Sort Key: v.number
+                        Sort Method: quicksort  Memory: 52kB
+                        Buffers: shared hit=42
+                        ->  Hash Left Join  (cost=49.04..768.08 rows=207 width=118) (actual time=0.138..0.173 rows=200 loops=1)
+                              Hash Cond: (v.name = s.name)
+                              Buffers: shared hit=42
+                              ->  Bitmap Heap Scan on artifacts v  (cost=10.02..728.50 rows=207 width=114) (actual time=0.009..0.019 rows=200 loops=1)
+                                    Recheck Cond: (job_id = '4bff694a-1e5b-4222-a8af-18579274c5f9'::uuid)
+                                    Heap Blocks: exact=9
+                                    Buffers: shared hit=13
+                                    ->  Bitmap Index Scan on artifacts_version_key  (cost=0.00..9.97 rows=207 width=0) (actual time=0.006..0.006 rows=200 loops=1)
+                                          Index Cond: (job_id = '4bff694a-1e5b-4222-a8af-18579274c5f9'::uuid)
+                                          Buffers: shared hit=4
+                              ->  Hash  (cost=39.01..39.01 rows=1 width=7) (actual time=0.128..0.129 rows=200 loops=1)
+                                    Buckets: 1024  Batches: 1  Memory Usage: 16kB
+                                    Buffers: shared hit=29
+                                    ->  Subquery Scan on s  (cost=38.99..39.01 rows=1 width=7) (actual time=0.089..0.116 rows=200 loops=1)
+                                          Buffers: shared hit=29
+                                          ->  Unique  (cost=38.99..39.00 rows=1 width=11) (actual time=0.089..0.107 rows=200 loops=1)
+                                                Buffers: shared hit=29
+                                                ->  Sort  (cost=38.99..38.99 rows=1 width=11) (actual time=0.088..0.093 rows=200 loops=1)
+                                                      Sort Key: v_1.name, v_1.version DESC
+                                                      Sort Method: quicksort  Memory: 31kB
+                                                      Buffers: shared hit=29
+                                                      ->  Nested Loop  (cost=15.44..38.98 rows=1 width=11) (actual time=0.021..0.044 rows=200 loops=1)
+                                                            Buffers: shared hit=29
+                                                            ->  CTE Scan on finished f  (cost=0.00..0.04 rows=2 width=16) (actual time=0.006..0.008 rows=2 loops=1)
+                                                                  Buffers: shared hit=9
+                                                            ->  Bitmap Heap Scan on artifacts v_1  (cost=15.44..19.46 rows=1 width=27) (actual time=0.006..0.011 rows=100 loops=2)
+                                                                  Recheck Cond: ((run_id = f.id) AND (job_id = '4bff694a-1e5b-4222-a8af-18579274c5f9'::uuid))
+                                                                  Heap Blocks: exact=9
+                                                                  Buffers: shared hit=20
+                                                                  ->  BitmapAnd  (cost=15.44..15.44 rows=1 width=0) (actual time=0.005..0.005 rows=0 loops=2)
+                                                                        Buffers: shared hit=11
+                                                                        ->  Bitmap Index Scan on artifacts_run_key  (cost=0.00..5.17 rows=100 width=0) (actual time=0.003..0.003 rows=100 loops=2)
+                                                                              Index Cond: (run_id = f.id)
+                                                                              Buffers: shared hit=7
+                                                                        ->  Bitmap Index Scan on artifacts_version_key  (cost=0.00..9.97 rows=207 width=0) (actual time=0.004..0.004 rows=200 loops=1)
+                                                                              Index Cond: (job_id = '4bff694a-1e5b-4222-a8af-18579274c5f9'::uuid)
+                                                                              Buffers: shared hit=4
+                  ->  Unique  (cost=15.19..15.20 rows=1 width=4) (actual time=0.110..0.110 rows=1 loops=1)
+                        Buffers: shared hit=17
+                        ->  Sort  (cost=15.19..15.20 rows=1 width=4) (actual time=0.109..0.110 rows=1 loops=1)
+                              Sort Key: (os.fn_gate_met(p.id))
+                              Sort Method: quicksort  Memory: 25kB
+                              Buffers: shared hit=17
+                              ->  Bitmap Heap Scan on parts p  (cost=4.31..15.18 rows=1 width=4) (actual time=0.108..0.109 rows=1 loops=1)
+                                    Recheck Cond: (job_id = '4bff694a-1e5b-4222-a8af-18579274c5f9'::uuid)
+                                    Filter: (rule = 'ceo.choice'::text)
+                                    Rows Removed by Filter: 2
+                                    Heap Blocks: exact=1
+                                    Buffers: shared hit=17
+                                    ->  Bitmap Index Scan on parts_job_id_key  (cost=0.00..4.30 rows=3 width=0) (actual time=0.001..0.001 rows=3 loops=1)
+                                          Index Cond: (job_id = '4bff694a-1e5b-4222-a8af-18579274c5f9'::uuid)
+                                          Buffers: shared hit=2
+            ->  GroupAggregate  (cost=0.08..0.10 rows=1 width=36) (actual time=0.001..0.002 rows=0 loops=1)
+                  Group Key: c.artifact
+                  ->  Sort  (cost=0.08..0.08 rows=1 width=5) (actual time=0.001..0.001 rows=0 loops=1)
+                        Sort Key: c.artifact
+                        Sort Method: quicksort  Memory: 25kB
+                        ->  Nested Loop  (cost=0.00..0.07 rows=1 width=5) (actual time=0.001..0.001 rows=0 loops=1)
+                              Join Filter: (c.run_id = f_1.id)
+                              ->  Seq Scan on artifact_checks c  (cost=0.00..0.00 rows=1 width=21) (actual time=0.001..0.001 rows=0 loops=1)
+                                    Filter: (job_id = '4bff694a-1e5b-4222-a8af-18579274c5f9'::uuid)
+                              ->  CTE Scan on finished f_1  (cost=0.00..0.04 rows=2 width=16) (never executed)
+      ->  Unique  (cost=8.32..8.32 rows=1 width=13) (actual time=0.001..0.001 rows=0 loops=1)
+            ->  Sort  (cost=8.32..8.32 rows=1 width=13) (actual time=0.001..0.001 rows=0 loops=1)
+                  Sort Key: a.artifact, q.number DESC
+                  Sort Method: quicksort  Memory: 25kB
+                  ->  Nested Loop  (cost=0.28..8.31 rows=1 width=13) (actual time=0.001..0.001 rows=0 loops=1)
+                        Join Filter: (a.ask_id = q.id)
+                        ->  Seq Scan on approvals a  (cost=0.00..0.00 rows=1 width=21) (actual time=0.001..0.001 rows=0 loops=1)
+                              Filter: (job_id = '4bff694a-1e5b-4222-a8af-18579274c5f9'::uuid)
+                        ->  Index Scan using asks_job_idx on asks q  (cost=0.28..8.29 rows=1 width=24) (never executed)
+                              Index Cond: (job_id = '4bff694a-1e5b-4222-a8af-18579274c5f9'::uuid)
+    Planning:
+      Buffers: shared hit=14
+    Planning Time: 0.301 ms
+    Execution Time: 0.377 ms
+copies closed 2000
+5b. candidate plan with the 2,000 copies closed:
+    Bitmap Heap Scan on jobs j  (cost=25.53..82.96 rows=1 width=16) (actual time=0.184..0.185 rows=0 loops=1)
+      Recheck Cond: (((status = 'routed'::text) AND (status = ANY ('{received,routed,working,waiting}'::text[]))) OR ((status = 'waiting'::text) AND (status = ANY ('{received,routed,working,waiting}'::text[]))) OR ((status = 'working'::text) AND (status = ANY ('{received,routed,working,waiting}'::text[]))))
+      Filter: (((status = 'waiting'::text) = ((book_id IS NULL) OR (NOT (ANY (book_id = (hashed SubPlan 9).col1))) OR (NOT EXISTS(SubPlan 10)))) AND ((status = 'routed'::text) OR ((status = 'waiting'::text) AND ((waits_on = 'need'::text) OR ((waits_on = 'ruling'::text) AND (SubPlan 1)) OR ((waits_on = ANY ('{choice,approval}'::text[])) AND (SubPlan 6)))) OR ((status = 'working'::text) AND (NOT (ANY (id = (hashed SubPlan 8).col1))))))
+      Rows Removed by Filter: 1
+      Heap Blocks: exact=49
+      Buffers: shared hit=58 read=6
+      ->  BitmapOr  (cost=12.78..12.78 rows=1 width=0) (actual time=0.027..0.027 rows=0 loops=1)
+            Buffers: shared hit=6 read=3
+            ->  Bitmap Index Scan on jobs_open_idx  (cost=0.00..4.26 rows=1 width=0) (actual time=0.010..0.010 rows=0 loops=1)
+                  Index Cond: ((status = 'routed'::text) AND (status = ANY ('{received,routed,working,waiting}'::text[])))
+                  Buffers: shared read=3
+            ->  Bitmap Index Scan on jobs_open_idx  (cost=0.00..4.26 rows=1 width=0) (actual time=0.016..0.016 rows=2001 loops=1)
+                  Index Cond: ((status = 'waiting'::text) AND (status = ANY ('{received,routed,working,waiting}'::text[])))
+                  Buffers: shared hit=3
+            ->  Bitmap Index Scan on jobs_open_idx  (cost=0.00..4.26 rows=1 width=0) (actual time=0.001..0.001 rows=0 loops=1)
+                  Index Cond: ((status = 'working'::text) AND (status = ANY ('{received,routed,working,waiting}'::text[])))
+                  Buffers: shared hit=3
+      SubPlan 9
+        ->  Function Scan on fn_needs_unmet n  (cost=0.25..10.25 rows=1000 width=16) (actual time=0.082..0.082 rows=0 loops=1)
+              Buffers: shared read=1
+      SubPlan 10
+        ->  Bitmap Heap Scan on parts p  (cost=4.31..14.94 rows=1 width=0) (never executed)
+              Recheck Cond: (job_id = j.id)
+              Filter: (status = ANY ('{waiting,ready,working,blocked}'::text[]))
+              ->  Bitmap Index Scan on parts_job_id_key  (cost=0.00..4.30 rows=3 width=0) (never executed)
+                    Index Cond: (job_id = j.id)
+      SubPlan 1
+        ->  Aggregate  (cost=17.71..17.72 rows=1 width=1) (never executed)
+              ->  Nested Loop Left Join  (cost=4.31..17.70 rows=1 width=1) (never executed)
+                    ->  Bitmap Heap Scan on screenings s  (cost=4.16..9.51 rows=1 width=16) (never executed)
+                          Recheck Cond: (job_id = j.id)
+                          Filter: (answer = 'asked'::text)
+                          ->  Bitmap Index Scan on screenings_job_idx  (cost=0.00..4.16 rows=2 width=0) (never executed)
+                                Index Cond: (job_id = j.id)
+                    ->  Index Scan using screening_answers_pkey on screening_answers a  (cost=0.15..8.17 rows=1 width=17) (never executed)
+                          Index Cond: (screening_id = s.id)
+      SubPlan 6
+        ->  Limit  (cost=0.28..12.59 rows=1 width=9) (actual time=0.014..0.015 rows=1 loops=1)
+              Buffers: shared hit=3 read=2
+              ->  Index Scan Backward using asks_job_idx on asks q  (cost=0.28..12.59 rows=1 width=9) (actual time=0.013..0.013 rows=1 loops=1)
+                    Index Cond: ((job_id = j.id) AND (kind = j.waits_on))
+                    Buffers: shared hit=3 read=2
+                    SubPlan 2
+                      ->  Index Only Scan using choices_pkey on choices c  (cost=0.28..4.29 rows=1 width=0) (actual time=0.003..0.003 rows=0 loops=1)
+                            Index Cond: (ask_id = q.id)
+                            Heap Fetches: 0
+                            Buffers: shared hit=2
+                    SubPlan 4
+                      ->  Seq Scan on approvals a_1  (cost=0.00..0.00 rows=1 width=0) (actual time=0.001..0.001 rows=0 loops=1)
+                            Filter: (ask_id = q.id)
+      SubPlan 8
+        ->  Index Scan using runs_one_open_idx on runs r  (cost=0.12..8.14 rows=1 width=16) (never executed)
+    Planning:
+      Buffers: shared hit=76 read=9
+    Planning Time: 0.380 ms
+    Execution Time: 0.218 ms
+5b. the same with a partial index on status (tried once, rolled back):
+    Bitmap Heap Scan on jobs j  (cost=25.16..82.58 rows=1 width=16) (actual time=0.084..0.085 rows=0 loops=1)
+      Recheck Cond: (((status = 'routed'::text) AND (status = ANY ('{received,routed,working,waiting}'::text[]))) OR ((status = 'waiting'::text) AND (status = ANY ('{received,routed,working,waiting}'::text[]))) OR ((status = 'working'::text) AND (status = ANY ('{received,routed,working,waiting}'::text[]))))
+      Filter: (((status = 'waiting'::text) = ((book_id IS NULL) OR (NOT (ANY (book_id = (hashed SubPlan 9).col1))) OR (NOT EXISTS(SubPlan 10)))) AND ((status = 'routed'::text) OR ((status = 'waiting'::text) AND ((waits_on = 'need'::text) OR ((waits_on = 'ruling'::text) AND (SubPlan 1)) OR ((waits_on = ANY ('{choice,approval}'::text[])) AND (SubPlan 6)))) OR ((status = 'working'::text) AND (NOT (ANY (id = (hashed SubPlan 8).col1))))))
+      Rows Removed by Filter: 1
+      Heap Blocks: exact=1
+      Buffers: shared hit=9 read=1
+      ->  BitmapOr  (cost=12.41..12.41 rows=1 width=0) (actual time=0.008..0.008 rows=0 loops=1)
+            Buffers: shared hit=2 read=1
+            ->  Bitmap Index Scan on jobs_open_status_idx  (cost=0.00..4.13 rows=1 width=0) (actual time=0.005..0.005 rows=0 loops=1)
+                  Index Cond: ((status = 'routed'::text) AND (status = ANY ('{received,routed,working,waiting}'::text[])))
+                  Buffers: shared read=1
+            ->  Bitmap Index Scan on jobs_open_status_idx  (cost=0.00..4.13 rows=1 width=0) (actual time=0.001..0.001 rows=1 loops=1)
+                  Index Cond: ((status = 'waiting'::text) AND (status = ANY ('{received,routed,working,waiting}'::text[])))
+                  Buffers: shared hit=1
+            ->  Bitmap Index Scan on jobs_open_status_idx  (cost=0.00..4.13 rows=1 width=0) (actual time=0.001..0.001 rows=0 loops=1)
+                  Index Cond: ((status = 'working'::text) AND (status = ANY ('{received,routed,working,waiting}'::text[])))
+                  Buffers: shared hit=1
+      SubPlan 9
+        ->  Function Scan on fn_needs_unmet n  (cost=0.25..10.25 rows=1000 width=16) (actual time=0.065..0.065 rows=0 loops=1)
+              Buffers: shared hit=1
+      SubPlan 10
+        ->  Bitmap Heap Scan on parts p  (cost=4.31..14.94 rows=1 width=0) (never executed)
+              Recheck Cond: (job_id = j.id)
+              Filter: (status = ANY ('{waiting,ready,working,blocked}'::text[]))
+              ->  Bitmap Index Scan on parts_job_id_key  (cost=0.00..4.30 rows=3 width=0) (never executed)
+                    Index Cond: (job_id = j.id)
+      SubPlan 1
+        ->  Aggregate  (cost=17.71..17.72 rows=1 width=1) (never executed)
+              ->  Nested Loop Left Join  (cost=4.31..17.70 rows=1 width=1) (never executed)
+                    ->  Bitmap Heap Scan on screenings s  (cost=4.16..9.51 rows=1 width=16) (never executed)
+                          Recheck Cond: (job_id = j.id)
+                          Filter: (answer = 'asked'::text)
+                          ->  Bitmap Index Scan on screenings_job_idx  (cost=0.00..4.16 rows=2 width=0) (never executed)
+                                Index Cond: (job_id = j.id)
+                    ->  Index Scan using screening_answers_pkey on screening_answers a  (cost=0.15..8.17 rows=1 width=17) (never executed)
+                          Index Cond: (screening_id = s.id)
+      SubPlan 6
+        ->  Limit  (cost=0.28..12.59 rows=1 width=9) (actual time=0.006..0.006 rows=1 loops=1)
+              Buffers: shared hit=5
+              ->  Index Scan Backward using asks_job_idx on asks q  (cost=0.28..12.59 rows=1 width=9) (actual time=0.005..0.005 rows=1 loops=1)
+                    Index Cond: ((job_id = j.id) AND (kind = j.waits_on))
+                    Buffers: shared hit=5
+                    SubPlan 2
+                      ->  Index Only Scan using choices_pkey on choices c  (cost=0.28..4.29 rows=1 width=0) (actual time=0.001..0.001 rows=0 loops=1)
+                            Index Cond: (ask_id = q.id)
+                            Heap Fetches: 0
+                            Buffers: shared hit=2
+                    SubPlan 4
+                      ->  Seq Scan on approvals a_1  (cost=0.00..0.00 rows=1 width=0) (actual time=0.001..0.001 rows=0 loops=1)
+                            Filter: (ask_id = q.id)
+      SubPlan 8
+        ->  Index Scan using runs_one_open_idx on runs r  (cost=0.12..8.14 rows=1 width=16) (never executed)
+    Planning:
+      Buffers: shared hit=25 read=1
+    Planning Time: 0.276 ms
+    Execution Time: 0.113 ms
+### file b 2026-12-17T18:20:00Z
+### file b 2026-12-17T18:20:46Z
+### file b 2026-12-17T18:21:29Z
+4. inserted notes 1100 inputs 20000 calls 20000 events 200000; standing desk_inputs 20002 tool_calls 20001 events 200013
+4. 0022 statements 53, all in one transaction, rolled back: median 73.2 ms [73.2, 81.9, 67.3]
+   2.2 ms  create table os.approvals ( ask_id pg_catalog.uuid primary key, kind pg_catalog.text not null, job_id pg_catal
+   2.9 ms  alter table os.tool_calls add column job_id pg_catalog.uuid, add column artifact pg_catalog.int4, add constrai
+   9.4 ms  alter table os.desk_inputs alter column entry drop not null, add column artifact pg_catalog.int4, add constrai
+   38.9 ms  create index events_job_idx on os.events (job_id, id) where job_id is not null;
+   sum of medians from the first lock to the end: 68.7 ms
+4. the real chain over file 21 (0022 and the functions pass): 499.3 ms {"state":"applied","applied":["0022-what-a-job-makes.sql"],"standing":22,"functions":62,"reference":5}
+   desk_inputs after: 20002, artifact null on 20002

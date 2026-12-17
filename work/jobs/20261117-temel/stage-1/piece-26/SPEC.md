@@ -158,6 +158,8 @@ Written 2026-12-17 by the lead (Fable 5.2; thought at xhigh) from PLAN.md §2 C,
 `sha256` and `convert_to` in a check over a list of 2,000 lines, its time and its form; the list's shape judged by one pattern at that length; `0022` over rows of `os.desk_inputs`; the sweep with 2,000 jobs waiting on a choice; the list's rule that no path is another's folder, at 2,000 paths; `fn_answers` with a job of 5,000 events, with and without the index.
 Without the bench, now: the store's `take` and `layOut` over one file of 2 GiB and over 2,000 small ones.
 
+**Measured on the standing code, 2026-12-17** (`measure/MEASURED.md`): the list at 2,000 files near 600,000 bytes is judged, hashed and written in 64 milliseconds; names made to be slow cost 1.6 seconds, all of it the privacy check's, before any row is locked. `0022` over 20,000 inputs and 20,000 calls: 69 milliseconds, the index over 200,000 events the longest of it. The sweep with 2,000 jobs waiting on a choice: 5 milliseconds. `fn_answers` over 5,100 events among 205,000: 2.5 milliseconds with the index, 9.9 without. `fn_artifacts` for 200 versions among 200,000: 2 milliseconds. Nothing had to change.
+
 ## 4. The files
 
 `db/schema/0022-what-a-job-makes.sql`; seven words in `event_types.json`: `artifact.added`, `artifact.checked`, `choice.asked`, `choice.answered`, `approval.asked`, `approval.answered`, `verdict.given` · eleven new files in `db/functions/`, thirteen changed (§1) · `foundation/store/` (`package.json`, `src/`), its name in `foundation/tests/package.json`, `foundation/tsconfig.json` and `pnpm-lock.yaml` · tests: `foundation/tests/artifacts/`, `foundation/tests/store/`, lock `piece-26`.
