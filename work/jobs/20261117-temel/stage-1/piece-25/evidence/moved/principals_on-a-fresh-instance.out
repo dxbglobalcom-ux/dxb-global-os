@@ -1,0 +1,16 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ principals/on-a-fresh-instance.test.ts (24 tests) 36017ms
+   ✓ piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > fresh makes an instance: INSTANCE_UP, listed  29160ms
+   ✓ piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  1025ms
+   ✓ piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.9 the comparison can go red, three ways, apart: on the clean instance, as the owner, each planted and undone in turn — one seeded row removed (the read login's): that one line only expected, nothing else; one more principal: that one line only in the database; an earlier value changed (the engine's row of os.liveness marked observed): its old line only expected and its new line only in the database. Equal before, between and after the three  864ms
+   ✓ piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.10 a second run keeps the rows: chain up → CHAIN_GREEN applied=0 standing=21 functions=51 reference=5; the five rows are as they stood, key for key, to the transaction that wrote each; rows --kept on the rows taken before the run → ROWS_KEPT rows=10 sequences=5 (the holding's row of os.companies, three rows of os.liveness, five of os.principals, the clock's version row; and the sequences of os.desk_reads, os.events, os.memory_reads, os.rulings and os.screenings)  691ms
+   ✓ piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.10 seeded once: the owner removes the CEO's row; chain up → CHAIN_GREEN applied=0 standing=21 functions=51 reference=5 and does not put it back — four rows stand, and the comparison with T1.7's text is red by exactly the CEO's line, only expected; the owner puts the row back and the comparison is equal again  721ms
+   ✓ piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > down → INSTANCE_DOWN  1522ms
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  10:33:10
+   Duration  36.32s (transform 143ms, setup 0ms, collect 199ms, tests 36.02s, environment 0ms, prepare 29ms)
+

@@ -1,0 +1,13 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p25-red/foundation/tests
+
+ ✓ tells/what-is-kept-on-a-fresh-instance.test.ts (21 tests) 32237ms
+   ✓ piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do > fresh makes an instance: INSTANCE_UP, listed  29188ms
+   ✓ piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  1006ms
+   ✓ piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do > down → INSTANCE_DOWN  1500ms
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  08:36:39
+   Duration  32.65s (transform 220ms, setup 0ms, collect 301ms, tests 32.24s, environment 0ms, prepare 32ms)
+

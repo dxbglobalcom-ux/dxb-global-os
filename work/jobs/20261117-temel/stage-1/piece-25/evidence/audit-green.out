@@ -1,0 +1,357 @@
+7e1f3044de05619ed099a314a3b0deeab2cb56bc
+ M db/functions/desk_headlines.sql
+ M db/functions/desk_read.sql
+ M db/functions/fn_order_screened.sql
+ M db/functions/fn_screen.sql
+ M db/functions/fn_screen_form.sql
+ M db/functions/fn_screen_keep.sql
+ M db/functions/job_open.sql
+ M db/functions/job_transition.sql
+ M db/functions/needs_sweep.sql
+ M db/functions/ruling_write.sql
+ M db/functions/screen_decide.sql
+ M db/schema/0021-the-halal-screen.sql
+ M foundation/contracts/the-chain.md
+ M foundation/tests/auditor/cases/before-the-call.ts
+ M foundation/tests/auditor/cases/it-reads.ts
+ M foundation/tests/auditor/cases/who-it-is.ts
+ M foundation/tests/auditor/fixtures/the-growth.ts
+ M foundation/tests/auditor/fixtures/the-keepers.ts
+ M foundation/tests/auditor/fixtures/the-kept-rows.ts
+ M foundation/tests/auditor/fixtures/the-lists.ts
+ M foundation/tests/auditor/fixtures/the-routines.ts
+ M foundation/tests/auditor/fixtures/the-rows.ts
+ M foundation/tests/auditor/fixtures/the-writes.ts
+ M foundation/tests/auditor/without-the-bench.test.ts
+ M foundation/tests/bench/the-ceo-step-proves-what-it-binds.test.ts
+ M foundation/tests/birth/cases/before.ts
+ M foundation/tests/birth/cases/commission.ts
+ M foundation/tests/birth/cases/desk-cards.ts
+ M foundation/tests/birth/cases/desk-slices.ts
+ M foundation/tests/birth/cases/desk.ts
+ M foundation/tests/birth/cases/givers.ts
+ M foundation/tests/birth/cases/needs-finished.ts
+ M foundation/tests/birth/cases/needs-races.ts
+ M foundation/tests/birth/cases/needs.ts
+ M foundation/tests/birth/cases/parts.ts
+ M foundation/tests/birth/cases/publication.ts
+ M foundation/tests/birth/cases/replay.ts
+ M foundation/tests/birth/cases/signing.ts
+ M foundation/tests/birth/cases/table-checks.ts
+ M foundation/tests/birth/cases/table-rows.ts
+ M foundation/tests/birth/cases/together.ts
+ M foundation/tests/birth/cases/whole.ts
+ M foundation/tests/birth/fixtures/desk.ts
+ M foundation/tests/birth/fixtures/scene.ts
+ M foundation/tests/birth/fixtures/work.ts
+ M foundation/tests/birth/needs-on-a-fresh-instance.test.ts
+ M foundation/tests/birth/on-a-fresh-instance.test.ts
+ M foundation/tests/birth/tables-on-a-fresh-instance.test.ts
+ M foundation/tests/birth/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts
+ M foundation/tests/birth/without-the-bench.test.ts
+ M foundation/tests/clock/on-a-platform-closed-to-public.test.ts
+ M foundation/tests/desk/cases/budget.ts
+ M foundation/tests/desk/cases/pages.ts
+ M foundation/tests/desk/cases/rows-catalogue.ts
+ M foundation/tests/desk/cases/rows.ts
+ M foundation/tests/desk/cases/slice.ts
+ M foundation/tests/desk/cases/validation.ts
+ M foundation/tests/desk/fixtures/desk.ts
+ M foundation/tests/desk/fixtures/slice.ts
+ M foundation/tests/desk/very-large-desk.test.ts
+ M foundation/tests/halal/cases/catalogue.ts
+ M foundation/tests/halal/cases/decisions.ts
+ M foundation/tests/halal/cases/form.ts
+ M foundation/tests/halal/cases/matching.ts
+ M foundation/tests/halal/cases/permissions.ts
+ M foundation/tests/halal/cases/row-probes.ts
+ M foundation/tests/halal/cases/rulings.ts
+ M foundation/tests/halal/cases/slices.ts
+ M foundation/tests/halal/fixtures/chain-files.ts
+ M foundation/tests/halal/fixtures/vanishing.ts
+ M foundation/tests/halal/migration-on-a-fresh-instance.test.ts
+ M foundation/tests/halal/rulings-on-a-fresh-instance.test.ts
+ M foundation/tests/halal/without-the-bench.test.ts
+ M foundation/tests/halal/worker-on-a-fresh-instance.test.ts
+ M foundation/tests/identity/cases/nothing-else-of-os.ts
+ M foundation/tests/identity/cases/the-door-over-http.ts
+ M foundation/tests/identity/cases/the-start-up-list.ts
+ M foundation/tests/identity/fixtures/the-decision.ts
+ M foundation/tests/identity/fixtures/the-start-up-list.ts
+ M foundation/tests/identity/the-ninth-file-on-a-fresh-instance.test.ts
+ M foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts
+ M foundation/tests/law/cases/fixed.ts
+ M foundation/tests/law/cases/questions.ts
+ M foundation/tests/law/cases/rows.ts
+ M foundation/tests/law/cases/story.ts
+ M foundation/tests/law/on-a-fresh-instance.test.ts
+ M foundation/tests/law/without-the-bench.test.ts
+ M foundation/tests/liveness/cases/every-door-in-the-house-form.ts
+ M foundation/tests/liveness/cases/the-chain-again.ts
+ M foundation/tests/liveness/on-a-fresh-instance.test.ts
+ M foundation/tests/outside/cases/pinned-limits.ts
+ M foundation/tests/outside/cases/the-build.ts
+ M foundation/tests/outside/cases/the-texts.ts
+ M foundation/tests/outside/cases/the-third-file-on-shapes.ts
+ M foundation/tests/principals/cases/the-chain-again.ts
+ M foundation/tests/principals/cases/the-rows-after-a-clean-build.ts
+ M foundation/tests/principals/expected/real.clean.rows.txt
+ M foundation/tests/principals/expected/real.upgrade.difference.txt
+ M foundation/tests/principals/expected/real.upgraded.rows.txt
+ M foundation/tests/principals/on-a-fresh-instance.test.ts
+ M foundation/tests/principals/upgraded.test.ts
+ M foundation/tests/runs/cases/rows.ts
+ M foundation/tests/separation/cases/attempts-other-direction.ts
+ M foundation/tests/separation/cases/text-clean.ts
+ M foundation/tests/separation/cases/text-definer.ts
+ M foundation/tests/separation/cases/text-real.ts
+ M foundation/tests/separation/expected/real.separation.txt
+ M foundation/tests/shape/cases/the-vocabularies.ts
+ M foundation/tests/shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts
+ M foundation/tests/snapshot/a-file-left-out.test.ts
+ M foundation/tests/snapshot/cases/clean.ts
+ M foundation/tests/snapshot/cases/routines-policies-grants.ts
+ M foundation/tests/snapshot/cases/the-audit-reading.ts
+ M foundation/tests/snapshot/cases/the-fixture.ts
+ M foundation/tests/snapshot/cases/the-vocabulary-extension-outside.ts
+ M foundation/tests/snapshot/expected/fixture.snapshot.txt
+ M foundation/tests/snapshot/expected/real.snapshot.txt
+ M foundation/tests/snapshot/fixtures/changes.ts
+ M foundation/tests/snapshot/fixtures/the-chains.ts
+ M foundation/tests/snapshot/without-the-bench.test.ts
+ M foundation/tests/tells/cases/a-word-an-event-names.ts
+ M foundation/tests/tells/cases/the-catalogue.ts
+ M foundation/tests/tells/cases/the-log-kept.ts
+ M foundation/tests/tells/cases/the-triggers.ts
+ M foundation/tests/tells/fixtures/before-memory.ts
+ M foundation/tests/tells/fixtures/the-catalogue.ts
+ M foundation/tests/tells/fixtures/the-upgrade.ts
+ M foundation/tests/tells/the-birth-over-file-nineteen-on-a-fresh-instance.test.ts
+ M foundation/tests/tells/the-claim-over-file-sixteen-on-a-fresh-instance.test.ts
+ M foundation/tests/tells/the-desk-over-file-seventeen-on-a-fresh-instance.test.ts
+ M foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts
+ M foundation/tests/tells/the-memory-over-file-eighteen-on-a-fresh-instance.test.ts
+ M foundation/tests/tells/without-the-bench.test.ts
+ M foundation/tests/upgrade/cases/after-c5.ts
+ M foundation/tests/upgrade/cases/the-texts.ts
+ M foundation/tests/upgrade/clean.test.ts
+ M foundation/tests/upgrade/expected/a.rows.txt
+ M foundation/tests/upgrade/expected/b.rows.txt
+ M foundation/tests/upgrade/expected/b.snapshot.txt
+ M foundation/tests/upgrade/fixtures/the-roots.ts
+ M foundation/tests/upgrade/upgraded.test.ts
+ M foundation/tests/workers/a-check-that-judges-no-standing-row-on-a-fresh-instance.test.ts
+ M foundation/tests/workers/fixtures/the-rows-that-stand.ts
+ M foundation/tests/workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts
+ M foundation/tests/workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts
+ M foundation/tests/workers/the-rows-that-stand-without-the-bench.test.ts
+?? foundation/tests/birth/cases/first-parts.ts
+?? foundation/tests/birth/fixtures/screened.ts
+?? foundation/tests/halal/cases/cost.ts
+?? foundation/tests/halal/cases/reconsideration.ts
+?? foundation/tests/halal/sign-in-on-a-fresh-instance.test.ts
+?? foundation/tests/law/fixtures/screen.ts
+?? foundation/tests/tells/fixtures/at-file-20/
+?? foundation/tests/tells/fixtures/memory-at-delivery.ts
+?? foundation/tests/tells/fixtures/the-function-files.ts
+?? foundation/tests/tells/the-screen-over-file-twenty-on-a-fresh-instance.test.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 28.9 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.2 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 28.6 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 29.0 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 28.3 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 0.9 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 28.5 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+ ✓ halal/migration-on-a-fresh-instance.test.ts (5 tests) 155523ms
+   ✓ piece 25 — 0021 over jobs at 0020 > T 0021 refuses every open job even with a halal.screen part and preserves ended jobs  32297ms
+   ✓ piece 25 — 0021 over jobs at 0020 > T 0021 waits before looking at a job writer, then sees its commit  30899ms
+   ✓ piece 25 — 0021 over jobs at 0020 > T A writer waits for the jobs lock through the file's commit  31175ms
+   ✓ piece 25 — 0021 over jobs at 0020 > T 0021 waits before looking at a job writer, then sees its rollback  30475ms
+   ✓ piece 25 — 0021 over jobs at 0020 > T A writer waits for the jobs lock through the file's rollback  30603ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.4 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ✓ halal/sign-in-on-a-fresh-instance.test.ts (16 tests) 36949ms
+   ✓ piece 25 — his right after the last wait > Fresh instance  29011ms
+   ✓ piece 25 — his right after the last wait > Real chain and four logins  998ms
+   ✓ piece 25 — his right after the last wait > B His own sign-in reaches the data service  3041ms
+   ✓ piece 25 — his right after the last wait > Instance down  1555ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.4 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.8 s
+ ✓ halal/birth-on-a-fresh-instance.test.ts (105 tests) 51678ms
+   ✓ piece 25 — birth and the first part > Fresh instance  29093ms
+   ✓ piece 25 — birth and the first part > Real chain and four logins  1053ms
+   ✓ piece 25 — birth and the first part > B His own sign-in reaches the data service  3140ms
+   ✓ piece 25 — birth and the first part > B5 A hit loses to each earlier birth refusal and to committed replay  320ms
+   ✓ piece 25 — birth and the first part > B7 The message, its client, company and every subject field bind an allowance  674ms
+   ✓ piece 25 — birth and the first part > B9 Only the latest matching ruling set can carry his yes  360ms
+   ✓ piece 25 — birth and the first part > B15 Fault after each write / allowed  800ms
+   ✓ piece 25 — birth and the first part > B15 Fault after each write / passed  703ms
+   ✓ piece 25 — birth and the first part > P3 Bad kind, origin and lane precede a second screen, a valid duplicate cannot stand  380ms
+   ✓ piece 25 — birth and the first part > P4 Silence, another part, stale runs and failed cannot finish a screen  366ms
+   ✓ piece 25 — birth and the first part > Instance down  1530ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.3 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ✓ halal/worker-on-a-fresh-instance.test.ts (101 tests) 64596ms
+   ✓ piece 25 — a worker asks and only he decides > Fresh instance  29022ms
+   ✓ piece 25 — a worker asks and only he decides > Real chain and four logins  1011ms
+   ✓ piece 25 — a worker asks and only he decides > B His own sign-in reaches the data service  2940ms
+   ✓ piece 25 — a worker asks and only he decides > W2 Shape, isolation, lookup, authority and a private line  525ms
+   ✓ piece 25 — a worker asks and only he decides > W3 A clear stands once, another part, stale life, suspended and ended runs lose both doors  330ms
+   ✓ piece 25 — a worker asks and only he decides > W5 An allowed doubt stays answered only for the same question / named  324ms
+   ✓ piece 25 — a worker asks and only he decides > W5 An allowed doubt stays answered only for the same question / unnamed  331ms
+   ✓ piece 25 — a worker asks and only he decides > A1 Other account, nobody, installer, service and forged claims cannot answer  380ms
+   ✓ piece 25 — a worker asks and only he decides > A2 His shape before isolation, isolation before privacy, privacy before lookup or replay  567ms
+   ✓ piece 25 — a worker asks and only he decides > A12 Two allowances replace one desk line, shown second to both seats, never writable by either  468ms
+   ✓ piece 25 — a worker asks and only he decides > A13 Stop at the first overflow even when older short answers would fit  311ms
+   ✓ piece 25 — a worker asks and only he decides > A15 At 20000 exactly 603 spec characters fit and only the oldest check costs a notice  542ms
+   ✓ piece 25 — a worker asks and only he decides > A19 A single oversized allowance keeps every ruling and his escaped words until a newer answer  1251ms
+   ✓ piece 25 — a worker asks and only he decides > A24 A refused, passed or allowed brief cannot take an answer  633ms
+   ✓ piece 25 — a worker asks and only he decides > B17 His no survives narrowing, withdrawal, another question and a refusal / client  537ms
+   ✓ piece 25 — a worker asks and only he decides > B18 His words survive a silent list / client  366ms
+   ✓ piece 25 — a worker asks and only he decides > B18 An intervening code refusal retires his yes / client  480ms
+   ✓ piece 25 — a worker asks and only he decides > A20 Both answers are too late / client / passed  311ms
+   ✓ piece 25 — a worker asks and only he decides > A20 Both answers are too late / client / asked  404ms
+   ✓ piece 25 — a worker asks and only he decides > A20 Both answers are too late / client / refused  405ms
+   ✓ piece 25 — a worker asks and only he decides > A20 Both answers are too late / client / allowed  436ms
+   ✓ piece 25 — a worker asks and only he decides > A20 Both answers are too late / client / other subject  312ms
+   ✓ piece 25 — a worker asks and only he decides > A21 A different pending subject leaves the first question live / client  426ms
+   ✓ piece 25 — a worker asks and only he decides > A22 Birth holds the message while he answers / client / commit  346ms
+   ✓ piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / client / yes commit  314ms
+   ✓ piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / client / no commit  360ms
+   ✓ piece 25 — a worker asks and only he decides > A22 Birth holds the message while he answers / client / rollback  363ms
+   ✓ piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / client / yes rollback  318ms
+   ✓ piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / client / no rollback  336ms
+   ✓ piece 25 — a worker asks and only he decides > B17 His no survives narrowing, withdrawal, another question and a refusal / commission  602ms
+   ✓ piece 25 — a worker asks and only he decides > B18 His words survive a silent list / commission  391ms
+   ✓ piece 25 — a worker asks and only he decides > B18 An intervening code refusal retires his yes / commission  518ms
+   ✓ piece 25 — a worker asks and only he decides > A20 Both answers are too late / commission / passed  334ms
+   ✓ piece 25 — a worker asks and only he decides > A20 Both answers are too late / commission / asked  442ms
+   ✓ piece 25 — a worker asks and only he decides > A20 Both answers are too late / commission / refused  438ms
+   ✓ piece 25 — a worker asks and only he decides > A20 Both answers are too late / commission / allowed  470ms
+   ✓ piece 25 — a worker asks and only he decides > A20 Both answers are too late / commission / other subject  337ms
+   ✓ piece 25 — a worker asks and only he decides > A21 A different pending subject leaves the first question live / commission  451ms
+   ✓ piece 25 — a worker asks and only he decides > B17 His no survives narrowing, withdrawal, another question and a refusal / own  606ms
+   ✓ piece 25 — a worker asks and only he decides > B18 His words survive a silent list / own  407ms
+   ✓ piece 25 — a worker asks and only he decides > B18 An intervening code refusal retires his yes / own  541ms
+   ✓ piece 25 — a worker asks and only he decides > A20 Both answers are too late / own / passed  339ms
+   ✓ piece 25 — a worker asks and only he decides > A20 Both answers are too late / own / asked  467ms
+   ✓ piece 25 — a worker asks and only he decides > A20 Both answers are too late / own / refused  464ms
+   ✓ piece 25 — a worker asks and only he decides > A20 Both answers are too late / own / allowed  488ms
+   ✓ piece 25 — a worker asks and only he decides > A20 Both answers are too late / own / other subject  345ms
+   ✓ piece 25 — a worker asks and only he decides > A21 A different pending subject leaves the first question live / own  476ms
+   ✓ piece 25 — a worker asks and only he decides > A22 Birth holds the message while he answers / own / commit  384ms
+   ✓ piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / own / yes commit  336ms
+   ✓ piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / own / no commit  401ms
+   ✓ piece 25 — a worker asks and only he decides > A22 Birth holds the message while he answers / own / rollback  417ms
+   ✓ piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / own / yes rollback  351ms
+   ✓ piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / own / no rollback  377ms
+   ✓ piece 25 — a worker asks and only he decides > Instance down  1543ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.2 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.9 s
+ ✓ halal/rulings-on-a-fresh-instance.test.ts (29 tests) 138122ms
+   ✓ piece 25 — rulings and the code step > Fresh instance  29156ms
+   ✓ piece 25 — rulings and the code step > Real chain and four logins  1019ms
+   ✓ piece 25 — rulings and the code step > B His own sign-in reaches the data service  3044ms
+   ✓ piece 25 — rulings and the code step > F2 Every scalar PostgreSQL text can hold between digits  2973ms
+   ✓ piece 25 — rulings and the code step > S9 Dense starts with only the final hit covered  1727ms
+   ✓ piece 25 — rulings and the code step > S10 Dense starts with every hit covered  2593ms
+   ✓ piece 25 — rulings and the code step > S11 Five hundred questions each silenced by its own clear  91368ms
+   ✓ piece 25 — rulings and the code step > R5 Versions, replay, withdrawal and return with one shared event apiece  303ms
+   ✓ piece 25 — rulings and the code step > R1 Only his sign-in writes even with a locked principal or forged claims  347ms
+   ✓ piece 25 — rulings and the code step > R3 Each field, each list, normalized duplicates and empty forms  1036ms
+   ✓ piece 25 — rulings and the code step > R7 Concurrent writes, both orders, replay and distinct keys, commit and rollback  567ms
+   ✓ piece 25 — rulings and the code step > Instance down  1511ms
+ ✓ halal/tables-on-a-fresh-instance.test.ts (13 tests) 34145ms
+   ✓ piece 25 — the records and grants > Fresh instance  29701ms
+   ✓ piece 25 — the records and grants > Real chain and four logins  1033ms
+   ✓ piece 25 — the records and grants > T Four real logins cannot read tables or enter a private door  305ms
+   ✓ piece 25 — the records and grants > T Brief and part fields, source, digest, scope, follow-up, one brief and one report  447ms
+   ✓ piece 25 — the records and grants > Instance down  1516ms
+ ✓ halal/without-the-bench.test.ts (11 tests) 1109ms
+   ✓ piece 25 — the files > L A ruling, term, screening, link or answer has only its named writers  835ms
+
+ Test Files  7 passed (7)
+      Tests  280 passed (280)
+   Start at  10:03:02
+   Duration  483.57s (transform 390ms, setup 0ms, collect 726ms, tests 482.12s, environment 1ms, prepare 208ms)
+

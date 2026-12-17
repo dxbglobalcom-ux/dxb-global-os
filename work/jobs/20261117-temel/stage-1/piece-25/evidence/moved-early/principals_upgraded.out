@@ -1,0 +1,14 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p25-red/foundation/tests
+
+ ✓ principals/upgraded.test.ts (5 tests) 32787ms
+   ✓ piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  29419ms
+   ✓ piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > T1.8 the anchor's chain: chain up --root <the seven schema files the anchor holds, the two function files that are not this piece's> → CHAIN_GREEN applied=7 standing=7 functions=2 reference=0; logins → LOGINS_SET logins=4  486ms
+   ✓ piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > T1.8 the upgrade: chain up of the repository's db → CHAIN_GREEN applied=14 standing=21 functions=51 reference=5; rows --kept on before → ROWS_KEPT rows=4 sequences=0; rows — after — is expected/real.upgraded.rows.txt byte for byte; the lines of after that before does not hold are exactly the lines of expected/real.upgrade.difference.txt — the holding's row of os.companies, the five rows of os.principals and the positions of the desk, event, memory, ruling and screening sequences — and before holds no line that after lacks  915ms
+   ✓ piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > down → INSTANCE_DOWN  1481ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  08:51:24
+   Duration  33.03s (transform 102ms, setup 0ms, collect 138ms, tests 32.79s, environment 0ms, prepare 29ms)
+

@@ -1,0 +1,10 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p25-red/foundation/tests
+
+ ✓ snapshot/without-the-bench.test.ts (46 tests) 2695ms
+
+ Test Files  1 passed (1)
+      Tests  46 passed (46)
+   Start at  09:06:54
+   Duration  3.05s (transform 179ms, setup 0ms, collect 242ms, tests 2.70s, environment 0ms, prepare 29ms)
+

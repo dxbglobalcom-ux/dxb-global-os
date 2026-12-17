@@ -1,0 +1,10 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p25-red/foundation/tests
+
+ ✓ separation/without-the-bench.test.ts (96 tests) 1934ms
+
+ Test Files  1 passed (1)
+      Tests  96 passed (96)
+   Start at  09:07:11
+   Duration  2.32s (transform 199ms, setup 0ms, collect 273ms, tests 1.93s, environment 0ms, prepare 29ms)
+

@@ -1,0 +1,12 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p25-red/foundation/tests
+
+ ✓ tells/the-memory-over-file-eighteen-on-a-fresh-instance.test.ts (2 tests) 32216ms
+   ✓ piece 23 — files 19 and 20 over a run and a desk entry at file 18 > fresh instance, file 18 with its own doors and four logins  29618ms
+   ✓ piece 23 — files 19 and 20 over a run and a desk entry at file 18 > M 0019 and 0020 preserve the open run, its committed result, every earlier row and each sequence position. Cancel before 0021 because the job has no screening part  973ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  08:41:11
+   Duration  32.61s (transform 208ms, setup 0ms, collect 288ms, tests 32.22s, environment 0ms, prepare 29ms)
+

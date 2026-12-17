@@ -1,0 +1,24 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p25-red/foundation/tests
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.4 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ✓ birth/tables-on-a-fresh-instance.test.ts (19 tests) 38062ms
+   ✓ piece 24 — the tables and the grants > Fresh instance  29179ms
+   ✓ piece 24 — the tables and the grants > Real chain and four logins  1035ms
+   ✓ piece 24 — the tables and the grants > B His own sign-in reaches the data service  3053ms
+   ✓ piece 24 — the tables and the grants > C Each subset of the seven outside fields on both paths  1052ms
+   ✓ piece 24 — the tables and the grants > T Four real logins cannot read the tables or call a private door  530ms
+   ✓ piece 24 — the tables and the grants > Instance down  1530ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  08:28:15
+   Duration  38.40s (transform 165ms, setup 0ms, collect 227ms, tests 38.06s, environment 0ms, prepare 30ms)
+

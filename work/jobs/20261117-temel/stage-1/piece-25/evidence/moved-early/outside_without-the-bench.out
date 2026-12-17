@@ -1,0 +1,11 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p25-red/foundation/tests
+
+ ✓ outside/without-the-bench.test.ts (146 tests) 5970ms
+   ✓ A the usage lines > snapshot's and rows' usage lines are unchanged  337ms
+
+ Test Files  1 passed (1)
+      Tests  146 passed (146)
+   Start at  09:07:04
+   Duration  6.36s (transform 201ms, setup 0ms, collect 277ms, tests 5.97s, environment 0ms, prepare 30ms)
+

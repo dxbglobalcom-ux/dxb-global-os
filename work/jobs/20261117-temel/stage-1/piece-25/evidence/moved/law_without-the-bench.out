@@ -1,0 +1,10 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ law/without-the-bench.test.ts (14 tests) 313ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  10:48:03
+   Duration  593ms (transform 128ms, setup 0ms, collect 170ms, tests 313ms, environment 0ms, prepare 30ms)
+

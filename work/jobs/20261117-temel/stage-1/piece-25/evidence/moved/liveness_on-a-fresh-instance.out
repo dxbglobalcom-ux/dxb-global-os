@@ -1,0 +1,16 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ liveness/on-a-fresh-instance.test.ts (33 tests) 35039ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > fresh makes an instance: INSTANCE_UP, listed  28750ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  1029ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.8 a second run of the chain keeps what was observed: after beats, chain up → CHAIN_GREEN applied=0 standing=21 functions=51 reference=5, exit 0; every row read whole is as it stood, to the transaction that wrote it; rows --kept on the rows taken before (the holding's row of os.companies, the three of os.liveness, the five of os.principals and the clock's version row; and the positions of the sequences of os.desk_reads, os.events, os.memory_reads, os.rulings and os.screenings) → ROWS_KEPT rows=10 sequences=5  709ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.2.2 a beat after the door is made again: chain up → CHAIN_GREEN applied=0 standing=21 functions=51 reference=5, and the door's row of the catalogue was written by that run; then each of the three beats its own row alone  519ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.1, turned by piece 14's SPEC §6.3 item 2: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is CHAIN_GREEN applied=0 standing=21 functions=51 reference=5 and takes the door's grant back — os_reader may not execute the door; snapshot --check on the text taken before says the schema's line alone and SNAPSHOT_RED expected_only=1 database_only=0, exit 1; the intake's beat is 42501 at the schema; the owner gives USAGE back: SNAPSHOT_EQUAL, and the intake beats again  1066ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > down → INSTANCE_DOWN  1522ms
+
+ Test Files  1 passed (1)
+      Tests  33 passed (33)
+   Start at  10:22:48
+   Duration  35.34s (transform 137ms, setup 0ms, collect 186ms, tests 35.04s, environment 0ms, prepare 32ms)
+

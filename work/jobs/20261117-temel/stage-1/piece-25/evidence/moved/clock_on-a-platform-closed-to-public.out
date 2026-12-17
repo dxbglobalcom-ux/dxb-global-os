@@ -1,0 +1,14 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ clock/on-a-platform-closed-to-public.test.ts (9 tests) 38673ms
+   ✓ piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants > fresh makes an instance: INSTANCE_UP, listed  29157ms
+   ✓ piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants > T1.9 e. the superuser gives pg_advisory_xact_lock(bigint) to os_owner: chain up goes on from the sixth file → CHAIN_GREEN applied=16 standing=21 functions=51 reference=5  792ms
+   ✓ piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants > T1.9 g. the superuser gives pg_advisory_xact_lock(bigint) to os_engine: the owner places a queue and a `* * * * *` schedule row carrying a mark; os_engine's clock starts, and within two minutes its worker receives the mark's job and that job is completed; the library raised no error event  6212ms
+   ✓ piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants > down → INSTANCE_DOWN  1567ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  10:38:49
+   Duration  38.94s (transform 103ms, setup 0ms, collect 155ms, tests 38.67s, environment 0ms, prepare 31ms)
+

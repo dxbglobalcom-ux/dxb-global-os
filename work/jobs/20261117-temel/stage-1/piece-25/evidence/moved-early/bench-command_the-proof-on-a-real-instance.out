@@ -1,0 +1,11 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p25-red/foundation/tests
+
+ ✓ bench-command/the-proof-on-a-real-instance.test.ts (2 tests) 75664ms
+   ✓ piece 13d — the proof on a real instance, green (SPEC §8.7 B.1) > B.1 BENCH_PROOF_GREEN, exit 0: every step ok, from= the first commit, the removal proved; steps 03 and 17 said in-lines=0, 12 explained, 19 rows=given; the looks hold the auditor's own lines, written out; the fresh inventories hold no line marked in; witness.log holds answered tries, as many as BENCH_WITNESS says; nothing in the run's directory is a password; status after it INSTANCE_ABSENT  75430ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  09:05:34
+   Duration  76.10s (transform 240ms, setup 0ms, collect 328ms, tests 75.66s, environment 0ms, prepare 28ms)
+

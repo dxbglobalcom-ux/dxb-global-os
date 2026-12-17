@@ -1,0 +1,10 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p25-red/foundation/tests
+
+ ✓ passes/function-files-hold-their-function.test.ts (24 tests) 17ms
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  09:07:20
+   Duration  154ms (transform 30ms, setup 0ms, collect 32ms, tests 17ms, environment 0ms, prepare 30ms)
+

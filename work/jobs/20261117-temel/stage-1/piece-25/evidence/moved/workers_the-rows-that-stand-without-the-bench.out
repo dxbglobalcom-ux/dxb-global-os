@@ -1,0 +1,10 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ workers/the-rows-that-stand-without-the-bench.test.ts (4 tests) 21ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  10:48:30
+   Duration  292ms (transform 121ms, setup 0ms, collect 167ms, tests 21ms, environment 0ms, prepare 29ms)
+

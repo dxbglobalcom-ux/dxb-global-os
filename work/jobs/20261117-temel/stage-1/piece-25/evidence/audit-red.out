@@ -1,0 +1,1329 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p25-red/foundation/tests
+
+ ❯ halal/without-the-bench.test.ts (11 tests | 1 failed) 1089ms
+   ✓ piece 25 — the files > L Empty scans and missing files fail, the whole planted set passes 95ms
+   ✓ piece 25 — the files > L The signing guard has one identical first form through the closing tag 26ms
+   ✓ piece 25 — the files > L A ruling, term, screening, link or answer has only its named writers  807ms
+   ✓ piece 25 — the files > L Comments and privileges do not read terms, adjacent queries still do 0ms
+   ✓ piece 25 — the files > L Only the step, writer and guard read terms, and no file supplies initial rows 17ms
+   ✓ piece 25 — the files > L Kept words, principal, job and question locks, the in-force reading and the code step 39ms
+   ✓ piece 25 — the files > L The birth hands the ordering run to the screen after the actor 1ms
+   ✓ piece 25 — the files > L Each message lock follows the question and both doors read his right anew after waiting 2ms
+   ✓ piece 25 — the files > L Neither message lookup loses the source column of the index to a null-safe comparison 1ms
+   ✓ piece 25 — the files > L The inherited giver, candidate, scope, proposal, net and writer controls still bite 3ms
+   × piece 25 — the files > L The real chain has only its writers and readers and carries no ruling rows 97ms
+     → expected { missing: [], issues: [ …(5) ] } to deeply equal { missing: [], issues: [] }
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 29.0 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 29.2 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.1 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 28.6 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 28.3 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 28.3 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+ ❯ halal/migration-on-a-fresh-instance.test.ts (5 tests | 1 failed) 155904ms
+   × piece 25 — 0021 over jobs at 0020 > T 0021 refuses every open job even with a halal.screen part and preserves ended jobs 32439ms
+     → b15c2680-48c5-4b75-96c1-fb54b01952a1: expected { state: 'applied', …(2) } to match object { state: 'file-failed', …(2) }
+(1 matching property omitted from actual)
+   ✓ piece 25 — 0021 over jobs at 0020 > T 0021 waits before looking at a job writer, then sees its commit  31684ms
+   ✓ piece 25 — 0021 over jobs at 0020 > T A writer waits for the jobs lock through the file's commit  30679ms
+   ✓ piece 25 — 0021 over jobs at 0020 > T 0021 waits before looking at a job writer, then sees its rollback  30561ms
+   ✓ piece 25 — 0021 over jobs at 0020 > T A writer waits for the jobs lock through the file's rollback  30463ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.4 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ❯ halal/sign-in-on-a-fresh-instance.test.ts (16 tests | 8 failed) 42594ms
+   ✓ piece 25 — his right after the last wait > Fresh instance  28531ms
+   ✓ piece 25 — his right after the last wait > Real chain and four logins  1019ms
+   ✓ piece 25 — his right after the last wait > B His own sign-in reaches the data service  2948ms
+   × piece 25 — his right after the last wait > R Sign-in changed while ruling_write waits for his principal / commit 161ms
+     → expected { …(31) } to deeply equal { …(31) }
+   × piece 25 — his right after the last wait > A Sign-in changed while screen_decide waits for the part question / commit 208ms
+     → expected { …(31) } to deeply equal { …(31) }
+   × piece 25 — his right after the last wait > A Sign-in changed while screen_decide waits for the job / commit 199ms
+     → expected { …(31) } to deeply equal { …(31) }
+   × piece 25 — his right after the last wait > A Sign-in changed while screen_decide waits for the brief question / commit 182ms
+     → expected { …(31) } to deeply equal { …(31) }
+   × piece 25 — his right after the last wait > A Sign-in changed while screen_decide waits for the client message / commit 3176ms
+     → expected { …(31) } to deeply equal { …(31) }
+   × piece 25 — his right after the last wait > A Sign-in changed while screen_decide waits for the own message / commit 185ms
+     → expected { …(31) } to deeply equal { …(31) }
+   ✓ piece 25 — his right after the last wait > R Sign-in changed while ruling_write waits for his principal / rollback 139ms
+   ✓ piece 25 — his right after the last wait > A Sign-in changed while screen_decide waits for the part question / rollback 196ms
+   ✓ piece 25 — his right after the last wait > A Sign-in changed while screen_decide waits for the job / rollback 196ms
+   ✓ piece 25 — his right after the last wait > A Sign-in changed while screen_decide waits for the brief question / rollback 174ms
+   × piece 25 — his right after the last wait > A Sign-in changed while screen_decide waits for the client message / rollback 3171ms
+     → no observed wait on os.message_sources
+   × piece 25 — his right after the last wait > A Sign-in changed while screen_decide waits for the own message / rollback 186ms
+     → expected [ Array(1) ] to deeply equal []
+   ✓ piece 25 — his right after the last wait > Instance down  1696ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.3 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ✓ halal/birth-on-a-fresh-instance.test.ts (105 tests) 51649ms
+   ✓ piece 25 — birth and the first part > Fresh instance  29320ms
+   ✓ piece 25 — birth and the first part > Real chain and four logins  1014ms
+   ✓ piece 25 — birth and the first part > B His own sign-in reaches the data service  2932ms
+   ✓ piece 25 — birth and the first part > B5 A hit loses to each earlier birth refusal and to committed replay  317ms
+   ✓ piece 25 — birth and the first part > B7 The message, its client, company and every subject field bind an allowance  665ms
+   ✓ piece 25 — birth and the first part > B9 Only the latest matching ruling set can carry his yes  354ms
+   ✓ piece 25 — birth and the first part > B15 Fault after each write / allowed  799ms
+   ✓ piece 25 — birth and the first part > B15 Fault after each write / passed  694ms
+   ✓ piece 25 — birth and the first part > P3 Bad kind, origin and lane precede a second screen, a valid duplicate cannot stand  384ms
+   ✓ piece 25 — birth and the first part > P4 Silence, another part, stale runs and failed cannot finish a screen  366ms
+   ✓ piece 25 — birth and the first part > Instance down  1542ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.5 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ❯ halal/worker-on-a-fresh-instance.test.ts (101 tests | 39 failed) 97270ms
+   ✓ piece 25 — a worker asks and only he decides > Fresh instance  29105ms
+   ✓ piece 25 — a worker asks and only he decides > Real chain and four logins  1012ms
+   ✓ piece 25 — a worker asks and only he decides > B His own sign-in reaches the data service  3047ms
+   ✓ piece 25 — a worker asks and only he decides > W1 Only key, version, words and global number, in byte order after replacement and withdrawal 232ms
+   ✓ piece 25 — a worker asks and only he decides > W2 Shape, isolation, lookup, authority and a private line  511ms
+   ✓ piece 25 — a worker asks and only he decides > W3 A clear stands once, another part, stale life, suspended and ended runs lose both doors  315ms
+   ✓ piece 25 — a worker asks and only he decides > W4 Owner supplies another service's run, refused while its job is locked 147ms
+   ✓ piece 25 — a worker asks and only he decides > W5 An allowed doubt stays answered only for the same question / named  314ms
+   ✓ piece 25 — a worker asks and only he decides > W5 An allowed doubt stays answered only for the same question / unnamed  320ms
+   ✓ piece 25 — a worker asks and only he decides > W5 A named allowance leaves the same line without a ruling open 131ms
+   ✓ piece 25 — a worker asks and only he decides > W11 A choice wait refuses a doubt through the job law without a write 113ms
+   ✓ piece 25 — a worker asks and only he decides > W6 A fault after any doubt write rolls back its record, alert, move and sends 199ms
+   ✓ piece 25 — a worker asks and only he decides > W9 A company run sees its own scope, and the same words under another ruling are new 181ms
+   ✓ piece 25 — a worker asks and only he decides > W10 A service missing its principal is refused before lookup 189ms
+   ✓ piece 25 — a worker asks and only he decides > A1 Other account, nobody, installer, service and forged claims cannot answer  378ms
+   ✓ piece 25 — a worker asks and only he decides > A2 His shape before isolation, isolation before privacy, privacy before lookup or replay  573ms
+   ✓ piece 25 — a worker asks and only he decides > A3 A pass has no answer through his door or at the key, an ended job takes none 221ms
+   ✓ piece 25 — a worker asks and only he decides > A4 A question alone starts the wait, only an answer and the tool together resume it 262ms
+   ✓ piece 25 — a worker asks and only he decides > A5 Restoring a need leaves his question open, his answer leaves three other waits intact 191ms
+   ✓ piece 25 — a worker asks and only he decides > A6 An owner-supplied ruling wait with no question cannot resume 126ms
+   × piece 25 — a worker asks and only he decides > A25 One allowance and one owner-written no keep both resume paths closed 163ms
+     → expected { …(31) } to deeply equal { …(31) }
+   ✓ piece 25 — a worker asks and only he decides > A7 One answer, one wake and one effect even on replay / yes 163ms
+   ✓ piece 25 — a worker asks and only he decides > A7 One answer, one wake and one effect even on replay / no 172ms
+   ✓ piece 25 — a worker asks and only he decides > A8 A fault in either answer leaves the same open question and no sends 248ms
+   ✓ piece 25 — a worker asks and only he decides > W7 Job before run, no engine row and a fresh reading / rulings_read 182ms
+   ✓ piece 25 — a worker asks and only he decides > W8 rulings_read with a broken seat / worker commit 102ms
+   ✓ piece 25 — a worker asks and only he decides > W8 rulings_read with a broken seat / end commit 130ms
+   ✓ piece 25 — a worker asks and only he decides > W8 rulings_read with a broken seat / worker rollback 98ms
+   ✓ piece 25 — a worker asks and only he decides > W8 rulings_read with a broken seat / end rollback 102ms
+   ✓ piece 25 — a worker asks and only he decides > W7 Job before run, no engine row and a fresh reading / screen_report 168ms
+   ✓ piece 25 — a worker asks and only he decides > W8 screen_report with a broken seat / worker commit 103ms
+   ✓ piece 25 — a worker asks and only he decides > W8 screen_report with a broken seat / end commit 129ms
+   ✓ piece 25 — a worker asks and only he decides > W8 screen_report with a broken seat / worker rollback 102ms
+   ✓ piece 25 — a worker asks and only he decides > W8 screen_report with a broken seat / end rollback 109ms
+   ✓ piece 25 — a worker asks and only he decides > A9 Answer twice / allow repeated commit 172ms
+   ✓ piece 25 — a worker asks and only he decides > A9 Answer twice / allow reversed commit 191ms
+   ✓ piece 25 — a worker asks and only he decides > A9 Answer twice / refuse repeated commit 174ms
+   ✓ piece 25 — a worker asks and only he decides > A9 Answer twice / refuse reversed commit 172ms
+   ✓ piece 25 — a worker asks and only he decides > A9 Answer twice / allow repeated rollback 189ms
+   ✓ piece 25 — a worker asks and only he decides > A9 Answer twice / allow reversed rollback 180ms
+   ✓ piece 25 — a worker asks and only he decides > A9 Answer twice / refuse repeated rollback 183ms
+   ✓ piece 25 — a worker asks and only he decides > A9 Answer twice / refuse reversed rollback 186ms
+   ✓ piece 25 — a worker asks and only he decides > A10 Refusal beside run end / run commit 108ms
+   ✓ piece 25 — a worker asks and only he decides > A10 Refusal beside run end / answer commit 127ms
+   ✓ piece 25 — a worker asks and only he decides > A10 Refusal beside run end / run rollback 114ms
+   ✓ piece 25 — a worker asks and only he decides > A10 Refusal beside run end / answer rollback 151ms
+   ✓ piece 25 — a worker asks and only he decides > A16 The next question appears between the sweep's two readings / commit 180ms
+   ✓ piece 25 — a worker asks and only he decides > A11 Sweep skips an open question and rechecks the grant under the lock / commit 220ms
+   ✓ piece 25 — a worker asks and only he decides > A16 The next question appears between the sweep's two readings / rollback 137ms
+   ✓ piece 25 — a worker asks and only he decides > A11 Sweep skips an open question and rechecks the grant under the lock / rollback 188ms
+   ✓ piece 25 — a worker asks and only he decides > A12 Two allowances replace one desk line, shown second to both seats, never writable by either  462ms
+   ✓ piece 25 — a worker asks and only he decides > A13 Stop at the first overflow even when older short answers would fit  310ms
+   ✓ piece 25 — a worker asks and only he decides > A14 A fresh question at the same desk number of a sibling job is independent 203ms
+   ✓ piece 25 — a worker asks and only he decides > A17 The first worker doubt keeps the birth allowance and its two ruling names 233ms
+   × piece 25 — a worker asks and only he decides > A15 At 20000 exactly 603 spec characters fit and only the oldest check costs a notice 523ms
+     → expected 19560 to be 19480 // Object.is equality
+   × piece 25 — a worker asks and only he decides > A18 The screen takes no result position beside a maker and a check with no result 138ms
+     → expected [ { section: 'result', …(15) }, …(2) ] to deeply equal [ { section: 'result', …(15) }, …(1) ]
+   ✓ piece 25 — a worker asks and only he decides > A19 A single oversized allowance keeps every ruling and his escaped words until a newer answer  1078ms
+   × piece 25 — a worker asks and only he decides > B20 A later question of the same subject cannot bury his no 233ms
+     → expected { answer: 'asked', job: null } to deeply equal { answer: 'refused', job: null }
+   ✓ piece 25 — a worker asks and only he decides > A24 A refused, passed or allowed brief cannot take an answer  627ms
+   × piece 25 — a worker asks and only he decides > B17 His no survives narrowing, withdrawal, another question and a refusal / client 311ms
+     → expected { …(31) } to deeply equal { …(31) }
+   × piece 25 — a worker asks and only he decides > B18 His words survive a silent list / client 206ms
+     → expected { …(4) } to deeply equal { id: Any<String>, …(3) }
+   ✓ piece 25 — a worker asks and only he decides > B18 An intervening code refusal retires his yes / client  481ms
+   × piece 25 — a worker asks and only he decides > A20 Both answers are too late / client / passed 258ms
+     → expected { …(31) } to deeply equal { …(31) }
+   × piece 25 — a worker asks and only he decides > A20 Both answers are too late / client / asked 359ms
+     → expected { …(31) } to deeply equal { …(31) }
+   × piece 25 — a worker asks and only he decides > A20 Both answers are too late / client / refused 357ms
+     → expected { …(31) } to deeply equal { …(31) }
+   × piece 25 — a worker asks and only he decides > A20 Both answers are too late / client / allowed 392ms
+     → expected { …(31) } to deeply equal { …(31) }
+   × piece 25 — a worker asks and only he decides > A20 Both answers are too late / client / other subject 266ms
+     → expected { …(31) } to deeply equal { …(31) }
+   ✓ piece 25 — a worker asks and only he decides > A21 A different pending subject leaves the first question live / client  418ms
+   × piece 25 — a worker asks and only he decides > A22 Birth holds the message while he answers / client / commit 3245ms
+     → no observed wait on os.message_sources
+   × piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / client / yes commit 3274ms
+     → no observed wait on os.message_sources
+   × piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / client / no commit 3286ms
+     → no observed wait on os.message_sources
+   × piece 25 — a worker asks and only he decides > A22 Birth holds the message while he answers / client / rollback 3261ms
+     → no observed wait on os.message_sources
+   × piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / client / yes rollback 3270ms
+     → no observed wait on os.message_sources
+   × piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / client / no rollback 3294ms
+     → no observed wait on os.message_sources
+   × piece 25 — a worker asks and only he decides > B17 His no survives narrowing, withdrawal, another question and a refusal / commission 364ms
+     → expected { …(31) } to deeply equal { …(31) }
+   × piece 25 — a worker asks and only he decides > B18 His words survive a silent list / commission 224ms
+     → expected { …(4) } to deeply equal { id: Any<String>, …(3) }
+   ✓ piece 25 — a worker asks and only he decides > B18 An intervening code refusal retires his yes / commission  508ms
+   × piece 25 — a worker asks and only he decides > A20 Both answers are too late / commission / passed 271ms
+     → expected { …(31) } to deeply equal { …(31) }
+   × piece 25 — a worker asks and only he decides > A20 Both answers are too late / commission / asked 384ms
+     → expected { …(31) } to deeply equal { …(31) }
+   × piece 25 — a worker asks and only he decides > A20 Both answers are too late / commission / refused 391ms
+     → expected { …(31) } to deeply equal { …(31) }
+   × piece 25 — a worker asks and only he decides > A20 Both answers are too late / commission / allowed 409ms
+     → expected { …(31) } to deeply equal { …(31) }
+   × piece 25 — a worker asks and only he decides > A20 Both answers are too late / commission / other subject 272ms
+     → expected { …(31) } to deeply equal { …(31) }
+   ✓ piece 25 — a worker asks and only he decides > A21 A different pending subject leaves the first question live / commission  448ms
+   × piece 25 — a worker asks and only he decides > B17 His no survives narrowing, withdrawal, another question and a refusal / own 342ms
+     → expected { …(31) } to deeply equal { …(31) }
+   × piece 25 — a worker asks and only he decides > B18 His words survive a silent list / own 222ms
+     → expected { …(4) } to deeply equal { id: Any<String>, …(3) }
+   ✓ piece 25 — a worker asks and only he decides > B18 An intervening code refusal retires his yes / own  534ms
+   × piece 25 — a worker asks and only he decides > A20 Both answers are too late / own / passed 280ms
+     → expected { …(31) } to deeply equal { …(31) }
+   × piece 25 — a worker asks and only he decides > A20 Both answers are too late / own / asked 406ms
+     → expected { …(31) } to deeply equal { …(31) }
+   × piece 25 — a worker asks and only he decides > A20 Both answers are too late / own / refused 398ms
+     → expected { …(31) } to deeply equal { …(31) }
+   × piece 25 — a worker asks and only he decides > A20 Both answers are too late / own / allowed 423ms
+     → expected { …(31) } to deeply equal { …(31) }
+   × piece 25 — a worker asks and only he decides > A20 Both answers are too late / own / other subject 285ms
+     → expected { …(31) } to deeply equal { …(31) }
+   ✓ piece 25 — a worker asks and only he decides > A21 A different pending subject leaves the first question live / own  471ms
+   × piece 25 — a worker asks and only he decides > A22 Birth holds the message while he answers / own / commit 3251ms
+     → no observed wait on os.principals
+   × piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / own / yes commit 3290ms
+     → no observed wait on os.principals
+   × piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / own / no commit 3309ms
+     → no observed wait on os.principals
+   × piece 25 — a worker asks and only he decides > A22 Birth holds the message while he answers / own / rollback 3282ms
+     → no observed wait on os.principals
+   × piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / own / yes rollback 3297ms
+     → no observed wait on os.principals
+   × piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / own / no rollback 3309ms
+     → no observed wait on os.principals
+   × piece 25 — a worker asks and only he decides > B19 Only the event names the ordering run / asked 216ms
+     → expected { id: '1762', …(9) } to deeply equal { id: Any<String>, …(9) }
+   × piece 25 — a worker asks and only he decides > B19 Only the event names the ordering run / refused 201ms
+     → expected { id: '1778', …(9) } to deeply equal { id: Any<String>, …(9) }
+   ✓ piece 25 — a worker asks and only he decides > Instance down  1556ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.2 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ❯ halal/rulings-on-a-fresh-instance.test.ts (29 tests | 6 failed) 165091ms
+   ✓ piece 25 — rulings and the code step > Fresh instance  29321ms
+   ✓ piece 25 — rulings and the code step > Real chain and four logins  1033ms
+   ✓ piece 25 — rulings and the code step > B His own sign-in reaches the data service  2832ms
+   × piece 25 — rulings and the code step > F1 Form, composition, marks, scripts and boundaries 15ms
+     → J̌ ǰ ǰ J: expected { form: ' j ǰ ǰ j ' } to deeply equal { form: ' ǰ ǰ ǰ j ' }
+   × piece 25 — rulings and the code step > F2 Every scalar PostgreSQL text can hold between digits 2750ms
+     → expected { tested: 1112063, …(3) } to deeply equal { tested: 1112063, …(3) }
+   ✓ piece 25 — rulings and the code step > S1 No ruling, each reach, replacement and withdrawal 125ms
+   ✓ piece 25 — rulings and the code step > S2 A missing or malformed list and a missing reach 61ms
+   ✓ piece 25 — rulings and the code step > S3 Three match kinds at a letter and across text boundaries 179ms
+   ✓ piece 25 — rulings and the code step > S4 Effect before term number, ruling keys in byte order 81ms
+   ✓ piece 25 — rulings and the code step > F3 All sixteen letter pairs in both positions and a distinct cedilla 172ms
+   × piece 25 — rulings and the code step > F4 Capitals that compose only after lowering meet their small letters both ways 60ms
+     → zaJ̌: expected { answer: 'passed', …(3) } to deeply equal { answer: 'refused', …(3) }
+   ✓ piece 25 — rulings and the code step > S5 Each clear covers one whole place without erasing any words 272ms
+   ✓ piece 25 — rulings and the code step > S6 Two partial clears never make one whole cover 66ms
+   ✓ piece 25 — rulings and the code step > S7 Hits and clear boundaries after two-, three- and four-byte letters 115ms
+   ✓ piece 25 — rulings and the code step > S8 Only capital I bridges the two small letters in a clear 104ms
+   × piece 25 — rulings and the code step > S9 Dense starts with only the final hit covered 16012ms
+     → canceling statement due to statement timeout
+   × piece 25 — rulings and the code step > S10 Dense starts with every hit covered 16013ms
+     → canceling statement due to statement timeout
+   ✓ piece 25 — rulings and the code step > S11 Five hundred questions each silenced by its own clear  91213ms
+   ✓ piece 25 — rulings and the code step > R5 Versions, replay, withdrawal and return with one shared event apiece 283ms
+   ✓ piece 25 — rulings and the code step > R6 A signed list takes a savepoint, never a later term or a term on a withdrawal 76ms
+   ✓ piece 25 — rulings and the code step > R1 Only his sign-in writes even with a locked principal or forged claims  340ms
+   ✓ piece 25 — rulings and the code step > R2 One-based lists and the order of shape, isolation and privacy 199ms
+   ✓ piece 25 — rulings and the code step > R3 Each field, each list, normalized duplicates and empty forms  1015ms
+   ✓ piece 25 — rulings and the code step > R4 Privacy and clear containment precede an obsolete base and the principal lock 219ms
+   × piece 25 — rulings and the code step > R9 A clear cannot silence a whole word refusal or question 54ms
+     → expected { …(31) } to deeply equal { …(31) }
+   ✓ piece 25 — rulings and the code step > R10 A word clear can share its form with a start or anywhere hit 48ms
+   ✓ piece 25 — rulings and the code step > R7 Concurrent writes, both orders, replay and distinct keys, commit and rollback  528ms
+   ✓ piece 25 — rulings and the code step > R8 A fault after the version, each term or the event leaves no writing or broadcast 134ms
+   ✓ piece 25 — rulings and the code step > Instance down  1550ms
+ ❯ halal/tables-on-a-fresh-instance.test.ts (13 tests | 3 failed) 32597ms
+   ✓ piece 25 — the records and grants > Fresh instance  28632ms
+   ✓ piece 25 — the records and grants > Real chain and four logins  1022ms
+   ✓ piece 25 — the records and grants > T No seeds, five owned tables, generated fields, always-on guards and four event words 43ms
+   ✓ piece 25 — the records and grants > T Ordered keys, restricted deletes, lookup and partial unique indexes 36ms
+   ✓ piece 25 — the records and grants > T No check answers unknown for any subset of its nullable columns 53ms
+   × piece 25 — the records and grants > T Each signature, volatility, answer columns, direct grants and effective rights 43ms
+     → expected [ …(12) ] to deeply equal [ …(12) ]
+   × piece 25 — the records and grants > T Four real logins cannot read tables or enter a private door 99ms
+     → select * from os.fn_order_screened($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) function os.fn_order_screened(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist: expected '42883' to be '42501' // Object.is equality
+   ✓ piece 25 — the records and grants > T Versions, predecessor, signature, identity and the terms of a single transaction 297ms
+   × piece 25 — the records and grants > T Brief and part fields, source, digest, scope, follow-up, one brief and one report 140ms
+     → expected { …(31) } to deeply equal { …(31) }
+   ✓ piece 25 — the records and grants > T Links hold kind, answer and term together, and only a question takes an answer 234ms
+   ✓ piece 25 — the records and grants > T A desk answer has a body, no run, one first line and a headlines section 121ms
+   ✓ piece 25 — the records and grants > T Even the owner cannot update, delete or truncate any of the five tables 114ms
+   ✓ piece 25 — the records and grants > Instance down  1543ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 58 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  halal/migration-on-a-fresh-instance.test.ts > piece 25 — 0021 over jobs at 0020 > T 0021 refuses every open job even with a halal.screen part and preserves ended jobs
+AssertionError: b15c2680-48c5-4b75-96c1-fb54b01952a1: expected { state: 'applied', …(2) } to match object { state: 'file-failed', …(2) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "applied": [],
+-   "file": "0021-the-halal-screen.sql",
+-   "state": "file-failed",
++   "applied": [
++     "0021-the-halal-screen.sql",
++   ],
++   "state": "applied",
+  }
+
+ ❯ refusesWhole halal/migration-on-a-fresh-instance.test.ts:62:55
+     60|   const before = await snapshotOf(target);
+     61|   const rows = await rowsOf(target);
+     62|   expect(await applyChain({ target, root }), context).toMatchObject(re…
+       |                                                       ^
+     63|   expect(await snapshotOf(target)).toEqual(before);
+     64|   expect(await rowsOf(target)).toEqual(rows);
+ ❯ halal/migration-on-a-fresh-instance.test.ts:135:9
+ ❯ halal/migration-on-a-fresh-instance.test.ts:47:9
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ atTwenty halal/migration-on-a-fresh-instance.test.ts:41:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/58]⎯
+
+ FAIL  halal/rulings-on-a-fresh-instance.test.ts > piece 25 — rulings and the code step > F1 Form, composition, marks, scripts and boundaries
+AssertionError: J̌ ǰ ǰ J: expected { form: ' j ǰ ǰ j ' } to deeply equal { form: ' ǰ ǰ ǰ j ' }
+
+- Expected
++ Received
+
+  {
+-   "form": " ǰ ǰ ǰ j ",
++   "form": " j ǰ ǰ j ",
+  }
+
+ ❯ halal/cases/form.ts:36:96
+     34|   test("F1 Form, composition, marks, scripts and boundaries", 30_000, …
+     35|     for (const [words, form] of forms) {
+     36|       expect(await one(owner, "select os.fn_screen_form($1) as form", …
+       |                                                                                                ^
+     37|     }
+     38|   }));
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/58]⎯
+
+ FAIL  halal/rulings-on-a-fresh-instance.test.ts > piece 25 — rulings and the code step > F2 Every scalar PostgreSQL text can hold between digits
+AssertionError: expected { tested: 1112063, …(3) } to deeply equal { tested: 1112063, …(3) }
+
+- Expected
++ Received
+
+@@ -5091,8 +5091,8 @@
+      921596,
+      921597,
+      921598,
+      921599,
+    ],
+-   "recomposed": 4175,
++   "recomposed": 0,
+    "tested": 1112063,
+  }
+
+ ❯ halal/cases/form.ts:62:22
+     60|           where os.fn_screen_form('J'||chr(i)||chr(780))=' ǰ ') as rec…
+     61|         from generate_series(1,1114111) cp where cp not between 55296 …
+     62|       expect(result).toEqual({ tested: 1112063, lost, composed: 4175, …
+       |                      ^
+     63|     })));
+     64| }
+ ❯ transaction memory/fixtures/doors.ts:146:16
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/58]⎯
+
+ FAIL  halal/rulings-on-a-fresh-instance.test.ts > piece 25 — rulings and the code step > F4 Capitals that compose only after lowering meet their small letters both ways
+AssertionError: zaJ̌: expected { answer: 'passed', …(3) } to deeply equal { answer: 'refused', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "answer": "refused",
++   "answer": "passed",
+    "ruling_at": "24",
+-   "rulings": [
+-     "15573345-ab32-4ed6-b46b-046c52ea1282",
+-   ],
+-   "terms": [
+-     1,
+-   ],
++   "rulings": [],
++   "terms": [],
+  }
+
+ ❯ judge halal/cases/matching.ts:12:39
+     10|   const view = await still(w, () => one(w.owner, ...call("fn_screen", …
+     11|   expect(Object.keys(view)).toEqual(["answer", "ruling_at", "rulings",…
+     12|   expect(view, words[0].slice(0, 60)).toEqual({ answer, ruling_at, rul…
+       |                                       ^
+     13| }
+     14| 
+ ❯ halal/cases/matching.ts:84:9
+ ❯ untilWithdrawn halal/cases/matching.ts:18:9
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/58]⎯
+
+ FAIL  halal/rulings-on-a-fresh-instance.test.ts > piece 25 — rulings and the code step > S9 Dense starts with only the final hit covered
+ FAIL  halal/rulings-on-a-fresh-instance.test.ts > piece 25 — rulings and the code step > S10 Dense starts with every hit covered
+error: canceling statement due to statement timeout
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ sample halal/cases/cost.ts:25:24
+ ❯ halal/cases/cost.ts:36:19
+ ❯ transaction memory/fixtures/doors.ts:146:16
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/58]⎯
+
+ FAIL  halal/rulings-on-a-fresh-instance.test.ts > piece 25 — rulings and the code step > R9 A clear cannot silence a whole word refusal or question
+AssertionError: expected { …(31) } to deeply equal { …(31) }
+
+- Expected
++ Received
+
+@@ -5,25 +5,25 @@
+    "deals": "0d4e3d6a1bfc37789d441bd9f41d95c4",
+    "desk_entries": null,
+    "desk_inputs": null,
+    "desk_reads": null,
+    "engines": "27688ac21605d179593cba25cbc24977",
+-   "events": "a8e159abe9b578ad7d69300eb939aec2",
++   "events": "26a9818e3d917e4f051a6eec069aced8",
+    "job_births": null,
+    "jobs": null,
+    "memory_decisions": null,
+    "memory_entries": null,
+    "memory_kinds": "0e4e129cdea54746f001641ff773007c",
+    "memory_proposals": null,
+    "memory_reads": null,
+    "message_sources": "ca1b686e20c262b1e71e97a56b1c2970",
+-   "messages": "d8e283b44d6852a59d71b562acfee5e9",
++   "messages": "f903149eccbc3be8fdc396b1fa24d52b",
+    "part_dependencies": null,
+    "parts": null,
+    "principals": "2094442ea7a0b9dfa870c022095831f4",
+-   "ruling_terms": "3f740947479ab3cac8f55307564713db",
+-   "rulings": "2c7f4cce384d49209744783dbbff1f98",
++   "ruling_terms": "d3556681850b0af1490cd286b4031e09",
++   "rulings": "73eb2454a7075b79eeff862c6ea02408",
+    "run_attempts": null,
+    "runs": null,
+    "screening_answers": null,
+    "screening_rulings": null,
+    "screenings": null,
+
+ ❯ still halal/fixtures/watch.ts:18:36
+     16|   const prior = await watch(w);
+     17|   try { return await act(); }
+     18|   finally { expect(await watch(w)).toEqual(prior); }
+       |                                    ^
+     19| }
+     20| 
+ ❯ deny halal/cases/rulings.ts:22:11
+ ❯ halal/cases/rulings.ts:183:9
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/58]⎯
+
+ FAIL  halal/sign-in-on-a-fresh-instance.test.ts > piece 25 — his right after the last wait > R Sign-in changed while ruling_write waits for his principal / commit
+ FAIL  halal/sign-in-on-a-fresh-instance.test.ts > piece 25 — his right after the last wait > A Sign-in changed while screen_decide waits for the part question / commit
+ FAIL  halal/sign-in-on-a-fresh-instance.test.ts > piece 25 — his right after the last wait > A Sign-in changed while screen_decide waits for the job / commit
+ FAIL  halal/sign-in-on-a-fresh-instance.test.ts > piece 25 — his right after the last wait > A Sign-in changed while screen_decide waits for the brief question / commit
+ FAIL  halal/sign-in-on-a-fresh-instance.test.ts > piece 25 — his right after the last wait > A Sign-in changed while screen_decide waits for the client message / commit
+ FAIL  halal/sign-in-on-a-fresh-instance.test.ts > piece 25 — his right after the last wait > A Sign-in changed while screen_decide waits for the own message / commit
+AssertionError: expected { …(31) } to deeply equal { …(31) }
+
+- Expected
++ Received
+
+@@ -5,25 +5,25 @@
+    "deals": "b7ba4412a56e3a922c307421d994b0a9",
+    "desk_entries": null,
+    "desk_inputs": null,
+    "desk_reads": null,
+    "engines": "d02bfeb2d5f26caf19b19f0c4b43fcf1",
+-   "events": null,
++   "events": "ead052a4464505458b2060aad38e2d8b",
+    "job_births": null,
+    "jobs": null,
+    "memory_decisions": null,
+    "memory_entries": null,
+    "memory_kinds": "0e4e129cdea54746f001641ff773007c",
+    "memory_proposals": null,
+    "memory_reads": null,
+    "message_sources": "d2bf27a73f838e5804ffee02565c8f07",
+-   "messages": null,
++   "messages": "cef76b20a44024607f15ff5693686aae",
+    "part_dependencies": null,
+    "parts": null,
+    "principals": "3c8f0f821037df839e273561410f5e8b",
+-   "ruling_terms": null,
+-   "rulings": null,
++   "ruling_terms": "6306243ebcef5315caa8e92bac60774b",
++   "rulings": "fc535790a9f1b629462cbfdfc43d7a5b",
+    "run_attempts": null,
+    "runs": null,
+    "screening_answers": null,
+    "screening_rulings": null,
+    "screenings": null,
+
+ ❯ still halal/fixtures/watch.ts:18:36
+     16|   const prior = await watch(w);
+     17|   try { return await act(); }
+     18|   finally { expect(await watch(w)).toEqual(prior); }
+       |                                    ^
+     19| }
+     20| 
+ ❯ refused halal/sign-in-on-a-fresh-instance.test.ts:57:17
+ ❯ halal/fixtures/answers.ts:28:11
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/58]⎯
+
+ FAIL  halal/sign-in-on-a-fresh-instance.test.ts > piece 25 — his right after the last wait > A Sign-in changed while screen_decide waits for the client message / rollback
+Error: no observed wait on os.message_sources
+ ❯ blocked halal/fixtures/gate.ts:42:9
+     40|     await pause(2);
+     41|   } while (performance.now() < end);
+     42|   throw new Error("no observed wait on " + (relation ?? "the test gate…
+       |         ^
+     43| }
+     44| 
+ ❯ rebind halal/sign-in-on-a-fresh-instance.test.ts:33:22
+ ❯ halal/sign-in-on-a-fresh-instance.test.ts:101:16
+ ❯ halal/fixtures/answers.ts:28:11
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/58]⎯
+
+ FAIL  halal/sign-in-on-a-fresh-instance.test.ts > piece 25 — his right after the last wait > A Sign-in changed while screen_decide waits for the own message / rollback
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "relation": "os.screening_answers",
++   },
++ ]
+
+ ❯ rebind halal/sign-in-on-a-fresh-instance.test.ts:38:26
+     36|       expect((await w.reader.query(`select relation::regclass from pg_…
+     37|         and mode='RowExclusiveLock' and relation in ('os.rulings'::reg…
+     38|         [caller])).rows).toEqual([]);
+       |                          ^
+     39|       expect((await w.owner.query("update os.principals set sign_in=$1…
+     40|         [account.id, sign_in])).rowCount).toBe(1);
+ ❯ halal/sign-in-on-a-fresh-instance.test.ts:101:16
+ ❯ halal/fixtures/answers.ts:28:11
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/58]⎯
+
+ FAIL  halal/tables-on-a-fresh-instance.test.ts > piece 25 — the records and grants > T Each signature, volatility, answer columns, direct grants and effective rights
+AssertionError: expected [ …(12) ] to deeply equal [ …(12) ]
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  [
+    "fn_answers(job uuid) headline text,body text",
+    "fn_first_parts(job uuid,actor uuid,run uuid,parts os.job_type_parts[],needs os.job_type_part_needs[]) void",
+-   "fn_order_screened(actor uuid,run uuid,came_through text,source uuid,source_key text,company uuid,client uuid,message text,words text,headline text,output text,done text,measure text,budget text,assumptions text[]) answer text,ruling_at bigint,digest text,follows uuid,rulings uuid[],terms integer[]",
++   "fn_order_screened(actor uuid,came_through text,source uuid,source_key text,company uuid,client uuid,message text,words text,headline text,output text,done text,measure text,budget text,assumptions text[]) answer text,ruling_at bigint,digest text,follows uuid,rulings uuid[],terms integer[]",
+    "fn_ruling_signed() trigger",
+    "fn_rulings_in_force() id uuid,number bigint,key text,version integer,covers text,reach text",
+    "fn_screen(words text[],own boolean) answer text,ruling_at bigint,rulings uuid[],terms integer[]",
+    "fn_screen_form(words text) text",
+    "fn_screen_keep(what text,answer text,ruling_at bigint,company uuid,client uuid,job uuid,part uuid,run uuid,came_through text,source uuid,source_key text,digest text,follows uuid,about text,actor uuid,rulings uuid[],terms integer[]) uuid",
+
+ ❯ halal/cases/permissions.ts:76:47
+     74|     const names = signatures.map(s => s.split("(")[0]);
+     75|     const { rows } = await w.reader.query(catalogue, [names]);
+     76|     expect(rows.map(r => r.signature).sort()).toEqual([...signatures].…
+       |                                               ^
+     77|     for (const row of rows) {
+     78|       expect(row.secured, row.proname).toBe(true);
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/58]⎯
+
+ FAIL  halal/tables-on-a-fresh-instance.test.ts > piece 25 — the records and grants > T Four real logins cannot read tables or enter a private door
+AssertionError: select * from os.fn_order_screened($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) function os.fn_order_screened(unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist: expected '42883' to be '42501' // Object.is equality
+
+Expected: "42501"
+Received: "42883"
+
+ ❯ denied halal/fixtures/columns.ts:22:54
+     20|   name?: string, c: Client = w.owner) {
+     21|   const error = await still(w, () => rejected(c, query));
+     22|   expect(error.code, query[0] + " " + error.message).toBe(code);
+       |                                                      ^
+     23|   if (name) expect(error.constraint, query[0] + " " + error.message).t…
+     24|   return error;
+ ❯ halal/cases/permissions.ts:110:25
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/58]⎯
+
+ FAIL  halal/tables-on-a-fresh-instance.test.ts > piece 25 — the records and grants > T Brief and part fields, source, digest, scope, follow-up, one brief and one report
+AssertionError: expected { …(31) } to deeply equal { …(31) }
+
+- Expected
++ Received
+
+@@ -24,11 +24,11 @@
+    "rulings": "cac4bc6db39b99d12f960e28deed8078",
+    "run_attempts": null,
+    "runs": "673b7c71ab7d11fd0634edfdf875dcb3",
+    "screening_answers": null,
+    "screening_rulings": null,
+-   "screenings": null,
++   "screenings": "d1e7e0b10f3090a8bc5cf88b0c2c839a",
+    "seat_role_tools": "d01711eba8b8935842e9e7a6f8bc9a89",
+    "tool_calls": null,
+    "wakes": [
+      {
+        "payload": "",
+
+ ❯ still halal/fixtures/watch.ts:18:36
+     16|   const prior = await watch(w);
+     17|   try { return await act(); }
+     18|   finally { expect(await watch(w)).toEqual(prior); }
+       |                                    ^
+     19| }
+     20| 
+ ❯ denied halal/fixtures/columns.ts:21:17
+ ❯ halal/cases/row-probes.ts:123:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/58]⎯
+
+ FAIL  halal/without-the-bench.test.ts > piece 25 — the files > L The real chain has only its writers and readers and carries no ruling rows
+AssertionError: expected { missing: [], issues: [ …(5) ] } to deeply equal { missing: [], issues: [] }
+
+- Expected
++ Received
+
+  {
+-   "issues": [],
++   "issues": [
++     "functions/fn_order_screened.sql: message lookup",
++     "functions/job_open.sql: ordering run",
++     "functions/ruling_write.sql: actor after wait",
++     "functions/screen_decide.sql: message lock",
++     "functions/screen_decide.sql: actor after wait",
++   ],
+    "missing": [],
+  }
+
+ ❯ halal/without-the-bench.test.ts:255:27
+    253|       if (/\.(sql|json)$/.test(name)) files.set(name, readFileSync(joi…
+    254|     }
+    255|     expect(review(files)).toEqual({ missing: [], issues: [] });
+       |                           ^
+    256|   });
+    257| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/58]⎯
+
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A25 One allowance and one owner-written no keep both resume paths closed
+AssertionError: expected { …(31) } to deeply equal { …(31) }
+
+- Expected
++ Received
+
+@@ -5,20 +5,20 @@
+    "deals": "bb997a51854b1036c502b278842ed561",
+    "desk_entries": "8779bd60699639e5fb7d471b3b134d8f",
+    "desk_inputs": null,
+    "desk_reads": null,
+    "engines": "82ad4cb2ad0acbf86d769ab3dc33510d",
+-   "events": "5215c7b0345509ebcac28ae74bbc2111",
++   "events": "0761b5fd95dd1b3e0f18018dff19b116",
+    "job_births": "72282cff456f3b62aab94c5f7bc94aba",
+-   "jobs": "ff01e192fa77828505f0e14789ce011d",
++   "jobs": "959deb258361a1503e4ccc1d39bb2dba",
+    "memory_decisions": null,
+    "memory_entries": null,
+    "memory_kinds": "0e4e129cdea54746f001641ff773007c",
+    "memory_proposals": null,
+    "memory_reads": null,
+    "message_sources": "bad833f9ce1182f4dd20975bd9b30d06",
+-   "messages": "3e41a79b9d55ff308d17be2639118c3d",
++   "messages": "483517dc2a0f48ef4d16fcef655c2ba6",
+    "part_dependencies": "faf02151f6806b2e07373a12fd9b1346",
+    "parts": "df74d39be36800ad950960e99f75253b",
+    "principals": "7b7e74598345123318122d5f0f182a47",
+    "ruling_terms": "e33f1a0e591f181fd3d7c0ab37615855",
+    "rulings": "d3de200f24740944c12305f2d701972f",
+@@ -51,8 +51,12 @@
+        "pid": 500,
+      },
+      {
+        "payload": "",
+        "pid": 502,
++     },
++     {
++       "payload": "",
++       "pid": 500,
+      },
+    ],
+  }
+
+ ❯ still halal/fixtures/watch.ts:18:36
+     16|   const prior = await watch(w);
+     17|   try { return await act(); }
+     18|   finally { expect(await watch(w)).toEqual(prior); }
+       |                                    ^
+     19| }
+     20| 
+ ❯ deny halal/fixtures/answers.ts:54:18
+ ❯ halal/cases/decisions.ts:214:5
+ ❯ halal/fixtures/answers.ts:28:11
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/58]⎯
+
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A15 At 20000 exactly 603 spec characters fit and only the oldest check costs a notice
+AssertionError: expected 19560 to be 19480 // Object.is equality
+
+- Expected
++ Received
+
+- 19480
++ 19560
+
+ ❯ halal/cases/slices.ts:183:24
+    181|     // 66*280 + 102 (answer) + 102 (card) + 113 (terms) = 18,797.
+    182|     // 603 more is 19,400 exactly. The oldest check alone costs an 80 …
+    183|     expect(cost(rows)).toBe(19_480);
+       |                        ^
+    184|     expect(rows.filter(x => x.left_out == null).map(x => x.entry))
+    185|       .toEqual([5, 6, 3, 1, 2, ...decisions, 47, 48, ...checks.slice(1…
+ ❯ halal/fixtures/answers.ts:28:11
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/58]⎯
+
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A18 The screen takes no result position beside a maker and a check with no result
+AssertionError: expected [ { section: 'result', …(15) }, …(2) ] to deeply equal [ { section: 'result', …(15) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -8,10 +8,28 @@
+      "kind": null,
+      "latest": null,
+      "left_out": null,
+      "ordinal": 1,
+      "outcome": null,
++     "part": "3a3d97d5-6bcc-4a0c-8583-42d22587c326",
++     "place": null,
++     "section": "result",
++     "stands": null,
++     "whole": null,
++     "why": null,
++   },
++   {
++     "body": null,
++     "desk_at": 6,
++     "ended": null,
++     "entry": null,
++     "headline": null,
++     "kind": null,
++     "latest": null,
++     "left_out": null,
++     "ordinal": 2,
++     "outcome": null,
+      "part": "992d8a49-05e3-4638-8f85-3bad72fbe990",
+      "place": null,
+      "section": "result",
+      "stands": null,
+      "whole": null,
+@@ -24,11 +42,11 @@
+      "entry": 6,
+      "headline": "Vora",
+      "kind": "result",
+      "latest": null,
+      "left_out": null,
+-     "ordinal": 2,
++     "ordinal": 3,
+      "outcome": "done",
+      "part": "d9ea18f2-9e76-4f67-b232-22ce1178cf2a",
+      "place": null,
+      "section": "result",
+      "stands": true,
+
+ ❯ halal/cases/slices.ts:217:54
+    215|     }));
+    216|     const rows = await read(w, r, 6, 20_000);
+    217|     expect(rows.filter(x => x.section === "result")).toEqual(results);
+       |                                                      ^
+    218|     expect(rows.filter(x => x.left_out != null)).toEqual([]);
+    219|     expect(await page(w, r, 6, "result")).toEqual(results.map(asHeadli…
+ ❯ halal/fixtures/answers.ts:28:11
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/58]⎯
+
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > B20 A later question of the same subject cannot bury his no
+AssertionError: expected { answer: 'asked', job: null } to deeply equal { answer: 'refused', job: null }
+
+- Expected
++ Received
+
+  {
+-   "answer": "refused",
++   "answer": "asked",
+    "job": null,
+  }
+
+ ❯ halal/fixtures/brief.ts:14:75
+     12| 
+     13| export async function retry(w: Scene, args: Row, answer: string, job: …
+     14|   await still(w, async () => expect(await one(w.owner, ...opening(args…
+       |                                                                           ^
+     15| }
+     16| 
+ ❯ still halal/fixtures/watch.ts:17:16
+ ❯ retry halal/fixtures/brief.ts:14:3
+ ❯ halal/cases/reconsideration.ts:216:5
+ ❯ halal/fixtures/answers.ts:28:11
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/58]⎯
+
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > B17 His no survives narrowing, withdrawal, another question and a refusal / client
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > B17 His no survives narrowing, withdrawal, another question and a refusal / commission
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > B17 His no survives narrowing, withdrawal, another question and a refusal / own
+AssertionError: expected { …(31) } to deeply equal { …(31) }
+
+- Expected
++ Received
+
+  {
+    "alerts": "e926a8afb4bd9c787ff5324b46c2eb65",
+    "book_tools": "1843941af4adfda58d9df1b5de439550",
+    "books": "f48471299f2f4b826e1af6736a5fc639",
+    "deals": "8128be942275a31bdfda1f2778337fed",
+-   "desk_entries": "6e2517bb8ced1221648edb91d3cacdef",
++   "desk_entries": "bc1ca46ff544e28866bbda0419f702ed",
+    "desk_inputs": null,
+    "desk_reads": "3600ff8a546a832bf5f3c66115322183",
+    "engines": "3646d8c1e78cc0f5223e202a443449ba",
+-   "events": "71e9488c59a9b73bf83e9d1fe0f11975",
+-   "job_births": "8c56cf50c3189da910bb9be0a6e75111",
+-   "jobs": "7c3d89134d104ef84b6b70997db494dc",
++   "events": "41806906c866b0ebe2a41b82843c0e77",
++   "job_births": "72a774b54b6016f21e0f6155e9c05cbf",
++   "jobs": "0abfcc85e67becfcf598e254874b09ed",
+    "memory_decisions": null,
+    "memory_entries": null,
+    "memory_kinds": "0e4e129cdea54746f001641ff773007c",
+    "memory_proposals": null,
+    "memory_reads": null,
+    "message_sources": "053b4250c70f9211fdfee27efa123738",
+-   "messages": "28e3c6ba66123e590f056b28b6e3336f",
+-   "part_dependencies": "71e2912766d36ef89df84f0e3ceb713c",
+-   "parts": "42084f5c94125deced530ed9d8a20b2c",
+-   "principals": "4f633f6a61c8caeb478ebdbb4c2b9b87",
++   "messages": "4e5cae34f23dae61bd95298c9b793bc9",
++   "part_dependencies": "2c8189581155d952269bd94454d8a01e",
++   "parts": "2bb0b4de8dd4e3058dd79493fac9d4c9",
++   "principals": "ad26e0fc8a19ee7b46de54e903c365c2",
+    "ruling_terms": "af87367945fb61d918e3d9a7dedd45b6",
+    "rulings": "fd9c1504e248105ef7d85160f69eaadc",
+    "run_attempts": null,
+    "runs": "49f6ee5767dfa83306f96593f88290fe",
+    "screening_answers": "20debeb66f5002abe11faf3fae2c3cef",
+    "screening_rulings": "d48a41b9e09939c3db4326e1f309e4ed",
+-   "screenings": "c88314fcccb3a49cd8dbfe5726d9893e",
++   "screenings": "f6723b9d64b233bfe2a7fd723e5d6579",
+    "seat_role_tools": "79a280f6155d5ea5e452fad8a72ff476",
+    "tool_calls": null,
+    "wakes": [
+      {
+        "payload": "",
+        "pid": 654,
++     },
++     {
++       "payload": "",
++       "pid": 680,
+      },
+    ],
+  }
+
+ ❯ still halal/fixtures/watch.ts:18:36
+     16|   const prior = await watch(w);
+     17|   try { return await act(); }
+     18|   finally { expect(await watch(w)).toEqual(prior); }
+       |                                    ^
+     19| }
+     20| 
+ ❯ retry halal/fixtures/brief.ts:14:3
+ ❯ halal/cases/reconsideration.ts:36:5
+ ❯ halal/fixtures/answers.ts:28:11
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/58]⎯
+
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > B18 His words survive a silent list / client
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > B18 His words survive a silent list / commission
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > B18 His words survive a silent list / own
+AssertionError: expected { …(4) } to deeply equal { id: Any<String>, …(3) }
+
+- Expected
++ Received
+
+  {
+-   "answer": "allowed",
+-   "follows": "4456d1af-0894-4a00-8605-834da79bd79a",
++   "answer": "passed",
++   "follows": null,
+    "id": Any<String>,
+    "ruling_at": "399",
+  }
+
+ ❯ halal/cases/reconsideration.ts:65:19
+     63|       const row = await judgment(w, job);
+     64|       const answer = veto ? "passed" : "allowed";
+     65|       expect(row).toEqual({ id: expect.any(String), answer, follows: v…
+       |                   ^
+     66|       await links(w, row.id, answer, veto ? [] : terms);
+     67|       const desk = await w.reader.query(`select body::jsonb as body,ac…
+ ❯ halal/fixtures/answers.ts:28:11
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/58]⎯
+
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A20 Both answers are too late / client / passed
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A20 Both answers are too late / client / asked
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A20 Both answers are too late / client / refused
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A20 Both answers are too late / client / allowed
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A20 Both answers are too late / client / other subject
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A20 Both answers are too late / commission / passed
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A20 Both answers are too late / commission / asked
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A20 Both answers are too late / commission / refused
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A20 Both answers are too late / commission / allowed
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A20 Both answers are too late / commission / other subject
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A20 Both answers are too late / own / passed
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A20 Both answers are too late / own / asked
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A20 Both answers are too late / own / refused
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A20 Both answers are too late / own / allowed
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A20 Both answers are too late / own / other subject
+AssertionError: expected { …(31) } to deeply equal { …(31) }
+
+- Expected
++ Received
+
+@@ -5,34 +5,38 @@
+    "deals": "98c55645140fefc65dc24964a432a8ec",
+    "desk_entries": "510b1fabe2ad09d2cfdd533f5c68d742",
+    "desk_inputs": null,
+    "desk_reads": "3600ff8a546a832bf5f3c66115322183",
+    "engines": "3e440f5796f813348d0484da63edb83b",
+-   "events": "358092d38990f5e2b75abbe1183ba634",
++   "events": "35540c1d0becd56a76ff0bf395896a39",
+    "job_births": "5ecd113413a1aa49786554fe139f03ea",
+    "jobs": "546a2d23a35d7e4b0fd9baf519a16508",
+    "memory_decisions": null,
+    "memory_entries": null,
+    "memory_kinds": "0e4e129cdea54746f001641ff773007c",
+    "memory_proposals": null,
+    "memory_reads": null,
+    "message_sources": "ab06525bda20e4ca1ddde42a47e02f99",
+-   "messages": "96610f4cd1bb62feda32522b5766f7b7",
++   "messages": "cadccd58f74dfd956ceae94d5ae86219",
+    "part_dependencies": "266d5874eaa72936c7b9c9fade2e9ce1",
+    "parts": "64f9bca025a32c6775d064d162e23ae4",
+    "principals": "0dc692dd374e6868ee014976769a5852",
+    "ruling_terms": "e4ed1948aebcf953824576aa245fe6e3",
+    "rulings": "dbd9b8d9f2ca0c2cf16b90aa94cce7fe",
+    "run_attempts": null,
+    "runs": "49f6ee5767dfa83306f96593f88290fe",
+-   "screening_answers": "c4b8f87137a9c60666ebca47ecad48b8",
++   "screening_answers": "5102748487c1293f4929167db9db077d",
+    "screening_rulings": "706b827b233c4514992f1068a19d8dd9",
+    "screenings": "260da6d028d8fcfde9d36a4a3f8ff31c",
+    "seat_role_tools": "e47744e8e1d3f3c46a193b4c31aab2f0",
+    "tool_calls": null,
+    "wakes": [
+      {
+        "payload": "",
+        "pid": 689,
++     },
++     {
++       "payload": "",
++       "pid": 654,
+      },
+    ],
+  }
+
+ ❯ still halal/fixtures/watch.ts:18:36
+     16|   const prior = await watch(w);
+     17|   try { return await act(); }
+     18|   finally { expect(await watch(w)).toEqual(prior); }
+       |                                    ^
+     19| }
+     20| 
+ ❯ halal/cases/reconsideration.ts:99:16
+ ❯ halal/fixtures/answers.ts:28:11
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/58]⎯
+
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A22 Birth holds the message while he answers / client / commit
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A22 Birth holds the message while he answers / client / rollback
+Error: no observed wait on os.message_sources
+ ❯ blocked halal/fixtures/gate.ts:42:9
+     40|     await pause(2);
+     41|   } while (performance.now() < end);
+     42|   throw new Error("no observed wait on " + (relation ?? "the test gate…
+       |         ^
+     43| }
+     44| 
+ ❯ halal/cases/reconsideration.ts:126:11
+ ❯ transaction memory/fixtures/doors.ts:146:16
+ ❯ halal/cases/reconsideration.ts:121:7
+ ❯ halal/fixtures/answers.ts:28:11
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/58]⎯
+
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / client / yes commit
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / client / no commit
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / client / yes rollback
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / client / no rollback
+Error: no observed wait on os.message_sources
+ ❯ blocked halal/fixtures/gate.ts:42:9
+     40|     await pause(2);
+     41|   } while (performance.now() < end);
+     42|   throw new Error("no observed wait on " + (relation ?? "the test gate…
+       |         ^
+     43| }
+     44| 
+ ❯ halal/cases/reconsideration.ts:170:13
+ ❯ halal/fixtures/gate.ts:25:7
+ ❯ transaction memory/fixtures/doors.ts:146:16
+ ❯ gate halal/fixtures/gate.ts:23:5
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ halal/cases/reconsideration.ts:162:9
+ ❯ halal/fixtures/answers.ts:28:11
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/58]⎯
+
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A22 Birth holds the message while he answers / own / commit
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A22 Birth holds the message while he answers / own / rollback
+Error: no observed wait on os.principals
+ ❯ blocked halal/fixtures/gate.ts:42:9
+     40|     await pause(2);
+     41|   } while (performance.now() < end);
+     42|   throw new Error("no observed wait on " + (relation ?? "the test gate…
+       |         ^
+     43| }
+     44| 
+ ❯ halal/cases/reconsideration.ts:126:11
+ ❯ transaction memory/fixtures/doors.ts:146:16
+ ❯ halal/cases/reconsideration.ts:121:7
+ ❯ halal/fixtures/answers.ts:28:11
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/58]⎯
+
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / own / yes commit
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / own / no commit
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / own / yes rollback
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > A23 His answer holds the message through redelivery / own / no rollback
+Error: no observed wait on os.principals
+ ❯ blocked halal/fixtures/gate.ts:42:9
+     40|     await pause(2);
+     41|   } while (performance.now() < end);
+     42|   throw new Error("no observed wait on " + (relation ?? "the test gate…
+       |         ^
+     43| }
+     44| 
+ ❯ halal/cases/reconsideration.ts:170:13
+ ❯ halal/fixtures/gate.ts:25:7
+ ❯ transaction memory/fixtures/doors.ts:146:16
+ ❯ gate halal/fixtures/gate.ts:23:5
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ halal/cases/reconsideration.ts:162:9
+ ❯ halal/fixtures/answers.ts:28:11
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/58]⎯
+
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > B19 Only the event names the ordering run / asked
+AssertionError: expected { id: '1762', …(9) } to deeply equal { id: Any<String>, …(9) }
+
+- Expected
++ Received
+
+@@ -8,8 +8,8 @@
+    "part_id": null,
+    "payload": {
+      "rulings": 1,
+      "screening": "f569add2-2b4d-48ce-a1ea-0213a3170863",
+    },
+-   "run_id": "30d949fa-7798-4d64-880e-7e9c366145eb",
++   "run_id": null,
+    "type": "screen.asked",
+  }
+
+ ❯ recorded halal/fixtures/brief.ts:59:17
+     57|   const event = await one(w.reader, `select id,type,actor_id,company_i…
+     58|     from os.events where id<>all($1::bigint[])`, [sizes.events]);
+     59|   expect(event).toEqual({ id: expect.any(String), type: "screen." + an…
+       |                 ^
+     60|     company_id: row.company_id, client_id: client, job_id: null, part_…
+     61|     payload: { screening: row.id, rulings: expected.length }, look_fai…
+ ❯ hit halal/fixtures/brief.ts:76:14
+ ❯ halal/cases/reconsideration.ts:246:7
+ ❯ halal/fixtures/answers.ts:28:11
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/58]⎯
+
+ FAIL  halal/worker-on-a-fresh-instance.test.ts > piece 25 — a worker asks and only he decides > B19 Only the event names the ordering run / refused
+AssertionError: expected { id: '1778', …(9) } to deeply equal { id: Any<String>, …(9) }
+
+- Expected
++ Received
+
+@@ -8,8 +8,8 @@
+    "part_id": null,
+    "payload": {
+      "rulings": 1,
+      "screening": "1dc425c1-cbd2-4b81-8727-8d729c6033c6",
+    },
+-   "run_id": "6d711e95-0d59-4810-80bc-9d3778bf499d",
++   "run_id": null,
+    "type": "screen.refused",
+  }
+
+ ❯ recorded halal/fixtures/brief.ts:59:17
+     57|   const event = await one(w.reader, `select id,type,actor_id,company_i…
+     58|     from os.events where id<>all($1::bigint[])`, [sizes.events]);
+     59|   expect(event).toEqual({ id: expect.any(String), type: "screen." + an…
+       |                 ^
+     60|     company_id: row.company_id, client_id: client, job_id: null, part_…
+     61|     payload: { screening: row.id, rulings: expected.length }, look_fai…
+ ❯ hit halal/fixtures/brief.ts:76:14
+ ❯ halal/cases/reconsideration.ts:246:7
+ ❯ halal/fixtures/answers.ts:28:11
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/58]⎯
+
+
+ Test Files  6 failed | 1 passed (7)
+      Tests  58 failed | 222 passed (280)
+   Start at  10:49:32
+   Duration  547.63s (transform 393ms, setup 0ms, collect 727ms, tests 546.20s, environment 1ms, prepare 204ms)
+

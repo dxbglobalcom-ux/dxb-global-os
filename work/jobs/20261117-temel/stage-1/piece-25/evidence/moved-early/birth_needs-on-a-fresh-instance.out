@@ -1,0 +1,22 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p25-red/foundation/tests
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.8 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.6 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.8 s
+ ✓ birth/needs-on-a-fresh-instance.test.ts (49 tests) 41073ms
+   ✓ piece 24 — needs > Fresh instance  29009ms
+   ✓ piece 24 — needs > Real chain and four logins  1033ms
+   ✓ piece 24 — needs > B His own sign-in reaches the data service  3558ms
+   ✓ piece 24 — needs > Instance down  1542ms
+
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+   Start at  08:26:53
+   Duration  41.41s (transform 167ms, setup 0ms, collect 229ms, tests 41.07s, environment 0ms, prepare 29ms)
+

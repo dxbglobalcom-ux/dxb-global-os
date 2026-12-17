@@ -1,0 +1,50 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.4 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.6 s
+ ✓ memory/on-a-fresh-instance.test.ts (86 tests) 87868ms
+   ✓ piece 23 — memory > Fresh instance  29401ms
+   ✓ piece 23 — memory > Real chain and four logins  1024ms
+   ✓ piece 23 — memory > B His own sign-in reaches the data service  2934ms
+   ✓ piece 23 — memory > B Six desks share a name and two versions across two companies and one common party  617ms
+   ✓ piece 23 — memory > N Each caught form at each possible input leaves no trace or four private characters  7910ms
+   ✓ piece 23 — memory > N Ordinary sentences and short forms pass through the writing doors  2596ms
+   ✓ piece 23 — memory > P Only an active master proposes, every live seat reads  817ms
+   ✓ piece 23 — memory > P Shape, multibyte limits and all five short front kinds  3221ms
+   ✓ piece 23 — memory > P Replay binds every argument and the run, including after rollback and later change  591ms
+   ✓ piece 23 — memory > P The job sort, net, evidence and version speak in order  698ms
+   ✓ piece 23 — memory > P R Ended, missing, suspended, cancelled and previous-life runs lose both doors  1107ms
+   ✓ piece 23 — memory > P R Shape precedes isolation, then caller, then run lookup  708ms
+   ✓ piece 23 — memory > P Twenty pending per job, a decision frees one place  354ms
+   ✓ piece 23 — memory > A A stranger gets one answer before shape or a locked proposal, forged claims fail  518ms
+   ✓ piece 23 — memory > A Decision shape, reason length, privacy and order before lookup and replay  2799ms
+   ✓ piece 23 — memory > A His data request in repeatable read judges shape before isolation and isolation before the net  362ms
+   ✓ piece 23 — memory > A Decisions survive job end and replay their original answer after two newer versions  475ms
+   ✓ piece 23 — memory > A Withdrawal fences old proposals, a new job reuses the name at zero and replays without history  717ms
+   ✓ piece 23 — memory > E All three events with one private look each  717ms
+   ✓ piece 23 — memory > E All three events with a failed send  2771ms
+   ✓ piece 23 — memory > T Four real logins cannot read tables, decide or call private doors  1982ms
+   ✓ piece 23 — memory > T Vocabulary and proposal checks, required values and isolated scope keys  3942ms
+   ✓ piece 23 — memory > T The owner must use the kind's front flag, main, the short body and zero or base  578ms
+   ✓ piece 23 — memory > T Other decider, reason, accepted pair and deferred entry at commit  1555ms
+   ✓ piece 23 — memory > T The owner cannot branch, skip version two or change a proposal's place  1074ms
+   ✓ piece 23 — memory > T Read shape, counts, finite time, run and entry references  1216ms
+   ✓ piece 23 — memory > T Owner update, delete and truncate meet each keeper first  704ms
+   ✓ piece 23 — memory > R Only the latest accepted words at one, two and five, including origin and front  1013ms
+   ✓ piece 23 — memory > R Invalid name, list and cursor shapes leave no reading  1832ms
+   ✓ piece 23 — memory > R Byte order across kinds, hyphens and digits, with cursors limited to the requested kind  545ms
+   ✓ piece 23 — memory > R Pages of zero, fifty, fifty-one and 120 survive inserts and a withdrawn cursor  1920ms
+   ✓ piece 23 — memory > Instance down  1526ms
+
+ Test Files  1 passed (1)
+      Tests  86 passed (86)
+   Start at  10:40:01
+   Duration  88.22s (transform 178ms, setup 0ms, collect 244ms, tests 87.87s, environment 0ms, prepare 32ms)
+

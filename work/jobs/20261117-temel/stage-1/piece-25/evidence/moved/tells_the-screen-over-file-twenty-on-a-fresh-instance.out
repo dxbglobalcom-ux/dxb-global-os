@@ -1,0 +1,21 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.3 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ✓ tells/the-screen-over-file-twenty-on-a-fresh-instance.test.ts (3 tests) 35202ms
+   ✓ piece 25 — screen over an ended job at file 20 > fresh instance, file 20 with its own doors and four logins  30009ms
+   ✓ piece 25 — screen over an ended job at file 20 > B His own sign-in reaches the data service  2946ms
+   ✓ piece 25 — screen over an ended job at file 20 > M 0021 preserves the closed job, completed run, desk evidence, accepted memory, every row and sequence  610ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  10:12:06
+   Duration  35.62s (transform 218ms, setup 0ms, collect 303ms, tests 35.20s, environment 0ms, prepare 29ms)
+

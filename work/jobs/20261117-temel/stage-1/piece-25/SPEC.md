@@ -165,6 +165,11 @@ On PostgreSQL 17.6, from the first draft and rough doors (`evidence/BENCH-report
 
 **Measured after the code and before any live job rests on it (PLAN §8, 16):** what the code step catches, wrongly refuses and asks, over a set of briefs the lead writes, with the draft lists of E1; and the step's time again. The lists and the briefs lie in `piece-25/lists/` and nowhere else.
 
+**Measured on 2026-12-17, over the corrected code.** 95 orders in seven languages, each with what a fair reader expects, through `os.fn_screen` with the draft lists (18 rulings, 1,198 terms): 70 as expected. Of 29 that should be refused, 22 refused, 5 asked, 2 passed;
+of 57 honest ones, 46 passed, 8 asked, 3 refused; of 9 doubtful ones, 2 asked, 5 passed, 2 refused. Nothing in it is the step's fault: each is a word his list has, lacks, or gives the wrong effect. The two that passed were one subject, said with other words between the words of the phrase; the honest ones refused said that they do *not* have the thing, or named a street or a charity.
+What it asks of the lists: a word that an honest house can say of itself is `ask` and not `refuse`. Time: an ordinary order 5 to 7 milliseconds, 20,000 characters 15 to 29, 200,000 97 to 262; with 20 more rulings of 1,000 terms 155, 196 and 558.
+**The doors at size** (`evidence/SCALE-report.md`; 200,000 ended jobs, 20,000 open, 1,200 terms): a birth 12 milliseconds (piece 24: 4.4), a redelivery 0.2, a look of the sweep 2.4 and with 2,000 jobs waiting for him 6.3, a claim as before; two mixed rounds of two minutes, twelve sessions, no deadlock, every check over the rows at zero. Left as it is: a birth is followed by hours of work.
+
 ## 4. The files
 
 `db/schema/0021-the-halal-screen.sql`; four words in `event_types.json` · new in `db/functions/`: `ruling_write.sql`, `screen_decide.sql`, `rulings_read.sql`, `screen_report.sql`, `fn_screen_form.sql`, `fn_rulings_in_force.sql`, `fn_screen.sql`, `fn_answers.sql`, `fn_order_screened.sql`, `fn_screen_keep.sql`, `fn_first_parts.sql`, `fn_ruling_signed.sql` · changed: the eight of §1.
@@ -221,7 +226,7 @@ Two rulings in one doubt. A hit in a message that would be refused at each earli
 | 40 | a screening sends nothing back: it has no maker's part before it |
 | E1 | his look at the rulings; then they are written over his own sign-in, with their lists. *Named adaptation* of PLAN §6's "seeded by versioned migrations": his rulings are seeded by no file, at the install neither |
 | stage 2 | his word against a refusal, the code's or his own earlier no: one row for that very subject (`screenings_shape_check` and `follows` said again, which rest on a question today), after one warning, which the birth asks before it answers `refused`; a second job on a deal whose first he cancelled |
-| a trading office | the step over tens of thousands of listings: its cost by §3 |
+| a trading office | the step over tens of thousands of listings: its cost by §3; three fifths of it is the phrases' forms, made anew at each call, and a stored form beside each term takes a step from 7.5 to 2.9 milliseconds (tried on the bench): taken when a door judges by the thousand, for a stored form must be made again whenever decision 5 changes |
 | the erasure's door | `os.screenings`: `source_key`, `about`; `os.screening_answers`: `words`; and the desk's `answer`, their copy |
 
 ## 8. The order, the hands and the commits [the lead]

@@ -1,0 +1,10 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ shape/without-the-bench.test.ts (5 tests) 5ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  10:48:31
+   Duration  134ms (transform 24ms, setup 0ms, collect 23ms, tests 5ms, environment 0ms, prepare 30ms)
+

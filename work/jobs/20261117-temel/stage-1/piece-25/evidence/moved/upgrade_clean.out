@@ -1,0 +1,14 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ upgrade/clean.test.ts (5 tests) 32309ms
+   ✓ piece 6b — B on a fresh instance: clean > fresh makes an instance: INSTANCE_UP, listed  29145ms
+   ✓ piece 6b — B on a fresh instance: clean > B from nothing: chain up --root <B> → CHAIN_GREEN applied=24 standing=24 functions=10 reference=6; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL  785ms
+   ✓ piece 6b — B on a fresh instance: clean > C on the clean instance: chain up --root <C> → CHAIN_GREEN applied=1; the check is red by 9006's ledger line alone — no index; rows as before  510ms
+   ✓ piece 6b — B on a fresh instance: clean > down → INSTANCE_DOWN  1500ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  10:33:47
+   Duration  32.67s (transform 180ms, setup 0ms, collect 246ms, tests 32.31s, environment 0ms, prepare 33ms)
+

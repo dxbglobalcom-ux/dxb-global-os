@@ -1,0 +1,12 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p25-red/foundation/tests
+
+ ✓ tells/the-claim-over-file-sixteen-on-a-fresh-instance.test.ts (3 tests) 32030ms
+   ✓ piece 21 — files 17 through 20 over a part and its events at file 16 > fresh instance, file 16 with its own doors, a routed job and a working part  29267ms
+   ✓ piece 21 — files 17 through 20 over a part and its events at file 16 > M the old door returns the part to ready, 0017 gives it 0 and 3, every earlier event has no run and 0018 and 0019 add two undrawn sequences and 0020 adds only a null contact. Cancel before 0021 because the job has no screening part  932ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  08:42:17
+   Duration  32.40s (transform 187ms, setup 0ms, collect 258ms, tests 32.03s, environment 0ms, prepare 29ms)
+

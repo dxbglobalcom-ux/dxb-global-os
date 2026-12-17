@@ -1,0 +1,14 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts (4 tests) 32148ms
+   ✓ piece 20 — files 16 through 21 over committed events and alerts at file 15 > fresh makes an instance: INSTANCE_UP, listed  29430ms
+   ✓ piece 20 — files 16 through 21 over committed events and alerts at file 15 > T4.3 at file 15 the catalogue is empty and equal to its file — CHAIN_GREEN applied=15 standing=15 reference=4. A word written inside a transaction appears and rolls back  366ms
+   ✓ piece 20 — files 16 through 21 over committed events and alerts at file 15 > M upgrade over rows — two committed events, one with a client, and both alerts survive CHAIN_GREEN applied=6 standing=21 functions=51 reference=5, job, part and run absent, own derived, one new signature  637ms
+   ✓ piece 20 — files 16 through 21 over committed events and alerts at file 15 > down → INSTANCE_DOWN  1493ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  10:29:34
+   Duration  32.40s (transform 108ms, setup 0ms, collect 149ms, tests 32.15s, environment 0ms, prepare 30ms)
+

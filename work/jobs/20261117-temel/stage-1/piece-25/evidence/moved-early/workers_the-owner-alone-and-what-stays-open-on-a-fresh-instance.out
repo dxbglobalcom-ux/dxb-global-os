@@ -1,0 +1,13 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p25-red/foundation/tests
+
+ ✓ workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts (23 tests) 32103ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > fresh makes an instance: INSTANCE_UP, listed  28993ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  1017ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > down → INSTANCE_DOWN  1521ms
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  09:02:41
+   Duration  32.50s (transform 208ms, setup 0ms, collect 289ms, tests 32.10s, environment 0ms, prepare 29ms)
+

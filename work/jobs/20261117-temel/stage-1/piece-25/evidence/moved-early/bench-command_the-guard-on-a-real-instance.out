@@ -1,0 +1,11 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p25-red/foundation/tests
+
+ ✓ bench-command/the-guard-on-a-real-instance.test.ts (2 tests) 73605ms
+   ✓ piece 14 — the guard before the rows, on a real instance (SPEC §6.4 item 2) > step 16's answer made to name another cluster: psql fed the guard carrying it, then rows.sql's bytes; the server answers its own cluster and psql stops at the guard's error → BENCH_RED step=upgrade-rows-given said=another-cluster, exit 1; the rows read before the removal are the rows before the giving; the instance removed; status INSTANCE_ABSENT  73374ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  09:04:19
+   Duration  74.02s (transform 226ms, setup 0ms, collect 307ms, tests 73.61s, environment 0ms, prepare 29ms)
+

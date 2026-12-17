@@ -1,0 +1,31 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p25-red/foundation/tests
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.4 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ✓ halal/worker-on-a-fresh-instance.test.ts (55 tests) 45488ms
+   ✓ piece 25 — a worker asks and only he decides > Fresh instance  29042ms
+   ✓ piece 25 — a worker asks and only he decides > Real chain and four logins  1012ms
+   ✓ piece 25 — a worker asks and only he decides > B His own sign-in reaches the data service  3054ms
+   ✓ piece 25 — a worker asks and only he decides > W2 Shape, isolation, lookup, authority and a private line  528ms
+   ✓ piece 25 — a worker asks and only he decides > W3 A clear stands once, another part, stale life, suspended and ended runs lose both doors  319ms
+   ✓ piece 25 — a worker asks and only he decides > W5 An allowed doubt stays answered only for the same question / named  319ms
+   ✓ piece 25 — a worker asks and only he decides > W5 An allowed doubt stays answered only for the same question / unnamed  333ms
+   ✓ piece 25 — a worker asks and only he decides > A1 Other account, nobody, installer, service and forged claims cannot answer  379ms
+   ✓ piece 25 — a worker asks and only he decides > A2 His shape before isolation, isolation before privacy, privacy before lookup or replay  567ms
+   ✓ piece 25 — a worker asks and only he decides > A12 Two allowances replace one desk line, shown second to both seats, never writable by either  452ms
+   ✓ piece 25 — a worker asks and only he decides > A13 Stop at the first overflow even when older short answers would fit  306ms
+   ✓ piece 25 — a worker asks and only he decides > A15 At 20000 the answer, forty decisions and twenty-two newest checks fit with exactly 603 spec characters  555ms
+   ✓ piece 25 — a worker asks and only he decides > Instance down  1544ms
+
+ Test Files  1 passed (1)
+      Tests  55 passed (55)
+   Start at  08:45:31
+   Duration  45.84s (transform 179ms, setup 0ms, collect 247ms, tests 45.49s, environment 0ms, prepare 29ms)
+

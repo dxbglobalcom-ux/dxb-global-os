@@ -1,0 +1,13 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ separation/the-third-file-on-a-fresh-instance.test.ts (7 tests) 31623ms
+   ✓ piece 7b — the chain's third file on a fresh instance, in order: no routine's ACL outside changed, and the owner's one reach outside > fresh makes an instance: INSTANCE_UP, listed  28809ms
+   ✓ piece 7b — the chain's third file on a fresh instance, in order: no routine's ACL outside changed, and the owner's one reach outside > the real chain on top (chain up, no --root) → CHAIN_GREEN, everything it applied standing  737ms
+   ✓ piece 7b — the chain's third file on a fresh instance, in order: no routine's ACL outside changed, and the owner's one reach outside > down → INSTANCE_DOWN  1501ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  10:41:30
+   Duration  31.88s (transform 107ms, setup 0ms, collect 148ms, tests 31.62s, environment 0ms, prepare 29ms)
+

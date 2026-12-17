@@ -1,0 +1,10 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p25-red/foundation/tests
+
+ ✓ memory/without-the-bench.test.ts (16 tests) 360ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  09:07:17
+   Duration  515ms (transform 43ms, setup 0ms, collect 44ms, tests 360ms, environment 0ms, prepare 30ms)
+

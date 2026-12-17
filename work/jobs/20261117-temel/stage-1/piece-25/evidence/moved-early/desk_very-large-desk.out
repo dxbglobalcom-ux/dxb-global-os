@@ -1,0 +1,15 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p25-red/foundation/tests
+
+ ✓ desk/very-large-desk.test.ts (5 tests) 78211ms
+   ✓ piece 22 — a very large desk > Fresh instance  30091ms
+   ✓ piece 22 — a very large desk > Real chain and four logins  1009ms
+   ✓ piece 22 — a very large desk > S Five hundred needs, three spec sizes, 20 to 30 checks and every omission recovered  38064ms
+   ✓ piece 22 — a very large desk > S The tenth slice and open-item page in one session stay within three times the initial median and under five seconds  7206ms
+   ✓ piece 22 — a very large desk > Instance down  1620ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  08:32:15
+   Duration  78.50s (transform 130ms, setup 0ms, collect 176ms, tests 78.21s, environment 0ms, prepare 30ms)
+

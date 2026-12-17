@@ -1,0 +1,29 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p25-red/foundation/tests
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.7 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.4 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ✓ birth/on-a-fresh-instance.test.ts (151 tests) 55783ms
+   ✓ piece 24 — birth > Fresh instance  29245ms
+   ✓ piece 24 — birth > Real chain and four logins  1003ms
+   ✓ piece 24 — birth > B His own sign-in reaches the data service  3171ms
+   ✓ piece 24 — birth > C4 Required and forbidden arguments  397ms
+   ✓ piece 24 — birth > C5 Text and list boundaries  417ms
+   ✓ piece 24 — birth > K3 His order compares the first record  437ms
+   ✓ piece 24 — birth > P2 Shape, seat and owner  2056ms
+   ✓ piece 24 — birth > P3 Foreign and broken needs  336ms
+   ✓ piece 24 — birth > P9 Before rejects an empty, repeated, null or nested target before isolation  367ms
+   ✓ piece 24 — birth > P10 Broken need, missing target, nonwaiting target, circle in that order  388ms
+   ✓ piece 24 — birth > Instance down  1597ms
+
+ Test Files  1 passed (1)
+      Tests  151 passed (151)
+   Start at  08:25:56
+   Duration  56.14s (transform 176ms, setup 0ms, collect 244ms, tests 55.78s, environment 0ms, prepare 29ms)
+

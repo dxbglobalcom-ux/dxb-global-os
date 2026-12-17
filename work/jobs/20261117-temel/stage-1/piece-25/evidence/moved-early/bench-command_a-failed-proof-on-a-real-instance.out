@@ -1,0 +1,12 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p25-red/foundation/tests
+
+ ✓ bench-command/a-failed-proof-on-a-real-instance.test.ts (3 tests) 64685ms
+   ✓ piece 13d — a refused proof and a failed one, on a real instance (SPEC §8.7 B.4, B.2) > B.4 an instance standing before the call → BENCH_REFUSED instance-stands, exit 2, and the same instance still stands; then it is removed and proved gone  31353ms
+   ✓ piece 13d — a refused proof and a failed one, on a real instance (SPEC §8.7 B.4, B.2) > B.2 a failed run leaves no instance: one line of the repository's committed snapshot changed → BENCH_RED step=clean-snapshot said=SNAPSHOT_RED expected_only=1 database_only=1, exit 1; the instance removed, proved; status INSTANCE_ABSENT  33105ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  09:03:14
+   Duration  65.08s (transform 208ms, setup 0ms, collect 281ms, tests 64.69s, environment 0ms, prepare 29ms)
+

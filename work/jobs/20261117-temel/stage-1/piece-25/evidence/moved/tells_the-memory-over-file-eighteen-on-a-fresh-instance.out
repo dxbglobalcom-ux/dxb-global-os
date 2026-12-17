@@ -1,0 +1,12 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ tells/the-memory-over-file-eighteen-on-a-fresh-instance.test.ts (2 tests) 32543ms
+   ✓ piece 23 — files 19 and 20 over a run and a desk entry at file 18 > fresh instance, file 18 with its own doors and four logins  29949ms
+   ✓ piece 23 — files 19 and 20 over a run and a desk entry at file 18 > M 0019 and 0020 preserve the open run, its committed result, every earlier row and each sequence position. Cancel before 0021 because it refuses every open job  978ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  10:27:55
+   Duration  32.93s (transform 202ms, setup 0ms, collect 282ms, tests 32.54s, environment 0ms, prepare 29ms)
+

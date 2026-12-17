@@ -1,0 +1,11 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ birth/without-the-bench.test.ts (15 tests) 862ms
+   ✓ piece 24 — birth without the bench > L Card and recall join the in-force proposal by id, the card in one reading  304ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  10:48:01
+   Duration  1.04s (transform 62ms, setup 0ms, collect 70ms, tests 862ms, environment 0ms, prepare 32ms)
+

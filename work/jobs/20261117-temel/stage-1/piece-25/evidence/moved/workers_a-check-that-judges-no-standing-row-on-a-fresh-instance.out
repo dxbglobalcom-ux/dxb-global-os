@@ -1,0 +1,14 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ workers/a-check-that-judges-no-standing-row-on-a-fresh-instance.test.ts (7 tests) 35823ms
+   ✓ piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot shows the invalid check before 0020 replaces it > fresh makes an instance: INSTANCE_UP, listed  29141ms
+   ✓ piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot shows the invalid check before 0020 replaces it > T3 the chain as it stood at file 11: chain up --root <its eleven schema files, four function files and three vocabulary files, each listed by name, read from db/> → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3, exit 0; the bench's stack says its API address and keys, and the data API serves the schema os — waited for, 30000 ms at most; logins → LOGINS_SET logins=4; ceo → CEO_BOUND sign_in=<uuid> sysid=<the instance's>, exit 0 — the CEO's row bound by the install step  3514ms
+   ✓ piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot shows the invalid check before 0020 replaces it > T3 red twin two. The chain accepts the copy of 0012. At file 19 the snapshot still says NOT VALID and names the copy's hash  969ms
+   ✓ piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot shows the invalid check before 0020 replaces it > down → INSTANCE_DOWN  1548ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  10:31:23
+   Duration  36.23s (transform 212ms, setup 0ms, collect 292ms, tests 35.82s, environment 0ms, prepare 32ms)
+

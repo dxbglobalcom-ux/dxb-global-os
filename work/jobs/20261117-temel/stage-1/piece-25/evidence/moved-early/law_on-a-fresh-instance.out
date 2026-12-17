@@ -1,0 +1,29 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p25-red/foundation/tests
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.3 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ✓ law/on-a-fresh-instance.test.ts (77 tests) 45359ms
+   ✓ piece 20 — jobs, parts and the law > Fresh instance  28698ms
+   ✓ piece 20 — jobs, parts and the law > Real chain and four logins  1028ms
+   ✓ piece 20 — jobs, parts and the law > L6 All 64 job pairs  985ms
+   ✓ piece 20 — jobs, parts and the law > L7 All 36 part pairs  1314ms
+   ✓ piece 20 — jobs, parts and the law > B His own sign-in reaches the data service  3066ms
+   ✓ piece 20 — jobs, parts and the law > L6 Delivery with mandatory and optional work, including no parts  607ms
+   ✓ piece 20 — jobs, parts and the law > L7 Readiness on all three roads, including a late dependency  783ms
+   ✓ piece 20 — jobs, parts and the law > L7 All targets freeze after delivery, close, cancellation and failure  668ms
+   ✓ piece 20 — jobs, parts and the law > L11 His signed-in HTTP calls find both doors and receive 403 42501  1812ms
+   ✓ piece 20 — jobs, parts and the law > L12 Clear report through screening to close, a failed check and rework, then the cap road  399ms
+   ✓ piece 20 — jobs, parts and the law > Instance down  1512ms
+
+ Test Files  1 passed (1)
+      Tests  77 passed (77)
+   Start at  08:28:54
+   Duration  45.72s (transform 176ms, setup 0ms, collect 246ms, tests 45.36s, environment 0ms, prepare 30ms)
+

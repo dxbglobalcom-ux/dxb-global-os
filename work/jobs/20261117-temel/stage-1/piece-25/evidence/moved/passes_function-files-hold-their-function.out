@@ -1,0 +1,10 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ passes/function-files-hold-their-function.test.ts (24 tests) 16ms
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  10:48:31
+   Duration  159ms (transform 30ms, setup 0ms, collect 32ms, tests 16ms, environment 0ms, prepare 31ms)
+

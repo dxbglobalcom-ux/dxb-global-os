@@ -1,0 +1,10 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p25-red/foundation/tests
+
+ ✓ law/without-the-bench.test.ts (14 tests) 338ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  09:06:52
+   Duration  615ms (transform 128ms, setup 0ms, collect 171ms, tests 338ms, environment 0ms, prepare 29ms)
+

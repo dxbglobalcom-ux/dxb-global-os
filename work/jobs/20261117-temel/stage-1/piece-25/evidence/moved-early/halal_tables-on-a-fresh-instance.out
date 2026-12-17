@@ -1,0 +1,14 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p25-red/foundation/tests
+
+ ✓ halal/tables-on-a-fresh-instance.test.ts (13 tests) 33689ms
+   ✓ piece 25 — the records and grants > Fresh instance  29250ms
+   ✓ piece 25 — the records and grants > Real chain and four logins  1032ms
+   ✓ piece 25 — the records and grants > T Brief and part fields, source, digest, scope, follow-up, one brief and one report  446ms
+   ✓ piece 25 — the records and grants > Instance down  1536ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  08:46:18
+   Duration  34.01s (transform 152ms, setup 0ms, collect 210ms, tests 33.69s, environment 0ms, prepare 29ms)
+

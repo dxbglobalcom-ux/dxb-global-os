@@ -31,7 +31,7 @@ the writing of jobs, parts and the law decided that this plan had left open (`st
 A sentence marked **[1i]** entered with the contract of stage 1's piece 21 on 2026-12-16, under the same order: the two
 words, *run* and *attempt*, and the lease counted in the engine's looks.
 A sentence marked **[1j]** entered with the contract of stage 1's piece 22 on 2026-12-16, under the same order: how a
-worker asks its desk, and that no other desk can be named. One marked **[1k]** entered with piece 23's the same day: whose memory a job reaches. One marked **[1l]** with piece 24's on 2026-12-17: what a job is born on.
+worker asks its desk, and that no other desk can be named. One marked **[1k]** entered with piece 23's the same day: whose memory a job reaches. One marked **[1l]** with piece 24's on 2026-12-17: what a job is born on. One marked **[1m]** with piece 25's the same day: how the halal screen asks and refuses.
 
 ## 0. What this is, in one paragraph
 
@@ -560,7 +560,15 @@ decided and why. His own choice for an employee is never overwritten (N.11).
   a new subject is screened anew; (3) *his one exception* — the override door: done once for that subject, never
   stored as a ruling. No model rules. The protection's own term lists and their test fixtures live in one named
   place that no surface of his shows, and a refusal's record shows him the ruling, not the matched words (wishes
-  §12). The screen is not switchable. Measured before a live job rests on it: what it catches, what it wrongly
+  §12). **[1m]** *Named adaptations, 2026-12-17, piece 25:* **a worker never refuses**: the screening part says that it
+  found nothing, or asks, and may name the ruling it thinks of; whether words match word for word is the code step's to
+  say, and a quotation the code could check would let a worker turn away an honest order with any common word. His list's
+  terms have three effects, *refuse*, *ask* and *clear* (a longer phrase in which the word means something else): which
+  word has which is his list's, never the code's. **A doubt at the birth door opens no job**, so a client's signed deal
+  is not used up before he has spoken. His no to an order stands whatever the list becomes; his yes holds for what he was
+  asked and for no ruling that came after; an answer to a question that has been overtaken is refused and he is told so.
+  Where no ruling of his reaches a job, none is born. "What matched" is kept as a term's number and never as its words.
+  The screen is not switchable. Measured before a live job rests on it: what it catches, what it wrongly
   refuses, how often it raises a doubt (§8).
 
 ### I. Context, prompt assembly and memory's door
@@ -1452,9 +1460,10 @@ are read first.
   - **Its expected texts** — snapshot, outside, separation — are written for that platform and held by a lock; the
     instance is believed only when the chain is green and the texts are equal.
   - **Day one's content comes from the chain, not from his hands:** the workforce and departments, the job types
-    and the lines proven on the bench, the model register, the locked rules and his rulings are seeded by versioned
+    and the lines proven on the bench, the model register and the locked rules are seeded by versioned
     files of what the bench proved; from the first night the database is the truth for his policy (§2 A), and he
-    changes what he wishes on his screens. The real credentials — mailboxes, accounts, provider keys — come to him
+    changes what he wishes on his screens. **[1m]** His rulings are the exception: no file of the chain holds one or a
+    term; they are written over his own sign-in, after his look at them (E1), at the install as on the bench. The real credentials — mailboxes, accounts, provider keys — come to him
     once, as one batched identity list (wishes §9).
   - **Installed closed.** The resident services are installed as units that start after the database and restart by
     themselves — with his stop set (§2 F): before the key no claim and no outward act is possible.
@@ -1730,6 +1739,9 @@ what was done with it is `stage-1/adapt-1c/WEIGHED.md` §2, and the text here is
 - aa. **What [1l] decides** (the contract of stage 1's piece 24, 2026-12-17; the lead's, under the same order; read blind before its tests, its facts measured twice and once more on the real
   files, its tests read by two, its code audited by three at once — `stage-1/piece-24/SPEC.md` §9 and §10): the **[1l]** sentences of §2 D. It carries the two birth checks of the
   subscription's review (H9, `work/Codex/2026-12-16 - MyClaw/Rapor.md`): later ways of earning join as another commission beside the deal, without these tables being built again.
+- ab. **What [1m] decides** (the contract of stage 1's piece 25, 2026-12-17; the lead's, under the same order; read blind before its tests, its facts measured,
+  its tests read by two, its code audited by three at once — `stage-1/piece-25/SPEC.md` §9 and §10): the **[1m]** sentences of §2 H and §6. The boundaries themselves are his and
+  are not touched: no ruling stands in the chain until his look at E1.
 
 Not asked now: the order of the board's rows on these stages — `reorder/ORDER.md` stands as he approved it.
 
@@ -1789,6 +1801,7 @@ company database still stood is read as a duty of the company's first install.
 | 22 | what the desk leaves open **[1j]** (SPEC §7): it holds what was written, not what is true; a secret written there stays; a decision that comes or is withdrawn after a worker read its slice reaches it only if it asks again; on a part that needs hundreds most results are reached by pages; the budget and the lengths are starting values, unmeasured | 40 for what changed under a worker and for what is true; 38 for the outside words, the pages and the budget; 39 for the tool's answer; groups, stage 2 |
 | 23 | what memory leaves open **[1k]** (SPEC §6): the net catches what looks like a secret, not every one; whose private matter a sentence is, no code reads; a person's words stay until the erasure's door; a page of a list reads its whole scope; a fact he tells outside any job, his own correction of an entry and the nightly dream have no way in yet | 39 for what a seat is told is no memory; 35 for what he must see before he answers; the erasure's door; B87 |
 | 24 | what the birth leaves open **[1l]** (SPEC §6): that a mail is genuine, and which deal it belongs to; a tool given is a row and not a tool that works; only `normal` work is born; a subscriber's own buyers must not be learned as the subscriber's memory | 28 for the mail and the deal; the part that uses the tool, 39; stage 2 for the other two values; the subscription's own design, an office for each subscriber |
+| 25 | what the halal screen leaves open **[1m]** (SPEC §6): the code step knows words and not things; the screening part is a model and can miss; a wrong refusal is seen only where somebody opens the list; a list's words are his and are not yet looked at | 38 for what the screening seat is given; 35 for the list of refusals and the questions; 27 for what leaves; stage 2 for his word against a refusal; E1 for the rulings and their words |
 
 ## 13. What the board's rows ask since the scan, and where each lands [1b]
 

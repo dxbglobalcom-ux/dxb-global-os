@@ -1,0 +1,10 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ fixed/without-the-bench.test.ts (2 tests) 6ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  10:48:27
+   Duration  136ms (transform 22ms, setup 0ms, collect 22ms, tests 6ms, environment 0ms, prepare 30ms)
+

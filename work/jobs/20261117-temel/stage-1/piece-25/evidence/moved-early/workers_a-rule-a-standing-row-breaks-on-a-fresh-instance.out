@@ -1,0 +1,14 @@
+
+ RUN  v3.2.6 /home/dxb/dxb-p25-red/foundation/tests
+
+ ✓ workers/a-rule-a-standing-row-breaks-on-a-fresh-instance.test.ts (14 tests) 36853ms
+   ✓ piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > fresh makes an instance: INSTANCE_UP, listed  29980ms
+   ✓ piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > T3 the chain as it stood at file 11: chain up --root <its eleven schema files, four function files and three vocabulary files, each listed by name, read from db/> → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3, exit 0; the bench's stack says its API address and keys, and the data API serves the schema os — waited for, 30000 ms at most; logins → LOGINS_SET logins=4; ceo → CEO_BOUND sign_in=<uuid> sysid=<the instance's>, exit 0 — the CEO's row bound by the install step  3616ms
+   ✓ piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > T3 red twin one, then the true files go up over it: chain up (the repository's db/, no --root) → CHAIN_GREEN applied=10 standing=21 functions=51 reference=5, exit 0  643ms
+   ✓ piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > down → INSTANCE_DOWN  1540ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  09:01:27
+   Duration  37.13s (transform 128ms, setup 0ms, collect 176ms, tests 36.85s, environment 0ms, prepare 29ms)
+

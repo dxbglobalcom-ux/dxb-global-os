@@ -1,0 +1,26 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.7 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.4 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ✓ birth/desk-on-a-fresh-instance.test.ts (19 tests) 39627ms
+   ✓ piece 24 — the first desk > Fresh instance  29415ms
+   ✓ piece 24 — the first desk > Real chain and four logins  1048ms
+   ✓ piece 24 — the first desk > B His own sign-in reaches the data service  3250ms
+   ✓ piece 24 — the first desk > D5 Three mirrored clients keep only their own accepted words at birth while recall moves on  499ms
+   ✓ piece 24 — the first desk > D6 Five front kinds and 51 names in byte order under both limits  527ms
+   ✓ piece 24 — the first desk > D11 The 68 sheltered rows without an answer include exactly the newest 22 checks at the limit  616ms
+   ✓ piece 24 — the first desk > D11b An older desk without card or terms shelters the newest 22 of 25 check notes  451ms
+   ✓ piece 24 — the first desk > Instance down  1533ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  10:14:20
+   Duration  39.96s (transform 158ms, setup 0ms, collect 223ms, tests 39.63s, environment 0ms, prepare 29ms)
+
