@@ -1,0 +1,20 @@
+TEST HAND — the cases of the audits' corrections (piece 26 of the foundation's stage 1)
+
+@HEAD@
+
+THE CONTRACT: `work/jobs/20261117-temel/stage-1/piece-26/SPEC.md`; it was corrected today after three independent auditors read the code that stands (commit bb9f0002). Read `git diff bb9f0002 -- work/jobs/20261117-temel/stage-1/piece-26/SPEC.md` first, then §2, §5 and §10 whole. The scenarios, statement by statement: `piece-26/build-audit/fable-audit.md`, `opus-audit.md`, and the last answer in `SOL.raw` (from its last line `codex` on); where a report asks for more than the contract took, the contract speaks (§10).
+
+Another session corrects the code in `db/` and `foundation/store/` at this moment: you read the code only as bb9f0002 holds it (`git show`), and change nothing there. You change files under `foundation/tests/artifacts/` and `foundation/tests/store/`, and elsewhere under `foundation/tests/` only a standing case that the corrected contract makes untrue (they stand moved and uncommitted in the tree on purpose: keep every line another hand left there).
+
+WRITE, each case red on bb9f0002 for its own reason and green on a right door; each refusal at its own name, with nothing written; both gate kinds where both have the rule:
+ 1. The merge `failed`, and `blocked` through another need, after the gate is done: a spec without the picked version is `desk.answer_left_out`, one with it, and with it and another, is taken; then back to `waiting`, `ready`, taken by a worker, done.
+ 2. His yes, and the client's, while the asking run is still open: that run's end sends the gate back `ready`, attempts as before; the next run is refused `part.answer_not_handed_on` until it hands it on. With the answer handed on already by the asking run, or with nothing that needs the gate: `done`. A6 and R5 expect the refusal from the asking run itself: let another run of the gate be refused, and let each keep what it was written to prove.
+ 3. The asking run lost by the sweep, and ended `broken`, with the gate's cap at 1, before the answer and after it: `ready`, attempts unchanged, no `part.blocked`, the next run finishes. A run of the gate that asked nothing, lost at the cap: `blocked`, with its alert, as any part.
+ 4. New work opened `before` the gate by its own run, claimed and done before that run ends: the gate goes back `ready`, no attempt counted. Opened by another run: `part.not_asked` stays.
+ 5. A gate's run ended `failed`: `part.gate_cannot_fail`, the run still open, and then ended in a permitted way.
+ 6. One version asked about twice: no, then a yes said before it, at its very instant, one microsecond after it; yes, then a no said before it. `approval.overtaken`, or taken. Another version of the same name, and another job, do not disturb.
+ 7. A tool lacking when the client answers: `lacking` in the event and one alert, none more after the same message again; none where nothing lacks. In Q5 the `if` on the kind goes.
+ 8. A path that looks like a secret at the third place of five: the refusal names file 3 and not the path; the name, and the line, said as such. Invented values only, made by the rule the standing privacy cases use.
+ 9. The store: its root moved away and another good folder under its path, before a `take` and before a `layOut`: `store.bad_root`, nothing made in the other folder; the first put back: it works again.
+
+No case is made weaker. RUN the typecheck (errors under `foundation/tests/engine/` are another lane's), the store's suite (what is red there only for the code being written beside you, name), `artifacts/without-the-bench.test.ts` and `bench/no-unchecked-removal.test.ts`. A file stays under 20,000 bytes. REPORT, beside the house form: number by number the case's title and file; which standing cases you changed and what each still proves; every older test elsewhere that the corrections reach, with its file, for the lead's run.

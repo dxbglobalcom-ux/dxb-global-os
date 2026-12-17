@@ -1,0 +1,22 @@
+CODE HAND — the corrections after the audits (piece 26 of the foundation's stage 1)
+
+@HEAD@
+
+THE CONTRACT: `work/jobs/20261117-temel/stage-1/piece-26/SPEC.md`; it was corrected today after three independent auditors read the code that stands (commit bb9f0002, 328 of 328 on the bench, the store 138 of 138). Read `git diff bb9f0002 -- work/jobs/20261117-temel/stage-1/piece-26/SPEC.md` first, then §2, §5, §6 and §10 whole, then every file of the piece as it stands. Why each correction is asked, with the scenario: `piece-26/build-audit/fable-audit.md`, `opus-audit.md`, and the last answer in `SOL.raw` (from its last line `codex` on); where a report asks for more than the contract took, the contract speaks (§10).
+
+Another session writes the cases under `foundation/tests/` at this moment: you do not read its changes and you change nothing there.
+
+THE JOB: what stands was judged sound by three; correct it at the source, and move nothing else. No new function, no new column, no changed signature: the catalogue's texts are bound already. `0022` is not touched.
+
+ 1. `fn_desk_write`: `desk.answer_left_out` is judged for every `work` part that needs a met gate that is done, whatever the part's status; what is at work or done was refused before it.
+ 2. `fn_run_over`, the end of a gate's run (decision 11): work this run opened that the gate needs counts as progress, also when it is done already: found by the event `part.opened` of this job with this run, through the index on the job; asked only where the answer would otherwise be `part.not_asked`. Where this run put the question, the gate is met and the answer is not handed on yet: back to `ready`. The rule of what is handed on stands in `part_transition`; say it here in the same words and tell in both comments that the two are kept in step. Any other run goes on to the law and is refused by it.
+ 3. `fn_run_over`: a gate's run that put its question and is `lost` or `broken` counts no attempt, so it cannot block at the cap. `engine_sweep` may then have locked more than was needed: think through that this harms nothing, and correct its comment only if it is untrue now.
+ 4. `part_transition`: a gate does not fail: `part.gate_cannot_fail`, beside `part.screen_cannot_fail` and in its manner.
+ 5. `fn_approval_give`: `approval.overtaken` after the four conditions, its fact read in the same one statement as they are; `lacking` and the alert exactly as `choice_decide` has them.
+ 6. `artifact_put`: the refusal `artifact.looks_secret` says `the name`, `the description` or `file N`, the first in the list's order, and never the value.
+ 7. `foundation/store`: a handle is bound to the folder it was opened on (device and inode, judged on the open folder in every call): another under the path is `store.bad_root`, before anything is made in it.
+ 8. Every comment that the corrections make untrue.
+
+Every changed condition is total where a member may be empty. A file stays under 20,000 bytes. The notice `os_wake` is never lost in a block that catches.
+
+RUN the typecheck (five errors under `foundation/tests/engine/` or fewer are another lane's), `artifacts/without-the-bench.test.ts`, `birth/`, `law/`, `runs/` and `desk/without-the-bench.test.ts`, `foundation/tests/store/`, and `git diff --check`; what is red there only because the cases are being written beside you, name. Read your SQL against PostgreSQL 17 as a server would, and walk each changed door statement by statement with a second session beside it. REPORT, beside the house form: each number with file and lines; what the contract left open and what you chose; what no test would catch if you had got it wrong.
