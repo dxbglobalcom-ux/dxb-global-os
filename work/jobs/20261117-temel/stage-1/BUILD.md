@@ -860,8 +860,14 @@ implies.
 
 At the opening, beside each other: `E1`, `E2`, `M1`, `M2`. Then, one at a time:
 `15 → 16 → 17 → 18 → 19 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 27 → 28 → 29 → 30 → 31`, then
-`32 → 33 → 34 → 35 → 36 → 37 → 38 → 39 → 40 → 41 → 42 → 43 → 44 → 45`. Piece 32 touches no chain file and may be
-built beside the chain lane once M2b (§5) has answered. *On his word of 2026-12-17 <!-- CEO-OK: foundation-two-pieces-at-once-two-leads-2026-12-17 --> two lanes run beside each other, each under a lead of its own:* the chain lane, and a second that measures M2b and builds 32; the bench is one and is taken in turn. The next piece's contract is written while the last one's runs go on, where nothing of the running piece is touched (his word of the same day, where it costs no quality and brings no risk). Piece 36 waits for his yes to E2; 44 for his look at E1. Nothing else waits on him.
+`32 → 33 → 34 → 35 → 36 → 37 → 38 → 39 → 40 → 41 → 42 → 43 → 44 → 45`. The CEO asked for two pieces in parallel where feasible. Fable chose separate leads for the chain and the independent work on M2b and 32
+<!-- CEO-OK: foundation-two-pieces-at-once-two-leads-2026-12-17 -->.
+After [the chain handover](DEVIR-2026-12-17-h.md) and [the second handover](DEVIR-2026-12-17-hat2-d.md),
+one Astra lead holds both assignments until Fable's weekly reset at 09:00 Berlin time on 19 December 2026
+<!-- CEO-OK: astra-leads-the-foundation-until-fables-week-resets-fable-by-the-credit-2026-12-17 -->.
+The current lead directs separate writers and schedules one bench user at a time.
+At the next transfer check the current assignment and ownership before starting work.
+The next piece's contract is written while the last one's runs go on, where nothing of the running piece is touched (his word of the same day, where it costs no quality and brings no risk). Piece 36 waits for his yes to E2; 44 for his look at E1. Nothing else waits on him.
 
 ## 9. Risks
 
