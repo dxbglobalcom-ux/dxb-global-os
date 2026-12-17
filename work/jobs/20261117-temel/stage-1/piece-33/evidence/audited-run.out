@@ -1,0 +1,229 @@
+HEAD bb9f000254b62731830b7cf0815fdeb1e9c020a4
+Scope: all 12 workspace projects
+✓ Lockfile passes supply-chain policies (verified 38m ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 569ms using pnpm v11.10.0
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 29.4 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+INSTANCE_UP sysid=7720306844074463271 db=127.0.0.1:54522 seconds=29.7
+[chain] disk: 22 files
+[chain] ledger: none stands
+[chain] pending: 22 files
+[chain] ledger: made
+[chain] 0001-roles.sql …
+[chain] 0001-roles.sql — 0.0 s
+[chain] 0002-os.sql …
+[chain] 0002-os.sql — 0.0 s
+[chain] 0003-definer-functions-closed.sql …
+[chain] 0003-definer-functions-closed.sql — 0.0 s
+[chain] 0004-liveness.sql …
+[chain] 0004-liveness.sql — 0.0 s
+[chain] 0005-broadcast.sql …
+[chain] 0005-broadcast.sql — 0.0 s
+[chain] 0006-clock.sql …
+[chain] 0006-clock.sql — 0.0 s
+[chain] 0007-clock-engine.sql …
+[chain] 0007-clock-engine.sql — 0.0 s
+[chain] 0008-principals.sql …
+[chain] 0008-principals.sql — 0.0 s
+[chain] 0009-his-sign-in.sql …
+[chain] 0009-his-sign-in.sql — 0.0 s
+[chain] 0010-who-is-dealt-with.sql …
+[chain] 0010-who-is-dealt-with.sql — 0.0 s
+[chain] 0011-accounts.sql …
+[chain] 0011-accounts.sql — 0.0 s
+[chain] 0012-who-works.sql …
+[chain] 0012-who-works.sql — 0.0 s
+[chain] 0013-the-menu-and-the-register.sql …
+[chain] 0013-the-menu-and-the-register.sql — 0.0 s
+[chain] 0014-what-stands-fixed.sql …
+[chain] 0014-what-stands-fixed.sql — 0.0 s
+[chain] 0015-what-the-system-tells.sql …
+[chain] 0015-what-the-system-tells.sql — 0.0 s
+[chain] 0016-jobs-parts-and-the-law.sql …
+[chain] 0016-jobs-parts-and-the-law.sql — 0.0 s
+[chain] 0017-runs-and-the-claim.sql …
+[chain] 0017-runs-and-the-claim.sql — 0.0 s
+[chain] 0018-the-desk.sql …
+[chain] 0018-the-desk.sql — 0.0 s
+[chain] 0019-memory.sql …
+[chain] 0019-memory.sql — 0.0 s
+[chain] 0020-the-birth.sql …
+[chain] 0020-the-birth.sql — 0.0 s
+[chain] 0021-the-halal-screen.sql …
+[chain] 0021-the-halal-screen.sql — 0.0 s
+[chain] 0022-what-a-job-makes.sql …
+[chain] 0022-what-a-job-makes.sql — 0.0 s
+[chain] functions …
+[chain] functions: 62 files
+[chain] reference …
+[chain] reference: 5 files
+CHAIN_GREEN applied=22 standing=22 functions=62 reference=5
+[bench] the logins' verifiers …
+[bench] the logins' verifiers — 0.0 s
+[bench] each login comes in …
+[bench] each login comes in — 0.0 s
+LOGINS_SET logins=4 sysid=7720306844074463271
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+INSTANCE_DOWN
+
+ RUN  v3.2.6 /var/tmp/p33-copy-fgljeU/foundation/tests
+
+ ✓ engine/without-the-bench.test.ts (5 tests) 1978ms
+   ✓ ask shape, CLI shape, file mode and abstract name precede even a first connection  1803ms
+ ✓ engine/round.test.ts (30 tests) 66208ms
+   ✓ Fresh instance  28874ms
+   ✓ Real chain and four logins  1091ms
+   ✓ alone: trial, committed claim, exact IPC, isolated process, done then failed without a push  769ms
+   ✓ wake during a round is kept, coalesced and spaced from its end  603ms
+   ✓ needs drain to nothing, resume, claim only seat, beat last  770ms
+   ✓ loop claims the second part and beats while the first has not said begun  543ms
+   ✓ 100 parts in one commit, at most four living processes and one run apiece  6268ms
+   ✓ window free age 595000 ms allows 2, full never cuts a worker  1146ms
+   ✓ window free age 605000 ms allows 1, full never cuts a worker  1148ms
+   ✓ window full age 595000 ms allows 0, full never cuts a worker  1149ms
+   ✓ window full age 605000 ms allows 1, full never cuts a worker  1179ms
+   ✓ window free age -595000 ms allows 2, full never cuts a worker  1155ms
+   ✓ window free age -605000 ms allows 1, full never cuts a worker  1173ms
+   ✓ window full age -595000 ms allows 0, full never cuts a worker  1176ms
+   ✓ window full age -605000 ms allows 1, full never cuts a worker  1172ms
+   ✓ window null age 0 ms allows 1, full never cuts a worker  1145ms
+   ✓ window throw age 0 ms allows 1, full never cuts a worker  1174ms
+   ✓ a completed row does not free capacity while its process lives  1046ms
+   ✓ catalogue bytes, nullable results, composite input and a rolled back door  512ms
+   ✓ a real job lock outlasts the claim second, a living seat survives and another starts after release  1976ms
+   ✓ real deadlock in broken end: retry on 40P01, other worker stays and part runs again  2816ms
+   ✓ engine_start 40001: collision ends this try only  1741ms
+   ✓ engine_sweep 55P03: collision ends this try only  711ms
+   ✓ needs_sweep 57014: collision ends this try only  710ms
+   ✓ run_claim 40P01: collision ends this try only  1750ms
+   ✓ liveness_beat 40001: collision ends this try only  737ms
+   ✓ run_claim job.need_unmet: collision ends this try only  939ms
+   ✓ needs_sweep job.need_unmet: collision ends this try only  813ms
+   ✓ Instance down  1548ms
+ ✓ engine/retries.test.ts (6 tests) 170075ms
+   ✓ Fresh instance  29263ms
+   ✓ Real chain and four logins  1098ms
+   ✓ renewal and end collisions retry, lost end echo is success and never a second loss  16567ms
+   ✓ trial silent for thirty seconds: no claim until another trial at thirty  60760ms
+   ✓ again for one minute: exponential distance, fewer than ten claims, no sleeping past a look  60559ms
+   ✓ Instance down  1592ms
+ ✓ engine/death.test.ts (22 tests) 65840ms
+   ✓ Fresh instance  29970ms
+   ✓ Real chain and four logins  1103ms
+   ✓ SIGKILL while claim committed: whole scope gone, outage costs zero, done once  857ms
+   ✓ SIGTERM while claim committed: whole scope gone, outage costs zero, done once  847ms
+   ✓ error while claim committed: whole scope gone, outage costs zero, done once  846ms
+   ✓ SIGKILL while starting: whole scope gone, outage costs zero, done once  954ms
+   ✓ SIGTERM while starting: whole scope gone, outage costs zero, done once  976ms
+   ✓ error while starting: whole scope gone, outage costs zero, done once  1048ms
+   ✓ SIGKILL while working: whole scope gone, outage costs zero, done once  950ms
+   ✓ SIGTERM while working: whole scope gone, outage costs zero, done once  949ms
+   ✓ error while working: whole scope gone, outage costs zero, done once  1050ms
+   ✓ kill at first visible spawn after claim, before any begun is required  923ms
+   ✓ SIGKILL cannot leave an uncooperative child or its box, even without the unit  500ms
+   ✓ stop() asks every seat, waits ten seconds then kills a stubborn scope  10522ms
+   ✓ same name touches nothing, second name takes life and the first ends with 5  928ms
+   ✓ stale scope and folder are gone before database contact, neighbouring owner's survive  1417ms
+   ✓ private user unit starts a scoped seat, restarts on KILL, outage, one completion, removed  2790ms
+   ✓ raised, killed and exit 23 lose exactly once each, third blocks with a single alert  2064ms
+   ✓ zero: no report, lost only at look four, gone before replacement claim  1398ms
+   ✓ raw: no report, lost only at look four, gone before replacement claim  1398ms
+   ✓ a channel closed by a live child ends it and counts one broken run  2515ms
+   ✓ Instance down  1603ms
+ ✓ engine/recovery.test.ts (17 tests) 132241ms
+   ✓ Fresh instance  28902ms
+   ✓ Real chain and four logins  1116ms
+   ✓ both seats finish through an outage, both renewed before claim, clock writes again  5297ms
+   ✓ clock runtime error reported and the clock keeps writing  10277ms
+   ✓ server ends LISTEN, wake missed, whole next round takes the part  1542ms
+   ✓ silent listening socket stays open, each round probes it with two seconds to answer  3606ms
+   ✓ listener falls silent between rounds: missed notification covered by the idle round  33538ms
+   ✓ loop stands still for 30 seconds, then both lines replaced  31656ms
+   ✓ 08006 drops both lines, same life continues  1611ms
+   ✓ 57P01 drops both lines, same life continues  1607ms
+   ✓ 57P02 drops both lines, same life continues  1610ms
+   ✓ 57P03 drops both lines, same life continues  1603ms
+   ✓ 53100 drops both lines, same life continues  1604ms
+   ✓ 53300 drops both lines, same life continues  1607ms
+   ✓ committed run_claim reply swallowed: no twins and one loss  2394ms
+   ✓ committed engine_sweep reply swallowed: no twins and one loss  2449ms
+   ✓ Instance down  1598ms
+ ✓ engine/delivery.test.ts (5 tests) 153868ms
+   ✓ Fresh instance  28956ms
+   ✓ Real chain and four logins  1126ms
+   ✓ bad delivery: no claims, beats and sweeps continue, trials at 30 and 60, repair  90989ms
+   ✓ program breaks between parts: one loss, no more claims until successful re-trial  31018ms
+   ✓ Instance down  1547ms
+ ✓ engine/startup.test.ts (9 tests) 155703ms
+   ✓ Fresh instance  29993ms
+   ✓ Real chain and four logins  1114ms
+   ✓ clock refuses version 35 once, no life, 3, version 36 starts  528ms
+   ✓ database goes away during clock start: a fresh clock, only one life  374ms
+   ✓ database unavailable before start: retry 1,2,4,8,16,30,30 then start once  121462ms
+   ✓ Instance down  1545ms
+ ❯ engine/frame.test.ts (9 tests | 1 failed) 193209ms
+   ✓ Fresh instance  29078ms
+   ✓ Real chain and four logins  1100ms
+   ✓ trial validates the actual parent, never works or connects, says begun once and exits zero 259ms
+   ✓ running frame loses job_ended: abort work, exact end policy  30196ms
+   ✓ running frame loses agent_not_active: abort work, exact end policy  30207ms
+   ✓ running frame loses not_current: abort work, exact end policy  30197ms
+   ✓ running frame loses not_yours: abort work, exact end policy  30192ms
+   × running frame loses channel: abort work, exact end policy 40227ms
+     → Timed out after 20000 ms waiting for frame child reaped
+   ✓ Instance down  1534ms
+ ✓ engine/rest.test.ts (4 tests) 157478ms
+   ✓ Fresh instance  29210ms
+   ✓ Real chain and four logins  1071ms
+   ✓ 125 seconds idle: four fresh beats, looks only, no seat, no busy claim, clock still writes  125383ms
+   ✓ Instance down  1575ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  engine/frame.test.ts > running frame loses channel: abort work, exact end policy
+Error: Timed out after 20000 ms waiting for frame child reaped
+ ❯ until engine/fixtures/time.ts:11:40
+      9|   const end = performance.now() + ms;
+     10|   while (!await test()) {
+     11|     if (performance.now() > end) throw new Error(`Timed out after ${ms…
+       |                                        ^
+     12|     await delay(limit.poll);
+     13|   }
+ ❯ frame engine/cases/frame.ts:34:5
+ ❯ engine/cases/frame.ts:53:7
+ ❯ engine/fixtures/scene.ts:13:7
+ ❯ runs/fixtures/stage.ts:146:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:71:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  1 failed | 106 passed (107)
+   Start at  17:14:08
+   Duration  1098.48s (transform 220ms, setup 0ms, collect 996ms, tests 1096.60s, environment 1ms, prepare 262ms)
+

@@ -20,11 +20,14 @@ async function frame(room: Room, given: object, check: (pid: number, close: () =
   seat.stdout!.on("data", data => { output += data; });
   seat.stderr!.on("data", data => { output += data; });
   seat.on("close", () => { closed = true; });
+  // Node says no "close" for a child whose channel its parent has closed.
+  let left = false;
+  seat.on("exit", () => { if (left) closed = true; });
   seat.on("error", () => { closed = true; });
   try {
     inspect(seat.pid!, room.address());
     seat.send({ ...given, name: room.name, parent: wrong ? 1 : process.pid, connection: room.address() });
-    await check(seat.pid!, () => seat.disconnect());
+    await check(seat.pid!, () => { left = true; seat.disconnect(); });
     await until("frame process ended", () => closed, limit.exit);
     expect(messages, "only begun, once after parent check").toEqual(wrong ? [] : [true]);
     expect(privateOutput(output.replaceAll(/private-seat-(output|error)/g, ""), room.address()), "login on child stream").toBe(false);

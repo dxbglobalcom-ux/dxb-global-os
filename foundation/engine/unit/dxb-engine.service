@@ -1,0 +1,20 @@
+[Unit]
+Description=DxB foundation engine
+After=dxb-database.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+WorkingDirectory=%h/DxB Global OS
+ExecStart=/usr/bin/node "foundation/engine/src/main.ts" --name holding --seats 16 --program "%h/DxB Global OS/foundation/seat/src/main.ts" --address "%h/.config/dxb/engine"
+Restart=always
+RestartSec=1s
+RestartSteps=6
+RestartMaxDelaySec=1min
+TimeoutStopSec=30s
+MemoryMax=512M
+MemorySwapMax=0
+LimitCORE=0
+
+[Install]
+WantedBy=default.target
