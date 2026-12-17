@@ -1,0 +1,23 @@
+# Codex ve Astra’da aşama raporları
+
+Muhittin Bey bütün Codex oturumlarında Fable’ın verdiği ayrıntılı aşama raporunu ve kota devrinde aynı çalışma düzenini istedi.
+
+## Nerede kopmuştu?
+
+Fable’ın iki Temel oturumunda gösterdiği 12 tablonun 10’unda aynı beş sütun vardı. [Ortak karar](../../../ceo/ceo-approvals.json#L4832) ve [seviye sütunu](../../../ceo/ceo-approvals.json#L4860) kayıtlıydı. Codex’in okuduğu altı ekip dosyası gerideydi. Genel Codex talimatında tablo yoktu. Mesaj bitmeden tabloyu kontrol eden araç yalnız Fable tarafında çalışıyordu.
+
+## Ne değişti?
+
+- [Ekip kuralları](../../../.agents/skills/dxb-team3/SKILL.md#L49) aynı kaynaktan yenilendi. İlk iş raporunda, devirde ve aşama değiştiğinde işin adı, amacı, tamamı, mevcut adım ve sıradaki iş görünür.
+- Bilgisayardaki genel Codex talimatına, model ve proje ayrımı olmadan rapor biçimi eklendi. **Aşama**, **Kim**, **Seviye**, **Ne yapıyor** ve **Durum** ayrı sütunlarda gösterilir. Önceden kayıtlı [tablo kontrolü](../../../tools/scripts/ops/dxb-table-gate.py) Codex'e de bağlandı.
+- [Kayıt öncesi kontrol](../../../tools/scripts/governance/check-staged-mirror.py) değişen kaynakla Codex’in okuyacağı dosyaları karşılaştırır. Temiz bir kopya gerideyse yeniler. Kaynağı ve kopyayı aynı kayda alma işi yöneticiye aittir. Yerel düzenleme varsa üzerine yazmaz. Üretilen dosyaları elle değiştirmez.
+
+## Nasıl sınandı?
+
+[16 kayıt denemesi](../../../tools/tests/governance/staged-mirror.test.ts) dahil 18 dosyadaki 286 test geçti. 123 dosya eşleşti. Açılış kontrolleri 6/6 geçti. Proje dışında yeni ve salt okunur bir Astra oturumuna örnek bir iş verildi. Oturum beş sütunu kendiliğinden kullandı. Model ve seviye bilgisi eksik satır kontrolü geçemedi. Düzeltilen tablo geçti. Genel ayar hem projede hem proje dışında etkin göründü.
+
+Kontrol son yanıttaki aşama tablosuna bakar. Tablonun hiç yazılmamasını veya verilen bilgilerin doğruluğunu tek başına denetlemez. Değişikliği almış yeni oturum sınandı. Daha önce açılmış diğer oturumların her birine ulaştığı doğrulanmadı.
+
+## Kalan
+
+Kayıt kontrolünün bağımsız incelemesi arka planda sürüyor. Bulgu çıkarsa aynı yönetici sonuçlandıracak.
