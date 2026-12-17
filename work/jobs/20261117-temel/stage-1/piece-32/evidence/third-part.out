@@ -1,0 +1,186 @@
+41fdfeb65cdf3426596b6e82575ef89e97052750
+ M foundation/tests/wall/cases/opening.ts
+ M foundation/tests/wall/fixtures/room.py
+ M foundation/tests/wall/fixtures/seat.ts
+ M foundation/wall/src/index.ts
+?? foundation/wall/src/boxes.ts
+?? foundation/wall/src/contract.ts
+?? foundation/wall/src/files.ts
+?? foundation/wall/src/filter.ts
+?? foundation/wall/src/group
+?? foundation/wall/src/hands.ts
+?? foundation/wall/src/head.ts
+?? foundation/wall/src/lines.ts
+?? foundation/wall/src/opening.ts
+?? foundation/wall/src/options.ts
+?? foundation/wall/src/output.ts
+?? foundation/wall/src/passwd
+?? foundation/wall/src/policy.ts
+?? foundation/wall/src/probe.ts
+?? foundation/wall/src/road.ts
+?? foundation/wall/src/rooms.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ wall/opening.test.ts (8 tests) 21039ms
+   ✓ O No residue when the first probe cannot start  20097ms
+ ✓ wall/options.test.ts (3 tests) 7675ms
+   ✓ S Runtime options — allowed  1022ms
+   ✓ S Runtime options — environment  576ms
+   ✓ S Runtime options — refused  6077ms
+ ✓ wall/head.test.ts (4 tests) 2995ms
+   ✓ S Direct runtime — stream  625ms
+   ✓ S Direct runtime — noise  416ms
+   ✓ S Direct runtime — inputs  411ms
+   ✓ S Direct runtime — offers  1541ms
+ ❯ wall/rooms.test.ts (3 tests | 2 failed) 3196ms
+   × B Both rooms — file 454ms
+     → B Both rooms — file — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    0,
+    1,
+    2,
++   3
+  ]
+
+    at using.login.loginFile.file (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:57:14)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:37:9)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 0, 1, 2, 3 ],
+  expected: [ 0, 1, 2 ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × B Both rooms — variable 457ms
+     → B Both rooms — variable — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    0,
+    1,
+    2,
++   3
+  ]
+
+    at using.login.loginFile.file (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:57:14)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:37:9)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 0, 1, 2, 3 ],
+  expected: [ 0, 1, 2 ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   ✓ B Launch, scope ceilings and periodic and final looks  2284ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  wall/rooms.test.ts > B Both rooms — file
+Error: B Both rooms — file — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    0,
+    1,
+    2,
++   3
+  ]
+
+    at using.login.loginFile.file (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:57:14)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:37:9)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 0, 1, 2, 3 ],
+  expected: [ 0, 1, 2 ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ using.login.loginFile.file ../../../DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:57:14
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:37:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  wall/rooms.test.ts > B Both rooms — variable
+Error: B Both rooms — variable — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    0,
+    1,
+    2,
++   3
+  ]
+
+    at using.login.loginFile.file (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:57:14)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:37:9)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 0, 1, 2, 3 ],
+  expected: [ 0, 1, 2 ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ using.login.loginFile.file ../../../DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:57:14
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:37:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 16 passed (18)
+   Start at  14:49:37
+   Duration  35.36s (transform 33ms, setup 0ms, collect 49ms, tests 34.91s, environment 0ms, prepare 123ms)
+

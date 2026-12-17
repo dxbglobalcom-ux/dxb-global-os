@@ -1,0 +1,78 @@
+{
+ "mode": "form",
+ "parent": "/var/tmp/dxb-live32-0NBulc",
+ "calls": [],
+ "turns": [
+  {
+   "name": "form",
+   "at": 90,
+   "ms": 1238,
+   "subtype": "success",
+   "result": "{\"name\":\"Hollow Oak Bakery\",\"breads\":120}",
+   "form": {
+    "name": "Hollow Oak Bakery",
+    "breads": 120
+   },
+   "error": false,
+   "usage": {
+    "in": 2,
+    "out": 83,
+    "cacheRead": 0,
+    "cacheWrite": 1336
+   },
+   "usd": 0.0003089
+  }
+ ],
+ "init": {
+  "at": 397,
+  "tools": [
+   "StructuredOutput",
+   "mcp__ws__edit",
+   "mcp__ws__read",
+   "mcp__ws__shell",
+   "mcp__ws__write"
+  ],
+  "mcp_servers": [
+   {
+    "name": "ws",
+    "status": "connected",
+    "source": "sdk"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "cwd": "/work",
+  "permissionMode": "dontAsk",
+  "agents": [
+   "claude",
+   "Explore",
+   "general-purpose",
+   "Plan",
+   "statusline-setup"
+  ],
+  "skills": [],
+  "slash_commands": []
+ },
+ "models": [
+  "claude-haiku-5-5"
+ ],
+ "errors": "",
+ "openMs": 55,
+ "ended": {
+  "at": 1348,
+  "by": "session",
+  "said": "",
+  "exit": 0,
+  "signal": null
+ },
+ "workingBeforeClose": false,
+ "report": {
+  "asked": [
+   {
+    "name": "api.anthropic.com:443",
+    "times": 2,
+    "let": 2
+   }
+  ]
+ },
+ "closeMs": 39
+}

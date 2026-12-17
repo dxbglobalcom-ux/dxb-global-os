@@ -1,0 +1,222 @@
+cb64fb65e899afade88a4b6f26f9b38b985ff56c
+ M foundation/tests/wall/cases/ceilings.ts
+ M foundation/tests/wall/cases/failed-look.ts
+ M foundation/tests/wall/cases/fault.ts
+ M foundation/tests/wall/cases/head.ts
+ M foundation/tests/wall/cases/road.ts
+ M foundation/tests/wall/cases/sdk.ts
+ M foundation/tests/wall/ceilings.test.ts
+ M foundation/tests/wall/end.test.ts
+ M foundation/tests/wall/fixtures/conversation.ts
+ M foundation/tests/wall/fixtures/limits.ts
+ M foundation/tests/wall/fixtures/reply.ts
+ M foundation/tests/wall/fixtures/runtime.py
+ M foundation/tests/wall/fixtures/scopes.ts
+ M foundation/tests/wall/fixtures/sdk.ts
+ M foundation/tests/wall/fixtures/seat.ts
+ M foundation/tests/wall/fixtures/trial.ts
+ M foundation/tests/wall/hands.test.ts
+ M foundation/tests/wall/head.test.ts
+ M foundation/tests/wall/opening.test.ts
+ M foundation/tests/wall/road.test.ts
+ M foundation/tests/wall/rooms.test.ts
+ M foundation/tests/wall/sdk.test.ts
+ M foundation/tests/wall/time.test.ts
+ M foundation/wall/src/boxes.ts
+ M foundation/wall/src/filter.ts
+ M foundation/wall/src/hands.ts
+ M foundation/wall/src/head.ts
+ M foundation/wall/src/index.ts
+ M foundation/wall/src/lines.ts
+ M foundation/wall/src/options.ts
+ M foundation/wall/src/output.ts
+ M foundation/wall/src/probe.ts
+ M foundation/wall/src/road.ts
+ M foundation/wall/src/rooms.ts
+?? foundation/tests/wall/cases/clearing.ts
+?? foundation/tests/wall/cases/closed.ts
+?? foundation/tests/wall/cases/descriptors.ts
+?? foundation/tests/wall/cases/disk.ts
+?? foundation/tests/wall/cases/grants.ts
+?? foundation/tests/wall/cases/held.ts
+?? foundation/tests/wall/cases/lines.ts
+?? foundation/tests/wall/cases/lookup.ts
+?? foundation/tests/wall/cases/rights.ts
+?? foundation/tests/wall/cases/sockets.ts
+?? foundation/tests/wall/fixtures/filesystem.ts
+?? foundation/tests/wall/fixtures/sockets.py
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ wall/table.test.ts (13 tests) 2030ms
+   ✓ S Wall SDK, complete table and a compiler rejection naming the removed option  1575ms
+   ✓ S Wall assigns a policy to every installed option  452ms
+ ❯ wall/ceilings.test.ts (13 tests | 1 failed) 33167ms
+   ✓ H Limit — tasks  570ms
+   ✓ H Limit — file  427ms
+   ✓ H Limit — memory  1144ms
+   ✓ H Limit — entries  2144ms
+   ✓ H Limit — space  1290ms
+   ✓ H A disk stop reaches a running file hand  6263ms
+   ✓ H A stalled periodic measurement ends the wall  6256ms
+   × A Closed directory — recursive 503ms
+     → A Closed directory — recursive — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: chmod -R 644 outer && printf changed: chmod: cannot access 'outer/inner': Permission denied
+
+
+1 !== 0
+
+    at shell (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:97:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rights.ts:40:18
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rights.ts:7:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   ✓ A Closed directory — nested  706ms
+   ✓ A Closed directory — root  658ms
+   ✓ A Closed directory — over  1467ms
+   ✓ A Disk cause — free  1356ms
+   ✓ A Disk cause — scope  10381ms
+ ✓ wall/opening.test.ts (9 tests) 21292ms
+   ✓ O No residue when the first probe cannot start  20144ms
+ ✓ wall/head.test.ts (8 tests) 5664ms
+   ✓ S Direct runtime — stream  879ms
+   ✓ S Direct runtime — noise  443ms
+   ✓ S Direct runtime — inputs  422ms
+   ✓ S Direct runtime — offers  1573ms
+   ✓ A Runtime output — minute  1121ms
+   ✓ A Runtime output — embedded  531ms
+   ✓ A StructuredOutput is required exactly when outputFormat is given  396ms
+ ✓ wall/rooms.test.ts (5 tests) 4122ms
+   ✓ B Both rooms — file  514ms
+   ✓ B Both rooms — variable  536ms
+   ✓ B Launch, scope ceilings and periodic and final looks  2304ms
+   ✓ A Socket kinds and private VSOCK listener — hand  450ms
+   ✓ A Socket kinds and private VSOCK listener — head  318ms
+ ✓ wall/end.test.ts (9 tests) 42216ms
+   ✓ E End — close  304ms
+   ✓ E End — abort  300ms
+   ✓ E End — race  304ms
+   ✓ E End — killed  312ms
+   ✓ E End — two  741ms
+   ✓ A Close during 30 starts — hand  21060ms
+   ✓ A Close during 30 starts — head  18778ms
+ ✓ wall/time.test.ts (7 tests) 127408ms
+   ✓ H/S Bounds — start  20512ms
+   ✓ H/S Bounds — shell  20473ms
+   ✓ H/S Bounds — head  20193ms
+   ✓ H/S Bounds — time  60541ms
+   ✓ A Launch with only 2 descriptors free  1891ms
+   ✓ A Launch with only 6 descriptors free  1899ms
+   ✓ A Launch with only 9 descriptors free  1898ms
+ ✓ wall/barriers.test.ts (6 tests) 2159ms
+   ✓ E Complete order leaves its mark  441ms
+   ✓ E Runner killed at head-asked  342ms
+   ✓ E Runner killed at hand-asked  374ms
+   ✓ E Runner killed at hand-standing  370ms
+   ✓ E Runner killed at hand-half  340ms
+ ✓ wall/hands.test.ts (7 tests) 9681ms
+   ✓ H Shell — script  724ms
+   ✓ H Shell — lifetime  2549ms
+   ✓ H Shell — edges  819ms
+   ✓ H Shell — retained  843ms
+   ✓ H Shell — output  538ms
+   ✓ H Shell — queue  727ms
+   ✓ A Another hand holding both streams cannot delay the timed answer  3479ms
+ ✓ wall/files.test.ts (5 tests) 10757ms
+   ✓ H File pages — text  1824ms
+   ✓ H File pages — images  973ms
+   ✓ H File tools — links  5378ms
+   ✓ H File tools — replace  1842ms
+   ✓ H File tools — atomic  739ms
+ ✓ wall/road.test.ts (6 tests) 15341ms
+   ✓ S CONNECT — echo  407ms
+   ✓ S CONNECT — local  335ms
+   ✓ S CONNECT — capacity  388ms
+   ✓ S CONNECT — grammar  10410ms
+   ✓ S CONNECT — names  391ms
+   ✓ A Connections 2 through 32 wait for one maker lookup  3408ms
+ ✓ wall/sdk.test.ts (6 tests) 1988ms
+   ✓ S SDK query and in-process handler — good  331ms
+   ✓ S SDK query and in-process handler — hidden  345ms
+   ✓ S SDK query and in-process handler — early  336ms
+   ✓ S SDK query and in-process handler — bad  352ms
+   ✓ S SDK query and in-process handler — Agent  317ms
+   ✓ S SDK query and in-process handler — Task  306ms
+ ✓ wall/replies.test.ts (6 tests) 3305ms
+   ✓ H File program — nothing  552ms
+   ✓ H File program — nonsense  548ms
+   ✓ H File program — excess  563ms
+   ✓ H File program — wrong  553ms
+   ✓ H File program — extra  562ms
+   ✓ H File program — machine  525ms
+ ✓ wall/options.test.ts (3 tests) 7699ms
+   ✓ S Runtime options — allowed  1061ms
+   ✓ S Runtime options — environment  576ms
+   ✓ S Runtime options — refused  6061ms
+ ✓ wall/death.test.ts (4 tests) 1606ms
+   ✓ E Runner death — kill  415ms
+   ✓ E Runner death — term  415ms
+   ✓ E Runner death — error  385ms
+   ✓ E Runner death — done  391ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  wall/ceilings.test.ts > A Closed directory — recursive
+Error: A Closed directory — recursive — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: chmod -R 644 outer && printf changed: chmod: cannot access 'outer/inner': Permission denied
+
+
+1 !== 0
+
+    at shell (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:97:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rights.ts:40:18
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rights.ts:7:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ shell ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:97:10
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/rights.ts:40:18
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:40:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+     33|         child.on("error", reject);
+     34|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     35|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     36|       }), timeout + limit.gone);
+     37|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 14 passed (15)
+      Tests  1 failed | 106 passed (107)
+   Start at  15:30:11
+   Duration  290.41s (transform 102ms, setup 0ms, collect 448ms, tests 288.44s, environment 1ms, prepare 470ms)
+

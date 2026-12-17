@@ -1,0 +1,4 @@
+before: scopes=2 sleepers=2 boxes=dxb-seat-live-c814a198cb8c-hand-2.scope dxb-seat-live-c814a198cb8c-head.scope 
+runner exit=137
+after 3 s: scopes=0 sleepers=0 boxes=
+sockets: 38

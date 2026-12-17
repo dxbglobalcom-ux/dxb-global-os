@@ -1,0 +1,50 @@
+{
+ "mode": "hold",
+ "parent": "/var/tmp/dxb-live32-FRsGkC",
+ "calls": [
+  {
+   "name": "shell",
+   "at": 3584,
+   "input": "{\"script\":\"setsid sleep 4717 & sleep 4718\",\"seconds\":300}"
+  }
+ ],
+ "turns": [
+  {
+   "name": "hold",
+   "at": 112
+  }
+ ],
+ "init": {
+  "at": 342,
+  "tools": [
+   "mcp__ws__edit",
+   "mcp__ws__read",
+   "mcp__ws__shell",
+   "mcp__ws__write"
+  ],
+  "mcp_servers": [
+   {
+    "name": "ws",
+    "status": "connected",
+    "source": "sdk"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "cwd": "/work",
+  "permissionMode": "dontAsk",
+  "agents": [
+   "claude",
+   "Explore",
+   "general-purpose",
+   "Plan",
+   "statusline-setup"
+  ],
+  "skills": [],
+  "slash_commands": []
+ },
+ "models": [
+  "claude-haiku-5-5"
+ ],
+ "errors": "",
+ "openMs": 66
+}

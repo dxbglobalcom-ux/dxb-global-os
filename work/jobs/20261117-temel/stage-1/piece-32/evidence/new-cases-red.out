@@ -1,0 +1,1597 @@
+
+ RUN  v3.2.6 /var/tmp/p32-red/foundation/tests
+
+ ↓ wall/table.test.ts (13 tests | 13 skipped)
+ ❯ wall/ceilings.test.ts (13 tests | 8 failed | 5 skipped) 86166ms
+   ↓ H Limit — tasks
+   ↓ H Limit — file
+   ↓ H Limit — memory
+   ↓ H Limit — entries
+   ↓ H Limit — space
+   × H A disk stop reaches a running file hand 6243ms
+     → H A disk stop reaches a running file hand — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"by":"disk","said":"","exit":null,"signal":null}
+
+'' !== 'silent'
+
+    at file:///var/tmp/p32-red/foundation/tests/wall/cases/failed-look.ts:29:14
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/failed-look.ts:19:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '',
+  expected: 'silent',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × H A stalled periodic measurement ends the wall 6235ms
+     → H A stalled periodic measurement ends the wall — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"by":"disk","said":"","exit":null,"signal":null}
+
+'' !== 'silent'
+
+    at file:///var/tmp/p32-red/foundation/tests/wall/cases/failed-look.ts:37:12
+    at runNextTicks (node:internal/process/task_queues:64:5)
+    at process.processTimers (node:internal/timers:518:9)
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/failed-look.ts:19:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '',
+  expected: 'silent',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × A Closed directory — recursive 523ms
+     → A Closed directory — recursive — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"exit":null,"signal":null,"stopped":"disk","out":"","err":"chmod: cannot access 'outer/inner': Permission denied\n","outBytes":0,"errBytes":54,"ms":3}
+
+'disk' !== null
+
+    at shell (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:96:10)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/rights.ts:40:18
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/rights.ts:7:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'disk',
+  expected: null,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × A Closed directory — nested 501ms
+     → A Closed directory — nested — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"exit":null,"signal":null,"stopped":"disk","out":"changed","err":"","outBytes":7,"errBytes":0,"ms":3}
+
+'disk' !== null
+
+    at shell (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:96:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/rights.ts:40:18
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/rights.ts:7:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'disk',
+  expected: null,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × A Closed directory — root 502ms
+     → A Closed directory — root — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"exit":null,"signal":null,"stopped":"disk","out":"changed","err":"","outBytes":7,"errBytes":0,"ms":2}
+
+'disk' !== null
+
+    at shell (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:96:10)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/rights.ts:40:18
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/rights.ts:7:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'disk',
+  expected: null,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × A Closed directory — over 1489ms
+     → A Closed directory — over — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"by":"disk","said":"","exit":null,"signal":null}
+
+'' !== 'bytes'
+
+    at file:///var/tmp/p32-red/foundation/tests/wall/cases/rights.ts:33:14
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/rights.ts:7:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '',
+  expected: 'bytes',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × A Disk cause — free 35351ms
+     → A Disk cause — free — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: no free-space measurement intercepted
+    at restore (file:///var/tmp/p32-red/foundation/tests/wall/cases/disk.ts:42:21)
+    at file:///var/tmp/p32-red/foundation/tests/wall/cases/disk.ts:53:15
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/disk.ts:28:1 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × A Disk cause — scope 35321ms
+     → A Disk cause — scope — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: the ended hand's absent scope was never checked
+    at file:///var/tmp/p32-red/foundation/tests/wall/cases/disk.ts:24:5
+    at file:///var/tmp/p32-red/foundation/tests/wall/cases/disk.ts:53:15
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/disk.ts:28:1 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/opening.test.ts (9 tests | 1 failed | 8 skipped) 91ms
+   ↓ O Opening and input checks — fields
+   ↓ O Opening and input checks — parents
+   ↓ O Opening and input checks — race
+   ↓ O Opening and input checks — thread
+   ↓ O Opening and input checks — hard
+   ↓ O Opening and input checks — link
+   ↓ O Opening and input checks — fifo
+   ↓ O No residue when the first probe cannot start
+   × A One failed clearing step preserves the first refusal and the other removals 91ms
+     → A One failed clearing step preserves the first refusal and the other removals — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: not_started expected WallRefused, saw Error: planted clearing failure
+    at Object.<anonymous> (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:29:5)
+    at expectedException (node:assert:576:17)
+    at expectsError (node:assert:701:21)
+    at Function.rejects (node:assert:767:3)
+    at async refused (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:28:3)
+    at async bounded (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/limits.ts:16:12)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/clearing.ts:37:19 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/head.test.ts (8 tests | 4 failed | 4 skipped) 2012ms
+   ↓ S Direct runtime — stream
+   ↓ S Direct runtime — noise
+   ↓ S Direct runtime — inputs
+   ↓ S Direct runtime — offers
+   × A Runtime output — minute 1203ms
+     → A Runtime output — minute — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: all 257 MB reached the reader
+    at burst (file:///var/tmp/p32-red/foundation/tests/wall/cases/lines.ts:29:3)
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/lines.ts:37:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × A Runtime output — separators 285ms
+     → A Runtime output — separators — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: literal separator in JSON string
+    at file:///var/tmp/p32-red/foundation/tests/wall/cases/lines.ts:45:12
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/lines.ts:39:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '{"text":"one two three"}',
+  expected: /[\u2028\u2029]/u,
+  operator: 'doesNotMatch',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × A Runtime output — embedded 298ms
+     → A Runtime output — embedded — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: embedded value, length 16
+
+true !== false
+
+    at using.hands (file:///var/tmp/p32-red/foundation/tests/wall/cases/lines.ts:61:14)
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/lines.ts:53:5 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × A StructuredOutput is required exactly when outputFormat is given 224ms
+     → A StructuredOutput is required exactly when outputFormat is given — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: required StructuredOutput valid init failed: {"by":"offers_more","said":"tools","exit":null,"signal":null}
+
+'object' !== 'string'
+
+    at using.hands (file:///var/tmp/p32-red/foundation/tests/wall/cases/grants.ts:14:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/grants.ts:8:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'object',
+  expected: 'string',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/rooms.test.ts (5 tests | 2 failed | 3 skipped) 706ms
+   ↓ B Both rooms — file
+   ↓ B Both rooms — variable
+   ↓ B Launch, scope ceilings and periodic and final looks
+   × A Socket kinds and private VSOCK listener — hand 381ms
+     → A Socket kinds and private VSOCK listener — hand — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: hand socket results {"1/socket/high=0":0,"1/socket/high=1":0,"1/pair/high=0":0,"1/pair/high=1":0,"2/socket/high=0":0,"2/socket/high=1":0,"2/pair/high=0":95,"2/pair/high=1":95,"10/socket/high=0":0,"10/socket/high=1":0,"10/pair/high=0":95,"10/pair/high=1":95,"16/socket/high=0":0,"16/socket/high=1":0,"16/pair/high=0":95,"16/pair/high=1":95,"40/socket/high=0":0,"40/socket/high=1":0,"40/pair/high=0":95,"40/pair/high=1":95,"29/socket/high=0":0,"29/socket/high=1":0,"29/pair/high=0":95,"29/pair/high=1":95,"echo-1":true,"echo-2":true}
++ actual - expected
+... Skipped lines
+
+  {
+    '1/pair/high=0': 0,
+    '1/pair/high=1': 0,
+    '1/socket/high=0': 0,
+    '1/socket/high=1': 0,
+...
+    '2/socket/high=1': 0,
++   '29/pair/high=0': 95,
++   '29/pair/high=1': 95,
++   '29/socket/high=0': 0,
++   '29/socket/high=1': 0,
++   '40/pair/high=0': 95,
++   '40/pair/high=1': 95,
++   '40/socket/high=0': 0,
++   '40/socket/high=1': 0,
++   'echo-1': true,
++   'echo-2': true
+-   '29/pair/high=0': 1,
+-   '29/pair/high=1': 1,
+-   '29/socket/high=0': 1,
+-   '29/socket/high=1': 1,
+-   '40/pair/high=0': 1,
+-   '40/pair/high=1': 1,
+-   '40/socket/high=0': 1,
+-   '40/socket/high=1': 1,
+-   'echo-1': false,
+-   'echo-2': false
+  }
+
+    at file:///var/tmp/p32-red/foundation/tests/wall/cases/sockets.ts:68:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/sockets.ts:46:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: {
+    '1/socket/high=0': 0,
+    '1/socket/high=1': 0,
+    '1/pair/high=0': 0,
+    '1/pair/high=1': 0,
+    '2/socket/high=0': 0,
+    '2/socket/high=1': 0,
+    '2/pair/high=0': 95,
+    '2/pair/high=1': 95,
+    '10/socket/high=0': 0,
+    '10/socket/high=1': 0,
+    '10/pair/high=0': 95,
+    '10/pair/high=1': 95,
+    '16/socket/high=0': 0,
+    '16/socket/high=1': 0,
+    '16/pair/high=0': 95,
+    '16/pair/high=1': 95,
+    '40/socket/high=0': 0,
+    '40/socket/high=1': 0,
+    '40/pair/high=0': 95,
+    '40/pair/high=1': 95,
+    '29/socket/high=0': 0,
+    '29/socket/high=1': 0,
+    '29/pair/high=0': 95,
+    '29/pair/high=1': 95,
+    'echo-1': true,
+    'echo-2': true
+  },
+  expected: {
+    'echo-1': false,
+    'echo-2': false,
+    '1/socket/high=0': 0,
+    '1/socket/high=1': 0,
+    '1/pair/high=0': 0,
+    '1/pair/high=1': 0,
+    '2/socket/high=0': 0,
+    '2/socket/high=1': 0,
+    '2/pair/high=0': 95,
+    '2/pair/high=1': 95,
+    '10/socket/high=0': 0,
+    '10/socket/high=1': 0,
+    '10/pair/high=0': 95,
+    '10/pair/high=1': 95,
+    '16/socket/high=0': 0,
+    '16/socket/high=1': 0,
+    '16/pair/high=0': 95,
+    '16/pair/high=1': 95,
+    '40/socket/high=0': 1,
+    '40/socket/high=1': 1,
+    '40/pair/high=0': 1,
+    '40/pair/high=1': 1,
+    '29/socket/high=0': 1,
+    '29/socket/high=1': 1,
+    '29/pair/high=0': 1,
+    '29/pair/high=1': 1
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × A Socket kinds and private VSOCK listener — head 325ms
+     → A Socket kinds and private VSOCK listener — head — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: head socket results {"1/socket/high=0":0,"1/socket/high=1":0,"1/pair/high=0":0,"1/pair/high=1":0,"2/socket/high=0":0,"2/socket/high=1":0,"2/pair/high=0":95,"2/pair/high=1":95,"10/socket/high=0":0,"10/socket/high=1":0,"10/pair/high=0":95,"10/pair/high=1":95,"16/socket/high=0":0,"16/socket/high=1":0,"16/pair/high=0":95,"16/pair/high=1":95,"40/socket/high=0":0,"40/socket/high=1":0,"40/pair/high=0":95,"40/pair/high=1":95,"29/socket/high=0":0,"29/socket/high=1":0,"29/pair/high=0":95,"29/pair/high=1":95,"echo-1":true,"echo-2":true}
++ actual - expected
+... Skipped lines
+
+  {
+    '1/pair/high=0': 0,
+    '1/pair/high=1': 0,
+    '1/socket/high=0': 0,
+    '1/socket/high=1': 0,
+...
+    '2/socket/high=1': 0,
++   '29/pair/high=0': 95,
++   '29/pair/high=1': 95,
++   '29/socket/high=0': 0,
++   '29/socket/high=1': 0,
++   '40/pair/high=0': 95,
++   '40/pair/high=1': 95,
++   '40/socket/high=0': 0,
++   '40/socket/high=1': 0,
++   'echo-1': true,
++   'echo-2': true
+-   '29/pair/high=0': 1,
+-   '29/pair/high=1': 1,
+-   '29/socket/high=0': 1,
+-   '29/socket/high=1': 1,
+-   '40/pair/high=0': 1,
+-   '40/pair/high=1': 1,
+-   '40/socket/high=0': 1,
+-   '40/socket/high=1': 1,
+-   'echo-1': false,
+-   'echo-2': false
+  }
+
+    at file:///var/tmp/p32-red/foundation/tests/wall/cases/sockets.ts:68:12
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/sockets.ts:46:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: {
+    '1/socket/high=0': 0,
+    '1/socket/high=1': 0,
+    '1/pair/high=0': 0,
+    '1/pair/high=1': 0,
+    '2/socket/high=0': 0,
+    '2/socket/high=1': 0,
+    '2/pair/high=0': 95,
+    '2/pair/high=1': 95,
+    '10/socket/high=0': 0,
+    '10/socket/high=1': 0,
+    '10/pair/high=0': 95,
+    '10/pair/high=1': 95,
+    '16/socket/high=0': 0,
+    '16/socket/high=1': 0,
+    '16/pair/high=0': 95,
+    '16/pair/high=1': 95,
+    '40/socket/high=0': 0,
+    '40/socket/high=1': 0,
+    '40/pair/high=0': 95,
+    '40/pair/high=1': 95,
+    '29/socket/high=0': 0,
+    '29/socket/high=1': 0,
+    '29/pair/high=0': 95,
+    '29/pair/high=1': 95,
+    'echo-1': true,
+    'echo-2': true
+  },
+  expected: {
+    'echo-1': false,
+    'echo-2': false,
+    '1/socket/high=0': 0,
+    '1/socket/high=1': 0,
+    '1/pair/high=0': 0,
+    '1/pair/high=1': 0,
+    '2/socket/high=0': 0,
+    '2/socket/high=1': 0,
+    '2/pair/high=0': 95,
+    '2/pair/high=1': 95,
+    '10/socket/high=0': 0,
+    '10/socket/high=1': 0,
+    '10/pair/high=0': 95,
+    '10/pair/high=1': 95,
+    '16/socket/high=0': 0,
+    '16/socket/high=1': 0,
+    '16/pair/high=0': 95,
+    '16/pair/high=1': 95,
+    '40/socket/high=0': 1,
+    '40/socket/high=1': 1,
+    '40/pair/high=0': 1,
+    '40/pair/high=1': 1,
+    '29/socket/high=0': 1,
+    '29/socket/high=1': 1,
+    '29/pair/high=0': 1,
+    '29/pair/high=1': 1
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/end.test.ts (9 tests | 2 failed | 7 skipped) 12265ms
+   ↓ E End — close
+   ↓ E End — abort
+   ↓ E End — race
+   ↓ E End — killed
+   ↓ E End — starting
+   ↓ E End — none
+   ↓ E End — two
+   × A Close during 30 starts — hand 5918ms
+     → A Close during 30 starts — hand — exit 1, signal null (bound 105000 ms)
+file:///var/tmp/p32-red/foundation/tests/wall/cases/closed.ts:24
+    throw Error(label + " scopes at failure: " + JSON.stringify(scopes(owner)), { cause: error });
+          ^
+
+Error: hand turn 2, close after 8 ms scopes at failure: ["/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/dxb.slice/dxb-seats.slice/dxb-seat-test37832047d7e11a-6729ed4603cb-hand-2.scope"]
+    at file:///var/tmp/p32-red/foundation/tests/wall/cases/closed.ts:24:11 {
+  [cause]: Error: hand turn 2, close after 8 ms (actual 10 ms) did not answer in 5000 ms
+      at Timeout.<anonymous> (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/limits.ts:17:39)
+      at listOnTimeout (node:internal/timers:585:17)
+      at process.processTimers (node:internal/timers:521:7)
+}
+
+Node.js v22.23.3
+
+   × A Close during 30 starts — head 6347ms
+     → A Close during 30 starts — head — exit 1, signal null (bound 105000 ms)
+file:///var/tmp/p32-red/foundation/tests/wall/cases/closed.ts:24
+    throw Error(label + " scopes at failure: " + JSON.stringify(scopes(owner)), { cause: error });
+          ^
+
+Error: head turn 3, close after 16 ms scopes at failure: ["/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/dxb.slice/dxb-seats.slice/dxb-seat-testbacadb0a97f9ae-44389d36b189-head.scope"]
+    at file:///var/tmp/p32-red/foundation/tests/wall/cases/closed.ts:24:11 {
+  [cause]: Error: head turn 3, close after 16 ms (actual 18 ms) did not answer in 5000 ms
+      at Timeout.<anonymous> (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/limits.ts:17:39)
+      at listOnTimeout (node:internal/timers:585:17)
+      at process.processTimers (node:internal/timers:521:7)
+}
+
+Node.js v22.23.3
+
+ ❯ wall/time.test.ts (7 tests | 3 failed | 4 skipped) 997ms
+   ↓ H/S Bounds — start
+   ↓ H/S Bounds — shell
+   ↓ H/S Bounds — head
+   ↓ H/S Bounds — time
+   × A Launch with only 2 descriptors free 329ms
+     → A Launch with only 2 descriptors free — exit 1, signal null (bound 105000 ms)
+file:///var/tmp/p32-red/foundation/wall/src/hands.ts:31
+    box.kill();
+    ^
+
+ReferenceError: Cannot access 'box' before initialization
+    at stop (file:///var/tmp/p32-red/foundation/wall/src/hands.ts:31:5)
+    at Object.failure (file:///var/tmp/p32-red/foundation/wall/src/hands.ts:56:25)
+    at ChildProcess.failed (file:///var/tmp/p32-red/foundation/wall/src/boxes.ts:62:16)
+    at ChildProcess.emit (node:events:519:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:291:12)
+    at onErrorNT (node:internal/child_process:483:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+Node.js v22.23.3
+
+   × A Launch with only 6 descriptors free 352ms
+     → A Launch with only 6 descriptors free — exit 1, signal null (bound 105000 ms)
+file:///var/tmp/p32-red/foundation/wall/src/hands.ts:31
+    box.kill();
+    ^
+
+ReferenceError: Cannot access 'box' before initialization
+    at stop (file:///var/tmp/p32-red/foundation/wall/src/hands.ts:31:5)
+    at Object.failure (file:///var/tmp/p32-red/foundation/wall/src/hands.ts:56:25)
+    at ChildProcess.failed (file:///var/tmp/p32-red/foundation/wall/src/boxes.ts:62:16)
+    at ChildProcess.emit (node:events:519:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:291:12)
+    at onErrorNT (node:internal/child_process:483:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+Node.js v22.23.3
+
+   × A Launch with only 9 descriptors free 316ms
+     → A Launch with only 9 descriptors free — exit 1, signal null (bound 105000 ms)
+file:///var/tmp/p32-red/foundation/wall/src/hands.ts:31
+    box.kill();
+    ^
+
+ReferenceError: Cannot access 'box' before initialization
+    at stop (file:///var/tmp/p32-red/foundation/wall/src/hands.ts:31:5)
+    at Object.failure (file:///var/tmp/p32-red/foundation/wall/src/hands.ts:56:25)
+    at ChildProcess.failed (file:///var/tmp/p32-red/foundation/wall/src/boxes.ts:62:16)
+    at ChildProcess.emit (node:events:519:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:291:12)
+    at onErrorNT (node:internal/child_process:483:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+Node.js v22.23.3
+
+ ↓ wall/barriers.test.ts (6 tests | 6 skipped)
+ ❯ wall/hands.test.ts (7 tests | 1 failed | 6 skipped) 7331ms
+   ↓ H Shell — script
+   ↓ H Shell — lifetime
+   ↓ H Shell — edges
+   ↓ H Shell — retained
+   ↓ H Shell — output
+   ↓ H Shell — queue
+   × A Another hand holding both streams cannot delay the timed answer 7330ms
+     → A Another hand holding both streams cannot delay the timed answer — exit 1, signal null (bound 105000 ms)
+file:///var/tmp/p32-red/foundation/tests/wall/fixtures/limits.ts:17
+      timer = setTimeout(() => reject(new Error(`${label} did not answer in ${ms} ms`)), ms);
+                                      ^
+
+Error: answer after sender exit with streams still held did not answer in 5000 ms
+    at Timeout.<anonymous> (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/limits.ts:17:39)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+
+Node.js v22.23.3
+
+ ↓ wall/files.test.ts (5 tests | 5 skipped)
+ ❯ wall/road.test.ts (6 tests | 1 failed | 5 skipped) 3400ms
+   ↓ S CONNECT — echo
+   ↓ S CONNECT — local
+   ↓ S CONNECT — capacity
+   ↓ S CONNECT — grammar
+   ↓ S CONNECT — names
+   × A Connections 2 through 32 wait for one maker lookup 3399ms
+     → A Connections 2 through 32 wait for one maker lookup — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: overlapping maker lookups with 32 waiting connections
+
+32 !== 1
+
+    at using.maker (file:///var/tmp/p32-red/foundation/tests/wall/cases/lookup.ts:48:14)
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/lookup.ts:33:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 32,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ↓ wall/sdk.test.ts (6 tests | 6 skipped)
+ ↓ wall/replies.test.ts (6 tests | 6 skipped)
+ ↓ wall/options.test.ts (3 tests | 3 skipped)
+ ↓ wall/death.test.ts (4 tests | 4 skipped)
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 22 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  wall/ceilings.test.ts > H A disk stop reaches a running file hand
+Error: H A disk stop reaches a running file hand — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"by":"disk","said":"","exit":null,"signal":null}
+
+'' !== 'silent'
+
+    at file:///var/tmp/p32-red/foundation/tests/wall/cases/failed-look.ts:29:14
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/failed-look.ts:19:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '',
+  expected: 'silent',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/cases/failed-look.ts:29:14
+ ❯ using wall/fixtures/seat.ts:40:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+     33|         child.on("error", reject);
+     34|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     35|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     36|       }), timeout + limit.gone);
+     37|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/22]⎯
+
+ FAIL  wall/ceilings.test.ts > H A stalled periodic measurement ends the wall
+Error: H A stalled periodic measurement ends the wall — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"by":"disk","said":"","exit":null,"signal":null}
+
+'' !== 'silent'
+
+    at file:///var/tmp/p32-red/foundation/tests/wall/cases/failed-look.ts:37:12
+    at runNextTicks (node:internal/process/task_queues:64:5)
+    at process.processTimers (node:internal/timers:518:9)
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/failed-look.ts:19:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '',
+  expected: 'silent',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/cases/failed-look.ts:37:12
+ ❯ using wall/fixtures/seat.ts:40:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+     33|         child.on("error", reject);
+     34|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     35|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     36|       }), timeout + limit.gone);
+     37|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/22]⎯
+
+ FAIL  wall/ceilings.test.ts > A Closed directory — recursive
+Error: A Closed directory — recursive — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"exit":null,"signal":null,"stopped":"disk","out":"","err":"chmod: cannot access 'outer/inner': Permission denied\n","outBytes":0,"errBytes":54,"ms":3}
+
+'disk' !== null
+
+    at shell (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:96:10)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/rights.ts:40:18
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/rights.ts:7:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'disk',
+  expected: null,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ shell wall/fixtures/seat.ts:96:10
+ ❯ wall/cases/rights.ts:40:18
+ ❯ using wall/fixtures/seat.ts:40:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+     33|         child.on("error", reject);
+     34|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     35|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     36|       }), timeout + limit.gone);
+     37|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/22]⎯
+
+ FAIL  wall/ceilings.test.ts > A Closed directory — nested
+Error: A Closed directory — nested — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"exit":null,"signal":null,"stopped":"disk","out":"changed","err":"","outBytes":7,"errBytes":0,"ms":3}
+
+'disk' !== null
+
+    at shell (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:96:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/rights.ts:40:18
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/rights.ts:7:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'disk',
+  expected: null,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ shell wall/fixtures/seat.ts:96:10
+ ❯ wall/cases/rights.ts:40:18
+ ❯ using wall/fixtures/seat.ts:40:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+     33|         child.on("error", reject);
+     34|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     35|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     36|       }), timeout + limit.gone);
+     37|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/22]⎯
+
+ FAIL  wall/ceilings.test.ts > A Closed directory — root
+Error: A Closed directory — root — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"exit":null,"signal":null,"stopped":"disk","out":"changed","err":"","outBytes":7,"errBytes":0,"ms":2}
+
+'disk' !== null
+
+    at shell (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:96:10)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/rights.ts:40:18
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/rights.ts:7:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'disk',
+  expected: null,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ shell wall/fixtures/seat.ts:96:10
+ ❯ wall/cases/rights.ts:40:18
+ ❯ using wall/fixtures/seat.ts:40:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+     33|         child.on("error", reject);
+     34|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     35|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     36|       }), timeout + limit.gone);
+     37|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/22]⎯
+
+ FAIL  wall/ceilings.test.ts > A Closed directory — over
+Error: A Closed directory — over — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"by":"disk","said":"","exit":null,"signal":null}
+
+'' !== 'bytes'
+
+    at file:///var/tmp/p32-red/foundation/tests/wall/cases/rights.ts:33:14
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/rights.ts:7:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '',
+  expected: 'bytes',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/cases/rights.ts:33:14
+ ❯ using wall/fixtures/seat.ts:40:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+     33|         child.on("error", reject);
+     34|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     35|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     36|       }), timeout + limit.gone);
+     37|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/22]⎯
+
+ FAIL  wall/ceilings.test.ts > A Disk cause — free
+Error: A Disk cause — free — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: no free-space measurement intercepted
+    at restore (file:///var/tmp/p32-red/foundation/tests/wall/cases/disk.ts:42:21)
+    at file:///var/tmp/p32-red/foundation/tests/wall/cases/disk.ts:53:15
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/disk.ts:28:1 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ restore wall/cases/disk.ts:42:21
+ ❯ wall/cases/disk.ts:53:15
+ ❯ using wall/fixtures/seat.ts:40:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+     33|         child.on("error", reject);
+     34|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     35|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     36|       }), timeout + limit.gone);
+     37|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/22]⎯
+
+ FAIL  wall/ceilings.test.ts > A Disk cause — scope
+Error: A Disk cause — scope — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: the ended hand's absent scope was never checked
+    at file:///var/tmp/p32-red/foundation/tests/wall/cases/disk.ts:24:5
+    at file:///var/tmp/p32-red/foundation/tests/wall/cases/disk.ts:53:15
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/disk.ts:28:1 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/cases/disk.ts:24:5
+ ❯ wall/cases/disk.ts:53:15
+ ❯ using wall/fixtures/seat.ts:40:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+     33|         child.on("error", reject);
+     34|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     35|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     36|       }), timeout + limit.gone);
+     37|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/22]⎯
+
+ FAIL  wall/end.test.ts > A Close during 30 starts — hand
+Error: A Close during 30 starts — hand — exit 1, signal null (bound 105000 ms)
+file:///var/tmp/p32-red/foundation/tests/wall/cases/closed.ts:24
+    throw Error(label + " scopes at failure: " + JSON.stringify(scopes(owner)), { cause: error });
+          ^
+
+Error: hand turn 2, close after 8 ms scopes at failure: ["/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/dxb.slice/dxb-seats.slice/dxb-seat-test37832047d7e11a-6729ed4603cb-hand-2.scope"]
+    at file:///var/tmp/p32-red/foundation/tests/wall/cases/closed.ts:24:11 {
+  [cause]: Error: hand turn 2, close after 8 ms (actual 10 ms) did not answer in 5000 ms
+      at Timeout.<anonymous> (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/limits.ts:17:39)
+      at listOnTimeout (node:internal/timers:585:17)
+      at process.processTimers (node:internal/timers:521:7)
+}
+
+Node.js v22.23.3
+
+ ❯ Timeout.<anonymous> wall/fixtures/limits.ts:17:39
+     15|   try {
+     16|     return await Promise.race([work, new Promise<never>((_, reject) =>…
+     17|       timer = setTimeout(() => reject(new Error(`${label} did not answ…
+       |                                       ^
+     18|     })]);
+     19|   } finally { clearTimeout(timer); }
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/22]⎯
+
+ FAIL  wall/end.test.ts > A Close during 30 starts — head
+Error: A Close during 30 starts — head — exit 1, signal null (bound 105000 ms)
+file:///var/tmp/p32-red/foundation/tests/wall/cases/closed.ts:24
+    throw Error(label + " scopes at failure: " + JSON.stringify(scopes(owner)), { cause: error });
+          ^
+
+Error: head turn 3, close after 16 ms scopes at failure: ["/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/dxb.slice/dxb-seats.slice/dxb-seat-testbacadb0a97f9ae-44389d36b189-head.scope"]
+    at file:///var/tmp/p32-red/foundation/tests/wall/cases/closed.ts:24:11 {
+  [cause]: Error: head turn 3, close after 16 ms (actual 18 ms) did not answer in 5000 ms
+      at Timeout.<anonymous> (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/limits.ts:17:39)
+      at listOnTimeout (node:internal/timers:585:17)
+      at process.processTimers (node:internal/timers:521:7)
+}
+
+Node.js v22.23.3
+
+ ❯ Timeout.<anonymous> wall/fixtures/limits.ts:17:39
+     15|   try {
+     16|     return await Promise.race([work, new Promise<never>((_, reject) =>…
+     17|       timer = setTimeout(() => reject(new Error(`${label} did not answ…
+       |                                       ^
+     18|     })]);
+     19|   } finally { clearTimeout(timer); }
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/22]⎯
+
+ FAIL  wall/hands.test.ts > A Another hand holding both streams cannot delay the timed answer
+Error: A Another hand holding both streams cannot delay the timed answer — exit 1, signal null (bound 105000 ms)
+file:///var/tmp/p32-red/foundation/tests/wall/fixtures/limits.ts:17
+      timer = setTimeout(() => reject(new Error(`${label} did not answer in ${ms} ms`)), ms);
+                                      ^
+
+Error: answer after sender exit with streams still held did not answer in 5000 ms
+    at Timeout.<anonymous> (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/limits.ts:17:39)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+
+Node.js v22.23.3
+
+ ❯ Timeout.<anonymous> wall/fixtures/limits.ts:17:39
+     15|   try {
+     16|     return await Promise.race([work, new Promise<never>((_, reject) =>…
+     17|       timer = setTimeout(() => reject(new Error(`${label} did not answ…
+       |                                       ^
+     18|     })]);
+     19|   } finally { clearTimeout(timer); }
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/22]⎯
+
+ FAIL  wall/head.test.ts > A Runtime output — minute
+Error: A Runtime output — minute — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: all 257 MB reached the reader
+    at burst (file:///var/tmp/p32-red/foundation/tests/wall/cases/lines.ts:29:3)
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/lines.ts:37:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ burst wall/cases/lines.ts:29:3
+ ❯ using wall/fixtures/seat.ts:40:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+     33|         child.on("error", reject);
+     34|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     35|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     36|       }), timeout + limit.gone);
+     37|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/22]⎯
+
+ FAIL  wall/head.test.ts > A Runtime output — separators
+Error: A Runtime output — separators — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: literal separator in JSON string
+    at file:///var/tmp/p32-red/foundation/tests/wall/cases/lines.ts:45:12
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/lines.ts:39:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '{"text":"one two three"}',
+  expected: /[\u2028\u2029]/u,
+  operator: 'doesNotMatch',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/cases/lines.ts:45:12
+ ❯ using wall/fixtures/seat.ts:40:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+     33|         child.on("error", reject);
+     34|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     35|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     36|       }), timeout + limit.gone);
+     37|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/22]⎯
+
+ FAIL  wall/head.test.ts > A Runtime output — embedded
+Error: A Runtime output — embedded — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: embedded value, length 16
+
+true !== false
+
+    at using.hands (file:///var/tmp/p32-red/foundation/tests/wall/cases/lines.ts:61:14)
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/lines.ts:53:5 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ using.hands wall/cases/lines.ts:61:14
+ ❯ using wall/fixtures/seat.ts:40:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+     33|         child.on("error", reject);
+     34|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     35|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     36|       }), timeout + limit.gone);
+     37|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/22]⎯
+
+ FAIL  wall/head.test.ts > A StructuredOutput is required exactly when outputFormat is given
+Error: A StructuredOutput is required exactly when outputFormat is given — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: required StructuredOutput valid init failed: {"by":"offers_more","said":"tools","exit":null,"signal":null}
+
+'object' !== 'string'
+
+    at using.hands (file:///var/tmp/p32-red/foundation/tests/wall/cases/grants.ts:14:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/grants.ts:8:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'object',
+  expected: 'string',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ using.hands wall/cases/grants.ts:14:12
+ ❯ using wall/fixtures/seat.ts:40:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+     33|         child.on("error", reject);
+     34|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     35|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     36|       }), timeout + limit.gone);
+     37|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/22]⎯
+
+ FAIL  wall/opening.test.ts > A One failed clearing step preserves the first refusal and the other removals
+Error: A One failed clearing step preserves the first refusal and the other removals — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: not_started expected WallRefused, saw Error: planted clearing failure
+    at Object.<anonymous> (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:29:5)
+    at expectedException (node:assert:576:17)
+    at expectsError (node:assert:701:21)
+    at Function.rejects (node:assert:767:3)
+    at async refused (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:28:3)
+    at async bounded (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/limits.ts:16:12)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/clearing.ts:37:19 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ Object.<anonymous> wall/fixtures/seat.ts:29:5
+ ❯ refused wall/fixtures/seat.ts:28:3
+ ❯ bounded wall/fixtures/limits.ts:16:12
+     14|   let timer: NodeJS.Timeout | undefined;
+     15|   try {
+     16|     return await Promise.race([work, new Promise<never>((_, reject) =>…
+       |            ^
+     17|       timer = setTimeout(() => reject(new Error(`${label} did not answ…
+     18|     })]);
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/22]⎯
+
+ FAIL  wall/road.test.ts > A Connections 2 through 32 wait for one maker lookup
+Error: A Connections 2 through 32 wait for one maker lookup — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: overlapping maker lookups with 32 waiting connections
+
+32 !== 1
+
+    at using.maker (file:///var/tmp/p32-red/foundation/tests/wall/cases/lookup.ts:48:14)
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/lookup.ts:33:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 32,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ using.maker wall/cases/lookup.ts:48:14
+ ❯ using wall/fixtures/seat.ts:40:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+     33|         child.on("error", reject);
+     34|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     35|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     36|       }), timeout + limit.gone);
+     37|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/22]⎯
+
+ FAIL  wall/rooms.test.ts > A Socket kinds and private VSOCK listener — hand
+Error: A Socket kinds and private VSOCK listener — hand — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: hand socket results {"1/socket/high=0":0,"1/socket/high=1":0,"1/pair/high=0":0,"1/pair/high=1":0,"2/socket/high=0":0,"2/socket/high=1":0,"2/pair/high=0":95,"2/pair/high=1":95,"10/socket/high=0":0,"10/socket/high=1":0,"10/pair/high=0":95,"10/pair/high=1":95,"16/socket/high=0":0,"16/socket/high=1":0,"16/pair/high=0":95,"16/pair/high=1":95,"40/socket/high=0":0,"40/socket/high=1":0,"40/pair/high=0":95,"40/pair/high=1":95,"29/socket/high=0":0,"29/socket/high=1":0,"29/pair/high=0":95,"29/pair/high=1":95,"echo-1":true,"echo-2":true}
++ actual - expected
+... Skipped lines
+
+  {
+    '1/pair/high=0': 0,
+    '1/pair/high=1': 0,
+    '1/socket/high=0': 0,
+    '1/socket/high=1': 0,
+...
+    '2/socket/high=1': 0,
++   '29/pair/high=0': 95,
++   '29/pair/high=1': 95,
++   '29/socket/high=0': 0,
++   '29/socket/high=1': 0,
++   '40/pair/high=0': 95,
++   '40/pair/high=1': 95,
++   '40/socket/high=0': 0,
++   '40/socket/high=1': 0,
++   'echo-1': true,
++   'echo-2': true
+-   '29/pair/high=0': 1,
+-   '29/pair/high=1': 1,
+-   '29/socket/high=0': 1,
+-   '29/socket/high=1': 1,
+-   '40/pair/high=0': 1,
+-   '40/pair/high=1': 1,
+-   '40/socket/high=0': 1,
+-   '40/socket/high=1': 1,
+-   'echo-1': false,
+-   'echo-2': false
+  }
+
+    at file:///var/tmp/p32-red/foundation/tests/wall/cases/sockets.ts:68:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/sockets.ts:46:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: {
+    '1/socket/high=0': 0,
+    '1/socket/high=1': 0,
+    '1/pair/high=0': 0,
+    '1/pair/high=1': 0,
+    '2/socket/high=0': 0,
+    '2/socket/high=1': 0,
+    '2/pair/high=0': 95,
+    '2/pair/high=1': 95,
+    '10/socket/high=0': 0,
+    '10/socket/high=1': 0,
+    '10/pair/high=0': 95,
+    '10/pair/high=1': 95,
+    '16/socket/high=0': 0,
+    '16/socket/high=1': 0,
+    '16/pair/high=0': 95,
+    '16/pair/high=1': 95,
+    '40/socket/high=0': 0,
+    '40/socket/high=1': 0,
+    '40/pair/high=0': 95,
+    '40/pair/high=1': 95,
+    '29/socket/high=0': 0,
+    '29/socket/high=1': 0,
+    '29/pair/high=0': 95,
+    '29/pair/high=1': 95,
+    'echo-1': true,
+    'echo-2': true
+  },
+  expected: {
+    'echo-1': false,
+    'echo-2': false,
+    '1/socket/high=0': 0,
+    '1/socket/high=1': 0,
+    '1/pair/high=0': 0,
+    '1/pair/high=1': 0,
+    '2/socket/high=0': 0,
+    '2/socket/high=1': 0,
+    '2/pair/high=0': 95,
+    '2/pair/high=1': 95,
+    '10/socket/high=0': 0,
+    '10/socket/high=1': 0,
+    '10/pair/high=0': 95,
+    '10/pair/high=1': 95,
+    '16/socket/high=0': 0,
+    '16/socket/high=1': 0,
+    '16/pair/high=0': 95,
+    '16/pair/high=1': 95,
+    '40/socket/high=0': 1,
+    '40/socket/high=1': 1,
+    '40/pair/high=0': 1,
+    '40/pair/high=1': 1,
+    '29/socket/high=0': 1,
+    '29/socket/high=1': 1,
+    '29/pair/high=0': 1,
+    '29/pair/high=1': 1
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/cases/sockets.ts:68:12
+ ❯ using wall/fixtures/seat.ts:40:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+     33|         child.on("error", reject);
+     34|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     35|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     36|       }), timeout + limit.gone);
+     37|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/22]⎯
+
+ FAIL  wall/rooms.test.ts > A Socket kinds and private VSOCK listener — head
+Error: A Socket kinds and private VSOCK listener — head — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: head socket results {"1/socket/high=0":0,"1/socket/high=1":0,"1/pair/high=0":0,"1/pair/high=1":0,"2/socket/high=0":0,"2/socket/high=1":0,"2/pair/high=0":95,"2/pair/high=1":95,"10/socket/high=0":0,"10/socket/high=1":0,"10/pair/high=0":95,"10/pair/high=1":95,"16/socket/high=0":0,"16/socket/high=1":0,"16/pair/high=0":95,"16/pair/high=1":95,"40/socket/high=0":0,"40/socket/high=1":0,"40/pair/high=0":95,"40/pair/high=1":95,"29/socket/high=0":0,"29/socket/high=1":0,"29/pair/high=0":95,"29/pair/high=1":95,"echo-1":true,"echo-2":true}
++ actual - expected
+... Skipped lines
+
+  {
+    '1/pair/high=0': 0,
+    '1/pair/high=1': 0,
+    '1/socket/high=0': 0,
+    '1/socket/high=1': 0,
+...
+    '2/socket/high=1': 0,
++   '29/pair/high=0': 95,
++   '29/pair/high=1': 95,
++   '29/socket/high=0': 0,
++   '29/socket/high=1': 0,
++   '40/pair/high=0': 95,
++   '40/pair/high=1': 95,
++   '40/socket/high=0': 0,
++   '40/socket/high=1': 0,
++   'echo-1': true,
++   'echo-2': true
+-   '29/pair/high=0': 1,
+-   '29/pair/high=1': 1,
+-   '29/socket/high=0': 1,
+-   '29/socket/high=1': 1,
+-   '40/pair/high=0': 1,
+-   '40/pair/high=1': 1,
+-   '40/socket/high=0': 1,
+-   '40/socket/high=1': 1,
+-   'echo-1': false,
+-   'echo-2': false
+  }
+
+    at file:///var/tmp/p32-red/foundation/tests/wall/cases/sockets.ts:68:12
+    at async using (file:///var/tmp/p32-red/foundation/tests/wall/fixtures/seat.ts:40:9)
+    at async file:///var/tmp/p32-red/foundation/tests/wall/cases/sockets.ts:46:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: {
+    '1/socket/high=0': 0,
+    '1/socket/high=1': 0,
+    '1/pair/high=0': 0,
+    '1/pair/high=1': 0,
+    '2/socket/high=0': 0,
+    '2/socket/high=1': 0,
+    '2/pair/high=0': 95,
+    '2/pair/high=1': 95,
+    '10/socket/high=0': 0,
+    '10/socket/high=1': 0,
+    '10/pair/high=0': 95,
+    '10/pair/high=1': 95,
+    '16/socket/high=0': 0,
+    '16/socket/high=1': 0,
+    '16/pair/high=0': 95,
+    '16/pair/high=1': 95,
+    '40/socket/high=0': 0,
+    '40/socket/high=1': 0,
+    '40/pair/high=0': 95,
+    '40/pair/high=1': 95,
+    '29/socket/high=0': 0,
+    '29/socket/high=1': 0,
+    '29/pair/high=0': 95,
+    '29/pair/high=1': 95,
+    'echo-1': true,
+    'echo-2': true
+  },
+  expected: {
+    'echo-1': false,
+    'echo-2': false,
+    '1/socket/high=0': 0,
+    '1/socket/high=1': 0,
+    '1/pair/high=0': 0,
+    '1/pair/high=1': 0,
+    '2/socket/high=0': 0,
+    '2/socket/high=1': 0,
+    '2/pair/high=0': 95,
+    '2/pair/high=1': 95,
+    '10/socket/high=0': 0,
+    '10/socket/high=1': 0,
+    '10/pair/high=0': 95,
+    '10/pair/high=1': 95,
+    '16/socket/high=0': 0,
+    '16/socket/high=1': 0,
+    '16/pair/high=0': 95,
+    '16/pair/high=1': 95,
+    '40/socket/high=0': 1,
+    '40/socket/high=1': 1,
+    '40/pair/high=0': 1,
+    '40/pair/high=1': 1,
+    '29/socket/high=0': 1,
+    '29/socket/high=1': 1,
+    '29/pair/high=0': 1,
+    '29/pair/high=1': 1
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/cases/sockets.ts:68:12
+ ❯ using wall/fixtures/seat.ts:40:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+     33|         child.on("error", reject);
+     34|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     35|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     36|       }), timeout + limit.gone);
+     37|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/22]⎯
+
+ FAIL  wall/time.test.ts > A Launch with only 2 descriptors free
+Error: A Launch with only 2 descriptors free — exit 1, signal null (bound 105000 ms)
+file:///var/tmp/p32-red/foundation/wall/src/hands.ts:31
+    box.kill();
+    ^
+
+ReferenceError: Cannot access 'box' before initialization
+    at stop (file:///var/tmp/p32-red/foundation/wall/src/hands.ts:31:5)
+    at Object.failure (file:///var/tmp/p32-red/foundation/wall/src/hands.ts:56:25)
+    at ChildProcess.failed (file:///var/tmp/p32-red/foundation/wall/src/boxes.ts:62:16)
+    at ChildProcess.emit (node:events:519:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:291:12)
+    at onErrorNT (node:internal/child_process:483:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+Node.js v22.23.3
+
+ ❯ stop ../wall/src/hands.ts:31:5
+     29|     if (stopped) return;
+     30|     stopped = reason;
+     31|     box.kill();
+       |     ^
+     32|   }
+     33|   function count() {
+ ❯ Object.failure ../wall/src/hands.ts:56:25
+ ❯ ChildProcess.failed ../wall/src/boxes.ts:62:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/22]⎯
+
+ FAIL  wall/time.test.ts > A Launch with only 6 descriptors free
+Error: A Launch with only 6 descriptors free — exit 1, signal null (bound 105000 ms)
+file:///var/tmp/p32-red/foundation/wall/src/hands.ts:31
+    box.kill();
+    ^
+
+ReferenceError: Cannot access 'box' before initialization
+    at stop (file:///var/tmp/p32-red/foundation/wall/src/hands.ts:31:5)
+    at Object.failure (file:///var/tmp/p32-red/foundation/wall/src/hands.ts:56:25)
+    at ChildProcess.failed (file:///var/tmp/p32-red/foundation/wall/src/boxes.ts:62:16)
+    at ChildProcess.emit (node:events:519:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:291:12)
+    at onErrorNT (node:internal/child_process:483:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+Node.js v22.23.3
+
+ ❯ stop ../wall/src/hands.ts:31:5
+     29|     if (stopped) return;
+     30|     stopped = reason;
+     31|     box.kill();
+       |     ^
+     32|   }
+     33|   function count() {
+ ❯ Object.failure ../wall/src/hands.ts:56:25
+ ❯ ChildProcess.failed ../wall/src/boxes.ts:62:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/22]⎯
+
+ FAIL  wall/time.test.ts > A Launch with only 9 descriptors free
+Error: A Launch with only 9 descriptors free — exit 1, signal null (bound 105000 ms)
+file:///var/tmp/p32-red/foundation/wall/src/hands.ts:31
+    box.kill();
+    ^
+
+ReferenceError: Cannot access 'box' before initialization
+    at stop (file:///var/tmp/p32-red/foundation/wall/src/hands.ts:31:5)
+    at Object.failure (file:///var/tmp/p32-red/foundation/wall/src/hands.ts:56:25)
+    at ChildProcess.failed (file:///var/tmp/p32-red/foundation/wall/src/boxes.ts:62:16)
+    at ChildProcess.emit (node:events:519:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:291:12)
+    at onErrorNT (node:internal/child_process:483:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+Node.js v22.23.3
+
+ ❯ stop ../wall/src/hands.ts:31:5
+     29|     if (stopped) return;
+     30|     stopped = reason;
+     31|     box.kill();
+       |     ^
+     32|   }
+     33|   function count() {
+ ❯ Object.failure ../wall/src/hands.ts:56:25
+ ❯ ChildProcess.failed ../wall/src/boxes.ts:62:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/22]⎯
+
+
+ Test Files  8 failed | 7 skipped (15)
+      Tests  22 failed | 85 skipped (107)
+   Start at  15:28:18
+   Duration  114.97s (transform 99ms, setup 0ms, collect 449ms, tests 112.97s, environment 1ms, prepare 479ms)
+

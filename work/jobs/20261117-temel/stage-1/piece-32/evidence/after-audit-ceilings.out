@@ -1,0 +1,70 @@
+cb64fb65e899afade88a4b6f26f9b38b985ff56c
+ M foundation/tests/wall/cases/ceilings.ts
+ M foundation/tests/wall/cases/failed-look.ts
+ M foundation/tests/wall/cases/fault.ts
+ M foundation/tests/wall/cases/head.ts
+ M foundation/tests/wall/cases/road.ts
+ M foundation/tests/wall/cases/sdk.ts
+ M foundation/tests/wall/ceilings.test.ts
+ M foundation/tests/wall/end.test.ts
+ M foundation/tests/wall/fixtures/conversation.ts
+ M foundation/tests/wall/fixtures/limits.ts
+ M foundation/tests/wall/fixtures/reply.ts
+ M foundation/tests/wall/fixtures/runtime.py
+ M foundation/tests/wall/fixtures/scopes.ts
+ M foundation/tests/wall/fixtures/sdk.ts
+ M foundation/tests/wall/fixtures/seat.ts
+ M foundation/tests/wall/fixtures/trial.ts
+ M foundation/tests/wall/hands.test.ts
+ M foundation/tests/wall/head.test.ts
+ M foundation/tests/wall/opening.test.ts
+ M foundation/tests/wall/road.test.ts
+ M foundation/tests/wall/rooms.test.ts
+ M foundation/tests/wall/sdk.test.ts
+ M foundation/tests/wall/time.test.ts
+ M foundation/wall/src/boxes.ts
+ M foundation/wall/src/filter.ts
+ M foundation/wall/src/hands.ts
+ M foundation/wall/src/head.ts
+ M foundation/wall/src/index.ts
+ M foundation/wall/src/lines.ts
+ M foundation/wall/src/options.ts
+ M foundation/wall/src/output.ts
+ M foundation/wall/src/probe.ts
+ M foundation/wall/src/road.ts
+ M foundation/wall/src/rooms.ts
+?? foundation/tests/wall/cases/clearing.ts
+?? foundation/tests/wall/cases/closed.ts
+?? foundation/tests/wall/cases/descriptors.ts
+?? foundation/tests/wall/cases/disk.ts
+?? foundation/tests/wall/cases/grants.ts
+?? foundation/tests/wall/cases/held.ts
+?? foundation/tests/wall/cases/lines.ts
+?? foundation/tests/wall/cases/lookup.ts
+?? foundation/tests/wall/cases/rights.ts
+?? foundation/tests/wall/cases/sockets.ts
+?? foundation/tests/wall/fixtures/filesystem.ts
+?? foundation/tests/wall/fixtures/sockets.py
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ wall/ceilings.test.ts (13 tests) 33352ms
+   ✓ H Limit — tasks  547ms
+   ✓ H Limit — file  419ms
+   ✓ H Limit — memory  1192ms
+   ✓ H Limit — entries  2088ms
+   ✓ H Limit — space  1296ms
+   ✓ H A disk stop reaches a running file hand  6255ms
+   ✓ H A stalled periodic measurement ends the wall  6261ms
+   ✓ A Closed directory — recursive  693ms
+   ✓ A Closed directory — nested  671ms
+   ✓ A Closed directory — root  730ms
+   ✓ A Closed directory — over  1520ms
+   ✓ A Disk cause — free  1310ms
+   ✓ A Disk cause — scope  10367ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  15:35:18
+   Duration  33.49s (transform 26ms, setup 0ms, collect 28ms, tests 33.35s, environment 0ms, prepare 31ms)
+
