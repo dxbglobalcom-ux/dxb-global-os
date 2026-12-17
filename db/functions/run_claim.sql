@@ -13,6 +13,7 @@ declare
   held_any     pg_catalog.bool := false;
   candidate    pg_catalog.uuid;
   job_status   pg_catalog.text;
+  pinned       pg_catalog.uuid;
   next_number  pg_catalog.int4;
   claimed      pg_catalog.timestamptz;
 begin
@@ -43,6 +44,7 @@ begin
     )
     select j.id from os.jobs j join os.parts p on p.job_id = j.id
      where j.status in ('routed', 'working') and p.status = 'ready' and p.lane = run_claim.lane
+       and (j.book_id is null or j.book_id <> all(array(select n.book from os.fn_needs_unmet(null) n)::pg_catalog.uuid[]))
        and case when p.agent_id is not null then p.agent_id in (select w.id from workers w)
                 else p.lane <> 'seat' or p.seat_role_id in (select w.seat_role_id from workers w) end
        and not exists (
@@ -87,10 +89,11 @@ begin
       select a.id, a.seat_role_id from os.agents a join os.principals s on s.agent_id = a.id
        where a.status = 'active'
     ), first_part as (
-      select p.id, p.agent_id, p.lane, p.seat_role_id, j.status
+      select p.id, p.agent_id, p.lane, p.seat_role_id, j.status, j.book_id
         from os.jobs j join os.parts p on p.job_id = j.id
        where j.id = candidate
          and j.status in ('routed', 'working') and p.status = 'ready' and p.lane = run_claim.lane
+         and (j.book_id is null or j.book_id <> all(array(select n.book from os.fn_needs_unmet(null) n)::pg_catalog.uuid[]))
          and case when p.agent_id is not null then p.agent_id in (select w.id from workers w)
                   else p.lane <> 'seat' or p.seat_role_id in (select w.seat_role_id from workers w) end
          and not exists (
@@ -99,13 +102,13 @@ begin
          )
        order by p.status_event_id, p.id limit 1
     )
-    select f.id, f.status,
+    select f.id, f.status, f.book_id,
            case when f.agent_id is not null or f.lane <> 'seat' then f.agent_id else (
              select w.id from workers w left join os.runs r on r.agent_id = w.id and r.ended_at is null
               where w.seat_role_id = f.seat_role_id
               group by w.id order by pg_catalog.count(r.id), w.id limit 1
            ) end
-      into part, job_status, agent from first_part f;
+      into part, job_status, pinned, agent from first_part f;
     if not found then
       continue;
     end if;
@@ -124,6 +127,9 @@ begin
     end if;
     if job_status = 'routed' then
       perform os.job_transition(job, 'working', service, null, run);
+    elsif pinned is not null and exists (select 1 from os.fn_needs_unmet(pinned)) then
+      -- A claim on a working job has no job move to catch a loss during the insert.
+      raise exception 'os.run_claim: job.need_unmet: equip the seats before starting work' using errcode = 'OS001';
     end if;
     perform os.part_transition(part, 'working', service, run);
     answer := 'taken';

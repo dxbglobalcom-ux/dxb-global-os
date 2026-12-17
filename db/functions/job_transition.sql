@@ -10,6 +10,8 @@ as $door$
 declare
   previous pg_catalog.text;
   job_type pg_catalog.uuid;
+  pinned   pg_catalog.uuid;
+  missing  pg_catalog.record;
   payload  pg_catalog.jsonb;
   made     pg_catalog.int8;
 begin
@@ -32,7 +34,7 @@ begin
   if not found then
     raise exception 'os.job_transition: the job has no row' using errcode = 'invalid_parameter_value';
   end if;
-  select j.status, j.job_type_id into previous, job_type from os.jobs j where j.id = job;
+  select j.status, j.job_type_id, j.book_id into previous, job_type, pinned from os.jobs j where j.id = job;
 
   if not (
     (previous = 'received' and job_transition.status = 'routed') or
@@ -43,6 +45,11 @@ begin
     (previous in ('received', 'routed', 'working', 'waiting') and job_transition.status in ('cancelled', 'failed'))
   ) then
     raise exception 'os.job_transition: job.no_such_move: the law allows no such move' using errcode = 'OS001';
+  end if;
+  if job_transition.status = 'working' and pinned is not null and exists (
+    select 1 from os.fn_needs_unmet(pinned)
+  ) then
+    raise exception 'os.job_transition: job.need_unmet: equip the seats before starting work' using errcode = 'OS001';
   end if;
   if job_transition.status = 'routed' and job_type is null then
     raise exception 'os.job_transition: job.type_unknown: routing requires a job type' using errcode = 'OS001';
@@ -60,7 +67,17 @@ begin
   if job_transition.waits_on is not null then
     payload := payload || pg_catalog.jsonb_build_object('on', job_transition.waits_on);
   end if;
-  made := os.fn_event('job.' || job_transition.status, actor, null, null, job, null, run, payload, false);
+  if job_transition.waits_on = 'need' then
+    -- Count and name the first missing grant in the same reading. The last
+    -- grant may already have arrived since the caller saw the shortage.
+    select n.seat_role, n.tool, pg_catalog.count(*) over () as lacking into missing
+      from os.fn_needs_unmet(pinned) n where pinned is not null
+     order by n.seat_role, n.tool limit 1;
+    payload := payload || pg_catalog.jsonb_build_object('seat_role', missing.seat_role, 'tool', missing.tool,
+                                                       'lacking', coalesce(missing.lacking, 0));
+  end if;
+  made := os.fn_event('job.' || job_transition.status, actor, null, null, job, null, run, payload,
+                      job_transition.waits_on is not distinct from 'need');
   update os.jobs j
      set status = job_transition.status, waits_on = job_transition.waits_on, status_event_id = made
    where j.id = job;

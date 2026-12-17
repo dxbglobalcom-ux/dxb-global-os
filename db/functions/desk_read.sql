@@ -1,5 +1,5 @@
 -- Charge for what the worker actually receives. Reserve the later headlines
--- before spending on a body. The last twenty-five findings of checks have the
+-- before spending on a body. The last twenty-three findings of checks have the
 -- same protection as the instructions, even if an older finding must give way.
 create or replace function os.desk_read(run pg_catalog.uuid, budget pg_catalog.int4) returns table (
   section pg_catalog.text, ordinal pg_catalog.int4, entry pg_catalog.int4, kind pg_catalog.text,
@@ -71,7 +71,11 @@ begin
     -- Keep section numbers and the result test in step with the other reading doors.
     with singles(label, num) as (
       values ('spec', instructions),
+             ('card', (select e.number from os.desk_entries e where e.job_id = parent and e.kind = 'card'
+                         order by e.number desc limit 1)),
              ('brief', (select e.number from os.desk_entries e where e.job_id = parent and e.kind = 'brief'
+                         order by e.number desc limit 1)),
+             ('terms', (select e.number from os.desk_entries e where e.job_id = parent and e.kind = 'terms'
                          order by e.number desc limit 1)),
              ('plan', (select e.number from os.desk_entries e where e.job_id = parent and e.kind = 'plan'
                         order by e.number desc limit 1)),
@@ -158,9 +162,10 @@ begin
         from detailed d
     ), ordered as (
       select t.*, case t.label
-               when 'spec' then 1 when 'brief' then 2 when 'decision' then 3 when 'plan' then 4
-               when 'handover' then 5 when 'check_note' then 6 when 'input' then 7 when 'own_result' then 8
-               when 'own_note' then 9 when 'note' then 10 when 'open_item' then 11 when 'result' then 12
+               when 'spec' then 1 when 'card' then 2 when 'brief' then 3 when 'terms' then 4
+               when 'decision' then 5 when 'plan' then 6 when 'handover' then 7 when 'check_note' then 8
+               when 'input' then 9 when 'own_result' then 10 when 'own_note' then 11 when 'note' then 12
+               when 'open_item' then 13 when 'result' then 14
              end as priority,
              80 + coalesce(t.headline_size, 0) + coalesce(pg_catalog.char_length(t.location), 0)
                 + coalesce(pg_catalog.char_length(t.reason), 0) as cost
@@ -170,9 +175,9 @@ begin
              pg_catalog.max(o.priority) over same_entry as last_at
         from ordered o window same_entry as (partition by o.num)
     ), marked as (
-      -- Use the sums' reverse order. A check note is sheltered unless 25 newer ones precede it.
-      select o.*, o.priority <= 5 or (o.label = 'check_note' and
-             pg_catalog.lag(o.priority, 25) over backwards is distinct from o.priority) as sheltered
+      -- Use the sums' reverse order. A check note is sheltered unless 23 newer ones precede it.
+      select o.*, o.priority <= 7 or (o.label = 'check_note' and
+             pg_catalog.lag(o.priority, 23) over backwards is distinct from o.priority) as sheltered
         from occurrences o window backwards as (order by o.priority desc, o.pos desc)
     )
     -- Add backwards, stopping just before the current row. The sums are wide
