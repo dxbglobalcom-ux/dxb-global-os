@@ -5,7 +5,8 @@
 // `logins`, piece 5's SPEC §6; for `auditor`, piece 13's SPEC §7.1; for `ceo`,
 // piece 16's SPEC §4.
 import { performance } from "node:perf_hooks";
-import { BENCH, acquireHostLock, answerOf, bindTheCeo, destroyInstance, instanceStatus, makeInstance, setLogins, setTheAuditor } from "./index.ts";
+import { BENCH, InstanceStands, LockRefused, RemovalRefused, acquireHostLock, answerOf, bindTheCeo, destroyInstance, instanceStatus, makeInstance, setLogins, setTheAuditor } from "./index.ts";
+import { WarmRefusal } from "./warm-refusal.ts";
 import { forget, golden, warm } from "./warm.ts";
 import { oneLine, stopTheWork, toldToStopBy } from "./run.ts";
 
@@ -86,9 +87,15 @@ async function answer(call: string | undefined): Promise<Answer> {
   try {
     return await (known === "status" ? status() : underTheHostLock(known, trial));
   } catch (failure) {
-    const refusal = answerOf(failure);
     // The cold start and Docker can include private settings in their errors.
-    if (cache) return refusal.exit === 2 ? refusal : { line: `${known.toUpperCase()}_REFUSED`, exit: 1 };
+    if (cache) {
+      if (failure instanceof LockRefused) return answerOf(failure);
+      const reason = failure instanceof WarmRefusal ? failure.reason :
+        failure instanceof RemovalRefused ? "foreign-instance" :
+        failure instanceof InstanceStands ? "instance-present" : "unexpected";
+      return { line: `${known.toUpperCase()}_REFUSED ${reason}`, exit: 1 };
+    }
+    const refusal = answerOf(failure);
     // A refusal is said in one line; anything else is shown whole to whoever reads the run.
     if (refusal.exit === 1) console.error(failure);
     else process.stderr.write(`[bench] ${oneLine(String(failure))}\n`);

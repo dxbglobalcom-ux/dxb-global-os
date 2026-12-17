@@ -7,13 +7,14 @@ import { assertTheHostLock } from "./lock.ts";
 import type { HostLock } from "./lock.ts";
 import { makeWithStart } from "./make.ts";
 import { assertNotToldToStop, step } from "./run.ts";
-import { cacheFor, checkedStack, configuration, createVolume, forgetCache, publish, removeRetained, requireEmpty } from "./warm-cache.ts";
+import { cacheFor, checkedStack, configuration, createVolume, forgetCache, publish, requireEmpty, writePending } from "./warm-cache.ts";
 import { copyData, keepData, stoppedControl } from "./warm-data.ts";
+import { WarmRefusal } from "./warm-refusal.ts";
 import { capture, checkDestinations, dataVolume, requireLocalDaemon, startServices, stopCold, verifyImages, volumeNames } from "./warm-stack.ts";
 
 async function requireAbsent(lock: HostLock): Promise<void> {
   assertTheHostLock(lock);
-  if ((await instanceStatus()).state !== "absent") throw new Error("the bench is occupied");
+  if ((await instanceStatus()).state !== "absent") throw new WarmRefusal("instance-present");
 }
 
 export async function golden(lock: HostLock, trial: boolean): Promise<InstanceRecord> {
@@ -41,6 +42,8 @@ export async function golden(lock: HostLock, trial: boolean): Promise<InstanceRe
       const stack = { generation, config, sysid, control, services };
       const bytes = Buffer.from(JSON.stringify(stack) + "\n");
       await requireEmpty(cache);
+      writePending(lock, cache, bytes);
+      // If the daemon's answer never arrives, keep pending for a later forget.
       await createVolume(lock, cache.volume, generation, bytes);
       retained = bytes;
       await step("retaining the stopped database", () => keepData(lock, cache.volume, stack));
@@ -48,11 +51,11 @@ export async function golden(lock: HostLock, trial: boolean): Promise<InstanceRe
       await destroyInstance(lock);
     }
     await requireAbsent(lock);
-    if (config !== configuration()) throw new Error("the stack configuration changed");
-    publish(lock, cache, retained);
+    if (config !== configuration()) throw new WarmRefusal("stale-config");
+    await publish(lock, cache, retained);
     return record;
   } catch (failure) {
-    if (retained) await removeRetained(lock, cache, generation, retained);
+    if (retained) await forgetCache(lock, cache, retained);
     throw failure;
   }
 }
@@ -62,22 +65,22 @@ export async function warm(lock: HostLock, trial: boolean): Promise<InstanceReco
   const cache = cacheFor(trial);
   await requireLocalDaemon();
   const stack = await checkedStack(cache);
-  if (!stack || stack.config !== configuration()) throw new Error("missing or stale cache");
+  if (stack.config !== configuration()) throw new WarmRefusal("stale-config");
   await step("checking the retained images", () => verifyImages(stack.services));
   const control = await step("checking the retained database", () => stoppedControl(lock, stack.services[0].image, cache.volume, stack.sysid));
-  if (control !== stack.control) throw new Error("retained control file changed");
+  if (control !== stack.control) throw new WarmRefusal("stale-cache");
 
-  // A bad source or an unrelated destination must leave a live instance alone.
-  const before = await instanceStatus();
-  if (before.state === "foreign") throw new Error("foreign bench resources");
-  await checkDestinations(before.state === "standing" ? before.record : undefined);
+  // As for fresh, removal checks the record and identity. A pending make or
+  // stopped service can be removable even when status says "foreign".
   assertNotToldToStop();
-  if (before.state === "standing") await destroyInstance(lock);
+  await destroyInstance(lock);
+  await checkDestinations();
   return makeWithStart(lock, {
     beforePending: async () => {
       await requireLocalDaemon();
       await checkDestinations();
-      if ((await checkedStack(cache))?.generation !== stack.generation || stack.config !== configuration()) throw new Error("cache changed");
+      if ((await checkedStack(cache)).generation !== stack.generation) throw new WarmRefusal("stale-cache");
+      if (stack.config !== configuration()) throw new WarmRefusal("stale-config");
     },
     start: async () => {
       const generation = randomUUID();

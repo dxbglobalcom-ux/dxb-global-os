@@ -2,12 +2,14 @@
 // here from the bench constants, never loaded out of the private file.
 import { request } from "node:http";
 import { setTimeout as delay } from "node:timers/promises";
+import { isDeepStrictEqual } from "node:util";
 import { BENCH, PROJECT_LABEL_KEY } from "./bench.ts";
-import { labelledContainers, labelledVolumes, standingVolumes } from "./docker.ts";
+import { labelledContainers, standingVolumes } from "./docker.ts";
 import type { InstanceRecord } from "./instances.ts";
 import type { HostLock } from "./lock.ts";
 import { theHostLockDescriptor } from "./lock.ts";
 import { assertNotToldToStop, linesOf, run, step } from "./run.ts";
+import { WarmRefusal } from "./warm-refusal.ts";
 
 const images = { db: "postgres", kong: "kong", auth: "gotrue", realtime: "realtime", rest: "postgrest" };
 type Role = keyof typeof images;
@@ -23,10 +25,10 @@ type Definition = {
   User: string; WorkingDir: string; Healthcheck?: Health | null; StopSignal?: string;
 };
 type Inspected = {
-  Id: string; Name: string; Image: string; Config: Definition;
-  Mounts: { Type: string; Name: string; Destination: string }[];
-  HostConfig: { Privileged: boolean; NetworkMode: string };
-  NetworkSettings: { Networks: Record<string, { Aliases: string[] | null }> };
+  Id: string; Name: string; Image: string; Config: Definition & { Hostname: string; Domainname: string };
+  Mounts: { Type: string; Name: string; Destination: string; Driver: string; RW: boolean }[];
+  HostConfig: Record<string, unknown>;
+  NetworkSettings: { Networks: Record<string, { Aliases: string[] | null }>; Ports: Record<string, unknown> };
 };
 export type Service = { role: Role; image: string; config: Definition; aliases: string[] };
 
@@ -38,47 +40,98 @@ const socket = "/var/run/docker.sock";
 
 export async function requireLocalDaemon(): Promise<void> {
   const host = await inspect(["context", "inspect", "--format", "{{.Endpoints.docker.Host}}"]);
-  if (host.trim() !== `unix://${socket}`) throw new Error("the Docker context is not the local bench socket");
+  if (host.trim() !== `unix://${socket}`) throw new WarmRefusal("wrong-daemon");
 }
 
-/** Account for unlabelled collisions too. A live, recorded instance can be replaced only by warm. */
-export async function checkDestinations(previous?: InstanceRecord): Promise<void> {
+/** After ordinary removal, even an unlabelled collision must stop the make. */
+export async function checkDestinations(): Promise<void> {
   const volumes = await standingVolumes();
-  const owned = previous ? (await labelledVolumes()).filter(volume => previous.volumes.includes(volume.name)) : [];
-  if (volumeNames.some(name => volumes.includes(name) && !owned.some(volume => volume.name === name))) throw new Error("destination volume exists");
-  const containers = linesOf(await inspect(["ps", "-a", "--no-trunc", "--format", "{{.ID}} {{.Names}}"]));
-  for (const line of containers) {
-    const [id, name] = line.split(" ");
-    if (roles.some(role => nameOf(role) === name) && !previous?.containers.includes(id)) throw new Error("destination container exists");
-  }
+  if (volumeNames.some(name => volumes.includes(name))) throw new WarmRefusal("destination-exists");
+  const containers = linesOf(await inspect(["ps", "-a", "--format", "{{.Names}}"]));
+  if (roles.some(role => containers.includes(nameOf(role)))) throw new WarmRefusal("destination-exists");
 }
 
 export async function verifyImages(services: Service[]): Promise<void> {
-  if (services.length !== roles.length) throw new Error("unexpected service count");
+  if (services.length !== roles.length) throw new WarmRefusal("incompatible-stack");
   for (const [index, role] of roles.entries()) {
     const { role: found, image, config } = services[index];
     if (role === "db") databaseEntrypoint(config.Entrypoint);
     const expected = `public.ecr.aws/supabase/${images[role]}:`;
     if (found !== role || !/^sha256:[0-9a-f]{64}$/.test(image) || !config.Image.startsWith(expected) ||
         config.Labels[PROJECT_LABEL_KEY] !== BENCH.project || (role !== "rest" && !["CMD", "CMD-SHELL"].includes(config.Healthcheck?.Test[0] ?? ""))) {
-      throw new Error("unexpected service definition");
+      throw new WarmRefusal("incompatible-stack");
     }
   }
-  const ids = linesOf(await inspect(["image", "inspect", "--format", "{{.Id}}", "--", ...services.map(service => service.config.Image)]));
-  if (services.some(({ image }, i) => ids[i] !== image)) throw new Error("a local image changed");
+  const ids = linesOf(await inspect(["image", "inspect", "--format", "{{.Id}}", "--", ...services.map(service => service.config.Image)])
+    .catch((failure: unknown) => {
+      // Docker exits non-zero for a missing tag. Keep a daemon failure distinct.
+      if (/no such (image|object)/i.test(String(failure))) throw new WarmRefusal("stale-image");
+      throw new WarmRefusal("startup-failed");
+    }));
+  if (services.some(({ image }, i) => ids[i] !== image)) throw new WarmRefusal("stale-image");
+}
+
+// Only constants go into the create request. Never pass through a HostConfig
+// from the CLI or cache, even when it matches the expected cold settings.
+const serviceHost = {
+  NetworkMode: BENCH.network,
+  ExtraHosts: ["host.docker.internal:host-gateway"],
+  RestartPolicy: { Name: "unless-stopped", MaximumRetryCount: 0 },
+};
+const binds = (role: Role) => role === "db" ? [`${dataVolume}:${dataPath}`] : [];
+function portBindings(role: Role, hostIp: string) {
+  if (role === "db") return { "5432/tcp": [{ HostIp: hostIp, HostPort: String(BENCH.dbPort) }] };
+  if (role === "kong") return { "8000/tcp": [{ HostIp: hostIp, HostPort: String(BENCH.apiPort) }] };
+  return {};
+}
+
+// The remaining settings are the measured local daemon defaults. In
+// particular, never override the daemon's own path protections on create.
+const coldHost = {
+  ...serviceHost,
+  Privileged: false, ReadonlyRootfs: false, AutoRemove: false, PublishAllPorts: false,
+  CapAdd: null, CapDrop: null, SecurityOpt: null, GroupAdd: null, Sysctls: null,
+  CgroupnsMode: "private", IpcMode: "private", PidMode: "", UTSMode: "", UsernsMode: "",
+  Dns: null, DnsOptions: null, DnsSearch: null, Links: null, VolumesFrom: null, Mounts: null, Tmpfs: null,
+  Runtime: "runc", Init: null, Isolation: "", LogConfig: { Type: "json-file", Config: {} },
+  CpuShares: 0, CpuPeriod: 0, CpuQuota: 0, NanoCpus: 0, CpusetCpus: "", CpusetMems: "",
+  Memory: 0, MemorySwap: 0, MemoryReservation: 0, ShmSize: 67_108_864,
+  PidsLimit: null, Ulimits: null, Devices: null, DeviceRequests: null, DeviceCgroupRules: null, OomKillDisable: null,
+  MaskedPaths: [
+    "/proc/acpi", "/proc/asound", "/proc/interrupts", "/proc/kcore", "/proc/keys", "/proc/latency_stats",
+    "/proc/sched_debug", "/proc/scsi", "/proc/timer_list", "/proc/timer_stats", "/sys/devices/virtual/powercap", "/sys/firmware",
+  ],
+  ReadonlyPaths: ["/proc/bus", "/proc/fs", "/proc/irq", "/proc/sys", "/proc/sysrq-trigger"],
+};
+
+function checkColdHost(role: Role, { Id, Config, HostConfig, Mounts, NetworkSettings }: Inspected): void {
+  const network = NetworkSettings.Networks;
+  if (!network[BENCH.network] || Object.keys(network).length !== 1 ||
+      Config.Hostname !== Id.slice(0, 12) || Config.Domainname !== "" ||
+      Object.entries(coldHost).some(([key, value]) => !isDeepStrictEqual(HostConfig[key] ?? null, value))) {
+    throw new WarmRefusal("incompatible-stack");
+  }
+  // The CLI lets the bench network supply the host IP. Check both the request
+  // and its effective address, ignoring only exposed, unpublished ports.
+  const published = Object.fromEntries(Object.entries(NetworkSettings.Ports).filter(([, bindings]) => bindings !== null));
+  if (!isDeepStrictEqual(HostConfig.PortBindings, portBindings(role, "")) ||
+      !isDeepStrictEqual(published, portBindings(role, BENCH.bind))) throw new WarmRefusal("incompatible-stack");
+  const [mount] = Mounts;
+  if (!isDeepStrictEqual(HostConfig.Binds ?? [], binds(role)) ||
+      (role === "db" ? Mounts.length !== 1 || mount.Type !== "volume" || mount.Name !== dataVolume ||
+        mount.Destination !== dataPath || mount.Driver !== "local" || !mount.RW : Mounts.length !== 0)) {
+    throw new WarmRefusal("incompatible-stack");
+  }
 }
 
 export async function capture(record: InstanceRecord): Promise<Service[]> {
   if (record.volumes.length !== volumeNames.length || !volumeNames.every(name => record.volumes.includes(name)) ||
-      record.containers.length !== roles.length) throw new Error("unexpected cold stack");
+      record.containers.length !== roles.length) throw new WarmRefusal("incompatible-stack");
   const containers = JSON.parse(await inspect(["inspect", "--type", "container", ...record.containers])) as Inspected[];
   const services = roles.map(role => {
     const found = containers.find(container => container.Name === "/" + nameOf(role));
-    if (!found || found.HostConfig.Privileged || found.HostConfig.NetworkMode !== BENCH.network ||
-        Object.keys(found.NetworkSettings.Networks).length !== 1) throw new Error("unexpected cold host configuration");
-    const [mount] = found.Mounts;
-    if (role === "db" ? found.Id !== record.dbContainer || found.Mounts.length !== 1 || mount.Type !== "volume" ||
-        mount.Name !== dataVolume || mount.Destination !== dataPath : found.Mounts.length !== 0) throw new Error("unexpected cold mount");
+    if (!found || (role === "db" && found.Id !== record.dbContainer)) throw new WarmRefusal("incompatible-stack");
+    checkColdHost(role, found);
     const aliases = (found.NetworkSettings.Networks[BENCH.network].Aliases ?? []).filter(alias => !found.Id.startsWith(alias));
     const { Image, Labels, Env, Cmd, Entrypoint, User, WorkingDir, Healthcheck, StopSignal } = found.Config;
     const config = { Image, Labels, Env, Cmd, Entrypoint, User, WorkingDir, Healthcheck, StopSignal };
@@ -113,7 +166,7 @@ export async function stopCold(lock: HostLock, record: InstanceRecord): Promise<
 function databaseEntrypoint(entry: string[] | null): string[] {
   const launch = "docker-entrypoint.sh postgres -D /etc/postgresql";
   if (!entry || entry.length !== 3 || entry[0] !== "sh" || entry[1] !== "-c" || entry[2].split(launch).length !== 2) {
-    throw new Error("unrecognised database entrypoint");
+    throw new WarmRefusal("incompatible-stack");
   }
   const restart = `bash -ec '
 source "$(command -v docker-entrypoint.sh)"
@@ -132,17 +185,12 @@ exec "$@"
 function definition({ role, config, aliases, image }: Service) {
   const { Env, Cmd, Labels, WorkingDir, User, StopSignal, Healthcheck } = config;
   const Entrypoint = role === "db" ? databaseEntrypoint(config.Entrypoint) : config.Entrypoint;
-  const published = role === "db" ? ["5432/tcp", BENCH.dbPort] as const : role === "kong" ? ["8000/tcp", BENCH.apiPort] as const : undefined;
+  const PortBindings = portBindings(role, BENCH.bind);
   return {
     Image: image, Env, Entrypoint, Cmd, Labels, WorkingDir, User, StopSignal,
     Healthcheck: Healthcheck && { ...Healthcheck, StartPeriod: 60_000_000_000, StartInterval: 250_000_000 },
-    ExposedPorts: published && { [published[0]]: {} },
-    HostConfig: {
-      NetworkMode: BENCH.network,
-      RestartPolicy: { Name: "unless-stopped" },
-      Binds: role === "db" ? [`${dataVolume}:${dataPath}`] : [],
-      PortBindings: published && { [published[0]]: [{ HostIp: BENCH.bind, HostPort: String(published[1]) }] },
-    },
+    ExposedPorts: Object.fromEntries(Object.keys(PortBindings).map(port => [port, {}])),
+    HostConfig: { ...serviceHost, Binds: binds(role), PortBindings },
     NetworkingConfig: { EndpointsConfig: { [BENCH.network]: { Aliases: aliases } } },
   };
 }
@@ -155,7 +203,7 @@ async function start(lock: HostLock, service: Service): Promise<string> {
     "--header", "Content-Type: application/json", "--data-binary", "@-", `http://localhost/containers/create?name=${nameOf(service.role)}`],
     { ...options, input: JSON.stringify(definition(service)) });
   const { Id } = JSON.parse(body) as { Id: string };
-  if (!/^[a-f0-9]{64}$/.test(Id)) throw new Error("invalid container identifier");
+  if (!/^[a-f0-9]{64}$/.test(Id)) throw new WarmRefusal("startup-failed");
   await run("docker", ["start", "--", Id], { ...options, holdingTheLock: theHostLockDescriptor(lock) });
   return Id;
 }
@@ -179,7 +227,7 @@ async function ready(id: string, role: Role): Promise<void> {
     if (role === "rest" ? await restReady() : (await inspect(["inspect", "--type", "container", "--format", "{{.State.Health.Status}}", id])).trim() === "healthy") return;
     await delay(100);
   } while (performance.now() < deadline);
-  throw new Error("service readiness timed out");
+  throw new WarmRefusal("startup-failed");
 }
 
 export async function startServices(lock: HostLock, services: Service[]): Promise<void> {
@@ -192,6 +240,6 @@ export async function startServices(lock: HostLock, services: Service[]): Promis
   for (const [i, service] of others.entries()) await step(`${service.role} readiness`, () => ready(ids[i + 1], service.role));
   const standing = await labelledContainers();
   if (standing.length !== ids.length || !ids.every(id => standing.some(c => c.id === id && c.running))) {
-    throw new Error("the five copied services are not running");
+    throw new WarmRefusal("startup-failed");
   }
 }

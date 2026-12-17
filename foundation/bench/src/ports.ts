@@ -4,6 +4,7 @@ import { performance } from "node:perf_hooks";
 import { setTimeout as delay } from "node:timers/promises";
 import { BENCH } from "./bench.ts";
 import { assertNotToldToStop } from "./run.ts";
+import { WarmRefusal } from "./warm-refusal.ts";
 
 // A connection check misses outgoing sockets. Ask the kernel to bind so a
 // non-reusable TIME_WAIT counts, but a reusable one need not delay the make.
@@ -15,7 +16,7 @@ async function canBind(port: number): Promise<boolean> {
     return true;
   } catch (error) {
     if (error instanceof Error && "code" in error && error.code === "EADDRINUSE") return false;
-    throw error;
+    throw new WarmRefusal("port-probe-failed");
   } finally {
     if (probe.listening) {
       const closed = once(probe, "close");
@@ -35,7 +36,7 @@ export async function waitForBenchPorts(): Promise<void> {
     assertNotToldToStop();
     if (port > 54529) return;
     const remaining = deadline - performance.now();
-    if (remaining <= 0) throw new Error(`bench port ${BENCH.bind}:${port} still in use after 75 seconds`);
+    if (remaining <= 0) throw new WarmRefusal(`port-${port}`);
     await delay(Math.min(250, remaining));
   }
 }
