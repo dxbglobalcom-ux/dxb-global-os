@@ -1,5 +1,4 @@
-import { clearRun } from "../../halal/fixtures/answers.ts";
-import { check, clear, screening } from "../fixtures/screened.ts";
+import { check, clear, readAndReport, screening } from "../fixtures/screened.ts";
 import { DatabaseError } from "pg";
 import { expect } from "vitest";
 import { meet } from "../../desk/fixtures/barrier.ts";
@@ -125,7 +124,7 @@ export function lastInstant(test: Step) {
         await jobState(w, job, book, "working");
         expect(await ready()).toEqual(parts.filter(id => id !== result.part));
         await skipped(w);
-        if (routed) await clearRun(w, result.run);
+        if (routed) await readAndReport(w, result.run, "clear");
         expect(await scalar(w.engine, "run_end", result.run, "done")).toBe("done");
       }
       await skipped(w);
@@ -140,7 +139,7 @@ export function lastInstant(test: Step) {
       expect(restored).toMatchObject({ answer: "taken", job, run: expect.any(String) });
       expect(remaining).toContain(restored.part);
       if (restored.part === screen) {
-        await clearRun(w, restored.run);
+        await readAndReport(w, restored.run, "clear");
         expect(await scalar(w.engine, "run_end", restored.run, "done")).toBe("done");
         expect(await ready()).toHaveLength(2);
         expect(await claim(w)).toMatchObject({ answer: "taken", job, agent: w.agent });

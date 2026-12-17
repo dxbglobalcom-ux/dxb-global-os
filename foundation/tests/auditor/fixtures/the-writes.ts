@@ -15,7 +15,7 @@
 // os.events, keeps every UPDATE, DELETE and TRUNCATE from it, before a row is touched — `where false` too; an alert is
 // kept from leaving. Jobs, parts, dependencies, engines, runs, attempts, calls, the three desk tables and
 // the four memory logs have keepers too. Piece 24 keeps book needs, deals, message sources and births.
-// Piece 25 keeps every ruling, term, screening, ruling named and answer.
+// Piece 25 keeps every ruling, term, report, named or marked ruling and answer.
 // The identities of events, desk reads, memory reads, rulings and screenings are sequences. Their owner is refused a table's statements by the kind of relation,
 // and the auditor before that, at its privilege, where the server asks the privilege first.
 import type { Client } from "pg";

@@ -21,7 +21,7 @@ declare
   letters pg_catalog.text;
   original pg_catalog.text;
   form pg_catalog.text;
-  quoted pg_catalog.bool := false;
+  stretch pg_catalog.text;
   allowed_before pg_catalog.bool;
   answered pg_catalog.bool;
   result pg_catalog.text;
@@ -96,11 +96,30 @@ begin
   select j.own into strict own_work from os.jobs j where j.id = parent;
   texts := array(select t.words from os.fn_order_texts(parent) t);
 
+  if screen_report.answer = 'refuse' then
+    -- Keep both outer blanks. A quotation cannot straddle two fields
+    -- or cut a word short. Only capital I admits either small letter.
+    -- Judge the term over the order's own letters at the first place: a
+    -- capital I of the worker's could meet two that never meet.
+    quotation := os.fn_screen_form(screen_report.quote);
+    if quotation <> '' then
+      folded := pg_catalog.translate(quotation, 'Iı', 'ii');
+      letters := pg_catalog.replace(pg_catalog.replace(pg_catalog.replace(pg_catalog.replace(
+        quotation, 'I', '#'), 'i', '[iI]'), 'ı', '[ıI]'), '#', '[Iiı]');
+      foreach original in array texts loop
+        form := os.fn_screen_form(original);
+        continue when pg_catalog.strpos(pg_catalog.translate(form, 'Iı', 'ii'), folded) = 0;
+        stretch := pg_catalog.substring(form collate pg_catalog."C", letters);
+        exit when stretch is not null;
+      end loop;
+    end if;
+  end if;
+
   -- One snapshot for the number, both sets of marks and the named
   -- version. The quote can hold a different term than the first mark.
   select m.*, r.id as named_id, r.refuses,
-         case when screen_report.answer = 'refuse' then
-           (select r.id = any(q.rulings) from os.fn_screen(array[screen_report.quote], own_work) q)
+         case when stretch is not null then
+           (select r.id = any(q.rulings) from os.fn_screen(array[stretch], own_work) q)
          end as marked_in_quote
     into strict reading
     from os.fn_screen(texts, own_work) m
@@ -119,26 +138,8 @@ begin
     raise exception 'os.screen_report: screen.say_why: explain why the marked order is clear' using errcode = 'OS001';
   end if;
 
-  if screen_report.answer = 'refuse' then
-    -- Keep both outer blanks. A quotation cannot straddle two fields
-    -- or cut a word short. Only capital I admits either small letter.
-    quotation := os.fn_screen_form(screen_report.quote);
-    if quotation <> '' then
-      folded := pg_catalog.translate(quotation, 'Iı', 'ii');
-      letters := pg_catalog.replace(pg_catalog.replace(pg_catalog.replace(pg_catalog.replace(
-        quotation, 'I', '#'), 'i', '[iI]'), 'ı', '[ıI]'), '#', '[Iiı]');
-      foreach original in array texts loop
-        form := os.fn_screen_form(original);
-        quoted := pg_catalog.strpos(form, quotation) > 0;
-        exit when quoted;
-        continue when pg_catalog.strpos(pg_catalog.translate(form, 'Iı', 'ii'), folded) = 0;
-        quoted := form collate pg_catalog."C" ~ letters;
-        exit when quoted;
-      end loop;
-    end if;
-    if not quoted then
-      raise exception 'os.screen_report: screen.not_in_order: quote whole words from one order text' using errcode = 'OS001';
-    end if;
+  if screen_report.answer = 'refuse' and stretch is null then
+    raise exception 'os.screen_report: screen.not_in_order: quote one order text from one blank or sign to the next' using errcode = 'OS001';
   end if;
 
   result := 'passed';
@@ -156,8 +157,7 @@ begin
       raise exception 'os.screen_report: screen.answered_already: the CEO has allowed this question' using errcode = 'OS001';
     end if;
     result := 'asked';
-    -- Capital I can meet two letters that cannot meet each other.
-    -- Require the named version to mark the original order as well.
+    -- The kept link of a refusal carries its mark from the whole order.
     if screen_report.answer = 'refuse' and reading.refuses and reading.marked_in_quote and
        reading.named_id = any(reading.rulings) and not allowed_before and not exists (
          select 1 from os.runs x where x.job_id = parent and x.part_id <> child

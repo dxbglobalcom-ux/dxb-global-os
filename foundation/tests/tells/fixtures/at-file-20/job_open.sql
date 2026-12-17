@@ -249,9 +249,10 @@ begin
                        value_tier, priority, due_at, status)
   values (job_open.job, job_open.company, client, job_open.job_type, pinned, job_open.came_through, giver, master,
           job_open.value_tier, 0, job_open.due_at, 'received');
-  insert into os.job_births (job_id, company_id, client_id, came_through, giver_id, job_type_id, deal_id,
+  insert into os.job_births (job_id, company_id, client_id, came_through, giver_id, job_type_id, deal_id, turn,
     source_id, use_id, channel_id, authority_id, contact_id, party_id, source_key, digest, said_at, born_at)
   values (job_open.job, job_open.company, client, job_open.came_through, giver, job_open.job_type, locked_deal,
+    case when locked_deal is not null then 1 end,
     job_open.source, job_open.use, facts.channel_id, job_open.authority, facts.contact_id, facts.party_id,
     job_open.source_key, job_open.digest, job_open.said_at, facts.at_birth);
 

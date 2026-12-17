@@ -27,7 +27,7 @@ async function countsAsTheSuperuser(): Promise<string[]> {
 // two desk entries, one input, one desk read and a memory proposal with its decision, entry and read.
 // The signed second version has one need. The type has two parts and one dependency.
 // A contact's principal gives the job on one deal through one source, all named by the birth.
-// A separate brief raises one question under the signed ruling and its term. He allows it.
+// The run reports one question, naming the signed ruling whose term marked the order. He allows it.
 // The last thirty counts pin the rows and the catalogue word.
 // Rollback restores both the session identity and the rows.
 const EMPTY_WHILE_APART = [

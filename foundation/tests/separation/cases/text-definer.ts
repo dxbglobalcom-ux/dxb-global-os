@@ -34,7 +34,7 @@ const routinesAsALineSpells = (): Promise<[string, boolean][]> =>
   );
 
 // Each EXECUTE that crosses from os to authenticated names its own definer, once.
-const HIS_DOORS = [THE_CEO_DOOR, "os.memory_decide(uuid,boolean,text)", "os.ruling_write(text,integer,text,text,boolean,text[],text[],text[])", "os.screen_decide(uuid,boolean,text)"];
+const HIS_DOORS = [THE_CEO_DOOR, "os.memory_decide(uuid,boolean,text)", "os.ruling_write(text,integer,text,text,boolean,boolean,text[],text[])", "os.screen_decide(uuid,boolean,text)"];
 export function theRealDefinerLines(step: Step): void {
   step("C3 (piece 7b §9.1) among the 57 SECURITY DEFINER routines — forty-six doors, five guards and six platform routines — the 88 routines named by grant lines include exactly four definers, os.fn_is_ceo(), os.memory_decide, os.ruling_write and os.screen_decide, each executable by authenticated and each with one definer line", COMMAND_MS, async () => {
     const grants = linesOfKind(realText(), "grant").flatMap((line) => grantOf(line) ?? []);

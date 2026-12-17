@@ -7,7 +7,7 @@ const columns = {
     "value_tier:text due_at:timestamptz? signed_at:timestamptz ends_at:timestamptz?",
   message_sources: "id:uuid channel_id:uuid name:text party_id:uuid?",
   job_births: "job_id:uuid company_id:uuid client_id:uuid? own:bool* came_through:text giver_id:uuid job_type_id:uuid " +
-    "deal_id:uuid? source_id:uuid? use_id:uuid? channel_id:uuid? authority_id:uuid? contact_id:uuid? party_id:uuid? " +
+    "deal_id:uuid? turn:int4? source_id:uuid? use_id:uuid? channel_id:uuid? authority_id:uuid? contact_id:uuid? party_id:uuid? " +
     "source_key:text digest:text? said_at:timestamptz born_at:timestamptz",
   job_type_parts: "job_type_id:uuid place:integer kind:text origin:text rule:text? mandatory:bool lane:text " +
     "cap:int4 seat_role_id:uuid? headline:text body:text",
@@ -37,7 +37,7 @@ const keys = [
   "job_births_job_own_fkey (job_id, own) REFERENCES os.jobs(id, own)",
   "job_births_job_client_fkey (job_id, client_id) REFERENCES os.jobs(id, client_id)",
   "job_births_given_fkey (job_id, came_through, giver_id, job_type_id) REFERENCES os.jobs(id, came_through, giver_id, job_type_id)",
-  "job_births_deal_key UNIQUE (deal_id)",
+  "job_births_deal_key UNIQUE (deal_id, turn)",
   "job_births_deal_fkey (deal_id, company_id, client_id, job_type_id) REFERENCES os.deals(id, company_id, client_id, job_type_id)",
   "job_births_message_source_fkey (source_id, channel_id) REFERENCES os.message_sources(id, channel_id)",
   "job_births_use_fkey (company_id, use_id) REFERENCES os.channel_uses(company_id, id)",

@@ -6,7 +6,7 @@ import { refusal, rejected, rpc } from "../../memory/fixtures/doors.ts";
 import { risky } from "../../memory/fixtures/samples.ts";
 import type { Answer } from "../../identity/fixtures/the-platform.ts";
 import { screeningFirst } from "./first.ts";
-import { writeRuling } from "./rulings.ts";
+import { writeRuling, type Term } from "./rulings.ts";
 import { still } from "./watch.ts";
 
 export const decide = (screening: string | null, allow: boolean | null = true, words: string | null = null) =>
@@ -36,8 +36,8 @@ export function worker(test: Step, title: string, body: (w: Scene) => Promise<vo
   }));
 }
 
-export async function seated(w: Scene, key = w.slug, changes: Row = {}): Promise<Seat> {
-  const { number: at, id: ruling } = await writeRuling(w.owner, key, [["quennit", "word"]], { covers: "Zevro", refuses: true });
+export async function seated(w: Scene, key = w.slug, changes: Row = {}, term: Term = ["quennit", "word"]): Promise<Seat> {
+  const { number: at, id: ruling } = await writeRuling(w.owner, key, [term], { covers: "Zevro", refuses: true });
   const job = await born(w, { ...mail(w), headline: "Venoxa", words: "Zorv", ...changes });
   const { id: part } = await one(w.reader, "select id from os.parts where job_id=$1 and rule='halal.screen'", [job]);
   return { job, part, run: await take(w, part), key, at, ruling };

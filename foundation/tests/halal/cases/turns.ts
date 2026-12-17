@@ -13,12 +13,12 @@ import { blocked } from "../fixtures/gate.ts";
 import { writeRuling } from "../fixtures/rulings.ts";
 import { watch } from "../fixtures/watch.ts";
 
-const first = (w: Scene) => ({ ...mail(w), headline: "Venoxa", words: "Quennit ziv" });
-const corrected = (w: Scene) => ({ ...mail(w), headline: "Venoxa", words: "Vora", digest: "ab".repeat(31) + "ac" });
+export const first = (w: Scene) => ({ ...mail(w), headline: "Venoxa", words: "Quennit ziv" });
+export const corrected = (w: Scene) => ({ ...mail(w), headline: "Venoxa", words: "Vora", digest: "ab".repeat(31) + "ac" });
 const refuse = { answer: "refuse", about: "Zevro", quote: "Quennit" };
-const taken = "birth.deal_has_a_job";
+export const taken = "birth.deal_has_a_job";
 
-async function observe(w: Scene, expected: [number, string, string][]) {
+export async function observe(w: Scene, expected: [number, string, string][]) {
   const { rows } = await w.reader.query(`select b.turn,j.id,j.status from os.job_births b
     join os.jobs j on j.id=b.job_id where b.deal_id=$1 order by b.turn`, [w.deal]);
   expect(rows.map(r => [r.turn, r.id, r.status])).toEqual(expected);
@@ -211,31 +211,37 @@ function concurrentRefusal(test: Step) {
 
     worker(test, "B23 An earlier correction reads a refusal after the deal wait / " + end, async w => {
       const s = await start(w);
-      const q = corrected(w);
-      await asOwner(async rival => transaction(w.owner, async () => {
-        const { pid } = await one(w.owner, "select pg_backend_pid() pid");
-        await one(w.owner, "select id from os.deals where id=$1 for no key update", [w.deal]);
-        await transaction(rival, async () => {
-          const b = await meet(w, w.owner, rival, "rollback", () => born(w, q, rival), async () => {
-            const waiter = await blocked(w, pid, "os.deals");
-            await turnDown(w, s);
-            expect(await blocked(w, pid, "os.deals")).toBe(waiter);
-            await observe(w, [[1, s.job, "cancelled"]]);
-          });
-          await observe(w, [[1, s.job, "cancelled"]]);
-          await rival.query(end);
-          if (end === "commit") {
-            await observe(w, [[1, s.job, "cancelled"], [2, b, "routed"]]);
-            await retry(w, q, "again", b);
-          } else {
-            await observe(w, [[1, s.job, "cancelled"]]);
-            const retryJob = await born(w, q);
-            await observe(w, [[1, s.job, "cancelled"], [2, retryJob, "routed"]]);
-          }
-        });
-      }));
+      await afterDealWait(w, s, end, () => turnDown(w, s));
     });
   }
+}
+
+export async function afterDealWait(w: Scene, s: Seat, end: typeof endings[number],
+  refuseWhileBlocked: () => Promise<void>) {
+  const q = corrected(w);
+  await asOwner(async rival => transaction(w.owner, async () => {
+    const { pid } = await one(w.owner, "select pg_backend_pid() pid");
+    await one(w.owner, "select id from os.deals where id=$1 for no key update", [w.deal]);
+    await transaction(rival, async () => {
+      const b = await meet(w, w.owner, rival, "rollback", () => born(w, q, rival), async () => {
+        const waiter = await blocked(w, pid, "os.deals");
+        await refuseWhileBlocked();
+        expect(await blocked(w, pid, "os.deals")).toBe(waiter);
+        await observe(w, [[1, s.job, "cancelled"]]);
+      });
+      await observe(w, [[1, s.job, "cancelled"]]);
+      await observe({ ...w, reader: rival }, [[1, s.job, "cancelled"], [2, b, "routed"]]);
+      await rival.query(end);
+      if (end === "commit") {
+        await observe(w, [[1, s.job, "cancelled"], [2, b, "routed"]]);
+        await retry(w, q, "again", b);
+      } else {
+        await observe(w, [[1, s.job, "cancelled"]]);
+        const retryJob = await born(w, q);
+        await observe(w, [[1, s.job, "cancelled"], [2, retryJob, "routed"]]);
+      }
+    });
+  }));
 }
 
 export function turns(test: Step) {

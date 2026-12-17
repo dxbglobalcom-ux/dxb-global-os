@@ -74,14 +74,17 @@ const COUNTS = `
          (select count(*) from os.book_tools where book_id = '${BOOK}' and seat_role_id = '${JOB_PARENTS.seatRole}' and tool_id = '${JOB_PARENTS.tool}'),
          (select count(*) from os.deals where id = '${DEAL}' and client_id = '${JOB_PARENTS.client}'),
          (select count(*) from os.message_sources where id = '${SOURCE}' and channel_id = '${JOB_PARENTS.channel}'),
-         (select count(*) from os.job_births where job_id = '${JOB}' and deal_id = '${DEAL}' and source_id = '${SOURCE}' and giver_id = '${GIVER}'),
+         (select count(*) from os.job_births where job_id = '${JOB}' and deal_id = '${DEAL}' and turn = 1 and source_id = '${SOURCE}' and giver_id = '${GIVER}'),
          (select count(*) from os.job_type_parts where job_type_id = '${JOB_PARENTS.jobType}' and place in (1, 2)),
          (select count(*) from os.job_type_part_needs where job_type_id = '${JOB_PARENTS.jobType}' and place = 2 and needs_place = 1),
-         (select count(*) from os.rulings where id = '${RULING}' and version = 1 and written_by = '${CEO}'),
-         (select count(*) from os.ruling_terms where ruling_id = '${RULING}' and number = 1 and effect = 'ask'),
-         (select count(*) from os.screenings where id = '${QUESTION}' and answer = 'asked' and source_id = '${SOURCE}'
+         (select count(*) from os.rulings where id = '${RULING}' and version = 1 and not refuses and written_by = '${CEO}'),
+         (select count(*) from os.ruling_terms where ruling_id = '${RULING}' and number = 1 and phrase = 'zorblat' and match = 'word'),
+         (select count(*) from os.screenings where id = '${QUESTION}' and answer = 'asked' and job_id = '${JOB}'
+            and part_id = '${FIRST}' and run_id = '${RUN}'
+            and screened_by = (select id from os.principals where agent_id = '${JOB_PARENTS.agent}')
+            and about = 'Ziv torva' and quote is null
             and ruling_at = (select number from os.rulings where id = '${RULING}')),
-         (select count(*) from os.screening_rulings where screening_id = '${QUESTION}' and ruling_id = '${RULING}' and term = 1),
+         (select count(*) from os.screening_rulings where screening_id = '${QUESTION}' and ruling_id = '${RULING}' and named and term = 1),
          (select count(*) from os.screening_answers where screening_id = '${QUESTION}' and allowed and decided_by = '${CEO}');`;
 
 export const READ_THE_KEPT_ROWS = [
@@ -101,41 +104,43 @@ export const READ_THE_KEPT_ROWS = [
     values ('${DEAL}', '${JOB_PARENTS.company}', '${JOB_PARENTS.client}', '${JOB_PARENTS.jobType}',
             'Reply', 'Every question answered', 'Compare with brief', 'normal', now());
   insert into os.message_sources (id, channel_id, name) values ('${SOURCE}', '${JOB_PARENTS.channel}', 'account');
-  insert into os.rulings (id, key, base, version, withdraws, covers, reach, written_by, written_at)
-    values ('${RULING}', 'aud-invented', 0, 1, false, 'A test ruling', 'client', '${CEO}', now());
-  insert into os.ruling_terms (ruling_id, number, phrase, match, effect)
-    values ('${RULING}', 1, 'zorblat', 'word', 'ask');
-  insert into os.screenings (id, what, answer, ruling_at, company_id, client_id, came_through, source_id,
-                             source_key, digest, screened_by, screened_at)
-    select '${QUESTION}', 'brief', 'asked', number, '${JOB_PARENTS.company}', '${JOB_PARENTS.client}', 'client',
-           '${SOURCE}', 'aud-question', repeat('c', 64), '${ENGINE}', now()
-      from os.rulings where id = '${RULING}';
-  insert into os.screening_rulings (screening_id, ruling_id, what, answer, term)
-    values ('${QUESTION}', '${RULING}', 'brief', 'asked', 1);
-  insert into os.screening_answers (screening_id, asked, allowed, decided_by, decided_at)
-    values ('${QUESTION}', 'asked', true, '${CEO}', now());
+  insert into os.rulings (id, key, base, version, withdraws, covers, reach, refuses, written_by, written_at)
+    values ('${RULING}', 'aud-invented', 0, 1, false, 'A test ruling', 'client', false, '${CEO}', now());
+  insert into os.ruling_terms (ruling_id, number, phrase, match)
+    values ('${RULING}', 1, 'zorblat', 'word');
   insert into os.jobs (id, company_id, client_id, job_type_id, book_id, came_through, giver_id, owner_id, value_tier, priority, status)
     values ('${JOB}', '${JOB_PARENTS.company}', '${JOB_PARENTS.client}', '${JOB_PARENTS.jobType}', '${BOOK}', 'client',
             '${GIVER}', '${JOB_PARENTS.principal}', 'normal', 1, 'received');
-  insert into os.job_births (job_id, company_id, client_id, came_through, giver_id, job_type_id, deal_id,
+  insert into os.job_births (job_id, company_id, client_id, came_through, giver_id, job_type_id, deal_id, turn,
                              source_id, use_id, channel_id, authority_id, contact_id, party_id, source_key, digest, said_at, born_at)
-    values ('${JOB}', '${JOB_PARENTS.company}', '${JOB_PARENTS.client}', 'client', '${GIVER}', '${JOB_PARENTS.jobType}', '${DEAL}',
+    values ('${JOB}', '${JOB_PARENTS.company}', '${JOB_PARENTS.client}', 'client', '${GIVER}', '${JOB_PARENTS.jobType}', '${DEAL}', 1,
             '${SOURCE}', '${JOB_PARENTS.use}', '${JOB_PARENTS.channel}', '${JOB_PARENTS.authority}', '${JOB_PARENTS.contact}',
             '${JOB_PARENTS.party}', 'aud-planted', repeat('a', 64), now(), now());
-  insert into os.parts (id, job_id, company_id, kind, origin, mandatory, lane, seat_role_id, agent_id, status, attempts, cap)
-    select id, '${JOB}', '${JOB_PARENTS.company}', 'work', 'own', true, 'seat', '${JOB_PARENTS.seatRole}', '${JOB_PARENTS.agent}', 'waiting', 0, 3
-      from (values ('${FIRST}'::uuid), ('${SECOND}'::uuid)) as pair(id);
+  insert into os.parts (id, job_id, company_id, kind, origin, rule, mandatory, lane, seat_role_id, agent_id, status, attempts, cap)
+    select id, '${JOB}', '${JOB_PARENTS.company}', kind, origin, rule, true, 'seat',
+           '${JOB_PARENTS.seatRole}', '${JOB_PARENTS.agent}', 'waiting', 0, 3
+      from (values ('${FIRST}'::uuid, 'check', 'class', 'halal.screen'),
+                   ('${SECOND}'::uuid, 'work', 'own', null)) as pair(id, kind, origin, rule);
   insert into os.part_dependencies (part_id, needs_id, job_id) values ('${SECOND}', '${FIRST}', '${JOB}');
   insert into os.engines (principal_id, life, looks, started_at, looked_at)
     values ('${ENGINE}', 1, 0, now(), now());
   insert into os.runs (id, job_id, part_id, number, agent_id, opened_by, life, claimed_at, renewed_at, renewed_look, ended_at, outcome)
     values ('${RUN}', '${JOB}', '${FIRST}', 1, '${JOB_PARENTS.agent}', '${ENGINE}', 1, now(), now(), 0, now(), 'outage');
+  insert into os.principals (id, kind, agent_id) values (gen_random_uuid(), 'agent', '${JOB_PARENTS.agent}');
+  insert into os.screenings (id, answer, ruling_at, job_id, part_id, run_id, about, screened_by, screened_at)
+    select '${QUESTION}', 'asked', number, '${JOB}', '${FIRST}', '${RUN}', 'Ziv torva',
+           (select id from os.principals where agent_id = '${JOB_PARENTS.agent}'), now()
+      from os.rulings where id = '${RULING}';
+  insert into os.screening_rulings (screening_id, ruling_id, answer, named, term)
+    values ('${QUESTION}', '${RULING}', 'asked', true, 1);
+  insert into os.screening_answers (screening_id, asked, allowed, decided_by, decided_at)
+    values ('${QUESTION}', 'asked', true, '${CEO}', now());
   insert into os.run_attempts (id, run_id, model_id, started_at)
     values ('${ATTEMPT}', '${RUN}', '${JOB_PARENTS.model}', now());
   insert into os.tool_calls (id, run_id, tool_id, started_at)
     values ('${CALL}', '${RUN}', '${JOB_PARENTS.tool}', now());
   insert into os.desk_entries (job_id, number, request_id, kind, part_id, actor_id, closes, headline, body, written_at)
-    values ('${JOB}', 1, 'a0d0a0d0-0000-4000-8000-000000000047', 'brief', null, '${JOB_PARENTS.principal}', false, 'Brief', 'Check the reading.', now()),
+    values ('${JOB}', 1, 'a0d0a0d0-0000-4000-8000-000000000047', 'brief', null, '${JOB_PARENTS.principal}', false, 'Brief', 'Check zorblat.', now()),
            ('${JOB}', 2, 'a0d0a0d0-0000-4000-8000-000000000048', 'spec', '${FIRST}', '${JOB_PARENTS.principal}', false, 'Spec', 'Read the brief.', now());
   insert into os.desk_inputs (job_id, spec, number, entry, why)
     values ('${JOB}', 2, 1, 1, 'Check the original request.');

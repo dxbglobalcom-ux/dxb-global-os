@@ -18,9 +18,10 @@ const grids = {
   message_sources: `select gen_random_uuid() id,gen_random_uuid() channel_id,name,party_id
     from (values('account'),('firm')) n(name)` + maybe("party_id"),
   job_births: `select gen_random_uuid() job_id,gen_random_uuid() company_id,client_id,client_id is null as own,
-    came_through,gen_random_uuid() giver_id,gen_random_uuid() job_type_id,deal_id,source_id,use_id,channel_id,
+    came_through,gen_random_uuid() giver_id,gen_random_uuid() job_type_id,deal_id,turn,source_id,use_id,channel_id,
     authority_id,contact_id,party_id,'42'::text source_key,digest,now() said_at,now() born_at
     from (values('client'),('ceo'),('clock'),('revenue'),('owner')) t(came_through)
+    cross join (values(null::int),(0),(1)) r(turn)
     cross join (values(null::text),(repeat('0',64)),('bad')) d(digest)` +
     maybe("client_id deal_id source_id use_id channel_id authority_id contact_id party_id"),
   job_type_parts: `select gen_random_uuid() job_type_id,1 place,kind,origin,rule,mandatory,

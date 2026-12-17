@@ -2,7 +2,7 @@ import { expect } from "vitest";
 import { asOwner, type Step } from "../../birth/fixtures/scene.ts";
 import { transaction } from "../../memory/fixtures/doors.ts";
 import { one } from "../../runs/fixtures/stage.ts";
-import { before, after } from "../fixtures/vanishing.ts";
+import { before, after, points } from "../fixtures/vanishing.ts";
 
 const forms: [string | null, string][] = [
   [null, ""], ["", ""], ["\n! \ufe00\u20dd😶", ""], ["   ---z\t!  a.\nr  ", " z a r "],
@@ -22,13 +22,6 @@ const forms: [string | null, string][] = [
   ["ΣΣ σς ς", " σσ σσ σ "], ["ЗОВУК", " зовук "], ["星林", " 星林 "],
   ["1２3 ١٢٣ ۱۲۳ १२३", " 123 "], ["z١v", " z v "], ["٤٥", ""],
 ];
-
-function points(text: string) {
-  return text.trim().split(/\s+/).flatMap(range => {
-    const [first, last = first] = range.split("-").map(Number);
-    return Array.from({ length: last - first + 1 }, (_, i) => first + i);
-  });
-}
 
 export function form(test: Step) {
   test("F1 Form, composition, marks, scripts and boundaries", 30_000, () => asOwner(async owner => {

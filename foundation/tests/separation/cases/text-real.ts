@@ -132,11 +132,11 @@ export function theRealTextCases(): void {
       expect(linesOfKind(realText(), "definer")).toEqual([
         "definer function os.fn_is_ceo() owner os_owner",
         "definer function os.memory_decide(uuid,boolean,text) owner os_owner",
-        "definer function os.ruling_write(text,integer,text,text,boolean,text[],text[],text[]) owner os_owner",
+        "definer function os.ruling_write(text,integer,text,text,boolean,boolean,text[],text[]) owner os_owner",
         "definer function os.screen_decide(uuid,boolean,text) owner os_owner",
       ]);
       expect(grantsOf(realText()).filter((grant) => grant.kind === "function" && grant.grantee === "authenticated").map((grant) => grant.object)).toEqual([
-        "os.fn_is_ceo()", "os.memory_decide(uuid,boolean,text)", "os.ruling_write(text,integer,text,text,boolean,text[],text[],text[])", "os.screen_decide(uuid,boolean,text)",
+        "os.fn_is_ceo()", "os.memory_decide(uuid,boolean,text)", "os.ruling_write(text,integer,text,text,boolean,boolean,text[],text[])", "os.screen_decide(uuid,boolean,text)",
       ]);
       expect(realText().split("\n").length - 1).toBe(244);
     });
@@ -200,12 +200,13 @@ export function theRealTextCases(): void {
       }
     });
 
-    it("twelve screening definers: two granted to authenticated, two to os_engine, eight to nobody else", () => {
+    it("twelve screening definers: two granted to authenticated, three to os_engine, seven to nobody else", () => {
       const grants: Readonly<Record<string, "authenticated" | "os_engine">> = {
-        "os.ruling_write(text,integer,text,text,boolean,text[],text[],text[])": "authenticated",
+        "os.ruling_write(text,integer,text,text,boolean,boolean,text[],text[])": "authenticated",
         "os.screen_decide(uuid,boolean,text)": "authenticated",
+        "os.order_read(uuid)": "os_engine",
         "os.rulings_read(uuid)": "os_engine",
-        "os.screen_report(uuid,text,bigint,text,text)": "os_engine",
+        "os.screen_report(uuid,text,bigint,text,text,text)": "os_engine",
       };
       const doors = ["os.fn_ruling_signed()", ...THE_SCREEN_DOORS];
       expect(new Set(doors).size).toBe(12);

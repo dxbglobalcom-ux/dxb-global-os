@@ -29,3 +29,10 @@ export const after = `
 119210-119213 119362-119364 121344-121398 121403-121452 121461 121476 121499-121503 121505-121519
 123184-123190 123566 123628-123631 124140-124143 125136-125142 125252-125254 125256-125258
 `;
+
+export function points(text: string) {
+  return text.trim().split(/\s+/).flatMap(range => {
+    const [first, last = first] = range.split("-").map(Number);
+    return Array.from({ length: last - first + 1 }, (_, i) => first + i);
+  });
+}

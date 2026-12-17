@@ -65,7 +65,7 @@ async function judge(w: Scene, s: Seat, args: Row, finding: Finding) {
   return id;
 }
 
-function quoted(w: Scene, s: Seat, answer: "asked" | "refused", quote = "Quennit", links: Finding["links"] = [marked(s)]) {
+export function quoted(w: Scene, s: Seat, answer: "asked" | "refused", quote = "Quennit", links: Finding["links"] = [marked(s)]) {
   return judge(w, s, { ...refusal, quote }, { answer, about, quote, links });
 }
 

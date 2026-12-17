@@ -1,10 +1,11 @@
-import { check, clear } from "../fixtures/screened.ts";
+import { decide } from "../../halal/fixtures/answers.ts";
+import { check, clear, doubt } from "../fixtures/screened.ts";
 import { expect } from "vitest";
 import { job, move, one, take } from "../../runs/fixtures/stage.ts";
 import { onlyPart, version } from "../fixtures/work.ts";
 import { transaction } from "../../memory/fixtures/doors.ts";
 import {
-  asOwner, born, client, deal, mail, order, own, put, refuse, type Row, type Scene, type Step,
+  again, asOwner, born, client, deal, mail, order, own, put, refuse, type Row, type Scene, type Step,
 } from "../fixtures/scene.ts";
 
 async function branch(w: Scene, mode: "client" | "order" | "own") {
@@ -23,7 +24,7 @@ async function branch(w: Scene, mode: "client" | "order" | "own") {
     status: "routed", status_event_id: expect.any(String), value_tier: "normal", waits_on: null,
     wake_at: null, not_after: null, due_at: null });
   const receipt = await one(w.reader, "select * from os.job_births where job_id=$1", [id]);
-  expect(receipt).toEqual({ ...common, job_id: id, deal_id: personal ? null : w.deal,
+  expect(receipt).toEqual({ ...common, job_id: id, deal_id: personal ? null : w.deal, turn: personal ? null : 1,
     contact_id: outside ? w.contact : null, party_id: outside ? w.party : null,
     authority_id: args.authority, use_id: args.use, source_id: args.source,
     channel_id: outside ? w.channel : null, digest: args.digest, source_key: args.source_key,
@@ -37,10 +38,7 @@ async function branch(w: Scene, mode: "client" | "order" | "own") {
   });
   expect(await one(w.reader, "select type,payload from os.events where job_id=$1 and id=$2", [id, row.status_event_id]))
     .toEqual({ type: "job.routed", payload: { from: "received" } });
-  expect(await one(w.reader, `select what,answer,company_id,client_id,source_key,screened_by,
-    ruling_at=(select max(number) from os.rulings) as current from os.screenings where job_id=$1`, [id]))
-    .toEqual({ what: "brief", answer: "passed", company_id: w.company, client_id: common.client_id,
-      source_key: args.source_key, screened_by: args.actor, current: true });
+  expect((await w.reader.query("select id from os.screenings where job_id=$1", [id])).rows).toEqual([]);
   const parts = await w.reader.query(`select p.id,p.rule,p.status,p.attempts,p.agent_id,d.needs_id
     from os.parts p left join os.part_dependencies d on d.part_id=p.id
     where p.job_id=$1 order by p.rule nulls last`, [id]);
@@ -187,6 +185,23 @@ export function commission(test: Step) {
     expect(await noCommission(order(w))).toStrictEqual(missing);
   });
 
+  check(test, "C6b His no after the screening run ends frees the deal for a corrected message", async w => {
+    const original = mail(w);
+    const first = await born(w, original);
+    const question = await doubt(w, first);
+    const corrected = { ...mail(w), words: "Zimor", digest: "cd".repeat(32) };
+    await refuse(w, corrected, "birth.deal_has_a_job");
+    expect(await decide(question, false, "Lovri")).toEqual({ status: 200, body: "refused" });
+    await again(w, original, first);
+    const second = await born(w, corrected);
+    expect((await w.reader.query(`select b.turn, j.id, j.status from os.job_births b
+      join os.jobs j on j.id=b.job_id where b.deal_id=$1 order by b.turn`, [w.deal])).rows).toEqual([
+      { turn: 1, id: first, status: "cancelled" }, { turn: 2, id: second, status: "routed" },
+    ]);
+    await move(w, "job", second, "cancelled");
+    await refuse(w, order(w), "birth.deal_has_a_job");
+  });
+
   check(test, "C7 Closed producers and tiers", async w => {
     for (const came_through of ["clock", "revenue", "owner"]) {
       await refuse(w, { ...own(w), came_through }, "birth.door_closed");
@@ -238,7 +253,7 @@ export function commission(test: Step) {
     const high = await deal(w, { value_tier: "valuable" });
     const existing = await job(w, { giver_id: w.ceo, value_tier: "valuable", owner_id: w.worker });
     await put(w, "job_births", { job_id: existing, job_type_id: w.type, company_id: w.company,
-      client_id: w.client, came_through: "ceo", giver_id: w.ceo, deal_id: high,
+      client_id: w.client, came_through: "ceo", giver_id: w.ceo, deal_id: high, turn: 1,
       source_key: w.id(), said_at: q.said_at, born_at: q.said_at });
     await refuse(w, { ...order(w), deal: high }, "birth.deal_has_a_job");
     await w.owner.query("update os.agents set status='suspended' where id=$1", [w.agent]);

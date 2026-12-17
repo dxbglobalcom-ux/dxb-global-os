@@ -61,7 +61,6 @@ export function whole(test: Step) {
 
   const steps = [
     ["principals", "new.kind='external'"], ["jobs", "new.status='received'"], ["job_births", "true"],
-    ["screenings", "new.what='brief' and new.answer='passed'"],
     ...["job.opened", "part.ready", "job.routed", "job.waiting"].map(type => ["events", "new.type='" + type + "'"]),
     ...["check", "work"].map(kind => ["events", "new.type='part.opened' and new.payload->>'kind'='" + kind + "'"]),
     ...[1, 2, 3, 4, 5, 6, 7].map(n => ["desk_entries", "new.number=" + n]),
@@ -85,11 +84,11 @@ export function whole(test: Step) {
         });
       const job = await born(w, q);
       expect(await one(w.reader, `select status,waits_on,
-        (select count(*)::int from os.screenings where job_id=j.id and what='brief' and answer='passed') as screened,
+        (select count(*)::int from os.screenings where job_id=j.id) as screened,
         (select count(*)::int from os.parts where job_id=j.id) as parts,
         (select count(*)::int from os.desk_entries where job_id=j.id) as entries,
         (select count(*)::int from os.part_dependencies where job_id=j.id) as edges
-        from os.jobs j where id=$1`, [job])).toEqual({ status: "waiting", waits_on: "need", screened: 1, parts: 4, entries: 7, edges: 6 });
+        from os.jobs j where id=$1`, [job])).toEqual({ status: "waiting", waits_on: "need", screened: 0, parts: 4, entries: 7, edges: 6 });
     });
   }
 

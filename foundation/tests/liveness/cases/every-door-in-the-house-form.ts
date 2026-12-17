@@ -97,7 +97,7 @@ const THE_REAL_CHAINS_DOORS = [
   "os.fn_memory_last(uuid,uuid,text,text): in the house form",
   "os.fn_moved(): in the house form",
   "os.fn_needs_unmet(uuid): in the house form",
-  "os.fn_order_screened(uuid,uuid,text,uuid,text,uuid,uuid,text,text,text,text,text,text,text,text[]): in the house form",
+  "os.fn_order_texts(uuid): in the house form",
   "os.fn_part_open(uuid,uuid,uuid,text,text,text,text,boolean,text,uuid,uuid,integer,uuid[],uuid[]): in the house form",
   "os.fn_ruling_signed(): in the house form",
   "os.fn_rulings_in_force(): in the house form",
@@ -105,7 +105,6 @@ const THE_REAL_CHAINS_DOORS = [
   "os.fn_run_over(uuid,text): in the house form",
   "os.fn_screen(text[],boolean): in the house form",
   "os.fn_screen_form(text): in the house form",
-  "os.fn_screen_keep(text,text,bigint,uuid,uuid,uuid,uuid,uuid,text,uuid,text,text,uuid,text,uuid,uuid[],integer[]): in the house form",
   "os.job_open(uuid,uuid,text,uuid,uuid,uuid,uuid,uuid,uuid,text,text,timestamp with time zone,text,text,text,text,text,text,timestamp with time zone,text,text[]): in the house form",
   "os.job_transition(uuid,text,uuid,text,uuid): in the house form",
   "os.liveness_beat(): in the house form",
@@ -113,14 +112,15 @@ const THE_REAL_CHAINS_DOORS = [
   "os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer): in the house form",
   "os.memory_recall(uuid,text,text,text): in the house form",
   "os.needs_sweep(): in the house form",
+  "os.order_read(uuid): in the house form",
   "os.part_transition(uuid,text,uuid,uuid): in the house form",
-  "os.ruling_write(text,integer,text,text,boolean,text[],text[],text[]): in the house form",
+  "os.ruling_write(text,integer,text,text,boolean,boolean,text[],text[]): in the house form",
   "os.rulings_read(uuid): in the house form",
   "os.run_claim(text,bigint): in the house form",
   "os.run_end(uuid,text): in the house form",
   "os.run_renew(uuid): in the house form",
   "os.screen_decide(uuid,boolean,text): in the house form",
-  "os.screen_report(uuid,text,bigint,text,text): in the house form",
+  "os.screen_report(uuid,text,bigint,text,text,text): in the house form",
 ];
 
 /** A planted function's head and body in the house form: a definer, its search path fixed as the rule says. */
@@ -186,7 +186,7 @@ const THE_VERDICTS_WITH_THE_PLANTED = [
   "os.fn_memory_last(uuid,uuid,text,text): in the house form",
   "os.fn_moved(): in the house form",
   "os.fn_needs_unmet(uuid): in the house form",
-  "os.fn_order_screened(uuid,uuid,text,uuid,text,uuid,uuid,text,text,text,text,text,text,text,text[]): in the house form",
+  "os.fn_order_texts(uuid): in the house form",
   "os.fn_part_open(uuid,uuid,uuid,text,text,text,text,boolean,text,uuid,uuid,integer,uuid[],uuid[]): in the house form",
   "os.fn_ruling_signed(): in the house form",
   "os.fn_rulings_in_force(): in the house form",
@@ -194,7 +194,6 @@ const THE_VERDICTS_WITH_THE_PLANTED = [
   "os.fn_run_over(uuid,text): in the house form",
   "os.fn_screen(text[],boolean): in the house form",
   "os.fn_screen_form(text): in the house form",
-  "os.fn_screen_keep(text,text,bigint,uuid,uuid,uuid,uuid,uuid,text,uuid,text,text,uuid,text,uuid,uuid[],integer[]): in the house form",
   "os.job_open(uuid,uuid,text,uuid,uuid,uuid,uuid,uuid,uuid,text,text,timestamp with time zone,text,text,text,text,text,text,timestamp with time zone,text,text[]): in the house form",
   "os.job_transition(uuid,text,uuid,text,uuid): in the house form",
   "os.liveness_beat(): in the house form",
@@ -202,6 +201,7 @@ const THE_VERDICTS_WITH_THE_PLANTED = [
   "os.memory_propose(uuid,uuid,text,text,integer,boolean,text,text,text,integer): in the house form",
   "os.memory_recall(uuid,text,text,text): in the house form",
   "os.needs_sweep(): in the house form",
+  "os.order_read(uuid): in the house form",
   "os.part_transition(uuid,text,uuid,uuid): in the house form",
   "os.planted_any(anyelement): a login may call it, and argument 1 is anyelement",
   "os.planted_born_open(): PUBLIC may execute it",
@@ -218,13 +218,13 @@ const THE_VERDICTS_WITH_THE_PLANTED = [
   "os.planted_regclasses(regclass[]): a login may call it, and argument 1 is regclass[] (over regclass)",
   "os.planted_temp_first(): its setting search_path=pg_catalog is not search_path=pg_catalog, pg_temp",
   "os.planted_two_settings(): in the house form",
-  "os.ruling_write(text,integer,text,text,boolean,text[],text[],text[]): in the house form",
+  "os.ruling_write(text,integer,text,text,boolean,boolean,text[],text[]): in the house form",
   "os.rulings_read(uuid): in the house form",
   "os.run_claim(text,bigint): in the house form",
   "os.run_end(uuid,text): in the house form",
   "os.run_renew(uuid): in the house form",
   "os.screen_decide(uuid,boolean,text): in the house form",
-  "os.screen_report(uuid,text,bigint,text,text): in the house form",
+  "os.screen_report(uuid,text,bigint,text,text,text): in the house form",
 ];
 
 /** The judgement with PLANTED made by the owner of os in a transaction of the installer's, rolled back whatever happens. */
@@ -245,7 +245,7 @@ export function everyDoorInTheHouseForm(aCase: Step): void {
     expect(await onTheInstance(doorsJudged)).toEqual(THE_REAL_CHAINS_DOORS);
   });
 
-  aCase("Custom plans on the claim, both large desk reads and both screening message lookups", LOOK_MS, async () => {
+  aCase("Custom plans on the claim and both large desk reads", LOOK_MS, async () => {
     const settings = await onTheInstance((client) => columnOf(client, `
       select p.oid::pg_catalog.regprocedure::text || ' ' || setting
         from pg_catalog.pg_proc p cross join lateral pg_catalog.unnest(p.proconfig) setting
@@ -255,9 +255,7 @@ export function everyDoorInTheHouseForm(aCase: Step): void {
     expect(settings).toEqual([
       "os.desk_headlines(uuid,text,integer) plan_cache_mode=force_custom_plan",
       "os.desk_read(uuid,integer) plan_cache_mode=force_custom_plan",
-      "os.fn_order_screened(uuid,uuid,text,uuid,text,uuid,uuid,text,text,text,text,text,text,text,text[]) plan_cache_mode=force_custom_plan",
       "os.run_claim(text,bigint) plan_cache_mode=force_custom_plan",
-      "os.screen_decide(uuid,boolean,text) plan_cache_mode=force_custom_plan",
     ]);
   });
 

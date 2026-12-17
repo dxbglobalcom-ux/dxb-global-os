@@ -11,7 +11,7 @@ export const decisionProbe = ({ bearer, apikey, headers }: Caller): Request => (
 // A missing key or question makes a successful write impossible.
 const rulingProbe = ({ bearer, apikey, headers }: Caller): Request => ({
   method: "POST", path: "/rest/v1/rpc/ruling_write", bearer, apikey, headers,
-  body: { key: null, base: 0, covers: "Qenlu", reach: "all", withdraws: false, phrases: null, matches: null, effects: null },
+  body: { key: null, base: 0, covers: "Qenlu", reach: "all", refuses: false, withdraws: false, phrases: null, matches: null },
 });
 
 const answerProbe = ({ bearer, apikey, headers }: Caller): Request => ({

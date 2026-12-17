@@ -102,8 +102,8 @@ role reads the catalogue.
   files run, the functions are whatever stood before the run.
 - **Between a schema file and its functions pass the services are stopped** — by whoever runs the upgrade; the chain
   stops nothing. The file commits in its own transaction and the pass follows in another, or not at all where it fails;
-  in that gap the old functions serve the new tables. Over `0021` the old `os.job_open` would bear a job with no
-  screening part and no row of its screening, and no later run looks again: the file stands applied. And no one order
+  in that gap the old functions serve the new tables. Over `0021` the old `os.job_open` would bear a job whose
+  type need not begin with the screening part, and no later run looks again: the file stands applied. And no one order
   of locks agrees with every door: `0021` locks `os.jobs` and then changes `os.desk_entries`, while `os.job_open` reads
   `os.desk_entries` (its look-up of an order already born) before `os.jobs`, so a birth and the file wait in a circle
   and the server fails one of them whole (the code's audit, `work/jobs/20261117-temel/stage-1/piece-25/build-audit/`).
@@ -178,15 +178,15 @@ role reads the catalogue.
   term on a withdrawal, each `23001`. A version's list of terms is closed when it is written, an empty one too.
 - **The screen's five tables** (`0021`) are kept whole, every key ON DELETE RESTRICT. A key onto a composite unique key
   carries what its row must agree with, and only columns a kept row never changes: an answer names a screening and its
-  `asked` (`screening_answers_screening_fkey` onto `screenings_answer_key`), so only a question is answered; an `allowed`
-  row names the question it follows the same way (`screenings_follows_fkey`, `asked` generated); a screening's ruling
-  carries the screening's `what` and `answer` (`screening_rulings_screening_fkey` onto `screenings_kind_key`) and a term's
-  number exactly for a `brief` (`screening_rulings_term_fkey`, `screening_rulings_term_check`); a ruling's earlier version
-  is named by `(key, before)`, `before` generated. `screenings_shape_check` alone says which columns a row of each `what`
-  gives. **What the rows do not hold is the doors'**, each with its case, and the files read: that the writer of a ruling
-  or an answer is the CEO; that a `brief` names its rulings where it refuses or asks; that a birth has its row; that an
-  `allowed` row rests on his yes to that very subject; that nothing is added to a screening later; and that no error is
-  raised at a key of `os.ruling_terms`, whose detail would print a phrase to the owner.
+  `asked` (`screening_answers_screening_fkey` onto `screenings_answer_key`), so only a question is answered; a screening's
+  ruling carries the screening's `answer` the same way, and a term's number where it was marked
+  (`screening_rulings_term_fkey`); a ruling's earlier version is named by `(key, before)`, `before` generated.
+  `screening_rulings_shape_check` alone says what a link holds: it is named or marked, under `passed` none is named,
+  under `refused` every one is marked. **What the rows do not hold is the doors'**, each with its case, and the files
+  read: that the writer of a ruling or an answer is the CEO; that a ruling that refuses says `refuses`; that the quotation
+  stands in the order and a term of the named ruling in that place; that a marked order found clear has its reason; that
+  `refused` names a ruling; that nothing is added to a screening later; and that no error is raised at a key of
+  `os.ruling_terms`, whose detail would print a phrase to the owner.
 - **A part works under a run** (since `0017`). In a job that has not ended, a part is `working` exactly while it
   has an open run, and it has one at most (`runs_one_open_idx`): `os.part_transition` refuses a move to `working`
   that does not name it (`part.no_open_run`) and a move out of `working` while it is open (`part.run_open`) — who
@@ -199,16 +199,24 @@ role reads the catalogue.
   opening, so no circle can close; a locked case reads the real files for it (`foundation/tests/birth/without-the-bench.test.ts`).
   A job is held by a need where its book lacks a tool and a part of it is open: the move into `working` and every claim
   ask it (`job.need_unmet`).
-- **No job is born unscreened, and the screen is written in one place** (since `0021`). `os.job_open` calls
-  `os.fn_order_screened` after every other refusal and before its first insert; only `os.fn_screen_keep` writes
-  `os.screenings` and `os.screening_rulings`, and only `os.fn_order_screened`, `os.job_open` and `os.screen_report` call
-  it; only `os.ruling_write` writes `os.rulings` and `os.ruling_terms`, only `os.screen_decide` `os.screening_answers`; and
-  `os.ruling_terms` is read by `os.fn_screen`, `os.ruling_write` and the guard alone. A locked case reads the real files
-  for it (`foundation/tests/halal/without-the-bench.test.ts`). Every job begins with a screening part, the type's first
-  row (`birth.no_screening`), and `os.fn_part_open` makes every other part of the job need it, whoever opens it and when;
-  that part ends `done` only after its latest run has reported (`part.not_screened`) and never `failed`
-  (`part.screen_cannot_fail`). A wait on `ruling` begins with an open question (`job.no_question`) and ends only when he has
-  allowed every question of the job (`job.ruling_open`; `os.needs_sweep` resumes it then).
+- **No work is done on an order that has not been read, and the screen is written in one place** (since `0021`). A job is
+  born first; its first part reads the order. Every type begins with the screening part, its first row
+  (`birth.no_screening`), and `os.fn_part_open` makes every other part of the job need it, whoever opens it and when; that
+  part ends `done` only after its latest run has reported (`part.not_screened`) and never `failed`
+  (`part.screen_cannot_fail`). Where no ruling of his reaches a job, none is born (`birth.no_rulings`). Its worker takes
+  the order from `os.order_read`, first editions, whole, and nothing else of the desk. **A term is a mark and no
+  verdict**: an order is refused only where his ruling says `refuses`, the worker quotes the sentence that asks for it, a
+  term of that very ruling stands in the quoted place, he has allowed no question of the job and no other part ever had a
+  run; a `refuse` that lacks one becomes a question to him. Only `os.screen_report` writes `os.screenings` and
+  `os.screening_rulings`, only `os.ruling_write` `os.rulings` and `os.ruling_terms`, only `os.screen_decide`
+  `os.screening_answers`; and `os.ruling_terms` is read by `os.fn_screen`, `os.ruling_write` and the guard alone. A locked
+  case reads the real files for it (`foundation/tests/halal/without-the-bench.test.ts`). A wait on `ruling` begins with an
+  open question (`job.no_question`) and ends only when he has allowed every question of the job (`job.ruling_open`;
+  `os.needs_sweep` resumes it then).
+- **A signed deal bears one job at a time** (since `0021`; `os.job_births.turn`, unique with the deal). Another only where
+  the screen ended every earlier one before any work: cancelled, with a `refused` report or a no of his, and no part but
+  the screening one ever run. `os.job_open` judges all of them in one statement under the deal's lock. The same message is
+  the same job for ever, a refused one too.
 - **A refusal of the law** is SQLSTATE `OS001`, its message the door's name, then the rule's name (`os.part_transition:
   part.result_in_use: …`), then words that hold no value of a row. A call that is no question stays `22023`.
 - **A key onto a table that carries `os.fn_fixed` is ON DELETE RESTRICT** — under NO ACTION a row something names
@@ -250,8 +258,7 @@ role reads the catalogue.
   `set lock_timeout` clause (`os.run_claim`, one second), which gives the caller its own back; a `set_config` in the
   body would stay with the caller's transaction. A door a long-lived session calls, holding a statement whose best plan
   hangs on its arguments, says `set plan_cache_mode = force_custom_plan` (`os.run_claim`, `os.desk_read`,
-  `os.desk_headlines`; since `0021` `os.screen_decide` and `os.fn_order_screened`, whose look-up of a message is planned
-  for its own source, an empty one too): with the plan PostgreSQL keeps after a few calls in one session, an empty lane's claim cost 19 milliseconds in
+  `os.desk_headlines`): with the plan PostgreSQL keeps after a few calls in one session, an empty lane's claim cost 19 milliseconds in
   the place of 0.5, and a slice of a desk of 200,000 entries ran past a minute, the job's row held, in the place of
   about 230 milliseconds (measured, `work/jobs/20261117-temel/stage-1/piece-24/evidence/SCALE-report.md`). The one exception is `os.fn_actor()`, whose work
   is to read what the platform set for the session — `role` and `request.jwt.claims` — and which believes them only
@@ -275,13 +282,13 @@ role reads the catalogue.
 - **A door of the desk takes the job's row first, the reading ones too** (since `0018`), so the desk stands still from
   the question to the commit. It reads the run's job and its opener without a lock, two facts that never change, and
   refuses another service's run there: a call with no right to a job neither waits for its row nor holds it. A door that
-  later takes a job by a run does the same (`os.rulings_read`, `os.screen_report`; `os.run_end` is older and does not yet).
+  later takes a job by a run does the same (`os.order_read`, `os.rulings_read`, `os.screen_report`; `os.run_end` is older and does not yet).
 - **A row is named by its number on its own desk, never by an id of the whole system**: `os.desk_entries` is keyed
   `(job_id, number)`, every look-up carries the run's own job, and what another desk has is answered with the words for what does
   not exist. What is in force is read from the record — no newer row replaces it and it does not close — and stored nowhere.
   Since `0021` eleven kinds: `terms`, what the holding holds itself to, and `card`, what is remembered of the client, are
   written like the brief with no run, by the birth alone, one of each that replaces nothing (`0020`); `answer`, his answers
-  to the screen's questions, has no run either and is written by `os.screen_decide` and by a birth that rests on his yes,
+  to the screen's questions, has no run either and is written by `os.screen_decide`
   and by nobody else — one stands at a time, a later one replacing it (`desk_entries_one_answer_idx`).
 - **Whose a row is, is compared in one place.** Every reading of memory stands on `os.fn_memory_last` (since `0019`): company equal, client equal or both
   absent, in the null-safe way. No door takes a client or a company as an argument: the run's job says it. A column `scope_id`, the client or else
@@ -298,34 +305,34 @@ role reads the catalogue.
 - **The order of locks goes on**: after the run's, a proposal's, then a client's or a company's; `os.memory_decide` alone takes these two.
   Before a job's: a message source's or the CEO's principal's, then a deal's; `os.job_open` alone takes them, and the job
   it takes after them is the one it made. Before those, a question's (since `0021`): `os.screen_decide` takes the
-  screening's row, then its job's, or where it has none the message's own lock, as the birth takes it — the source's row,
-  or his principal's; a birth touches a question's row by a key's share alone, so the two never wait for each other.
-  `os.ruling_write` takes his principal's row alone, so that his rulings stand in one order; `os.rulings_read` and
+  screening's row, then its job's, then his principal's by a key's share, so that a sign-in being taken from him is
+  waited for there and not at the key of the answer. `os.ruling_write` takes his principal's row alone, so that his
+  rulings stand in one order; `os.order_read`, `os.rulings_read` and
   `os.screen_report` take the job's, then the run's, as the desk does.
 - **Facts that must belong together are read in one statement**, after the last lock: two statements can each see
   another commit. `os.job_open` judges the authority, the use, the deal and its own clock from one reading, and the
   type's master, book, parts and needs from another. A STABLE function's statements all see the snapshot of the
   statement that called it: `os.fn_screen` reads the highest number of `os.rulings`, the rulings in force and their
-  terms so; `os.screen_report` reads the rulings that reach a job and that number in one statement.
+  terms so; `os.screen_report` reads that number, the marks of the order and of the quoted place, and the ruling named in one statement.
 - **A list asked of many rows is a hashed `not in` or `exists`**, never an array compared one by one (`os.run_claim`,
   `os.needs_sweep` over `os.fn_needs_unmet`): as an array, 999 old lacking rows made an idle sweep fifteen times slower
   (measured, `work/jobs/20261117-temel/stage-1/piece-24/evidence/SCALE-report.md`).
 - **A column an index serves is never compared by `is not distinct from`**: PostgreSQL 17 takes it as no index
   condition, and the look-up reads every row the index's other columns leave, among the rows of all the years (the code's
   audit, piece 25). It is spelled `(c = x or (c is null and x is null))`, and a door a long-lived session calls plans
-  it for each call (`plan_cache_mode`, above): `os.fn_order_screened` and `os.screen_decide` over
-  `screenings_message_idx`, whose second column is the source, empty on every road but a client's.
+  it for each call (`plan_cache_mode`, above). No door has such a look-up today.
 - **No text that can be long enters a sort or a materialized step**: the walk carries its length, the row handed is read by its key
   (`os.desk_read`; measured, `work/jobs/20261117-temel/stage-1/piece-22/evidence/scale.md`).
 - **A matcher of words against a list** (`os.fn_screen`, since `0021`; the rule of whoever writes one like it). No text
   passes through a recursion, a sort or a join: each text's form is made once a call and held in a variable, and what a
-  statement carries beside it is ids and numbers. No work done at a place grows with the text: what a place asks of the
-  text — where its word ends, how far one `clear` that begins at or before it reaches — is laid out once a call, in one
-  pass, and read at the place in one step, so the cost grows with the text and the terms and never with the square of
-  the text. A test that can only miss goes first (a search with the letters that differ folded), the exact pattern only
+  statement carries beside it is ids and numbers. The cost grows with the text and the terms and never with the square of
+  the text. **`normalize` is handed no long run of marks**: it sorts the marks of one letter in time that grows with their
+  square, and no cancel, limit or terminate reaches it (measured: 2 × 40,000 marks held the server 34 seconds under a
+  limit of half a second); `os.fn_screen_form` cuts such a run after its thirtieth, and so does whoever normalizes a
+  giver's words. A test that can only miss goes first (a search with the letters that differ folded), the exact pattern only
   where it found something; and a pattern made from words holds what the form leaves — letters, digits, blanks — and the
   classes the door writes itself, never an operator a phrase brought. Measured: in one recursive statement, 20 rulings of 1,000
-  terms, 100 of each a `clear`, over a text of 200,000 characters wrote 820 megabytes of temporary files in one call
+  terms over a text of 200,000 characters wrote 820 megabytes of temporary files in one call
   (`work/jobs/20261117-temel/stage-1/piece-25/evidence/BENCH-report.md`).
 - **The wake is `NOTIFY os_wake`**, the bare statement — never `pg_notify()`, which is refused where PUBLIC's
   EXECUTE is taken — and never inside a block that catches an error, whose rollback takes the notice with it. It
@@ -360,14 +367,14 @@ From the files, and from the catalogue of a fresh instance read 2026-12-08 (Post
 | Role | What it is | What it holds |
 |---|---|---|
 | `os_owner` | no login, no attribute, member of nothing | owns `os`, `os_clock` and all that stands in them. Outside them: INSERT on `realtime.messages`, granted by that table's owner, under two INSERT policies that name it — nothing else. Its default privileges give PUBLIC no EXECUTE and no USAGE on a type. |
-| `os_engine` | login | USAGE on `os`; EXECUTE on `os.liveness_beat()`, on `os.fn_actor()` and on the nine doors of runs — `engine_start()`, `engine_sweep(bigint)`, `run_claim(text, bigint)`, `run_renew(uuid)`, `run_end(uuid, text)`, `attempt_start(uuid, uuid, uuid)`, `attempt_end(uuid, text, text, bigint, bigint, bigint, bigint, numeric, text)`, `call_start(uuid, uuid)`, `call_end(uuid, text, text)` — and the four of the desk — `desk_write(uuid, uuid, text, uuid, text, text, integer, boolean, integer[], text[], text[])`, `desk_read(uuid, integer)`, `desk_headlines(uuid, text, integer)`, `desk_open(uuid, integer)` — and the two of memory — `memory_propose(uuid, uuid, text, text, integer, boolean, text, text, text, integer)`, `memory_recall(uuid, text, text, text)` — and the one of the birth, `needs_sweep()` — and the two of the screen — `rulings_read(uuid)`, `screen_report(uuid, text, bigint, text, text)`; and eighteen rights in `os_clock`: USAGE on the schema · `version` SELECT, UPDATE of `cron_on` and of `flow_on` · `queue` SELECT, INSERT, UPDATE · `schedule` SELECT · `job_common` SELECT, INSERT, UPDATE, DELETE · `job` SELECT, INSERT, UPDATE · `job_dependency` SELECT, DELETE · EXECUTE on `create_queue(text, jsonb)` |
+| `os_engine` | login | USAGE on `os`; EXECUTE on `os.liveness_beat()`, on `os.fn_actor()` and on the nine doors of runs — `engine_start()`, `engine_sweep(bigint)`, `run_claim(text, bigint)`, `run_renew(uuid)`, `run_end(uuid, text)`, `attempt_start(uuid, uuid, uuid)`, `attempt_end(uuid, text, text, bigint, bigint, bigint, bigint, numeric, text)`, `call_start(uuid, uuid)`, `call_end(uuid, text, text)` — and the four of the desk — `desk_write(uuid, uuid, text, uuid, text, text, integer, boolean, integer[], text[], text[])`, `desk_read(uuid, integer)`, `desk_headlines(uuid, text, integer)`, `desk_open(uuid, integer)` — and the two of memory — `memory_propose(uuid, uuid, text, text, integer, boolean, text, text, text, integer)`, `memory_recall(uuid, text, text, text)` — and the one of the birth, `needs_sweep()` — and the three of the screen — `order_read(uuid)`, `rulings_read(uuid)`, `screen_report(uuid, text, bigint, text, text, text)`; and eighteen rights in `os_clock`: USAGE on the schema · `version` SELECT, UPDATE of `cron_on` and of `flow_on` · `queue` SELECT, INSERT, UPDATE · `schedule` SELECT · `job_common` SELECT, INSERT, UPDATE, DELETE · `job` SELECT, INSERT, UPDATE · `job_dependency` SELECT, DELETE · EXECUTE on `create_queue(text, jsonb)` |
 | `os_executor`, `os_intake` | logins | USAGE on `os`; EXECUTE on `os.liveness_beat()` and on `os.fn_actor()` |
 | `os_reader` | login | nothing |
-| `authenticated` | the platform's role of every signed-in client — not a chain role | USAGE on `os`; EXECUTE on `os.fn_is_ceo()`, since `0019` on `os.memory_decide(uuid, boolean, text)`, and since `0021` on `os.ruling_write(text, integer, text, text, boolean, text[], text[], text[])` and `os.screen_decide(uuid, boolean, text)`; no table, no view, no other door. `anon` and `service_role` hold nothing and are refused at the schema. The installer is a member of `authenticated` with INHERIT and so holds the same EXECUTE: as itself it is answered `false`. |
+| `authenticated` | the platform's role of every signed-in client — not a chain role | USAGE on `os`; EXECUTE on `os.fn_is_ceo()`, since `0019` on `os.memory_decide(uuid, boolean, text)`, and since `0021` on `os.ruling_write(text, integer, text, text, boolean, boolean, text[], text[])` and `os.screen_decide(uuid, boolean, text)`; no table, no view, no other door. `anon` and `service_role` hold nothing and are refused at the schema. The installer is a member of `authenticated` with INHERIT and so holds the same EXECUTE: as itself it is answered `false`. |
 
 The four logins have no attribute but LOGIN and are members of nothing. No login is granted a table of `os`: a
 table is reached through a door. The doors of doors — `os.broadcast(text, text, jsonb)`, `os.fn_look`,
-`os.fn_event`, `os.job_transition`, `os.part_transition`, `os.fn_run_may_act`, `os.fn_run_over`, `os.fn_desk_write`, `os.fn_memory_last`, `os.fn_memory_in_force`, `os.fn_looks_secret`, `os.job_open`, `os.fn_part_open`, `os.fn_needs_unmet`, `os.fn_client_card`, `os.fn_screen_form`, `os.fn_rulings_in_force`, `os.fn_screen`, `os.fn_answers`, `os.fn_order_screened`, `os.fn_screen_keep`, `os.fn_first_parts` — twenty-two — are granted to no
+`os.fn_event`, `os.job_transition`, `os.part_transition`, `os.fn_run_may_act`, `os.fn_run_over`, `os.fn_desk_write`, `os.fn_memory_last`, `os.fn_memory_in_force`, `os.fn_looks_secret`, `os.job_open`, `os.fn_part_open`, `os.fn_needs_unmet`, `os.fn_client_card`, `os.fn_screen_form`, `os.fn_rulings_in_force`, `os.fn_screen`, `os.fn_answers`, `os.fn_order_texts`, `os.fn_first_parts` — twenty-one — are granted to no
 one; doors call them, and the doors that will call `os.job_open` answer for who spoke. The five guards are granted to no one either. A service reaches only the runs it opened (`run.not_yours`); two runners under one login are
 one principal to the database. Each of the four logins has a row in `os.principals`. `os.fn_actor()` answers a session's principal, or NULL: on a
 session of one of the platform's two logins — the data API's (`authenticator`) and the broadcast service's
@@ -538,10 +545,9 @@ says a secret is never written), the extensions with their versions and schemas,
    `desk_entries_body_check` and `desk_reads_shape_check` (`0018` made them, `0020` said them again): a file that adds a
    kind of desk entry or a section of a slice starts from `0021`'s text, adds the kind's own one-of-a-job index where one
    stands at a time, and moves the lists of `os.fn_desk_write`, `os.desk_read` and `os.desk_headlines` with it —
-   `desk_reads_shape_check` names the sections `os.desk_headlines` takes. A file that gives `os.screenings` another
-   `what` says again `screenings_what_check`, `screenings_shape_check` — which alone says what each `what` gives — and
-   `screening_rulings_term_check`, and weighs `screenings_run_key`, one row a run; one that lets an answer rest on no
-   question says again `screenings_shape_check` and `screenings_follows_fkey`. A value that is a transaction's number (`signed_in`) is never
+   `desk_reads_shape_check` names the sections `os.desk_headlines` takes. A file that gives `os.screenings` another subject than
+   the order (27) brings the column that names it, weighs `screenings_run_key`, one row a run, and says again what today
+   means the order by "a question of the job". A value that is a transaction's number (`signed_in`) is never
    written into a text: a case compares it with its own transaction's `pg_current_xact_id()`, and over a delivered root
    with the number of the transaction that applied the file. A case that
    reads "the tables this piece's files made" is bounded on both sides, by its first and its last file, so that a

@@ -39,7 +39,7 @@ const THE_SIGNED_IN_ROLE: Outside = { login: "authenticator", as: "authenticated
 const PERMITTED_TO_THE_SIGNED_IN_ROLE = [
   "call os.fn_is_ceo()",
   "call os.memory_decide(uuid, boolean, text)",
-  "call os.ruling_write(text, integer, text, text, boolean, text[], text[], text[])",
+  "call os.ruling_write(text, integer, text, text, boolean, boolean, text[], text[])",
   "call os.screen_decide(uuid, boolean, text)",
 ];
 
@@ -118,7 +118,7 @@ export function theOtherDirection(step: Step): void {
       expect(await valueOf(client, "select os.fn_is_ceo()::pg_catalog.text"), name).toBe("false");
       expect(await answersTo(client, [
         FORMS.call("os.memory_decide", ["uuid", "boolean", "text"]),
-        FORMS.call("os.ruling_write", ["text", "integer", "text", "text", "boolean", "text[]", "text[]", "text[]"]),
+        FORMS.call("os.ruling_write", ["text", "integer", "text", "text", "boolean", "boolean", "text[]", "text[]"]),
         FORMS.call("os.screen_decide", ["uuid", "boolean", "text"]),
       ]), name).toEqual([
         "42501 os.memory_decide: only the CEO may decide",

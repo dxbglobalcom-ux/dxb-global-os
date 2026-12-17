@@ -1,4 +1,5 @@
 import { expect } from "vitest";
+import { reportOrder } from "../../birth/fixtures/screened.ts";
 import { writeRuling } from "../../halal/fixtures/rulings.ts";
 import { rpc } from "../../memory/fixtures/doors.ts";
 import { engine, one, scalar } from "../../runs/fixtures/stage.ts";
@@ -35,6 +36,12 @@ async function waiting(w: Work, before: RecordOfWork, job: string, part: string,
 // The actual engine reads and reports, and only his signed-in answer lifts the hold.
 export async function screen(w: Work, job: string, answer: "clear" | "doubt") {
   await writeRuling(w.owner, w.slug);
+  // Staged jobs bypass birth. Give the worker its two original entries through the same desk door.
+  const terms = { output: "Vora", done: "Luma", measure: "Quen" };
+  for (const [kind, body] of [["brief", "Ziv torva"], ["terms", JSON.stringify(terms)]]) {
+    await scalar(w.owner, "fn_desk_write", job, null, null, w.giver, w.id(), kind, null,
+      "Ziv", body, null, false, null, null, null);
+  }
   const check = await part(w, job, { kind: "check", origin: "class", rule: "halal.screen",
     seat_role_id: w.otherSeat, agent_id: w.otherAgent });
   await reachPart(w, check, "working");
@@ -46,7 +53,7 @@ export async function screen(w: Work, job: string, answer: "clear" | "doubt") {
     const { rows } = await c.query("select * from os.rulings_read($1) where key=$2", [run, w.slug]);
     expect(rows).toHaveLength(1);
     const doubt = answer === "doubt";
-    expect(await scalar(c, "screen_report", run, answer, rows[0].ruling_at, null, doubt ? "Ziv torva" : null))
+    expect(await reportOrder(c, run, answer, rows[0].ruling_at))
       .toBe(doubt ? "asked" : "passed");
   });
   const id = answer === "doubt" ? await waiting(w, before, job, check, run, actor) : null;

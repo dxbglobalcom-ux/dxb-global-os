@@ -1,5 +1,6 @@
 import { expect } from "vitest";
-import { clearRun, question } from "../../halal/fixtures/answers.ts";
+import type { Client } from "pg";
+import { question } from "../../halal/fixtures/answers.ts";
 import { ready } from "../../halal/fixtures/first.ts";
 import { call, one, scalar, take } from "../../runs/fixtures/stage.ts";
 import { scene as plain, type Scene, type Step } from "./scene.ts";
@@ -28,18 +29,29 @@ export async function screening(w: Scene, job: string) {
   return id as string;
 }
 
+// The mandatory texts precede the optional budget and assumptions.
+export async function reportOrder(c: Client, run: string, answer: "clear" | "doubt", rulingAt: string) {
+  const { rows } = await c.query(...call("order_read", run));
+  expect(rows.slice(0, 5).map(r => r.name)).toEqual(["headline", "words", "output", "done", "measure"]);
+  return scalar(c, "screen_report", run, answer, rulingAt, null, answer === "doubt" ? "Ziv torva" : null, null);
+}
+
+export async function readAndReport(w: Scene, run: string, answer: "clear" | "doubt") {
+  const { ruling_at } = await one(w.engine, ...call("rulings_read", run));
+  expect(await reportOrder(w.engine, run, answer, ruling_at)).toBe(answer === "clear" ? "passed" : "asked");
+}
+
 export async function clear(w: Scene, job: string) {
   const part = await screening(w, job);
   const run = await take(w, part);
-  await clearRun(w, run);
+  await readAndReport(w, run, "clear");
   expect(await scalar(w.engine, "run_end", run, "done")).toBe("done");
   return part;
 }
 
 export async function doubt(w: Scene, job: string) {
   const run = await take(w, await screening(w, job));
-  const { ruling_at } = await one(w.engine, ...call("rulings_read", run));
-  expect(await scalar(w.engine, "screen_report", run, "doubt", ruling_at, null, "Ziv torva")).toBe("asked");
+  await readAndReport(w, run, "doubt");
   expect(await scalar(w.engine, "run_end", run, "done")).toBe("done");
   return question(w, run);
 }

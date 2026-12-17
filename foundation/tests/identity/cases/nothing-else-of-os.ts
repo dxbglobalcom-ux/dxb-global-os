@@ -110,6 +110,6 @@ export function nothingElseOfOs(aCase: Step): void {
         where p.pronamespace = 'os'::pg_catalog.regnamespace
           and pg_catalog.has_function_privilege('authenticated', p.oid, 'EXECUTE')`);
     });
-    expect(doors.sort()).toEqual(["os.fn_is_ceo()", "os.memory_decide(uuid,boolean,text)", "os.ruling_write(text,integer,text,text,boolean,text[],text[],text[])", "os.screen_decide(uuid,boolean,text)"]);
+    expect(doors.sort()).toEqual(["os.fn_is_ceo()", "os.memory_decide(uuid,boolean,text)", "os.ruling_write(text,integer,text,text,boolean,boolean,text[],text[])", "os.screen_decide(uuid,boolean,text)"]);
   });
 }

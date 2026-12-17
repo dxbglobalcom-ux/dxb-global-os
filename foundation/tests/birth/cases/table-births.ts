@@ -13,7 +13,7 @@ async function controls(w: Scene) {
   const giver_id = w.id();
   await put(w, "principals", { id: giver_id, kind: "external", contact_id: w.contact });
   const common = { company_id: w.company, client_id: w.client, job_type_id: w.type,
-    giver_id, source_key: w.id(), deal_id: w.deal, said_at, born_at };
+    giver_id, source_key: w.id(), deal_id: w.deal, turn: 1, said_at, born_at };
   const outside = { source_id: w.source, use_id: w.use, channel_id: w.channel,
     authority_id: w.authority, contact_id: w.contact, party_id: w.party, digest };
   const client = { ...common, job_id: await job(w, { came_through: "client", giver_id }), came_through: "client" };
@@ -47,14 +47,14 @@ export function birthRows(test: Step) {
     const foreign = await deal(w, { client_id: w.foreign, company_id: w.otherCompany });
     const ownJob = await job(w, { client_id: null, giver_id: row.giver_id });
     const anotherJob = await job(w, { client_id: w.neighbour, giver_id: row.giver_id });
-    const own = { ...ceo, client_id: null, deal_id: null, job_id: ownJob };
+    const own = { ...ceo, client_id: null, deal_id: null, turn: null, job_id: ownJob };
 
     await internal("_job_fkey", { ...own, company_id: w.otherCompany });
-    await internal("_job_own_fkey", { client_id: null, deal_id: null });
+    await internal("_job_own_fkey", { client_id: null, deal_id: null, turn: null });
     await internal("_job_client_fkey", { job_id: anotherJob });
     await internal("_job_client_fkey", { client_id: w.neighbour, deal_id: other });
-    await internal("_commission_check", { deal_id: null });
-    await internal("_commission_check", { ...own, deal_id: w.deal });
+    await internal("_commission_check", { deal_id: null, turn: null });
+    await internal("_commission_check", { ...own, deal_id: w.deal, turn: 1 });
     await internal("_given_fkey", { giver_id: w.ceo });
     await internal("_given_fkey", { job_id: row.job_id });
     await internal("_given_fkey", { job_type_id: w.otherType, deal_id: anotherType });
@@ -88,7 +88,9 @@ export function birthRows(test: Step) {
 
     await put(w, "job_births", row);
     await put(w, "job_births", own);
-    await bad("_deal_key", { source_key: "43", job_id: await job(w, { came_through: "client", giver_id: row.giver_id }) });
+    const next = { source_key: "43", job_id: await job(w, { came_through: "client", giver_id: row.giver_id }) };
+    await bad("_deal_key", next);
+    await put(w, "job_births", { ...row, ...next, turn: 2 });
     await bad("_source_key", { deal_id: await deal(w), job_id: await job(w, { came_through: "client", giver_id: row.giver_id }) });
     await internal("_source_key");
     const fresh = w.id();

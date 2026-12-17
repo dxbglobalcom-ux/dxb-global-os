@@ -24,7 +24,7 @@ const TRUE = "200 true";
 const FALSE = "200 false";
 const INVALID = [
   "400 22023 os.memory_decide: give a proposal, an answer and a reason for a refusal",
-  "400 22023 os.ruling_write: give a key and base, with words and reach unless withdrawing",
+  "400 22023 os.ruling_write: give a key and base, with words, reach and refusal choice unless withdrawing",
   "400 22023 os.screen_decide: name a question and give an answer with words for a refusal",
 ];
 const REFUSED = [

@@ -5,6 +5,7 @@ import { reports } from "./cases/reports.ts";
 import { decisions } from "./cases/decisions.ts";
 import { competing } from "./cases/competing.ts";
 import { witnesses } from "./cases/witnesses.ts";
+import { quotations } from "./cases/quotations.ts";
 import { slices } from "./cases/slices.ts";
 
 describe("piece 25 — the worker reads the order under his rulings", () => instance((test, sysid) => {
@@ -14,4 +15,5 @@ describe("piece 25 — the worker reads the order under his rulings", () => inst
   competing(test);
   slices(test);
   witnesses(test);
+  quotations(test);
 }));

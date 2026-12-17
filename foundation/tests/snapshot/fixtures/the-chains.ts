@@ -206,28 +206,28 @@ export const THE_BIRTH_DOORS_IDENTIFIED = [
 export const THE_SCREEN_DOORS = [
   "os.fn_answers(uuid)",
   "os.fn_first_parts(uuid,uuid,uuid,os.job_type_parts[],os.job_type_part_needs[])",
-  "os.fn_order_screened(uuid,uuid,text,uuid,text,uuid,uuid,text,text,text,text,text,text,text,text[])",
+  "os.fn_order_texts(uuid)",
   "os.fn_rulings_in_force()",
   "os.fn_screen(text[],boolean)",
   "os.fn_screen_form(text)",
-  "os.fn_screen_keep(text,text,bigint,uuid,uuid,uuid,uuid,uuid,text,uuid,text,text,uuid,text,uuid,uuid[],integer[])",
-  "os.ruling_write(text,integer,text,text,boolean,text[],text[],text[])",
+  "os.order_read(uuid)",
+  "os.ruling_write(text,integer,text,text,boolean,boolean,text[],text[])",
   "os.rulings_read(uuid)",
   "os.screen_decide(uuid,boolean,text)",
-  "os.screen_report(uuid,text,bigint,text,text)",
+  "os.screen_report(uuid,text,bigint,text,text,text)",
 ] as const;
 export const THE_SCREEN_DOORS_IDENTIFIED = [
   "os.fn_answers(pg_catalog.uuid)",
   "os.fn_first_parts(pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,os.job_type_parts[],os.job_type_part_needs[])",
-  "os.fn_order_screened(pg_catalog.uuid,pg_catalog.uuid,pg_catalog.text,pg_catalog.uuid,pg_catalog.text,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.text,pg_catalog.text,pg_catalog.text,pg_catalog.text,pg_catalog.text,pg_catalog.text,pg_catalog.text,pg_catalog.text[])",
+  "os.fn_order_texts(pg_catalog.uuid)",
   "os.fn_rulings_in_force()",
   "os.fn_screen(pg_catalog.text[],boolean)",
   "os.fn_screen_form(pg_catalog.text)",
-  "os.fn_screen_keep(pg_catalog.text,pg_catalog.text,bigint,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.text,pg_catalog.uuid,pg_catalog.text,pg_catalog.text,pg_catalog.uuid,pg_catalog.text,pg_catalog.uuid,pg_catalog.uuid[],integer[])",
-  "os.ruling_write(pg_catalog.text,integer,pg_catalog.text,pg_catalog.text,boolean,pg_catalog.text[],pg_catalog.text[],pg_catalog.text[])",
+  "os.order_read(pg_catalog.uuid)",
+  "os.ruling_write(pg_catalog.text,integer,pg_catalog.text,pg_catalog.text,boolean,boolean,pg_catalog.text[],pg_catalog.text[])",
   "os.rulings_read(pg_catalog.uuid)",
   "os.screen_decide(pg_catalog.uuid,boolean,pg_catalog.text)",
-  "os.screen_report(pg_catalog.uuid,pg_catalog.text,bigint,pg_catalog.text,pg_catalog.text)",
+  "os.screen_report(pg_catalog.uuid,pg_catalog.text,bigint,pg_catalog.text,pg_catalog.text,pg_catalog.text)",
 ] as const;
 
 /** The fixture's own schema files, in the chain's order; the last is the one SPEC §6 C.1 leaves out. */
