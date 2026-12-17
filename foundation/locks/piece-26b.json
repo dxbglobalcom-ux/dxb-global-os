@@ -70,7 +70,7 @@
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tests/warm/day.config.ts": "0c5c6f47a23912a8c740eb5a8e7a35904fda8e20",
     "foundation/tests/warm/equivalence-state.ts": "ed7f3bc84ee119cb787c38c9d8a1e18a310976b3",
-    "foundation/tests/warm/equivalence.test.ts": "5544641320fa8dca2be65f83146837ac295df993",
+    "foundation/tests/warm/equivalence.test.ts": "013a86922f704af5254482720f98d8456855caea",
     "foundation/tests/warm/ports.test.ts": "a2bcef300f986629f6ba46e08f272a07ff4f164e",
     "foundation/tests/warm/selection.test.ts": "d0ca579eb4b89c084ac48309e530acee93898cb4",
     "foundation/tsconfig.json": "bab3eb217545ff0d2b49e82746951158f235547e",
@@ -103,6 +103,14 @@
         "piece 26b — a private, independently identified copy of the real cold stack"
       ],
       "name": "a second prepare and an altered manifest refuse use or deletion of the retained source",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/warm/equivalence.test.ts",
+      "suite": [
+        "piece 26b — a private, independently identified copy of the real cold stack"
+      ],
+      "name": "a stopped recorded service leaves the first copy interrupted for warm to replace",
       "count": 1
     },
     {
@@ -265,5 +273,8 @@
       "name": "never resolves an unknown, missing, malformed, relative, traversing or lookalike path to a daytime test",
       "count": 1
     }
+  ],
+  "remade": [
+    "Exercise interrupted replacement and cache cleanup, host parity and exact safe refusal reasons from the independent audit."
   ]
 }

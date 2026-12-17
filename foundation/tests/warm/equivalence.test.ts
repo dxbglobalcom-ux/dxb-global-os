@@ -1,11 +1,13 @@
 // Piece 26b §§3–5. Only these three calls see the trial namespace. The cold
 // start, installation, identity checks and removal are the ordinary bench's.
 import { execFile } from "node:child_process";
-import { closeSync, constants, fstatSync, ftruncateSync, lstatSync, openSync, readFileSync, writeSync } from "node:fs";
+import {
+  closeSync, constants, fstatSync, ftruncateSync, lstatSync, openSync, readFileSync, renameSync, unlinkSync, writeFileSync, writeSync,
+} from "node:fs";
 import { userInfo } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect } from "vitest";
-import { acquireHostLock, instanceStatus, stateDirectory } from "@dxb-foundation/bench";
+import { acquireHostLock, instanceStatus, stateDirectory, type InstanceRecord } from "@dxb-foundation/bench";
 import { orderedSteps } from "../bench/fixtures/ordered-steps.ts";
 import {
   askInsideTheContainer, benchVolumes, command, expectNothingStands, identityOn, plantTheDatabaseVolumeWithoutALabel,
@@ -22,7 +24,9 @@ import { checkPlants, plant, sameState, sql, state } from "./equivalence-state.t
 
 const directory = join(stateDirectory, "warm-trial");
 const manifest = join(directory, "stack.json");
-const absent = () => lstatSync(manifest, { throwIfNoEntry: false }) === undefined;
+const pending = join(directory, "pending.json");
+const missing = (file: string) => lstatSync(file, { throwIfNoEntry: false }) === undefined;
+const absent = () => missing(manifest) && missing(pending);
 const removalMs = DESTROY_MS + PROVED_GONE_MS;
 const makeMs = MAKE_MS + DESTROY_MS;
 type Call = "golden" | "warm" | "forget";
@@ -36,24 +40,60 @@ function trial(call: Call): Promise<{ code: number; line: string }> {
       if (/eyJ[\w-]+\.|sb_secret_|SCRAM-SHA-256|"(?:Env|HostConfig|Config)"\s*:|(?:password|jwt_secret)=/i.test(stdout + stderr)) {
         return reject(new Error(`${call} printed private service data`));
       }
-      resolve({ code: Number(error?.code ?? 0), line: stdout.trim() });
+      resolve({ code: Number(error?.code ?? 0), line: stdout.replace(/\n$/, "") });
     });
   });
 }
 
-async function refused(call: Call): Promise<void> {
+async function refused(call: Call, reason: string): Promise<void> {
   const { code, line } = await trial(call);
   expect(code, `${call} must refuse`).toBeGreaterThan(0);
-  expect(line.length > 0 && !/^(?:usage:|LOCK_REFUSED|INSTANCE_UP|GOLDEN_READY)/.test(line)).toBe(true);
+  const expected = `${call.toUpperCase()}_REFUSED ${reason}`;
+  expect.soft(line === expected, expected).toBe(true);
+}
+
+function docker(args: string[]): Promise<string> {
+  return new Promise((resolve, reject) => {
+    execFile("docker", args, { timeout: LOOK_MS, env: { PATH: process.env.PATH } }, (error, stdout) => {
+      if (error) reject(new Error(`the trial Docker ${args[0]} call failed`));
+      else resolve(stdout.trim());
+    });
+  });
 }
 
 async function volumes(): Promise<string[]> {
-  return new Promise((resolve, reject) => {
-    execFile("docker", ["volume", "ls", "--format", "{{.Name}}"], { timeout: LOOK_MS }, (error, stdout) => {
-      if (error) reject(new Error("could not list the local volumes"));
-      else resolve(stdout.split("\n").filter(Boolean).sort());
-    });
-  });
+  return (await docker(["volume", "ls", "--format", "{{.Name}}"])).split("\n").filter(Boolean).sort();
+}
+
+// Inspect only host settings, never service environment or commands. Compare
+// effective mounts and bindings (the cold network supplies the loopback IP).
+const hostKeys = [
+  "NetworkMode", "Privileged", "CapAdd", "CapDrop", "ReadonlyRootfs", "SecurityOpt", "CgroupnsMode", "IpcMode",
+  "PidMode", "UTSMode", "UsernsMode", "ExtraHosts", "Dns", "DnsOptions", "DnsSearch", "Links", "RestartPolicy",
+  "AutoRemove", "Runtime", "CpuShares", "CpuPeriod", "CpuQuota", "NanoCpus", "CpusetCpus", "CpusetMems", "Memory",
+  "MemorySwap", "MemoryReservation", "ShmSize", "PidsLimit", "Ulimits", "Devices", "DeviceRequests", "Sysctls",
+  "OomKillDisable", "GroupAdd", "VolumesFrom", "Init", "Isolation", "MaskedPaths", "ReadonlyPaths", "LogConfig",
+];
+async function hostSettings(record: InstanceRecord): Promise<Map<string, string>> {
+  const format = "[{{json .Id}},{{json .Name}},{{json .Config.Hostname}},{{json .Config.Domainname}}," +
+    "{{json .HostConfig}},{{json .Mounts}},{{json .NetworkSettings.Ports}}]";
+  const lines = await docker(["inspect", "--type", "container", "--format", format, "--", ...record.containers]);
+  const settings = new Map<string, string>();
+  for (const line of lines.split("\n")) {
+    let inspected: [string, string, string, string, Record<string, unknown>, unknown[], Record<string, unknown>];
+    try {
+      inspected = JSON.parse(line);
+    } catch {
+      throw new Error("could not parse the Docker host settings");
+    }
+    const [id, name, hostname, domain, host, mounts, ports] = inspected;
+    expect(record.containers.includes(id) && hostname === id.slice(0, 12), "default container hostname").toBe(true);
+    expect(/^\/supabase_(db|rest|realtime|auth|kong)_DxB_Foundation$/.test(name)).toBe(true);
+    const published = Object.entries(ports).filter(([, bindings]) => bindings !== null).sort();
+    settings.set(name, JSON.stringify([domain, mounts, published, ...hostKeys.map(key => host[key])]));
+  }
+  expect(settings.size).toBe(5);
+  return settings;
 }
 
 function checkDirectory(): void {
@@ -61,11 +101,67 @@ function checkDirectory(): void {
   expect(dir.isDirectory() && dir.uid === userInfo().uid && (dir.mode & 0o777) === 0o700).toBe(true);
 }
 
-function privateManifest(): Buffer {
+function privateManifest(path = manifest): Buffer {
   checkDirectory();
-  const file = lstatSync(manifest);
+  const file = lstatSync(path);
   expect(file.isFile() && file.nlink === 1 && file.uid === userInfo().uid && (file.mode & 0o777) === 0o600).toBe(true);
-  return readFileSync(manifest);
+  return readFileSync(path);
+}
+
+// Simulate a stop before publication and one after volume removal. If an
+// older forget refuses, restore the original pair for ordinary cleanup.
+async function forgetInterrupted(original: Buffer, before: string[]): Promise<void> {
+  const lock = acquireHostLock();
+  try {
+    expect(missing(pending) && privateManifest().equals(original)).toBe(true);
+    renameSync(manifest, pending);
+  } finally {
+    lock.release();
+  }
+  try {
+    const result = await trial("forget");
+    expect.soft(result.code === 0 && result.line === "GOLDEN_ABSENT", "forget pending with volume").toBe(true);
+    expect.soft(absent(), "pending removed").toBe(true);
+    expect.soft(JSON.stringify(await volumes()) === JSON.stringify(before), "retained volume removed").toBe(true);
+  } finally {
+    const cleanup = acquireHostLock();
+    try {
+      if (!missing(pending)) {
+        expect(missing(manifest) && privateManifest(pending).equals(original)).toBe(true);
+        renameSync(pending, manifest);
+      }
+    } finally {
+      cleanup.release();
+    }
+  }
+  if (!missing(manifest)) expect((await trial("forget")).code).toBe(0);
+  expect(absent() && JSON.stringify(await volumes()) === JSON.stringify(before)).toBe(true);
+
+  const restore = acquireHostLock();
+  let inode: number;
+  try {
+    checkDirectory();
+    expect(absent()).toBe(true);
+    writeFileSync(manifest, original, { flag: "wx", mode: 0o600 });
+    inode = lstatSync(manifest).ino;
+  } finally {
+    restore.release();
+  }
+  try {
+    const result = await trial("forget");
+    expect(result.code === 0 && result.line === "GOLDEN_ABSENT", "forget manifest without volume").toBe(true);
+    expect(absent()).toBe(true);
+  } finally {
+    const cleanup = acquireHostLock();
+    try {
+      if (!missing(manifest)) {
+        expect(lstatSync(manifest).ino === inode && privateManifest().equals(original)).toBe(true);
+        unlinkSync(manifest);
+      }
+    } finally {
+      cleanup.release();
+    }
+  }
 }
 
 // Add one legal JSON space. Parsing still succeeds, but these are no longer
@@ -87,7 +183,7 @@ async function withAlteredManifest(original: Buffer, check: () => Promise<void>)
   expect(privateManifest().equals(original)).toBe(true);
 }
 
-async function standing(sysid: string): Promise<string> {
+async function standing(sysid: string): Promise<InstanceRecord> {
   const current = await instanceStatus();
   if (current.state !== "standing") throw new Error("the expected instance is not standing");
   const { record } = current;
@@ -98,7 +194,30 @@ async function standing(sysid: string): Promise<string> {
   expect(identity).toEqual({ sysid, dbname: record.dbname, dboid: record.dboid });
   expect(await askInsideTheContainer(record.dbContainer, "select system_identifier::text from pg_control_system()")).toBe(sysid);
   expect(await sql(record.dbContainer, "select current_setting('data_directory_mode') = '0750'")).toBe("t");
-  return record.dbContainer;
+  return record;
+}
+
+async function interruptCopy(sysid: string): Promise<void> {
+  const lock = acquireHostLock();
+  try {
+    const record = await standing(sysid);
+    const service = record.containers.find(id => id !== record.dbContainer);
+    if (!service || !/^[a-f0-9]{64}$/.test(service)) throw new Error("no recorded service to stop");
+    await docker(["stop", "--time", "10", "--", service]);
+    expect(await docker(["inspect", "--type", "container", "--format", "{{.State.Running}}", "--", service])).toBe("false");
+    expect((await instanceStatus()).state).toBe("foreign");
+  } finally {
+    lock.release();
+  }
+}
+
+async function replaceInterruptedCopy(): Promise<Awaited<ReturnType<typeof trial>>> {
+  const result = await trial("warm");
+  expect.soft(result.code, "warm must replace the interrupted copy itself").toBe(0);
+  if (result.code === 0) return result;
+  // Keep the failure above and let the independent isolation and forget checks run.
+  await removeTheInstanceAndProveItGone(DESTROY_MS);
+  return trial("warm");
 }
 
 async function install(sysid: string): Promise<void> {
@@ -140,6 +259,7 @@ describe("piece 26b — a private, independently identified copy of the real col
   let original: Buffer;
   let coldBefore: Map<string, string>;
   let coldAfter: Map<string, string>;
+  let coldHost: Map<string, string>;
   const identities = new Set<string>();
   let sysid: string;
   let database: string;
@@ -156,6 +276,7 @@ describe("piece 26b — a private, independently identified copy of the real col
     if (lstatSync(directory, { throwIfNoEntry: false })) checkDirectory();
     expect(absent(), "refuse to overwrite an existing trial").toBe(true);
     before = await volumes();
+    expect(before.includes("dxb_warm_trial_db"), "refuse an unpaired trial volume").toBe(false);
     started = true;
     const lock = acquireHostLock();
     try {
@@ -169,7 +290,7 @@ describe("piece 26b — a private, independently identified copy of the real col
   });
 
   step("missing cache refuses a copy, forget is safe and nothing is created", makeMs + COMMAND_MS, async () => {
-    await refused("warm");
+    await refused("warm", "missing-cache");
     expect((await trial("forget")).code).toBe(0);
     await expectNothingStands();
   });
@@ -191,10 +312,10 @@ describe("piece 26b — a private, independently identified copy of the real col
   });
 
   step("a second prepare and an altered manifest refuse use or deletion of the retained source", 3 * makeMs + COMMAND_MS, async () => {
-    await refused("golden");
+    await refused("golden", "cache-exists");
     await withAlteredManifest(original, async () => {
-      await refused("warm");
-      await refused("forget");
+      await refused("warm", "invalid-cache");
+      await refused("forget", "invalid-cache");
     });
     await expectNothingStands();
   });
@@ -203,7 +324,7 @@ describe("piece 26b — a private, independently identified copy of the real col
     await expectNothingStands();
     await plantTheDatabaseVolumeWithoutALabel();
     try {
-      await refused("warm");
+      await refused("warm", "destination-exists");
       expect((await benchVolumes()).length).toBe(1);
     } finally {
       expect(await removeThePlantedDatabaseVolume()).toBe(true);
@@ -212,8 +333,9 @@ describe("piece 26b — a private, independently identified copy of the real col
   });
 
   for (const name of ["cold", "first copy", "second copy"] as const) {
-    step(`${name} has a new identity on both paths, no account and no leak before installation`, makeMs + 4 * COMMAND_MS, async () => {
-      const result = name === "cold" ? await command("fresh", makeMs) : await trial("warm");
+    step(`${name} has a new identity on both paths, no account and no leak before installation`, 2 * makeMs + removalMs + 4 * COMMAND_MS, async () => {
+      const result = name === "cold" ? await command("fresh", makeMs) :
+        name === "first copy" ? await trial("warm") : await replaceInterruptedCopy();
       expect(result.code).toBe(0);
       const made = /^INSTANCE_UP sysid=([1-9]\d*) db=127\.0\.0\.1:54522 seconds=(\d+(?:\.\d+)?)$/.exec("line" in result ? result.line : result.lastLine);
       if (!made) throw new Error("the instance did not report its identifier, loopback address and time");
@@ -221,7 +343,13 @@ describe("piece 26b — a private, independently identified copy of the real col
       sysid = made[1];
       expect(identities.has(sysid)).toBe(false);
       identities.add(sysid);
-      database = await standing(sysid);
+      const record = await standing(sysid);
+      database = record.dbContainer;
+      const settings = await hostSettings(record);
+      if (name === "cold") coldHost = settings;
+      else for (const [service, expected] of coldHost) {
+        expect.soft(settings.get(service) === expected, `${service} matches cold host settings`).toBe(true);
+      }
       expect(privateManifest().equals(original)).toBe(true);
       expect((await theAccounts()).length).toBe(0);
       await checkPlants(database, false);
@@ -239,9 +367,9 @@ describe("piece 26b — a private, independently identified copy of the real col
 
     if (name === "cold") {
       step("a live destination survives refused forget and invalid source replacement", 2 * makeMs + COMMAND_MS, async () => {
-        await refused("forget");
-        await withAlteredManifest(original, () => refused("warm"));
-        expect(await standing(sysid) === database).toBe(true);
+        await refused("forget", "instance-present");
+        await withAlteredManifest(original, () => refused("warm", "invalid-cache"));
+        expect((await standing(sysid)).dbContainer === database).toBe(true);
         await removeTheInstanceAndProveItGone(DESTROY_MS);
       });
     }
@@ -253,13 +381,17 @@ describe("piece 26b — a private, independently identified copy of the real col
         await plant(database);
         await checkPlants(database, true);
       });
+      step("a stopped recorded service leaves the first copy interrupted for warm to replace", 3 * COMMAND_MS, async () => {
+        await interruptCopy(sysid);
+      });
     }
   }
 
-  step("four distinct clusters, down proved, source forgotten twice and prior volumes unchanged", removalMs + 2 * makeMs + COMMAND_MS, async () => {
+  step("four distinct clusters, down proved, source forgotten twice and prior volumes unchanged", removalMs + 5 * makeMs + 3 * COMMAND_MS, async () => {
     expect(identities.size).toBe(4);
     await removeTheInstanceAndProveItGone(DESTROY_MS);
     expect(privateManifest().equals(original)).toBe(true);
+    await forgetInterrupted(original, before);
     for (let attempt = 0; attempt < 2; attempt++) {
       expect((await trial("forget")).code).toBe(0);
       expect(absent()).toBe(true);
