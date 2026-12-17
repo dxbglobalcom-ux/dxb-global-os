@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { chmodSync, lstatSync, readdirSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
+import { expect } from "vitest";
 import { folder, verifyCopy } from "./fixtures/disk.ts";
 import { clean } from "./fixtures/lists.ts";
 import { fault, trial } from "./fixtures/trial.ts";
@@ -14,7 +15,7 @@ trial("creates private folders and reopens them", async (s, open) => {
       const stat = lstatSync(dir);
       assert(stat.isDirectory());
       assert.equal(stat.uid, process.getuid!());
-      assert.equal(stat.mode & 0o7777, 0o700);
+      expect(stat.mode & 0o7777).toBe(0o700);
     }
     assert.deepEqual(await store.take(s.room, s.place), clean);
     assert.deepEqual(readdirSync(s.incoming), []);

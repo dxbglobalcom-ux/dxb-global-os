@@ -193,16 +193,16 @@
     "foundation/tests/store/cases/probe.ts": "e6f2895f01834189c20ec6b40b186eb8d9f47ab5",
     "foundation/tests/store/cases/reading.ts": "0c9732098f54865f4924f6e8fc3d3d482581ce05",
     "foundation/tests/store/damage.test.ts": "252ca021d857bf0f5f10bb238b7a062edede8a89",
-    "foundation/tests/store/entries.test.ts": "ecf8b38529cb54bed9b9029bc922e3f005c9542f",
+    "foundation/tests/store/entries.test.ts": "324579dd96345e5cf887203c881040eefa7884e3",
     "foundation/tests/store/fixtures/disk.ts": "4929374c1730d30cd708dec4250ded5a14c568e0",
     "foundation/tests/store/fixtures/door.ts": "de5684130211245670ecc72f9c216205b18b2f24",
     "foundation/tests/store/fixtures/lists.ts": "bd0665a2c0d8793750f98e4240c1873a3aee4f2d",
     "foundation/tests/store/fixtures/peers.ts": "5726290aeb681bd40ef070c06e1370b0c1b5b4b7",
-    "foundation/tests/store/fixtures/trial.ts": "26074997c3f8631c6192a4b9ff31282f546f91b7",
-    "foundation/tests/store/lists.test.ts": "780c03b6b8935024ea271fc02a256e7c24b10c88",
-    "foundation/tests/store/package.test.ts": "c4ee8eec474c6ef6acd1d6d3d4f97db68ef92d8a",
-    "foundation/tests/store/paths.test.ts": "a0f2c27e85bea436ba6efeea83e1cd396234d492",
-    "foundation/tests/store/races.test.ts": "b7e0fe05d9f3d58aca03ee14c345e5b417b821a7",
+    "foundation/tests/store/fixtures/trial.ts": "df8b386b1b314de0ce68ba4a1318c26eff01b319",
+    "foundation/tests/store/lists.test.ts": "0504f572ff925f471fe66c49d2370ab80726621b",
+    "foundation/tests/store/package.test.ts": "462d2bd1793bf3b2fb6471d25b0b420e5abb7b53",
+    "foundation/tests/store/paths.test.ts": "902c01752b3cded46f48db5f51a6893e501ad122",
+    "foundation/tests/store/races.test.ts": "36eb101e461ae77f1b9ffb117a678dc7f75c21c4",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "2d46fcfbff529c48d3c1c88f6030c200b24f9ddd",
     "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
@@ -3984,5 +3984,8 @@
       "name": "two writers of the same new bytes 3",
       "count": 1
     }
+  ],
+  "remade": [
+    "Use Vitest to assert store behavior in the strict lock runner. Keep every case and the assertions requirement."
   ]
 }

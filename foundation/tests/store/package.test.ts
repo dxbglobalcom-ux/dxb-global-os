@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, rmSync, truncateSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { it } from "vitest";
+import { expect, it } from "vitest";
 import { dependencies, forbidden, mutations, publicationSource, sources } from "./cases/reading.ts";
 import { intact } from "./fixtures/disk.ts";
 import { large } from "./fixtures/lists.ts";
@@ -14,7 +14,7 @@ const files = sources(directory);
 it("no runtime packages", () => {
   for (const field of ["dependencies", "peerDependencies", "optionalDependencies"])
     assert.deepEqual(dependencies(JSON.stringify({ [field]: { pg: "*" } })), [field]);
-  assert.deepEqual(dependencies(readFileSync(join(directory, "package.json"), "utf8")), []);
+  expect(dependencies(readFileSync(join(directory, "package.json"), "utf8"))).toStrictEqual([]);
 });
 
 it("no database, network or child process imports", () => {
@@ -24,7 +24,7 @@ it("no database, network or child process imports", () => {
   ];
   for (const text of imports) assert.equal(forbidden(text).length, 1, text);
   assert.deepEqual(forbidden('// require("pg")\nimport fs from "node:fs"'), []);
-  assert.deepEqual(files.flatMap(forbidden), []);
+  expect(files.flatMap(forbidden)).toStrictEqual([]);
 });
 
 it("no removal or rewriting of stored objects", () => {
@@ -40,7 +40,7 @@ it("no removal or rewriting of stored objects", () => {
     function lookup() { const path = join(objects, hash); return readFile(path); }
     function cleanup() { const path = join(incoming, temp); unlink(path); }
   `), []);
-  assert.deepEqual(files.flatMap(mutations), []);
+  expect(files.flatMap(mutations)).toStrictEqual([]);
 });
 
 it("reads copy, sync and hard link calls in the package", () => {
@@ -52,7 +52,7 @@ it("reads copy, sync and hard link calls in the package", () => {
     [copy, link], [sync, link, dir], [copy, sync, dir]]) {
     assert.notDeepEqual(publicationSource([bad.join(";")]), required);
   }
-  assert.deepEqual(publicationSource(files), required);
+  expect(publicationSource(files)).toStrictEqual(required);
 });
 
 function publication(trace: string[]) {
@@ -74,7 +74,7 @@ it("publication control rejects reordered, incomplete and double reads", () => {
   publication([read, sync, link, dir]);
   for (const wrong of [[sync, read, link, dir], [read, link, sync, dir], [read, sync, dir, link],
     [read, "second copy", sync, link, dir], [read, sync, link], [read, "sync 9 1", link, dir], [read, read, sync, link, dir]])
-    assert.throws(() => publication(wrong));
+    expect(() => publication(wrong)).toThrow();
 });
 
 trial("one source pass, full file sync, hard link, directory sync before reply and on reuse", async (s, open) => {
@@ -88,7 +88,7 @@ trial("one source pass, full file sync, hard link, directory sync before reply a
   publication(first.trace!);
   const repeat = await one(s, { action: "trace" });
   assert.deepEqual(repeat.answer, large);
-  assert(repeat.trace?.includes("directory sync"), "winner's name reused without directory sync");
+  expect(repeat.trace, "winner's name reused without directory sync").toContain("directory sync");
   assert.deepEqual(readdirSync(s.incoming), []);
   intact(s);
 });

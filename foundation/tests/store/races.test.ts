@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { lstatSync, readdirSync, rmSync, truncateSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { expect } from "vitest";
 import { plant, traps } from "./cases/entries.ts";
 import { intact, snapshot, verifyCopy, type Site } from "./fixtures/disk.ts";
 import { both, clean, large, movieDigest } from "./fixtures/lists.ts";
@@ -47,9 +48,9 @@ trial("an open parent survives redirection of its name", async (s, open) => {
   assert.deepEqual(await store.take(s.room, s.place), clean);
   const { answer, code, trace } = await one(s, { action: "redirect" });
   assert.deepEqual(trace, ["redirected"]);
-  if (code) assert.equal(code, "store.bad_place");
+  if (code) expect(code).toBe("store.bad_place");
   else if (answer && "refused" in answer) refused(answer, [{ path: "ok.html", why: "changed" }]);
-  else assert.deepEqual(answer, clean);
+  else expect(answer).toStrictEqual(clean);
 });
 
 trial("file size limit interrupts a write and keeps its cause", async (s, open) => {
@@ -58,7 +59,7 @@ trial("file size limit interrupts a write and keeps its cause", async (s, open) 
   movie(s);
   const result = await one(s, { action: "limited" });
   assert.equal(result.code, "store.failed");
-  assert.equal(result.cause, "EFBIG");
+  expect(result.cause).toBe("EFBIG");
   intact(s);
   assert(!readdirSync(s.objects).includes(movieDigest));
   await store.layOut(clean.files, clean.hash, s.into);
@@ -93,7 +94,7 @@ for (let round = 1; round <= 3; round++) {
     const reopened = await open(s.root);
     await reopened.layOut(clean.files, clean.hash, s.into);
     verifyCopy(s, clean);
-    assert.deepEqual(await reopened.take(s.room, s.place), large);
+    expect(await reopened.take(s.room, s.place)).toStrictEqual(large);
     assert.deepEqual(inventory(s), abandoned);
     assert.deepEqual(snapshot(old, s.marker), prior);
     intact(s);
@@ -104,7 +105,7 @@ for (let round = 1; round <= 3; round++) {
     movie(s);
     const results = await together(s, [{ action: "take" }, { action: "take" }],
       group => Promise.all(group.map(p => p.result())));
-    for (const result of results) assert.deepEqual(result.answer, both);
+    for (const result of results) expect(result.answer).toStrictEqual(both);
     intact(s);
     assert.deepEqual(readdirSync(s.incoming), []);
     await store.layOut(both.files, both.hash, s.into);
@@ -121,7 +122,7 @@ for (let round = 1; round <= 3; round++) {
       group => Promise.all(group.map(p => p.result())));
     const winner = results.findIndex(r => !r.code);
     assert(winner >= 0);
-    assert.equal(results[1 - winner].code, "store.bad_place");
+    expect(results[1 - winner].code).toBe("store.bad_place");
     verifyCopy(s, versions[winner]);
     assert.deepEqual(readdirSync(s.parent), ["copy"]);
     intact(s);
@@ -137,7 +138,7 @@ trial("layOut appears whole while take runs", async (s, open) => {
     verifyCopy(s, both);
     const [laid, taken] = await Promise.all([reader.result(), writer.result()]);
     assert.equal(laid.code, undefined);
-    assert.deepEqual(taken.answer, both);
+    expect(taken.answer).toStrictEqual(both);
   });
   assert.deepEqual(readdirSync(s.parent), ["copy"]);
   intact(s);
@@ -149,7 +150,7 @@ trial("file size limit during layOut leaves no partial delivery", async (s, open
   assert.deepEqual(await store.take(s.room, s.place), both);
   const result = await one(s, { action: "limited layout", version: both });
   assert.equal(result.code, "store.failed");
-  assert.equal(result.cause, "EFBIG");
+  expect(result.cause).toBe("EFBIG");
   assert.deepEqual(readdirSync(s.parent), []);
   intact(s);
   await store.layOut(both.files, both.hash, s.into);

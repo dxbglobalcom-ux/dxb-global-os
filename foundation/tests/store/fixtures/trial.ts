@@ -1,4 +1,4 @@
-import { it } from "vitest";
+import { expect, it } from "vitest";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
 import { open, type Entry, type Store, type Answer } from "./door.ts";
@@ -40,7 +40,7 @@ export function trial(title: string, run: (site: Site, start: typeof open) => Pr
 export function fault(call: Promise<unknown>, code: string) {
   return assert.rejects(call, error => {
     assert(error instanceof Error && "code" in error);
-    assert.equal(error.code, "store." + code);
+    expect(error.code).toBe("store." + code);
     return true;
   });
 }
@@ -48,6 +48,6 @@ export function fault(call: Promise<unknown>, code: string) {
 export function refused(answer: Answer, expected: Entry[]) {
   assert("refused" in answer);
   assert.deepEqual(answer, { refused: answer.refused, more: 0 });
-  assert.equal(answer.refused.length, expected.length);
+  expect(answer.refused).toHaveLength(expected.length);
   assert.deepEqual(new Set(answer.refused), new Set(expected));
 }

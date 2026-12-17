@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { chmodSync, lstatSync, readFileSync, readdirSync, rmSync, truncateSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { expect } from "vitest";
 import { folder, intact, snapshot, verifyCopy } from "./fixtures/disk.ts";
 import { clean, emptyFile, excessHash, limit, longest, malformed, manyHash, order, oversizedHash, wrongSize } from "./fixtures/lists.ts";
 import { fault, refused, trial } from "./fixtures/trial.ts";
@@ -15,10 +16,10 @@ trial("byte order, exact list and hash, one immutable copy per digest", async (s
   chmodSync(join(s.source, "a"), 0o755);
   const names = new Set(order.files.trimEnd().split("\n").slice(1).map(line => line.split(" ")[0]));
   const inventory = () => new Map([...names].map(name => [name, snapshot(join(s.objects, name), s.marker)]));
-  assert.deepEqual(await store.take(s.room, s.place), order);
+  expect(await store.take(s.room, s.place)).toStrictEqual(order);
   assert.deepEqual(new Set(readdirSync(s.objects)), names);
   const before = inventory();
-  assert.deepEqual(await store.take(s.room, s.place), order);
+  expect(await store.take(s.room, s.place)).toStrictEqual(order);
   assert.deepEqual(inventory(), before);
   writeFileSync(join(s.source, "a"), "changed");
   const into = join(s.room, "input");
@@ -36,7 +37,7 @@ trial("200 characters and a zero byte file", async (s, open) => {
   const store = await open(s.root);
   rmSync(join(s.source, "ok.html"));
   writeFileSync(join(folder(join(s.source, "p")), "s".repeat(198)), "");
-  assert.deepEqual(await store.take(s.room, s.place), longest);
+  expect(await store.take(s.room, s.place)).toStrictEqual(longest);
   await store.layOut(longest.files, longest.hash, s.into);
   verifyCopy(s, longest);
 });
