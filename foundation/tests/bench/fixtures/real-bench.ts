@@ -6,9 +6,11 @@
 // and 3 — a volume and networks planted where the bench's would stand, and a
 // stranger container put on the bench's network.
 import { execFile, spawn } from "node:child_process";
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Client } from "pg";
-import { beforeAll, expect, it } from "vitest";
+import { beforeAll, expect, inject, it } from "vitest";
 import { instanceStatus, readInstances, type Identity } from "@dxb-foundation/bench";
 import { connectSayingWhereItStopped } from "./where-a-connect-stopped.ts";
 
@@ -34,6 +36,32 @@ export type CommandResult = { code: number; lastLine: string; output: string };
 
 const CLI = "foundation/bench/src/cli.ts";
 
+type BenchCall = "up" | "down" | "fresh" | "status" | "logins";
+
+declare module "vitest" {
+  interface ProvidedContext {
+    foundationDay?: boolean;
+  }
+}
+
+// Piece 26b. Only known suites that use this fixture can opt into copies.
+// Take names from real directories and regular files, never following links.
+const daySuites = new Set([
+  "artifacts", "auditor", "birth", "broadcast", "clock", "desk", "engine", "fixed", "halal", "identity",
+  "law", "liveness", "memory", "outside", "principals", "roles", "runs", "separation", "shape", "snapshot", "tells", "workers",
+]);
+const testsRoot = fileURLToPath(new URL("../../", import.meta.url));
+const dayFiles = new Set(readdirSync(testsRoot, { withFileTypes: true })
+  .filter((suite) => suite.isDirectory() && daySuites.has(suite.name))
+  .flatMap((suite) => readdirSync(join(testsRoot, suite.name), { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".test.ts"))
+    .map((entry) => join(testsRoot, suite.name, entry.name))));
+
+/** Match the runner's absolute file name exactly, without normalising away traversal or other aliases. */
+export function benchCommandFor(call: BenchCall, day: unknown, testPath: unknown): BenchCall | "warm" {
+  return call === "fresh" && day === true && typeof testPath === "string" && dayFiles.has(testPath) ? "warm" : call;
+}
+
 /** What the command is started with: PATH, the lock wait when one is asked for, and what a case sets beside them. */
 const environmentOf = (lockWaitSeconds?: number, alsoSet: Record<string, string> = {}): NodeJS.ProcessEnv => ({
   PATH: process.env.PATH,
@@ -49,14 +77,15 @@ const environmentOf = (lockWaitSeconds?: number, alsoSet: Record<string, string>
  * message for a killed child embeds what it wrote, which no one checked for secrets.
  */
 export async function command(
-  call: "up" | "down" | "fresh" | "status" | "logins",
+  call: BenchCall,
   timeoutMs: number,
   lockWaitSeconds?: number,
   alsoSet?: Record<string, string>,
 ): Promise<CommandResult> {
   let ran: Ran;
   try {
-    ran = await run(process.execPath, [CLI, call], timeoutMs, environmentOf(lockWaitSeconds, alsoSet));
+    const selected = benchCommandFor(call, inject("foundationDay"), expect.getState().testPath);
+    ran = await run(process.execPath, [CLI, selected], timeoutMs, environmentOf(lockWaitSeconds, alsoSet));
   } catch (failure) {
     if (call === "logins") throw new Error(`the bench command "logins" did not end by itself within ${timeoutMs} ms, or could not be started`);
     throw failure;
