@@ -1,0 +1,325 @@
+#!/usr/bin/env python3
+"""dxb-fable-credit -- Fable 5.2 in the background, paid from the API credit on the Claude Console, never from the
+subscription (the CEO, 2026-12-17: "$200 da şeyimiz var. Fable oradan da kullandırılabilir.").
+
+  dxb-fable-credit run --brief FILE --effort low|medium|high|xhigh [--budget 10] [--out FILE] [--read-only]
+                       [--resume SESSION] [--timeout 5400]
+  dxb-fable-credit status          the credit, what was spent here, what is left by our own count
+  dxb-fable-credit credit 199.95   the balance read on the Console; the count starts again from it
+  dxb-fable-credit key             a small window in which the CEO himself puts the key; nothing is printed
+
+run: the worker starts in the repository with the brief as its whole task, writes there unless --read-only, and
+never commits. Its answer goes to --out (default: beside the brief, <brief>.fable.md); stdout carries one JSON line
+(ok, cost_usd, session, models, out, reason). Exit 0 done, 1 the run failed, 2 refused before any spending.
+
+The money. --budget is the most one run may spend; Claude Code checks it against its own estimate and can pass it a
+little. A run's whole budget is set aside before it starts, and a run whose price never came back keeps its whole
+budget as spent. A run that does not fit in what is left is refused. The Console's page is the true balance.
+
+The key is in ~/.config/dxb/claude-console.key (mode 600). It goes into the worker's environment alone: never
+printed, logged or put on a command line. The worker has a configuration folder of its own with no sign-in in it, so
+it cannot fall back to the subscription. Claude Code takes credentials out of the shells the worker opens and runs
+them where the worker's own process cannot be seen (its credential scrub). The key folder, the sign-in and the count
+are closed to it by permission rules: a rule, not a wall -- an outer bwrap keeps the scrub's own from starting
+(measured 2026-12-17).
+"""
+import argparse
+import datetime
+import fcntl
+import json
+import os
+import re
+import signal
+import subprocess
+import sys
+import time
+import uuid
+
+HOME = os.path.expanduser("~")
+REPO = os.path.realpath(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", ".."))
+CONFIG = os.path.join(HOME, ".config", "dxb")
+KEY = os.path.join(CONFIG, "claude-console.key")
+STORE = os.path.join(HOME, ".local", "share", "dxb", "fable-credit")
+LEDGER = os.path.join(STORE, "ledger.jsonl")
+CLAUDE_HOME = os.path.join(STORE, "claude")
+MODEL = "claude-fable-5-2"
+CLAUDE = os.environ.get("DXB_FABLE_CREDIT_CLAUDE") or os.path.join(HOME, ".local", "bin", "claude")  # tests: a stub
+
+RULES = """You are a background worker of DxB Global OS. Your task is the brief you are given; the lead who wrote it
+checks your work. Do the whole brief and nothing beside it. Other sessions work in this same tree: touch only the
+paths the brief gives you. Never commit, push, stash, reset or switch a branch. Never read, print or copy a key, a
+password or a token. Artifacts are in English. Measure before you state. Nobody can answer a question while you run:
+where the brief leaves something open, take the soundest reading and name it. End with a report: what you changed, the
+commands you ran with their decisive output, and what you could not verify."""
+
+
+def refuse(reason):
+    print(json.dumps({"ok": False, "cost_usd": 0, "reason": reason}, ensure_ascii=False))
+    sys.exit(2)
+
+
+def store():
+    os.makedirs(CLAUDE_HOME, mode=0o700, exist_ok=True)
+    os.chmod(STORE, 0o700)
+
+
+def rows(handle):
+    handle.seek(0)
+    return [json.loads(line) for line in handle if line.strip()]
+
+
+def balance(entries):
+    """(credit, spent, set aside) since the last balance read on the Console."""
+    credit, runs = None, {}
+    for e in entries:
+        if e["event"] == "credit":
+            # runs still open when the balance was read stay set aside
+            credit, runs = e["usd"], {k: v for k, v in runs.items() if v[0] == "open"}
+        elif e["event"] == "start":
+            runs[e["run"]] = ("open", e["budget"])
+        elif e["event"] == "end" and e["run"] in runs:
+            cost = e.get("cost_usd")
+            runs[e["run"]] = ("closed", runs[e["run"]][1] if cost is None else cost)
+    spent = sum(v for s, v in runs.values() if s == "closed")
+    aside = sum(v for s, v in runs.values() if s == "open")
+    return credit, spent, aside
+
+
+def append(entry, check=None):
+    """One line into the ledger under a lock; check(entries) may refuse first."""
+    store()
+    with open(LEDGER, "a+", encoding="utf-8") as h:
+        os.chmod(LEDGER, 0o600)
+        fcntl.flock(h, fcntl.LOCK_EX)
+        if check:
+            check(rows(h))
+        entry = {"at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"), **entry}
+        h.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
+
+def read_key():
+    try:
+        if os.stat(KEY).st_mode & 0o077:
+            refuse("the key file is open to others; chmod 600 it")
+        with open(KEY, encoding="utf-8") as h:
+            key = h.read().strip()
+    except FileNotFoundError:
+        refuse("no key yet: the CEO makes it and puts it in with `dxb-fable-credit key`")
+    if not valid(key):
+        refuse("the key file does not hold a Console API key")
+    return key
+
+
+def valid(key):
+    # the Console's keys begin sk-ant-api… or, seen there on 2026-12-17, sk-ant-usr-…; a sign-in token (oat, ort) is not one
+    return re.fullmatch(r"sk-ant-(api|usr)[\w-]{20,}", key) is not None
+
+
+def settings(tools):
+    hooks = os.path.join(HOME, ".claude", "hooks")
+    gates = [{"matcher": "Grep|Bash|Read", "hooks": [{"type": "command", "command": f"python3 {hooks}/dxb-cost-gate.py"}]}]
+    return json.dumps({
+        "hooks": {"PreToolUse": gates},
+        # the credential scrub sets bypassPermissions aside (measured 2026-12-17), so its tools are allowed by name
+        "permissions": {"allow": tools.split(","), "deny": ["Read(**/.env)", "Read(**/.env.*)", "Read(~/.config/dxb/**)", "Read(~/.ssh/**)",
+                                 "Read(~/.claude/.credentials.json)", "Edit(~/.config/dxb/**)", "Edit(~/.local/share/dxb/fable-credit/**)",
+                                 "Bash(*dxb-fable-credit*)", "Bash(*.local/share/dxb/fable-credit*)",
+                                 "Bash(git commit *)", "Bash(git push *)", "Bash(git stash *)", "Bash(git reset *)",
+                                 "Bash(git checkout *)", "Bash(git switch *)"]}})
+
+
+def command(args):
+    tools = "Read,Grep,Glob" if args.read_only else "Read,Write,Edit,Grep,Glob,Bash"
+    binary = os.path.realpath(CLAUDE)
+    run = [binary, "-p", "--model", MODEL, "--effort", args.effort, "--output-format", "json",
+           "--max-budget-usd", f"{args.budget:g}", "--tools", tools, "--permission-mode", "manual",
+           "--setting-sources", "user", "--settings", settings(tools), "--append-system-prompt", RULES,
+           "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}']
+    if args.resume:
+        run += ["--resume", args.resume]
+    return run
+
+
+def environment(key):
+    keep = ("HOME", "USER", "LOGNAME", "PATH", "LANG", "LC_ALL", "SHELL", "TZ", "XDG_RUNTIME_DIR")
+    env = {k: os.environ[k] for k in keep if k in os.environ}
+    env.update(ANTHROPIC_API_KEY=key, CLAUDE_CONFIG_DIR=CLAUDE_HOME, CLAUDE_CODE_SUBPROCESS_ENV_SCRUB="1",
+               CLAUDE_CODE_DISABLE_AUTO_MEMORY="1", CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1")
+    return env
+
+
+def stop(p, sig):
+    try:
+        os.killpg(p.pid, sig)
+    except ProcessLookupError:
+        pass  # it ended by itself just then; its answer still counts
+
+
+def run(args):
+    if not 0 < args.budget <= 100:
+        refuse("--budget is between 0 and 100 dollars")
+    try:
+        with open(args.brief, encoding="utf-8") as h:
+            brief = h.read()
+    except (OSError, UnicodeDecodeError) as e:
+        refuse(f"the brief cannot be read: {type(e).__name__}")
+    if not brief.strip():
+        refuse("the brief is empty")
+    out = os.path.abspath(args.out or args.brief + ".fable.md")
+    if os.path.exists(out):
+        refuse(f"{out} is there already; name another --out")
+    if not os.path.isdir(os.path.dirname(out)):
+        refuse(f"the folder of {out} is not there")
+    key = read_key()
+
+    earlier = 0  # a resumed session's price comes back with its earlier runs in it
+
+    def fits(entries):
+        nonlocal earlier
+        if args.resume:
+            known = [e.get("session_total", e["cost_usd"]) or 0 for e in entries
+                     if e["event"] == "end" and e.get("session") == args.resume]
+            if not known:
+                refuse("--resume names no session of this command")
+            earlier = max(known)
+        credit, spent, aside = balance(entries)
+        if credit is None:
+            refuse("no balance yet: `dxb-fable-credit credit <the Console's balance>`")
+        left = credit - spent - aside
+        if args.budget > left:
+            refuse(f"${left:.2f} is left by our count, less than this run's ${args.budget:.2f}")
+
+    name = uuid.uuid4().hex[:8]
+    append({"event": "start", "run": name, "budget": args.budget, "effort": args.effort,
+            "brief": os.path.abspath(args.brief)}, fits)
+    began, cost, total, result, reason = time.time(), None, None, {}, None
+    try:
+        p = subprocess.Popen(command(args), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                             text=True, env=environment(key), cwd=REPO, start_new_session=True)
+        try:
+            stdout, stderr = p.communicate(brief, timeout=args.timeout)
+        except BaseException as e:
+            stop(p, signal.SIGTERM)
+            try:
+                stdout, stderr = p.communicate(timeout=20)
+            except subprocess.TimeoutExpired:
+                stop(p, signal.SIGKILL)
+                stdout, stderr = p.communicate()
+            reason = "timed out" if isinstance(e, subprocess.TimeoutExpired) else "interrupted"
+        try:
+            result = json.loads(stdout)
+            if not isinstance(result, dict):
+                result = {}
+        except ValueError:
+            reason = reason or "no answer came back: " + (stderr or stdout).strip()[-400:]
+        c = result.get("total_cost_usd")
+        cost = c if isinstance(c, (int, float)) and not isinstance(c, bool) and c >= 0 else None
+        total = cost
+        cost = None if cost is None else max(0, round(cost - earlier, 6))
+        if result.get("is_error") or p.returncode:
+            reason = reason or str(result.get("result") or result.get("subtype") or f"exit {p.returncode}")[-400:]
+        models = sorted(result.get("modelUsage") or {})
+        if result and not reason and not any(m.startswith(MODEL) for m in models):
+            reason = "Fable did not answer; models: " + ", ".join(models)
+    except OSError as e:
+        reason, cost = f"could not start: {e.strerror}", 0
+    if reason:
+        reason = reason.replace(key, "[key]")
+    text = result.get("result")
+    if isinstance(text, str) and text and not result.get("is_error"):  # an error is in the reason, not in a file
+        with open(out, "x", encoding="utf-8") as h:
+            h.write(text.replace(key, "[key]") + "\n")
+    line = {"ok": not reason, "cost_usd": cost, "session": result.get("session_id"),
+            "models": sorted(result.get("modelUsage") or {}), "minutes": round((time.time() - began) / 60, 1)}
+    append({"event": "end", "run": name, **line, "session_total": total, "reason": reason})
+    print(json.dumps({**line, "run": name, "out": out if os.path.exists(out) else None, "reason": reason},
+                     ensure_ascii=False))
+    return 1 if reason else 0
+
+
+def status():
+    entries = []
+    if os.path.exists(LEDGER):
+        with open(LEDGER, encoding="utf-8") as h:
+            entries = rows(h)
+    credit, spent, aside = balance(entries)
+    print("key: " + ("in place" if os.path.exists(KEY) else "not there yet"))
+    if credit is None:
+        print("credit: not entered yet")
+    else:
+        print(f"credit ${credit:.2f} · spent ${spent:.2f} · set aside ${aside:.2f} · left ${credit - spent - aside:.2f}")
+    return 0
+
+
+def save_key(key):
+    key = key.strip()
+    if not valid(key):
+        return False
+    os.makedirs(CONFIG, mode=0o700, exist_ok=True)
+    part = KEY + ".part"
+    fd = os.open(part, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as h:
+        h.write(key + "\n")
+    os.replace(part, KEY)
+    return True
+
+
+def key_window():
+    import gi
+    gi.require_version("Gtk", "3.0")
+    from gi.repository import Gtk
+    d = Gtk.Dialog(title="Fable anahtarı")
+    d.add_buttons("Vazgeç", Gtk.ResponseType.CANCEL, "Kaydet", Gtk.ResponseType.OK)
+    d.set_default_response(Gtk.ResponseType.OK)
+    d.set_default_size(520, -1)
+    label = Gtk.Label(label="API hesabında oluşturduğunuz anahtarı buraya yapıştırın.")
+    entry = Gtk.Entry(visibility=False, activates_default=True)
+    box = d.get_content_area()
+    box.set_spacing(12)
+    box.set_border_width(16)
+    box.add(label)
+    box.add(entry)
+    d.show_all()
+    saved = False
+    while not saved and d.run() == Gtk.ResponseType.OK:
+        saved = save_key(entry.get_text())
+        if not saved:
+            entry.set_text("")
+            label.set_text("Bu bir API anahtarına benzemiyor. Anahtarı yeniden kopyalayıp yapıştırın.")
+    d.destroy()
+    print("key: saved" if saved else "key: not saved")
+    return 0 if saved else 1
+
+
+def main():
+    signal.signal(signal.SIGTERM, signal.default_int_handler)  # a stopped command stops its worker
+    p = argparse.ArgumentParser(prog="dxb-fable-credit", description=__doc__,
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="do", required=True)
+    r = sub.add_parser("run")
+    r.add_argument("--brief", required=True)
+    r.add_argument("--effort", required=True, choices=("low", "medium", "high", "xhigh"))
+    r.add_argument("--budget", type=float, default=10)
+    r.add_argument("--out")
+    r.add_argument("--read-only", action="store_true")
+    r.add_argument("--resume")
+    r.add_argument("--timeout", type=int, default=5400)
+    sub.add_parser("status")
+    c = sub.add_parser("credit")
+    c.add_argument("usd", type=float)
+    sub.add_parser("key")
+    args = p.parse_args()
+    if args.do == "run":
+        return run(args)
+    if args.do == "status":
+        return status()
+    if args.do == "key":
+        return key_window()
+    if not 0 <= args.usd <= 1000:
+        p.error("a balance is between 0 and 1000 dollars")
+    append({"event": "credit", "usd": args.usd})
+    return status()
+
+
+if __name__ == "__main__":
+    sys.exit(main())
