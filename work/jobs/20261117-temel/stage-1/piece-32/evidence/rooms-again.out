@@ -1,0 +1,43 @@
+41fdfeb65cdf3426596b6e82575ef89e97052750
+ M foundation/tests/wall/cases/opening.ts
+ M foundation/tests/wall/fixtures/room.py
+ M foundation/tests/wall/fixtures/seat.ts
+ M foundation/wall/src/index.ts
+?? foundation/wall/src/boxes.ts
+?? foundation/wall/src/contract.ts
+?? foundation/wall/src/files.ts
+?? foundation/wall/src/filter.ts
+?? foundation/wall/src/group
+?? foundation/wall/src/hands.ts
+?? foundation/wall/src/head.ts
+?? foundation/wall/src/lines.ts
+?? foundation/wall/src/opening.ts
+?? foundation/wall/src/options.ts
+?? foundation/wall/src/output.ts
+?? foundation/wall/src/passwd
+?? foundation/wall/src/policy.ts
+?? foundation/wall/src/probe.ts
+?? foundation/wall/src/road.ts
+?? foundation/wall/src/rooms.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ wall/rooms.test.ts (3 tests) 3192ms
+   ✓ B Both rooms — file  448ms
+   ✓ B Both rooms — variable  452ms
+   ✓ B Launch, scope ceilings and periodic and final looks  2291ms
+ ✓ wall/head.test.ts (4 tests) 2835ms
+   ✓ S Direct runtime — stream  576ms
+   ✓ S Direct runtime — noise  390ms
+   ✓ S Direct runtime — inputs  390ms
+   ✓ S Direct runtime — offers  1478ms
+ ✓ wall/sdk.test.ts (5 tests) 1545ms
+   ✓ S SDK query and in-process handler — early  322ms
+   ✓ S SDK query and in-process handler — bad  320ms
+   ✓ S SDK query and in-process handler — Task  320ms
+
+ Test Files  3 passed (3)
+      Tests  12 passed (12)
+   Start at  14:54:33
+   Duration  7.92s (transform 28ms, setup 0ms, collect 40ms, tests 7.57s, environment 0ms, prepare 91ms)
+

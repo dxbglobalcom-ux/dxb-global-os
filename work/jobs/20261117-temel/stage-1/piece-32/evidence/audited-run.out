@@ -1,0 +1,83 @@
+4f7efe8759c66420f3a472ea6f8e4992df314685
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ wall/time.test.ts (4 tests) 121592ms
+   ✓ H/S Bounds — start  20430ms
+   ✓ H/S Bounds — shell  20440ms
+   ✓ H/S Bounds — head  20161ms
+   ✓ H/S Bounds — time  60560ms
+ ✓ wall/opening.test.ts (8 tests) 21079ms
+   ✓ O No residue when the first probe cannot start  20095ms
+ ✓ wall/ceilings.test.ts (7 tests) 17913ms
+   ✓ H Limit — tasks  561ms
+   ✓ H Limit — file  382ms
+   ✓ H Limit — memory  1080ms
+   ✓ H Limit — entries  2129ms
+   ✓ H Limit — space  1279ms
+   ✓ H A disk stop reaches a running file hand  6240ms
+   ✓ H A stalled periodic measurement ends the wall  6241ms
+ ✓ wall/road.test.ts (5 tests) 11833ms
+   ✓ S CONNECT — echo  393ms
+   ✓ S CONNECT — local  310ms
+   ✓ S CONNECT — capacity  363ms
+   ✓ S CONNECT — grammar  10402ms
+   ✓ S CONNECT — names  363ms
+ ✓ wall/files.test.ts (5 tests) 10862ms
+   ✓ H File pages — text  1796ms
+   ✓ H File pages — images  960ms
+   ✓ H File tools — links  5483ms
+   ✓ H File tools — replace  1938ms
+   ✓ H File tools — atomic  685ms
+ ✓ wall/options.test.ts (3 tests) 7206ms
+   ✓ S Runtime options — allowed  948ms
+   ✓ S Runtime options — environment  527ms
+   ✓ S Runtime options — refused  5730ms
+ ✓ wall/hands.test.ts (6 tests) 5912ms
+   ✓ H Shell — script  726ms
+   ✓ H Shell — lifetime  2554ms
+   ✓ H Shell — edges  766ms
+   ✓ H Shell — retained  792ms
+   ✓ H Shell — output  432ms
+   ✓ H Shell — queue  642ms
+ ✓ wall/rooms.test.ts (3 tests) 3245ms
+   ✓ B Both rooms — file  464ms
+   ✓ B Both rooms — variable  496ms
+   ✓ B Launch, scope ceilings and periodic and final looks  2284ms
+ ✓ wall/replies.test.ts (6 tests) 3089ms
+   ✓ H File program — nothing  521ms
+   ✓ H File program — nonsense  516ms
+   ✓ H File program — excess  530ms
+   ✓ H File program — wrong  524ms
+   ✓ H File program — extra  492ms
+   ✓ H File program — machine  504ms
+ ✓ wall/head.test.ts (4 tests) 2856ms
+   ✓ S Direct runtime — stream  585ms
+   ✓ S Direct runtime — noise  404ms
+   ✓ S Direct runtime — inputs  397ms
+   ✓ S Direct runtime — offers  1469ms
+ ✓ wall/end.test.ts (7 tests) 2245ms
+   ✓ E End — two  707ms
+ ✓ wall/barriers.test.ts (6 tests) 2080ms
+   ✓ E Complete order leaves its mark  407ms
+   ✓ E Runner killed at head-asked  311ms
+   ✓ E Runner killed at hand-asked  392ms
+   ✓ E Runner killed at hand-standing  364ms
+   ✓ E Runner killed at hand-half  316ms
+ ✓ wall/table.test.ts (13 tests) 2070ms
+   ✓ S Wall SDK, complete table and a compiler rejection naming the removed option  1619ms
+   ✓ S Wall assigns a policy to every installed option  448ms
+ ✓ wall/death.test.ts (4 tests) 1610ms
+   ✓ E Runner death — kill  417ms
+   ✓ E Runner death — term  391ms
+   ✓ E Runner death — error  409ms
+   ✓ E Runner death — done  391ms
+ ✓ wall/sdk.test.ts (5 tests) 1478ms
+   ✓ S SDK query and in-process handler — early  309ms
+   ✓ S SDK query and in-process handler — bad  306ms
+
+ Test Files  15 passed (15)
+      Tests  86 passed (86)
+   Start at  14:55:09
+   Duration  217.05s (transform 99ms, setup 0ms, collect 441ms, tests 215.07s, environment 1ms, prepare 477ms)
+
