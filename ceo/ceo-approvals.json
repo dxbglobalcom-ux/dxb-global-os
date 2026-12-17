@@ -4954,5 +4954,12 @@
     "verbatim": "Holdingin bütün tamamına göre bu tasarımlar, mimari, düzen vesaire her şey yapılmadı mı? … Yani bütün temel bittikten sonra. Yine sorun oluşacak mı? … Tamam. Kime söyleyeceksin bunu? Kim yapacak? Astra'ya mı?",
     "conditions": "His 'Tamam' answers the question 'Dördünü plana ekletip denemeyi koyduralım mı? Önerim evet.' Now they are written into the plan; each is built when its turn comes. The foundation is not built anew.",
     "where": "work/jobs/20261217-temel-her-ise-uyar-mi/REPORT.md; work/jobs/20261117-temel/PLAN.md; work/jobs/20261117-temel/stage-1/BUILD.md"
+  },
+  "night-run-is-watched-by-opus-medium-2026-12-17": {
+    "date": "2026-12-17",
+    "what": "The foundation's nightly run over every lock is started and its verdict read by Opus 5.5 at medium, from the next night on. The lead (Astra until 2026-12-19, then Fable) gets the verdict and decides on what is red.",
+    "verbatim": "Evet, Opus yapsın.",
+    "conditions": "His answer to the question whether Opus 5.5 medium or Fable 5.2 medium does it from now on. The lead's proposal before it, not answered apart: a red one's cause is searched by Opus 5.5 at high.",
+    "where": "work/jobs/20261117-temel/stage-1/piece-26/night.sh; told to the lead's thread"
   }
 }
