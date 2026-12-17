@@ -1,0 +1,1564 @@
+{
+  "format": 1,
+  "piece": "piece-24",
+  "dirs": [
+    "foundation/tests/birth"
+  ],
+  "config": "foundation/tests/vitest.config.ts",
+  "protected": {
+    "foundation/lock/package.json": "316e09cba247d64cb1cc67639817acace64873f2",
+    "foundation/lock/src/cli.ts": "af930d9805467a66ee2171ab13d54cea64670814",
+    "foundation/lock/src/git.ts": "b8978b350d30003160cd20cfe96e8da1444f6e3e",
+    "foundation/lock/src/imports.ts": "64e10b98c57d6be4ceb84ba51faca6ee3b040e47",
+    "foundation/lock/src/index.ts": "b5179372cae18290678308253f8ab6163fa2abbd",
+    "foundation/lock/src/judge.ts": "0d59a528b977f26e61cf6183b9c6e83563e8b5ab",
+    "foundation/lock/src/lock.ts": "621c84f16c963889d3b0848be23f7bbc55a731f5",
+    "foundation/lock/src/lockfile.ts": "d0357a107f00536601d3f516f8c0aa78230fc5b9",
+    "foundation/lock/src/making.ts": "80fd03acd1adb8b3469d97ee66cf0cfddda13b6b",
+    "foundation/lock/src/reporter.mjs": "8ae67b88bbeb6b1f5ebf14daaa5375c9b16c796b",
+    "foundation/lock/src/run.ts": "77798b19de637ba750b25eb4804c23834f9f2ee1",
+    "foundation/lock/src/runner.ts": "c5a77fa68d888c33a4eb16206dc93cb8bd301bf5",
+    "foundation/lock/src/shape.ts": "e27b19d1bb9342576b9e8f9293d06c25a07c2c04",
+    "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
+    "foundation/lock/src/verify.ts": "186cd50c79244d6d955fadca656ad49d8ef29694",
+    "foundation/lock/src/whole.ts": "d9a5946eeb3f6ef31b50b5fddcb75c3cb13fcc7c",
+    "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
+    "foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts": "cf422d8b76084b6444b51dca93af8dfa03239eb4",
+    "foundation/tests/bench/fixtures/a-module-run-by-itself.ts": "d07c6731dc746a97862876e729ad690feea4f52d",
+    "foundation/tests/bench/fixtures/a-server-that-stops.ts": "d09f70083f633b3008ac847ba510a0344b84a81e",
+    "foundation/tests/bench/fixtures/a-session-nobody-guards.ts": "5375ad073ad38645d97720be968b50e8e7487747",
+    "foundation/tests/bench/fixtures/a-sibling-sign-in-service.ts": "6475e9bc115be01f3741b2c5a77d00286d3f7d7c",
+    "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
+    "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
+    "foundation/tests/bench/fixtures/package-sources.ts": "ec954b67914283b1e9cbe200a038e073124389c6",
+    "foundation/tests/bench/fixtures/real-bench.ts": "3bd80d0b56c7db62b587712c6b2a76ebb9d0998d",
+    "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
+    "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
+    "foundation/tests/bench/fixtures/the-callers-shell.ts": "64b2a41901304499a777a73f6e237a7f197907a8",
+    "foundation/tests/bench/fixtures/the-ceo-step-proved.ts": "11b86b70f75d9d5ef4be6cceb98335848323745b",
+    "foundation/tests/bench/fixtures/the-ceo-step.ts": "41fcae760204e35e404ef74e46efefbfe569c510",
+    "foundation/tests/bench/fixtures/the-names-the-server-sees.ts": "9f39f78af6e6e961ac5567987dd89bff43121190",
+    "foundation/tests/bench/fixtures/unchecked-removals.ts": "f8ae8015a0983528c85258a1f2b122bf1cefec60",
+    "foundation/tests/bench/fixtures/where-a-connect-stopped.ts": "3a457c08bcf6eba69a07a027bd7c48a5e0a864bd",
+    "foundation/tests/birth/cases/commission.ts": "bd2bfde163e36078efc682f30daf56a11d12d051",
+    "foundation/tests/birth/cases/desk-cards.ts": "f3b86109f67adde198fd4c580305055dddc1d824",
+    "foundation/tests/birth/cases/desk-slices.ts": "de9d6d6e1ee26b93668e17b55cbc68fbb3e1d994",
+    "foundation/tests/birth/cases/desk.ts": "229a316c128ebfb4e6e55bb542bf778a39799a27",
+    "foundation/tests/birth/cases/givers.ts": "dc32893e260efd2454c14972fda92b65a60f6919",
+    "foundation/tests/birth/cases/needs.ts": "494d7b5db91c2a39a9d395290aec690a122a86f5",
+    "foundation/tests/birth/cases/parts.ts": "d8d122e8a874ff58234ad605c3c6eb8c50e72d06",
+    "foundation/tests/birth/cases/replay.ts": "39419cefb541e6669a9e4d66ac79412d19a61d65",
+    "foundation/tests/birth/cases/signing.ts": "b043f07bfee83f850ba9395e861c9e79d6a6616b",
+    "foundation/tests/birth/cases/table-births.ts": "71883b56e05d01f388e19e2d7ed03ac8e6891b65",
+    "foundation/tests/birth/cases/table-catalogue.ts": "1d51e9c39436829877a4fd5c1bddcdd1c89e2548",
+    "foundation/tests/birth/cases/table-checks.ts": "aad0532e525dd1487016c2a6875da5d0b93d197d",
+    "foundation/tests/birth/cases/table-permissions.ts": "312dab4d1e422eddc91645d0290f94c05772fb7a",
+    "foundation/tests/birth/cases/table-rows.ts": "374871a313ab36fd1d2ddf6d9a96c3e1a0e654d6",
+    "foundation/tests/birth/cases/together.ts": "368ddc3c3552a9fc87fb7ac0b5ccc8b6a4c0ea46",
+    "foundation/tests/birth/cases/whole.ts": "9133a7016bee1218ec9e31aadad86f3bee724728",
+    "foundation/tests/birth/desk-on-a-fresh-instance.test.ts": "18481324b02e43572c9eb8bb06a407a43f366836",
+    "foundation/tests/birth/fixtures/desk.ts": "92eb190aa15b188293fc48c50c4e5733e2119676",
+    "foundation/tests/birth/fixtures/files-controls.ts": "11f11cbcc50dda3554f10ff1158aa4429b0f2927",
+    "foundation/tests/birth/fixtures/files-questions.ts": "fccc2c48867af166522f026fba058f9e5db1187d",
+    "foundation/tests/birth/fixtures/files-sql.ts": "1d32f0b5bed0ab3ea561028beea62aaaacfe0449",
+    "foundation/tests/birth/fixtures/files.ts": "b534283e4c4ef4f4a2747c19b76fd8c6b18d4a1a",
+    "foundation/tests/birth/fixtures/scene.ts": "e46041588eb4590a3406892c7425670ce20be185",
+    "foundation/tests/birth/fixtures/table-probes.ts": "9c760b25f8be3f77ae96d8f444b8b6fa4eb7dfa5",
+    "foundation/tests/birth/fixtures/work.ts": "54b17e833c0e32ae0946dc035efd9ca8d83dfda0",
+    "foundation/tests/birth/needs-on-a-fresh-instance.test.ts": "def5d4e653680f16eca71301f315d2f76b8bd2e4",
+    "foundation/tests/birth/on-a-fresh-instance.test.ts": "774232491633d0ff6c5cd9194ae756f45bdb1652",
+    "foundation/tests/birth/tables-on-a-fresh-instance.test.ts": "22188be56a6d42b2a36f41bc130db2211a8e32aa",
+    "foundation/tests/birth/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts": "3036036e968241d0af115b9727466e0809ba5ee5",
+    "foundation/tests/birth/without-the-bench.test.ts": "85988e5dd1d1553e20475a9b240c4696d2d95ce2",
+    "foundation/tests/chain/fixtures/a-run-in-its-own-process.ts": "c7b305c6eb8551d997855aa2bb15c27ac5931749",
+    "foundation/tests/chain/fixtures/by-hand.ts": "27c839f7a9dfbf0d77fec4fcc3d11c40dba7c16b",
+    "foundation/tests/chain/fixtures/chain-files.ts": "df35f0ef85e4539c6e3b80d2994f3f2a773cb7aa",
+    "foundation/tests/chain/fixtures/chain-on-disk.ts": "63e37be2666bec3d664d68c7a2c017f2b5731d4e",
+    "foundation/tests/chain/fixtures/command.ts": "79d67190dcc6f8b53fb9b2529181d79bf0655a24",
+    "foundation/tests/chain/fixtures/looking.ts": "8ef727b11eec523c3a6108af72d349c052de2f4c",
+    "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
+    "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
+    "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
+    "foundation/tests/desk/fixtures/barrier.ts": "1fce3ca982672457cb663b01709b2e95c7942c8b",
+    "foundation/tests/desk/fixtures/desk.ts": "e6dc75d0923bb0567429570e2f160f81596cadde",
+    "foundation/tests/desk/fixtures/slice.ts": "51c5d406d6143bb9f4704c8d99326521775185af",
+    "foundation/tests/desk/fixtures/source.ts": "f0631f56fa530a47adf772e11d84472045bb7db2",
+    "foundation/tests/fixed/fixtures/one-row-of-each.ts": "f56cc77b3c5e88e781b8f43829eaa117f3fbb01c",
+    "foundation/tests/fixed/fixtures/reading-the-catalogue.ts": "41252cc9b5fc98d68090ebeb7e191f031929e6c4",
+    "foundation/tests/fixed/fixtures/the-guards-road.ts": "2b1c942fe30b666d572db4c25358f91f8138cd8d",
+    "foundation/tests/fixed/fixtures/the-root.ts": "f4dfafb970a08ea62920a158c77d0f519490e5af",
+    "foundation/tests/identity/fixtures/the-baseline.ts": "d5ae08a02ba6c9977b161938f0cdfb677ad05222",
+    "foundation/tests/identity/fixtures/the-decision.ts": "26d50f82c80b3b4e829a4e44a14370835c24324c",
+    "foundation/tests/identity/fixtures/the-platform.ts": "6b707a4b0bf15ab627fcf8515abf6487a84be696",
+    "foundation/tests/identity/fixtures/the-start-up-list.ts": "430b1a8c28025c402aaaf03aa8d9dc5a066c4e6e",
+    "foundation/tests/identity/fixtures/the-topic-clients.ts": "e12589ba9fbe70353021e15c11a832bd43a7760b",
+    "foundation/tests/law/fixtures/evidence.ts": "3aea214122c238534cd59851c29cda5a0ddab201",
+    "foundation/tests/law/fixtures/moves.ts": "88eb20bce6a207cc00447083afe455dabb65cff5",
+    "foundation/tests/law/fixtures/owner-run.ts": "30c5c9ecaf5419896193b3e83a295e0d15012692",
+    "foundation/tests/law/fixtures/source.ts": "ba20dd8ec1805f2c6a76ccfef83c0d4e2cde8a99",
+    "foundation/tests/law/fixtures/work.ts": "07713b6587b1f73ce478959cb92882fa6ae4b1d6",
+    "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
+    "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
+    "foundation/tests/memory/fixtures/comparisons.ts": "585235f165a4a0ea42859433939cb3f3b65b07f1",
+    "foundation/tests/memory/fixtures/doors.ts": "5a6daca8d4eceb10fc159d7c286817440ea3c9e0",
+    "foundation/tests/memory/fixtures/effects.ts": "1cbd21ad458288baaadbdb07f20f28f325391c18",
+    "foundation/tests/memory/fixtures/reading.ts": "69650dd9520a51f96d35fc4c8430d075c7f7a671",
+    "foundation/tests/memory/fixtures/samples.ts": "b879692aac93227532af2bf696b619a698b7fe88",
+    "foundation/tests/memory/fixtures/source.ts": "50b3737ef384415397bfa1c7769ad64e12cf7713",
+    "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
+    "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
+    "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
+    "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
+    "foundation/tests/roles/fixtures/tcp-logins.ts": "dc5f5391f93b3ba8b70619b1dae6ebfe0fb0ff7c",
+    "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
+    "foundation/tests/roles/fixtures/the-run.ts": "365a3c6d83e4ac1b302d43ff520784a410e55132",
+    "foundation/tests/runs/fixtures/explanation.ts": "3f5c84f0688ca36684da6bb501514cc2e5477da7",
+    "foundation/tests/runs/fixtures/instance.ts": "155ad88cb0d6cf02dac06962f8161fbea48690d5",
+    "foundation/tests/runs/fixtures/source.ts": "d833ebfa1da8b2a61debde5a05c9e5c3abc404f5",
+    "foundation/tests/runs/fixtures/stage.ts": "c4de2f4012d9d81cd04fc9c1a8e7832b4f6e01ae",
+    "foundation/tests/separation/fixtures/attempts-catalogue.ts": "c5101873e1d89412a228ea2fe90c15f6175e2682",
+    "foundation/tests/separation/fixtures/attempts-cells.ts": "8e0074a29139d69404fa66ae7ee81d65185a45b3",
+    "foundation/tests/separation/fixtures/attempts-classes.ts": "032db1d9ed00eaaeb739952c10c3af771ad04cbd",
+    "foundation/tests/separation/fixtures/attempts-fixtures.ts": "9bf97e9c27bc7277162a4ab6bce80d576142e611",
+    "foundation/tests/separation/fixtures/attempts-forms.ts": "496822fd61d132ae67ed7f7636ad6af37ff0d211",
+    "foundation/tests/separation/fixtures/attempts-other-databases.ts": "7cb91d5dc274b7b636559b1372ae8bb1127a3662",
+    "foundation/tests/separation/fixtures/attempts-outside.ts": "abc23a3f4935dd91edadd9e836397801d55dfdd5",
+    "foundation/tests/separation/fixtures/attempts-sweep.ts": "ea26c8fa7381d420702de7da4c01435d006b21bf",
+    "foundation/tests/separation/fixtures/text-check.ts": "4a43438041b7915becbc57531301ac25f407b473",
+    "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
+    "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
+    "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
+    "foundation/tests/shape/fixtures/the-owners-acts.ts": "d1440ad01b1d10681abd71343643af5befab74b5",
+    "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
+    "foundation/tests/shape/fixtures/the-shape.ts": "b086471f67eb4fea79c222bb06638e2334ad909a",
+    "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
+    "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "7a485a0f431784f8c0daafbafdd1cbde0c5c7e31",
+    "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "55e1487c73e728e2b79e737a840b36f684db6391",
+    "foundation/tests/workers/fixtures/the-workers.ts": "b0210826057562f7c02b2d0be71ed17795bce3ee",
+    "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
+    "pnpm-lock.yaml": "13238157cfea59be323e9737ee344eb404d24d49",
+    "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
+  },
+  "scripts": {
+    "foundation:additions": "node foundation/additions/src/cli.ts",
+    "foundation:bench": "node foundation/bench-command/src/cli.ts",
+    "foundation:chain": "node foundation/chain/src/cli.ts",
+    "foundation:instance": "node foundation/bench/src/cli.ts",
+    "foundation:lock": "node foundation/lock/src/cli.ts lock",
+    "foundation:seat-trial": "node foundation/seat/src/trial.ts",
+    "foundation:test": "vitest run --config foundation/tests/vitest.config.ts",
+    "foundation:typecheck": "tsc -p foundation/tsconfig.json",
+    "foundation:verify": "node foundation/lock/src/cli.ts verify"
+  },
+  "cases": [
+    {
+      "file": "foundation/tests/birth/desk-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the first desk"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/desk-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the first desk"
+      ],
+      "name": "D1 Giver bytes, empty terms fields and the empty client card",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/desk-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the first desk"
+      ],
+      "name": "D10 Empty client card and absent internal card have different slices and costs",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/desk-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the first desk"
+      ],
+      "name": "D11 The 69 sheltered rows include exactly the newest 23 checks at the limit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/desk-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the first desk"
+      ],
+      "name": "D11b An older desk without card or terms shelters the newest 23 of 25 check notes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/desk-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the first desk"
+      ],
+      "name": "D2 UTC microseconds and literal terms from a deal and an internal order in two zones",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/desk-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the first desk"
+      ],
+      "name": "D3 A worker cannot write or replace the brief, terms or card",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/desk-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the first desk"
+      ],
+      "name": "D4 The inner writer has no second length ceiling for terms and card",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/desk-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the first desk"
+      ],
+      "name": "D5 Three mirrored clients keep only their own accepted words at birth while recall moves on",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/desk-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the first desk"
+      ],
+      "name": "D6 Five front kinds and 51 names in byte order under both limits",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/desk-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the first desk"
+      ],
+      "name": "D7 Six-character JSON escapes leave every omitted front body named",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/desk-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the first desk"
+      ],
+      "name": "D8 The longest spec and front reach the first slice beside 200000 characters at 20000",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/desk-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the first desk"
+      ],
+      "name": "D8b An 8000-character card reaches the first slice beside the longest spec and 8001 drops the last body",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/desk-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the first desk"
+      ],
+      "name": "D9 Terms and card in each page, all, openings and spec inputs with recorded costs",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/desk-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the first desk"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/desk-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the first desk"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/desk-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the first desk"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N1 Sweep needs a principal but no engine life",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N10 Sweep rechecks the locked candidate / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N10 Sweep rechecks the locked candidate / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N11 Signature survives savepoints and rewrites",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N12 A later transaction cannot extend a signed list",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N13 Independent signing / birth first / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N13 Independent signing / birth first / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N13 Independent signing / signing first / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N13 Independent signing / signing first / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N2 The named role lacks one of two",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N3 Checker equipped, master missing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N4 Nobody equipped, first by id and total",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N4b The lower tool id breaks a seat tie",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N4c The lower seat id wins even with the higher tool id",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N5 Working from routed and every wait",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N5b Restoring a tool resumes only need and keeps the approval gate shut",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N6 Tool withdrawn / between parts",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N6 Tool withdrawn / open run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N6 Tool withdrawn / resumed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N6 Tool withdrawn / routed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N7 One move, skip the held job and say again",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N8 A claim rereads after the job lock / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N8 A claim rereads after the job lock / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N9 Tool lost at the claim's insert / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "N9 Tool lost at the claim's insert / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — needs"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "C1 Signed mail",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "C1b Mail sent before signing is born once the deal is signed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "C2 His commissioned order",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "C2b The CEO gives the order and the answering master acts on every birth event",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "C3 His own work",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "C4 Required and forbidden arguments",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "C5 Text and list boundaries",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "C5b Due years at the door follow UTC across local New Year",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "C6 One refusal for every missing commission",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "C7 Closed producers and tiers",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "C8 The first fault wins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "G1 Authority and use intervals",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "G2 Relationship boundaries",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "G3 Partner, erased contact and foreign source",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "G4 A channel use has a scope",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "G5 One accountant, two principals",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "G6 Same contact through two sources / forward / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "G6 Same contact through two sources / forward / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "G6 Same contact through two sources / reverse / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "G6 Same contact through two sources / reverse / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "G7 Read after the deal lock / channel_uses / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "G7 Read after the deal lock / channel_uses / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "G7 Read after the deal lock / contact_authorities / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "G7 Read after the deal lock / contact_authorities / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "G7 Read after the deal lock / contacts / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "G7 Read after the deal lock / contacts / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "G7 Read after the deal lock / deals / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "G7 Read after the deal lock / deals / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "G8 The end waits behind birth / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "G8 The end waits behind birth / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K1 A mailbox counts once",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K10 His repeated order waits / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K10 His repeated order waits / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K11 The numbering row precedes the deal / mail / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K11 The numbering row precedes the deal / mail / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K11 The numbering row precedes the deal / order / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K11 The numbering row precedes the deal / order / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K1b Subscribers share an entrance and replay their own committed 42",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K2 Replay survives closure and reassignment",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K3 His order compares the first record",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K4 Bytes at the index boundary",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K5 A duplicate waits / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K5 A duplicate waits / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K6 Three deliveries / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K6 Three deliveries / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K7 One mailbox, different clients / forward / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K7 One mailbox, different clients / forward / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K7 One mailbox, different clients / reverse / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K7 One mailbox, different clients / reverse / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K8 One deal, order and message / forward / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K8 One deal, order and message / forward / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K8 One deal, order and message / reverse / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K8 One deal, order and message / reverse / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K8 One deal, two messages / forward / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K8 One deal, two messages / forward / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K8 One deal, two messages / reverse / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K8 One deal, two messages / reverse / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K9 Independent 42s / mailboxes / forward / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K9 Independent 42s / mailboxes / forward / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K9 Independent 42s / mailboxes / reverse / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K9 Independent 42s / mailboxes / reverse / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K9 Independent 42s / subscribers / forward / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K9 Independent 42s / subscribers / forward / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K9 Independent 42s / subscribers / reverse / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "K9 Independent 42s / subscribers / reverse / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "P1 Three places to delivery",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "P2 Shape, seat and owner",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "P3 Foreign and broken needs",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "P4 Missing master or parts",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "P5 Load across types, then agent id",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "P6 The opening holds the job / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "P6 The opening holds the job / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W1 Rollback after alerts / true",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W1 Rollback after desk_entries / new.number=1",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W1 Rollback after desk_entries / new.number=2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W1 Rollback after desk_entries / new.number=3",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W1 Rollback after desk_entries / new.number=4",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W1 Rollback after desk_entries / new.number=5",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W1 Rollback after desk_entries / new.number=6",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W1 Rollback after events / new.type='job.opened'",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W1 Rollback after events / new.type='part.opened'",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W1 Rollback after job_births / true",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W1 Rollback after jobs / new.status='received'",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W1 Rollback after jobs / new.status='routed'",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W1 Rollback after jobs / new.status='waiting'",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W1 Rollback after part_dependencies / true",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W1 Rollback after parts / new.cap=2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W1 Rollback after parts / new.cap=3",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W1 Rollback after parts / new.cap=4",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W1 Rollback after parts / new.status='ready'",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W1 Rollback after principals / new.kind='external'",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W2 Company send / 40001",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W2 Company send / 40P01",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W2 Company send / 55P03",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W2 Company send / 57014",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — birth"
+      ],
+      "name": "W3 A failed job send has its own field",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the tables and the grants"
+      ],
+      "name": "C Each subset of the seven outside fields on both paths",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the tables and the grants"
+      ],
+      "name": "C The birth binds the job, client, work, deal, giver, authority, use and source",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the tables and the grants"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the tables and the grants"
+      ],
+      "name": "G External means one contact and nothing else",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the tables and the grants"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the tables and the grants"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the tables and the grants"
+      ],
+      "name": "T Book needs bind the wall and reach in their signing transaction",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the tables and the grants"
+      ],
+      "name": "T Columns, generated fields, guard operations and new event words",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the tables and the grants"
+      ],
+      "name": "T Deal scope, words, tiers, due years and finite signing interval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the tables and the grants"
+      ],
+      "name": "T First terms and card are unique, runless, with a body required for terms",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the tables and the grants"
+      ],
+      "name": "T Fixed deals, contacts and channels, kept deals, sources and births",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the tables and the grants"
+      ],
+      "name": "T Four real logins cannot read the tables or call a private door",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the tables and the grants"
+      ],
+      "name": "T No new check answers unknown on any combination of empty columns",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the tables and the grants"
+      ],
+      "name": "T Ordered primary, unique and foreign keys, delete restrictions and the open jobs index",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the tables and the grants"
+      ],
+      "name": "T Six signatures, answer columns, direct grants and effective rights",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the tables and the grants"
+      ],
+      "name": "T The account and a subscriber name have separate scopes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the tables and the grants"
+      ],
+      "name": "T The birth checks the key in bytes, digest, finite instants and their order",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — the tables and the grants"
+      ],
+      "name": "T Type parts and their earlier places obey the named checks and keys",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — file 0020 over the populated chain"
+      ],
+      "name": "T 0020 locks before looking and refuses a standing need whole",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — file 0020 over the populated chain"
+      ],
+      "name": "T 0020 preserves standing identities, the account, book and job",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/without-the-bench.test.ts",
+      "suite": [
+        "piece 24 — birth without the bench"
+      ],
+      "name": "L A fresh SELECT INTO replaces the giver binding, even inside a run branch",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/without-the-bench.test.ts",
+      "suite": [
+        "piece 24 — birth without the bench"
+      ],
+      "name": "L Built SQL fails closed, a formatted diagnostic passes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/without-the-bench.test.ts",
+      "suite": [
+        "piece 24 — birth without the bench"
+      ],
+      "name": "L Card and recall join the in-force proposal by id, the card in one reading",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/without-the-bench.test.ts",
+      "suite": [
+        "piece 24 — birth without the bench"
+      ],
+      "name": "L Empty scans and missing files fail, the whole planted set passes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/without-the-bench.test.ts",
+      "suite": [
+        "piece 24 — birth without the bench"
+      ],
+      "name": "L Memory still checks its kept texts and guards, declarations and row locks pass",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/without-the-bench.test.ts",
+      "suite": [
+        "piece 24 — birth without the bench"
+      ],
+      "name": "L Only five proposal readers, one writer for each memory table and no new scope comparison",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/without-the-bench.test.ts",
+      "suite": [
+        "piece 24 — birth without the bench"
+      ],
+      "name": "L Only job_open creates jobs and births, only fn_part_open creates parts and dependencies",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/without-the-bench.test.ts",
+      "suite": [
+        "piece 24 — birth without the bench"
+      ],
+      "name": "L Real chain files have the sole creators, givers, memory readers and paired candidate tests",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/without-the-bench.test.ts",
+      "suite": [
+        "piece 24 — birth without the bench"
+      ],
+      "name": "L Reordering claim conditions preserves repeated aliases but dropping one condition fails",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/without-the-bench.test.ts",
+      "suite": [
+        "piece 24 — birth without the bench"
+      ],
+      "name": "L The claim tests the same candidates before and after the job lock",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/without-the-bench.test.ts",
+      "suite": [
+        "piece 24 — birth without the bench"
+      ],
+      "name": "L The giver column takes the principal of the CEO or of the contact",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/without-the-bench.test.ts",
+      "suite": [
+        "piece 24 — birth without the bench"
+      ],
+      "name": "L The signing guard has one identical first form through the closing tag",
+      "count": 1
+    }
+  ]
+}

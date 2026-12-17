@@ -1,0 +1,177 @@
+import { expect } from "vitest";
+import { call, claim, move, one, scalar, take } from "../../runs/fixtures/stage.ts";
+import { refusal, rejected, transaction } from "../../memory/fixtures/doors.ts";
+import { endings, meet } from "../../desk/fixtures/barrier.ts";
+import {
+  add, asOwner, born, check, deny, first, mail, order, own, pending, put, refuse, snapshot, typeRow,
+  type Row, type Scene, type Step,
+} from "../fixtures/scene.ts";
+import { expand, onlyPart } from "../fixtures/work.ts";
+
+function open(w: Scene, job: string, change: Row = {}) {
+  const p = { job, actor: w.worker, run: null, kind: "work", origin: "own", reason: null, rule: null,
+    mandatory: true, lane: "seat", seat_role: null, agent: null, cap: 3, needs: null, ...change };
+  return call("fn_part_open", p.job, p.actor, p.run, p.kind, p.origin, p.reason, p.rule,
+    p.mandatory, p.lane, p.seat_role, p.agent, p.cap, p.needs);
+}
+
+const called = (w: Scene) => ({ origin: "called", reason: "Inspect", seat_role: w.otherSeat, agent: w.otherAgent });
+const ownerCalled = (w: Scene) => ({ ...called(w), seat_role: w.seat, agent: w.agent });
+
+export function parts(test: Step) {
+  check(test, "P1 Three places to delivery", async w => {
+    await expand(w);
+    await add(w, "principals", { kind: "agent", agent_id: w.otherAgent });
+    const job = await born(w, mail(w));
+    const entries = (await w.reader.query(`select e.number,e.request_id,e.headline,e.body,p.id,p.status,p.attempts,p.cap,
+      p.kind,p.origin,p.rule,p.reason,p.mandatory,p.lane,p.seat_role_id,p.agent_id
+      from os.parts p join os.desk_entries e on e.job_id=p.job_id and e.part_id=p.id
+      where p.job_id=$1 and e.kind='spec' order by e.number`, [job])).rows;
+    const base = { request_id: expect.any(String), id: expect.any(String), kind: "work", origin: "own",
+      rule: null, mandatory: true, reason: null, lane: "seat", seat_role_id: w.seat, agent_id: w.agent,
+      status: "waiting", attempts: 0 };
+    expect(entries).toEqual([
+      { ...base, number: 4, headline: "First", body: "First body", status: "ready", cap: 3 },
+      { ...base, number: 5, headline: "Middle", body: "Produce", lane: "studio", cap: 4 },
+      { ...base, number: 6, headline: "Last", body: "Inspect", kind: "check", origin: "class",
+        rule: "quality.review", seat_role_id: w.otherSeat, agent_id: null, cap: 2 },
+    ]);
+    expect(new Set(entries.map(e => e.request_id)).size).toBe(3);
+    const [a, b, c] = entries.map(e => e.id);
+    expect((await w.reader.query(`select part_id,payload from os.events where job_id=$1 and type='part.opened'
+      order by id`, [job])).rows).toEqual([
+      { part_id: a, payload: { kind: "work", origin: "own" } },
+      { part_id: b, payload: { kind: "work", origin: "own" } },
+      { part_id: c, payload: { kind: "check", origin: "class" } },
+    ]);
+    const edges = await w.reader.query("select part_id,needs_id from os.part_dependencies where job_id=$1", [job]);
+    expect(edges.rows).toHaveLength(3);
+    expect(edges.rows).toEqual(expect.arrayContaining([
+      { part_id: b, needs_id: a }, { part_id: c, needs_id: a }, { part_id: c, needs_id: b },
+    ]));
+    await w.owner.query("update os.job_type_parts set headline='Revised' where job_type_id=$1", [w.type]);
+    expect((await w.reader.query("select headline from os.desk_entries where job_id=$1 and kind='spec' order by number",
+      [job])).rows).toEqual([{ headline: "First" }, { headline: "Middle" }, { headline: "Last" }]);
+    for (const [part, lane, agent] of [[a, "seat", w.agent], [b, "studio", w.agent], [c, "seat", w.otherAgent]]) {
+      const result = await claim(w, w.engine, lane);
+      expect(result).toEqual({ answer: "taken", run: expect.any(String), job, part, agent });
+      expect(await scalar(w.engine, "run_end", result.run, "done")).toBe("done");
+    }
+    await move(w, "job", job, "delivered");
+    await move(w, "job", job, "closed");
+  });
+
+  check(test, "P2 Shape, seat and owner", async w => {
+    const job = await born(w, order(w));
+    const part = await onlyPart(w, job);
+    const checkPart = { origin: "class", rule: "class.rule", seat_role: w.otherSeat };
+    for (const change of [
+      ...["job", "actor", "kind", "origin", "mandatory", "lane", "cap"].map(k => ({ [k]: null })),
+      { kind: "other" }, { origin: "other" }, { lane: "wrong" }, { cap: 0 }, { reason: "extra" }, { rule: "extra" },
+      { seat_role: w.seat }, { agent: w.agent }, { kind: "check", mandatory: false },
+      { ...checkPart, mandatory: false }, { ...checkPart, rule: null }, { ...checkPart, rule: "invalid!" },
+      { ...checkPart, rule: "a".repeat(65) }, { ...checkPart, reason: "extra" }, { ...checkPart, seat_role: null },
+      { ...called(w), reason: null }, { ...called(w), reason: " " }, { ...called(w), reason: "a".repeat(501) },
+      { ...called(w), rule: "extra" }, { ...called(w), kind: "plan" }, { ...called(w), agent: null },
+      { needs: [] }, { needs: [null] }, { needs: [part, null] }, { needs: [part, part] }, { needs: [[part]] },
+    ]) await deny(w, open(w, job, change), "22023");
+    await deny(w, open(w, w.missing), "22023");
+    for (const [q, rule] of [
+      [open(w, job, { ...called(w), agent: null }), "22023"],
+      [open(w, job), "law.read_committed"],
+      [open(w, w.missing), "law.read_committed"],
+    ] as const) {
+      await transaction(w.owner, async () => { await deny(w, q, rule); }, "begin isolation level repeatable read");
+    }
+    await deny(w, open(w, job, ownerCalled(w)), "part.owner_called");
+    await deny(w, open(w, job, { ...ownerCalled(w), needs: [w.missing] }), "part.owner_called");
+    await deny(w, open(w, job, { ...called(w), agent: null, needs: [w.missing] }), "22023");
+    await deny(w, open(w, job, { needs: [w.missing] }), "part.no_such_need");
+    const run = await take(w, part);
+    expect(await scalar(w.engine, "run_end", run, "done")).toBe("done");
+    const helper = Object.values(await one(w.owner, ...open(w, job, { ...called(w), needs: [part] })));
+    expect(helper).toEqual([expect.any(String)]);
+    expect(await one(w.reader, `select p.status,p.agent_id,p.seat_role_id,d.needs_id,p.reason
+      from os.parts p join os.part_dependencies d on p.id=d.part_id where p.id=$1`, helper))
+      .toEqual({ status: "ready", agent_id: w.otherAgent, seat_role_id: w.otherSeat, needs_id: part, reason: "Inspect" });
+    await move(w, "job", job, "cancelled");
+    await deny(w, open(w, job, { needs: [] }), "22023");
+    await deny(w, open(w, job, { ...called(w), agent: null }), "22023");
+    await transaction(w.owner, async () => { await deny(w, open(w, job), "law.read_committed"); },
+      "begin isolation level repeatable read");
+    await deny(w, open(w, job), "part.job_ended");
+    await deny(w, open(w, job, ownerCalled(w)), "part.job_ended");
+  });
+
+  check(test, "P3 Foreign and broken needs", async w => {
+    const job = await born(w, mail(w));
+    const part = await onlyPart(w, job);
+    const other = await onlyPart(w, await born(w, own(w)));
+    await deny(w, open(w, job, { needs: [other] }), "part.no_such_need");
+    const child = Object.values(await one(w.owner, ...open(w, job, { needs: [part] })))[0];
+    expect(child).toBeTypeOf("string");
+    expect(await scalar(w.engine, "run_end", await take(w, part), "failed")).toBe("failed");
+    expect(await one(w.reader, "select status from os.parts where id=$1", [child])).toEqual({ status: "blocked" });
+    for (const needs of [[part], [child]]) await deny(w, open(w, job, { needs }), "part.dependency_broken");
+    for (const needs of [[part, other], [other, part]]) await deny(w, open(w, job, { needs }), "part.no_such_need");
+  });
+
+  check(test, "P4 Missing master or parts", async w => {
+    const vacant = await add(w, "seat_roles", { name: "Vacant", wall: "walled", does: "Print", slug: w.id() });
+    const noAgents = w.id();
+    await typeRow(w, noAgents, vacant);
+    await first(w, { job_type_id: noAgents });
+    await refuse(w, { ...own(w), job_type: noAgents }, "birth.no_master");
+    const q = { ...own(w), job_type: w.otherType };
+    await first(w, { job_type_id: w.otherType });
+    await refuse(w, q, "birth.no_master");
+    const empty = w.id();
+    await typeRow(w, empty);
+    await refuse(w, { ...own(w), job_type: empty }, "birth.no_first_part");
+    await one(w.owner, "update os.agents set status='suspended' where id=$1 returning id", [w.agent]);
+    await refuse(w, mail(w), "birth.no_master");
+  });
+
+  check(test, "P5 Load across types, then agent id", async w => {
+    const other = w.id();
+    await typeRow(w, other);
+    await first(w, { job_type_id: other });
+    const a = await born(w, own(w));
+    const b = await born(w, { ...own(w), job_type: other });
+    const owner = async (id: string, principal: string, agent: string) => {
+      expect(await one(w.reader, `select j.owner_id,p.agent_id,p.seat_role_id from os.jobs j
+        join os.parts p on p.job_id=j.id where j.id=$1 and p.origin='own'`, [id]))
+        .toEqual({ owner_id: principal, agent_id: agent, seat_role_id: w.seat });
+    };
+    await owner(a, w.worker, w.agent);
+    await owner(b, w.worker, w.agent);
+    // Opposite ordering of agent and principal ids discriminates the tie break.
+    const agent = "ffffffff-ffff-4fff-bfff-ffffffffffff";
+    const principal = "00000000-0000-4000-8000-000000000000";
+    await put(w, "agents", { id: agent, slug: w.id(), name: "Second", seat_role_id: w.seat,
+      home_department_id: w.home, status: "active" });
+    await put(w, "principals", { id: principal, kind: "agent", agent_id: agent });
+    await move(w, "job", a, "cancelled");
+    await owner(await born(w, own(w)), principal, agent);
+    await owner(await born(w, mail(w)), w.worker, w.agent);
+  });
+
+  for (const end of endings) {
+    check(test, "P6 The opening holds the job / " + end, async w => {
+      const job = await born(w, mail(w));
+      await asOwner(async rival => {
+        await w.owner.query("begin");
+        await move(w, "job", job, "cancelled");
+        const q = open(w, job);
+        if (end === "commit") {
+          const expected = await pending(w);
+          await meet(w, w.owner, rival, end, async () => refusal("fn_part_open", "part.job_ended", await rejected(rival, q)));
+          expect(await snapshot(w)).toEqual(expected);
+        } else {
+          const result = await meet(w, w.owner, rival, end, () => one(rival, ...q));
+          expect(Object.values(result)).toEqual([expect.any(String)]);
+        }
+      });
+    });
+  }
+}
