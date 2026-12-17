@@ -318,9 +318,10 @@ possible are there. What is built now is the boundary a seat meets (C).
   discipline carries; no key of the first tables changes for them.
 - **One birth door for every producer** — Hamza, Reception, the clock and a line, the revenue engine: `job_open`
   takes the source's own key, so the same mail or the same discovery never opens two jobs, and the job, its brief and
-  its first parts are born together or not at all. **[1l]** *Named adaptations, 2026-12-17, piece 24:* a key is unique within the numbering it belongs to (a mailbox's, a subscriber's own system's), said by a row of `message_sources` and never guessed from the sender, so two firms' order 42 are two jobs and one mailbox's 42 is one; what a job was born on (deal, source, use, authority, giver, digest) is a row of its own, `job_births`, kept whole; a type's first parts are rows of the type, so that no caller can forget a check; the giver's words are the brief alone, and what the holding holds itself to (`terms`) and what it remembers of the client (`card`) are entries of their own; a need names the seat role that has it, holds a job only while a part of it is open, and a version's needs are closed when it is signed. **[0b · B64]** `job_open` runs the halal screen on the brief
-  before anything is born — its code step (§2 H); a hit refuses the birth and records the refusal with its source
-  and key. Its screening part is the job's first part after `received`.
+  its first parts are born together or not at all. **[1l]** *Named adaptations, 2026-12-17, piece 24:* a key is unique within the numbering it belongs to (a mailbox's, a subscriber's own system's), said by a row of `message_sources` and never guessed from the sender, so two firms' order 42 are two jobs and one mailbox's 42 is one; what a job was born on (deal, source, use, authority, giver, digest) is a row of its own, `job_births`, kept whole; a type's first parts are rows of the type, so that no caller can forget a check; the giver's words are the brief alone, and what the holding holds itself to (`terms`) and what it remembers of the client (`card`) are entries of their own; a need names the seat role that has it, holds a job only while a part of it is open, and a version's needs are closed when it is signed. **[0b · B64]** The halal screen's part is the
+  job's first, and no other part begins before it has said what it found (§2 H). **[1m]** *Named adaptation, 2026-12-17,
+  piece 25:* the job is born and then read, for what reads an order is a worker, and a worker has a run, a limit and an end
+  only inside a job; a job the screen refused before any work gives its signed deal back, so a corrected order opens another.
 - **What a job starts with is decided from separate inputs** — its type, its value tier, whether a registered pattern
   exists, the door it came through, whether it goes to a client — as the rules of work say (§4): a simple job runs its pattern; a
   normal one gets a plan; a valuable one two plans and a blind audit, and plans only its difference when its type is
@@ -560,14 +561,16 @@ decided and why. His own choice for an employee is never overwritten (N.11).
   a new subject is screened anew; (3) *his one exception* — the override door: done once for that subject, never
   stored as a ruling. No model rules. The protection's own term lists and their test fixtures live in one named
   place that no surface of his shows, and a refusal's record shows him the ruling, not the matched words (wishes
-  §12). **[1m]** *Named adaptations, 2026-12-17, piece 25:* **a worker never refuses**: the screening part says that it
-  found nothing, or asks, and may name the ruling it thinks of; whether words match word for word is the code step's to
-  say, and a quotation the code could check would let a worker turn away an honest order with any common word. His list's
-  terms have three effects, *refuse*, *ask* and *clear* (a longer phrase in which the word means something else): which
-  word has which is his list's, never the code's. **A doubt at the birth door opens no job**, so a client's signed deal
-  is not used up before he has spoken. His no to an order stands whatever the list becomes; his yes holds for what he was
-  asked and for no ruling that came after; an answer to a question that has been overtaken is refused and he is told so.
-  Where no ruling of his reaches a job, none is born. "What matched" is kept as a term's number and never as its words.
+  §12). **[1m]** *Named adaptations, 2026-12-17, piece 25, by his word of that day*
+  <!-- CEO-OK: halal-screen-reads-the-sentence-not-the-word-2026-12-17 -->: **the sentence decides and not the word.** No
+  word refuses anybody: the code step marks where a term of his list stands, and a worker reads the whole order for what it
+  asks. **Two witnesses make a refusal**: his ruling says that its plain case is refused, and the worker quotes the sentence
+  that asks for it with a term of that very ruling in it; where they do not agree, where he has allowed the order before or
+  work has been done on it, he is asked. So "no model rules" stands for the rulings, which are his alone and which no worker
+  makes, widens or ends; whether an order is the plain case of one is read by a worker, inside the rulings he has marked so.
+  What names a forbidden thing only to say that it has none, or how bad it is, is clear, and the reason is kept
+  <!-- CEO-OK: harm-awareness-work-on-forbidden-subjects-is-done-2026-12-17 -->. Where no ruling of his reaches a job, none is
+  born. "What matched" is kept as a term's number and never as its words.
   The screen is not switchable. Measured before a live job rests on it: what it catches, what it wrongly
   refuses, how often it raises a doubt (§8).
 
@@ -1739,9 +1742,9 @@ what was done with it is `stage-1/adapt-1c/WEIGHED.md` §2, and the text here is
 - aa. **What [1l] decides** (the contract of stage 1's piece 24, 2026-12-17; the lead's, under the same order; read blind before its tests, its facts measured twice and once more on the real
   files, its tests read by two, its code audited by three at once — `stage-1/piece-24/SPEC.md` §9 and §10): the **[1l]** sentences of §2 D. It carries the two birth checks of the
   subscription's review (H9, `work/Codex/2026-12-16 - MyClaw/Rapor.md`): later ways of earning join as another commission beside the deal, without these tables being built again.
-- ab. **What [1m] decides** (the contract of stage 1's piece 25, 2026-12-17; the lead's, under the same order; read blind before its tests, its facts measured,
-  its tests read by two, its code audited by three at once — `stage-1/piece-25/SPEC.md` §9 and §10): the **[1m]** sentences of §2 H and §6. The boundaries themselves are his and
-  are not touched: no ruling stands in the chain until his look at E1.
+- ab. **What [1m] decides** (the contract of stage 1's piece 25, 2026-12-17; the lead's, under the same order, its deciding part said again the same day by his word; read blind
+  twice before its tests, its facts measured, its code audited by three at once, twice — `stage-1/piece-25/SPEC.md` §9 to §12): the **[1m]** sentences of §2 D, §2 H and §6. The boundaries
+  themselves are his and are not touched: no ruling stands in the chain until his look at E1.
 
 Not asked now: the order of the board's rows on these stages — `reorder/ORDER.md` stands as he approved it.
 

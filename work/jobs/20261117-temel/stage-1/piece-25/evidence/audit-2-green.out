@@ -1,0 +1,245 @@
+470bd1d66a5373b26e1af90f0597ba3c9bed43a6
+ M db/functions/fn_screen_form.sql
+ M db/functions/screen_report.sql
+ M foundation/contracts/the-chain.md
+ M foundation/tests/auditor/cases/it-reads.ts
+ M foundation/tests/auditor/fixtures/the-kept-rows.ts
+ M foundation/tests/auditor/fixtures/the-routines.ts
+ M foundation/tests/auditor/fixtures/the-rows.ts
+ M foundation/tests/auditor/fixtures/the-writes.ts
+ M foundation/tests/birth/cases/commission.ts
+ M foundation/tests/birth/cases/needs-races.ts
+ M foundation/tests/birth/cases/table-births.ts
+ M foundation/tests/birth/cases/table-catalogue.ts
+ M foundation/tests/birth/cases/table-checks.ts
+ M foundation/tests/birth/cases/whole.ts
+ M foundation/tests/birth/fixtures/screened.ts
+ M foundation/tests/halal/birth-on-a-fresh-instance.test.ts
+ M foundation/tests/halal/cases/cost.ts
+ M foundation/tests/halal/cases/form.ts
+ M foundation/tests/halal/cases/turns.ts
+ M foundation/tests/halal/cases/witnesses.ts
+ M foundation/tests/halal/fixtures/answers.ts
+ M foundation/tests/halal/fixtures/vanishing.ts
+ M foundation/tests/halal/rulings-on-a-fresh-instance.test.ts
+ M foundation/tests/halal/worker-on-a-fresh-instance.test.ts
+ M foundation/tests/identity/cases/nothing-else-of-os.ts
+ M foundation/tests/identity/cases/the-door-over-http.ts
+ M foundation/tests/identity/fixtures/the-decision.ts
+ M foundation/tests/law/cases/fixed.ts
+ M foundation/tests/law/fixtures/screen.ts
+ M foundation/tests/liveness/cases/every-door-in-the-house-form.ts
+ M foundation/tests/separation/cases/attempts-other-direction.ts
+ M foundation/tests/separation/cases/text-definer.ts
+ M foundation/tests/separation/cases/text-real.ts
+ M foundation/tests/separation/expected/real.separation.txt
+ M foundation/tests/snapshot/expected/fixture.snapshot.txt
+ M foundation/tests/snapshot/expected/real.snapshot.txt
+ M foundation/tests/snapshot/fixtures/the-chains.ts
+ M foundation/tests/tells/cases/the-triggers.ts
+ M foundation/tests/tells/fixtures/at-file-20/job_open.sql
+ M foundation/tests/tells/fixtures/the-function-files.ts
+ M foundation/tests/upgrade/expected/b.snapshot.txt
+ M foundation/tests/workers/fixtures/the-rows-that-stand.ts
+?? foundation/tests/halal/cases/quotations.ts
+?? foundation/tests/halal/cases/returns.ts
+?? foundation/tests/halal/cases/stacking.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.1 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.6 s
+ ✓ halal/worker-on-a-fresh-instance.test.ts (113 tests) 72963ms
+   ✓ piece 25 — the worker reads the order under his rulings > Fresh instance  28569ms
+   ✓ piece 25 — the worker reads the order under his rulings > Real chain and four logins  1038ms
+   ✓ piece 25 — the worker reads the order under his rulings > B His own sign-in reaches the data service  2720ms
+   ✓ piece 25 — the worker reads the order under his rulings > W2 Shape, isolation, lookup, authority and a private line  627ms
+   ✓ piece 25 — the worker reads the order under his rulings > W3 A pass survives run end, suspended, stale and other runs cannot act  389ms
+   ✓ piece 25 — the worker reads the order under his rulings > W5 An allowed doubt stays answered only for the same question / named  350ms
+   ✓ piece 25 — the worker reads the order under his rulings > W5 An allowed doubt stays answered only for the same question / unnamed  344ms
+   ✓ piece 25 — the worker reads the order under his rulings > A1 Other account, nobody, installer, service and forged claims cannot answer  387ms
+   ✓ piece 25 — the worker reads the order under his rulings > A2 His shape before isolation, isolation before privacy, privacy before lookup or replay  572ms
+   ✓ piece 25 — the worker reads the order under his rulings > A12 Two allowances replace one desk line, shown second to both seats, never writable by either  516ms
+   ✓ piece 25 — the worker reads the order under his rulings > A13 Stop at the first overflow even when older short answers would fit  334ms
+   ✓ piece 25 — the worker reads the order under his rulings > A15 At 20000 exactly 603 spec characters fit and only the oldest check costs a notice  572ms
+   ✓ piece 25 — the worker reads the order under his rulings > A19 A single oversized allowance keeps every ruling and his escaped words until a newer answer  1107ms
+   ✓ piece 25 — the worker reads the order under his rulings > W12 Two witnesses end the job once even if the answer is lost  723ms
+   ✓ piece 25 — the worker reads the order under his rulings > W13 Only his refuses flag is absent  549ms
+   ✓ piece 25 — the worker reads the order under his rulings > W14 The term is outside the quote / no mark inside  439ms
+   ✓ piece 25 — the worker reads the order under his rulings > W14 The term is outside the quote / another mark inside  449ms
+   ✓ piece 25 — the worker reads the order under his rulings > W15 An older reading cannot refuse even when only an unrelated ruling changed  578ms
+   ✓ piece 25 — the worker reads the order under his rulings > W16 A prior yes protects the order / other  490ms
+   ✓ piece 25 — the worker reads the order under his rulings > W16 A prior yes protects the order / unnamed  496ms
+   ✓ piece 25 — the worker reads the order under his rulings > W16 A prior yes protects the order / replaced  506ms
+   ✓ piece 25 — the worker reads the order under his rulings > W17 A past run of another part protects the order  488ms
+   ✓ piece 25 — the worker reads the order under his rulings > W18 Two witnesses from the order / headline  457ms
+   ✓ piece 25 — the worker reads the order under his rulings > W18 Two witnesses from the order / words  464ms
+   ✓ piece 25 — the worker reads the order under his rulings > W18 Two witnesses from the order / output  459ms
+   ✓ piece 25 — the worker reads the order under his rulings > W18 Two witnesses from the order / done  469ms
+   ✓ piece 25 — the worker reads the order under his rulings > W18 Two witnesses from the order / measure  467ms
+   ✓ piece 25 — the worker reads the order under his rulings > W18 Two witnesses from the order / budget  477ms
+   ✓ piece 25 — the worker reads the order under his rulings > W18 Two witnesses from the order / first  480ms
+   ✓ piece 25 — the worker reads the order under his rulings > W18 Two witnesses from the order / middle  468ms
+   ✓ piece 25 — the worker reads the order under his rulings > W18 Two witnesses from the order / last  471ms
+   ✓ piece 25 — the worker reads the order under his rulings > W19 A quotation has two word boundaries and one source  974ms
+   ✓ piece 25 — the worker reads the order under his rulings > W20 The quoted term need not be the first mark of the ruling  490ms
+   ✓ piece 25 — the worker reads the order under his rulings > W24 The worker receives all 200000 characters and only the original editions  1188ms
+   ✓ piece 25 — the worker reads the order under his rulings > W25 A pass can explain an unmarked order even after the last ruling was briefly absent  610ms
+   ✓ piece 25 — the worker reads the order under his rulings > W26 A marked question and his answer carry no copy of the phrase  1086ms
+   ✓ piece 25 — the worker reads the order under his rulings > W21 Two marks survive the report and its replay / pass  549ms
+   ✓ piece 25 — the worker reads the order under his rulings > W21 Two marks survive the report and its replay / named  705ms
+   ✓ piece 25 — the worker reads the order under his rulings > W21 Two marks survive the report and its replay / unnamed  698ms
+   ✓ piece 25 — the worker reads the order under his rulings > W21 Two marks survive the report and its replay / refuse  640ms
+   ✓ piece 25 — the worker reads the order under his rulings > W22 Faults after each refusal write leave the job working  983ms
+   ✓ piece 25 — the worker reads the order under his rulings > W23 Only the signed phrase, original words and quote carry the marker  735ms
+   ✓ piece 25 — the worker reads the order under his rulings > W28 Capital I in the quote / zorıt elsewhere  568ms
+   ✓ piece 25 — the worker reads the order under his rulings > W28 Capital I in the quote / zorıt absent  565ms
+   ✓ piece 25 — the worker reads the order under his rulings > W28 Capital I in the quote / zorıt here  572ms
+   ✓ piece 25 — the worker reads the order under his rulings > W28 Capital I in the quote / zorit elsewhere  576ms
+   ✓ piece 25 — the worker reads the order under his rulings > W28 Capital I in the quote / zorit absent  584ms
+   ✓ piece 25 — the worker reads the order under his rulings > W28 Capital I in the quote / zorit here  578ms
+   ✓ piece 25 — the worker reads the order under his rulings > W29 The first matching place decides / asked  588ms
+   ✓ piece 25 — the worker reads the order under his rulings > W29 The first matching place decides / refused  576ms
+   ✓ piece 25 — the worker reads the order under his rulings > W30 An order in capitals quoted in small letters  584ms
+   ✓ piece 25 — the worker reads the order under his rulings > W31 An anywhere term still needs a whole run between signs  746ms
+   ✓ piece 25 — the worker reads the order under his rulings > Instance down  1764ms
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 27.8 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 28.3 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.1 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 28.0 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 28.1 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 27.9 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+ ✓ halal/migration-on-a-fresh-instance.test.ts (5 tests) 152622ms
+   ✓ piece 25 — 0021 over jobs at 0020 > T 0021 refuses every open job even with a halal.screen part and preserves ended jobs  31284ms
+   ✓ piece 25 — 0021 over jobs at 0020 > T 0021 waits before looking at a job writer, then sees its commit  30805ms
+   ✓ piece 25 — 0021 over jobs at 0020 > T A writer waits for the jobs lock through the file's commit  30116ms
+   ✓ piece 25 — 0021 over jobs at 0020 > T 0021 waits before looking at a job writer, then sees its rollback  30297ms
+   ✓ piece 25 — 0021 over jobs at 0020 > T A writer waits for the jobs lock through the file's rollback  30045ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.3 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.6 s
+ ✓ halal/rulings-on-a-fresh-instance.test.ts (28 tests) 59264ms
+   ✓ piece 25 — rulings and the code step > Fresh instance  28125ms
+   ✓ piece 25 — rulings and the code step > Real chain and four logins  1039ms
+   ✓ piece 25 — rulings and the code step > B His own sign-in reaches the data service  2778ms
+   ✓ piece 25 — rulings and the code step > F2 Every scalar PostgreSQL text can hold between digits  3881ms
+   ✓ piece 25 — rulings and the code step > F6 Every scalar at the cut agrees with the server's canonical sorting  17186ms
+   ✓ piece 25 — rulings and the code step > S9 Dense starts grow at most sixfold over four times the text  491ms
+   ✓ piece 25 — rulings and the code step > R1 Only his sign-in writes even with a locked principal or forged claims  350ms
+   ✓ piece 25 — rulings and the code step > R3 Each field, each list, normalized duplicates and empty forms  1016ms
+   ✓ piece 25 — rulings and the code step > R7 Concurrent writes, both orders, replay and distinct keys, commit and rollback  538ms
+   ✓ piece 25 — rulings and the code step > Instance down  1530ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.3 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ✓ halal/birth-on-a-fresh-instance.test.ts (88 tests) 49987ms
+   ✓ piece 25 — birth and the first part > Fresh instance  28580ms
+   ✓ piece 25 — birth and the first part > Real chain and four logins  1040ms
+   ✓ piece 25 — birth and the first part > B His own sign-in reaches the data service  2972ms
+   ✓ piece 25 — birth and the first part > B10 Mirrored client cards are read but never screened as orders  347ms
+   ✓ piece 25 — birth and the first part > B24 A broken screening run still permits refusal and turn two  332ms
+   ✓ piece 25 — birth and the first part > B25 Completed work taken back still prevents refusal and a new turn  381ms
+   ✓ piece 25 — birth and the first part > B22 A correction cannot spend his pending no / rollback  376ms
+   ✓ piece 25 — birth and the first part > B15 Fault after each write of a marked birth  1023ms
+   ✓ piece 25 — birth and the first part > P2 Implicit, explicit and late needs survive taking back the screen  392ms
+   ✓ piece 25 — birth and the first part > P3 Bad kind, origin and lane precede a second screen, a valid duplicate cannot stand  582ms
+   ✓ piece 25 — birth and the first part > P4 Silence, another part, stale runs and failed cannot finish a screen  531ms
+   ✓ piece 25 — birth and the first part > P5 Broken at cap blocks the screen and its dependents with one alert  304ms
+   ✓ piece 25 — birth and the first part > Instance down  1543ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.2 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ✓ halal/sign-in-on-a-fresh-instance.test.ts (12 tests) 35330ms
+   ✓ piece 25 — his right after the last wait > Fresh instance  28214ms
+   ✓ piece 25 — his right after the last wait > Real chain and four logins  1066ms
+   ✓ piece 25 — his right after the last wait > B His own sign-in reaches the data service  2799ms
+   ✓ piece 25 — his right after the last wait > Instance down  1548ms
+ ✓ halal/tables-on-a-fresh-instance.test.ts (15 tests) 33017ms
+   ✓ piece 25 — the records and grants > Fresh instance  28215ms
+   ✓ piece 25 — the records and grants > Real chain and four logins  1033ms
+   ✓ piece 25 — the records and grants > T Four real logins cannot read tables or enter a private door  337ms
+   ✓ piece 25 — the records and grants > T One report per run, its answer, line, quotation, reading and actor  383ms
+   ✓ piece 25 — the records and grants > Instance down  1555ms
+ ✓ halal/without-the-bench.test.ts (11 tests) 1111ms
+   ✓ piece 25 — the files > L A ruling, term, screening, link or answer has only its named writers  813ms
+
+ Test Files  7 passed (7)
+      Tests  272 passed (272)
+   Start at  14:58:28
+   Duration  405.79s (transform 415ms, setup 0ms, collect 774ms, tests 404.30s, environment 1ms, prepare 217ms)
+
