@@ -215,7 +215,7 @@ In force: a run open, `done`, `broken`, `lost`; the part taken back and done aga
 ## 8. The order, the hands and the commits [the lead]
 
 1. This contract, read blind by GPT-6.3 Astra at max; taken in by the lead. 2. Two Astra sessions at high beside each other: the store's tests, which need no bench, and the chain's; read against the contract by two Opus hands; seen red, locked, committed, the package's empty shell before them.
-3. The code by two other Astra sessions: the store's at once, the chain's when the bench is free and `temel-p20` is this lead's. 4. §3's measurement beside the tests. 5. Fable 5.2 at high, Opus 5.5 at max and Sol at xhigh at once, blind to each other; the fixes; the older tests once; the locks; the verdict; the records.
+3. The code by two other Astra sessions: the store's at once, the chain's when the bench is free and `temel-p20` is this lead's. 4. §3's measurement beside the tests. 5. Fable 5.2 at high, Opus 5.5 at xhigh and Sol at xhigh at once, blind to each other; the fixes; the older tests once; the locks; the verdict; the records.
 
 ## 9. The contract's blind pass, and what was taken (2026-12-17)
 
