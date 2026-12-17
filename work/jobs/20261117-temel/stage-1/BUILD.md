@@ -613,6 +613,8 @@ A check, his choice, his verdict and a client's approval are four records, each 
 
 **26b — the ready copy of the test instance**, a small piece of its own after 26, on his word <!-- CEO-OK: ready-copy-of-the-test-instance-taken-in-by-day-2026-12-17 -->: a fresh instance in 3 to 4 seconds in the place of 29, for the rounds by day; the nightly run over every lock keeps making each instance from nothing, and so do `bench/`, `bench-command/` and `upgrade/`, which prove the making itself. The trial, its patch and what is open — the checks said by kind, the way his own account is bound —: `work/jobs/20261217-hazir-deneme-ortami/REPORT.md`. One audit by another maker and its lock before any suite rests on it. With it: the bench's ports (54520 to 54529) lie in the machine's range for outgoing connections, so any program can hold one for a minute (24 files stopped on 2026-12-17): the making waits for a free port, or the machine reserves them.
 
+*Daytime proof 2026-12-17.* [26b](piece-26b/SPEC.md) keeps the default cold. Tests 8532fb09, implementation 780999a5. The existing bench passed 316 cases. Opus 5.5 xhigh found four corrections in one pass. Tests 65af1d54 reproduced them, a4f4e749 passed all 23. The four daytime files took 68.27 s for 143 cases after 42.6 s preparation, compared with 169.25 s cold. The full cold run remains due.
+
 **27 — the outward path, in the database.** [F-x] `action_requests` — a key stable across retries and the hash of
 what is to be done; frozen once it leaves draft; asked only by a part's current attempt. The class comes from the
 rule table: a delivery to a client is gated to him for its exact version, **whatever name the act carries**; the

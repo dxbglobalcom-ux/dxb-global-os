@@ -17,4 +17,4 @@ Temel’in dört işini bu oturuma alıp tek yöneticiyle sürdürmek. [26b](../
 
 ## Kalan
 
-Gündüz koşusunu ilk 143 testle karşılaştırmak ve tam gece sonucunu ayrı izlemek. Sonraki adım [27. parçanın ölçümleri](../../jobs/20261117-temel/stage-1/piece-27/SPEC.md#L808). 18 Aralık gecesinden başlayarak [Opus 5.5 orta düzeyde](../../../ceo/ceo-approvals.json#L4958) önceki kanıtı koruyup günlük kontrolü boş ortamda günün temiz sürümüyle bir kez başlatacak ve sonucu okuyacak. Hata çıkarsa yönetici karar verecek.
+[Gündüz koşusunda](../../jobs/20261117-temel/stage-1/piece-26b/evidence/day.out) aynı 143 test 68,27 saniyede geçti. İlk hazırlık 42,6 saniye daha aldı. Hazır kopya ve test ortamı kaldırıldı. Tam gece kontrolü ayrıca yapılacak. Sonraki adım [27. parçanın ölçümleri](../../jobs/20261117-temel/stage-1/piece-27/SPEC.md#L808). 18 Aralık gecesinden başlayarak [Opus 5.5 orta düzeyde](../../../ceo/ceo-approvals.json#L4958) önceki kanıtı koruyup günlük kontrolü boş ortamda günün temiz sürümüyle bir kez başlatacak ve sonucu okuyacak. Hata çıkarsa yönetici karar verecek.

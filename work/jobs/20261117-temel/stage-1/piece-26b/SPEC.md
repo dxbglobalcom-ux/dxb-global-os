@@ -33,6 +33,10 @@ One [Opus 5.5 xhigh review](build-audit/opus-audit.md) found no A and four B fin
 - **B3.** Both copies differed from cold on all five services. [Live cold inspection](evidence/cold-host.out) confirmed `host.docker.internal:host-gateway` and restart policy `unless-stopped`. Capture checks host settings, mounts and port bindings. Copies use fixed settings and older captures require renewal.
 - **B4.** Generic refusals failed the reason checks. The CLI now reports fixed reasons for cache, destination, startup and port failures without exposing service output.
 
+## Timed comparison on 17 December
+
+The corrected build a4f4e749 ran the same four files with the explicit day configuration. All 143 case titles and multiplicities match. [Cold at 2d566e32](evidence/four-before.out) took 169.25 s. [Daytime](evidence/day.out) took 68.27 s, 59.7% less. Preparing the source once took another 42.6 s. The first total was 110.87 s. The run ended with GOLDEN_ABSENT and INSTANCE_ABSENT. These are local results for those four files. The full cold run remains due.
+
 ## Daytime use after verification
 
 Keep ordinary runs cold until the corrected lock passes and the independent review findings are resolved. Then, from the repository root with the bench absent, prepare once and run an eligible file. Repeat the Vitest command for later runs. Use the last command only when retiring the cache, with the instance absent.
