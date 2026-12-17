@@ -141,11 +141,12 @@ describe("fable-audit.sh", () => {
     expect(readFileSync(join(job, "fable-audit.md"), "utf8")).toBe(`${VERDICT}\n`);
   });
 
-  it("refuses a relative job folder, a missing brief and an effort other than high or max", () => {
+  it("refuses a relative job folder, a missing brief and an effort other than high, xhigh or max", () => {
     const t = setup();
     expect(t.run(["relative/job", t.brief]).status).not.toBe(0);
     expect(t.run([t.job, join(t.dir, "missing.md")]).status).not.toBe(0);
-    expect(t.run([t.job, t.brief, "xhigh"]).status).not.toBe(0);
+    expect(t.run([t.job, t.brief, "medium"]).status).not.toBe(0);
     expect(existsSync(join(t.job, "fable-audit.md"))).toBe(false);
+    expect(t.run([t.job, t.brief, "xhigh"]).status).toBe(0);
   });
 });
