@@ -1,0 +1,3501 @@
+41fdfeb65cdf3426596b6e82575ef89e97052750
+ M foundation/tests/wall/cases/opening.ts
+ M foundation/tests/wall/fixtures/seat.ts
+ M foundation/wall/src/index.ts
+?? foundation/wall/src/boxes.ts
+?? foundation/wall/src/contract.ts
+?? foundation/wall/src/files.ts
+?? foundation/wall/src/filter.ts
+?? foundation/wall/src/group
+?? foundation/wall/src/hands.ts
+?? foundation/wall/src/head.ts
+?? foundation/wall/src/lines.ts
+?? foundation/wall/src/opening.ts
+?? foundation/wall/src/options.ts
+?? foundation/wall/src/output.ts
+?? foundation/wall/src/passwd
+?? foundation/wall/src/policy.ts
+?? foundation/wall/src/probe.ts
+?? foundation/wall/src/road.ts
+?? foundation/wall/src/rooms.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ wall/options.test.ts (3 tests | 3 failed) 1749ms
+   × S Runtime options — allowed 366ms
+     → S Runtime options — allowed — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/options.ts:15:29 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × S Runtime options — environment 353ms
+     → S Runtime options — environment — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/options.ts:36:5 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × S Runtime options — refused 1029ms
+     → S Runtime options — refused — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/options.ts:54:5 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/barriers.test.ts (6 tests | 6 failed) 1409ms
+   × E Complete order leaves its mark 233ms
+     → E Complete order leaves its mark — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:14 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner killed at head-asked 235ms
+     → E Runner killed at head-asked — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:14 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner killed at head-standing 232ms
+     → E Runner killed at head-standing — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:14 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner killed at hand-asked 233ms
+     → E Runner killed at hand-asked — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:14 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner killed at hand-standing 236ms
+     → E Runner killed at hand-standing — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:14 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner killed at hand-half 239ms
+     → E Runner killed at hand-half — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:14 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/death.test.ts (4 tests | 4 failed) 942ms
+   × E Runner death — kill 237ms
+     → E Runner death — kill — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:14 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner death — term 232ms
+     → E Runner death — term — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:14 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner death — error 236ms
+     → E Runner death — error — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:14 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner death — done 237ms
+     → E Runner death — done — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:14 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/sdk.test.ts (5 tests | 5 failed) 982ms
+   × S SDK query and in-process handler — good 179ms
+     → S SDK query and in-process handler — good — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × S SDK query and in-process handler — early 225ms
+     → S SDK query and in-process handler — early — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × S SDK query and in-process handler — bad 223ms
+     → S SDK query and in-process handler — bad — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × S SDK query and in-process handler — Agent 178ms
+     → S SDK query and in-process handler — Agent — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × S SDK query and in-process handler — Task 176ms
+     → S SDK query and in-process handler — Task — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/opening.test.ts (8 tests | 5 failed) 21005ms
+   × O Opening and input checks — fields 146ms
+     → O Opening and input checks — fields — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:58:5 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   ✓ O Opening and input checks — parents 81ms
+   × O Opening and input checks — race 132ms
+     → O Opening and input checks — race — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: [{"status":"rejected","reason":{"code":"wall.not_tight","name":"WallRefused"}},{"status":"rejected","reason":{"code":"wall.folder","name":"WallRefused"}}]
+
+0 !== 1
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:95:14 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   ✓ O Opening and input checks — thread 150ms
+   × O Opening and input checks — hard 124ms
+     → O Opening and input checks — hard — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:5 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × O Opening and input checks — link 133ms
+     → O Opening and input checks — link — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:5 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × O Opening and input checks — fifo 141ms
+     → O Opening and input checks — fifo — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:5 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   ✓ O No residue when the first probe cannot start  20097ms
+ ❯ wall/road.test.ts (5 tests | 5 failed) 932ms
+   × S CONNECT — echo 194ms
+     → S CONNECT — echo — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × S CONNECT — local 196ms
+     → S CONNECT — local — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × S CONNECT — capacity 182ms
+     → S CONNECT — capacity — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × S CONNECT — grammar 180ms
+     → S CONNECT — grammar — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × S CONNECT — names 179ms
+     → S CONNECT — names — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/end.test.ts (7 tests | 7 failed) 1001ms
+   × E End — close 139ms
+     → E End — close — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × E End — abort 125ms
+     → E End — abort — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × E End — race 139ms
+     → E End — race — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × E End — killed 143ms
+     → E End — killed — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × E End — starting 135ms
+     → E End — starting — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:55:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × E End — none 127ms
+     → E End — none — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:46:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × E End — two 194ms
+     → E End — two — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:14:5 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/ceilings.test.ts (7 tests | 7 failed) 897ms
+   × H Limit — tasks 129ms
+     → H Limit — tasks — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × H Limit — file 133ms
+     → H Limit — file — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × H Limit — memory 128ms
+     → H Limit — memory — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × H Limit — entries 125ms
+     → H Limit — entries — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × H Limit — space 128ms
+     → H Limit — space — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × H A disk stop reaches a running file hand 128ms
+     → H A disk stop reaches a running file hand — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/failed-look.ts:17:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × H A stalled periodic measurement ends the wall 125ms
+     → H A stalled periodic measurement ends the wall — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/failed-look.ts:17:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/head.test.ts (4 tests | 4 failed) 711ms
+   × S Direct runtime — stream 186ms
+     → S Direct runtime — stream — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:11:5 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × S Direct runtime — noise 175ms
+     → S Direct runtime — noise — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:34:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × S Direct runtime — inputs 176ms
+     → S Direct runtime — inputs — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:42:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × S Direct runtime — offers 174ms
+     → S Direct runtime — offers — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:66:48 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/replies.test.ts (6 tests | 6 failed) 758ms
+   × H File program — nothing 133ms
+     → H File program — nothing — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × H File program — nonsense 124ms
+     → H File program — nonsense — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × H File program — excess 124ms
+     → H File program — excess — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × H File program — wrong 127ms
+     → H File program — wrong — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × H File program — extra 123ms
+     → H File program — extra — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × H File program — machine 126ms
+     → H File program — machine — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/hands.test.ts (6 tests | 6 failed) 764ms
+   × H Shell — script 130ms
+     → H Shell — script — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × H Shell — lifetime 128ms
+     → H Shell — lifetime — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × H Shell — edges 123ms
+     → H Shell — edges — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × H Shell — retained 131ms
+     → H Shell — retained — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × H Shell — output 126ms
+     → H Shell — output — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × H Shell — queue 125ms
+     → H Shell — queue — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/rooms.test.ts (3 tests | 3 failed) 600ms
+   × B Both rooms — file 244ms
+     → B Both rooms — file — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × B Both rooms — variable 233ms
+     → B Both rooms — variable — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × B Launch, scope ceilings and periodic and final looks 123ms
+     → B Launch, scope ceilings and periodic and final looks — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/launch.ts:22:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/files.test.ts (5 tests | 5 failed) 650ms
+   × H File pages — text 126ms
+     → H File pages — text — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/read.ts:5:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × H File pages — images 133ms
+     → H File pages — images — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/read.ts:5:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × H File tools — links 131ms
+     → H File tools — links — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × H File tools — replace 129ms
+     → H File tools — replace — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × H File tools — atomic 131ms
+     → H File tools — atomic — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/time.test.ts (4 tests | 4 failed) 516ms
+   × H/S Bounds — start 128ms
+     → H/S Bounds — start — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × H/S Bounds — shell 121ms
+     → H/S Bounds — shell — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × H/S Bounds — head 118ms
+     → H/S Bounds — head — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × H/S Bounds — time 148ms
+     → H/S Bounds — time — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ✓ wall/table.test.ts (13 tests) 2014ms
+   ✓ S Wall SDK, complete table and a compiler rejection naming the removed option  1557ms
+   ✓ S Wall assigns a policy to every installed option  454ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 70 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  wall/barriers.test.ts > E Complete order leaves its mark
+Error: E Complete order leaves its mark — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:14 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/70]⎯
+
+ FAIL  wall/barriers.test.ts > E Runner killed at head-asked
+Error: E Runner killed at head-asked — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:14 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/70]⎯
+
+ FAIL  wall/barriers.test.ts > E Runner killed at head-standing
+Error: E Runner killed at head-standing — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:14 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/70]⎯
+
+ FAIL  wall/barriers.test.ts > E Runner killed at hand-asked
+Error: E Runner killed at hand-asked — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:14 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/70]⎯
+
+ FAIL  wall/barriers.test.ts > E Runner killed at hand-standing
+Error: E Runner killed at hand-standing — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:14 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/70]⎯
+
+ FAIL  wall/barriers.test.ts > E Runner killed at hand-half
+Error: E Runner killed at hand-half — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:14 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/70]⎯
+
+ FAIL  wall/ceilings.test.ts > H Limit — tasks
+Error: H Limit — tasks — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/70]⎯
+
+ FAIL  wall/ceilings.test.ts > H Limit — file
+Error: H Limit — file — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/70]⎯
+
+ FAIL  wall/ceilings.test.ts > H Limit — memory
+Error: H Limit — memory — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/70]⎯
+
+ FAIL  wall/ceilings.test.ts > H Limit — entries
+Error: H Limit — entries — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/70]⎯
+
+ FAIL  wall/ceilings.test.ts > H Limit — space
+Error: H Limit — space — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/70]⎯
+
+ FAIL  wall/ceilings.test.ts > H A disk stop reaches a running file hand
+Error: H A disk stop reaches a running file hand — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/failed-look.ts:17:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/70]⎯
+
+ FAIL  wall/ceilings.test.ts > H A stalled periodic measurement ends the wall
+Error: H A stalled periodic measurement ends the wall — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/failed-look.ts:17:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/70]⎯
+
+ FAIL  wall/death.test.ts > E Runner death — kill
+Error: E Runner death — kill — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:14 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/70]⎯
+
+ FAIL  wall/death.test.ts > E Runner death — term
+Error: E Runner death — term — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:14 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/70]⎯
+
+ FAIL  wall/death.test.ts > E Runner death — error
+Error: E Runner death — error — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:14 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/70]⎯
+
+ FAIL  wall/death.test.ts > E Runner death — done
+Error: E Runner death — done — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:14 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/70]⎯
+
+ FAIL  wall/end.test.ts > E End — close
+Error: E End — close — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/70]⎯
+
+ FAIL  wall/end.test.ts > E End — abort
+Error: E End — abort — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/70]⎯
+
+ FAIL  wall/end.test.ts > E End — race
+Error: E End — race — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/70]⎯
+
+ FAIL  wall/end.test.ts > E End — killed
+Error: E End — killed — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/70]⎯
+
+ FAIL  wall/end.test.ts > E End — starting
+Error: E End — starting — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:55:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/70]⎯
+
+ FAIL  wall/end.test.ts > E End — none
+Error: E End — none — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:46:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/70]⎯
+
+ FAIL  wall/end.test.ts > E End — two
+Error: E End — two — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:14:5 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/70]⎯
+
+ FAIL  wall/files.test.ts > H File pages — text
+Error: H File pages — text — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/read.ts:5:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/70]⎯
+
+ FAIL  wall/files.test.ts > H File pages — images
+Error: H File pages — images — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/read.ts:5:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/70]⎯
+
+ FAIL  wall/files.test.ts > H File tools — links
+Error: H File tools — links — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/70]⎯
+
+ FAIL  wall/files.test.ts > H File tools — replace
+Error: H File tools — replace — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/70]⎯
+
+ FAIL  wall/files.test.ts > H File tools — atomic
+Error: H File tools — atomic — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/70]⎯
+
+ FAIL  wall/hands.test.ts > H Shell — script
+Error: H Shell — script — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/70]⎯
+
+ FAIL  wall/hands.test.ts > H Shell — lifetime
+Error: H Shell — lifetime — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/70]⎯
+
+ FAIL  wall/hands.test.ts > H Shell — edges
+Error: H Shell — edges — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/70]⎯
+
+ FAIL  wall/hands.test.ts > H Shell — retained
+Error: H Shell — retained — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/70]⎯
+
+ FAIL  wall/hands.test.ts > H Shell — output
+Error: H Shell — output — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/70]⎯
+
+ FAIL  wall/hands.test.ts > H Shell — queue
+Error: H Shell — queue — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/70]⎯
+
+ FAIL  wall/head.test.ts > S Direct runtime — stream
+Error: S Direct runtime — stream — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:11:5 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/70]⎯
+
+ FAIL  wall/head.test.ts > S Direct runtime — noise
+Error: S Direct runtime — noise — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:34:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/70]⎯
+
+ FAIL  wall/head.test.ts > S Direct runtime — inputs
+Error: S Direct runtime — inputs — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:42:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/70]⎯
+
+ FAIL  wall/head.test.ts > S Direct runtime — offers
+Error: S Direct runtime — offers — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:66:48 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/70]⎯
+
+ FAIL  wall/opening.test.ts > O Opening and input checks — fields
+Error: O Opening and input checks — fields — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:58:5 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/70]⎯
+
+ FAIL  wall/opening.test.ts > O Opening and input checks — race
+Error: O Opening and input checks — race — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: [{"status":"rejected","reason":{"code":"wall.not_tight","name":"WallRefused"}},{"status":"rejected","reason":{"code":"wall.folder","name":"WallRefused"}}]
+
+0 !== 1
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:95:14 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/70]⎯
+
+ FAIL  wall/opening.test.ts > O Opening and input checks — hard
+Error: O Opening and input checks — hard — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:5 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/70]⎯
+
+ FAIL  wall/opening.test.ts > O Opening and input checks — link
+Error: O Opening and input checks — link — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:5 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/70]⎯
+
+ FAIL  wall/opening.test.ts > O Opening and input checks — fifo
+Error: O Opening and input checks — fifo — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:5 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/70]⎯
+
+ FAIL  wall/options.test.ts > S Runtime options — allowed
+Error: S Runtime options — allowed — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/options.ts:15:29 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/70]⎯
+
+ FAIL  wall/options.test.ts > S Runtime options — environment
+Error: S Runtime options — environment — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/options.ts:36:5 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/70]⎯
+
+ FAIL  wall/options.test.ts > S Runtime options — refused
+Error: S Runtime options — refused — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/options.ts:54:5 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/70]⎯
+
+ FAIL  wall/replies.test.ts > H File program — nothing
+Error: H File program — nothing — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/70]⎯
+
+ FAIL  wall/replies.test.ts > H File program — nonsense
+Error: H File program — nonsense — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/70]⎯
+
+ FAIL  wall/replies.test.ts > H File program — excess
+Error: H File program — excess — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/70]⎯
+
+ FAIL  wall/replies.test.ts > H File program — wrong
+Error: H File program — wrong — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/70]⎯
+
+ FAIL  wall/replies.test.ts > H File program — extra
+Error: H File program — extra — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/70]⎯
+
+ FAIL  wall/replies.test.ts > H File program — machine
+Error: H File program — machine — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/70]⎯
+
+ FAIL  wall/road.test.ts > S CONNECT — echo
+Error: S CONNECT — echo — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/70]⎯
+
+ FAIL  wall/road.test.ts > S CONNECT — local
+Error: S CONNECT — local — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/70]⎯
+
+ FAIL  wall/road.test.ts > S CONNECT — capacity
+Error: S CONNECT — capacity — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/70]⎯
+
+ FAIL  wall/road.test.ts > S CONNECT — grammar
+Error: S CONNECT — grammar — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/70]⎯
+
+ FAIL  wall/road.test.ts > S CONNECT — names
+Error: S CONNECT — names — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/70]⎯
+
+ FAIL  wall/rooms.test.ts > B Both rooms — file
+Error: B Both rooms — file — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/70]⎯
+
+ FAIL  wall/rooms.test.ts > B Both rooms — variable
+Error: B Both rooms — variable — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[60/70]⎯
+
+ FAIL  wall/rooms.test.ts > B Launch, scope ceilings and periodic and final looks
+Error: B Launch, scope ceilings and periodic and final looks — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/launch.ts:22:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[61/70]⎯
+
+ FAIL  wall/sdk.test.ts > S SDK query and in-process handler — good
+Error: S SDK query and in-process handler — good — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[62/70]⎯
+
+ FAIL  wall/sdk.test.ts > S SDK query and in-process handler — early
+Error: S SDK query and in-process handler — early — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[63/70]⎯
+
+ FAIL  wall/sdk.test.ts > S SDK query and in-process handler — bad
+Error: S SDK query and in-process handler — bad — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[64/70]⎯
+
+ FAIL  wall/sdk.test.ts > S SDK query and in-process handler — Agent
+Error: S SDK query and in-process handler — Agent — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[65/70]⎯
+
+ FAIL  wall/sdk.test.ts > S SDK query and in-process handler — Task
+Error: S SDK query and in-process handler — Task — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[66/70]⎯
+
+ FAIL  wall/time.test.ts > H/S Bounds — start
+Error: H/S Bounds — start — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[67/70]⎯
+
+ FAIL  wall/time.test.ts > H/S Bounds — shell
+Error: H/S Bounds — shell — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[68/70]⎯
+
+ FAIL  wall/time.test.ts > H/S Bounds — head
+Error: H/S Bounds — head — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[69/70]⎯
+
+ FAIL  wall/time.test.ts > H/S Bounds — time
+Error: H/S Bounds — time — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:1 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:36:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[70/70]⎯
+
+
+ Test Files  14 failed | 1 passed (15)
+      Tests  70 failed | 16 passed (86)
+   Start at  14:48:48
+   Duration  36.84s (transform 96ms, setup 0ms, collect 429ms, tests 34.93s, environment 1ms, prepare 450ms)
+

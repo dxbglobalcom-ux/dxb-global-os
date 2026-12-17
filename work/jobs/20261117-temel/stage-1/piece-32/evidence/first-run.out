@@ -1,0 +1,3986 @@
+41fdfeb65cdf3426596b6e82575ef89e97052750
+ M foundation/wall/src/index.ts
+?? foundation/wall/src/boxes.ts
+?? foundation/wall/src/contract.ts
+?? foundation/wall/src/files.ts
+?? foundation/wall/src/filter.ts
+?? foundation/wall/src/group
+?? foundation/wall/src/hands.ts
+?? foundation/wall/src/head.ts
+?? foundation/wall/src/lines.ts
+?? foundation/wall/src/opening.ts
+?? foundation/wall/src/options.ts
+?? foundation/wall/src/output.ts
+?? foundation/wall/src/passwd
+?? foundation/wall/src/policy.ts
+?? foundation/wall/src/probe.ts
+?? foundation/wall/src/road.ts
+?? foundation/wall/src/rooms.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ wall/table.test.ts (13 tests) 2025ms
+   ✓ S Wall SDK, complete table and a compiler rejection naming the removed option  1565ms
+   ✓ S Wall assigns a policy to every installed option  457ms
+ ❯ wall/ceilings.test.ts (7 tests | 7 failed) 540ms
+   × H Limit — tasks 80ms
+     → H Limit — tasks — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × H Limit — file 77ms
+     → H Limit — file — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × H Limit — memory 80ms
+     → H Limit — memory — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × H Limit — entries 76ms
+     → H Limit — entries — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × H Limit — space 74ms
+     → H Limit — space — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × H A disk stop reaches a running file hand 75ms
+     → H A disk stop reaches a running file hand — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/failed-look.ts:17:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × H A stalled periodic measurement ends the wall 77ms
+     → H A stalled periodic measurement ends the wall — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/failed-look.ts:17:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/opening.test.ts (8 tests | 7 failed) 705ms
+   × O Opening and input checks — fields 86ms
+     → O Opening and input checks — fields — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runtime invalid example 0 saw wall.folder
++ actual - expected
+
++ 'wall.folder'
+- 'wall.runtime'
+        ^
+
+    at Object.<anonymous> (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:28:12)
+    at expectedException (node:assert:576:17)
+    at expectsError (node:assert:701:21)
+    at Function.rejects (node:assert:767:3)
+    at async refused (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:26:3)
+    at async reject (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:21:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:51:9 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'wall.folder',
+  expected: 'wall.runtime',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   ✓ O Opening and input checks — parents 87ms
+   × O Opening and input checks — race 77ms
+     → O Opening and input checks — race — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: [{"status":"rejected","reason":{"code":"wall.folder","name":"WallRefused"}},{"status":"rejected","reason":{"code":"wall.folder","name":"WallRefused"}}]
+
+0 !== 1
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:95:14 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × O Opening and input checks — thread 145ms
+     → O Opening and input checks — thread — exit 1, signal null (bound 105000 ms)
+
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+AssertionError [ERR_ASSERTION]: thread saw wall.folder
++ actual - expected
+
++ 'wall.folder'
+- 'wall.thread'
+        ^
+
+    at Object.<anonymous> (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:28:12)
+    at expectedException (node:assert:576:17)
+    at expectsError (node:assert:701:21)
+    at Function.rejects (node:assert:767:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async refused (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:26:3)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:13:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'wall.folder',
+  expected: 'wall.thread',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × O Opening and input checks — hard 77ms
+     → O Opening and input checks — hard — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:11
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × O Opening and input checks — link 77ms
+     → O Opening and input checks — link — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:11
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × O Opening and input checks — fifo 79ms
+     → O Opening and input checks — fifo — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:11
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × O No residue when the first probe cannot start 77ms
+     → O No residue when the first probe cannot start — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: not_started saw wall.folder
++ actual - expected
+
++ 'wall.folder'
+- 'wall.not_started'
+        ^
+
+    at Object.<anonymous> (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:28:12)
+    at expectedException (node:assert:576:17)
+    at expectsError (node:assert:701:21)
+    at Function.rejects (node:assert:767:3)
+    at async refused (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:26:3)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/failed-look.ts:12:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'wall.folder',
+  expected: 'wall.not_started',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/barriers.test.ts (6 tests | 6 failed) 1113ms
+   × E Complete order leaves its mark 187ms
+     → E Complete order leaves its mark — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner killed at head-asked 187ms
+     → E Runner killed at head-asked — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner killed at head-standing 184ms
+     → E Runner killed at head-standing — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner killed at hand-asked 185ms
+     → E Runner killed at hand-asked — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner killed at hand-standing 186ms
+     → E Runner killed at hand-standing — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner killed at hand-half 184ms
+     → E Runner killed at hand-half — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/files.test.ts (5 tests | 5 failed) 390ms
+   × H File pages — text 79ms
+     → H File pages — text — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/read.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × H File pages — images 77ms
+     → H File pages — images — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/read.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × H File tools — links 80ms
+     → H File tools — links — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × H File tools — replace 76ms
+     → H File tools — replace — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × H File tools — atomic 77ms
+     → H File tools — atomic — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/rooms.test.ts (3 tests | 3 failed) 461ms
+   × B Both rooms — file 194ms
+     → B Both rooms — file — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × B Both rooms — variable 189ms
+     → B Both rooms — variable — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × B Launch, scope ceilings and periodic and final looks 77ms
+     → B Launch, scope ceilings and periodic and final looks — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/launch.ts:22:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/sdk.test.ts (5 tests | 5 failed) 721ms
+   × S SDK query and in-process handler — good 131ms
+     → S SDK query and in-process handler — good — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × S SDK query and in-process handler — early 166ms
+     → S SDK query and in-process handler — early — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × S SDK query and in-process handler — bad 167ms
+     → S SDK query and in-process handler — bad — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × S SDK query and in-process handler — Agent 129ms
+     → S SDK query and in-process handler — Agent — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × S SDK query and in-process handler — Task 128ms
+     → S SDK query and in-process handler — Task — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/replies.test.ts (6 tests | 6 failed) 468ms
+   × H File program — nothing 80ms
+     → H File program — nothing — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × H File program — nonsense 76ms
+     → H File program — nonsense — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × H File program — excess 78ms
+     → H File program — excess — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × H File program — wrong 76ms
+     → H File program — wrong — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × H File program — extra 79ms
+     → H File program — extra — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × H File program — machine 78ms
+     → H File program — machine — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/hands.test.ts (6 tests | 6 failed) 467ms
+   × H Shell — script 79ms
+     → H Shell — script — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × H Shell — lifetime 78ms
+     → H Shell — lifetime — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × H Shell — edges 78ms
+     → H Shell — edges — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × H Shell — retained 78ms
+     → H Shell — retained — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × H Shell — output 79ms
+     → H Shell — output — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × H Shell — queue 75ms
+     → H Shell — queue — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/end.test.ts (7 tests | 7 failed) 653ms
+   × E End — close 78ms
+     → E End — close — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × E End — abort 82ms
+     → E End — abort — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × E End — race 74ms
+     → E End — race — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × E End — killed 77ms
+     → E End — killed — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × E End — starting 74ms
+     → E End — starting — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:55:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × E End — none 135ms
+     → E End — none — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:46:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × E End — two 132ms
+     → E End — two — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:14:11 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/options.test.ts (3 tests | 3 failed) 1745ms
+   × S Runtime options — allowed 365ms
+     → S Runtime options — allowed — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/options.ts:15:29 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × S Runtime options — environment 362ms
+     → S Runtime options — environment — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/options.ts:36:5 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+   × S Runtime options — refused 1018ms
+     → S Runtime options — refused — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/options.ts:54:5 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/road.test.ts (5 tests | 5 failed) 666ms
+   × S CONNECT — echo 133ms
+     → S CONNECT — echo — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × S CONNECT — local 134ms
+     → S CONNECT — local — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × S CONNECT — capacity 133ms
+     → S CONNECT — capacity — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × S CONNECT — grammar 132ms
+     → S CONNECT — grammar — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × S CONNECT — names 133ms
+     → S CONNECT — names — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/head.test.ts (4 tests | 4 failed) 502ms
+   × S Direct runtime — stream 126ms
+     → S Direct runtime — stream — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:11:11 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × S Direct runtime — noise 125ms
+     → S Direct runtime — noise — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:34:9 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × S Direct runtime — inputs 123ms
+     → S Direct runtime — inputs — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:42:9 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × S Direct runtime — offers 127ms
+     → S Direct runtime — offers — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:66:54 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/death.test.ts (4 tests | 4 failed) 748ms
+   × E Runner death — kill 187ms
+     → E Runner death — kill — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner death — term 186ms
+     → E Runner death — term — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner death — error 190ms
+     → E Runner death — error — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner death — done 184ms
+     → E Runner death — done — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/time.test.ts (4 tests | 4 failed) 303ms
+   × H/S Bounds — start 77ms
+     → H/S Bounds — start — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × H/S Bounds — shell 75ms
+     → H/S Bounds — shell — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × H/S Bounds — head 75ms
+     → H/S Bounds — head — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+   × H/S Bounds — time 76ms
+     → H/S Bounds — time — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 72 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  wall/barriers.test.ts > E Complete order leaves its mark
+Error: E Complete order leaves its mark — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/72]⎯
+
+ FAIL  wall/barriers.test.ts > E Runner killed at head-asked
+Error: E Runner killed at head-asked — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/72]⎯
+
+ FAIL  wall/barriers.test.ts > E Runner killed at head-standing
+Error: E Runner killed at head-standing — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/72]⎯
+
+ FAIL  wall/barriers.test.ts > E Runner killed at hand-asked
+Error: E Runner killed at hand-asked — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/72]⎯
+
+ FAIL  wall/barriers.test.ts > E Runner killed at hand-standing
+Error: E Runner killed at hand-standing — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/72]⎯
+
+ FAIL  wall/barriers.test.ts > E Runner killed at hand-half
+Error: E Runner killed at hand-half — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/72]⎯
+
+ FAIL  wall/ceilings.test.ts > H Limit — tasks
+Error: H Limit — tasks — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/72]⎯
+
+ FAIL  wall/ceilings.test.ts > H Limit — file
+Error: H Limit — file — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/72]⎯
+
+ FAIL  wall/ceilings.test.ts > H Limit — memory
+Error: H Limit — memory — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/72]⎯
+
+ FAIL  wall/ceilings.test.ts > H Limit — entries
+Error: H Limit — entries — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/72]⎯
+
+ FAIL  wall/ceilings.test.ts > H Limit — space
+Error: H Limit — space — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/72]⎯
+
+ FAIL  wall/ceilings.test.ts > H A disk stop reaches a running file hand
+Error: H A disk stop reaches a running file hand — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/failed-look.ts:17:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/failed-look.ts:17:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/72]⎯
+
+ FAIL  wall/ceilings.test.ts > H A stalled periodic measurement ends the wall
+Error: H A stalled periodic measurement ends the wall — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/failed-look.ts:17:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/failed-look.ts:17:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/72]⎯
+
+ FAIL  wall/death.test.ts > E Runner death — kill
+Error: E Runner death — kill — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/72]⎯
+
+ FAIL  wall/death.test.ts > E Runner death — term
+Error: E Runner death — term — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/72]⎯
+
+ FAIL  wall/death.test.ts > E Runner death — error
+Error: E Runner death — error — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/72]⎯
+
+ FAIL  wall/death.test.ts > E Runner death — done
+Error: E Runner death — done — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/72]⎯
+
+ FAIL  wall/end.test.ts > E End — close
+Error: E End — close — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/72]⎯
+
+ FAIL  wall/end.test.ts > E End — abort
+Error: E End — abort — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/72]⎯
+
+ FAIL  wall/end.test.ts > E End — race
+Error: E End — race — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/72]⎯
+
+ FAIL  wall/end.test.ts > E End — killed
+Error: E End — killed — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/72]⎯
+
+ FAIL  wall/end.test.ts > E End — starting
+Error: E End — starting — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:55:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:55:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/72]⎯
+
+ FAIL  wall/end.test.ts > E End — none
+Error: E End — none — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:46:3 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/72]⎯
+
+ FAIL  wall/end.test.ts > E End — two
+Error: E End — two — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:14:11 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/72]⎯
+
+ FAIL  wall/files.test.ts > H File pages — text
+Error: H File pages — text — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/read.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/read.ts:5:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/72]⎯
+
+ FAIL  wall/files.test.ts > H File pages — images
+Error: H File pages — images — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/read.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/read.ts:5:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/72]⎯
+
+ FAIL  wall/files.test.ts > H File tools — links
+Error: H File tools — links — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/72]⎯
+
+ FAIL  wall/files.test.ts > H File tools — replace
+Error: H File tools — replace — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/72]⎯
+
+ FAIL  wall/files.test.ts > H File tools — atomic
+Error: H File tools — atomic — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/72]⎯
+
+ FAIL  wall/hands.test.ts > H Shell — script
+Error: H Shell — script — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/72]⎯
+
+ FAIL  wall/hands.test.ts > H Shell — lifetime
+Error: H Shell — lifetime — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/72]⎯
+
+ FAIL  wall/hands.test.ts > H Shell — edges
+Error: H Shell — edges — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/72]⎯
+
+ FAIL  wall/hands.test.ts > H Shell — retained
+Error: H Shell — retained — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/72]⎯
+
+ FAIL  wall/hands.test.ts > H Shell — output
+Error: H Shell — output — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/72]⎯
+
+ FAIL  wall/hands.test.ts > H Shell — queue
+Error: H Shell — queue — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/72]⎯
+
+ FAIL  wall/head.test.ts > S Direct runtime — stream
+Error: S Direct runtime — stream — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:11:11 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/72]⎯
+
+ FAIL  wall/head.test.ts > S Direct runtime — noise
+Error: S Direct runtime — noise — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:34:9 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/72]⎯
+
+ FAIL  wall/head.test.ts > S Direct runtime — inputs
+Error: S Direct runtime — inputs — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:42:9 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/72]⎯
+
+ FAIL  wall/head.test.ts > S Direct runtime — offers
+Error: S Direct runtime — offers — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:66:54 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/72]⎯
+
+ FAIL  wall/opening.test.ts > O Opening and input checks — fields
+Error: O Opening and input checks — fields — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runtime invalid example 0 saw wall.folder
++ actual - expected
+
++ 'wall.folder'
+- 'wall.runtime'
+        ^
+
+    at Object.<anonymous> (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:28:12)
+    at expectedException (node:assert:576:17)
+    at expectsError (node:assert:701:21)
+    at Function.rejects (node:assert:767:3)
+    at async refused (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:26:3)
+    at async reject (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:21:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:51:9 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'wall.folder',
+  expected: 'wall.runtime',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ Object.<anonymous> ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:28:12
+ ❯ refused ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:26:3
+ ❯ reject ../../../DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:21:5
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/72]⎯
+
+ FAIL  wall/opening.test.ts > O Opening and input checks — race
+Error: O Opening and input checks — race — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: [{"status":"rejected","reason":{"code":"wall.folder","name":"WallRefused"}},{"status":"rejected","reason":{"code":"wall.folder","name":"WallRefused"}}]
+
+0 !== 1
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:95:14 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/72]⎯
+
+ FAIL  wall/opening.test.ts > O Opening and input checks — thread
+Error: O Opening and input checks — thread — exit 1, signal null (bound 105000 ms)
+
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+AssertionError [ERR_ASSERTION]: thread saw wall.folder
++ actual - expected
+
++ 'wall.folder'
+- 'wall.thread'
+        ^
+
+    at Object.<anonymous> (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:28:12)
+    at expectedException (node:assert:576:17)
+    at expectsError (node:assert:701:21)
+    at Function.rejects (node:assert:767:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async refused (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:26:3)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:13:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'wall.folder',
+  expected: 'wall.thread',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ Object.<anonymous> ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:28:12
+ ❯ refused ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:26:3
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/72]⎯
+
+ FAIL  wall/opening.test.ts > O Opening and input checks — hard
+Error: O Opening and input checks — hard — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:11
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:11
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/72]⎯
+
+ FAIL  wall/opening.test.ts > O Opening and input checks — link
+Error: O Opening and input checks — link — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:11
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:11
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/72]⎯
+
+ FAIL  wall/opening.test.ts > O Opening and input checks — fifo
+Error: O Opening and input checks — fifo — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:11
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:11
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/72]⎯
+
+ FAIL  wall/opening.test.ts > O No residue when the first probe cannot start
+Error: O No residue when the first probe cannot start — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: not_started saw wall.folder
++ actual - expected
+
++ 'wall.folder'
+- 'wall.not_started'
+        ^
+
+    at Object.<anonymous> (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:28:12)
+    at expectedException (node:assert:576:17)
+    at expectsError (node:assert:701:21)
+    at Function.rejects (node:assert:767:3)
+    at async refused (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:26:3)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/failed-look.ts:12:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'wall.folder',
+  expected: 'wall.not_started',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ Object.<anonymous> ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:28:12
+ ❯ refused ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:26:3
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/72]⎯
+
+ FAIL  wall/options.test.ts > S Runtime options — allowed
+Error: S Runtime options — allowed — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/options.ts:15:29 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/72]⎯
+
+ FAIL  wall/options.test.ts > S Runtime options — environment
+Error: S Runtime options — environment — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/options.ts:36:5 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/72]⎯
+
+ FAIL  wall/options.test.ts > S Runtime options — refused
+Error: S Runtime options — refused — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86
+  if (failures.length) throw new WallRefused("not_tight", failures);
+                             ^
+
+WallRefused: wall.not_tight userSpace
+    at probe (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30)
+    at async openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:59:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:16)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/options.ts:54:5 {
+  code: 'wall.not_tight'
+}
+
+Node.js v22.23.3
+
+ ❯ probe ../../../DxB%20Global%20OS/foundation/wall/src/probe.ts:86:30
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:59:5
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:16
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/72]⎯
+
+ FAIL  wall/replies.test.ts > H File program — nothing
+Error: H File program — nothing — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/72]⎯
+
+ FAIL  wall/replies.test.ts > H File program — nonsense
+Error: H File program — nonsense — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/72]⎯
+
+ FAIL  wall/replies.test.ts > H File program — excess
+Error: H File program — excess — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/72]⎯
+
+ FAIL  wall/replies.test.ts > H File program — wrong
+Error: H File program — wrong — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/72]⎯
+
+ FAIL  wall/replies.test.ts > H File program — extra
+Error: H File program — extra — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/72]⎯
+
+ FAIL  wall/replies.test.ts > H File program — machine
+Error: H File program — machine — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/72]⎯
+
+ FAIL  wall/road.test.ts > S CONNECT — echo
+Error: S CONNECT — echo — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/72]⎯
+
+ FAIL  wall/road.test.ts > S CONNECT — local
+Error: S CONNECT — local — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/72]⎯
+
+ FAIL  wall/road.test.ts > S CONNECT — capacity
+Error: S CONNECT — capacity — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/72]⎯
+
+ FAIL  wall/road.test.ts > S CONNECT — grammar
+Error: S CONNECT — grammar — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/72]⎯
+
+ FAIL  wall/road.test.ts > S CONNECT — names
+Error: S CONNECT — names — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[60/72]⎯
+
+ FAIL  wall/rooms.test.ts > B Both rooms — file
+Error: B Both rooms — file — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[61/72]⎯
+
+ FAIL  wall/rooms.test.ts > B Both rooms — variable
+Error: B Both rooms — variable — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[62/72]⎯
+
+ FAIL  wall/rooms.test.ts > B Launch, scope ceilings and periodic and final looks
+Error: B Launch, scope ceilings and periodic and final looks — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/launch.ts:22:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/launch.ts:22:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[63/72]⎯
+
+ FAIL  wall/sdk.test.ts > S SDK query and in-process handler — good
+Error: S SDK query and in-process handler — good — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[64/72]⎯
+
+ FAIL  wall/sdk.test.ts > S SDK query and in-process handler — early
+Error: S SDK query and in-process handler — early — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[65/72]⎯
+
+ FAIL  wall/sdk.test.ts > S SDK query and in-process handler — bad
+Error: S SDK query and in-process handler — bad — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[66/72]⎯
+
+ FAIL  wall/sdk.test.ts > S SDK query and in-process handler — Agent
+Error: S SDK query and in-process handler — Agent — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[67/72]⎯
+
+ FAIL  wall/sdk.test.ts > S SDK query and in-process handler — Task
+Error: S SDK query and in-process handler — Task — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7 {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[68/72]⎯
+
+ FAIL  wall/time.test.ts > H/S Bounds — start
+Error: H/S Bounds — start — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[69/72]⎯
+
+ FAIL  wall/time.test.ts > H/S Bounds — shell
+Error: H/S Bounds — shell — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[70/72]⎯
+
+ FAIL  wall/time.test.ts > H/S Bounds — head
+Error: H/S Bounds — head — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[71/72]⎯
+
+ FAIL  wall/time.test.ts > H/S Bounds — time
+Error: H/S Bounds — time — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50
+  if (!allowedFolder(folder, !!hands.length)) throw new WallRefused("folder");
+                                                    ^
+
+WallRefused: wall.folder
+    at check (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53)
+    at openWall (file:///home/dxb/DxB%20Global%20OS/foundation/wall/src/index.ts:17:15)
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'wall.folder'
+}
+
+Node.js v22.23.3
+
+ ❯ check ../../../DxB%20Global%20OS/foundation/wall/src/opening.ts:50:53
+ ❯ openWall ../../../DxB%20Global%20OS/foundation/wall/src/index.ts:17:15
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[72/72]⎯
+
+
+ Test Files  14 failed | 1 passed (15)
+      Tests  72 failed | 14 passed (86)
+   Start at  14:48:00
+   Duration  13.46s (transform 95ms, setup 0ms, collect 432ms, tests 11.51s, environment 1ms, prepare 475ms)
+

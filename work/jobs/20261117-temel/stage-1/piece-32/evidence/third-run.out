@@ -1,0 +1,371 @@
+41fdfeb65cdf3426596b6e82575ef89e97052750
+ M foundation/tests/wall/cases/opening.ts
+ M foundation/tests/wall/fixtures/room.py
+ M foundation/tests/wall/fixtures/seat.ts
+ M foundation/wall/src/index.ts
+?? foundation/wall/src/boxes.ts
+?? foundation/wall/src/contract.ts
+?? foundation/wall/src/files.ts
+?? foundation/wall/src/filter.ts
+?? foundation/wall/src/group
+?? foundation/wall/src/hands.ts
+?? foundation/wall/src/head.ts
+?? foundation/wall/src/lines.ts
+?? foundation/wall/src/opening.ts
+?? foundation/wall/src/options.ts
+?? foundation/wall/src/output.ts
+?? foundation/wall/src/passwd
+?? foundation/wall/src/policy.ts
+?? foundation/wall/src/probe.ts
+?? foundation/wall/src/road.ts
+?? foundation/wall/src/rooms.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ wall/rooms.test.ts (3 tests | 2 failed) 3271ms
+   × B Both rooms — file 494ms
+     → B Both rooms — file — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  {
+    BUN_ENABLE_CRASH_REPORTING: '0',
+    CLAUDE_AGENT_SDK_VERSION: '0.3.337',
+    CLAUDE_CODE_DISABLE_ATTACHMENTS: '1',
+    CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1',
+...
+    PATH: '/usr/bin:/bin',
++   PWD: '/work'
+  }
+
+    at using.login.loginFile.file (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:93:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:37:9)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    HOME: '/home/seat',
+    PATH: '/usr/bin:/bin',
+    LANG: 'C.UTF-8',
+    CLAUDE_CONFIG_DIR: '/seat/cfg',
+    HTTPS_PROXY: 'http://127.0.0.1:3128',
+    CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1',
+    CLAUDE_CODE_DISABLE_ATTACHMENTS: '1',
+    ENABLE_CLAUDEAI_MCP_SERVERS: 'false',
+    CLAUDE_CODE_ENTRYPOINT: 'sdk-ts',
+    CLAUDE_AGENT_SDK_VERSION: '0.3.337',
+    CLAUDE_CODE_SDK_READS_SESSION_STATE: '1',
+    BUN_ENABLE_CRASH_REPORTING: '0',
+    PWD: '/work'
+  },
+  expected: {
+    HOME: '/home/seat',
+    PATH: '/usr/bin:/bin',
+    LANG: 'C.UTF-8',
+    CLAUDE_CONFIG_DIR: '/seat/cfg',
+    HTTPS_PROXY: 'http://127.0.0.1:3128',
+    CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1',
+    CLAUDE_CODE_DISABLE_ATTACHMENTS: '1',
+    ENABLE_CLAUDEAI_MCP_SERVERS: 'false',
+    CLAUDE_CODE_ENTRYPOINT: 'sdk-ts',
+    CLAUDE_AGENT_SDK_VERSION: '0.3.337',
+    CLAUDE_CODE_SDK_READS_SESSION_STATE: '1',
+    BUN_ENABLE_CRASH_REPORTING: '0'
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × B Both rooms — variable 465ms
+     → B Both rooms — variable — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  {
+    BUN_ENABLE_CRASH_REPORTING: '0',
+    CLAUDE_AGENT_SDK_VERSION: '0.3.337',
+    CLAUDE_CODE_DISABLE_ATTACHMENTS: '1',
+    CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1',
+...
+    PATH: '/usr/bin:/bin',
++   PWD: '/work'
+  }
+
+    at using.login.loginFile.file (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:93:16)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:37:9)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    HOME: '/home/seat',
+    PATH: '/usr/bin:/bin',
+    LANG: 'C.UTF-8',
+    CLAUDE_CONFIG_DIR: '/seat/cfg',
+    HTTPS_PROXY: 'http://127.0.0.1:3128',
+    CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1',
+    CLAUDE_CODE_DISABLE_ATTACHMENTS: '1',
+    ENABLE_CLAUDEAI_MCP_SERVERS: 'false',
+    CLAUDE_CODE_ENTRYPOINT: 'sdk-ts',
+    CLAUDE_AGENT_SDK_VERSION: '0.3.337',
+    CLAUDE_CODE_SDK_READS_SESSION_STATE: '1',
+    BUN_ENABLE_CRASH_REPORTING: '0',
+    PWD: '/work'
+  },
+  expected: {
+    HOME: '/home/seat',
+    PATH: '/usr/bin:/bin',
+    LANG: 'C.UTF-8',
+    CLAUDE_CONFIG_DIR: '/seat/cfg',
+    HTTPS_PROXY: 'http://127.0.0.1:3128',
+    CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1',
+    CLAUDE_CODE_DISABLE_ATTACHMENTS: '1',
+    ENABLE_CLAUDEAI_MCP_SERVERS: 'false',
+    CLAUDE_CODE_ENTRYPOINT: 'sdk-ts',
+    CLAUDE_AGENT_SDK_VERSION: '0.3.337',
+    CLAUDE_CODE_SDK_READS_SESSION_STATE: '1',
+    BUN_ENABLE_CRASH_REPORTING: '0'
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   ✓ B Launch, scope ceilings and periodic and final looks  2311ms
+ ✓ wall/barriers.test.ts (6 tests) 2182ms
+   ✓ E Complete order leaves its mark  413ms
+   ✓ E Runner killed at head-asked  315ms
+   ✓ E Runner killed at hand-asked  414ms
+   ✓ E Runner killed at hand-standing  389ms
+   ✓ E Runner killed at hand-half  363ms
+ ✓ wall/end.test.ts (7 tests) 2277ms
+   ✓ E End — two  720ms
+ ✓ wall/sdk.test.ts (5 tests) 1526ms
+   ✓ S SDK query and in-process handler — early  325ms
+   ✓ S SDK query and in-process handler — bad  307ms
+   ✓ S SDK query and in-process handler — Task  305ms
+ ✓ wall/death.test.ts (4 tests) 1631ms
+   ✓ E Runner death — kill  394ms
+   ✓ E Runner death — term  425ms
+   ✓ E Runner death — error  424ms
+   ✓ E Runner death — done  386ms
+ ✓ wall/road.test.ts (5 tests) 11860ms
+   ✓ S CONNECT — echo  395ms
+   ✓ S CONNECT — local  327ms
+   ✓ S CONNECT — capacity  374ms
+   ✓ S CONNECT — grammar  10398ms
+   ✓ S CONNECT — names  363ms
+ ✓ wall/ceilings.test.ts (7 tests) 17915ms
+   ✓ H Limit — tasks  642ms
+   ✓ H Limit — file  371ms
+   ✓ H Limit — memory  1104ms
+   ✓ H Limit — entries  2055ms
+   ✓ H Limit — space  1268ms
+   ✓ H A disk stop reaches a running file hand  6235ms
+   ✓ H A stalled periodic measurement ends the wall  6239ms
+ ✓ wall/hands.test.ts (6 tests) 5989ms
+   ✓ H Shell — script  669ms
+   ✓ H Shell — lifetime  2539ms
+   ✓ H Shell — edges  853ms
+   ✓ H Shell — retained  834ms
+   ✓ H Shell — output  439ms
+   ✓ H Shell — queue  655ms
+ ✓ wall/replies.test.ts (6 tests) 3102ms
+   ✓ H File program — nothing  524ms
+   ✓ H File program — nonsense  498ms
+   ✓ H File program — excess  510ms
+   ✓ H File program — wrong  526ms
+   ✓ H File program — extra  520ms
+   ✓ H File program — machine  524ms
+ ✓ wall/files.test.ts (5 tests) 10563ms
+   ✓ H File pages — text  1759ms
+   ✓ H File pages — images  946ms
+   ✓ H File tools — links  5290ms
+   ✓ H File tools — replace  1895ms
+   ✓ H File tools — atomic  672ms
+ ✓ wall/time.test.ts (4 tests) 121544ms
+   ✓ H/S Bounds — start  20447ms
+   ✓ H/S Bounds — shell  20437ms
+   ✓ H/S Bounds — head  20148ms
+   ✓ H/S Bounds — time  60510ms
+ ✓ wall/opening.test.ts (8 tests) 21106ms
+   ✓ O No residue when the first probe cannot start  20094ms
+ ✓ wall/options.test.ts (3 tests) 7072ms
+   ✓ S Runtime options — allowed  1006ms
+   ✓ S Runtime options — environment  579ms
+   ✓ S Runtime options — refused  5486ms
+ ✓ wall/head.test.ts (4 tests) 2791ms
+   ✓ S Direct runtime — stream  550ms
+   ✓ S Direct runtime — noise  392ms
+   ✓ S Direct runtime — inputs  404ms
+   ✓ S Direct runtime — offers  1445ms
+ ✓ wall/table.test.ts (13 tests) 2003ms
+   ✓ S Wall SDK, complete table and a compiler rejection naming the removed option  1552ms
+   ✓ S Wall assigns a policy to every installed option  448ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  wall/rooms.test.ts > B Both rooms — file
+Error: B Both rooms — file — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  {
+    BUN_ENABLE_CRASH_REPORTING: '0',
+    CLAUDE_AGENT_SDK_VERSION: '0.3.337',
+    CLAUDE_CODE_DISABLE_ATTACHMENTS: '1',
+    CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1',
+...
+    PATH: '/usr/bin:/bin',
++   PWD: '/work'
+  }
+
+    at using.login.loginFile.file (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:93:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:37:9)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    HOME: '/home/seat',
+    PATH: '/usr/bin:/bin',
+    LANG: 'C.UTF-8',
+    CLAUDE_CONFIG_DIR: '/seat/cfg',
+    HTTPS_PROXY: 'http://127.0.0.1:3128',
+    CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1',
+    CLAUDE_CODE_DISABLE_ATTACHMENTS: '1',
+    ENABLE_CLAUDEAI_MCP_SERVERS: 'false',
+    CLAUDE_CODE_ENTRYPOINT: 'sdk-ts',
+    CLAUDE_AGENT_SDK_VERSION: '0.3.337',
+    CLAUDE_CODE_SDK_READS_SESSION_STATE: '1',
+    BUN_ENABLE_CRASH_REPORTING: '0',
+    PWD: '/work'
+  },
+  expected: {
+    HOME: '/home/seat',
+    PATH: '/usr/bin:/bin',
+    LANG: 'C.UTF-8',
+    CLAUDE_CONFIG_DIR: '/seat/cfg',
+    HTTPS_PROXY: 'http://127.0.0.1:3128',
+    CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1',
+    CLAUDE_CODE_DISABLE_ATTACHMENTS: '1',
+    ENABLE_CLAUDEAI_MCP_SERVERS: 'false',
+    CLAUDE_CODE_ENTRYPOINT: 'sdk-ts',
+    CLAUDE_AGENT_SDK_VERSION: '0.3.337',
+    CLAUDE_CODE_SDK_READS_SESSION_STATE: '1',
+    BUN_ENABLE_CRASH_REPORTING: '0'
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ using.login.loginFile.file ../../../DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:93:16
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:37:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  wall/rooms.test.ts > B Both rooms — variable
+Error: B Both rooms — variable — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  {
+    BUN_ENABLE_CRASH_REPORTING: '0',
+    CLAUDE_AGENT_SDK_VERSION: '0.3.337',
+    CLAUDE_CODE_DISABLE_ATTACHMENTS: '1',
+    CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1',
+...
+    PATH: '/usr/bin:/bin',
++   PWD: '/work'
+  }
+
+    at using.login.loginFile.file (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:93:16)
+    at async using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:37:9)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    HOME: '/home/seat',
+    PATH: '/usr/bin:/bin',
+    LANG: 'C.UTF-8',
+    CLAUDE_CONFIG_DIR: '/seat/cfg',
+    HTTPS_PROXY: 'http://127.0.0.1:3128',
+    CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1',
+    CLAUDE_CODE_DISABLE_ATTACHMENTS: '1',
+    ENABLE_CLAUDEAI_MCP_SERVERS: 'false',
+    CLAUDE_CODE_ENTRYPOINT: 'sdk-ts',
+    CLAUDE_AGENT_SDK_VERSION: '0.3.337',
+    CLAUDE_CODE_SDK_READS_SESSION_STATE: '1',
+    BUN_ENABLE_CRASH_REPORTING: '0',
+    PWD: '/work'
+  },
+  expected: {
+    HOME: '/home/seat',
+    PATH: '/usr/bin:/bin',
+    LANG: 'C.UTF-8',
+    CLAUDE_CONFIG_DIR: '/seat/cfg',
+    HTTPS_PROXY: 'http://127.0.0.1:3128',
+    CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1',
+    CLAUDE_CODE_DISABLE_ATTACHMENTS: '1',
+    ENABLE_CLAUDEAI_MCP_SERVERS: 'false',
+    CLAUDE_CODE_ENTRYPOINT: 'sdk-ts',
+    CLAUDE_AGENT_SDK_VERSION: '0.3.337',
+    CLAUDE_CODE_SDK_READS_SESSION_STATE: '1',
+    BUN_ENABLE_CRASH_REPORTING: '0'
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ using.login.loginFile.file ../../../DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:93:16
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:37:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 14 passed (15)
+      Tests  2 failed | 84 passed (86)
+   Start at  14:50:48
+   Duration  216.80s (transform 95ms, setup 0ms, collect 429ms, tests 214.83s, environment 1ms, prepare 471ms)
+
