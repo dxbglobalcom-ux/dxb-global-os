@@ -3,11 +3,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Client } from "pg";
-import { describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
 import {
   acquireHostLock, assertFoundationTarget, connectionString, destroyInstance, instanceStatus, makeInstance,
 } from "@dxb-foundation/bench";
 import { applyChain, keptOf, rowsOf, snapshotOf } from "@dxb-foundation/chain";
+import { PROVED_GONE_MS, removeTheInstanceAndProveItGone } from "../bench/fixtures/real-bench.ts";
+import { DESTROY_MS } from "../roles/fixtures/the-run.ts";
 
 const root = fileURLToPath(new URL("../../../db/", import.meta.url));
 const schema = [
@@ -127,6 +129,8 @@ async function signAfterFile(signer: Client, withNeed: boolean) {
 }
 
 describe("piece 24 — file 0020 over the populated chain", () => {
+  // Each case removes its own instance. This catches one whose process was cut short.
+  afterAll(() => removeTheInstanceAndProveItGone(DESTROY_MS), DESTROY_MS + PROVED_GONE_MS);
   it("T 0020 preserves standing identities, the account, book and job", { timeout: 420_000 }, () =>
     atNineteen(async c => {
       const before = await rowsOf(target);
