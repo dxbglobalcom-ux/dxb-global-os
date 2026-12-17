@@ -1,0 +1,1953 @@
+{
+  "format": 1,
+  "piece": "piece-27",
+  "dirs": [
+    "foundation/tests/outward"
+  ],
+  "config": "foundation/tests/vitest.config.ts",
+  "protected": {
+    "foundation/lock/package.json": "316e09cba247d64cb1cc67639817acace64873f2",
+    "foundation/lock/src/cli.ts": "af930d9805467a66ee2171ab13d54cea64670814",
+    "foundation/lock/src/git.ts": "b8978b350d30003160cd20cfe96e8da1444f6e3e",
+    "foundation/lock/src/imports.ts": "64e10b98c57d6be4ceb84ba51faca6ee3b040e47",
+    "foundation/lock/src/index.ts": "b5179372cae18290678308253f8ab6163fa2abbd",
+    "foundation/lock/src/judge.ts": "0d59a528b977f26e61cf6183b9c6e83563e8b5ab",
+    "foundation/lock/src/lock.ts": "621c84f16c963889d3b0848be23f7bbc55a731f5",
+    "foundation/lock/src/lockfile.ts": "d0357a107f00536601d3f516f8c0aa78230fc5b9",
+    "foundation/lock/src/making.ts": "80fd03acd1adb8b3469d97ee66cf0cfddda13b6b",
+    "foundation/lock/src/reporter.mjs": "8ae67b88bbeb6b1f5ebf14daaa5375c9b16c796b",
+    "foundation/lock/src/run.ts": "77798b19de637ba750b25eb4804c23834f9f2ee1",
+    "foundation/lock/src/runner.ts": "c5a77fa68d888c33a4eb16206dc93cb8bd301bf5",
+    "foundation/lock/src/shape.ts": "e27b19d1bb9342576b9e8f9293d06c25a07c2c04",
+    "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
+    "foundation/lock/src/verify.ts": "186cd50c79244d6d955fadca656ad49d8ef29694",
+    "foundation/lock/src/whole.ts": "d9a5946eeb3f6ef31b50b5fddcb75c3cb13fcc7c",
+    "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
+    "foundation/tests/artifacts/fixtures/answers-locks.ts": "e95681c5a7a5086fdf33e56152aaea164e4f8b7f",
+    "foundation/tests/artifacts/fixtures/answers.ts": "fda9bf136955179fbf3c480ef95757da15b3dd23",
+    "foundation/tests/artifacts/fixtures/decision.ts": "f6b847a43c6a43244b90ea838ba5dc6d95302e78",
+    "foundation/tests/artifacts/fixtures/tables-files.ts": "5c97a5a5e68dd1e0cde3129447dc90ddc45c7884",
+    "foundation/tests/artifacts/fixtures/tables.ts": "81ee393ed8ba36f3539452d0f81cf1b7dc8e7c88",
+    "foundation/tests/artifacts/fixtures/versions.ts": "f51040b8d9d4b536a56f1d0a2da43807f222f072",
+    "foundation/tests/artifacts/fixtures/world.ts": "0dfa1af9aca650c9f490f1cfcf2123248ed94985",
+    "foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts": "cf422d8b76084b6444b51dca93af8dfa03239eb4",
+    "foundation/tests/bench/fixtures/a-module-run-by-itself.ts": "d07c6731dc746a97862876e729ad690feea4f52d",
+    "foundation/tests/bench/fixtures/a-server-that-stops.ts": "d09f70083f633b3008ac847ba510a0344b84a81e",
+    "foundation/tests/bench/fixtures/a-session-nobody-guards.ts": "5375ad073ad38645d97720be968b50e8e7487747",
+    "foundation/tests/bench/fixtures/a-sibling-sign-in-service.ts": "6475e9bc115be01f3741b2c5a77d00286d3f7d7c",
+    "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
+    "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
+    "foundation/tests/bench/fixtures/package-sources.ts": "ec954b67914283b1e9cbe200a038e073124389c6",
+    "foundation/tests/bench/fixtures/real-bench.ts": "d5059dbc17b085dd33f676ff842222a5d615d3e2",
+    "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
+    "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
+    "foundation/tests/bench/fixtures/the-callers-shell.ts": "64b2a41901304499a777a73f6e237a7f197907a8",
+    "foundation/tests/bench/fixtures/the-ceo-step-proved.ts": "11b86b70f75d9d5ef4be6cceb98335848323745b",
+    "foundation/tests/bench/fixtures/the-ceo-step.ts": "41fcae760204e35e404ef74e46efefbfe569c510",
+    "foundation/tests/bench/fixtures/the-names-the-server-sees.ts": "9f39f78af6e6e961ac5567987dd89bff43121190",
+    "foundation/tests/bench/fixtures/unchecked-removals.ts": "f8ae8015a0983528c85258a1f2b122bf1cefec60",
+    "foundation/tests/bench/fixtures/where-a-connect-stopped.ts": "3a457c08bcf6eba69a07a027bd7c48a5e0a864bd",
+    "foundation/tests/birth/fixtures/desk.ts": "c0983b73bee55798800f43423970bfc3f328d89f",
+    "foundation/tests/birth/fixtures/files-controls.ts": "11f11cbcc50dda3554f10ff1158aa4429b0f2927",
+    "foundation/tests/birth/fixtures/files-questions.ts": "2f8ed61332ca1457801622dad05a9ac00367a6ad",
+    "foundation/tests/birth/fixtures/files-sql.ts": "1d32f0b5bed0ab3ea561028beea62aaaacfe0449",
+    "foundation/tests/birth/fixtures/files.ts": "b534283e4c4ef4f4a2747c19b76fd8c6b18d4a1a",
+    "foundation/tests/birth/fixtures/offer.ts": "6cf3c855e893938f29b92a4d6a8dda029a68d6d2",
+    "foundation/tests/birth/fixtures/part-opening.ts": "3d31bb8380a0fa06ffabbbfed4eca35ec58b642e",
+    "foundation/tests/birth/fixtures/scene.ts": "3aa0b00c0ebb9ae2e2309331fc021ff711a474e1",
+    "foundation/tests/birth/fixtures/screened.ts": "e0b101ae21a1aec10e480ba3a3aa95e014954210",
+    "foundation/tests/birth/fixtures/table-probes.ts": "9c760b25f8be3f77ae96d8f444b8b6fa4eb7dfa5",
+    "foundation/tests/birth/fixtures/work.ts": "34f79299b3d37d2d5f6925fbd9f6ceb0cfd2312a",
+    "foundation/tests/chain/fixtures/a-run-in-its-own-process.ts": "c7b305c6eb8551d997855aa2bb15c27ac5931749",
+    "foundation/tests/chain/fixtures/by-hand.ts": "27c839f7a9dfbf0d77fec4fcc3d11c40dba7c16b",
+    "foundation/tests/chain/fixtures/chain-files.ts": "df35f0ef85e4539c6e3b80d2994f3f2a773cb7aa",
+    "foundation/tests/chain/fixtures/chain-on-disk.ts": "63e37be2666bec3d664d68c7a2c017f2b5731d4e",
+    "foundation/tests/chain/fixtures/command.ts": "79d67190dcc6f8b53fb9b2529181d79bf0655a24",
+    "foundation/tests/chain/fixtures/looking.ts": "8ef727b11eec523c3a6108af72d349c052de2f4c",
+    "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
+    "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
+    "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
+    "foundation/tests/desk/fixtures/barrier.ts": "1fce3ca982672457cb663b01709b2e95c7942c8b",
+    "foundation/tests/desk/fixtures/desk.ts": "3c7878e0c3400b2a57027d604757f7244963e572",
+    "foundation/tests/desk/fixtures/slice.ts": "228e8e808cf40b650d02f028742ca93287b4f96e",
+    "foundation/tests/desk/fixtures/source.ts": "f0631f56fa530a47adf772e11d84472045bb7db2",
+    "foundation/tests/fixed/fixtures/one-row-of-each.ts": "f56cc77b3c5e88e781b8f43829eaa117f3fbb01c",
+    "foundation/tests/fixed/fixtures/reading-the-catalogue.ts": "41252cc9b5fc98d68090ebeb7e191f031929e6c4",
+    "foundation/tests/fixed/fixtures/the-guards-road.ts": "eeb74ede2d7058c629d72e90de279a7a48b373ed",
+    "foundation/tests/fixed/fixtures/the-root.ts": "f4dfafb970a08ea62920a158c77d0f519490e5af",
+    "foundation/tests/halal/fixtures/answers.ts": "cc84c9ea81623f123efe3ffaa37974ae6f04f092",
+    "foundation/tests/halal/fixtures/brief.ts": "aba3168724c7a857747e5d44b77363e75e7dce2e",
+    "foundation/tests/halal/fixtures/chain-files.ts": "1f18b992506a401a6ff39f7dadef1a36ec6a0473",
+    "foundation/tests/halal/fixtures/columns.ts": "9d06f753ebf5e6cbc545782d7c3d2bc7ace811bf",
+    "foundation/tests/halal/fixtures/first.ts": "48b7562fbfe0ac78f47922d3c10730c8d70c099e",
+    "foundation/tests/halal/fixtures/gate.ts": "df27c6ae79e58294dc7aeebf13df042522135741",
+    "foundation/tests/halal/fixtures/record.ts": "67d0247f8ae8eea1e4a9666219d06a95edc59062",
+    "foundation/tests/halal/fixtures/rulings.ts": "3410d67a2c0414dff2337869c069b48278f1534e",
+    "foundation/tests/halal/fixtures/vanishing.ts": "c7cdf3111aedf1762ed3a4d02da6b44701c3f510",
+    "foundation/tests/halal/fixtures/watch.ts": "a4c7e299427bdec8b68f6e259cf2a190f92e6f17",
+    "foundation/tests/identity/fixtures/the-baseline.ts": "d5ae08a02ba6c9977b161938f0cdfb677ad05222",
+    "foundation/tests/identity/fixtures/the-decision.ts": "33686272a4b1eaafd21546508115ad4557eaab61",
+    "foundation/tests/identity/fixtures/the-platform.ts": "6b707a4b0bf15ab627fcf8515abf6487a84be696",
+    "foundation/tests/identity/fixtures/the-start-up-list.ts": "07041b26be3f6225d826786bf04106d84e523ef3",
+    "foundation/tests/identity/fixtures/the-topic-clients.ts": "e12589ba9fbe70353021e15c11a832bd43a7760b",
+    "foundation/tests/law/fixtures/evidence.ts": "3aea214122c238534cd59851c29cda5a0ddab201",
+    "foundation/tests/law/fixtures/moves.ts": "fff81537363238a1437e65cd3d33f14ece11ecf5",
+    "foundation/tests/law/fixtures/offer.ts": "e832719f6f4680a2129cab33366d3306d5862cf4",
+    "foundation/tests/law/fixtures/owner-run.ts": "30c5c9ecaf5419896193b3e83a295e0d15012692",
+    "foundation/tests/law/fixtures/screen.ts": "b9312df8591ee9da865a589462276de26fb11048",
+    "foundation/tests/law/fixtures/source.ts": "ba20dd8ec1805f2c6a76ccfef83c0d4e2cde8a99",
+    "foundation/tests/law/fixtures/work.ts": "ed9a69f2b4ea5c0d9a3a5645a1424edd3d722402",
+    "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
+    "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
+    "foundation/tests/memory/fixtures/comparisons.ts": "585235f165a4a0ea42859433939cb3f3b65b07f1",
+    "foundation/tests/memory/fixtures/doors.ts": "5a6daca8d4eceb10fc159d7c286817440ea3c9e0",
+    "foundation/tests/memory/fixtures/effects.ts": "1cbd21ad458288baaadbdb07f20f28f325391c18",
+    "foundation/tests/memory/fixtures/reading.ts": "69650dd9520a51f96d35fc4c8430d075c7f7a671",
+    "foundation/tests/memory/fixtures/samples.ts": "b879692aac93227532af2bf696b619a698b7fe88",
+    "foundation/tests/memory/fixtures/source.ts": "ac2609350c233e7b91b56d8b577a98a0b935e398",
+    "foundation/tests/outward/authority-on-a-fresh-instance.test.ts": "e300261a083981b6cb7717d6598c9edc067d1de7",
+    "foundation/tests/outward/authority-vectors.test.ts": "8345de9d42931c4832c88436cd83f7460ad14272",
+    "foundation/tests/outward/cases/authority-decision.ts": "abc3d41443099822aa85c586ec8ce9478ebeedd5",
+    "foundation/tests/outward/cases/authority-identity.ts": "fdf02e4ad6e045e676cc3b580b67016697450ae8",
+    "foundation/tests/outward/cases/authority-probe.ts": "e808fd6871722f7705e2ee62193e59e8669dbaed",
+    "foundation/tests/outward/cases/authority-races.ts": "80d3fefb35cf0a0d0fe6406459953c8faf1942e5",
+    "foundation/tests/outward/cases/authority-route.ts": "b237da1977338b84da23f7307b0fafb6f2a72d7c",
+    "foundation/tests/outward/cases/authority-workers.ts": "b3db0c755e614691246b4425ff4cc7f548201ffb",
+    "foundation/tests/outward/cases/completion-program-client.ts": "839b7efb690e808a191a39256d646a1776adf3b7",
+    "foundation/tests/outward/cases/completion-program.ts": "408602a058823dc1bae5c14963b21db74bdf60b8",
+    "foundation/tests/outward/cases/completion-site-close.ts": "4b66c05f849ca38f8a8aba3d6a69dabeafeede5c",
+    "foundation/tests/outward/cases/completion-site-corrections.ts": "982da8bc28202447212ad642b0f856b79b2cae0b",
+    "foundation/tests/outward/cases/completion-site-replies.ts": "0a74605ae460d6adc882d5c46cbc3a950957eac4",
+    "foundation/tests/outward/cases/content-binding.ts": "152660d7df647b93bceb0de969265bf93f9bcef0",
+    "foundation/tests/outward/cases/content-faults.ts": "2604982dfc876d85bf51c678fd261a927d3f2bde",
+    "foundation/tests/outward/cases/content-limits.ts": "01d8dc47ef33473f0a8c8970e0f881f18907893f",
+    "foundation/tests/outward/cases/content-matching.ts": "e00680b98893b3ad5ef423670016c0477be76729",
+    "foundation/tests/outward/cases/content-privacy.ts": "f142a039a25c24414e35a122d016d95075c7ddbd",
+    "foundation/tests/outward/cases/delivery-client.ts": "9ac058ceee7e5e8ff77ff72462e0c789e3beb5dd",
+    "foundation/tests/outward/cases/delivery-desk.ts": "6640af6a1cb249d9ba668190750bed27ead508d5",
+    "foundation/tests/outward/cases/delivery-story.ts": "6ed2820357495e98b004a4eb7abbb764e2f8f861",
+    "foundation/tests/outward/cases/delivery-voids.ts": "36ec68d2df5f62a04723524f41124eaf6bebadae",
+    "foundation/tests/outward/cases/delivery-waits.ts": "de6979ccc2950f4829f3e45ce7d4403568ad8a02",
+    "foundation/tests/outward/completion-program-on-a-fresh-instance.test.ts": "8a69e435a7382899021ef40a4d236385748425b7",
+    "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts": "bc6a254a97d316f4566bd7f43a1c7069c9f6ecaf",
+    "foundation/tests/outward/content-on-a-fresh-instance.test.ts": "4290dba3553b2c130bdebc26be963b06ca01b0b7",
+    "foundation/tests/outward/delivery-copy.test.ts": "36c0f3963f39a0c120f9df52991f178143b8ecfc",
+    "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts": "b3320bf107cb995bf4dc3c1d208e53cb1f564afe",
+    "foundation/tests/outward/delivery-scale-on-a-fresh-instance.test.ts": "53a17e664bcb6e9520e53b24d8abc29e228691a2",
+    "foundation/tests/outward/fixtures/authority-hashes.ts": "9a3936d4f78a1fbfe7184efb6d342a993dacd1ab",
+    "foundation/tests/outward/fixtures/authority-probe.ts": "36a2f3b2e02e9aec64a33425096b33ba4bcfaed1",
+    "foundation/tests/outward/fixtures/authority-release.ts": "8ee169a8ff48b0d3bfc20eb3c2f5c8e37926b852",
+    "foundation/tests/outward/fixtures/authority.ts": "ad67bf2e83e2325d195723bb3ddbf2f87854b02b",
+    "foundation/tests/outward/fixtures/completion-program.ts": "4eef89d438e1a12e38a73e519872ccbd428345ca",
+    "foundation/tests/outward/fixtures/completion-site.ts": "e7876e8cc7d4e2a5c0996430c9f2651cee57eaf8",
+    "foundation/tests/outward/fixtures/content.ts": "cb9932de1e0ac7a3e542adab3dc28df6d8879026",
+    "foundation/tests/outward/fixtures/delivery-site.ts": "bf0aac09f64093c2ca5ce02ac86c9da3645ff4af",
+    "foundation/tests/outward/fixtures/delivery.ts": "b09d30b70fd374087ccef5cb89dc16e670a76190",
+    "foundation/tests/outward/fixtures/installation-bindings.ts": "fb9a09128f88400f5ac7447e4ea4855f4baecc29",
+    "foundation/tests/outward/fixtures/installation-catalogue.ts": "0e09f5fb1c5c5f54edd783a7a2c340c22872a793",
+    "foundation/tests/outward/fixtures/installation-program.ts": "77c11d6f41c07a63db1899fe5b510a7b82b1185d",
+    "foundation/tests/outward/fixtures/installation-upgrade.ts": "0d673225eeebcafa349a3b193262dd63a476ee73",
+    "foundation/tests/outward/fixtures/installation.ts": "af5581b1fd4b97cb8ce82e1295125138ba073c4a",
+    "foundation/tests/outward/installation-anchor-on-a-fresh-instance.test.ts": "92681d93872691c88afb7d4aa1dc5eb14fec736f",
+    "foundation/tests/outward/installation-blockers-on-a-fresh-instance.test.ts": "ffc4d4f3c940baec6114a6dab2954c309ac3f00d",
+    "foundation/tests/outward/installation-live-on-a-fresh-instance.test.ts": "6128ac9637d6cb92722974f4ab9def0f9fad9a6c",
+    "foundation/tests/outward/installation-on-a-fresh-instance.test.ts": "cc6ee1e00823c20cf20129317282ddc429120e68",
+    "foundation/tests/outward/installation-upgrade-on-a-fresh-instance.test.ts": "bcf19c2f2bce1516066ece4fe16131888f0e2fa3",
+    "foundation/tests/outward/installation-without-the-bench.test.ts": "f33fe8b61b7370f776549b8d161b29e41b7c2199",
+    "foundation/tests/package.json": "beeaae77c7c47ecc84b5b3889f998f5e3b9a0711",
+    "foundation/tests/passes/fixtures/a-role-of-its-own.ts": "3673c52e2de5c87fe6d759db26b0b309abf0c843",
+    "foundation/tests/passes/fixtures/looking-at-os.ts": "f0b4d4a6fd1de625ffdf6a8235fb2a9d5605ff5a",
+    "foundation/tests/passes/fixtures/outcomes.ts": "05805276464a4be0d15a1db3a24c2bcd40e37602",
+    "foundation/tests/passes/fixtures/pass-files.ts": "14dd9351e612c696ccf11988bf21bd90a1a45fa7",
+    "foundation/tests/passes/fixtures/passes-on-disk.ts": "6f451c09d1ab18fbc07a8cf472bed43df58a8d94",
+    "foundation/tests/passes/fixtures/standing.ts": "1d3fae2df51f20763bccbed9a82e8ed8be99e392",
+    "foundation/tests/passes/fixtures/the-statements-of-a-file.ts": "29b62f49f9a0956623258b25cdae20426ea89714",
+    "foundation/tests/principals/fixtures/the-claims.ts": "3e2990e68e37a48a1c0a9556587a122b0305d7a7",
+    "foundation/tests/principals/fixtures/the-comparison.ts": "6ddb45db3a67ee96e6ab4098bf5b44df01315761",
+    "foundation/tests/principals/fixtures/the-principals.ts": "2091807cda30d27b0ec720aef7f3bb4d1fda16a3",
+    "foundation/tests/principals/fixtures/the-runs.ts": "aa1fd49de877e338d9a2946dacdf2845633152be",
+    "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
+    "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
+    "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
+    "foundation/tests/roles/fixtures/tcp-logins.ts": "dc5f5391f93b3ba8b70619b1dae6ebfe0fb0ff7c",
+    "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
+    "foundation/tests/roles/fixtures/the-run.ts": "365a3c6d83e4ac1b302d43ff520784a410e55132",
+    "foundation/tests/runs/fixtures/explanation.ts": "3f5c84f0688ca36684da6bb501514cc2e5477da7",
+    "foundation/tests/runs/fixtures/instance.ts": "155ad88cb0d6cf02dac06962f8161fbea48690d5",
+    "foundation/tests/runs/fixtures/offer.ts": "68ad87c7eca81800c073836def741406673e728a",
+    "foundation/tests/runs/fixtures/source.ts": "d833ebfa1da8b2a61debde5a05c9e5c3abc404f5",
+    "foundation/tests/runs/fixtures/stage.ts": "3485265be6bb416bdf5a11e5217eaf46679b199e",
+    "foundation/tests/separation/fixtures/attempts-catalogue.ts": "c5101873e1d89412a228ea2fe90c15f6175e2682",
+    "foundation/tests/separation/fixtures/attempts-cells.ts": "8e0074a29139d69404fa66ae7ee81d65185a45b3",
+    "foundation/tests/separation/fixtures/attempts-classes.ts": "032db1d9ed00eaaeb739952c10c3af771ad04cbd",
+    "foundation/tests/separation/fixtures/attempts-fixtures.ts": "9bf97e9c27bc7277162a4ab6bce80d576142e611",
+    "foundation/tests/separation/fixtures/attempts-forms.ts": "496822fd61d132ae67ed7f7636ad6af37ff0d211",
+    "foundation/tests/separation/fixtures/attempts-other-databases.ts": "7cb91d5dc274b7b636559b1372ae8bb1127a3662",
+    "foundation/tests/separation/fixtures/attempts-outside.ts": "abc23a3f4935dd91edadd9e836397801d55dfdd5",
+    "foundation/tests/separation/fixtures/attempts-sweep.ts": "ea26c8fa7381d420702de7da4c01435d006b21bf",
+    "foundation/tests/separation/fixtures/text-check.ts": "4a43438041b7915becbc57531301ac25f407b473",
+    "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
+    "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
+    "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
+    "foundation/tests/shape/fixtures/the-owners-acts.ts": "7f362e7dfa51195be6f21855b00245a56e38779a",
+    "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
+    "foundation/tests/shape/fixtures/the-shape.ts": "b086471f67eb4fea79c222bb06638e2334ad909a",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "b16d68452ccb9dfb21fba3c01a919c93d43431ff",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "b13e6d005be726156d1c7b1a32c3796af232bb8f",
+    "foundation/tests/snapshot/fixtures/changes.ts": "57dc9519110afa304afd9480d755580a0ca03ee3",
+    "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "27916d28a3705900fa22573e88de1e800d0b0e30",
+    "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
+    "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
+    "foundation/tests/store/fixtures/disk.ts": "4929374c1730d30cd708dec4250ded5a14c568e0",
+    "foundation/tests/store/fixtures/door.ts": "de5684130211245670ecc72f9c216205b18b2f24",
+    "foundation/tests/store/fixtures/lists.ts": "bd0665a2c0d8793750f98e4240c1873a3aee4f2d",
+    "foundation/tests/store/fixtures/peers.ts": "5726290aeb681bd40ef070c06e1370b0c1b5b4b7",
+    "foundation/tests/store/fixtures/trial.ts": "df8b386b1b314de0ce68ba4a1318c26eff01b319",
+    "foundation/tests/upgrade/real/from.txt": "8e960a8ff70d8ee9a4fab41095a40016e9093acf",
+    "foundation/tests/upgrade/real/rows.sql": "1e0979381060632597e10526f66f5f58f08a27c9",
+    "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
+    "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "2d46fcfbff529c48d3c1c88f6030c200b24f9ddd",
+    "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "7489d287fdd491091833961d57903122e614b0ea",
+    "foundation/tests/workers/fixtures/the-workers.ts": "0b7262594868079374ec47253bcc67c2099c6ba0",
+    "foundation/tsconfig.json": "bab3eb217545ff0d2b49e82746951158f235547e",
+    "pnpm-lock.yaml": "6ae54126e05852bd73b4b6203c765b89915b2fa0",
+    "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
+  },
+  "scripts": {
+    "foundation:additions": "node foundation/additions/src/cli.ts",
+    "foundation:bench": "node foundation/bench-command/src/cli.ts",
+    "foundation:chain": "node foundation/chain/src/cli.ts",
+    "foundation:instance": "node foundation/bench/src/cli.ts",
+    "foundation:lock": "node foundation/lock/src/cli.ts lock",
+    "foundation:seat-trial": "node foundation/seat/src/trial.ts",
+    "foundation:test": "vitest run --config foundation/tests/vitest.config.ts",
+    "foundation:typecheck": "tsc -p foundation/tsconfig.json",
+    "foundation:verify": "node foundation/lock/src/cli.ts verify"
+  },
+  "cases": [
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "B1 G1 No file, no recipient and no release, one fixed machine effect survives worker end",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "B10 Another client’s channel, a different seat and a substitute worker cannot speak for the owner",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "B11 Only the owner gate may submit the reviewed version",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "B2 Shape, isolation, unknown service, foreign opener, suspended actor / delivery",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "B2 Shape, isolation, unknown service, foreign opener, suspended actor / gate",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "B2 Shape, isolation, unknown service, foreign opener, suspended actor / order",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "B3 No new acts after run end, cancellation or engine replacement / delivery",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "B3 No new acts after run end, cancellation or engine replacement / gate",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "B3 No new acts after run end, cancellation or engine replacement / order",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "B4 Service logins cannot bypass the doors or sign in by setting claims",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "B5 Sign-in removed while waiting ends both first decision and historical replay",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "B7 Neither a missing locked rule nor a missing handler falls through to the harmless effect",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "B8 Only the assigned sending-capable use counts despite another open use / manager",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "B8 Only the assigned sending-capable use counts despite another open use / owner",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "B8 Only the assigned sending-capable use counts despite another open use / reader",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "B8 Only the assigned sending-capable use counts despite another open use / staff",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "B9 A historical birth cannot replace a live recipient / absent",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "B9 A historical birth cannot replace a live recipient / authority",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "B9 A historical birth cannot replace a live recipient / deal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "B9 A historical birth cannot replace a live recipient / erased",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "B9 A historical birth cannot replace a live recipient / relationship",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "B9 A historical birth cannot replace a live recipient / use",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "F3 Two blocked engines, one normalized delivery and one question",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "F4 B6 Multibyte route, real evidence and a misleading label still require the one exact release",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "F5 The head survives a stale base, another label, a prior answer and duplicate receipt",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "G2 One immutable signed answer, even after a lost reply / no",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "G2 One immutable signed answer, even after a lost reply / yes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "G3 Each answer write can fail independently, including loss of identity after insertion",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "G4 Eight real callers behind one decision / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "G4 Eight real callers behind one decision / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "G5 A cancelled call and a timed-out call leave a fresh question",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-vectors.test.ts",
+      "suite": [],
+      "name": "F1 UTF-8 byte lengths, embedded delimiters and the two different absences",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-vectors.test.ts",
+      "suite": [],
+      "name": "F2 action, route, destination and ordered evidence including empty groups",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-program-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the program checked, used or accepted"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-program-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the program checked, used or accepted"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-program-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the program checked, used or accepted"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-program-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the program checked, used or accepted"
+      ],
+      "name": "L1 Internal terms require the active assigned recipient. A client job and a choice are forbidden",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-program-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the program checked, used or accepted"
+      ],
+      "name": "L10 Wrong total is a completed negative check. Repair binds the revised instructions and case before use",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-program-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the program checked, used or accepted"
+      ],
+      "name": "L11 An ordinary checker cannot perform the recipient's use even with a valid tool grant",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-program-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the program checked, used or accepted"
+      ],
+      "name": "L12 An unrelated autonomous operation blocks internal closure only while unresolved",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-program-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the program checked, used or accepted"
+      ],
+      "name": "L2 Invalid call, failed call, tool and grant substitution, report replay and comparison",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-program-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the program checked, used or accepted"
+      ],
+      "name": "L3 Identical programs on two live jobs cannot exchange a run, call or checker",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-program-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the program checked, used or accepted"
+      ],
+      "name": "L4 The installed case and actual bytes bind all three digests even if a row is corrupted before insert",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-program-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the program checked, used or accepted"
+      ],
+      "name": "L5 A broken checker does not reject the program. Its late report and its call cannot survive retry",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-program-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the program checked, used or accepted"
+      ],
+      "name": "L6 The check cannot double as use. A wrong use total and a stale proof cannot close a job",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-program-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the program checked, used or accepted"
+      ],
+      "name": "L7 Revocation during publication is observed after the job lock, with the original use as control",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-program-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the program checked, used or accepted"
+      ],
+      "name": "L8 Only a sweep can close. Failure after proof rolls back, restart and two contenders close exactly once",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-program-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the program checked, used or accepted"
+      ],
+      "name": "L9 No design choice for commissioned software. Only its checked and accepted confirmed sample closes it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-program-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the program checked, used or accepted"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L21 Birth compares every required site rule and direct obligation to the pinned profile",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L22 Accepted version closes after restart despite an unsent revision, never through a bare move",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L23 Failure between delivered and closed rolls back the proof. Only one sweep may commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L24 Intake owns the job before the sweep and blocks closure through restart",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L25 Closure wins the race against an incoming message. Late review cannot spend the deal again",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L26 A competing job lock postpones proof, then closure succeeds without a new wake",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L27 A bound reader alone may resume after an outage during approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L27 A bound reader alone may resume after an outage during release",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L28 A hold before the question permits the question but cannot settle the job",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L29 An unresolved message defers dispatch. Clarification preserves the exact positive permission",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L30 Verified correction and first no are atomic and replay together",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L31 A late correction stops a live dependent, returns work in reverse order and requires rebind",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L32 A second correction between release and dispatch supersedes the first covered set",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L33 The hold alone blocks dependent claims and a clarification restores them",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L34 Source and real answer serialized with an intervening sweep / answer first",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L34 Source and real answer serialized with an intervening sweep / source first",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L35 An unresolved new message suspends a proposal and then a release without consuming either",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L36 New instructions must cover a correction received after the producer finished",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C1 A delivery report cannot change version, even to its byte-identical twin",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C10 A delivery answer cannot settle the next order question or return the deal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C11 A broken reader leaves its question open. A replacement must report anew",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C12 A moved ruling requires a new run, even after his answer",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C13 Strict UTF-8 reads all four formats and counts characters across file boundaries",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C14 One more character, even across files, leaves no partial mark or pass",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C15 Two thousand separate binary parameters at exactly 16 MiB, then an extra file",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C16 A valid stored version one byte over the inspection limit is not readable",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C17 Text decoding fails closed / incomplete",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C17 Text decoding fails closed / isolated surrogate",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C17 Text decoding fails closed / out of Unicode range",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C17 Text decoding fails closed / overlong",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C18 A missing copy alerts the owner. A changed file needs a fresh production round",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C19 A newer verification failure hides the old pass until this exact version is re-read",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C2 Order-only signatures still work and the first reader cannot act as a quality checker",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C20 Only one report or fault can win the job lock / fault",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C20 Only one report or fault can win the job lock / pass",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C21 No ruling reaches the delivery. Restoring one permits a new first read",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C22 A new ruling between binding and report requires a fresh reader",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C23 A changed ruling revokes the exact request / after yes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C23 A changed ruling revokes the exact request / before decision",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C24 A generated canary in the final file cannot reach a mark, record or log / binary",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C24 A generated canary in the final file cannot reach a mark, record or log / boundary",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C24 A generated canary in the final file cannot reach a mark, record or log / plain",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C24 A generated canary in the final file cannot reach a mark, record or log / zero",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C25 Secret paths stop at the manifest writer before storage",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C26 Successful reads, caught substitutions and report errors never expose words or marked terms",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C27 The same delivery under the same ruling set cannot evade a prior no",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C27 The same delivery under the same ruling set cannot evade a prior refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C3 A verified manifest is complete, dense, in order and rechecked even on replay",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C4 The same local number on another real job cannot supply bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C5 A cancelled first read leaves no binding and a clean retry succeeds",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C6 Two witnesses refuse only the delivery / beside a picture",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C6 Two witnesses refuse only the delivery / text",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C7 Neither marks nor quotations span files. A marked clear needs a reason",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C8 The named mark outside the quotation needs his answer / allow",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C8 The named mark outside the quotation needs his answer / no",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C9 No automatic clearance without substantive text / empty",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C9 No automatic clearance without substantive text / image",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C9 No automatic clearance without substantive text / mixed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C9 No automatic clearance without substantive text / punctuation",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C9 No automatic clearance without substantive text / unknown",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "C9 No automatic clearance without substantive text / zero",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/content-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — reading one exact delivery"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-copy.test.ts",
+      "suite": [],
+      "name": "D0 Verify all bytes, order and empty files before binding individual binary parameters",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "D1 One client, two concurrent deals and a later deal after the load shifts",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "D2 One mandatory round cannot borrow another check / failed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "D2 One mandatory round cannot borrow another check / lost",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "D2 One mandatory round cannot borrow another check / none",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "D2 One mandatory round cannot borrow another check / partial",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "D2 One mandatory round cannot borrow another check / wrong",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "D3 Only the checked merge stands. Identical bytes under a later number require new checks",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "D4 H1 J1 Rejection, same bytes revised, sample receipt, client yes and a distinct final",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "E1 The actual latest slice is required. An opening or a lookup cannot refresh it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "E2 Reviewed input ceases to stand / artifact / dispatch",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "E2 Reviewed input ceases to stand / artifact / request",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "E2 Reviewed input ceases to stand / entry / dispatch",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "E2 Reviewed input ceases to stand / entry / request",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "E2 Reviewed input ceases to stand / result / dispatch",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "E2 Reviewed input ceases to stand / result / request",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "E3 A superseded decision restored in words still voids an outstanding permission",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "E4 Keep the newest release whole, count omissions, withhold client text and protect the answer",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "H2 A routed job and a working job without a delivery question cannot wait for release",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "H3 A pause at cap minus one survives later accounting and cannot be bypassed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "H4 A missing tool delays resumption only / removed after decision",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "H4 A missing tool delays resumption only / removed before decision",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "H5 A finished final needs no tool to resume. A rejected one must regain it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "H6 A held job is skipped and its decision is applied only once after release",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "H6b A prior rejected request on the same gate cannot replace the live wait",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "H7 The request pointer and its event must move together, including inside a savepoint",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "I1 authority ends before decision",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "I1 authority ends before dispatch",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "I1 authority ends before request",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "I1 cancelled before decision",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "I1 cancelled before dispatch",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "I1 cancelled before request",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "I1 new failed inspection before dispatch",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "I1 new failed inspection before request",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "I1 new ruling then withdrawal before decision",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "I1 new ruling then withdrawal before dispatch",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "I1 new ruling then withdrawal before request",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "I1 new version before dispatch",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "I1 new version before request",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "I2 An unapproved or voided sending cannot acquire a receipt, even at its original address",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "I3 Cancellation wins under the job lock while the signed answer waits",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "I3b The signed decision wins, a sweep skips it in flight and cancellation preserves history",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "I4 A replacement retracted after release cannot restore its permission",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "I5 Blocked sending / not sent / repair after reconciliation",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "I5 Blocked sending / not sent / repair before reconciliation",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "I5 Blocked sending / sent / repair after reconciliation",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "I5 Blocked sending / sent / repair before reconciliation",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "J2 A fast reply before the question is valid after actual dispatch, even with a newer unsent file",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "J3 A second confirmed sample eclipses the earlier yes before its own question",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "J4 A client no remains on this job and only the revised sample can be accepted",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-scale-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — history and sustained contention"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-scale-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — history and sustained contention"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-scale-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — history and sustained contention"
+      ],
+      "name": "I6 Forty healthy decisions across 200,000 records",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-scale-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — history and sustained contention"
+      ],
+      "name": "I7 An unaffected prefix and twelve held jobs cannot starve the next stale head",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-scale-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — history and sustained contention"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-scale-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — history and sustained contention"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-anchor-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — direct upgrade from the empty anchor"
+      ],
+      "name": "A All files after the anchor in one run, old ledger and rows retained, both passes repeat exactly",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-anchor-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — direct upgrade from the empty anchor"
+      ],
+      "name": "A Fresh instance at the unchanged seven-file anchor",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-blockers-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — refuse incompatible file-22 questions before changing the schema"
+      ],
+      "name": "A An actual old approval ask has no sending, even after cancellation, and acquires no invented receipt",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-blockers-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — refuse incompatible file-22 questions before changing the schema"
+      ],
+      "name": "A An old open screening question lacks its event binding, a real answer removes that obstacle",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-blockers-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — refuse incompatible file-22 questions before changing the schema"
+      ],
+      "name": "A Fresh instance at the unchanged seven-file anchor",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-blockers-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — refuse incompatible file-22 questions before changing the schema"
+      ],
+      "name": "A Install the complete earlier chain through 0022 before any new functions",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-blockers-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — refuse incompatible file-22 questions before changing the schema"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-live-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — retain the obligations of a real live 0022 job"
+      ],
+      "name": "A Fresh instance at the unchanged seven-file anchor",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-live-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — retain the obligations of a real live 0022 job"
+      ],
+      "name": "A Install the complete earlier chain through 0022 before any new functions",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-live-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — retain the obligations of a real live 0022 job"
+      ],
+      "name": "A L Only a reviewed one-to-one mapping installs, then a distinct check and use permit closure",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-live-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — retain the obligations of a real live 0022 job"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the installed chain"
+      ],
+      "name": "A A probe cannot acquire a payload, a false release or a second classifier",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the installed chain"
+      ],
+      "name": "A Exact signatures, null defaults, closed helpers and effective privileges",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the installed chain"
+      ],
+      "name": "A Exact versions, run, desk, approval, decision and receipt bindings and lookup indexes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the installed chain"
+      ],
+      "name": "A Fresh application reaches the full snapshot and privileges, a second pass changes nothing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the installed chain"
+      ],
+      "name": "A Installed seeds, chain ownership, reference rows, row security and protections",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the installed chain"
+      ],
+      "name": "A One missing delivery member, foreign identity, malformed digest or nonfinite clock stops the request",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the installed chain"
+      ],
+      "name": "A Reference cannot silently remove the used handler or action word, including previous changes of that pass",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the installed chain"
+      ],
+      "name": "A Service connections cannot read or insert directly or call another role's door",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the installed chain"
+      ],
+      "name": "A The owner cannot update, delete or truncate even an empty kept table",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the installed chain"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the installed chain"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the installed chain"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the installed chain"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-upgrade-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — preserve a populated 0022, including historical choice and order rows"
+      ],
+      "name": "A Each reserved class collides on an open job, an existing client gate without an ask remains legal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-upgrade-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — preserve a populated 0022, including historical choice and order rows"
+      ],
+      "name": "A Fresh instance at the unchanged seven-file anchor",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-upgrade-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — preserve a populated 0022, including historical choice and order rows"
+      ],
+      "name": "A Install the complete earlier chain through 0022 before any new functions",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-upgrade-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — preserve a populated 0022, including historical choice and order rows"
+      ],
+      "name": "A Refuse a release wait and stranded delivery, then preserve the original closed job and its history",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-upgrade-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — preserve a populated 0022, including historical choice and order rows"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-without-the-bench.test.ts",
+      "suite": [
+        "piece 27 — installation files"
+      ],
+      "name": "A Only test is installed through reference, all five new event names occur exactly once",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-without-the-bench.test.ts",
+      "suite": [
+        "piece 27 — installation files"
+      ],
+      "name": "A The complete file-22 fixture is independent of later schema, routine and reference additions",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-without-the-bench.test.ts",
+      "suite": [
+        "piece 27 — installation files"
+      ],
+      "name": "K A single writer for each kept fact and no production receipt, ingress, case or policy writer",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-without-the-bench.test.ts",
+      "suite": [
+        "piece 27 — installation files"
+      ],
+      "name": "K Every trigger installed in 0023 has its full live definition before the functions pass",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-without-the-bench.test.ts",
+      "suite": [
+        "piece 27 — installation files"
+      ],
+      "name": "K The writer check sees nested SQL, quoted names and hidden copies but ignores readings and comments",
+      "count": 1
+    }
+  ]
+}
