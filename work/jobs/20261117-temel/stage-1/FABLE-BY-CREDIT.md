@@ -33,7 +33,8 @@ His word: `ceo/ceo-approvals.json`, `astra-leads-the-foundation-until-fables-wee
 - `~/.config/dxb`, the subscription's sign-in and the count are closed to it by permission rules, not by a wall; a test
   that needs a value from there is run by the caller. In its shells a variable that looks like a credential is removed,
   a `DATABASE_URL` with a password too, and host processes cannot be seen or stopped.
-- **Not tried:** a test that needs the bench's database. Try one before a piece depends on it, or run those yourself.
+- A credit worker [verified a throwaway database and its cleanup](credit-bench/RESULT.md) on a bench the lead started
+  and removed. The worker's own Vitest setup could not reach the Docker socket, so the selected case never ran.
 - In its shells `git status` can show `.bashrc` and the like: placeholders of its sandbox, not files in the tree.
 - It has no subscription sign-in: with a wrong key it stopped and did not fall back (measured 2026-12-17).
 - The command needs the network and writes under `~/.local/share/dxb`; a caller's own sandbox must allow both.
