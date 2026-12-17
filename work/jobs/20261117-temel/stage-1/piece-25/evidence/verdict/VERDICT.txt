@@ -1,1 +1,1 @@
-rev=5d82bb72 typecheck=0 tools=1 (Tests 1 failed | 995 passed (996)) verify=0 (LOCKS_GREEN pieces=23)
+rev=e153a156 verify=1 (LOCKS_RED pieces=24 red=1 owed=0); rev=e153a156 typecheck=0 tools=1 (Tests 2 failed | 994 passed (996): the film's still picture, known since B43; the refuter's gate, which expected the old name of a model, corrected in 12c9238c and green, 17 of 17)

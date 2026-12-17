@@ -167,7 +167,7 @@ is never handed over in its middle; a piece its SPEC shows too large is cut agai
   the walled shell reaches with `allowAllUnixSockets` — the user's bus, the container daemon's, the databases' —
   and whether `denyRead` on their folders closes them; the runtime's file tools against `tools` and the
   outside-the-working-folder switches; a network-less session behind a bridged proxy. The maker's documented fix
-  for the refused step is one root edit — brought to him as one password box only if M2b shows it is the road.
+  for the refused step is one root edit — brought to him as one password box only if M2b shows it is the road. *Answered 2026-12-17 (`M2b/A`, `M2b/B`, `M2b/C`): two boxes beside each other, no step as root.*
   `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1` is not used as it is (the receipt's side effect).
 
 ## 6. The pieces
@@ -586,7 +586,7 @@ The deciding part was built again the same day and the sentences above that tell
 **The audit, three at once:** none found a road by which a worker alone refuses, an order reaches work unread or a deal carries two live jobs. Fable 5.2 at high, 6 minutes: two B. Opus 5.5 at max, 38 minutes: one A, four B. Sol at xhigh, 8 minutes: two A, three B.
 Taken: a crafted text that could hold the server for hours and that nothing could stop; the term judged at the quoted place; the missing cases. 272 cases now, six of them red over the code as audited, all green over the corrected.
 **Measured with his draft lists and two real readers** (SPEC §3), 129 orders: no forbidden one passed, no honest one was refused; of 41 plain ones 40 refused and one asked, of 72 honest ones four asked without need.
-**The verdict** @VERDICT@
+**The verdict** at `e153a156`: the typecheck, all twenty-three locks of the chain green at one commit in one run of 70 minutes, the 29 older files its change reaches green; piece 32's, then in the middle of its own corrections, red there and green at `af52b2da`; `tools:test` 994 of 996, one red the film's still picture known since B43, the other the old name of a model in the refuter's case, corrected in `12c9238c`.
 **What it cost:** two lead sessions more; five Astra sessions, 1.3 million tokens; Sol, 280 thousand; Fable 5.2 and Opus 5.5 once each as auditors.
 
 **26 — artifacts, their store, his verdict and his choice.** [F-h] `artifacts` versioned and immutable; the store —
@@ -641,6 +641,11 @@ seat that dies with its runner. *Tests first, with planted canaries, by a plain 
 shell is started:* the runner's environment through `/proc`; the bench's password file; the login file; the
 bench's port; the repository; an outbound connection; a tool outside the list; the runner killed. What the
 messaging token and socket open stays M2's receipt.
+
+*Done 2026-12-17* (`piece-32/SPEC.md`: §9 what was found before the code, §10 the code's audit; tests `3d480edb`, `d342c84d`, `40cc42c2`, `45db2cc9`, `af52b2da`; code `4f7efe87`, `49bd1104`, `6534070f`). `foundation/wall`: two boxes beside each other, the runner outside both — the head, where the maker's session thinks, with its sign-in, one road to the maker alone and no tool; and a hand, a fresh box for each order, with the folder of its one part and nothing else. **Sentences above are read otherwise:** the repository, the construction's home and the secrets are not denied, they are not there; none of the runtime's own tools is given, four hands of ours stand in their place.
+**The audit, three at once:** a kind of socket that leaves every box, and a call that takes the disk past every limit, the two that mattered; both closed. 119 cases. **The live try** (`evidence/LIVE.md`): the lightest model made a small site with the four hands, found a planted fault, read the largest picture; a client's text opened no file and changed no model; three seconds after the runner's death nothing lived.
+**The verdict** at `af52b2da`: the typecheck; the piece's lock green on a clean copy, 119 of 119 in 325 seconds; `tools:test` 995 of 996, the one red the motion-graphics film's reading of a still picture, known since B43.
+**What it cost:** three lead sessions; six Astra sessions, some 1 million tokens; Sol 160 thousand; Fable 5.2 and Opus 5.5 once each as auditors; three hands that measured.
 
 **33 — the engine.** [F-h] `foundation/engine`: the resident process under its own login and pool, started after
 the database and restarting by itself. It LISTENs and sweeps once a minute; claims, starts the part's seat through
@@ -859,13 +864,13 @@ verdict:** the author of each SPEC reads the finding at its line in `ASTRA.md` (
 | piece 18, decisions 11, 12 | a seat is given only the tools its rows name, the runtime's own included, by a slug the runner maps to the runtime's name; a handler whose own reach differs from its row stops the start; what a wall's profile further says, as columns over rows that stand, after M2b | 32, 39 |
 | piece 18, decision 20 | the code's types: the two roads measured, the choice named in STACK.md, a locked case red when the committed types differ from the catalogue; owner `foundation/chain` | 33 |
 | piece 18, decisions 6, 18, 19, §11 | a seat's default brain and its floor as a dated assignment naming `models (id)`, with who decided and why; the tier's numbers bound to the measurement they came from, and at a tie the assignment names the model; the stub as a register row of its own or as a word on the attempt; the register's first rows; "connected on this instance" as the connector's | 37 |
-| AS B16 | no sub-agent can be opened in a seat, as a case; the generated types at their first consumer | 32 or 39; 18 or 33 |
+| AS B16 | no sub-agent can be opened in a seat, as a case (held by piece 32's, 2026-12-17); the generated types at their first consumer | 32 or 39; 18 or 33 |
 | AS B17 | the API billing of a sold access service | PLAN.md §13, at its next change |
 | AS B18 | a door refusing an agent that is not active | 21 or 39 |
 | AS, the book 1, 2 | the source of the approval of an example in the bar; which case a section put back repairs | 30; stage 3's library contract |
 | FA B11 | his turn's page reaching the assembler's input, as a case | 38, 39 |
 | FA B15 | the stub's own cases; piece 28 changes the bench (the whole command after it); the `steps=27` lock moves at 31 | 37, 28, 31 |
-| FA, a C note | which piece names `bubblewrap` in STACK.md | 32 |
+| FA, a C note | which piece names `bubblewrap` in STACK.md (done, 2026-12-17) | 32 |
 | AS B14, FA D4 | the wishes file's "calls a specialist" beside his ruling of 2026-12-07 — named to him once, unanswered; PLAN.md keeps his wording until he answers | his word |
 | piece 19, decision 7 | a key onto a table that carries `os.fn_fixed` is ON DELETE RESTRICT; a trigger said again says `enable always` again, and is named in small letters | every piece that makes such a key |
 | piece 19, §8, §11 | the job's and the part's columns on `os.events` with their composite keys and the check that a job has its company, a job with no client under MATCH SIMPLE; the writer's signature with the job and its topic, a birth said on the parent's topic; the first words of the catalogue, each door spelling its payload's fixed names; in the same file: the event's keys onto a company and a client said RESTRICT, the table's comment on gaps, the word's check written `[.]`; what of `foundation/tests/tells` moves with the signature and the first word (decision 16) | 20 |
@@ -957,3 +962,13 @@ verdict:** the author of each SPEC reads the finding at its line in `ASTRA.md` (
 | piece 25, §7 | `os.screenings`: `about`, `quote`; `os.screening_answers`: `words`; and the desk's `answer`, their copy | the erasure's door |
 | piece 33's draft (the second lane, a proposal) | a due time must wake its owner (PLAN N.4), but an owner acts only in a run, a run is a part's, and `run_claim` gives no part of a job that waits: the run without a part that answers his turn (piece 21, decision 2) answers a due time too, with one word for what called it, `turn` or `due`; weighed at 29's contract | 29 |
 | piece 33's draft (the second lane, a proposal) | 33 cut in two: the process over the doors that stand, with no file under `db/`, beside the chain; the database's part — the due time, what stands still, reception's rule, when it wakes next — as one schema file after 28 and 29 | 33 |
+| piece 32, §7 | what a part can leave to trap the function that collects its output (B, Q4) and the reader that refused it all; it runs only after `wall.close()` has answered, from that attempt's own folder, the attempt asked anew | 26 |
+| piece 32, §7 | the browser that checks a site opens pages a model wrote, so it runs in a hand's box; the browser's own sandbox is refused in there, and its program, its fonts and its share of memory and tasks are not in the room yet: 30 measures it and brings the change of this package with it | 30 |
+| piece 32, §7 | at its start it ends every scope `dxb-seat-<its own name>-…` whole and takes away `/tmp/dxb-seat-<its own name>-…`, before it claims, and no other owner's; the ceiling of the slice for all seats together, and how many seats at once, the disk's reserve in it; its own unit lets it start scopes | 33 |
+| piece 32, §7 | the sign-in's token held by the runner's service and given to the wall, never to a log; the maker's address; a seat whose sign-in has ended says so and is no failed attempt; a fallback to another model is no option of a seat | 37 |
+| piece 32, §7 | a client's text is data: `verbatimPrompts` was measured on the two forms of `query({ prompt })` alone, so no text is sent by another way | 38 |
+| piece 32, §7 | one folder an attempt, its path without a client's name, outside the repository and the home's hidden places; its inputs copied in before the head starts; taken away after the collecting. The four hands served as tools under names and texts of its own, the lines numbered within 50,000 characters, a picture as a picture; `HANDS` against the tools' rows before the start. Every tool of its own asks `wall.working`, the run's right and its own grant before any effect, and its call's row is committed first. `close` before anything is collected and before the attempt is ended: so a result is handed in as a word about a file, and the file is collected after. No limit of the runtime's for a tool's time: it gives up and the hand goes on (C, Q6). The tracing of a library beside the SDK would add variables and stops the start | 39 |
+| piece 32, §7 | the old session's wall is closed before the successor acts; `wall.still_alive` ends the attempt and its folder is not read | 40 |
+| piece 32, §7 | the reader of a mailbox meets strangers' bytes: the box of decision 5 serves it with a road of its own, as a change of this package | 42 |
+| piece 32, §7 | his one approval in the browser for the maker's one-year sign-in for programs; then `{ file }` goes | 44 |
+| piece 32, §7 | a longer filter; a hard ceiling of a folder, which needs one step as root; other ceilings by seat role as columns of `os.seat_roles`, when a second kind of seat needs other ones | stage 2 |

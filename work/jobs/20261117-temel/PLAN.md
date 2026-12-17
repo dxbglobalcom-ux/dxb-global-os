@@ -297,7 +297,9 @@ possible are there. What is built now is the boundary a seat meets (C).
   writable, the repository and the construction's home write-denied, secrets read-denied, no route to either
   database. A seat role without the sandbox is given no shell and no file tool. An artifact is a file: without this
   wall a shell reaches it past every door check above. Built at stage 1, before the trial of a seat asking for
-  another client's desk; stage 0's piece 12 reports what the bare seat can reach.
+  another client's desk; stage 0's piece 12 reports what the bare seat can reach. *Named adaptation, 2026-12-17, piece 32:*
+  the repository, the construction's home and the secrets are not denied, they are *not there*; the part's working folder
+  is writable by the hands alone, the session itself sees an empty one; a seat role without the wall has a session and no hand.
 
 ### D. The work model
 
