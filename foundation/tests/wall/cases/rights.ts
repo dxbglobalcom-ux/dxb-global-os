@@ -14,10 +14,10 @@ try {
       // closed when it happens, but the order still has its open descriptor.
       const fill = wall.shell(`set -e
 cd outer/inner
-for i in {1..4}; do fallocate -l 220M file$i; done
+for i in {1..4}; do head -c 220M /dev/zero > file$i; done
 exec 3>last
 chmod 000 .
-fallocate -l 220M /proc/self/fd/3
+head -c 220M /dev/zero >&3
 echo filled
 sleep ${limit.case / 1000}`);
       const end = await bounded("over 1 GiB behind a closed directory", Promise.race([

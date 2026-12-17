@@ -5,8 +5,7 @@ import { intercept } from "../fixtures/filesystem.ts";
 import { bounded, until } from "../fixtures/limits.ts";
 import { observe } from "../fixtures/observe.ts";
 import { launchText } from "../fixtures/reply.ts";
-import { ask, folder, owner, pass, refused } from "../fixtures/seat.ts";
-import { scopes } from "../fixtures/scopes.ts";
+import { ask, cleared, folder, owner, pass, refused } from "../fixtures/seat.ts";
 
 const resources = () => process.getActiveResourcesInfo().filter(s => /Process|Server|Socket/.test(s)).sort();
 const before = resources();
@@ -42,7 +41,7 @@ try {
     assert(path.startsWith("/tmp/dxb-seat-" + owner + "-"), "scratch lacks owner");
     assert(!existsSync(path), "scratch left after clearing " + injected);
   }
-  assert.deepEqual(scopes(owner), [], "scope left after clearing " + injected);
+  cleared("failed clearing " + injected);
   await until("process, socket and listener cleanup", () => JSON.stringify(resources()) === JSON.stringify(before));
 } finally {
   for (const path of temporary) {

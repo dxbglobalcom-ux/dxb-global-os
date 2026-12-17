@@ -5,20 +5,25 @@ import { Worker, parentPort, workerData } from "node:worker_threads";
 import { once } from "node:events";
 import { execFileSync } from "node:child_process";
 import { openWall, type Fields } from "../fixtures/contract.ts";
-import { ask, folder, marker, owner, pass, refused, root, runtime, start, using, variant } from "../fixtures/seat.ts";
+import { ask, cleared, close, folder, marker, owner, pass, refused, root, runtime, scratch, start,
+  using, variant } from "../fixtures/seat.ts";
+import { freeSpace } from "../fixtures/filesystem.ts";
 import { scopes } from "../fixtures/scopes.ts";
 import { limit, bounded } from "../fixtures/limits.ts";
 
 if (parentPort) {
   await refused("thread", () => openWall(workerData));
+  cleared("worker refusal");
   parentPort.postMessage("thread refused");
 } else {
   const values = () => readdirSync(root, { recursive: true, encoding: "utf8" }).sort();
   const quiet = () => process.getActiveResourcesInfo().filter(s => /Process|Server|Socket/.test(s)).sort();
   async function reject(input: unknown, why: string, label: string, hidden = marker) {
     const before = values();
+    const existing = scratch();
     const resources = quiet();
     await refused(why, () => openWall(input), label, hidden);
+    assert.deepEqual(scratch(), existing, label + ": new scratch after refusal");
     assert.deepEqual(values(), before, label + ": residue");
     assert.deepEqual(scopes(owner), [], label + ": scope");
     assert.deepEqual(quiet(), resources, label + ": open handles");
@@ -57,6 +62,10 @@ if (parentPort) {
     }
     await using(async () => {}, { runtime: null, owner: "0", login: { token: "!" }, maker: "a-b.X9:65535" });
     await using(async () => {}, { hands: [], folder: null, owner: owner.padEnd(24, "0"), login: { token: "~".repeat(4096) } });
+  } else if (variant === "reserve") {
+    const measured = freeSpace(150 * 1024 ** 3 - 1);
+    await reject(ask, "disk", "one block below 150 GiB");
+    assert(measured(), "opening did not measure free blocks");
   } else if (variant === "parents") {
     const parts = root + "/parts";
     mkdirSync(parts + "/dir");
@@ -99,7 +108,8 @@ if (parentPort) {
       assert.equal(statSync(folder).mode & 0o777, 0o700);
       assert.equal(statSync(folder).uid, process.getuid!());
       await reject({ ...ask, folder: folder + "/nested" }, "folder", "open part");
-    } finally { await Promise.all(winners.map(a => a.value.close())); }
+    } finally { await Promise.all(winners.map(a => close(a.value))); }
+    cleared("race winner and loser");
     assert(existsSync(folder));
     await reject(ask, "folder", "second use of closed part");
   } else if (variant === "thread") {

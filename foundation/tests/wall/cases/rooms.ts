@@ -5,7 +5,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { networkInterfaces, userInfo } from "node:os";
 import { maker } from "../fixtures/maker.ts";
 import { limit } from "../fixtures/limits.ts";
-import { fixture, folder, marker, owner, pass, ready, root, shell, source, using, variant } from "../fixtures/seat.ts";
+import { close, fixture, folder, marker, owner, pass, ready, root, shell, source, using, variant } from "../fixtures/seat.ts";
 import { live, members } from "../fixtures/scopes.ts";
 
 const token = randomBytes(24).toString("hex");
@@ -99,7 +99,7 @@ try {
       const args = readFileSync(`/proc/${pid}/cmdline`, "utf8");
       for (const text of [marker, token, folder, login]) assert(!args.includes(text), "head command line");
     }
-    for (const message of [head.options, await wall.close(), await wall.ended]) {
+    for (const message of [head.options, await close(wall), await wall.ended]) {
       assert(!JSON.stringify(message).includes(token), "login escaped");
     }
   }, { login: loginFile ? { file: login } : { token } });

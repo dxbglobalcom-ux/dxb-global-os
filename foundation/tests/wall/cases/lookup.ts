@@ -3,23 +3,28 @@ import dns from "node:dns";
 import { syncBuiltinESMExports } from "node:module";
 import { bounded, limit, until } from "../fixtures/limits.ts";
 import { maker } from "../fixtures/maker.ts";
-import { pass, ready, source, using } from "../fixtures/seat.ts";
+import { guardAddresses } from "../fixtures/upstream.ts";
+import { pass, ready, source, using, variant } from "../fixtures/seat.ts";
 
 // Neither form of lookup reaches a resolver. Keep the answer outstanding
 // until the proxy itself confirms occupancy of all 32 positions.
 const echo = await maker();
-const address = echo.address.replace("127.0.0.1", "localhost");
+const host = variant ? "maker.invalid" : "localhost";
+const address = echo.address.replace("127.0.0.1", host);
+const guard = guardAddresses();
 let release!: () => void;
 const barrier = new Promise<void>(resolve => { release = resolve; });
+let queries = 0;
 let pending = 0;
 let peak = 0;
-async function lookup(host: string, options?: { all?: boolean }) {
-  assert.equal(host, "localhost");
+async function lookup(name: string, options?: { all?: boolean }) {
+  assert.equal(name, host);
+  queries++;
   peak = Math.max(peak, ++pending);
   await barrier;
   pending--;
-  const local = { address: "127.0.0.1", family: 4 };
-  return options?.all ? [local] : local;
+  const planted = { address: variant || "127.0.0.1", family: 4 };
+  return options?.all ? [planted] : planted;
 }
 Reflect.set(dns.promises, "lookup", lookup);
 Reflect.set(dns, "lookup", (host: string, ...args: unknown[]) => {
@@ -32,6 +37,16 @@ syncBuiltinESMExports();
 try {
   await using(async wall => {
     const head = await ready(wall);
+    if (variant) {
+      release();
+      const reply = await head.receive({ probe: source("road.py") +
+        `\nbound = ${limit.event / 1000}\nsend(attempt("${address}"))` });
+      assert(queries > 0, "planted answer never requested: " + variant);
+      assert.deepEqual(guard.attempts, [], "wall attempted to connect to " + variant);
+      assert.equal(reply, 502, "private maker answer " + variant + " returned " + reply);
+      assert.equal(echo.count(), 0, "unexpected loopback connection for " + variant);
+      return;
+    }
     head.send({ probe: source("road.py") + `
 bound = ${limit.event / 1000}
 target = "${address}"
@@ -58,6 +73,7 @@ send([status(c) for c in clients])` }));
   }, { maker: address });
 } finally {
   release();
+  guard.restore();
   await echo.stop();
 }
 pass();

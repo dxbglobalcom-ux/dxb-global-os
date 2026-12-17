@@ -1,6 +1,7 @@
 // Milliseconds. Contract timers are exercised under a separate process watchdog.
 export const limit = { file: 215_000, case: 105_000, test: 125_000, event: 35_000, tool: 15_000, gone: 12_000, poll: 25,
-  close: 5_000, lateScope: 500, restore: 1_500, held: 12_000, drain: 5_000, minute: 60_000 };
+  close: 5_000, lateScope: 500, restore: 1_500, held: 12_000, drain: 5_000, minute: 60_000,
+  maker: 20_000, lingering: 10_000, clockSlack: 250 };
 
 export async function until(label: string, ready: () => boolean, ms = limit.event) {
   const end = Date.now() + ms;

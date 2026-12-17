@@ -1,8 +1,7 @@
 import assert from "node:assert/strict";
-import { ask, folder, owner, pass, ready, refused, using, variant, waitFor } from "../fixtures/seat.ts";
+import { ask, cleared, folder, pass, ready, refused, using, variant, waitFor } from "../fixtures/seat.ts";
 import { openWall } from "../fixtures/contract.ts";
 import { existsSync } from "node:fs";
-import { scopes } from "../fixtures/scopes.ts";
 import { fault, launchText } from "../fixtures/reply.ts";
 import { gate } from "../fixtures/orders.ts";
 import { bounded } from "../fixtures/limits.ts";
@@ -14,7 +13,7 @@ if (variant === "opening") {
   assert(!message.includes("discard this prefix"), "excess launch bytes");
   assert(reached(), "initial probe never launched");
   assert(!existsSync(folder), "failed first probe left the part folder");
-  assert.deepEqual(scopes(owner), []);
+  cleared("failed first probe");
 } else {
   await using(async wall => {
     await ready(wall);

@@ -1,5 +1,5 @@
 import { openWall } from "./contract.ts";
-import { ask, folder, marker, ready, start, variant, waitFor } from "./seat.ts";
+import { ask, close, folder, marker, ready, start, variant, waitFor } from "./seat.ts";
 import { hidden } from "./orders.ts";
 import { interceptInput, observe } from "./observe.ts";
 import { writeFileSync } from "node:fs";
@@ -54,7 +54,7 @@ if (variant.startsWith("head-")) {
   if (variant === "control") {
     const result = await wall.shell("touch ran\n#" + marker.repeat(1024));
     if (result.exit !== 0) throw Error("complete control script failed");
-    await wall.close();
+    await close(wall);
   } else if (variant.startsWith("hand-")) {
     intercept("hand");
     void wall.shell("touch ran\n#" + marker.repeat(1024));

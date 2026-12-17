@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { ask, folder, marker, owner, pass, present, ready, refused, root, shell, start, using, variant, waitFor } from "../fixtures/seat.ts";
-import { scopes, live } from "../fixtures/scopes.ts";
+import { ask, close, folder, launch, marker, owner, pass, present, ready, refused, root, shell, start,
+  using, variant, waitFor } from "../fixtures/seat.ts";
+import { live } from "../fixtures/scopes.ts";
 import { gate } from "../fixtures/orders.ts";
 import { maker } from "../fixtures/maker.ts";
 import { bounded, until } from "../fixtures/limits.ts";
@@ -34,7 +35,7 @@ if (variant === "two") {
       const ns = places.map(p => readFileSync(p + "/namespace", "utf8"));
       assert.notEqual(ns[0], ns[1], "the two hands share a process namespace");
       for (const o of [owner, owner + "b"]) assert.equal(live(o, "hand").length, 1);
-      await a.close();
+      await close(a);
       assert.equal((await running[0]).stopped, "closed");
       assert.equal(b.working, true);
       writeFileSync(other + "/release1", "");
@@ -42,12 +43,32 @@ if (variant === "two") {
       assert.equal(await shell(b, "cat mine"), "1\n");
     }, { owner: owner + "b", folder: other, maker: second.address }), { maker: first.address });
   } finally { await Promise.all([first.stop(), second.stop()]); }
+} else if (variant === "partial") {
+  await using(async wall => {
+    await ready(wall);
+    assert.deepEqual(await wall.write("note", "first"), { ok: true, bytes: 5 });
+    await refused("hands", () => wall.shell("printf unexpected"), "ungranted shell");
+    await refused("hands", () => wall.edit("note", "first", "second"), "ungranted edit");
+    const result = await wall.read("note");
+    assert(result.ok && result.text === "first", "granted read after refusals: " + JSON.stringify(result));
+  }, { hands: ["write", "read"] });
+} else if (variant === "aborted") {
+  await using(async wall => {
+    const abortController = new AbortController();
+    abortController.abort();
+    const options = wall.options({ abortController });
+    const end = await bounded("controller aborted before options, without close", wall.ended);
+    assert.equal(end.by, "closed", JSON.stringify(end));
+    assert(!wall.working, "pre-aborted wall still working");
+    await refused("closed", () => options.spawnClaudeCodeProcess!(launch(options)), "pre-aborted start");
+    await refused("closed", () => wall.shell("true"), "pre-aborted hand");
+  });
 } else if (variant === "none") {
   await using(async wall => {
     await refused("hands", () => wall.shell(""));
     await ready(wall);
     for (const hand of ask.hands) await refused("hands", () => wall[hand as "shell"]("x"), hand);
-    await wall.close();
+    await close(wall);
     assert.equal((await wall.ended).by, "closed");
     await refused("closed", () => wall.read(""));
   }, { hands: [], folder: null });
@@ -55,7 +76,7 @@ if (variant === "two") {
   await using(async wall => {
     const head = start(wall);
     head.send({ emit: "a".repeat(200000) });
-    await wall.close();
+    await close(wall);
     assert.equal((await wall.ended).by, "closed");
   });
 } else {
@@ -78,13 +99,12 @@ if (variant === "two") {
       assert.equal((await bounded("abort without close", wall.ended)).by, "closed");
     }
     else if (variant === "race") head.send({ exit: 0 });
-    const closes = [wall.close(), wall.close()];
+    const closes = [close(wall), close(wall)];
     assert.equal(wall.working, false);
     await refused("closed", () => wall.shell(""));
     const [report, again] = await Promise.all(closes);
     assert.deepEqual(report, again);
-    assert.deepEqual(await wall.close(), report);
-    assert.deepEqual(scopes(owner), []);
+    assert.deepEqual(await close(wall), report);
     const end = await wall.ended;
     assert.equal(end.by, variant === "killed" ? "session" : "closed");
     assert.deepEqual(await wall.ended, end);

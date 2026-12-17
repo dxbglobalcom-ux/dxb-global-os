@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdirSync, copyFileSync, chmodSync, readFileSync, existsSync } from "node:fs";
+import { mkdirSync, copyFileSync, chmodSync, readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { openWall, WallRefused, type Fields, type Wall, type Options, type SpawnOptions } from "./contract.ts";
@@ -35,13 +35,25 @@ export async function refused(code: string, run: () => unknown, detail = code, h
   return message;
 }
 
+export function scratch(who = owner) {
+  return readdirSync("/tmp").filter(name => name.startsWith("dxb-seat-" + who + "-")).sort();
+}
+
+export function cleared(label: string, who = owner) {
+  assert.deepEqual(scratch(who), [], label + ": wall scratch left for " + who);
+  assert.deepEqual(scopes(who), [], label + ": scope left for " + who);
+}
+
+export async function close(wall: Wall, who = owner) {
+  const report = await bounded("close " + who, wall.close());
+  cleared("close", who);
+  return report;
+}
+
 export async function using(run: (wall: Wall) => Promise<void>, changes: Fields = {}) {
   const wall = await openWall({ ...ask, ...changes });
   try { await run(wall); }
-  finally {
-    await bounded("close", wall.close());
-    assert.deepEqual(scopes(String(changes.owner ?? owner)), [], "scope still present at close");
-  }
+  finally { await close(wall, String(changes.owner ?? owner)); }
 }
 
 export function launch(options: Options, args: string[] = [], extra: Fields = {}): SpawnOptions {
@@ -101,3 +113,8 @@ export async function shell(wall: Wall, script: string) {
 export const present = (path: string) => existsSync(folder + "/" + path);
 export const waitFor = (...names: string[]) => until(names.join(", "), () => names.every(present));
 export function pass() { console.log("PASS"); }
+
+export function toolChange(said: string, sign: "+" | "-", tool: string) {
+  const escaped = sign === "+" ? "\\+" : "-";
+  assert.match(said, new RegExp(escaped + "\\s*" + tool + "\\b"), "expected " + sign + tool + " in " + said);
+}

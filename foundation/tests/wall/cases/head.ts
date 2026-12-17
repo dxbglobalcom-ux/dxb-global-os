@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { copyFileSync, writeFileSync } from "node:fs";
 import { bounded } from "../fixtures/limits.ts";
 import { desk } from "../fixtures/sdk.ts";
-import { ask, folder, root, good, pass, refused, start, using, variant } from "../fixtures/seat.ts";
+import { ask, folder, root, good, pass, refused, start, toolChange, using, variant } from "../fixtures/seat.ts";
 
 if (variant === "stream") {
   for (const fault of ["none", "throw", "reject"]) {
@@ -72,7 +72,10 @@ if (variant === "stream") {
     head.send({ emit: { ...init, ...change } });
     const report = await bounded(JSON.stringify(change), wall.ended);
     assert.equal(report.by, "offers_more", JSON.stringify(change));
-    assert.match(report.said, new RegExp(Object.keys(change)[0] + "|Bash|desk|other|standin|another|default", "i"));
+    if (change.tools) {
+      if (!change.tools.length) toolChange(report.said, "-", name);
+      else toolChange(report.said, "+", change.tools[1]);
+    } else assert.match(report.said, new RegExp(Object.keys(change)[0] + "|Bash|desk|other|standin|another|default", "i"));
     await head.done;
     assert.deepEqual(head.lines, [], "bad init handed to SDK");
     assert.equal(wall.working, false);

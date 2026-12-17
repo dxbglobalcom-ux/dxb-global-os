@@ -7,7 +7,7 @@ await using(async wall => {
   if (variant === "entries" || variant === "space") {
     const fill = variant === "entries" ?
       "python3 -c 'for i in range(50001): open(str(i),\"w\").close()'" :
-      "for i in {1..5}; do fallocate -l 220M file$i || exit 44; done; sleep 60";
+      "for i in {1..5}; do head -c 220M /dev/zero > file$i || exit 44; done; sleep 60";
     const running = wall.shell("touch watching; sleep 60");
     await waitFor("watching");
     const full = wall.shell(fill);

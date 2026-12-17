@@ -4,28 +4,29 @@ import { execFileSync, spawn } from "node:child_process";
 import { createInterface } from "node:readline";
 import { bounded, limit } from "../fixtures/limits.ts";
 import { openWall } from "../fixtures/contract.ts";
-import { ask, fixture, folder, pass, ready, refused, shell, source, using, variant } from "../fixtures/seat.ts";
+import { existsSync } from "node:fs";
+import { ask, cleared, fixture, folder, pass, ready, refused, shell, source, using, variant } from "../fixtures/seat.ts";
 
 // Exercise the refusal path separately from the real socket observations.
 // Keep the startup handshake and all other findings from the first hand.
-// Substitute only its filtered bit, using the outside VSOCK observation.
-async function firstTry(outside: number) {
-  const filtered = outside === 1; // EPERM
-  assert.equal(outside, 0, "control socket did not open");
+// Vary the finding so a fixed "filtered" message cannot pass both.
+async function firstTry(field: "filtered" | "confined", value: boolean) {
   const parse = JSON.parse;
   let replaced = false;
   JSON.parse = (text, reviver) => {
     const found = parse(text, reviver);
     if (!replaced && found?.filtered === true && "networks" in found && "userSpace" in found) {
       replaced = true;
-      found.filtered = filtered;
+      found[field] = value;
     }
     return found;
   };
   try {
     const message = await refused("not_tight", () => openWall({ ...ask, folder: folder + "-probe" }));
+    cleared("wall.not_tight " + field);
+    assert(!existsSync(folder + "-probe"), "wall.not_tight left the part folder");
     assert(replaced, "opening probe did not report filtered");
-    assert.match(message, /\bfiltered\b/, "open socket not attributed to filtered");
+    assert.match(message, new RegExp("\\b" + field + "\\b"), "missing " + field + " in " + message);
   } finally { JSON.parse = parse; }
 }
 
@@ -67,7 +68,10 @@ try {
     }
     assert.deepEqual(seen, expected, variant + " socket results " + JSON.stringify(seen));
   });
-  if (variant === "hand") await firstTry(control["40/socket/high=0"]);
+  if (variant === "hand") {
+    await firstTry("filtered", control["40/socket/high=0"] === 1); // EPERM
+    await firstTry("confined", false);
+  }
 } finally {
   listener.stdin.end();
   try { await bounded("VSOCK listener exit", exit, limit.tool); }

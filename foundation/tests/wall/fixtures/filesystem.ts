@@ -31,3 +31,15 @@ export function intercept(methods: string[], change: (path: string, value: unkno
   }
   syncBuiltinESMExports();
 }
+
+export function freeSpace(bytes: number) {
+  let measured = false;
+  intercept(["statfs"], (_path, result) => {
+    measured = true;
+    const stats = result as fs.StatsFs | fs.BigIntStatsFs;
+    const count = Math.floor(bytes / Number(stats.bsize));
+    const blocks = typeof stats.bavail === "bigint" ? BigInt(count) : count;
+    return { ...stats, bavail: blocks, bfree: blocks };
+  });
+  return () => measured;
+}

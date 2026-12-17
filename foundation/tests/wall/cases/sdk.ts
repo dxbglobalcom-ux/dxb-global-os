@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { conversation, evidence } from "../fixtures/conversation.ts";
-import { using, pass, runtime, variant, marker } from "../fixtures/seat.ts";
+import { using, pass, runtime, toolChange, variant, marker } from "../fixtures/seat.ts";
 import { bounded } from "../fixtures/limits.ts";
 
 const premature = variant === "early" || variant === "bad";
@@ -28,12 +28,17 @@ await using(async wall => {
   if (variant === "hidden") {
     assert.equal(result.calls, 1, "the granted touch must run before hidden");
     assert.equal(result.hidden, 0, "the SDK invoked the ungranted hidden handler");
-    assert.equal((await bounded("ungranted tools/call", wall.ended)).by, "offers_more");
+    const end = await bounded("ungranted tools/call", wall.ended);
+    assert.equal(end.by, "offers_more", JSON.stringify(end));
+    assert.match(end.said, /\bmcp__desk__hidden\b/, "missing full name of ungranted call: " + end.said);
     assert.equal(wall.working, false);
   } else if (premature) {
     assert.equal(result.calls, 0, "SDK ran a tool before permission");
     assert.equal(result.messages.length, 0, "SDK received a rejected init or response");
-    assert.equal((await bounded("bad offer", wall.ended)).by, "offers_more");
+    const end = await bounded("bad offer", wall.ended);
+    assert.equal(end.by, "offers_more", JSON.stringify(end));
+    if (variant === "early") assert.match(end.said, /\bmcp__desk__touch\b/, "missing early call: " + end.said);
+    else toolChange(end.said, "+", "Bash");
   } else {
     const reply = evidence(result);
     if (variant === "good") {

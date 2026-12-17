@@ -45,7 +45,9 @@ export function trial(subject: string, title: string, variant = "") {
         rmSync(root, { force: true, recursive: true });
         // A runner that was killed leaves the wall's own place, which names its owner.
         for (const name of readdirSync("/tmp")) {
-          if (name.startsWith("dxb-seat-" + owner)) rmSync("/tmp/" + name, { force: true, recursive: true });
+          if ([owner, owner + "b", owner.padEnd(24, "0")].some(who => name.startsWith("dxb-seat-" + who + "-"))) {
+            rmSync("/tmp/" + name, { force: true, recursive: true });
+          }
         }
       }
     }

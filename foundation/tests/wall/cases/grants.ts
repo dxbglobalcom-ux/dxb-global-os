@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { bounded } from "../fixtures/limits.ts";
-import { good, pass, start, using } from "../fixtures/seat.ts";
+import { good, pass, start, toolChange, using } from "../fixtures/seat.ts";
 
 const outputFormat = { type: "json_schema", schema: { type: "object" } };
 const listed = { ...good, tools: ["StructuredOutput"] };
@@ -17,7 +17,7 @@ for (const given of [true, false]) {
     head.send({ emit: given ? good : listed });
     const end = await bounded(label, wall.ended);
     assert.equal(end.by, "offers_more", label + " " + JSON.stringify(end));
-    assert.match(end.said, /tools|StructuredOutput/i);
+    toolChange(end.said, given ? "-" : "+", "StructuredOutput");
     await bounded(label + " output close", head.done);
     assert.deepEqual(head.lines, [], label + " bad init reached SDK");
   }, { hands: [], folder: null });
