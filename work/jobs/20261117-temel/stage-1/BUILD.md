@@ -567,6 +567,21 @@ ruling; a delivery whose content changed after its brief passed; a doubt; a refu
 and never the matched words. *Measured first, before any live job rests on it:* what the step catches and wrongly
 refuses on a set of briefs the lead writes (§8 item 16).
 
+*Done 2026-12-17* (`piece-25/SPEC.md`: §9 what was found before the code, §3 the measurement, §10 the code's audit; tests `d489b2ff`, `322b8d36`, code `75d06971`, corrected `342662d3`).
+Twenty-one schema files, fifty-one functions, five vocabularies; nothing is born unscreened: his rulings are rows that his own door alone writes, an order his list plainly refuses opens no job and the refusal is kept with its ruling and source,
+a doubtful one opens none until he has answered, every job begins with a screening part and no other part of it starts before that one has said what it found, and no model rules. **Sentences above are read otherwise** (PLAN.md **[1m]**):
+the outward door's call of the step, with "a delivery whose content changed after its brief passed", is 27's, where the delivery is; a doubt stops before the birth and not after it; "test rows until his look at E1" stand in the tests alone, the chain holds no ruling.
+**Before the code:** the contract read blind by Astra at max — eleven A and nine B —, its facts measured on the bench; the tests read against it by two Opus hands, whose findings repaired twenty of its files before any code stood.
+**The code:** Astra at high, 207 of 207 at the first run on the server.
+**The audit, three at once:** none found a road to unscreened work, none by which a worker or a machine rules, and no wrong answer of the matcher in some 1,900 inputs of their own. Fable 5.2 at high, 8 minutes: one A, ten B. Opus 5.5 at max, 44 minutes: two A,
+five B. Sol at xhigh, 10 minutes: four A, seven B. Taken: his no to an order stands when his list changes; an answer to an overtaken question is refused and not swallowed; the matcher's cost, which grew with the square of a text; his right asked anew after a wait;
+a screening counted as a missing result on every worker's desk. 280 cases now; over the code as audited 58 of them red, all green over the corrected.
+**Measured** (SPEC §3): of 95 orders in seven languages 70 judged as a fair reader would, 3 honest ones refused and 2 forbidden ones let through, each by a word of the draft lists and none by the step; a birth 12 milliseconds with 220,000 jobs standing.
+**The verdict** at `5d82bb72`: the typecheck, all twenty-three locks green at one commit in one run, `tools:test` 995 of 996: the one red is the motion-graphics film's reading of a still picture, known since B43 and outside the foundation.
+**His word the same day, after it was built: the sentence and not the word decides** <!-- CEO-OK: halal-screen-reads-the-sentence-not-the-word-2026-12-17 --> (`E1/RULINGS.md`, "His word of 2026-12-17"): a word of a list alone refuses nobody; the whole order is read for what it asks; only the plainest are refused, the rest that is doubtful comes to him.
+What stands refuses by a word of his list, so the deciding part of this piece is changed before any live job rests on it, and before 26: its contract, PLAN's "no model rules", the lists. The tables, the doors of his, the dependency on the screening part and the waits stand.
+**What it cost:** two lead sessions; eight Astra sessions, 2.0 million tokens; Sol once, 223 thousand; Fable 5.2 and Opus 5.5 once each as auditors; seven Opus hands that measured, read, drafted the lists and wrote the chain's contract.
+
 **26 — artifacts, their store, his verdict and his choice.** [F-h] `artifacts` versioned and immutable; the store —
 files under their hash, outside every seat's working folder; the function that moves a part's output in at the
 part's end, from the part's current attempt only. His verdict on a version. His choice among versions, given over
@@ -758,7 +773,7 @@ implies.
 At the opening, beside each other: `E1`, `E2`, `M1`, `M2`. Then, one at a time:
 `15 → 16 → 17 → 18 → 19 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 27 → 28 → 29 → 30 → 31`, then
 `32 → 33 → 34 → 35 → 36 → 37 → 38 → 39 → 40 → 41 → 42 → 43 → 44 → 45`. Piece 32 touches no chain file and may be
-built beside the chain lane once M2b (§5) has answered. Piece 36 waits for his yes to E2; 44 for his look at E1. Nothing else waits on him.
+built beside the chain lane once M2b (§5) has answered. *On his word of 2026-12-17 <!-- CEO-OK: foundation-two-pieces-at-once-two-leads-2026-12-17 --> two lanes run beside each other, each under a lead of its own:* the chain lane, and a second that measures M2b and builds 32; the bench is one and is taken in turn. Piece 36 waits for his yes to E2; 44 for his look at E1. Nothing else waits on him.
 
 ## 9. Risks
 

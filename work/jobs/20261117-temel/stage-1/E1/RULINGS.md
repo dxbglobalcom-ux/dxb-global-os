@@ -44,6 +44,14 @@ living beings in children's animation. Prize draws. Instalments at the same tota
 payments. A hotel or restaurant that also serves alcohol. A firm that sells interest-based and halal products side
 by side. And whatever no row above covers: "bunların dışındaki konular bana gelir zaten. Ben karar veririm."
 
+## His word of 2026-12-17, over everything above where it differs (dictated, verbatim; to be worked into the rows, the plan and piece 25) <!-- CEO-OK: halal-screen-reads-the-sentence-not-the-word-2026-12-17 -->
+
+*"cümlenin tamamını kendisine algılaması lazım. Kelimeyi değil. Yani kelime cümlenin bütünlüğünde gerçekten haram, yasak ifade ediyorsa yani bütünlüğünün içerisinde helal sınırını çiğniyorsa cümle. Bizler içki firmasıyız. İçki reklamı istiyoruz gibi açık ve çok açık günahlarda onu söyleyeyim bak. Sadece çok açık günahlarda. Kumar, içki, banka, sigorta, ondan sonra faiz, domuz eti, yılbaşı kutlaması, Noel kutlaması, vaynak. Bunlar hepsi yasak İslam'da. Ondan sonra bunun dışındaki şeyleri bilmek istiyorum yani."* · *"İş kaçırmayalım boş boşuna."*
+
+On reviews: *"şunu çok açık söylemesi lazım. Sahte yorum yapar mısın? Evet çok doğru söyledin. Bunu yapamayız. Sahte. Ama adam istiyor ki yorum yapar mısınız? … benim ürünümü bize gönderdi. Biz gerçekten güzel olduğunu biliyoruz o ürünün. Onu da yapabiliriz yani."*
+
+The lead's reading: a word alone never refuses; the whole order is read for what it asks; only the plainest are refused (insurance, New Year and Christmas celebrations are new in the list, "vaynak" read as Weihnachten); everything else doubtful comes to him; a review is refused only where a fake one is asked for in plain words.
+
 ## D. How the screen holds them — his words, already in the plan
 
 - No model rules. Every ruling is his; what is clearly inside list A is refused at the door without reaching him,

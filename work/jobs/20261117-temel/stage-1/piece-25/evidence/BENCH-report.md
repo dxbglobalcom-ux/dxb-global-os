@@ -12,7 +12,7 @@ The seed was 3 companies, clients, deals, 5 agents (one of them a screener seat)
 ## 1. What breaks or underspecifies the contract
 
 1. **The event cannot carry `rulings` as a list (decision 16).** I sent `fn_event('screen.refused', …, {'rulings': ['zorblat','quennit']})`. The server answered `23514 events_payload_check`. A joined string longer than 64 characters fails the same check, and so does a payload over 1,024 bytes. Fix: "`rulings` is the keys joined by `,` in key order, at most 64 characters; beyond that the event carries `rulings_count` and the keys stay in `os.screening_rulings`."
-2. **Decision 5 reads the invisible characters after NFKC, which opens a way round it.** `s`+U+200B+U+0327+`arap` looks like `şarap` but its form is ` sarap `, so a phrase `şarap` misses it (`t01`). U+00AD in the same place does the same. Fix: "take out what shows nothing first, then NFKC, then small letters, `ı`→`i`, then the marks."
+2. **Decision 5 reads the invisible characters after NFKC, which opens a way round it.** `s`+U+200B+U+0327+`orblat` looks like `şorblat` but its form is ` sorblat `, so a phrase `şorblat` misses it (`t01`). U+00AD in the same place does the same. Fix: "take out what shows nothing first, then NFKC, then small letters, `ı`→`i`, then the marks."
 3. **Decision 5's list of what shows nothing is short.**
    - U+FE0F, U+180B and U+2800 (braille blank) split a word in two: `zorb lat`.
    - U+3164 becomes U+1160 under NFKC, which the server counts as a letter, so the word stays whole but changed (`zorbᅠlat`); the phrase misses.
