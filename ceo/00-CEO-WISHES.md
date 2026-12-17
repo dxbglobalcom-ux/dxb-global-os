@@ -195,7 +195,7 @@ He can see, inspect, change and control each of these from one system. — "tek 
 ## 12. Islamic boundaries
 
 - The holding offers no haram product or service: no alcohol, tobacco or pork, no finance or trade against Islam, no fraud, no indecent or sexualized material, and no income from images of immodestly presented women. Crypto and stock-market trading are excluded.
-- **A forbidden subject is worked on only to tell its harm** (harm-awareness advertising, "bilinçlendirme reklamı"): what smoking does to a person, for example. Indecency is never shown for it, only blurred or told without showing. <!-- CEO-OK: harm-awareness-work-on-forbidden-subjects-is-done-2026-12-17 -->
+- **A forbidden subject is worked on only to tell its harm** (harm-awareness advertising, "bilinçlendirme reklamı"): what smoking does to a person, for example. Whoever orders it is served, the maker of that thing too <!-- CEO-OK: harm-awareness-work-taken-from-anyone-its-maker-too-2026-12-17 -->. Indecency is never shown for it, only blurred or told without showing. <!-- CEO-OK: harm-awareness-work-on-forbidden-subjects-is-done-2026-12-17 -->
 - Revenue never weakens these boundaries. Agents may not debate, reinterpret, optimize around or bypass them.
 - Every halal or haram ruling comes to him, and no model gives one; he researches it and rules. Whatever is clearly haram is rejected at intake without reaching him.
 - Drawn characters are never indecent: no nudity, and no low-cut or revealing depiction of women.

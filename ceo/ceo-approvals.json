@@ -4912,5 +4912,19 @@
     "verbatim": "Bence de öyle olsun ya. Evet, aynen dediğin gibi. Niye bunu daha önce böyle yapılmadı? Yani böyle şeyler düşünülsün de yapılsın, önerilsin, öneri olarak gelsin yani.",
     "conditions": "His yes to the lead's proposal, made when he asked whether running everything from the start each time is needed; the risk was said: a far fault is learned the next morning. It holds from the next piece. He also wants such improvements thought of and brought to him as proposals.",
     "where": ".claude/skills/dxb-team3/audit.md §4, §5; work/jobs/20261117-temel/stage-1/BUILD.md §3, choice 12"
+  },
+  "harm-awareness-work-taken-from-anyone-its-maker-too-2026-12-17": {
+    "date": "2026-12-17",
+    "what": "Work that tells the harm of a forbidden thing is taken from whoever orders it, the maker of that thing too: a cigarette firm that wants an advertisement on the harm of smoking is served.",
+    "verbatim": "Yo yani sonuçta zararını anlatıyor. Bir kötü şeyin zararını anlatan kim olursa olsun iyidir. Aynı zamanda biz de para kazanırız. Hayır, geri çevrilmesin.",
+    "conditions": "Against the lead's recommendation, which was no. It opens the door to that maker for this work alone; its own product is still never advertised. On the second question of the same message, a shop's new year discount, his words: 'Yeni yıl indirimi ayrı bir şey. Yeni yılın kutlaması, dini kutlama, yani diğer dinlerin kutlaması, yeni yılın kutlaması, Noel'in kutlaması bizzat bununla ilgili, yani buna yönelik, bunun reklamının yapılması. … Yeni yılda indirim, Noel'de indirim, ne bileyim ben, özel dinlerin indirim falan filan, bunlar reklam. Dinin reklamının yapılması. … Bunu söyledim ben. Önerilerini kabul ediyorum.' They read two ways (the discount is a thing apart and passes; or a discount for the feast advertises the feast); he accepted the proposal that it is asked of him, and so it stands until he says more.",
+    "where": "ceo/00-CEO-WISHES.md §12; work/jobs/20261117-temel/stage-1/E1/RULINGS.md (B10, A10)"
+  },
+  "ready-copy-of-the-test-instance-taken-in-by-day-2026-12-17": {
+    "date": "2026-12-17",
+    "what": "The ready copy of the test instance (3 to 4 seconds in the place of 29) is taken in as a small piece of its own after piece 26: for the rounds by day; the nightly whole run keeps making every instance from nothing. It is audited first.",
+    "verbatim": "Önerilerini kabul ediyorum.",
+    "conditions": "His yes to the lead's proposal after the trial's numbers were told to him.",
+    "where": "work/jobs/20261217-hazir-deneme-ortami/REPORT.md"
   }
 }
