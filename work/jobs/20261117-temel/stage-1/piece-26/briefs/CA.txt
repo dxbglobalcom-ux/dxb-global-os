@@ -1,0 +1,34 @@
+CODE HAND — artifacts, checks, choices, verdicts and approvals in the database (piece 26 of the foundation's stage 1)
+@HEAD@
+YOURS is everything of the contract but decision 18 (the store), which another session writes. Read `foundation/contracts/the-chain.md` whole before you write, §3 and §4 sentence by sentence. What stands and binds: §2 of `piece-18/SPEC.md` and of `piece-20/SPEC.md` to `piece-25/SPEC.md` under `work/jobs/20261117-temel/stage-1/`; `db/schema/0008` to `0021`; `db/functions/*.sql`.
+
+THE JOB. These doors are where the owner and a client say which version goes on. If one is wrong, a page nobody chose is delivered, an approval of one version carries over to another, a stranger answers in somebody's place, or a job stands for ever. The tests are committed and locked: `foundation/tests/artifacts/`. YOU WRITE THE CODE, so that the contract is true, not only so that the tests are green: where the contract says a thing no test holds, it is still owed, and independent auditors of other makers read your files for exactly that.
+
+WRITE these files and NOTHING ELSE (§4):
+- `db/schema/0022-what-a-job-makes.sql`
+- in `db/reference/event_types.json` the seven words, in the file's order
+- new in `db/functions/`: `artifact_put.sql`, `artifact_open.sql`, `artifacts_read.sql`, `artifact_check.sql`, `artifact_ask.sql`, `choice_decide.sql`, `verdict_write.sql`, `fn_approval_give.sql`, `fn_artifacts.sql`, `fn_gate_met.sql`, `fn_answers_write.sql`
+- changed in `db/functions/`: `job_transition.sql`, `part_transition.sql`, `fn_part_open.sql`, `fn_run_over.sql`, `needs_sweep.sql`, `call_start.sql`, `fn_answers.sql`, `screen_decide.sql`, `desk_write.sql`, `fn_desk_write.sql`, `desk_open.sql`, `desk_read.sql`, `desk_headlines.sql` — only what the contract asks; what stands there was audited by three, and every line you move is read against that.
+You change no test, no lock, no contract, no record. A test you believe wrong is named in your report, with the contract's sentence it breaks; you do not bend the code to it and you do not touch it.
+
+THE FORM: the standing files are the model; read every file of `db/functions/` whole. Among what bites: `enable always` said with every trigger, and again where a trigger is said again (`tool_calls_fixed`); every key ON DELETE RESTRICT, immediate; no default in a table but the generated and identity columns; static SQL only; every relation, type and function named with its schema; no EXECUTE for PUBLIC; the five worker's doors granted to `os_engine`, his two to `authenticated`, the four others to nobody; a door that waits for rows reads its facts AFTER its last lock, those that belong together in one statement; a door of his asks his right again after its last wait; each comment in plain English, saying why, the length the standing files have; no file over 20,000 bytes.
+
+WHERE CARE IS OWED:
+- The argument that stands last with a default (`desk_write`, `fn_desk_write`, `call_start`): the old signature is dropped by the schema file, for two signatures of one name turn the chain red, and every standing caller (`job_open`, `fn_first_parts`) must go on working untouched.
+- The list (decision 2): refused by its length first; its lines, its order under `"C"`, its sums in `bigint`, a size's digits bounded before they are cast, no path a folder of another. PostgreSQL's bound of a repetition ends at 255. 2,000 lines must cost little: no comparison of every line with every other.
+- `artifacts_hash_check` is the row's own proof: no door's word stands in its place.
+- In force (decision 3) and the word of a check are judged in `fn_artifacts` alone; who needs to know asks it. It is called for one job, and its cost must not grow with other jobs.
+- The order of every worker's writing door (decision 4): an ended run's repeated call is answered, so it stands before `os.fn_run_may_act`; and all empty members are compared null-safe.
+- The gate (decision 11): `fn_run_over` decides what a gate's end becomes after the job's lock and before it writes the run's end; the sweep of silent workers calls it too and must behave as before. `part.answer_not_handed_on` reads the specs in force. `before` naming the caller's own working gate must open no circle, and no other working part.
+- The wait (decision 10): a job with no question of that kind does not pass. The four other waits stand exactly as they stood; `needs_sweep` changes in both its readings.
+- The approval's table: every key of the list, each member not null; the uniques `os.job_births` and `os.runs` lack are added by `0022`.
+- `fn_answers`: each item's words are fetched by the record its event names; a verdict's event names the verdict; the newest is never left out, even alone over the cut; a client's words are in no answer, event, look or error.
+- `desk_read`: a version's row has no entry's number, and today a row without a number fetches no headline: think the row through the whole walk, its cost, the sheltered sums and the count in `os.desk_reads`. No body is carried through a sort.
+- `0022` takes its locks in the contract's order, looks, and refuses itself before it makes anything. Every constraint said again is dropped and added in one statement, under its name.
+- Every check total over its nullable columns. A key's or a trigger's refusal that the caller could meet is never reached where the door has a rule for it.
+- An argument or an answer's column that shares its name with a table's column is always said with the function's or the table's name.
+
+RUN what needs no instance: the typecheck; `artifacts/without-the-bench.test.ts`, which must end GREEN, all of it. Other `without-the-bench` files that hold spelled counts and texts of the chain will turn red because your files now stand: run them, list which fail and that the cause is only that, and change nothing.
+You cannot run the instance cases. The lead runs them on your files exactly as you leave them, and that first run is what your work is measured by: read your SQL against PostgreSQL 17 as a server would — every alias, every type, every `returning`, every variable that could be read as a column — and walk each door statement by statement with a second session beside it.
+
+REPORT, beside the house form: for each decision of the contract, 1 to 17, the file and the lines that hold it; what the contract left open and what you chose, with the reason; what no test would catch if you had got it wrong.

@@ -2,7 +2,7 @@ CODE HAND — the store of files (piece 26 of the foundation's stage 1)
 @HEAD@
 YOURS is decision 18 with decision 2's list. What a part can leave in its folder was measured on this machine: `work/jobs/20261117-temel/stage-1/M2b/B/RECEIPT.md`, Q4, and `M2b/B/q4.mjs`, yours to read; where they differ from the contract, the contract speaks.
 
-THE JOB. The store keeps every file the holding makes for a client. If it is wrong, a worker steered by a stranger's letter has the holding's passwords copied into a delivery, or a client is sent bytes nobody chose, and nobody knows. Its tests are committed and locked: `foundation/tests/store/`. YOU WRITE THE CODE, so that the contract is true, not only so that the tests are green: where the contract says a thing no test holds, it is still owed, and independent auditors of other makers read your files for exactly that.
+THE JOB. The store keeps every file the holding makes for a client. If it is wrong, a worker steered by a stranger's letter has the holding's passwords copied into a delivery, or a client is sent bytes nobody chose, and nobody knows. Its tests stand and are not yours to change: `foundation/tests/store/` (138 cases, seen red over the empty package; their digests are kept). YOU WRITE THE CODE, so that the contract is true, not only so that the tests are green: where the contract says a thing no test holds, it is still owed, and independent auditors of other makers read your files for exactly that.
 
 WRITE `foundation/store/src/` and NOTHING ELSE. No dependency but Node's own; no database, no network, no child process. You change no test, no lock, no contract, no record. A test you believe wrong is named in your report with the contract's sentence it breaks; you do not bend the code to it.
 
