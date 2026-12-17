@@ -1,13 +1,15 @@
 import assert from "node:assert/strict";
 import { pass, ready, shell, start, using, variant } from "../fixtures/seat.ts";
-import { fault } from "../fixtures/reply.ts";
+import { fault, launchText } from "../fixtures/reply.ts";
 import { limit, bounded } from "../fixtures/limits.ts";
 
 await using(async wall => {
   if (variant === "head") {
     const applied = fault("start", "head");
     start(wall).send({ emit: "held input" });
-    assert.equal((await bounded("head startup", wall.ended)).by, "start");
+    const end = await bounded("head startup", wall.ended);
+    assert.equal(end.by, "start");
+    assert(end.said.includes(launchText.slice(-300)), "launch diagnostic missing: " + JSON.stringify(end));
     assert(applied());
     return;
   }

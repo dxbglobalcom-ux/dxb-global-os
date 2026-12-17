@@ -1,4 +1,5 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { basename } from "node:path";
 import { strict as assert } from "node:assert";
 import { until, limit } from "./limits.ts";
@@ -33,7 +34,21 @@ export async function gone(owner: string) {
 export function clean(owner: string) {
   for (const scope of scopes(owner)) {
     if (!existsSync(scope)) continue;
-    for (const pid of members(scope)) {
+    // A failed startup race can leave an *empty* unit indefinitely. Only
+    // retire that exact test-owned unit, after the test has failed.
+    const unit = basename(scope);
+    const pids = members(scope);
+    if (!pids.length && /^test[a-f0-9]{14}b?$/.test(owner) &&
+      new RegExp("^dxb-seat-" + owner + "-[a-z0-9]{12}-(head|hand-\\d+|look-\\d+)\\.scope$").test(unit)) {
+      try {
+        execFileSync("/usr/bin/systemctl", ["--user", "stop", unit], {
+          env: { XDG_RUNTIME_DIR: "/run/user/" + uid }, timeout: limit.close, stdio: "pipe",
+        });
+      } catch (error) {
+        if (existsSync(scope)) throw error;
+      }
+    }
+    for (const pid of pids) {
       try {
         assert.equal(readFileSync(`/proc/${pid}/cgroup`, "utf8").trim().split("/").at(-1), basename(scope));
         process.kill(pid, "SIGKILL");

@@ -5,7 +5,9 @@ import type { Options, Fields } from "./contract.ts";
 
 export async function conversation(mode: string, configure: (given: Fields) => Options) {
   let calls = 0;
-  const options = configure({ tools: ["mcp__desk__touch"], mcpServers: { desk: desk(() => calls++) },
+  let hidden = 0;
+  const server = desk(() => calls++, mode === "hidden" ? () => hidden++ : undefined);
+  const options = configure({ tools: ["mcp__desk__touch"], mcpServers: { desk: server },
     model: "standin", systemPrompt: "exercise", stderr: (s: string) => process.stderr.write(s) });
   const messages: Message[] = [];
   let failure: unknown;
@@ -17,7 +19,7 @@ export async function conversation(mode: string, configure: (given: Fields) => O
       } catch (e) { failure = e; }
     })());
   } finally { query.close(); }
-  return { calls, messages, failure };
+  return { calls, hidden, messages, failure };
 }
 
 export function evidence(turn: Awaited<ReturnType<typeof conversation>>) {

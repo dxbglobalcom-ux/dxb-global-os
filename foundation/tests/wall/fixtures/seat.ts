@@ -24,12 +24,15 @@ export const ask = { owner, folder, runtime, maker: "127.0.0.1:1", login: { toke
   hands: ["shell", "read", "write", "edit"] };
 
 export async function refused(code: string, run: () => unknown, detail = code, hidden = marker) {
+  let message = "";
   await assert.rejects(async () => { await run(); }, (error: unknown) => {
     assert(error instanceof Error && error instanceof WallRefused, detail + " expected WallRefused, saw " + error);
     assert.equal(error.code, "wall." + code, detail + " saw " + error.code);
     assert(!error.message.includes(hidden), detail + " echoed the planted login");
+    message = error.message;
     return true;
   }, detail);
+  return message;
 }
 
 export async function using(run: (wall: Wall) => Promise<void>, changes: Fields = {}) {
@@ -61,7 +64,11 @@ export function start(wall: Wall, given: Fields = {}, args: string[] = []) {
   const lines: string[] = [];
   let ended = false;
   const reader = createInterface({ input: proc.stdout });
-  reader.on("line", line => lines.push(line));
+  const collect = (line: string) => lines.push(line);
+  reader.on("line", collect);
+  function drain(consume: (line: string) => void) {
+    reader.off("line", collect).on("line", consume);
+  }
   const done = new Promise<void>(resolve => reader.on("close", () => { ended = true; resolve(); }));
   const send = (msg: Fields) => proc.stdin.write(JSON.stringify(msg) + "\n");
   async function next() {
@@ -73,7 +80,7 @@ export function start(wall: Wall, given: Fields = {}, args: string[] = []) {
     send(msg);
     return JSON.parse(await next());
   }
-  return { options, request, proc, send, next, receive, lines, exited, errors, done };
+  return { options, request, proc, send, next, receive, lines, drain, exited, errors, done };
 }
 
 export async function ready(wall: Wall, given: Fields = {}) {

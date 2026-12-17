@@ -13,6 +13,7 @@ await using(async wall => {
     const full = wall.shell(fill);
     const end = await bounded("disk over " + variant, wall.ended);
     assert.equal(end.by, "disk");
+    assert.equal(end.said, variant === "entries" ? "entries" : "bytes", JSON.stringify(end));
     const result = await full;
     assert(result.stopped === "disk" || (variant === "entries" && result.exit === 0), JSON.stringify(result));
     assert.equal((await running).stopped, "disk");

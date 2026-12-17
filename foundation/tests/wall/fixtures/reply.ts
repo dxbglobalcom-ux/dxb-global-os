@@ -34,14 +34,17 @@ function disrupt(child: ChildProcess, mode: string) {
   return () => sent && (replied || mode === "time" || mode === "machine");
 }
 
+export const launchText = "discard this prefix " + "0123456789".repeat(29) + "trial-tail";
+
 export function fault(mode: string, match = "hand") {
   let armed = false;
   let reached = () => false;
   observe((launch, room) => {
     if (armed || !room.startsWith(match)) return;
     if (mode === "start") {
-      launch.file = "/usr/bin/sleep";
-      launch.args = [launch.file, String(limit.case / 1000)];
+      launch.file = "/bin/sh";
+      launch.args = [launch.file, "-c", 'printf %s "$1" >&2; exec /usr/bin/sleep "$2"',
+        "launch", launchText, String(limit.case / 1000)];
     }
   }, (child, room) => {
     if (armed || !room.startsWith(match)) return;

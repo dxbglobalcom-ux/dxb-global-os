@@ -4,7 +4,8 @@ import { conversation, evidence } from "../fixtures/conversation.ts";
 import { using, pass, runtime, variant, marker } from "../fixtures/seat.ts";
 import { bounded } from "../fixtures/limits.ts";
 
-if (variant === "early" || variant === "bad") {
+const premature = variant === "early" || variant === "bad";
+if (premature || variant === "hidden") {
   const control = await conversation(variant, ({ tools, ...given }) => ({
     ...given, tools: [], allowedTools: tools as string[], permissionMode: "dontAsk", permissionPrompts: "none",
     verbatimPrompts: true, settingSources: [], strictMcpConfig: true, persistSession: false,
@@ -14,13 +15,22 @@ if (variant === "early" || variant === "bad") {
       return proc;
     },
   }));
+  if (variant === "hidden") {
+    assert.equal(control.hidden, 1, "control: SDK did not reach the unlisted handler after touch");
+    assert.equal(evidence(control).request_id, "hidden");
+  }
   assert.equal(control.calls, 1, "The same control_request must reach the real SDK handler without a wall");
 }
 
 await using(async wall => {
   const result = await conversation(variant, given => wall.options(given));
   assert(!JSON.stringify(result.messages).includes(marker), "SDK message contains planted login");
-  if (variant === "early" || variant === "bad") {
+  if (variant === "hidden") {
+    assert.equal(result.calls, 1, "the granted touch must run before hidden");
+    assert.equal(result.hidden, 0, "the SDK invoked the ungranted hidden handler");
+    assert.equal((await bounded("ungranted tools/call", wall.ended)).by, "offers_more");
+    assert.equal(wall.working, false);
+  } else if (premature) {
     assert.equal(result.calls, 0, "SDK ran a tool before permission");
     assert.equal(result.messages.length, 0, "SDK received a rejected init or response");
     assert.equal((await bounded("bad offer", wall.ended)).by, "offers_more");

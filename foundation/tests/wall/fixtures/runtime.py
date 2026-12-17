@@ -44,8 +44,17 @@ for line in sys.stdin:
                                                         request_id=msg["request_id"])))
     elif msg.get("type") == "user":
         content = msg["message"]["content"]
-        sdk_turn(content if isinstance(content, str) else content[0]["text"])
+        mode = content if isinstance(content, str) else content[0]["text"]
+        sdk_turn(mode)
     elif msg.get("type") == "control_response":
+        # Wait for the granted call's own reply before testing the other
+        # handler. A rejection of every call must not pass the test.
+        if mode == "hidden" and msg["response"]["request_id"] == "touch":
+            assert msg["response"]["response"]["mcp_response"]["result"]["content"][0]["text"] == "reached"
+            send(request("hidden", subtype="mcp_message", server_name="desk",
+                         message=dict(jsonrpc="2.0", id=8, method="tools/call",
+                                      params=dict(name="hidden", arguments={}))))
+            continue
         send(dict(type="result", subtype="success", result=json.dumps(msg["response"]),
                   is_error=False, session_id="trial", uuid="trial-result", num_turns=1))
         break

@@ -1,0 +1,33 @@
+import fs from "node:fs";
+import { syncBuiltinESMExports } from "node:module";
+
+// Only the trial's own Node process. Present an OS observation at the same
+// boundary whether the caller used a named or a default import.
+export function intercept(methods: string[], change: (path: string, value: unknown) => unknown) {
+  for (const method of methods) {
+    for (const [object, name, style] of [[fs, method + "Sync", "sync"], [fs.promises, method, "promise"],
+      [fs, method, "callback"]] as const) {
+      const original = Reflect.get(object, name);
+      if (typeof original !== "function") continue;
+      Reflect.set(object, name, new Proxy(original, {
+        apply(fn, receiver, args) {
+          const path = String(args[0]);
+          const finish = (result: unknown) => change(path, result);
+          if (style === "callback") {
+            const callback = args.pop();
+            args.push((err: Error | null, result: unknown) => {
+              if (err) return callback(err);
+              let answer;
+              try { answer = finish(result); } catch (error) { return callback(error); }
+              callback(null, answer);
+            });
+          }
+          const result = Reflect.apply(fn, receiver, args);
+          if (style === "promise") return Promise.resolve(result).then(finish);
+          return style === "sync" ? finish(result) : result;
+        },
+      }));
+    }
+  }
+  syncBuiltinESMExports();
+}

@@ -5,13 +5,14 @@ import { desk } from "../fixtures/sdk.ts";
 import { ask, folder, root, good, pass, refused, start, using, variant } from "../fixtures/seat.ts";
 
 if (variant === "stream") {
-  for (const throws of [false, true]) {
+  for (const fault of ["none", "throw", "reject"]) {
     const errors: string[] = [];
     const args = ["a b", "line\nend", "€", "'$"];
     await using(async wall => {
       const head = start(wall, { stderr: (s: string) => {
         errors.push(s);
-        if (throws) throw Error("planted callback fault");
+        if (fault === "throw") throw Error("planted callback fault");
+        if (fault === "reject") return Promise.reject(Error("planted asynchronous stderr failure"));
       } }, args);
       const again = () => head.options.spawnClaudeCodeProcess!(head.request);
       await refused("used", again);
@@ -28,7 +29,7 @@ if (variant === "stream") {
       assert.equal(errors.join(""), err);
       assert.equal(wall.working, false);
       await refused("closed", again);
-    }, { folder: folder + Number(throws) });
+    }, { folder: folder + fault });
   }
 } else if (variant === "noise") {
   await using(async wall => {

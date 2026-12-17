@@ -10,11 +10,15 @@ export const sdk: {
   tool(name: string, description: string, schema: Fields, callback: () => Promise<Fields>): unknown;
 } = await import(pathToFileURL(entry).href);
 
-export function desk(touched: () => void) {
+export function desk(touched: () => void, hidden?: () => void) {
   return sdk.createSdkMcpServer({ name: "desk", tools: [
     sdk.tool("touch", "Report a handler call", {}, async () => {
       touched();
       return { content: [{ type: "text", text: "reached" }] };
     }),
+    ...(hidden ? [sdk.tool("hidden", "Outside this seat's grant", {}, async () => {
+      hidden();
+      return { content: [{ type: "text", text: "hidden ran" }] };
+    })] : []),
   ] });
 }

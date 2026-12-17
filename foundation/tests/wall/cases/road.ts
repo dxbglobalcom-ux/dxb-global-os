@@ -20,10 +20,11 @@ try {
       assert.equal(echo.count(), 0);
     } else if (variant === "names") {
       const names = Array.from({ length: 53 }, (_, i) => "n" + i + ".invalid:443");
+      assert([400, 403].includes(await ask(connect("no@" + marker + ":1"))), "unreadable name");
       const replies = await ask("[attempt(n) for n in " + JSON.stringify(names) + "]");
       assert.deepEqual(replies, names.map(() => 403));
       assert.equal(await ask(connect(names[0])), 403);
-      assert.deepEqual(await wall.close(), { asked: [...names.slice(0, 50).map((n, i) => report(n, i ? 1 : 2)),
+      assert.deepEqual(await wall.close(), { asked: [report("unreadable"), ...names.slice(0, 50).map((n, i) => report(n, i ? 1 : 2)),
         report("others", 3)] });
     } else if (variant === "capacity") {
       assert.deepEqual(await ask(`[attempt("${address}",hold=True) for _ in range(32)]`), Array(32).fill(200));
