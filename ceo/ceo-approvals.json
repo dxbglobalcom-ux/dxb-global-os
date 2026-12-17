@@ -4905,5 +4905,12 @@
     "verbatim": "emrimdir. Şeyde kullanılmasın, yani çok önemli şeylerde Opus Max şey yapılsın. Opus High veya Opus X High ile yetinin. Hem çok uzun, aşırı uzun düşünüyor, hem de çok kota yiyor.",
     "conditions": "Given as an order while the foundation's lanes ran. It takes the place of the levels named in his words of 2026-12-08 (helpers at high or max, code at max) and of the audit's max of 2026-12-15; who audits and who writes stay. An Opus audit already running is left to finish.",
     "where": ".claude/skills/dxb-team3 (SKILL, hands, effort, audit, plan); tools/scripts/governance/fable-audit.sh; PLAN §5; BUILD §4"
+  },
+  "whole-foundation-run-once-a-day-at-night-not-after-every-piece-2026-12-17": {
+    "date": "2026-12-17",
+    "what": "The foundation's whole run, from the first piece to the last, is no longer made after every piece: once a day, at night, and once more before the stage ends. After each piece its own tests and those its change reaches still run every time.",
+    "verbatim": "Bence de öyle olsun ya. Evet, aynen dediğin gibi. Niye bunu daha önce böyle yapılmadı? Yani böyle şeyler düşünülsün de yapılsın, önerilsin, öneri olarak gelsin yani.",
+    "conditions": "His yes to the lead's proposal, made when he asked whether running everything from the start each time is needed; the risk was said: a far fault is learned the next morning. It holds from the next piece. He also wants such improvements thought of and brought to him as proposals.",
+    "where": ".claude/skills/dxb-team3/audit.md §4, §5; work/jobs/20261117-temel/stage-1/BUILD.md §3, choice 12"
   }
 }
