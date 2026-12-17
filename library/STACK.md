@@ -25,6 +25,7 @@ only then installed. A paid thing is his click.
 | zod | 4.6.7 | the session runtime's peer: the shape of a tool's input at the tool door |
 | bubblewrap | 0.11.1 (the workstation's own, `/usr/bin/bwrap`) | the two boxes of a seat, its head and its hands (`foundation/wall`, piece 32); each box in a scope of the user's service manager (systemd 259), without root |
 | socat | 1.8.1.1 (the workstation's own, `/usr/bin/socat`) | inside the head's box alone: hands its one road to the runner's socket (`foundation/wall`) |
+| the doors' types | our own, `foundation/chain/src/types.ts` (piece 33), nothing installed | writes `foundation/chain/src/doors.ts` from a standing instance's catalogue, as the installed `pg` delivers it: `node foundation/chain/src/types.ts --address <file of mode 600 with the address>`, again with every piece that adds or changes a function. Tried and not taken (`piece-33/measure/RECEIPT.md` §5): `supabase gen types`, kysely-codegen 0.20.0, kanel 4.0.6, pgtyped 2.5.0 |
 
 Versions are pinned in the catalogue of `pnpm-workspace.yaml`; every foundation lock hashes that file and
 `pnpm-lock.yaml`, so a version changes only as a piece of its own, with its locks made again on purpose.
