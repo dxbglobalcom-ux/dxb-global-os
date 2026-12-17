@@ -1,4 +1,4 @@
-import { it } from "vitest";
+import { expect, it } from "vitest";
 import { randomBytes } from "node:crypto";
 import { mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { spawn } from "node:child_process";
@@ -29,11 +29,12 @@ export function trial(subject: string, title: string, variant = "") {
       stream.setEncoding("utf8").on("data", chunk => { log = (log + chunk).slice(-6000); });
     }
     try {
-      await bounded(title, new Promise<void>((resolve, reject) => {
+      const end = await bounded(title, new Promise<object>((resolve, reject) => {
         child.on("error", reject);
-        child.on("close", (code, signal) => code === 0 && log.endsWith("PASS\n") ? resolve() :
-          reject(new Error(`${title} — exit ${code}, signal ${signal} (bound ${timeout} ms)\n${log}`)));
+        child.on("close", (code, signal) => resolve({ code, signal, passed: log.endsWith("PASS\n") }));
       }), timeout + limit.gone);
+      // The case asserts in its own process. This is the one assertion the judge of the locks can count.
+      expect(end, `${title} (bound ${timeout} ms)\n${log}`).toEqual({ code: 0, signal: null, passed: true });
       await Promise.all([gone(owner), gone(owner + "b")]);
     } finally {
       if (child.exitCode === null && !child.signalCode) child.kill("SIGKILL");

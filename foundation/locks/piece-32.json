@@ -78,7 +78,7 @@
     "foundation/tests/wall/fixtures/sockets.py": "f96a805e029e70393cc723060fb1e378ef2acdd7",
     "foundation/tests/wall/fixtures/table.ts": "51ce47ace2998ad34cf9931ed9925772ffc6cd85",
     "foundation/tests/wall/fixtures/tasks.py": "c0768e565768fc9755333ae0fc94442afcd80b2f",
-    "foundation/tests/wall/fixtures/trial.ts": "41a8271b86f6e30b1500e05149e21ba9a7b1f722",
+    "foundation/tests/wall/fixtures/trial.ts": "4f9f8891d9b77133003cff2e147579153238d35c",
     "foundation/tests/wall/fixtures/upstream.ts": "06e3667dd9d92108ab70f10d1c817e0a2c84e1ca",
     "foundation/tests/wall/hands.test.ts": "cf57677f61ec5e3a8672c762aa546bba03427fe2",
     "foundation/tests/wall/head.test.ts": "f1ace9336b47fb1da3225483ee521178fc8e0faa",
@@ -822,6 +822,7 @@
     }
   ],
   "remade": [
-    "what the audit of the code found, each with its case: 33 new cases, the standing ones brought to the contract as it was settled after it"
+    "what the audit of the code found, each with its case: 33 new cases, the standing ones brought to the contract as it was settled after it",
+    "the judge counts an assertion in every case; the trial now makes one of its own over what the case process answered"
   ]
 }
