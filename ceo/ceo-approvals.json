@@ -4961,5 +4961,12 @@
     "verbatim": "Evet, Opus yapsın.",
     "conditions": "His answer to the question whether Opus 5.5 medium or Fable 5.2 medium does it from now on. The lead's proposal before it, not answered apart: a red one's cause is searched by Opus 5.5 at high.",
     "where": "work/jobs/20261117-temel/stage-1/piece-26/night.sh; told to the lead's thread"
+  },
+  "foundation-parallel-leads-after-weekly-reset-2026-12-18": {
+    "date": "2026-12-18",
+    "what": "The CEO asked to resume work under two managers after the weekly allowance reset when the work can proceed properly and faster. He left the choice of independent pieces to engineering.",
+    "conditions": "For the current foundation build only. This changes the one-lane assignment in astra-leads-the-foundation-until-fables-week-resets-fable-by-the-credit-2026-12-17 after the reset. The earlier parallel request is foundation-two-pieces-at-once-two-leads-2026-12-17. One manager per independent piece. The engineering choice is 27 and 38. Shared resources are serialized. No permission to spend, add more managers or change the approval gate.",
+    "source": "Original CEO messages in the B85 piece 27 lead conversation opened on 17 December 2026 at 23:44 Berlin time. Lines 1355 and 1394 on 18 December distinguish the earlier question, the conditional assignment and the existing reset.",
+    "where": "work/jobs/20261117-temel/stage-1/BUILD.md §8"
   }
 }
