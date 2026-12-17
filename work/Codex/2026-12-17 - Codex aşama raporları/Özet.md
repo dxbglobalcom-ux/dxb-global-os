@@ -14,10 +14,12 @@ Fable’ın iki Temel oturumunda gösterdiği 12 tablonun 10’unda aynı beş s
 
 ## Nasıl sınandı?
 
-[16 kayıt denemesi](../../../tools/tests/governance/staged-mirror.test.ts) dahil 18 dosyadaki 286 test geçti. 123 dosya eşleşti. Açılış kontrolleri 6/6 geçti. Proje dışında yeni ve salt okunur bir Astra oturumuna örnek bir iş verildi. Oturum beş sütunu kendiliğinden kullandı. Model ve seviye bilgisi eksik satır kontrolü geçemedi. Düzeltilen tablo geçti. Genel ayar hem projede hem proje dışında etkin göründü.
+[22 kayıt denemesi](../../../tools/tests/governance/staged-mirror.test.ts) dahil 18 dosyadaki [292 test geçti](../../jobs/20261217-codex-ortak-kurallar/after.out). 123 dosya eşleşti. Açılış kontrolleri 6/6 geçti. Proje dışında yeni ve salt okunur bir Astra oturumuna örnek bir iş verildi. Oturum beş sütunu kendiliğinden kullandı. Model ve seviye bilgisi eksik satır kontrolü geçemedi. Düzeltilen tablo geçti. Genel ayar hem projede hem proje dışında etkin göründü.
 
 Kontrol son yanıttaki aşama tablosuna bakar. Tablonun hiç yazılmamasını veya verilen bilgilerin doğruluğunu tek başına denetlemez. Değişikliği almış yeni oturum sınandı. Daha önce açılmış diğer oturumların her birine ulaştığı doğrulanmadı.
 
-## Kalan
+## Bağımsız denetim
 
-Kayıt kontrolünün bağımsız incelemesi arka planda sürüyor. Bulgu çıkarsa aynı yönetici sonuçlandıracak.
+[Opus 5.5](../../jobs/20261217-codex-ortak-kurallar/opus-audit.md) üç düzeltme istedi. Başka çalışanın açık taslağı artık ilgisiz dosyanın yenilenmesini engellemiyor. Taşınan becerinin yalnızca boş kalan klasörleri temizleniyor. Güncelleme aracında henüz kaydedilmemiş bir değişiklik varsa doğru dosya çifti korunuyor. Dört başarısız deneme düzeltmelerden sonra geçti.
+
+**Açık sınır** Otomatik Git birleştirmesi kayıt öncesi kontrolü atlayabilir. Bu nedenle devirde iki tarafın eşitliği ayrıca kontrol edilir. [Kontrol kaydı](../../jobs/20261217-codex-ortak-kurallar/CHECKS.md).

@@ -76,7 +76,7 @@ function fixture() {
   git("add", ".");
   git("commit", "-qm", "clean mirror");
   git("config", "core.hooksPath", dirname(hook));
-  return { path, read, write, git, blocked };
+  return { path, read, write, git, blocked, run };
 }
 
 describe("staged Codex mirror", () => {
@@ -104,6 +104,36 @@ describe("staged Codex mirror", () => {
     expect(git("diff", "--cached", "--name-only")).toBe("unrelated\n");
   });
 
+  it("repairs one skill while leaving another writer's unfinished source and copy alone", () => {
+    const { read, write, git, blocked } = fixture();
+    const other = ".claude/skills/other/SKILL.md";
+    const otherMirror = ".agents/skills/other/SKILL.md";
+    write(source, "ready\n");
+    git("add", source);
+    write(other, "draft\n");
+    expect(blocked(source)).toContain(mirror);
+    expect(read(other)).toBe("draft\n");
+    expect(read(otherMirror)).toBe("Other\n");
+    expect(read(mirror)).toBe("ready\n");
+    git("commit", "-qm", "ready pair", "--only", "--", source, mirror);
+    expect(git("diff", "--name-only")).toBe(other + "\n");
+  });
+
+  it("does not report, copy or disturb ignored editor files during repair", () => {
+    const { read, write, path, git, blocked } = fixture();
+    const swap = ".claude/skills/example/.SKILL.md.swp";
+    write(".git/info/exclude", "*.swp\n");
+    write(swap, "unsaved\n");
+    write(source, "saved\n");
+    git("add", source);
+    const output = blocked();
+    expect(output).toContain(mirror);
+    expect(output).not.toContain(swap);
+    expect(read(swap)).toBe("unsaved\n");
+    expect(existsSync(path(".agents/skills/example/.SKILL.md.swp"))).toBe(false);
+    expect(read(mirror)).toBe("saved\n");
+  });
+
   it("checks the commit's temporary index even when both the ordinary index and worktree match", () => {
     const { write, git, blocked } = fixture();
     write(source, "new\n");
@@ -122,6 +152,32 @@ describe("staged Codex mirror", () => {
     expect(blocked()).toContain("AGENTS.md");
     expect(read("AGENTS.md")).toContain("new banner");
     expect(read(mirror)).toBe("local edit\n");
+  });
+
+  it("permits a matching pair with an unrelated unstaged generator edit", () => {
+    const { read, write, git } = fixture();
+    const original = read(generator);
+    const draft = original + "\nexit 42\n";
+    write(generator, draft);
+    write(source, "ready\n");
+    write(mirror, "ready\n");
+    git("add", source, mirror);
+    git("commit", "-qm", "pair", "--only", "--", source, mirror);
+    expect(git("show", "HEAD:" + generator)).toBe(original);
+    expect(read(generator)).toBe(draft);
+    expect(git("show", "HEAD:" + mirror)).toBe("ready\n");
+  });
+
+  it("refuses a divergent staged-only generator without running it", () => {
+    const { read, write, path, git, blocked } = fixture();
+    const original = read(generator);
+    const marker = path("../generator-ran");
+    write(generator, `touch '${marker.replaceAll("'", "'\\''")}'\n` + original);
+    git("add", generator);
+    write(generator, original);
+    expect(blocked()).toContain(generator);
+    expect(existsSync(marker)).toBe(false);
+    expect(read(generator)).toBe(original);
   });
 
   it("permits matching staged files while preserving a later unstaged source revision", () => {
@@ -171,6 +227,43 @@ describe("staged Codex mirror", () => {
     git("mv", source, "archived.md");
     expect(blocked()).toContain(mirror);
     expect(existsSync(path(mirror))).toBe(false);
+  });
+
+  it("passes the official check after moving a complete skill and committing its repair", () => {
+    const { git, path, read, write, blocked, run } = fixture();
+    const moved = ".agents/skills/renamed/SKILL.md";
+    for (const dir of [dirname(source), dirname(mirror)]) {
+      write(join(dir, "nested/page.md"), "page\n");
+      git("add", dir);
+    }
+    git("commit", "-qm", "add nested page");
+    git("mv", dirname(source), ".claude/skills/renamed");
+    const output = blocked();
+    expect(output).toContain(mirror);
+    expect(output).toContain(moved);
+    expect(read(moved)).toBe("Read AGENTS.md\n");
+    expect(read(join(dirname(moved), "nested/page.md"))).toBe("page\n");
+    git("add", "-A", "--", ".agents/skills");
+    git("commit", "-qm", "rename skill and copy");
+    const check = run("bash", generator, "--check");
+    expect(check.status, check.stderr).toBe(0);
+    expect(existsSync(path(dirname(mirror)))).toBe(false);
+  });
+
+  it("leaves ignored drafts and symlinks in a removed skill's mirror", () => {
+    const { git, path, read, write, blocked } = fixture();
+    const draft = ".agents/skills/example/draft.swp";
+    const link = ".agents/skills/example/local";
+    write(".git/info/exclude", "*.swp\n");
+    write(draft, "unsaved\n");
+    write("../outside/note", "untouched\n");
+    symlinkSync(path("../outside"), path(link));
+    git("rm", "-qr", dirname(source));
+    expect(blocked()).toContain(mirror);
+    expect(existsSync(path(mirror))).toBe(false);
+    expect(read(draft)).toBe("unsaved\n");
+    expect(lstatSync(path(link)).isSymbolicLink()).toBe(true);
+    expect(read("../outside/note")).toBe("untouched\n");
   });
 
   it("refuses a staged mirror edit without erasing it or a later worktree edit", () => {

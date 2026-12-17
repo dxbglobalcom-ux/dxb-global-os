@@ -90,11 +90,25 @@ def read_file(fd, name):
         return File(stream.read(), bool(mode & stat.S_IXUSR))
 
 
+def check_generator(staged):
+    """Run only the visible script or the committed one. Repair requires the former."""
+    if staged is None:
+        sys.exit(f"SYNC_FAIL: missing staged generator {GENERATOR}")
+    try:
+        with directory(GENERATOR.parent) as fd:
+            if staged == read_file(fd, GENERATOR.name):
+                return True
+    except OSError:
+        pass  # A missing or linked working copy cannot authorize a new script.
+
+    entry = git("ls-tree", "HEAD", "--", GENERATOR).split()
+    mode = b"100755" if staged.executable else b"100644"
+    if entry and entry[0] == mode and git("cat-file", "blob", entry[2]) == staged.data:
+        return False
+    sys.exit(f"SYNC_FAIL: match the staged and working copies of {GENERATOR} first")
+
+
 def generate(root, sources):
-    with directory(GENERATOR.parent) as fd:
-        script = read_file(fd, GENERATOR.name)
-    if script != sources.get(GENERATOR):
-        sys.exit(f"SYNC_FAIL: match the staged and working copies of {GENERATOR} first")
     for path, file in sources.items():
         dest = root / path
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -115,6 +129,24 @@ def generate(root, sources):
     return expected
 
 
+def source_for(path):
+    if path == Path("AGENTS.md"):
+        return Path(".claude/CLAUDE.md")
+    return Path(".claude", *path.parts[1:])
+
+
+def prune_empty_parents(path):
+    """Stop at the skills root or the first directory still in use."""
+    for parent in path.parents:
+        if Path(".agents/skills") not in parent.parents:
+            break
+        try:
+            with directory(parent.parent) as fd:
+                os.rmdir(parent.name, dir_fd=fd)
+        except OSError:
+            break
+
+
 def repair(path, before, after):
     """Publish a complete file, exclusively for additions. Never stage it."""
     with directory(path.parent, create=before is None) as fd:
@@ -122,6 +154,7 @@ def repair(path, before, after):
         if after is None:
             if read_file(fd, name) == before:
                 os.unlink(name, dir_fd=fd)
+                prune_empty_parents(path)
                 return True
             return False
 
@@ -148,14 +181,17 @@ def main():
     files = staged_files()
     sources = {p: f for p, f in files.items() if p == GENERATOR or p.parts[0] == ".claude"}
     mirrors = {p: f for p, f in files.items() if p not in sources}
+    generator_matches = check_generator(sources.get(GENERATOR))
     with tempfile.TemporaryDirectory() as scratch:
         expected = generate(Path(scratch), sources)
     stale = sorted(p for p in mirrors.keys() | expected.keys() if mirrors.get(p) != expected.get(p))
     if not stale:
         return
 
-    dirty = paths(git("diff", "--name-only", "-z", "--", *SOURCES))
-    dirty.update(paths(git("ls-files", "--others", "-z", "--", *SOURCES)))
+    dirty = paths(git("diff", "--no-renames", "--name-only", "-z", "--", *SOURCES))
+    dirty.update(paths(git("ls-files", "--others", "--exclude-standard", "-z", "--", *SOURCES)))
+    if not generator_matches:
+        dirty.add(GENERATOR)
     dirty = {p for p in dirty if not ignored(p)}
     diff = ("diff", "--cached", "--no-renames", "--name-only", "-z", "--", *MIRRORS)
     protected = paths(git(*diff))
@@ -170,7 +206,7 @@ def main():
         print(f"  unstaged source: {shlex.quote(str(path))}", file=sys.stderr)
     for path in stale:
         updated = False
-        if not dirty and path not in protected:
+        if GENERATOR not in dirty and source_for(path) not in dirty and path not in protected:
             try:
                 updated = repair(path, mirrors.get(path), expected.get(path))
             except OSError:

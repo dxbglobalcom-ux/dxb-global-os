@@ -1,0 +1,73 @@
+$ vitest run --config tools/tests/vitest.config.ts tools/tests/governance tools/tests/hooks
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS
+
+ ✓ tools/tests/governance/second-plan.test.ts (14 tests) 15123ms
+   ✓ second-plan.sh > start walls the second writer off: brief on stdin, HEAD only, no live tree, no scratchpad, no inherited env  690ms
+   ✓ second-plan.sh > refuses to start twice  707ms
+   ✓ second-plan.sh > start takes the second writer's effort as its last argument: high or max, nothing else  701ms
+   ✓ second-plan.sh > reveal, status and blind still read a job Fable wrote before 2026-11-09 (fable.* in the sealed folder)  784ms
+   ✓ second-plan.sh > reveal refuses before the lead's seal, before the second writer ends, and after a non-zero exit  2140ms
+   ✓ second-plan.sh > reveal refuses when the second writer's output was read before it — through any path — and logs it  734ms
+   ✓ second-plan.sh > reveal refuses when the watcher is gone  925ms
+   ✓ second-plan.sh > reveal and blind refuse a sealed plan that changed after its seal  1490ms
+   ✓ second-plan.sh > seal refuses twice, and refuses once the second writer's plan is revealed  1467ms
+   ✓ second-plan.sh > blind gives Sol's view the brief, A and B only; the key stays sealed; the log keeps the order  782ms
+   ✓ second-plan.sh > blind refuses, naming the hit, when a plan names a model or an effort level  3065ms
+   ✓ second-plan.sh > blind passes with --reviewed once the lead has read the hits, and logs that it did  804ms
+   ✓ second-plan.sh > audit runs Sol with the sealed folder, the scratchpad and the transcripts denied; sign needs it  816ms
+ ✓ tools/tests/hooks/effort-warn.test.ts (96 tests) 8439ms
+   ✓ an older session's quota never replaces a fresher reading of the same window (2026-11-13) > a window of the record that has already closed is replaced by whatever comes, an earlier one never replaces an open one  2096ms
+   ✓ a model's own week, from dxb-usage's record (2026-11-13) > a reading is started below 80 % too (the CEO, 2026-12-15), and none within ten minutes of the last request  1695ms
+   ✓ a model's own week, from dxb-usage's record (2026-11-13) > the bar starts the reading when the last request is ten minutes old, and does not wait for it  1708ms
+ ✓ tools/tests/governance/staged-mirror.test.ts (22 tests) 5214ms
+   ✓ staged Codex mirror > blocks a stale source, repairs only the clean worktree mirror and permits an explicit retry  339ms
+   ✓ staged Codex mirror > repairs one skill while leaving another writer's unfinished source and copy alone  340ms
+   ✓ staged Codex mirror > checks the commit's temporary index even when both the ordinary index and worktree match  338ms
+   ✓ staged Codex mirror > updates the core and names both ends of a renamed hook, including a space  339ms
+   ✓ staged Codex mirror > passes the official check after moving a complete skill and committing its repair  549ms
+   ✓ staged Codex mirror > refuses a staged mirror edit without erasing it or a later worktree edit  309ms
+ ✓ tools/tests/governance/fable-audit.test.ts (7 tests) 4591ms
+   ✓ fable-audit.sh > runs Fable 5.2 at high on the brief, read-only and walled off, and ends with FABLE_AUDIT_DONE  575ms
+   ✓ fable-audit.sh > runs Opus 5.5 in the same box when asked, beside Fable's own audit, and nobody else  1135ms
+   ✓ fable-audit.sh > cannot write the repository: a brief asking it to create a file leaves none behind  572ms
+   ✓ fable-audit.sh > takes max for an important job, reports the model's exit, and audits once only  574ms
+   ✓ fable-audit.sh > refuses a brief that names the live repository's path, before the one pass is spent  571ms
+   ✓ fable-audit.sh > lets the brief name the job's blind folder by its own path, also when the job lies inside the repository  574ms
+   ✓ fable-audit.sh > refuses a relative job folder, a missing brief and an effort other than high, xhigh or max  585ms
+ ✓ tools/tests/hooks/continuity.test.ts (8 tests) 3389ms
+   ✓ exercises the local continuity controls on isolated fixtures  1011ms
+   ✓ exercises the local effort controls on isolated fixtures  1080ms
+   ✓ keeps the common handoff status in both openings  869ms
+ ✓ tools/tests/hooks/context-gate.test.ts (28 tests) 3106ms
+   ✓ two prompts of one session decide one after the other > while a prompt at 47 still holds the session's lock, one at 51 says nothing, returns in time and loses nothing; after it both thresholds are recorded  601ms
+   ✓ the gate refuses nothing: the meter only informs (CEO 2026-11-10) > at any percentage Agent and Task pass — a subagent's too — and nothing is logged or remembered  458ms
+   ✓ the gate never breaks a session: what it cannot read is silent, not a failure > exits 0 with nothing on stderr when the reader of its answer is gone: the line at 51 into a closed pipe — and it is not counted as said  309ms
+   ✓ the gate never breaks a session: what it cannot read is silent, not a failure > a state file that cannot be understood means not said yet: the line is said, and then remembered  436ms
+ ✓ tools/tests/hooks/opening-budget.test.ts (8 tests) 2334ms
+   ✓ the opening ruler bites on a copy > rings on the total, not only on the piece, when the opening as a whole is too big  443ms
+   ✓ the opening ruler bites on a copy > rings when the position block fails its own ruler, and carries that ruler's reason  436ms
+   ✓ the opening ruler bites on a copy > rings on a cupboard page that is no longer one page  430ms
+   ✓ the opening ruler bites on a copy > names a cupboard page that does not exist instead of hiding it  434ms
+   ✓ the repository as it stands > keeps the opening inside every budget, and reports the global skills without judging them  431ms
+ ✓ tools/tests/governance/codex-mirror-check.test.ts (6 tests) 1609ms
+   ✓ sync-codex-mirror.sh rewrites only the hook paths it mirrors > a .sh hook and the bare hooks folder move to .codex/hooks/; a .py hook and a home path stay  325ms
+   ✓ sync-codex-mirror.sh leaves home paths alone and moves every hook it copies (B3) > a home path stays exactly as written under every substitution  321ms
+   ✓ sync-codex-mirror.sh leaves home paths alone and moves every hook it copies (B3) > a hook named with '+' or a space moves and is mirrored; a ghost hook and a .bak stay  363ms
+ ✓ tools/tests/hooks/file-size-ratchet.test.ts (27 tests) 1307ms
+   ✓ file-size ratchet — on real staged changes > stands aside in each replay state, says which, and measures again once the state is gone  302ms
+ ✓ tools/tests/governance/refuter-gate.test.ts (17 tests) 1271ms
+ ✓ tools/tests/hooks/cost-gate.test.ts (17 tests) 544ms
+ ✓ tools/tests/hooks/session-start-fits.test.ts (4 tests) 441ms
+   ✓ the hook as it stands > delivers the position whole: every rule passes  439ms
+ ✓ tools/tests/governance/ledger-truth.test.ts (15 tests) 240ms
+ ✓ tools/tests/hooks/session-start-clip.test.ts (6 tests) 81ms
+ ✓ tools/tests/governance/sol-dump-sweep.test.ts (4 tests) 74ms
+ ✓ tools/tests/governance/usage-cost.test.ts (2 tests) 42ms
+ ✓ tools/tests/governance/no-closure-without-his-word.test.ts (7 tests) 21ms
+ ✓ tools/tests/hooks/size-report.test.ts (4 tests) 2ms
+
+ Test Files  18 passed (18)
+      Tests  292 passed (292)
+   Start at  22:28:50
+   Duration  49.90s (transform 162ms, setup 0ms, collect 268ms, tests 47.83s, environment 2ms, prepare 555ms)
