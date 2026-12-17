@@ -35,15 +35,21 @@ terminal without `resume`. Use `resume UUID` only to reconnect to the same conte
    one uninterrupted turn. If another message, a note edit or a concurrent commit
    changes the references, pause the offer, refresh, review and seal again. Give the
    same recipient the new digest and repeat the review before proceeding.
-4. The engineer opens a fresh VS Code terminal as below, using the Astra launcher with one
-   prompt naming the exact source UUID and seal. Ask the successor to open dxb-team3, run
+4. Open a fresh VS Code terminal in the same editor group. When the incoming lead is
+   assigned Persistent, select it **before the first prompt**. On the managed workstation use
+   `~/.local/bin/codex -m gpt-6.3-astra -c model_reasoning_effort=persistent` in the checkout.
+   Check the model and effort in the new terminal. If either is wrong, correct the choice there
+   before sending the prompt. Give the successor the same instruction for its next handover.
+   Send one prompt naming the exact source UUID and seal. Ask the successor to open dxb-team3, run
    `~/.local/bin/dxb-astra-handoff read SOURCE_UUID`, check the cited original lines, assignment,
    records and evidence, report what it inherits and wait for ownership. After review it runs
    `~/.local/bin/dxb-astra-handoff receipt SOURCE_UUID --sha256 HASH --checked`. The sender
    verifies `~/.local/bin/dxb-astra-handoff status` against that exact recipient and its reply.
    Check the assigned lead effort on the exact new thread, including after any reconnect.
    For a Persistent lead verify the initial prompt kept that choice and the first stage
-   table reports it. Check the routed turn as well as the saved selection.
+   table uses it in Seviye for work actually done at that level. Check the routed turn as well
+   as the saved selection. If they disagree, retain ownership and correct the same recipient
+   before offering work.
    A receipt records review only. For a transfer of work, use the ready, offer and accept
    sequence in continuity.md with the actual lane. If the job has no registration, the
    sender claims its resources first and records the last result and next step. The sender

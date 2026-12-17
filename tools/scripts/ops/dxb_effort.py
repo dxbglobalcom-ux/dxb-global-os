@@ -39,11 +39,18 @@ _HYPOTHETICAL = re.compile(
     r"eger|varsay\w*|dersem|desem|deseydim|dedigimde|ne demek|ne olur)\b"
 )
 _EXAMPLE = re.compile(r"\b(?:example|ornek|ornegin|mesela)\b")
-_REPORTED = re.compile(r"\b(?:dedi\w*|diyor\w*|diye|soyledi\w*|soyluyor\w*|demis\w*|said|told)\b")
-_OTHER_SEAT = re.compile(
-    r"\b(?:yardimci\w*|calisan\w*|ajan\w*|ekib\w*|ekip\w*|isci\w*|yazar\w*|denetci\w*|"
-    r"workers?|helpers?|(?:sub)?agents?|writers?|auditors?|team|opus|fable|sol)\b"
+_REPORTED = re.compile(
+    r"\b(?:(?:dedi|diyor|soyledi|soyluyor|demis)(?:lar|ler)?|(?<!i )(?:said|told))\b"
 )
+_FIRST_PERSON = re.compile(r"\b(?:dedim|diyorum|soyledim|soyluyorum|demisim|i said|i told)\b")
+_SEAT = (r"(?:yardimci|calisan|ajan|ekip|isci|yazar|denetci)(?:lar|ler)?"
+         r"|workers?|helpers?|(?:sub)?agents?|writers?|auditors?|team|opus|fable|sol")
+_ADDRESSEE = re.compile(
+    rf"\b(?:{_SEAT}|ekibe|(?:{_SEAT}) ?(?:ya|ye|a|e))"
+    r"(?:[, ](?:lutfen|simdi|hemen|sen|bunu|soyle))*$"
+)
+_FOR_SEAT = re.compile(rf"\b(?:for|to) (?:the |an? )?(?:{_SEAT})\b|\b(?:{_SEAT}) icin\b")
+_SEAT_OBJECT = re.compile(rf"\b(?:ekib|(?:{_SEAT})[yn]?)in?$")
 _DESIGN = re.compile(
     r"\b(?:mimari\w*|architectur\w*|design\w*|tasarla\w*|tasarim\w*|planla\w*|planning|"
     r"plan (?:yap|hazirla|cikar|olustur|konus\w*|the|a|an)|"
@@ -95,14 +102,21 @@ def choose(prompt: str, *, leading: bool = False) -> str:
 
 def _direct_request(request, punctuated):
     """Keep negations across commas but distinguish the addressee of each command."""
-    before = request.string[max(0, request.start() - 96):request.start()]
+    before = punctuated[max(0, request.start() - 96):request.start()].rstrip(", ")
     after = punctuated[request.end():request.end() + 96]
-    if _REPORTED.match(after.lstrip(", ")):
+    following = after.lstrip(", ")
+    if _REPORTED.match(following) or re.match(r"diye\b", following):
         return False
-    subject = re.split(r"\b(?:ve|and|ama|but|sen)\b", before)[-1]
-    target = re.split(r",|\b(?:ve|and|ama|but|to review|to check)\b", after, maxsplit=1)[0]
+    subject = re.split(r",|\b(?:ve|and|ama|but|sen)\b", before)[-1].strip()
+    target = re.split(r",|\b(?:ve|and|ama|but)\b", after, maxsplit=1)[0]
     context = subject + " " + target
-    return _affirmative(request) and not _REPORTED.search(context) and not _OTHER_SEAT.search(context)
+    if _ADDRESSEE.search(before) or _FOR_SEAT.search(context):
+        return False
+    if _SEAT_OBJECT.search(subject) and re.search(r"\b(?:yap|ayarla)\b", request[0] + target):
+        return False
+    if (_FIRST_PERSON.search(context) or _FIRST_PERSON.match(following)) and _EXAMPLE.search(request.string):
+        return False
+    return _affirmative(request) and not _REPORTED.search(context)
 
 
 def selection(prompt: str, *, leading: bool = False) -> tuple[str, bool]:
@@ -217,19 +231,19 @@ def _update(session_id, turn_id, effort, deadline, cwd, explicit):
         # Ownership is not established yet on a fresh handover. Read the actual seat,
         # then bind the decision to the live turn without retrieving its messages.
         thread = rpc(2, "thread/read", {"threadId": session_id, "includeTurns": False})["thread"]
-        selected = thread["reasoningEffort"]
+        selected = thread["reasoningEffort"].lower()
         if (thread["id"] != session_id or thread["status"]["type"] != "active"
                 or thread["model"] != "gpt-6.3-astra" or thread["parentThreadId"] or thread["agentRole"]
                 or not Path(thread["cwd"]).is_absolute() or Path(thread["cwd"]).resolve() != Path(cwd).resolve()
                 or selected not in (*_LEVELS, "max", "ultra", "persistent")):
             return False
+        if selected == "persistent" and not explicit:
+            return None
         turn, = rpc(3, "thread/turns/list", {
             "threadId": session_id, "limit": 1, "sortDirection": "desc", "itemsView": "notLoaded",
         })["data"]
         if turn["id"] != turn_id or turn["status"] != "inProgress":
             return False
-        if selected == "persistent" and not explicit:
-            return None
         result = rpc(4, "turn/settings/update", {
             "threadId": session_id, "turnId": turn_id, "effort": effort,
         })

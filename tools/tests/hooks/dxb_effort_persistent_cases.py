@@ -66,6 +66,12 @@ class PersistentCases:
                              ("Yönetici high seviyesinde yaz demiş.", []),
                              ("Çalışan, high kullan.", []), ("High kullan, dedi.", []),
                              ("Low kullan diye bir mesaj geldi.", []),
+                             ("Mesela high kullan dedim.", []), ("Örneğin low kullan, dedim.", []),
+                             ("Yardımcıya, high kullan dedim.", []), ("Yazara high kullan.", []),
+                             ("Yardımcıya bunu high seviyesinde yap dedim.", []),
+                             ("Yardımcının seviyesini low yap.", []), ("Çalışan, lütfen high kullan.", []),
+                             ("Yardımcılar için high kullan.", []), ("Ekibin seviyesini low yap.", []),
+                             ("Use high effort for the writers.", []), ("Low kullan diyorlar.", []),
                              ("Bunu low seviyesinde yap.", ["low"]), ("X-high'a geç!", ["xhigh"]),
                              ("Use medium effort.", ["medium"]), ("high", ["high"]),
                              ("Use medium effort and review the team's results.", ["medium"]),
@@ -80,6 +86,49 @@ class PersistentCases:
                 self.prompt(text)
                 self.assertEqual(levels, self.updates())
 
+    def test_direct_orders_even_when_the_task_mentions_workers(self):
+        for selected in ("medium", "persistent"):
+            self.thread["reasoningEffort"] = selected
+            for text, expected in (("High kullan dedim.", "high"),
+                                   ("Emin olalım diye x-high'da düşün.", "xhigh"),
+                                   ("Çalışan servisi bozmadan high seviyesinde ilerle.", "high"),
+                                   ("Yardımcının raporunu oku, high'da düşün.", "high"),
+                                   ("Raporu yazarken low kullan.", "low"),
+                                   ("Use high effort as I said.", "high"),
+                                   ("Yazarı değerlendirirken low kullan.", "low"),
+                                   ("Çalışanları denetlerken high kullan.", "high"),
+                                   ("Yardımcıya sor, low kullan.", "low"),
+                                   ("Ekibin raporunu okurken high kullan diyorum.", "high"),
+                                   ("Use low effort when checking the workers' reports.", "low")):
+                with self.subTest(selected=selected, text=text):
+                    self.replies()
+                    self.prompt(text)
+                    self.assertEqual([expected], self.updates())
+
+    def test_automatic_persistent_needs_no_turn_lookup(self):
+        self.turn["status"] = "completed"
+        for selected in ("persistent", "Persistent"):
+            with self.subTest(selected=selected):
+                self.thread["reasoningEffort"] = selected
+                self.replies()
+                hint, _ = self.prompt("Sen yönet.")
+                self.assertEqual([], self.updates())
+                self.assertIn("persistent", hint)
+                self.assertNotIn("xhigh", hint)
+                self.assertEqual(2, self.ws.recv.call_count)
+                self.replies()
+                hint, _ = self.prompt("Low kullan.")
+                self.assertEqual([], self.updates())
+                self.assertIn("Actual effort unknown", hint)
+
+    def test_failed_thread_read_cannot_imply_a_level(self):
+        self.ws.recv.side_effect = ['{"id":1,"result":{}}', TimeoutError()]
+        hint, _ = self.prompt("Sen yönet.")
+        self.assertEqual([], self.updates())
+        self.assertIn("Actual effort unknown", hint)
+        self.assertNotIn("Task effort", hint)
+        self.assertNotIn("matching", hint)
+
     def test_normal_prompt_and_worker_isolation(self):
         for selected in ("low", "medium", "high", "xhigh", "max", "ultra"):
             with self.subTest(selected=selected):
@@ -92,7 +141,7 @@ class PersistentCases:
             self.assertIsNone(self.prompt("High kullan", **{attr: "worker"}))
         self.connect.assert_not_called()
 
-    def test_explicit_change_is_not_sticky_on_reconnect(self):
+    def test_selection_is_read_again_after_explicit_change(self):
         self.thread["reasoningEffort"] = "persistent"
         self.replies()
         self.prompt("Use low effort.")

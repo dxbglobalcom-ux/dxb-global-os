@@ -245,9 +245,10 @@ def handle(client, data, registry):
         applied = apply_turn(sid, data.get("turn_id"), level, cwd=data["cwd"], explicit=explicit)
         if applied is None:
             context = ["Selected effort persistent. No automatic change requested."]
+        elif applied:
+            context = [f"Task effort {level}. Requested for subsequent model steps only."]
         else:
-            context = [f"Task effort {level}. " + ("Requested for subsequent model steps only." if applied else
-                       "No runtime change confirmed. Use a matching writing or reasoning hand for substantial work.")]
+            context = [f"No runtime change confirmed for {level}. Actual effort unknown."]
         if prompt.lstrip().startswith("WARM_PING"):
             if (turn := turn_key(data)) and RUNTIME.is_dir():
                 (RUNTIME / f"{sid}.handover-stop").write_text(turn)
