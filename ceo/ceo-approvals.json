@@ -4870,5 +4870,12 @@
     "verbatim": "tablo eksik de tablonun şey eksik. … Hani kim hangi seviyede işi yapıyor. Hep o kaçıyor. O kilidi kurabilirsin yani. … Aynen, holdingin içinde evet. Hiç çıkmasın, aynen. 3'ü de Yani ekran yapılırken doğru söylüyorum.",
     "conditions": "(1) is built the same day; (2) and (3) are inputs to the rows that own them, built when their turn comes. The last sentence is dictation, read by the lead as his yes to the third.",
     "where": "tools/scripts/ops/dxb-table-gate.py (installed ~/.claude/hooks); board/rows/B84.md; board/rows/B03-bis.md"
+  },
+  "three-js-skills-installed-for-the-holding-and-the-construction-2026-12-17": {
+    "date": "2026-12-17",
+    "what": "The three.js skills from the video 7mbf6w9X3zg are installed for the construction and the holding, and a place for 3D work inside the holding is designed, its commercial and marketing side with it. The design is asked of the engineer: his opinion is given as an opinion.",
+    "verbatim": "Bak bu adamın söylediklerini dikkate al ve biz bu sistemi hem holdinge hem de bu inşaata kuralım. Skill'ler falan var. Onları kuralım. Ve aynı zamanda şeyi de holding içinde bir yapılanma içerisine girelim. … Senin düşüncen benim düşüncemden daha önemli. Çünkü sen mühendissin. … Yani gerçekten Astra, Sonnet ve Opus'tan çok daha mükemmel bir şekilde yapıyor bu TreeJS şeylerini. Fable 5.2 tabii pahalı olduğu için bu konular orada onlarla üretilmiyor.",
+    "conditions": "An order to install and an invitation to design, not an acceptance of the design: no office is opened, and the trial that decides who writes 3D (his word of 2026-12-14) is proposed to him, not started.",
+    "where": "tools/threejs/plugin/skills/dxb-3d; ~/.local/share/dxb/skills/threejs/SOURCE.md; board/rows/B84.md (leg 2026-12-17); library/REVENUE-OPPORTUNITIES.md"
   }
 }

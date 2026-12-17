@@ -1,0 +1,462 @@
+0 Ekranda gördüğünüz şu saatin her şeyi
+2 kod. Hazır bir model yok. Herhangi bir
+4 görsel ya da video modeli de
+6 kullanmadım. Bunların hepsini
+7 Three.js'le yaptım. Bu videoyu ilk
+10 kaydederken Astra 6.3 henüz çıkmamıştı
+13 ama sürekli Twitter'da görüyorduk
+14 örneklerini. Sonet 5.6 ve Opus 5.6 aynı
+17 şekilde. Bu da benim bayağı ilgimi
+19 çekti. Ben de dedim ki aynı işi Opus,
+22 Gemini, Neon, Sonet modellerine verirsem
+25 neler çıkar?
+26 Kimi çok iyi çıktı, kimi oyuncak gibi
+28 kaldı. Sonra ne yaptım? Aynı 16 işi bu
+31 sefer de Astra 6.3'e verdim. Bir de bu
+33 işi iyi yapan adamlar nasıl yapıyor,
+35 hangi repoları kullanıyorlar, onlara
+37 baktım. İsime yarayabilecekleri de ufak
+39 bir motor haline getirip ikinci beyine
+41 ekledim. Önce çok hızlı bir bakalım
+42 Three.js nedir? Ondan sonra testlerimi
+45 göstereceğim. En sonda siz de nasıl
+47 yapabilirsiniz onu anlatıp örnek repolar
+50 göstereceğim. Three.js aslında
+52 tarayıcıda çalışan üç boyutlu sahneler
+54 kurabildiğimiz bir kütüphane. Kodu
+55 yazıyorsun, tarayıcı çiziyor. Mesela şu
+57 İstanbul'u ben MP4 olarak alabiliyorum
+59 daha sonra. İstersem de direkt kontrol
+62 edebiliyorum. Bildiğin bir oyun haline
+63 gelmiş oluyor. Three.js zaten eskiden
+66 beri var. Peki son dönemde ne oldu? Bir,
+68 modeller artık Three.js'i çok daha iyi
+70 kullanıyorlar. İki, Three.js'in kendisi
+72 de gelişmeye devam ediyor. Bir de bazı
+74 işleri Blender'a göre çok daha hızlı
+76 çıkartabiliyorsunuz. Bu da Instagram'da,
+78 TikTok'ta gördüğünüz bu tarz içerikler
+80 için avantaj sağlıyor. Adam bu göz için
+83 yedi gün uğraşmış.
+84 Hazır doku kullanmamış, üç boyutlu model
+86 kullanmamış, herhangi bir fotoğraf
+88 kullanmamış. Tamamen Cloud'la yapmış. Şu
+91 penaltı sahnesi de Three.js.
+92 Karakterleri Cloud yapmış, stadyumu da
+94 Codex yapmış.
+95 Şimdi diyeceksiniz ki az önceki göz çok
+97 iyiydi ama bu kötü yani. Niye bunu
+99 gösteriyorsun? Ben bilerek bunu seçtim.
+101 Sosyal medyada çoğu insan hızlı bir
+103 şekilde vakit geçirmek istiyor. Çok kafa
+105 yormak istemiyor. Ama bir kere bu
+107 sahneyi gördüğünde topa vurdu mu, kaleci
+110 kurtaracak mı? Bunları merak ettiği için
+112 izliyor. Hikaye iyi olduğu sürece
+114 etkileşimleri almaya devam ediyor. Adam
+116 nasıl yaptığını da paylaşmış. Biz de
+118 denedik. Önce karakteri rigletiyor. Yani
+120 hareket etsin diye iskeletini kuruyor.
+122 Sahneyi kuruyor, referanslarını veriyor.
+125 En son da lens, filtre vesaire bunları
+127 dolduruyor. Bence işin en güzel tarafı
+129 şu. Ben aynı kaleciyle bir penaltı daha
+131 çekmek istesem aynı kaleci duruyor, kale
+134 duruyor, top duruyor. Belki sadece açıyı
+136 değiştirmem gerekiyor değil mi? Neden
+138 hepsini baştan yapayım ki? Token
+139 maliyetlerim de burada düşüyor. Çünkü
+141 bir kere kurup ondan sonra tekrar tekrar
+143 kullanabiliyorum. Şu an ekranda
+144 gördüğünüz sahne mesela bildiğin film
+146 gibi duruyor değil mi? Ama tarayıcınızda
+148 açıp canlı canlı çalıştırabiliyorsunuz.
+151 Bunu yapan Michael Heine kullandığı
+152 skili de paylaşmış zaten. Açıklamaya da
+155 koyarım. Ne yapıyor derseniz önce şöyle
+157 bir referans görsel veriyor. Ondan sonra
+159 adım adım bunun sahnesini kurduruyor.
+161 Biz bunu tarif ederken bir sürü şeyi
+163 atlıyoruz fark etmeden değil mi? Mesela
+165 ışık tam nereden geliyor? Şu yapı
+166 kadrajın ne kadarını kaplıyor? Görseli
+168 verdiğin zaman zaten hepsini göstermiş
+171 oluyorsun. Blender ile Triply S
+172 arasındaki farka bakalım. Aynı ejderha
+175 yumurtadan çıkacak. İkisini de Opus
+177 5.5'e yaptırmış. Soldaki Blender,
+179 sağdaki Triply S. Paylaşan adam
+181 Blender'da yedi kat uzun sürdüğünü
+183 söylüyor. Yukarıdaki sürelere bakarsanız
+185 birinde 92 dakika, diğerinde 48 dakika.
+188 Burada gördüğümüz fark iki kata yakın.
+190 Bu her işi Triply S ile yapalım mı
+192 demek? Tabii ki hayır. Ama benim derdim
+195 şu 10 saniyelik sahneyi hızlı bir
+196 şekilde çıkarmaksa ikisinden de işime
+199 yarayan bir sonuç alıyorsam niye
+200 bekleyeyim ki fazladan değil mi?
+202 Mesela bu tekne sahnesinin Sonet 5.6 ile
+204 yapıldığı iddia ediliyor. Şu dalgaların
+206 büyüklüğüne bir bakar mısınız? Tekne
+208 yukarı çıkıyor, bir anda önünü
+209 göremiyorsun. Sonra aşağı iniyor, bir
+212 dalga daha geliyor. Bunu kodla
+213 yapabilmek bayağı ilginç bir olay. Sonet
+215 ile Opus'la alakalı bu örnekleri
+217 gördükçe ben şunu düşünüyorum.
+219 Önümüzdeki dönemde Triges'i çok daha
+221 fazla göreceğiz. Open AI tarafında da
+223 benzer örnekler var. Bu sahne Astra 6.3
+226 Max'le yapılmış. Ufak tefek hatalar var
+228 mı? Var tabii ki. Ama adamı bir
+230 inceleyin. Adamın suya düşme sahnesi
+232 bile çok gerçekçi. Biz neden her şeyi
+234 video modeline yaptırıyoruz ki? Bir
+236 tarafta kod var, diğer tarafta video
+238 modeli. Yeri geliyor ikisini beraber
+240 kullanıyorsun. Bu ejderhayı yapan
+242 arkadaş tüm sürecin bir saat sürdüğünü
+244 söylüyor. Yani bu bir saatte çıkıyorsa
+246 bir de birkaç saniyeyi paralel
+248 yaptırabiliyorsak, belki aynı anda 20
+250 tane, 30 tane gönderebiliyorsak çok daha
+252 uzun videolar yapabiliriz. Hatta bir
+254 adım ileri gidelim, oyunlar yapabiliriz.
+256 Bunun da Astra ile yaptığını iddia
+257 ediyor. Ben bunu ilk gördüğümde Astra
+260 henüz çıkmamıştı. İnternette bu tarz
+262 sızıntılar vardı sadece. Ben gerçekten
+264 şok olmuştum.
+265 Geçişler, yansımalar, detaylar bunlar
+267 çok güzel. Beni en çok meraklandıran da
+270 şu oldu. Ben yaptırırsam ne çıkar? Ben
+272 de Cloud Code'da Opus, Sonnet ve Fable'ı
+274 kullandım. Antigravity'de Gemini Neon'u
+277 denedim.
+277 İlk turda hazır bir görsel veya video
+279 kullanmadım. Her şeyi kodla yapacaksınız
+281 dedim. Bir şehir hattı vapuru karanlık
+284 suda ilerliyor. Verdiğim görev bu. Bu
+286 Opus'un yaptığı 23 dakika sürdü.
+288 Sonnet aynı vapuru bu sefer karşıdan
+291 almış. Sonnet için bence gayet güzel. Bu
+293 da 17 dakika sürdü. Beni şaşırtan Neon
+295 oldu. Köprüye bakın, detaylara bakın. 18
+299 dakikada gerçekten güzel bir sonuç
+300 verdi.
+301 Eskiden Treasure's'te Cloud dışındaki
+303 modellerden pek bir verim alamıyordum.
+305 Üçüne beraber baktığımızda artık
+307 inanılmaz bir kalite farkı görmüyoruz.
+309 Peki aynı şeyi Astra'ya verdiğimizde ne
+311 oluyor derseniz? Köprüyü kırmızıya
+313 çevirmiş. Vapuru da şöyle yandan
+315 görüyoruz. Sağda Astra var, solda da
+317 önce Opus'u görüyoruz, sonra da
+319 Sonnet'i. Bu da Neon. Sudaki yansımalara
+321 dikkat edin. Bir tane de kağıt uçak
+323 oyunu yaptırdım.
+324 Şu an kendi kendine oynuyor. Mantığı çok
+326 basit. Kayalara çarpmadan şu halkaların
+328 içinden geçiyorsun, puan alıyorsun. Bu
+330 Opus'tu. Sonnet'e bakalım. Tasarımını
+333 daha çok beğendim aslında ama uçak biraz
+335 garip duruyor.
+335 Burada en çok Neon'u beğendim. En
+337 oynanabilir bu gözüktü. Aynı oyunu
+340 Astra'ya yaptırdım. Uçağı takip edin
+342 mesela. Bir halkadan çıkıp diğerine
+344 girerken verdiği efektler çok güzel.
+346 Şimdi solda Sonnet var, sağda Astra var.
+348 Bu saat testini Opus 5.5 ilk çıktığında
+351 da yapmıştım. Açıkçası o zaman aldığım
+353 sonuç bundan bir tık daha iyiydi. Çok
+356 fazla Nerve iddiası var. Ne kadar doğru
+358 ben bir şey diyemiyorum ama aynı görevi
+360 Astra'ya verdiğimizde bakın, içine
+362 açalım. Kalite farkı çok yüksek.
+364 Parçaları ayırırken bir parçaya dikkat
+366 edin. Hangi parça nereden çıktı, nereye
+368 oturdu? Bunlara çok dikkat etmiş. Bir
+370 sonrakinde de Opus'a bir derin deniz
+372 sahnesi yaptırdım. Bunu gerçekten çok
+374 beğendim.
+375 Nedeni de şu, mouse'u gezdiriyorum,
+377 deniz anaları tepki veriyor. Bir de
+379 arkadan şöyle bir balina geçiyor.
+380 Sahneye çok uyumlu olmuş. Normalde böyle
+382 bir şey yapmak için Blender'da
+384 uğraşacaksınız ya da bir video modeli
+386 kullanacaksınız. Sağdaki mesela Happy
+388 One. Soldakini tamamen kodla yaptım. Ama
+390 video modeli kullandığımızda böyle
+392 interaktif olmuyor. Astra'da şu ışığın
+394 gövdeden kollara doğru nasıl yayıldığına
+396 bakın. Bildiğin bir video sahnesi gibi.
+399 Sonet'e de bir pop-up kitap yaptırdım.
+401 Konusunu da İstanbul koydum. Sayfayı
+403 açıyorsun vapur çıkıyor. Bir daha
+405 çeviriyorsun çay bahçesi çıkıyor.
+407 Özellikle çocuklara yönelik eğitim
+408 içerikleri için bence çok mantıklı. Ha
+410 tabii ki sayfa geçişlerinde problem var.
+412 Astra'da mesela onlar çözülmüş. Aynı
+414 vapur, aynı iskele, kalite çok daha
+416 yüksek. Cloud Sonet'inde küçük bir
+418 Kapadokya maketi yapmasını istedim. Aman
+420 aman bir şey yok ama kullanılabilir.
+422 Güneş batınca da gayet güzel gözüküyor.
+424 Astra'ya baktığımızda ama kalite çok
+426 farklı bir seviye. Sonet, Opus bunlar
+428 yenilendiğinde benzer kaliteleri onlarda
+430 da göreceğiz. Bir tane de kısa sahne
+432 istedim. Dedim ki konsept senin. Ne
+434 istersen onu yap. Fable gitti, bizim
+436 limonun olduğu bir evren yaptı. Gayet
+439 sakin bir şekilde başlıyor çayını
+440 yudumlarken. Güzel mi desem, kötü mü
+443 desem gerçekten bilmiyorum. Hareketlere
+445 bakın, sahneye bakın, renklendirmeye
+447 bakın. Arkada güneş yerine limonu
+449 kullanmış. Bizimkinin tipi garip garip
+451 değişiyor. Aynı serbestliği Astra'ya
+453 verdiğimde de başka bir sahne oluşturdu.
+456 Tek limitliyen şey hayal gücümüz
+457 diyebiliriz. İstersen böyle basit bir
+459 oyun yaptırabiliyorsun. İsterseniz de
+461 demin gördüğünüz gibi absürt sahneler
+464 üretebiliyorsunuz. Özellikle hoşunuza
+466 giden bir tarz varsa bir video örneği
+468 verin.
+468 Kamerayı, geçişleri oradan görsün. Ondan
+471 sonra bunu çok rahatlıkla üretebiliyor
+473 zaten. Tabii daha fazla limit yiyebilir.
+475 Aklınızda bulunsun. Egea ve Porsche'u
+477 kapıştırdım. Porsche 911 var, bir de
+479 bildiğimiz Egea var.
+481 Görüntü fena değil. Hâlâ düzeltilmesi
+483 gereken yerler var ama şu anki haliyle
+485 bile Instagram'da kısa bir video,
+487 TikTok'ta bir içerik, hatta basit bir
+488 yarış oyunu bile üretilebilir. Aynı
+490 görevi Astra'ya da verdim. Tek şart
+492 şuydu: Ege'ye kazanmalı. Astra'nın
+494 girişine bakın. Çok daha kaliteli değil
+496 mi sahne? Peri bacalarını bu sefer biraz
+498 daha sinematik görmek istedim. Bir de
+500 Sümele Manastırı'nda yaptırmak istedim.
+502 Bakın burada neyi çok iyi vermiş?
+503 Manastırın bulunduğu yer. Uçurumun
+505 büyüklüğünü hissedebiliyorsun. Ama
+507 manastırın kendisine yaklaştığında pek
+509 bir detay yok. Aynı Kapadokya görselini
+512 Opus'a da Astra'ya da verdiğimde mesela
+514 aradaki detay çok farklı. Yani sonraki
+516 jenerasyon modeller için nereye
+517 varacağımızı anlıyorsunuzdur. Bu da
+519 Sümela Manastırı. İkisinde de aynı
+521 referansı kullanınca Astra'nın yaptığı
+523 şovu görüyor musunuz?
+524 İlk vapuru hatırlıyor musunuz? Sadece
+526 tarif etmiştin değil mi? Bu sefer aynı
+528 modele şöyle bir görsel hazırlayıp
+530 verdim. Üstte benim verdiğim referans
+532 var. Altta da Opus'un kodla yaptığı
+534 sahne.
+535 Bakın vapurun kadrajda duracağı yere
+537 kadar takip etmeye çalışmış. O yüzden
+539 Trisi'ye bir şey yapacaksanız bence
+541 referans görseli verebilirsiniz. Görsel
+543 olur, video olur, yaptığı işle
+545 karşılaştırıp sürekli güncelleyebilsin.
+548 Yoksa başında durup sürekli şurayı
+549 değiştir, burayı biraz daha aydınlat
+551 demek zorunda kalırsınız ve bir yere
+553 varamazsınız. Sonet kullanarak da
+555 aynısını denedim. Özellikle renklere
+557 bakın.
+558 Verdiğim görsele çok daha fazla
+560 yaklaşmış. Astra'nın yaptığı işe
+562 bakıyorum. Tabii ki aradaki fark gene
+563 çok fazla. Köprüyü kırmızı yapmıştık.
+566 Şimdi ışıklara bakın. Vapurun kendisi de
+568 bayağı değişmiş oldu.
+569 Bu sefer görsel yine aynı. Sadece
+571 Michael Heina'nın yöntemini kullandım.
+573 Şu ışıkların suya vuruşuna bakar
+575 mısınız? Çok güzel gözüküyor. Astra
+577 6.2'ye böyle bir kahvaltı sofrası
+579 verdim. Dedim ki ufak ufak uçan daireler
+582 gelsin, masadakileri götürsün. Sofra
+584 güzel ama bunda da hala çok saçma
+587 hatalar olabiliyordu. Mesela bir
+588 karakter koyuyor, pat diye yok ediyor
+590 bir anda. Araya bir geçiş koymamış. O
+592 yüzden halen bazen kontrol etmen
+594 gerekebiliyor. Yap dedim bitti olayı pek
+596 yok gibi. Aynı sahneyi bu sefer Astra
+599 6.3'le yaptım. Hemen hemen her problem
+601 çözülmüş ve çok daha güzel gözüküyor.
+604 Beni en çok şaşırtan sahnelerden biri de
+606 şu oldu. Şu görseli verdim Sonet'e. Alp
+608 Dağları'nda bir dağcı istedim. Gene ufak
+610 tefek şeyler kayboluyor, geri geliyor.
+613 Bunlar oluyor ama harbiden dağdaymışsın
+615 gibi hissettiriyor değil mi? Özellikle
+616 Sonet gibi model için inanılmaz.
+618 Kamerayı yaklaştırıyorum. Bakın adam
+620 dağa çıkıyor. Rüzgar vurdukça nasıl
+622 tepki veriyor görüyor musunuz? Bu da
+624 Astra'nın yaptığı aynı sahne için.
+626 Kamerayı biraz geri çektiğimizde
+627 özellikle ne kadar gerçekçi olduğunu
+629 görebiliyoruz. Astra çok farklı bir
+631 seviye arkadaşlar, yapacak bir şey yok
+632 yani. Sonet'in yaptığı sahneyi ondan
+635 sonra da video modeliyle ürettim. Ya
+637 böyle bir sahneyi sıfırdan üretmek çok
+638 maliyetliydi eskiden. Basit belgeseller
+641 yaptığını düşün. Bunları bol bol
+642 kullanabilirsin değil mi? Ulaşılabilir
+644 bir hale geldi. Egea ve Porsche vardı
+646 ya, bir daha yarıştırdım. Arabalar zaten
+648 hazır. Bu sefer sadece belli hataların
+651 düzeltmesini istedim. 13 dakika uğraştı
+653 ve çözdü belli problemlerini. Bunu neden
+655 yaptım derseniz? Diyelim ki ben bu
+657 arabaları sürekli kullanacağım.
+659 Gerekirse saatlerce uğraşırım. Tam
+661 istediğim hale getiririm.
+662 Ondan sonra başka bir sahnede lazım
+664 oldukça tekrar tekrar kullanırım. O
+666 yüzden zaten kendimize kütüphane
+667 kuruyoruz. Biz bunu ikinci beyne de
+669 ekledik. Şu gördüğünüz klasörde var
+671 zaten. Önce güncelleyin, sonra Three.js
+674 motorunu kurmasını isteyin.
+675 Ondan sonra bütün modellerin bir tur
+677 daha iyileştirme yapmasını istedim.
+679 İlginç bir şekilde en büyük fark neon'da
+681 oldu. İlkinde vapurun kendisi çok
+683 karanlıktı. Şimdiki ışıklandırması daha
+685 doğru olmuş. Bende Cloud yok. Sadece
+687 Gemini üyeliğim var deyip üzülmenize
+689 gerek yok. İmkanın neye el veriyorsa, ne
+691 kullanabiliyorsan onu kullan. Kafanda
+693 büyütme. Sümela Manastırı'nda mesela şu
+695 duvara dikkat edin. İlkinde detay yok
+697 demiştim ya, şimdi pencerelere kadar
+699 girmiş.
+700 Uçurumun kendisi değişti. Arabada da
+702 içerideki sürücüye bakın. Saatte de
+705 benzer bir iyileştirme oldu. Ama bütün
+707 bu testler içerisinde beni en çok
+709 etkileyen Sonet'in Alpler sahnesi oldu.
+711 Baksanıza adamın önüne bulut denizi
+714 koymuş bildiğin. Arka tarafta hangi
+716 sürüm çalıştı bilmiyorum. Sonet 5.6
+718 olabilir. Aklınızda bulunsun. Şimdi
+721 gelelim bulduğumuz repolara. İlki
+723 Three.js Skills. Cloud Coda bir sahne
+725 yaptıracaksın mesela. Sahneyi nasıl
+727 kurmalı? Shader'ı nasıl yazmalı?
+730 Animasyonda nelere dikkat etmeli?
+732 Bunlarla alakalı talimatlar veriyor
+734 modele. Bir de Meng Tao'nun kendi
+736 skilleri var. Adamın yaptığı web
+737 sitelerine bakın. Yedi farklı örneğini
+739 gösteriyorum. Hepsinin tarzı bambaşka.
+742 Three.js'i sitelerinde bol bol
+744 kullanıyor. Bunları da nasıl
+745 kullandığını bir skill haline getirmiş.
+747 Özellikle web siteleri yapıyorsanız
+749 işinize yarayabilir. Bir de teardown
+751 diye başka bir skill var. Örneğin bir
+752 MacBook'un nasıl çalıştığını merak
+754 ediyorsunuz veya burada bir V8 motoru
+756 var. Parçalar nasıl ayrılıyor, neler
+758 oluyor bunları görmek istiyorsunuz.
+759 Hangi parça nerede, ne işe yapıyor tek
+762 tek gösterebiliyorsunuz. Sunumlarda, web
+764 sitelerinde bayağı işinize yarayabilir.
+766 Bu skill de papercraft. Sanki her şeyi
+769 kağıttan kesip yapıştırmışsın gibi
+771 arayüzler yapabiliyorsun. Bu tarz bana
+773 çok hitap ediyor. Bir de oyunlarda da
+775 çok güzel duruyor. Ben de Opus'a bizim
+777 limonu bir de böyle yapalım dedim.
+779 Ağaçlara bakın, limona bakın gayet güzel
+781 duruyor.
+782 Aynı limonu Astra'ya da yaptırdım. O da
+784 bu tarzı gayet tuttu. Scott'ın da böyle
+787 bir reposu var. Three.js awesome
+789 graphics agent skills. Kamera, ışık,
+791 malzeme her biriyle alakalı örnekler
+793 koymuş.
+794 Benim burada hoşuma giden şey şu. Agent
+796 açıp o örneklere bakabiliyor. Tek tek
+799 tarif etmediğin için hem token'dan
+800 tasarruf yapıyorsun hem de aldığın
+802 sonucun kalitesi artıyor. Videonun
+804 başında bir film göstermiştim ya
+805 tarayıcıda çalışıyor diye.
+807 Michael Heinan'ın sinematik sahneler
+809 oluşturmak için kullandığı skill bu.
+811 Bizim boğaz sahnesinde de tıpatıp aynı
+813 skilli denedim. Ekrandaki merceğe bakın.
+815 Merceğin içerisi efektin açık olduğu
+818 versiyonu, merceğin dışarısı da kapalı
+820 olduğu versiyonu.
+821 Işığı ve lensi değiştirince aynı
+823 sahnenin havası da bayağı değişmiş
+824 oluyor. Bir de Gaussian Splatlight diye
+826 bir repo var. Örneğin bir oyun
+828 yapıyorsunuz, şöyle bir kapıdan geçip
+830 başka bir sahneye çıkıyorsunuz diyelim.
+831 Opus daha çok neon tarzı bir sahne
+833 oluşturdu. Astra da biraz daha Japon
+835 kültürü tarzı bir şey oluşturdu.
+837 Arkadaşlar bakın böyle Three.js
+838 sahneleri üretmek için tek yapmanız
+840 gereken şey şu. Aklınızdaki fikri
+842 söyleyip bunu Three.js ile yap demeniz.
+844 Peki biz neden bunun için motor kurduk o
+846 zaman? Hem bulduğumuz örnekleri referans
+849 olarak kullanabiliyoruz hem ürettiğim
+851 her şey bir yerde birikiyor. O O ikinci
+853 beyni Three.js motoru kurdum. Önce
+855 beynimi güncelle diyorsunuz, ondan sonra
+857 Three.js motorunu kur diyorsunuz. Cloud
+859 kod, antigravity ve codex'le çalışıyor.
+862 Mantığı da şu. Örneğin bir araba
+864 üretmiştik ya, bir kere oluşturduk,
+866 kütüphaneye attık. Şimdi aynı arabayı
+868 alıp bambaşka bir yolda
+869 kullanabiliyoruz. Hem daha tutarlı
+871 oluyor çünkü aynı varlığı kullanıyoruz
+873 sürekli. Hem de tekrar üretmediğimiz
+875 için çok daha az token harcıyoruz.
+877 Önümüzdeki birkaç ay içinde bence
+879 Three.js kullanımı ciddi anlamda
+881 patlayacak. Özellikle modeller bu alanda
+883 ilerledikçe YouTube'da, Instagram'da,
+886 TikTok'ta bu tarz içerikleri daha fazla
+888 göreceğiz. Oyunlarda da aynı şekilde
+890 bence. Peki benim yaptığım testlerde
+892 sonucu en çok ne değiştirdi?
+894 Söyleyeyim, modele bir referans vermek.
+896 Yani yaptığı işi o referansla
+898 karşılaştırıp bir tur daha iyileştirmesi
+900 için yollarsanız çok daha kaliteli
+902 sonuçlar alıyor. Sümela Manastırı'nda
+904 görmüşsünüzdür. Benim bu videoda
+906 anlatacaklarım bu kadardı arkadaşlar.
+908 Eğer ikinci beyni merak ediyorsanız
+910 linki açıklamada. Bir sahne seçin,
+912 kendiniz deneyin. Kurcaladıkça devamı
+915 geliyor zaten. Umarım video hoşunuza
+917 gitmiştir. En çok hangisini beğendiniz?
+919 Onu da yorumlara yazabilirsiniz. Bir
+920 sonraki videoda görüşmek üzere hoşça
+922 kalın.
