@@ -4947,5 +4947,12 @@
     "verbatim": "Ya o $200 hemen biter zaten. O yüzden önerini kabul ediyorum yani. Bittiği zaman normal abonelikten devam etsin.",
     "conditions": "Nothing is bought and automatic reload stays off.",
     "where": "work/jobs/20261117-temel/stage-1/FABLE-BY-CREDIT.md; tools/scripts/ops/dxb-fable-credit"
+  },
+  "foundation-carries-every-kind-of-work-four-gaps-into-the-plan-and-a-software-trial-2026-12-17": {
+    "date": "2026-12-17",
+    "what": "Four things the foundation's plan gave to nobody enter it, each with an owner and a place: delivering a client's software on the client's own machines; jobs of one large project that wait for one another; when the holding's own job, without a client, is finished; when a job closes if the client asks for a correction after the delivery. And stage 1's trial gets, beside the web site, a small software job, once for a client and once for the holding itself.",
+    "verbatim": "Holdingin bütün tamamına göre bu tasarımlar, mimari, düzen vesaire her şey yapılmadı mı? … Yani bütün temel bittikten sonra. Yine sorun oluşacak mı? … Tamam. Kime söyleyeceksin bunu? Kim yapacak? Astra'ya mı?",
+    "conditions": "His 'Tamam' answers the question 'Dördünü plana ekletip denemeyi koyduralım mı? Önerim evet.' Now they are written into the plan; each is built when its turn comes. The foundation is not built anew.",
+    "where": "work/jobs/20261217-temel-her-ise-uyar-mi/REPORT.md; work/jobs/20261117-temel/PLAN.md; work/jobs/20261117-temel/stage-1/BUILD.md"
   }
 }
