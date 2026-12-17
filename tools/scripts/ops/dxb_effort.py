@@ -39,7 +39,11 @@ _HYPOTHETICAL = re.compile(
     r"eger|varsay\w*|dersem|desem|deseydim|dedigimde|ne demek|ne olur)\b"
 )
 _EXAMPLE = re.compile(r"\b(?:example|ornek|ornegin|mesela)\b")
-_REPORTED = re.compile(r"\b(?:dedi\w*|diyor\w*|soyledi\w*|soyluyor\w*|demisti\w*|said|told)\b")
+_REPORTED = re.compile(r"\b(?:dedi\w*|diyor\w*|diye|soyledi\w*|soyluyor\w*|demis\w*|said|told)\b")
+_OTHER_SEAT = re.compile(
+    r"\b(?:yardimci\w*|calisan\w*|ajan\w*|ekib\w*|ekip\w*|isci\w*|yazar\w*|denetci\w*|"
+    r"workers?|helpers?|(?:sub)?agents?|writers?|auditors?|team|opus|fable|sol)\b"
+)
 _DESIGN = re.compile(
     r"\b(?:mimari\w*|architectur\w*|design\w*|tasarla\w*|tasarim\w*|planla\w*|planning|"
     r"plan (?:yap|hazirla|cikar|olustur|konus\w*|the|a|an)|"
@@ -86,9 +90,25 @@ def _affirmative(match):
 
 
 def choose(prompt: str, *, leading: bool = False) -> str:
+    return selection(prompt, leading=leading)[0]
+
+
+def _direct_request(request, punctuated):
+    """Keep negations across commas but distinguish the addressee of each command."""
+    before = request.string[max(0, request.start() - 96):request.start()]
+    after = punctuated[request.end():request.end() + 96]
+    if _REPORTED.match(after.lstrip(", ")):
+        return False
+    subject = re.split(r"\b(?:ve|and|ama|but|sen)\b", before)[-1]
+    target = re.split(r",|\b(?:ve|and|ama|but|to review|to check)\b", after, maxsplit=1)[0]
+    context = subject + " " + target
+    return _affirmative(request) and not _REPORTED.search(context) and not _OTHER_SEAT.search(context)
+
+
+def selection(prompt: str, *, leading: bool = False) -> tuple[str, bool]:
     """Classify a task, ignoring quoted examples and incidental names of levels."""
     if re.match(r"^\s*warm_ping\b", prompt, re.I):
-        return "low"
+        return "low", False
     plain = _QUOTED.sub(" ", prompt).lower().translate(str.maketrans("ıçğöşü", "icgosu", "\u0307"))
     sentences = []
     takeover = manage = writing = continuing = False
@@ -97,19 +117,20 @@ def choose(prompt: str, *, leading: bool = False) -> str:
     for part in parts:
         # Preserve dictated task boundaries without breaking "Low, please".
         clauses = [re.sub(r"[^a-z0-9]+", " ", item).strip() for item in part.split(",")]
-        phrase = " ".join(filter(None, clauses))
+        punctuated = ",".join(filter(None, clauses))
         # Turkish voice input also transcribes X-High as "x hayli" or "X-Hide'e".
-        phrase = re.sub(r"\b(?:(?:x|extra) high|x hayli|x hide(?= e dusun))\b", "xhigh", phrase)
+        punctuated = re.sub(r"\b(?:(?:x|extra) high|x hayli|x hide(?= e dusun))\b", "xhigh", punctuated)
+        phrase = punctuated.replace(",", " ")
         if not phrase or _HYPOTHETICAL.search(phrase):
             continue
         if len(parts) == 1 and (bare := re.fullmatch(_LEVEL + r"(?: please| lutfen)?", phrase)):
-            return bare[1]
+            return bare[1], True
         sentences.extend(filter(None, clauses))
         # A spoken filler can introduce a direct level, never a transfer.
         example = _EXAMPLE.search(phrase)
-        if not example or (example[0] in ("mesela", "ornegin") and not _REPORTED.search(phrase)):
+        if not example or example[0] in ("mesela", "ornegin"):
             for request in _REQUEST.finditer(phrase):
-                if _affirmative(request):
+                if _direct_request(request, punctuated):
                     requested = request[1] or request[2]
         if example:
             continue
@@ -121,9 +142,13 @@ def choose(prompt: str, *, leading: bool = False) -> str:
             writing |= any(_affirmative(m) for m in _WRITE_CODE.finditer(phrase))
             continuing |= any(_affirmative(m) for m in _CONTINUE.finditer(phrase))
     if requested:
-        return requested
+        return requested, True
     if takeover:
-        return "xhigh"
+        return "xhigh", False
+    return _inferred(sentences, leading, manage, continuing, writing), False
+
+
+def _inferred(sentences, leading, manage, continuing, writing):
     text = " ".join(sentences)
     if len(text) < 80 and re.fullmatch(r"(?:(?:hi|hey|hello|merhaba|selam|gunaydin|iyi aksamlar|"
                     r"nasilsin|thanks|tesekkurler|sag ol|tamam|tmm|ok|astra|codex) *)+", text):
@@ -159,7 +184,7 @@ def choose(prompt: str, *, leading: bool = False) -> str:
     return "xhigh" if leading else "medium"
 
 
-def _update(session_id, turn_id, effort, deadline):
+def _update(session_id, turn_id, effort, deadline, cwd, explicit):
     from websockets.sync.client import unix_connect
 
     def remaining():
@@ -189,14 +214,30 @@ def _update(session_id, turn_id, effort, deadline):
         })
         remaining()
         ws.send(json.dumps({"method": "initialized", "params": {}}))
-        result = rpc(2, "turn/settings/update", {
+        # Ownership is not established yet on a fresh handover. Read the actual seat,
+        # then bind the decision to the live turn without retrieving its messages.
+        thread = rpc(2, "thread/read", {"threadId": session_id, "includeTurns": False})["thread"]
+        selected = thread["reasoningEffort"]
+        if (thread["id"] != session_id or thread["status"]["type"] != "active"
+                or thread["model"] != "gpt-6.3-astra" or thread["parentThreadId"] or thread["agentRole"]
+                or not Path(thread["cwd"]).is_absolute() or Path(thread["cwd"]).resolve() != Path(cwd).resolve()
+                or selected not in (*_LEVELS, "max", "ultra", "persistent")):
+            return False
+        turn, = rpc(3, "thread/turns/list", {
+            "threadId": session_id, "limit": 1, "sortDirection": "desc", "itemsView": "notLoaded",
+        })["data"]
+        if turn["id"] != turn_id or turn["status"] != "inProgress":
+            return False
+        if selected == "persistent" and not explicit:
+            return None
+        result = rpc(4, "turn/settings/update", {
             "threadId": session_id, "turnId": turn_id, "effort": effort,
         })
         return result.get("status") == "applied"
 
 
-def apply_turn(session_id: str, turn_id: str, effort: str) -> bool:
-    """Bound even a stalled socket write or close. Never retry against another turn."""
+def apply_turn(session_id: str, turn_id: str, effort: str, *, cwd=".", explicit=False) -> bool | None:
+    """True for an applied request, None for verified Persistent left intact, False if unconfirmed."""
     if effort not in _LEVELS or not all(isinstance(s, str) and _UUID.fullmatch(s) for s in (session_id, turn_id)):
         return False
     deadline = time.monotonic() + _TIMEOUT
@@ -205,7 +246,7 @@ def apply_turn(session_id: str, turn_id: str, effort: str) -> bool:
     def attempt():
         nonlocal applied
         try:
-            applied = _update(session_id, turn_id, effort, deadline)
+            applied = _update(session_id, turn_id, effort, deadline, cwd, explicit)
         except Exception:
             pass
 

@@ -11,10 +11,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/ops"))
 import dxb_effort as effort
-
-
-THREAD = "12345678-1234-1234-1234-123456789abc"
-TURN = "abcdefab-1234-1234-1234-123456789abc"
+from dxb_effort_persistent_cases import PersistentCases, THREAD, TURN
 
 
 class Routing(unittest.TestCase):
@@ -209,26 +206,17 @@ class Routing(unittest.TestCase):
                     self.assertEqual(expected, effort.choose(prompt))
 
 
-class Protocol(unittest.TestCase):
-    def setUp(self):
-        mocked = patch("websockets.sync.client.unix_connect")
-        self.addCleanup(mocked.stop)
-        self.connect = mocked.start()
-        self.ws = self.connect.return_value.__enter__.return_value
-
+class Protocol(PersistentCases, unittest.TestCase):
     @patch.dict(os.environ, {"DXB_ASTRA_INTERACTIVE": "1"})
     def test_private_socket_only(self):
-        self.ws.recv.side_effect = ['{"id":1,"result":{}}', '{"id":2,"result":{"status":"applied"}}']
+        self.replies()
         self.assertTrue(effort.apply_turn(THREAD, TURN, "high"))
         self.assertEqual((f"/run/user/{os.getuid()}/dxb-astra/interactive.sock",),
                          self.connect.call_args.args)
 
     @patch.dict(os.environ, {"DXB_ASTRA_INTERACTIVE": ""})
     def test_applied(self):
-        self.ws.recv.side_effect = [
-            '{"method":"notice"}', '{"id":1,"result":{}}', '{"id":8,"result":{}}',
-            '{"id":2,"result":{"status":"applied"}}',
-        ]
+        self.replies('{"method":"notice"}', '{"id":8,"result":{}}')
         self.assertTrue(effort.apply_turn(THREAD, TURN, "high"))
         self.assertEqual((str(Path.home() / ".codex/app-server-control/app-server-control.sock"),),
                          self.connect.call_args.args)
@@ -237,10 +225,14 @@ class Protocol(unittest.TestCase):
         for call in self.ws.recv.call_args_list:
             self.assertLessEqual(call.kwargs["timeout"], 1)
         sent = [json.loads(c.args[0]) for c in self.ws.send.call_args_list]
-        self.assertEqual(["initialize", "initialized", "turn/settings/update"], [m["method"] for m in sent])
+        self.assertEqual(["initialize", "initialized", "thread/read", "thread/turns/list", "turn/settings/update"],
+                         [m["method"] for m in sent])
         self.assertIs(sent[0]["params"]["capabilities"]["experimentalApi"], True)
         self.assertNotIn("id", sent[1])
-        self.assertEqual({"threadId": THREAD, "turnId": TURN, "effort": "high"}, sent[2]["params"])
+        self.assertEqual({"threadId": THREAD, "includeTurns": False}, sent[2]["params"])
+        self.assertEqual({"threadId": THREAD, "limit": 1, "sortDirection": "desc", "itemsView": "notLoaded"},
+                         sent[3]["params"])
+        self.assertEqual({"threadId": THREAD, "turnId": TURN, "effort": "high"}, sent[4]["params"])
 
     def test_invalid_args_never_connect(self):
         for bad in (None, 42, "not-a-uuid", THREAD + "\n", TURN.replace("-", ""), "{" + TURN + "}"):
@@ -255,8 +247,16 @@ class Protocol(unittest.TestCase):
                       '{"id":2,"result":{"applied":true}}', 'invalid', TimeoutError()):
             self.ws.recv.side_effect = ['{"id":1,"result":{}}', reply]
             self.assertFalse(effort.apply_turn(THREAD, TURN, "low"))
+            self.assertEqual([], self.updates())
         self.connect.side_effect = FileNotFoundError()
         self.assertFalse(effort.apply_turn(THREAD, TURN, "low"))
+
+    def test_update_failure_after_verified_read(self):
+        for reply in ('{"id":4,"result":{"status":"targetUnavailable"}}', '{"id":4,"error":{}}',
+                      '{"id":4,"result":{"applied":true}}', 'invalid', TimeoutError()):
+            self.replies(update=reply)
+            self.assertFalse(effort.apply_turn(THREAD, TURN, "low"))
+            self.assertEqual(["low"], self.updates())
 
     def test_initialize_failure_stops_before_update(self):
         self.ws.recv.return_value = '{"id":1,"error":{}}'

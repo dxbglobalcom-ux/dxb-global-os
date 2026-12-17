@@ -47,10 +47,13 @@ COMMIT the fixes → TELL him in a few lines (§6) → STATE, when nothing is le
 ```
 
 **The stage table, in every session** <!-- CEO-OK: stage-table-shown-first-in-every-piece-2026-12-16 --> <!-- CEO-OK: stage-table-in-every-session-who-does-what-2026-12-17 -->:
-the session's first report on a job — a successor's too — and each one after a stage changes opens with a short
-table in his language, always in this form, the level a column of its own <!-- CEO-OK: stage-table-names-model-and-level-every-session-2026-12-17 -->:
-`| Aşama | Kim | Seviye | Ne yapıyor | Durum |`. Kim is the model by name; Seviye is medium, high, xhigh or max, one for each model in the row;
-Durum is done, running now or next. A table without its level is not sent. He does not have to ask for it.
+Report the work he commissioned. For the holding, show only the stages of the system being built.
+Session settings, handover mechanics and routine updates do not count as stages. Answer questions directly.
+The first job report, a successor's report and a change of stage open with a short table in his language,
+the level a column of its own <!-- CEO-OK: stage-table-names-model-and-level-every-session-2026-12-17 -->:
+`| Aşama | Kim | Seviye | Ne yapıyor | Durum |`. Kim names the model. Seviye gives the actual level of each
+model in order (low, medium, high, xhigh, max or Persistent). Durum gives the result, current work or next step.
+A table without its level is not sent. He does not have to ask for it.
 
 **What reaches him as a question:** starting a job, its plan (once), money out, a contract, an identity
 step, the Islamic boundaries, a discovery that would change the scope he approved, the architecture or

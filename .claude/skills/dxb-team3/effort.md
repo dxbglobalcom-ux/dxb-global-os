@@ -22,8 +22,10 @@ The session sets its own level by the course of the talk and the work; he does n
 
 His word on the level overrides: "bunu high'da düşün" is done.
 
-**Codex.** The workstation's project hook requests a level for the active turn only. It can affect
-subsequent model steps, not the first request already submitted. A skill file alone does not set it.
+**Codex.** Keep a lead's selected Persistent effort through automatic routing, including its first
+message and a reconnect. An explicit level request for the current turn takes precedence. Give
+each worker its own level. On ordinary turns the project hook can request a change for later
+steps of that turn only. A request alone does not establish which level a step used.
 Use judgement before substantial work. If the hook is missing or the task changes, choose a separate
 hand at the required level and verify the result. The takeover roles are in `continuity.md`.
 

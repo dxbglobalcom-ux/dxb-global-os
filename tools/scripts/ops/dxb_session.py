@@ -16,7 +16,7 @@ import time
 from dxb_continuity import Conflict, Registry, ROOT, identity
 from dxb_context_usage import thread_usage
 from dxb_project_memory import project_references
-from dxb_effort import apply_turn, choose
+from dxb_effort import apply_turn, selection
 from dxb_recall import suggestions
 from dxb_standby import fable_prompt, wake_standby
 
@@ -241,10 +241,13 @@ def handle(client, data, registry):
             offered = any(v["phase"] == "offered" for v in jobs)
         except REGISTRY_ERRORS:
             active, offered, unavailable = [], False, True
-        level = choose(prompt, leading=any(v["lane"] != "regular" for v in active))
-        applied = apply_turn(sid, data.get("turn_id"), level)
-        context = [f"Task effort {level}. " + ("Requested for subsequent model steps only." if applied else
-                   "No runtime change confirmed. Use a matching writing or reasoning hand for substantial work.")]
+        level, explicit = selection(prompt, leading=any(v["lane"] != "regular" for v in active))
+        applied = apply_turn(sid, data.get("turn_id"), level, cwd=data["cwd"], explicit=explicit)
+        if applied is None:
+            context = ["Selected effort persistent. No automatic change requested."]
+        else:
+            context = [f"Task effort {level}. " + ("Requested for subsequent model steps only." if applied else
+                       "No runtime change confirmed. Use a matching writing or reasoning hand for substantial work.")]
         if prompt.lstrip().startswith("WARM_PING"):
             if (turn := turn_key(data)) and RUNTIME.is_dir():
                 (RUNTIME / f"{sid}.handover-stop").write_text(turn)

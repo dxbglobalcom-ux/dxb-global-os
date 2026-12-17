@@ -41,6 +41,9 @@ terminal without `resume`. Use `resume UUID` only to reconnect to the same conte
    records and evidence, report what it inherits and wait for ownership. After review it runs
    `~/.local/bin/dxb-astra-handoff receipt SOURCE_UUID --sha256 HASH --checked`. The sender
    verifies `~/.local/bin/dxb-astra-handoff status` against that exact recipient and its reply.
+   Check the assigned lead effort on the exact new thread, including after any reconnect.
+   For a Persistent lead verify the initial prompt kept that choice and the first stage
+   table reports it. Check the routed turn as well as the saved selection.
    A receipt records review only. For a transfer of work, use the ready, offer and accept
    sequence in continuity.md with the actual lane. If the job has no registration, the
    sender claims its resources first and records the last result and next step. The sender

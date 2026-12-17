@@ -3,8 +3,8 @@
 
 The CEO's rule of 2026-12-17 (~/.claude/CLAUDE.md, "Every table of a job's stages names the level"):
     | Aşama | Kim | Seviye | Ne yapıyor | Durum |
-Kim is the model by name; Seviye is medium, high, xhigh or max. The rule was written and still slipped the
-same day, so it is checked here. Only the reply that ends a turn is read. A wrong table is sent back at most
+Kim names the model. Seviye is low, medium, high, xhigh, max or persistent. The rule was written and still
+slipped the same day. Only the reply that ends a turn is read. A wrong table is sent back at most
 twice in a row, so a session can never be caught in a loop; any error in this file lets the reply through.
 Test: tools/tests/hooks/dxb-table-gate.test.py in the holding's repository.
 """
@@ -16,7 +16,7 @@ import tempfile
 
 FORM = "| Aşama | Kim | Seviye | Ne yapıyor | Durum |"
 MODEL = re.compile(r"\b(fable|opus|sonnet|haiku|astra|sol|gpt|gemini|codex)\b", re.I)
-LEVEL = re.compile(r"\b(low|medium|high|xhigh|max)\b", re.I)
+LEVEL = re.compile(r"\b(low|medium|high|xhigh|max|persistent)\b", re.I)
 HIM = re.compile(r"\b(siz|sizin|muhittin|ceo)\b", re.I)
 MAX_RETURNS = 2
 
@@ -86,7 +86,7 @@ def main():
         f.write(str(count + 1))
     print(json.dumps({"decision": "block", "reason": (
         "The stage table is not in the CEO's form (his rule, 2026-12-17): " + "; ".join(found[:6]) + ". "
-        f"Send the table again, whole, as {FORM} — Kim the model by name, Seviye medium, high, xhigh or max for "
+        f"Send the table again, whole, as {FORM} — Kim the model by name, Seviye low, medium, high, xhigh, max or persistent for "
         "each model in the row. Take the levels from what really ran; do not guess. Send only the corrected table "
         "under one short line to him, without repeating the rest of the report.")}, ensure_ascii=False))
 

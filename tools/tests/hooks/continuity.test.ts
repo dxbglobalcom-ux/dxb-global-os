@@ -12,6 +12,10 @@ for (const part of ["continuity", "recall", "effort", "project-memory"]) {
   }, 15_000);
 }
 
+it("checks stage levels against the gate in the checkout", () => {
+  execFileSync("python3", ["-B", "tools/tests/hooks/dxb-table-gate.test.py", "--source"], { stdio: "pipe" });
+}, 15_000);
+
 it("looks up jobs through stdin without forwarding prompts or notes", () => {
   const home = mkdtempSync(join(tmpdir(), "dxb-recall-"));
   const options = { env: { HOME: home, PATH: process.env.PATH, CODEX_THREAD_ID: randomUUID() },
