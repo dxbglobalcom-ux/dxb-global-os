@@ -1,0 +1,3236 @@
+tree=/home/dxb/dxb-p26-red
+e573c2f42761a91199b3dc7773c7b8b696243e51
+ M foundation/chain/package.json
+ M foundation/tests/package.json
+ M foundation/tsconfig.json
+?? foundation/engine/
+?? foundation/store/
+?? foundation/tests/artifacts/
+?? foundation/tests/store/
+
+ RUN  v3.2.6 /home/dxb/dxb-p26-red/foundation/tests
+
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 29.0 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.2 s
+ ❯ artifacts/tables-upgrade-on-a-fresh-instance.test.ts (1 test | 1 failed) 31207ms
+   × piece 26 — the twenty-second file over standing rows > T 0022 refuses both orphan waits and both live gates, locks in order, keeps the desk and bears a client job 29681ms
+     → ENOENT: no such file or directory, copyfile '/home/dxb/dxb-p26-red/db/schema/0022-what-a-job-makes.sql' -> '/tmp/artifact-upgrade-rTGQ8D/schema/0022-what-a-job-makes.sql'
+ ❯ artifacts/without-the-bench.test.ts (6 tests | 1 failed) 517ms
+   ✓ piece 26 — the chain files > L Empty and incomplete sets fail, all seven event words are required once 31ms
+   ✓ piece 26 — the chain files > L Only each table's writer makes rows, including CTE, COPY, MERGE and quoted SQL  302ms
+   ✓ piece 26 — the chain files > L One answer writer and four callers, direct and delegated writes 11ms
+   ✓ piece 26 — the chain files > L Each retained line and name is inspected, the job is locked before the run 19ms
+   ✓ piece 26 — the chain files > L His right is read anew after the last lock, approval facts in one reading after the job 9ms
+   × piece 26 — the chain files > L The real chain has its files, writers, locks and seven words 144ms
+     → expected { Object (missing, issues) } to deeply equal { missing: [], issues: [] }
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.3 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.8 s
+ ❯ artifacts/foreign-on-a-fresh-instance.test.ts (6 tests | 2 failed) 34918ms
+   ✓ piece 26 — another service opens the run > Fresh instance  28818ms
+   ✓ piece 26 — another service opens the run > Real chain and four logins  978ms
+   ✓ piece 26 — another service opens the run > B His own sign-in reaches the data service  3098ms
+   × piece 26 — another service opens the run > Q8 Another service is refused before waiting on the job 119ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — another service opens the run > V14 Another opener is refused before the held job and after the privacy check 106ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   ✓ piece 26 — another service opens the run > Instance down  1586ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.4 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.8 s
+ ❯ artifacts/versions-on-a-fresh-instance.test.ts (28 tests | 24 failed) 37581ms
+   ✓ piece 26 — the bytes, their makers and their checks > Fresh instance  29080ms
+   ✓ piece 26 — the bytes, their makers and their checks > Real chain and four logins  980ms
+   ✓ piece 26 — the bytes, their makers and their checks > B His own sign-in reaches the data service  3158ms
+   × piece 26 — the bytes, their makers and their checks > V1 Byte order, empty files, exact path, count and sum limits 120ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the bytes, their makers and their checks > V2 One malformed list or path refuses the entire hand-in 115ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the bytes, their makers and their checks > V2b A malformed 600001-byte list is refused (parse order untested) 123ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the bytes, their makers and their checks > V3 Slug, base, line and private markers in each field 110ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the bytes, their makers and their checks > V4 Open, broken, ready, retried and overtaken versions retain their numbers 110ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the bytes, their makers and their checks > V5 A later success without that name releases it / broken 106ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the bytes, their makers and their checks > V5 A later success without that name releases it / done 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the bytes, their makers and their checks > V5 A later success without that name releases it / lost 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the bytes, their makers and their checks > V6 Taking back the latest restores the previous one and its own part can mend it 108ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the bytes, their makers and their checks > V7 Put replay compares each argument even after the run and job end 108ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the bytes, their makers and their checks > V8 Twin desks keep the same names and numbers local to each client 104ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the bytes, their makers and their checks > C1 A word is bound to the run and version, even after delivery 101ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the bytes, their makers and their checks > C2 Shape before privacy, checker before lookup, force before maker 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the bytes, their makers and their checks > C3 A standing failure wins, until retaken / fail first 101ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the bytes, their makers and their checks > C3 A standing failure wins, until retaken / pass first 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the bytes, their makers and their checks > C4 A broken pass never counts and a later check names only its own version 104ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the bytes, their makers and their checks > C5 A tool may measure the open version and an older one, its record is fixed 102ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the bytes, their makers and their checks > C8 A maker of a broken version cannot check a finished replacement 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the bytes, their makers and their checks > V9 The worker doors require a principal and READ COMMITTED, after shape 112ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the bytes, their makers and their checks > V10 A suspended, ended or previous-life run cannot read or act 109ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the bytes, their makers and their checks > V11 A cancelled job closes every worker door to the still open run 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the bytes, their makers and their checks > V12 Screening, planning, checking, walking and making have distinct rights 92ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the bytes, their makers and their checks > V13 A fault after each new row or event leaves no hand-in, check or call 103ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the bytes, their makers and their checks > V21 Nonpositive version numbers never select a row 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   ✓ piece 26 — the bytes, their makers and their checks > Instance down  1586ms
+ ❯ artifacts/tables-on-a-fresh-instance.test.ts (14 tests | 11 failed) 32869ms
+   ✓ piece 26 — the rows and grants > Fresh instance  29299ms
+   ✓ piece 26 — the rows and grants > Real chain and four logins  1013ms
+   × piece 26 — the rows and grants > T Owned columns, generated fields, always-on guards and the seven events 44ms
+     → expected [ 'desk_inputs.entry:int4' ] to deeply equal [ 'approvals.approved:bool', …(72) ]
+   × piece 26 — the rows and grants > T Composite keys, restricted deletes, lookup indexes and partial event coverage 37ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the rows and grants > T Signatures, defaults, answer order and direct and inherited privileges 41ms
+     → expected [ …(13) ] to deeply equal [ …(24) ]
+   × piece 26 — the rows and grants > T Four real logins cannot read the tables or call a door without its grant 48ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the rows and grants > T Clean birth and the version's predecessor, run, number, maker and hash 98ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the rows and grants > T Check and verdict identities, versions, actors, words, levels and requests 96ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the rows and grants > T Questions, place, kind and offered version bind each choice 97ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the rows and grants > T Every approval member binds its question, deal, authority, source and use 98ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the rows and grants > T A desk place has one input, a tool's version and job are paired and fixed 96ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the rows and grants > T The owner cannot update, delete or truncate any of the seven records 42ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the rows and grants > T No new check answers unknown for any subset of nullable columns 33ms
+     → relation "os.artifacts" does not exist
+   ✓ piece 26 — the rows and grants > Instance down  1607ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.3 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ❯ artifacts/versions-racing-on-a-fresh-instance.test.ts (63 tests | 59 failed) 40747ms
+   ✓ piece 26 — the worker doors while another session acts > Fresh instance  28882ms
+   ✓ piece 26 — the worker doors while another session acts > Real chain and four logins  1005ms
+   ✓ piece 26 — the worker doors while another session acts > B His own sign-in reaches the data service  2994ms
+   × piece 26 — the worker doors while another session acts > V15 Two parts mend the same base / left commit 123ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V16 One hand-in repeated / left commit 108ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > C6 One check repeated / left commit 108ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V16 One hand-in changed / left commit 104ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > C6 One check changed / left commit 106ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V15 Two parts mend the same base / right commit 102ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V16 One hand-in repeated / right commit 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > C6 One check repeated / right commit 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V16 One hand-in changed / right commit 109ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > C6 One check changed / right commit 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V15 Two parts mend the same base / left rollback 107ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V16 One hand-in repeated / left rollback 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > C6 One check repeated / left rollback 107ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V16 One hand-in changed / left rollback 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > C6 One check changed / left rollback 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V15 Two parts mend the same base / right rollback 100ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V16 One hand-in repeated / right rollback 102ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > C6 One check repeated / right rollback 98ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V16 One hand-in changed / right rollback 102ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > C6 One check changed / right rollback 102ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V17 A waiting maker distinguishes an open rival from a finished one / commit 101ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > C7 A check sees a version taken back during the wait / commit 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > C9 A check precedes the competing take-back / commit 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > C10 Two tool starts retain separate measurements / left commit 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > C10 Two tool starts retain separate measurements / right commit 104ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V17 A waiting maker distinguishes an open rival from a finished one / rollback 102ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > C7 A check sees a version taken back during the wait / rollback 101ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > C9 A check precedes the competing take-back / rollback 102ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > C10 Two tool starts retain separate measurements / left rollback 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > C10 Two tool starts retain separate measurements / right rollback 102ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V18 Worker locks and fresh authority after each wait / put 97ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V19 Run end meets put / end commit 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V19 Run end meets put / end rollback 99ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V19 Run end meets put / worker commit 100ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V19 Run end meets put / worker rollback 99ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V18 Worker locks and fresh authority after each wait / check 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V19 Run end meets check / end commit 101ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V19 Run end meets check / end rollback 98ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V19 Run end meets check / worker commit 100ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V19 Run end meets check / worker rollback 101ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V18 Worker locks and fresh authority after each wait / list 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V19 Run end meets list / end commit 100ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V19 Run end meets list / end rollback 100ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V19 Run end meets list / worker commit 99ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V19 Run end meets list / worker rollback 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V18 Worker locks and fresh authority after each wait / open 100ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V19 Run end meets open / end commit 101ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V19 Run end meets open / end rollback 97ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V19 Run end meets open / worker commit 101ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V19 Run end meets open / worker rollback 100ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V18 Worker locks and fresh authority after each wait / tool 101ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V19 Run end meets tool / end commit 98ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V19 Run end meets tool / end rollback 102ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V19 Run end meets tool / worker commit 99ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V19 Run end meets tool / worker rollback 99ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V20 Reading a concurrent hand-in / list commit 125ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V20 Reading a concurrent hand-in / open commit 121ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V20 Reading a concurrent hand-in / list rollback 123ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — the worker doors while another session acts > V20 Reading a concurrent hand-in / open rollback 117ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   ✓ piece 26 — the worker doors while another session acts > Instance down  1519ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.3 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.8 s
+ ❯ artifacts/races-on-a-fresh-instance.test.ts (41 tests | 37 failed) 38286ms
+   ✓ piece 26 — races > Fresh instance  28580ms
+   ✓ piece 26 — races > Real chain and four logins  997ms
+   ✓ piece 26 — races > B His own sign-in reaches the data service  3088ms
+   × piece 26 — races > R1 The job precedes the run, the agent is read after either wait 127ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R2 Questions compete / same / commit / reverse false 109ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R2 Questions compete / order / commit / reverse false 108ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R2 Questions compete / gate / commit / reverse false 106ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R3 End and question / commit / end first false 104ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R4 A version retaken while asking / commit / change first false 104ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R2 Questions compete / same / commit / reverse true 106ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R2 Questions compete / order / commit / reverse true 106ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R2 Questions compete / gate / commit / reverse true 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R3 End and question / commit / end first true 108ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R4 A version retaken while asking / commit / change first true 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R2 Questions compete / same / rollback / reverse false 102ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R2 Questions compete / order / rollback / reverse false 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R2 Questions compete / gate / rollback / reverse false 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R3 End and question / rollback / end first false 101ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R4 A version retaken while asking / rollback / change first false 102ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R2 Questions compete / same / rollback / reverse true 104ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R2 Questions compete / order / rollback / reverse true 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R2 Questions compete / gate / rollback / reverse true 100ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R3 End and question / rollback / end first true 101ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R4 A version retaken while asking / rollback / change first true 104ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R5 The merge must keep the answered version / choice / edit before finish / commit 101ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R5 The merge must keep the answered version / choice / edit after finish / commit 102ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R5 The merge must keep the answered version / choice / edit before finish / rollback 102ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R5 The merge must keep the answered version / choice / edit after finish / rollback 104ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R5 The merge must keep the answered version / approval / edit before finish / commit 100ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R5 The merge must keep the answered version / approval / edit after finish / commit 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R5 The merge must keep the answered version / approval / edit before finish / rollback 104ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R5 The merge must keep the answered version / approval / edit after finish / rollback 101ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R6 A newer unanswered question between sweep readings / choice / commit 100ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R7 A required tool withdrawn between sweep readings / choice / commit 104ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R6 A newer unanswered question between sweep readings / choice / rollback 110ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R7 A required tool withdrawn between sweep readings / choice / rollback 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R6 A newer unanswered question between sweep readings / approval / commit 99ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R7 A required tool withdrawn between sweep readings / approval / commit 104ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R6 A newer unanswered question between sweep readings / approval / rollback 102ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — races > R7 A required tool withdrawn between sweep readings / approval / rollback 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   ✓ piece 26 — races > Instance down  1547ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.4 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ❯ artifacts/answers-client-on-a-fresh-instance.test.ts (19 tests | 15 failed) 36488ms
+   ✓ piece 26 — the client’s words > Fresh instance  29002ms
+   ✓ piece 26 — the client’s words > Real chain and four logins  1006ms
+   ✓ piece 26 — the client’s words > B His own sign-in reaches the data service  3097ms
+   × piece 26 — the client’s words > K11 Change just one fact, restore it, then resume / authority 118ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the client’s words > K11 Change just one fact, restore it, then resume / use 111ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the client’s words > K11 Change just one fact, restore it, then resume / deal 105ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the client’s words > K11 Change just one fact, restore it, then resume / artifact 101ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the client’s words > K1 Only the sender changes, including either side of the authority interval 105ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the client’s words > K2 Use, deal, version and instant vary alone, then together in refusal order 105ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the client’s words > K3 Relationship starts one microsecond after the message 110ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the client’s words > K4 A client job with no birth cannot borrow a signed deal 100ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the client’s words > K5 A quick yes survives replay and the job ending, all arguments matter 101ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the client’s words > K6 One number on two sources, mirrored clients, only the offered job gets its answer 109ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the client’s words > K14 A later version of the same name inherits no approval 103ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the client’s words > K13 Latest answer for the version, separate answers for its two gates 103ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the client’s words > K7 A no resumes the job with no approval, an ended job takes no first answer 101ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the client’s words > K15 The data API denies approval to the CEO, a stranger and an anonymous caller 104ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — the client’s words > K8 Shape, isolation, private text, permissions and faults at every write 101ms
+     → relation "os.artifacts" does not exist
+   ✓ piece 26 — the client’s words > Instance down  1587ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.4 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ❯ artifacts/answers-his-on-a-fresh-instance.test.ts (16 tests | 12 failed) 36593ms
+   ✓ piece 26 — his choice and verdict > Fresh instance  29335ms
+   ✓ piece 26 — his choice and verdict > Real chain and four logins  996ms
+   ✓ piece 26 — his choice and verdict > B His own sign-in reaches the data service  3091ms
+   × piece 26 — his choice and verdict > H1 One answer, effect, event and wake / picked 128ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — his choice and verdict > H1 One answer, effect, event and wake / none 108ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — his choice and verdict > H2 Only an offered number of this question, no first choice after cancellation 106ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — his choice and verdict > H3 He can pick what he saw after its replacement, the twin stays untouched 107ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — his choice and verdict > H4 Each write including the alert can fail, the intact choice still resumes after repair 108ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — his choice and verdict > H5 A fresh request alone makes a new verdict, replay never becomes newest 110ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — his choice and verdict > H6 A delivered job takes a verdict without a desk entry, a neighbouring number is absent 109ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — his choice and verdict > H7 Verdict shape, private words and faults at every write 107ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — his choice and verdict > H8 Strangers, the service and forged claims / choice_decide 106ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — his choice and verdict > H9 Shape before repeatable read before private words / choice_decide 108ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — his choice and verdict > H8 Strangers, the service and forged claims / verdict_write 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — his choice and verdict > H9 Shape before repeatable read before private words / verdict_write 108ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   ✓ piece 26 — his choice and verdict > Instance down  1634ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.3 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ❯ artifacts/answers-races-on-a-fresh-instance.test.ts (70 tests | 66 failed) 42078ms
+   ✓ piece 26 — answers at once > Fresh instance  29217ms
+   ✓ piece 26 — answers at once > Real chain and four logins  1074ms
+   ✓ piece 26 — answers at once > B His own sign-in reaches the data service  3021ms
+   × piece 26 — answers at once > H13 One verdict request across two jobs / right commit 120ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > K12 One message key across two clients / right commit 113ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > H13 One verdict request across two jobs / left commit 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > K12 One message key across two clients / left commit 114ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > H13 One verdict request across two jobs / right rollback 102ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > K12 One message key across two clients / right rollback 113ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > H13 One verdict request across two jobs / left rollback 101ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > K12 One message key across two clients / left rollback 119ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > H10 Rebind at the observed wait / choice_decide asks commit 107ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H10 Rebind at the observed wait / choice_decide asks rollback 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H10 Rebind at the observed wait / choice_decide jobs commit 104ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H10 Rebind at the observed wait / choice_decide jobs rollback 106ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H10 Rebind at the observed wait / choice_decide principals commit 104ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H10 Rebind at the observed wait / choice_decide principals rollback 108ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H10 Rebind at the observed wait / verdict_write jobs commit 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H10 Rebind at the observed wait / verdict_write jobs rollback 104ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H10 Rebind at the observed wait / verdict_write principals commit 107ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H10 Rebind at the observed wait / verdict_write principals rollback 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H11 Two answers to one choice / pick again commit 104ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H11 Two answers to one choice / none again commit 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H11 Two answers to one choice / pick opposite commit 101ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H11 Two answers to one choice / none opposite commit 101ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H11 Two answers to one choice / pick again rollback 102ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H11 Two answers to one choice / none again rollback 102ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H11 Two answers to one choice / pick opposite rollback 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H11 Two answers to one choice / none opposite rollback 104ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H12 Two verdicts at once / left same commit 101ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H12 Two verdicts at once / right same commit 100ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H12 Two verdicts at once / left reuse commit 108ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H12 Two verdicts at once / right reuse commit 102ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H12 Two verdicts at once / left new commit 99ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H12 Two verdicts at once / right new commit 101ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H12 Two verdicts at once / left same rollback 104ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H12 Two verdicts at once / right same rollback 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H12 Two verdicts at once / left reuse rollback 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H12 Two verdicts at once / right reuse rollback 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H12 Two verdicts at once / left new rollback 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > H12 Two verdicts at once / right new rollback 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — answers at once > K9 Recheck after the observed wait / authority message_sources commit 102ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K9 Recheck after the observed wait / use message_sources commit 103ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K9 Recheck after the observed wait / authority message_sources rollback 103ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K9 Recheck after the observed wait / use message_sources rollback 105ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K9 Recheck after the observed wait / authority asks commit 106ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K9 Recheck after the observed wait / use asks commit 98ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K9 Recheck after the observed wait / authority asks rollback 103ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K9 Recheck after the observed wait / use asks rollback 104ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K9 Recheck after the observed wait / authority jobs commit 111ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K9 Recheck after the observed wait / use jobs commit 102ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K9 Recheck after the observed wait / authority jobs rollback 108ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K9 Recheck after the observed wait / use jobs rollback 103ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K10 Two messages for one question / yes repeat commit 100ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K10 Two messages for one question / yes change commit 102ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K10 Two messages for one question / yes second commit 102ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K10 Two messages for one question / yes other source commit 101ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K10 Two messages for one question / no repeat commit 108ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K10 Two messages for one question / no change commit 103ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K10 Two messages for one question / no second commit 108ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K10 Two messages for one question / no other source commit 103ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K10 Two messages for one question / yes repeat rollback 102ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K10 Two messages for one question / yes change rollback 102ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K10 Two messages for one question / yes second rollback 97ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K10 Two messages for one question / yes other source rollback 104ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K10 Two messages for one question / no repeat rollback 109ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K10 Two messages for one question / no change rollback 104ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K10 Two messages for one question / no second rollback 103ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — answers at once > K10 Two messages for one question / no other source rollback 108ms
+     → relation "os.artifacts" does not exist
+   ✓ piece 26 — answers at once > Instance down  1646ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.3 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ❯ artifacts/questions-on-a-fresh-instance.test.ts (16 tests | 12 failed) 35799ms
+   ✓ piece 26 — questions > Fresh instance  28729ms
+   ✓ piece 26 — questions > Real chain and four logins  1035ms
+   ✓ piece 26 — questions > B His own sign-in reaches the data service  2974ms
+   × piece 26 — questions > Q1 Shape before isolation before text before the run, ten places in caller order 121ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — questions > Q2 Absent before stale, broken and superseded refused, another job cannot lend a number 106ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — questions > Q3 The run must be current and its agent active 106ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — questions > Q4 One wait, exact replay through both ends, unfinished work may finish / choice 102ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — questions > Q5 The question, answer and restored tool are all necessary / choice 109ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — questions > Q6 Neither resume path accepts a wait with no question / choice 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — questions > Q7 A fault after each question write leaves the job at work / choice 100ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — questions > Q4 One wait, exact replay through both ends, unfinished work may finish / approval 112ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — questions > Q5 The question, answer and restored tool are all necessary / approval 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — questions > Q6 Neither resume path accepts a wait with no question / approval 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — questions > Q7 A fault after each question write leaves the job at work / approval 101ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — questions > Q9 A taken-back screen waits for the choice before asking again 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   ✓ piece 26 — questions > Instance down  1566ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.8 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.4 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.8 s
+ ❯ artifacts/letters-on-a-fresh-instance.test.ts (11 tests | 6 failed) 36474ms
+   ✓ piece 26 — letters > Fresh instance  29423ms
+   ✓ piece 26 — letters > Real chain and four logins  1063ms
+   ✓ piece 26 — letters > B His own sign-in reaches the data service  3362ms
+   × piece 26 — letters > D6 Four voices in event order despite reversed clocks, client text confined to its row 153ms
+     → expected { answers: [ { …(4) } ], more: +0 } to deeply equal { answers: [ { …(5) } ], more: +0 }
+   × piece 26 — letters > D7 Stop at the first overflow, keep an oversized newest verdict whole 118ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — letters > D9 Two verdicts measured in characters / 8000 118ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — letters > D9 Two verdicts measured in characters / 8001 112ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — letters > D10 A refused screening adds nothing to the verdict already on the desk 106ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   ✓ piece 26 — letters > D10b A direct screening refusal leaves no answer 158ms
+   × piece 26 — letters > D8 None and a client refusal still reach both desks without the private reason 107ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   ✓ piece 26 — letters > Instance down  1534ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.3 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ❯ artifacts/inputs-on-a-fresh-instance.test.ts (10 tests | 5 failed) 35636ms
+   ✓ piece 26 — inputs > Fresh instance  29180ms
+   ✓ piece 26 — inputs > Real chain and four logins  1041ms
+   ✓ piece 26 — inputs > B His own sign-in reaches the data service  2988ms
+   × piece 26 — inputs > D1 Exactly one kind per position and all four lists compared on replay 118ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   ✓ piece 26 — inputs > D2 Old callers omit the list and keep their entry inputs 132ms
+   × piece 26 — inputs > D3 Only the picked predecessor survives replacement as an input 101ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — inputs > D11 Missing inputs precede stale ones across entries and versions in either order 106ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — inputs > D4 No successor and no substitute from a neighbouring job 102ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — inputs > D5 Twenty versions at 20000, thirteen lines and one notice cost 18756 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   ✓ piece 26 — inputs > Instance down  1535ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.4 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.7 s
+ ❯ artifacts/gates-on-a-fresh-instance.test.ts (21 tests | 17 failed) 36654ms
+   ✓ piece 26 — gates > Fresh instance  28918ms
+   ✓ piece 26 — gates > Real chain and four logins  1031ms
+   ✓ piece 26 — gates > B His own sign-in reaches the data service  3080ms
+   × piece 26 — gates > A7 A gate born with its type, a new question replaces its earlier yes / choice 128ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — gates > A1 No dependent on any lane before the answer or after a negative / choice 107ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — gates > A2 Lost before the answer, one question survives / choice 104ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — gates > A2 Lost after the answer, one question survives / choice 102ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — gates > A3 Two gates of one kind have independent answers / choice 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — gates > A8 A fault after each write sending the gate back to ready or waiting / choice 103ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — gates > A4 Only the owner seat and work kind, no silent end / choice 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — gates > A7 A gate born with its type, a new question replaces its earlier yes / approval 114ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — gates > A1 No dependent on any lane before the answer or after a negative / approval 104ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — gates > A2 Lost before the answer, one question survives / approval 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — gates > A2 Lost after the answer, one question survives / approval 104ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — gates > A3 Two gates of one kind have independent answers / approval 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — gates > A8 A fault after each write sending the gate back to ready or waiting / approval 105ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — gates > A4 Only the owner seat and work kind, no silent end / approval 108ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — gates > A5 An internal job cannot be born with a client gate 65ms
+     → relation "os.artifacts" does not exist
+   × piece 26 — gates > A6 Only the current merge instructions count / 2 101ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — gates > A6 Only the current merge instructions count / 1,2 110ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   ✓ piece 26 — gates > Instance down  1597ms
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 1.4 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+[bench] his sign-in and the door …
+[bench] his sign-in and the door — 0.8 s
+ ❯ artifacts/story-on-a-fresh-instance.test.ts (6 tests | 2 failed) 35265ms
+   ✓ piece 26 — story > Fresh instance  29101ms
+   ✓ piece 26 — story > Real chain and four logins  1002ms
+   ✓ piece 26 — story > B His own sign-in reaches the data service  3137ms
+   × piece 26 — story > S2 Worker doors write neither choice nor verdict, and each judgement stands alone 121ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   × piece 26 — story > S1 Three designs, the chosen input, a checked merge and an unchecked successor 112ms
+     → function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+   ✓ piece 26 — story > Instance down  1575ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 270 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  artifacts/answers-client-on-a-fresh-instance.test.ts > piece 26 — the client’s words > K11 Change just one fact, restore it, then resume / authority
+ FAIL  artifacts/answers-client-on-a-fresh-instance.test.ts > piece 26 — the client’s words > K11 Change just one fact, restore it, then resume / use
+ FAIL  artifacts/answers-client-on-a-fresh-instance.test.ts > piece 26 — the client’s words > K11 Change just one fact, restore it, then resume / deal
+ FAIL  artifacts/answers-client-on-a-fresh-instance.test.ts > piece 26 — the client’s words > K11 Change just one fact, restore it, then resume / artifact
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ plant birth/fixtures/work.ts:38:3
+     36| 
+     37| export async function plant(w: Scene, action: string, table: string, b…
+     38|   await w.owner.query(`create function os.birth_probe() returns trigge…
+       |   ^
+     39|     begin ${body} return new; end $$;
+     40|     create trigger birth_probe ${action} on os.${table} for each row e…
+ ❯ datedDesigns artifacts/fixtures/answers.ts:83:3
+ ❯ question artifacts/fixtures/answers.ts:46:5
+ ❯ artifacts/cases/answers-client.ts:77:20
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/270]⎯
+
+ FAIL  artifacts/answers-client-on-a-fresh-instance.test.ts > piece 26 — the client’s words > K1 Only the sender changes, including either side of the authority interval
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ plant birth/fixtures/work.ts:38:3
+     36| 
+     37| export async function plant(w: Scene, action: string, table: string, b…
+     38|   await w.owner.query(`create function os.birth_probe() returns trigge…
+       |   ^
+     39|     begin ${body} return new; end $$;
+     40|     create trigger birth_probe ${action} on os.${table} for each row e…
+ ❯ datedDesigns artifacts/fixtures/answers.ts:83:3
+ ❯ question artifacts/fixtures/answers.ts:46:5
+ ❯ artifacts/cases/answers-client.ts:86:18
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/270]⎯
+
+ FAIL  artifacts/answers-client-on-a-fresh-instance.test.ts > piece 26 — the client’s words > K2 Use, deal, version and instant vary alone, then together in refusal order
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ plant birth/fixtures/work.ts:38:3
+     36| 
+     37| export async function plant(w: Scene, action: string, table: string, b…
+     38|   await w.owner.query(`create function os.birth_probe() returns trigge…
+       |   ^
+     39|     begin ${body} return new; end $$;
+     40|     create trigger birth_probe ${action} on os.${table} for each row e…
+ ❯ datedDesigns artifacts/fixtures/answers.ts:83:3
+ ❯ question artifacts/fixtures/answers.ts:46:5
+ ❯ artifacts/cases/answers-client.ts:108:18
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/270]⎯
+
+ FAIL  artifacts/answers-client-on-a-fresh-instance.test.ts > piece 26 — the client’s words > K3 Relationship starts one microsecond after the message
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ plant birth/fixtures/work.ts:38:3
+     36| 
+     37| export async function plant(w: Scene, action: string, table: string, b…
+     38|   await w.owner.query(`create function os.birth_probe() returns trigge…
+       |   ^
+     39|     begin ${body} return new; end $$;
+     40|     create trigger birth_probe ${action} on os.${table} for each row e…
+ ❯ datedDesigns artifacts/fixtures/answers.ts:83:3
+ ❯ artifacts/cases/answers-client.ts:143:5
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/270]⎯
+
+ FAIL  artifacts/answers-client-on-a-fresh-instance.test.ts > piece 26 — the client’s words > K4 A client job with no birth cannot borrow a signed deal
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ plant birth/fixtures/work.ts:38:3
+     36| 
+     37| export async function plant(w: Scene, action: string, table: string, b…
+     38|   await w.owner.query(`create function os.birth_probe() returns trigge…
+       |   ^
+     39|     begin ${body} return new; end $$;
+     40|     create trigger birth_probe ${action} on os.${table} for each row e…
+ ❯ datedDesigns artifacts/fixtures/answers.ts:83:3
+ ❯ question artifacts/fixtures/answers.ts:46:5
+ ❯ artifacts/cases/answers-client.ts:153:18
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/270]⎯
+
+ FAIL  artifacts/answers-client-on-a-fresh-instance.test.ts > piece 26 — the client’s words > K5 A quick yes survives replay and the job ending, all arguments matter
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ plant birth/fixtures/work.ts:38:3
+     36| 
+     37| export async function plant(w: Scene, action: string, table: string, b…
+     38|   await w.owner.query(`create function os.birth_probe() returns trigge…
+       |   ^
+     39|     begin ${body} return new; end $$;
+     40|     create trigger birth_probe ${action} on os.${table} for each row e…
+ ❯ datedDesigns artifacts/fixtures/answers.ts:83:3
+ ❯ question artifacts/fixtures/answers.ts:46:5
+ ❯ artifacts/cases/answers-client.ts:166:18
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/270]⎯
+
+ FAIL  artifacts/answers-client-on-a-fresh-instance.test.ts > piece 26 — the client’s words > K6 One number on two sources, mirrored clients, only the offered job gets its answer
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ plant birth/fixtures/work.ts:38:3
+     36| 
+     37| export async function plant(w: Scene, action: string, table: string, b…
+     38|   await w.owner.query(`create function os.birth_probe() returns trigge…
+       |   ^
+     39|     begin ${body} return new; end $$;
+     40|     create trigger birth_probe ${action} on os.${table} for each row e…
+ ❯ datedDesigns artifacts/fixtures/answers.ts:83:3
+ ❯ question artifacts/fixtures/answers.ts:46:5
+ ❯ artifacts/cases/answers-client.ts:184:18
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/270]⎯
+
+ FAIL  artifacts/answers-client-on-a-fresh-instance.test.ts > piece 26 — the client’s words > K14 A later version of the same name inherits no approval
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ plant birth/fixtures/work.ts:38:3
+     36| 
+     37| export async function plant(w: Scene, action: string, table: string, b…
+     38|   await w.owner.query(`create function os.birth_probe() returns trigge…
+       |   ^
+     39|     begin ${body} return new; end $$;
+     40|     create trigger birth_probe ${action} on os.${table} for each row e…
+ ❯ datedDesigns artifacts/fixtures/answers.ts:83:3
+ ❯ question artifacts/fixtures/answers.ts:46:5
+ ❯ artifacts/cases/answers-client.ts:203:18
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/270]⎯
+
+ FAIL  artifacts/answers-client-on-a-fresh-instance.test.ts > piece 26 — the client’s words > K13 Latest answer for the version, separate answers for its two gates
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ plant birth/fixtures/work.ts:38:3
+     36| 
+     37| export async function plant(w: Scene, action: string, table: string, b…
+     38|   await w.owner.query(`create function os.birth_probe() returns trigge…
+       |   ^
+     39|     begin ${body} return new; end $$;
+     40|     create trigger birth_probe ${action} on os.${table} for each row e…
+ ❯ datedDesigns artifacts/fixtures/answers.ts:83:3
+ ❯ question artifacts/fixtures/answers.ts:46:5
+ ❯ artifacts/cases/answers-client.ts:217:19
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/270]⎯
+
+ FAIL  artifacts/answers-client-on-a-fresh-instance.test.ts > piece 26 — the client’s words > K7 A no resumes the job with no approval, an ended job takes no first answer
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ plant birth/fixtures/work.ts:38:3
+     36| 
+     37| export async function plant(w: Scene, action: string, table: string, b…
+     38|   await w.owner.query(`create function os.birth_probe() returns trigge…
+       |   ^
+     39|     begin ${body} return new; end $$;
+     40|     create trigger birth_probe ${action} on os.${table} for each row e…
+ ❯ datedDesigns artifacts/fixtures/answers.ts:83:3
+ ❯ question artifacts/fixtures/answers.ts:46:5
+ ❯ artifacts/cases/answers-client.ts:232:18
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/270]⎯
+
+ FAIL  artifacts/answers-client-on-a-fresh-instance.test.ts > piece 26 — the client’s words > K15 The data API denies approval to the CEO, a stranger and an anonymous caller
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ plant birth/fixtures/work.ts:38:3
+     36| 
+     37| export async function plant(w: Scene, action: string, table: string, b…
+     38|   await w.owner.query(`create function os.birth_probe() returns trigge…
+       |   ^
+     39|     begin ${body} return new; end $$;
+     40|     create trigger birth_probe ${action} on os.${table} for each row e…
+ ❯ datedDesigns artifacts/fixtures/answers.ts:83:3
+ ❯ question artifacts/fixtures/answers.ts:46:5
+ ❯ artifacts/cases/answers-client.ts:248:18
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/270]⎯
+
+ FAIL  artifacts/answers-client-on-a-fresh-instance.test.ts > piece 26 — the client’s words > K8 Shape, isolation, private text, permissions and faults at every write
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ plant birth/fixtures/work.ts:38:3
+     36| 
+     37| export async function plant(w: Scene, action: string, table: string, b…
+     38|   await w.owner.query(`create function os.birth_probe() returns trigge…
+       |   ^
+     39|     begin ${body} return new; end $$;
+     40|     create trigger birth_probe ${action} on os.${table} for each row e…
+ ❯ datedDesigns artifacts/fixtures/answers.ts:83:3
+ ❯ question artifacts/fixtures/answers.ts:46:5
+ ❯ artifacts/cases/answers-client.ts:264:18
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/270]⎯
+
+ FAIL  artifacts/answers-his-on-a-fresh-instance.test.ts > piece 26 — his choice and verdict > H1 One answer, effect, event and wake / picked
+ FAIL  artifacts/answers-his-on-a-fresh-instance.test.ts > piece 26 — his choice and verdict > H1 One answer, effect, event and wake / none
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ designs artifacts/fixtures/answers.ts:37:10
+ ❯ question artifacts/fixtures/answers.ts:47:10
+ ❯ artifacts/cases/answers-his.ts:21:20
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/270]⎯
+
+ FAIL  artifacts/answers-his-on-a-fresh-instance.test.ts > piece 26 — his choice and verdict > H2 Only an offered number of this question, no first choice after cancellation
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ designs artifacts/fixtures/answers.ts:37:10
+ ❯ question artifacts/fixtures/answers.ts:47:10
+ ❯ artifacts/cases/answers-his.ts:51:18
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/270]⎯
+
+ FAIL  artifacts/answers-his-on-a-fresh-instance.test.ts > piece 26 — his choice and verdict > H3 He can pick what he saw after its replacement, the twin stays untouched
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ designs artifacts/fixtures/answers.ts:37:10
+ ❯ artifacts/cases/answers-his.ts:66:5
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/270]⎯
+
+ FAIL  artifacts/answers-his-on-a-fresh-instance.test.ts > piece 26 — his choice and verdict > H4 Each write including the alert can fail, the intact choice still resumes after repair
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ designs artifacts/fixtures/answers.ts:37:10
+ ❯ question artifacts/fixtures/answers.ts:47:10
+ ❯ artifacts/cases/answers-his.ts:87:18
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/270]⎯
+
+ FAIL  artifacts/answers-his-on-a-fresh-instance.test.ts > piece 26 — his choice and verdict > H5 A fresh request alone makes a new verdict, replay never becomes newest
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ designs artifacts/fixtures/answers.ts:37:10
+ ❯ question artifacts/fixtures/answers.ts:47:10
+ ❯ artifacts/cases/answers-his.ts:116:18
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/270]⎯
+
+ FAIL  artifacts/answers-his-on-a-fresh-instance.test.ts > piece 26 — his choice and verdict > H6 A delivered job takes a verdict without a desk entry, a neighbouring number is absent
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ artifacts/cases/answers-his.ts:167:12
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/270]⎯
+
+ FAIL  artifacts/answers-his-on-a-fresh-instance.test.ts > piece 26 — his choice and verdict > H7 Verdict shape, private words and faults at every write
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ designs artifacts/fixtures/answers.ts:37:10
+ ❯ question artifacts/fixtures/answers.ts:47:10
+ ❯ artifacts/cases/answers-his.ts:187:18
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/270]⎯
+
+ FAIL  artifacts/answers-his-on-a-fresh-instance.test.ts > piece 26 — his choice and verdict > H8 Strangers, the service and forged claims / choice_decide
+ FAIL  artifacts/answers-his-on-a-fresh-instance.test.ts > piece 26 — his choice and verdict > H8 Strangers, the service and forged claims / verdict_write
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ designs artifacts/fixtures/answers.ts:37:10
+ ❯ question artifacts/fixtures/answers.ts:47:10
+ ❯ artifacts/cases/answers-his.ts:260:20
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/270]⎯
+
+ FAIL  artifacts/answers-his-on-a-fresh-instance.test.ts > piece 26 — his choice and verdict > H9 Shape before repeatable read before private words / choice_decide
+ FAIL  artifacts/answers-his-on-a-fresh-instance.test.ts > piece 26 — his choice and verdict > H9 Shape before repeatable read before private words / verdict_write
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ designs artifacts/fixtures/answers.ts:37:10
+ ❯ question artifacts/fixtures/answers.ts:47:10
+ ❯ artifacts/cases/answers-his.ts:264:20
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/270]⎯
+
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H13 One verdict request across two jobs / right commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H13 One verdict request across two jobs / left commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H13 One verdict request across two jobs / right rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H13 One verdict request across two jobs / left rollback
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ designs artifacts/fixtures/answers.ts:37:10
+ ❯ question artifacts/fixtures/answers.ts:47:10
+ ❯ artifacts/cases/answers-races.ts:175:17
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/270]⎯
+
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K12 One message key across two clients / right commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K12 One message key across two clients / left commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K12 One message key across two clients / right rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K12 One message key across two clients / left rollback
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ plant birth/fixtures/work.ts:38:3
+     36| 
+     37| export async function plant(w: Scene, action: string, table: string, b…
+     38|   await w.owner.query(`create function os.birth_probe() returns trigge…
+       |   ^
+     39|     begin ${body} return new; end $$;
+     40|     create trigger birth_probe ${action} on os.${table} for each row e…
+ ❯ datedDesigns artifacts/fixtures/answers.ts:83:3
+ ❯ question artifacts/fixtures/answers.ts:46:5
+ ❯ artifacts/cases/answers-races.ts:192:17
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/270]⎯
+
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H10 Rebind at the observed wait / choice_decide asks commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H10 Rebind at the observed wait / choice_decide asks rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H10 Rebind at the observed wait / choice_decide jobs commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H10 Rebind at the observed wait / choice_decide jobs rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H10 Rebind at the observed wait / choice_decide principals commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H10 Rebind at the observed wait / choice_decide principals rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H10 Rebind at the observed wait / verdict_write jobs commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H10 Rebind at the observed wait / verdict_write jobs rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H10 Rebind at the observed wait / verdict_write principals commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H10 Rebind at the observed wait / verdict_write principals rollback
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ designs artifacts/fixtures/answers.ts:37:10
+ ❯ question artifacts/fixtures/answers.ts:47:10
+ ❯ artifacts/cases/answers-races.ts:46:22
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/270]⎯
+
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H11 Two answers to one choice / pick again commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H11 Two answers to one choice / none again commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H11 Two answers to one choice / pick opposite commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H11 Two answers to one choice / none opposite commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H11 Two answers to one choice / pick again rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H11 Two answers to one choice / none again rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H11 Two answers to one choice / pick opposite rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H11 Two answers to one choice / none opposite rollback
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ designs artifacts/fixtures/answers.ts:37:10
+ ❯ question artifacts/fixtures/answers.ts:47:10
+ ❯ artifacts/cases/answers-races.ts:68:20
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/270]⎯
+
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H12 Two verdicts at once / left same commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H12 Two verdicts at once / right same commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H12 Two verdicts at once / left reuse commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H12 Two verdicts at once / right reuse commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H12 Two verdicts at once / left new commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H12 Two verdicts at once / right new commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H12 Two verdicts at once / left same rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H12 Two verdicts at once / right same rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H12 Two verdicts at once / left reuse rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H12 Two verdicts at once / right reuse rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H12 Two verdicts at once / left new rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > H12 Two verdicts at once / right new rollback
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ designs artifacts/fixtures/answers.ts:37:10
+ ❯ question artifacts/fixtures/answers.ts:47:10
+ ❯ artifacts/cases/answers-races.ts:87:20
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/270]⎯
+
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K9 Recheck after the observed wait / authority message_sources commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K9 Recheck after the observed wait / use message_sources commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K9 Recheck after the observed wait / authority message_sources rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K9 Recheck after the observed wait / use message_sources rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K9 Recheck after the observed wait / authority asks commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K9 Recheck after the observed wait / use asks commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K9 Recheck after the observed wait / authority asks rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K9 Recheck after the observed wait / use asks rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K9 Recheck after the observed wait / authority jobs commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K9 Recheck after the observed wait / use jobs commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K9 Recheck after the observed wait / authority jobs rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K9 Recheck after the observed wait / use jobs rollback
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ plant birth/fixtures/work.ts:38:3
+     36| 
+     37| export async function plant(w: Scene, action: string, table: string, b…
+     38|   await w.owner.query(`create function os.birth_probe() returns trigge…
+       |   ^
+     39|     begin ${body} return new; end $$;
+     40|     create trigger birth_probe ${action} on os.${table} for each row e…
+ ❯ datedDesigns artifacts/fixtures/answers.ts:83:3
+ ❯ question artifacts/fixtures/answers.ts:46:5
+ ❯ artifacts/cases/answers-races.ts:117:20
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/270]⎯
+
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K10 Two messages for one question / yes repeat commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K10 Two messages for one question / yes change commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K10 Two messages for one question / yes second commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K10 Two messages for one question / yes other source commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K10 Two messages for one question / no repeat commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K10 Two messages for one question / no change commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K10 Two messages for one question / no second commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K10 Two messages for one question / no other source commit
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K10 Two messages for one question / yes repeat rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K10 Two messages for one question / yes change rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K10 Two messages for one question / yes second rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K10 Two messages for one question / yes other source rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K10 Two messages for one question / no repeat rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K10 Two messages for one question / no change rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K10 Two messages for one question / no second rollback
+ FAIL  artifacts/answers-races-on-a-fresh-instance.test.ts > piece 26 — answers at once > K10 Two messages for one question / no other source rollback
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ plant birth/fixtures/work.ts:38:3
+     36| 
+     37| export async function plant(w: Scene, action: string, table: string, b…
+     38|   await w.owner.query(`create function os.birth_probe() returns trigge…
+       |   ^
+     39|     begin ${body} return new; end $$;
+     40|     create trigger birth_probe ${action} on os.${table} for each row e…
+ ❯ datedDesigns artifacts/fixtures/answers.ts:83:3
+ ❯ question artifacts/fixtures/answers.ts:46:5
+ ❯ artifacts/cases/answers-races.ts:140:22
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/270]⎯
+
+ FAIL  artifacts/foreign-on-a-fresh-instance.test.ts > piece 26 — another service opens the run > Q8 Another service is refused before waiting on the job
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/questions.ts:204:17
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/270]⎯
+
+ FAIL  artifacts/foreign-on-a-fresh-instance.test.ts > piece 26 — another service opens the run > V14 Another opener is refused before the held job and after the privacy check
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ made artifacts/fixtures/versions.ts:45:10
+ ❯ artifacts/cases/versions-workers.ts:118:21
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/270]⎯
+
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A7 A gate born with its type, a new question replaces its earlier yes / choice
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A7 A gate born with its type, a new question replaces its earlier yes / approval
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ watch artifacts/fixtures/world.ts:65:24
+ ❯ still artifacts/fixtures/world.ts:69:18
+ ❯ idle artifacts/fixtures/decision.ts:21:3
+ ❯ artifacts/cases/gates.ts:238:5
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/270]⎯
+
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A1 No dependent on any lane before the answer or after a negative / choice
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A1 No dependent on any lane before the answer or after a negative / approval
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/gates.ts:25:17
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/270]⎯
+
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A2 Lost before the answer, one question survives / choice
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A2 Lost after the answer, one question survives / choice
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A2 Lost before the answer, one question survives / approval
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A2 Lost after the answer, one question survives / approval
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/gates.ts:81:19
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/270]⎯
+
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A3 Two gates of one kind have independent answers / choice
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A3 Two gates of one kind have independent answers / approval
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/gates.ts:114:17
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/270]⎯
+
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A8 A fault after each write sending the gate back to ready or waiting / choice
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A8 A fault after each write sending the gate back to ready or waiting / approval
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/gates.ts:145:19
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/270]⎯
+
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A4 Only the owner seat and work kind, no silent end / choice
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A4 Only the owner seat and work kind, no silent end / approval
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/gates.ts:165:19
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/270]⎯
+
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A5 An internal job cannot be born with a client gate
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ watch artifacts/fixtures/world.ts:65:24
+ ❯ still artifacts/fixtures/world.ts:69:18
+ ❯ barred artifacts/fixtures/decision.ts:62:23
+ ❯ artifacts/cases/gates.ts:188:5
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/270]⎯
+
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A6 Only the current merge instructions count / 2
+ FAIL  artifacts/gates-on-a-fresh-instance.test.ts > piece 26 — gates > A6 Only the current merge instructions count / 1,2
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/gates.ts:193:19
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/270]⎯
+
+ FAIL  artifacts/inputs-on-a-fresh-instance.test.ts > piece 26 — inputs > D1 Exactly one kind per position and all four lists compared on replay
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ artifacts/cases/inputs.ts:19:5
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/270]⎯
+
+ FAIL  artifacts/inputs-on-a-fresh-instance.test.ts > piece 26 — inputs > D3 Only the picked predecessor survives replacement as an input
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/inputs.ts:90:17
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/270]⎯
+
+ FAIL  artifacts/inputs-on-a-fresh-instance.test.ts > piece 26 — inputs > D11 Missing inputs precede stale ones across entries and versions in either order
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/inputs.ts:112:17
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/270]⎯
+
+ FAIL  artifacts/inputs-on-a-fresh-instance.test.ts > piece 26 — inputs > D4 No successor and no substitute from a neighbouring job
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ artifacts/cases/inputs.ts:133:5
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/270]⎯
+
+ FAIL  artifacts/inputs-on-a-fresh-instance.test.ts > piece 26 — inputs > D5 Twenty versions at 20000, thirteen lines and one notice cost 18756
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ artifacts/cases/inputs.ts:158:42
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/270]⎯
+
+ FAIL  artifacts/letters-on-a-fresh-instance.test.ts > piece 26 — letters > D6 Four voices in event order despite reversed clocks, client text confined to its row
+AssertionError: expected { answers: [ { …(4) } ], more: +0 } to deeply equal { answers: [ { …(5) } ], more: +0 }
+
+- Expected
++ Received
+
+@@ -1,11 +1,10 @@
+  {
+    "answers": [
+      {
+        "about": "Ziv torva",
+        "at": "2024-01-03T10:00:00.001800Z",
+-       "of": "screen",
+        "rulings": [],
+        "words": "Proceed",
+      },
+    ],
+    "more": 0,
+
+ ❯ current artifacts/cases/letters.ts:24:16
+     22|   expect(await one(w.owner, ...call("fn_answers", job))).toEqual({ hea…
+     23|   const body = JSON.parse(row.body);
+     24|   expect(body).toEqual({ answers: expected, more });
+       |                ^
+     25|   for (const item of body.answers) expect(Object.keys(item)[0]).toBe("…
+     26|   expect(await entry(w, reader, n, n)).toMatchObject({ headline, body:…
+ ❯ artifacts/cases/letters.ts:58:5
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/270]⎯
+
+ FAIL  artifacts/letters-on-a-fresh-instance.test.ts > piece 26 — letters > D7 Stop at the first overflow, keep an oversized newest verdict whole
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/letters.ts:92:17
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/270]⎯
+
+ FAIL  artifacts/letters-on-a-fresh-instance.test.ts > piece 26 — letters > D9 Two verdicts measured in characters / 8000
+ FAIL  artifacts/letters-on-a-fresh-instance.test.ts > piece 26 — letters > D9 Two verdicts measured in characters / 8001
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/letters.ts:109:21
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/270]⎯
+
+ FAIL  artifacts/letters-on-a-fresh-instance.test.ts > piece 26 — letters > D10 A refused screening adds nothing to the verdict already on the desk
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/letters.ts:133:17
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/270]⎯
+
+ FAIL  artifacts/letters-on-a-fresh-instance.test.ts > piece 26 — letters > D8 None and a client refusal still reach both desks without the private reason
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/letters.ts:162:17
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/270]⎯
+
+ FAIL  artifacts/questions-on-a-fresh-instance.test.ts > piece 26 — questions > Q1 Shape before isolation before text before the run, ten places in caller order
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ artifacts/cases/questions.ts:18:42
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/270]⎯
+
+ FAIL  artifacts/questions-on-a-fresh-instance.test.ts > piece 26 — questions > Q2 Absent before stale, broken and superseded refused, another job cannot lend a number
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/questions.ts:46:17
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/270]⎯
+
+ FAIL  artifacts/questions-on-a-fresh-instance.test.ts > piece 26 — questions > Q3 The run must be current and its agent active
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/questions.ts:64:17
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/270]⎯
+
+ FAIL  artifacts/questions-on-a-fresh-instance.test.ts > piece 26 — questions > Q4 One wait, exact replay through both ends, unfinished work may finish / choice
+ FAIL  artifacts/questions-on-a-fresh-instance.test.ts > piece 26 — questions > Q4 One wait, exact replay through both ends, unfinished work may finish / approval
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/questions.ts:80:19
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/270]⎯
+
+ FAIL  artifacts/questions-on-a-fresh-instance.test.ts > piece 26 — questions > Q5 The question, answer and restored tool are all necessary / choice
+ FAIL  artifacts/questions-on-a-fresh-instance.test.ts > piece 26 — questions > Q5 The question, answer and restored tool are all necessary / approval
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/questions.ts:124:19
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/270]⎯
+
+ FAIL  artifacts/questions-on-a-fresh-instance.test.ts > piece 26 — questions > Q6 Neither resume path accepts a wait with no question / choice
+ FAIL  artifacts/questions-on-a-fresh-instance.test.ts > piece 26 — questions > Q6 Neither resume path accepts a wait with no question / approval
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/questions.ts:152:19
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/270]⎯
+
+ FAIL  artifacts/questions-on-a-fresh-instance.test.ts > piece 26 — questions > Q7 A fault after each question write leaves the job at work / choice
+ FAIL  artifacts/questions-on-a-fresh-instance.test.ts > piece 26 — questions > Q7 A fault after each question write leaves the job at work / approval
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/questions.ts:165:19
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/270]⎯
+
+ FAIL  artifacts/questions-on-a-fresh-instance.test.ts > piece 26 — questions > Q9 A taken-back screen waits for the choice before asking again
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/questions.ts:182:17
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/270]⎯
+
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R1 The job precedes the run, the agent is read after either wait
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/races.ts:21:17
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/270]⎯
+
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R2 Questions compete / same / commit / reverse false
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R2 Questions compete / order / commit / reverse false
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R2 Questions compete / gate / commit / reverse false
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R2 Questions compete / same / commit / reverse true
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R2 Questions compete / order / commit / reverse true
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R2 Questions compete / gate / commit / reverse true
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R2 Questions compete / same / rollback / reverse false
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R2 Questions compete / order / rollback / reverse false
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R2 Questions compete / gate / rollback / reverse false
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R2 Questions compete / same / rollback / reverse true
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R2 Questions compete / order / rollback / reverse true
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R2 Questions compete / gate / rollback / reverse true
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/races.ts:64:21
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/270]⎯
+
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R3 End and question / commit / end first false
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R3 End and question / commit / end first true
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R3 End and question / rollback / end first false
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R3 End and question / rollback / end first true
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/races.ts:100:19
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/270]⎯
+
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R4 A version retaken while asking / commit / change first false
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R4 A version retaken while asking / commit / change first true
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R4 A version retaken while asking / rollback / change first false
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R4 A version retaken while asking / rollback / change first true
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/races.ts:133:19
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[60/270]⎯
+
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R5 The merge must keep the answered version / choice / edit before finish / commit
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R5 The merge must keep the answered version / choice / edit after finish / commit
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R5 The merge must keep the answered version / choice / edit before finish / rollback
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R5 The merge must keep the answered version / choice / edit after finish / rollback
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R5 The merge must keep the answered version / approval / edit before finish / commit
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R5 The merge must keep the answered version / approval / edit after finish / commit
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R5 The merge must keep the answered version / approval / edit before finish / rollback
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R5 The merge must keep the answered version / approval / edit after finish / rollback
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ artifacts/cases/races.ts:168:19
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[61/270]⎯
+
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R6 A newer unanswered question between sweep readings / choice / commit
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R6 A newer unanswered question between sweep readings / choice / rollback
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R6 A newer unanswered question between sweep readings / approval / commit
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R6 A newer unanswered question between sweep readings / approval / rollback
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ answered artifacts/cases/sweep.ts:11:15
+ ❯ artifacts/cases/sweep.ts:47:20
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[62/270]⎯
+
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R7 A required tool withdrawn between sweep readings / choice / commit
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R7 A required tool withdrawn between sweep readings / choice / rollback
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R7 A required tool withdrawn between sweep readings / approval / commit
+ FAIL  artifacts/races-on-a-fresh-instance.test.ts > piece 26 — races > R7 A required tool withdrawn between sweep readings / approval / rollback
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ pair artifacts/fixtures/decision.ts:14:10
+ ❯ answered artifacts/cases/sweep.ts:11:15
+ ❯ artifacts/cases/sweep.ts:70:20
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[63/270]⎯
+
+ FAIL  artifacts/story-on-a-fresh-instance.test.ts > piece 26 — story > S2 Worker doors write neither choice nor verdict, and each judgement stands alone
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ artifacts/cases/story.ts:34:12
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[64/270]⎯
+
+ FAIL  artifacts/story-on-a-fresh-instance.test.ts > piece 26 — story > S1 Three designs, the chosen input, a checked merge and an unchecked successor
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ artifacts/cases/story.ts:66:12
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[65/270]⎯
+
+ FAIL  artifacts/tables-on-a-fresh-instance.test.ts > piece 26 — the rows and grants > T Owned columns, generated fields, always-on guards and the seven events
+AssertionError: expected [ 'desk_inputs.entry:int4' ] to deeply equal [ 'approvals.approved:bool', …(72) ]
+
+- Expected
++ Received
+
+  [
+-   "approvals.approved:bool",
+-   "approvals.artifact:int4",
+-   "approvals.ask_id:uuid",
+-   "approvals.authority_id:uuid",
+-   "approvals.channel_id:uuid",
+-   "approvals.client_id:uuid",
+-   "approvals.company_id:uuid",
+-   "approvals.contact_id:uuid",
+-   "approvals.deal_id:uuid",
+-   "approvals.digest:text",
+-   "approvals.given_at:timestamptz",
+-   "approvals.given_by:uuid",
+-   "approvals.job_id:uuid",
+-   "approvals.kind:text",
+-   "approvals.party_id:uuid",
+-   "approvals.said_at:timestamptz",
+-   "approvals.source_id:uuid",
+-   "approvals.source_key:text",
+-   "approvals.use_id:uuid",
+-   "approvals.words:text?",
+-   "artifact_checks.artifact:int4",
+-   "artifact_checks.checked_at:timestamptz",
+-   "artifact_checks.checked_by:uuid",
+-   "artifact_checks.job_id:uuid",
+-   "artifact_checks.number:int8!",
+-   "artifact_checks.part_id:uuid",
+-   "artifact_checks.passed:bool",
+-   "artifact_checks.run_id:uuid",
+-   "artifact_checks.words:text?",
+-   "artifacts.about:text",
+-   "artifacts.base:int4",
+-   "artifacts.before:int4*",
+-   "artifacts.files:text",
+-   "artifacts.hash:text",
+-   "artifacts.job_id:uuid",
+-   "artifacts.made_at:timestamptz",
+-   "artifacts.made_by:uuid",
+-   "artifacts.name:text",
+-   "artifacts.number:int4",
+-   "artifacts.part_id:uuid",
+-   "artifacts.run_id:uuid",
+-   "artifacts.version:int4",
+-   "ask_versions.artifact:int4",
+-   "ask_versions.ask_id:uuid",
+-   "ask_versions.job_id:uuid",
+-   "ask_versions.place:integer",
+-   "asks.about:text",
+-   "asks.asked_at:timestamptz",
+-   "asks.asked_by:uuid",
+-   "asks.id:uuid",
+-   "asks.job_id:uuid",
+-   "asks.kind:text",
+-   "asks.number:int8!",
+-   "asks.part_id:uuid",
+-   "asks.run_id:uuid",
+-   "choices.ask_id:uuid",
+-   "choices.decided_at:timestamptz",
+-   "choices.decided_by:uuid",
+-   "choices.kind:text",
+-   "choices.picked:int4?",
+-   "choices.words:text?",
+-   "desk_inputs.artifact:int4?",
+-   "desk_inputs.entry:int4?",
+-   "tool_calls.artifact:int4?",
+-   "tool_calls.job_id:uuid?",
+-   "verdicts.artifact:int4",
+-   "verdicts.given_at:timestamptz",
+-   "verdicts.given_by:uuid",
+-   "verdicts.job_id:uuid",
+-   "verdicts.level:text?",
+-   "verdicts.number:int8!",
+-   "verdicts.request_id:uuid",
+-   "verdicts.words:text",
++   "desk_inputs.entry:int4",
+  ]
+
+ ❯ artifacts/cases/tables-catalogue.ts:86:43
+     84|         (c.relname=any($1) or c.relname='tool_calls' and a.attname in …
+     85|           or c.relname='desk_inputs' and a.attname in ('entry','artifa…
+     86|     expect(rows.map(r => r.field).sort()).toEqual(Object.entries({
+       |                                           ^
+     87|       ...columns, desk_inputs: "entry:int4? artifact:int4?", tool_call…
+     88|     }).flatMap(([t, text]) => text.split(" ").map(f => t + "." + f)).s…
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[66/270]⎯
+
+ FAIL  artifacts/tables-on-a-fresh-instance.test.ts > piece 26 — the rows and grants > T Composite keys, restricted deletes, lookup indexes and partial event coverage
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ keyNames artifacts/cases/tables-catalogue.ts:58:20
+     56| export async function keyNames(w: Scene, table: string) {
+     57|   await w.reader.query("set search_path = pg_catalog, pg_temp");
+     58|   const { rows } = await w.reader.query(`select conname,contype,conval…
+       |                    ^
+     59|     pg_get_constraintdef(oid) def from pg_constraint where conrelid=$1…
+     60|   ["os." + table]);
+ ❯ artifacts/cases/tables-catalogue.ts:98:44
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[67/270]⎯
+
+ FAIL  artifacts/tables-on-a-fresh-instance.test.ts > piece 26 — the rows and grants > T Signatures, defaults, answer order and direct and inherited privileges
+AssertionError: expected [ …(13) ] to deeply equal [ …(24) ]
+
+- Expected
++ Received
+
+  [
+-   "artifact_ask(run uuid,kind text,about text,artifacts integer[]) uuid",
+-   "artifact_check(run uuid,artifact integer,passed boolean,words text) text",
+-   "artifact_open(run uuid,artifact integer) hash text,files text",
+-   "artifact_put(run uuid,name text,base integer,about text,files text) integer",
+-   "artifacts_read(run uuid) number integer,name text,version integer,about text,hash text,part uuid,made_by uuid,in_force boolean,latest integer,checked text,chosen boolean,approved boolean",
+-   "call_start(run uuid,tool uuid,artifact integer) uuid",
+-   "choice_decide(ask uuid,picked integer,words text) text",
+-   "desk_headlines(run uuid,section text,after integer) ordinal integer,entry integer,kind text,part uuid,headline text,place text,why text,outcome text,stands boolean,latest integer,ended boolean,desk_at integer,artifact integer",
+-   "desk_open(run uuid,entry integer) kind text,part uuid,from_part uuid,outcome text,stands boolean,written_at timestamp with time zone,headline text,body text,replaces integer,replaced_by integer,closes boolean,inputs integer[],places text[],reasons text[],desk_at integer,artifacts integer[]",
+-   "desk_read(run uuid,budget integer) section text,ordinal integer,entry integer,kind text,part uuid,headline text,body text,whole boolean,place text,why text,outcome text,stands boolean,latest integer,ended boolean,left_out integer,desk_at integer,artifact integer",
+-   "desk_write(run uuid,request uuid,kind text,part uuid,headline text,body text,replaces integer,closes boolean,inputs integer[],places text[],reasons text[],artifacts integer[]) integer",
++   "call_start(run uuid,tool uuid) uuid",
++   "desk_headlines(run uuid,section text,after integer) ordinal integer,entry integer,kind text,part uuid,headline text,place text,why text,outcome text,stands boolean,latest integer,ended boolean,desk_at integer",
++   "desk_open(run uuid,entry integer) kind text,part uuid,from_part uuid,outcome text,stands boolean,written_at timestamp with time zone,headline text,body text,replaces integer,replaced_by integer,closes boolean,inputs integer[],places text[],reasons text[],desk_at integer",
++   "desk_read(run uuid,budget integer) section text,ordinal integer,entry integer,kind text,part uuid,headline text,body text,whole boolean,place text,why text,outcome text,stands boolean,latest integer,ended boolean,left_out integer,desk_at integer",
++   "desk_write(run uuid,request uuid,kind text,part uuid,headline text,body text,replaces integer,closes boolean,inputs integer[],places text[],reasons text[]) integer",
+    "fn_answers(job uuid) headline text,body text",
+-   "fn_answers_write(job uuid,actor uuid)",
+-   "fn_approval_give(ask uuid,artifact integer,deal uuid,approved boolean,words text,source uuid,use uuid,authority uuid,source_key text,digest text,said_at timestamp with time zone) text",
+-   "fn_artifacts(job uuid) number integer,name text,version integer,about text,hash text,part uuid,made_by uuid,in_force boolean,latest integer,checked text,chosen boolean,approved boolean",
+-   "fn_desk_write(job uuid,from_part uuid,run uuid,actor uuid,request uuid,kind text,part uuid,headline text,body text,replaces integer,closes boolean,inputs integer[],places text[],reasons text[],artifacts integer[]) integer",
+-   "fn_gate_met(part uuid) integer",
++   "fn_desk_write(job uuid,from_part uuid,run uuid,actor uuid,request uuid,kind text,part uuid,headline text,body text,replaces integer,closes boolean,inputs integer[],places text[],reasons text[]) integer",
+    "fn_part_open(job uuid,actor uuid,run uuid,kind text,origin text,reason text,rule text,mandatory boolean,lane text,seat_role uuid,agent uuid,cap integer,needs uuid[],before uuid[]) uuid",
+    "fn_run_over(run uuid,outcome text) ended_as text,became text",
+    "job_transition(job uuid,status text,actor uuid,waits_on text,run uuid) bigint",
+    "needs_sweep() answer text,job uuid",
+    "part_transition(part uuid,status text,actor uuid,run uuid) bigint",
+    "screen_decide(screening uuid,allow boolean,words text) text",
+-   "verdict_write(request uuid,job uuid,artifact integer,level text,words text) bigint",
+  ]
+
+ ❯ artifacts/cases/tables-doors.ts:103:8
+    101|     // No result type was chosen for the answer writer.
+    102|     expect(rows.map(r => r.proname === "fn_answers_write" ? r.signatur…
+    103|       .toEqual([...signatures].sort());
+       |        ^
+    104|     for (const row of rows) {
+    105|       expect(row.secured, row.proname).toBe(true);
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[68/270]⎯
+
+ FAIL  artifacts/tables-on-a-fresh-instance.test.ts > piece 26 — the rows and grants > T Four real logins cannot read the tables or call a door without its grant
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ watch artifacts/fixtures/world.ts:65:24
+ ❯ denied artifacts/fixtures/tables.ts:24:17
+ ❯ artifacts/cases/tables-doors.ts:132:25
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[69/270]⎯
+
+ FAIL  artifacts/tables-on-a-fresh-instance.test.ts > piece 26 — the rows and grants > T Clean birth and the version's predecessor, run, number, maker and hash
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ keyNames artifacts/cases/tables-catalogue.ts:58:20
+     56| export async function keyNames(w: Scene, table: string) {
+     57|   await w.reader.query("set search_path = pg_catalog, pg_temp");
+     58|   const { rows } = await w.reader.query(`select conname,contype,conval…
+       |                    ^
+     59|     pg_get_constraintdef(oid) def from pg_constraint where conrelid=$1…
+     60|   ["os." + table]);
+ ❯ probe artifacts/cases/tables-rows.ts:23:16
+ ❯ artifacts/cases/tables-rows.ts:86:17
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[70/270]⎯
+
+ FAIL  artifacts/tables-on-a-fresh-instance.test.ts > piece 26 — the rows and grants > T Check and verdict identities, versions, actors, words, levels and requests
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ put birth/fixtures/scene.ts:33:11
+     31| 
+     32| export async function put(w: Stage, table: string, row: Row) {
+     33|   expect((await w.owner.query(...insert(table, row))).rowCount, table)…
+       |           ^
+     34| }
+     35| 
+ ❯ submitted artifacts/cases/tables-rows.ts:78:3
+ ❯ artifacts/cases/tables-rows.ts:112:33
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[71/270]⎯
+
+ FAIL  artifacts/tables-on-a-fresh-instance.test.ts > piece 26 — the rows and grants > T Questions, place, kind and offered version bind each choice
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ put birth/fixtures/scene.ts:33:11
+     31| 
+     32| export async function put(w: Stage, table: string, row: Row) {
+     33|   expect((await w.owner.query(...insert(table, row))).rowCount, table)…
+       |           ^
+     34| }
+     35| 
+ ❯ submitted artifacts/cases/tables-rows.ts:78:3
+ ❯ artifacts/cases/tables-rows.ts:148:33
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[72/270]⎯
+
+ FAIL  artifacts/tables-on-a-fresh-instance.test.ts > piece 26 — the rows and grants > T Every approval member binds its question, deal, authority, source and use
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ put birth/fixtures/scene.ts:33:11
+     31| 
+     32| export async function put(w: Stage, table: string, row: Row) {
+     33|   expect((await w.owner.query(...insert(table, row))).rowCount, table)…
+       |           ^
+     34| }
+     35| 
+ ❯ submitted artifacts/cases/tables-rows.ts:78:3
+ ❯ artifacts/cases/tables-rows.ts:197:33
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[73/270]⎯
+
+ FAIL  artifacts/tables-on-a-fresh-instance.test.ts > piece 26 — the rows and grants > T A desk place has one input, a tool's version and job are paired and fixed
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ put birth/fixtures/scene.ts:33:11
+     31| 
+     32| export async function put(w: Stage, table: string, row: Row) {
+     33|   expect((await w.owner.query(...insert(table, row))).rowCount, table)…
+       |           ^
+     34| }
+     35| 
+ ❯ submitted artifacts/cases/tables-rows.ts:78:3
+ ❯ artifacts/cases/tables-rows.ts:259:26
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[74/270]⎯
+
+ FAIL  artifacts/tables-on-a-fresh-instance.test.ts > piece 26 — the rows and grants > T The owner cannot update, delete or truncate any of the seven records
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ watch artifacts/fixtures/world.ts:65:24
+ ❯ denied artifacts/fixtures/tables.ts:24:17
+ ❯ artifacts/cases/tables-rows.ts:290:21
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[75/270]⎯
+
+ FAIL  artifacts/tables-on-a-fresh-instance.test.ts > piece 26 — the rows and grants > T No new check answers unknown for any subset of nullable columns
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ artifacts/cases/tables-catalogue.ts:140:22
+    138|         grid = grid.flatMap(p => values.map(v => ({ ...p, [name]: v })…
+    139|       }
+    140|       const result = await w.reader.query(`select conname,convalidated…
+       |                      ^
+    141|         from pg_constraint where conrelid=$1::regclass and contype='c'…
+    142|         conname not in ('tool_calls_times_check','tool_calls_outcome_c…
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ birth/fixtures/scene.ts:27:18
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[76/270]⎯
+
+ FAIL  artifacts/tables-upgrade-on-a-fresh-instance.test.ts > piece 26 — the twenty-second file over standing rows > T 0022 refuses both orphan waits and both live gates, locks in order, keeps the desk and bears a client job
+Error: ENOENT: no such file or directory, copyfile '/home/dxb/dxb-p26-red/db/schema/0022-what-a-job-makes.sql' -> '/tmp/artifact-upgrade-rTGQ8D/schema/0022-what-a-job-makes.sql'
+ ❯ stage artifacts/tables-upgrade-on-a-fresh-instance.test.ts:36:35
+     34| async function prepare(owner: Client, root: string) {
+     35|   mkdirSync(join(root, "schema"));
+     36|   const stage = (file: string) => copyFileSync(join(db, "schema", file…
+       |                                   ^
+     37|   schema.forEach(stage);
+     38|   expect(await applyChain({ root, target })).toMatchObject({ state: "a…
+ ❯ prepare artifacts/tables-upgrade-on-a-fresh-instance.test.ts:39:3
+ ❯ artifacts/tables-upgrade-on-a-fresh-instance.test.ts:237:11
+ ❯ installer birth/fixtures/scene.ts:20:12
+ ❯ artifacts/tables-upgrade-on-a-fresh-instance.test.ts:236:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[77/270]⎯
+
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > V1 Byte order, empty files, exact path, count and sum limits
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ artifacts/cases/versions-lists.ts:40:14
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[78/270]⎯
+
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > V2 One malformed list or path refuses the entire hand-in
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ watch artifacts/fixtures/world.ts:65:24
+ ❯ still artifacts/fixtures/world.ts:69:18
+ ❯ deny artifacts/fixtures/world.ts:76:18
+ ❯ artifacts/cases/versions-lists.ts:47:36
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[79/270]⎯
+
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > V2b A malformed 600001-byte list is refused (parse order untested)
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ watch artifacts/fixtures/world.ts:65:24
+ ❯ still artifacts/fixtures/world.ts:69:18
+ ❯ deny artifacts/fixtures/world.ts:76:18
+ ❯ artifacts/cases/versions-lists.ts:56:5
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[80/270]⎯
+
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > V3 Slug, base, line and private markers in each field
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ watch artifacts/fixtures/world.ts:65:24
+ ❯ still artifacts/fixtures/world.ts:69:18
+ ❯ deny artifacts/fixtures/world.ts:76:18
+ ❯ artifacts/cases/versions-lists.ts:64:7
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[81/270]⎯
+
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > V4 Open, broken, ready, retried and overtaken versions retain their numbers
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ artifacts/cases/versions-history.ts:17:12
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[82/270]⎯
+
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > V5 A later success without that name releases it / broken
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > V5 A later success without that name releases it / done
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > V5 A later success without that name releases it / lost
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ artifacts/cases/versions-history.ts:68:14
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[83/270]⎯
+
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > V6 Taking back the latest restores the previous one and its own part can mend it
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ made artifacts/fixtures/versions.ts:45:10
+ ❯ artifacts/cases/versions-history.ts:93:19
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[84/270]⎯
+
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > V7 Put replay compares each argument even after the run and job end
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ artifacts/cases/versions-history.ts:112:12
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[85/270]⎯
+
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > V8 Twin desks keep the same names and numbers local to each client
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ made artifacts/fixtures/versions.ts:45:10
+ ❯ artifacts/cases/versions-history.ts:129:18
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[86/270]⎯
+
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > C1 A word is bound to the run and version, even after delivery
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ artifacts/cases/versions-checks.ts:14:5
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[87/270]⎯
+
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > C2 Shape before privacy, checker before lookup, force before maker
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ made artifacts/fixtures/versions.ts:45:10
+ ❯ artifacts/cases/versions-checks.ts:54:15
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[88/270]⎯
+
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > C3 A standing failure wins, until retaken / fail first
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > C3 A standing failure wins, until retaken / pass first
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ made artifacts/fixtures/versions.ts:45:10
+ ❯ artifacts/cases/versions-checks.ts:83:17
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[89/270]⎯
+
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > C4 A broken pass never counts and a later check names only its own version
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ made artifacts/fixtures/versions.ts:45:10
+ ❯ artifacts/cases/versions-checks.ts:124:15
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[90/270]⎯
+
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > C5 A tool may measure the open version and an older one, its record is fixed
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ artifacts/cases/versions-checks.ts:145:5
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[91/270]⎯
+
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > C8 A maker of a broken version cannot check a finished replacement
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ artifacts/cases/versions-checks.ts:179:12
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[92/270]⎯
+
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > V9 The worker doors require a principal and READ COMMITTED, after shape
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ watch artifacts/fixtures/world.ts:65:24
+ ❯ still artifacts/fixtures/world.ts:69:18
+ ❯ deny artifacts/fixtures/world.ts:76:18
+ ❯ barred artifacts/cases/versions-workers.ts:17:72
+ ❯ artifacts/cases/versions-workers.ts:29:5
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[93/270]⎯
+
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > V10 A suspended, ended or previous-life run cannot read or act
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ made artifacts/fixtures/versions.ts:45:10
+ ❯ artifacts/cases/versions-workers.ts:46:15
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[94/270]⎯
+
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > V11 A cancelled job closes every worker door to the still open run
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ made artifacts/fixtures/versions.ts:45:10
+ ❯ artifacts/cases/versions-workers.ts:62:21
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[95/270]⎯
+
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > V12 Screening, planning, checking, walking and making have distinct rights
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ watch artifacts/fixtures/world.ts:65:24
+ ❯ still artifacts/fixtures/world.ts:69:18
+ ❯ deny artifacts/fixtures/world.ts:76:18
+ ❯ artifacts/cases/versions-workers.ts:71:5
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[96/270]⎯
+
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > V13 A fault after each new row or event leaves no hand-in, check or call
+error: relation "os.artifacts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ plant birth/fixtures/work.ts:38:3
+     36| 
+     37| export async function plant(w: Scene, action: string, table: string, b…
+     38|   await w.owner.query(`create function os.birth_probe() returns trigge…
+       |   ^
+     39|     begin ${body} return new; end $$;
+     40|     create trigger birth_probe ${action} on os.${table} for each row e…
+ ❯ fault artifacts/cases/versions-workers.ts:21:3
+ ❯ artifacts/cases/versions-workers.ts:93:50
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ installer birth/fixtures/scene.ts:20:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[97/270]⎯
+
+ FAIL  artifacts/versions-on-a-fresh-instance.test.ts > piece 26 — the bytes, their makers and their checks > V21 Nonpositive version numbers never select a row
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ made artifacts/fixtures/versions.ts:45:10
+ ❯ artifacts/cases/versions-workers.ts:103:21
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[98/270]⎯
+
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V15 Two parts mend the same base / left commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V15 Two parts mend the same base / right commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V15 Two parts mend the same base / left rollback
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V15 Two parts mend the same base / right rollback
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ made artifacts/fixtures/versions.ts:45:10
+ ❯ artifacts/cases/versions-racing.ts:56:23
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[99/270]⎯
+
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V16 One hand-in repeated / left commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V16 One hand-in changed / left commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V16 One hand-in repeated / right commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V16 One hand-in changed / right commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V16 One hand-in repeated / left rollback
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V16 One hand-in changed / left rollback
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V16 One hand-in repeated / right rollback
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V16 One hand-in changed / right rollback
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ made artifacts/fixtures/versions.ts:45:10
+ ❯ artifacts/cases/versions-racing.ts:76:25
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[100/270]⎯
+
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > C6 One check repeated / left commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > C6 One check changed / left commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > C6 One check repeated / right commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > C6 One check changed / right commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > C6 One check repeated / left rollback
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > C6 One check changed / left rollback
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > C6 One check repeated / right rollback
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > C6 One check changed / right rollback
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ made artifacts/fixtures/versions.ts:45:10
+ ❯ artifacts/cases/versions-racing.ts:89:25
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[101/270]⎯
+
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V17 A waiting maker distinguishes an open rival from a finished one / commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V17 A waiting maker distinguishes an open rival from a finished one / rollback
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ made artifacts/fixtures/versions.ts:45:10
+ ❯ artifacts/cases/versions-racing.ts:106:23
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[102/270]⎯
+
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > C7 A check sees a version taken back during the wait / commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > C7 A check sees a version taken back during the wait / rollback
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ made artifacts/fixtures/versions.ts:45:10
+ ❯ artifacts/cases/versions-racing.ts:123:17
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[103/270]⎯
+
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > C9 A check precedes the competing take-back / commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > C9 A check precedes the competing take-back / rollback
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ made artifacts/fixtures/versions.ts:45:10
+ ❯ artifacts/cases/versions-racing.ts:137:17
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[104/270]⎯
+
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > C10 Two tool starts retain separate measurements / left commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > C10 Two tool starts retain separate measurements / right commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > C10 Two tool starts retain separate measurements / left rollback
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > C10 Two tool starts retain separate measurements / right rollback
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ made artifacts/fixtures/versions.ts:45:10
+ ❯ artifacts/cases/versions-racing.ts:153:25
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[105/270]⎯
+
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V18 Worker locks and fresh authority after each wait / put
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V18 Worker locks and fresh authority after each wait / check
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V18 Worker locks and fresh authority after each wait / list
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V18 Worker locks and fresh authority after each wait / open
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V18 Worker locks and fresh authority after each wait / tool
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ made artifacts/fixtures/versions.ts:45:10
+ ❯ prepare artifacts/cases/versions-locks.ts:15:19
+ ❯ artifacts/cases/versions-locks.ts:44:15
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[106/270]⎯
+
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V19 Run end meets put / end commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V19 Run end meets put / end rollback
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V19 Run end meets put / worker commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V19 Run end meets put / worker rollback
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V19 Run end meets check / end commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V19 Run end meets check / end rollback
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V19 Run end meets check / worker commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V19 Run end meets check / worker rollback
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V19 Run end meets list / end commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V19 Run end meets list / end rollback
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V19 Run end meets list / worker commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V19 Run end meets list / worker rollback
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V19 Run end meets open / end commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V19 Run end meets open / end rollback
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V19 Run end meets open / worker commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V19 Run end meets open / worker rollback
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V19 Run end meets tool / end commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V19 Run end meets tool / end rollback
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V19 Run end meets tool / worker commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V19 Run end meets tool / worker rollback
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ made artifacts/fixtures/versions.ts:45:10
+ ❯ prepare artifacts/cases/versions-locks.ts:15:19
+ ❯ artifacts/cases/versions-locks.ts:80:17
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[107/270]⎯
+
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V20 Reading a concurrent hand-in / list commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V20 Reading a concurrent hand-in / open commit
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V20 Reading a concurrent hand-in / list rollback
+ FAIL  artifacts/versions-racing-on-a-fresh-instance.test.ts > piece 26 — the worker doors while another session acts > V20 Reading a concurrent hand-in / open rollback
+error: function os.artifact_put(unknown, unknown, unknown, unknown, unknown) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ make artifacts/fixtures/world.ts:35:18
+ ❯ artifacts/cases/versions-locks.ts:126:16
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ artifacts/cases/versions-locks.ts:124:7
+ ❯ artifacts/fixtures/world.ts:20:5
+ ❯ birth/fixtures/screened.ts:12:5
+ ❯ birth/fixtures/scene.ts:138:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[108/270]⎯
+
+ FAIL  artifacts/without-the-bench.test.ts > piece 26 — the chain files > L The real chain has its files, writers, locks and seven words
+AssertionError: expected { Object (missing, issues) } to deeply equal { missing: [], issues: [] }
+
+- Expected
++ Received
+
+  {
+-   "issues": [],
+-   "missing": [],
++   "issues": [
++     "functions/screen_decide.sql: answer writer",
++     "functions/screen_decide.sql: answer missing",
++     "reference/event_types.json: artifact.added",
++     "reference/event_types.json: artifact.checked",
++     "reference/event_types.json: choice.asked",
++     "reference/event_types.json: choice.answered",
++     "reference/event_types.json: approval.asked",
++     "reference/event_types.json: approval.answered",
++     "reference/event_types.json: verdict.given",
++   ],
++   "missing": [
++     "schema/0022-what-a-job-makes.sql",
++     "functions/artifact_put.sql",
++     "functions/artifact_open.sql",
++     "functions/artifacts_read.sql",
++     "functions/artifact_check.sql",
++     "functions/artifact_ask.sql",
++     "functions/choice_decide.sql",
++     "functions/verdict_write.sql",
++     "functions/fn_approval_give.sql",
++     "functions/fn_artifacts.sql",
++     "functions/fn_gate_met.sql",
++     "functions/fn_answers_write.sql",
++   ],
+  }
+
+ ❯ artifacts/without-the-bench.test.ts:172:27
+    170|     }
+    171|     expect(inherited(files)).toEqual({ missing: [], issues: [] });
+    172|     expect(review(files)).toEqual({ missing: [], issues: [] });
+       |                           ^
+    173|   });
+    174| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[109/270]⎯
+
+
+ Test Files  15 failed (15)
+      Tests  270 failed | 58 passed (328)
+   Start at  16:54:39
+   Duration  513.78s (transform 442ms, setup 0ms, collect 1.17s, tests 511.12s, environment 1ms, prepare 448ms)
+
+seconds=514
