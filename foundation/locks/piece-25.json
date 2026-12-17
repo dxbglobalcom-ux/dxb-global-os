@@ -1,0 +1,1822 @@
+{
+  "format": 1,
+  "piece": "piece-25",
+  "dirs": [
+    "foundation/tests/halal"
+  ],
+  "config": "foundation/tests/vitest.config.ts",
+  "protected": {
+    "foundation/lock/package.json": "316e09cba247d64cb1cc67639817acace64873f2",
+    "foundation/lock/src/cli.ts": "af930d9805467a66ee2171ab13d54cea64670814",
+    "foundation/lock/src/git.ts": "b8978b350d30003160cd20cfe96e8da1444f6e3e",
+    "foundation/lock/src/imports.ts": "64e10b98c57d6be4ceb84ba51faca6ee3b040e47",
+    "foundation/lock/src/index.ts": "b5179372cae18290678308253f8ab6163fa2abbd",
+    "foundation/lock/src/judge.ts": "0d59a528b977f26e61cf6183b9c6e83563e8b5ab",
+    "foundation/lock/src/lock.ts": "621c84f16c963889d3b0848be23f7bbc55a731f5",
+    "foundation/lock/src/lockfile.ts": "d0357a107f00536601d3f516f8c0aa78230fc5b9",
+    "foundation/lock/src/making.ts": "80fd03acd1adb8b3469d97ee66cf0cfddda13b6b",
+    "foundation/lock/src/reporter.mjs": "8ae67b88bbeb6b1f5ebf14daaa5375c9b16c796b",
+    "foundation/lock/src/run.ts": "77798b19de637ba750b25eb4804c23834f9f2ee1",
+    "foundation/lock/src/runner.ts": "c5a77fa68d888c33a4eb16206dc93cb8bd301bf5",
+    "foundation/lock/src/shape.ts": "e27b19d1bb9342576b9e8f9293d06c25a07c2c04",
+    "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
+    "foundation/lock/src/verify.ts": "186cd50c79244d6d955fadca656ad49d8ef29694",
+    "foundation/lock/src/whole.ts": "d9a5946eeb3f6ef31b50b5fddcb75c3cb13fcc7c",
+    "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
+    "foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts": "cf422d8b76084b6444b51dca93af8dfa03239eb4",
+    "foundation/tests/bench/fixtures/a-module-run-by-itself.ts": "d07c6731dc746a97862876e729ad690feea4f52d",
+    "foundation/tests/bench/fixtures/a-server-that-stops.ts": "d09f70083f633b3008ac847ba510a0344b84a81e",
+    "foundation/tests/bench/fixtures/a-session-nobody-guards.ts": "5375ad073ad38645d97720be968b50e8e7487747",
+    "foundation/tests/bench/fixtures/a-sibling-sign-in-service.ts": "6475e9bc115be01f3741b2c5a77d00286d3f7d7c",
+    "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
+    "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
+    "foundation/tests/bench/fixtures/package-sources.ts": "ec954b67914283b1e9cbe200a038e073124389c6",
+    "foundation/tests/bench/fixtures/real-bench.ts": "3bd80d0b56c7db62b587712c6b2a76ebb9d0998d",
+    "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
+    "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
+    "foundation/tests/bench/fixtures/the-callers-shell.ts": "64b2a41901304499a777a73f6e237a7f197907a8",
+    "foundation/tests/bench/fixtures/the-ceo-step-proved.ts": "11b86b70f75d9d5ef4be6cceb98335848323745b",
+    "foundation/tests/bench/fixtures/the-ceo-step.ts": "41fcae760204e35e404ef74e46efefbfe569c510",
+    "foundation/tests/bench/fixtures/the-names-the-server-sees.ts": "9f39f78af6e6e961ac5567987dd89bff43121190",
+    "foundation/tests/bench/fixtures/unchecked-removals.ts": "f8ae8015a0983528c85258a1f2b122bf1cefec60",
+    "foundation/tests/bench/fixtures/where-a-connect-stopped.ts": "3a457c08bcf6eba69a07a027bd7c48a5e0a864bd",
+    "foundation/tests/birth/fixtures/desk.ts": "987fda49cc9f19a8f1f62c5bbb3fc3b9bb53a638",
+    "foundation/tests/birth/fixtures/files-controls.ts": "11f11cbcc50dda3554f10ff1158aa4429b0f2927",
+    "foundation/tests/birth/fixtures/files-questions.ts": "2f8ed61332ca1457801622dad05a9ac00367a6ad",
+    "foundation/tests/birth/fixtures/files-sql.ts": "1d32f0b5bed0ab3ea561028beea62aaaacfe0449",
+    "foundation/tests/birth/fixtures/files.ts": "b534283e4c4ef4f4a2747c19b76fd8c6b18d4a1a",
+    "foundation/tests/birth/fixtures/part-opening.ts": "3d31bb8380a0fa06ffabbbfed4eca35ec58b642e",
+    "foundation/tests/birth/fixtures/scene.ts": "ec095ea904403d8b91aaffdea9beb3296399c66b",
+    "foundation/tests/birth/fixtures/table-probes.ts": "9c760b25f8be3f77ae96d8f444b8b6fa4eb7dfa5",
+    "foundation/tests/birth/fixtures/work.ts": "038e8ab273331971e2491a552aff923f8125c54a",
+    "foundation/tests/chain/fixtures/a-run-in-its-own-process.ts": "c7b305c6eb8551d997855aa2bb15c27ac5931749",
+    "foundation/tests/chain/fixtures/by-hand.ts": "27c839f7a9dfbf0d77fec4fcc3d11c40dba7c16b",
+    "foundation/tests/chain/fixtures/chain-files.ts": "df35f0ef85e4539c6e3b80d2994f3f2a773cb7aa",
+    "foundation/tests/chain/fixtures/chain-on-disk.ts": "63e37be2666bec3d664d68c7a2c017f2b5731d4e",
+    "foundation/tests/chain/fixtures/command.ts": "79d67190dcc6f8b53fb9b2529181d79bf0655a24",
+    "foundation/tests/chain/fixtures/looking.ts": "8ef727b11eec523c3a6108af72d349c052de2f4c",
+    "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
+    "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
+    "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
+    "foundation/tests/desk/fixtures/barrier.ts": "1fce3ca982672457cb663b01709b2e95c7942c8b",
+    "foundation/tests/desk/fixtures/desk.ts": "45b6e6036bc4fcc5d5cefb41a09ae9ab725398c3",
+    "foundation/tests/desk/fixtures/slice.ts": "47ea273b152db0c92c294ecb84e44c28f991935b",
+    "foundation/tests/desk/fixtures/source.ts": "f0631f56fa530a47adf772e11d84472045bb7db2",
+    "foundation/tests/fixed/fixtures/one-row-of-each.ts": "f56cc77b3c5e88e781b8f43829eaa117f3fbb01c",
+    "foundation/tests/fixed/fixtures/reading-the-catalogue.ts": "41252cc9b5fc98d68090ebeb7e191f031929e6c4",
+    "foundation/tests/fixed/fixtures/the-guards-road.ts": "eeb74ede2d7058c629d72e90de279a7a48b373ed",
+    "foundation/tests/fixed/fixtures/the-root.ts": "f4dfafb970a08ea62920a158c77d0f519490e5af",
+    "foundation/tests/halal/birth-on-a-fresh-instance.test.ts": "ef10c7ada77674ac53c796220c9d88eb3ad1b6c1",
+    "foundation/tests/halal/cases/allowance.ts": "c5bb91f0b8c740a67619a593ee26cb0e1dff9aea",
+    "foundation/tests/halal/cases/atomic.ts": "6af212b4a942f421e360bd69c72ac8b15d1c7ba4",
+    "foundation/tests/halal/cases/catalogue.ts": "420b68eba1d090cb085eebc82b8517eba4bea578",
+    "foundation/tests/halal/cases/competing.ts": "e8f24750a16bc9f2c9dbc7c6ff22d7d185c48098",
+    "foundation/tests/halal/cases/decisions.ts": "6159161999be4d6428dbb7703bea41e7f8c20b08",
+    "foundation/tests/halal/cases/form.ts": "35e5d2794c0fdcbf3091b26506a0be377a0715a8",
+    "foundation/tests/halal/cases/intake.ts": "e72e7542a4cf052c7ff3612cd7a49d681a892ac7",
+    "foundation/tests/halal/cases/matching.ts": "0e7029ff3ab515d1d75f083d4010d793a4cd1ca5",
+    "foundation/tests/halal/cases/parts.ts": "2de81c8922a450b06f37c9ef4567566a869b83b4",
+    "foundation/tests/halal/cases/permissions.ts": "4299bf5718a0a945c15a8298cb4ef8f0225805d2",
+    "foundation/tests/halal/cases/reports.ts": "8d2a50348d7e9d07be8493a56bc829aedebb3b61",
+    "foundation/tests/halal/cases/row-probes.ts": "69e1da04d09752498a9543e865c75f58b98d8c3b",
+    "foundation/tests/halal/cases/rulings.ts": "f01db55ab98ea341d8d4c9ac10125a7830e98a10",
+    "foundation/tests/halal/cases/signing.ts": "32130ff3f0b153d8a87f0cdabca7a1c0f066b97b",
+    "foundation/tests/halal/cases/slices.ts": "1accbdfbf4bbb38abfb659cb1c3f34a0a1f2ad9c",
+    "foundation/tests/halal/fixtures/answers.ts": "06f6af4b0470726f43c2541000b8ceab1867376b",
+    "foundation/tests/halal/fixtures/brief.ts": "e22be2a2bcf014eef29a240010ecb437dbb0f02c",
+    "foundation/tests/halal/fixtures/chain-files.ts": "cbdc7617f4d53ae30d29918532375ec96ac8b424",
+    "foundation/tests/halal/fixtures/columns.ts": "c09c5e55f6b0f280b3b5f096c087815009e8e5ca",
+    "foundation/tests/halal/fixtures/first.ts": "48b7562fbfe0ac78f47922d3c10730c8d70c099e",
+    "foundation/tests/halal/fixtures/gate.ts": "df27c6ae79e58294dc7aeebf13df042522135741",
+    "foundation/tests/halal/fixtures/rulings.ts": "f7e2ebccc7576fbd5500688ff62e9717cbc8a6cc",
+    "foundation/tests/halal/fixtures/subjects.ts": "e0dc492b936725f3bbd1330c71ad45755b1b6259",
+    "foundation/tests/halal/fixtures/vanishing.ts": "079c681603b497584f0945ebe495f5321331b0cc",
+    "foundation/tests/halal/fixtures/watch.ts": "a4c7e299427bdec8b68f6e259cf2a190f92e6f17",
+    "foundation/tests/halal/migration-on-a-fresh-instance.test.ts": "e44129325de1d3623dcf30a1bbddb4a1b55fbb37",
+    "foundation/tests/halal/rulings-on-a-fresh-instance.test.ts": "e7ce591269b7fec20757265402fcbfbe315cc01d",
+    "foundation/tests/halal/tables-on-a-fresh-instance.test.ts": "cd3d7ac6b19c57bff2b3c1eadb78d850aa782892",
+    "foundation/tests/halal/without-the-bench.test.ts": "2c9923b7db051d554f09bf2210bcb7e98ca6a6ab",
+    "foundation/tests/halal/worker-on-a-fresh-instance.test.ts": "912d83942d9f8d6df05ff8f7f07f1345765c04a9",
+    "foundation/tests/identity/fixtures/the-baseline.ts": "d5ae08a02ba6c9977b161938f0cdfb677ad05222",
+    "foundation/tests/identity/fixtures/the-decision.ts": "26d50f82c80b3b4e829a4e44a14370835c24324c",
+    "foundation/tests/identity/fixtures/the-platform.ts": "6b707a4b0bf15ab627fcf8515abf6487a84be696",
+    "foundation/tests/identity/fixtures/the-start-up-list.ts": "430b1a8c28025c402aaaf03aa8d9dc5a066c4e6e",
+    "foundation/tests/identity/fixtures/the-topic-clients.ts": "e12589ba9fbe70353021e15c11a832bd43a7760b",
+    "foundation/tests/law/fixtures/evidence.ts": "3aea214122c238534cd59851c29cda5a0ddab201",
+    "foundation/tests/law/fixtures/moves.ts": "7e30f190dd6dd77e34efb3a783b6b199fb5796dc",
+    "foundation/tests/law/fixtures/owner-run.ts": "30c5c9ecaf5419896193b3e83a295e0d15012692",
+    "foundation/tests/law/fixtures/source.ts": "ba20dd8ec1805f2c6a76ccfef83c0d4e2cde8a99",
+    "foundation/tests/law/fixtures/work.ts": "ed9a69f2b4ea5c0d9a3a5645a1424edd3d722402",
+    "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
+    "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
+    "foundation/tests/memory/fixtures/comparisons.ts": "585235f165a4a0ea42859433939cb3f3b65b07f1",
+    "foundation/tests/memory/fixtures/doors.ts": "5a6daca8d4eceb10fc159d7c286817440ea3c9e0",
+    "foundation/tests/memory/fixtures/effects.ts": "1cbd21ad458288baaadbdb07f20f28f325391c18",
+    "foundation/tests/memory/fixtures/reading.ts": "69650dd9520a51f96d35fc4c8430d075c7f7a671",
+    "foundation/tests/memory/fixtures/samples.ts": "b879692aac93227532af2bf696b619a698b7fe88",
+    "foundation/tests/memory/fixtures/source.ts": "ac2609350c233e7b91b56d8b577a98a0b935e398",
+    "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
+    "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
+    "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
+    "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
+    "foundation/tests/roles/fixtures/tcp-logins.ts": "dc5f5391f93b3ba8b70619b1dae6ebfe0fb0ff7c",
+    "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
+    "foundation/tests/roles/fixtures/the-run.ts": "365a3c6d83e4ac1b302d43ff520784a410e55132",
+    "foundation/tests/runs/fixtures/explanation.ts": "3f5c84f0688ca36684da6bb501514cc2e5477da7",
+    "foundation/tests/runs/fixtures/instance.ts": "155ad88cb0d6cf02dac06962f8161fbea48690d5",
+    "foundation/tests/runs/fixtures/source.ts": "d833ebfa1da8b2a61debde5a05c9e5c3abc404f5",
+    "foundation/tests/runs/fixtures/stage.ts": "a62850335b1a230fbdde64ed0bebc64695f8b91c",
+    "foundation/tests/separation/fixtures/attempts-catalogue.ts": "c5101873e1d89412a228ea2fe90c15f6175e2682",
+    "foundation/tests/separation/fixtures/attempts-cells.ts": "8e0074a29139d69404fa66ae7ee81d65185a45b3",
+    "foundation/tests/separation/fixtures/attempts-classes.ts": "032db1d9ed00eaaeb739952c10c3af771ad04cbd",
+    "foundation/tests/separation/fixtures/attempts-fixtures.ts": "9bf97e9c27bc7277162a4ab6bce80d576142e611",
+    "foundation/tests/separation/fixtures/attempts-forms.ts": "496822fd61d132ae67ed7f7636ad6af37ff0d211",
+    "foundation/tests/separation/fixtures/attempts-other-databases.ts": "7cb91d5dc274b7b636559b1372ae8bb1127a3662",
+    "foundation/tests/separation/fixtures/attempts-outside.ts": "abc23a3f4935dd91edadd9e836397801d55dfdd5",
+    "foundation/tests/separation/fixtures/attempts-sweep.ts": "ea26c8fa7381d420702de7da4c01435d006b21bf",
+    "foundation/tests/separation/fixtures/text-check.ts": "4a43438041b7915becbc57531301ac25f407b473",
+    "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
+    "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
+    "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
+    "foundation/tests/shape/fixtures/the-owners-acts.ts": "7f362e7dfa51195be6f21855b00245a56e38779a",
+    "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
+    "foundation/tests/shape/fixtures/the-shape.ts": "b086471f67eb4fea79c222bb06638e2334ad909a",
+    "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
+    "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "2d46fcfbff529c48d3c1c88f6030c200b24f9ddd",
+    "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "9b60eacfd462d8b387e32ef22728558599b7a2c3",
+    "foundation/tests/workers/fixtures/the-workers.ts": "0b7262594868079374ec47253bcc67c2099c6ba0",
+    "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
+    "pnpm-lock.yaml": "13238157cfea59be323e9737ee344eb404d24d49",
+    "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
+  },
+  "scripts": {
+    "foundation:additions": "node foundation/additions/src/cli.ts",
+    "foundation:bench": "node foundation/bench-command/src/cli.ts",
+    "foundation:chain": "node foundation/chain/src/cli.ts",
+    "foundation:instance": "node foundation/bench/src/cli.ts",
+    "foundation:lock": "node foundation/lock/src/cli.ts lock",
+    "foundation:seat-trial": "node foundation/seat/src/trial.ts",
+    "foundation:test": "vitest run --config foundation/tests/vitest.config.ts",
+    "foundation:typecheck": "tsc -p foundation/tsconfig.json",
+    "foundation:verify": "node foundation/lock/src/cli.ts verify"
+  },
+  "cases": [
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B1 Empty, out of reach and last withdrawn close every road",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B10 Mirrored client cards are read but never screened as orders",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B11 Concurrent asked / ceo / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B11 Concurrent asked / ceo / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B11 Concurrent asked / client / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B11 Concurrent asked / client / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B11 Concurrent refused / ceo / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B11 Concurrent refused / ceo / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B11 Concurrent refused / client / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B11 Concurrent refused / client / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B12 A new ruling commits during the deal wait / holder commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B12 A new ruling commits during the deal wait / holder rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B13 Client birth finishes beside an uncommitted ruling / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B13 Client birth finishes beside an uncommitted ruling / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B14 A ruling finishes beside a pending client judgement / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B14 A ruling finishes beside a pending client judgement / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B15 Fault after each write / allowed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B15 Fault after each write / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B15 Fault after each write / passed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B15 Fault after each write / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B16 Both commission roads use client reach and only internal work uses own",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B2 A planted phrase in an unrelated row is found by the catalogue scan",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 mail / budget / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 mail / budget / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 mail / done / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 mail / done / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 mail / first / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 mail / first / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 mail / headline / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 mail / headline / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 mail / last / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 mail / last / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 mail / measure / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 mail / measure / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 mail / middle / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 mail / middle / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 mail / output / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 mail / output / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 mail / words / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 mail / words / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 order / budget / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 order / budget / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 order / done / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 order / done / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 order / first / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 order / first / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 order / headline / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 order / headline / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 order / last / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 order / last / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 order / measure / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 order / measure / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 order / middle / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 order / middle / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 order / output / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 order / output / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 order / words / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 order / words / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 own / budget / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 own / budget / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 own / done / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 own / done / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 own / first / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 own / first / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 own / headline / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 own / headline / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 own / last / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 own / last / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 own / measure / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 own / measure / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 own / middle / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 own / middle / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 own / output / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 own / output / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 own / words / asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B3 own / words / refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B4 Separate texts pass with one brief / mail",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B4 Separate texts pass with one brief / order",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B4 Separate texts pass with one brief / own",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B5 A hit loses to each earlier birth refusal and to committed replay",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B6 Two rulings, one allowance, the original question and the next order",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B7 The message, its client, company and every subject field bind an allowance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B8 His no holds, a corrected delivery uses the untouched deal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B9 Only the latest matching ruling set can carry his yes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "B9 The last number wins when the clock ties and then goes backwards",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "P1 Invalid first screen / absent",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "P1 Invalid first screen / machine",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "P1 Invalid first screen / origin",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "P1 Invalid first screen / owner",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "P1 Invalid first screen / plan",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "P1 Invalid first screen / second",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "P1 Invalid first screen / studio",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "P1 Invalid first screen / twice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "P1 Invalid first screen / walk",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "P1 Invalid first screen / work",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "P2 A different explicit need keeps both edges at birth and later",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "P2 A withdrawn fixture ruling is written again on its last version",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "P2 Implicit, explicit and late needs survive taking back the screen",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "P3 Bad kind, origin and lane precede a second screen, a valid duplicate cannot stand",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "P4 Silence, another part, stale runs and failed cannot finish a screen",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "P5 Broken at cap blocks the screen and its dependents with one alert",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/birth-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — birth and the first part"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/migration-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — 0021 over jobs at 0020"
+      ],
+      "name": "T 0021 refuses each live status whole and preserves every ended status and an open screened job",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/migration-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — 0021 over jobs at 0020"
+      ],
+      "name": "T 0021 waits before looking at a job writer, then sees its commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/migration-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — 0021 over jobs at 0020"
+      ],
+      "name": "T 0021 waits before looking at a job writer, then sees its rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/migration-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — 0021 over jobs at 0020"
+      ],
+      "name": "T A writer waits for the jobs lock through the file's commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/migration-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — 0021 over jobs at 0020"
+      ],
+      "name": "T A writer waits for the jobs lock through the file's rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/rulings-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — rulings and the code step"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/rulings-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — rulings and the code step"
+      ],
+      "name": "F1 Form, composition, marks, scripts and boundaries",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/rulings-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — rulings and the code step"
+      ],
+      "name": "F2 Every scalar PostgreSQL text can hold between digits",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/rulings-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — rulings and the code step"
+      ],
+      "name": "F3 All sixteen letter pairs in both positions and a distinct cedilla",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/rulings-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — rulings and the code step"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/rulings-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — rulings and the code step"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/rulings-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — rulings and the code step"
+      ],
+      "name": "R1 Only his sign-in writes even with a locked principal or forged claims",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/rulings-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — rulings and the code step"
+      ],
+      "name": "R2 One-based lists and the order of shape, isolation and privacy",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/rulings-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — rulings and the code step"
+      ],
+      "name": "R3 Each field, each list, normalized duplicates and empty forms",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/rulings-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — rulings and the code step"
+      ],
+      "name": "R4 Privacy and clear containment precede an obsolete base and the principal lock",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/rulings-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — rulings and the code step"
+      ],
+      "name": "R5 Versions, replay, withdrawal and return with one shared event apiece",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/rulings-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — rulings and the code step"
+      ],
+      "name": "R6 A signed list takes a savepoint, never a later term or a term on a withdrawal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/rulings-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — rulings and the code step"
+      ],
+      "name": "R7 Concurrent writes, both orders, replay and distinct keys, commit and rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/rulings-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — rulings and the code step"
+      ],
+      "name": "R8 A fault after the version, each term or the event leaves no writing or broadcast",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/rulings-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — rulings and the code step"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/rulings-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — rulings and the code step"
+      ],
+      "name": "S1 No ruling, each reach, replacement and withdrawal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/rulings-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — rulings and the code step"
+      ],
+      "name": "S2 A missing or malformed list and a missing reach",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/rulings-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — rulings and the code step"
+      ],
+      "name": "S3 Three match kinds at a letter and across text boundaries",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/rulings-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — rulings and the code step"
+      ],
+      "name": "S4 Effect before term number, ruling keys in byte order",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/rulings-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — rulings and the code step"
+      ],
+      "name": "S5 Each clear covers one whole place without erasing any words",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/rulings-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — rulings and the code step"
+      ],
+      "name": "S6 Two partial clears never make one whole cover",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — the records and grants"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — the records and grants"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — the records and grants"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — the records and grants"
+      ],
+      "name": "T A desk answer has a body, no run, one first line and a headlines section",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — the records and grants"
+      ],
+      "name": "T Brief and part fields, source, digest, scope, follow-up, one brief and one report",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — the records and grants"
+      ],
+      "name": "T Each signature, volatility, answer columns, direct grants and effective rights",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — the records and grants"
+      ],
+      "name": "T Even the owner cannot update, delete or truncate any of the five tables",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — the records and grants"
+      ],
+      "name": "T Four real logins cannot read tables or enter a private door",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — the records and grants"
+      ],
+      "name": "T Links hold kind, answer and term together, and only a question takes an answer",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — the records and grants"
+      ],
+      "name": "T No check answers unknown for any subset of its nullable columns",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — the records and grants"
+      ],
+      "name": "T No seeds, five owned tables, generated fields, always-on guards and four event words",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — the records and grants"
+      ],
+      "name": "T Ordered keys, restricted deletes, lookup and partial unique indexes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — the records and grants"
+      ],
+      "name": "T Versions, predecessor, signature, identity and the terms of a single transaction",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/without-the-bench.test.ts",
+      "suite": [
+        "piece 25 — the files"
+      ],
+      "name": "L A ruling, term, screening, link or answer has only its named writers",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/without-the-bench.test.ts",
+      "suite": [
+        "piece 25 — the files"
+      ],
+      "name": "L Comments and privileges do not read terms, adjacent queries still do",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/without-the-bench.test.ts",
+      "suite": [
+        "piece 25 — the files"
+      ],
+      "name": "L Empty scans and missing files fail, the whole planted set passes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/without-the-bench.test.ts",
+      "suite": [
+        "piece 25 — the files"
+      ],
+      "name": "L Kept words, principal, job and question locks, the in-force reading and the code step",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/without-the-bench.test.ts",
+      "suite": [
+        "piece 25 — the files"
+      ],
+      "name": "L Only the step, writer and guard read terms, and no file supplies initial rows",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/without-the-bench.test.ts",
+      "suite": [
+        "piece 25 — the files"
+      ],
+      "name": "L The inherited giver, candidate, scope, proposal, net and writer controls still bite",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/without-the-bench.test.ts",
+      "suite": [
+        "piece 25 — the files"
+      ],
+      "name": "L The real chain has only its writers and readers and carries no ruling rows",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/without-the-bench.test.ts",
+      "suite": [
+        "piece 25 — the files"
+      ],
+      "name": "L The signing guard has one identical first form through the closing tag",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A1 Other account, nobody, installer, service and forged claims cannot answer",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A10 Refusal beside run end / answer commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A10 Refusal beside run end / answer rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A10 Refusal beside run end / run commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A10 Refusal beside run end / run rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A11 Sweep skips an open question and rechecks the grant under the lock / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A11 Sweep skips an open question and rechecks the grant under the lock / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A12 Two allowances replace one desk line, shown second to both seats, never writable by either",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A13 Stop at the first overflow even when older short answers would fit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A14 A fresh question at the same desk number of a sibling job is independent",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A15 At 20000 the answer, forty decisions and twenty-two newest checks fit with exactly 603 spec characters",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A16 The next question appears between the sweep's two readings / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A16 The next question appears between the sweep's two readings / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A17 The first worker doubt keeps the birth allowance and its two ruling names",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A2 His shape before isolation, isolation before privacy, privacy before lookup or replay",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A3 A pass has no answer through his door or at the key, an ended job takes none",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A4 A question alone starts the wait, only an answer and the tool together resume it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A5 Restoring a need leaves his question open, his answer leaves three other waits intact",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A6 An owner-supplied ruling wait with no question cannot resume",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A7 One answer, one wake and one effect even on replay / no",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A7 One answer, one wake and one effect even on replay / yes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A8 A fault in either answer leaves the same open question and no sends",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A9 Answer twice / allow repeated commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A9 Answer twice / allow repeated rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A9 Answer twice / allow reversed commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A9 Answer twice / allow reversed rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A9 Answer twice / refuse repeated commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A9 Answer twice / refuse repeated rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A9 Answer twice / refuse reversed commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "A9 Answer twice / refuse reversed rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "W1 Only key, version, words and global number, in byte order after replacement and withdrawal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "W10 A service missing its principal is refused before lookup",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "W11 A choice wait refuses a doubt through the job law without a write",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "W2 Shape, isolation, lookup, authority and a private line",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "W3 A clear stands once, another part, stale life, suspended and ended runs lose both doors",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "W4 Owner supplies another service's run, refused while its job is locked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "W5 A named allowance leaves the same line without a ruling open",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "W5 An allowed doubt stays answered only for the same question / named",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "W5 An allowed doubt stays answered only for the same question / unnamed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "W6 A fault after any doubt write rolls back its record, alert, move and sends",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "W7 Job before run, no engine row and a fresh reading / rulings_read",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "W7 Job before run, no engine row and a fresh reading / screen_report",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "W8 rulings_read with a broken seat / end commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "W8 rulings_read with a broken seat / end rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "W8 rulings_read with a broken seat / worker commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "W8 rulings_read with a broken seat / worker rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "W8 screen_report with a broken seat / end commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "W8 screen_report with a broken seat / end rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "W8 screen_report with a broken seat / worker commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "W8 screen_report with a broken seat / worker rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/halal/worker-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 25 — a worker asks and only he decides"
+      ],
+      "name": "W9 A company run sees its own scope, and the same words under another ruling are new",
+      "count": 1
+    }
+  ]
+}
