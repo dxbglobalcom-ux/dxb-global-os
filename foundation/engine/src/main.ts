@@ -18,8 +18,11 @@ function argumentsOf(args: string[]) {
   };
 }
 
-try { process.exitCode = await runEngine(argumentsOf(process.argv.slice(2))).ended; }
-catch (error) {
+try {
+  process.exitCode = await runEngine(argumentsOf(process.argv.slice(2))).ended;
+  // A stuck child can keep a handle open after the engine has ended.
+  setTimeout(() => process.exit(), 250).unref();
+} catch (error) {
   console.error(error instanceof EngineRefused ? "engine.ask " + error.message : "engine.arguments");
   process.exitCode = 2;
 }

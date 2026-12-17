@@ -34,15 +34,17 @@ export async function doorTypes(client: pg.ClientBase): Promise<string> {
     relations.get(c.relation)!.push(c);
   }
 
-  function ts(oid: number): string {
+  function ts(oid: number, output = false): string {
     const t = types.get(oid);
     if (!t) throw new Error("unknown catalogue type");
-    if (t.base) return ts(t.base);
+    if (t.base) return ts(t.base, output);
     if (t.labels) return t.labels.map(label => JSON.stringify(label)).join(" | ");
     if (t.category === "A") {
-      const element = types.get(t.elem)?.name === "numeric" ? "number" : ts(t.elem);
+      const element = types.get(t.elem)?.name === "numeric" ? "number" : ts(t.elem, output);
       return `(${element} | null)[]`;
     }
+    // The driver leaves a composite result in its wire text.
+    if (output && t.category === "C") throw new Error("composite answer");
     // A row value passed to a function does not carry its table's constraints.
     if (t.category === "C" && relations.has(t.name)) {
       return "{ " + relations.get(t.name)!.map(c => `${field(c.name)}: ${ts(c.type)} | null`).join("; ") + " }";
@@ -59,15 +61,15 @@ export async function doorTypes(client: pg.ClientBase): Promise<string> {
   const signatures = new Map<string, string[]>();
   for (const d of doors.rows) {
     const params = d.types.map((oid, i) => ({
-      name: field(d.names?.[i] || "$" + (i + 1)), mode: d.modes?.[i] ?? "i", type: ts(oid),
+      name: field(d.names?.[i] || "$" + (i + 1)), mode: d.modes?.[i] ?? "i", oid,
     }));
     const inputs = params.filter(p => "ibv".includes(p.mode));
     const outputs = params.filter(p => "obt".includes(p.mode));
     const args = inputs.map((p, i) =>
-      `${p.name}${i >= inputs.length - d.defaults ? "?" : ""}: ${p.type} | null`).join("; ");
-    const scalar = ts(d.result);
+      `${p.name}${i >= inputs.length - d.defaults ? "?" : ""}: ${ts(p.oid)} | null`).join("; ");
+    const scalar = ts(d.result, true);
     const result = outputs.length
-      ? "{ " + outputs.map(p => `${p.name}: ${p.type} | null`).join("; ") + " }[]"
+      ? "{ " + outputs.map(p => `${p.name}: ${ts(p.oid, true)} | null`).join("; ") + " }[]"
       : d.many ? `(${scalar} | null)[]` : scalar === "void" ? scalar : scalar + " | null";
     const signature = `{ args: { ${args} }; returns: ${result} }`;
     signatures.set(d.name, [...(signatures.get(d.name) ?? []), signature]);

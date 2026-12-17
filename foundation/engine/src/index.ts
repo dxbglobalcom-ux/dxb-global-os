@@ -2,13 +2,12 @@ import { once } from "node:events";
 import { createServer } from "node:net";
 import { ClockRefused } from "./clock.ts";
 import { checked, tell, type Ask } from "./contract.ts";
-import { code, rule } from "./database.ts";
+import { code, loginRefused, rule } from "./database.ts";
 import { bell, loop } from "./loop.ts";
 import { clearOwner } from "./scopes.ts";
 import { seats } from "./seats.ts";
 
 export { EngineRefused, type Ask } from "./contract.ts";
-export { serve, type Given } from "./frame.ts";
 
 export function runEngine(input: Ask) {
   const ask = checked(input);
@@ -31,7 +30,7 @@ export function runEngine(input: Ask) {
   function fatal(error: unknown) {
     if (ending.signal.aborted) return;
     const value = code(error);
-    const refusedClock = error instanceof ClockRefused && !/^(28...|3D000)$/.test(value);
+    const refusedClock = error instanceof ClockRefused && !loginRefused(error);
     status = refusedClock ? 3 : rule(error) === "engine.life_over" ? 5 : 1;
     tell(status === 3 ? "clock refused" : "refused", { status, code: value });
     if (status === 1) console.error(value);

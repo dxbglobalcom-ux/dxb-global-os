@@ -18,6 +18,10 @@ export function collision(error: unknown) {
   return /^(55P03|40...|57014)$/.test(code(error));
 }
 
+export function loginRefused(error: unknown) {
+  return /^(28...|3D000)$/.test(code(error));
+}
+
 export function away(error: unknown) {
   const syscall = (error as NodeJS.ErrnoException)?.syscall;
   if (syscall && /^(connect|read|write|recv|send|getaddrinfo|socket)$/.test(syscall)) return true;
@@ -56,8 +60,9 @@ export class Line {
     if (wake) this.client.on("notification", n => { if (n.channel === "os_wake") wake(); });
   }
 
-  async connect() {
+  async connect(role: "loop" | "seat" = "loop") {
     await this.client.connect();
+    await this.query(role === "seat" ? "set lock_timeout = '20s'" : "set lock_timeout = '1s'", []);
   }
 
   close() {

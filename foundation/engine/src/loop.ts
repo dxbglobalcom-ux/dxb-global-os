@@ -82,8 +82,7 @@ async function round(line: Line, life: string, seats: Seats, check: Set<string>,
       }
       return true;
     });
-    if (!verified) break;
-    check.delete(run);
+    if (verified) check.delete(run);
   }
 
   // Only the loop reports a crashed worker. Keep the report until a definite answer.
@@ -93,8 +92,7 @@ async function round(line: Line, life: string, seats: Seats, check: Set<string>,
       catch (error) { if (rule(error) !== "run.not_current") throw error; }
       return true;
     });
-    if (!reported) break;
-    seats.broken.delete(run);
+    if (reported) seats.broken.delete(run);
   }
 
   while (!check.size && seats.free()) {
@@ -132,8 +130,6 @@ export async function loop(connection: string, seats: Seats, wakes: ReturnType<t
         signal.throwIfAborted();
         await ear.connect();
         await ear.listen();
-        if (retry) tell("database back");
-        retry = 0;
         const check = new Set(life ? seats.live() : []);
         if (!life) {
           life = await begin(line, signal);
@@ -147,10 +143,13 @@ export async function loop(connection: string, seats: Seats, wakes: ReturnType<t
           const start = performance.now();
           await ear.probe();
           const again = await round(line, life, seats, check, signal);
+          signal.throwIfAborted();
+          if (retry) tell("database back");
+          retry = 0;
           const end = performance.now();
           pause = again ? backoff(pause) : 0;
-          const limit = start + 30_000;
-          await wakes.wait(Math.min(limit, end + (pause || 30_000)), signal);
+          const limit = start + 30_250;
+          await wakes.wait(pause ? Math.min(limit, end + pause) : limit, signal);
           const floor = Math.min(limit, end + 200) - performance.now();
           if (floor > 0) await delay(Math.ceil(floor), undefined, { signal });
         }
