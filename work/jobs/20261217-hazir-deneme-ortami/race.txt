@@ -1,0 +1,9 @@
+== seconds: the make step (ms) and the whole file (s), each way
+file                                                                        make-fresh  make-warm all-fresh  all-warm exitF exitW
+law/on-a-fresh-instance.test.ts                                                29013ms     2893ms      47.2      20.6     0     0
+shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts         29053ms     2849ms      38.5      11.8     0     0
+halal/tables-on-a-fresh-instance.test.ts                                       29044ms     3897ms      34.6       9.6     0     0
+roles/on-a-fresh-instance.test.ts                                              28904ms     3981ms      49.7      24.8     0     0
+INSTANCE_ABSENT
+
+[exited with code 0]

@@ -1,0 +1,749 @@
+diff --git a/foundation/bench/src/cli.ts b/foundation/bench/src/cli.ts
+index c2888aff..594ced25 100644
+--- a/foundation/bench/src/cli.ts
++++ b/foundation/bench/src/cli.ts
+@@ -7,13 +7,14 @@
+ import { performance } from "node:perf_hooks";
+ import { BENCH, acquireHostLock, answerOf, bindTheCeo, destroyInstance, instanceStatus, makeInstance, setLogins, setTheAuditor } from "./index.ts";
+ import { oneLine, stopTheWork, toldToStopBy } from "./run.ts";
++import { makeTheGolden, makeWarmInstance } from "./warm.ts";
+ 
+ type Answer = { line: string; exit: number };
+ 
+ /** Told to stop, the command ends with a plain exit code — 128 and the signal's number (SPEC §5b.2). */
+ const EXIT_WHEN_STOPPED = { SIGINT: 130, SIGTERM: 143 } as const;
+ 
+-const CALLS = ["up", "down", "fresh", "status", "logins", "auditor", "ceo"] as const;
++const CALLS = ["up", "down", "fresh", "status", "logins", "auditor", "ceo", "golden", "warm"] as const;
+ type Call = (typeof CALLS)[number];
+ 
+ /** DXB_FOUNDATION_LOCK_WAIT: how long to wait for the host lock — a positive integer of seconds, or unset for not at all. */
+@@ -56,6 +57,16 @@ async function underTheHostLock(call: Exclude<Call, "status">): Promise<Answer>
+       const { signIn, sysid } = await bindTheCeo(lock);
+       return { line: `CEO_BOUND sign_in=${signIn} sysid=${sysid}`, exit: 0 };
+     }
++    if (call === "golden") {
++      const { sysid, containers } = await makeTheGolden(lock);
++      const seconds = ((performance.now() - started) / 1_000).toFixed(1);
++      return { line: `GOLDEN_READY sysid=${sysid} containers=${containers} seconds=${seconds}`, exit: 0 };
++    }
++    if (call === "warm") {
++      const record = await makeWarmInstance(lock);
++      const seconds = ((performance.now() - started) / 1_000).toFixed(1);
++      return { line: `INSTANCE_UP sysid=${record.sysid} db=${BENCH.bind}:${BENCH.dbPort} seconds=${seconds} warm`, exit: 0 };
++    }
+     if (call !== "up") {
+       const removal = await destroyInstance(lock);
+       if (call === "down") return { line: removal === "destroyed" ? "INSTANCE_DOWN" : "INSTANCE_ABSENT", exit: 0 };
+diff --git a/foundation/bench/src/make.ts b/foundation/bench/src/make.ts
+index f0b1aeae..6d3db604 100644
+--- a/foundation/bench/src/make.ts
++++ b/foundation/bench/src/make.ts
+@@ -152,13 +152,21 @@ async function identityOnBothPaths(database: BenchContainer, client: Queryable):
+   return identity;
+ }
+ 
+-/** Steps 4 to 7: from the start to the record of the made instance. */
+-async function startAndRecord(lock: HostLock, pending: PendingRecord): Promise<InstanceRecord> {
++/** How the stack is started inside a make: the CLI's own start, or — the warm trial — a copy of a prepared one. */
++export type StartTheStack = (lock: HostLock) => Promise<void>;
++
++/** The CLI's own start: it makes the stack, so it is handed the host lock — killed, this process leaves the lock with it — and it is stopped with the command. */
++export const supabaseStart: StartTheStack = async (lock) => {
+   const start = ["start", "--workdir", benchDirectory, "--network-id", BENCH.network];
+-  // The start makes the stack, so it is handed the host lock — killed, this process leaves the lock with it — and it is stopped with the command.
++  if (process.env.DXB_NO_HEALTH_WAIT === "1") start.push("--ignore-health-check"); // the second trial, 2026-12-17
+   await step("supabase start", () =>
+     run(SUPABASE, start, { timeoutMs: START_MS, holdingTheLock: theHostLockDescriptor(lock), stoppedWithTheCommand: true }),
+   );
++};
++
++/** Steps 4 to 7: from the start to the record of the made instance. */
++async function startAndRecord(lock: HostLock, pending: PendingRecord, startTheStack: StartTheStack): Promise<InstanceRecord> {
++  await startTheStack(lock);
+ 
+   const containers = await labelledContainers();
+   assertNothingIsExposed(containers);
+@@ -201,7 +209,7 @@ async function removeWhatThisRunMade(lock: HostLock): Promise<void> {
+   }
+ }
+ 
+-export async function makeInstance(lock: HostLock): Promise<InstanceRecord> {
++export async function makeInstance(lock: HostLock, startTheStack: StartTheStack = supabaseStart): Promise<InstanceRecord> {
+   assertTheHostLock(lock);
+   assertTheConfigIsTheBench();
+ 
+@@ -219,7 +227,7 @@ export async function makeInstance(lock: HostLock): Promise<InstanceRecord> {
+   writeListFile({ instances: [], pending });
+   try {
+     await step(`the network ${BENCH.network}`, () => makeTheLoopbackNetwork(lock));
+-    return await startAndRecord(lock, pending);
++    return await startAndRecord(lock, pending, startTheStack);
+   } catch (firstFailure) {
+     await removeWhatThisRunMade(lock);
+     throw firstFailure;
+diff --git a/foundation/bench/src/warm.ts b/foundation/bench/src/warm.ts
+new file mode 100644
+index 00000000..41627390
+--- /dev/null
++++ b/foundation/bench/src/warm.ts
+@@ -0,0 +1,307 @@
++// The warm trial (2026-12-17): a stack made once by the CLI's own start, stopped cleanly and kept — its database's data
++// as a volume of its own, its containers as the definitions Docker gave them — and each make after it a copy of that:
++// the bench's labelled volumes born again inside the make, the database's filled from the kept data, the containers
++// made again from their definitions and judged ready by Docker's own health status — their own health commands, asked
++// every 250 ms while they start rather than first at the CLI's 10 s interval. Everything else of the make — the pending record, the network, the
++// guards, the identity on both paths, the record — is `makeInstance`'s own, unchanged.
++//
++// What is kept lives outside the repository: the definitions in the bench's state directory (they carry the stack's
++// environment, so the file is this user's alone and is never printed), the data in the volume GOLDEN_VOLUME, which
++// carries no label of the bench and no part of its name — the bench's checks never see it as the bench's.
++import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
++import { request } from "node:http";
++import { join } from "node:path";
++import { performance } from "node:perf_hooks";
++import { BENCH, stateDirectory } from "./bench.ts";
++import { labelledContainers, standingVolumes } from "./docker.ts";
++import { destroyInstance } from "./instance.ts";
++import type { InstanceRecord } from "./instances.ts";
++import { assertTheHostLock, theHostLockDescriptor } from "./lock.ts";
++import type { HostLock } from "./lock.ts";
++import { makeInstance } from "./make.ts";
++import type { StartTheStack } from "./make.ts";
++import { run, step } from "./run.ts";
++
++/** The kept data's volume. Made, filled and removed only by this file, by this literal name. */
++export const GOLDEN_VOLUME = "dxb_warm_golden_db";
++/** The one short-lived container that copies data between two volumes; it removes itself. */
++const FILLER = "dxb_warm_filler";
++const warmDirectory = join(stateDirectory, "warm");
++const KEPT = join(warmDirectory, "stack.json");
++const DOCKER_SOCKET = "/var/run/docker.sock";
++const READY_MS = 90_000;
++const POLL_MS = 100;
++
++/** One container as kept: its name, the body Docker's create takes, and its own health command. */
++type KeptContainer = { name: string; database: boolean; body: Record<string, unknown>; health: string[] | null };
++/** The kept stack: the containers in the order the CLI made them, the labelled volumes with their labels, and where the database's data lives. */
++type Kept = { madeAt: string; sysid: string; image: string; dataVolume: string; control: string; crcAt: number; volumes: { name: string; labels: Record<string, string> }[]; containers: KeptContainer[] };
++
++type Inspected = {
++  Id: string;
++  Name: string;
++  Created: string;
++  Config: Record<string, unknown> & { Image: string; Healthcheck?: { Test?: string[] } | null };
++  HostConfig: Record<string, unknown>;
++  Mounts: { Type: string; Name?: string; Destination: string }[] | null;
++  NetworkSettings: { Networks: Record<string, { Aliases?: string[] | null }> | null };
++};
++
++const ask = (args: readonly string[], timeoutMs = 30_000): Promise<string> => run("docker", args, { timeoutMs });
++const change = (args: readonly string[], lock: HostLock, timeoutMs = 60_000): Promise<string> =>
++  run("docker", args, { timeoutMs, holdingTheLock: theHostLockDescriptor(lock) });
++
++/** One call of Docker's own interface over its socket. Answers the status and the text; the body sent is never said. */
++function dockerApi(method: "POST" | "GET", path: string, body?: unknown): Promise<{ status: number; text: string }> {
++  return new Promise((resolve, reject) => {
++    const data = body === undefined ? undefined : JSON.stringify(body);
++    const headers = data === undefined ? {} : { "Content-Type": "application/json", "Content-Length": Buffer.byteLength(data) };
++    const call = request({ socketPath: DOCKER_SOCKET, method, path, headers }, (answer) => {
++      let text = "";
++      answer.setEncoding("utf8");
++      answer.on("data", (chunk: string) => (text += chunk));
++      answer.on("end", () => resolve({ status: answer.statusCode ?? 0, text }));
++    });
++    call.on("error", reject);
++    call.setTimeout(60_000, () => call.destroy(new Error(`docker ${method} ${path} did not answer within 60 s`)));
++    if (data !== undefined) call.write(data);
++    call.end();
++  });
++}
++
++/** What Docker's create takes, from what its inspect gave: the old host name (the old id) and the old addresses left out. */
++function bodyOf(inspected: Inspected): Record<string, unknown> {
++  const { Hostname: _oldHostName, ...config } = inspected.Config;
++  const endpoints = Object.fromEntries(
++    Object.entries(inspected.NetworkSettings.Networks ?? {}).map(([network, endpoint]) => [
++      network,
++      { Aliases: (endpoint.Aliases ?? []).filter((alias) => !inspected.Id.startsWith(alias)) },
++    ]),
++  );
++  const health = inspected.Config.Healthcheck;
++  // The health command and its interval are the CLI's; only while the container starts is it asked every 250 ms
++  // (Docker's start interval), so Docker's own status — what the CLI waits on — turns healthy as soon as it is.
++  const Healthcheck = health?.Test === undefined ? health : { ...health, StartPeriod: 60_000_000_000, StartInterval: 250_000_000 };
++  return { ...config, ...(Healthcheck === undefined ? {} : { Healthcheck }), HostConfig: inspected.HostConfig, NetworkingConfig: { EndpointsConfig: endpoints } };
++}
++
++function healthOf(inspected: Inspected): string[] | null {
++  const test = inspected.Config.Healthcheck?.Test;
++  if (test === undefined || test.length === 0 || test[0] === "NONE") return null;
++  if (test[0] === "CMD") return test.slice(1);
++  if (test[0] === "CMD-SHELL" && test[1] !== undefined) return ["sh", "-c", test[1]];
++  return null;
++}
++
++function readKept(): Kept {
++  if (!existsSync(KEPT)) throw new Error(`no kept stack at ${KEPT}: run the bench command's "golden" first`);
++  return JSON.parse(readFileSync(KEPT, "utf8")) as Kept;
++}
++
++/** One short-lived container on the database's image, no network, `from` read-only and `to` writable; it removes itself. */
++function filler(image: string, from: string, to: string | undefined, script: string, lock: HostLock, input?: string): Promise<string> {
++  const mounts = ["-v", `${from}:/from:ro`, ...(to === undefined ? [] : ["-v", `${to}:/to`])];
++  const args = ["run", "--rm", ...(input === undefined ? [] : ["-i"]), "--name", FILLER, "--network", "none", "--user", "0:0", "--entrypoint", "sh", ...mounts, image, "-c", script];
++  return run("docker", args, { timeoutMs: 120_000, holdingTheLock: theHostLockDescriptor(lock), ...(input === undefined ? {} : { input }) });
++}
++
++/** `from` copied whole into `to`, owners and modes kept. */
++const copyVolume = (image: string, from: string, to: string, lock: HostLock): Promise<string> => filler(image, from, to, `set -e; ${COPY}`, lock);
++/** The whole data directory, its own owner and mode included. */
++const COPY = "cp -a /from/. /to/; chown \"$(stat -c %u:%g /from)\" /to; chmod \"$(stat -c %a /from)\" /to";
++
++// The cluster's identifier (PostgreSQL's pg_control: the first eight bytes, then a CRC-32C over everything before the
++// CRC's own place). A copy is given a new one as pg_createsubscriber gives its target one: the control file written
++// with it, then pg_resetwal on the cleanly stopped data, which writes the WAL anew under it (PostgreSQL 17 docs).
++const CRC32C = (() => {
++  const table = new Uint32Array(256);
++  for (let n = 0; n < 256; n++) {
++    let c = n;
++    for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0x82f63b78 : c >>> 1;
++    table[n] = c >>> 0;
++  }
++  return (bytes: Uint8Array): number => {
++    let crc = 0xffffffff;
++    for (const byte of bytes) crc = (table[(crc ^ byte) & 0xff] ?? 0) ^ (crc >>> 8);
++    return (crc ^ 0xffffffff) >>> 0;
++  };
++})();
++
++/** Where the control file keeps its CRC: the one place whose four bytes are the CRC-32C of all before it. Exactly one, or the file is not understood. */
++function crcPlaceOf(control: Buffer): number {
++  const places: number[] = [];
++  for (let at = 8; at + 4 <= Math.min(control.length, 1024); at += 4) if (CRC32C(control.subarray(0, at)) === control.readUInt32LE(at)) places.push(at);
++  if (places.length !== 1) throw new Error(`the control file's CRC was found at ${places.length} places, not one`);
++  return places[0] as number;
++}
++
++/** A new identifier as PostgreSQL draws one: the seconds, the microseconds and some chance. */
++function aNewIdentifier(): bigint {
++  const now = Date.now() * 1000 + Math.floor((performance.now() % 1) * 1000);
++  const seconds = BigInt(Math.floor(now / 1_000_000));
++  const micros = BigInt(now % 1_000_000);
++  return (seconds << 32n) | (micros << 12n) | BigInt(Math.floor(Math.random() * 4096));
++}
++
++/** The kept control file with `sysid` written in and its CRC made again. */
++function controlWith(kept: Kept, sysid: bigint): Buffer {
++  const control = Buffer.from(kept.control, "base64");
++  control.writeBigUInt64LE(sysid, 0);
++  control.writeUInt32LE(CRC32C(control.subarray(0, kept.crcAt)), kept.crcAt);
++  return control;
++}
++
++/** Run as the owner of the data directory: pg_resetwal refuses root. */
++const AS_THE_OWNER = `owner=$(stat -c %U /to/global); resetwal=$(command -v pg_resetwal || echo "$(dirname "$(command -v pg_isready)")/pg_resetwal");
++if command -v gosu >/dev/null 2>&1; then gosu "$owner" "$resetwal" -D /to; else su -s /bin/sh "$owner" -c "$resetwal -D /to"; fi`;
++
++/**
++ * `golden`: under the host lock, an instance made by the CLI's own start, its containers kept as definitions, the
++ * stack stopped — the services first, the database last, so its data is shut down cleanly — its data copied into
++ * GOLDEN_VOLUME, and the instance removed by the bench's own removal. Answers the cluster the kept data is.
++ */
++export async function makeTheGolden(lock: HostLock): Promise<{ sysid: string; containers: number }> {
++  await destroyInstance(lock);
++  const record: InstanceRecord = await makeInstance(lock);
++  const inspected = JSON.parse(await ask(["inspect", "--type", "container", ...record.containers])) as Inspected[];
++  inspected.sort((one, other) => Date.parse(one.Created) - Date.parse(other.Created));
++  const database = inspected.find((container) => container.Id === record.dbContainer);
++  if (database === undefined) throw new Error("the made instance's database container was not found among its containers");
++  const dataVolume = (database.Mounts ?? []).find((mount) => mount.Type === "volume" && mount.Destination === "/var/lib/postgresql/data")?.Name;
++  if (dataVolume === undefined) throw new Error("the database container mounts no volume at its data directory");
++
++  const volumes = JSON.parse(await ask(["volume", "inspect", ...record.volumes])) as { Name: string; Labels: Record<string, string> | null }[];
++  const kept: Kept = {
++    madeAt: new Date().toISOString(),
++    sysid: record.sysid,
++    image: database.Config.Image,
++    dataVolume,
++    control: "",
++    crcAt: -1,
++    volumes: volumes.map((volume) => ({ name: volume.Name, labels: volume.Labels ?? {} })),
++    containers: inspected.map((container) => ({
++      name: container.Name.replace(/^\//, ""),
++      database: container.Id === record.dbContainer,
++      body: bodyOf(container),
++      health: healthOf(container),
++    })),
++  };
++
++  // The restart policy is the CLI's ("unless-stopped"): switched off first, so nothing comes back once it ends. The
++  // database's first process is a shell, which may not hand Docker's stop on: PostgreSQL is stopped by its own pg_ctl,
++  // fast and waited for, and the kept data is then seen to say it was shut down cleanly.
++  await step("stopping the services, then the database", async () => {
++    for (const container of [...inspected].reverse()) {
++      await change(["update", "--restart", "no", "--", container.Id], lock);
++      if (container.Id === record.dbContainer) {
++        const pgCtl = 'b=$(dirname "$(command -v pg_isready)"); "$b/pg_ctl" -D /var/lib/postgresql/data stop -m fast -w -t 60';
++        // The container ends with its database and takes this call down with it (137): what counts is the state the
++        // kept data says below, "shut down", and nothing else.
++        await change(["exec", "--user", "postgres", container.Id, "sh", "-c", pgCtl], lock, 90_000).catch((failure: unknown) => {
++          if (!String(failure).includes("ended with 137")) throw failure;
++        });
++      }
++      await change(["stop", "--time", "10", "--", container.Id], lock);
++    }
++  });
++  await step(`keeping the data in ${GOLDEN_VOLUME}`, async () => {
++    if ((await standingVolumes()).includes(GOLDEN_VOLUME)) await change(["volume", "rm", "--", GOLDEN_VOLUME], lock);
++    await change(["volume", "create", GOLDEN_VOLUME], lock);
++    await copyVolume(kept.image, dataVolume, GOLDEN_VOLUME, lock);
++    const state = await filler(kept.image, GOLDEN_VOLUME, undefined, 'b=$(dirname "$(command -v pg_isready)"); "$b/pg_controldata" /from | grep "^Database cluster state"', lock);
++    if (!/:\s*shut down\s*$/.test(state.trim())) throw new Error(`the kept data was not shut down cleanly: ${state.trim()}`);
++    const control = Buffer.from((await filler(kept.image, GOLDEN_VOLUME, undefined, "base64 -w0 /from/global/pg_control", lock)).trim(), "base64");
++    if (control.readBigUInt64LE(0).toString() !== record.sysid) throw new Error("the kept control file does not begin with the kept cluster's identifier");
++    kept.crcAt = crcPlaceOf(control);
++    kept.control = control.toString("base64");
++    if (!controlWith(kept, BigInt(record.sysid)).equals(control)) throw new Error("the control file made again with its own identifier is not the file itself");
++  });
++  mkdirSync(warmDirectory, { recursive: true, mode: 0o700 });
++  chmodSync(warmDirectory, 0o700);
++  writeFileSync(KEPT, `${JSON.stringify(kept)}\n`, { mode: 0o600 });
++  chmodSync(KEPT, 0o600);
++  await step("removing the golden's instance", () => destroyInstance(lock));
++  return { sysid: kept.sysid, containers: kept.containers.length };
++}
++
++/** Until `ready` answers true — asked at once and every POLL_MS — or the bound passes. */
++async function until(what: string, ready: () => Promise<boolean>): Promise<void> {
++  const deadline = performance.now() + READY_MS;
++  for (;;) {
++    if (await ready().catch(() => false)) return;
++    if (performance.now() > deadline) throw new Error(`${what} was not ready within ${READY_MS} ms`);
++    await new Promise((resolve) => setTimeout(resolve, POLL_MS));
++  }
++}
++
++/** Docker's own status of the container, as the CLI reads it: healthy. */
++const healthy = (id: string) => async (): Promise<boolean> => {
++  const answer = await dockerApi("GET", `/containers/${id}/json`);
++  return (JSON.parse(answer.text) as { State?: { Health?: { Status?: string } } }).State?.Health?.Status === "healthy";
++};
++
++/** The REST server is judged as the CLI's gateway reaches it: its admin `ready`, through the gateway on the bench's own address. */
++const restReady = (): Promise<boolean> =>
++  new Promise((resolve) => {
++    const call = request({ host: BENCH.bind, port: BENCH.apiPort, path: "/rest-admin/v1/ready", method: "GET", timeout: 2_000 }, (answer) => {
++      answer.resume();
++      resolve(answer.statusCode === 200);
++    });
++    call.on("error", () => resolve(false));
++    call.on("timeout", () => call.destroy());
++    call.end();
++  });
++
++async function createAndStart(container: KeptContainer, lock: HostLock): Promise<string> {
++  assertTheHostLock(lock);
++  const made = await dockerApi("POST", `/containers/create?name=${encodeURIComponent(container.name)}`, container.body);
++  if (made.status !== 201) throw new Error(`docker create ${container.name} answered ${made.status}: ${made.text.slice(0, 300)}`);
++  const id = (JSON.parse(made.text) as { Id: string }).Id;
++  const started = await dockerApi("POST", `/containers/${id}/start`);
++  if (started.status !== 204) throw new Error(`docker start ${container.name} answered ${started.status}: ${started.text.slice(0, 300)}`);
++  return id;
++}
++
++/**
++ * The warm start, in place of `supabase start` inside `makeInstance`: the kept volumes born again with their labels —
++ * after the pending record, so the make's own guard sees them as this make's — the database's filled from the kept
++ * data, the database started and judged by its own health command, then the services, each judged by its own.
++ */
++export const warmStart: StartTheStack = async (lock) => {
++  const kept = readKept();
++  if (!(await standingVolumes()).includes(GOLDEN_VOLUME)) throw new Error(`the kept data ${GOLDEN_VOLUME} is absent: run "golden" first`);
++  await step("the volumes, born again and filled", async () => {
++    for (const volume of kept.volumes) {
++      const labels = Object.entries(volume.labels).flatMap(([key, value]) => ["--label", `${key}=${value}`]);
++      await change(["volume", "create", ...labels, "--", volume.name], lock);
++    }
++    const control = controlWith(kept, aNewIdentifier()).toString("base64");
++    const script = `set -e; ${COPY}; base64 -d > /to/global/pg_control.new; chown "$(stat -c %u:%g /to/global/pg_control)" /to/global/pg_control.new; chmod 600 /to/global/pg_control.new; mv /to/global/pg_control.new /to/global/pg_control; ${AS_THE_OWNER}`;
++    await filler(kept.image, GOLDEN_VOLUME, kept.dataVolume, script, lock, `${control}\n`);
++  });
++  const [database, ...services] = [...kept.containers.filter((c) => c.database), ...kept.containers.filter((c) => !c.database)];
++  if (database === undefined) throw new Error("the kept stack holds no database container");
++  await step("the database, started and ready", async () => {
++    const id = await createAndStart(database, lock);
++    if (database.health !== null) await until(database.name, healthy(id));
++  });
++  await step(`the services (${services.length}), started and ready`, async () => {
++    const started = [];
++    for (const service of services) started.push({ service, id: await createAndStart(service, lock) });
++    await Promise.all(
++      started.map(({ service, id }) =>
++        service.health !== null ? until(service.name, healthy(id)) : service.name.startsWith("supabase_rest_") ? until(service.name, restReady) : Promise.resolve(),
++      ),
++    );
++  });
++  // Every container the kept stack names now stands and carries the label, as after the CLI's start.
++  const standing = (await labelledContainers()).filter((container) => container.running).map((container) => container.name).sort();
++  const expected = kept.containers.map((container) => container.name).sort();
++  if (JSON.stringify(standing) !== JSON.stringify(expected)) throw new Error(`after the warm start ${standing.join(", ")} run; the kept stack is ${expected.join(", ")}`);
++};
++
++/** `warm`: a `down` and then a make whose start is the warm one. */
++export async function makeWarmInstance(lock: HostLock): Promise<InstanceRecord> {
++  await destroyInstance(lock);
++  return makeInstance(lock, warmStart);
++}
+diff --git a/foundation/tests/bench/fixtures/real-bench.ts b/foundation/tests/bench/fixtures/real-bench.ts
+index 3bd80d0b..45695894 100644
+--- a/foundation/tests/bench/fixtures/real-bench.ts
++++ b/foundation/tests/bench/fixtures/real-bench.ts
+@@ -55,8 +55,11 @@ export async function command(
+   alsoSet?: Record<string, string>,
+ ): Promise<CommandResult> {
+   let ran: Ran;
++  // The warm trial (2026-12-17): DXB_WARM=1 in the test process's own environment — never handed to the command —
++  // makes every `fresh` a `warm`, a copy of the kept stack. Unset, nothing here changes.
++  const asked = call === "fresh" && process.env.DXB_WARM === "1" ? "warm" : call;
+   try {
+-    ran = await run(process.execPath, [CLI, call], timeoutMs, environmentOf(lockWaitSeconds, alsoSet));
++    ran = await run(process.execPath, [CLI, asked], timeoutMs, environmentOf(lockWaitSeconds, alsoSet));
+   } catch (failure) {
+     if (call === "logins") throw new Error(`the bench command "logins" did not end by itself within ${timeoutMs} ms, or could not be started`);
+     throw failure;
+diff --git a/foundation/tests/warm/sameness.test.ts b/foundation/tests/warm/sameness.test.ts
+new file mode 100644
+index 00000000..f8cb017f
+--- /dev/null
++++ b/foundation/tests/warm/sameness.test.ts
+@@ -0,0 +1,228 @@
++// The warm trial's check of sameness (2026-12-17). In order, on the real bench:
++//   A  fresh (the CLI's own start)      — looked at before the chain, and after the chain and the four logins
++//   B  warm (a copy of the kept stack)  — looked at the same; then things planted, and looked at again: the plants seen
++//   C  warm again                       — looked at the same; no plant of B's is there
++//   D  fresh again                      — the noise floor: what differs between two fresh makes
++// A look is the chain's own eyes — `inventory` before the chain; `snapshot`, `rows` and `inventory` after it — and the
++// cluster's own facts a superuser reads: roles, role and database settings, the server's settings and their sources,
++// the file ALTER SYSTEM writes, the databases, the schemas, the extensions, and the rows of every table.
++// Run without DXB_WARM: this file calls `fresh` and `warm` by name. Every look is written to OUT for a reader.
++import { execFile } from "node:child_process";
++import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
++import { homedir } from "node:os";
++import { join } from "node:path";
++import { fileURLToPath } from "node:url";
++import { afterAll, describe, expect } from "vitest";
++import { orderedSteps } from "../bench/fixtures/ordered-steps.ts";
++import { PROVED_GONE_MS, removeTheInstanceAndProveItGone } from "../bench/fixtures/real-bench.ts";
++import { guarded, logins, tailOf } from "../roles/fixtures/bench-command.ts";
++import { COMMAND_MS, DESTROY_MS, MAKE_MS } from "../roles/fixtures/the-run.ts";
++
++const root = fileURLToPath(new URL("../../../", import.meta.url));
++const OUT = join(root, "warm-trial/out/sameness");
++mkdirSync(OUT, { recursive: true });
++
++type Ran = { code: number; stdout: string; stderr: string; ms: number };
++function node(args: string[], timeoutMs: number): Promise<Ran> {
++  const started = performance.now();
++  return new Promise((resolve, reject) => {
++    execFile(process.execPath, args, { cwd: root, timeout: timeoutMs, env: { PATH: process.env.PATH }, maxBuffer: 256 * 1024 * 1024 }, (error, stdout, stderr) => {
++      const ms = performance.now() - started;
++      if (error === null) resolve({ code: 0, stdout, stderr, ms });
++      else if (typeof error.code === "number") resolve({ code: error.code, stdout, stderr, ms });
++      else reject(new Error(`node ${args.join(" ")} did not end by itself: ${error.message}`));
++    });
++  });
++}
++const bench = (call: "fresh" | "warm") => node(["foundation/bench/src/cli.ts", call], MAKE_MS + DESTROY_MS);
++const chain = (args: string[]) => node(["foundation/chain/src/cli.ts", ...args], COMMAND_MS);
++
++/** One SQL text answered as JSON by the server inside the database container, as the given login. */
++const inside = (login: string, sql: string): Promise<string> => plainly(login, `select coalesce(json_agg(a), '[]'::json) from (${sql}) a`);
++function plainly(login: string, asJson: string): Promise<string> {
++  return new Promise((resolve, reject) => {
++    execFile("docker", ["exec", "supabase_db_DxB_Foundation", "psql", "-U", login, "-d", "postgres", "-X", "-At", "-v", "ON_ERROR_STOP=1", "-c", asJson], { maxBuffer: 64 * 1024 * 1024 }, (error, stdout, stderr) =>
++      error === null ? resolve(stdout.trim()) : reject(new Error(`psql -U ${login}: ${stderr.trim().slice(0, 400)}`)),
++    );
++  });
++}
++const SUPER = "supabase_admin";
++
++const CLUSTER_LOOKS: Record<string, string> = {
++  roles: `select rolname, rolsuper, rolinherit, rolcreaterole, rolcreatedb, rolcanlogin, rolreplication, rolbypassrls, rolconnlimit, rolvaliduntil::text from pg_catalog.pg_roles order by 1`,
++  members: `select r.rolname as role, m.rolname as member, a.admin_option, a.inherit_option, a.set_option from pg_catalog.pg_auth_members a join pg_catalog.pg_roles r on r.oid = a.roleid join pg_catalog.pg_roles m on m.oid = a.member order by 1, 2`,
++  roleSettings: `select coalesce(r.rolname, '*') as role, coalesce(d.datname, '*') as db, s.setconfig::text from pg_catalog.pg_db_role_setting s left join pg_catalog.pg_roles r on r.oid = s.setrole left join pg_catalog.pg_database d on d.oid = s.setdatabase order by 1, 2`,
++  settings: `select name, setting, source from pg_catalog.pg_settings where source not in ('client', 'session') order by 1`,
++  autoConf: `select pg_catalog.pg_read_file('postgresql.auto.conf') as text`,
++  databases: `select datname, datallowconn, datconnlimit, datacl::text from pg_catalog.pg_database order by 1`,
++  schemas: `select nspname, pg_catalog.pg_get_userbyid(nspowner) as owner, nspacl::text from pg_catalog.pg_namespace order by 1`,
++  extensions: `select extname, extversion, n.nspname from pg_catalog.pg_extension e join pg_catalog.pg_namespace n on n.oid = e.extnamespace order by 1`,
++  rows: `select n.nspname, c.relname, (xpath('/row/c/text()', query_to_xml(format('select count(*) as c from %I.%I', n.nspname, c.relname), false, true, '')))[1]::text as c
++           from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid = c.relnamespace
++          where c.relkind in ('r', 'p') and n.nspname not in ('pg_catalog', 'information_schema') and n.nspname not like 'pg_toast%' order by 1, 2`,
++};
++
++async function clusterLook(): Promise<string> {
++  const parts: string[] = [];
++  for (const [name, sql] of Object.entries(CLUSTER_LOOKS)) parts.push(`## ${name}\n${await inside(SUPER, sql)}`);
++  return parts.join("\n");
++}
++
++type Look = Record<string, string>;
++async function lookBeforeTheChain(): Promise<Look> {
++  const inventory = await chain(["inventory"]);
++  expect(inventory.code, inventory.stderr.slice(-800)).toBe(0);
++  return { inventory: inventory.stdout, cluster: await clusterLook() };
++}
++async function lookAfterTheChain(): Promise<Look> {
++  const look: Look = {};
++  for (const call of ["snapshot", "rows", "inventory"]) {
++    const ran = await chain([call]);
++    expect(ran.code, ran.stderr.slice(-800)).toBe(0);
++    look[call] = ran.stdout;
++  }
++  look.cluster = await clusterLook();
++  return look;
++}
++async function chainAndLogins(): Promise<void> {
++  const up = await chain(["up"]);
++  expect(up.stdout.trim().split("\n").at(-1), up.stderr.slice(-1500)).toMatch(/^CHAIN_GREEN applied=(\d+) standing=\1 /);
++  const result = await guarded(() => logins(COMMAND_MS));
++  expect(result.lastLine, tailOf(result)).toMatch(/^LOGINS_SET logins=4 /);
++}
++
++/** The lines of `one` that `other` lacks, and the other way round, per part: empty when the two looks are equal. */
++function differences(one: Look, other: Look): string[] {
++  const said: string[] = [];
++  for (const part of Object.keys(one)) {
++    const a = (one[part] ?? "").split(/\n|(?<=\}),(?=\{)/);
++    const b = new Set((other[part] ?? "").split(/\n|(?<=\}),(?=\{)/));
++    const aSet = new Set(a);
++    for (const line of a) if (!b.has(line)) said.push(`${part} - ${line.slice(0, 300)}`);
++    for (const line of b) if (!aSet.has(line)) said.push(`${part} + ${line.slice(0, 300)}`);
++  }
++  return said;
++}
++
++const kept: Record<string, Look> = {};
++const sysids: Record<string, string> = {};
++const sysidOf = (made: Ran): string => /sysid=(\d+)/.exec(made.stdout)?.[1] ?? "";
++const seconds: Record<string, number> = {};
++function keep(name: string, look: Look): void {
++  kept[name] = look;
++  for (const [part, text] of Object.entries(look)) writeFileSync(join(OUT, `${name}.${part}.txt`), text);
++}
++function report(name: string, one: string, other: string): string[] {
++  const said = differences(kept[one] ?? {}, kept[other] ?? {});
++  writeFileSync(join(OUT, `diff.${name}.txt`), `${said.length} lines differ\n${said.join("\n")}\n`);
++  return said;
++}
++
++const PLANTS = [
++  `create table public.warm_leftover (x int)`,
++  `insert into public.warm_leftover values (1)`,
++  `create role warm_leftover_role`,
++  `alter system set work_mem = '7MB'`,
++  `select pg_catalog.pg_reload_conf()`,
++  `alter database postgres set statement_timeout = '77s'`,
++  `alter role authenticator set lock_timeout = '9s'`,
++  `insert into auth.schema_migrations (version) values ('warm_leftover')`,
++];
++const PLANTS_SEEN = `select
++  (select count(*) from pg_catalog.pg_class where relname = 'warm_leftover') as "table",
++  (select count(*) from pg_catalog.pg_roles where rolname = 'warm_leftover_role') as "role",
++  (select pg_catalog.pg_read_file('postgresql.auto.conf') like '%work_mem%') as "alter system",
++  (select count(*) from pg_catalog.pg_db_role_setting where setconfig::text like '%77s%') as "database setting",
++  (select count(*) from pg_catalog.pg_db_role_setting where setconfig::text like '%lock_timeout=9s%') as "role setting",
++  (select count(*) from auth.schema_migrations where version = 'warm_leftover') as "platform row",
++  current_setting('work_mem') as work_mem`;
++
++const step = orderedSteps();
++
++describe("the warm trial — a copy of the kept stack is the fresh instance, and nothing of one copy reaches the next", () => {
++  afterAll(async () => {
++    writeFileSync(join(OUT, "seconds.json"), `${JSON.stringify(seconds, null, 2)}\n`);
++    await removeTheInstanceAndProveItGone(DESTROY_MS);
++  }, DESTROY_MS + PROVED_GONE_MS);
++
++  for (const [name, call] of [["A", "fresh"], ["B", "warm"]] as const) {
++    step(`${name}: ${call}, looked at before and after the chain`, MAKE_MS + DESTROY_MS + 4 * COMMAND_MS, async () => {
++      const made = await bench(call);
++      expect(made.stdout.trim().split("\n").at(-1), made.stderr.slice(-1500)).toMatch(/^INSTANCE_UP sysid=\d+ /);
++      seconds[`${name} ${call}`] = Math.round(made.ms) / 1000;
++      sysids[name] = sysidOf(made);
++      keep(`${name}0`, await lookBeforeTheChain());
++      await chainAndLogins();
++      keep(`${name}1`, await lookAfterTheChain());
++    });
++  }
++
++  step("B: things planted, and every one of them seen — by the plants' own question and by the look", 4 * COMMAND_MS, async () => {
++    for (const sql of PLANTS) await plainly(SUPER, sql);
++    const seen = JSON.parse(await inside(SUPER, PLANTS_SEEN))[0];
++    writeFileSync(join(OUT, "plants.B.json"), `${JSON.stringify(seen)}\n`);
++    expect(seen).toMatchObject({ table: 1, role: 1, "alter system": true, "database setting": 1, "role setting": 1, "platform row": 1, work_mem: "7MB" });
++    keep("Bp", await lookAfterTheChain());
++    const said = report("B1-Bp", "B1", "Bp");
++    // The look itself must see what was planted: a detector that sees nothing proves nothing.
++    for (const mark of ["warm_leftover", "warm_leftover_role", "work_mem", "77s", "lock_timeout=9s"]) {
++      expect(said.some((line) => line.includes(mark)), `the look does not see ${mark}`).toBe(true);
++    }
++  });
++
++  step("C: warm again — nothing planted in B is there, looked at as B was", MAKE_MS + DESTROY_MS + 4 * COMMAND_MS, async () => {
++    const made = await bench("warm");
++    expect(made.stdout.trim().split("\n").at(-1), made.stderr.slice(-1500)).toMatch(/^INSTANCE_UP sysid=\d+ /);
++    seconds["C warm"] = Math.round(made.ms) / 1000;
++    sysids.C = sysidOf(made);
++    const seen = JSON.parse(await inside(SUPER, PLANTS_SEEN))[0];
++    writeFileSync(join(OUT, "plants.C.json"), `${JSON.stringify(seen)}\n`);
++    expect(seen).toMatchObject({ table: 0, role: 0, "alter system": false, "database setting": 0, "role setting": 0, "platform row": 0 });
++    expect(seen.work_mem).not.toBe("7MB");
++    keep("C0", await lookBeforeTheChain());
++    await chainAndLogins();
++    keep("C1", await lookAfterTheChain());
++  });
++
++  step("D: fresh again — the noise floor between two fresh instances, said and not judged", MAKE_MS + DESTROY_MS + 4 * COMMAND_MS, async () => {
++    const made = await bench("fresh");
++    expect(made.stdout.trim().split("\n").at(-1), made.stderr.slice(-1500)).toMatch(/^INSTANCE_UP sysid=\d+ /);
++    seconds["D fresh"] = Math.round(made.ms) / 1000;
++    sysids.D = sysidOf(made);
++    keep("D0", await lookBeforeTheChain());
++    await chainAndLogins();
++    keep("D1", await lookAfterTheChain());
++    report("A0-D0", "A0", "D0");
++    report("A1-D1", "A1", "D1");
++  });
++
++  step("every instance is a cluster of its own: A, B, C, D and the kept golden, five identifiers", 10_000, async () => {
++    const keptFile = join(homedir(), ".local/state/dxb/foundation-bench/warm/stack.json");
++    sysids.golden = String((JSON.parse(readFileSync(keptFile, "utf8")) as { sysid: string }).sysid);
++    writeFileSync(join(OUT, "sysids.json"), `${JSON.stringify(sysids, null, 2)}\n`);
++    expect(Object.values(sysids).every((id) => /^\d+$/.test(id))).toBe(true);
++    expect(new Set(Object.values(sysids)).size).toBe(5);
++  });
++
++  // A line that differs is explained when its shape — every run of digits and every id masked — differs between the
++  // two fresh instances A and D too: a time, a counter, an identifier each make draws anew. Every other line is said.
++  for (const [one, other] of [["A", "B"], ["B", "C"], ["A", "C"]] as const) {
++    step(`${other} equals ${one}, before the chain and after it, but for the noise two fresh instances show`, 30_000, async () => {
++      const unexplained: string[] = [];
++      for (const phase of ["0", "1"]) {
++        const noise = new Set(report(`A${phase}-D${phase}`, `A${phase}`, `D${phase}`).map(shape));
++        const said = report(`${one}${phase}-${other}${phase}`, `${one}${phase}`, `${other}${phase}`);
++        unexplained.push(...said.filter((line) => !noise.has(shape(line))));
++      }
++      writeFileSync(join(OUT, `unexplained.${one}-${other}.txt`), `${unexplained.join("\n")}\n`);
++      expect(unexplained).toEqual([]);
++    });
++  }
++});
++
++/** A line with every id, time and number masked. */
++function shape(line: string): string {
++  return line
++    .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, "<id>")
++    .replace(/\d+/g, "#");
++}
+diff --git a/warm-trial/clean.sh b/warm-trial/clean.sh
+new file mode 100755
+index 00000000..e4be0729
+--- /dev/null
++++ b/warm-trial/clean.sh
+@@ -0,0 +1,9 @@
++#!/usr/bin/env bash
++# Removes what the warm trial keeps, by its literal names: the kept data's volume and the kept definitions.
++# Run only while no instance stands.
++set -uo pipefail
++status=$(node /home/dxb/dxb-warm-bench/foundation/bench/src/cli.ts status | tail -1)
++if [ "$status" != "INSTANCE_ABSENT" ]; then echo "an instance stands: $status"; exit 3; fi
++docker volume rm dxb_warm_golden_db
++rm -f /home/dxb/.local/state/dxb/foundation-bench/warm/stack.json
++rmdir /home/dxb/.local/state/dxb/foundation-bench/warm 2>/dev/null || true
+diff --git a/warm-trial/no-wait.sh b/warm-trial/no-wait.sh
+new file mode 100755
+index 00000000..8fd9649a
+--- /dev/null
++++ b/warm-trial/no-wait.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env bash
++# The second trial: the CLI's own start without its health waits. Always a truly fresh instance. Seconds of the start step.
++W=/home/dxb/dxb-warm-bench; O="$W/warm-trial/out-no-wait"; mkdir -p "$O"
++for way in 0 1 0 1 0 1; do
++  DXB_NO_HEALTH_WAIT=$way node "$W/foundation/bench/src/cli.ts" fresh > "$O/up.out" 2> "$O/up.err"; x=$?
++  echo "no-wait=$way exit=$x $(grep 'supabase start —' "$O/up.err" "$O/up.out" | head -1 | sed 's/.*— //')"
++  docker ps --format '{{.Names}} {{.Status}}' | grep dxb_foundation_bench
++  node "$W/foundation/bench/src/cli.ts" down > "$O/down.out" 2>&1
++done
++for f in halal/tables-on-a-fresh-instance identity/the-way-in-on-a-fresh-instance separation/the-text-on-a-fresh-instance; do
++  DXB_NO_HEALTH_WAIT=1 NO_COLOR=1 pnpm -s --dir "$W" exec vitest run --config foundation/tests/vitest.config.ts "$f.test.ts" > "$O/${f//\//_}.out" 2>&1
++  echo "$f exit=$? $(grep -E 'Tests  |Duration' "$O/${f//\//_}.out" | xargs)"
++done
++node "$W/foundation/bench/src/cli.ts" status | tail -1
+diff --git a/warm-trial/run.sh b/warm-trial/run.sh
+new file mode 100755
+index 00000000..fd03d7e1
+--- /dev/null
++++ b/warm-trial/run.sh
+@@ -0,0 +1,60 @@
++#!/usr/bin/env bash
++# The warm trial (2026-12-17). Run only when the bench is free: it refuses otherwise.
++#   1. golden   — one instance by the CLI's own start, kept (its data in the volume dxb_warm_golden_db), removed
++#   2. the same four files the fresh way, then the warm way (DXB_WARM=1)
++#   3. the sameness check (foundation/tests/warm/sameness.test.ts)
++#   4. a table of seconds: the make step and the whole file, each way
++# Everything it writes is under warm-trial/out. It leaves no instance standing; the kept data stays until
++# warm-trial/clean.sh removes it.
++set -uo pipefail
++W=/home/dxb/dxb-warm-bench
++OUT="$W/warm-trial/out"
++FILES=(
++  law/on-a-fresh-instance.test.ts
++  shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts
++  halal/tables-on-a-fresh-instance.test.ts
++  roles/on-a-fresh-instance.test.ts
++)
++mkdir -p "$OUT"
++cd "$W" || exit 2
++
++status=$(node foundation/bench/src/cli.ts status | tail -1)
++if [ "$status" != "INSTANCE_ABSENT" ]; then echo "the bench is not free: $status"; exit 3; fi
++
++vit() { pnpm -s exec vitest run --config foundation/tests/vitest.config.ts --reporter=verbose "$@"; }
++
++echo "== golden"
++node foundation/bench/src/cli.ts golden > "$OUT/golden.out" 2> "$OUT/golden.err"
++tail -1 "$OUT/golden.out"
++grep -q '^GOLDEN_READY' "$OUT/golden.out" || { echo "golden failed: see $OUT/golden.err"; exit 4; }
++
++for way in fresh warm; do
++  for f in "${FILES[@]}"; do
++    name="${way}_$(echo "$f" | tr '/' '_' | sed 's/\.test\.ts$//')"
++    echo "== $way $f"
++    start=$(date +%s.%N)
++    if [ "$way" = warm ]; then DXB_WARM=1 vit "$f" > "$OUT/$name.out" 2>&1; else vit "$f" > "$OUT/$name.out" 2>&1; fi
++    code=$?
++    end=$(date +%s.%N)
++    printf '%s\t%s\t%s\t%.1f\n' "$way" "$f" "$code" "$(echo "$end - $start" | bc)" >> "$OUT/wall.tsv"
++    grep -E 'Test Files|Tests  ' "$OUT/$name.out" | sed 's/^/   /'
++  done
++done
++
++echo "== sameness"
++vit warm/sameness.test.ts > "$OUT/sameness.out" 2>&1
++echo "   exit $?"
++grep -E '✓|×|Test Files|Tests  ' "$OUT/sameness.out" | sed 's/^/   /'
++cat "$OUT/sameness/seconds.json" 2>/dev/null
++
++echo "== seconds: the make step (ms) and the whole file (s), each way"
++printf '%-75s %10s %10s %9s %9s %5s %5s\n' file make-fresh make-warm all-fresh all-warm exitF exitW
++for f in "${FILES[@]}"; do
++  base=$(echo "$f" | tr '/' '_' | sed 's/\.test\.ts$//')
++  mk() { grep -E '(✓|×).*(Fresh instance|fresh makes|> fresh|INSTANCE_UP)' "$OUT/$1_$base.out" | head -1 | grep -oE '[0-9]+ms' | tail -1; }
++  wall() { awk -F'\t' -v w="$1" -v f="$f" '$1==w && $2==f {print $4}' "$OUT/wall.tsv" | tail -1; }
++  code() { awk -F'\t' -v w="$1" -v f="$f" '$1==w && $2==f {print $3}' "$OUT/wall.tsv" | tail -1; }
++  printf '%-75s %10s %10s %9s %9s %5s %5s\n' "$f" "$(mk fresh)" "$(mk warm)" "$(wall fresh)" "$(wall warm)" "$(code fresh)" "$(code warm)"
++done
++
++node foundation/bench/src/cli.ts status | tail -1
