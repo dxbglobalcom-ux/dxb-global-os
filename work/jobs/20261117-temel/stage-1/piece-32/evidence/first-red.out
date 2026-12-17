@@ -1,0 +1,3439 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ wall/table.test.ts (13 tests | 12 failed) 2050ms
+   ✓ S Wall SDK, complete table and a compiler rejection naming the removed option  1620ms
+   × S Wall assigns a policy to every installed option 427ms
+     → expected undefined to strictly equal { abortController: 'given', …(69) }
+   × H Exactly four hands with machine reach 0ms
+     → expected undefined to strictly equal { shell: 'machine', …(3) }
+   × O Self-check accepts both room shapes and reports every missing finding in order 0ms
+     → (0 , tight) is not a function
+   × O Self-check isolates variables 0ms
+     → (0 , tight) is not a function
+   × O Self-check isolates networks 0ms
+     → (0 , tight) is not a function
+   × O Self-check isolates processes 0ms
+     → (0 , tight) is not a function
+   × O Self-check isolates capabilities 0ms
+     → (0 , tight) is not a function
+   × O Self-check isolates userSpace 0ms
+     → (0 , tight) is not a function
+   × O Self-check isolates filtered 0ms
+     → (0 , tight) is not a function
+   × O Self-check isolates confined 0ms
+     → (0 , tight) is not a function
+   × O Self-check isolates outside 0ms
+     → (0 , tight) is not a function
+   × O Self-check isolates folder 0ms
+     → (0 , tight) is not a function
+ ❯ wall/ceilings.test.ts (7 tests | 7 failed) 423ms
+   × H Limit — tasks 64ms
+     → H Limit — tasks — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × H Limit — file 57ms
+     → H Limit — file — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × H Limit — memory 58ms
+     → H Limit — memory — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × H Limit — entries 59ms
+     → H Limit — entries — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × H Limit — space 61ms
+     → H Limit — space — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × H A disk stop reaches a running file hand 62ms
+     → H A disk stop reaches a running file hand — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/failed-look.ts:17:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × H A stalled periodic measurement ends the wall 62ms
+     → H A stalled periodic measurement ends the wall — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/failed-look.ts:17:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ wall/opening.test.ts (8 tests | 8 failed) 570ms
+   × O Opening and input checks — fields 69ms
+     → O Opening and input checks — fields — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:27
+    assert(error instanceof Error && error instanceof WallRefused, detail + " expected WallRefused, saw " + error);
+                                           ^
+
+TypeError: Right-hand side of 'instanceof' is not an object
+    at Object.<anonymous> (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:27:44)
+    at expectedException (node:assert:576:17)
+    at expectsError (node:assert:701:21)
+    at Function.rejects (node:assert:767:3)
+    at async refused (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:26:3)
+    at async reject (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:21:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:43:64
+
+Node.js v22.23.3
+
+   × O Opening and input checks — parents 63ms
+     → O Opening and input checks — parents — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:27
+    assert(error instanceof Error && error instanceof WallRefused, detail + " expected WallRefused, saw " + error);
+                                           ^
+
+TypeError: Right-hand side of 'instanceof' is not an object
+    at Object.<anonymous> (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:27:44)
+    at expectedException (node:assert:576:17)
+    at expectsError (node:assert:701:21)
+    at Function.rejects (node:assert:767:3)
+    at async refused (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:26:3)
+    at async reject (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:21:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:69:7
+
+Node.js v22.23.3
+
+   × O Opening and input checks — race 61ms
+     → O Opening and input checks — race — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:92
+    const answers = await Promise.allSettled([openWall(ask), openWall(ask)]);
+                                              ^
+
+TypeError: openWall is not a function
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:92:47
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × O Opening and input checks — thread 121ms
+     → O Opening and input checks — thread — exit 1, signal null (bound 105000 ms)
+
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+TypeError: Right-hand side of 'instanceof' is not an object
+    at Object.<anonymous> (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:27:44)
+    at expectedException (node:assert:576:17)
+    at expectsError (node:assert:701:21)
+    at Function.rejects (node:assert:767:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async refused (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:26:3)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:13:3
+
+Node.js v22.23.3
+
+   × O Opening and input checks — hard 64ms
+     → O Opening and input checks — hard — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:11
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × O Opening and input checks — link 68ms
+     → O Opening and input checks — link — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:11
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × O Opening and input checks — fifo 61ms
+     → O Opening and input checks — fifo — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:11
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × O No residue when the first probe cannot start 63ms
+     → O No residue when the first probe cannot start — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:27
+    assert(error instanceof Error && error instanceof WallRefused, detail + " expected WallRefused, saw " + error);
+                                           ^
+
+TypeError: Right-hand side of 'instanceof' is not an object
+    at Object.<anonymous> (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:27:44)
+    at expectedException (node:assert:576:17)
+    at expectsError (node:assert:701:21)
+    at Function.rejects (node:assert:767:3)
+    at async refused (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:26:3)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/failed-look.ts:12:3
+
+Node.js v22.23.3
+
+ ❯ wall/barriers.test.ts (6 tests | 6 failed) 893ms
+   × E Complete order leaves its mark 173ms
+     → E Complete order leaves its mark — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8
+const wall = await openWall({ ...ask, maker: process.argv[3] });
+                   ^
+
+TypeError: openWall is not a function
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner killed at head-asked 143ms
+     → E Runner killed at head-asked — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8
+const wall = await openWall({ ...ask, maker: process.argv[3] });
+                   ^
+
+TypeError: openWall is not a function
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner killed at head-standing 144ms
+     → E Runner killed at head-standing — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8
+const wall = await openWall({ ...ask, maker: process.argv[3] });
+                   ^
+
+TypeError: openWall is not a function
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner killed at hand-asked 141ms
+     → E Runner killed at hand-asked — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8
+const wall = await openWall({ ...ask, maker: process.argv[3] });
+                   ^
+
+TypeError: openWall is not a function
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner killed at hand-standing 146ms
+     → E Runner killed at hand-standing — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8
+const wall = await openWall({ ...ask, maker: process.argv[3] });
+                   ^
+
+TypeError: openWall is not a function
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner killed at hand-half 144ms
+     → E Runner killed at hand-half — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8
+const wall = await openWall({ ...ask, maker: process.argv[3] });
+                   ^
+
+TypeError: openWall is not a function
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/files.test.ts (5 tests | 5 failed) 303ms
+   × H File pages — text 62ms
+     → H File pages — text — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/read.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × H File pages — images 60ms
+     → H File pages — images — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/read.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × H File tools — links 61ms
+     → H File tools — links — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × H File tools — replace 62ms
+     → H File tools — replace — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × H File tools — atomic 59ms
+     → H File tools — atomic — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ wall/rooms.test.ts (3 tests | 3 failed) 417ms
+   × B Both rooms — file 179ms
+     → B Both rooms — file — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.23.3
+
+   × B Both rooms — variable 176ms
+     → B Both rooms — variable — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.23.3
+
+   × B Launch, scope ceilings and periodic and final looks 61ms
+     → B Launch, scope ceilings and periodic and final looks — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/launch.ts:22:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ wall/sdk.test.ts (5 tests | 5 failed) 646ms
+   × S SDK query and in-process handler — good 117ms
+     → S SDK query and in-process handler — good — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7
+
+Node.js v22.23.3
+
+   × S SDK query and in-process handler — early 151ms
+     → S SDK query and in-process handler — early — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.23.3
+
+   × S SDK query and in-process handler — bad 150ms
+     → S SDK query and in-process handler — bad — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.23.3
+
+   × S SDK query and in-process handler — Agent 114ms
+     → S SDK query and in-process handler — Agent — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7
+
+Node.js v22.23.3
+
+   × S SDK query and in-process handler — Task 113ms
+     → S SDK query and in-process handler — Task — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7
+
+Node.js v22.23.3
+
+ ❯ wall/replies.test.ts (6 tests | 6 failed) 371ms
+   × H File program — nothing 62ms
+     → H File program — nothing — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × H File program — nonsense 61ms
+     → H File program — nonsense — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × H File program — excess 62ms
+     → H File program — excess — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × H File program — wrong 60ms
+     → H File program — wrong — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × H File program — extra 64ms
+     → H File program — extra — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × H File program — machine 62ms
+     → H File program — machine — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ wall/hands.test.ts (6 tests | 6 failed) 369ms
+   × H Shell — script 64ms
+     → H Shell — script — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × H Shell — lifetime 62ms
+     → H Shell — lifetime — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × H Shell — edges 61ms
+     → H Shell — edges — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × H Shell — retained 59ms
+     → H Shell — retained — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × H Shell — output 63ms
+     → H Shell — output — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × H Shell — queue 61ms
+     → H Shell — queue — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ wall/end.test.ts (7 tests | 7 failed) 494ms
+   × E End — close 65ms
+     → E End — close — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × E End — abort 61ms
+     → E End — abort — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × E End — race 60ms
+     → E End — race — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × E End — killed 62ms
+     → E End — killed — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × E End — starting 61ms
+     → E End — starting — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:55:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × E End — none 67ms
+     → E End — none — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:46:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × E End — two 117ms
+     → E End — two — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:14:11
+
+Node.js v22.23.3
+
+ ❯ wall/options.test.ts (3 tests | 3 failed) 1573ms
+   × S Runtime options — allowed 293ms
+     → S Runtime options — allowed — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/options.ts:15:35
+
+Node.js v22.23.3
+
+   × S Runtime options — environment 292ms
+     → S Runtime options — environment — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/options.ts:36:11
+
+Node.js v22.23.3
+
+   × S Runtime options — refused 986ms
+     → S Runtime options — refused — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/options.ts:54:11
+
+Node.js v22.23.3
+
+ ❯ wall/road.test.ts (5 tests | 5 failed) 595ms
+   × S CONNECT — echo 121ms
+     → S CONNECT — echo — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9
+
+Node.js v22.23.3
+
+   × S CONNECT — local 117ms
+     → S CONNECT — local — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9
+
+Node.js v22.23.3
+
+   × S CONNECT — capacity 118ms
+     → S CONNECT — capacity — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9
+
+Node.js v22.23.3
+
+   × S CONNECT — grammar 119ms
+     → S CONNECT — grammar — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9
+
+Node.js v22.23.3
+
+   × S CONNECT — names 119ms
+     → S CONNECT — names — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9
+
+Node.js v22.23.3
+
+ ❯ wall/head.test.ts (4 tests | 4 failed) 463ms
+   × S Direct runtime — stream 117ms
+     → S Direct runtime — stream — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:11:11
+
+Node.js v22.23.3
+
+   × S Direct runtime — noise 114ms
+     → S Direct runtime — noise — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:34:9
+
+Node.js v22.23.3
+
+   × S Direct runtime — inputs 114ms
+     → S Direct runtime — inputs — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:42:9
+
+Node.js v22.23.3
+
+   × S Direct runtime — offers 118ms
+     → S Direct runtime — offers — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:66:54
+
+Node.js v22.23.3
+
+ ❯ wall/death.test.ts (4 tests | 4 failed) 584ms
+   × E Runner death — kill 147ms
+     → E Runner death — kill — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8
+const wall = await openWall({ ...ask, maker: process.argv[3] });
+                   ^
+
+TypeError: openWall is not a function
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner death — term 146ms
+     → E Runner death — term — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8
+const wall = await openWall({ ...ask, maker: process.argv[3] });
+                   ^
+
+TypeError: openWall is not a function
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner death — error 146ms
+     → E Runner death — error — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8
+const wall = await openWall({ ...ask, maker: process.argv[3] });
+                   ^
+
+TypeError: openWall is not a function
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   × E Runner death — done 145ms
+     → E Runner death — done — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8
+const wall = await openWall({ ...ask, maker: process.argv[3] });
+                   ^
+
+TypeError: openWall is not a function
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ wall/time.test.ts (4 tests | 4 failed) 257ms
+   × H/S Bounds — start 68ms
+     → H/S Bounds — start — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × H/S Bounds — shell 62ms
+     → H/S Bounds — shell — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × H/S Bounds — head 63ms
+     → H/S Bounds — head — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+   × H/S Bounds — time 63ms
+     → H/S Bounds — time — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 85 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  wall/barriers.test.ts > E Complete order leaves its mark
+Error: E Complete order leaves its mark — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8
+const wall = await openWall({ ...ask, maker: process.argv[3] });
+                   ^
+
+TypeError: openWall is not a function
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/85]⎯
+
+ FAIL  wall/barriers.test.ts > E Runner killed at head-asked
+Error: E Runner killed at head-asked — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8
+const wall = await openWall({ ...ask, maker: process.argv[3] });
+                   ^
+
+TypeError: openWall is not a function
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/85]⎯
+
+ FAIL  wall/barriers.test.ts > E Runner killed at head-standing
+Error: E Runner killed at head-standing — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8
+const wall = await openWall({ ...ask, maker: process.argv[3] });
+                   ^
+
+TypeError: openWall is not a function
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/85]⎯
+
+ FAIL  wall/barriers.test.ts > E Runner killed at hand-asked
+Error: E Runner killed at hand-asked — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8
+const wall = await openWall({ ...ask, maker: process.argv[3] });
+                   ^
+
+TypeError: openWall is not a function
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/85]⎯
+
+ FAIL  wall/barriers.test.ts > E Runner killed at hand-standing
+Error: E Runner killed at hand-standing — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8
+const wall = await openWall({ ...ask, maker: process.argv[3] });
+                   ^
+
+TypeError: openWall is not a function
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/85]⎯
+
+ FAIL  wall/barriers.test.ts > E Runner killed at hand-half
+Error: E Runner killed at hand-half — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8
+const wall = await openWall({ ...ask, maker: process.argv[3] });
+                   ^
+
+TypeError: openWall is not a function
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/85]⎯
+
+ FAIL  wall/ceilings.test.ts > H Limit — tasks
+Error: H Limit — tasks — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/85]⎯
+
+ FAIL  wall/ceilings.test.ts > H Limit — file
+Error: H Limit — file — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/85]⎯
+
+ FAIL  wall/ceilings.test.ts > H Limit — memory
+Error: H Limit — memory — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/85]⎯
+
+ FAIL  wall/ceilings.test.ts > H Limit — entries
+Error: H Limit — entries — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/85]⎯
+
+ FAIL  wall/ceilings.test.ts > H Limit — space
+Error: H Limit — space — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/ceilings.ts:5:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/85]⎯
+
+ FAIL  wall/ceilings.test.ts > H A disk stop reaches a running file hand
+Error: H A disk stop reaches a running file hand — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/failed-look.ts:17:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/failed-look.ts:17:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/85]⎯
+
+ FAIL  wall/ceilings.test.ts > H A stalled periodic measurement ends the wall
+Error: H A stalled periodic measurement ends the wall — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/failed-look.ts:17:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/failed-look.ts:17:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/85]⎯
+
+ FAIL  wall/death.test.ts > E Runner death — kill
+Error: E Runner death — kill — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8
+const wall = await openWall({ ...ask, maker: process.argv[3] });
+                   ^
+
+TypeError: openWall is not a function
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/85]⎯
+
+ FAIL  wall/death.test.ts > E Runner death — term
+Error: E Runner death — term — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8
+const wall = await openWall({ ...ask, maker: process.argv[3] });
+                   ^
+
+TypeError: openWall is not a function
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/85]⎯
+
+ FAIL  wall/death.test.ts > E Runner death — error
+Error: E Runner death — error — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8
+const wall = await openWall({ ...ask, maker: process.argv[3] });
+                   ^
+
+TypeError: openWall is not a function
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/85]⎯
+
+ FAIL  wall/death.test.ts > E Runner death — done
+Error: E Runner death — done — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: runner stopped before barrier: file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8
+const wall = await openWall({ ...ask, maker: process.argv[3] });
+                   ^
+
+TypeError: openWall is not a function
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/death.ts:31:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/runner.ts:8:20
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/85]⎯
+
+ FAIL  wall/end.test.ts > E End — close
+Error: E End — close — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/85]⎯
+
+ FAIL  wall/end.test.ts > E End — abort
+Error: E End — abort — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/85]⎯
+
+ FAIL  wall/end.test.ts > E End — race
+Error: E End — race — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/85]⎯
+
+ FAIL  wall/end.test.ts > E End — killed
+Error: E End — killed — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:63:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/85]⎯
+
+ FAIL  wall/end.test.ts > E End — starting
+Error: E End — starting — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:55:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:55:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/85]⎯
+
+ FAIL  wall/end.test.ts > E End — none
+Error: E End — none — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:46:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:46:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/85]⎯
+
+ FAIL  wall/end.test.ts > E End — two
+Error: E End — two — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:14:11
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/end.ts:14:11
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/85]⎯
+
+ FAIL  wall/files.test.ts > H File pages — text
+Error: H File pages — text — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/read.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/read.ts:5:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/85]⎯
+
+ FAIL  wall/files.test.ts > H File pages — images
+Error: H File pages — images — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/read.ts:5:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/read.ts:5:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/85]⎯
+
+ FAIL  wall/files.test.ts > H File tools — links
+Error: H File tools — links — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/85]⎯
+
+ FAIL  wall/files.test.ts > H File tools — replace
+Error: H File tools — replace — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/85]⎯
+
+ FAIL  wall/files.test.ts > H File tools — atomic
+Error: H File tools — atomic — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/files.ts:11:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/85]⎯
+
+ FAIL  wall/hands.test.ts > H Shell — script
+Error: H Shell — script — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/85]⎯
+
+ FAIL  wall/hands.test.ts > H Shell — lifetime
+Error: H Shell — lifetime — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/85]⎯
+
+ FAIL  wall/hands.test.ts > H Shell — edges
+Error: H Shell — edges — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/85]⎯
+
+ FAIL  wall/hands.test.ts > H Shell — retained
+Error: H Shell — retained — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/85]⎯
+
+ FAIL  wall/hands.test.ts > H Shell — output
+Error: H Shell — output — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/85]⎯
+
+ FAIL  wall/hands.test.ts > H Shell — queue
+Error: H Shell — queue — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/shell.ts:8:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/85]⎯
+
+ FAIL  wall/head.test.ts > S Direct runtime — stream
+Error: S Direct runtime — stream — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:11:11
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:11:11
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/85]⎯
+
+ FAIL  wall/head.test.ts > S Direct runtime — noise
+Error: S Direct runtime — noise — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:34:9
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:34:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/85]⎯
+
+ FAIL  wall/head.test.ts > S Direct runtime — inputs
+Error: S Direct runtime — inputs — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:42:9
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:42:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/85]⎯
+
+ FAIL  wall/head.test.ts > S Direct runtime — offers
+Error: S Direct runtime — offers — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:66:54
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/head.ts:66:54
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/85]⎯
+
+ FAIL  wall/opening.test.ts > O Opening and input checks — fields
+Error: O Opening and input checks — fields — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:27
+    assert(error instanceof Error && error instanceof WallRefused, detail + " expected WallRefused, saw " + error);
+                                           ^
+
+TypeError: Right-hand side of 'instanceof' is not an object
+    at Object.<anonymous> (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:27:44)
+    at expectedException (node:assert:576:17)
+    at expectsError (node:assert:701:21)
+    at Function.rejects (node:assert:767:3)
+    at async refused (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:26:3)
+    at async reject (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:21:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:43:64
+
+Node.js v22.23.3
+
+ ❯ Object.<anonymous> ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:27:44
+ ❯ refused ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:26:3
+ ❯ reject ../../../DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:21:5
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:43:64
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/85]⎯
+
+ FAIL  wall/opening.test.ts > O Opening and input checks — parents
+Error: O Opening and input checks — parents — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:27
+    assert(error instanceof Error && error instanceof WallRefused, detail + " expected WallRefused, saw " + error);
+                                           ^
+
+TypeError: Right-hand side of 'instanceof' is not an object
+    at Object.<anonymous> (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:27:44)
+    at expectedException (node:assert:576:17)
+    at expectsError (node:assert:701:21)
+    at Function.rejects (node:assert:767:3)
+    at async refused (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:26:3)
+    at async reject (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:21:5)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:69:7
+
+Node.js v22.23.3
+
+ ❯ Object.<anonymous> ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:27:44
+ ❯ refused ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:26:3
+ ❯ reject ../../../DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:21:5
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:69:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/85]⎯
+
+ FAIL  wall/opening.test.ts > O Opening and input checks — race
+Error: O Opening and input checks — race — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:92
+    const answers = await Promise.allSettled([openWall(ask), openWall(ask)]);
+                                              ^
+
+TypeError: openWall is not a function
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:92:47
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:92:47
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/85]⎯
+
+ FAIL  wall/opening.test.ts > O Opening and input checks — thread
+Error: O Opening and input checks — thread — exit 1, signal null (bound 105000 ms)
+
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+TypeError: Right-hand side of 'instanceof' is not an object
+    at Object.<anonymous> (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:27:44)
+    at expectedException (node:assert:576:17)
+    at expectsError (node:assert:701:21)
+    at Function.rejects (node:assert:767:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async refused (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:26:3)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:13:3
+
+Node.js v22.23.3
+
+ ❯ Object.<anonymous> ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:27:44
+ ❯ refused ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:26:3
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:13:3
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/85]⎯
+
+ FAIL  wall/opening.test.ts > O Opening and input checks — hard
+Error: O Opening and input checks — hard — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:11
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:11
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/85]⎯
+
+ FAIL  wall/opening.test.ts > O Opening and input checks — link
+Error: O Opening and input checks — link — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:11
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:11
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/85]⎯
+
+ FAIL  wall/opening.test.ts > O Opening and input checks — fifo
+Error: O Opening and input checks — fifo — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:11
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/opening.ts:114:11
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/85]⎯
+
+ FAIL  wall/opening.test.ts > O No residue when the first probe cannot start
+Error: O No residue when the first probe cannot start — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:27
+    assert(error instanceof Error && error instanceof WallRefused, detail + " expected WallRefused, saw " + error);
+                                           ^
+
+TypeError: Right-hand side of 'instanceof' is not an object
+    at Object.<anonymous> (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:27:44)
+    at expectedException (node:assert:576:17)
+    at expectsError (node:assert:701:21)
+    at Function.rejects (node:assert:767:3)
+    at async refused (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:26:3)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/failed-look.ts:12:3
+
+Node.js v22.23.3
+
+ ❯ Object.<anonymous> ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:27:44
+ ❯ refused ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:26:3
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/failed-look.ts:12:3
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/85]⎯
+
+ FAIL  wall/options.test.ts > S Runtime options — allowed
+Error: S Runtime options — allowed — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/options.ts:15:35
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/options.ts:15:35
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/85]⎯
+
+ FAIL  wall/options.test.ts > S Runtime options — environment
+Error: S Runtime options — environment — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/options.ts:36:11
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/options.ts:36:11
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/85]⎯
+
+ FAIL  wall/options.test.ts > S Runtime options — refused
+Error: S Runtime options — refused — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/options.ts:54:11
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/options.ts:54:11
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/85]⎯
+
+ FAIL  wall/replies.test.ts > H File program — nothing
+Error: H File program — nothing — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/85]⎯
+
+ FAIL  wall/replies.test.ts > H File program — nonsense
+Error: H File program — nonsense — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/85]⎯
+
+ FAIL  wall/replies.test.ts > H File program — excess
+Error: H File program — excess — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/85]⎯
+
+ FAIL  wall/replies.test.ts > H File program — wrong
+Error: H File program — wrong — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/85]⎯
+
+ FAIL  wall/replies.test.ts > H File program — extra
+Error: H File program — extra — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/85]⎯
+
+ FAIL  wall/replies.test.ts > H File program — machine
+Error: H File program — machine — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/85]⎯
+
+ FAIL  wall/road.test.ts > S CONNECT — echo
+Error: S CONNECT — echo — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/85]⎯
+
+ FAIL  wall/road.test.ts > S CONNECT — local
+Error: S CONNECT — local — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/85]⎯
+
+ FAIL  wall/road.test.ts > S CONNECT — capacity
+Error: S CONNECT — capacity — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/85]⎯
+
+ FAIL  wall/road.test.ts > S CONNECT — grammar
+Error: S CONNECT — grammar — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[60/85]⎯
+
+ FAIL  wall/road.test.ts > S CONNECT — names
+Error: S CONNECT — names — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/road.ts:11:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[61/85]⎯
+
+ FAIL  wall/rooms.test.ts > B Both rooms — file
+Error: B Both rooms — file — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[62/85]⎯
+
+ FAIL  wall/rooms.test.ts > B Both rooms — variable
+Error: B Both rooms — variable — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/rooms.ts:45:9
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[63/85]⎯
+
+ FAIL  wall/rooms.test.ts > B Launch, scope ceilings and periodic and final looks
+Error: B Launch, scope ceilings and periodic and final looks — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/launch.ts:22:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/launch.ts:22:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[64/85]⎯
+
+ FAIL  wall/sdk.test.ts > S SDK query and in-process handler — good
+Error: S SDK query and in-process handler — good — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[65/85]⎯
+
+ FAIL  wall/sdk.test.ts > S SDK query and in-process handler — early
+Error: S SDK query and in-process handler — early — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[66/85]⎯
+
+ FAIL  wall/sdk.test.ts > S SDK query and in-process handler — bad
+Error: S SDK query and in-process handler — bad — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[67/85]⎯
+
+ FAIL  wall/sdk.test.ts > S SDK query and in-process handler — Agent
+Error: S SDK query and in-process handler — Agent — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[68/85]⎯
+
+ FAIL  wall/sdk.test.ts > S SDK query and in-process handler — Task
+Error: S SDK query and in-process handler — Task — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/sdk.ts:20:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[69/85]⎯
+
+ FAIL  wall/table.test.ts > S Wall assigns a policy to every installed option
+AssertionError: expected undefined to strictly equal { abortController: 'given', …(69) }
+
+[32m- Expected:[39m 
+{
+  "abortController": "given",
+  "additionalDirectories": "refused",
+  "agent": "refused",
+  "agentProgressSummaries": "refused",
+  "agents": "refused",
+  "allowDangerouslySkipPermissions": "refused",
+  "allowedTools": "fixed",
+  "betas": "refused",
+  "canUseTool": "refused",
+  "continue": "refused",
+  "cwd": "fixed",
+  "debug": "refused",
+  "debugFile": "refused",
+  "disallowedTools": "refused",
+  "effort": "given",
+  "enableFileCheckpointing": "refused",
+  "env": "fixed",
+  "executable": "refused",
+  "executableArgs": "refused",
+  "extraArgs": "fixed",
+  "fallbackModel": "refused",
+  "forkSession": "refused",
+  "forwardSubagentText": "refused",
+  "hooks": "refused",
+  "includeHookEvents": "refused",
+  "includePartialMessages": "given",
+  "loadTimeoutMs": "refused",
+  "managedSettings": "refused",
+  "maxBudgetUsd": "refused",
+  "maxThinkingTokens": "refused",
+  "maxTurns": "given",
+  "mcpServers": "given",
+  "mcpServersDelivery": "refused",
+  "model": "given",
+  "onElicitation": "refused",
+  "onUserDialog": "refused",
+  "outputFormat": "given",
+  "pathToClaudeCodeExecutable": "refused",
+  "perTaskStopAffordance": "refused",
+  "permissionMode": "fixed",
+  "permissionPromptToolName": "refused",
+  "permissionPrompts": "fixed",
+  "persistSession": "fixed",
+  "planModeInstructions": "refused",
+  "pluginDelivery": "refused",
+  "plugins": "refused",
+  "projectConfigRoot": "refused",
+  "promptSuggestions": "refused",
+  "resume": "refused",
+  "resumeDropsTurn": "refused",
+  "resumeSessionAt": "refused",
+  "sandbox": "refused",
+  "sessionId": "refused",
+  "sessionStore": "refused",
+  "sessionStoreFlush": "refused",
+  "settingSources": "fixed",
+  "settings": "refused",
+  "skills": "refused",
+  "spawnClaudeCodeProcess": "fixed",
+  "stderr": "given",
+  "strictMcpConfig": "fixed",
+  "supportedDialogKinds": "refused",
+  "systemPrompt": "given",
+  "taskBudget": "refused",
+  "thinking": "given",
+  "title": "refused",
+  "toolAliases": "refused",
+  "toolConfig": "refused",
+  "tools": "given",
+  "verbatimPrompts": "fixed",
+}
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ wall/table.test.ts:22:27
+     20| it("S Wall assigns a policy to every installed option", { timeout: lim…
+     21|   const policy = expectedPolicy();
+     22|   expect(RUNTIME_OPTIONS).toStrictEqual(policy);
+       |                           ^
+     23| });
+     24| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[70/85]⎯
+
+ FAIL  wall/table.test.ts > H Exactly four hands with machine reach
+AssertionError: expected undefined to strictly equal { shell: 'machine', …(3) }
+
+[32m- Expected:[39m 
+{
+  "edit": "machine",
+  "read": "machine",
+  "shell": "machine",
+  "write": "machine",
+}
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ wall/table.test.ts:26:17
+     24| 
+     25| it("H Exactly four hands with machine reach", () => {
+     26|   expect(HANDS).toStrictEqual({ shell: "machine", read: "machine", wri…
+       |                 ^
+     27| });
+     28| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[71/85]⎯
+
+ FAIL  wall/table.test.ts > O Self-check accepts both room shapes and reports every missing finding in order
+TypeError: (0 , tight) is not a function
+ ❯ wall/table.test.ts:37:10
+     35| 
+     36| it("O Self-check accepts both room shapes and reports every missing fi…
+     37|   expect(tight(found)).toEqual([]);
+       |          ^
+     38|   expect(tight({ ...found, folder: null })).toEqual([]);
+     39|   expect(tight({})).toEqual(Object.keys(found));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[72/85]⎯
+
+ FAIL  wall/table.test.ts > O Self-check isolates variables
+ FAIL  wall/table.test.ts > O Self-check isolates networks
+ FAIL  wall/table.test.ts > O Self-check isolates processes
+ FAIL  wall/table.test.ts > O Self-check isolates capabilities
+ FAIL  wall/table.test.ts > O Self-check isolates userSpace
+ FAIL  wall/table.test.ts > O Self-check isolates filtered
+ FAIL  wall/table.test.ts > O Self-check isolates confined
+ FAIL  wall/table.test.ts > O Self-check isolates outside
+ FAIL  wall/table.test.ts > O Self-check isolates folder
+TypeError: (0 , tight) is not a function
+ ❯ wall/table.test.ts:45:12
+     43|     const absent: Record<string, unknown> = { ...found };
+     44|     delete absent[field];
+     45|     expect(tight(absent)).toEqual([field]);
+       |            ^
+     46|     for (const value of [...values, {}, undefined, "false", ...(field …
+     47|       expect(tight({ ...found, [field]: value }), JSON.stringify(value…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[73/85]⎯
+
+ FAIL  wall/time.test.ts > H/S Bounds — start
+Error: H/S Bounds — start — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[74/85]⎯
+
+ FAIL  wall/time.test.ts > H/S Bounds — shell
+Error: H/S Bounds — shell — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[75/85]⎯
+
+ FAIL  wall/time.test.ts > H/S Bounds — head
+Error: H/S Bounds — head — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[76/85]⎯
+
+ FAIL  wall/time.test.ts > H/S Bounds — time
+Error: H/S Bounds — time — exit 1, signal null (bound 105000 ms)
+file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35
+  const wall = await openWall({ ...ask, ...changes });
+                     ^
+
+TypeError: openWall is not a function
+    at using (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22)
+    at file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.3
+
+ ❯ using ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:35:22
+ ❯ ../../../DxB%20Global%20OS/foundation/tests/wall/cases/fault.ts:6:7
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:34:18
+     32|         child.on("error", reject);
+     33|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     34|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     35|       }), timeout + limit.gone);
+     36|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[77/85]⎯
+
+
+ Test Files  15 failed (15)
+      Tests  85 failed | 1 passed (86)
+   Start at  14:30:04
+   Duration  11.91s (transform 64ms, setup 0ms, collect 401ms, tests 10.01s, environment 1ms, prepare 457ms)
+

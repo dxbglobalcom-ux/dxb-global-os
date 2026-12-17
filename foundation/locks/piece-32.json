@@ -1,0 +1,611 @@
+{
+  "format": 1,
+  "piece": "piece-32",
+  "dirs": [
+    "foundation/tests/wall"
+  ],
+  "config": "foundation/tests/vitest.config.ts",
+  "protected": {
+    "foundation/lock/package.json": "316e09cba247d64cb1cc67639817acace64873f2",
+    "foundation/lock/src/cli.ts": "af930d9805467a66ee2171ab13d54cea64670814",
+    "foundation/lock/src/git.ts": "b8978b350d30003160cd20cfe96e8da1444f6e3e",
+    "foundation/lock/src/imports.ts": "64e10b98c57d6be4ceb84ba51faca6ee3b040e47",
+    "foundation/lock/src/index.ts": "b5179372cae18290678308253f8ab6163fa2abbd",
+    "foundation/lock/src/judge.ts": "0d59a528b977f26e61cf6183b9c6e83563e8b5ab",
+    "foundation/lock/src/lock.ts": "621c84f16c963889d3b0848be23f7bbc55a731f5",
+    "foundation/lock/src/lockfile.ts": "d0357a107f00536601d3f516f8c0aa78230fc5b9",
+    "foundation/lock/src/making.ts": "80fd03acd1adb8b3469d97ee66cf0cfddda13b6b",
+    "foundation/lock/src/reporter.mjs": "8ae67b88bbeb6b1f5ebf14daaa5375c9b16c796b",
+    "foundation/lock/src/run.ts": "77798b19de637ba750b25eb4804c23834f9f2ee1",
+    "foundation/lock/src/runner.ts": "c5a77fa68d888c33a4eb16206dc93cb8bd301bf5",
+    "foundation/lock/src/shape.ts": "e27b19d1bb9342576b9e8f9293d06c25a07c2c04",
+    "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
+    "foundation/lock/src/verify.ts": "186cd50c79244d6d955fadca656ad49d8ef29694",
+    "foundation/lock/src/whole.ts": "d9a5946eeb3f6ef31b50b5fddcb75c3cb13fcc7c",
+    "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
+    "foundation/tests/package.json": "60171635e923ac152bf2182d3814e56500ed0e11",
+    "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
+    "foundation/tests/wall/barriers.test.ts": "f3795cdf3600907dcc613ec444ca738dc000405c",
+    "foundation/tests/wall/cases/ceilings.ts": "18b22a7f71463e520ca924e8b1aeba3a315d4c4b",
+    "foundation/tests/wall/cases/death.ts": "03084157cd2d7110458d3d83281ac8e0082c5d1d",
+    "foundation/tests/wall/cases/end.ts": "d684cd659d55aaab17938f89e3d0a6b3cb465c2c",
+    "foundation/tests/wall/cases/failed-look.ts": "18b1e30745146e99bcb54bcaf494d53f71e03dbd",
+    "foundation/tests/wall/cases/fault.ts": "239f96f2d53e93d545535f148d94615b7d670387",
+    "foundation/tests/wall/cases/files.ts": "dc2e5bdaf2e8b34dacfa5e10cedbb03c9916a11e",
+    "foundation/tests/wall/cases/head.ts": "ab082a49c11f9dfde8735f3eb266a4c83bad67ae",
+    "foundation/tests/wall/cases/launch.ts": "6f4d6952e5e2bb0b73eb4169dce94e923fea0dbf",
+    "foundation/tests/wall/cases/opening.ts": "85945b9d3c7580c0ccc7e2fbf58a974d46682134",
+    "foundation/tests/wall/cases/options.ts": "26869672347e65021a81b6cc9c8a589031592ce7",
+    "foundation/tests/wall/cases/read.ts": "e1b7d612e525bc56df34753966513e8434a616ab",
+    "foundation/tests/wall/cases/road.ts": "ddc58bb00565715b52eaee772ef1772c72807735",
+    "foundation/tests/wall/cases/rooms.ts": "8fb66ea9771bfcf0cb16ce475a79bdd038b016fd",
+    "foundation/tests/wall/cases/sdk.ts": "93315e77c0929195c2abf0222770ce2a235235a5",
+    "foundation/tests/wall/cases/shell.ts": "f9ff5e89f109d9e171bdb5dd7074b1ba383a9a6e",
+    "foundation/tests/wall/ceilings.test.ts": "d4f4ea019d27b51237ed54d3a8cc7b8ab0c3a857",
+    "foundation/tests/wall/death.test.ts": "5685809335116d7a798b1551110e550f33d61f0c",
+    "foundation/tests/wall/end.test.ts": "d9c7d59a4013880f83373b7c5b67dbed12a2f5d5",
+    "foundation/tests/wall/files.test.ts": "0fa2e009c19534a28e44d24a54f0d672199132c3",
+    "foundation/tests/wall/fixtures/contract.ts": "fff17fd63d46199bdb0899d7bc4d43ea002cf84a",
+    "foundation/tests/wall/fixtures/conversation.ts": "01b7c5bb9c99fe21965c0d105e45c65688878752",
+    "foundation/tests/wall/fixtures/hidden.py": "41fb184faaaccfc8c9d64e358f4a748e2a5ff1c0",
+    "foundation/tests/wall/fixtures/installed.ts": "9f5fe297e6a9fc4add6d887df1035b11a0295bd1",
+    "foundation/tests/wall/fixtures/limits.ts": "19d84dd3820cca9a40bb6da8ae8512b7a01134a9",
+    "foundation/tests/wall/fixtures/maker.ts": "7fea95067e527efe97d57d7162ee8a26424d9148",
+    "foundation/tests/wall/fixtures/observe.ts": "f4a4242cc6a28f0dda133ec3d40c6b53363ffc42",
+    "foundation/tests/wall/fixtures/orders.ts": "f6a9325edce350f6925ac2d321ed76a833c6dd7f",
+    "foundation/tests/wall/fixtures/plant.py": "a15408700d6aa18987bd0aa24e03b1b4823c6460",
+    "foundation/tests/wall/fixtures/reply.ts": "63c0db0c36c199527f8e6f55e37b4a3ebe9df1c2",
+    "foundation/tests/wall/fixtures/road.py": "c6032e54c79edf5305f59b3e0d1985a19472f46a",
+    "foundation/tests/wall/fixtures/room.py": "d37aef20e2371568482c69cfe46d350a157cf995",
+    "foundation/tests/wall/fixtures/runner.ts": "42951a985b6067a6bf2aeae3dd4757f1622c5a84",
+    "foundation/tests/wall/fixtures/runtime.py": "40c333bad6d9084d4dabd4ee52e6160ee393b766",
+    "foundation/tests/wall/fixtures/scopes.ts": "d2f44b63cf7499308c718cfa3a6c5870ed472479",
+    "foundation/tests/wall/fixtures/sdk.ts": "d0bf171ed568c3411b4aea47e85b716dae2a37cf",
+    "foundation/tests/wall/fixtures/seat.ts": "1c7c64d70d4ca0cb42ccd3208b7bc00316112437",
+    "foundation/tests/wall/fixtures/table.ts": "51ce47ace2998ad34cf9931ed9925772ffc6cd85",
+    "foundation/tests/wall/fixtures/tasks.py": "c0768e565768fc9755333ae0fc94442afcd80b2f",
+    "foundation/tests/wall/fixtures/trial.ts": "62a993160844434a6722a72752b4cbfb518251ee",
+    "foundation/tests/wall/hands.test.ts": "f7256e468d8d0e4dfcceebad7ea283b6cc36124a",
+    "foundation/tests/wall/head.test.ts": "587fc49190914e23db26f3aa6008d1090c1b9d5f",
+    "foundation/tests/wall/opening.test.ts": "95402a05260f403b043d291043c0d0d4e4fe7ace",
+    "foundation/tests/wall/options.test.ts": "e16a6ddfb418835936a66153c1c9504b41436194",
+    "foundation/tests/wall/replies.test.ts": "43247a7815a461396039fc3b20e7e8d159340fbf",
+    "foundation/tests/wall/road.test.ts": "bcfe345c76c15b45af594ba1559aca861f9c297c",
+    "foundation/tests/wall/rooms.test.ts": "11d3b1188fa2e9f1b9015e92641488c006ce248e",
+    "foundation/tests/wall/sdk.test.ts": "2cb91cf6cf052bcec580af7e16098e9f07bcd9d0",
+    "foundation/tests/wall/table.test.ts": "bf64c750e9f0d27e58830609f09dc9ff5b08a4ec",
+    "foundation/tests/wall/time.test.ts": "04acd560c7663dee5f5f4e77f6dbfccb6c2c386b",
+    "foundation/tsconfig.json": "95be71638e76a8fff7576bf542c2b3478b86bf92",
+    "pnpm-lock.yaml": "a2f13f80bc92800f36bb95c3e9e21afa90d247ff",
+    "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
+  },
+  "scripts": {
+    "foundation:additions": "node foundation/additions/src/cli.ts",
+    "foundation:bench": "node foundation/bench-command/src/cli.ts",
+    "foundation:chain": "node foundation/chain/src/cli.ts",
+    "foundation:instance": "node foundation/bench/src/cli.ts",
+    "foundation:lock": "node foundation/lock/src/cli.ts lock",
+    "foundation:seat-trial": "node foundation/seat/src/trial.ts",
+    "foundation:test": "vitest run --config foundation/tests/vitest.config.ts",
+    "foundation:typecheck": "tsc -p foundation/tsconfig.json",
+    "foundation:verify": "node foundation/lock/src/cli.ts verify"
+  },
+  "cases": [
+    {
+      "file": "foundation/tests/wall/barriers.test.ts",
+      "suite": [],
+      "name": "E Complete order leaves its mark",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/barriers.test.ts",
+      "suite": [],
+      "name": "E Runner killed at hand-asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/barriers.test.ts",
+      "suite": [],
+      "name": "E Runner killed at hand-half",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/barriers.test.ts",
+      "suite": [],
+      "name": "E Runner killed at hand-standing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/barriers.test.ts",
+      "suite": [],
+      "name": "E Runner killed at head-asked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/barriers.test.ts",
+      "suite": [],
+      "name": "E Runner killed at head-standing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/ceilings.test.ts",
+      "suite": [],
+      "name": "H A disk stop reaches a running file hand",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/ceilings.test.ts",
+      "suite": [],
+      "name": "H A stalled periodic measurement ends the wall",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/ceilings.test.ts",
+      "suite": [],
+      "name": "H Limit — entries",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/ceilings.test.ts",
+      "suite": [],
+      "name": "H Limit — file",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/ceilings.test.ts",
+      "suite": [],
+      "name": "H Limit — memory",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/ceilings.test.ts",
+      "suite": [],
+      "name": "H Limit — space",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/ceilings.test.ts",
+      "suite": [],
+      "name": "H Limit — tasks",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/death.test.ts",
+      "suite": [],
+      "name": "E Runner death — done",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/death.test.ts",
+      "suite": [],
+      "name": "E Runner death — error",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/death.test.ts",
+      "suite": [],
+      "name": "E Runner death — kill",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/death.test.ts",
+      "suite": [],
+      "name": "E Runner death — term",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/end.test.ts",
+      "suite": [],
+      "name": "E End — abort",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/end.test.ts",
+      "suite": [],
+      "name": "E End — close",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/end.test.ts",
+      "suite": [],
+      "name": "E End — killed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/end.test.ts",
+      "suite": [],
+      "name": "E End — none",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/end.test.ts",
+      "suite": [],
+      "name": "E End — race",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/end.test.ts",
+      "suite": [],
+      "name": "E End — starting",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/end.test.ts",
+      "suite": [],
+      "name": "E End — two",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/files.test.ts",
+      "suite": [],
+      "name": "H File pages — images",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/files.test.ts",
+      "suite": [],
+      "name": "H File pages — text",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/files.test.ts",
+      "suite": [],
+      "name": "H File tools — atomic",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/files.test.ts",
+      "suite": [],
+      "name": "H File tools — links",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/files.test.ts",
+      "suite": [],
+      "name": "H File tools — replace",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/hands.test.ts",
+      "suite": [],
+      "name": "H Shell — edges",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/hands.test.ts",
+      "suite": [],
+      "name": "H Shell — lifetime",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/hands.test.ts",
+      "suite": [],
+      "name": "H Shell — output",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/hands.test.ts",
+      "suite": [],
+      "name": "H Shell — queue",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/hands.test.ts",
+      "suite": [],
+      "name": "H Shell — retained",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/hands.test.ts",
+      "suite": [],
+      "name": "H Shell — script",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/head.test.ts",
+      "suite": [],
+      "name": "S Direct runtime — inputs",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/head.test.ts",
+      "suite": [],
+      "name": "S Direct runtime — noise",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/head.test.ts",
+      "suite": [],
+      "name": "S Direct runtime — offers",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/head.test.ts",
+      "suite": [],
+      "name": "S Direct runtime — stream",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/opening.test.ts",
+      "suite": [],
+      "name": "O No residue when the first probe cannot start",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/opening.test.ts",
+      "suite": [],
+      "name": "O Opening and input checks — fields",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/opening.test.ts",
+      "suite": [],
+      "name": "O Opening and input checks — fifo",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/opening.test.ts",
+      "suite": [],
+      "name": "O Opening and input checks — hard",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/opening.test.ts",
+      "suite": [],
+      "name": "O Opening and input checks — link",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/opening.test.ts",
+      "suite": [],
+      "name": "O Opening and input checks — parents",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/opening.test.ts",
+      "suite": [],
+      "name": "O Opening and input checks — race",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/opening.test.ts",
+      "suite": [],
+      "name": "O Opening and input checks — thread",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/options.test.ts",
+      "suite": [],
+      "name": "S Runtime options — allowed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/options.test.ts",
+      "suite": [],
+      "name": "S Runtime options — environment",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/options.test.ts",
+      "suite": [],
+      "name": "S Runtime options — refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/replies.test.ts",
+      "suite": [],
+      "name": "H File program — excess",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/replies.test.ts",
+      "suite": [],
+      "name": "H File program — extra",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/replies.test.ts",
+      "suite": [],
+      "name": "H File program — machine",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/replies.test.ts",
+      "suite": [],
+      "name": "H File program — nonsense",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/replies.test.ts",
+      "suite": [],
+      "name": "H File program — nothing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/replies.test.ts",
+      "suite": [],
+      "name": "H File program — wrong",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/road.test.ts",
+      "suite": [],
+      "name": "S CONNECT — capacity",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/road.test.ts",
+      "suite": [],
+      "name": "S CONNECT — echo",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/road.test.ts",
+      "suite": [],
+      "name": "S CONNECT — grammar",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/road.test.ts",
+      "suite": [],
+      "name": "S CONNECT — local",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/road.test.ts",
+      "suite": [],
+      "name": "S CONNECT — names",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/rooms.test.ts",
+      "suite": [],
+      "name": "B Both rooms — file",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/rooms.test.ts",
+      "suite": [],
+      "name": "B Both rooms — variable",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/rooms.test.ts",
+      "suite": [],
+      "name": "B Launch, scope ceilings and periodic and final looks",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/sdk.test.ts",
+      "suite": [],
+      "name": "S SDK query and in-process handler — Agent",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/sdk.test.ts",
+      "suite": [],
+      "name": "S SDK query and in-process handler — Task",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/sdk.test.ts",
+      "suite": [],
+      "name": "S SDK query and in-process handler — bad",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/sdk.test.ts",
+      "suite": [],
+      "name": "S SDK query and in-process handler — early",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/sdk.test.ts",
+      "suite": [],
+      "name": "S SDK query and in-process handler — good",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/table.test.ts",
+      "suite": [],
+      "name": "H Exactly four hands with machine reach",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/table.test.ts",
+      "suite": [],
+      "name": "O Self-check accepts both room shapes and reports every missing finding in order",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/table.test.ts",
+      "suite": [],
+      "name": "O Self-check isolates capabilities",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/table.test.ts",
+      "suite": [],
+      "name": "O Self-check isolates confined",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/table.test.ts",
+      "suite": [],
+      "name": "O Self-check isolates filtered",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/table.test.ts",
+      "suite": [],
+      "name": "O Self-check isolates folder",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/table.test.ts",
+      "suite": [],
+      "name": "O Self-check isolates networks",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/table.test.ts",
+      "suite": [],
+      "name": "O Self-check isolates outside",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/table.test.ts",
+      "suite": [],
+      "name": "O Self-check isolates processes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/table.test.ts",
+      "suite": [],
+      "name": "O Self-check isolates userSpace",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/table.test.ts",
+      "suite": [],
+      "name": "O Self-check isolates variables",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/table.test.ts",
+      "suite": [],
+      "name": "S Wall SDK, complete table and a compiler rejection naming the removed option",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/table.test.ts",
+      "suite": [],
+      "name": "S Wall assigns a policy to every installed option",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/time.test.ts",
+      "suite": [],
+      "name": "H/S Bounds — head",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/time.test.ts",
+      "suite": [],
+      "name": "H/S Bounds — shell",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/time.test.ts",
+      "suite": [],
+      "name": "H/S Bounds — start",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/time.test.ts",
+      "suite": [],
+      "name": "H/S Bounds — time",
+      "count": 1
+    }
+  ]
+}

@@ -24,6 +24,7 @@
     { "piece": "piece-22", "lock": true },
     { "piece": "piece-23", "lock": true },
     { "piece": "piece-24", "lock": true },
-    { "piece": "piece-25", "lock": true }
+    { "piece": "piece-25", "lock": true },
+    { "piece": "piece-32", "lock": true }
   ]
 }
