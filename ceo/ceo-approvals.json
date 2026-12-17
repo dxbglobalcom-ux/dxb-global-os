@@ -4940,5 +4940,12 @@
     "verbatim": "İş Opus'un dediği gibi ama Opus'un yönetiminde değil, Astra'nın yönetiminde Opus'un dediği gibi yapılacak. $200 da şeyimiz var. Fable oradan da kullandırılabilir.",
     "conditions": "The proposal he points at, in his photograph of another session: the lead gives Fable the hardest part in the background, the money falls from the credit, the lead checks what comes back; automatic reload stays off; he himself approves the making of the key. 'Until the reset' is the question he was asked and is answering.",
     "where": "work/jobs/20261117-temel/stage-1/DEVIR-2026-12-17-h.md; .claude/skills/dxb-team3/continuity.md (the fable-limit lane)"
+  },
+  "fable-by-the-credit-until-it-is-spent-then-the-subscription-2026-12-17": {
+    "date": "2026-12-17",
+    "what": "The 200 dollars of API credit go on paying for Fable's background work after Fable's week resets on Saturday 2026-12-19 too, until the credit is spent or ends (2026-12-22, 18:18). From then on Fable works on the normal subscription.",
+    "verbatim": "Ya o $200 hemen biter zaten. O yüzden önerini kabul ediyorum yani. Bittiği zaman normal abonelikten devam etsin.",
+    "conditions": "Nothing is bought and automatic reload stays off.",
+    "where": "work/jobs/20261117-temel/stage-1/FABLE-BY-CREDIT.md; tools/scripts/ops/dxb-fable-credit"
   }
 }

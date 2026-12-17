@@ -6,6 +6,10 @@ pays for this road. No payment method is on file there, so nothing can be charge
 
 **The credit ends on 2026-12-22 at 18:18** (the Console's billing page); what is not spent by then is lost.
 
+**How long (his word, 2026-12-17):** Fable's background work is paid from the credit, after Saturday's reset too, until it
+is spent or ends. Then Fable goes on by the normal subscription, not by this command; nothing is bought.
+<!-- CEO-OK: fable-by-the-credit-until-it-is-spent-then-the-subscription-2026-12-17 -->
+
 His word: `ceo/ceo-approvals.json`, `astra-leads-the-foundation-until-fables-week-resets-fable-by-the-credit-2026-12-17`.
 
 ## Use
