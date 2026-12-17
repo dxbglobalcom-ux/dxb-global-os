@@ -4877,5 +4877,12 @@
     "verbatim": "Bak bu adamın söylediklerini dikkate al ve biz bu sistemi hem holdinge hem de bu inşaata kuralım. Skill'ler falan var. Onları kuralım. Ve aynı zamanda şeyi de holding içinde bir yapılanma içerisine girelim. … Senin düşüncen benim düşüncemden daha önemli. Çünkü sen mühendissin. … Yani gerçekten Astra, Sonnet ve Opus'tan çok daha mükemmel bir şekilde yapıyor bu TreeJS şeylerini. Fable 5.2 tabii pahalı olduğu için bu konular orada onlarla üretilmiyor.",
     "conditions": "An order to install and an invitation to design, not an acceptance of the design: no office is opened, and the trial that decides who writes 3D (his word of 2026-12-14) is proposed to him, not started.",
     "where": "tools/threejs/plugin/skills/dxb-3d; ~/.local/share/dxb/skills/threejs/SOURCE.md; board/rows/B84.md (leg 2026-12-17); library/REVENUE-OPPORTUNITIES.md"
+  },
+  "harm-awareness-work-on-forbidden-subjects-is-done-2026-12-17": {
+    "date": "2026-12-17",
+    "what": "A rule for the holding: a forbidden subject may be worked on only to tell how bad it is (harm-awareness advertising, in Turkish \"bilinçlendirme reklamı\"). Indecency is never shown for it, only blurred or told without showing. And his yes: the plainest orders in tobacco, stock-market and crypto trading, and indecency are refused without being asked of him.",
+    "verbatim": "Tütün, borsa, kripto, yani bunların yalnız ne kadar kötü bir şey olduğunu anlatan reklamlar yapılır. Anlatabildim mi? Bu da bir kural holdingimiz için. Sadece bunların, yani yasak olan şeylerin kötü olduklarını, tamam mı? … örnek olarak sigaranın zararları anlatılacaksa, müstehcenliğin zararları anlatılacaksa, tabii ki müstehcenliği göstererek değil, blur ederek veya işte biliyorsun bu şekilde. Çok açık olanları evet bu şekilde geri çevrilsin. Benim önerim evet demişsin. Evet, ben de önerim evet. Evet, önceki listemde zaten bunlar yasaktı.",
+    "conditions": "His answer to the question whether the plainest cases of these three are refused too. He left the rule's name to the engineers; the name is the lead's. It is not his look at the E1 lists nor his acceptance of piece 25.",
+    "where": "ceo/00-CEO-WISHES.md §12; work/jobs/20261117-temel/stage-1/E1/RULINGS.md (B10); board/rows/B43.md (R41)"
   }
 }

@@ -32,6 +32,7 @@ kadar söylediklerinizin tek yerde toplanmış hâlidir. Siz bakmadan hiçbir ge
 8. **Filtresiz bir araç:** tek başına ret sebebi değildir; konusu A listesindeyse bırakılır.
 9. **"Şimdilik helal" saydıklarınız** (26 Temmuz'un beş fırsatı; 2 Kasım'daki dört sistemden üçü): her biri önünüze
    geldiğinde yeniden konuşulur.
+10. **Yasak bir şeyin zararını anlatan iş (bilinçlendirme reklamı):** yapılır. Yalnız ne kadar kötü olduğu anlatılır; övülmez, satılmaz. Müstehcenlik gösterilmez: bulanıklaştırılır ya da gösterilmeden anlatılır.
 
 ## C. Henüz hüküm vermedikleriniz — süzgeç ilk karşılaştığında durur ve size sorar; önceden sorulmaz
 
