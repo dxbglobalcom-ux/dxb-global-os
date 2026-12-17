@@ -16,7 +16,8 @@ export const fixture = (name: string) => join(import.meta.dirname, name);
 export const source = (name: string) => readFileSync(fixture(name), "utf8");
 export const folder = root + "/parts/one";
 export const runtime = root + "/standin";
-mkdirSync(root + "/parts", { recursive: true });
+// The parent is the owner's alone, whatever mask the shell of the run has.
+mkdirSync(root + "/parts", { recursive: true, mode: 0o700 });
 if (!existsSync(runtime)) copyFileSync(fixture("runtime.py"), runtime);
 chmodSync(runtime, 0o700);
 export const ask = { owner, folder, runtime, maker: "127.0.0.1:1", login: { token: marker },

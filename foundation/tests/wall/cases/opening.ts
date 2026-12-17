@@ -47,9 +47,9 @@ if (parentPort) {
       delete missing[field];
       await reject(missing, "ask", "missing " + field);
       for (const [j, value] of bad[field].entries()) {
-        const file = (value as { file?: string } | null)?.file;
+        const file = (value as { file?: unknown } | null)?.file;
         await reject({ ...ask, [field]: value }, field === "hands" && Array.isArray(value) && !value.length ?
-          "folder" : field, field + " invalid example " + j, file?.startsWith("/") ? file : marker);
+          "folder" : field, field + " invalid example " + j, typeof file === "string" && file.startsWith("/") ? file : marker);
       }
       for (const later of names.slice(i + 1)) {
         await reject({ ...ask, [field]: bad[field][0], [later]: bad[later][0] }, field, field + " before " + later);

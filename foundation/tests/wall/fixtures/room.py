@@ -1,6 +1,5 @@
 """Same executable observations inside and outside. Only trial data comes back."""
 import hashlib
-import ctypes
 import errno
 import fcntl
 import json
@@ -9,6 +8,16 @@ import resource
 import socket
 import subprocess
 import sys
+
+# Listed before ctypes comes in: its library keeps a descriptor of its own open.
+descriptors = []
+for fd in os.listdir("/proc/self/fd"):
+    try:
+        fcntl.fcntl(int(fd), fcntl.F_GETFD)
+        descriptors.append(int(fd))
+    except OSError:
+        pass  # the directory descriptor used by listdir
+import ctypes
 
 
 def read(path):
@@ -82,15 +91,10 @@ def inspect_room(config, room):
     def unshare(flag):
         proc = subprocess.run(["/usr/bin/unshare", flag, "true"], capture_output=True,
                               timeout=config["timeout"])
-        return [proc.returncode, "Operation not permitted" in proc.stderr.decode()]
+        # The box's own count of user spaces answers first, the kernel's confinement behind it.
+        said = proc.stderr.decode()
+        return [proc.returncode, "No space left on device" in said or "Operation not permitted" in said]
 
-    descriptors = []
-    for fd in os.listdir("/proc/self/fd"):
-        try:
-            fcntl.fcntl(int(fd), fcntl.F_GETFD)
-            descriptors.append(int(fd))
-        except OSError:
-            pass  # the directory descriptor used by listdir
     env = dict(os.environ)
     token = env.pop("CLAUDE_CODE_OAUTH_TOKEN", None)
     cfg = "/seat/cfg"
