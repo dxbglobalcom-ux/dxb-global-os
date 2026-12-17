@@ -10,6 +10,7 @@
     "@dxb-foundation/chain": "workspace:*",
     "@dxb-foundation/clock": "workspace:*",
     "@dxb-foundation/lock": "workspace:*",
+    "@dxb-foundation/wall": "workspace:*",
     "@supabase/supabase-js": "catalog:",
     "pg": "catalog:",
     "pg-boss": "catalog:"
