@@ -1,11 +1,8 @@
 -- Hold the question through the reply. A worker can end its run before
 -- or after the decision. Only a refusal ends the job here.
--- Plan the message lookups for the actual source, including the inside
--- road where the index must seek a null source on every call.
 create or replace function os.screen_decide(screening pg_catalog.uuid, allow pg_catalog.bool,
   words pg_catalog.text) returns pg_catalog.text
   language plpgsql security definer set search_path = pg_catalog, pg_temp
-  set plan_cache_mode = force_custom_plan
 as $door$
 declare
   acting pg_catalog.uuid;
@@ -38,17 +35,15 @@ begin
     raise exception 'os.screen_decide: screen.looks_secret: change the answer' using errcode = 'OS001';
   end if;
 
-  select s.* into question
+  select s.id, s.job_id, s.answer into question
     from os.screenings s where s.id = screen_decide.screening for no key update;
   if not found or question.answer <> 'asked' then
     raise exception 'os.screen_decide: name a question' using errcode = 'invalid_parameter_value';
   end if;
-  if question.job_id is not null then
-    select j.status, j.book_id into strict job_status, pinned from os.jobs j where j.id = question.job_id for no key update;
-  elsif question.source_id is not null then
-    perform s.id from os.message_sources s where s.id = question.source_id for no key update;
-  else
-    perform p.id from os.principals p where p.is_ceo for no key update;
+  select j.status, j.book_id into strict job_status, pinned from os.jobs j where j.id = question.job_id for no key update;
+  perform p.id from os.principals p where p.id = acting for key share;
+  if not found then
+    raise exception 'os.screen_decide: the principal is absent' using errcode = 'insufficient_privilege';
   end if;
   -- The sign-in could have changed while we waited. Take a fresh snapshot.
   perform 1 where os.fn_is_ceo() and os.fn_actor() = acting;
@@ -69,22 +64,6 @@ begin
     raise exception 'os.screen_decide: screen.job_ended: the job has ended' using errcode = 'OS001';
   end if;
 
-  -- A birth consumes the message even for a corrected subject. Before
-  -- birth only a later judgement of this very subject displaces the question.
-  if question.job_id is null and (exists (
-    select 1 from os.job_births b
-     where b.came_through = question.came_through and b.source_key = question.source_key
-       and (b.source_id = question.source_id or (b.source_id is null and question.source_id is null))
-  ) or exists (
-    select 1 from os.screenings s
-     where s.what = 'brief' and s.came_through = question.came_through and s.source_key = question.source_key
-       and (s.source_id = question.source_id or (s.source_id is null and question.source_id is null))
-       and s.company_id = question.company_id and s.client_id is not distinct from question.client_id
-       and s.digest = question.digest and s.number > question.number
-  )) then
-    raise exception 'os.screen_decide: screen.overtaken: the question no longer governs this order' using errcode = 'OS001';
-  end if;
-
   insert into os.screening_answers (screening_id, asked, allowed, words, decided_by, decided_at)
   values (question.id, 'asked', screen_decide.allow, screen_decide.words, acting, pg_catalog.clock_timestamp());
   select pg_catalog.jsonb_build_object('screening', question.id, 'rulings', pg_catalog.count(*), 'allowed', screen_decide.allow)
@@ -95,19 +74,16 @@ begin
       payload := payload || pg_catalog.jsonb_build_object('lacking', lacking);
     end if;
   end if;
-  perform os.fn_event('screen.answered', acting, case when question.job_id is null then question.company_id end,
-    case when question.job_id is null then question.client_id end, question.job_id, null, null, payload, lacking > 0);
+  perform os.fn_event('screen.answered', acting, null, null, question.job_id, null, null, payload, lacking > 0);
 
-  if question.job_id is not null then
-    if screen_decide.allow then
-      select pg_catalog.max(e.number) into previous from os.desk_entries e
-       where e.job_id = question.job_id and e.kind = 'answer';
-      select * into strict line from os.fn_answers(question.job_id);
-      perform os.fn_desk_write(question.job_id, null, null, acting, pg_catalog.gen_random_uuid(), 'answer',
-        null, line.headline, line.body, previous, false, null, null, null);
-    else
-      perform os.job_transition(question.job_id, 'cancelled', acting, null, null);
-    end if;
+  if screen_decide.allow then
+    select pg_catalog.max(e.number) into previous from os.desk_entries e
+     where e.job_id = question.job_id and e.kind = 'answer';
+    select * into strict line from os.fn_answers(question.job_id);
+    perform os.fn_desk_write(question.job_id, null, null, acting, pg_catalog.gen_random_uuid(), 'answer',
+      null, line.headline, line.body, previous, false, null, null, null);
+  else
+    perform os.job_transition(question.job_id, 'cancelled', acting, null, null);
   end if;
   notify os_wake;
   return result;

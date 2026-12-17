@@ -1,6 +1,5 @@
--- The allowance at birth belongs to the question the birth follows.
--- Later ones belong directly to the job. Order by screening number so
--- even a clock correction cannot bury the answer just given.
+-- Order by screening number so even a clock correction cannot bury
+-- the answer just given.
 create or replace function os.fn_answers(job pg_catalog.uuid)
   returns table (headline pg_catalog.text, body pg_catalog.text)
   language plpgsql stable security definer set search_path = pg_catalog, pg_temp
@@ -15,7 +14,7 @@ begin
   fn_answers.body := pg_catalog.json_build_object('answers', entries, 'more', 0)::pg_catalog.text;
   for item in
     select a.screening_id, pg_catalog.count(*) over () as total
-      from os.screenings s join os.screening_answers a on a.screening_id = coalesce(s.follows, s.id)
+      from os.screenings s join os.screening_answers a on a.screening_id = s.id
      where s.job_id = fn_answers.job and a.allowed
      order by s.number desc
   loop

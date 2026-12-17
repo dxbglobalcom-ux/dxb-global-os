@@ -22,6 +22,7 @@ create table os.rulings (
   withdraws  pg_catalog.bool not null,
   covers     pg_catalog.text,
   reach      pg_catalog.text,
+  refuses    pg_catalog.bool,
   written_by pg_catalog.uuid not null,
   written_at pg_catalog.timestamptz not null,
   signed_in  pg_catalog.xid8 not null default pg_catalog.pg_current_xact_id(),
@@ -39,6 +40,7 @@ create table os.rulings (
       covers collate pg_catalog."C" ~ E'[^\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]'))),
   constraint rulings_reach_check check (
     (reach is null) = withdraws and (reach is null or reach in ('all', 'own', 'client'))),
+  constraint rulings_refuses_check check ((refuses is null) = withdraws),
   constraint rulings_time_check check (pg_catalog.isfinite(written_at))
 );
 comment on table os.rulings is 'each version of a ruling in the CEO''s words, numbered across all rulings';
@@ -48,7 +50,6 @@ create table os.ruling_terms (
   number    pg_catalog.int4 not null,
   phrase    pg_catalog.text not null,
   match     pg_catalog.text not null,
-  effect    pg_catalog.text not null,
   primary key (ruling_id, number),
   constraint ruling_terms_phrase_key unique (ruling_id, phrase, match),
   constraint ruling_terms_ruling_fkey foreign key (ruling_id) references os.rulings (id) on delete restrict,
@@ -57,8 +58,7 @@ create table os.ruling_terms (
     pg_catalog.char_length(phrase) between 1 and 100 and
     phrase collate pg_catalog."C" !~ E'[\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\U000e0000-\\U000e007f]' and
     (pg_catalog.left(phrase, 1) || pg_catalog.right(phrase, 1)) collate pg_catalog."C" !~ E'[\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]'),
-  constraint ruling_terms_match_check check (match in ('word', 'start', 'anywhere')),
-  constraint ruling_terms_effect_check check (effect in ('refuse', 'ask', 'clear'))
+  constraint ruling_terms_match_check check (match in ('word', 'start', 'anywhere'))
 );
 comment on table os.ruling_terms is 'the terms signed with one version, in the order given';
 
@@ -90,89 +90,61 @@ $guard$;
 revoke all on function os.fn_ruling_signed() from public;
 comment on function os.fn_ruling_signed() is 'guard: a ruling takes terms only at signing and a withdrawal takes none';
 
--- A brief may stop before there is a job. A worker always speaks for
--- a particular run. A later birth by permission names the original question.
+-- A report belongs to one run. Its quotation records that the worker
+-- proposed a refusal, even when the evidence only warrants a question.
 create table os.screenings (
   id           pg_catalog.uuid primary key,
   number       pg_catalog.int8 generated always as identity,
-  what         pg_catalog.text not null,
   answer       pg_catalog.text not null,
   ruling_at    pg_catalog.int8 not null,
-  company_id   pg_catalog.uuid not null,
-  client_id    pg_catalog.uuid,
-  own          pg_catalog.bool generated always as (client_id is null) stored,
-  job_id       pg_catalog.uuid,
-  part_id      pg_catalog.uuid,
-  run_id       pg_catalog.uuid,
-  came_through pg_catalog.text,
-  source_id    pg_catalog.uuid,
-  source_key   pg_catalog.text,
-  digest       pg_catalog.text,
-  follows      pg_catalog.uuid,
-  asked        pg_catalog.text generated always as (case when follows is not null then 'asked' end) stored,
+  job_id       pg_catalog.uuid not null,
+  part_id      pg_catalog.uuid not null,
+  run_id       pg_catalog.uuid not null,
   about        pg_catalog.text,
+  quote        pg_catalog.text,
   screened_by  pg_catalog.uuid not null,
   screened_at  pg_catalog.timestamptz not null,
   constraint screenings_number_key unique (number),
   constraint screenings_answer_key unique (id, answer),
-  constraint screenings_kind_key unique (id, what, answer),
   constraint screenings_run_key unique (run_id),
   constraint screenings_ruling_at_fkey foreign key (ruling_at) references os.rulings (number) on delete restrict,
-  constraint screenings_company_fkey foreign key (company_id) references os.companies (id) on delete restrict,
-  constraint screenings_client_fkey foreign key (company_id, client_id) references os.clients (company_id, id) on delete restrict,
-  constraint screenings_job_fkey foreign key (company_id, job_id) references os.jobs (company_id, id) on delete restrict,
-  constraint screenings_job_own_fkey foreign key (job_id, own) references os.jobs (id, own) on delete restrict,
-  constraint screenings_job_client_fkey foreign key (job_id, client_id) references os.jobs (id, client_id) on delete restrict,
   constraint screenings_run_fkey foreign key (job_id, part_id, run_id)
     references os.runs (job_id, part_id, id) on delete restrict,
-  constraint screenings_source_fkey foreign key (source_id) references os.message_sources (id) on delete restrict,
-  constraint screenings_follows_fkey foreign key (follows, asked) references os.screenings (id, answer) on delete restrict,
   constraint screenings_actor_fkey foreign key (screened_by) references os.principals (id) on delete restrict,
   constraint screenings_time_check check (pg_catalog.isfinite(screened_at)),
-  constraint screenings_what_check check (what in ('brief', 'part')),
-  constraint screenings_answer_check check (answer in ('passed', 'allowed', 'refused', 'asked')),
-  constraint screenings_shape_check check (
-    (follows is not null) = (answer = 'allowed') and
-    case what
-      when 'brief' then
-        (job_id is not null) = (answer in ('passed', 'allowed')) and
-        part_id is null and run_id is null and about is null and
-        came_through is not null and came_through in ('client', 'ceo', 'clock', 'revenue', 'owner') and
-        (source_id is not null) = (came_through = 'client') and
-        (came_through <> 'client' or client_id is not null) and
-        source_key is not null and pg_catalog.octet_length(source_key) between 1 and 1000 and
-        source_key collate pg_catalog."C" !~ E'[\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029]' and
-        digest is not null and digest collate pg_catalog."C" ~ '^[0-9a-f]{64}$'
-      when 'part' then
-        job_id is not null and part_id is not null and run_id is not null and answer in ('passed', 'asked') and
-        came_through is null and source_id is null and source_key is null and digest is null and
-        (about is not null) = (answer = 'asked') and
-        (about is null or (pg_catalog.char_length(about) between 1 and 300 and
-          about collate pg_catalog."C" !~ E'[\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\U000e0000-\\U000e007f]' and
-          (pg_catalog.left(about, 1) || pg_catalog.right(about, 1)) collate pg_catalog."C" !~ E'[\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]'))
-      else true
-    end)
+  constraint screenings_answer_check check (answer in ('passed', 'asked', 'refused')),
+  constraint screenings_about_check check (
+    (answer = 'passed' or about is not null) and
+    (about is null or (pg_catalog.char_length(about) between 1 and 300 and
+      about collate pg_catalog."C" !~ E'[\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\U000e0000-\\U000e007f]' and
+      (pg_catalog.left(about, 1) || pg_catalog.right(about, 1)) collate pg_catalog."C" !~ E'[\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]'))),
+  constraint screenings_quote_check check (
+    (answer <> 'passed' or quote is null) and
+    (answer <> 'refused' or quote is not null) and (quote is null or (pg_catalog.char_length(quote) between 1 and 1000 and
+      quote collate pg_catalog."C" !~ E'[\\U000e0000-\\U000e007f]' and
+      quote collate pg_catalog."C" ~ E'[^\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]')))
 );
-comment on table os.screenings is 'one judgement of one subject, with the number of the last ruling then written';
-create unique index screenings_one_brief_idx on os.screenings (job_id) where what = 'brief';
+comment on table os.screenings is 'one worker report with the number of the last ruling then written';
 create index screenings_job_idx on os.screenings (job_id);
-create index screenings_message_idx on os.screenings (came_through, source_id, source_key, digest);
 
 create table os.screening_rulings (
   screening_id pg_catalog.uuid not null,
   ruling_id    pg_catalog.uuid not null,
-  what         pg_catalog.text not null,
   answer       pg_catalog.text not null,
+  named        pg_catalog.bool not null,
   term         pg_catalog.int4,
   primary key (screening_id, ruling_id),
-  constraint screening_rulings_screening_fkey foreign key (screening_id, what, answer)
-    references os.screenings (id, what, answer) on delete restrict,
+  constraint screening_rulings_screening_fkey foreign key (screening_id, answer)
+    references os.screenings (id, answer) on delete restrict,
   constraint screening_rulings_ruling_fkey foreign key (ruling_id) references os.rulings (id) on delete restrict,
   constraint screening_rulings_term_fkey foreign key (ruling_id, term)
     references os.ruling_terms (ruling_id, number) on delete restrict,
-  constraint screening_rulings_term_check check ((term is not null) = (what = 'brief'))
+  constraint screening_rulings_shape_check check (
+    (named or term is not null) and (not named or answer <> 'passed') and
+    (answer <> 'refused' or term is not null))
 );
-comment on table os.screening_rulings is 'which versions spoke and, for a brief, which term by number alone';
+comment on table os.screening_rulings is 'the ruling named by the worker and every marked version with its lowest matching term number';
+create unique index screening_rulings_named_idx on os.screening_rulings (screening_id) where named;
 
 create table os.screening_answers (
   screening_id pg_catalog.uuid primary key,

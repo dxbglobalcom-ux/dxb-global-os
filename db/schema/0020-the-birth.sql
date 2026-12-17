@@ -177,6 +177,7 @@ create table os.job_births (
   giver_id     pg_catalog.uuid not null,
   job_type_id  pg_catalog.uuid not null,
   deal_id      pg_catalog.uuid,
+  turn         pg_catalog.int4,
   source_id    pg_catalog.uuid,
   use_id       pg_catalog.uuid,
   channel_id   pg_catalog.uuid,
@@ -192,7 +193,9 @@ create table os.job_births (
   constraint job_births_job_client_fkey foreign key (job_id, client_id) references os.jobs (id, client_id) on delete restrict,
   constraint job_births_given_fkey foreign key (job_id, came_through, giver_id, job_type_id)
     references os.jobs (id, came_through, giver_id, job_type_id) on delete restrict,
-  constraint job_births_deal_key unique (deal_id),
+  constraint job_births_deal_key unique (deal_id, turn),
+  constraint job_births_turn_check check (
+    (turn is null) = (deal_id is null) and (turn is null or turn >= 1)),
   constraint job_births_deal_fkey foreign key (deal_id, company_id, client_id, job_type_id)
     references os.deals (id, company_id, client_id, job_type_id) on delete restrict,
   constraint job_births_message_source_fkey foreign key (source_id, channel_id)

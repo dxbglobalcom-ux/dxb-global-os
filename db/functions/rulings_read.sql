@@ -1,7 +1,8 @@
 -- Return the number of the whole reading with every ruling, even if the
 -- last change was to a ruling this worker cannot see.
 create or replace function os.rulings_read(run pg_catalog.uuid) returns table (
-  ruling_at pg_catalog.int8, key pg_catalog.text, version pg_catalog.int4, covers pg_catalog.text)
+  ruling_at pg_catalog.int8, key pg_catalog.text, version pg_catalog.int4, covers pg_catalog.text,
+  refuses pg_catalog.bool, marked pg_catalog.bool)
   language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $door$
 declare
@@ -9,7 +10,7 @@ declare
   opener  pg_catalog.uuid;
   parent  pg_catalog.uuid;
   child   pg_catalog.uuid;
-  client  pg_catalog.uuid;
+  own_work pg_catalog.bool;
 begin
   if rulings_read.run is null then
     raise exception 'os.rulings_read: name a run' using errcode = 'invalid_parameter_value';
@@ -41,12 +42,18 @@ begin
   if not exists (select 1 from os.parts p where p.id = child and p.rule = 'halal.screen') then
     raise exception 'os.rulings_read: screen.other_part: only the screening part may act here' using errcode = 'OS001';
   end if;
-  select j.client_id into strict client from os.jobs j where j.id = parent;
+  select j.own into strict own_work from os.jobs j where j.id = parent;
 
+  -- Both stable functions see the same versions, even across a signing.
   return query
-    select (select pg_catalog.max(v.number) from os.rulings v), r.key, r.version, r.covers
+    with marks as (
+      select m.ruling_at, m.rulings
+        from os.fn_screen(array(select t.words from os.fn_order_texts(parent) t), own_work) m
+    )
+    select (select m.ruling_at from marks m), r.key, r.version, r.covers, r.refuses,
+           r.id in (select pg_catalog.unnest(m.rulings) from marks m)
       from os.fn_rulings_in_force() r
-     where r.reach in ('all', case when client is null then 'own' else 'client' end)
+     where r.reach in ('all', case when own_work then 'own' else 'client' end)
      order by r.key collate pg_catalog."C";
   if not found then
     raise exception 'os.rulings_read: screen.no_rulings: no ruling reaches this job' using errcode = 'OS001';

@@ -30,7 +30,6 @@ declare
   payload  pg_catalog.jsonb;
   initial_parts os.job_type_parts[];
   edges_of_type os.job_type_part_needs[];
-  screened pg_catalog.record;
   first_is_screen pg_catalog.bool;
 begin
   if job_open.actor is null or job_open.came_through is null or
@@ -166,7 +165,8 @@ begin
            and u.starts_at <= job_open.said_at and (u.ends_at is null or job_open.said_at < u.ends_at) as theirs,
          d.id is not null and d.signed_at <= instant.at_birth and d.ends_at is null
            and (not outside or d.client_id = r.id) as commissioned,
-         b.job_id is not null as taken, instant.at_birth,
+         history.taken, case when d.id is not null then coalesce(history.last_turn, 0)::pg_catalog.int8 + 1 end as next_turn,
+         instant.at_birth,
          d.company_id, d.client_id, d.job_type_id, d.output, d.done, d.measure, d.value_tier, d.due_at
     into strict facts
     from (select pg_catalog.clock_timestamp() as at_birth) instant
@@ -176,7 +176,22 @@ begin
     left join os.contacts c on c.id = a.contact_id
     left join os.channel_uses u on u.id = job_open.use
     left join os.deals d on d.id = locked_deal
-    left join os.job_births b on b.deal_id = d.id;
+    -- A deal comes back only if every job ended at its screening.
+    -- Count even a broken run of another part as work already started.
+    cross join lateral (
+      select pg_catalog.max(b.turn) as last_turn,
+             pg_catalog.bool_or(j.status <> 'cancelled' or not exists (
+               select 1 from os.screenings sc
+                 join os.parts p on p.id = sc.part_id and p.rule = 'halal.screen'
+                 left join os.screening_answers ans on ans.screening_id = sc.id
+                where sc.job_id = b.job_id and (sc.answer = 'refused' or ans.allowed is false)
+                  and not exists (
+                    select 1 from os.runs x where x.job_id = b.job_id and x.part_id <> sc.part_id
+                  )
+             )) as taken
+        from os.job_births b join os.jobs j on j.id = b.job_id
+       where b.deal_id = d.id
+    ) history;
   if outside and facts.authorised is not true then
     raise exception 'os.job_open: birth.not_authorised: the sender cannot give this order' using errcode = 'OS001';
   end if;
@@ -236,13 +251,11 @@ begin
   if first_is_screen is not true then
     raise exception 'os.job_open: birth.no_screening: begin with one independent screening' using errcode = 'OS001';
   end if;
-  select * into strict screened from os.fn_order_screened(job_open.actor, job_open.run, job_open.came_through,
-    job_open.source, job_open.source_key, job_open.company, client, job_open.digest, job_open.words,
-    job_open.headline, job_open.output, job_open.done, job_open.measure, job_open.budget, job_open.assumptions);
-  if screened.answer in ('refused', 'asked') then
-    job_open.answer := screened.answer;
-    return next;
-    return;
+  if not exists (
+    select 1 from os.fn_rulings_in_force() r
+     where r.reach in ('all', case when client is null then 'own' else 'client' end)
+  ) then
+    raise exception 'os.job_open: birth.no_rulings: no ruling reaches this work' using errcode = 'OS001';
   end if;
   terms := pg_catalog.json_build_object('output', job_open.output, 'done', job_open.done, 'measure', job_open.measure,
     'value', job_open.value_tier, 'due', pg_catalog.to_char(job_open.due_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'),
@@ -261,16 +274,12 @@ begin
                        value_tier, priority, due_at, status)
   values (job_open.job, job_open.company, client, job_open.job_type, pinned, job_open.came_through, giver, master,
           job_open.value_tier, 0, job_open.due_at, 'received');
-  insert into os.job_births (job_id, company_id, client_id, came_through, giver_id, job_type_id, deal_id,
+  insert into os.job_births (job_id, company_id, client_id, came_through, giver_id, job_type_id, deal_id, turn,
     source_id, use_id, channel_id, authority_id, contact_id, party_id, source_key, digest, said_at, born_at)
-  values (job_open.job, job_open.company, client, job_open.came_through, giver, job_open.job_type, locked_deal,
+  values (job_open.job, job_open.company, client, job_open.came_through, giver, job_open.job_type, locked_deal, facts.next_turn,
     job_open.source, job_open.use, facts.channel_id, job_open.authority, facts.contact_id, facts.party_id,
     job_open.source_key, job_open.digest, job_open.said_at, facts.at_birth);
 
-  perform os.fn_screen_keep('brief', screened.answer, screened.ruling_at, job_open.company, client, job_open.job,
-    null, null, job_open.came_through, job_open.source, job_open.source_key, screened.digest, screened.follows,
-    null, job_open.actor,
-    screened.rulings, screened.terms);
   failed := os.fn_look('os:company:' || job_open.company::pg_catalog.text);
   payload := pg_catalog.jsonb_build_object('through', job_open.came_through);
   if failed is not null then
@@ -288,11 +297,6 @@ begin
       null, card.headline, card.body, null, false, null, null, null);
   end if;
 
-  if screened.follows is not null then
-    perform os.fn_desk_write(job_open.job, null, null, a.decided_by, pg_catalog.gen_random_uuid(), 'answer',
-      null, d.headline, d.body, null, false, null, null, null)
-      from os.screening_answers a cross join os.fn_answers(job_open.job) d where a.screening_id = screened.follows;
-  end if;
   perform os.fn_first_parts(job_open.job, job_open.actor, job_open.run, initial_parts, edges_of_type);
   perform os.job_transition(job_open.job, 'routed', job_open.actor, null, job_open.run);
   -- Every birth has a part and all are still ready or waiting.
