@@ -17,8 +17,8 @@ The session sets its own level by the course of the talk and the work; he does n
   architecture of a truly complex, important job — said to him in one line with its reason. Thinking is paid like
   writing: the session and every Fable 5.2 writer write nothing at `xhigh`, and a turn that only manages, reads or
   verifies does not open it.
-- `max` — not used by the session <!-- CEO-OK: effort-high-xhigh-no-max-2026-11-10 -->; only an Opus 5.5 hand runs at it
-  (§1, Code).
+- `max` — not used by the session <!-- CEO-OK: effort-high-xhigh-no-max-2026-11-10 -->; an Opus 5.5 hand runs at `high` or
+  `xhigh`, and at `max` only for a very important thing, said to him in one line <!-- CEO-OK: opus-max-only-for-the-very-important-otherwise-high-or-xhigh-2026-12-17 -->.
 
 His word on the level overrides: "bunu high'da düşün" is done.
 

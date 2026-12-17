@@ -4,8 +4,8 @@
 # Fable runs in walled-box.sh's box: HEAD read-only and nothing else of the machine, reading tools only,
 # hooks off, no MCP server. A plan audit's A and B are not in HEAD, so the job's blind/ view — and only
 # it, never sealed/ with the key and the originals — is bound read-only at its own path.
-# Effort: high for a normal job, max for an important or complex one.
-# Usage: fable-audit.sh <job-folder-abs> <brief-file> [high|max] [fable|opus]
+# Effort: high for a normal job, xhigh for an important one; max only for a very important one (CEO 2026-12-17).
+# Usage: fable-audit.sh <job-folder-abs> <brief-file> [high|xhigh|max] [fable|opus]
 #   opus: Opus 5.5 in the same box (CEO 2026-12-15), writing opus-audit.* — the rest is the same.
 #   Writes <job>/fable-audit.md (the audit) and <job>/fable-audit.err; its last stdout line is
 #   FABLE_AUDIT_DONE exit=<n>, and it exits <n>. Runs detached: setsid nohup fable-audit.sh … &
@@ -20,9 +20,9 @@ die() { echo "fable-audit: $*" >&2; exit 1; }
 job="${1:-}"; brief="${2:-}"; effort="${3:-high}"; who="${4:-fable}"
 # Fable 5.2 since 2026-11-10, on the CEO's word: Fable 5.2 takes Fable 5.1's place.
 case "$who" in fable) MODEL=claude-fable-5-2 ;; opus) MODEL=claude-opus-5-5 ;; *) die "the auditor is fable or opus, not: $who" ;; esac
-[[ "$job" == /* ]] || die "usage: fable-audit.sh <job-folder-abs> <brief-file> [high|max] [fable|opus] — the job folder must be absolute"
+[[ "$job" == /* ]] || die "usage: fable-audit.sh <job-folder-abs> <brief-file> [high|xhigh|max] [fable|opus] — the job folder must be absolute"
 [ -f "$brief" ] || die "no brief file: $brief"
-case "$effort" in high|max) ;; *) die "the audit effort is high or max, not: $effort" ;; esac
+case "$effort" in high|xhigh|max) ;; *) die "the audit effort is high, xhigh or max, not: $effort" ;; esac
 # The box has HEAD at its working directory, and the live repository's path does not exist in it: a brief that
 # names that path sends the auditor to files it is refused (measured 2026-11-22 — an audit lost every source
 # but blind/). Only the job's blind folder is bound at its own path. Refused here, before the pass is spent.

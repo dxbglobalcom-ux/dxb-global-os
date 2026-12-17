@@ -85,14 +85,14 @@ Before the first turn of a job whose level you choose: read `effort.md` — the 
 - **Lead** — the session — the level the turn needs (§2)
 - **Fork** — `subagent_type: "fork"` — the lead's own copy
 - **Writing helper** — `helper-writer` — Fable 5.2 · `medium` for an important piece; `high` for a very important one
-- **Opus writer** — a `claude` hand with `model: opus` — Opus 5.5 · `max`, `xhigh` or `high`
+- **Opus writer** — a `claude` hand with `model: opus` — Opus 5.5 · `high` or `xhigh`; `max` only for a very important thing <!-- CEO-OK: opus-max-only-for-the-very-important-otherwise-high-or-xhigh-2026-12-17 -->
 - **Easy writer** — `easy-writer` — Opus 5.5 · `medium`
-- **Helper** — `helper` — Opus 5.5 · `high` or `max` in the foundation's build; its own `medium`, or Sonnet 5.5 · `high`, for simple reading
+- **Helper** — `helper` — Opus 5.5 · `high` or `xhigh` in the foundation's build; its own `medium`, or Sonnet 5.5 · `high`, for simple reading
 - **Gatherer** — `gatherer` — Sonnet 5.5 · `medium`
 - **Reader** — a one-shot `scout` or `Explore`
-- **Stand-in planner** — the `Plan` agent — Opus 5.5 · `high` or `max`
+- **Stand-in planner** — the `Plan` agent — Opus 5.5 · `high` or `xhigh`
 - **Auditor** — `tools/scripts/governance/refuter.sh` — GPT-6.2 Sol · `high` or `xhigh`, for what an Anthropic model wrote
-- **Auditor** — `tools/scripts/governance/fable-audit.sh` — Opus 5.5 · `max`, for what Astra wrote; Fable 5.2 · `high`, the third on a very critical piece
+- **Auditor** — `tools/scripts/governance/fable-audit.sh` — Opus 5.5 · `xhigh`, for what Astra wrote; Fable 5.2 · `high`, the third on a very critical piece
 
 Before you open the first hand of a job, write a brief, or write the first line of code yourself: read `hands.md` — what each seat does and never does, who writes by weight, the rules of a brief, the principles a writer writes by, a failing piece's step up, the four prompts. Every brief, a hand's and an auditor's alike — in a job with no plan too — is written by step 1 of `plan.md`: read it before the first brief.
 

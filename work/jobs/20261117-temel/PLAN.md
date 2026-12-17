@@ -1290,7 +1290,7 @@ writes; his word of 2026-12-08: the very important parts are written by Fable 5.
 <!-- CEO-OK: system-stands-on-the-subscription-and-the-sdk-not-raised-again-2026-12-08 -->): **F-x** Fable 5.2 at
 high, with Fable 5.2 auditing beside the GPT auditor — what cannot be undone: the approval gate, the money path, the
 first install; **F-h** Fable 5.2 at high — weighty parts: identity, the engine, the model door, memory, context; **M** — middle
-parts whose contract and tests are fixed first: Fable 5.2 at medium, or Opus 5.5 at high or max, the lead choosing
+parts whose contract and tests are fixed first: Fable 5.2 at medium, or Opus 5.5 at high or xhigh, the lead choosing
 by the piece; **o** Opus 5.5 at medium — small glue. The lead designs each part's contract and tests, verifies every
 piece and commits. The table names the class a part's core falls in; the lead opens each writer at the level its
 piece wants.

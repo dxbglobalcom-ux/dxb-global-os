@@ -4898,5 +4898,12 @@
     "verbatim": "Ya gerek yok ya çıkardım demeye. Opus da olabilir, şey de olabilir. Ama genelde tercih Astra. Regular pahalı zaten. Bir şey denemeye gerek yok şimdilik.",
     "conditions": "'Regular' is read by the lead as Fable (dictation; he had called Fable expensive for this work the same day). It replaces, for 3D alone, the part of 2026-12-14 that left 3D to a test.",
     "where": "tools/threejs/plugin/skills/dxb-3d/SKILL.md; board/rows/B84.md (leg 2026-12-17)"
+  },
+  "opus-max-only-for-the-very-important-otherwise-high-or-xhigh-2026-12-17": {
+    "date": "2026-12-17",
+    "what": "Opus runs at max only for a very important thing; otherwise at high or xhigh. Max thinks far too long and eats too much of the quota.",
+    "verbatim": "emrimdir. Şeyde kullanılmasın, yani çok önemli şeylerde Opus Max şey yapılsın. Opus High veya Opus X High ile yetinin. Hem çok uzun, aşırı uzun düşünüyor, hem de çok kota yiyor.",
+    "conditions": "Given as an order while the foundation's lanes ran. It takes the place of the levels named in his words of 2026-12-08 (helpers at high or max, code at max) and of the audit's max of 2026-12-15; who audits and who writes stay. An Opus audit already running is left to finish.",
+    "where": ".claude/skills/dxb-team3 (SKILL, hands, effort, audit, plan); tools/scripts/governance/fable-audit.sh; PLAN §5; BUILD §4"
   }
 }

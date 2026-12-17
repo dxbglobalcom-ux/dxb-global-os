@@ -134,7 +134,7 @@ As stage 0 (`stage-0/BUILD.md` §5): the contract (the piece's SPEC, by the lead
 and PLAN.md §12 with the rows of `stage-0/piece-14/OPEN-CONDITIONS.md` it names) · what is unmeasured, measured
 first · the tests, from the contract, by a hand that will not write the code, run as the service logins, seen red
 for the right reason, committed with their lock alone · the code, by another hand, of the class §6 names (PLAN.md
-§5: **F-x** Fable 5.2 at high, Fable 5.2 auditing beside the GPT auditor · **F-h** Fable 5.2 at high · **M** Fable 5.2 at medium, or Opus 5.5 at high or max ·
+§5: **F-x** Fable 5.2 at high, Fable 5.2 auditing beside the GPT auditor · **F-h** Fable 5.2 at high · **M** Fable 5.2 at medium, or Opus 5.5 at high or xhigh ·
 **o** Opus 5.5 at medium) · the lead's verdict — the lock tool on a clean copy, the diff read, the commit, `verify`
 · one blind audit pass (§3, choice 11), its fixes verified on the finding's own case · the Done note here.
 
@@ -955,3 +955,5 @@ verdict:** the author of each SPEC reads the finding at its line in `ASTRA.md` (
 | piece 25, §7 | his word against a refusal, a worker's or his own earlier no: one row for that very refusal, its job and the deal's turn named, after one warning; the job that stands goes on, for its message can bear no second one: `job_transition` gains one move, `cancelled` to `working`, for that door alone, and the screening part, left `working` with its run ended, goes to `done` on its `refused` report, under the deal's lock; where a corrected order has taken the next turn since, he is told so and the two are not both worked; a second job on a deal whose first he cancelled for another reason than the screen's | stage 2 |
 | piece 25, §7 | the step over tens of thousands of listings: its cost by §3; three fifths of it is the phrases' forms, made anew at each call, and a stored form beside each term takes a step from 7.5 to 2.9 milliseconds (tried on the bench): taken when a door judges by the thousand, for a stored form must be made again whenever decision 5 changes | a trading office |
 | piece 25, §7 | `os.screenings`: `about`, `quote`; `os.screening_answers`: `words`; and the desk's `answer`, their copy | the erasure's door |
+| piece 33's draft (the second lane, a proposal) | a due time must wake its owner (PLAN N.4), but an owner acts only in a run, a run is a part's, and `run_claim` gives no part of a job that waits: the run without a part that answers his turn (piece 21, decision 2) answers a due time too, with one word for what called it, `turn` or `due`; weighed at 29's contract | 29 |
+| piece 33's draft (the second lane, a proposal) | 33 cut in two: the process over the doors that stand, with no file under `db/`, beside the chain; the database's part — the due time, what stands still, reception's rule, when it wakes next — as one schema file after 28 and 29 | 33 |

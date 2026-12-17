@@ -13,7 +13,7 @@ alone (STATE, the board) is checked by the rulers on commit instead.
   one auditor, handed the piece's own tests and typecheck; the suite once, at the end of its group of such pieces.
 - **Launch:** Sol: `tools/scripts/governance/refuter.sh [--effort medium|high|xhigh] "<brief>"` — `high` by default; `xhigh` usually for
   money, a database, security, approval, governance or the agents; `medium` for a text-only change. Opus:
-  `tools/scripts/governance/fable-audit.sh <job> <brief-file> max opus`; Fable: the same script with `high`. One brief for all, the same form and the same A/B/C; the lead makes one list of them. An audit can run long: launch each as the background command itself (a small
+  `tools/scripts/governance/fable-audit.sh <job> <brief-file> xhigh opus`; Fable: the same script with `high`. One brief for all, the same form and the same A/B/C; the lead makes one list of them. An audit can run long: launch each as the background command itself (a small
   script, its output to the job folder), so that its own exit wakes the lead — never a loop that waits for
   a line in a file.
 - **The brief — blind, not in the dark:** it opens like the plan's brief (the holding reminder, the line's
