@@ -2,7 +2,7 @@ import { chmodSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { boxes } from "./boxes.ts";
 import { WallRefused, type Ask, type End, type Report, type Wall } from "./contract.ts";
 import { hands } from "./hands.ts";
-import { startHead } from "./head.ts";
+import { loginForms, startHead } from "./head.ts";
 import { check, checkInputs, reserve } from "./opening.ts";
 import { configure } from "./options.ts";
 import { probe } from "./probe.ts";
@@ -19,7 +19,7 @@ export async function openWall(input: Ask): Promise<Wall> {
   const group = boxes(ask.owner);
   let release: (() => void) | undefined;
   let temp: string | undefined;
-  let closeRoad: () => Promise<Report>;
+  let closeRoad: (() => Promise<Report>) | undefined;
   let state: "closed" | "not_yet" | "working" = "not_yet";
   let settle!: (result: End | Promise<End>) => void;
   const ended = new Promise<End>(resolve => { settle = resolve; });
@@ -27,10 +27,17 @@ export async function openWall(input: Ask): Promise<Wall> {
   let configured = false, started = false;
   let signal: AbortSignal | undefined;
   const abort = () => end("closed");
-  const { stop, ...methods } = hands(ask, group, () => state, () => end("disk"));
+  const { stop, ...methods } = hands(ask, group, () => state, cause => end("disk", cause));
+  const token = "token" in ask.login ? ask.login.token : "";
+
+  function diagnosis(error: unknown) {
+    let message = error instanceof Error ? error.message : String(error);
+    for (const form of loginForms(token)) message = message.replaceAll(form, "[redacted]");
+    return message;
+  }
 
   async function cleanup() {
-    const [report] = await Promise.all([closeRoad(), group.drain()]);
+    const [report] = await Promise.all([closeRoad!(), group.drain()]);
     rmSync(temp!, { recursive: true, force: true });
     release?.();
     return report;
@@ -55,10 +62,10 @@ export async function openWall(input: Ask): Promise<Wall> {
         chmodSync(folder, 0o700);
       } catch { throw new WallRefused("folder"); }
     }
-    temp = mkdtempSync("/tmp/dxb-seat-");
+    temp = mkdtempSync("/tmp/dxb-seat-" + ask.owner + "-");
     await probe(group, folder, temp);
     const socket = temp + "/road";
-    closeRoad = await road(socket, ask.maker, () => end("start"), "token" in ask.login ? ask.login.token : "");
+    closeRoad = await road(socket, ask.maker, error => end("start", diagnosis(error)), token);
     return {
       ...methods,
       ended,
@@ -71,12 +78,19 @@ export async function openWall(input: Ask): Promise<Wall> {
           if (started) throw new WallRefused("used");
           started = true;
           checkInputs(folder);
-          return startHead(group, ask, socket, request, offer, {
-            closed: () => state === "closed",
-            working: () => state === "working",
-            accept: () => { if (state !== "closed") state = "working"; },
-            end,
-          });
+          try {
+            return startHead(group, ask, socket, request, offer, {
+              closed: () => state === "closed",
+              working: () => state === "working",
+              accept: () => { if (state !== "closed") state = "working"; },
+              end,
+            });
+          } catch (error) {
+            if (error instanceof WallRefused) throw error;
+            const said = diagnosis(error);
+            end("start", said);
+            throw new WallRefused("not_started", [said]);
+          }
         });
         configured = true;
         signal = given.abortController?.signal;
@@ -90,12 +104,18 @@ export async function openWall(input: Ask): Promise<Wall> {
       },
     };
   } catch (error) {
-    await group.drain();
-    if (temp) rmSync(temp, { recursive: true, force: true });
-    if (release && folder) {
-      release();
-      rmSync(folder, { recursive: true, force: true });
+    // Keep the original refusal even if a cleanup step fails.
+    const clear = [
+      () => closeRoad?.(),
+      () => group.drain(),
+      () => { if (temp) rmSync(temp, { recursive: true, force: true }); },
+      () => { if (release && folder) rmSync(folder, { recursive: true, force: true }); },
+      () => release?.(),
+    ];
+    for (const step of clear) {
+      try { await step(); } catch { /* Still try the remaining steps. */ }
     }
-    throw error instanceof WallRefused ? error : new WallRefused("not_started");
+    if (error instanceof WallRefused) throw error;
+    throw new WallRefused("not_started", [Buffer.from(diagnosis(error)).subarray(-300).toString()]);
   }
 }

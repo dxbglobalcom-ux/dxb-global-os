@@ -1,3 +1,4 @@
+import { chmodSync, statSync } from "node:fs";
 import { join } from "node:path";
 import type { Ask } from "./contract.ts";
 
@@ -28,7 +29,11 @@ export function settings(room: Room) {
 }
 
 export function hand(folder: string | null, kind: "hand" | "look", file = false): Room {
-  const mounts = folder ? [kind === "look" ? "--ro-bind" : "--bind", folder, "/work"] : ["--dir", "/work"];
+  if (folder) {
+    const mode = statSync(folder).mode & 0o7777;
+    if ((mode & 0o700) !== 0o700) chmodSync(folder, mode | 0o700);
+  }
+  const mounts = folder ? ["--bind", folder, "/work"] : ["--dir", "/work"];
   if (file) mounts.push("--ro-bind", join(import.meta.dirname, "files.ts"), "/seat/files.ts");
   const program = file ? ["/usr/bin/node", "--disable-warning=ExperimentalWarning", "/seat/files.ts"] :
     ["/bin/bash", "-c", 'printf R; IFS= read -r -d "" order || exit 75; exec </dev/null; eval -- "$order"'];

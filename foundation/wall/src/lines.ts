@@ -9,18 +9,28 @@ function offers(line: Buffer, expected: Given, working: boolean) {
   let message;
   try { message = JSON.parse(line.toString()); }
   catch { return; }
-  if (!working && message?.type === "control_request") {
-    const pending = [message.request];
+  if (message?.type === "control_request") {
+    const request = message.request;
+    const server = request?.server_name;
+    const pending = [working ? request?.message : request];
     while (pending.length) {
       const field = pending.pop();
       if (!field || typeof field !== "object") continue;
-      if (field.method === "tools/call") return ["tools/call"];
-      for (const value of Object.values(field)) pending.push(value);
+      if (field.method === "tools/call") {
+        const tool = field.params?.name;
+        if (!working || typeof server !== "string" || !Object.hasOwn(expected.mcpServers ?? {}, server) ||
+          typeof tool !== "string" || !expected.tools?.includes(`mcp__${server}__${tool}`)) return ["tools/call"];
+      }
+      // Arguments of a granted call are data, even when they resemble a request.
+      if (!working || Array.isArray(field)) {
+        for (const value of Object.values(field)) pending.push(value);
+      }
     }
   }
   if (message?.type !== "system" || message.subtype !== "init") return;
   const failures = [];
-  if (!same(message.tools, expected.tools ?? [])) failures.push("tools");
+  const tools = expected.tools ?? [];
+  if (!same(message.tools, expected.outputFormat ? [...tools, "StructuredOutput"] : tools)) failures.push("tools");
   const servers = message.mcp_servers;
   if (!Array.isArray(servers) || servers.some(s => s?.status !== "connected") ||
     !same(servers.map(s => s.name), Object.keys(expected.mcpServers ?? {}))) failures.push("mcp_servers");
@@ -37,11 +47,34 @@ type Receiver = {
   send: (bytes: Buffer) => void;
 };
 
+// A rolling minute at millisecond resolution, independent of the number of writes.
+function minute() {
+  const buckets = new Uint32Array(60_000);
+  let last = 0, total = 0;
+  return (bytes: number) => {
+    const now = Math.floor(performance.now());
+    for (let t = last + 1; t <= Math.min(now, last + buckets.length); t++) {
+      const i = t % buckets.length;
+      total -= buckets[i];
+      buckets[i] = 0;
+    }
+    last = now;
+    buckets[now % buckets.length] += bytes;
+    total += bytes;
+    return total > 256_000_000;
+  };
+}
+
+export function escapeSeparators(text: string) {
+  return text.replaceAll("\u2028", "\\u2028").replaceAll("\u2029", "\\u2029");
+}
+
 export function lines(expected: Given, receive: Receiver) {
   const max = 32_000_000;
   let buffer = Buffer.alloc(8192);
   let length = 0;
   let blocked = false;
+  const overBudget = minute();
   function flush() {
     if (!length || blocked) return;
     const line = buffer.subarray(0, length);
@@ -51,10 +84,17 @@ export function lines(expected: Given, receive: Receiver) {
       return receive.reject("offers_more", wrong.join(", "));
     }
     if (wrong) receive.accept();
-    receive.send(Buffer.from(line));
+    if (line.includes("\u2028") || line.includes("\u2029")) {
+      receive.send(Buffer.from(escapeSeparators(line.toString())));
+    } else receive.send(Buffer.from(line));
     length = 0;
   }
   function push(data: Buffer) {
+    if (blocked) return;
+    if (overBudget(data.length)) {
+      blocked = true;
+      return receive.reject("noise", "");
+    }
     let start = 0;
     for (let i = 0; i <= data.length && !blocked; i++) {
       if (i !== data.length && data[i] !== 10 && data[i] !== 13) continue;

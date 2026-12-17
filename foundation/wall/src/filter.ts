@@ -22,6 +22,13 @@ export function filter() {
     emit(0x15, nr, 0, 1);
     deny();
   }
+  // socket and socketpair take the family in the low word of args[0].
+  const families = [1, 2, 10, 16];
+  emit(0x15, 41, 1);
+  emit(0x15, 53, 0, families.length + 2);
+  emit(0x20, 16);
+  for (const [i, family] of families.entries()) emit(0x15, family, families.length - i);
+  deny();
   emit(0x06, 0x7fff0000);
   return Buffer.concat(instructions);
 }

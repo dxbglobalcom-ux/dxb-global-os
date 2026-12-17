@@ -3,7 +3,7 @@ import { WallRefused, fields, integer, text, type Ask, type Edit, type Hand, typ
   type Shell, type Stop, type Write } from "./contract.ts";
 import { hand } from "./rooms.ts";
 import { capture, reply } from "./output.ts";
-import { withinBudget } from "./probe.ts";
+import { diskCause } from "./probe.ts";
 
 type Script = { op: "shell"; script: string; seconds: number };
 type Job = Order | Script;
@@ -73,7 +73,7 @@ function run(boxes: Boxes, folder: string, job: Job, finish: (result: Answer) =>
   return { stop, removed: box.removed };
 }
 
-export function hands(ask: Ask, boxes: Boxes, state: () => "closed" | "not_yet" | "working", disk: () => void) {
+export function hands(ask: Ask, boxes: Boxes, state: () => "closed" | "not_yet" | "working", disk: (cause: string) => void) {
   const folder = ask.folder!;
   const waiting: Ticket[] = [];
   const active = new Set<ReturnType<typeof run>>();
@@ -89,7 +89,8 @@ export function hands(ask: Ask, boxes: Boxes, state: () => "closed" | "not_yet" 
 
   async function look() {
     if (state() !== "working") return;
-    if (!await withinBudget(boxes, folder).catch(() => false)) disk();
+    const cause = await diskCause(boxes, folder).catch(() => "silent");
+    if (cause) disk(cause);
   }
 
   function pump() {
@@ -100,7 +101,7 @@ export function hands(ask: Ask, boxes: Boxes, state: () => "closed" | "not_yet" 
       waiting.shift();
       try {
         const task = run(boxes, folder, job, async result => {
-          await Promise.all([look(), task.removed.then(ok => { if (!ok) disk(); })]);
+          await Promise.all([look(), task.removed.then(ok => { if (!ok) disk("scope"); })]);
           active.delete(task);
           if (!active.size) {
             clearInterval(interval);

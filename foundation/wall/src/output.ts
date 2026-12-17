@@ -58,7 +58,7 @@ function valid(order: Order, result: Read | Write | Edit) {
   if (!text(body) || Buffer.byteLength(body) > 30000 || from !== order.from ||
     !integer(total, 0, 20_000_000) || !integer(lines, 0, order.lines) || typeof cut !== "boolean") return false;
   if (from > total) return !body && lines === 0 && more === null && !cut;
-  if (!lines || lines > total - from + 1 || more !== (from + lines <= total ? from + lines : null)) return false;
+  if (!body || !lines || lines > total - from + 1 || more !== (from + lines <= total ? from + lines : null)) return false;
   if (cut) return lines === 1 && Buffer.byteLength(body) >= 29997 && !body.includes("\n");
   const count = body.split("\n").length - Number(body.endsWith("\n"));
   return lines === count && (more === null || body.endsWith("\n"));

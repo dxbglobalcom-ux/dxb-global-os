@@ -51,7 +51,8 @@ function valid(given: Given) {
 export function configure(given: Given, start: (request: SpawnOptions, offer: Given) => SpawnedProcess): Options {
   if (!valid(given)) throw new WallRefused("option");
   const { tools = [], ...rest } = given;
-  const offer = { tools: [...tools], model: rest.model, mcpServers: { ...rest.mcpServers }, stderr: rest.stderr };
+  const offer = { tools: [...tools], model: rest.model, mcpServers: { ...rest.mcpServers }, stderr: rest.stderr,
+    outputFormat: rest.outputFormat };
   const options: Options = {
     ...rest, tools: [], allowedTools: [...tools], permissionMode: "dontAsk", permissionPrompts: "none",
     settingSources: [], strictMcpConfig: true, persistSession: false, verbatimPrompts: true,

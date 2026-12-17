@@ -17,14 +17,16 @@ async function resolve(host: string) {
   return answers[0].address;
 }
 
-export async function road(path: string, maker: string, fail: () => void, token = "") {
+export async function road(path: string, maker: string, fail: (error: Error) => void, token = "") {
   const [host, port] = maker.split(":");
   const counts = new Map<string, Report["asked"][number]>();
   const peers = new Set<Socket>();
   let closing = false;
+  let pending: Promise<string> | undefined;
   function record(target?: string) {
     const readable = address(target) && (!token || !target.includes(token));
-    const name = !readable ? "unreadable" : counts.has(target) || counts.size < 50 ? target : "others";
+    const names = counts.size - Number(counts.has("unreadable")) - Number(counts.has("others"));
+    const name = !readable ? "unreadable" : counts.has(target) || names < 50 ? target : "others";
     const row = counts.get(name) ?? { name, times: 0, let: 0 };
     counts.set(name, row);
     row.times++;
@@ -56,7 +58,8 @@ export async function road(path: string, maker: string, fail: () => void, token 
 
     async function tunnel(row: Report["asked"][number], extra: Buffer) {
       timer = setTimeout(() => deny(502), 20_000);
-      const ip = await resolve(host);
+      pending ??= resolve(host).finally(() => { pending = undefined; });
+      const ip = await pending;
       if (answered || closing || client.destroyed) return;
       const upstream = remote = new Socket();
       upstream.on("error", () => answered ? client.destroy() : deny(502));
