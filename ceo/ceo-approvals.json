@@ -4863,5 +4863,12 @@
     "verbatim": "Arkadaşım en yukarıdan beri tamam mı şeyi yazmamışsınız şu tablolara. Hangi seviyede kim ne yapıyor? Kim ne yapıyor, ne aşamada falan yazmışsınız ama hangi seviyelerde yazmamışsınız? High mı, max mi, x high mı? Ya bu bütün session'larda böyle olacak ya. Bu kaide ya. Bunu kural olarak yazın ya. Yeter artık.",
     "conditions": "The door already said 'at which level' inside a sentence, and the session of piece 25 left it out of its tables four times. It is now a fixed form with its own column, in the door and in the global instructions every session loads.",
     "where": ".claude/skills/dxb-team3/SKILL.md §1; ~/.claude/CLAUDE.md 'Talking to the CEO'"
+  },
+  "repeated-rules-become-guards-offer-and-screen-walk-2026-12-17": {
+    "date": "2026-12-17",
+    "what": "His yes to three proposals drawn from the video RN2HexCx3dk. (1) A guard in code holds the stage table: a report whose table leaves out who works at which level goes back to its writer. (2) Inside the holding, an incomplete offer (the web studio's example) cannot go out to a client at all; it is not a warning. (3) When the screens are built, a map of every screen and button, walked by an AI as a real user before he looks.",
+    "verbatim": "tablo eksik de tablonun şey eksik. … Hani kim hangi seviyede işi yapıyor. Hep o kaçıyor. O kilidi kurabilirsin yani. … Aynen, holdingin içinde evet. Hiç çıkmasın, aynen. 3'ü de Yani ekran yapılırken doğru söylüyorum.",
+    "conditions": "(1) is built the same day; (2) and (3) are inputs to the rows that own them, built when their turn comes. The last sentence is dictation, read by the lead as his yes to the third.",
+    "where": "tools/scripts/ops/dxb-table-gate.py (installed ~/.claude/hooks); board/rows/B84.md; board/rows/B03-bis.md"
   }
 }

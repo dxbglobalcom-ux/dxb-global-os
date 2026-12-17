@@ -42,3 +42,9 @@ On his word <!-- CEO-OK: four-tabs-second-eye-placed-on-the-board-2026-11-18 -->
 **Methods written into the row**
 
 - **The phone walker and the breaker** (workbook EK22, Vox's prompt of 2026-10-19 — four "first-time user" subagents walk a product before launch; the four-walker method itself is placed at `B84.md:185-187`) — of the four, two fit a one-user cockpit: the phone walker (375 px wide) and the breaker (double clicks, back halfway, junk input), here on the approval buttons, where a double approval is the real harm. What stands today: `eye-proof.mjs` (route, heading, lang, status, overflow) at 1280 and 1920 only; `dxb-surface` asks for two widths and names no phone width. Use: both run with the engineer account on the eye-check copy (:3100); the visual verdict stays his eye (LAW B). First trial: the breaker on one approval card — does a double click write one decision or two. Stops at him: nothing.
+
+## 2026-12-17 — the screen map, walked as a real user <!-- CEO-OK: repeated-rules-become-guards-offer-and-screen-walk-2026-12-17 -->
+
+When a V2 screen is built, one page says where each screen and button is and what it does; an AI opens the screen in a hidden browser, walks it by
+that map as he or a client would, and its faults are fixed before he is asked to look. It adds to this row's proof, it does not replace his eye.
+Source: the video RN2HexCx3dk, 3:17–5:10.
