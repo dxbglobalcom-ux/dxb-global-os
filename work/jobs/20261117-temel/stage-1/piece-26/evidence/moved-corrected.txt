@@ -1,0 +1,40 @@
+PORT
+18:41:26 exit=0 birth/desk-on-a-fresh-instance — Tests 19 passed (19)
+18:42:04 exit=0 birth/tables-on-a-fresh-instance — Tests 19 passed (19)
+18:43:00 exit=0 birth/on-a-fresh-instance — Tests 151 passed (151)
+18:43:37 exit=0 liveness/on-a-fresh-instance — Tests 33 passed (33)
+18:44:15 exit=0 identity/the-way-in-on-a-fresh-instance — Tests 40 passed (40)
+18:44:53 exit=0 separation/the-attempts-on-a-fresh-instance — Tests 33 passed (33)
+18:46:09 exit=0 separation/the-text-on-a-fresh-instance — Tests 45 passed (45)
+18:46:43 exit=0 outside/the-third-file-on-a-fresh-instance — Tests 8 passed (8)
+18:47:16 exit=0 tells/what-is-kept-on-a-fresh-instance — Tests 21 passed (21)
+18:48:00 exit=0 tells/what-the-system-tells-on-a-fresh-instance — Tests 27 passed (27)
+18:48:37 exit=0 tells/the-screen-over-file-twenty-on-a-fresh-instance — Tests 3 passed (3)
+18:49:10 exit=0 principals/upgraded — Tests 5 passed (5)
+18:49:48 exit=0 upgrade/upgraded — Tests 13 passed (13)
+18:50:36 exit=0 bench/the-ceo-step-proves-what-it-binds — Tests 8 passed (8)
+18:53:14 exit=0 birth/the-change-over-rows-that-stand-on-a-fresh-instance — Tests 5 passed (5)
+18:53:53 exit=0 clock/on-a-platform-closed-to-public — Tests 9 passed (9)
+18:55:10 exit=0 desk/very-large-desk — Tests 5 passed (5)
+18:56:02 exit=0 halal/birth-on-a-fresh-instance — Tests 88 passed (88)
+18:58:40 exit=0 halal/migration-on-a-fresh-instance — Tests 5 passed (5)
+18:59:42 exit=0 halal/rulings-on-a-fresh-instance — Tests 28 passed (28)
+19:00:19 exit=0 halal/sign-in-on-a-fresh-instance — Tests 12 passed (12)
+19:00:54 exit=0 halal/tables-on-a-fresh-instance — Tests 15 passed (15)
+19:01:27 exit=0 identity/the-ninth-file-on-a-fresh-instance — Tests 9 passed (9)
+19:02:56 exit=0 memory/on-a-fresh-instance — Tests 86 passed (86)
+instance: INSTANCE_ABSENT
+MOVED_GREEN files=24
+TEXT
+19:03:58 exit=0 snapshot/on-a-fresh-instance — Tests 68 passed (68)
+19:04:34 exit=0 tells/the-versions-over-file-twenty-one-on-a-fresh-instance — Tests 4 passed (4)
+19:05:10 exit=0 workers/the-change-over-rows-that-stand-on-a-fresh-instance — Tests 11 passed (11)
+19:05:46 exit=0 workers/a-rule-a-standing-row-breaks-on-a-fresh-instance — Tests 14 passed (14)
+19:05:47 exit=0 workers/the-rows-that-stand-without-the-bench — Tests 4 passed (4)
+19:05:48 exit=0 auditor/without-the-bench — Tests 26 passed (26)
+19:05:51 exit=0 separation/without-the-bench — Tests 97 passed (97)
+19:05:54 exit=0 snapshot/without-the-bench — Tests 46 passed (46)
+instance: INSTANCE_ABSENT
+MOVED_GREEN files=8
+
+[exited with code 0]

@@ -336,7 +336,10 @@ possible are there. What is built now is the boundary a seat meets (C).
   artifact store and never rewritten — a file changed in a working folder after an approval is another version. The
   sender delivers the bytes of the released hash, verified at sending. A check, the CEO's choice, an approval and a
   delivery each name the artifact version they are about; a changed version is checked again. (Three designs, his pick,
-  the merged version, the one delivered: four traceable rows.)
+  the merged version, the one delivered: four traceable rows.) *Named adaptation, 2026-12-17, piece 26:* a check, his
+  choice, his verdict and a client's approval are the four records of piece 26; the release's record comes with its one
+  writer, the decision door of piece 27, keyed onto the version and its hash, so "the one delivered" is proven at 26 as a
+  version that can be named with its hash, and its delivery at 27 and 41.
 - **His verdict** is a record on an artifact version: his words verbatim, the date, and a level only his word
   sets. A version he has not looked at carries none.
 - **The desk**: `desk_entries`, append-only — the brief (the giver's words verbatim, the "done" criteria, the value
@@ -366,7 +369,12 @@ possible are there. What is built now is the boundary a seat meets (C).
   same transaction wrote the event of exactly that move; that no code but the two doors writes one is held by
   reading the files. A wait ends only by the record it waits for: each piece that brings such a record — a need, his
   ruling, his choice, the client's approval, his release — brings its condition into the door. No part is worked
-  before its job is routed, and none moves after its job has ended.
+  before its job is routed, and none moves after its job has ended. *Named adaptation, 2026-12-17, piece 26:* a wait on
+  his choice or a client's approval begins with a recorded question and ends when the job's newest question of that kind
+  is answered, a no too, judged under the job's lock by the law and by the sweep, which alone resumes it; no key ties the
+  job's wait to the record and no resume names its wait, for the records are kept whole and a late resume meets a job at
+  work, a new question without its answer, or a wait that is truly over. The whole job waits, beside the part that holds
+  what depends on the answer.
 
 ### E. What the system tells
 
@@ -388,7 +396,9 @@ possible are there. What is built now is the boundary a seat meets (C).
 
 - **Three resident processes:** the engine (claims parts, runs seats, the clock), the outbox executor (alone with
   the outward credentials) and the intake (alone with the credentials that read the outside — N.5). The voice daemon, when B12 builds it, is a process of its own. Each starts after the database and restarts by itself.
-- **Wake.** The engine LISTENs; a sweep once a minute covers a lost notification — one query, no model.
+- **Wake.** The engine LISTENs; a sweep once a minute covers a lost notification — one query, no model. *Named adaptation,
+  2026-12-17, piece 33:* every thirty seconds; the engine has no pool of its own, and an old or missing reading of the window
+  lets one seat in and raises no alert by itself (33b raises it where it held a ready part back).
 - **Ownership protocol.** (**[1i]** *Named adaptation, 2026-12-16, piece 21: one taking of a part is a* run*, one call of a
   model inside it an* attempt*; where this plan says "the part's current attempt" of a claim, a lease or the cap, it is
   the part's open run. The lease is counted in the engine's looks — four since the worker's last beat — and never in
@@ -999,7 +1009,9 @@ rule on deliveries (wishes §9; his word of 2026-11-08) is enforced at the outwa
 version** — every delivery to a client, the built sample and each revision included, is gated to him until he lifts
 it for that job type (B15 carries the lift). Passing the checks, his choice among versions, and his release are
 three records, and a signed deal supplies none of them. On visual work the client's approval of the built sample is
-recorded on that version and the parts that depend on it wait for it. The account owner stays the client's one voice
+recorded on that version and the parts that depend on it wait for it. *Named adaptation, 2026-12-17, piece 26:* they
+wait by a gate — a mandatory part of the type under the rule `client.approval`, done only by the client's yes — and the
+whole job waits beside it. The account owner stays the client's one voice
 (wishes §8). **[1c]** The lift is a standing rule (§2 H), given when a kind of work has settled (wishes §9). The
 unchanged public edition of a product is released once, on its version (§2 M); a recurring delivery to one client
 — a weekly report, a scheduled post — is a delivery each time and passes this door until he lifts it for that job

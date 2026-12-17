@@ -1,7 +1,7 @@
 # The chain and its discipline
 
 How the holding's database gets its structure, and how we know it is what the files say. True of the tree at
-the commits of stage 1's piece 25 (2026-12-17): stage 0 after its audit's fixes, and stage 1's chain files — `0008`, principals; `0009`, his sign-in; `0010` and `0011`, the holding's shape, with the first three vocabularies; `0012` and `0013`, who works, the menu and the register — `0012` the first file that changes a table holding rows; `0014`, what stands fixed, the first file that hangs a trigger; `0015`, the events, the alerts and the fourth vocabulary; `0016`, jobs, parts and the law; `0017`, runs and the claim, the first doors through which a worker acts; `0018`, the desk; `0019`, memory, with the fifth vocabulary and the first door of his that writes; `0020`, the birth — `os.deals`, `os.message_sources`, `os.job_births`, `os.job_type_parts`, `os.job_type_part_needs`, a principal for someone outside and a need named by its seat role; `0021`, the halal screen — `os.rulings`, `os.ruling_terms`, `os.screenings`, `os.screening_rulings`, `os.screening_answers`, the fifth guard, a kind of desk entry and two more doors of his that write — twenty-one schema files, fifty-one functions, five vocabularies. Where this text and the locked
+the commits of stage 1's piece 26 (2026-12-17): stage 0 after its audit's fixes, and stage 1's chain files — `0008`, principals; `0009`, his sign-in; `0010` and `0011`, the holding's shape, with the first three vocabularies; `0012` and `0013`, who works, the menu and the register — `0012` the first file that changes a table holding rows; `0014`, what stands fixed, the first file that hangs a trigger; `0015`, the events, the alerts and the fourth vocabulary; `0016`, jobs, parts and the law; `0017`, runs and the claim, the first doors through which a worker acts; `0018`, the desk; `0019`, memory, with the fifth vocabulary and the first door of his that writes; `0020`, the birth — `os.deals`, `os.message_sources`, `os.job_births`, `os.job_type_parts`, `os.job_type_part_needs`, a principal for someone outside and a need named by its seat role; `0021`, the halal screen — `os.rulings`, `os.ruling_terms`, `os.screenings`, `os.screening_rulings`, `os.screening_answers`, the fifth guard, a kind of desk entry and two more doors of his that write; `0022`, what a job makes — `os.artifacts`, `os.artifact_checks`, `os.asks`, `os.ask_versions`, `os.choices`, `os.verdicts`, `os.approvals`, a version among a spec's inputs, the version a tool measured, and two more doors of his that write — twenty-two schema files, sixty-two functions, five vocabularies. Where this text and the locked
 tests disagree, the tests bind and this text is corrected.
 
 ## 1. What the chain is
@@ -107,6 +107,8 @@ role reads the catalogue.
   of locks agrees with every door: `0021` locks `os.jobs` and then changes `os.desk_entries`, while `os.job_open` reads
   `os.desk_entries` (its look-up of an order already born) before `os.jobs`, so a birth and the file wait in a circle
   and the server fails one of them whole (the code's audit, `work/jobs/20261117-temel/stage-1/piece-25/build-audit/`).
+  `0022` drops the old signatures of `os.desk_write`, `os.fn_desk_write`, `os.desk_read`, `os.desk_headlines`,
+  `os.desk_open` and `os.call_start`: until its pass has run, those doors do not exist.
 - A function removed, or changed in its argument types, its return type or a parameter's name, is a schema file
   that says `drop function if exists`.
 - His policy data is seeded by a schema file, once; from then on the database is the truth. His rulings are the
@@ -120,9 +122,11 @@ role reads the catalogue.
   (`0017`: `attempts` 0, `cap` 3). The one exception is a default that is itself the fact: `os.books.signed_in`,
   `pg_current_xact_id()` (`0020`), by which every version is signed. A file that a standing row would make untrue locks the table, looks and refuses
   itself (`0017`, over a part `working` with no run; `0020`, over a need of a book; `0021`, over any job that has not
-  ended, whatever its parts are called — none can have been screened); a locked case applies it over such a row and over one it
+  ended, whatever its parts are called — none can have been screened; `0022`, over a job that waits on `choice` or `approval`,
+  which no answer could end, and over an open job with a part that bears the rule of a gate); a locked case applies it over such a row and over one it
   takes (`foundation/tests/tells/`, `foundation/tests/birth/`). **A file that changes two tables a standing writer takes in an order locks both
-  first, in that order** — `0020`: `os.books`, then `os.book_tools`, as a version is signed — or it and the writer wait in a circle.
+  first, in that order** — `0020`: `os.books`, then `os.book_tools`, as a version is signed; `0022`: `os.jobs`, `os.runs`,
+  `os.tool_calls`, `os.desk_entries`, `os.desk_inputs` — or it and the writer wait in a circle.
 - A row a login needs — today its row in `os.liveness`, where it is a resident process, and its row in
   `os.principals` — is written by the schema file that makes the login. (The first logins are older than the
   tables: `0004` writes the three liveness rows, `0008` the five principals — the four logins' and the CEO's. A
@@ -148,7 +152,7 @@ role reads the catalogue.
   again says `enable always` again. A trigger and its `enabled` letter are lines of the snapshot.
 - **The two guards.** `os.fn_keep()`, hung `before update or delete or truncate … for each statement` on a table whose rows never change and
   `before delete or truncate` on a table whose rows change but never leave (`os.alerts`, `os.jobs`, `os.parts`, the
-  four tables of `0017`, `os.deals`) — twenty-five tables, eight of the second kind — refuses the
+  four tables of `0017`, `os.deals`) — thirty-two tables, eight of the second kind — refuses the
   statement for everyone, the owner included — the one mechanism every log takes; a door never relies on an
   `insert … on conflict do update` into a kept table, whose update half is refused even when unused.
   `os.fn_fixed('<column>', …, 'end=<column>')`, hung `after update … for each row` — `after insert or update` where
@@ -217,6 +221,27 @@ role reads the catalogue.
   the screen ended every earlier one before any work: cancelled, with a `refused` report or a no of his, and no part but
   the screening one ever run. `os.job_open` judges all of them in one statement under the deal's lock. The same message is
   the same job for ever, a refused one too.
+- **What a job makes is kept in versions, each table written in one place** (since `0022`). Its seven tables are kept whole,
+  every key ON DELETE RESTRICT. **A version's row is its own proof**: `artifacts_hash_check` holds `hash` to the SHA-256 of
+  `files`' UTF-8 bytes and `artifacts_files_check` holds the list's form, so no row says a hash that is not its list's; whoever
+  names a version with its bytes keys onto `artifacts_exact_key (job_id, number, hash)`. A version is named by its number on
+  its own job, as an entry is on its desk. Only `os.artifact_put` writes `os.artifacts`, `os.artifact_check`
+  `os.artifact_checks`, `os.artifact_ask` `os.asks` and `os.ask_versions`, `os.choice_decide` `os.choices`, `os.verdict_write`
+  `os.verdicts` and `os.fn_approval_give` `os.approvals`; a tool call's version is given by `os.call_start` alone. Whether a
+  version is in force, checked, chosen or approved is said by `os.fn_artifacts` alone, and whether a gate is met by
+  `os.fn_gate_met` alone; nothing of it is stored. A locked case reads the real files for it
+  (`foundation/tests/artifacts/without-the-bench.test.ts`).
+- **A gate is a part that is done only by a yes** (since `0022`): a `class` part of the kind `work` on the lane `seat`, under
+  the rule `ceo.choice` or `client.approval`, given to the job's owner in his own seat role; `client.approval` on a job with no
+  client is `part.no_client`. Only a gate asks, a question of its own kind (`ask.no_gate`), and a job has one question open at a
+  time. A gate's run ends `done` without a yes only where it asked, opened work the gate needs, or the gate still needs
+  something (`part.not_asked`); a gate never fails (`part.gate_cannot_fail`). `os.part_transition` makes it `done` only when it
+  is met (`part.gate_open`) and every `work` part that needs it has a spec in force with the answered version among its inputs
+  (`part.answer_not_handed_on`); after that, `os.fn_desk_write` refuses such a part a spec that leaves the version out
+  (`desk.answer_left_out`). A wait on `choice` or `approval` begins from `working` alone, with a question of that kind
+  unanswered (`job.no_ask`), and ends only when the job's newest question of that kind is answered, a no too
+  (`job.choice_open`, `job.approval_open`). No answer door resumes a job: each wakes the engine, and `os.needs_sweep` resumes it
+  once no need holds it.
 - **A refusal of the law** is SQLSTATE `OS001`, its message the door's name, then the rule's name (`os.part_transition:
   part.result_in_use: …`), then words that hold no value of a row. A call that is no question stays `22023`.
 - **A key onto a table that carries `os.fn_fixed` is ON DELETE RESTRICT** — under NO ACTION a row something names
@@ -258,7 +283,7 @@ role reads the catalogue.
   `set lock_timeout` clause (`os.run_claim`, one second), which gives the caller its own back; a `set_config` in the
   body would stay with the caller's transaction. A door a long-lived session calls, holding a statement whose best plan
   hangs on its arguments, says `set plan_cache_mode = force_custom_plan` (`os.run_claim`, `os.desk_read`,
-  `os.desk_headlines`): with the plan PostgreSQL keeps after a few calls in one session, an empty lane's claim cost 19 milliseconds in
+  `os.desk_headlines`, `os.fn_artifacts`): with the plan PostgreSQL keeps after a few calls in one session, an empty lane's claim cost 19 milliseconds in
   the place of 0.5, and a slice of a desk of 200,000 entries ran past a minute, the job's row held, in the place of
   about 230 milliseconds (measured, `work/jobs/20261117-temel/stage-1/piece-24/evidence/SCALE-report.md`). The one exception is `os.fn_actor()`, whose work
   is to read what the platform set for the session — `role` and `request.jwt.claims` — and which believes them only
@@ -277,19 +302,21 @@ role reads the catalogue.
 - **One order of locks, one strength.** The engine's row, the job's, the run's, the parts' in the order of their
   ids, then a run's attempts and calls; a door that needs only a later one takes only that, none goes back, and
   each row is taken `for no key update` — a shared lock raised later in the same transaction deadlocks two acts of
-  one run. A door of the law, of a run, of a birth, of the screen or of his that writes refuses a transaction that is not READ COMMITTED (`law.read_committed`),
+  one run. A door of the law, of a run, of a birth, of the screen, of what a job makes or of his that writes refuses a transaction that is not READ COMMITTED (`law.read_committed`),
   and every call is a transaction of its own: no row is held across a model's call, a tool's or a process's start.
 - **A door of the desk takes the job's row first, the reading ones too** (since `0018`), so the desk stands still from
   the question to the commit. It reads the run's job and its opener without a lock, two facts that never change, and
   refuses another service's run there: a call with no right to a job neither waits for its row nor holds it. A door that
-  later takes a job by a run does the same (`os.order_read`, `os.rulings_read`, `os.screen_report`; `os.run_end` is older and does not yet).
+  later takes a job by a run does the same (`os.order_read`, `os.rulings_read`, `os.screen_report`, the five of what a job makes; `os.run_end` is older and does not yet).
 - **A row is named by its number on its own desk, never by an id of the whole system**: `os.desk_entries` is keyed
   `(job_id, number)`, every look-up carries the run's own job, and what another desk has is answered with the words for what does
   not exist. What is in force is read from the record — no newer row replaces it and it does not close — and stored nowhere.
   Since `0021` eleven kinds: `terms`, what the holding holds itself to, and `card`, what is remembered of the client, are
-  written like the brief with no run, by the birth alone, one of each that replaces nothing (`0020`); `answer`, his answers
-  to the screen's questions, has no run either and is written by `os.screen_decide`
-  and by nobody else — one stands at a time, a later one replacing it (`desk_entries_one_answer_idx`).
+  written like the brief with no run, by the birth alone, one of each that replaces nothing (`0020`); `answer`, what the job
+  was answered — his allowances of the screen's questions, his choices and verdicts and a client's approvals, the client's
+  words left out (`os.fn_answers`) — has no run either and is written by `os.fn_answers_write` alone, which `os.screen_decide`,
+  `os.choice_decide`, `os.verdict_write` and `os.fn_approval_give` call — one stands at a time, a later one replacing it
+  (`desk_entries_one_answer_idx`).
 - **Whose a row is, is compared in one place.** Every reading of memory stands on `os.fn_memory_last` (since `0019`): company equal, client equal or both
   absent, in the null-safe way. No door takes a client or a company as an argument: the run's job says it. A column `scope_id`, the client or else
   the company, carries what a nullable client cannot: a unique and a key without an empty member.
@@ -297,16 +324,20 @@ role reads the catalogue.
   deferred (`memory_decisions_entry_fkey`), refused at the commit. One of the two is added after both tables stand.
 - **A door of his** is granted to `authenticated`, asks `os.fn_is_ceo()` before anything else, and takes nothing a run says. It reads his right and
   his principal in one statement, and a door of his that writes **asks both anew after its last wait**, in a statement of its own, the same principal
-  as before, else `42501`: a sign-in taken from him while the call waited writes nothing (`os.ruling_write`, `os.screen_decide`; `os.memory_decide`
-  is older and does not yet). The data API answers earlier than the door for a
+  as before, else `42501`: a sign-in taken from him while the call waited writes nothing (`os.ruling_write`, `os.screen_decide`,
+  `os.choice_decide`, `os.verdict_write` — once more after its insert, which can wait at the key of a request another call holds;
+  `os.memory_decide` is older and does not yet). The data API answers earlier than the door for a
   missing argument or a malformed one; every argument is sent, an empty one as `null`; of a list of calls it hands the door the first and drops the rest without a
   word; a GET is refused; a wait ends after eight seconds (measured, `work/jobs/20261117-temel/stage-1/piece-23/evidence/BENCH-report.md`).
 - **Words that are kept for good are looked at first**: `os.fn_looks_secret` over each text, and U+E0000 to U+E007F, which show nothing and are read by a model, refused.
 - **The order of locks goes on**: after the run's, a proposal's, then a client's or a company's; `os.memory_decide` alone takes these two.
-  Before a job's: a message source's or the CEO's principal's, then a deal's; `os.job_open` alone takes them, and the job
+  Before a job's: a message source's or the CEO's principal's, then a deal's; `os.job_open` takes them, and the job
   it takes after them is the one it made. Before those, a question's (since `0021`): `os.screen_decide` takes the
   screening's row, then its job's, then his principal's by a key's share, so that a sign-in being taken from him is
-  waited for there and not at the key of the answer. `os.ruling_write` takes his principal's row alone, so that his
+  waited for there and not at the key of the answer; `os.choice_decide` (since `0022`) the question's row in `os.asks`, then
+  its job's, then his principal's so, and `os.verdict_write` the job's, then his principal's so. An approval
+  (`os.fn_approval_give`, since `0022`) takes the message source's row, then the question's, then the job's, each `for no key
+  update`. `os.ruling_write` takes his principal's row alone, so that his
   rulings stand in one order; `os.order_read`, `os.rulings_read` and
   `os.screen_report` take the job's, then the run's, as the desk does.
 - **Facts that must belong together are read in one statement**, after the last lock: two statements can each see
@@ -314,6 +345,7 @@ role reads the catalogue.
   type's master, book, parts and needs from another. A STABLE function's statements all see the snapshot of the
   statement that called it: `os.fn_screen` reads the highest number of `os.rulings`, the rulings in force and their
   terms so; `os.screen_report` reads that number, the marks of the order and of the quoted place, and the ruling named in one statement.
+  `os.fn_approval_give` reads its four conditions and an answer that overtakes the message in one statement after its last lock.
 - **A list asked of many rows is a hashed `not in` or `exists`**, never an array compared one by one (`os.run_claim`,
   `os.needs_sweep` over `os.fn_needs_unmet`): as an array, 999 old lacking rows made an idle sweep fifteen times slower
   (measured, `work/jobs/20261117-temel/stage-1/piece-24/evidence/SCALE-report.md`).
@@ -352,7 +384,7 @@ adds the rows that are not there, changes those that read differently (as text, 
 whose key the file does not hold (`[]` empties the table) and proves the table equal to its file before it
 commits. Columns the file does not name are the table's own. *His policy:* seeded once by a schema file, his rulings
 by none (§3); it has no file here, and the pass touches no table that has none. `db/reference/` holds five vocabularies — since piece 17 `relationship_kinds`, `platforms`, `channel_kinds`; since piece 19 `event_types`, empty until `0016` and
-since then thirteen words, the moves of a job and of a part, since `0019` three of memory, since `0020` two of a birth, `job.opened` and `part.opened`, and since `0021` four of the screen, `ruling.written`, `screen.refused`, `screen.asked` and `screen.answered` — twenty-two; since piece 23 `memory_kinds`: a word arrives with the door that writes it — beside its `.gitkeep`, which stays. **A word a kept row names cannot leave**: an event's key onto
+since then thirteen words, the moves of a job and of a part, since `0019` three of memory, since `0020` two of a birth, `job.opened` and `part.opened`, since `0021` four of the screen, `ruling.written`, `screen.refused`, `screen.asked` and `screen.answered`, and since `0022` seven of what a job makes, `artifact.added`, `artifact.checked`, `choice.asked`, `choice.answered`, `approval.asked`, `approval.answered` and `verdict.given` — twenty-nine; since piece 23 `memory_kinds`: a word arrives with the door that writes it — beside its `.gitkeep`, which stays. **A word a kept row names cannot leave**: an event's key onto
 its word refuses the removal, the pass fails loudly (`CHAIN_RED reference-failed`) and the table keeps its rows. On a clean build a
 vocabulary is empty while schema files run — the pass comes after them; on an upgrade it holds what an earlier
 run gave — so **no schema file relies on a row the reference pass gives, and none seeds a row that names one**. A row the schema itself names (`client`; `mail` and `web`, in a check) is not the file's to drop: taken out
@@ -367,14 +399,14 @@ From the files, and from the catalogue of a fresh instance read 2026-12-08 (Post
 | Role | What it is | What it holds |
 |---|---|---|
 | `os_owner` | no login, no attribute, member of nothing | owns `os`, `os_clock` and all that stands in them. Outside them: INSERT on `realtime.messages`, granted by that table's owner, under two INSERT policies that name it — nothing else. Its default privileges give PUBLIC no EXECUTE and no USAGE on a type. |
-| `os_engine` | login | USAGE on `os`; EXECUTE on `os.liveness_beat()`, on `os.fn_actor()` and on the nine doors of runs — `engine_start()`, `engine_sweep(bigint)`, `run_claim(text, bigint)`, `run_renew(uuid)`, `run_end(uuid, text)`, `attempt_start(uuid, uuid, uuid)`, `attempt_end(uuid, text, text, bigint, bigint, bigint, bigint, numeric, text)`, `call_start(uuid, uuid)`, `call_end(uuid, text, text)` — and the four of the desk — `desk_write(uuid, uuid, text, uuid, text, text, integer, boolean, integer[], text[], text[])`, `desk_read(uuid, integer)`, `desk_headlines(uuid, text, integer)`, `desk_open(uuid, integer)` — and the two of memory — `memory_propose(uuid, uuid, text, text, integer, boolean, text, text, text, integer)`, `memory_recall(uuid, text, text, text)` — and the one of the birth, `needs_sweep()` — and the three of the screen — `order_read(uuid)`, `rulings_read(uuid)`, `screen_report(uuid, text, bigint, text, text, text)`; and eighteen rights in `os_clock`: USAGE on the schema · `version` SELECT, UPDATE of `cron_on` and of `flow_on` · `queue` SELECT, INSERT, UPDATE · `schedule` SELECT · `job_common` SELECT, INSERT, UPDATE, DELETE · `job` SELECT, INSERT, UPDATE · `job_dependency` SELECT, DELETE · EXECUTE on `create_queue(text, jsonb)` |
+| `os_engine` | login | USAGE on `os`; EXECUTE on `os.liveness_beat()`, on `os.fn_actor()` and on the nine doors of runs — `engine_start()`, `engine_sweep(bigint)`, `run_claim(text, bigint)`, `run_renew(uuid)`, `run_end(uuid, text)`, `attempt_start(uuid, uuid, uuid)`, `attempt_end(uuid, text, text, bigint, bigint, bigint, bigint, numeric, text)`, `call_start(uuid, uuid, integer)`, `call_end(uuid, text, text)` — and the four of the desk — `desk_write(uuid, uuid, text, uuid, text, text, integer, boolean, integer[], text[], text[], integer[])`, `desk_read(uuid, integer)`, `desk_headlines(uuid, text, integer)`, `desk_open(uuid, integer)` — and the two of memory — `memory_propose(uuid, uuid, text, text, integer, boolean, text, text, text, integer)`, `memory_recall(uuid, text, text, text)` — and the one of the birth, `needs_sweep()` — and the three of the screen — `order_read(uuid)`, `rulings_read(uuid)`, `screen_report(uuid, text, bigint, text, text, text)` — and the five of what a job makes — `artifact_put(uuid, text, integer, text, text)`, `artifact_open(uuid, integer)`, `artifacts_read(uuid)`, `artifact_check(uuid, integer, boolean, text)`, `artifact_ask(uuid, text, text, integer[])`; and eighteen rights in `os_clock`: USAGE on the schema · `version` SELECT, UPDATE of `cron_on` and of `flow_on` · `queue` SELECT, INSERT, UPDATE · `schedule` SELECT · `job_common` SELECT, INSERT, UPDATE, DELETE · `job` SELECT, INSERT, UPDATE · `job_dependency` SELECT, DELETE · EXECUTE on `create_queue(text, jsonb)` |
 | `os_executor`, `os_intake` | logins | USAGE on `os`; EXECUTE on `os.liveness_beat()` and on `os.fn_actor()` |
 | `os_reader` | login | nothing |
-| `authenticated` | the platform's role of every signed-in client — not a chain role | USAGE on `os`; EXECUTE on `os.fn_is_ceo()`, since `0019` on `os.memory_decide(uuid, boolean, text)`, and since `0021` on `os.ruling_write(text, integer, text, text, boolean, boolean, text[], text[])` and `os.screen_decide(uuid, boolean, text)`; no table, no view, no other door. `anon` and `service_role` hold nothing and are refused at the schema. The installer is a member of `authenticated` with INHERIT and so holds the same EXECUTE: as itself it is answered `false`. |
+| `authenticated` | the platform's role of every signed-in client — not a chain role | USAGE on `os`; EXECUTE on `os.fn_is_ceo()`, since `0019` on `os.memory_decide(uuid, boolean, text)`, since `0021` on `os.ruling_write(text, integer, text, text, boolean, boolean, text[], text[])` and `os.screen_decide(uuid, boolean, text)`, and since `0022` on `os.choice_decide(uuid, integer, text)` and `os.verdict_write(uuid, uuid, integer, text, text)`; no table, no view, no other door. `anon` and `service_role` hold nothing and are refused at the schema. The installer is a member of `authenticated` with INHERIT and so holds the same EXECUTE: as itself it is answered `false`. |
 
 The four logins have no attribute but LOGIN and are members of nothing. No login is granted a table of `os`: a
 table is reached through a door. The doors of doors — `os.broadcast(text, text, jsonb)`, `os.fn_look`,
-`os.fn_event`, `os.job_transition`, `os.part_transition`, `os.fn_run_may_act`, `os.fn_run_over`, `os.fn_desk_write`, `os.fn_memory_last`, `os.fn_memory_in_force`, `os.fn_looks_secret`, `os.job_open`, `os.fn_part_open`, `os.fn_needs_unmet`, `os.fn_client_card`, `os.fn_screen_form`, `os.fn_rulings_in_force`, `os.fn_screen`, `os.fn_answers`, `os.fn_order_texts`, `os.fn_first_parts` — twenty-one — are granted to no
+`os.fn_event`, `os.job_transition`, `os.part_transition`, `os.fn_run_may_act`, `os.fn_run_over`, `os.fn_desk_write`, `os.fn_memory_last`, `os.fn_memory_in_force`, `os.fn_looks_secret`, `os.job_open`, `os.fn_part_open`, `os.fn_needs_unmet`, `os.fn_client_card`, `os.fn_screen_form`, `os.fn_rulings_in_force`, `os.fn_screen`, `os.fn_answers`, `os.fn_order_texts`, `os.fn_first_parts`, `os.fn_artifacts`, `os.fn_gate_met`, `os.fn_answers_write`, `os.fn_approval_give` — twenty-five — are granted to no
 one; doors call them, and the doors that will call `os.job_open` answer for who spoke. The five guards are granted to no one either. A service reaches only the runs it opened (`run.not_yours`); two runners under one login are
 one principal to the database. Each of the four logins has a row in `os.principals`. `os.fn_actor()` answers a session's principal, or NULL: on a
 session of one of the platform's two logins — the data API's (`authenticator`) and the broadcast service's
@@ -458,7 +490,7 @@ slot); another database. An inventory is never committed, and none is taken of a
 company's secrets (§9).
 
 **The separation text — what crosses the line between the covered side and everything else.** Committed:
-`foundation/tests/separation/expected/real.separation.txt`, the one allow-list (244 lines). Lines: every role and membership
+`foundation/tests/separation/expected/real.separation.txt`, the one allow-list (248 lines). Lines: every role and membership
 of the cluster; each grant outside to PUBLIC or to a chain role, and each grant inside to anyone else; owners
 across the line; `power` (who reads all, writes all, signals, passes row security, reads changes); `becomes`
 (who may SET ROLE to whom); `depends` (a catalogue dependency with its ends on different sides); `event-trigger`;
@@ -490,7 +522,7 @@ says a secret is never written), the extensions with their versions and schemas,
 3. **Upgraded equals clean, with its rows.** The chain as the anchor holds it is built on a new instance;
    `foundation/tests/upgrade/real/rows.sql` is given; `chain up` delivers today's chain; the same three committed
    texts are equal and the rows are kept. The anchor holds seven schema files; the delivery applies the files after
-   them — today `0008`, which seeds five rows, `0009`, `0010`, which seeds one, `0011`, `0012`, which adds a column to the table `0008` filled, `0013`, `0014`, `0015`, `0016`, `0017`, `0018`, `0019`, `0020`, which adds another column to that table, and `0021` (`applied=14`); the rows' texts print the positions of the events', the desk readings', the memory readings', the rulings' and the screenings' sequences. That the rows after it are *exactly* the expected ones — none
+   them — today `0008`, which seeds five rows, `0009`, `0010`, which seeds one, `0011`, `0012`, which adds a column to the table `0008` filled, `0013`, `0014`, `0015`, `0016`, `0017`, `0018`, `0019`, `0020`, which adds another column to that table, `0021` and `0022` (`applied=15`); the rows' texts print the positions of the events', the desk readings', the memory readings', the rulings', the screenings', the checks', the questions' and the verdicts' sequences. That the rows after it are *exactly* the expected ones — none
    missing, none extra, no earlier value changed — is judged by locked cases against hand-written texts
    (`foundation/tests/principals/`, lock `piece-15`), not by this proof, which holds that earlier rows are kept. The proof's parts, and its ways to
    go red, are locked on two revisions of a fixture chain.
@@ -521,28 +553,29 @@ says a secret is never written), the extensions with their versions and schemas,
    for "the chain as it stood at file N" — the principals' anchor, the bench's first eight, the identity's first
    nine — keep an empty `reference/`; the workers' root of the chain at file 11 (`foundation/tests/workers/`, piece 18) is
    the first that stands after the vocabularies and lists its three by name, as it lists its schema and function
-   files, so that a later piece's file does not reach it; the tells' roots at files 15 to 20
+   files, so that a later piece's file does not reach it; the tells' roots at files 15 to 21
    (`foundation/tests/tells/`) list theirs too, and one that stands before a function file changed carries that file
    as it stood (`tells/fixtures/at-file-16/`: the three law doors before `0017`, and `fn_look`; `at-file-19/`: the five
    doors `0020` changed and the catalogue of sixteen words; `at-file-20/`: the eight doors `0021` changed and the
-   catalogue of eighteen words). A delivery over a root applies the
-   files after it, and each new file moves its count — the anchor's in §7; `applied=10` over file 11, `6` over file 15,
-   `0021` alone over file 20. The roots at files 16 to 19 hold an open job: they are delivered to the chain at file 20 —
+   catalogue of eighteen words; `at-file-21/`: the thirteen doors `0022` changed and the catalogue of twenty-two words). A delivery over a root applies the
+   files after it, and each new file moves its count — the anchor's in §7; `applied=11` over file 11, `7` over file 15,
+   `0021` alone over file 20 and `0022` alone over file 21. The roots at files 16 to 19 hold an open job: they are delivered to the chain at file 20 —
    `4`, `3`, `2`, `0020` alone — and only once that job has ended is `0021` delivered alone, for it refuses itself over an
-   open job; a later file that refuses over standing rows moves them the same way. The fixture chains own names in `os` a real file must not take: `kinds`,
+   open job, and then `0022` alone; a later file that refuses over standing rows moves them the same way. The fixture chains own names in `os` a real file must not take: `kinds`,
    `widgets` (called `parts` until piece 20 needed the name), `widgets_view`, `notes`, `ticket_seq`, the type `mood`, `next_ticket`, `widgets_touch`, the domain `code`, the
    collation `bytes`, the function `count_widgets`. With a relation, a function or a type: the
    auditor's lists (`foundation/tests/auditor/fixtures/the-lists.ts`, its functions in `the-routines.ts`) — and, with an ordinary table, a planted row
    in `auditor/fixtures/the-rows.ts`, which holds every table at one row or more after the plant (a sequence is a relation kind of those lists; a row of a kept table is never committed: it is planted and read in one transaction that is rolled back, `auditor/fixtures/the-kept-rows.ts`, and no keeper is switched off — a version and its needs, and a ruling and its terms, are planted in one transaction, as the signing guards ask); with a keeper, `auditor/fixtures/the-keepers.ts`; with rows, the rows' texts of
    `upgrade/expected/`. **A column added to a table that holds rows** moves every exact shape of a row a case spells
    and every rows' text that prints the table (`0012`: the principals' five rows in three directories; `0020`: the same
-   rows in the five rows' texts that print them), and a fixture
+   rows in the five rows' texts that print them; `0022`: the rows of `os.desk_inputs` and `os.tool_calls`), and a fixture
    used on a root of the chain at an earlier file is told which chain stands (`THE_FIVE_BEFORE_0012`). A file that says
    again a check an earlier file's red twin judges moves that twin: it judges the check as it stood, at the file before
    (`workers/`, `0012`'s rule of principals at file 19). **A check said again is said whole, under its name**, by a
    `drop constraint` and an `add constraint` in one `alter table`, and is judged over every standing row; the newest file
    that says it holds its text. Today `0021` holds `desk_entries_kind_check`, `desk_entries_run_check`,
-   `desk_entries_body_check` and `desk_reads_shape_check` (`0018` made them, `0020` said them again): a file that adds a
+   `desk_entries_body_check` and `desk_reads_shape_check` (`0018` made them, `0020` said them again), and `0022`
+   `desk_inputs_older_check` (`0018` made it): a file that adds a
    kind of desk entry or a section of a slice starts from `0021`'s text, adds the kind's own one-of-a-job index where one
    stands at a time, and moves the lists of `os.fn_desk_write`, `os.desk_read` and `os.desk_headlines` with it —
    `desk_reads_shape_check` names the sections `os.desk_headlines` takes. A file that gives `os.screenings` another subject than
@@ -555,7 +588,7 @@ says a secret is never written), the extensions with their versions and schemas,
    `foundation/tests/principals/` (lock `piece-15`, made again): the count its upgrade case spells
    (`applied=<files after the anchor's seven> standing=<all>`), and — when the file seeds or changes rows — the
    three texts of `principals/expected/`: the rows after a clean build, the rows after the upgrade, and their
-   difference, which is always counted from the anchor's chain, not from the file before. With a door: the fixture chains drop it first (`dropTheRealChainsDoors`) — unless a schema file's own object rests on it (a policy on `os.fn_is_ceo()`: the drop is refused, `2BP01`, and left alone the door is an orphan of the fixture chain); such a door, and every door it calls, is carried by the fixture chains instead, read from `db/functions` as the real schema files are (`REAL_FUNCTION_FILES`: today `fn_actor.sql`, `fn_is_ceo.sql`, and the five guards `fn_book_signed.sql`, `fn_fixed.sql`, `fn_keep.sql`, `fn_moved.sql` and `fn_ruling_signed.sql`, on which triggers rest), and the fixture texts hold its lines; `dropTheRealChainsDoors` drops the others, forty-four today — `os.broadcast`, `os.liveness_beat`, `os.fn_look`, `os.fn_event`, `os.job_transition`, `os.part_transition`, the eleven doors of runs (`THE_RUN_DOORS`), the five of the desk (`THE_DESK_DOORS`), the six of memory (`THE_MEMORY_DOORS`), the five of the birth (`THE_BIRTH_DOORS`) and the eleven of the screen (`THE_SCREEN_DOORS`). With anything
+   difference, which is always counted from the anchor's chain, not from the file before. With a door: the fixture chains drop it first (`dropTheRealChainsDoors`) — unless a schema file's own object rests on it (a policy on `os.fn_is_ceo()`: the drop is refused, `2BP01`, and left alone the door is an orphan of the fixture chain); such a door, and every door it calls, is carried by the fixture chains instead, read from `db/functions` as the real schema files are (`REAL_FUNCTION_FILES`: today `fn_actor.sql`, `fn_is_ceo.sql`, and the five guards `fn_book_signed.sql`, `fn_fixed.sql`, `fn_keep.sql`, `fn_moved.sql` and `fn_ruling_signed.sql`, on which triggers rest), and the fixture texts hold its lines; `dropTheRealChainsDoors` drops the others, fifty-five today — `os.broadcast`, `os.liveness_beat`, `os.fn_look`, `os.fn_event`, `os.job_transition`, `os.part_transition`, the eleven doors of runs (`THE_RUN_DOORS`), the five of the desk (`THE_DESK_DOORS`), the six of memory (`THE_MEMORY_DOORS`), the five of the birth (`THE_BIRTH_DOORS`), the eleven of the screen (`THE_SCREEN_DOORS`) and the eleven of what a job makes (`THE_ARTIFACT_DOORS`). With anything
    outside the covered schemas: `real.outside.txt` and the fixtures' outside texts, and for each accepted line a
    case that reads that thing's final state. With a grant, an owner or a dependency across the line:
    `real.separation.txt`.
@@ -569,9 +602,15 @@ says a secret is never written), the extensions with their versions and schemas,
    rides in it. A test that imports a module by name cannot be locked before that module is committed, and a test
    reaches product code through its package: a relative import that leaves `foundation/tests/` is refused by
    `lock`. Beside another session, stage and commit in one command, by explicit paths.
-6. The code commit: the file. Then `pnpm foundation:verify --all --rev HEAD`: `LOCKS_GREEN pieces=<n>`, or a
-   `LOCK_RED piece=<piece> … offences=<n>` and `LOCKS_RED pieces=<n> red=<r> owed=<o>`. A newly locked directory
-   is judged alone first (`verify <piece>`).
+6. The code commit: the file. A piece closes on its own tests, the older ones its change reaches — after the audit's
+   fixes, once —, its locks made again and the typecheck: `pnpm foundation:verify <piece> --rev <the code's commit>`,
+   `LOCK_GREEN piece=<piece> … cases=<n>` or `LOCK_RED piece=<piece> … offences=<n>`. The run over every lock, `pnpm
+   foundation:verify --all --rev HEAD` — `LOCKS_GREEN pieces=<n>`, or the red ones and `LOCKS_RED pieces=<n> red=<r>
+   owed=<o>` —, is the day's, once, at night, at a commit where no piece stands half-way, and once more before a stage
+   ends (`.claude/skills/dxb-team3/audit.md` §5). The doors' types, `foundation/chain/src/doors.ts`, are generated from
+   the catalogue and written again whenever a function is added or its signature changes: `node
+   foundation/chain/src/types.ts --address <a file of mode 600 that holds the instance's address>` (`library/STACK.md`); it refuses a door
+   that answers a composite, and until it is written piece 33's case is red.
 
 **The lock** (`foundation/locks/piece-N.json`) records every protected file and every case of a piece's test
 directories. `verify` runs the locked tests itself on a clean copy of a git tree and is red when a protected
