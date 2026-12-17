@@ -1,0 +1,14 @@
+TEST HAND — repairs in the cases of piece 26, before any code of the database exists (the foundation's stage 1)
+@HEAD@
+Two readers held `foundation/tests/artifacts/` against the contract. What they found is below; the contract was cleared in the same places, so read it anew. You change files under `foundation/tests/artifacts/` alone, and one case in `foundation/tests/store/` (named below). No file under `db/` or `foundation/store/`. No real forbidden word anywhere.
+
+REPAIR:
+1. `cases/races.ts` R5, "edit after finish": the contract now says `desk.answer_left_out` (decision 11). Build it so that only that rule can refuse; beside it the same spec with the picked version and another one, taken; and the same refusal for a client's yes. A spec written while the gate still works, without the version: taken by the desk, and the gate's end refuses.
+2. `cases/letters.ts` D9: the answer's spelling is not fixed. Write the older verdict and a short newer one, read the length of `os.fn_answers`' body, and size the newer one so that the body lands on 8,000 and on 8,001.
+3. `cases/story.ts` S1, the working file: the database never sees it, so that line proves nothing there. Take it out and write it where it can go red: a case in `foundation/tests/store/lists.test.ts` (take, change the file in the room, lay out, the first bytes), unless one there already proves it: then name it.
+4. `cases/versions-lists.ts`, the list of 600,001 characters: it is malformed anyway. Say in the title what it proves, or bound its time against a far longer one.
+5. The committed service principal of the installer's login (`fixtures/versions.ts`, `foreign`) makes Q1 and V9 hang on the order of the cases: undo it, or give it a scene of its own.
+6. Owed cases: the sweep of a choice's and of an approval's wait, something changed between its first reading and its second; after a pick `checked` is empty, after a check `chosen` is false, and a verdict sets neither; a fault after each write where a gate's end sends the part back; the approval's door called by him over the data API, by a signed-in stranger and by nobody; an absent version beside an entry out of force, and the other way round; a refused screening stands in no answer; his choice and his verdict written by no worker's door (say which case holds it, or write it).
+7. Leave what else the readers named as right. If one of these points is mistaken, say so with the contract's sentence and change nothing there.
+
+Run the typecheck, `artifacts/without-the-bench.test.ts`, `bench/no-unchecked-removal.test.ts` and the store file you touched. REPORT, beside the house form: for each point the file and the title that now holds it.

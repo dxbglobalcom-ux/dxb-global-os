@@ -2,7 +2,7 @@ CODE HAND — artifacts, checks, choices, verdicts and approvals in the database
 @HEAD@
 YOURS is everything of the contract but decision 18 (the store), which another session writes. Read `foundation/contracts/the-chain.md` whole before you write, §3 and §4 sentence by sentence. What stands and binds: §2 of `piece-18/SPEC.md` and of `piece-20/SPEC.md` to `piece-25/SPEC.md` under `work/jobs/20261117-temel/stage-1/`; `db/schema/0008` to `0021`; `db/functions/*.sql`.
 
-THE JOB. These doors are where the owner and a client say which version goes on. If one is wrong, a page nobody chose is delivered, an approval of one version carries over to another, a stranger answers in somebody's place, or a job stands for ever. The tests are committed and locked: `foundation/tests/artifacts/`. YOU WRITE THE CODE, so that the contract is true, not only so that the tests are green: where the contract says a thing no test holds, it is still owed, and independent auditors of other makers read your files for exactly that.
+THE JOB. These doors are where the owner and a client say which version goes on. If one is wrong, a page nobody chose is delivered, an approval of one version carries over to another, a stranger answers in somebody's place, or a job stands for ever. The tests stand and are not yours to change: `foundation/tests/artifacts/` (their digests are kept). YOU WRITE THE CODE, so that the contract is true, not only so that the tests are green: where the contract says a thing no test holds, it is still owed, and independent auditors of other makers read your files for exactly that.
 
 WRITE these files and NOTHING ELSE (§4):
 - `db/schema/0022-what-a-job-makes.sql`
@@ -19,7 +19,7 @@ WHERE CARE IS OWED:
 - `artifacts_hash_check` is the row's own proof: no door's word stands in its place.
 - In force (decision 3) and the word of a check are judged in `fn_artifacts` alone; who needs to know asks it. It is called for one job, and its cost must not grow with other jobs.
 - The order of every worker's writing door (decision 4): an ended run's repeated call is answered, so it stands before `os.fn_run_may_act`; and all empty members are compared null-safe.
-- The gate (decision 11): `fn_run_over` decides what a gate's end becomes after the job's lock and before it writes the run's end; the sweep of silent workers calls it too and must behave as before. `part.answer_not_handed_on` reads the specs in force. `before` naming the caller's own working gate must open no circle, and no other working part.
+- The gate (decision 11): `fn_run_over` decides what a gate's end becomes after the job's lock and before it writes the run's end; the sweep of silent workers calls it too and must behave as before. `part.answer_not_handed_on` reads the specs in force. `desk.answer_left_out` is its other half, in `fn_desk_write`, which stands at 13 KB: one look-up, asked only of a spec for a `work` part that needs a gate. `before` naming the caller's own working gate must open no circle, and no other working part.
 - The wait (decision 10): a job with no question of that kind does not pass. The four other waits stand exactly as they stood; `needs_sweep` changes in both its readings.
 - The approval's table: every key of the list, each member not null; the uniques `os.job_births` and `os.runs` lack are added by `0022`.
 - `fn_answers`: each item's words are fetched by the record its event names; a verdict's event names the verdict; the newest is never left out, even alone over the cut; a client's words are in no answer, event, look or error.
