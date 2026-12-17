@@ -3,7 +3,7 @@
 **What stands when it closes:** what a job makes is kept as versions that never change. Each version is a list of files, each file lies in the store under its own hash, and the version's hash is the hash of that list.
 A check, his choice, his verdict and a client's approval are four records of four tables, each naming the exact version it is about. A job that puts versions before him, or before its client, stops; what was to be built on the answer begins only after a yes, and a no opens the way to a new version.
 Nothing leaves the holding yet (27, 41), no seat hands anything in yet (39), and nothing of it is on his screen (35).
-**Which command proves it:** `pnpm foundation:verify --all --rev <the code's commit>` prints `LOCKS_GREEN`, the new lock `piece-26` among its pieces.
+**Which command proves it:** `pnpm foundation:verify piece-26 --rev <the code's commit>` green, beside the typecheck and the older tests this change reaches, once, after the audit's fixes; the run over every lock is the day's, at night (the door's `audit.md` §5; BUILD §3, choice 12).
 
 Written 2026-12-17 by the lead (Fable 5.2; thought at xhigh) from PLAN.md §2 C, §2 D, N.3, N.5, N.9, BUILD.md §3, §6 (25 to 28, 39 to 41), §11's rows that name 26, wishes §§8, 9 and 12, `piece-25/SPEC.md` §7, `M2b/B/RECEIPT.md` Q4, and the standing files `0010` to `0021`.
 **This contract holds no code.** A sentence marked **[choice]** decides what no source decides; its reason stands beside it.
@@ -198,7 +198,7 @@ In force: a run open, `done`, `broken`, `lost`; the part taken back and done aga
 
 ## 7. Done when
 
-§8's commits stand; the verdict is green; the audits' A and B are fixed, each on its own case; `the-chain.md` is at the twenty-second file; PLAN.md and BUILD.md name the adaptations of §1; and §11's rows:
+§8's commits stand; the piece's own lock, the older tests it reaches and the typecheck are green; the audits' A and B are fixed, each on its own case; `the-chain.md` is at the twenty-second file; PLAN.md and BUILD.md name the adaptations of §1; and §11's rows:
 
 | For | What this contract hands it |
 |---|---|
@@ -215,7 +215,7 @@ In force: a run open, `done`, `broken`, `lost`; the part taken back and done aga
 ## 8. The order, the hands and the commits [the lead]
 
 1. This contract, read blind by GPT-6.3 Astra at max; taken in by the lead. 2. Two Astra sessions at high beside each other: the store's tests, which need no bench, and the chain's; read against the contract by two Opus hands; seen red, locked, committed, the package's empty shell before them.
-3. The code by two other Astra sessions: the store's at once, the chain's when the bench is free and `temel-p20` is this lead's. 4. §3's measurement beside the tests. 5. Fable 5.2 at high, Opus 5.5 at xhigh and Sol at xhigh at once, blind to each other; the fixes; the older tests once; the locks; the verdict; the records.
+3. The code by two other Astra sessions: the store's at once, the chain's when the bench is free and `temel-p20` is this lead's. 4. §3's measurement beside the tests. 5. Fable 5.2 at high, Opus 5.5 at xhigh and Sol at xhigh at once, blind to each other; the fixes; the older tests once; the locks, `piece-32`'s too, for the join moves them; the records; `the-chain.md` §8, step 6, said by the new rule.
 
 ## 9. The contract's blind pass, and what was taken (2026-12-17)
 
