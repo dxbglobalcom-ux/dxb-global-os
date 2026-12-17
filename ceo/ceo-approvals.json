@@ -4891,5 +4891,12 @@
     "verbatim": "Ama şimdi yani her zaman bu yöntemle yapmasın. Bak bu çok önemli. … Bana sorsun, şu yöntemle mi yapalım, bu yöntemle mi yapılsın? Veya ne bileyim hangisini uygun görüyorsa o yöntem. De yapılsın. … Yok, Opus 5.5 bu konuda iyi değil. 5.6'yı bekliyoruz. … Skill değil mi bunlar? Yani gerekli olduğunda böyle alıp kullanılacak, hani bizim kendi holding sistemimizde. Yani işi yapan ustaların",
     "conditions": "That the construction asks him and the holding's master chooses is the lead's reading of the two halves of his sentence, told to him. His message broke off at its end. The trial is not started.",
     "where": "tools/threejs/plugin/skills/dxb-3d/SKILL.md; board/rows/B84.md (leg 2026-12-17); library/REVENUE-OPPORTUNITIES.md"
+  },
+  "astra-is-the-usual-choice-for-3d-no-trial-for-now-2026-12-17": {
+    "date": "2026-12-17",
+    "what": "3D scenes are usually written by Astra; Opus or another model may write them too; Fable is expensive. The proposed 3D trial is not run for now.",
+    "verbatim": "Ya gerek yok ya çıkardım demeye. Opus da olabilir, şey de olabilir. Ama genelde tercih Astra. Regular pahalı zaten. Bir şey denemeye gerek yok şimdilik.",
+    "conditions": "'Regular' is read by the lead as Fable (dictation; he had called Fable expensive for this work the same day). It replaces, for 3D alone, the part of 2026-12-14 that left 3D to a test.",
+    "where": "tools/threejs/plugin/skills/dxb-3d/SKILL.md; board/rows/B84.md (leg 2026-12-17)"
   }
 }
