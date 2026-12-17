@@ -11,7 +11,8 @@ export function filter() {
     row.writeUInt32LE(value, 4);
     instructions.push(row);
   };
-  const deny = () => emit(0x06, 0x00050001);
+  const refuse = (errno: number) => emit(0x06, 0x00050000 + errno);
+  const deny = () => refuse(1);
   emit(0x20, 4);
   emit(0x15, 0xc000003e, 1);
   deny();
@@ -22,6 +23,9 @@ export function filter() {
     emit(0x15, nr, 0, 1);
     deny();
   }
+  // Room asked for without writing passes every limit on a file's size. "Not supported" makes a program write instead.
+  emit(0x15, 285, 0, 1);
+  refuse(95);
   // socket and socketpair take the family in the low word of args[0].
   const families = [1, 2, 10, 16];
   emit(0x15, 41, 1);

@@ -37,10 +37,11 @@ export async function openWall(input: Ask): Promise<Wall> {
   }
 
   async function cleanup() {
-    const [report] = await Promise.all([closeRoad!(), group.drain()]);
-    rmSync(temp!, { recursive: true, force: true });
-    release?.();
-    return report;
+    try {
+      const [report] = await Promise.all([closeRoad!(), group.drain()]);
+      release?.();
+      return report;
+    } finally { rmSync(temp!, { recursive: true, force: true }); }
   }
 
   function end(by: End["by"], said: string | Promise<string> = "", exit: number | null = null, signalCode: NodeJS.Signals | null = null) {

@@ -19,7 +19,9 @@ function offers(line: Buffer, expected: Given, working: boolean) {
       if (field.method === "tools/call") {
         const tool = field.params?.name;
         if (!working || typeof server !== "string" || !Object.hasOwn(expected.mcpServers ?? {}, server) ||
-          typeof tool !== "string" || !expected.tools?.includes(`mcp__${server}__${tool}`)) return ["tools/call"];
+          typeof tool !== "string" || !expected.tools?.includes(`mcp__${server}__${tool}`)) {
+          return [`tools/call mcp__${server}__${tool}`];
+        }
       }
       // Arguments of a granted call are data, even when they resemble a request.
       if (!working || Array.isArray(field)) {
@@ -30,7 +32,13 @@ function offers(line: Buffer, expected: Given, working: boolean) {
   if (message?.type !== "system" || message.subtype !== "init") return;
   const failures = [];
   const tools = expected.tools ?? [];
-  if (!same(message.tools, expected.outputFormat ? [...tools, "StructuredOutput"] : tools)) failures.push("tools");
+  const wanted = expected.outputFormat ? [...tools, "StructuredOutput"] : tools;
+  if (!same(message.tools, wanted)) {
+    const shown: unknown[] = Array.isArray(message.tools) ? message.tools : [];
+    const extra = shown.filter((name, i) => !wanted.includes(String(name)) || shown.indexOf(name) !== i);
+    const lacking = wanted.filter(name => !shown.includes(name));
+    failures.push(["tools", ...extra.map(name => "+" + name), ...lacking.map(name => "-" + name)].join(" "));
+  }
   const servers = message.mcp_servers;
   if (!Array.isArray(servers) || servers.some(s => s?.status !== "connected") ||
     !same(servers.map(s => s.name), Object.keys(expected.mcpServers ?? {}))) failures.push("mcp_servers");
@@ -81,7 +89,7 @@ export function lines(expected: Given, receive: Receiver) {
     const wrong = offers(line, expected, receive.working());
     if (wrong?.length) {
       blocked = true;
-      return receive.reject("offers_more", wrong.join(", "));
+      return receive.reject("offers_more", wrong.join(", ").slice(0, 300));
     }
     if (wrong) receive.accept();
     if (line.includes("\u2028") || line.includes("\u2029")) {

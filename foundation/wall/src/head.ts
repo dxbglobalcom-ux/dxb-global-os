@@ -89,7 +89,7 @@ export function startHead(boxes: Boxes, ask: Ask & { runtime: string }, socket: 
   const reader = lines(offer, {
     working: session.working,
     accept: session.accept,
-    reject: session.end,
+    reject: (reason, said) => session.end(reason, token.length < 16 ? said : said.replaceAll(token, "*")),
     send(bytes) {
       if (!exited && session.closed()) return;
       if (!stdout.write(hideLogin(bytes, token, match)) && !exited) child.stdout.pause();

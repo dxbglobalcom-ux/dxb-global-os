@@ -79,6 +79,7 @@ export function hands(ask: Ask, boxes: Boxes, state: () => "closed" | "not_yet" 
   const active = new Set<ReturnType<typeof run>>();
   let writing = false;
   let diskStop = false;
+  let looking = 0;
   let interval: NodeJS.Timeout | undefined;
 
   function check(name: Hand) {
@@ -89,7 +90,9 @@ export function hands(ask: Ask, boxes: Boxes, state: () => "closed" | "not_yet" 
 
   async function look() {
     if (state() !== "working") return;
+    looking++;
     const cause = await diskCause(boxes, folder).catch(() => "silent");
+    looking--;
     if (cause) disk(cause);
   }
 
@@ -116,7 +119,7 @@ export function hands(ask: Ask, boxes: Boxes, state: () => "closed" | "not_yet" 
         });
         if (writer) writing = true;
         active.add(task);
-        interval ??= setInterval(look, 1000);
+        interval ??= setInterval(() => { if (!looking) void look(); }, 1000);
       } catch { answer(empty(job, "start")); }
     }
   }
