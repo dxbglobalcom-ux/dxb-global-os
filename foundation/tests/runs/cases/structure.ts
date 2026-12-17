@@ -13,12 +13,15 @@ const references = [
   "run_attempts run_attempts_replaces_fkey (run_id, replaces_id) REFERENCES os.run_attempts(run_id, id)",
   "tool_calls - (run_id) REFERENCES os.runs(id)",
   "tool_calls - (tool_id) REFERENCES os.tools(id)",
+  "tool_calls tool_calls_job_fkey (run_id, job_id) REFERENCES os.runs(id, job_id)",
+  "tool_calls tool_calls_artifact_fkey (job_id, artifact) REFERENCES os.artifacts(job_id, number)",
   "events events_run_fkey (run_id) REFERENCES os.runs(id)",
 ];
 const primaryAndUnique = [
   "engines - PRIMARY KEY (principal_id)",
   "runs - PRIMARY KEY (id)",
   "runs runs_job_part_id_key UNIQUE (job_id, part_id, id)",
+  "runs runs_id_job_key UNIQUE (id, job_id)",
   "runs runs_part_number_key UNIQUE (part_id, number)",
   "run_attempts - PRIMARY KEY (id)",
   "run_attempts - UNIQUE (run_id, id)",
@@ -34,7 +37,7 @@ const columns: Record<string, string> = {
   run_attempts: "id:uuid run_id:uuid model_id:uuid replaces_id:uuid? started_at:timestamptz ended_at:timestamptz? " +
     "outcome:text? failure:text? input_tokens:int8? output_tokens:int8? cache_read_tokens:int8? " +
     "cache_write_tokens:int8? cost:numeric? currency:text?",
-  tool_calls: "id:uuid run_id:uuid tool_id:uuid started_at:timestamptz ended_at:timestamptz? outcome:text? failure:text?",
+  tool_calls: "id:uuid run_id:uuid tool_id:uuid started_at:timestamptz ended_at:timestamptz? outcome:text? failure:text? job_id:uuid? artifact:int4?",
   parts: "attempts:int4 cap:int4",
   events: "run_id:uuid?",
 };
@@ -48,7 +51,7 @@ const guards = [
   "run_attempts run_attempts_fixed AFTER INSERT OR UPDATE ROW fn_fixed id run_id model_id replaces_id started_at end=ended_at",
   "run_attempts run_attempts_over_fixed AFTER UPDATE ROW WHEN-ENDED fn_fixed outcome failure input_tokens output_tokens cache_read_tokens cache_write_tokens cost currency",
   "run_attempts run_attempts_kept BEFORE DELETE OR TRUNCATE STATEMENT fn_keep",
-  "tool_calls tool_calls_fixed AFTER INSERT OR UPDATE ROW fn_fixed id run_id tool_id started_at end=ended_at",
+  "tool_calls tool_calls_fixed AFTER INSERT OR UPDATE ROW fn_fixed id run_id tool_id started_at job_id artifact end=ended_at",
   "tool_calls tool_calls_over_fixed AFTER UPDATE ROW WHEN-ENDED fn_fixed outcome failure",
   "tool_calls tool_calls_kept BEFORE DELETE OR TRUNCATE STATEMENT fn_keep",
 ];

@@ -25,7 +25,7 @@ export const SCHEMAS: readonly Schema[] = [
 /**
  * A relation of the three schemas: its name as a statement spells it, its bare name as the server's refusals name it,
  * the word those refusals and the readings of a role's reach use, its kind as pg_class says it (`r` table, `p`
- * partitioned table, `v` view, `S` sequence — the identities of events, desk reads, memory reads, rulings and screenings), the column an UPDATE
+ * partitioned table, `v` view, `S` sequence — the identities of events, desk reads, memory reads, rulings, screenings, artifact checks, questions and verdicts), the column an UPDATE
  * form names, and its owner.
  */
 export type Relation = { name: string; schema: string; bare: string; word: "table" | "view" | "sequence"; kind: "r" | "p" | "v" | "S"; column: string; owner: Owner };
@@ -35,23 +35,31 @@ const ofOs = (bare: string, kind: Relation["kind"], column: string): Relation =>
 const ofTheClock = (bare: string, kind: "r" | "p", column: string): Relation => ({ name: `os_clock.${bare}`, schema: "os_clock", bare, word: "table", kind, column, owner: "os_owner" });
 
 /**
- * The sixty-nine relations (real.snapshot.txt, `relation` lines), in the text's order of bytes: os — 52 tables (piece 17
+ * The seventy-nine relations (real.snapshot.txt, `relation` lines), in the text's order of bytes: os — 59 tables (piece 17
  * brought twelve: nine of the holding's shape and three vocabularies; piece 18 ten: who works, the menu and the register;
  * piece 19 three: the catalogue of event types, the log of events and its alerts; piece 20 three: jobs, parts and
  * dependencies; piece 21 four for the engine and its runs; piece 22 three for the desk; piece 23 five for memory;
- * piece 24 five for birth; piece 25 five for screening),
- * 1 view and 5 sequences.
+ * piece 24 five for birth; piece 25 five for screening; piece 26 seven for versions and answers),
+ * 1 view and 8 sequences.
  * os_chain holds the ledger and os_clock has 8 tables and 2 partitioned tables. The column is `id` where a table
  * has one, else the first column of its key. A sequence's column is `last_value`.
  */
 export const RELATIONS: readonly Relation[] = [
   ofOs("agents", "r", "id"),
   ofOs("alerts", "r", "id"),
+  ofOs("approvals", "r", "ask_id"),
+  ofOs("artifact_checks", "r", "number"),
+  ofOs("artifact_checks_number_seq", "S", "last_value"),
+  ofOs("artifacts", "r", "job_id"),
+  ofOs("ask_versions", "r", "ask_id"),
+  ofOs("asks", "r", "id"),
+  ofOs("asks_number_seq", "S", "last_value"),
   ofOs("book_tools", "r", "book_id"),
   ofOs("books", "r", "id"),
   ofOs("channel_kinds", "r", "slug"),
   ofOs("channel_uses", "r", "id"),
   ofOs("channels", "r", "id"),
+  ofOs("choices", "r", "ask_id"),
   ofOs("clients", "r", "id"),
   ofOs("companies", "r", "id"),
   ofOs("company_legal_homes", "r", "company_id"),
@@ -103,6 +111,8 @@ export const RELATIONS: readonly Relation[] = [
   ofOs("seat_roles", "r", "id"),
   ofOs("tool_calls", "r", "id"),
   ofOs("tools", "r", "id"),
+  ofOs("verdicts", "r", "number"),
+  ofOs("verdicts_number_seq", "S", "last_value"),
   { name: "os_chain.ledger", schema: "os_chain", bare: "ledger", word: "table", kind: "r", column: '"position"', owner: "postgres" },
   ofTheClock("bam", "r", "id"),
   ofTheClock("job", "p", "id"),

@@ -1,3 +1,4 @@
+import { prepareChoice } from "../fixtures/offer.ts";
 import { expect } from "vitest";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { agent, principal } from "../../workers/fixtures/the-workers.ts";
@@ -160,6 +161,20 @@ export function claims(test: Step) {
       await pointer(w, a, original);
     }
     await take(w, a);
+  }));
+
+  test("K A real choice holds an otherwise eligible part even in the highest priority job", LOOK_MS, () => stage(async w => {
+    const first = await job(w, { priority: 99, owner_id: w.worker });
+    await move(w, "job", first, "routed");
+    const ask = await prepareChoice(w, first);
+    const pending = await ready(w, first);
+    const question = await ask();
+    expect(await one(w.reader, `select j.status,j.waits_on,p.status as part,q.id from os.jobs j
+      join os.parts p on p.job_id=j.id join os.asks q on q.job_id=j.id where p.id=$1`, [pending.part]))
+      .toEqual({ status: "waiting", waits_on: "choice", part: "ready", id: question });
+    await empty(w);
+    await take(w, (await ready(w)).part);
+    await empty(w);
   }));
 
   test("K Lane, readiness, dependencies, job status and time windows", LOOK_MS, () => stage(async (w) => {

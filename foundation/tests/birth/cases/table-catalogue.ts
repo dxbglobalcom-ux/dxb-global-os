@@ -38,6 +38,7 @@ const keys = [
   "job_births_job_client_fkey (job_id, client_id) REFERENCES os.jobs(id, client_id)",
   "job_births_given_fkey (job_id, came_through, giver_id, job_type_id) REFERENCES os.jobs(id, came_through, giver_id, job_type_id)",
   "job_births_deal_key UNIQUE (deal_id, turn)",
+  "job_births_job_deal_key UNIQUE (job_id, deal_id)",
   "job_births_deal_fkey (deal_id, company_id, client_id, job_type_id) REFERENCES os.deals(id, company_id, client_id, job_type_id)",
   "job_births_message_source_fkey (source_id, channel_id) REFERENCES os.message_sources(id, channel_id)",
   "job_births_use_fkey (company_id, use_id) REFERENCES os.channel_uses(company_id, id)",

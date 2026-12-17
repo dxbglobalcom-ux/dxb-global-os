@@ -56,7 +56,7 @@ async function examples(w: Stage): Promise<Record<string, Record<string, unknown
   const { job, part } = await ready(w);
   const run = await take(w, part);
   const fields = { request: w.id(), kind: "open_item", part: null, headline: "Review", body: null,
-    replaces: null, closes: false, inputs: null, places: null, reasons: null };
+    replaces: null, closes: false, inputs: null, places: null, reasons: null, artifacts: null };
   const entry = await scalar(w.engine, "desk_write", run, ...Object.values({ ...fields, request: w.id() }));
   expect(entry).toBe(1);
   return {

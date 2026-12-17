@@ -20,8 +20,8 @@ const step = orderedSteps();
  * What a clean B holds (SPEC §4), written by hand: the holding's row of os.companies the real chain's 0010 seeds under a
  * fixed key (piece 17); the three rows of os.liveness its 0004 writes, none of them observed (piece 8); the seeded row,
  * no row of os.widgets; the five rows of os.principals its 0008 seeds under fixed keys (piece 15); the clock's version row
- * its 0006 writes (piece 10); the seven sequences at their start, never drawn — the identities of
- * os.desk_reads, os.events, os.memory_reads, os.rulings and os.screenings, and the fixture's two.
+ * its 0006 writes (piece 10); the ten sequences at their start, never drawn — the identities of
+ * os.artifact_checks, os.asks, os.desk_reads, os.events, os.memory_reads, os.rulings, os.screenings and os.verdicts, and the fixture's two.
  */
 const CLEAN_B_ROWS = [
   "rows-format 1",
@@ -36,12 +36,15 @@ const CLEAN_B_ROWS = [
   'row os.principals {"id": "00000000-0000-4000-8000-000000000013", "kind": "service", "login": "os_intake", "is_ceo": false, "sign_in": null, "agent_id": null, "contact_id": null}',
   'row os.principals {"id": "00000000-0000-4000-8000-000000000014", "kind": "service", "login": "os_reader", "is_ceo": false, "sign_in": null, "agent_id": null, "contact_id": null}',
   'row os_clock.version {"bam_on": null, "cron_on": null, "flow_on": null, "version": 36}',
+  "sequence-position os.artifact_checks_number_seq 1 called f ascending t",
+  "sequence-position os.asks_number_seq 1 called f ascending t",
   "sequence-position os.desk_reads_id_seq 1 called f ascending t",
   "sequence-position os.events_id_seq 1 called f ascending t",
   "sequence-position os.memory_reads_id_seq 1 called f ascending t",
   "sequence-position os.rulings_number_seq 1 called f ascending t",
   "sequence-position os.screenings_number_seq 1 called f ascending t",
   "sequence-position os.ticket_seq 100 called f ascending t",
+  "sequence-position os.verdicts_number_seq 1 called f ascending t",
   "sequence-position os.widgets_id_seq 10 called f ascending t",
   "",
 ].join("\n");
@@ -59,12 +62,12 @@ describe("piece 6b — B on a fresh instance: clean", () => {
     expect(readInstances()).toHaveLength(1);
   });
 
-  step("B from nothing: chain up --root <B> → CHAIN_GREEN applied=24 standing=24 functions=10 reference=6; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL", 3 * COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up", "--root", rootB()], COMMAND_MS), "CHAIN_GREEN applied=24 standing=24 functions=10 reference=6", 0);
+  step("B from nothing: chain up --root <B> → CHAIN_GREEN applied=25 standing=25 functions=10 reference=6; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL", 3 * COMMAND_MS, async () => {
+    expectChainSaid(await chainCommand(["up", "--root", rootB()], COMMAND_MS), "CHAIN_GREEN applied=25 standing=25 functions=10 reference=6", 0);
     await expectEqual(EXPECTED_B, linesOf(EXPECTED_B));
   });
 
-  step("rows holds the holding's row of os.companies, the three rows of os.liveness, none observed, the seeded row, no row of os.widgets, the five rows of os.principals, the clock's version row and the seven sequences, none drawn: the text written here, printed by the command and answered by the library", 3 * COMMAND_MS, async () => {
+  step("rows holds the holding's row of os.companies, the three rows of os.liveness, none observed, the seeded row, no row of os.widgets, the five rows of os.principals, the clock's version row and the ten sequences, none drawn: the text written here, printed by the command and answered by the library", 3 * COMMAND_MS, async () => {
     await expectRowsPrinted(CLEAN_B_ROWS);
     expect(await rowsOf({ connectionString: connectionString() })).toBe(CLEAN_B_ROWS);
   });
@@ -73,7 +76,7 @@ describe("piece 6b — B on a fresh instance: clean", () => {
   // build. Run here on the clean B, whose os.widgets holds no row: 9006 is green, writes its ledger row, and makes
   // nothing else the snapshot or the rows read.
   step("C on the clean instance: chain up --root <C> → CHAIN_GREEN applied=1; the check is red by 9006's ledger line alone — no index; rows as before", 3 * COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up", "--root", rootC()], COMMAND_MS), "CHAIN_GREEN applied=1 standing=25 functions=10 reference=6", 0);
+    expectChainSaid(await chainCommand(["up", "--root", rootC()], COMMAND_MS), "CHAIN_GREEN applied=1 standing=26 functions=10 reference=6", 0);
     await expectRedBy(EXPECTED_B, { actualOnly: [C_LEDGER_LINE] });
     await expectRowsPrinted(CLEAN_B_ROWS);
   });

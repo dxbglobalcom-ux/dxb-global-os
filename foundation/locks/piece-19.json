@@ -41,6 +41,38 @@
     "foundation/tests/bench/fixtures/the-names-the-server-sees.ts": "9f39f78af6e6e961ac5567987dd89bff43121190",
     "foundation/tests/bench/fixtures/unchecked-removals.ts": "f8ae8015a0983528c85258a1f2b122bf1cefec60",
     "foundation/tests/bench/fixtures/where-a-connect-stopped.ts": "3a457c08bcf6eba69a07a027bd7c48a5e0a864bd",
+    "foundation/tests/birth/cases/before.ts": "040ab83ffa63ebbe5472b8f2b54d140d176782c7",
+    "foundation/tests/birth/cases/commission.ts": "baa0bef818cde90f2366cbf38771e3b2000d1fac",
+    "foundation/tests/birth/cases/desk-cards.ts": "39a388bf9df8f5af10c61c24ed32b2d0d6a90e67",
+    "foundation/tests/birth/cases/desk-slices.ts": "ecbec27e9ba4f30301157d20c9e4fcd9d112b943",
+    "foundation/tests/birth/cases/desk.ts": "82f8c36ff6bd46c5477349a7874943f98d1a3df2",
+    "foundation/tests/birth/cases/first-parts.ts": "d96e1a1fc1cb7a6a29936fcd94f7714dd83a0f71",
+    "foundation/tests/birth/cases/givers.ts": "8a8b3bb4d84c1418774e31886dca8eeab2fdc50f",
+    "foundation/tests/birth/cases/needs-finished.ts": "9e0e90dd42a94409b30321e37c53d0f981ecfeac",
+    "foundation/tests/birth/cases/needs-races.ts": "996783a10e6c9a6bfb973ce95a44e5d62295555a",
+    "foundation/tests/birth/cases/needs.ts": "7c2d255bff2b582834249fad642596b91f35f4ae",
+    "foundation/tests/birth/cases/parts.ts": "0a520ec8b4525a0bbaeca53d7d734af38bb9fcae",
+    "foundation/tests/birth/cases/publication.ts": "a7039abdf0b8c3d862d719d8a569cc235506c8b0",
+    "foundation/tests/birth/cases/replay.ts": "5ff47869cacd24bb1d60eac7b7f53fafe1a7d0bb",
+    "foundation/tests/birth/cases/signing.ts": "84aa6dd051ea6ebf010502fa30dffd81ac96b5b3",
+    "foundation/tests/birth/cases/table-births.ts": "8a064b5a7037be023675bb11456a93ce754012c8",
+    "foundation/tests/birth/cases/table-catalogue.ts": "6b72e3407de6f5468b688f3c3c2bf1eca53b15f8",
+    "foundation/tests/birth/cases/table-checks.ts": "066182e631d5d9d4ae26902fc7a8a11c636c5ac7",
+    "foundation/tests/birth/cases/table-permissions.ts": "547cf6793c1e9f6f484f18db17060412e4a26271",
+    "foundation/tests/birth/cases/table-rows.ts": "c5120fb05acd5d0b19520fcbd797169ffd468350",
+    "foundation/tests/birth/cases/together.ts": "40b7b5a3bf6fc2ae0e4467ea8180f8c23f917723",
+    "foundation/tests/birth/cases/whole.ts": "0a2fbbdf1b326e896596abf7bdd60d942cbae10f",
+    "foundation/tests/birth/fixtures/desk.ts": "c0983b73bee55798800f43423970bfc3f328d89f",
+    "foundation/tests/birth/fixtures/files-controls.ts": "11f11cbcc50dda3554f10ff1158aa4429b0f2927",
+    "foundation/tests/birth/fixtures/files-questions.ts": "2f8ed61332ca1457801622dad05a9ac00367a6ad",
+    "foundation/tests/birth/fixtures/files-sql.ts": "1d32f0b5bed0ab3ea561028beea62aaaacfe0449",
+    "foundation/tests/birth/fixtures/files.ts": "b534283e4c4ef4f4a2747c19b76fd8c6b18d4a1a",
+    "foundation/tests/birth/fixtures/offer.ts": "6cf3c855e893938f29b92a4d6a8dda029a68d6d2",
+    "foundation/tests/birth/fixtures/part-opening.ts": "3d31bb8380a0fa06ffabbbfed4eca35ec58b642e",
+    "foundation/tests/birth/fixtures/scene.ts": "3aa0b00c0ebb9ae2e2309331fc021ff711a474e1",
+    "foundation/tests/birth/fixtures/screened.ts": "e0b101ae21a1aec10e480ba3a3aa95e014954210",
+    "foundation/tests/birth/fixtures/table-probes.ts": "9c760b25f8be3f77ae96d8f444b8b6fa4eb7dfa5",
+    "foundation/tests/birth/fixtures/work.ts": "34f79299b3d37d2d5f6925fbd9f6ceb0cfd2312a",
     "foundation/tests/broadcast/fixtures/delivery-listeners.ts": "fdd34a53f61b385bea47a3d86eb38f9dd2998c14",
     "foundation/tests/broadcast/fixtures/delivery-scene.ts": "b5e2e4be0d5cc08d394ffdb229988e8d542cd719",
     "foundation/tests/broadcast/fixtures/delivery-senders.ts": "d1be3f3c7994ba6028185fd7023120739fc61373",
@@ -59,7 +91,7 @@
     "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
     "foundation/tests/desk/fixtures/barrier.ts": "1fce3ca982672457cb663b01709b2e95c7942c8b",
     "foundation/tests/desk/fixtures/desk.ts": "3c7878e0c3400b2a57027d604757f7244963e572",
-    "foundation/tests/desk/fixtures/slice.ts": "aff5bef739e0fc716719b652deb095bc3e9851c6",
+    "foundation/tests/desk/fixtures/slice.ts": "228e8e808cf40b650d02f028742ca93287b4f96e",
     "foundation/tests/desk/fixtures/source.ts": "f0631f56fa530a47adf772e11d84472045bb7db2",
     "foundation/tests/fixed/cases/a-removal.ts": "50273abce5ce0ea7e9704aafb12f8507594003ec",
     "foundation/tests/fixed/cases/a-row-that-stood-before-its-guard.ts": "223a831552b392699b60ca28e6a4746e94aeaf2b",
@@ -76,15 +108,26 @@
     "foundation/tests/fixed/fixtures/the-root.ts": "f4dfafb970a08ea62920a158c77d0f519490e5af",
     "foundation/tests/fixed/what-stands-fixed-on-a-fresh-instance.test.ts": "69347c48c2c07f6a91fe46ae82c099a9400aeffe",
     "foundation/tests/fixed/without-the-bench.test.ts": "dc33485ff35dd7057e01f06e5a45286bd1f8dc97",
+    "foundation/tests/halal/fixtures/answers.ts": "cc84c9ea81623f123efe3ffaa37974ae6f04f092",
+    "foundation/tests/halal/fixtures/brief.ts": "aba3168724c7a857747e5d44b77363e75e7dce2e",
+    "foundation/tests/halal/fixtures/chain-files.ts": "1f18b992506a401a6ff39f7dadef1a36ec6a0473",
+    "foundation/tests/halal/fixtures/columns.ts": "9d06f753ebf5e6cbc545782d7c3d2bc7ace811bf",
+    "foundation/tests/halal/fixtures/first.ts": "48b7562fbfe0ac78f47922d3c10730c8d70c099e",
+    "foundation/tests/halal/fixtures/gate.ts": "df27c6ae79e58294dc7aeebf13df042522135741",
+    "foundation/tests/halal/fixtures/record.ts": "67d0247f8ae8eea1e4a9666219d06a95edc59062",
+    "foundation/tests/halal/fixtures/rulings.ts": "3410d67a2c0414dff2337869c069b48278f1534e",
+    "foundation/tests/halal/fixtures/vanishing.ts": "c7cdf3111aedf1762ed3a4d02da6b44701c3f510",
+    "foundation/tests/halal/fixtures/watch.ts": "a4c7e299427bdec8b68f6e259cf2a190f92e6f17",
     "foundation/tests/identity/fixtures/the-baseline.ts": "d5ae08a02ba6c9977b161938f0cdfb677ad05222",
-    "foundation/tests/identity/fixtures/the-decision.ts": "0fbe135a46509f53ca69cb8c8bc486b56779f393",
+    "foundation/tests/identity/fixtures/the-decision.ts": "33686272a4b1eaafd21546508115ad4557eaab61",
     "foundation/tests/identity/fixtures/the-platform.ts": "6b707a4b0bf15ab627fcf8515abf6487a84be696",
-    "foundation/tests/identity/fixtures/the-start-up-list.ts": "ad01e83b145e1133dcb0af4b6a031f34b27c1965",
+    "foundation/tests/identity/fixtures/the-start-up-list.ts": "07041b26be3f6225d826786bf04106d84e523ef3",
     "foundation/tests/identity/fixtures/the-topic-clients.ts": "e12589ba9fbe70353021e15c11a832bd43a7760b",
     "foundation/tests/law/fixtures/evidence.ts": "3aea214122c238534cd59851c29cda5a0ddab201",
-    "foundation/tests/law/fixtures/moves.ts": "7e30f190dd6dd77e34efb3a783b6b199fb5796dc",
+    "foundation/tests/law/fixtures/moves.ts": "fff81537363238a1437e65cd3d33f14ece11ecf5",
+    "foundation/tests/law/fixtures/offer.ts": "e832719f6f4680a2129cab33366d3306d5862cf4",
     "foundation/tests/law/fixtures/owner-run.ts": "30c5c9ecaf5419896193b3e83a295e0d15012692",
-    "foundation/tests/law/fixtures/screen.ts": "1368a29ea0a9385038362e34363adf1ce1f808f3",
+    "foundation/tests/law/fixtures/screen.ts": "b9312df8591ee9da865a589462276de26fb11048",
     "foundation/tests/law/fixtures/source.ts": "ba20dd8ec1805f2c6a76ccfef83c0d4e2cde8a99",
     "foundation/tests/law/fixtures/work.ts": "ed9a69f2b4ea5c0d9a3a5645a1424edd3d722402",
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
@@ -95,7 +138,7 @@
     "foundation/tests/memory/fixtures/reading.ts": "69650dd9520a51f96d35fc4c8430d075c7f7a671",
     "foundation/tests/memory/fixtures/samples.ts": "b879692aac93227532af2bf696b619a698b7fe88",
     "foundation/tests/memory/fixtures/source.ts": "ac2609350c233e7b91b56d8b577a98a0b935e398",
-    "foundation/tests/package.json": "60171635e923ac152bf2182d3814e56500ed0e11",
+    "foundation/tests/package.json": "beeaae77c7c47ecc84b5b3889f998f5e3b9a0711",
     "foundation/tests/passes/fixtures/a-role-of-its-own.ts": "3673c52e2de5c87fe6d759db26b0b309abf0c843",
     "foundation/tests/passes/fixtures/looking-at-os.ts": "f0b4d4a6fd1de625ffdf6a8235fb2a9d5605ff5a",
     "foundation/tests/passes/fixtures/outcomes.ts": "05805276464a4be0d15a1db3a24c2bcd40e37602",
@@ -111,9 +154,10 @@
     "foundation/tests/roles/fixtures/the-run.ts": "365a3c6d83e4ac1b302d43ff520784a410e55132",
     "foundation/tests/runs/fixtures/explanation.ts": "3f5c84f0688ca36684da6bb501514cc2e5477da7",
     "foundation/tests/runs/fixtures/instance.ts": "155ad88cb0d6cf02dac06962f8161fbea48690d5",
+    "foundation/tests/runs/fixtures/offer.ts": "68ad87c7eca81800c073836def741406673e728a",
     "foundation/tests/runs/fixtures/source.ts": "d833ebfa1da8b2a61debde5a05c9e5c3abc404f5",
-    "foundation/tests/runs/fixtures/stage.ts": "a62850335b1a230fbdde64ed0bebc64695f8b91c",
-    "foundation/tests/separation/expected/real.separation.txt": "4f6384b2ddc6f07b7e8683df30ea2f7240681ae8",
+    "foundation/tests/runs/fixtures/stage.ts": "3485265be6bb416bdf5a11e5217eaf46679b199e",
+    "foundation/tests/separation/expected/real.separation.txt": "27651e597da7b855176f4de8647ac6931327381b",
     "foundation/tests/separation/fixtures/attempts-catalogue.ts": "c5101873e1d89412a228ea2fe90c15f6175e2682",
     "foundation/tests/separation/fixtures/attempts-cells.ts": "8e0074a29139d69404fa66ae7ee81d65185a45b3",
     "foundation/tests/separation/fixtures/attempts-classes.ts": "032db1d9ed00eaaeb739952c10c3af771ad04cbd",
@@ -129,24 +173,24 @@
     "foundation/tests/shape/fixtures/the-owners-acts.ts": "7f362e7dfa51195be6f21855b00245a56e38779a",
     "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
     "foundation/tests/shape/fixtures/the-shape.ts": "b086471f67eb4fea79c222bb06638e2334ad909a",
-    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "340bdc53f767bd2d26ee4067d3900fd4f8144448",
-    "foundation/tests/snapshot/expected/real.snapshot.txt": "c7808306c040011fdc96dc8202d7cb2d2962eb79",
-    "foundation/tests/snapshot/fixtures/changes.ts": "e3328718f1c8fa75f78661e92fac0b93e5287fdf",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "b16d68452ccb9dfb21fba3c01a919c93d43431ff",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "b13e6d005be726156d1c7b1a32c3796af232bb8f",
+    "foundation/tests/snapshot/fixtures/changes.ts": "57dc9519110afa304afd9480d755580a0ca03ee3",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "9d9247832bc5791f22dc09c8deccd9c48b096f56",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "27916d28a3705900fa22573e88de1e800d0b0e30",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/tells/cases/a-burst.ts": "ada969be74ab6f6beafd0de6baa6e20e74b92721",
     "foundation/tests/tells/cases/a-failed-send-committed.ts": "0f1fda065c9a26642882d6f1fb51d0a4fe67cff8",
     "foundation/tests/tells/cases/a-send-that-fails.ts": "beb90970578a9d6b21e7187749448f14044d8897",
     "foundation/tests/tells/cases/a-stand-in-sender.ts": "65a39ba588a986acb771e59d995c83adb9a6ba84",
-    "foundation/tests/tells/cases/a-word-an-event-names.ts": "4f5ea20e6d2685c96c7c6d13fabfec29b907c242",
+    "foundation/tests/tells/cases/a-word-an-event-names.ts": "5b3882bda80adae3d884747074ce7a20dcc60690",
     "foundation/tests/tells/cases/an-events-rules.ts": "235aab6f03fd1e1abf45b939e26e2f4087a55cd3",
     "foundation/tests/tells/cases/delivery.ts": "5c04999800f06d68d1bbee357f6c1e101d88efb0",
     "foundation/tests/tells/cases/nobody-but-the-owner.ts": "00d7ba15b79123af2dd75ae8911aca6bbd43d1e8",
-    "foundation/tests/tells/cases/the-catalogue.ts": "8d6415aac7a8b8691af0433829bb5b344ca508d6",
-    "foundation/tests/tells/cases/the-log-kept.ts": "bb5bdf70e6c1ff163ccf104b4b4606046b178c49",
-    "foundation/tests/tells/cases/the-triggers.ts": "f49e63a13457599ec4bb93d48354b7c6ec592209",
+    "foundation/tests/tells/cases/the-catalogue.ts": "f4442e155c18ae8d680f8c33bd26eeb97e5ee915",
+    "foundation/tests/tells/cases/the-log-kept.ts": "68230a4b44e8972096e5c5919271124405987889",
+    "foundation/tests/tells/cases/the-triggers.ts": "c316aeefcdbfc349bc6395b562c701225a36a6bf",
     "foundation/tests/tells/cases/the-writer.ts": "bdfd6032ac5b06f1f7e613afb0e5221934ca8c0e",
     "foundation/tests/tells/cases/what-the-owner-can-still-do.ts": "780d70096fa1b5989aa7c12389704bad9df4ca87",
     "foundation/tests/tells/fixtures/at-file-16/event_types.json": "4cf9dbc325acb6cdd0b5dc3c8f67c8d7ffa7e127",
@@ -169,23 +213,38 @@
     "foundation/tests/tells/fixtures/at-file-20/job_transition.sql": "716c751b60911e99b66843fcf8f199684d410fb9",
     "foundation/tests/tells/fixtures/at-file-20/needs_sweep.sql": "e5a23cf43842516a6564eabcde88593da233e6a3",
     "foundation/tests/tells/fixtures/at-file-20/part_transition.sql": "88ac552ed7ee4f5de78e16ac398bd0058f07db02",
-    "foundation/tests/tells/fixtures/before-memory.ts": "688af85a67ba1549c3623dd9cc9f529c4bfcd62f",
+    "foundation/tests/tells/fixtures/at-file-21/call_start.sql": "481806523ce5a0e512b03b540b3184f40ec8e13d",
+    "foundation/tests/tells/fixtures/at-file-21/desk_headlines.sql": "cf42b00506c4deee9a351e76a5f4a9c504e41db6",
+    "foundation/tests/tells/fixtures/at-file-21/desk_open.sql": "f2d129ff49d7a43d3fa67bea7357f4cf49fc5f5d",
+    "foundation/tests/tells/fixtures/at-file-21/desk_read.sql": "888020b0c18ba0e7c4a6cdddac8ce8920fa7d487",
+    "foundation/tests/tells/fixtures/at-file-21/desk_write.sql": "3bfe119487a60cbff41a54272d52f02d9d5c2f4d",
+    "foundation/tests/tells/fixtures/at-file-21/event_types.json": "377ba212e6e456339666cd93c5e6c13d0ca789a5",
+    "foundation/tests/tells/fixtures/at-file-21/fn_answers.sql": "defd20e9b16fd2c19ff9bf6b278a82e6ca7f2c2f",
+    "foundation/tests/tells/fixtures/at-file-21/fn_desk_write.sql": "69deaee178446b0f2b60df3484574b5504fd4dcd",
+    "foundation/tests/tells/fixtures/at-file-21/fn_part_open.sql": "a20f7c8e6c9b181bd0de82f6f5877ce1eb8cf00a",
+    "foundation/tests/tells/fixtures/at-file-21/fn_run_over.sql": "248b885f6d7c38b08a07876e6e16c7e513143b6c",
+    "foundation/tests/tells/fixtures/at-file-21/job_transition.sql": "c1e930f559db29f30b9902071aed936e14420caf",
+    "foundation/tests/tells/fixtures/at-file-21/needs_sweep.sql": "61baabedd27b65817014b04a2a1b07ef016709e1",
+    "foundation/tests/tells/fixtures/at-file-21/part_transition.sql": "d25471f3f4e95174419af067766cf486211b302c",
+    "foundation/tests/tells/fixtures/at-file-21/screen_decide.sql": "297140f287bb8a5651a3dc7a78dc88594d5bc5f8",
+    "foundation/tests/tells/fixtures/before-memory.ts": "bca5bf7bab694d2905fa51b5424919b2981f3151",
     "foundation/tests/tells/fixtures/memory-at-delivery.ts": "cc00c8308faccac2ab11de9e5cf7fad83c8b81bd",
     "foundation/tests/tells/fixtures/reading-a-function-file.ts": "3bb6ec6862459e4c7b02ac764af883b22eeccd46",
-    "foundation/tests/tells/fixtures/the-catalogue.ts": "9420040a3a7d962249c8d441e23aaf180a542441",
-    "foundation/tests/tells/fixtures/the-function-files.ts": "5af6a21c452d1c0da385d6577f570e1ebc4365a2",
+    "foundation/tests/tells/fixtures/the-catalogue.ts": "edc1e414d61893330f0b61fb6887d3f1024e881e",
+    "foundation/tests/tells/fixtures/the-function-files.ts": "0f051496b6844493ae5f431e9832a7e6ed6847f6",
     "foundation/tests/tells/fixtures/the-keeper.ts": "88a81c6b1a92d2f7a5b5412a078440fed38f5f60",
     "foundation/tests/tells/fixtures/the-looks.ts": "92766f5d124e553219798e7e2054af36229ed853",
     "foundation/tests/tells/fixtures/the-root.ts": "bdce158fbe3d24d16f67a436f2a9fb63c13fd996",
     "foundation/tests/tells/fixtures/the-rows.ts": "5d98e49cbd66f4d72d9961387fa7619b8b5cd6ac",
-    "foundation/tests/tells/fixtures/the-upgrade.ts": "522b3e51ea8311adf5adfad4e839b5b4dfa3f14e",
+    "foundation/tests/tells/fixtures/the-upgrade.ts": "dae55ad2516d99e83462371355ea1b623ec3d713",
     "foundation/tests/tells/fixtures/the-writer.ts": "c7ddf76c9cbd8a0b1e8d23ca22844c56154dd15d",
     "foundation/tests/tells/the-birth-over-file-nineteen-on-a-fresh-instance.test.ts": "a5460054b65764987e3efc822308eb1e3c389dfd",
     "foundation/tests/tells/the-claim-over-file-sixteen-on-a-fresh-instance.test.ts": "7fed93c501abb098c36891ca4e7dc815bbeac18a",
     "foundation/tests/tells/the-desk-over-file-seventeen-on-a-fresh-instance.test.ts": "822fc1d75f8ee742ec50076eb7022ef45b4edfe7",
-    "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts": "259248684434cc1c503953563d662081a20e518e",
+    "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts": "d01a4f7bce90d59c30eaed74ca3e295e0b639bc7",
     "foundation/tests/tells/the-memory-over-file-eighteen-on-a-fresh-instance.test.ts": "246855a8f7f63b0189d45b5de994c06bc79a592e",
     "foundation/tests/tells/the-screen-over-file-twenty-on-a-fresh-instance.test.ts": "69b4a2b8fdf9c4142857617a2f3baf2eaf33e018",
+    "foundation/tests/tells/the-versions-over-file-twenty-one-on-a-fresh-instance.test.ts": "a90b598df4f22606452c150f8d91ba06547d85f6",
     "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts": "c2611ac898549ab538c78d32a6efb2c26d0c65b1",
     "foundation/tests/tells/what-the-system-tells-on-a-fresh-instance.test.ts": "c89c200c9887af00af01e8f1e6830337e57db42e",
     "foundation/tests/tells/without-the-bench.test.ts": "fe456bc0079c4ef48270da68f623954b16404103",
@@ -211,10 +270,10 @@
     "foundation/tests/workers/cases/what-stays-open.ts": "7653f7579e0a51e8160c614ab228b4e29aa14f92",
     "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "2d46fcfbff529c48d3c1c88f6030c200b24f9ddd",
     "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
-    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "157cf0a69fd72b488cb12b2240d08dc3f065974b",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "7489d287fdd491091833961d57903122e614b0ea",
     "foundation/tests/workers/fixtures/the-workers.ts": "0b7262594868079374ec47253bcc67c2099c6ba0",
-    "foundation/tsconfig.json": "95be71638e76a8fff7576bf542c2b3478b86bf92",
-    "pnpm-lock.yaml": "a2f13f80bc92800f36bb95c3e9e21afa90d247ff",
+    "foundation/tsconfig.json": "bab3eb217545ff0d2b49e82746951158f235547e",
+    "pnpm-lock.yaml": "6ae54126e05852bd73b4b6203c765b89915b2fa0",
     "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
   },
   "scripts": {
@@ -496,15 +555,15 @@
     {
       "file": "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 20 — files 16 through 21 over committed events and alerts at file 15"
+        "piece 20 — files 16 through 22 over committed events and alerts at file 15"
       ],
-      "name": "M upgrade over rows — two committed events, one with a client, and both alerts survive CHAIN_GREEN applied=6 standing=21 functions=51 reference=5, job, part and run absent, own derived, one new signature",
+      "name": "M upgrade over rows — two committed events, one with a client, and both alerts survive CHAIN_GREEN applied=7 standing=22 functions=62 reference=5, job, part and run absent, own derived, one new signature",
       "count": 1
     },
     {
       "file": "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 20 — files 16 through 21 over committed events and alerts at file 15"
+        "piece 20 — files 16 through 22 over committed events and alerts at file 15"
       ],
       "name": "T4.3 at file 15 the catalogue is empty and equal to its file — CHAIN_GREEN applied=15 standing=15 reference=4. A word written inside a transaction appears and rolls back",
       "count": 1
@@ -512,7 +571,7 @@
     {
       "file": "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 20 — files 16 through 21 over committed events and alerts at file 15"
+        "piece 20 — files 16 through 22 over committed events and alerts at file 15"
       ],
       "name": "down → INSTANCE_DOWN",
       "count": 1
@@ -520,7 +579,7 @@
     {
       "file": "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 20 — files 16 through 21 over committed events and alerts at file 15"
+        "piece 20 — files 16 through 22 over committed events and alerts at file 15"
       ],
       "name": "fresh makes an instance: INSTANCE_UP, listed",
       "count": 1
@@ -563,6 +622,38 @@
         "piece 25 — screen over an ended job at file 20"
       ],
       "name": "fresh instance, file 20 with its own doors and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/tells/the-versions-over-file-twenty-one-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — versions over a live desk at file 21"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/tells/the-versions-over-file-twenty-one-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — versions over a live desk at file 21"
+      ],
+      "name": "M A new client order after 0022 receives its own card and both first specs",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/tells/the-versions-over-file-twenty-one-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — versions over a live desk at file 21"
+      ],
+      "name": "M Keep an ordered input and an open tool call, then use both widened doors",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/tells/the-versions-over-file-twenty-one-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — versions over a live desk at file 21"
+      ],
+      "name": "fresh instance, file 21 with its own doors and four logins",
       "count": 1
     },
     {
@@ -642,7 +733,7 @@
       "suite": [
         "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
-      "name": "T4.3 after a clean build the catalogue is equal to its file: db/reference/event_types.json has the thirteen words of the law, the three of memory, the two of birth and the four of screening, none taken by the form case, and os.event_types has exactly those rows in byte order. The instrument: in a transaction rolled back, a word written — the same reading finds it",
+      "name": "T4.3 after a clean build the catalogue is equal to its file: db/reference/event_types.json has the thirteen words of the law, the three of memory, the two of birth, the four of screening and the seven of artifacts, none taken by the form case, and os.event_types has exactly those rows in byte order. The instrument: in a transaction rolled back, a word written — the same reading finds it",
       "count": 1
     },
     {
@@ -738,7 +829,7 @@
       "suite": [
         "piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him"
       ],
-      "name": "T4.3 a word an event names cannot leave: an event naming t4.happened committed by the writer; chain up of the real root — whose event_types.json omits both test words — → FAILED reference/event_types.json update or delete on table \"event_types\" violates foreign key constraint \"events_type_fkey\" on table \"events\", then CHAIN_RED reference-failed applied=0, exit 1; os.event_types, read whole, as it was — the twenty-two file words, t4.happened and t4.never_named, which no event names and the failed pass did not take either; the event read back as it was written",
+      "name": "T4.3 a word an event names cannot leave: an event naming t4.happened committed by the writer; chain up of the real root — whose event_types.json omits both test words — → FAILED reference/event_types.json update or delete on table \"event_types\" violates foreign key constraint \"events_type_fkey\" on table \"events\", then CHAIN_RED reference-failed applied=0, exit 1; os.event_types, read whole, as it was — the twenty-nine file words, t4.happened and t4.never_named, which no event names and the failed pass did not take either; the event read back as it was written",
       "count": 1
     },
     {

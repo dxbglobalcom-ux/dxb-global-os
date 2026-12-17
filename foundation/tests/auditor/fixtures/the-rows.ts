@@ -20,12 +20,13 @@
 // homed in that department, a job type the seat role owns, the type's first book without needs; a
 // maker, and a model of it in testing, which needs no tier. The principal planted above is a human and names no
 // agent. Taken out in the keys' reverse order, in the same transaction as the rest.
-// A kept row is never committed (§5 M). The job, parts, dependency, event, word, alert, engine, run, attempt, call,
-// desk entries, input, desk read, memory proposal, decision, entry and memory read are planted and read
+// A kept row is never committed (§5 M). The job, parts, dependency, event, word, alert, engine, runs, attempt, call,
+// desk entries, inputs, desk read, memory proposal, decision, entry and memory read are planted and read
 // in the rollback-only transaction in the-kept-rows.ts while their parents here stand. The reference pass
 // already populated memory_kinds. Piece 24 keeps book_tools, so the rollback also covers the version
 // signed with its need, the contact's principal, deal, source, birth, type parts and dependency.
 // The same transaction signs a ruling with its term, plants the run’s question and records the answer.
+// It also offers two versions and keeps a check, a choice, an approval and a verdict.
 import type { Client } from "pg";
 import { DatabaseError } from "pg";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";

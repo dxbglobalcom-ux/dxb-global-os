@@ -1,3 +1,4 @@
+import { prepareChoice } from "../fixtures/offer.ts";
 import { expect } from "vitest";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { claim, deny, job, move, needs, one, part, ready, scalar, snapshot, stage, take, type Stage } from "../fixtures/stage.ts";
@@ -179,13 +180,20 @@ export function law(test: Step) {
   }));
 
   test("W A worker can finish while the job waits, its failure blocks without an alert", LOOK_MS, () => stage(async (w) => {
-    const row = await ready(w);
+    const parent = await job(w, { owner_id: w.worker });
+    await move(w, "job", parent, "routed");
+    const row = await ready(w, parent);
     const child = await part(w, row.job);
     const leaf = await part(w, row.job);
     await needs(w, row.job, child, row.part);
     await needs(w, row.job, leaf, child);
     const run = await take(w, row.part);
-    await move(w, "job", row.job, "waiting");
+    const ask = await prepareChoice(w, row.job);
+    await wakes(w, 0, ask);
+    const before = await alerts(w);
+    expect(before).toHaveLength(1);
+    expect(await one(w.reader, "select type from os.events where id=$1", [before[0].event_id]))
+      .toEqual({ type: "choice.asked" });
     await wakes(w, 0, async () => {
       expect(await scalar(w.engine, "run_end", run, "failed")).toBe("failed");
     });
@@ -195,7 +203,7 @@ export function law(test: Step) {
       { type: "part.blocked", part_id: child, run_id: run, actor_id: w.worker },
       { type: "part.blocked", part_id: leaf, run_id: run, actor_id: w.worker },
     ]);
-    expect(await alerts(w)).toEqual([]);
+    expect(await alerts(w)).toEqual(before);
   }));
 
   test("W Three readies wake once at commit, never on rollback, route and resume wake, claim does not", LOOK_MS, () => stage(async (w) => {

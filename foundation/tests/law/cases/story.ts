@@ -1,3 +1,6 @@
+import { expect } from "vitest";
+import { one, scalar } from "../../runs/fixtures/stage.ts";
+import { finishDesigns, question } from "../fixtures/offer.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { jobMove, partMove, reachJob, reachPart, twoLosses } from "../fixtures/moves.ts";
 import { screen } from "../fixtures/screen.ts";
@@ -19,11 +22,16 @@ export function story(test: Step) {
       await reachPart(w, design, "working");
       designs.push(design);
     }
-    for (const design of designs) await partMove(w, design, "working", "done");
-    await jobMove(w, id, "working", "waiting", "choice");
+    const versions = await finishDesigns(w, designs);
+    const choose = await question(w, id, "choice", versions);
+    const gate = await choose();
     await jobMove(w, id, "waiting", "working");
     const merge = await part(w, id);
-    for (const design of designs) await needs(w, id, merge, design);
+    for (const source of [...designs, gate]) await needs(w, id, merge, source);
+    const spec = await scalar(w.owner, "fn_desk_write", id, null, null, w.giver, w.id(), "spec", merge,
+      "Merge", "Build on the chosen design", null, false, [null], [null], ["Chosen design"], [versions[0]]);
+    expect(await one(w.reader, "select entry,artifact from os.desk_inputs where job_id=$1 and spec=$2", [id, spec]))
+      .toEqual({ entry: null, artifact: versions[0] });
     await reachPart(w, merge, "done");
     const check = await part(w, id, { kind: "check", origin: "class", rule: "delivery.check" });
     await needs(w, id, check, merge);

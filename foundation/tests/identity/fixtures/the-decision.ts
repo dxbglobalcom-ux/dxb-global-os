@@ -19,4 +19,14 @@ const answerProbe = ({ bearer, apikey, headers }: Caller): Request => ({
   body: { screening: null, allow: true, words: null },
 });
 
-export const writeProbes = [decisionProbe, rulingProbe, answerProbe] as const;
+const choiceProbe = ({ bearer, apikey, headers }: Caller): Request => ({
+  method: "POST", path: "/rest/v1/rpc/choice_decide", bearer, apikey, headers,
+  body: { ask: null, picked: 1, words: null },
+});
+
+const verdictProbe = ({ bearer, apikey, headers }: Caller): Request => ({
+  method: "POST", path: "/rest/v1/rpc/verdict_write", bearer, apikey, headers,
+  body: { request: null, job: null, artifact: 1, level: null, words: "Ziv" },
+});
+
+export const writeProbes = [decisionProbe, rulingProbe, answerProbe, choiceProbe, verdictProbe] as const;

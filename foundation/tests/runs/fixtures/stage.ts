@@ -42,7 +42,9 @@ export const sweep = (w: Stage, session = w.engine) => one(session, ...call("eng
 
 export async function move(w: Stage, family: "job" | "part", id: string, to: string,
   run: string | null = null, session = w.owner) {
-  const event = family === "job" ? await scalar(session, "job_transition", id, to, w.actor, to === "waiting" ? "choice" : null, run)
+  // Status-only roads include routed → waiting. Release is the quiet
+  // wait legal from there. Choice and approval start with artifact_ask.
+  const event = family === "job" ? await scalar(session, "job_transition", id, to, w.actor, to === "waiting" ? "release" : null, run)
     : await scalar(session, "part_transition", id, to, w.actor, run);
   expect(event).toMatch(/^[1-9]\d*$/);
   return event;

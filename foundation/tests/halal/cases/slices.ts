@@ -58,8 +58,8 @@ function bodies(test: Step) {
       a = await allow(w, s, "Ziv torva", "Quell");
     });
     expect(a).not.toBe("2024-01-01T00:00:00.000000Z");
-    const first = `{"answers" : [{"about" : "Ziv torva", "rulings" : ["feln"], "words" : "Quell", "at" : "${a}"}], "more" : 0}`;
-    expect(first).toHaveLength(130);
+    const first = `{"answers" : [{"of" : "screen", "about" : "Ziv torva", "words" : "Quell", "at" : "${a}", "rulings" : ["feln"]}], "more" : 0}`;
+    expect(first).toHaveLength(147);
     expect(await current(w, s.job, 6, null, "Answered by the CEO: 1")).toBe(first);
     await visible(w, s, 6, "Answered by the CEO: 1", first);
     await done(w, s);
@@ -71,8 +71,8 @@ function bodies(test: Step) {
     const body = await current(w, s.job, 7, 6, headline);
     // The contract fixes the object fields, but does not choose between
     // json_agg and an array for the separator between two answer objects.
-    const expected = `{"answers" : [{"about" : "Qem", "rulings" : [], "words" : null, "at" : "${b}"}, {"about" : "Ziv torva", "rulings" : ["feln"], "words" : "Quell", "at" : "${a}"}], "more" : 0}`;
-    expect(expected).toHaveLength(219);
+    const expected = `{"answers" : [{"of" : "screen", "about" : "Qem", "words" : null, "at" : "${b}", "rulings" : []}, {"of" : "screen", "about" : "Ziv torva", "words" : "Quell", "at" : "${a}", "rulings" : ["feln"]}], "more" : 0}`;
+    expect(expected).toHaveLength(253);
     expect(body.replace("},{", "}, {")).toBe(expected);
     await visible(w, next, 7, headline, body);
     await done(w, next);
@@ -94,14 +94,14 @@ function bodies(test: Step) {
       if (n > 1) s = await again(w, s);
       const about = String(n) + (n <= 2 ? "Ziv" : "Ö".repeat(299));
       const words = n <= 2 ? "Qem" : String(n) + "🌐".repeat(999);
-      answers.unshift({ about, words, rulings: ["noru"], at: await allow(w, s, about, words) });
+      answers.unshift({ of: "screen", about, words, rulings: ["noru"], at: await allow(w, s, about, words) });
       await done(w, s);
       await resumed(w, s.job);
     }
     const headline = "Answered by the CEO: 8";
     const body = await current(w, s.job, 13, 12, headline);
-    // Six long answers need at least 8,361 characters. Skipping the sixth
-    // would fit both short answers in at most 7,170, even with spaced commas.
+    // Six long answers need at least 8,463 characters. Skipping the sixth
+    // would fit both short answers in at most 7,289, even with spaced commas.
     expect(JSON.parse(body)).toEqual({ answers: answers.slice(0, 5), more: 3 });
     await visible(w, await master(w, s.job), 13, headline, body);
   });
@@ -110,13 +110,13 @@ function bodies(test: Step) {
     worker(test, "A26 The two-answer limit in characters / " + (fits ? "fits" : "over"), async w => {
       const key = fits ? "zuva" : "vuza";
       const first = await seated(w, key);
-      const older = { about: "T".repeat(300), words: "V" + "\x01".repeat(999), rulings: [key] };
+      const older = { of: "screen", about: "T".repeat(300), words: "V" + "\x01".repeat(999), rulings: [key] };
       const a = await allow(w, first, older.about, older.words);
       await done(w, first);
       await resumed(w, first.job);
       const next = await again(w, first);
-      const newer = { about: "L".repeat(300), rulings: [key],
-        words: "\x01".repeat(39) + '"'.repeat(fits ? 4 : 6) + "Ö".repeat(fits ? 957 : 955) };
+      const newer = { of: "screen", about: "L".repeat(300), rulings: [key],
+        words: "\x01".repeat(33) + '"'.repeat(fits ? 0 : 2) + "Ö".repeat(fits ? 967 : 965) };
       const b = await allow(w, next, newer.about, newer.words);
       const body = await current(w, next.job, 7, 6, "Answered by the CEO: 2");
       // Compact or spaced array commas give 7,999 or 8,000 characters
@@ -145,7 +145,7 @@ function bodies(test: Step) {
     const headline = "Answered by the CEO: 1";
     for (const [reader, words] of [[left, "Rin"], [right, "Vule"]] as const) {
       const body = await current(w, reader.job, 6, null, headline);
-      expect(JSON.parse(body)).toEqual({ answers: [{ about: "Plexa", words, rulings: ["xorva"], at: expect.any(String) }], more: 0 });
+      expect(JSON.parse(body)).toEqual({ answers: [{ of: "screen", about: "Plexa", words, rulings: ["xorva"], at: expect.any(String) }], more: 0 });
       await visible(w, reader, 6, headline, body);
     }
   });
@@ -161,7 +161,7 @@ export function slices(test: Step) {
     const headline = "Answered by the CEO: 1";
     const body = await current(w, s.job, 6, null, headline);
     expect(JSON.parse(body)).toEqual({ answers: [
-      { about: "Jiv", words: "Pexo", rulings: ["vex-a", "vex0"], at },
+      { of: "screen", about: "Jiv", words: "Pexo", rulings: ["vex-a", "vex0"], at },
     ], more: 0 });
     await visible(w, s, 6, headline, body);
   });
@@ -259,7 +259,7 @@ export function slices(test: Step) {
     const headline = "Answered by the CEO: 1";
     const body = await current(w, job, 6, null, headline, "oversized");
     expect(JSON.parse(body)).toEqual({ answers: [
-      { about: "Jiv", words, rulings: keys, at: first },
+      { of: "screen", about: "Jiv", words, rulings: keys, at: first },
     ], more: 0 });
     expect(await open(w, s, 6, 6)).toMatchObject({ headline, body });
     expect((await read(w, s, 6, 400_000))[1]).toMatchObject({ section: "answer", entry: 6, body, whole: true });
@@ -271,7 +271,7 @@ export function slices(test: Step) {
     const reading = await one(w.engine, ...call("rulings_read", fresh.run));
     const when = await allow(w, { ...fresh, at: reading.ruling_at }, "Kiva", words);
     const next = await current(w, job, 7, 6, "Answered by the CEO: 2");
-    expect(JSON.parse(next)).toEqual({ answers: [{ about: "Kiva", words, rulings: [keys[0]], at: when }], more: 1 });
+    expect(JSON.parse(next)).toEqual({ answers: [{ of: "screen", about: "Kiva", words, rulings: [keys[0]], at: when }], more: 1 });
     expect(await open(w, fresh, 7, 6)).toMatchObject({ body, replaced_by: 7 });
   });
 }

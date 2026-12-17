@@ -2,7 +2,7 @@ import { expect } from "vitest";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import type { Step } from "../../roles/fixtures/the-run.ts";
 import { asTheInstaller, asTheOwner } from "../../snapshot/fixtures/changes.ts";
-import { THE_ACTOR_DOOR, THE_BROADCAST_DOOR, THE_CEO_DOOR, THE_GUARDS, THE_LOOK_DOOR, THE_DESK_DOORS, THE_BIRTH_DOORS, THE_SCREEN_DOORS, THE_MEMORY_DOORS, THE_REAL_CHAINS_DOOR, THE_RUN_DOORS, THE_TRANSITIONS, THE_WRITER_DOOR } from "../../snapshot/fixtures/the-chains.ts";
+import { THE_ACTOR_DOOR, THE_BROADCAST_DOOR, THE_CEO_DOOR, THE_GUARDS, THE_LOOK_DOOR, THE_DESK_DOORS, THE_BIRTH_DOORS, THE_ARTIFACT_DOORS, THE_SCREEN_DOORS, THE_MEMORY_DOORS, THE_REAL_CHAINS_DOOR, THE_RUN_DOORS, THE_TRANSITIONS, THE_WRITER_DOOR } from "../../snapshot/fixtures/the-chains.ts";
 import { rolledBack } from "../fixtures/attempts-forms.ts";
 import { COMMAND_MS, realText } from "../fixtures/text-check.ts";
 import { grantOf, linesOfKind } from "../fixtures/text-form.ts";
@@ -34,22 +34,22 @@ const routinesAsALineSpells = (): Promise<[string, boolean][]> =>
   );
 
 // Each EXECUTE that crosses from os to authenticated names its own definer, once.
-const HIS_DOORS = [THE_CEO_DOOR, "os.memory_decide(uuid,boolean,text)", "os.ruling_write(text,integer,text,text,boolean,boolean,text[],text[])", "os.screen_decide(uuid,boolean,text)"];
+const HIS_DOORS = ["os.choice_decide(uuid,integer,text)", THE_CEO_DOOR, "os.memory_decide(uuid,boolean,text)", "os.ruling_write(text,integer,text,text,boolean,boolean,text[],text[])", "os.screen_decide(uuid,boolean,text)", "os.verdict_write(uuid,uuid,integer,text,text)"];
 export function theRealDefinerLines(step: Step): void {
-  step("C3 (piece 7b §9.1) among the 57 SECURITY DEFINER routines — forty-six doors, five guards and six platform routines — the 88 routines named by grant lines include exactly four definers, os.fn_is_ceo(), os.memory_decide, os.ruling_write and os.screen_decide, each executable by authenticated and each with one definer line", COMMAND_MS, async () => {
+  step("C3 (piece 7b §9.1) among the 68 SECURITY DEFINER routines — fifty-seven doors, five guards and six platform routines — the 90 routines named by grant lines include exactly six definers, os.fn_is_ceo(), os.memory_decide, os.ruling_write, os.screen_decide, os.choice_decide and os.verdict_write, each executable by authenticated and each with one definer line", COMMAND_MS, async () => {
     const grants = linesOfKind(realText(), "grant").flatMap((line) => grantOf(line) ?? []);
     const named = new Set(grants.filter((grant) => grant.kind === "function").map((grant) => grant.object));
-    expect(named.size).toBe(88);
+    expect(named.size).toBe(90);
     const routines = await routinesAsALineSpells();
     const spelled = new Set(routines.map(([routine]) => routine));
     expect([...named].filter((routine) => !spelled.has(routine))).toEqual([]);
     const definers = routines.filter(([, definer]) => definer).map(([routine]) => routine);
-    expect(definers.length).toBe(57);
+    expect(definers.length).toBe(68);
     expect(definers).toContain(THE_REAL_CHAINS_DOOR);
     expect(definers).toContain(THE_BROADCAST_DOOR);
     expect(definers).toContain(THE_ACTOR_DOOR);
     expect(definers).toContain(THE_CEO_DOOR);
-    for (const routine of [THE_WRITER_DOOR, THE_LOOK_DOOR, ...THE_TRANSITIONS, ...THE_DESK_DOORS, ...THE_BIRTH_DOORS, ...THE_SCREEN_DOORS, ...THE_MEMORY_DOORS, ...THE_RUN_DOORS, ...THE_GUARDS]) expect(definers, routine).toContain(routine);
+    for (const routine of [THE_WRITER_DOOR, THE_LOOK_DOOR, ...THE_TRANSITIONS, ...THE_DESK_DOORS, ...THE_BIRTH_DOORS, ...THE_ARTIFACT_DOORS, ...THE_SCREEN_DOORS, ...THE_MEMORY_DOORS, ...THE_RUN_DOORS, ...THE_GUARDS]) expect(definers, routine).toContain(routine);
     expect(definers.filter((routine) => named.has(routine)).sort()).toEqual(HIS_DOORS);
     for (const door of HIS_DOORS) {
       expect(grants.filter((grant) => grant.kind === "function" && grant.object === door).map((grant) => grant.grantee), door).toEqual(["authenticated"]);

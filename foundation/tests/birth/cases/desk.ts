@@ -10,7 +10,7 @@ import { born, deal, mail, order, own, unchanged, type Scene } from "../fixtures
 const dated = '{"output" : "Ship", "done" : "Delivered", "measure" : "Receipt", "value" : "normal", "due" : "2027-03-01T06:30:15.987654Z", "budget" : "€10", "assumptions" : ["A","B"]}'; // 168
 const due = "2027-03-01T12:15:15.987654+05:45";
 
-async function firstEntries(w: Scene, job: string, client: boolean, text: string, words: string, deadline: string | null = null) {
+export async function firstEntries(w: Scene, job: string, client: boolean, text: string, words: string, deadline: string | null = null) {
   const id = await onlyPart(w, job);
   const entries = await w.reader.query(`select number, kind, headline, body, part_id, run_id, from_part_id, replaces, closes
     from os.desk_entries where job_id=$1 order by number`, [job]);

@@ -11,6 +11,7 @@ const references = [
   "desk_entries_replaces_part_fkey (job_id, part_id, replaces) REFERENCES os.desk_entries(job_id, part_id, number)",
   "desk_inputs_spec_fkey (job_id, spec) REFERENCES os.desk_entries(job_id, number)",
   "desk_inputs_entry_fkey (job_id, entry) REFERENCES os.desk_entries(job_id, number)",
+  "desk_inputs_artifact_fkey (job_id, artifact) REFERENCES os.artifacts(job_id, number)",
   "desk_reads_run_fkey (job_id, part_id, run_id) REFERENCES os.runs(job_id, part_id, id)",
   "desk_reads_entry_fkey (job_id, entry) REFERENCES os.desk_entries(job_id, number)",
 ];
@@ -24,6 +25,7 @@ const keys = [
   "desk_entries_part_line_key UNIQUE (job_id, part_id, number)",
   "desk_inputs PRIMARY KEY (job_id, spec, number)",
   "desk_inputs_once_key UNIQUE (job_id, spec, entry)",
+  "desk_inputs_artifact_key UNIQUE (job_id, spec, artifact)",
   "desk_reads PRIMARY KEY (id)",
 ];
 
@@ -31,7 +33,7 @@ const tables = ["os.desk_entries", "os.desk_inputs", "os.desk_reads"];
 const fields = {
   desk_entries: "job_id:uuid number:int4 request_id:uuid kind:text part_id:uuid? run_id:uuid? from_part_id:uuid? " +
     "actor_id:uuid replaces:int4? closes:bool headline:text body:text? written_at:timestamptz stands_open:bool* replaces_open:bool*",
-  desk_inputs: "job_id:uuid spec:int4 number:int4 entry:int4 place:text? why:text",
+  desk_inputs: "job_id:uuid spec:int4 number:int4 entry:int4? place:text? why:text artifact:int4?",
   desk_reads: "id:int8! job_id:uuid part_id:uuid run_id:uuid what:text desk_at:int4 entries:int4 characters:int4 " +
     "entry:int4? section:text? budget:int4? left_out:int4? read_at:timestamptz",
 };
@@ -81,8 +83,10 @@ async function twoValued(w: Stage) {
       cross join (values(null::uuid),($3::uuid)) r(run_id)
       cross join (values(null::int),(1),(2)) n(replaces)
       cross join (values(null::text),(''),('body')) b(body)`,
-    desk_inputs: `select $1::uuid job_id, 2 spec, 1 as number, 1 entry, place, 'Reason'::text why
-      from (values(null::text),('line'),('')) p(place)`,
+    desk_inputs: `select $1::uuid job_id, 2 spec, 1 as number, entry, place, 'Reason'::text why, artifact
+      from (values(null::text),('line'),('')) p(place)
+      cross join (values(null::int),(1),(2)) e(entry)
+      cross join (values(null::int),(1)) a(artifact)`,
     desk_reads: `select 1::bigint id, $1::uuid job_id, $2::uuid part_id, $3::uuid run_id, what,
       1 desk_at, 1 entries, 80 characters, entry, section, budget, left_out, now() read_at
       from (values('entry'),('slice'),('headlines'),('unknown')) w(what)

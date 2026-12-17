@@ -42,7 +42,7 @@ const MADE_BY_THE_SUPERUSER = [
  * C.5 left: the holding's row of os.companies the real chain's 0010 seeds (piece 17), the three rows of os.liveness as
  * they were given (piece 8), B's seeded row, os.widgets without P-3 and with P-2's grade 4, the five rows of os.principals
  * the real chain's 0008 seeds (piece 15), the clock's version row (piece 10), os.ticket_seq at its start, and the
- * identity sequences of os.desk_reads, os.events, os.memory_reads, os.rulings and os.screenings, never drawn. jsonb orders
+ * identity sequences of os.artifact_checks, os.asks, os.desk_reads, os.events, os.memory_reads, os.rulings, os.screenings and os.verdicts, never drawn. jsonb orders
  * a row's keys shorter first.
  */
 const C6_TEXT = [
@@ -70,12 +70,15 @@ const C6_TEXT = [
   String.raw`row os.widgets {"id": 40, "qty": 4, "code": "P-4 one\\ntwo\\\\three\\rfour ş", "kind": "bolt", "size": 40, "grade": 3, "amount": -7.0001, "ratio4": 1.25, "ratio8": -0.000000025}`,
   'row os.widgets {"id": 50, "qty": 5, "code": "P-5", "kind": "nut", "size": 50, "grade": 3, "amount": 0.0000, "ratio4": -0.75, "ratio8": 100}',
   'row os_clock.version {"bam_on": null, "cron_on": null, "flow_on": null, "version": 36}',
+  "sequence-position os.artifact_checks_number_seq 1 called f ascending t",
+  "sequence-position os.asks_number_seq 1 called f ascending t",
   "sequence-position os.desk_reads_id_seq 1 called f ascending t",
   "sequence-position os.events_id_seq 1 called f ascending t",
   "sequence-position os.memory_reads_id_seq 1 called f ascending t",
   "sequence-position os.rulings_number_seq 1 called f ascending t",
   "sequence-position os.screenings_number_seq 1 called f ascending t",
   "sequence-position os.ticket_seq 100 called f ascending t",
+  "sequence-position os.verdicts_number_seq 1 called f ascending t",
   "sequence-position os.widgets_id_seq 50 called t ascending t",
   "",
 ].join("\n");
@@ -130,7 +133,7 @@ export function afterC5(step: Step, cLostAndBack: readonly string[]): void {
     const before = join(aTemporaryDirectory("dxb-foundation-upgrade-c6-"), "c6.rows.txt");
     writeFileSync(before, C6_TEXT);
     const kept = await rowsPrinted(["--kept", before]);
-    expect(kept.stdout, kept.stderr.slice(-1_500)).toBe("ROWS_KEPT rows=23 sequences=7\n");
+    expect(kept.stdout, kept.stderr.slice(-1_500)).toBe("ROWS_KEPT rows=23 sequences=10\n");
     expect(kept.code).toBe(0);
     const red = await rowsPrinted(["--kept", EXPECTED_B_ROWS]);
     expect(red.stdout, red.stderr.slice(-1_500)).toBe(`${cLostAndBack.join("\n")}\n`);

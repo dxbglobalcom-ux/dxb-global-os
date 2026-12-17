@@ -1,0 +1,3988 @@
+{
+  "format": 1,
+  "piece": "piece-26",
+  "dirs": [
+    "foundation/tests/artifacts",
+    "foundation/tests/store"
+  ],
+  "config": "foundation/tests/vitest.config.ts",
+  "protected": {
+    "foundation/lock/package.json": "316e09cba247d64cb1cc67639817acace64873f2",
+    "foundation/lock/src/cli.ts": "af930d9805467a66ee2171ab13d54cea64670814",
+    "foundation/lock/src/git.ts": "b8978b350d30003160cd20cfe96e8da1444f6e3e",
+    "foundation/lock/src/imports.ts": "64e10b98c57d6be4ceb84ba51faca6ee3b040e47",
+    "foundation/lock/src/index.ts": "b5179372cae18290678308253f8ab6163fa2abbd",
+    "foundation/lock/src/judge.ts": "0d59a528b977f26e61cf6183b9c6e83563e8b5ab",
+    "foundation/lock/src/lock.ts": "621c84f16c963889d3b0848be23f7bbc55a731f5",
+    "foundation/lock/src/lockfile.ts": "d0357a107f00536601d3f516f8c0aa78230fc5b9",
+    "foundation/lock/src/making.ts": "80fd03acd1adb8b3469d97ee66cf0cfddda13b6b",
+    "foundation/lock/src/reporter.mjs": "8ae67b88bbeb6b1f5ebf14daaa5375c9b16c796b",
+    "foundation/lock/src/run.ts": "77798b19de637ba750b25eb4804c23834f9f2ee1",
+    "foundation/lock/src/runner.ts": "c5a77fa68d888c33a4eb16206dc93cb8bd301bf5",
+    "foundation/lock/src/shape.ts": "e27b19d1bb9342576b9e8f9293d06c25a07c2c04",
+    "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
+    "foundation/lock/src/verify.ts": "186cd50c79244d6d955fadca656ad49d8ef29694",
+    "foundation/lock/src/whole.ts": "d9a5946eeb3f6ef31b50b5fddcb75c3cb13fcc7c",
+    "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
+    "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts": "09f1bc65225830018e3e45ae3ff8d8959b3cae80",
+    "foundation/tests/artifacts/answers-his-on-a-fresh-instance.test.ts": "e607a9840c5099feb5470f0d67c80fb46d5700bc",
+    "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts": "de9f943e9cd5cc3e336a752960fc48fe88871dc0",
+    "foundation/tests/artifacts/cases/answers-client.ts": "c98c9728730be2dd2be065d7e89dac8d119b1608",
+    "foundation/tests/artifacts/cases/answers-his.ts": "3a03d8698a9f01a7e62f2a58a1538ae84c869d63",
+    "foundation/tests/artifacts/cases/answers-races.ts": "27c3c9915daa6c9949a5c100fc50f1739612411d",
+    "foundation/tests/artifacts/cases/gate-rounds.ts": "332fdff3d1a1e407b8a840fcf29165fe9e9826ff",
+    "foundation/tests/artifacts/cases/gates.ts": "f0890cccd4f4b9f3bfefb836a05e7938c15ff1ef",
+    "foundation/tests/artifacts/cases/inputs.ts": "070875c4448621ea1b56f3622e17f2fefec536fa",
+    "foundation/tests/artifacts/cases/letters.ts": "309862844408a2dea357b782b4be6fda89b2feab",
+    "foundation/tests/artifacts/cases/questions.ts": "6445a85e278434a661b09aeceb53d2ac0ccd9ce0",
+    "foundation/tests/artifacts/cases/races.ts": "8df6cf9c2e6b971ebf86692a441991f233a350ad",
+    "foundation/tests/artifacts/cases/story.ts": "0afc569bd89d81adbb1d40c280485b84d0d743b8",
+    "foundation/tests/artifacts/cases/sweep.ts": "9068beed261d6892df7f6cc4d5d6ee7d5c8bb25f",
+    "foundation/tests/artifacts/cases/tables-catalogue.ts": "72b4579f087d8f842f79b8b99274e0f2d70e64a2",
+    "foundation/tests/artifacts/cases/tables-doors.ts": "7955e3fb192d6cef09ca53bb848b83843c154d04",
+    "foundation/tests/artifacts/cases/tables-rows.ts": "7b098bd8981d1be90b102f7dd68d660cab6638d2",
+    "foundation/tests/artifacts/cases/versions-checks.ts": "dbd6554c3e9da44848127255b144f4a635b42a72",
+    "foundation/tests/artifacts/cases/versions-history.ts": "3a263719254cf4c88a81c8f3de8ed3035b0e87a9",
+    "foundation/tests/artifacts/cases/versions-lists.ts": "108b9a1832471eefe06200f3ed7fd131a796757e",
+    "foundation/tests/artifacts/cases/versions-locks.ts": "9609f8af71ac5c5aa6abebb4e55f7c994872a95f",
+    "foundation/tests/artifacts/cases/versions-racing.ts": "47905fa79addee7b9640f1ded9face6502e88982",
+    "foundation/tests/artifacts/cases/versions-workers.ts": "b219a361a0457a521f3a9db243ea723a382a8c22",
+    "foundation/tests/artifacts/fixtures/answers-locks.ts": "e95681c5a7a5086fdf33e56152aaea164e4f8b7f",
+    "foundation/tests/artifacts/fixtures/answers.ts": "fda9bf136955179fbf3c480ef95757da15b3dd23",
+    "foundation/tests/artifacts/fixtures/decision.ts": "f6b847a43c6a43244b90ea838ba5dc6d95302e78",
+    "foundation/tests/artifacts/fixtures/tables-files.ts": "5c97a5a5e68dd1e0cde3129447dc90ddc45c7884",
+    "foundation/tests/artifacts/fixtures/tables.ts": "81ee393ed8ba36f3539452d0f81cf1b7dc8e7c88",
+    "foundation/tests/artifacts/fixtures/versions.ts": "f51040b8d9d4b536a56f1d0a2da43807f222f072",
+    "foundation/tests/artifacts/fixtures/world.ts": "0dfa1af9aca650c9f490f1cfcf2123248ed94985",
+    "foundation/tests/artifacts/foreign-on-a-fresh-instance.test.ts": "7a0d357634fdd4cfef927ef346a54ab14c50db61",
+    "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts": "f992f978e67711d7bb21dc2f0ddfd154a66165ae",
+    "foundation/tests/artifacts/inputs-on-a-fresh-instance.test.ts": "8e92be0b6a9cf4fe9b66a2a76ff2b621673069e7",
+    "foundation/tests/artifacts/letters-on-a-fresh-instance.test.ts": "154d5427803ca8d72011e255353839fefb660bc0",
+    "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts": "2f1b7f67e59e5f0664dce07c954c254127f474d2",
+    "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts": "bd784089eec76dabb2391a7eb1ed25d8f750dcb3",
+    "foundation/tests/artifacts/story-on-a-fresh-instance.test.ts": "10baa7d311a4e463f2f0141ebff69e241b543853",
+    "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts": "64183deb5bd9109c4ef871fba0db55314f01a95d",
+    "foundation/tests/artifacts/tables-upgrade-on-a-fresh-instance.test.ts": "1cd571b983ff3d772a2219e180fca281816e9554",
+    "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts": "b1eedde564a25e310d0c1c77730947a5ebc3eda4",
+    "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts": "0a9935cfc375496b8a58296b174d2655ec0b7f71",
+    "foundation/tests/artifacts/without-the-bench.test.ts": "592d27f3b2ad3966521b5f2deb8e1ab16ba4c444",
+    "foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts": "cf422d8b76084b6444b51dca93af8dfa03239eb4",
+    "foundation/tests/bench/fixtures/a-module-run-by-itself.ts": "d07c6731dc746a97862876e729ad690feea4f52d",
+    "foundation/tests/bench/fixtures/a-server-that-stops.ts": "d09f70083f633b3008ac847ba510a0344b84a81e",
+    "foundation/tests/bench/fixtures/a-session-nobody-guards.ts": "5375ad073ad38645d97720be968b50e8e7487747",
+    "foundation/tests/bench/fixtures/a-sibling-sign-in-service.ts": "6475e9bc115be01f3741b2c5a77d00286d3f7d7c",
+    "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
+    "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
+    "foundation/tests/bench/fixtures/package-sources.ts": "ec954b67914283b1e9cbe200a038e073124389c6",
+    "foundation/tests/bench/fixtures/real-bench.ts": "3bd80d0b56c7db62b587712c6b2a76ebb9d0998d",
+    "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
+    "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
+    "foundation/tests/bench/fixtures/the-callers-shell.ts": "64b2a41901304499a777a73f6e237a7f197907a8",
+    "foundation/tests/bench/fixtures/the-ceo-step-proved.ts": "11b86b70f75d9d5ef4be6cceb98335848323745b",
+    "foundation/tests/bench/fixtures/the-ceo-step.ts": "41fcae760204e35e404ef74e46efefbfe569c510",
+    "foundation/tests/bench/fixtures/the-names-the-server-sees.ts": "9f39f78af6e6e961ac5567987dd89bff43121190",
+    "foundation/tests/bench/fixtures/unchecked-removals.ts": "f8ae8015a0983528c85258a1f2b122bf1cefec60",
+    "foundation/tests/bench/fixtures/where-a-connect-stopped.ts": "3a457c08bcf6eba69a07a027bd7c48a5e0a864bd",
+    "foundation/tests/birth/fixtures/desk.ts": "c0983b73bee55798800f43423970bfc3f328d89f",
+    "foundation/tests/birth/fixtures/files-controls.ts": "11f11cbcc50dda3554f10ff1158aa4429b0f2927",
+    "foundation/tests/birth/fixtures/files-questions.ts": "2f8ed61332ca1457801622dad05a9ac00367a6ad",
+    "foundation/tests/birth/fixtures/files-sql.ts": "1d32f0b5bed0ab3ea561028beea62aaaacfe0449",
+    "foundation/tests/birth/fixtures/files.ts": "b534283e4c4ef4f4a2747c19b76fd8c6b18d4a1a",
+    "foundation/tests/birth/fixtures/offer.ts": "6cf3c855e893938f29b92a4d6a8dda029a68d6d2",
+    "foundation/tests/birth/fixtures/part-opening.ts": "3d31bb8380a0fa06ffabbbfed4eca35ec58b642e",
+    "foundation/tests/birth/fixtures/scene.ts": "3aa0b00c0ebb9ae2e2309331fc021ff711a474e1",
+    "foundation/tests/birth/fixtures/screened.ts": "e0b101ae21a1aec10e480ba3a3aa95e014954210",
+    "foundation/tests/birth/fixtures/table-probes.ts": "9c760b25f8be3f77ae96d8f444b8b6fa4eb7dfa5",
+    "foundation/tests/birth/fixtures/work.ts": "34f79299b3d37d2d5f6925fbd9f6ceb0cfd2312a",
+    "foundation/tests/chain/fixtures/a-run-in-its-own-process.ts": "c7b305c6eb8551d997855aa2bb15c27ac5931749",
+    "foundation/tests/chain/fixtures/by-hand.ts": "27c839f7a9dfbf0d77fec4fcc3d11c40dba7c16b",
+    "foundation/tests/chain/fixtures/chain-files.ts": "df35f0ef85e4539c6e3b80d2994f3f2a773cb7aa",
+    "foundation/tests/chain/fixtures/chain-on-disk.ts": "63e37be2666bec3d664d68c7a2c017f2b5731d4e",
+    "foundation/tests/chain/fixtures/command.ts": "79d67190dcc6f8b53fb9b2529181d79bf0655a24",
+    "foundation/tests/chain/fixtures/looking.ts": "8ef727b11eec523c3a6108af72d349c052de2f4c",
+    "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
+    "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
+    "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
+    "foundation/tests/desk/fixtures/barrier.ts": "1fce3ca982672457cb663b01709b2e95c7942c8b",
+    "foundation/tests/desk/fixtures/desk.ts": "3c7878e0c3400b2a57027d604757f7244963e572",
+    "foundation/tests/desk/fixtures/slice.ts": "228e8e808cf40b650d02f028742ca93287b4f96e",
+    "foundation/tests/desk/fixtures/source.ts": "f0631f56fa530a47adf772e11d84472045bb7db2",
+    "foundation/tests/fixed/fixtures/one-row-of-each.ts": "f56cc77b3c5e88e781b8f43829eaa117f3fbb01c",
+    "foundation/tests/fixed/fixtures/reading-the-catalogue.ts": "41252cc9b5fc98d68090ebeb7e191f031929e6c4",
+    "foundation/tests/fixed/fixtures/the-guards-road.ts": "eeb74ede2d7058c629d72e90de279a7a48b373ed",
+    "foundation/tests/fixed/fixtures/the-root.ts": "f4dfafb970a08ea62920a158c77d0f519490e5af",
+    "foundation/tests/halal/cases/atomic.ts": "9fa04b5f56e50946fd2d5d45f447aca7918af1a8",
+    "foundation/tests/halal/cases/catalogue.ts": "70e6df4ca04362fe2c098e284a544576dc7b30b7",
+    "foundation/tests/halal/cases/competing.ts": "650f38c92c952758a90a42613b0e21920c977843",
+    "foundation/tests/halal/cases/cost.ts": "5782c444a12f0747be2f971478f43506a82fe2f0",
+    "foundation/tests/halal/cases/decisions.ts": "10dbc59214d29cb6eb5d11a21b94e64c3d48e400",
+    "foundation/tests/halal/cases/form.ts": "2ae85e657f600ff4cef37a35d9646acee19af5eb",
+    "foundation/tests/halal/cases/intake.ts": "fe158a2c985dc15990497be837a3afb195cb402d",
+    "foundation/tests/halal/cases/matching.ts": "136e805cd0a7ce3ada292ad78cb728e954fb938c",
+    "foundation/tests/halal/cases/parts.ts": "2de81c8922a450b06f37c9ef4567566a869b83b4",
+    "foundation/tests/halal/cases/permissions.ts": "af52606f189fd52b4306570fa5343f16f2505f8b",
+    "foundation/tests/halal/cases/quotations.ts": "c006739b81ae57e79f2762333d77a398855a7c30",
+    "foundation/tests/halal/cases/reports.ts": "27c1b16802e84a85c8273703be233737f47d17b3",
+    "foundation/tests/halal/cases/returns.ts": "40d324616f50f08e2bf2721cfba9145637527969",
+    "foundation/tests/halal/cases/row-probes.ts": "62852f8160b0ec5e488102279de9c34130f5bea7",
+    "foundation/tests/halal/cases/rulings.ts": "de9cf22e6b98c25b92e9ccaf55ee7c6f33772f88",
+    "foundation/tests/halal/cases/signing.ts": "74177e3705ed36add662104cee0dd900e2abe7bf",
+    "foundation/tests/halal/cases/slices.ts": "ca600b6c5804d3933dda698cba57c80900142346",
+    "foundation/tests/halal/cases/stacking.ts": "8ba22acf76c4a471b2c1cdf7976b60b3e6e8fd31",
+    "foundation/tests/halal/cases/turns.ts": "a692e8d6070e2d8c8eea6307b5292f72a38d11a0",
+    "foundation/tests/halal/cases/witnesses.ts": "13b1bba549263225003568e4fd24d3b22e4f72a2",
+    "foundation/tests/halal/fixtures/answers.ts": "cc84c9ea81623f123efe3ffaa37974ae6f04f092",
+    "foundation/tests/halal/fixtures/brief.ts": "aba3168724c7a857747e5d44b77363e75e7dce2e",
+    "foundation/tests/halal/fixtures/chain-files.ts": "1f18b992506a401a6ff39f7dadef1a36ec6a0473",
+    "foundation/tests/halal/fixtures/columns.ts": "9d06f753ebf5e6cbc545782d7c3d2bc7ace811bf",
+    "foundation/tests/halal/fixtures/first.ts": "48b7562fbfe0ac78f47922d3c10730c8d70c099e",
+    "foundation/tests/halal/fixtures/gate.ts": "df27c6ae79e58294dc7aeebf13df042522135741",
+    "foundation/tests/halal/fixtures/record.ts": "67d0247f8ae8eea1e4a9666219d06a95edc59062",
+    "foundation/tests/halal/fixtures/rulings.ts": "3410d67a2c0414dff2337869c069b48278f1534e",
+    "foundation/tests/halal/fixtures/vanishing.ts": "c7cdf3111aedf1762ed3a4d02da6b44701c3f510",
+    "foundation/tests/halal/fixtures/watch.ts": "a4c7e299427bdec8b68f6e259cf2a190f92e6f17",
+    "foundation/tests/identity/fixtures/the-baseline.ts": "d5ae08a02ba6c9977b161938f0cdfb677ad05222",
+    "foundation/tests/identity/fixtures/the-decision.ts": "33686272a4b1eaafd21546508115ad4557eaab61",
+    "foundation/tests/identity/fixtures/the-platform.ts": "6b707a4b0bf15ab627fcf8515abf6487a84be696",
+    "foundation/tests/identity/fixtures/the-start-up-list.ts": "07041b26be3f6225d826786bf04106d84e523ef3",
+    "foundation/tests/identity/fixtures/the-topic-clients.ts": "e12589ba9fbe70353021e15c11a832bd43a7760b",
+    "foundation/tests/law/fixtures/evidence.ts": "3aea214122c238534cd59851c29cda5a0ddab201",
+    "foundation/tests/law/fixtures/moves.ts": "fff81537363238a1437e65cd3d33f14ece11ecf5",
+    "foundation/tests/law/fixtures/offer.ts": "e832719f6f4680a2129cab33366d3306d5862cf4",
+    "foundation/tests/law/fixtures/owner-run.ts": "30c5c9ecaf5419896193b3e83a295e0d15012692",
+    "foundation/tests/law/fixtures/screen.ts": "b9312df8591ee9da865a589462276de26fb11048",
+    "foundation/tests/law/fixtures/source.ts": "ba20dd8ec1805f2c6a76ccfef83c0d4e2cde8a99",
+    "foundation/tests/law/fixtures/work.ts": "ed9a69f2b4ea5c0d9a3a5645a1424edd3d722402",
+    "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
+    "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
+    "foundation/tests/memory/fixtures/comparisons.ts": "585235f165a4a0ea42859433939cb3f3b65b07f1",
+    "foundation/tests/memory/fixtures/doors.ts": "5a6daca8d4eceb10fc159d7c286817440ea3c9e0",
+    "foundation/tests/memory/fixtures/effects.ts": "1cbd21ad458288baaadbdb07f20f28f325391c18",
+    "foundation/tests/memory/fixtures/reading.ts": "69650dd9520a51f96d35fc4c8430d075c7f7a671",
+    "foundation/tests/memory/fixtures/samples.ts": "b879692aac93227532af2bf696b619a698b7fe88",
+    "foundation/tests/memory/fixtures/source.ts": "ac2609350c233e7b91b56d8b577a98a0b935e398",
+    "foundation/tests/package.json": "beeaae77c7c47ecc84b5b3889f998f5e3b9a0711",
+    "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
+    "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
+    "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
+    "foundation/tests/roles/fixtures/tcp-logins.ts": "dc5f5391f93b3ba8b70619b1dae6ebfe0fb0ff7c",
+    "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
+    "foundation/tests/roles/fixtures/the-run.ts": "365a3c6d83e4ac1b302d43ff520784a410e55132",
+    "foundation/tests/runs/fixtures/explanation.ts": "3f5c84f0688ca36684da6bb501514cc2e5477da7",
+    "foundation/tests/runs/fixtures/instance.ts": "155ad88cb0d6cf02dac06962f8161fbea48690d5",
+    "foundation/tests/runs/fixtures/offer.ts": "68ad87c7eca81800c073836def741406673e728a",
+    "foundation/tests/runs/fixtures/source.ts": "d833ebfa1da8b2a61debde5a05c9e5c3abc404f5",
+    "foundation/tests/runs/fixtures/stage.ts": "3485265be6bb416bdf5a11e5217eaf46679b199e",
+    "foundation/tests/separation/fixtures/attempts-catalogue.ts": "c5101873e1d89412a228ea2fe90c15f6175e2682",
+    "foundation/tests/separation/fixtures/attempts-cells.ts": "8e0074a29139d69404fa66ae7ee81d65185a45b3",
+    "foundation/tests/separation/fixtures/attempts-classes.ts": "032db1d9ed00eaaeb739952c10c3af771ad04cbd",
+    "foundation/tests/separation/fixtures/attempts-fixtures.ts": "9bf97e9c27bc7277162a4ab6bce80d576142e611",
+    "foundation/tests/separation/fixtures/attempts-forms.ts": "496822fd61d132ae67ed7f7636ad6af37ff0d211",
+    "foundation/tests/separation/fixtures/attempts-other-databases.ts": "7cb91d5dc274b7b636559b1372ae8bb1127a3662",
+    "foundation/tests/separation/fixtures/attempts-outside.ts": "abc23a3f4935dd91edadd9e836397801d55dfdd5",
+    "foundation/tests/separation/fixtures/attempts-sweep.ts": "ea26c8fa7381d420702de7da4c01435d006b21bf",
+    "foundation/tests/separation/fixtures/text-check.ts": "4a43438041b7915becbc57531301ac25f407b473",
+    "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
+    "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
+    "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
+    "foundation/tests/shape/fixtures/the-owners-acts.ts": "7f362e7dfa51195be6f21855b00245a56e38779a",
+    "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
+    "foundation/tests/shape/fixtures/the-shape.ts": "b086471f67eb4fea79c222bb06638e2334ad909a",
+    "foundation/tests/store/cases/entries.ts": "8bb3669a444a41a8b8bb89e5bbaba473b9f5867b",
+    "foundation/tests/store/cases/peer.ts": "ac37cf53ffbb17b25ad7e7490b441489dc6badf4",
+    "foundation/tests/store/cases/probe.ts": "e6f2895f01834189c20ec6b40b186eb8d9f47ab5",
+    "foundation/tests/store/cases/reading.ts": "0c9732098f54865f4924f6e8fc3d3d482581ce05",
+    "foundation/tests/store/damage.test.ts": "252ca021d857bf0f5f10bb238b7a062edede8a89",
+    "foundation/tests/store/entries.test.ts": "ecf8b38529cb54bed9b9029bc922e3f005c9542f",
+    "foundation/tests/store/fixtures/disk.ts": "4929374c1730d30cd708dec4250ded5a14c568e0",
+    "foundation/tests/store/fixtures/door.ts": "de5684130211245670ecc72f9c216205b18b2f24",
+    "foundation/tests/store/fixtures/lists.ts": "bd0665a2c0d8793750f98e4240c1873a3aee4f2d",
+    "foundation/tests/store/fixtures/peers.ts": "5726290aeb681bd40ef070c06e1370b0c1b5b4b7",
+    "foundation/tests/store/fixtures/trial.ts": "26074997c3f8631c6192a4b9ff31282f546f91b7",
+    "foundation/tests/store/lists.test.ts": "780c03b6b8935024ea271fc02a256e7c24b10c88",
+    "foundation/tests/store/package.test.ts": "c4ee8eec474c6ef6acd1d6d3d4f97db68ef92d8a",
+    "foundation/tests/store/paths.test.ts": "a0f2c27e85bea436ba6efeea83e1cd396234d492",
+    "foundation/tests/store/races.test.ts": "b7e0fe05d9f3d58aca03ee14c345e5b417b821a7",
+    "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
+    "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "2d46fcfbff529c48d3c1c88f6030c200b24f9ddd",
+    "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "7489d287fdd491091833961d57903122e614b0ea",
+    "foundation/tests/workers/fixtures/the-workers.ts": "0b7262594868079374ec47253bcc67c2099c6ba0",
+    "foundation/tsconfig.json": "bab3eb217545ff0d2b49e82746951158f235547e",
+    "pnpm-lock.yaml": "6ae54126e05852bd73b4b6203c765b89915b2fa0",
+    "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
+  },
+  "scripts": {
+    "foundation:additions": "node foundation/additions/src/cli.ts",
+    "foundation:bench": "node foundation/bench-command/src/cli.ts",
+    "foundation:chain": "node foundation/chain/src/cli.ts",
+    "foundation:instance": "node foundation/bench/src/cli.ts",
+    "foundation:lock": "node foundation/lock/src/cli.ts lock",
+    "foundation:seat-trial": "node foundation/seat/src/trial.ts",
+    "foundation:test": "vitest run --config foundation/tests/vitest.config.ts",
+    "foundation:typecheck": "tsc -p foundation/tsconfig.json",
+    "foundation:verify": "node foundation/lock/src/cli.ts verify"
+  },
+  "cases": [
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "K1 Only the sender changes, including either side of the authority interval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "K11 Change just one fact, restore it, then resume / artifact",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "K11 Change just one fact, restore it, then resume / authority",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "K11 Change just one fact, restore it, then resume / deal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "K11 Change just one fact, restore it, then resume / use",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "K13 Latest answer for the version, separate answers for its two gates",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "K14 A later version of the same name inherits no approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "K15 The data API denies approval to the CEO, a stranger and an anonymous caller",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "K16 Opposite answers on one version / no one microsecond before yes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "K16 Opposite answers on one version / yes one microsecond after no",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "K16 Opposite answers on one version / yes one microsecond before no",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "K16 Opposite answers on one version / yes simultaneous with no",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "K17 A later no stays with its job and version / another job",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "K17 A later no stays with its job and version / another version",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "K2 Use, deal, version and instant vary alone, then together in refusal order",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "K3 Relationship starts one microsecond after the message",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "K4 A client job with no birth cannot borrow a signed deal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "K5 A quick yes survives replay and the job ending, all arguments matter",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "K6 One number on two sources, mirrored clients, only the offered job gets its answer",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "K7 A no resumes the job with no approval, an ended job takes no first answer",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "K8 Shape, isolation, private text, permissions and faults at every write",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-his-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — his choice and verdict"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-his-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — his choice and verdict"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-his-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — his choice and verdict"
+      ],
+      "name": "H1 One answer, effect, event and wake / none",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-his-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — his choice and verdict"
+      ],
+      "name": "H1 One answer, effect, event and wake / picked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-his-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — his choice and verdict"
+      ],
+      "name": "H2 Only an offered number of this question, no first choice after cancellation",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-his-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — his choice and verdict"
+      ],
+      "name": "H3 He can pick what he saw after its replacement, the twin stays untouched",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-his-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — his choice and verdict"
+      ],
+      "name": "H4 Each write including the alert can fail, the intact choice still resumes after repair",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-his-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — his choice and verdict"
+      ],
+      "name": "H5 A fresh request alone makes a new verdict, replay never becomes newest",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-his-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — his choice and verdict"
+      ],
+      "name": "H6 A delivered job takes a verdict without a desk entry, a neighbouring number is absent",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-his-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — his choice and verdict"
+      ],
+      "name": "H7 Verdict shape, private words and faults at every write",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-his-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — his choice and verdict"
+      ],
+      "name": "H8 Strangers, the service and forged claims / choice_decide",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-his-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — his choice and verdict"
+      ],
+      "name": "H8 Strangers, the service and forged claims / verdict_write",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-his-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — his choice and verdict"
+      ],
+      "name": "H9 Shape before repeatable read before private words / choice_decide",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-his-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — his choice and verdict"
+      ],
+      "name": "H9 Shape before repeatable read before private words / verdict_write",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-his-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — his choice and verdict"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-his-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — his choice and verdict"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H10 Rebind at the observed wait / choice_decide asks commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H10 Rebind at the observed wait / choice_decide asks rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H10 Rebind at the observed wait / choice_decide jobs commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H10 Rebind at the observed wait / choice_decide jobs rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H10 Rebind at the observed wait / choice_decide principals commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H10 Rebind at the observed wait / choice_decide principals rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H10 Rebind at the observed wait / verdict_write jobs commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H10 Rebind at the observed wait / verdict_write jobs rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H10 Rebind at the observed wait / verdict_write principals commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H10 Rebind at the observed wait / verdict_write principals rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H11 Two answers to one choice / none again commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H11 Two answers to one choice / none again rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H11 Two answers to one choice / none opposite commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H11 Two answers to one choice / none opposite rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H11 Two answers to one choice / pick again commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H11 Two answers to one choice / pick again rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H11 Two answers to one choice / pick opposite commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H11 Two answers to one choice / pick opposite rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H12 Two verdicts at once / left new commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H12 Two verdicts at once / left new rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H12 Two verdicts at once / left reuse commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H12 Two verdicts at once / left reuse rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H12 Two verdicts at once / left same commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H12 Two verdicts at once / left same rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H12 Two verdicts at once / right new commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H12 Two verdicts at once / right new rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H12 Two verdicts at once / right reuse commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H12 Two verdicts at once / right reuse rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H12 Two verdicts at once / right same commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H12 Two verdicts at once / right same rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H13 One verdict request across two jobs / left commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H13 One verdict request across two jobs / left rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H13 One verdict request across two jobs / right commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "H13 One verdict request across two jobs / right rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K10 Two messages for one question / no change commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K10 Two messages for one question / no change rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K10 Two messages for one question / no other source commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K10 Two messages for one question / no other source rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K10 Two messages for one question / no repeat commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K10 Two messages for one question / no repeat rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K10 Two messages for one question / no second commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K10 Two messages for one question / no second rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K10 Two messages for one question / yes change commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K10 Two messages for one question / yes change rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K10 Two messages for one question / yes other source commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K10 Two messages for one question / yes other source rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K10 Two messages for one question / yes repeat commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K10 Two messages for one question / yes repeat rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K10 Two messages for one question / yes second commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K10 Two messages for one question / yes second rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K12 One message key across two clients / left commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K12 One message key across two clients / left rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K12 One message key across two clients / right commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K12 One message key across two clients / right rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K9 Recheck after the observed wait / authority asks commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K9 Recheck after the observed wait / authority asks rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K9 Recheck after the observed wait / authority jobs commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K9 Recheck after the observed wait / authority jobs rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K9 Recheck after the observed wait / authority message_sources commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K9 Recheck after the observed wait / authority message_sources rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K9 Recheck after the observed wait / use asks commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K9 Recheck after the observed wait / use asks rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K9 Recheck after the observed wait / use jobs commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K9 Recheck after the observed wait / use jobs rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K9 Recheck after the observed wait / use message_sources commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "K9 Recheck after the observed wait / use message_sources rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — answers at once"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/foreign-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — another service opens the run"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/foreign-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — another service opens the run"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/foreign-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — another service opens the run"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/foreign-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — another service opens the run"
+      ],
+      "name": "Q8 Another service is refused before waiting on the job",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/foreign-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — another service opens the run"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/foreign-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — another service opens the run"
+      ],
+      "name": "V14 Another opener is refused before the held job and after the privacy check",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A1 No dependent on any lane before the answer or after a negative / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A1 No dependent on any lane before the answer or after a negative / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A10 Yes before the asking run ends / handed on / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A10 Yes before the asking run ends / handed on / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A10 Yes before the asking run ends / missing / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A10 Yes before the asking run ends / missing / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A10 Yes before the asking run ends / no dependent / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A10 Yes before the asking run ends / no dependent / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A11 Only this run's completed prerequisite counts as progress / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A11 Only this run's completed prerequisite counts as progress / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A12 Failed cannot swallow a gate's question / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A12 Failed cannot swallow a gate's question / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A2 Lost after the answer, one question survives / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A2 Lost after the answer, one question survives / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A2 Lost before the answer, one question survives / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A2 Lost before the answer, one question survives / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A2b Cap one / broken after the answer, one question survives / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A2b Cap one / broken after the answer, one question survives / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A2b Cap one / broken before the answer, one question survives / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A2b Cap one / broken before the answer, one question survives / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A2b Cap one / lost after the answer, one question survives / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A2b Cap one / lost after the answer, one question survives / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A2b Cap one / lost before the answer, one question survives / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A2b Cap one / lost before the answer, one question survives / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A2c Lost at cap on the next run without a question blocks and alerts / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A2c Lost at cap on the next run without a question blocks and alerts / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A2d A broken asking run preserves an earlier loss / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A2d A broken asking run preserves an earlier loss / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A3 Two gates of one kind have independent answers / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A3 Two gates of one kind have independent answers / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A4 Only the owner seat and work kind, no silent end / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A4 Only the owner seat and work kind, no silent end / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A5 An internal job cannot be born with a client gate",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A6 Only the current merge instructions count / 1,2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A6 Only the current merge instructions count / 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A7 A gate born with its type, a new question replaces its earlier yes / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A7 A gate born with its type, a new question replaces its earlier yes / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A8 A fault after each write sending the gate back to ready or waiting / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A8 A fault after each write sending the gate back to ready or waiting / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A9 The merge keeps the answer through repair / blocked / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A9 The merge keeps the answer through repair / blocked / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A9 The merge keeps the answer through repair / failed / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "A9 The merge keeps the answer through repair / failed / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — gates"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/inputs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — inputs"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/inputs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — inputs"
+      ],
+      "name": "D1 Exactly one kind per position and all four lists compared on replay",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/inputs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — inputs"
+      ],
+      "name": "D11 Missing inputs precede stale ones across entries and versions in either order",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/inputs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — inputs"
+      ],
+      "name": "D2 Old callers omit the list and keep their entry inputs",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/inputs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — inputs"
+      ],
+      "name": "D3 Only the picked predecessor survives replacement as an input",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/inputs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — inputs"
+      ],
+      "name": "D4 No successor and no substitute from a neighbouring job",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/inputs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — inputs"
+      ],
+      "name": "D5 Twenty versions at 20000, thirteen lines and one notice cost 18756",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/inputs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — inputs"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/inputs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — inputs"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/inputs-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — inputs"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/letters-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — letters"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/letters-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — letters"
+      ],
+      "name": "D10 A refused screening adds nothing to the verdict already on the desk",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/letters-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — letters"
+      ],
+      "name": "D10b A direct screening refusal leaves no answer",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/letters-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — letters"
+      ],
+      "name": "D6 Four voices in event order despite reversed clocks, client text confined to its row",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/letters-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — letters"
+      ],
+      "name": "D7 Stop at the first overflow, keep an oversized newest verdict whole",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/letters-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — letters"
+      ],
+      "name": "D8 None and a client refusal still reach both desks without the private reason",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/letters-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — letters"
+      ],
+      "name": "D9 Two verdicts measured in characters / 8000",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/letters-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — letters"
+      ],
+      "name": "D9 Two verdicts measured in characters / 8001",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/letters-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — letters"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/letters-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — letters"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/letters-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — letters"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — questions"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — questions"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — questions"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — questions"
+      ],
+      "name": "Q1 Shape before isolation before text before the run, ten places in caller order",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — questions"
+      ],
+      "name": "Q2 Absent before stale, broken and superseded refused, another job cannot lend a number",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — questions"
+      ],
+      "name": "Q3 The run must be current and its agent active",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — questions"
+      ],
+      "name": "Q4 One wait, exact replay through both ends, unfinished work may finish / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — questions"
+      ],
+      "name": "Q4 One wait, exact replay through both ends, unfinished work may finish / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — questions"
+      ],
+      "name": "Q5 The question, answer and restored tool are all necessary / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — questions"
+      ],
+      "name": "Q5 The question, answer and restored tool are all necessary / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — questions"
+      ],
+      "name": "Q5b A missing tool alerts on a client no, including rollback and retry",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — questions"
+      ],
+      "name": "Q6 Neither resume path accepts a wait with no question / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — questions"
+      ],
+      "name": "Q6 Neither resume path accepts a wait with no question / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — questions"
+      ],
+      "name": "Q7 A fault after each question write leaves the job at work / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — questions"
+      ],
+      "name": "Q7 A fault after each question write leaves the job at work / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — questions"
+      ],
+      "name": "Q9 A taken-back screen waits for the choice before asking again",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — questions"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R1 The job precedes the run, the agent is read after either wait",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R2 Questions compete / gate / commit / reverse false",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R2 Questions compete / gate / commit / reverse true",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R2 Questions compete / gate / rollback / reverse false",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R2 Questions compete / gate / rollback / reverse true",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R2 Questions compete / order / commit / reverse false",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R2 Questions compete / order / commit / reverse true",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R2 Questions compete / order / rollback / reverse false",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R2 Questions compete / order / rollback / reverse true",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R2 Questions compete / same / commit / reverse false",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R2 Questions compete / same / commit / reverse true",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R2 Questions compete / same / rollback / reverse false",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R2 Questions compete / same / rollback / reverse true",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R3 End and question / commit / end first false",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R3 End and question / commit / end first true",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R3 End and question / rollback / end first false",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R3 End and question / rollback / end first true",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R4 A version retaken while asking / commit / change first false",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R4 A version retaken while asking / commit / change first true",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R4 A version retaken while asking / rollback / change first false",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R4 A version retaken while asking / rollback / change first true",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R5 The merge must keep the answered version / approval / edit after finish / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R5 The merge must keep the answered version / approval / edit after finish / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R5 The merge must keep the answered version / approval / edit before finish / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R5 The merge must keep the answered version / approval / edit before finish / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R5 The merge must keep the answered version / choice / edit after finish / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R5 The merge must keep the answered version / choice / edit after finish / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R5 The merge must keep the answered version / choice / edit before finish / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R5 The merge must keep the answered version / choice / edit before finish / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R6 A newer unanswered question between sweep readings / approval / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R6 A newer unanswered question between sweep readings / approval / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R6 A newer unanswered question between sweep readings / choice / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R6 A newer unanswered question between sweep readings / choice / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R7 A required tool withdrawn between sweep readings / approval / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R7 A required tool withdrawn between sweep readings / approval / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R7 A required tool withdrawn between sweep readings / choice / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "R7 A required tool withdrawn between sweep readings / choice / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — races"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/story-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — story"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/story-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — story"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/story-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — story"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/story-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — story"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/story-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — story"
+      ],
+      "name": "S1 Three designs, the chosen input, a checked merge and an unchecked successor",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/story-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — story"
+      ],
+      "name": "S2 Worker doors write neither choice nor verdict, and each judgement stands alone",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the rows and grants"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the rows and grants"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the rows and grants"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the rows and grants"
+      ],
+      "name": "T A desk place has one input, a tool's version and job are paired and fixed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the rows and grants"
+      ],
+      "name": "T Check and verdict identities, versions, actors, words, levels and requests",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the rows and grants"
+      ],
+      "name": "T Clean birth and the version's predecessor, run, number, maker and hash",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the rows and grants"
+      ],
+      "name": "T Composite keys, restricted deletes, lookup indexes and partial event coverage",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the rows and grants"
+      ],
+      "name": "T Every approval member binds its question, deal, authority, source and use",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the rows and grants"
+      ],
+      "name": "T Four real logins cannot read the tables or call a door without its grant",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the rows and grants"
+      ],
+      "name": "T No new check answers unknown for any subset of nullable columns",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the rows and grants"
+      ],
+      "name": "T Owned columns, generated fields, always-on guards and the seven events",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the rows and grants"
+      ],
+      "name": "T Questions, place, kind and offered version bind each choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the rows and grants"
+      ],
+      "name": "T Signatures, defaults, answer order and direct and inherited privileges",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the rows and grants"
+      ],
+      "name": "T The owner cannot update, delete or truncate any of the seven records",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/tables-upgrade-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the twenty-second file over standing rows"
+      ],
+      "name": "T 0022 refuses both orphan waits and both live gates, locks in order, keeps the desk and bears a client job",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "C1 A word is bound to the run and version, even after delivery",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "C2 Shape before privacy, checker before lookup, force before maker",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "C3 A standing failure wins, until retaken / fail first",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "C3 A standing failure wins, until retaken / pass first",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "C4 A broken pass never counts and a later check names only its own version",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "C5 A tool may measure the open version and an older one, its record is fixed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "C8 A maker of a broken version cannot check a finished replacement",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "V1 Byte order, empty files, exact path, count and sum limits",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "V10 A suspended, ended or previous-life run cannot read or act",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "V11 A cancelled job closes every worker door to the still open run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "V12 Screening, planning, checking, walking and making have distinct rights",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "V13 A fault after each new row or event leaves no hand-in, check or call",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "V2 One malformed list or path refuses the entire hand-in",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "V21 Nonpositive version numbers never select a row",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "V2b A malformed 600001-byte list is refused (parse order untested)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "V3 Slug, base, line and private markers in each field",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "V3b Private marker located without disclosure / file 3 of 5",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "V3b Private marker located without disclosure / files 3 and 5",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "V3b Private marker located without disclosure / line",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "V3b Private marker located without disclosure / name",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "V4 Open, broken, ready, retried and overtaken versions retain their numbers",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "V5 A later success without that name releases it / broken",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "V5 A later success without that name releases it / done",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "V5 A later success without that name releases it / lost",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "V6 Taking back the latest restores the previous one and its own part can mend it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "V7 Put replay compares each argument even after the run and job end",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "V8 Twin desks keep the same names and numbers local to each client",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the bytes, their makers and their checks"
+      ],
+      "name": "V9 The worker doors require a principal and READ COMMITTED, after shape",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "C10 Two tool starts retain separate measurements / left commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "C10 Two tool starts retain separate measurements / left rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "C10 Two tool starts retain separate measurements / right commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "C10 Two tool starts retain separate measurements / right rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "C6 One check changed / left commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "C6 One check changed / left rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "C6 One check changed / right commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "C6 One check changed / right rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "C6 One check repeated / left commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "C6 One check repeated / left rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "C6 One check repeated / right commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "C6 One check repeated / right rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "C7 A check sees a version taken back during the wait / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "C7 A check sees a version taken back during the wait / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "C9 A check precedes the competing take-back / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "C9 A check precedes the competing take-back / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V15 Two parts mend the same base / left commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V15 Two parts mend the same base / left rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V15 Two parts mend the same base / right commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V15 Two parts mend the same base / right rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V16 One hand-in changed / left commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V16 One hand-in changed / left rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V16 One hand-in changed / right commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V16 One hand-in changed / right rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V16 One hand-in repeated / left commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V16 One hand-in repeated / left rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V16 One hand-in repeated / right commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V16 One hand-in repeated / right rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V17 A waiting maker distinguishes an open rival from a finished one / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V17 A waiting maker distinguishes an open rival from a finished one / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V18 Worker locks and fresh authority after each wait / check",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V18 Worker locks and fresh authority after each wait / list",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V18 Worker locks and fresh authority after each wait / open",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V18 Worker locks and fresh authority after each wait / put",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V18 Worker locks and fresh authority after each wait / tool",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V19 Run end meets check / end commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V19 Run end meets check / end rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V19 Run end meets check / worker commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V19 Run end meets check / worker rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V19 Run end meets list / end commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V19 Run end meets list / end rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V19 Run end meets list / worker commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V19 Run end meets list / worker rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V19 Run end meets open / end commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V19 Run end meets open / end rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V19 Run end meets open / worker commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V19 Run end meets open / worker rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V19 Run end meets put / end commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V19 Run end meets put / end rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V19 Run end meets put / worker commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V19 Run end meets put / worker rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V19 Run end meets tool / end commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V19 Run end meets tool / end rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V19 Run end meets tool / worker commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V19 Run end meets tool / worker rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V20 Reading a concurrent hand-in / list commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V20 Reading a concurrent hand-in / list rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V20 Reading a concurrent hand-in / open commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the worker doors while another session acts"
+      ],
+      "name": "V20 Reading a concurrent hand-in / open rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/without-the-bench.test.ts",
+      "suite": [
+        "piece 26 — the chain files"
+      ],
+      "name": "L Each retained line and name is inspected, the job is locked before the run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/without-the-bench.test.ts",
+      "suite": [
+        "piece 26 — the chain files"
+      ],
+      "name": "L Empty and incomplete sets fail, all seven event words are required once",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/without-the-bench.test.ts",
+      "suite": [
+        "piece 26 — the chain files"
+      ],
+      "name": "L His right is read anew after the last lock, approval facts in one reading after the job",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/without-the-bench.test.ts",
+      "suite": [
+        "piece 26 — the chain files"
+      ],
+      "name": "L One answer writer and four callers, direct and delegated writes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/without-the-bench.test.ts",
+      "suite": [
+        "piece 26 — the chain files"
+      ],
+      "name": "L Only each table's writer makes rows, including CTE, COPY, MERGE and quoted SQL",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/without-the-bench.test.ts",
+      "suite": [
+        "piece 26 — the chain files"
+      ],
+      "name": "L The real chain has its files, writers, locks and seven words",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/damage.test.ts",
+      "suite": [],
+      "name": "first object changed leaves no delivery",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/damage.test.ts",
+      "suite": [],
+      "name": "first object gone leaves no delivery",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/damage.test.ts",
+      "suite": [],
+      "name": "first object link to right bytes leaves no delivery",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/damage.test.ts",
+      "suite": [],
+      "name": "first object long leaves no delivery",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/damage.test.ts",
+      "suite": [],
+      "name": "first object short leaves no delivery",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/damage.test.ts",
+      "suite": [],
+      "name": "last object changed leaves no delivery",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/damage.test.ts",
+      "suite": [],
+      "name": "last object gone leaves no delivery",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/damage.test.ts",
+      "suite": [],
+      "name": "last object link to right bytes leaves no delivery",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/damage.test.ts",
+      "suite": [],
+      "name": "last object long leaves no delivery",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/damage.test.ts",
+      "suite": [],
+      "name": "last object short leaves no delivery",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/damage.test.ts",
+      "suite": [],
+      "name": "middle object changed leaves no delivery",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/damage.test.ts",
+      "suite": [],
+      "name": "middle object gone leaves no delivery",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/damage.test.ts",
+      "suite": [],
+      "name": "middle object link to right bytes leaves no delivery",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/damage.test.ts",
+      "suite": [],
+      "name": "middle object long leaves no delivery",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/damage.test.ts",
+      "suite": [],
+      "name": "middle object short leaves no delivery",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "an empty subfolder contributes nothing and empty input has no version",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "canary control finds a split marker and a nested answer",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "names exactly 100 distinct bad entries and counts the rest",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "refuses alone — \"-dash\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "refuses alone — \".hidden\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "refuses alone — \"a b\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "refuses alone — \"a.txt\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "refuses alone — \"alias\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "refuses alone — \"bad\\nname\\u001b[31m.html\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "refuses alone — \"broken\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "refuses alone — \"closed\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "refuses alone — \"device\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "refuses alone — \"dirlink\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "refuses alone — \"link.txt\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "refuses alone — \"nested/last\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "refuses alone — \"p/-dash\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "refuses alone — \"p/.hidden\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "refuses alone — \"p/sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "refuses alone — \"pipe.html\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "refuses alone — \"raw�\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "refuses alone — \"sgid.sh\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "refuses alone — \"sock.html\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "refuses alone — \"sparse.bin\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "refuses alone — \"suid.sh\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "refuses alone — \"ş\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/entries.test.ts",
+      "suite": [],
+      "name": "refuses the whole beside ok.html — all Q4 entries",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "200 characters and a zero byte file",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "2000 files fit and one more refuses the whole",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "a sparse file one byte over the limit refuses the whole",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "byte order, exact list and hash, one immutable copy per digest",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "even a matching object digest cannot excuse a false length",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — 2001 files",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — 201 characters",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — 600001 bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — CR",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — capital hash",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — duplicate",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — empty",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — header",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — no LF",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — order",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — path ",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — path -a",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — path ../x",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — path .env",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — path /x",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — path a b",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — path p/-a",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — path p/.a",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — path x/",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — path x/../y",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — path x//y",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — path ş",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — prefix",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — separated prefix",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — short hash",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — size -1",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — size 02",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — size 100000000000",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — size 2.0",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — size 2147483649",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — sum",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "layOut checks the entire list — wrong version hash",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/lists.test.ts",
+      "suite": [],
+      "name": "the total fits at 2 GiB and fails one byte later across two files",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/package.test.ts",
+      "suite": [],
+      "name": "no database, network or child process imports",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/package.test.ts",
+      "suite": [],
+      "name": "no removal or rewriting of stored objects",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/package.test.ts",
+      "suite": [],
+      "name": "no runtime packages",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/package.test.ts",
+      "suite": [],
+      "name": "one source pass, full file sync, hard link, directory sync before reply and on reuse",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/package.test.ts",
+      "suite": [],
+      "name": "publication control rejects reordered, incomplete and double reads",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/package.test.ts",
+      "suite": [],
+      "name": "reads copy, sync and hard link calls in the package",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "creates private folders and reopens them",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "incoming refuses file",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "incoming refuses group",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "incoming refuses link",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "incoming refuses others",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "into refuses alias of store",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "into refuses dangling",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "into refuses empty",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "into refuses file",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "into refuses inside objects",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "into refuses inside store",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "into refuses link",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "into refuses occupied",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "into refuses open parent",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "into refuses relative",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "layOut rejects a different private root until the original returns",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "objects refuses file",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "objects refuses group",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "objects refuses link",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "objects refuses others",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "place refuses absent",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "place refuses absolute",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "place refuses dot",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "place refuses double slash",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "place refuses escape",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "place refuses file",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "place refuses final link",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "place refuses inside store",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "place refuses linked room",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "place refuses middle link",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "place refuses relative room",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "root refuses absent",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "root refuses file",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "root refuses group",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "root refuses link",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "root refuses others",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "root refuses relative",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/paths.test.ts",
+      "suite": [],
+      "name": "take rejects a different private root until the original returns",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/races.test.ts",
+      "suite": [],
+      "name": "an open parent survives redirection of its name",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/races.test.ts",
+      "suite": [],
+      "name": "file size limit during layOut leaves no partial delivery",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/races.test.ts",
+      "suite": [],
+      "name": "file size limit interrupts a write and keeps its cause",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/races.test.ts",
+      "suite": [],
+      "name": "grows during a witnessed read beside every Q4 trap",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/races.test.ts",
+      "suite": [],
+      "name": "grows during a witnessed read",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/races.test.ts",
+      "suite": [],
+      "name": "judges the opened file after a last-moment link swap",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/races.test.ts",
+      "suite": [],
+      "name": "judges the opened file after a last-moment swap",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/races.test.ts",
+      "suite": [],
+      "name": "kill with incoming present, keep old bytes and retry 1",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/races.test.ts",
+      "suite": [],
+      "name": "kill with incoming present, keep old bytes and retry 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/races.test.ts",
+      "suite": [],
+      "name": "kill with incoming present, keep old bytes and retry 3",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/races.test.ts",
+      "suite": [],
+      "name": "layOut appears whole while take runs",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/races.test.ts",
+      "suite": [],
+      "name": "one destination has one whole winner 1",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/races.test.ts",
+      "suite": [],
+      "name": "one destination has one whole winner 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/races.test.ts",
+      "suite": [],
+      "name": "one destination has one whole winner 3",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/races.test.ts",
+      "suite": [],
+      "name": "two writers of the same new bytes 1",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/races.test.ts",
+      "suite": [],
+      "name": "two writers of the same new bytes 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/store/races.test.ts",
+      "suite": [],
+      "name": "two writers of the same new bytes 3",
+      "count": 1
+    }
+  ]
+}

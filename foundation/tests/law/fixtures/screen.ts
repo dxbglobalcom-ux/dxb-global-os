@@ -3,7 +3,8 @@ import { reportOrder } from "../../birth/fixtures/screened.ts";
 import { writeRuling } from "../../halal/fixtures/rulings.ts";
 import { rpc } from "../../memory/fixtures/doors.ts";
 import { engine, one, scalar } from "../../runs/fixtures/stage.ts";
-import { jobTopic, lookResult, looks, read, type RecordOfWork } from "./evidence.ts";
+import { checkWait } from "./offer.ts";
+import { read, type RecordOfWork } from "./evidence.ts";
 import { jobDenied, partMove, reachPart } from "./moves.ts";
 import { part, type Work } from "./work.ts";
 
@@ -12,23 +13,8 @@ import { part, type Work } from "./work.ts";
 async function waiting(w: Work, before: RecordOfWork, job: string, part: string, run: string, actor: string) {
   const { id } = await one(w.reader,
     "select id from os.screenings where job_id=$1 and run_id=$2 and answer='asked'", [job, run]);
-  const after = await read(w);
-  const added = after.events.slice(before.events.length);
-  expect(added).toHaveLength(2);
-  const [asked, held] = added;
-  expect(held.id).toBeGreaterThan(asked.id);
-  const common = { actor_id: actor, company_id: w.company, client_id: w.client, own: false,
-    job_id: job, run_id: run, happened_at: expect.any(String), look_failed: lookResult };
-  looks(before, after, jobTopic(job), 2);
-  expect(after).toStrictEqual({
-    ...before, looks: after.looks,
-    jobs: before.jobs.map(j => j.id === job
-      ? { ...j, status: "waiting", status_event_id: held.id, waits_on: "ruling" } : j),
-    events: [...before.events,
-      { ...common, id: asked.id, type: "screen.asked", part_id: part, payload: { screening: id, rulings: 0 } },
-      { ...common, id: held.id, type: "job.waiting", part_id: null, payload: { from: "working", on: "ruling" } }],
-    alerts: [{ id: expect.any(String), event_id: asked.id }],
-  });
+  expect(before.alerts).toEqual([]);
+  await checkWait(w, before, { job, part, run, actor, kind: "ruling", id });
   return id;
 }
 

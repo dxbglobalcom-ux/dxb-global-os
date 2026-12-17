@@ -115,12 +115,12 @@ function shapes(test: Step) {
     await reject(w, a.run, { ...target, ...inputs([...twenty, 21]) });
     const given = inputs(twenty);
     expect(await write(w, a.run, { ...target, ...given })).toBe(22);
-    expect((await w.reader.query(`select number,entry,place,why from os.desk_inputs
+    expect((await w.reader.query(`select number,entry,artifact,place,why from os.desk_inputs
       where job_id=$1 and spec=22 order by number`, [a.job])).rows).toEqual(twenty.map((entry, i) =>
-      ({ number: i + 1, entry, place: given.places[i], why: given.reasons[i] })));
+      ({ number: i + 1, entry, artifact: null, place: given.places[i], why: given.reasons[i] })));
     expect(await write(w, a.run, { ...target, replaces: 22 })).toBe(23);
-    expect(await open(w, a, 23, 22)).toMatchObject({ ...given, replaced_by: 23 });
-    expect(await open(w, a, 23, 23)).toMatchObject({ inputs: null, places: null, reasons: null, replaces: 22 });
+    expect(await open(w, a, 23, 22)).toMatchObject({ ...given, artifacts: twenty.map(() => null), replaced_by: 23 });
+    expect(await open(w, a, 23, 23)).toMatchObject({ inputs: null, places: null, reasons: null, artifacts: null, replaces: 22 });
   }));
 }
 

@@ -1,3 +1,5 @@
+import { pick } from "../../birth/fixtures/offer.ts";
+import { prepareChoice } from "../../runs/fixtures/offer.ts";
 import { expect } from "vitest";
 import { call, move, one, scalar, take } from "../../runs/fixtures/stage.ts";
 import { own, put, type Scene, type Step } from "../../birth/fixtures/scene.ts";
@@ -209,11 +211,15 @@ export function reports(test: Step) {
 
   worker(test, "W11 A choice wait refuses a doubt through the job law without a write", async w => {
     const s = await seated(w);
-    await move(w, "job", s.job, "waiting");
+    // Stage independent parts beside the live screen. A normal birth's
+    // dependency would hold both until the screen had already finished.
+    const choose = await prepareChoice(w, s.job);
+    const id = await choose();
     await status(w, s.job, "waiting", "choice");
     const error = await still(w, () => rejected(w.engine, report(s)));
     refusal("job_transition", "job.no_such_move", error);
     await status(w, s.job, "waiting", "choice");
+    await pick(id, 1);
     await move(w, "job", s.job, "working");
     await ask(w, s);
     await doubt(w, s, "Ziv torva", s.ruling);

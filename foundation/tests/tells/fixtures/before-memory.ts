@@ -14,7 +14,8 @@ import { THE_ROOT } from "./the-root.ts";
 // The locked copy has no Git. Files 17 (a65b357f) and 18 (d9ef910e) share
 // the earlier doors with 19 (8e8943d2), except for the fn_look comment at 17.
 // Where 0020 changed a door, use the file-19 copy through 19. Where only
-// 0021 changed one, the file-20 copy (d489b2ff) also serves earlier roots.
+// 0021 changed one, the file-20 copy (d489b2ff with the turn correction
+// in job_open) also serves earlier roots.
 const SCHEMA = [
   "0001-roles.sql",
   "0002-os.sql",
@@ -71,6 +72,23 @@ const BIRTH_FUNCTIONS = [
   "fn_book_signed.sql", "fn_client_card.sql", "fn_needs_unmet.sql",
   "fn_part_open.sql", "job_open.sql", "needs_sweep.sql",
 ];
+export const SCREEN = "0021-the-halal-screen.sql";
+const SCREEN_FUNCTIONS = [
+  "fn_answers.sql", "fn_first_parts.sql", "fn_order_texts.sql",
+  "fn_ruling_signed.sql", "fn_rulings_in_force.sql", "fn_screen.sql",
+  "fn_screen_form.sql", "order_read.sql", "ruling_write.sql",
+  "rulings_read.sql", "screen_decide.sql", "screen_report.sql",
+];
+// The last pre-0022 revision (0267c65c) also supplies earlier roots
+// where a function stayed unchanged until the artifact doors arrived.
+const CHANGED_BY_ARTIFACTS = new Set([
+  "call_start.sql", "desk_headlines.sql", "desk_open.sql",
+  "desk_read.sql", "desk_write.sql", "fn_answers.sql",
+  "fn_desk_write.sql", "fn_part_open.sql", "fn_run_over.sql",
+  "job_transition.sql", "needs_sweep.sql", "part_transition.sql",
+  "screen_decide.sql",
+]);
+const atTwentyOne = (name: string) => readFileSync(new URL(`./at-file-21/${name}`, import.meta.url));
 const CHANGED_BY_SCREEN = new Set([
   "desk_headlines.sql", "desk_read.sql", "fn_desk_write.sql",
   "fn_part_open.sql", "job_open.sql", "job_transition.sql",
@@ -91,18 +109,20 @@ export function vocabulariesBeforeMemory() {
   };
 }
 
-type File = 17 | 18 | 19 | 20;
-const schemaAt = (file: File) => [...SCHEMA, ...[DESK, MEMORY, BIRTH].slice(0, file - 17)];
+type File = 17 | 18 | 19 | 20 | 21;
+const schemaAt = (file: File) => [...SCHEMA, ...[DESK, MEMORY, BIRTH, SCREEN].slice(0, file - 17)];
 
 export function rootAt(file: File) {
   const functions = [...FUNCTIONS];
   if (file >= 18) functions.push(...DESK_FUNCTIONS);
   if (file >= 19) functions.push(...MEMORY_FUNCTIONS);
-  if (file === 20) functions.push(...BIRTH_FUNCTIONS);
+  if (file >= 20) functions.push(...BIRTH_FUNCTIONS);
+  if (file === 21) functions.push(...SCREEN_FUNCTIONS);
   function door(name: string) {
     if (file === 17 && name === "fn_look.sql") return readFileSync(new URL("./at-file-16/fn_look.sql", import.meta.url));
     if (file < 20 && CHANGED_BY_BIRTH.has(name)) return atNineteen(name);
-    if (CHANGED_BY_SCREEN.has(name)) return atTwenty(name);
+    if (file < 21 && CHANGED_BY_SCREEN.has(name)) return atTwenty(name);
+    if (CHANGED_BY_ARTIFACTS.has(name)) return atTwentyOne(name);
     return readFileSync(join(THE_ROOT, "functions", name));
   }
   return passesRoot({
@@ -110,7 +130,7 @@ export function rootAt(file: File) {
     functions: Object.fromEntries(functions.map(name => [name, door(name)])),
     reference: file >= 19 ? {
       ...files("reference", ["channel_kinds.json", "platforms.json", "relationship_kinds.json", "memory_kinds.json"]),
-      "event_types.json": (file === 19 ? atNineteen : atTwenty)("event_types.json"),
+      "event_types.json": (file === 19 ? atNineteen : file === 20 ? atTwenty : atTwentyOne)("event_types.json"),
     } : vocabulariesBeforeMemory(),
   });
 }
@@ -134,7 +154,7 @@ export function instanceAt(file: File) {
     const root = rootAt(file);
     expect(await applyChain({ target: { connectionString: connectionString() }, root })).toEqual({
       state: "applied", applied: schemaAt(file), standing: file,
-      functions: { 17: 22, 18: 27, 19: 33, 20: 39 }[file], reference: file >= 19 ? 5 : 4,
+      functions: { 17: 22, 18: 27, 19: 33, 20: 39, 21: 51 }[file], reference: file >= 19 ? 5 : 4,
     });
     await loginsSaying(`LOGINS_SET logins=4 sysid=${instances[0].sysid}`, 0, COMMAND_MS);
   });

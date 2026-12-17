@@ -1,3 +1,4 @@
+import { offer } from "../../birth/fixtures/offer.ts";
 import { setTimeout as pause } from "node:timers/promises";
 import { expect } from "vitest";
 import { born, deal, installer, own, type Scene, type Step } from "../../birth/fixtures/scene.ts";
@@ -153,11 +154,13 @@ function waits(test: Step) {
     const s = await seated(w);
     const id = await ask(w, s);
     await done(w, s);
-    const others: [string, string][] = [];
-    for (const wait of ["approval", "choice", "release"]) {
-      const job = await born(w, own(w));
-      await scalar(w.owner, "job_transition", job, "waiting", w.service, wait, null);
-      others.push([job, wait]);
+    const others = [];
+    for (const wait of ["approval", "choice", "release"] as const) {
+      const gate = wait === "release" ? null : await offer(w, wait);
+      const job = gate?.job ?? await born(w, own(w));
+      if (gate) expect(await scalar(w.engine, "run_end", gate.run, "done")).toBe("ready");
+      else await scalar(w.owner, "job_transition", job, "waiting", w.service, wait, null);
+      others.push({ job, wait, gate });
     }
     await revoke(w);
     let held: string;
@@ -173,8 +176,12 @@ function waits(test: Step) {
     await resumed(w, s.job);
     await move(w, "job", s.job, "cancelled");
     await nothing(w);
-    for (const [job, wait] of others) {
+    for (const { job, wait, gate } of others) {
       await status(w, job, "waiting", wait);
+      if (gate) {
+        await deny(w, call("job_transition", job, "working", w.service, null, null), "job." + wait + "_open", w.owner);
+        await gate.answer();
+      }
       await move(w, "job", job, "working");
       await status(w, job, "working");
     }

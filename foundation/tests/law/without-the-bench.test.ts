@@ -283,9 +283,10 @@ describe("piece 20 — the law without the bench", () => {
     expect({ missing: absent(files), issues, signatures }).toEqual({ missing: [], issues: [], signatures: lawArguments });
   });
 
-  it("L9 The catalogue has exactly the thirteen move words, three memory words, two opening words and four screening words", () => {
+  it("L9 The catalogue has exactly the thirteen move words, three memory words, two opening words, four screening words and seven artifact words", () => {
     const data = JSON.parse(readFileSync(join(REAL_ROOT, "reference", "event_types.json"), "utf8")) as { slug: string }[];
     expect(data.map((row) => row.slug).sort()).toEqual([...words, "job.opened", "part.opened", "memory.accepted", "memory.proposed", "memory.refused",
-      "ruling.written", "screen.answered", "screen.asked", "screen.refused"].sort());
+      "ruling.written", "screen.answered", "screen.asked", "screen.refused",
+      "approval.answered", "approval.asked", "artifact.added", "artifact.checked", "choice.answered", "choice.asked", "verdict.given"].sort());
   });
 });

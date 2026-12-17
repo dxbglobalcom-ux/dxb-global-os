@@ -1,27 +1,37 @@
-/** A function of the three schemas: its name, its bare name as a refusal names it, its argument types. All fifty-six are os_owner's. */
+/** A function of the three schemas: its name, its bare name as a refusal names it, its argument types. All sixty-seven are os_owner's. */
 export type Routine = { name: string; bare: string; args: readonly string[] };
 
-/** The fifty-six functions (real.snapshot.txt, `function` lines): only input arguments belong to the signature. */
+/** The sixty-seven functions (real.snapshot.txt, `function` lines): only input arguments belong to the signature. */
 export const FUNCTIONS: readonly Routine[] = [
+  { name: "os.artifact_ask", bare: "artifact_ask", args: ["uuid", "text", "text", "integer[]"] },
+  { name: "os.artifact_check", bare: "artifact_check", args: ["uuid", "integer", "boolean", "text"] },
+  { name: "os.artifact_open", bare: "artifact_open", args: ["uuid", "integer"] },
+  { name: "os.artifact_put", bare: "artifact_put", args: ["uuid", "text", "integer", "text", "text"] },
+  { name: "os.artifacts_read", bare: "artifacts_read", args: ["uuid"] },
   { name: "os.attempt_end", bare: "attempt_end", args: ["uuid", "text", "text", "bigint", "bigint", "bigint", "bigint", "numeric", "text"] },
   { name: "os.attempt_start", bare: "attempt_start", args: ["uuid", "uuid", "uuid"] },
   { name: "os.broadcast", bare: "broadcast", args: ["text", "text", "jsonb"] },
   { name: "os.call_end", bare: "call_end", args: ["uuid", "text", "text"] },
-  { name: "os.call_start", bare: "call_start", args: ["uuid", "uuid"] },
+  { name: "os.call_start", bare: "call_start", args: ["uuid", "uuid", "integer"] },
+  { name: "os.choice_decide", bare: "choice_decide", args: ["uuid", "integer", "text"] },
   { name: "os.desk_headlines", bare: "desk_headlines", args: ["uuid", "text", "integer"] },
   { name: "os.desk_open", bare: "desk_open", args: ["uuid", "integer"] },
   { name: "os.desk_read", bare: "desk_read", args: ["uuid", "integer"] },
-  { name: "os.desk_write", bare: "desk_write", args: ["uuid", "uuid", "text", "uuid", "text", "text", "integer", "boolean", "integer[]", "text[]", "text[]"] },
+  { name: "os.desk_write", bare: "desk_write", args: ["uuid", "uuid", "text", "uuid", "text", "text", "integer", "boolean", "integer[]", "text[]", "text[]", "integer[]"] },
   { name: "os.engine_start", bare: "engine_start", args: [] },
   { name: "os.engine_sweep", bare: "engine_sweep", args: ["bigint"] },
   { name: "os.fn_actor", bare: "fn_actor", args: [] },
   { name: "os.fn_answers", bare: "fn_answers", args: ["uuid"] },
+  { name: "os.fn_answers_write", bare: "fn_answers_write", args: ["uuid", "uuid"] },
+  { name: "os.fn_approval_give", bare: "fn_approval_give", args: ["uuid", "integer", "uuid", "boolean", "text", "uuid", "uuid", "uuid", "text", "text", "timestamp with time zone"] },
+  { name: "os.fn_artifacts", bare: "fn_artifacts", args: ["uuid"] },
   { name: "os.fn_book_signed", bare: "fn_book_signed", args: [] },
   { name: "os.fn_client_card", bare: "fn_client_card", args: ["uuid", "uuid"] },
-  { name: "os.fn_desk_write", bare: "fn_desk_write", args: ["uuid", "uuid", "uuid", "uuid", "uuid", "text", "uuid", "text", "text", "integer", "boolean", "integer[]", "text[]", "text[]"] },
+  { name: "os.fn_desk_write", bare: "fn_desk_write", args: ["uuid", "uuid", "uuid", "uuid", "uuid", "text", "uuid", "text", "text", "integer", "boolean", "integer[]", "text[]", "text[]", "integer[]"] },
   { name: "os.fn_event", bare: "fn_event", args: ["text", "uuid", "uuid", "uuid", "uuid", "uuid", "uuid", "jsonb", "boolean"] },
   { name: "os.fn_first_parts", bare: "fn_first_parts", args: ["uuid", "uuid", "uuid", "os.job_type_parts[]", "os.job_type_part_needs[]"] },
   { name: "os.fn_fixed", bare: "fn_fixed", args: [] },
+  { name: "os.fn_gate_met", bare: "fn_gate_met", args: ["uuid"] },
   { name: "os.fn_is_ceo", bare: "fn_is_ceo", args: [] },
   { name: "os.fn_keep", bare: "fn_keep", args: [] },
   { name: "os.fn_look", bare: "fn_look", args: ["text"] },
@@ -54,6 +64,7 @@ export const FUNCTIONS: readonly Routine[] = [
   { name: "os.run_renew", bare: "run_renew", args: ["uuid"] },
   { name: "os.screen_decide", bare: "screen_decide", args: ["uuid", "boolean", "text"] },
   { name: "os.screen_report", bare: "screen_report", args: ["uuid", "text", "bigint", "text", "text", "text"] },
+  { name: "os.verdict_write", bare: "verdict_write", args: ["uuid", "uuid", "integer", "text", "text"] },
   { name: "os_clock.create_queue", bare: "create_queue", args: ["text", "jsonb"] },
   { name: "os_clock.delete_queue", bare: "delete_queue", args: ["text"] },
   { name: "os_clock.job_table_format", bare: "job_table_format", args: ["text", "text"] },
@@ -73,14 +84,21 @@ const ALLOWED = "allowed";
  * session: nobody, so false — no refusal (piece 16). Piece 19's writer and look refuse an empty argument by name; its
  * two guards, piece 20's third, piece 24's fourth and piece 25's fifth can be called only as triggers. With no actor, memory_decide refuses
  * before judging its arguments. fn_looks_secret returns false for a NULL input. A NULL book asks for every unmet need.
+ * A NULL call to fn_answers_write reaches fn_desk_write with a missing job and actor.
  * needs_sweep asks for the session's principal even with no waiting jobs.
  */
 export const ITS_OWN_ANSWER: Readonly<Record<string, string>> = {
+  "os.artifact_ask": "22023 os.artifact_ask: offer two to ten choices or one version for approval",
+  "os.artifact_check": "22023 os.artifact_check: give a run, a version, a result and words for any failure",
+  "os.artifact_open": "22023 os.artifact_open: name a run and a version",
+  "os.artifact_put": "22023 os.artifact_put: give a list of at most 600000 bytes",
+  "os.artifacts_read": "22023 os.artifacts_read: name a run",
   "os.attempt_end": "22023 os.attempt_end: name an attempt and a valid outcome",
   "os.attempt_start": "22023 os.attempt_start: name a run and a model",
   "os.broadcast": "22023 os.broadcast: the topic NULL is not a topic of os",
   "os.call_end": "22023 os.call_end: name a call and a valid outcome",
   "os.call_start": "22023 os.call_start: name a run and a tool",
+  "os.choice_decide": "42501 os.choice_decide: only the CEO may answer",
   "os.desk_headlines": "22023 os.desk_headlines: name a run, a section and a nonnegative starting point",
   "os.desk_open": "22023 os.desk_open: name a run and a positive entry number",
   "os.desk_read": "22023 os.desk_read: name a run and a budget of 20000 to 400000 characters",
@@ -89,12 +107,16 @@ export const ITS_OWN_ANSWER: Readonly<Record<string, string>> = {
   "os.engine_sweep": "22023 os.engine_sweep: name an engine life",
   "os.fn_actor": ALLOWED,
   "os.fn_answers": ALLOWED,
+  "os.fn_answers_write": "22023 os.fn_desk_write: name a job, an actor and the right parts for this entry",
+  "os.fn_approval_give": "22023 os.fn_approval_give: name the message, question, deal and version and give words for a refusal",
+  "os.fn_artifacts": ALLOWED,
   "os.fn_book_signed": "0A000 trigger functions can only be called as triggers",
   "os.fn_client_card": "22023 os.fn_client_card: name a company and its client",
   "os.fn_desk_write": "22023 os.fn_desk_write: name a job, an actor and the right parts for this entry",
   "os.fn_event": "22023 os.fn_event: an event names its type",
   "os.fn_first_parts": ALLOWED,
   "os.fn_fixed": "0A000 trigger functions can only be called as triggers",
+  "os.fn_gate_met": ALLOWED,
   "os.fn_is_ceo": ALLOWED,
   "os.fn_keep": "0A000 trigger functions can only be called as triggers",
   "os.fn_look": "22023 os.fn_look: NULL is not a topic of os",
@@ -127,6 +149,7 @@ export const ITS_OWN_ANSWER: Readonly<Record<string, string>> = {
   "os.run_renew": "22023 os.run_renew: name a run",
   "os.screen_decide": "42501 os.screen_decide: only the CEO may answer",
   "os.screen_report": "22023 os.screen_report: give the reading and the line, ruling and quotation appropriate to the report",
+  "os.verdict_write": "42501 os.verdict_write: only the CEO may give a verdict",
   "os_clock.create_queue": '23502 null value in column "name" of relation "queue" violates not-null constraint',
   "os_clock.delete_queue": "22004 null values cannot be formatted as an SQL identifier",
   "os_clock.job_table_format": ALLOWED,

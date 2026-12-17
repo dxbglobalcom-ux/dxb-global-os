@@ -218,8 +218,11 @@ async function inputRows(w: Stage) {
   await accepted(w, entries, a.entry(3));
   await accepted(w, entries, a.entry(4, { kind: "spec", part_id: a.part }));
   await accepted(w, entries, a.entry(5));
-  const row = { job_id: a.job, spec: 4, number: 1, entry: 1, place: null, why: "İlk" };
-  await required(w, inputs, row, ["job_id", "spec", "number", "entry", "why"]);
+  const row = { job_id: a.job, spec: 4, number: 1, entry: 1, artifact: null, place: null, why: "İlk" };
+  await required(w, inputs, row, ["job_id", "spec", "number", "why"]);
+  await invalid(w, inputs, { ...row, entry: null }, "desk_inputs_one_check");
+  await invalid(w, inputs, { ...row, artifact: 1 }, "desk_inputs_one_check");
+  await invalid(w, inputs, { ...row, entry: null, artifact: 1 }, "desk_inputs_artifact_fkey", "23503");
   for (const number of [0, 21]) await invalid(w, inputs, { ...row, number }, "desk_inputs_number_check");
   for (const entry of [4, 5]) await invalid(w, inputs, { ...row, entry }, "desk_inputs_older_check");
   await invalid(w, inputs, { ...row, entry: 2 }, "desk_inputs_entry_fkey", "23503");
@@ -282,7 +285,7 @@ async function kept(w: Stage) {
   const a = await desk(w);
   await accepted(w, entries, a.entry(1));
   await accepted(w, entries, a.entry(2, { kind: "spec", part_id: a.part }));
-  await accepted(w, inputs, { job_id: a.job, spec: 2, number: 1, entry: 1, place: null, why: "Read" });
+  await accepted(w, inputs, { job_id: a.job, spec: 2, number: 1, entry: 1, artifact: null, place: null, why: "Read" });
   await accepted(w, reads, { job_id: a.job, part_id: a.part, run_id: a.run, what: "slice", desk_at: 2,
     entries: 1, characters: 80, entry: null, section: null, budget: 20000, left_out: 0, read_at: at });
   for (const table of tables) {
@@ -320,7 +323,7 @@ function words(test: Step) {
         await accepted(w, entries, d.entry(spec, { kind: "spec", part_id: d.part }));
       }
       const row = (value: string, number = 1) => input
-        ? { job_id: d.job, spec, number, entry: number, place: "Bölüm", why: "Önemli", [column]: value }
+        ? { job_id: d.job, spec, number, entry: number, artifact: null, place: "Bölüm", why: "Önemli", [column]: value }
         : d.entry(number, { [column]: value });
       const bad = async (value: string) => {
         try {

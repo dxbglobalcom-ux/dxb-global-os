@@ -1,3 +1,4 @@
+import { question } from "../fixtures/offer.ts";
 import { expect } from "vitest";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { asTheOwner, stands } from "../../shape/fixtures/the-owners-acts.ts";
@@ -224,7 +225,8 @@ export function guard(test: Step) {
 
   test("L5 Wait alone, wrong or missing on, and on outside waiting", LOOK_MS, () => withWork(async (w) => {
     const t = await target(w, "job");
-    await reachJob(w, t.id, "waiting");
+    await reachJob(w, t.id, "working");
+    await question(w, t.id, "choice");
     await t.stopped(["update os.jobs set waits_on='release' where id=$1", [t.id]], false);
     await w.owner.query("begin");
     const same = await t.staged(t.scope, "job.waiting", { from: "waiting", on: "choice" });

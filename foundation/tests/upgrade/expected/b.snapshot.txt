@@ -7,6 +7,67 @@ column os.agents 5 home_department_id type uuid not-null t identity - generated 
 column os.agents 6 status type text not-null t identity - generated - collation - default -
 column os.alerts 1 id type uuid not-null t identity - generated - collation - default -
 column os.alerts 2 event_id type bigint not-null t identity - generated - collation - default -
+column os.approvals 1 ask_id type uuid not-null t identity - generated - collation - default -
+column os.approvals 10 channel_id type uuid not-null t identity - generated - collation - default -
+column os.approvals 11 authority_id type uuid not-null t identity - generated - collation - default -
+column os.approvals 12 contact_id type uuid not-null t identity - generated - collation - default -
+column os.approvals 13 party_id type uuid not-null t identity - generated - collation - default -
+column os.approvals 14 given_by type uuid not-null t identity - generated - collation - default -
+column os.approvals 15 approved type boolean not-null t identity - generated - collation - default -
+column os.approvals 16 words type text not-null f identity - generated - collation - default -
+column os.approvals 17 source_key type text not-null t identity - generated - collation - default -
+column os.approvals 18 digest type text not-null t identity - generated - collation - default -
+column os.approvals 19 said_at type timestamp with time zone not-null t identity - generated - collation - default -
+column os.approvals 2 kind type text not-null t identity - generated - collation - default -
+column os.approvals 20 given_at type timestamp with time zone not-null t identity - generated - collation - default -
+column os.approvals 3 job_id type uuid not-null t identity - generated - collation - default -
+column os.approvals 4 artifact type integer not-null t identity - generated - collation - default -
+column os.approvals 5 company_id type uuid not-null t identity - generated - collation - default -
+column os.approvals 6 client_id type uuid not-null t identity - generated - collation - default -
+column os.approvals 7 deal_id type uuid not-null t identity - generated - collation - default -
+column os.approvals 8 source_id type uuid not-null t identity - generated - collation - default -
+column os.approvals 9 use_id type uuid not-null t identity - generated - collation - default -
+column os.artifact_checks 1 job_id type uuid not-null t identity - generated - collation - default -
+column os.artifact_checks 2 artifact type integer not-null t identity - generated - collation - default -
+column os.artifact_checks 3 number type bigint not-null t identity a generated - collation - default -
+column os.artifact_checks 4 part_id type uuid not-null t identity - generated - collation - default -
+column os.artifact_checks 5 run_id type uuid not-null t identity - generated - collation - default -
+column os.artifact_checks 6 passed type boolean not-null t identity - generated - collation - default -
+column os.artifact_checks 7 words type text not-null f identity - generated - collation - default -
+column os.artifact_checks 8 checked_by type uuid not-null t identity - generated - collation - default -
+column os.artifact_checks 9 checked_at type timestamp with time zone not-null t identity - generated - collation - default -
+column os.artifact_checks_number_seq 1 last_value type bigint not-null t identity - generated - collation - default -
+column os.artifact_checks_number_seq 2 log_cnt type bigint not-null t identity - generated - collation - default -
+column os.artifact_checks_number_seq 3 is_called type boolean not-null t identity - generated - collation - default -
+column os.artifacts 1 job_id type uuid not-null t identity - generated - collation - default -
+column os.artifacts 10 part_id type uuid not-null t identity - generated - collation - default -
+column os.artifacts 11 run_id type uuid not-null t identity - generated - collation - default -
+column os.artifacts 12 made_by type uuid not-null t identity - generated - collation - default -
+column os.artifacts 13 made_at type timestamp with time zone not-null t identity - generated - collation - default -
+column os.artifacts 2 number type integer not-null t identity - generated - collation - default -
+column os.artifacts 3 name type text not-null t identity - generated - collation - default -
+column os.artifacts 4 base type integer not-null t identity - generated - collation - default -
+column os.artifacts 5 version type integer not-null t identity - generated - collation - default -
+column os.artifacts 6 before type integer not-null f identity - generated s collation - default NULLIF(base, 0)
+column os.artifacts 7 about type text not-null t identity - generated - collation - default -
+column os.artifacts 8 files type text not-null t identity - generated - collation - default -
+column os.artifacts 9 hash type text not-null t identity - generated - collation - default -
+column os.ask_versions 1 ask_id type uuid not-null t identity - generated - collation - default -
+column os.ask_versions 2 artifact type integer not-null t identity - generated - collation - default -
+column os.ask_versions 3 job_id type uuid not-null t identity - generated - collation - default -
+column os.ask_versions 4 place type integer not-null t identity - generated - collation - default -
+column os.asks 1 id type uuid not-null t identity - generated - collation - default -
+column os.asks 2 kind type text not-null t identity - generated - collation - default -
+column os.asks 3 number type bigint not-null t identity a generated - collation - default -
+column os.asks 4 job_id type uuid not-null t identity - generated - collation - default -
+column os.asks 5 part_id type uuid not-null t identity - generated - collation - default -
+column os.asks 6 run_id type uuid not-null t identity - generated - collation - default -
+column os.asks 7 about type text not-null t identity - generated - collation - default -
+column os.asks 8 asked_by type uuid not-null t identity - generated - collation - default -
+column os.asks 9 asked_at type timestamp with time zone not-null t identity - generated - collation - default -
+column os.asks_number_seq 1 last_value type bigint not-null t identity - generated - collation - default -
+column os.asks_number_seq 2 log_cnt type bigint not-null t identity - generated - collation - default -
+column os.asks_number_seq 3 is_called type boolean not-null t identity - generated - collation - default -
 column os.book_tools 1 book_id type uuid not-null t identity - generated - collation - default -
 column os.book_tools 2 tool_id type uuid not-null t identity - generated - collation - default -
 column os.book_tools 3 seat_role_id type uuid not-null t identity - generated - collation - default -
@@ -32,6 +93,12 @@ column os.channels 4 kind type text not-null t identity - generated - collation 
 column os.channels 5 country type text not-null f identity - generated - collation - default -
 column os.channels 6 holder_company_id type uuid not-null f identity - generated - collation - default -
 column os.channels 7 holder_party_id type uuid not-null f identity - generated - collation - default -
+column os.choices 1 ask_id type uuid not-null t identity - generated - collation - default -
+column os.choices 2 kind type text not-null t identity - generated - collation - default -
+column os.choices 3 picked type integer not-null f identity - generated - collation - default -
+column os.choices 4 words type text not-null f identity - generated - collation - default -
+column os.choices 5 decided_by type uuid not-null t identity - generated - collation - default -
+column os.choices 6 decided_at type timestamp with time zone not-null t identity - generated - collation - default -
 column os.clients 1 id type uuid not-null t identity - generated - collation - default -
 column os.clients 2 company_id type uuid not-null t identity - generated - collation - default -
 column os.clients 3 party_id type uuid not-null t identity - generated - collation - default -
@@ -90,9 +157,10 @@ column os.desk_entries 9 replaces type integer not-null f identity - generated -
 column os.desk_inputs 1 job_id type uuid not-null t identity - generated - collation - default -
 column os.desk_inputs 2 spec type integer not-null t identity - generated - collation - default -
 column os.desk_inputs 3 number type integer not-null t identity - generated - collation - default -
-column os.desk_inputs 4 entry type integer not-null t identity - generated - collation - default -
+column os.desk_inputs 4 entry type integer not-null f identity - generated - collation - default -
 column os.desk_inputs 5 place type text not-null f identity - generated - collation - default -
 column os.desk_inputs 6 why type text not-null t identity - generated - collation - default -
+column os.desk_inputs 7 artifact type integer not-null f identity - generated - collation - default -
 column os.desk_reads 1 id type bigint not-null t identity a generated - collation - default -
 column os.desk_reads 10 section type text not-null f identity - generated - collation - default -
 column os.desk_reads 11 budget type integer not-null f identity - generated - collation - default -
@@ -398,9 +466,22 @@ column os.tool_calls 4 started_at type timestamp with time zone not-null t ident
 column os.tool_calls 5 ended_at type timestamp with time zone not-null f identity - generated - collation - default -
 column os.tool_calls 6 outcome type text not-null f identity - generated - collation - default -
 column os.tool_calls 7 failure type text not-null f identity - generated - collation - default -
+column os.tool_calls 8 job_id type uuid not-null f identity - generated - collation - default -
+column os.tool_calls 9 artifact type integer not-null f identity - generated - collation - default -
 column os.tools 1 id type uuid not-null t identity - generated - collation - default -
 column os.tools 2 slug type text not-null t identity - generated - collation - default -
 column os.tools 3 reach type text not-null t identity - generated - collation - default -
+column os.verdicts 1 number type bigint not-null t identity a generated - collation - default -
+column os.verdicts 2 request_id type uuid not-null t identity - generated - collation - default -
+column os.verdicts 3 job_id type uuid not-null t identity - generated - collation - default -
+column os.verdicts 4 artifact type integer not-null t identity - generated - collation - default -
+column os.verdicts 5 level type text not-null f identity - generated - collation - default -
+column os.verdicts 6 words type text not-null t identity - generated - collation - default -
+column os.verdicts 7 given_by type uuid not-null t identity - generated - collation - default -
+column os.verdicts 8 given_at type timestamp with time zone not-null t identity - generated - collation - default -
+column os.verdicts_number_seq 1 last_value type bigint not-null t identity - generated - collation - default -
+column os.verdicts_number_seq 2 log_cnt type bigint not-null t identity - generated - collation - default -
+column os.verdicts_number_seq 3 is_called type boolean not-null t identity - generated - collation - default -
 column os.widgets 1 id type bigint not-null t identity a generated - collation - default -
 column os.widgets 2 code type text not-null t identity - generated - collation - default -
 column os.widgets 3 qty type integer not-null t identity - generated - collation - default 1
@@ -569,11 +650,17 @@ comment function os.fn_moved() 00001|guard: a job or part changes status only wi
 comment function os.fn_ruling_signed() 00001|guard: a ruling takes terms only at signing and a withdrawal takes none
 comment table os.agents 00001|the workers: an agent in one seat, with its seat role, its home department and its status — no persona
 comment table os.alerts 00001|what his eye is asked for: an alert names the one event it was raised for, and never leaves
+comment table os.approvals 00001|the answer of an authorised contact about one version of a commissioned job
+comment table os.artifact_checks 00001|what a checker found on one version during one run
+comment table os.artifacts 00001|one immutable list of files per version, with the run that made it and the hash of the list
+comment table os.ask_versions 00001|the versions offered with a question, in the order shown
+comment table os.asks 00001|one question per run, ordered even when two questions have the same timestamp
 comment table os.book_tools 00001|the tools each seat role needs for a version of a book
 comment table os.books 00001|a job type's book, one row per signed version: where its text lies and the hash of that text
 comment table os.channel_kinds 00001|vocabulary: what an account is for
 comment table os.channel_uses 00001|which company uses a channel, for which of its clients or for its own work, as what, from when to when
 comment table os.channels 00001|one real account or front on a platform, one row in the holding, with whose account it is
+comment table os.choices 00001|the version the CEO picked or his reason for choosing none
 comment table os.clients 00001|the client relationship, one per company and party, under the relationship's own key: the row every client column points at
 comment table os.companies 00001|the holding's own units: the holding itself, one row, and each legal company and each brand of it
 comment table os.company_legal_homes 00001|which legal company contracts, invoices and is paid for a brand or for the holding, from which day
@@ -582,7 +669,7 @@ comment table os.contacts 00001|a party's people
 comment table os.deals 00001|one signed commission for a client, with the work sold and how to judge its delivery
 comment table os.departments 00001|the holding's cupboards of staff and of what they know: no head, no budget, nothing on a job's path
 comment table os.desk_entries 00001|the record of one job, numbered from one on its own desk and kept through every correction
-comment table os.desk_inputs 00001|the exact earlier entries a spec names, in the order it gives, with the reason for each
+comment table os.desk_inputs 00001|the entries and versions a spec names in order, with the reason for each
 comment table os.desk_reads 00001|what a run was handed, including an empty page, and the cost of the answer in characters
 comment table os.engines 00001|the life of each service that claims and how often it has looked for silent workers
 comment table os.event_types 00001|vocabulary: the closed catalogue of what an event can say has happened
@@ -620,6 +707,7 @@ comment table os.seat_role_tools 00001|the tools a seat role is given: a row is 
 comment table os.seat_roles 00001|the kinds of seat: what a seat of this role does, and whether it is declared walled — no row gives a seat role declared unwalled a tool whose declared reach is the machine
 comment table os.tool_calls 00001|one use of a tool by a run and what became of it
 comment table os.tools 00001|one row per tool, whoever is given it and whatever names it as a need, with its reach: a door's handler, or the machine itself — a shell or a file tool
+comment table os.verdicts 00001|the words and optional level the CEO gave a particular version, one row per request
 comment table os.widgets 00001|parts of the fixture,
 comment table os.widgets 00002|in two lines
 comment view os.realtime_messages 00001|the platform's realtime.messages under a name of os: the owner inserts through it and reads nothing
@@ -634,6 +722,61 @@ constraint os.agents agents_status_check type c deferrable f deferred f validate
 constraint os.alerts alerts_event_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (event_id) REFERENCES os.events(id)
 constraint os.alerts alerts_event_id_key type u deferrable f deferred f validated t def UNIQUE (event_id)
 constraint os.alerts alerts_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.approvals approvals_ask_fkey type f deferrable f deferred f validated t def FOREIGN KEY (ask_id, job_id) REFERENCES os.asks(id, job_id) ON DELETE RESTRICT
+constraint os.approvals approvals_authority_fkey type f deferrable f deferred f validated t def FOREIGN KEY (authority_id, client_id) REFERENCES os.contact_authorities(id, relationship_id) ON DELETE RESTRICT
+constraint os.approvals approvals_channel_fkey type f deferrable f deferred f validated t def FOREIGN KEY (use_id, channel_id) REFERENCES os.channel_uses(id, channel_id) ON DELETE RESTRICT
+constraint os.approvals approvals_client_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, client_id) REFERENCES os.jobs(id, client_id) ON DELETE RESTRICT
+constraint os.approvals approvals_contact_fkey type f deferrable f deferred f validated t def FOREIGN KEY (authority_id, contact_id, party_id) REFERENCES os.contact_authorities(id, contact_id, party_id) ON DELETE RESTRICT
+constraint os.approvals approvals_deal_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, deal_id) REFERENCES os.job_births(job_id, deal_id) ON DELETE RESTRICT
+constraint os.approvals approvals_digest_check type c deferrable f deferred f validated t def CHECK (((digest COLLATE "C") ~ '^[0-9a-f]{64}$'::text))
+constraint os.approvals approvals_giver_fkey type f deferrable f deferred f validated t def FOREIGN KEY (given_by, contact_id) REFERENCES os.principals(id, contact_id) ON DELETE RESTRICT
+constraint os.approvals approvals_job_fkey type f deferrable f deferred f validated t def FOREIGN KEY (company_id, job_id) REFERENCES os.jobs(company_id, id) ON DELETE RESTRICT
+constraint os.approvals approvals_kind_check type c deferrable f deferred f validated t def CHECK ((kind = 'approval'::text))
+constraint os.approvals approvals_kind_fkey type f deferrable f deferred f validated t def FOREIGN KEY (ask_id, kind) REFERENCES os.asks(id, kind) ON DELETE RESTRICT
+constraint os.approvals approvals_message_source_fkey type f deferrable f deferred f validated t def FOREIGN KEY (source_id, channel_id) REFERENCES os.message_sources(id, channel_id) ON DELETE RESTRICT
+constraint os.approvals approvals_pkey type p deferrable f deferred f validated t def PRIMARY KEY (ask_id)
+constraint os.approvals approvals_source_check type c deferrable f deferred f validated t def CHECK ((((octet_length(source_key) >= 1) AND (octet_length(source_key) <= 1000)) AND ((source_key COLLATE "C") !~ '[\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029]'::text)))
+constraint os.approvals approvals_source_key type u deferrable f deferred f validated t def UNIQUE (source_id, source_key)
+constraint os.approvals approvals_times_check type c deferrable f deferred f validated t def CHECK ((isfinite(said_at) AND isfinite(given_at) AND (said_at <= given_at)))
+constraint os.approvals approvals_use_fkey type f deferrable f deferred f validated t def FOREIGN KEY (company_id, use_id) REFERENCES os.channel_uses(company_id, id) ON DELETE RESTRICT
+constraint os.approvals approvals_version_fkey type f deferrable f deferred f validated t def FOREIGN KEY (ask_id, artifact) REFERENCES os.ask_versions(ask_id, artifact) ON DELETE RESTRICT
+constraint os.approvals approvals_words_check type c deferrable f deferred f validated t def CHECK (((approved OR (words IS NOT NULL)) AND ((words IS NULL) OR (((char_length(words) >= 1) AND (char_length(words) <= 4000)) AND ((words COLLATE "C") !~ '[\\U000e0000-\\U000e007f]'::text) AND ((words COLLATE "C") ~ '[^\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]'::text)))))
+constraint os.artifact_checks artifact_checks_checked_by_fkey type f deferrable f deferred f validated t def FOREIGN KEY (checked_by) REFERENCES os.principals(id) ON DELETE RESTRICT
+constraint os.artifact_checks artifact_checks_pkey type p deferrable f deferred f validated t def PRIMARY KEY (number)
+constraint os.artifact_checks artifact_checks_run_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, part_id, run_id) REFERENCES os.runs(job_id, part_id, id) ON DELETE RESTRICT
+constraint os.artifact_checks artifact_checks_run_key type u deferrable f deferred f validated t def UNIQUE (run_id, artifact)
+constraint os.artifact_checks artifact_checks_time_check type c deferrable f deferred f validated t def CHECK (isfinite(checked_at))
+constraint os.artifact_checks artifact_checks_version_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, artifact) REFERENCES os.artifacts(job_id, number) ON DELETE RESTRICT
+constraint os.artifact_checks artifact_checks_words_check type c deferrable f deferred f validated t def CHECK (((passed OR (words IS NOT NULL)) AND ((words IS NULL) OR (((char_length(words) >= 1) AND (char_length(words) <= 1000)) AND ((words COLLATE "C") !~ '[\\U000e0000-\\U000e007f]'::text) AND ((words COLLATE "C") ~ '[^\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]'::text)))))
+constraint os.artifacts artifacts_about_check type c deferrable f deferred f validated t def CHECK ((((char_length(about) >= 1) AND (char_length(about) <= 200)) AND ((about COLLATE "C") !~ '[\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\U000e0000-\\U000e007f]'::text) AND ((("left"(about, 1) || "right"(about, 1)) COLLATE "C") !~ '[\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]'::text)))
+constraint os.artifacts artifacts_before_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, name, before) REFERENCES os.artifacts(job_id, name, version) ON DELETE RESTRICT
+constraint os.artifacts artifacts_exact_key type u deferrable f deferred f validated t def UNIQUE (job_id, number, hash)
+constraint os.artifacts artifacts_files_check type c deferrable f deferred f validated t def CHECK (\nCASE\n    WHEN (octet_length(files) > 600000) THEN false\n    ELSE (((files COLLATE "C") ~ '^artifact 1(\n[0-9a-f]{64} (0|[1-9][0-9]{0,9}) [A-Za-z0-9_][A-Za-z0-9_./-]{0,199})+\n$'::text) AND ((files COLLATE "C") !~ '/[./\n-]'::text) AND ((octet_length(files) - octet_length(replace(files, '\n'::text, ''::text))) <= 2001))\nEND)
+constraint os.artifacts artifacts_hash_check type c deferrable f deferred f validated t def CHECK ((hash = encode(sha256(convert_to(files, 'UTF8'::name)), 'hex'::text)))
+constraint os.artifacts artifacts_made_by_fkey type f deferrable f deferred f validated t def FOREIGN KEY (made_by) REFERENCES os.principals(id) ON DELETE RESTRICT
+constraint os.artifacts artifacts_name_check type c deferrable f deferred f validated t def CHECK ((((char_length(name) >= 1) AND (char_length(name) <= 64)) AND ((name COLLATE "C") ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text)))
+constraint os.artifacts artifacts_number_check type c deferrable f deferred f validated t def CHECK ((number > 0))
+constraint os.artifacts artifacts_pkey type p deferrable f deferred f validated t def PRIMARY KEY (job_id, number)
+constraint os.artifacts artifacts_run_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, part_id, run_id) REFERENCES os.runs(job_id, part_id, id) ON DELETE RESTRICT
+constraint os.artifacts artifacts_run_key type u deferrable f deferred f validated t def UNIQUE (run_id, name)
+constraint os.artifacts artifacts_time_check type c deferrable f deferred f validated t def CHECK (isfinite(made_at))
+constraint os.artifacts artifacts_version_check type c deferrable f deferred f validated t def CHECK (((base >= 0) AND (version > base)))
+constraint os.artifacts artifacts_version_key type u deferrable f deferred f validated t def UNIQUE (job_id, name, version)
+constraint os.ask_versions ask_versions_ask_fkey type f deferrable f deferred f validated t def FOREIGN KEY (ask_id, job_id) REFERENCES os.asks(id, job_id) ON DELETE RESTRICT
+constraint os.ask_versions ask_versions_pkey type p deferrable f deferred f validated t def PRIMARY KEY (ask_id, artifact)
+constraint os.ask_versions ask_versions_place_check type c deferrable f deferred f validated t def CHECK (((place >= 1) AND (place <= 10)))
+constraint os.ask_versions ask_versions_place_key type u deferrable f deferred f validated t def UNIQUE (ask_id, place)
+constraint os.ask_versions ask_versions_version_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, artifact) REFERENCES os.artifacts(job_id, number) ON DELETE RESTRICT
+constraint os.asks asks_about_check type c deferrable f deferred f validated t def CHECK ((((char_length(about) >= 1) AND (char_length(about) <= 200)) AND ((about COLLATE "C") !~ '[\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\U000e0000-\\U000e007f]'::text) AND ((("left"(about, 1) || "right"(about, 1)) COLLATE "C") !~ '[\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]'::text)))
+constraint os.asks asks_asked_by_fkey type f deferrable f deferred f validated t def FOREIGN KEY (asked_by) REFERENCES os.principals(id) ON DELETE RESTRICT
+constraint os.asks asks_job_key type u deferrable f deferred f validated t def UNIQUE (id, job_id)
+constraint os.asks asks_kind_check type c deferrable f deferred f validated t def CHECK ((kind = ANY (ARRAY['choice'::text, 'approval'::text])))
+constraint os.asks asks_kind_key type u deferrable f deferred f validated t def UNIQUE (id, kind)
+constraint os.asks asks_number_key type u deferrable f deferred f validated t def UNIQUE (number)
+constraint os.asks asks_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.asks asks_run_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, part_id, run_id) REFERENCES os.runs(job_id, part_id, id) ON DELETE RESTRICT
+constraint os.asks asks_run_key type u deferrable f deferred f validated t def UNIQUE (run_id)
+constraint os.asks asks_time_check type c deferrable f deferred f validated t def CHECK (isfinite(asked_at))
 constraint os.book_tools book_tools_book_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (book_id) REFERENCES os.books(id) ON DELETE RESTRICT
 constraint os.book_tools book_tools_pkey type p deferrable f deferred f validated t def PRIMARY KEY (book_id, seat_role_id, tool_id)
 constraint os.book_tools book_tools_seat_role_fkey type f deferrable f deferred f validated t def FOREIGN KEY (seat_role_id) REFERENCES os.seat_roles(id) ON DELETE RESTRICT
@@ -669,6 +812,13 @@ constraint os.channels channels_pkey type p deferrable f deferred f validated t 
 constraint os.channels channels_platform_fkey type f deferrable f deferred f validated t def FOREIGN KEY (platform) REFERENCES os.platforms(slug)
 constraint os.channels channels_ref_case_check type c deferrable f deferred f validated t def CHECK (((platform <> ALL (ARRAY['mail'::text, 'web'::text])) OR (platform_ref !~ '[A-Z]'::text)))
 constraint os.channels channels_ref_check type c deferrable f deferred f validated t def CHECK (((platform_ref <> ''::text) AND (platform_ref !~ '[[:space:]]'::text)))
+constraint os.choices choices_ask_fkey type f deferrable f deferred f validated t def FOREIGN KEY (ask_id, kind) REFERENCES os.asks(id, kind) ON DELETE RESTRICT
+constraint os.choices choices_decided_by_fkey type f deferrable f deferred f validated t def FOREIGN KEY (decided_by) REFERENCES os.principals(id) ON DELETE RESTRICT
+constraint os.choices choices_kind_check type c deferrable f deferred f validated t def CHECK ((kind = 'choice'::text))
+constraint os.choices choices_picked_fkey type f deferrable f deferred f validated t def FOREIGN KEY (ask_id, picked) REFERENCES os.ask_versions(ask_id, artifact) ON DELETE RESTRICT
+constraint os.choices choices_pkey type p deferrable f deferred f validated t def PRIMARY KEY (ask_id)
+constraint os.choices choices_time_check type c deferrable f deferred f validated t def CHECK (isfinite(decided_at))
+constraint os.choices choices_words_check type c deferrable f deferred f validated t def CHECK ((((picked IS NOT NULL) OR (words IS NOT NULL)) AND ((words IS NULL) OR (((char_length(words) >= 1) AND (char_length(words) <= 1000)) AND ((words COLLATE "C") !~ '[\\U000e0000-\\U000e007f]'::text) AND ((words COLLATE "C") ~ '[^\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]'::text)))))
 constraint os.clients clients_company_id_key type u deferrable f deferred f validated t def UNIQUE (company_id, id)
 constraint os.clients clients_kind_check type c deferrable f deferred f validated t def CHECK ((kind = 'client'::text))
 constraint os.clients clients_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
@@ -734,10 +884,13 @@ constraint os.desk_entries desk_entries_request_key type u deferrable f deferred
 constraint os.desk_entries desk_entries_run_check type c deferrable f deferred f validated t def CHECK (((((run_id IS NULL) AND (from_part_id IS NULL) AND (kind = ANY (ARRAY['brief'::text, 'terms'::text, 'card'::text, 'answer'::text, 'spec'::text]))) OR ((run_id IS NOT NULL) AND (from_part_id IS NOT NULL) AND (kind <> ALL (ARRAY['brief'::text, 'terms'::text, 'card'::text, 'answer'::text])))) AND ((kind <> ALL (ARRAY['result'::text, 'handover'::text])) OR (NOT (from_part_id IS DISTINCT FROM part_id))) AND ((kind <> 'note'::text) OR closes OR (from_part_id IS DISTINCT FROM part_id))))
 constraint os.desk_entries desk_entries_run_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, from_part_id, run_id) REFERENCES os.runs(job_id, part_id, id) ON DELETE RESTRICT
 constraint os.desk_entries desk_entries_time_check type c deferrable f deferred f validated t def CHECK (isfinite(written_at))
+constraint os.desk_inputs desk_inputs_artifact_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, artifact) REFERENCES os.artifacts(job_id, number) ON DELETE RESTRICT
+constraint os.desk_inputs desk_inputs_artifact_key type u deferrable f deferred f validated t def UNIQUE (job_id, spec, artifact)
 constraint os.desk_inputs desk_inputs_entry_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, entry) REFERENCES os.desk_entries(job_id, number) ON DELETE RESTRICT
 constraint os.desk_inputs desk_inputs_number_check type c deferrable f deferred f validated t def CHECK (((number >= 1) AND (number <= 20)))
-constraint os.desk_inputs desk_inputs_older_check type c deferrable f deferred f validated t def CHECK ((entry < spec))
+constraint os.desk_inputs desk_inputs_older_check type c deferrable f deferred f validated t def CHECK (((entry IS NULL) OR (entry < spec)))
 constraint os.desk_inputs desk_inputs_once_key type u deferrable f deferred f validated t def UNIQUE (job_id, spec, entry)
+constraint os.desk_inputs desk_inputs_one_check type c deferrable f deferred f validated t def CHECK (((entry IS NULL) <> (artifact IS NULL)))
 constraint os.desk_inputs desk_inputs_pkey type p deferrable f deferred f validated t def PRIMARY KEY (job_id, spec, number)
 constraint os.desk_inputs desk_inputs_spec_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, spec) REFERENCES os.desk_entries(job_id, number) ON DELETE RESTRICT
 constraint os.desk_inputs desk_inputs_words_check type c deferrable f deferred f validated t def CHECK ((((place IS NULL) OR (((char_length(place) >= 1) AND (char_length(place) <= 200)) AND ((place COLLATE "C") !~ '[\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029]'::text) AND ((("left"(place, 1) || "right"(place, 1)) COLLATE "C") !~ '[\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]'::text))) AND ((char_length(why) >= 1) AND (char_length(why) <= 300)) AND ((why COLLATE "C") !~ '[\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029]'::text) AND ((("left"(why, 1) || "right"(why, 1)) COLLATE "C") !~ '[\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]'::text)))
@@ -780,6 +933,7 @@ constraint os.job_births job_births_digest_check type c deferrable f deferred f 
 constraint os.job_births job_births_given_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, came_through, giver_id, job_type_id) REFERENCES os.jobs(id, came_through, giver_id, job_type_id) ON DELETE RESTRICT
 constraint os.job_births job_births_giver_fkey type f deferrable f deferred f validated t def FOREIGN KEY (giver_id, contact_id) REFERENCES os.principals(id, contact_id) ON DELETE RESTRICT
 constraint os.job_births job_births_job_client_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, client_id) REFERENCES os.jobs(id, client_id) ON DELETE RESTRICT
+constraint os.job_births job_births_job_deal_key type u deferrable f deferred f validated t def UNIQUE (job_id, deal_id)
 constraint os.job_births job_births_job_fkey type f deferrable f deferred f validated t def FOREIGN KEY (company_id, job_id) REFERENCES os.jobs(company_id, id) ON DELETE RESTRICT
 constraint os.job_births job_births_job_own_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, own) REFERENCES os.jobs(id, own) ON DELETE RESTRICT
 constraint os.job_births job_births_message_source_fkey type f deferrable f deferred f validated t def FOREIGN KEY (source_id, channel_id) REFERENCES os.message_sources(id, channel_id) ON DELETE RESTRICT
@@ -993,6 +1147,7 @@ constraint os.run_attempts run_attempts_spend_check type c deferrable f deferred
 constraint os.run_attempts run_attempts_times_check type c deferrable f deferred f validated t def CHECK ((isfinite(started_at) AND ((ended_at IS NULL) OR isfinite(ended_at))))
 constraint os.run_attempts run_attempts_tokens_check type c deferrable f deferred f validated t def CHECK (((input_tokens >= 0) AND (output_tokens >= 0) AND (cache_read_tokens >= 0) AND (cache_write_tokens >= 0)))
 constraint os.runs runs_agent_fkey type f deferrable f deferred f validated t def FOREIGN KEY (agent_id) REFERENCES os.agents(id) ON DELETE RESTRICT
+constraint os.runs runs_id_job_key type u deferrable f deferred f validated t def UNIQUE (id, job_id)
 constraint os.runs runs_job_part_id_key type u deferrable f deferred f validated t def UNIQUE (job_id, part_id, id)
 constraint os.runs runs_life_check type c deferrable f deferred f validated t def CHECK ((life > 0))
 constraint os.runs runs_look_check type c deferrable f deferred f validated t def CHECK ((renewed_look >= 0))
@@ -1036,8 +1191,11 @@ constraint os.seat_roles seat_roles_pkey type p deferrable f deferred f validate
 constraint os.seat_roles seat_roles_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
 constraint os.seat_roles seat_roles_slug_key type u deferrable f deferred f validated t def UNIQUE (slug)
 constraint os.seat_roles seat_roles_wall_check type c deferrable f deferred f validated t def CHECK ((wall = ANY (ARRAY['walled'::text, 'unwalled'::text])))
+constraint os.tool_calls tool_calls_artifact_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, artifact) REFERENCES os.artifacts(job_id, number) ON DELETE RESTRICT
 constraint os.tool_calls tool_calls_failure_check type c deferrable f deferred f validated t def CHECK (((((outcome IS NOT NULL) AND (outcome <> 'done'::text)) = (failure IS NOT NULL)) AND ((failure COLLATE "C") ~ '^[a-z][a-z0-9_]*$'::text) AND (length(failure) <= 64)))
+constraint os.tool_calls tool_calls_job_fkey type f deferrable f deferred f validated t def FOREIGN KEY (run_id, job_id) REFERENCES os.runs(id, job_id) ON DELETE RESTRICT
 constraint os.tool_calls tool_calls_outcome_check type c deferrable f deferred f validated t def CHECK ((((ended_at IS NULL) = (outcome IS NULL)) AND (outcome = ANY (ARRAY['done'::text, 'refused'::text, 'failed'::text]))))
+constraint os.tool_calls tool_calls_pair_check type c deferrable f deferred f validated t def CHECK (((job_id IS NULL) = (artifact IS NULL)))
 constraint os.tool_calls tool_calls_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
 constraint os.tool_calls tool_calls_run_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (run_id) REFERENCES os.runs(id) ON DELETE RESTRICT
 constraint os.tool_calls tool_calls_times_check type c deferrable f deferred f validated t def CHECK ((isfinite(started_at) AND ((ended_at IS NULL) OR isfinite(ended_at))))
@@ -1047,6 +1205,13 @@ constraint os.tools tools_pkey type p deferrable f deferred f validated t def PR
 constraint os.tools tools_reach_check type c deferrable f deferred f validated t def CHECK ((reach = ANY (ARRAY['door'::text, 'machine'::text])))
 constraint os.tools tools_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z][a-z0-9]*(_[a-z0-9]+)*$'::text))
 constraint os.tools tools_slug_key type u deferrable f deferred f validated t def UNIQUE (slug)
+constraint os.verdicts verdicts_given_by_fkey type f deferrable f deferred f validated t def FOREIGN KEY (given_by) REFERENCES os.principals(id) ON DELETE RESTRICT
+constraint os.verdicts verdicts_level_check type c deferrable f deferred f validated t def CHECK (((level IS NULL) OR (level = ANY (ARRAY['praised'::text, 'accepted'::text, 'refused'::text]))))
+constraint os.verdicts verdicts_pkey type p deferrable f deferred f validated t def PRIMARY KEY (number)
+constraint os.verdicts verdicts_request_id_key type u deferrable f deferred f validated t def UNIQUE (request_id)
+constraint os.verdicts verdicts_time_check type c deferrable f deferred f validated t def CHECK (isfinite(given_at))
+constraint os.verdicts verdicts_version_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, artifact) REFERENCES os.artifacts(job_id, number) ON DELETE RESTRICT
+constraint os.verdicts verdicts_words_check type c deferrable f deferred f validated t def CHECK ((((char_length(words) >= 1) AND (char_length(words) <= 4000)) AND ((words COLLATE "C") !~ '[\\U000e0000-\\U000e007f]'::text) AND ((words COLLATE "C") ~ '[^\\u0001-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]'::text)))
 constraint os.widgets widgets_kind_fkey type f deferrable f deferred f validated t def FOREIGN KEY (kind) REFERENCES os.kinds(name) ON DELETE RESTRICT
 constraint os.widgets widgets_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
 constraint os.widgets widgets_qty_check type c deferrable f deferred f validated t def CHECK ((qty > 0))
@@ -1538,6 +1703,52 @@ grant relation os.alerts to os_owner SELECT option f by os_owner default
 grant relation os.alerts to os_owner TRIGGER option f by os_owner default
 grant relation os.alerts to os_owner TRUNCATE option f by os_owner default
 grant relation os.alerts to os_owner UPDATE option f by os_owner default
+grant relation os.approvals to os_owner DELETE option f by os_owner default
+grant relation os.approvals to os_owner INSERT option f by os_owner default
+grant relation os.approvals to os_owner MAINTAIN option f by os_owner default
+grant relation os.approvals to os_owner REFERENCES option f by os_owner default
+grant relation os.approvals to os_owner SELECT option f by os_owner default
+grant relation os.approvals to os_owner TRIGGER option f by os_owner default
+grant relation os.approvals to os_owner TRUNCATE option f by os_owner default
+grant relation os.approvals to os_owner UPDATE option f by os_owner default
+grant relation os.artifact_checks to os_owner DELETE option f by os_owner default
+grant relation os.artifact_checks to os_owner INSERT option f by os_owner default
+grant relation os.artifact_checks to os_owner MAINTAIN option f by os_owner default
+grant relation os.artifact_checks to os_owner REFERENCES option f by os_owner default
+grant relation os.artifact_checks to os_owner SELECT option f by os_owner default
+grant relation os.artifact_checks to os_owner TRIGGER option f by os_owner default
+grant relation os.artifact_checks to os_owner TRUNCATE option f by os_owner default
+grant relation os.artifact_checks to os_owner UPDATE option f by os_owner default
+grant relation os.artifact_checks_number_seq to os_owner SELECT option f by os_owner default
+grant relation os.artifact_checks_number_seq to os_owner UPDATE option f by os_owner default
+grant relation os.artifact_checks_number_seq to os_owner USAGE option f by os_owner default
+grant relation os.artifacts to os_owner DELETE option f by os_owner default
+grant relation os.artifacts to os_owner INSERT option f by os_owner default
+grant relation os.artifacts to os_owner MAINTAIN option f by os_owner default
+grant relation os.artifacts to os_owner REFERENCES option f by os_owner default
+grant relation os.artifacts to os_owner SELECT option f by os_owner default
+grant relation os.artifacts to os_owner TRIGGER option f by os_owner default
+grant relation os.artifacts to os_owner TRUNCATE option f by os_owner default
+grant relation os.artifacts to os_owner UPDATE option f by os_owner default
+grant relation os.ask_versions to os_owner DELETE option f by os_owner default
+grant relation os.ask_versions to os_owner INSERT option f by os_owner default
+grant relation os.ask_versions to os_owner MAINTAIN option f by os_owner default
+grant relation os.ask_versions to os_owner REFERENCES option f by os_owner default
+grant relation os.ask_versions to os_owner SELECT option f by os_owner default
+grant relation os.ask_versions to os_owner TRIGGER option f by os_owner default
+grant relation os.ask_versions to os_owner TRUNCATE option f by os_owner default
+grant relation os.ask_versions to os_owner UPDATE option f by os_owner default
+grant relation os.asks to os_owner DELETE option f by os_owner default
+grant relation os.asks to os_owner INSERT option f by os_owner default
+grant relation os.asks to os_owner MAINTAIN option f by os_owner default
+grant relation os.asks to os_owner REFERENCES option f by os_owner default
+grant relation os.asks to os_owner SELECT option f by os_owner default
+grant relation os.asks to os_owner TRIGGER option f by os_owner default
+grant relation os.asks to os_owner TRUNCATE option f by os_owner default
+grant relation os.asks to os_owner UPDATE option f by os_owner default
+grant relation os.asks_number_seq to os_owner SELECT option f by os_owner default
+grant relation os.asks_number_seq to os_owner UPDATE option f by os_owner default
+grant relation os.asks_number_seq to os_owner USAGE option f by os_owner default
 grant relation os.book_tools to os_owner DELETE option f by os_owner default
 grant relation os.book_tools to os_owner INSERT option f by os_owner default
 grant relation os.book_tools to os_owner MAINTAIN option f by os_owner default
@@ -1578,6 +1789,14 @@ grant relation os.channels to os_owner SELECT option f by os_owner default
 grant relation os.channels to os_owner TRIGGER option f by os_owner default
 grant relation os.channels to os_owner TRUNCATE option f by os_owner default
 grant relation os.channels to os_owner UPDATE option f by os_owner default
+grant relation os.choices to os_owner DELETE option f by os_owner default
+grant relation os.choices to os_owner INSERT option f by os_owner default
+grant relation os.choices to os_owner MAINTAIN option f by os_owner default
+grant relation os.choices to os_owner REFERENCES option f by os_owner default
+grant relation os.choices to os_owner SELECT option f by os_owner default
+grant relation os.choices to os_owner TRIGGER option f by os_owner default
+grant relation os.choices to os_owner TRUNCATE option f by os_owner default
+grant relation os.choices to os_owner UPDATE option f by os_owner default
 grant relation os.clients to os_owner DELETE option f by os_owner default
 grant relation os.clients to os_owner INSERT option f by os_owner default
 grant relation os.clients to os_owner MAINTAIN option f by os_owner default
@@ -1982,6 +2201,17 @@ grant relation os.tools to os_owner SELECT option f by os_owner default
 grant relation os.tools to os_owner TRIGGER option f by os_owner default
 grant relation os.tools to os_owner TRUNCATE option f by os_owner default
 grant relation os.tools to os_owner UPDATE option f by os_owner default
+grant relation os.verdicts to os_owner DELETE option f by os_owner default
+grant relation os.verdicts to os_owner INSERT option f by os_owner default
+grant relation os.verdicts to os_owner MAINTAIN option f by os_owner default
+grant relation os.verdicts to os_owner REFERENCES option f by os_owner default
+grant relation os.verdicts to os_owner SELECT option f by os_owner default
+grant relation os.verdicts to os_owner TRIGGER option f by os_owner default
+grant relation os.verdicts to os_owner TRUNCATE option f by os_owner default
+grant relation os.verdicts to os_owner UPDATE option f by os_owner default
+grant relation os.verdicts_number_seq to os_owner SELECT option f by os_owner default
+grant relation os.verdicts_number_seq to os_owner UPDATE option f by os_owner default
+grant relation os.verdicts_number_seq to os_owner USAGE option f by os_owner default
 grant relation os.widgets to os_engine INSERT option t by os_owner stored
 grant relation os.widgets to os_owner DELETE option f by os_owner stored
 grant relation os.widgets to os_owner INSERT option f by os_owner stored
@@ -2138,6 +2368,25 @@ index os.agents valid t replident f clustered f def CREATE UNIQUE INDEX agents_p
 index os.agents valid t replident f clustered f def CREATE UNIQUE INDEX agents_slug_key ON os.agents USING btree (slug)
 index os.alerts valid t replident f clustered f def CREATE UNIQUE INDEX alerts_event_id_key ON os.alerts USING btree (event_id)
 index os.alerts valid t replident f clustered f def CREATE UNIQUE INDEX alerts_pkey ON os.alerts USING btree (id)
+index os.approvals valid t replident f clustered f def CREATE INDEX approvals_job_idx ON os.approvals USING btree (job_id, artifact)
+index os.approvals valid t replident f clustered f def CREATE UNIQUE INDEX approvals_pkey ON os.approvals USING btree (ask_id)
+index os.approvals valid t replident f clustered f def CREATE UNIQUE INDEX approvals_source_key ON os.approvals USING btree (source_id, source_key)
+index os.artifact_checks valid t replident f clustered f def CREATE INDEX artifact_checks_job_idx ON os.artifact_checks USING btree (job_id, artifact)
+index os.artifact_checks valid t replident f clustered f def CREATE UNIQUE INDEX artifact_checks_pkey ON os.artifact_checks USING btree (number)
+index os.artifact_checks valid t replident f clustered f def CREATE UNIQUE INDEX artifact_checks_run_key ON os.artifact_checks USING btree (run_id, artifact)
+index os.artifacts valid t replident f clustered f def CREATE UNIQUE INDEX artifacts_exact_key ON os.artifacts USING btree (job_id, number, hash)
+index os.artifacts valid t replident f clustered f def CREATE UNIQUE INDEX artifacts_pkey ON os.artifacts USING btree (job_id, number)
+index os.artifacts valid t replident f clustered f def CREATE UNIQUE INDEX artifacts_run_key ON os.artifacts USING btree (run_id, name)
+index os.artifacts valid t replident f clustered f def CREATE UNIQUE INDEX artifacts_version_key ON os.artifacts USING btree (job_id, name, version)
+index os.ask_versions valid t replident f clustered f def CREATE UNIQUE INDEX ask_versions_pkey ON os.ask_versions USING btree (ask_id, artifact)
+index os.ask_versions valid t replident f clustered f def CREATE UNIQUE INDEX ask_versions_place_key ON os.ask_versions USING btree (ask_id, place)
+index os.asks valid t replident f clustered f def CREATE INDEX asks_job_idx ON os.asks USING btree (job_id, kind, number)
+index os.asks valid t replident f clustered f def CREATE INDEX asks_part_idx ON os.asks USING btree (part_id, number)
+index os.asks valid t replident f clustered f def CREATE UNIQUE INDEX asks_job_key ON os.asks USING btree (id, job_id)
+index os.asks valid t replident f clustered f def CREATE UNIQUE INDEX asks_kind_key ON os.asks USING btree (id, kind)
+index os.asks valid t replident f clustered f def CREATE UNIQUE INDEX asks_number_key ON os.asks USING btree (number)
+index os.asks valid t replident f clustered f def CREATE UNIQUE INDEX asks_pkey ON os.asks USING btree (id)
+index os.asks valid t replident f clustered f def CREATE UNIQUE INDEX asks_run_key ON os.asks USING btree (run_id)
 index os.book_tools valid t replident f clustered f def CREATE UNIQUE INDEX book_tools_pkey ON os.book_tools USING btree (book_id, seat_role_id, tool_id)
 index os.books valid t replident f clustered f def CREATE UNIQUE INDEX books_id_job_type_key ON os.books USING btree (id, job_type_id)
 index os.books valid t replident f clustered f def CREATE UNIQUE INDEX books_job_type_version_key ON os.books USING btree (job_type_id, version)
@@ -2150,6 +2399,7 @@ index os.channel_uses valid t replident f clustered f def CREATE UNIQUE INDEX ch
 index os.channel_uses valid t replident f clustered f def CREATE UNIQUE INDEX channel_uses_pkey ON os.channel_uses USING btree (id)
 index os.channels valid t replident f clustered f def CREATE UNIQUE INDEX channels_account_key ON os.channels USING btree (platform, platform_ref)
 index os.channels valid t replident f clustered f def CREATE UNIQUE INDEX channels_pkey ON os.channels USING btree (id)
+index os.choices valid t replident f clustered f def CREATE UNIQUE INDEX choices_pkey ON os.choices USING btree (ask_id)
 index os.clients valid t replident f clustered f def CREATE UNIQUE INDEX clients_company_id_key ON os.clients USING btree (company_id, id)
 index os.clients valid t replident f clustered f def CREATE UNIQUE INDEX clients_pkey ON os.clients USING btree (id)
 index os.companies valid t replident f clustered f def CREATE UNIQUE INDEX companies_id_kind_key ON os.companies USING btree (id, kind)
@@ -2179,13 +2429,16 @@ index os.desk_entries valid t replident f clustered f def CREATE UNIQUE INDEX de
 index os.desk_entries valid t replident f clustered f def CREATE UNIQUE INDEX desk_entries_pkey ON os.desk_entries USING btree (job_id, number)
 index os.desk_entries valid t replident f clustered f def CREATE UNIQUE INDEX desk_entries_replaces_key ON os.desk_entries USING btree (job_id, replaces)
 index os.desk_entries valid t replident f clustered f def CREATE UNIQUE INDEX desk_entries_request_key ON os.desk_entries USING btree (job_id, request_id)
+index os.desk_inputs valid t replident f clustered f def CREATE UNIQUE INDEX desk_inputs_artifact_key ON os.desk_inputs USING btree (job_id, spec, artifact)
 index os.desk_inputs valid t replident f clustered f def CREATE UNIQUE INDEX desk_inputs_once_key ON os.desk_inputs USING btree (job_id, spec, entry)
 index os.desk_inputs valid t replident f clustered f def CREATE UNIQUE INDEX desk_inputs_pkey ON os.desk_inputs USING btree (job_id, spec, number)
 index os.desk_reads valid t replident f clustered f def CREATE UNIQUE INDEX desk_reads_pkey ON os.desk_reads USING btree (id)
 index os.engines valid t replident f clustered f def CREATE UNIQUE INDEX engines_pkey ON os.engines USING btree (principal_id)
 index os.event_types valid t replident f clustered f def CREATE UNIQUE INDEX event_types_pkey ON os.event_types USING btree (slug)
+index os.events valid t replident f clustered f def CREATE INDEX events_job_idx ON os.events USING btree (job_id, id) WHERE (job_id IS NOT NULL)
 index os.events valid t replident f clustered f def CREATE UNIQUE INDEX events_pkey ON os.events USING btree (id)
 index os.job_births valid t replident f clustered f def CREATE UNIQUE INDEX job_births_deal_key ON os.job_births USING btree (deal_id, turn)
+index os.job_births valid t replident f clustered f def CREATE UNIQUE INDEX job_births_job_deal_key ON os.job_births USING btree (job_id, deal_id)
 index os.job_births valid t replident f clustered f def CREATE UNIQUE INDEX job_births_pkey ON os.job_births USING btree (job_id)
 index os.job_births valid t replident f clustered f def CREATE UNIQUE INDEX job_births_source_key ON os.job_births USING btree (came_through, source_id, source_key) NULLS NOT DISTINCT
 index os.job_type_part_needs valid t replident f clustered f def CREATE UNIQUE INDEX job_type_part_needs_pkey ON os.job_type_part_needs USING btree (job_type_id, place, needs_place)
@@ -2246,6 +2499,7 @@ index os.rulings valid t replident f clustered f def CREATE UNIQUE INDEX rulings
 index os.rulings valid t replident f clustered f def CREATE UNIQUE INDEX rulings_version_key ON os.rulings USING btree (key, version)
 index os.run_attempts valid t replident f clustered f def CREATE UNIQUE INDEX run_attempts_pkey ON os.run_attempts USING btree (id)
 index os.run_attempts valid t replident f clustered f def CREATE UNIQUE INDEX run_attempts_run_id_key ON os.run_attempts USING btree (run_id, id)
+index os.runs valid t replident f clustered f def CREATE UNIQUE INDEX runs_id_job_key ON os.runs USING btree (id, job_id)
 index os.runs valid t replident f clustered f def CREATE UNIQUE INDEX runs_job_part_id_key ON os.runs USING btree (job_id, part_id, id)
 index os.runs valid t replident f clustered f def CREATE UNIQUE INDEX runs_one_open_idx ON os.runs USING btree (part_id) WHERE (ended_at IS NULL)
 index os.runs valid t replident f clustered f def CREATE UNIQUE INDEX runs_part_number_key ON os.runs USING btree (part_id, number)
@@ -2266,6 +2520,8 @@ index os.tool_calls valid t replident f clustered f def CREATE UNIQUE INDEX tool
 index os.tools valid t replident f clustered f def CREATE UNIQUE INDEX tools_id_reach_key ON os.tools USING btree (id, reach)
 index os.tools valid t replident f clustered f def CREATE UNIQUE INDEX tools_pkey ON os.tools USING btree (id)
 index os.tools valid t replident f clustered f def CREATE UNIQUE INDEX tools_slug_key ON os.tools USING btree (slug)
+index os.verdicts valid t replident f clustered f def CREATE UNIQUE INDEX verdicts_pkey ON os.verdicts USING btree (number)
+index os.verdicts valid t replident f clustered f def CREATE UNIQUE INDEX verdicts_request_id_key ON os.verdicts USING btree (request_id)
 index os.widgets valid t replident f clustered f def CREATE INDEX widgets_code_idx ON os.widgets USING btree (code)
 index os.widgets valid t replident f clustered f def CREATE INDEX widgets_kind_idx ON os.widgets USING btree (kind) WHERE (qty > 1)
 index os.widgets valid t replident f clustered f def CREATE UNIQUE INDEX widgets_pkey ON os.widgets USING btree (id)
@@ -2308,9 +2564,10 @@ ledger 19 0019-memory.sql schema ba68cd7c74072afab77219e4a85f5c06cdd41b97c87bd3c
 ledger 2 0002-os.sql schema 5b814cb9fd1e86a0a7f68ae70c7938c86afc578f0964ffa2f8f0630de45a2d0f runner 1
 ledger 20 0020-the-birth.sql schema a681754e3c4550dccc04c05b36543997cc4db22c68d2e13ebca91f29ed6da10a runner 1
 ledger 21 0021-the-halal-screen.sql schema c4a4886bb4586f0de6aa1246ec7c6cd88a3c8e2143c126d358a2a6c6487e239f runner 1
-ledger 22 9003-inside.sql schema 13a3302273963eb8556b39a167fdad49fb0a448839ef2daeb595455e45be9560 runner 1
-ledger 23 9004-outside.sql schema bd7fbc6021beec85907e9cdbf3e84ceca8e4e1f3db47648a68fb66db9a538eed runner 1
-ledger 24 9005-grade-size-notes.sql schema edbe4693e97a88b45c57d9df8ea694322232e89457c65f9e900b6cc561bf002e runner 1
+ledger 22 0022-what-a-job-makes.sql schema 2366234a5ca5a4d901c6acb3ba7d29d8528217972260d10fdb7ef5f92b1c0c84 runner 1
+ledger 23 9003-inside.sql schema 13a3302273963eb8556b39a167fdad49fb0a448839ef2daeb595455e45be9560 runner 1
+ledger 24 9004-outside.sql schema bd7fbc6021beec85907e9cdbf3e84ceca8e4e1f3db47648a68fb66db9a538eed runner 1
+ledger 25 9005-grade-size-notes.sql schema edbe4693e97a88b45c57d9df8ea694322232e89457c65f9e900b6cc561bf002e runner 1
 ledger 3 0003-definer-functions-closed.sql schema 3af9f1be460c727cc9ef75dc2eb5cd0ebd356806ee9d255ef7a2ee697642f72c runner 1
 ledger 4 0004-liveness.sql schema 25d7cecd04fc20ab7d6ae6755a3b4a445a065f7b8e4f4e525ed827ea3917df88 runner 1
 ledger 5 0005-broadcast.sql schema d8a0702b656eaae008a7f9f918e204f3ec240dde7b490d47edea678056a875e8 runner 1
@@ -2360,6 +2617,12 @@ reference os.channel_kinds {"slug": "publishing"}
 reference os.channel_kinds {"slug": "site"}
 reference os.channel_kinds {"slug": "social"}
 reference os.channel_kinds {"slug": "store"}
+reference os.event_types {"slug": "approval.answered"}
+reference os.event_types {"slug": "approval.asked"}
+reference os.event_types {"slug": "artifact.added"}
+reference os.event_types {"slug": "artifact.checked"}
+reference os.event_types {"slug": "choice.answered"}
+reference os.event_types {"slug": "choice.asked"}
 reference os.event_types {"slug": "job.cancelled"}
 reference os.event_types {"slug": "job.closed"}
 reference os.event_types {"slug": "job.delivered"}
@@ -2382,6 +2645,7 @@ reference os.event_types {"slug": "ruling.written"}
 reference os.event_types {"slug": "screen.answered"}
 reference os.event_types {"slug": "screen.asked"}
 reference os.event_types {"slug": "screen.refused"}
+reference os.event_types {"slug": "verdict.given"}
 reference os.kinds {"name": "bolt", "label": "Bolt, steel", "weight": 0.1}
 reference os.kinds {"name": "nut", "label": "Nut", "weight": 0.0000001}
 reference os.kinds {"name": "pin", "label": "Pin", "weight": 2.5}
@@ -2406,11 +2670,19 @@ reference os.relationship_kinds {"slug": "provider"}
 reference os.relationship_kinds {"slug": "supplier"}
 relation os.agents kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.alerts kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.approvals kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.artifact_checks kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.artifact_checks_number_seq kind S owner os_owner persistence p rowsecurity f force f replident n options -
+relation os.artifacts kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.ask_versions kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.asks kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.asks_number_seq kind S owner os_owner persistence p rowsecurity f force f replident n options -
 relation os.book_tools kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.books kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.channel_kinds kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.channel_uses kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.channels kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.choices kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.clients kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.companies kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.company_legal_homes kind r owner os_owner persistence p rowsecurity f force f replident d options -
@@ -2465,6 +2737,8 @@ relation os.seat_roles kind r owner os_owner persistence p rowsecurity f force f
 relation os.ticket_seq kind S owner os_owner persistence p rowsecurity f force f replident n options -
 relation os.tool_calls kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.tools kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.verdicts kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.verdicts_number_seq kind S owner os_owner persistence p rowsecurity f force f replident n options -
 relation os.widgets kind r owner os_owner persistence p rowsecurity t force t replident d options autovacuum_enabled=false,fillfactor=90
 relation os.widgets_id_seq kind S owner os_owner persistence p rowsecurity f force f replident n options -
 relation os.widgets_view kind v owner os_owner persistence p rowsecurity f force f replident n options -
@@ -2489,21 +2763,30 @@ role-setting * in postgres app.settings.jwt_secret=<hidden>
 schema os owner os_owner
 schema os_chain owner postgres
 schema os_clock owner os_owner
+sequence os.artifact_checks_number_seq type bigint start 1 increment 1 min 1 max 9223372036854775807 cache 1 cycle f owned-by os.artifact_checks.number
+sequence os.asks_number_seq type bigint start 1 increment 1 min 1 max 9223372036854775807 cache 1 cycle f owned-by os.asks.number
 sequence os.desk_reads_id_seq type bigint start 1 increment 1 min 1 max 9223372036854775807 cache 1 cycle f owned-by os.desk_reads.id
 sequence os.events_id_seq type bigint start 1 increment 1 min 1 max 9223372036854775807 cache 1 cycle f owned-by os.events.id
 sequence os.memory_reads_id_seq type bigint start 1 increment 1 min 1 max 9223372036854775807 cache 1 cycle f owned-by os.memory_reads.id
 sequence os.rulings_number_seq type bigint start 1 increment 1 min 1 max 9223372036854775807 cache 1 cycle f owned-by os.rulings.number
 sequence os.screenings_number_seq type bigint start 1 increment 1 min 1 max 9223372036854775807 cache 1 cycle f owned-by os.screenings.number
 sequence os.ticket_seq type bigint start 100 increment 5 min 1 max 9223372036854775807 cache 1 cycle f owned-by -
+sequence os.verdicts_number_seq type bigint start 1 increment 1 min 1 max 9223372036854775807 cache 1 cycle f owned-by os.verdicts.number
 sequence os.widgets_id_seq type bigint start 10 increment 10 min 1 max 9223372036854775807 cache 1 cycle f owned-by os.widgets.id
 trigger os.alerts alerts_fixed enabled A def CREATE TRIGGER alerts_fixed AFTER UPDATE ON os.alerts FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'event_id')
 trigger os.alerts alerts_kept enabled A def CREATE TRIGGER alerts_kept BEFORE DELETE OR TRUNCATE ON os.alerts FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
+trigger os.approvals approvals_kept enabled A def CREATE TRIGGER approvals_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.approvals FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
+trigger os.artifact_checks artifact_checks_kept enabled A def CREATE TRIGGER artifact_checks_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.artifact_checks FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
+trigger os.artifacts artifacts_kept enabled A def CREATE TRIGGER artifacts_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.artifacts FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
+trigger os.ask_versions ask_versions_kept enabled A def CREATE TRIGGER ask_versions_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.ask_versions FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
+trigger os.asks asks_kept enabled A def CREATE TRIGGER asks_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.asks FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
 trigger os.book_tools book_tools_kept enabled A def CREATE TRIGGER book_tools_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.book_tools FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
 trigger os.book_tools book_tools_signed enabled A def CREATE TRIGGER book_tools_signed AFTER INSERT ON os.book_tools FOR EACH ROW EXECUTE FUNCTION os.fn_book_signed()
 trigger os.books books_fixed enabled A def CREATE TRIGGER books_fixed AFTER UPDATE ON os.books FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'job_type_id', 'version', 'path', 'hash', 'signed_in')
 trigger os.books books_signed enabled A def CREATE TRIGGER books_signed AFTER INSERT ON os.books FOR EACH ROW EXECUTE FUNCTION os.fn_book_signed()
 trigger os.channel_uses channel_uses_fixed enabled A def CREATE TRIGGER channel_uses_fixed AFTER INSERT OR UPDATE ON os.channel_uses FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'channel_id', 'company_id', 'serves', 'client_id', 'role', 'starts_at', 'end=ends_at')
 trigger os.channels channels_fixed enabled A def CREATE TRIGGER channels_fixed AFTER UPDATE ON os.channels FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'platform')
+trigger os.choices choices_kept enabled A def CREATE TRIGGER choices_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.choices FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
 trigger os.contact_authorities contact_authorities_fixed enabled A def CREATE TRIGGER contact_authorities_fixed AFTER INSERT OR UPDATE ON os.contact_authorities FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'contact_id', 'relationship_id', 'party_id', 'starts_at', 'end=ends_at')
 trigger os.contacts contacts_fixed enabled A def CREATE TRIGGER contacts_fixed AFTER UPDATE ON os.contacts FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'party_id')
 trigger os.deals deals_fixed enabled A def CREATE TRIGGER deals_fixed AFTER INSERT OR UPDATE ON os.deals FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'company_id', 'client_id', 'job_type_id', 'output', 'done', 'measure', 'value_tier', 'due_at', 'signed_at', 'end=ends_at')
@@ -2544,10 +2827,11 @@ trigger os.runs runs_over_fixed enabled A def CREATE TRIGGER runs_over_fixed AFT
 trigger os.screening_answers screening_answers_kept enabled A def CREATE TRIGGER screening_answers_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.screening_answers FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
 trigger os.screening_rulings screening_rulings_kept enabled A def CREATE TRIGGER screening_rulings_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.screening_rulings FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
 trigger os.screenings screenings_kept enabled A def CREATE TRIGGER screenings_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.screenings FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
-trigger os.tool_calls tool_calls_fixed enabled A def CREATE TRIGGER tool_calls_fixed AFTER INSERT OR UPDATE ON os.tool_calls FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'run_id', 'tool_id', 'started_at', 'end=ended_at')
+trigger os.tool_calls tool_calls_fixed enabled A def CREATE TRIGGER tool_calls_fixed AFTER INSERT OR UPDATE ON os.tool_calls FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'run_id', 'tool_id', 'started_at', 'job_id', 'artifact', 'end=ended_at')
 trigger os.tool_calls tool_calls_kept enabled A def CREATE TRIGGER tool_calls_kept BEFORE DELETE OR TRUNCATE ON os.tool_calls FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
 trigger os.tool_calls tool_calls_over_fixed enabled A def CREATE TRIGGER tool_calls_over_fixed AFTER UPDATE ON os.tool_calls FOR EACH ROW WHEN ((old.ended_at IS NOT NULL)) EXECUTE FUNCTION os.fn_fixed('outcome', 'failure')
 trigger os.tools tools_fixed enabled A def CREATE TRIGGER tools_fixed AFTER UPDATE ON os.tools FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'slug')
+trigger os.verdicts verdicts_kept enabled A def CREATE TRIGGER verdicts_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.verdicts FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
 trigger os.widgets widgets_touch enabled O def CREATE TRIGGER widgets_touch BEFORE INSERT OR UPDATE ON os.widgets FOR EACH ROW EXECUTE FUNCTION os.widgets_touch()
 type os.code kind d owner os_owner
 type os.mood kind e owner os_owner

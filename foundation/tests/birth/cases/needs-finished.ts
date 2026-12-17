@@ -1,3 +1,4 @@
+import { offer } from "../fixtures/offer.ts";
 import { decide } from "../../halal/fixtures/answers.ts";
 import { check, clear, doubt } from "../fixtures/screened.ts";
 import { expect } from "vitest";
@@ -24,6 +25,24 @@ async function completed(w: Scene, optional: boolean) {
   expect((await w.reader.query("select id from os.runs where job_id=$1 and ended_at is null", [job])).rows).toEqual([]);
   await jobState(w, job, book, "working");
   return { job, book };
+}
+
+async function finishGate(w: Scene, kind: "choice" | "approval") {
+  const book = await version(w, [w.seat]);
+  const { job, run, answer } = await offer(w, kind);
+  expect(await one(w.reader, "select book_id,waits_on from os.jobs where id=$1 and status='waiting'", [job]))
+    .toEqual({ book_id: book, waits_on: kind });
+  await revoke(w);
+  await idle(w);
+  await deny(w, call("job_transition", job, "working", w.service, null, null), "job." + kind + "_open");
+  await answer();
+  await idle(w);
+  await deny(w, call("job_transition", job, "working", w.service, null, null), "job.need_unmet");
+  expect(await scalar(w.engine, "run_end", run, "done")).toBe("done");
+  expect((await w.reader.query("select status,mandatory from os.parts where job_id=$1", [job])).rows)
+    .toEqual(Array(3).fill({ status: "done", mandatory: true }));
+  expect((await w.reader.query("select id from os.runs where job_id=$1 and ended_at is null", [job])).rows).toEqual([]);
+  return { book, job };
 }
 
 export function finished(test: Step) {
@@ -58,15 +77,18 @@ export function finished(test: Step) {
     await move(w, "job", job, "delivered");
   });
 
-  for (const wait of ["release", "approval", "choice"]) {
+  for (const wait of ["release", "approval", "choice"] as const) {
     check(test, "N21 Finished work can resume without the tool / " + wait, async w => {
-      const { book, job } = await completed(w, false);
-      await scalar(w.owner, "job_transition", job, "waiting", w.service, wait, null);
-      await revoke(w);
-      await idle(w);
+      const { book, job } = wait === "release" ? await completed(w, false) : await finishGate(w, wait);
+      if (wait === "release") {
+        await scalar(w.owner, "job_transition", job, "waiting", w.service, wait, null);
+        await revoke(w);
+        await idle(w);
+      }
       expect(await one(w.reader, "select status,waits_on from os.jobs where id=$1", [job]))
         .toEqual({ status: "waiting", waits_on: wait });
-      await move(w, "job", job, "working");
+      if (wait === "release") await move(w, "job", job, "working");
+      else await sweep(w, "resumed", job);
       await jobState(w, job, book, "working");
       await move(w, "job", job, "delivered");
     });

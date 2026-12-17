@@ -1,3 +1,4 @@
+import { offer } from "../fixtures/offer.ts";
 import { decide } from "../../halal/fixtures/answers.ts";
 import { check, clear, copyPlaces, doubt, scene } from "../fixtures/screened.ts";
 import { expect } from "vitest";
@@ -156,17 +157,24 @@ export function needs(test: Step) {
   async function deniedMoves(w: Scene, allow: boolean) {
     const book = await version(w, [w.seat]);
     const held = [];
-    let unanswered: string | undefined;
+    const unanswered = new Map<string, string>();
     // The screening worker must get the first claim. Keep a real question
     // pending for N5b, and let N5 reach the tool check after his answer.
-    for (const wait of ["ruling", "approval", "choice", "release"]) {
-      const job = await born(w, own(w));
-      if (wait === "ruling") {
+    for (const wait of ["ruling", "approval", "choice", "release"] as const) {
+      const gate = wait === "choice" || wait === "approval" ? await offer(w, wait) : null;
+      const job = gate?.job ?? await born(w, own(w));
+      if (gate) {
+        expect(await scalar(w.engine, "run_end", gate.run, "done")).toBe("ready");
+        const rule = "job." + wait + "_open";
+        await deny(w, call("job_transition", job, "working", w.service, null, null), rule);
+        if (allow) await gate.answer();
+        else unanswered.set(job, rule);
+      } else if (wait === "ruling") {
         await deny(w, call("job_transition", job, "waiting", w.service, wait, null), "job.no_question");
         const question = await doubt(w, job);
         await deny(w, call("job_transition", job, "working", w.service, null, null), "job.ruling_open");
         if (allow) expect(await decide(question)).toEqual({ status: 200, body: "allowed" });
-        else unanswered = job;
+        else unanswered.set(job, "job.ruling_open");
       } else await scalar(w.owner, "job_transition", job, "waiting", w.service, wait, null);
       const event = await one(w.reader, `select j.status,j.waits_on,j.status_event_id,a.event_id
         from os.jobs j left join os.alerts a on a.event_id=j.status_event_id where j.id=$1`, [job]);
@@ -180,7 +188,7 @@ export function needs(test: Step) {
     await scalar(w.owner, "job_transition", needJob, "waiting", w.service, "need", null);
     await jobState(w, needJob, book, "waiting");
     for (const job of [routed, ...held.map(h => h.job), needJob]) {
-      const rule = job === unanswered ? "job.ruling_open" : "job.need_unmet";
+      const rule = unanswered.get(job) ?? "job.need_unmet";
       await deny(w, call("job_transition", job, "working", w.service, null, null), rule);
     }
     await move(w, "job", routed, "cancelled");

@@ -116,7 +116,7 @@ export function theLogKept(aCase: Step): void {
         ["MERGE's delete", ["merge into os.events e using (select $1::pg_catalog.int8 as id) s on e.id = s.id when matched then delete", [made]], refusedOnTheLog("DELETE")],
         ["truncate os.events cascade", "truncate os.events cascade", refusedOnTheLog("TRUNCATE")],
         ["os.events and os.alerts truncated together, cascade", "truncate os.events, os.alerts cascade", refusedOnTheLog("TRUNCATE")],
-        ["the log and every referencing table together", "truncate os.events, os.alerts, os.jobs, os.parts, os.part_dependencies, os.runs, os.run_attempts, os.tool_calls, os.desk_entries, os.desk_inputs, os.desk_reads, os.memory_proposals, os.memory_decisions, os.memory_entries, os.memory_reads, os.job_births, os.screenings, os.screening_rulings, os.screening_answers", refusedOnTheLog("TRUNCATE")],
+        ["the log and every referencing table together", "truncate os.events, os.alerts, os.jobs, os.parts, os.part_dependencies, os.runs, os.run_attempts, os.tool_calls, os.desk_entries, os.desk_inputs, os.desk_reads, os.memory_proposals, os.memory_decisions, os.memory_entries, os.memory_reads, os.job_births, os.screenings, os.screening_rulings, os.screening_answers, os.approvals, os.artifact_checks, os.artifacts, os.ask_versions, os.asks, os.choices, os.verdicts", refusedOnTheLog("TRUNCATE")],
         // These cascades reach kept leaves without reaching the event log.
         ["memory kinds", "truncate os.memory_kinds cascade", THE_KEEPER.refused("os.memory_proposals", "TRUNCATE")],
         ["model makers", "truncate os.model_makers cascade", THE_KEEPER.refused("os.run_attempts", "TRUNCATE")],

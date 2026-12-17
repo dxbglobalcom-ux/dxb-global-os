@@ -36,7 +36,13 @@ const keptWhole = (table: string) => ({ ...kept(table), UPDATE: keptBy(table, "U
 
 export const KEPT_FROM_ITS_OWNER: Readonly<Record<string, Partial<Record<"UPDATE" | "DELETE" | "TRUNCATE", string>>>> = {
   "os.alerts": kept("alerts"),
+  "os.approvals": keptWhole("approvals"),
+  "os.artifact_checks": keptWhole("artifact_checks"),
+  "os.artifacts": keptWhole("artifacts"),
+  "os.ask_versions": keptWhole("ask_versions"),
+  "os.asks": keptWhole("asks"),
   "os.book_tools": keptWhole("book_tools"),
+  "os.choices": keptWhole("choices"),
   "os.deals": kept("deals"),
   "os.desk_entries": keptWhole("desk_entries"),
   "os.desk_inputs": keptWhole("desk_inputs"),
@@ -60,5 +66,6 @@ export const KEPT_FROM_ITS_OWNER: Readonly<Record<string, Partial<Record<"UPDATE
   "os.screening_rulings": keptWhole("screening_rulings"),
   "os.screenings": keptWhole("screenings"),
   "os.tool_calls": kept("tool_calls"),
+  "os.verdicts": keptWhole("verdicts"),
   ...Object.fromEntries(Object.entries(REACHING_A_KEEPER).map(([table, first]) => [`os.${table}`, { TRUNCATE: keptBy(first, "TRUNCATE") }])),
 };

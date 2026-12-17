@@ -85,7 +85,7 @@ export async function open(w: Stage, r: Reader, deskAt: number, entry: number) {
   expect(rows[0]).toMatchObject(record);
   if (record.kind !== "result") expect(rows[0].stands).toBeNull();
   if (!["result", "handover"].includes(record.kind)) expect(rows[0].outcome).toBeNull();
-  if (record.kind !== "spec") expect(rows[0]).toMatchObject({ inputs: null, places: null, reasons: null });
+  if (record.kind !== "spec") expect(rows[0]).toMatchObject({ inputs: null, places: null, reasons: null, artifacts: null });
   return rows[0];
 }
 
@@ -93,7 +93,7 @@ export async function open(w: Stage, r: Reader, deskAt: number, entry: number) {
 export function line(section: string, desk_at: number, values: Row): Row {
   return {
     section, ordinal: null, entry: null, kind: null, part: null, headline: null, body: null, whole: null,
-    place: null, why: null, outcome: null, stands: null, latest: null, ended: null, left_out: null, desk_at,
+    place: null, why: null, outcome: null, stands: null, latest: null, ended: null, left_out: null, desk_at, artifact: null,
     ...values,
   };
 }

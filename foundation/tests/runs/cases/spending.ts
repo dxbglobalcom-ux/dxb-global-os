@@ -41,7 +41,7 @@ export async function opened(w: Stage, job: string, run: string) {
   const c = await read(w, "tool_calls", call);
   const open = { run_id: run, started_at: expect.any(String), ended_at: null, outcome: null, failure: null };
   expect(a).toEqual({ ...open, id: attempt, model_id: w.model, replaces_id: null, ...blank });
-  expect(c).toEqual({ ...open, id: call, tool_id: w.tool });
+  expect(c).toEqual({ ...open, id: call, tool_id: w.tool, job_id: null, artifact: null });
   return { attempt, call, a, c };
 }
 

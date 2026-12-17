@@ -26,10 +26,10 @@ export type Asker = Pick<Request, "apikey" | "bearer">;
 /** What the API serves to `who`, every answer spelled — the same shape for any list it serves. */
 export type Served = { profiles: string[]; hints: (string | undefined)[]; paths: string[]; placeholder: string; door: string };
 
-/** The fallback as written above: each profile refused to a read and to all four calls, the hint, the two paths, the placeholder's answer, his door not found. */
+/** The fallback as written above: each profile refused to a read and to all six calls, the hint, the two paths, the placeholder's answer, his door not found. */
 export const THE_FALLBACK: Served = {
-  profiles: NOT_SERVED.flatMap((profile) => [notServed(profile), notServed(profile), notServed(profile), notServed(profile), notServed(profile)]),
-  hints: NOT_SERVED.flatMap(() => [ONLY_THE_PLACEHOLDERS, ONLY_THE_PLACEHOLDERS, ONLY_THE_PLACEHOLDERS, ONLY_THE_PLACEHOLDERS, ONLY_THE_PLACEHOLDERS]),
+  profiles: NOT_SERVED.flatMap((profile) => Array<string>(7).fill(notServed(profile))),
+  hints: NOT_SERVED.flatMap(() => Array<string>(7).fill(ONLY_THE_PLACEHOLDERS)),
   paths: THE_PLACEHOLDERS_PATHS,
   placeholder: THE_PLACEHOLDER_SAYS,
   door: HIS_DOOR_NOT_FOUND,
@@ -43,7 +43,7 @@ async function thePlaceholderSays(who: Asker): Promise<string> {
   return `${answer.status} ${errors.map((error) => String((error as { message?: unknown }).message)).join("; ")}`;
 }
 
-/** What the API serves `who` now: each profile asked to read (Accept-Profile) and to call all four functions (Content-Profile), its description, the placeholder, his door. */
+/** What the API serves `who` now: each profile asked to read (Accept-Profile) and to call all six functions (Content-Profile), its description, the placeholder, his door. */
 export async function whatTheApiServes(who: Asker): Promise<Served> {
   const asks: Request[] = NOT_SERVED.flatMap((profile): Request[] => [
     { method: "GET", path: "/rest/v1/principals?select=*", ...who, headers: { "Accept-Profile": profile } },

@@ -61,19 +61,20 @@
     "foundation/tests/fixed/fixtures/the-guards-road.ts": "eeb74ede2d7058c629d72e90de279a7a48b373ed",
     "foundation/tests/fixed/fixtures/the-root.ts": "f4dfafb970a08ea62920a158c77d0f519490e5af",
     "foundation/tests/identity/fixtures/the-baseline.ts": "d5ae08a02ba6c9977b161938f0cdfb677ad05222",
-    "foundation/tests/identity/fixtures/the-decision.ts": "0fbe135a46509f53ca69cb8c8bc486b56779f393",
+    "foundation/tests/identity/fixtures/the-decision.ts": "33686272a4b1eaafd21546508115ad4557eaab61",
     "foundation/tests/identity/fixtures/the-platform.ts": "6b707a4b0bf15ab627fcf8515abf6487a84be696",
-    "foundation/tests/identity/fixtures/the-start-up-list.ts": "ad01e83b145e1133dcb0af4b6a031f34b27c1965",
+    "foundation/tests/identity/fixtures/the-start-up-list.ts": "07041b26be3f6225d826786bf04106d84e523ef3",
     "foundation/tests/identity/fixtures/the-topic-clients.ts": "e12589ba9fbe70353021e15c11a832bd43a7760b",
     "foundation/tests/law/fixtures/evidence.ts": "3aea214122c238534cd59851c29cda5a0ddab201",
-    "foundation/tests/law/fixtures/moves.ts": "7e30f190dd6dd77e34efb3a783b6b199fb5796dc",
+    "foundation/tests/law/fixtures/moves.ts": "fff81537363238a1437e65cd3d33f14ece11ecf5",
+    "foundation/tests/law/fixtures/offer.ts": "e832719f6f4680a2129cab33366d3306d5862cf4",
     "foundation/tests/law/fixtures/owner-run.ts": "30c5c9ecaf5419896193b3e83a295e0d15012692",
-    "foundation/tests/law/fixtures/screen.ts": "1368a29ea0a9385038362e34363adf1ce1f808f3",
+    "foundation/tests/law/fixtures/screen.ts": "b9312df8591ee9da865a589462276de26fb11048",
     "foundation/tests/law/fixtures/source.ts": "ba20dd8ec1805f2c6a76ccfef83c0d4e2cde8a99",
     "foundation/tests/law/fixtures/work.ts": "ed9a69f2b4ea5c0d9a3a5645a1424edd3d722402",
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
-    "foundation/tests/package.json": "60171635e923ac152bf2182d3814e56500ed0e11",
+    "foundation/tests/package.json": "beeaae77c7c47ecc84b5b3889f998f5e3b9a0711",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
     "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
@@ -83,22 +84,23 @@
     "foundation/tests/runs/cases/at-once.ts": "75ecf26caba784f600ceb9878db2305e3b34ce45",
     "foundation/tests/runs/cases/barrier.ts": "05e90438e81dc7b2a04d2bf78b75ecc98959e2ba",
     "foundation/tests/runs/cases/caps.ts": "34e6da7c7e74569d3408c0c70640299fe02d0d3b",
-    "foundation/tests/runs/cases/claim-races.ts": "e8b30e931b5411f2ee6891918db42569674bd7cf",
-    "foundation/tests/runs/cases/claims.ts": "1b833d040bc93ead74de810b72cf0eb62fb3f45d",
+    "foundation/tests/runs/cases/claim-races.ts": "716531e146cd8a56210fc47040e66f104727a9c9",
+    "foundation/tests/runs/cases/claims.ts": "f5b644c4e202099270385bd13e13cc980d89981e",
     "foundation/tests/runs/cases/concurrent-ends.ts": "85772f85b30a52a057496599677ea9f42d2efdcd",
     "foundation/tests/runs/cases/ends.ts": "c93a5573b4691daf9bd9a367513ca82a19217f83",
     "foundation/tests/runs/cases/fences.ts": "c6ae1fc3cc660022d8627476c5ea3934aa6994a0",
-    "foundation/tests/runs/cases/law.ts": "6966ded091573a3006203e6c4b42ea039f7688cb",
-    "foundation/tests/runs/cases/permissions.ts": "06522e7a74aa4554d0a3f24d7ba976d0bc4c3ee9",
+    "foundation/tests/runs/cases/law.ts": "f9c46f8170d747226b3d6a2df25eb3a7b074f728",
+    "foundation/tests/runs/cases/permissions.ts": "cb234ffa248855a473593ae08f48db9d5e9b0fc0",
     "foundation/tests/runs/cases/private-ends.ts": "777692f8927ea03e88098441f8112e7f7db2d5e5",
-    "foundation/tests/runs/cases/rows.ts": "7dc3ca60788ad651381155531f5d11ad4242a4e8",
-    "foundation/tests/runs/cases/spending.ts": "984151525b8cdb7e33acda655ab1c065c55d6926",
-    "foundation/tests/runs/cases/structure.ts": "6e8d36c11423b40346d0320de9a40c1affd4a384",
+    "foundation/tests/runs/cases/rows.ts": "51affd6879df8cd7223a42112de7bae2f2290940",
+    "foundation/tests/runs/cases/spending.ts": "75b1511af230e2bcff0a28d4e2683d4b661f3f03",
+    "foundation/tests/runs/cases/structure.ts": "4f3b627abb636d387f8424c71dd0574adad921cb",
     "foundation/tests/runs/five-workers.test.ts": "117941e0599291f7df3ccb63363503a2004abac5",
     "foundation/tests/runs/fixtures/explanation.ts": "3f5c84f0688ca36684da6bb501514cc2e5477da7",
     "foundation/tests/runs/fixtures/instance.ts": "155ad88cb0d6cf02dac06962f8161fbea48690d5",
+    "foundation/tests/runs/fixtures/offer.ts": "68ad87c7eca81800c073836def741406673e728a",
     "foundation/tests/runs/fixtures/source.ts": "d833ebfa1da8b2a61debde5a05c9e5c3abc404f5",
-    "foundation/tests/runs/fixtures/stage.ts": "a62850335b1a230fbdde64ed0bebc64695f8b91c",
+    "foundation/tests/runs/fixtures/stage.ts": "3485265be6bb416bdf5a11e5217eaf46679b199e",
     "foundation/tests/runs/on-a-fresh-instance.test.ts": "5edc4aac1956cb186ffc3e68c14584c3c92a5bdc",
     "foundation/tests/runs/without-the-bench.test.ts": "25c46dbdcfbfcfca75c4df7815ebc12b107bc90e",
     "foundation/tests/separation/fixtures/attempts-catalogue.ts": "c5101873e1d89412a228ea2fe90c15f6175e2682",
@@ -116,18 +118,18 @@
     "foundation/tests/shape/fixtures/the-owners-acts.ts": "7f362e7dfa51195be6f21855b00245a56e38779a",
     "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
     "foundation/tests/shape/fixtures/the-shape.ts": "b086471f67eb4fea79c222bb06638e2334ad909a",
-    "foundation/tests/snapshot/fixtures/changes.ts": "e3328718f1c8fa75f78661e92fac0b93e5287fdf",
+    "foundation/tests/snapshot/fixtures/changes.ts": "57dc9519110afa304afd9480d755580a0ca03ee3",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "9d9247832bc5791f22dc09c8deccd9c48b096f56",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "27916d28a3705900fa22573e88de1e800d0b0e30",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "2d46fcfbff529c48d3c1c88f6030c200b24f9ddd",
     "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
-    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "157cf0a69fd72b488cb12b2240d08dc3f065974b",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "7489d287fdd491091833961d57903122e614b0ea",
     "foundation/tests/workers/fixtures/the-workers.ts": "0b7262594868079374ec47253bcc67c2099c6ba0",
-    "foundation/tsconfig.json": "95be71638e76a8fff7576bf542c2b3478b86bf92",
-    "pnpm-lock.yaml": "a2f13f80bc92800f36bb95c3e9e21afa90d247ff",
+    "foundation/tsconfig.json": "bab3eb217545ff0d2b49e82746951158f235547e",
+    "pnpm-lock.yaml": "6ae54126e05852bd73b4b6203c765b89915b2fa0",
     "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
   },
   "scripts": {
@@ -308,6 +310,22 @@
         "piece 21 — runs, attempts and the claim"
       ],
       "name": "C Cancellation wins the job before the claim, first rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "C Choice holds the only eligible job before claim, first commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "C Choice holds the only eligible job before claim, first rollback",
       "count": 1
     },
     {
@@ -1228,6 +1246,14 @@
         "piece 21 — runs, attempts and the claim"
       ],
       "name": "K A ready part in a cancelled or failed job is skipped",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "K A real choice holds an otherwise eligible part even in the highest priority job",
       "count": 1
     },
     {

@@ -1,3 +1,4 @@
+import { question } from "../fixtures/offer.ts";
 import { expect } from "vitest";
 import { screen } from "../fixtures/screen.ts";
 import { ACCEPTED, answered, type Act } from "../../fixed/fixtures/the-guards-road.ts";
@@ -176,8 +177,10 @@ export function delivery(test: Step) {
 
   test("L6 A choice cannot resume while an open part lacks a tool on the pinned book", LOOK_MS, () => withWork(async (w) => {
     const { id } = await jobWithNeed(w);
+    await reachJob(w, id, "working");
     await part(w, id);
-    await reachJob(w, id, "waiting");
+    const choose = await question(w, id, "choice");
+    await choose();
     await jobDenied(w, id, "working", "job.need_unmet");
   }));
 
@@ -197,7 +200,7 @@ export function delivery(test: Step) {
     await jobMove(w, id, "working", "delivered");
   }));
 
-  test("L6 Choice holds delivery. Need raises an alert. Four waits resume freely, ruling needs a question and his answer", 60_000, () => withWork(async (w) => {
+  test("L6 Choice holds delivery. Need raises an alert. Three waits need answers", 60_000, () => withWork(async (w) => {
     const id = await job(w);
     await reachJob(w, id, "working");
     // A worker's doubt opens the ruling wait. Empty needs alone no longer suffice.
@@ -205,9 +208,13 @@ export function delivery(test: Step) {
     await screen(w, id, "doubt");
     await jobMove(w, id, "waiting", "working");
     await jobDenied(w, id, "waiting", "job.no_question", "ruling");
-    for (const on of ["need", "approval", "release", "choice"]) {
-      await jobMove(w, id, "working", "waiting", on);
-      if (on === "choice") await jobDenied(w, id, "delivered", "job.no_such_move");
+    for (const on of ["need", "approval", "release", "choice"] as const) {
+      if (on === "approval" || on === "choice") {
+        await jobDenied(w, id, "waiting", "job.no_ask", on);
+        const answer = await question(w, id, on);
+        await jobDenied(w, id, "delivered", "job.no_such_move");
+        await answer();
+      } else await jobMove(w, id, "working", "waiting", on);
       await jobMove(w, id, "waiting", "working");
     }
     await jobMove(w, id, "working", "delivered");

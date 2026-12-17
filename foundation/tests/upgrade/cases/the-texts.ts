@@ -34,7 +34,7 @@ const B_ONLY = [
   ...["DELETE", "INSERT", "MAINTAIN", "REFERENCES", "SELECT", "TRIGGER", "TRUNCATE", "UPDATE"].map((privilege) => `grant relation os.notes to os_owner ${privilege} option f by os_owner stored`),
   "grant relation os.notes to os_reader SELECT option f by os_owner stored",
   "index os.widgets valid t replident f clustered f def CREATE INDEX widgets_code_idx ON os.widgets USING btree (code)",
-  "ledger 24 9005-grade-size-notes.sql schema edbe4693e97a88b45c57d9df8ea694322232e89457c65f9e900b6cc561bf002e runner 1",
+  "ledger 25 9005-grade-size-notes.sql schema edbe4693e97a88b45c57d9df8ea694322232e89457c65f9e900b6cc561bf002e runner 1",
   'reference os.kinds {"name": "bolt", "label": "Bolt, steel", "weight": 0.1}',
   'reference os.kinds {"name": "pin", "label": "Pin", "weight": 2.5}',
   "relation os.notes kind r owner os_owner persistence p rowsecurity f force f replident d options -",
@@ -69,10 +69,17 @@ export function theTextsCases(): void {
       expect(rowsOffencesOf(readFileSync(path, "utf8"))).toEqual([]);
     });
 
-    it("a.rows.txt holds the holding's row of os.companies the real chain seeds (piece 17), the three rows of os.liveness, the five rows given, the five rows of os.principals the real chain seeds, the clock's version row and the seven sequences — the identities of os.desk_reads, os.events, os.memory_reads, os.rulings and os.screenings and the fixture's two; b.rows.txt the same one, three, five, five and one, the seeded row and the same seven", () => {
+    it("a.rows.txt holds the holding's row of os.companies the real chain seeds (piece 17), the three rows of os.liveness, the five rows given, the five rows of os.principals the real chain seeds, the clock's version row and the ten sequences — the identities of os.artifact_checks, os.asks, os.desk_reads, os.events, os.memory_reads, os.rulings, os.screenings and os.verdicts and the fixture's two; b.rows.txt the same one, three, five, five and one, the seeded row and the same ten", () => {
       const kinds = (path: string): string[] => readFileSync(path, "utf8").split("\n").slice(1, -1).map((line) => line.split(" ").slice(0, 2).join(" "));
-      expect(kinds(EXPECTED_A_ROWS)).toEqual(["row os.companies", ...Array(3).fill("row os.liveness"), ...Array(5).fill("row os.principals"), ...Array(5).fill("row os.widgets"), "row os_clock.version", "sequence-position os.desk_reads_id_seq", "sequence-position os.events_id_seq", "sequence-position os.memory_reads_id_seq", "sequence-position os.rulings_number_seq", "sequence-position os.screenings_number_seq", "sequence-position os.ticket_seq", "sequence-position os.widgets_id_seq"]);
-      expect(kinds(EXPECTED_B_ROWS)).toEqual(["row os.companies", ...Array(3).fill("row os.liveness"), "row os.notes", ...Array(5).fill("row os.principals"), ...Array(5).fill("row os.widgets"), "row os_clock.version", "sequence-position os.desk_reads_id_seq", "sequence-position os.events_id_seq", "sequence-position os.memory_reads_id_seq", "sequence-position os.rulings_number_seq", "sequence-position os.screenings_number_seq", "sequence-position os.ticket_seq", "sequence-position os.widgets_id_seq"]);
+      const sequences = [
+        "sequence-position os.artifact_checks_number_seq", "sequence-position os.asks_number_seq",
+        "sequence-position os.desk_reads_id_seq", "sequence-position os.events_id_seq",
+        "sequence-position os.memory_reads_id_seq", "sequence-position os.rulings_number_seq",
+        "sequence-position os.screenings_number_seq", "sequence-position os.ticket_seq",
+        "sequence-position os.verdicts_number_seq", "sequence-position os.widgets_id_seq",
+      ];
+      expect(kinds(EXPECTED_A_ROWS)).toEqual(["row os.companies", ...Array(3).fill("row os.liveness"), ...Array(5).fill("row os.principals"), ...Array(5).fill("row os.widgets"), "row os_clock.version", ...sequences]);
+      expect(kinds(EXPECTED_B_ROWS)).toEqual(["row os.companies", ...Array(3).fill("row os.liveness"), "row os.notes", ...Array(5).fill("row os.principals"), ...Array(5).fill("row os.widgets"), "row os_clock.version", ...sequences]);
     });
 
     // Piece 8's SPEC §5 T2.4: what was observed before the upgrade is what the upgraded rows say, byte for byte.
@@ -92,13 +99,13 @@ export function theTextsCases(): void {
       expect(differenceOf(readFileSync(EXPECTED_FIXTURE, "utf8"), readFileSync(EXPECTED_B, "utf8"))).toEqual({ expectedOnly: A_ONLY, actualOnly: B_ONLY });
     });
 
-    it("its ledger carries each schema file's SHA-256, as the runner writes it: the real twenty-one, the fixture's two, then B's 9005 — in the text's order of bytes, where positions 10 through 19 precede 2 and positions 20 through 24 follow it", () => {
+    it("its ledger carries each schema file's SHA-256, as the runner writes it: the real twenty-two, the fixture's two, then B's 9005 — in the text's order of bytes, where positions 10 through 19 precede 2 and positions 20 through 25 follow it", () => {
       const ledger = readFileSync(EXPECTED_B, "utf8").split("\n").filter((line) => line.startsWith("ledger ") && !line.startsWith("ledger 0 "));
       const a = [...REAL_SCHEMA_FILES, ...FIXTURE_SCHEMA_FILES].map((name, at) => `ledger ${at + 1} ${name} schema ${sha256(schemaFileOfTheFixture(name))} runner 1`);
-      expect(ledger).toEqual(sortedByBytes([...a, `ledger 24 ${B_SCHEMA_FILE} schema ${sha256(bFile("schema", B_SCHEMA_FILE))} runner 1`]));
+      expect(ledger).toEqual(sortedByBytes([...a, `ledger 25 ${B_SCHEMA_FILE} schema ${sha256(bFile("schema", B_SCHEMA_FILE))} runner 1`]));
     });
 
-    it("B's root and C's, assembled, read with no offence: twenty-four and twenty-five schema files, A's ten function files (its own three and the seven it carries) with B's two replacements, B's reference file beside the real chain's five A carries", () => {
+    it("B's root and C's, assembled, read with no offence: twenty-five and twenty-six schema files, A's ten function files (its own three and the seven it carries) with B's two replacements, B's reference file beside the real chain's five A carries", () => {
       const bFiles = [...REAL_SCHEMA_FILES, ...FIXTURE_SCHEMA_FILES, B_SCHEMA_FILE];
       for (const [root, names] of [
         [rootB(), bFiles],

@@ -1,7 +1,8 @@
+import { prepareChoice } from "../fixtures/offer.ts";
 import type { Client } from "pg";
 import { expect } from "vitest";
 import type { Step } from "../../roles/fixtures/the-run.ts";
-import { claim, move, needs, one, part, ready, scalar, snapshot, take, type Stage } from "../fixtures/stage.ts";
+import { claim, job, move, needs, one, part, ready, scalar, snapshot, take, type Stage } from "../fixtures/stage.ts";
 import { barrier, endings, loser, pair } from "./barrier.ts";
 
 const again = { answer: "again", run: null, job: null, part: null, agent: null };
@@ -153,6 +154,29 @@ export function claimRaces(test: Step) {
     await lostChoice(w, other, null, async () => { await move(w, "job", target.job, "waiting"); });
     expect(await state(w, target.job)).toEqual([{ job: "waiting", part: "ready", run: null }]);
   });
+
+  for (const end of endings) {
+    pair(test, "Choice holds the only eligible job before claim, first " + end, async (w, other) => {
+      const first = await job(w, { owner_id: w.worker });
+      await move(w, "job", first, "routed");
+      const ask = await prepareChoice(w, first);
+      const pending = await ready(w, first);
+      await w.engine.query("begin");
+      const id = await ask();
+      await other.query("begin");
+      const result = await barrier(w, w.engine, other, end, "wait", () => claim(w, other));
+      expect(result).toEqual(end === "commit" ? again : taken(w, pending));
+      const before = await snapshot(w);
+      await other.query("commit");
+      if (end === "commit") expect(await snapshot(w)).toEqual(before);
+      const row = await one(w.reader, `select j.status,j.waits_on,p.status as part,r.id as run,q.id as ask
+        from os.jobs j join os.parts p on p.job_id=j.id left join os.runs r on r.part_id=p.id
+        left join os.asks q on q.job_id=j.id where p.id=$1`, [pending.part]);
+      expect(row).toEqual(end === "commit"
+        ? { status: "waiting", waits_on: "choice", part: "ready", run: null, ask: id }
+        : { status: "working", waits_on: null, part: "working", run: result.run, ask: null });
+    });
+  }
 
   pair(test, "First job held, second loses its only eligible part, again without a row wait", async (w, other) => {
     const first = await ready(w);

@@ -6,8 +6,8 @@ import { theOwnerSays } from "../../principals/fixtures/the-principals.ts";
 import { asked, hintOf, hisSession, say, spelled, type Request, type Token } from "../fixtures/the-platform.ts";
 import { writeProbes } from "../fixtures/the-decision.ts";
 
-// Piece 16's SPEC §5 T1.5, extended by pieces 23 and 25: the API advertises exactly fn_is_ceo,
-// memory_decide, ruling_write and screen_decide to him. Three other doors from the ninth file's chain
+// Piece 16's SPEC §5 T1.5, extended by pieces 23, 25 and 26: the API advertises exactly fn_is_ceo,
+// memory_decide, ruling_write, screen_decide, choice_decide and verdict_write to him. Three other doors from the ninth file's chain
 // refuse him at the function (each called with its own arguments, so the name was found: without them the API
 // does not find the function at all, which is no refusal of his); every relation of os the API could serve — every
 // ordinary table, read from the catalogue and none by name, and every view — is refused at itself; and the profiles
@@ -15,7 +15,7 @@ import { writeProbes } from "../fixtures/the-decision.ts";
 // The instrument of the relations is seen to go red inside the case: the owner grants SELECT on the first table to
 // authenticated, the sweep names exactly that one as served, and the owner takes it back.
 
-/** Three doors outside his four, each with the arguments its own file names. */
+/** Three doors outside his six, each with the arguments its own file names. */
 const THE_OTHER_DOORS: readonly (readonly [string, Record<string, unknown>])[] = [
   ["fn_actor", {}],
   ["liveness_beat", {}],
@@ -76,7 +76,7 @@ export function nothingElseOfOs(aCase: Step): void {
     expect(await eachAsHim(his, relations), `${said}, the grant taken back`).toEqual(relations.map(refusedAtItself));
   });
 
-  aCase("T1.5 the profiles public and graphql_public are not served — asked to read by Accept-Profile and to call fn_is_ceo, memory_decide, ruling_write and screen_decide by Content-Profile, each 406 PGRST106 Invalid schema: <the profile>, the API's hint naming os alone — nor is the GraphQL endpoint (406, graphql_public); the API's own description, asked by him, lists exactly /, /rpc/fn_is_ceo, /rpc/memory_decide, /rpc/ruling_write and /rpc/screen_decide", LOOK_MS, async () => {
+  aCase("T1.5 the profiles public and graphql_public are not served — asked to read by Accept-Profile and to call fn_is_ceo, memory_decide, ruling_write, screen_decide, choice_decide and verdict_write by Content-Profile, each 406 PGRST106 Invalid schema: <the profile>, the API's hint naming os alone — nor is the GraphQL endpoint (406, graphql_public); the API's own description, asked by him, lists exactly /, /rpc/fn_is_ceo, /rpc/memory_decide, /rpc/ruling_write, /rpc/screen_decide, /rpc/choice_decide and /rpc/verdict_write", LOOK_MS, async () => {
     const his = await hisSession();
     const asks: Request[] = ["public", "graphql_public"].flatMap((profile): Request[] => [
       { method: "GET", path: "/rest/v1/principals?select=*", bearer: his, headers: { "Accept-Profile": profile } },
@@ -86,22 +86,13 @@ export function nothingElseOfOs(aCase: Step): void {
     asks.push({ method: "POST", path: "/graphql/v1", bearer: his, body: { query: "{ __typename }" } });
     const answers = await Promise.all(asks.map(asked));
     expect(answers.map(spelled)).toEqual([
-      "406 PGRST106 Invalid schema: public",
-      "406 PGRST106 Invalid schema: public",
-      "406 PGRST106 Invalid schema: public",
-      "406 PGRST106 Invalid schema: public",
-      "406 PGRST106 Invalid schema: public",
-      "406 PGRST106 Invalid schema: graphql_public",
-      "406 PGRST106 Invalid schema: graphql_public",
-      "406 PGRST106 Invalid schema: graphql_public",
-      "406 PGRST106 Invalid schema: graphql_public",
-      "406 PGRST106 Invalid schema: graphql_public",
-      "406 PGRST106 Invalid schema: graphql_public",
+      ...Array(7).fill("406 PGRST106 Invalid schema: public"),
+      ...Array(8).fill("406 PGRST106 Invalid schema: graphql_public"),
     ]);
     expect(answers.map(hintOf)).toEqual(answers.map(() => "Only the following schemas are exposed: os"));
     const description = await asked({ method: "GET", path: "/rest/v1/", bearer: his });
     expect(description.status).toBe(200);
-    expect(Object.keys((description.body as { paths?: Record<string, unknown> }).paths ?? {}).sort()).toEqual(["/", "/rpc/fn_is_ceo", "/rpc/memory_decide", "/rpc/ruling_write", "/rpc/screen_decide"]);
+    expect(Object.keys((description.body as { paths?: Record<string, unknown> }).paths ?? {}).sort()).toEqual(["/", "/rpc/choice_decide", "/rpc/fn_is_ceo", "/rpc/memory_decide", "/rpc/ruling_write", "/rpc/screen_decide", "/rpc/verdict_write"]);
     // Two overloads would share one HTTP path. Count each signature the signed-in role can execute.
     const doors = await onTheInstance(async (installer) => {
       await installer.query("set search_path = ''");
@@ -110,6 +101,6 @@ export function nothingElseOfOs(aCase: Step): void {
         where p.pronamespace = 'os'::pg_catalog.regnamespace
           and pg_catalog.has_function_privilege('authenticated', p.oid, 'EXECUTE')`);
     });
-    expect(doors.sort()).toEqual(["os.fn_is_ceo()", "os.memory_decide(uuid,boolean,text)", "os.ruling_write(text,integer,text,text,boolean,boolean,text[],text[])", "os.screen_decide(uuid,boolean,text)"]);
+    expect(doors.sort()).toEqual(["os.choice_decide(uuid,integer,text)", "os.fn_is_ceo()", "os.memory_decide(uuid,boolean,text)", "os.ruling_write(text,integer,text,text,boolean,boolean,text[],text[])", "os.screen_decide(uuid,boolean,text)", "os.verdict_write(uuid,uuid,integer,text,text)"]);
   });
 }

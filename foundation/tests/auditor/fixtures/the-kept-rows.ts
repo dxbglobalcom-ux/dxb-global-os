@@ -1,4 +1,4 @@
-// Pieces 20–25 §5 M. A second connection cannot see an uncommitted row. On the bench's superuser connection alone
+// Pieces 20–26 §5 M. A second connection cannot see an uncommitted row. On the bench's superuser connection alone
 // the owner plants the kept rows and the same transaction reads them under each identity. No grant changes and
 // no keeper is disabled. The auditor also reads every relation over its own TCP connection in cases/it-reads.ts.
 import { AUDITOR } from "./the-lists.ts";
@@ -10,6 +10,16 @@ const DEAL = "a0d0a0d0-0000-4000-8000-000000000053";
 const SOURCE = "a0d0a0d0-0000-4000-8000-000000000054";
 const RULING = "a0d0a0d0-0000-4000-8000-000000000055";
 const QUESTION = "a0d0a0d0-0000-4000-8000-000000000056";
+const CHECK_PART = "a0d0a0d0-0000-4000-8000-000000000057";
+const CHOICE_PART = "a0d0a0d0-0000-4000-8000-000000000058";
+const APPROVAL_PART = "a0d0a0d0-0000-4000-8000-000000000059";
+const MAKE_RUN = "a0d0a0d0-0000-4000-8000-000000000060";
+const CHECK_RUN = "a0d0a0d0-0000-4000-8000-000000000061";
+const CHOICE_RUN = "a0d0a0d0-0000-4000-8000-000000000062";
+const APPROVAL_RUN = "a0d0a0d0-0000-4000-8000-000000000063";
+const CHOICE = "a0d0a0d0-0000-4000-8000-000000000064";
+const APPROVAL = "a0d0a0d0-0000-4000-8000-000000000065";
+const VERDICT = "a0d0a0d0-0000-4000-8000-000000000066";
 const JOB = "a0d0a0d0-0000-4000-8000-000000000041";
 const FIRST = "a0d0a0d0-0000-4000-8000-000000000042";
 const SECOND = "a0d0a0d0-0000-4000-8000-000000000043";
@@ -52,6 +62,13 @@ const COUNTS = `
          (select count(*) from os.screenings),
          (select count(*) from os.screening_rulings),
          (select count(*) from os.screening_answers),
+         (select count(*) from os.artifacts),
+         (select count(*) from os.artifact_checks),
+         (select count(*) from os.asks),
+         (select count(*) from os.ask_versions),
+         (select count(*) from os.choices),
+         (select count(*) from os.approvals),
+         (select count(*) from os.verdicts),
          (select count(*) from os.jobs where id = '${JOB}'),
          (select count(*) from os.parts where id in ('${FIRST}', '${SECOND}')),
          (select count(*) from os.part_dependencies where part_id = '${SECOND}' and needs_id = '${FIRST}'),
@@ -61,9 +78,9 @@ const COUNTS = `
          (select count(*) from os.engines where principal_id = '${ENGINE}'),
          (select count(*) from os.runs where id = '${RUN}' and part_id = '${FIRST}' and opened_by = '${ENGINE}'),
          (select count(*) from os.run_attempts where id = '${ATTEMPT}' and run_id = '${RUN}'),
-         (select count(*) from os.tool_calls where id = '${CALL}' and run_id = '${RUN}'),
+         (select count(*) from os.tool_calls where id = '${CALL}' and run_id = '${RUN}' and job_id = '${JOB}' and artifact = 2),
          (select count(*) from os.desk_entries where job_id = '${JOB}' and number in (1, 2)),
-         (select count(*) from os.desk_inputs where job_id = '${JOB}' and spec = 2 and number = 1 and entry = 1),
+         (select count(*) from os.desk_inputs where job_id = '${JOB}' and spec = 2 and number = 1 and entry = 1 and artifact is null),
          (select count(*) from os.desk_reads where job_id = '${JOB}' and part_id = '${FIRST}' and run_id = '${RUN}' and entry = 1),
          (select count(*) from os.memory_proposals where id = '${PROPOSAL}' and run_id = '${RUN}' and evidence = 1 and not front and replaces = 0),
          (select count(*) from os.memory_decisions where proposal_id = '${PROPOSAL}' and accepted and decided_by = '${CEO}'),
@@ -85,7 +102,15 @@ const COUNTS = `
             and about = 'Ziv torva' and quote is null
             and ruling_at = (select number from os.rulings where id = '${RULING}')),
          (select count(*) from os.screening_rulings where screening_id = '${QUESTION}' and ruling_id = '${RULING}' and named and term = 1),
-         (select count(*) from os.screening_answers where screening_id = '${QUESTION}' and allowed and decided_by = '${CEO}');`;
+         (select count(*) from os.screening_answers where screening_id = '${QUESTION}' and allowed and decided_by = '${CEO}'),
+         (select count(*) from os.desk_inputs where job_id = '${JOB}' and spec = 2 and number = 2 and entry is null and artifact = 2),
+         (select count(*) from os.artifacts where job_id = '${JOB}' and number in (1, 2) and run_id = '${MAKE_RUN}'),
+         (select count(*) from os.artifact_checks where job_id = '${JOB}' and artifact = 2 and run_id = '${CHECK_RUN}' and passed),
+         (select count(*) from os.asks where job_id = '${JOB}' and id in ('${CHOICE}', '${APPROVAL}')),
+         (select count(*) from os.ask_versions where job_id = '${JOB}' and ((ask_id = '${CHOICE}' and place = artifact) or (ask_id = '${APPROVAL}' and artifact = 2 and place = 1))),
+         (select count(*) from os.choices where ask_id = '${CHOICE}' and picked = 2 and decided_by = '${CEO}'),
+         (select count(*) from os.approvals where ask_id = '${APPROVAL}' and artifact = 2 and deal_id = '${DEAL}' and approved and given_by = '${GIVER}'),
+         (select count(*) from os.verdicts where request_id = '${VERDICT}' and job_id = '${JOB}' and artifact = 2 and given_by = '${CEO}');`;
 
 export const READ_THE_KEPT_ROWS = [
   `
@@ -120,7 +145,10 @@ export const READ_THE_KEPT_ROWS = [
     select id, '${JOB}', '${JOB_PARENTS.company}', kind, origin, rule, true, 'seat',
            '${JOB_PARENTS.seatRole}', '${JOB_PARENTS.agent}', 'waiting', 0, 3
       from (values ('${FIRST}'::uuid, 'check', 'class', 'halal.screen'),
-                   ('${SECOND}'::uuid, 'work', 'own', null)) as pair(id, kind, origin, rule);
+                   ('${SECOND}'::uuid, 'work', 'own', null),
+                   ('${CHECK_PART}'::uuid, 'check', 'own', null),
+                   ('${CHOICE_PART}'::uuid, 'work', 'class', 'ceo.choice'),
+                   ('${APPROVAL_PART}'::uuid, 'work', 'class', 'client.approval')) as pair(id, kind, origin, rule);
   insert into os.part_dependencies (part_id, needs_id, job_id) values ('${SECOND}', '${FIRST}', '${JOB}');
   insert into os.engines (principal_id, life, looks, started_at, looked_at)
     values ('${ENGINE}', 1, 0, now(), now());
@@ -137,13 +165,43 @@ export const READ_THE_KEPT_ROWS = [
     values ('${QUESTION}', 'asked', true, '${CEO}', now());
   insert into os.run_attempts (id, run_id, model_id, started_at)
     values ('${ATTEMPT}', '${RUN}', '${JOB_PARENTS.model}', now());
-  insert into os.tool_calls (id, run_id, tool_id, started_at)
-    values ('${CALL}', '${RUN}', '${JOB_PARENTS.tool}', now());
+  -- Exercise the table keys and the visibility of both kinds of answer in this one transaction.
+  insert into os.runs (id, job_id, part_id, number, agent_id, opened_by, life, claimed_at, renewed_at, renewed_look, ended_at, outcome)
+    select id, '${JOB}', part, 1, '${JOB_PARENTS.agent}', '${ENGINE}', 1, now(), now(), 0, now(), 'done'
+      from (values ('${MAKE_RUN}'::uuid, '${SECOND}'::uuid),
+                   ('${CHECK_RUN}'::uuid, '${CHECK_PART}'::uuid),
+                   ('${CHOICE_RUN}'::uuid, '${CHOICE_PART}'::uuid),
+                   ('${APPROVAL_RUN}'::uuid, '${APPROVAL_PART}'::uuid)) as claims(id, part);
+  insert into os.artifacts (job_id, number, name, base, version, about, files, hash, part_id, run_id, made_by, made_at)
+    select '${JOB}', n, label, 0, 1, label, files, encode(sha256(convert_to(files, 'UTF8')), 'hex'),
+           '${SECOND}', '${MAKE_RUN}', '${JOB_PARENTS.principal}', now()
+      from (values (1, 'draft'), (2, 'final')) as designs(n, label)
+      cross join lateral (select 'artifact 1' || chr(10) || 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0 ' || label || chr(10) as files) as manifest;
+  insert into os.artifact_checks (job_id, artifact, part_id, run_id, passed, checked_by, checked_at)
+    select '${JOB}', 2, '${CHECK_PART}', '${CHECK_RUN}', true, id, now() from os.principals where agent_id = '${JOB_PARENTS.agent}';
+  insert into os.asks (id, kind, job_id, part_id, run_id, about, asked_by, asked_at)
+    values ('${CHOICE}', 'choice', '${JOB}', '${CHOICE_PART}', '${CHOICE_RUN}', 'Which one?', '${JOB_PARENTS.principal}', now()),
+           ('${APPROVAL}', 'approval', '${JOB}', '${APPROVAL_PART}', '${APPROVAL_RUN}', 'Use this?', '${JOB_PARENTS.principal}', now());
+  insert into os.ask_versions (ask_id, artifact, job_id, place)
+    values ('${CHOICE}', 1, '${JOB}', 1), ('${CHOICE}', 2, '${JOB}', 2), ('${APPROVAL}', 2, '${JOB}', 1);
+  insert into os.choices (ask_id, kind, picked, decided_by, decided_at)
+    values ('${CHOICE}', 'choice', 2, '${CEO}', now());
+  insert into os.approvals (ask_id, kind, job_id, artifact, company_id, client_id, deal_id, source_id, use_id, channel_id,
+                            authority_id, contact_id, party_id, given_by, approved, source_key, digest, said_at, given_at)
+    select '${APPROVAL}', 'approval', job_id, 2, company_id, client_id, deal_id, source_id, use_id, channel_id,
+           authority_id, contact_id, party_id, giver_id, true, 'aud-approved', repeat('c', 64), now(), now()
+      from os.job_births where job_id = '${JOB}';
+  insert into os.verdicts (request_id, job_id, artifact, level, words, given_by, given_at)
+    values ('${VERDICT}', '${JOB}', 2, 'praised', 'Clear.', '${CEO}', now());
+  insert into os.tool_calls (id, run_id, tool_id, started_at, job_id, artifact)
+    values ('${CALL}', '${RUN}', '${JOB_PARENTS.tool}', now(), '${JOB}', 2);
   insert into os.desk_entries (job_id, number, request_id, kind, part_id, actor_id, closes, headline, body, written_at)
     values ('${JOB}', 1, 'a0d0a0d0-0000-4000-8000-000000000047', 'brief', null, '${JOB_PARENTS.principal}', false, 'Brief', 'Check zorblat.', now()),
            ('${JOB}', 2, 'a0d0a0d0-0000-4000-8000-000000000048', 'spec', '${FIRST}', '${JOB_PARENTS.principal}', false, 'Spec', 'Read the brief.', now());
   insert into os.desk_inputs (job_id, spec, number, entry, why)
     values ('${JOB}', 2, 1, 1, 'Check the original request.');
+  insert into os.desk_inputs (job_id, spec, number, artifact, why)
+    values ('${JOB}', 2, 2, 2, 'Check the chosen version.');
   insert into os.desk_reads (job_id, part_id, run_id, what, desk_at, entries, characters, entry, read_at)
     values ('${JOB}', '${FIRST}', '${RUN}', 'entry', 2, 1, 103, 1, now());
   insert into os.memory_proposals (id, job_id, part_id, run_id, request_id, proposed_by, company_id, client_id,

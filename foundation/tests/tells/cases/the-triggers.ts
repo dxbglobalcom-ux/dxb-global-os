@@ -60,6 +60,7 @@ export function theTriggers(aCase: Step): void {
       // os.memory_entries and os.memory_reads still exists under the replica setting,
       // as do the paths from jobs to os.job_births and through parts and runs to os.screenings,
       // then through os.screenings to os.screening_answers and os.screening_rulings.
+      // Runs also reach artifacts, checks and asks, then offered versions, choices, approvals and verdicts.
       ["truncate os.events cascade", "truncate os.events cascade", THE_KEEPER.refused("os.events", "TRUNCATE")],
       ["the alert's DELETE", ["delete from os.alerts where id = $1", [theAlert]], THE_KEEPER.refused("os.alerts", "DELETE")],
       ["truncate os.alerts", "truncate os.alerts", THE_KEEPER.refused("os.alerts", "TRUNCATE")],

@@ -62,10 +62,10 @@
     "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
     "foundation/tests/chain/on-the-bench.test.ts": "f463e7676cf2344973645d20c5eb14d030d7603e",
     "foundation/tests/chain/read-chain.test.ts": "7e77e8412f2c85b265ee097ccec3e70b8449cc16",
-    "foundation/tests/package.json": "60171635e923ac152bf2182d3814e56500ed0e11",
+    "foundation/tests/package.json": "beeaae77c7c47ecc84b5b3889f998f5e3b9a0711",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
-    "foundation/tsconfig.json": "95be71638e76a8fff7576bf542c2b3478b86bf92",
-    "pnpm-lock.yaml": "a2f13f80bc92800f36bb95c3e9e21afa90d247ff",
+    "foundation/tsconfig.json": "bab3eb217545ff0d2b49e82746951158f235547e",
+    "pnpm-lock.yaml": "6ae54126e05852bd73b4b6203c765b89915b2fa0",
     "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
   },
   "scripts": {

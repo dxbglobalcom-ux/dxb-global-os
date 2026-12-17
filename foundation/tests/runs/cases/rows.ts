@@ -28,7 +28,7 @@ const attemptRow = (w: Stage, run_id: string) => ({
   cache_write_tokens: null, cost: null, currency: null,
 });
 const callRow = (w: Stage, run_id: string) => ({
-  id: w.id(), run_id, tool_id: w.tool, started_at: later, ended_at: null, outcome: null, failure: null,
+  id: w.id(), run_id, tool_id: w.tool, job_id: null, artifact: null, started_at: later, ended_at: null, outcome: null, failure: null,
 });
 
 async function service(w: Stage, suffix: string) {
@@ -121,6 +121,7 @@ function calls(test: Step, table: "run_attempts" | "tool_calls") {
     await probe.required(["id", "run_id", which, "started_at"]);
     await probe.missing("run_id");
     await probe.missing(which);
+    if (!isAttempt) await probe.check("tool_calls_pair_check", { job_id: w.missing }, { artifact: 1 });
     await probe.times("started_at");
     await probes(w, table, { ...open, ...plain }).times("ended_at");
     const outcome = table + "_outcome_check";
@@ -180,7 +181,8 @@ export function rows(test: Step) {
     const base = runRow(w, a.job, await part(w, a.job));
     const probe = probes(w, "runs", base);
     await probe.required(["id", "job_id", "part_id", "number", "opened_by", "life", "claimed_at", "renewed_at", "renewed_look"]);
-    await probe.duplicate("id", taken);
+    // A duplicate in the same job also collides with runs_id_job_key.
+    await probes(w, "runs", runRow(w, other, await part(w, other))).duplicate("id", taken);
     for (const [changes, constraint] of [
       [{ part_id: a.part, number: 2 }, "runs_one_open_idx"],
       [{ part_id: a.part, ...closed }, "runs_part_number_key"],
@@ -273,7 +275,7 @@ async function kept(w: Stage, table: string, id: string) {
   // Without CASCADE references can stop TRUNCATE before its own guard fires.
   // From engines or runs this now reaches os.memory_proposals, os.memory_decisions,
   // os.memory_entries, os.memory_reads, os.screenings, os.screening_rulings
-  // and os.screening_answers. The named root must still refuse first.
+  // and os.screening_answers, plus the versions, checks, questions and replies. The named root must still refuse first.
   const call: Call = [`truncate os.${table} cascade`, []];
   await refused(w, w.owner, call, { code: "23001", prefix: `os.fn_keep: os.${table} keeps what is written: TRUNCATE` });
 }

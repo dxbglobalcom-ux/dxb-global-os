@@ -1,6 +1,6 @@
 // Where the snapshot's tests find what they judge with, and the fixture chain as a run is given it (SPEC §6).
 //
-// The fixture chain is the real chain's twenty-one schema files byte for byte, then the fixture's own. The twenty-one are
+// The fixture chain is the real chain's twenty-two schema files byte for byte, then the fixture's own. The twenty-two are
 // READ FROM db/schema AT RUN TIME, not copied here: one copy of them stands in the repository, and an edit to any
 // reaches the fixture's run as it reaches the real one — its expected text carries their ledger hashes, so both
 // texts go red together. Every root a run is given is assembled in a temporary directory outside the repository
@@ -13,7 +13,7 @@
 // fixture texts too.
 //
 // Its functions/ is the fixture's own files and, since piece 16, the real chain's doors a schema file's own object
-// rests on, read from db/functions at run time the same way (REAL_FUNCTION_FILES). The triggers in files 14–21 use five guards.
+// rests on, read from db/functions at run time the same way (REAL_FUNCTION_FILES). The triggers in files 14–22 use five guards.
 // The real chain's ninth file makes os.fn_is_ceo() in its first form and names it in the broadcast's read
 // rule on realtime.messages (the-chain.md §3: "the function has its file in db/functions/ from the same commit"). Measured on a bench instance, 2026-12-08: the fixture chain from nothing with
 // its own three function files alone → OFFENCE orphan fn_is_ceo(), CHAIN_RED manifest offences=1 applied=11; the
@@ -34,7 +34,7 @@ export const EXPECTED_FIXTURE = fileURLToPath(new URL("../expected/fixture.snaps
 /** The fixture's own files: schema/9003…, schema/9004…, functions/, reference/. */
 export const FIXTURE_FILES = fileURLToPath(new URL("./chain/", import.meta.url));
 
-/** The real chain's twenty-one schema files that open the fixture chain, by name. */
+/** The real chain's twenty-two schema files that open the fixture chain, by name. */
 export const REAL_SCHEMA_FILES = [
   "0001-roles.sql",
   "0002-os.sql",
@@ -57,12 +57,13 @@ export const REAL_SCHEMA_FILES = [
   "0019-memory.sql",
   "0020-the-birth.sql",
   "0021-the-halal-screen.sql",
+  "0022-what-a-job-makes.sql",
 ] as const;
 
 /**
  * The real chain's five vocabulary files the fixture chain carries beside its own, by name, as db/reference holds
  * them (the header above): the tables 0010, 0011, 0015 and 0019 make are filled from them on every road the fixture chain
- * runs, including the twenty-two words in event_types.json.
+ * runs, including the twenty-nine words in event_types.json.
  */
 export const REAL_REFERENCE_FILES = ["channel_kinds.json", "event_types.json", "memory_kinds.json", "platforms.json", "relationship_kinds.json"] as const;
 
@@ -129,7 +130,7 @@ export const THE_RUN_DOORS = [
   "os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text)",
   "os.attempt_start(uuid,uuid,uuid)",
   "os.call_end(uuid,text,text)",
-  "os.call_start(uuid,uuid)",
+  "os.call_start(uuid,uuid,integer)",
   "os.engine_start()",
   "os.engine_sweep(bigint)",
   "os.fn_run_may_act(uuid)",
@@ -142,7 +143,7 @@ export const THE_RUN_DOORS_IDENTIFIED = [
   "os.attempt_end(pg_catalog.uuid,pg_catalog.text,pg_catalog.text,bigint,bigint,bigint,bigint,numeric,pg_catalog.text)",
   "os.attempt_start(pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid)",
   "os.call_end(pg_catalog.uuid,pg_catalog.text,pg_catalog.text)",
-  "os.call_start(pg_catalog.uuid,pg_catalog.uuid)",
+  "os.call_start(pg_catalog.uuid,pg_catalog.uuid,integer)",
   "os.engine_start()",
   "os.engine_sweep(bigint)",
   "os.fn_run_may_act(pg_catalog.uuid)",
@@ -157,15 +158,15 @@ export const THE_DESK_DOORS = [
   "os.desk_headlines(uuid,text,integer)",
   "os.desk_open(uuid,integer)",
   "os.desk_read(uuid,integer)",
-  "os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[])",
-  "os.fn_desk_write(uuid,uuid,uuid,uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[])",
+  "os.desk_write(uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[],integer[])",
+  "os.fn_desk_write(uuid,uuid,uuid,uuid,uuid,text,uuid,text,text,integer,boolean,integer[],text[],text[],integer[])",
 ] as const;
 export const THE_DESK_DOORS_IDENTIFIED = [
   "os.desk_headlines(pg_catalog.uuid,pg_catalog.text,integer)",
   "os.desk_open(pg_catalog.uuid,integer)",
   "os.desk_read(pg_catalog.uuid,integer)",
-  "os.desk_write(pg_catalog.uuid,pg_catalog.uuid,pg_catalog.text,pg_catalog.uuid,pg_catalog.text,pg_catalog.text,integer,boolean,integer[],pg_catalog.text[],pg_catalog.text[])",
-  "os.fn_desk_write(pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.text,pg_catalog.uuid,pg_catalog.text,pg_catalog.text,integer,boolean,integer[],pg_catalog.text[],pg_catalog.text[])",
+  "os.desk_write(pg_catalog.uuid,pg_catalog.uuid,pg_catalog.text,pg_catalog.uuid,pg_catalog.text,pg_catalog.text,integer,boolean,integer[],pg_catalog.text[],pg_catalog.text[],integer[])",
+  "os.fn_desk_write(pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.text,pg_catalog.uuid,pg_catalog.text,pg_catalog.text,integer,boolean,integer[],pg_catalog.text[],pg_catalog.text[],integer[])",
 ] as const;
 
 /** No schema object depends on the six routines of memory. Only the real chain carries them. */
@@ -230,6 +231,33 @@ export const THE_SCREEN_DOORS_IDENTIFIED = [
   "os.screen_report(pg_catalog.uuid,pg_catalog.text,bigint,pg_catalog.text,pg_catalog.text,pg_catalog.text)",
 ] as const;
 
+export const THE_ARTIFACT_DOORS = [
+  "os.artifact_ask(uuid,text,text,integer[])",
+  "os.artifact_check(uuid,integer,boolean,text)",
+  "os.artifact_open(uuid,integer)",
+  "os.artifact_put(uuid,text,integer,text,text)",
+  "os.artifacts_read(uuid)",
+  "os.choice_decide(uuid,integer,text)",
+  "os.fn_answers_write(uuid,uuid)",
+  "os.fn_approval_give(uuid,integer,uuid,boolean,text,uuid,uuid,uuid,text,text,timestamp with time zone)",
+  "os.fn_artifacts(uuid)",
+  "os.fn_gate_met(uuid)",
+  "os.verdict_write(uuid,uuid,integer,text,text)",
+] as const;
+export const THE_ARTIFACT_DOORS_IDENTIFIED = [
+  "os.artifact_ask(pg_catalog.uuid,pg_catalog.text,pg_catalog.text,integer[])",
+  "os.artifact_check(pg_catalog.uuid,integer,boolean,pg_catalog.text)",
+  "os.artifact_open(pg_catalog.uuid,integer)",
+  "os.artifact_put(pg_catalog.uuid,pg_catalog.text,integer,pg_catalog.text,pg_catalog.text)",
+  "os.artifacts_read(pg_catalog.uuid)",
+  "os.choice_decide(pg_catalog.uuid,integer,pg_catalog.text)",
+  "os.fn_answers_write(pg_catalog.uuid,pg_catalog.uuid)",
+  "os.fn_approval_give(pg_catalog.uuid,integer,pg_catalog.uuid,boolean,pg_catalog.text,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.text,pg_catalog.text,timestamp with time zone)",
+  "os.fn_artifacts(pg_catalog.uuid)",
+  "os.fn_gate_met(pg_catalog.uuid)",
+  "os.verdict_write(pg_catalog.uuid,pg_catalog.uuid,integer,pg_catalog.text,pg_catalog.text)",
+] as const;
+
 /** The fixture's own schema files, in the chain's order; the last is the one SPEC §6 C.1 leaves out. */
 export const FIXTURE_SCHEMA_FILES = ["9003-inside.sql", "9004-outside.sql"] as const;
 export const LAST_SCHEMA_FILE = "9004-outside.sql";
@@ -268,7 +296,7 @@ const filesOfThePass = (pass: "functions" | "reference"): string[] => [
 ];
 
 /**
- * A root holding the fixture chain, but what `leftOut` names: schema/ with the real twenty-one files and the fixture's,
+ * A root holding the fixture chain, but what `leftOut` names: schema/ with the real twenty-two files and the fixture's,
  * functions/ with the fixture's files and the real chain's seven (REAL_FUNCTION_FILES), reference/ with the fixture's
  * file and the real chain's five (REAL_REFERENCE_FILES). A directory whose every file is left out still stands, empty.
  */

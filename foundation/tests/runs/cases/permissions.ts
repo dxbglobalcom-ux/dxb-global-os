@@ -25,7 +25,7 @@ const declarations = [
   "run_end(run uuid,outcome text) text",
   "attempt_start(run uuid,model uuid,replaces uuid) uuid",
   "attempt_end(attempt uuid,outcome text,failure text,input_tokens bigint,output_tokens bigint,cache_read_tokens bigint,cache_write_tokens bigint,cost numeric,currency text) void",
-  "call_start(run uuid,tool uuid) uuid",
+  "call_start(run uuid,tool uuid,artifact integer) uuid",
   "call_end(call uuid,outcome text,failure text) void",
   "fn_run_may_act(run uuid) job uuid,part uuid,actor uuid",
   "fn_run_over(run uuid,outcome text) ended_as text,became text",
@@ -112,12 +112,12 @@ async function examples(w: Stage): Promise<Record<string, Record<string, unknown
     attempt_start: { run, model: w.model, replaces: null },
     attempt_end: { attempt, outcome: "answered", failure: null, input_tokens: 4, output_tokens: 3,
       cache_read_tokens: 0, cache_write_tokens: null, cost: 1, currency: "EUR" },
-    call_start: { run, tool: w.tool },
+    call_start: { run, tool: w.tool, artifact: null },
     call_end: { call: toolCall, outcome: "done", failure: null },
     fn_run_may_act: { run },
     fn_run_over: { run, outcome: "done" },
     fn_event: { type: "part.done", actor: w.worker, company: null, client: null, job: null, part, run, payload: {}, alert: false },
-    job_transition: { job, status: "waiting", actor: w.actor, waits_on: "choice", run },
+    job_transition: { job, status: "waiting", actor: w.actor, waits_on: "release", run },
     part_transition: { part, status: "done", actor: w.actor, run },
   };
 }
