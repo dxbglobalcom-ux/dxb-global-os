@@ -1,0 +1,87 @@
+diff --git a/foundation/tests/package.json b/foundation/tests/package.json
+index 5f6d66b8..60171635 100644
+--- a/foundation/tests/package.json
++++ b/foundation/tests/package.json
+@@ -10,6 +10,7 @@
+     "@dxb-foundation/chain": "workspace:*",
+     "@dxb-foundation/clock": "workspace:*",
+     "@dxb-foundation/lock": "workspace:*",
++    "@dxb-foundation/wall": "workspace:*",
+     "@supabase/supabase-js": "catalog:",
+     "pg": "catalog:",
+     "pg-boss": "catalog:"
+diff --git a/foundation/tsconfig.json b/foundation/tsconfig.json
+index bdca1be9..95be7163 100644
+--- a/foundation/tsconfig.json
++++ b/foundation/tsconfig.json
+@@ -12,5 +12,5 @@
+     "skipLibCheck": true,
+     "types": ["node"]
+   },
+-  "include": ["additions/src/**/*.ts", "bench/src/**/*.ts", "bench-command/src/**/*.ts", "chain/src/**/*.ts", "clock/src/**/*.ts", "lock/src/**/*.ts", "seat/src/**/*.ts", "tests/**/*.ts"]
++  "include": ["additions/src/**/*.ts", "bench/src/**/*.ts", "bench-command/src/**/*.ts", "chain/src/**/*.ts", "clock/src/**/*.ts", "lock/src/**/*.ts", "seat/src/**/*.ts", "wall/src/**/*.ts", "tests/**/*.ts"]
+ }
+diff --git a/foundation/wall/package.json b/foundation/wall/package.json
+new file mode 100644
+index 00000000..b953c1a0
+--- /dev/null
++++ b/foundation/wall/package.json
+@@ -0,0 +1,16 @@
++{
++  "name": "@dxb-foundation/wall",
++  "version": "0.0.0",
++  "private": true,
++  "type": "module",
++  "exports": {
++    ".": "./src/index.ts"
++  },
++  "dependencies": {
++    "@anthropic-ai/claude-agent-sdk": "catalog:"
++  },
++  "devDependencies": {
++    "@types/node": "catalog:",
++    "typescript": "catalog:"
++  }
++}
+diff --git a/foundation/wall/src/index.ts b/foundation/wall/src/index.ts
+new file mode 100644
+index 00000000..1e7d1c26
+--- /dev/null
++++ b/foundation/wall/src/index.ts
+@@ -0,0 +1,2 @@
++// The seat's wall (stage 1, piece 32). Its contract: work/jobs/20261117-temel/stage-1/piece-32/SPEC.md.
++export {};
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index 13238157..a2f13f80 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -172,6 +172,9 @@ importers:
+       '@dxb-foundation/lock':
+         specifier: workspace:*
+         version: link:../lock
++      '@dxb-foundation/wall':
++        specifier: workspace:*
++        version: link:../wall
+       '@supabase/supabase-js':
+         specifier: 'catalog:'
+         version: 2.110.0
+@@ -195,6 +198,19 @@ importers:
+         specifier: 'catalog:'
+         version: 3.2.6(@types/node@22.20.0)(jiti@2.7.0)(jsdom@29.1.1(@noble/hashes@1.8.0))(lightningcss@1.32.0)
+ 
++  foundation/wall:
++    dependencies:
++      '@anthropic-ai/claude-agent-sdk':
++        specifier: 'catalog:'
++        version: 0.3.337(@anthropic-ai/sdk@1.17.0(zod@4.6.7))(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(zod@4.6.7)
++    devDependencies:
++      '@types/node':
++        specifier: 'catalog:'
++        version: 22.20.0
++      typescript:
++        specifier: 'catalog:'
++        version: 6.0.3
++
+ packages:
+ 
+   '@anthropic-ai/claude-agent-sdk-darwin-arm64@0.3.337':
