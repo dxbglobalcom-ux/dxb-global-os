@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { runEngine } from "@dxb-foundation/engine";
 
 const [name, seats, program, path] = process.argv.slice(2);
@@ -12,7 +12,15 @@ const engine = runEngine({
   },
 });
 if (typeof engine.stop !== "function" || !(engine.ended instanceof Promise)) process.exit(91);
-process.on("SIGUSR2", () => engine.stop());
+process.on("SIGUSR2", () => {
+  engine.stop();
+  writeFileSync(path + ".stopping", "");
+});
+// Two calls in one turn. Repeated Unix signals can coalesce.
+process.on("SIGHUP", () => {
+  engine.stop();
+  engine.stop();
+});
 try {
   const end = await engine.ended;
   if (![0, 1, 3, 4, 5].includes(end)) process.exit(92);

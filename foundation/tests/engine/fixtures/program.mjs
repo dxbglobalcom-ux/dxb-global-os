@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, renameSync, existsSync } from "node:fs";
 import { setTimeout as pause } from "node:timers/promises";
 import { spawn } from "node:child_process";
-import { serve } from "@dxb-foundation/engine";
+import { serve } from "@dxb-foundation/engine/seat";
 
 const home = import.meta.dirname + "/";
 const pid = process.pid;
@@ -39,7 +39,7 @@ process.on("message", message => {
 process.on("exit", code => mark("exit", code));
 
 if (mode === "broken") process.exit(17);
-if (mode === "frame") {
+if (mode === "frame" || mode === "settle") {
   await serve(async (given, signal) => {
     signal.addEventListener("abort", () => mark("aborted"), { once: true });
     mark("work", report(given));
@@ -52,17 +52,26 @@ if (mode === "frame") {
       }
       await pause(20);
     }
+    if (mode === "settle") {
+      await pause(1000);
+      mark("settled");
+    }
     return "failed";
   });
 } else {
   // A deliberately uncooperative child stays alive even after disconnect.
   const alive = setInterval(() => {}, 1000);
-  process.on("message", message => {
+  process.on("message", async message => {
     if (message !== first) {
       if (mode !== "stubborn") process.exit(0);
       return;
     }
     if (mode === "mute" || (mode === "starting" && first.run)) return;
+    if (mode === "barrier" && first.run) {
+      const file = home + pid + ".order";
+      while (!existsSync(file) && !existsSync(home + "fail-wave")) await pause(20);
+      if (!existsSync(file) || readFileSync(file, "utf8") !== "begin") process.exit(17);
+    }
     process.send({ begun: true }, () => {
       mark("begun");
       if (!first.run || mode === "zero") process.exit(0);

@@ -16,6 +16,13 @@ it("wire reader separates a split startup and coalesced simple and extended ques
   expect(seen).toEqual(["8", "Q7", "P7", "S5"]);
 });
 
+it("serve is exported only by the seat entry point", async () => {
+  const seat = await import("@dxb-foundation/engine/seat");
+  const engine = await import("@dxb-foundation/engine");
+  expect(typeof seat.serve, "seat entry point").toBe("function");
+  expect("serve" in engine, "loop entry point").toBe(false);
+});
+
 it("only the clock imports pg-boss, and the engine uses the clock package", () => {
   const libraries = new Set<string>();
   const clocks = new Set<string>();

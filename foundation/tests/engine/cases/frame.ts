@@ -31,7 +31,7 @@ async function frame(room: Room, given: object, check: (pid: number, close: () =
     await until("frame process ended", () => closed, limit.exit);
     expect(messages, "only begun, once after parent check").toEqual(wrong ? [] : [true]);
     expect(privateOutput(output.replaceAll(/private-seat-(output|error)/g, ""), room.address()), "login on child stream").toBe(false);
-    if (!wrong && !room.saw(seat.pid!, "work")) expect(seat.exitCode).toBe(0);
+    return seat.exitCode;
   } finally {
     if (!closed) seat.kill("SIGKILL");
     await until("frame child reaped", () => closed, limit.exit);
@@ -42,18 +42,21 @@ export function frames(test: Step) {
   scene(test, "trial validates the actual parent, never works or connects, says begun once and exits zero", async s => {
     const room = s.room();
     const trial = { run: null, job: null, part: null, agent: null };
-    for (const wrong of [true, false]) await frame(room, trial, async () => {}, wrong);
+    await frame(room, trial, async () => {}, true);
+    expect(await frame(room, trial, async () => {}), "trial exit").toBe(0);
     expect(room.pids("work")).toEqual([]);
     expect(s.net.attempts).toEqual([]);
   });
 
-  for (const reason of ["job_ended", "agent_not_active", "not_current", "not_yours", "channel"]) {
-    scene(test, "running frame loses " + reason + ": abort work, exact end policy", async (s, w) => {
+  for (const [reason, code] of [
+    ["job_ended", 1], ["agent_not_active", 1], ["not_current", 0], ["not_yours", 0], ["channel", 1],
+  ] as const) {
+    scene(test, `running frame loses ${reason}: exits ${code} without run_end`, async (s, w) => {
       w.life = await scalar(w.engine, "engine_start");
       const part = await ready(w);
       const run = await take(w, part.part);
       const room = s.room();
-      await frame(room, { ...part, run, agent: w.agent }, async (pid, close) => {
+      const exit = await frame(room, { ...part, run, agent: w.agent }, async (pid, close) => {
         await until("working frame and first renewal", () => room.saw(pid, "work") &&
           !!s.net.calls("run_renew")[0]?.committed);
         if (reason === "channel") { close(); return; }
@@ -67,11 +70,14 @@ export function frames(test: Step) {
         interval("periodic renewal", renewals[1].at - renewals[0].at, 30000);
         expect(renewals[1].state).toBe("OS001");
       });
-      const mustEnd = reason === "job_ended" || reason === "agent_not_active";
-      expect(s.net.calls("run_end")).toHaveLength(mustEnd ? 1 : 0);
-      const outcome = reason === "not_current" ? "done" : reason === "agent_not_active" ? "withdrawn"
-        : reason === "job_ended" ? reason : null;
-      await s.outcome(part.part, outcome);
+      expect(exit, "frame exit after " + reason).toBe(code);
+      expect(s.net.calls("run_end"), "the frame leaves the end to its parent").toHaveLength(0);
+      await s.outcome(part.part, reason === "not_current" ? "done" : null);
+      if (reason === "job_ended" || reason === "agent_not_active") {
+        const outcome = reason === "job_ended" ? "job_ended" : "withdrawn";
+        expect(await scalar(w.engine, "run_end", run, "broken")).toBe(outcome);
+        await s.outcome(part.part, outcome);
+      }
     });
   }
 }

@@ -35,30 +35,32 @@ export function collisions(test: Step) {
     await s.stop(child);
   });
 
-  scene(test, "real deadlock in broken end: retry on 40P01, other worker stays and part runs again", async (s, w) => {
+  scene(test, "real deadlock in a seat's end: retry on 40P01, other worker stays and part finishes", async (s, w) => {
     const room = s.room();
     const part = await ready(w);
     const ongoing = await ready(w);
     const child = room.start();
     const victim = await room.seat(part.part);
     const witness = await room.seat(ongoing.part);
-    const backend = s.net.live("loop")[0].pid;
+    // The loop's new one-second limit can expire before deadlock detection.
+    // The seat has twenty seconds. Identify it by the end on the wire.
     const owner = (await one(w.owner, "select pg_backend_pid() as pid")).pid;
     await w.owner.query("begin");
     try {
       await one(w.owner, "select id from os.parts where id=$1 for no key update", [part.part]);
-      process.kill(victim.pid, "SIGKILL");
-      // The loop already owns the job when it waits for the part. Ask
+      room.order(victim.pid, "done");
+      await until("seat reporting done", () => !!s.net.calls("run_end").length);
+      const backend = s.net.calls("run_end")[0].line.pid;
+      // The seat already owns the job when it waits for the part. Ask
       // backwards only now, so its deadlock detector is the first armed.
-      await until("engine blocked on the part", async () =>
+      await until("seat blocked on the part", async () =>
         (await one(w.reader, "select $1::int=any(pg_blocking_pids($2)) blocked", [owner, backend])).blocked);
       await one(w.owner, "select id from os.jobs where id=$1 for no key update", [part.job]);
       await until("server deadlock victim", () => s.net.calls("run_end").some(a => a.state === "40P01"));
     } finally { await w.owner.query("rollback"); }
-    const next = await room.seat(part.part, "work", victim.pid);
+    expect(await s.outcome(part.part, "done")).toBe("done");
+    expect(s.net.calls("run_end").map(a => a.line.role)).toEqual(["seat", "seat"]);
     expect(alive(witness.pid)).toBe(true);
-    room.order(next.pid, "done");
-    expect(await s.outcome(part.part, "broken", "done")).toBe("done");
     await s.stop(child);
   });
 
@@ -114,7 +116,7 @@ export function again(test: Step) {
       const sweeps = s.net.calls("engine_sweep");
       const beats = s.net.calls("liveness_beat");
       for (let i = 1; i < sweeps.length; i++) {
-        const target = Math.min(beats[i-1].finished! + 1000 * 2 ** (i-1), sweeps[i-1].at + 30000);
+        const target = Math.min(beats[i-1].finished! + 1000 * 2 ** (i-1), sweeps[i-1].at + limit.idleRound);
         interval("again " + i, sweeps[i].at - target, 0);
       }
       expect(room.seats()).toHaveLength(0);

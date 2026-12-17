@@ -6,7 +6,7 @@ import { scene } from "../fixtures/scene.ts";
 import { interval, limit, until } from "../fixtures/time.ts";
 
 export function rest(test: Step) {
-  scene(test, "125 seconds idle: four fresh beats, looks only, no seat, no busy claim, clock still writes", async (s, w) => {
+  scene(test, "125 seconds idle: one look per idle round, four fresh beats, no seat, no busy claim, clock still writes", async (s, w) => {
     const room = s.room();
     const child = room.start();
     await s.beat();
@@ -24,6 +24,7 @@ export function rest(test: Step) {
     for (let n = 2; n <= 5; n++) {
       await until("idle beat " + n, () => !!s.net.calls("liveness_beat")[n-1]?.committed);
       states.push(await read());
+      expect(states[n-1].looks, "look at idle beat " + n).toBe(states[n-2].looks + 1);
       expect(s.net.live("clock").length).toBeGreaterThanOrEqual(1);
       expect(s.net.live("clock").length).toBeLessThanOrEqual(3);
       expect(s.net.live("seat")).toHaveLength(0);
@@ -32,11 +33,10 @@ export function rest(test: Step) {
     expect(new Set(states.map(r => r.observed_at)).size).toBe(5);
     expect(new Set(states.map(r => r.life)).size).toBe(1);
     expect(new Set(states.map(r => r.version)).size).toBeGreaterThan(1);
-    expect(states[4].looks).toBeGreaterThan(states[0].looks);
     const rounds = s.net.calls("engine_sweep");
     expect(rounds.length).toBeGreaterThanOrEqual(5);
     for (const [i, sweep] of rounds.entries()) {
-      if (i) interval("idle look", sweep.at - rounds[i-1].at, 30000);
+      if (i) interval("idle look", sweep.at - rounds[i-1].at, limit.idleRound);
       const doors = s.net.asks.filter(a => a.at >= sweep.at && a.at < (rounds[i+1]?.at ?? Infinity)
         && a.line.role === "loop" && !["other", "begin", "commit"].includes(a.door));
       expect(doors.map(a => a.door)).toEqual(["engine_sweep", "needs_sweep", "run_claim", "liveness_beat"]);

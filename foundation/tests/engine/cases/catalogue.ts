@@ -82,3 +82,26 @@ export function catalogue(test: Step) {
       expect(await doorTypes(c)).toBe(committed);
     }));
 }
+
+export function composite(test: Step) {
+  test("a scalar answer generates, a named composite answer raises, rollback restores the catalogue",
+    limit.event, () => onTheInstance(async c => {
+      const source = "@dxb-foundation/chain/types";
+      const { doorTypes }: typeof Generator = await import(source);
+      await c.query("select set_config('statement_timeout', $1, false)", [String(limit.tool)]);
+      const before = await doorTypes(c);
+      await c.query("begin; set local role os_owner");
+      try {
+        await c.query("create type os.pair33 as (n bigint, label text)");
+        await c.query("create function os.scalar33() returns bigint language sql as 'select 1::bigint'");
+        expect((await doorTypes(c)).includes("scalar33"), "control door visible").toBe(true);
+        await c.query("create function os.composite33() returns os.pair33 language sql as 'select null::os.pair33'");
+        let raised = false;
+        try { await doorTypes(c); } catch { raised = true; }
+        expect(raised, "a composite is text on the wire and must not be published as a row").toBe(true);
+        await c.query("drop function os.composite33()");
+        expect((await doorTypes(c)).includes("scalar33"), "removing only the composite restores generation").toBe(true);
+      } finally { await c.query("rollback"); }
+      expect(await doorTypes(c) === before, "catalogue restored").toBe(true);
+    }));
+}

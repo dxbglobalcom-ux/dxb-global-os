@@ -12,7 +12,7 @@ for p in foundation/engine foundation/store foundation/tests/engine foundation/c
   [ -e "$R/$p" ] && mkdir -p "$C/$(dirname "$p")" && rsync -a --exclude node_modules "$R/$p" "$C/$(dirname "$p")/"
 done
 { echo "HEAD $(git -C "$R" rev-parse HEAD)"; pnpm --dir "$C" install --offline --frozen-lockfile; } > "$O" 2>&1 || { tail -20 "$O"; echo "copy kept: $C"; exit 97; }
-# DOORS=1: first the doors' types, written from this copy's chain on a fresh instance, into the copy and the tree.
+# DOORS=1: the doors' types alone, written from this copy's chain on a fresh instance into the tree; no case runs, for a run that judges makes nothing.
 if [ "${DOORS:-}" = 1 ]; then
   T=$(mktemp -d /var/tmp/p33-types-XXXXXX)
   ( cd "$C" && node foundation/bench/src/cli.ts fresh && node foundation/chain/src/cli.ts up && node foundation/bench/src/cli.ts logins &&
@@ -24,6 +24,7 @@ if [ "${DOORS:-}" = 1 ]; then
   ( cd "$C" && node foundation/bench/src/cli.ts down ) >> "$O" 2>&1
   echo "types exit=$made, $(wc -l < "$R/foundation/chain/src/doors.ts") lines"; [ "$made" = 0 ] || { tail -15 "$O"; exit 96; }
   pnpm -s --dir "$C" foundation:typecheck >> "$O" 2>&1 || { echo "typecheck red over the new types"; tail -15 "$O"; exit 95; }
+  echo "doors: $(grep -c returns "$R/foundation/chain/src/doors.ts") copy: $C"; exit 0
 fi
 s=$(date +%s); NO_COLOR=1 pnpm -s --dir "$C" exec vitest run --config foundation/tests/vitest.config.ts "$@" >> "$O" 2>&1; code=$?
 grep -E '^ *(Tests|Test Files) ' "$O"; echo "seconds=$(( $(date +%s) - s )) exit=$code"

@@ -62,7 +62,8 @@ export function loss(test: Step) {
     const claim = doors.findIndex(a => a.door === "run_claim");
     expect(claim).toBeGreaterThan(1);
     expect(doors.slice(0, claim).filter(a => a.door === "run_renew" && a.committed)).toHaveLength(2);
-    expect(/back|restor|reconnect|recover/i.test(child.out.slice(logStart))).toBe(true);
+    await until("database back reported after the whole round", () =>
+      /back|restor|reconnect|recover/i.test(child.out.slice(logStart)));
     for (const work of workers) room.order(work.pid, "done");
     for (const part of parts) expect(await s.outcome(part.part, "done")).toBe("done");
     const before = await version();
