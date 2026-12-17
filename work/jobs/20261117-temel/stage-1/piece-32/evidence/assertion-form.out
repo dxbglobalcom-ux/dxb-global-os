@@ -1,0 +1,19 @@
+6278b09ca08d35d46e0e843480bd4252d92aeff8
+ M foundation/tests/wall/fixtures/trial.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ wall/hands.test.ts (7 tests) 9607ms
+   ✓ H Shell — script  741ms
+   ✓ H Shell — lifetime  2552ms
+   ✓ H Shell — edges  837ms
+   ✓ H Shell — retained  838ms
+   ✓ H Shell — output  502ms
+   ✓ H Shell — queue  663ms
+   ✓ A Another hand holding both streams cannot delay the timed answer  3472ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  16:22:05
+   Duration  9.74s (transform 26ms, setup 0ms, collect 28ms, tests 9.61s, environment 0ms, prepare 30ms)
+

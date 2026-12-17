@@ -1,0 +1,18 @@
+ab8c9b00747bf288eb7cdc4812aaec47819e0da7
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ wall/end.test.ts (9 tests) 42239ms
+   ✓ E End — close  303ms
+   ✓ E End — abort  314ms
+   ✓ E End — race  334ms
+   ✓ E End — killed  317ms
+   ✓ E End — two  758ms
+   ✓ A Close during 30 starts — hand  21095ms
+   ✓ A Close during 30 starts — head  18651ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  15:41:57
+   Duration  42.38s (transform 27ms, setup 0ms, collect 28ms, tests 42.24s, environment 0ms, prepare 30ms)
+

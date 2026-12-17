@@ -1,0 +1,222 @@
+2e10581d258336902ee07490ca5072ebf036249a
+ M foundation/tests/wall/cases/ceilings.ts
+ M foundation/tests/wall/cases/clearing.ts
+ M foundation/tests/wall/cases/closed.ts
+ M foundation/tests/wall/cases/disk.ts
+ M foundation/tests/wall/cases/end.ts
+ M foundation/tests/wall/cases/failed-look.ts
+ M foundation/tests/wall/cases/grants.ts
+ M foundation/tests/wall/cases/head.ts
+ M foundation/tests/wall/cases/lookup.ts
+ M foundation/tests/wall/cases/opening.ts
+ M foundation/tests/wall/cases/rights.ts
+ M foundation/tests/wall/cases/road.ts
+ M foundation/tests/wall/cases/rooms.ts
+ M foundation/tests/wall/cases/sdk.ts
+ M foundation/tests/wall/cases/sockets.ts
+ M foundation/tests/wall/end.test.ts
+ M foundation/tests/wall/fixtures/filesystem.ts
+ M foundation/tests/wall/fixtures/limits.ts
+ M foundation/tests/wall/fixtures/runner.ts
+ M foundation/tests/wall/fixtures/seat.ts
+ M foundation/tests/wall/fixtures/trial.ts
+ M foundation/tests/wall/opening.test.ts
+ M foundation/tests/wall/road.test.ts
+ M foundation/tests/wall/rooms.test.ts
+ M foundation/wall/src/filter.ts
+ M foundation/wall/src/hands.ts
+ M foundation/wall/src/head.ts
+ M foundation/wall/src/lines.ts
+?? foundation/tests/wall/cases/allocation.ts
+?? foundation/tests/wall/fixtures/allocation.py
+?? foundation/tests/wall/fixtures/upstream.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ wall/time.test.ts (7 tests) 127574ms
+   ✓ H/S Bounds — start  20514ms
+   ✓ H/S Bounds — shell  20528ms
+   ✓ H/S Bounds — head  20207ms
+   ✓ H/S Bounds — time  60578ms
+   ✓ A Launch with only 2 descriptors free  1920ms
+   ✓ A Launch with only 6 descriptors free  1903ms
+   ✓ A Launch with only 9 descriptors free  1923ms
+ ❯ wall/end.test.ts (12 tests | 1 failed) 53200ms
+   ✓ E End — close  322ms
+   ✓ E End — abort  324ms
+   ✓ E End — race  343ms
+   ✓ E End — killed  317ms
+   ✓ E End — starting 177ms
+   ✓ E End — none 258ms
+   ✓ E End — two  764ms
+   ✓ A Close during 30 starts — hand  21088ms
+   ✓ A Close during 30 starts — head  18742ms
+   × A Persistent scope at close permanently refuses collection 10254ms
+     → A Persistent scope at close permanently refuses collection — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: first wall.still_alive: wall scratch left for test98f9bb62b4fe94
++ actual - expected
+
++ [
++   'dxb-seat-test98f9bb62b4fe94-xR1Wfw'
++ ]
+- []
+
+    at cleared (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:43:10)
+    at stuckAtClose (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/disk.ts:43:3)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/disk.ts:49:26 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [ 'dxb-seat-test98f9bb62b4fe94-xR1Wfw' ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+   ✓ A Controller aborted before options ends the wall 129ms
+   ✓ A Two granted hands work and each omitted hand is refused  481ms
+ ✓ wall/ceilings.test.ts (13 tests) 33440ms
+   ✓ H Limit — tasks  621ms
+   ✓ H Limit — file  402ms
+   ✓ H Limit — memory  1100ms
+   ✓ H Limit — entries  2166ms
+   ✓ H Limit — space  1328ms
+   ✓ H A disk stop reaches a running file hand  6266ms
+   ✓ H A stalled periodic measurement ends the wall  6266ms
+   ✓ A Closed directory — recursive  704ms
+   ✓ A Closed directory — nested  656ms
+   ✓ A Closed directory — root  702ms
+   ✓ A Closed directory — over  1503ms
+   ✓ A Disk cause — free  1324ms
+   ✓ A Disk cause — scope  10398ms
+ ✓ wall/opening.test.ts (10 tests) 21681ms
+   ✓ O Opening and input checks — fields  421ms
+   ✓ O No residue when the first probe cannot start  20146ms
+ ✓ wall/road.test.ts (13 tests) 37704ms
+   ✓ S CONNECT — echo  414ms
+   ✓ S CONNECT — local  342ms
+   ✓ S CONNECT — capacity  397ms
+   ✓ S CONNECT — grammar  10419ms
+   ✓ S CONNECT — names  392ms
+   ✓ A Connections 2 through 32 wait for one maker lookup  3448ms
+   ✓ A Maker name resolving to 10.9.8.7 is refused before dialing  320ms
+   ✓ A Maker name resolving to 172.16.0.1 is refused before dialing  342ms
+   ✓ A Maker name resolving to 172.31.255.254 is refused before dialing  312ms
+   ✓ A Maker name resolving to 192.168.3.2 is refused before dialing  343ms
+   ✓ A Maker name resolving to 169.254.1.2 is refused before dialing  314ms
+   ✓ A Maker name resolving to 127.2.3.4 is refused before dialing  319ms
+   ✓ A Pending maker connection returns 502 after twenty seconds  20341ms
+ ✓ wall/files.test.ts (5 tests) 11306ms
+   ✓ H File pages — text  1857ms
+   ✓ H File pages — images  1047ms
+   ✓ H File tools — links  5671ms
+   ✓ H File tools — replace  1981ms
+   ✓ H File tools — atomic  749ms
+ ✓ wall/hands.test.ts (7 tests) 10001ms
+   ✓ H Shell — script  801ms
+   ✓ H Shell — lifetime  2624ms
+   ✓ H Shell — edges  930ms
+   ✓ H Shell — retained  867ms
+   ✓ H Shell — output  504ms
+   ✓ H Shell — queue  765ms
+   ✓ A Another hand holding both streams cannot delay the timed answer  3510ms
+ ✓ wall/options.test.ts (3 tests) 7975ms
+   ✓ S Runtime options — allowed  1118ms
+   ✓ S Runtime options — environment  606ms
+   ✓ S Runtime options — refused  6249ms
+ ✓ wall/head.test.ts (8 tests) 5862ms
+   ✓ S Direct runtime — stream  886ms
+   ✓ S Direct runtime — noise  429ms
+   ✓ S Direct runtime — inputs  444ms
+   ✓ S Direct runtime — offers  1676ms
+   ✓ A Runtime output — minute  1164ms
+   ✓ A Runtime output — embedded  544ms
+   ✓ A StructuredOutput is required exactly when outputFormat is given  418ms
+ ✓ wall/rooms.test.ts (6 tests) 4642ms
+   ✓ B Both rooms — file  521ms
+   ✓ B Both rooms — variable  498ms
+   ✓ B Launch, scope ceilings and periodic and final looks  2314ms
+   ✓ A Socket kinds and private VSOCK listener — hand  528ms
+   ✓ A Socket kinds and private VSOCK listener — head  348ms
+   ✓ A Both rooms refuse fallocate without side effects and allow POSIX allocation  431ms
+ ✓ wall/replies.test.ts (6 tests) 3303ms
+   ✓ H File program — nothing  579ms
+   ✓ H File program — nonsense  569ms
+   ✓ H File program — excess  540ms
+   ✓ H File program — wrong  537ms
+   ✓ H File program — extra  538ms
+   ✓ H File program — machine  538ms
+ ✓ wall/barriers.test.ts (6 tests) 2162ms
+   ✓ E Complete order leaves its mark  426ms
+   ✓ E Runner killed at head-asked  321ms
+   ✓ E Runner killed at head-standing  317ms
+   ✓ E Runner killed at hand-asked  366ms
+   ✓ E Runner killed at hand-standing  366ms
+   ✓ E Runner killed at hand-half  365ms
+ ✓ wall/table.test.ts (13 tests) 1971ms
+   ✓ S Wall SDK, complete table and a compiler rejection naming the removed option  1528ms
+   ✓ S Wall assigns a policy to every installed option  438ms
+ ✓ wall/sdk.test.ts (6 tests) 1910ms
+   ✓ S SDK query and in-process handler — good  313ms
+   ✓ S SDK query and in-process handler — hidden  324ms
+   ✓ S SDK query and in-process handler — early  333ms
+   ✓ S SDK query and in-process handler — bad  325ms
+   ✓ S SDK query and in-process handler — Agent  314ms
+ ✓ wall/death.test.ts (4 tests) 1597ms
+   ✓ E Runner death — kill  397ms
+   ✓ E Runner death — term  393ms
+   ✓ E Runner death — error  416ms
+   ✓ E Runner death — done  389ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  wall/end.test.ts > A Persistent scope at close permanently refuses collection
+Error: A Persistent scope at close permanently refuses collection — exit 1, signal null (bound 105000 ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: first wall.still_alive: wall scratch left for test98f9bb62b4fe94
++ actual - expected
+
++ [
++   'dxb-seat-test98f9bb62b4fe94-xR1Wfw'
++ ]
+- []
+
+    at cleared (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:43:10)
+    at stuckAtClose (file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/disk.ts:43:3)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/tests/wall/cases/disk.ts:49:26 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [ 'dxb-seat-test98f9bb62b4fe94-xR1Wfw' ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.3
+
+ ❯ cleared ../../../DxB%20Global%20OS/foundation/tests/wall/fixtures/seat.ts:43:10
+ ❯ stuckAtClose ../../../DxB%20Global%20OS/foundation/tests/wall/cases/disk.ts:43:3
+ ❯ ChildProcess.<anonymous> wall/fixtures/trial.ts:35:18
+     33|         child.on("error", reject);
+     34|         child.on("close", (code, signal) => code === 0 && log.endsWith…
+     35|           reject(new Error(`${title} — exit ${code}, signal ${signal} …
+       |                  ^
+     36|       }), timeout + limit.gone);
+     37|       await Promise.all([gone(owner), gone(owner + "b")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 14 passed (15)
+      Tests  1 failed | 118 passed (119)
+   Start at  16:01:19
+   Duration  326.31s (transform 104ms, setup 0ms, collect 440ms, tests 324.33s, environment 1ms, prepare 475ms)
+

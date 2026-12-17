@@ -1,0 +1,59 @@
+2ef4f5acea3269269331cd5e5fc47f2e07eb009d
+ M foundation/tests/wall/cases/ceilings.ts
+ M foundation/tests/wall/cases/clearing.ts
+ M foundation/tests/wall/cases/closed.ts
+ M foundation/tests/wall/cases/disk.ts
+ M foundation/tests/wall/cases/end.ts
+ M foundation/tests/wall/cases/failed-look.ts
+ M foundation/tests/wall/cases/grants.ts
+ M foundation/tests/wall/cases/head.ts
+ M foundation/tests/wall/cases/lookup.ts
+ M foundation/tests/wall/cases/opening.ts
+ M foundation/tests/wall/cases/rights.ts
+ M foundation/tests/wall/cases/road.ts
+ M foundation/tests/wall/cases/rooms.ts
+ M foundation/tests/wall/cases/sdk.ts
+ M foundation/tests/wall/cases/sockets.ts
+ M foundation/tests/wall/end.test.ts
+ M foundation/tests/wall/fixtures/filesystem.ts
+ M foundation/tests/wall/fixtures/limits.ts
+ M foundation/tests/wall/fixtures/runner.ts
+ M foundation/tests/wall/fixtures/seat.ts
+ M foundation/tests/wall/fixtures/trial.ts
+ M foundation/tests/wall/opening.test.ts
+ M foundation/tests/wall/road.test.ts
+ M foundation/tests/wall/rooms.test.ts
+ M foundation/wall/src/filter.ts
+ M foundation/wall/src/hands.ts
+ M foundation/wall/src/head.ts
+ M foundation/wall/src/index.ts
+ M foundation/wall/src/lines.ts
+?? foundation/tests/wall/cases/allocation.ts
+?? foundation/tests/wall/fixtures/allocation.py
+?? foundation/tests/wall/fixtures/upstream.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ wall/end.test.ts (12 tests) 53281ms
+   ✓ E End — close  355ms
+   ✓ E End — abort  317ms
+   ✓ E End — race  313ms
+   ✓ E End — killed  316ms
+   ✓ E End — two  774ms
+   ✓ A Close during 30 starts — hand  21277ms
+   ✓ A Close during 30 starts — head  18616ms
+   ✓ A Persistent scope at close permanently refuses collection  10239ms
+   ✓ A Two granted hands work and each omitted hand is refused  497ms
+ ✓ wall/sdk.test.ts (6 tests) 2037ms
+   ✓ S SDK query and in-process handler — good  329ms
+   ✓ S SDK query and in-process handler — hidden  336ms
+   ✓ S SDK query and in-process handler — early  343ms
+   ✓ S SDK query and in-process handler — bad  382ms
+   ✓ S SDK query and in-process handler — Agent  326ms
+   ✓ S SDK query and in-process handler — Task  320ms
+
+ Test Files  2 passed (2)
+      Tests  18 passed (18)
+   Start at  16:07:05
+   Duration  55.56s (transform 30ms, setup 0ms, collect 36ms, tests 55.32s, environment 0ms, prepare 62ms)
+

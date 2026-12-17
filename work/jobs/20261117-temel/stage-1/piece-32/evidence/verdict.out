@@ -1,0 +1,134 @@
+JUDGE extracted lock=af52b2dacef3c544e33c454fde7177caba44868b
+Scope: all 10 workspace projects
+✓ Lockfile passes supply-chain policies (verified 3h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 595ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-Ii0aDC/candidate/foundation/tests
+
+ ✓ wall/table.test.ts (13 tests) 2150ms
+   ✓ S Wall SDK, complete table and a compiler rejection naming the removed option  1675ms
+   ✓ S Wall assigns a policy to every installed option  472ms
+ ✓ wall/ceilings.test.ts (13 tests) 33360ms
+   ✓ H Limit — tasks  630ms
+   ✓ H Limit — file  431ms
+   ✓ H Limit — memory  1135ms
+   ✓ H Limit — entries  2218ms
+   ✓ H Limit — space  1327ms
+   ✓ H A disk stop reaches a running file hand  6259ms
+   ✓ H A stalled periodic measurement ends the wall  6289ms
+   ✓ A Closed directory — recursive  675ms
+   ✓ A Closed directory — nested  619ms
+   ✓ A Closed directory — root  609ms
+   ✓ A Closed directory — over  1500ms
+   ✓ A Disk cause — free  1312ms
+   ✓ A Disk cause — scope  10356ms
+ ✓ wall/road.test.ts (13 tests) 37592ms
+   ✓ S CONNECT — echo  421ms
+   ✓ S CONNECT — local  336ms
+   ✓ S CONNECT — capacity  399ms
+   ✓ S CONNECT — grammar  10441ms
+   ✓ S CONNECT — names  386ms
+   ✓ A Connections 2 through 32 wait for one maker lookup  3417ms
+   ✓ A Maker name resolving to 10.9.8.7 is refused before dialing  302ms
+   ✓ A Maker name resolving to 172.16.0.1 is refused before dialing  315ms
+   ✓ A Maker name resolving to 192.168.3.2 is refused before dialing  339ms
+   ✓ A Maker name resolving to 169.254.1.2 is refused before dialing  310ms
+   ✓ A Maker name resolving to 127.2.3.4 is refused before dialing  307ms
+   ✓ A Pending maker connection returns 502 after twenty seconds  20321ms
+ ✓ wall/end.test.ts (12 tests) 53183ms
+   ✓ E End — close  326ms
+   ✓ E End — abort  306ms
+   ✓ E End — race  316ms
+   ✓ E End — killed  323ms
+   ✓ E End — two  745ms
+   ✓ A Close during 30 starts — hand  21172ms
+   ✓ A Close during 30 starts — head  18684ms
+   ✓ A Persistent scope at close permanently refuses collection  10213ms
+   ✓ A Two granted hands work and each omitted hand is refused  516ms
+ ✓ wall/opening.test.ts (10 tests) 21656ms
+   ✓ O Opening and input checks — fields  427ms
+   ✓ O No residue when the first probe cannot start  20146ms
+ ✓ wall/rooms.test.ts (6 tests) 4521ms
+   ✓ B Both rooms — file  480ms
+   ✓ B Both rooms — variable  494ms
+   ✓ B Launch, scope ceilings and periodic and final looks  2297ms
+   ✓ A Socket kinds and private VSOCK listener — hand  524ms
+   ✓ A Socket kinds and private VSOCK listener — head  317ms
+   ✓ A Both rooms refuse fallocate without side effects and allow POSIX allocation  407ms
+ ✓ wall/head.test.ts (8 tests) 5759ms
+   ✓ S Direct runtime — stream  869ms
+   ✓ S Direct runtime — noise  408ms
+   ✓ S Direct runtime — inputs  444ms
+   ✓ S Direct runtime — offers  1639ms
+   ✓ A Runtime output — minute  1138ms
+   ✓ A Runtime output — embedded  545ms
+   ✓ A StructuredOutput is required exactly when outputFormat is given  419ms
+ ✓ wall/time.test.ts (7 tests) 127392ms
+   ✓ H/S Bounds — start  20484ms
+   ✓ H/S Bounds — shell  20481ms
+   ✓ H/S Bounds — head  20194ms
+   ✓ H/S Bounds — time  60557ms
+   ✓ A Launch with only 2 descriptors free  1921ms
+   ✓ A Launch with only 6 descriptors free  1892ms
+   ✓ A Launch with only 9 descriptors free  1863ms
+ ✓ wall/barriers.test.ts (6 tests) 2153ms
+   ✓ E Complete order leaves its mark  430ms
+   ✓ E Runner killed at head-asked  318ms
+   ✓ E Runner killed at hand-asked  399ms
+   ✓ E Runner killed at hand-standing  347ms
+   ✓ E Runner killed at hand-half  368ms
+ ✓ wall/hands.test.ts (7 tests) 9688ms
+   ✓ H Shell — script  697ms
+   ✓ H Shell — lifetime  2555ms
+   ✓ H Shell — edges  831ms
+   ✓ H Shell — retained  883ms
+   ✓ H Shell — output  504ms
+   ✓ H Shell — queue  725ms
+   ✓ A Another hand holding both streams cannot delay the timed answer  3492ms
+ ✓ wall/files.test.ts (5 tests) 10781ms
+   ✓ H File pages — text  1838ms
+   ✓ H File pages — images  979ms
+   ✓ H File tools — links  5408ms
+   ✓ H File tools — replace  1853ms
+   ✓ H File tools — atomic  702ms
+ ✓ wall/sdk.test.ts (6 tests) 1952ms
+   ✓ S SDK query and in-process handler — hidden  335ms
+   ✓ S SDK query and in-process handler — early  338ms
+   ✓ S SDK query and in-process handler — bad  350ms
+   ✓ S SDK query and in-process handler — Agent  321ms
+   ✓ S SDK query and in-process handler — Task  307ms
+ ✓ wall/replies.test.ts (6 tests) 3272ms
+   ✓ H File program — nothing  529ms
+   ✓ H File program — nonsense  541ms
+   ✓ H File program — excess  550ms
+   ✓ H File program — wrong  571ms
+   ✓ H File program — extra  527ms
+   ✓ H File program — machine  552ms
+ ✓ wall/options.test.ts (3 tests) 8345ms
+   ✓ S Runtime options — allowed  1124ms
+   ✓ S Runtime options — environment  592ms
+   ✓ S Runtime options — refused  6628ms
+ ✓ wall/death.test.ts (4 tests) 1654ms
+   ✓ E Runner death — kill  450ms
+   ✓ E Runner death — term  396ms
+   ✓ E Runner death — error  391ms
+   ✓ E Runner death — done  417ms
+
+ Test Files  15 passed (15)
+      Tests  119 passed (119)
+   Start at  16:22:22
+   Duration  325.44s (transform 97ms, setup 0ms, collect 448ms, tests 323.46s, environment 1ms, prepare 469ms)
+
+NOTE lock-remade 2 the judge counts an assertion in every case; the trial now makes one of its own over what the case process answered
+LOCK_GREEN piece=piece-32 lock=af52b2dacef3c544e33c454fde7177caba44868b candidate=f3f620112986dbf4da58f657ff73924526817715 cases=119
