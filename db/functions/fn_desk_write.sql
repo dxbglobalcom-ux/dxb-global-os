@@ -5,7 +5,8 @@
 create or replace function os.fn_desk_write(job pg_catalog.uuid, from_part pg_catalog.uuid, run pg_catalog.uuid,
   actor pg_catalog.uuid, request pg_catalog.uuid, kind pg_catalog.text, part pg_catalog.uuid,
   headline pg_catalog.text, body pg_catalog.text, replaces pg_catalog.int4, closes pg_catalog.bool,
-  inputs pg_catalog.int4[], places pg_catalog.text[], reasons pg_catalog.text[]) returns pg_catalog.int4
+  inputs pg_catalog.int4[], places pg_catalog.text[], reasons pg_catalog.text[],
+  artifacts pg_catalog.int4[] default null) returns pg_catalog.int4
   language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $door$
 declare
@@ -17,7 +18,7 @@ declare
   original pg_catalog.record;
   same_inputs pg_catalog.bool;
   part_status pg_catalog.text;
-  checking pg_catalog.bool;
+  part_kind pg_catalog.text;
   old_kind pg_catalog.text;
   old_part pg_catalog.uuid;
   old_stale pg_catalog.bool;
@@ -50,20 +51,26 @@ begin
     raise exception 'os.fn_desk_write: give a single visible headline and a nonblank body where required'
       using errcode = 'invalid_parameter_value';
   end if;
-  if fn_desk_write.inputs is not null or fn_desk_write.places is not null or fn_desk_write.reasons is not null then
+  if fn_desk_write.inputs is not null or fn_desk_write.places is not null or
+     fn_desk_write.reasons is not null or fn_desk_write.artifacts is not null then
     if fn_desk_write.kind <> 'spec' or fn_desk_write.inputs is null or fn_desk_write.places is null or fn_desk_write.reasons is null or
        pg_catalog.cardinality(fn_desk_write.inputs) not between 1 and 20 or
        pg_catalog.array_ndims(fn_desk_write.inputs) <> 1 or pg_catalog.array_lower(fn_desk_write.inputs, 1) <> 1 or
        pg_catalog.array_dims(fn_desk_write.places) is distinct from pg_catalog.array_dims(fn_desk_write.inputs) or
-       pg_catalog.array_dims(fn_desk_write.reasons) is distinct from pg_catalog.array_dims(fn_desk_write.inputs) then
-      raise exception 'os.fn_desk_write: give three matching lists of one to twenty inputs for a spec'
+       pg_catalog.array_dims(fn_desk_write.reasons) is distinct from pg_catalog.array_dims(fn_desk_write.inputs) or
+       (fn_desk_write.artifacts is not null and
+        pg_catalog.array_dims(fn_desk_write.artifacts) is distinct from pg_catalog.array_dims(fn_desk_write.inputs)) then
+      raise exception 'os.fn_desk_write: give matching lists of one to twenty inputs for a spec'
         using errcode = 'invalid_parameter_value';
     end if;
     for i in 1 .. pg_catalog.cardinality(fn_desk_write.inputs) loop
       location := fn_desk_write.places[i];
       reason := fn_desk_write.reasons[i];
-      if fn_desk_write.inputs[i] is null or fn_desk_write.inputs[i] < 1 or
-         pg_catalog.array_position(fn_desk_write.inputs, fn_desk_write.inputs[i]) <> i or
+      if (fn_desk_write.inputs[i] is null) = (fn_desk_write.artifacts[i] is null) or
+         (fn_desk_write.inputs[i] is not null and (fn_desk_write.inputs[i] < 1 or
+          pg_catalog.array_position(fn_desk_write.inputs, fn_desk_write.inputs[i]) <> i)) or
+         (fn_desk_write.artifacts[i] is not null and (fn_desk_write.artifacts[i] < 1 or
+          pg_catalog.array_position(fn_desk_write.artifacts, fn_desk_write.artifacts[i]) <> i)) or
          (location is not null and (pg_catalog.char_length(location) not between 1 and 200 or
            location collate pg_catalog."C" ~ controls or
            (pg_catalog.left(location, 1) || pg_catalog.right(location, 1)) collate pg_catalog."C" ~ edges)) or
@@ -94,7 +101,10 @@ begin
   select e.number, e.run_id, e.kind, e.part_id, e.headline, e.body, e.replaces, e.closes into original
     from os.desk_entries e where e.job_id = job and e.request_id = request;
   if found then
-    select pg_catalog.array_agg(i.entry order by i.number) is not distinct from inputs and
+    -- An omitted version list stands for an empty slot beside every entry.
+    select case when fn_desk_write.artifacts is null then pg_catalog.count(i.artifact) = 0
+                else pg_catalog.array_agg(i.artifact order by i.number) is not distinct from fn_desk_write.artifacts end and
+           pg_catalog.array_agg(i.entry order by i.number) is not distinct from inputs and
            pg_catalog.array_agg(i.place order by i.number) is not distinct from places and
            pg_catalog.array_agg(i.why order by i.number) is not distinct from reasons
       into same_inputs from os.desk_inputs i where i.job_id = job and i.spec = original.number;
@@ -109,7 +119,7 @@ begin
 
   -- Find every reference before judging any of them. A part elsewhere is absent here.
   if part is not null then
-    select p.status, p.kind in ('check', 'walk') into part_status, checking
+    select p.status, p.kind into part_status, part_kind
       from os.parts p where p.job_id = job and p.id = part;
     if not found then
       raise exception 'os.fn_desk_write: desk.no_such_part: the part is absent from this job' using errcode = 'OS001';
@@ -127,18 +137,32 @@ begin
   end if;
   if inputs is not null then
     for named in
-      select n.idx, e.number, e.kind, e.closes or exists (
-        select 1 from os.desk_entries s where s.job_id = job and s.replaces = e.number
-      ) as stale
+      -- A gate answers for the version offered, even if a newer one now stands.
+      with versions as materialized (
+        select a.number, a.in_force from os.fn_artifacts(fn_desk_write.job) a
+         where fn_desk_write.artifacts is not null and a.number = any(fn_desk_write.artifacts)
+      )
+      select n.idx, coalesce(e.number, v.number) as number, e.kind,
+             case when v.number is not null then not v.in_force and not exists (
+               select 1 from os.parts g where g.job_id = fn_desk_write.job
+                and g.rule in ('ceo.choice', 'client.approval') and os.fn_gate_met(g.id) = v.number
+             ) else e.closes or exists (
+               select 1 from os.desk_entries s where s.job_id = job and s.replaces = e.number
+             ) end as stale
         from pg_catalog.generate_subscripts(inputs, 1) n(idx)
         left join os.desk_entries e on e.job_id = job and e.number = inputs[n.idx]
+        left join versions v on v.number = fn_desk_write.artifacts[n.idx]
        order by n.idx
     loop
+      if named.number is null and fn_desk_write.artifacts[named.idx] is not null then
+        raise exception 'os.fn_desk_write: desk.no_such_artifact: input % is absent from this job', named.idx
+          using errcode = 'OS001';
+      end if;
       if named.number is null then
         raise exception 'os.fn_desk_write: desk.no_such_entry: input % is absent from this desk', named.idx
           using errcode = 'OS001';
       end if;
-      has_history := has_history or named.kind = 'handover';
+      has_history := has_history or named.kind is not distinct from 'handover';
       if named.stale and stale_input is null then
         stale_input := named.idx;
       end if;
@@ -149,7 +173,7 @@ begin
     raise exception 'os.fn_desk_write: replace only an entry of the same kind for the same part'
       using errcode = 'invalid_parameter_value';
   end if;
-  if checking and has_history then
+  if part_kind in ('check', 'walk') and has_history then
     raise exception 'os.fn_desk_write: a check cannot take a handover as input' using errcode = 'invalid_parameter_value';
   end if;
   if fn_desk_write.kind = 'spec' and part_status in ('working', 'done') then
@@ -161,6 +185,23 @@ begin
   end if;
   if stale_input is not null then
     raise exception 'os.fn_desk_write: desk.not_in_force: input % is no longer in force', stale_input using errcode = 'OS001';
+  end if;
+
+  -- Until a gate finishes the owner can still revise the spec. After that,
+  -- each replacement must keep every answer the gate handed to this part.
+  if fn_desk_write.kind = 'spec' and part_kind = 'work' and part_status in ('waiting', 'ready') then
+    if exists (
+      with answers as materialized (
+        select os.fn_gate_met(g.id) as picked
+          from os.part_dependencies d join os.parts g on g.job_id = d.job_id and g.id = d.needs_id
+         where d.job_id = fn_desk_write.job and d.part_id = fn_desk_write.part
+           and g.rule in ('ceo.choice', 'client.approval') and g.status = 'done'
+      )
+      select 1 from answers a where a.picked is not null and pg_catalog.array_position(fn_desk_write.artifacts, a.picked) is null
+    ) then
+      raise exception 'os.fn_desk_write: desk.answer_left_out: include each version required by a gate'
+        using errcode = 'OS001';
+    end if;
   end if;
 
   -- A line that cannot close still stands if it ever began. Notes can begin again,
@@ -193,13 +234,13 @@ begin
   values (job, made, request, fn_desk_write.kind, part, run, from_part, actor,
           fn_desk_write.replaces, fn_desk_write.closes, fn_desk_write.headline, fn_desk_write.body, pg_catalog.clock_timestamp());
   if inputs is not null then
-    insert into os.desk_inputs (job_id, spec, number, entry, place, why)
-    select job, made, n.idx, inputs[n.idx], places[n.idx], reasons[n.idx]
+    insert into os.desk_inputs (job_id, spec, number, entry, place, why, artifact)
+    select job, made, n.idx, inputs[n.idx], places[n.idx], reasons[n.idx], fn_desk_write.artifacts[n.idx]
       from pg_catalog.generate_subscripts(inputs, 1) n(idx);
   end if;
   perform os.fn_look('os:job:' || job::pg_catalog.text);
   return made;
 end
 $door$;
-revoke all on function os.fn_desk_write(pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.text, pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.int4, pg_catalog.bool, pg_catalog.int4[], pg_catalog.text[], pg_catalog.text[]) from public;
-comment on function os.fn_desk_write(pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.text, pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.int4, pg_catalog.bool, pg_catalog.int4[], pg_catalog.text[], pg_catalog.text[]) is 'door of doors: append one entry and its ordered inputs or return the number of the same request';
+revoke all on function os.fn_desk_write(pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.text, pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.int4, pg_catalog.bool, pg_catalog.int4[], pg_catalog.text[], pg_catalog.text[], pg_catalog.int4[]) from public;
+comment on function os.fn_desk_write(pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.text, pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.int4, pg_catalog.bool, pg_catalog.int4[], pg_catalog.text[], pg_catalog.text[], pg_catalog.int4[]) is 'door of doors: append one entry and its ordered inputs or return the number of the same request';

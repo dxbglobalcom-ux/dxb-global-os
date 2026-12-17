@@ -2,7 +2,8 @@
 -- The owner may close another part's open item or non-check note in its own words, but never replace it.
 create or replace function os.desk_write(run pg_catalog.uuid, request pg_catalog.uuid, kind pg_catalog.text,
   part pg_catalog.uuid, headline pg_catalog.text, body pg_catalog.text, replaces pg_catalog.int4,
-  closes pg_catalog.bool, inputs pg_catalog.int4[], places pg_catalog.text[], reasons pg_catalog.text[]) returns pg_catalog.int4
+  closes pg_catalog.bool, inputs pg_catalog.int4[], places pg_catalog.text[], reasons pg_catalog.text[],
+  artifacts pg_catalog.int4[] default null) returns pg_catalog.int4
   language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $door$
 declare
@@ -38,20 +39,26 @@ begin
     raise exception 'os.desk_write: give a single visible headline and a nonblank body where required'
       using errcode = 'invalid_parameter_value';
   end if;
-  if desk_write.inputs is not null or desk_write.places is not null or desk_write.reasons is not null then
+  if desk_write.inputs is not null or desk_write.places is not null or
+     desk_write.reasons is not null or desk_write.artifacts is not null then
     if desk_write.kind <> 'spec' or desk_write.inputs is null or desk_write.places is null or desk_write.reasons is null or
        pg_catalog.cardinality(desk_write.inputs) not between 1 and 20 or
        pg_catalog.array_ndims(desk_write.inputs) <> 1 or pg_catalog.array_lower(desk_write.inputs, 1) <> 1 or
        pg_catalog.array_dims(desk_write.places) is distinct from pg_catalog.array_dims(desk_write.inputs) or
-       pg_catalog.array_dims(desk_write.reasons) is distinct from pg_catalog.array_dims(desk_write.inputs) then
-      raise exception 'os.desk_write: give three matching lists of one to twenty inputs for a spec'
+       pg_catalog.array_dims(desk_write.reasons) is distinct from pg_catalog.array_dims(desk_write.inputs) or
+       (desk_write.artifacts is not null and
+        pg_catalog.array_dims(desk_write.artifacts) is distinct from pg_catalog.array_dims(desk_write.inputs)) then
+      raise exception 'os.desk_write: give matching lists of one to twenty inputs for a spec'
         using errcode = 'invalid_parameter_value';
     end if;
     for i in 1 .. pg_catalog.cardinality(desk_write.inputs) loop
       location := desk_write.places[i];
       reason := desk_write.reasons[i];
-      if desk_write.inputs[i] is null or desk_write.inputs[i] < 1 or
-         pg_catalog.array_position(desk_write.inputs, desk_write.inputs[i]) <> i or
+      if (desk_write.inputs[i] is null) = (desk_write.artifacts[i] is null) or
+         (desk_write.inputs[i] is not null and (desk_write.inputs[i] < 1 or
+          pg_catalog.array_position(desk_write.inputs, desk_write.inputs[i]) <> i)) or
+         (desk_write.artifacts[i] is not null and (desk_write.artifacts[i] < 1 or
+          pg_catalog.array_position(desk_write.artifacts, desk_write.artifacts[i]) <> i)) or
          (location is not null and (pg_catalog.char_length(location) not between 1 and 200 or
            location collate pg_catalog."C" ~ controls or
            (pg_catalog.left(location, 1) || pg_catalog.right(location, 1)) collate pg_catalog."C" ~ edges)) or
@@ -111,13 +118,13 @@ begin
   begin
     return os.fn_desk_write(parent, child, desk_write.run, acting, desk_write.request, desk_write.kind,
       target, desk_write.headline, desk_write.body, desk_write.replaces, desk_write.closes,
-      desk_write.inputs, desk_write.places, desk_write.reasons);
+      desk_write.inputs, desk_write.places, desk_write.reasons, desk_write.artifacts);
   exception when sqlstate 'OS001' or invalid_parameter_value or insufficient_privilege then
     raise exception using errcode = sqlstate,
       message = pg_catalog.replace(sqlerrm, 'os.fn_desk_write:', 'os.desk_write:');
   end;
 end
 $door$;
-revoke all on function os.desk_write(pg_catalog.uuid, pg_catalog.uuid, pg_catalog.text, pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.int4, pg_catalog.bool, pg_catalog.int4[], pg_catalog.text[], pg_catalog.text[]) from public;
-grant execute on function os.desk_write(pg_catalog.uuid, pg_catalog.uuid, pg_catalog.text, pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.int4, pg_catalog.bool, pg_catalog.int4[], pg_catalog.text[], pg_catalog.text[]) to os_engine;
-comment on function os.desk_write(pg_catalog.uuid, pg_catalog.uuid, pg_catalog.text, pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.int4, pg_catalog.bool, pg_catalog.int4[], pg_catalog.text[], pg_catalog.text[]) is 'door: write on the desk of a current run within the authority of its part';
+revoke all on function os.desk_write(pg_catalog.uuid, pg_catalog.uuid, pg_catalog.text, pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.int4, pg_catalog.bool, pg_catalog.int4[], pg_catalog.text[], pg_catalog.text[], pg_catalog.int4[]) from public;
+grant execute on function os.desk_write(pg_catalog.uuid, pg_catalog.uuid, pg_catalog.text, pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.int4, pg_catalog.bool, pg_catalog.int4[], pg_catalog.text[], pg_catalog.text[], pg_catalog.int4[]) to os_engine;
+comment on function os.desk_write(pg_catalog.uuid, pg_catalog.uuid, pg_catalog.text, pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.int4, pg_catalog.bool, pg_catalog.int4[], pg_catalog.text[], pg_catalog.text[], pg_catalog.int4[]) is 'door: write on the desk of a current run within the authority of its part';

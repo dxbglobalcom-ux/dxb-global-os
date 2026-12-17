@@ -4,7 +4,8 @@ create or replace function os.desk_open(run pg_catalog.uuid, entry pg_catalog.in
   kind pg_catalog.text, part pg_catalog.uuid, from_part pg_catalog.uuid, outcome pg_catalog.text,
   stands pg_catalog.bool, written_at pg_catalog.timestamptz, headline pg_catalog.text, body pg_catalog.text,
   replaces pg_catalog.int4, replaced_by pg_catalog.int4, closes pg_catalog.bool,
-  inputs pg_catalog.int4[], places pg_catalog.text[], reasons pg_catalog.text[], desk_at pg_catalog.int4)
+  inputs pg_catalog.int4[], places pg_catalog.text[], reasons pg_catalog.text[], desk_at pg_catalog.int4,
+  artifacts pg_catalog.int4[])
   language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $door$
 declare
@@ -71,9 +72,9 @@ begin
   end if;
 
   select pg_catalog.array_agg(i.entry order by i.number), pg_catalog.array_agg(i.place order by i.number),
-         pg_catalog.array_agg(i.why order by i.number),
+         pg_catalog.array_agg(i.why order by i.number), pg_catalog.array_agg(i.artifact order by i.number),
          coalesce(pg_catalog.sum(80 + coalesce(pg_catalog.char_length(i.place), 0) + pg_catalog.char_length(i.why)), 0)
-    into desk_open.inputs, desk_open.places, desk_open.reasons, input_cost
+    into desk_open.inputs, desk_open.places, desk_open.reasons, desk_open.artifacts, input_cost
     from os.desk_inputs i where i.job_id = parent and i.spec = desk_open.entry and desk_open.kind = 'spec';
   select pg_catalog.max(e.number) into desk_open.desk_at from os.desk_entries e where e.job_id = parent;
   insert into os.desk_reads (job_id, part_id, run_id, what, desk_at, entries, characters, entry, read_at)

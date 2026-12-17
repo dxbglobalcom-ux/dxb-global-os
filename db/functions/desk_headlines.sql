@@ -5,7 +5,8 @@
 create or replace function os.desk_headlines(run pg_catalog.uuid, section pg_catalog.text, after pg_catalog.int4)
   returns table (ordinal pg_catalog.int4, entry pg_catalog.int4, kind pg_catalog.text, part pg_catalog.uuid,
     headline pg_catalog.text, place pg_catalog.text, why pg_catalog.text, outcome pg_catalog.text,
-    stands pg_catalog.bool, latest pg_catalog.int4, ended pg_catalog.bool, desk_at pg_catalog.int4)
+    stands pg_catalog.bool, latest pg_catalog.int4, ended pg_catalog.bool, desk_at pg_catalog.int4,
+    artifact pg_catalog.int4)
   language plpgsql security definer set search_path = pg_catalog, pg_temp
   set plan_cache_mode = force_custom_plan
 as $door$
@@ -60,7 +61,7 @@ begin
 
   for desk_headlines.ordinal, desk_headlines.entry, desk_headlines.kind, desk_headlines.part,
       desk_headlines.headline, desk_headlines.place, desk_headlines.why, desk_headlines.outcome,
-      desk_headlines.stands, desk_headlines.latest, desk_headlines.ended in
+      desk_headlines.stands, desk_headlines.latest, desk_headlines.ended, desk_headlines.artifact in
     -- The single lines cannot close or fork, so the newest entry is in force.
     -- Keep section numbers and the result test in step with the other reading doors.
     with singles(label, num) as (
@@ -126,7 +127,7 @@ begin
           )
           select t.num, t.terminated from successors t order by t.num desc limit 1
         ) last_link on true
-       where i.job_id = parent and i.spec = instructions and requested = 'input' and i.number > cursor_at
+       where i.job_id = parent and i.spec = instructions and i.entry is not null and requested = 'input' and i.number > cursor_at
       union all
       -- The screen makes no result. Number the other dependencies even
       -- when their makers left no usable result.
@@ -168,10 +169,17 @@ begin
              case when d.needed is null or d.stands then d.kind end as kind,
              case when d.needed is null or d.stands then d.headline end as headline,
              case when d.needed is null or d.stands then d.outcome end as outcome,
-             case when d.needed is null or d.stands then d.stands end as stands
+             case when d.needed is null or d.stands then d.stands end as stands,
+             null::pg_catalog.int4 as artifact
         from detailed d
+      union all
+      -- A version has its own number and never follows an entry's replacements.
+      select 'input', i.number, i.place, i.why, nullif(a.latest, a.number), null, null,
+             null, null, a.about, null, a.in_force, i.artifact
+        from os.desk_inputs i join os.fn_artifacts(parent) a on a.number = i.artifact
+       where i.job_id = parent and i.spec = instructions and i.artifact is not null and requested = 'input' and i.number > cursor_at
     )
-    select t.pos, t.num, t.kind, t.subject, t.headline, t.location, t.reason, t.outcome, t.stands, t.newest, t.terminated
+    select t.pos, t.num, t.kind, t.subject, t.headline, t.location, t.reason, t.outcome, t.stands, t.newest, t.terminated, t.artifact
       from shown t order by t.pos limit 50
   loop
     if desk_headlines.entry is not null then

@@ -1,5 +1,5 @@
 -- Hold the job while fitting a new part between its prerequisites (needs)
--- and the waiting parts that must now depend on it (before).
+-- and the parts that must now depend on it (before).
 create or replace function os.fn_part_open(job pg_catalog.uuid, actor pg_catalog.uuid, run pg_catalog.uuid,
   kind pg_catalog.text, origin pg_catalog.text, reason pg_catalog.text, rule pg_catalog.text,
   mandatory pg_catalog.bool, lane pg_catalog.text, seat_role pg_catalog.uuid, agent pg_catalog.uuid,
@@ -10,6 +10,7 @@ declare
   parent      pg_catalog.record;
   assigned    pg_catalog.uuid := fn_part_open.agent;
   seat        pg_catalog.uuid := fn_part_open.seat_role;
+  gate        pg_catalog.bool := fn_part_open.rule in ('ceo.choice', 'client.approval');
   missing     pg_catalog.bool;
   broken      pg_catalog.bool;
   unfinished  pg_catalog.bool;
@@ -24,6 +25,7 @@ begin
      fn_part_open.cap is null or fn_part_open.cap <= 0 or fn_part_open.mandatory is null or
      (fn_part_open.rule = 'halal.screen' and
        (fn_part_open.kind <> 'check' or fn_part_open.origin <> 'class' or fn_part_open.lane <> 'seat')) or
+     (gate and (fn_part_open.kind <> 'work' or fn_part_open.origin <> 'class' or fn_part_open.lane <> 'seat')) or
      (not fn_part_open.mandatory and (fn_part_open.kind = 'check' or fn_part_open.origin = 'class')) then
     raise exception 'os.fn_part_open: give a job, actor and valid part instructions' using errcode = 'invalid_parameter_value';
   end if;
@@ -55,13 +57,21 @@ begin
   if not found then
     raise exception 'os.fn_part_open: the job has no row' using errcode = 'invalid_parameter_value';
   end if;
-  select j.company_id, j.status, p.agent_id, a.seat_role_id into strict parent
+  select j.company_id, j.client_id, j.status, p.agent_id, a.seat_role_id into strict parent
     from os.jobs j join os.principals p on p.id = j.owner_id
     left join os.agents a on a.id = p.agent_id where j.id = fn_part_open.job;
   if parent.status in ('delivered', 'closed', 'cancelled', 'failed') then
     raise exception 'os.fn_part_open: part.job_ended: no part may open after the job ends' using errcode = 'OS001';
   end if;
-  if fn_part_open.origin = 'own' then
+  if gate then
+    if seat is distinct from parent.seat_role_id or (assigned is not null and assigned is distinct from parent.agent_id) then
+      raise exception 'os.fn_part_open: a gate needs the owner and the owner''s seat' using errcode = 'invalid_parameter_value';
+    end if;
+    if fn_part_open.rule = 'client.approval' and parent.client_id is null then
+      raise exception 'os.fn_part_open: part.no_client: this gate needs a client' using errcode = 'OS001';
+    end if;
+  end if;
+  if gate or fn_part_open.origin = 'own' then
     assigned := parent.agent_id;
     seat := parent.seat_role_id;
   elsif fn_part_open.origin = 'called' and assigned = parent.agent_id then
@@ -98,14 +108,18 @@ begin
     raise exception 'os.fn_part_open: part.dependency_broken: repair the dependency first' using errcode = 'OS001';
   end if;
   if fn_part_open.before is not null then
-    select pg_catalog.bool_or(p.id is null), pg_catalog.bool_or(p.status <> 'waiting') into missing, not_waiting
+    -- Only a gate's own open run can put new work before itself.
+    select pg_catalog.bool_or(p.id is null), pg_catalog.bool_or(p.status <> 'waiting' and (
+             p.status = 'working' and p.rule in ('ceo.choice', 'client.approval') and
+             exists (select 1 from os.runs r where r.id = fn_part_open.run and r.part_id = p.id and r.ended_at is null)
+           ) is not true) into missing, not_waiting
       from pg_catalog.unnest(fn_part_open.before) b(id)
       left join os.parts p on p.job_id = fn_part_open.job and p.id = b.id;
     if missing then
       raise exception 'os.fn_part_open: part.no_such_need: a dependent is absent from this job' using errcode = 'OS001';
     end if;
     if not_waiting then
-      raise exception 'os.fn_part_open: part.not_waiting: only a waiting part can take a new need' using errcode = 'OS001';
+      raise exception 'os.fn_part_open: part.not_waiting: only a waiting part or this run''s gate can take a new need' using errcode = 'OS001';
     end if;
     -- Follow needs in their own direction. Visit each id once, even on a
     -- diamond or a circle already present in the standing rows.
@@ -146,4 +160,4 @@ begin
 end
 $door$;
 revoke all on function os.fn_part_open(pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.text, pg_catalog.text, pg_catalog.bool, pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.int4, pg_catalog.uuid[], pg_catalog.uuid[]) from public;
-comment on function os.fn_part_open(pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.text, pg_catalog.text, pg_catalog.bool, pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.int4, pg_catalog.uuid[], pg_catalog.uuid[]) is 'door of doors: open a part after its needs and before the waiting parts that depend on it';
+comment on function os.fn_part_open(pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.text, pg_catalog.text, pg_catalog.bool, pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.int4, pg_catalog.uuid[], pg_catalog.uuid[]) is 'door of doors: open a part after its needs and before the parts that depend on it';

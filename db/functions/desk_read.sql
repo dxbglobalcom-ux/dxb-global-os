@@ -6,7 +6,8 @@ create or replace function os.desk_read(run pg_catalog.uuid, budget pg_catalog.i
   section pg_catalog.text, ordinal pg_catalog.int4, entry pg_catalog.int4, kind pg_catalog.text,
   part pg_catalog.uuid, headline pg_catalog.text, body pg_catalog.text, whole pg_catalog.bool,
   place pg_catalog.text, why pg_catalog.text, outcome pg_catalog.text, stands pg_catalog.bool,
-  latest pg_catalog.int4, ended pg_catalog.bool, left_out pg_catalog.int4, desk_at pg_catalog.int4)
+  latest pg_catalog.int4, ended pg_catalog.bool, left_out pg_catalog.int4, desk_at pg_catalog.int4,
+  artifact pg_catalog.int4)
   language plpgsql security definer set search_path = pg_catalog, pg_temp
   set plan_cache_mode = force_custom_plan
 as $door$
@@ -124,7 +125,7 @@ begin
           )
           select t.num, t.terminated from successors t order by t.num desc limit 1
         ) last_link on true
-       where i.job_id = parent and i.spec = instructions
+       where i.job_id = parent and i.spec = instructions and i.entry is not null
       union all
       -- The screen makes no result. Number the other dependencies even
       -- when their makers left no usable result.
@@ -165,8 +166,15 @@ begin
              case when d.needed is null or d.stands then d.kind end as kind,
              case when d.needed is null or d.stands then d.headline_size end as headline_size,
              case when d.needed is null or d.stands then d.outcome end as outcome,
-             case when d.needed is null or d.stands then d.stands end as stands
+             case when d.needed is null or d.stands then d.stands end as stands,
+             null::pg_catalog.int4 as artifact
         from detailed d
+      union all
+      -- A version has its own number and never follows an entry's replacements.
+      select 'input', i.number, i.place, i.why, nullif(a.latest, a.number), null, null,
+             null, null, pg_catalog.char_length(a.about), null, a.in_force, i.artifact
+        from os.desk_inputs i join os.fn_artifacts(parent) a on a.number = i.artifact
+       where i.job_id = parent and i.spec = instructions and i.artifact is not null
     ), ordered as (
       select t.*, case t.label
                when 'spec' then 1 when 'answer' then 2 when 'card' then 3 when 'brief' then 4 when 'terms' then 5
@@ -204,7 +212,10 @@ begin
       desk_read.headline := null;
       desk_read.body := null;
       desk_read.whole := null;
-      if item.num is not null then
+      if item.artifact is not null then
+        select a.about into strict desk_read.headline
+          from os.artifacts a where a.job_id = parent and a.number = item.artifact;
+      elsif item.num is not null then
         handed := handed + 1;
         -- First means first in the uncut list, even if that row was omitted.
         select e.headline, e.body is null,
@@ -227,6 +238,7 @@ begin
       desk_read.section := item.label;
       desk_read.ordinal := item.pos;
       desk_read.entry := item.num;
+      desk_read.artifact := item.artifact;
       desk_read.kind := item.kind;
       desk_read.part := item.subject;
       desk_read.place := item.location;
@@ -244,7 +256,7 @@ begin
       return query select item.label, null::pg_catalog.int4, null::pg_catalog.int4, null::pg_catalog.text,
                           null::pg_catalog.uuid, null::pg_catalog.text, null::pg_catalog.text, null::pg_catalog.bool,
                           null::pg_catalog.text, null::pg_catalog.text, null::pg_catalog.text, null::pg_catalog.bool,
-                          null::pg_catalog.int4, null::pg_catalog.bool, omitted_here, desk_read.desk_at;
+                          null::pg_catalog.int4, null::pg_catalog.bool, omitted_here, desk_read.desk_at, null::pg_catalog.int4;
       omitted := omitted + omitted_here;
       notices := notices + 1;
       omitted_here := 0;

@@ -40,7 +40,8 @@ begin
 
   if not (
     (previous = 'received' and job_transition.status = 'routed') or
-    (previous = 'routed' and job_transition.status in ('working', 'waiting')) or
+    (previous = 'routed' and (job_transition.status = 'working' or
+      (job_transition.status = 'waiting' and job_transition.waits_on not in ('choice', 'approval')))) or
     (previous = 'working' and job_transition.status in ('waiting', 'delivered')) or
     (previous = 'waiting' and job_transition.status = 'working') or
     (previous = 'delivered' and job_transition.status = 'closed') or
@@ -60,6 +61,25 @@ begin
      where s.job_id = job and s.answer = 'asked'
   ) is not true then
     raise exception 'os.job_transition: job.ruling_open: resume only after the CEO allows every question' using errcode = 'OS001';
+  end if;
+  if job_transition.waits_on in ('choice', 'approval') and not exists (
+    select 1 from os.asks q where q.job_id = job_transition.job and q.kind = job_transition.waits_on
+       and not exists (select 1 from os.choices c where c.ask_id = q.id)
+       and not exists (select 1 from os.approvals a where a.ask_id = q.id)
+  ) then
+    raise exception 'os.job_transition: job.no_ask: no question awaits an answer' using errcode = 'OS001';
+  end if;
+  -- A no ends the wait too. Only the gate needs a yes.
+  if waiting_for in ('choice', 'approval') and job_transition.status = 'working' and (
+    select exists (select 1 from os.choices c where c.ask_id = q.id)
+        or exists (select 1 from os.approvals a where a.ask_id = q.id)
+      from os.asks q where q.job_id = job_transition.job and q.kind = waiting_for
+     order by q.number desc limit 1
+  ) is not true then
+    if waiting_for = 'choice' then
+      raise exception 'os.job_transition: job.choice_open: resume only after an answer' using errcode = 'OS001';
+    end if;
+    raise exception 'os.job_transition: job.approval_open: resume only after an answer' using errcode = 'OS001';
   end if;
   -- Returning from a release wait after the last part needs no tools.
   if job_transition.status = 'working' and pinned is not null and exists (

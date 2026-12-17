@@ -13,8 +13,6 @@ declare
   result pg_catalog.text;
   payload pg_catalog.jsonb;
   lacking pg_catalog.int8 := 0;
-  previous pg_catalog.int4;
-  line pg_catalog.record;
 begin
   select case when os.fn_is_ceo() then os.fn_actor() end into acting;
   if acting is null then
@@ -77,11 +75,7 @@ begin
   perform os.fn_event('screen.answered', acting, null, null, question.job_id, null, null, payload, lacking > 0);
 
   if screen_decide.allow then
-    select pg_catalog.max(e.number) into previous from os.desk_entries e
-     where e.job_id = question.job_id and e.kind = 'answer';
-    select * into strict line from os.fn_answers(question.job_id);
-    perform os.fn_desk_write(question.job_id, null, null, acting, pg_catalog.gen_random_uuid(), 'answer',
-      null, line.headline, line.body, previous, false, null, null, null);
+    perform os.fn_answers_write(question.job_id, acting);
   else
     perform os.job_transition(question.job_id, 'cancelled', acting, null, null);
   end if;

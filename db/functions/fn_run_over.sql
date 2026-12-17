@@ -16,6 +16,8 @@ declare
   result   pg_catalog.text;
   counted  pg_catalog.bool;
   at_cap   pg_catalog.bool;
+  gate     pg_catalog.bool;
+  unfinished pg_catalog.bool;
 begin
   if run is null or fn_run_over.outcome is null or
      fn_run_over.outcome not in ('done', 'failed', 'broken', 'lost', 'outage', 'withdrawn', 'job_ended') then
@@ -38,9 +40,11 @@ begin
 
   select r.part_id, r.opened_by, r.ended_at is not null,
          j.status in ('delivered', 'closed', 'cancelled', 'failed'),
-         case when r.agent_id is null then r.opened_by else s.id end
-    into strict child, holder, ended, job_over, worker
+         case when r.agent_id is null then r.opened_by else s.id end,
+         p.rule in ('ceo.choice', 'client.approval')
+    into strict child, holder, ended, job_over, worker, gate
     from os.runs r join os.jobs j on j.id = r.job_id
+    join os.parts p on p.id = r.part_id
     left join os.agents a on a.id = r.agent_id and a.status = 'active'
     left join os.principals s on s.agent_id = a.id
    where r.id = run;
@@ -59,6 +63,26 @@ begin
   elsif worker is null and result in ('done', 'failed', 'broken') then
     result := 'withdrawn';
   end if;
+
+  if (result = 'done' and gate) or result in ('broken', 'lost', 'outage', 'withdrawn') then
+    select exists (
+      select 1 from os.part_dependencies d join os.parts n on n.id = d.needs_id
+       where d.part_id = child and n.status <> 'done'
+    ) into unfinished;
+  end if;
+  -- The worker can finish asking without finishing the gate. A new
+  -- prerequisite holds it even if an answer arrived during this run.
+  if result = 'done' and gate then
+    if unfinished then
+      became := 'waiting';
+    elsif os.fn_gate_met(child) is not null then
+      became := 'done';
+    elsif exists (select 1 from os.asks q where q.run_id = fn_run_over.run) then
+      became := 'ready';
+    else
+      raise exception 'os.fn_run_over: part.not_asked: ask a question or open the work needed first' using errcode = 'OS001';
+    end if;
+  end if;
   update os.runs r set ended_at = pg_catalog.clock_timestamp(), outcome = result
    where r.id = run returning r.outcome into strict ended_as;
 
@@ -73,17 +97,14 @@ begin
   acting := service;
   if result in ('done', 'failed') then
     acting := worker;
-    became := result;
+    became := coalesce(became, result);
   else
     -- Keep this threshold in step with engine_sweep. It must lock dependents before
     -- calling us, and there is no shared door for the test.
     select counted and p.attempts >= p.cap - 1 into at_cap from os.parts p where p.id = child;
     if at_cap then
       became := 'blocked';
-    elsif exists (
-      select 1 from os.part_dependencies d join os.parts n on n.id = d.needs_id
-       where d.part_id = child and n.status <> 'done'
-    ) then
+    elsif unfinished then
       became := 'waiting';
     else
       became := 'ready';

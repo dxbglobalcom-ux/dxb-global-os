@@ -1,6 +1,6 @@
 -- A tool is given to the role of the part, including where the engine works without an agent.
 -- Its use belongs to the whole run, which can span several model calls.
-create or replace function os.call_start(run pg_catalog.uuid, tool pg_catalog.uuid) returns pg_catalog.uuid
+create or replace function os.call_start(run pg_catalog.uuid, tool pg_catalog.uuid, artifact pg_catalog.int4 default null) returns pg_catalog.uuid
   language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $door$
 declare
@@ -37,13 +37,21 @@ begin
     raise exception 'os.call_start: run.tool_not_given: this role cannot use the tool' using errcode = 'OS001';
   end if;
 
+  -- A maker may measure its own work before the run ends.
+  if call_start.artifact is not null and not exists (
+    select 1 from os.artifacts v where v.job_id = parent and v.number = call_start.artifact
+  ) then
+    raise exception 'os.call_start: artifact.no_such: this job has no such version' using errcode = 'OS001';
+  end if;
+
   made := pg_catalog.gen_random_uuid();
-  insert into os.tool_calls (id, run_id, tool_id, started_at)
-  values (made, run, tool, pg_catalog.clock_timestamp());
+  insert into os.tool_calls (id, run_id, tool_id, started_at, job_id, artifact)
+  values (made, run, tool, pg_catalog.clock_timestamp(),
+          case when call_start.artifact is not null then parent end, call_start.artifact);
   perform os.fn_look('os:job:' || parent::pg_catalog.text);
   return made;
 end
 $door$;
-revoke all on function os.call_start(pg_catalog.uuid, pg_catalog.uuid) from public;
-grant execute on function os.call_start(pg_catalog.uuid, pg_catalog.uuid) to os_engine;
-comment on function os.call_start(pg_catalog.uuid, pg_catalog.uuid) is 'door: begin a tool call and return its id';
+revoke all on function os.call_start(pg_catalog.uuid, pg_catalog.uuid, pg_catalog.int4) from public;
+grant execute on function os.call_start(pg_catalog.uuid, pg_catalog.uuid, pg_catalog.int4) to os_engine;
+comment on function os.call_start(pg_catalog.uuid, pg_catalog.uuid, pg_catalog.int4) is 'door: begin a tool call and return its id';

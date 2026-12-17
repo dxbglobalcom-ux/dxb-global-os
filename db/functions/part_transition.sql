@@ -13,6 +13,8 @@ declare
   job_status     pg_catalog.text;
   previous       pg_catalog.text;
   screening      pg_catalog.bool;
+  gate           pg_catalog.bool;
+  chosen_version pg_catalog.int4;
   dependent_move pg_catalog.text;
   affected       pg_catalog.uuid[];
   moving         pg_catalog.uuid;
@@ -38,7 +40,8 @@ begin
   if not found then
     raise exception 'os.part_transition: the part has no job to lock' using errcode = 'invalid_parameter_value';
   end if;
-  select j.status, p.status, p.rule = 'halal.screen' into job_status, previous, screening
+  select j.status, p.status, p.rule = 'halal.screen', p.rule in ('ceo.choice', 'client.approval')
+    into job_status, previous, screening, gate
     from os.parts p join os.jobs j on j.id = p.job_id
    where p.id = part and p.job_id = parent;
   if not found then
@@ -116,6 +119,27 @@ begin
             (dependent_move = 'waiting' and p.status = 'ready'))
      order by p.id for no key update of p
   );
+
+  if gate and part_transition.status = 'done' then
+    chosen_version := os.fn_gate_met(part_transition.part);
+    if chosen_version is null then
+      raise exception 'os.part_transition: part.gate_open: the gate needs a positive answer' using errcode = 'OS001';
+    end if;
+    -- Every work part directly behind this gate must carry the answer.
+    -- A superseded spec cannot stand in for today's instructions.
+    if exists (
+      select 1 from os.part_dependencies d join os.parts p on p.id = d.part_id
+       where d.needs_id = part_transition.part and p.kind = 'work' and not exists (
+         select 1 from os.desk_entries e join os.desk_inputs i on i.job_id = e.job_id and i.spec = e.number
+          where e.job_id = parent and e.part_id = p.id and e.kind = 'spec' and not e.closes
+            and i.artifact = chosen_version
+            and not exists (select 1 from os.desk_entries s where s.job_id = parent and s.replaces = e.number)
+       )
+    ) then
+      raise exception 'os.part_transition: part.answer_not_handed_on: add the chosen version to each dependent work spec'
+        using errcode = 'OS001';
+    end if;
+  end if;
 
   for moving, leaving in
     select p.id, p.status from os.parts p where p.id = any(affected)
