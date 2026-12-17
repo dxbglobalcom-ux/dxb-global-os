@@ -4,7 +4,7 @@ R="/home/dxb/DxB Global OS"; S="$R/work/jobs/20261117-temel/stage-1"; J="$S/piec
 cd "$R" || exit 1
 echo 100 > /proc/self/oom_score_adj 2>/dev/null
 D=(--deny-read /tmp/claude-1000 --deny-read /home/dxb/.claude/projects --deny-read /home/dxb/.claude-mem)
-for f in "$J/SPEC.md" "$J/run-contract-audit.sh" "$J"/*-BRIEF.txt "$S"/DEVIR-*.md "$R/work/jobs/20261019-degerli-is-danisma/MEASURE.md" \
+for f in "$J/SPEC.md" "$J/run-contract-audit.sh" "$J"/*-BRIEF.txt "$J/ASTRA-contract-1.md" "$J/build-audit" "$J/amend-sentence.py" "$S"/DEVIR-*.md "$R/work/jobs/20261019-degerli-is-danisma/MEASURE.md" \
          "$R/work/STATE.md" "$R/work/jobs/20261214-astra-danisma" "$R/work/jobs/20261214-astra-karsilastirma"; do
   [ -e "$f" ] && D+=(--deny-read "$f")
 done

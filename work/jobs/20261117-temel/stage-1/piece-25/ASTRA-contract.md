@@ -1,1085 +1,1541 @@
 # Blind contract audit — Piece 25, the halal screen
 
-**Verdict — A · Do not start the tests against this contract yet.**
+**Verdict: REFUTED. Do not write the replacement tests against this contract yet.**
 
-The design has a sound core. The separation of the owner's decisions from a worker's report, the single birth door, the first mandatory screening part and the reuse of the matching function at delivery are worth keeping.
+The revised design can be built on the existing foundation. The first-part dependency, the owner's exclusive ruling door and the serialized reuse of a deal are sound foundations for it.
 
-I found **11 blocking findings, 9 corrections to make now and 3 inherited limitations**. The most immediate failure is deterministic under the standing schema. The proposed event payload can undo the very refusal it is required to preserve. There are also paths to an agentless screening, a decision against a different version of a ruling, and a silent failure that leaves an honest customer's job stranded.
+The deciding rules still permit an honest order to be cancelled on an unrelated quotation, an old allowance to release work under newer rulings, and a doubtful order to pass without reaching the owner. There are also contradictions between the report, its replay, the desk and the later quality gate.
 
-This is a contract audit. No database was used, no implementation was assumed to exist, and nothing was written into the repository. No religious ruling is proposed or changed.
+I found **8 class A findings, 10 class B findings and 3 older class C observations**. One of the class A findings requires a PostgreSQL concurrency trial to settle its exact runtime behavior.
 
-## Evidence and scope
-
-| Item | Evidence |
+| Audit fact | Evidence |
 |---|---|
-| Revision | `git rev-parse --short=8 HEAD` → `facf5450` |
-| Knowledge graph | `GRAPH_REPORT.md` → `Built from commit: facf5450` |
-| Audited document | [Blind SPEC.md](work/jobs/20261117-temel/stage-1/piece-25/blind/SPEC.md), 191 lines |
-| Document fingerprint | `sha256sum` → `e4dfb526aa636cfee92290697337b19bbdac99b6c82824927fe1081e22c8f773` |
-| Standing database | 20 schema files and 39 function files |
-| Relevant BUILD §11 rows | Line search → `852 859 874 887 907` |
-| Source integrity | `git diff --stat HEAD` over the plan, build cut, standing database, chain contract and pieces 18–24 → no differences |
+| Repository revision | `bb8c309b57b7cbc3ce53313a0cebea3595d803af` |
+| Contract examined | `work/jobs/20261117-temel/stage-1/piece-25/blind/SPEC.md` |
+| Contract SHA-256 | `76b4c24059d8adae4c4d4892c6db9a4a10e93e785cf7bd18115aee8415dd566e` |
+| Independent risk inventory | 34 scenarios recorded before opening the contract |
+| Existing foundation | 21 schema files, 51 function files, five reference vocabularies |
+| Reader evidence | Both supplied files of 119 responses examined |
+| PostgreSQL execution | UNVERIFIED — no database available, as stipulated |
+| Repository changes | None |
 
-The owner's full `halal-verdicts-come-to-him-2026-10-26` ledger entry agrees with the brief. The right to rule belongs to him. The earlier reviewer has no such authority. The separate decision of 2026-10-14 permits a warned, one-time exception and leaves the rule standing.
+The knowledge graph was one commit behind HEAD. I used the actual specified sources for conclusions.
 
-The audit uses the following references.
+Throughout this report, **S** means the blind `SPEC.md`, **P** means `PLAN.md`, **B** means `stage-1/BUILD.md`, **C** means `foundation/contracts/the-chain.md`, and **P18–P24** mean the preceding pieces' contracts. SQL filenames refer to `db/functions/`, unless a schema number is given.
 
-- [P — PLAN.md](work/jobs/20261117-temel/PLAN.md)
-- [B — BUILD.md](work/jobs/20261117-temel/stage-1/BUILD.md)
-- [S — the blind contract](work/jobs/20261117-temel/stage-1/piece-25/blind/SPEC.md)
-- [C — the-chain.md](foundation/contracts/the-chain.md)
-- [Standing SQL functions](db/functions/) and [schema](db/schema/)
-- The applicable sections of the standing contracts of pieces 18–24.
+Class B denotes corrections required in the present pass. This was a read-only audit, so none of the corrections has been applied.
 
-Numbers following P, B, S and C are line numbers. D followed by a number means a decision in S §2.
+---
 
-# Part 1 — Before opening the contract
+# PART 1 — Independent failure inventory
 
-I recorded the following 32 failure hypotheses before reading the blind copy. They are reproduced here so the initial risk inventory and the subsequent findings can be compared.
+These were recorded before opening the proposed contract, from the brief, the specified plan and the standing SQL.
 
-| # | Failure hypothesis |
+| No. | Failure scenario |
 |---:|---|
-| 1 | Another signed-in account writes a ruling. |
-| 2 | A service supplies the owner's identity or sets its own session claim. |
-| 3 | An exposed helper, old overload or direct grant changes terms. |
-| 4 | An edit, withdrawal or replacement changes the historical basis of a refusal. |
-| 5 | A worker calls a resemblance an exact match and refuses the job. |
-| 6 | A worker's silence or ordinary successful run ending acts as consent. |
-| 7 | An answer for one message serves another message, company or version. |
-| 8 | An answer silently becomes a standing rule or bypasses a later rule. |
-| 9 | An empty, withdrawn or unreadable list admits work. |
-| 10 | An inside order or an order against a deal omits screening. |
-| 11 | A headline, sold term, budget or assumption escapes matching. |
-| 12 | A replay changes the subject, loses a refusal or consumes a second commission. |
-| 13 | Raising after recording a refusal rolls the evidence back. |
-| 14 | A retry following a lost response commits a second conflicting outcome. |
-| 15 | A type lacks a screen, duplicates it, makes it optional or places work first. |
-| 16 | A late part, dependency change or repair bypasses the first part. |
-| 17 | A claim checks eligibility on only one side of its lock. |
-| 18 | A worker reads waiting parts through a desk page, input or direct entry. |
-| 19 | A screening run uses an ordinary work, memory or delivery tool. |
-| 20 | A failed, withdrawn, lost or exhausted seat leaves work blocked without a decision. |
-| 21 | A generic resume or needs sweep ends a ruling wait. |
-| 22 | An answer arrives during a tool outage and nothing retries it. |
-| 23 | A rule changes between reading, birth, reporting and dispatch. |
-| 24 | A sweep, report, cancellation and answer disagree about the current run. |
-| 25 | Opposite lock order or a stale snapshot loses a committed decision. |
-| 26 | A nullable foreign key or three-valued check admits an incomplete record. |
-| 27 | A substring, joined field or discarded punctuation refuses unrelated work. |
-| 28 | Unicode case, combining marks, script boundaries or invisible characters hide a term. |
-| 29 | A long brief is cut, times out or is read only in part. |
-| 30 | A match reaches a title, link, alert, database error, log or fixture. |
-| 31 | An extra protected desk entry overflows the slice or a worker supersedes it. |
-| 32 | A changed artifact, second message or renamed outward act inherits the first pass. |
-
-# Part 2 — The audit
-
-## 2.1 Does each requirement have a home?
-
-### BUILD §6, piece 25
-
-| Requirement | Contract's answer | Verdict |
-|---|---|---|
-| B562. His rulings are rows | D1–3, `rulings`, `ruling_terms` | Partial. A2, A3 |
-| B562. Only his door writes them | D3, authenticated grant and `fn_is_ceo()` | Correct at the proposed public door. A2 concerns the version's integrity |
-| B562. Test rows until E1 | S6, 13, 135, 160, 183 | Correct for stage 1. B9 concerns the later installation |
-| B563. One matching function | D5–6, `fn_screen` | Correct division. A4–A6 |
-| B563. Birth call site | D7, `job_open` step 9 | Present |
-| B563. Outward call site by content hash | S177, piece 27 | Correct owner. Incomplete handoff under A11 |
-| B564. Nothing born or sent unscreened | D4, D7, D9, D12 | Refuted. A6–A9, A11 |
-| B564. A hit refuses and records source and key | D7–8 | Refuted by the event constraint. A1, A10 |
-| B565. Doubt stops and waits for him | D7, D11, D13, D15 | Partial. A6, A9, A10 |
-| B565. Screening is the first part | D9 | Correct dependency design for compliant new jobs. A7, A8 |
-| B565–566. Matching brief case | §5 B | Present, with an impossible assertion under B7 |
-| B566. Changed delivery after a passed brief | S177 | Explicitly handed to 27, correctly |
-| B566. Doubt case | §5 B, W, A | Present, with missing interleavings |
-| B566–567. Refusal shows the ruling and never matched words | D8, S151, 181 | Partial. A1, B3, B7 |
-| B567–568. Measure catches and wrong refusals before live use | S133–135 | Correct timing. Actual result UNVERIFIED |
-
-### PLAN §2 H, the screen's paragraph
-
-| Requirement | Contract's answer | Verdict |
-|---|---|---|
-| P547–548. Boundaries remain his alone | S12–13 | Intent preserved. Matching choices still need correction |
-| P548. Only his door writes a ruling | D3 | Public authority stands. A2 |
-| P549. His wording and scope | D1 `covers`, `reach` | Partial. Conditional applicability remains unsafe under A6 |
-| P549–550. First set shown before live work | S135, 183 | Stands |
-| P550–552. Every entering and leaving subject | D7, S177–179 | Incomplete for changed inbound material and non-text content. A11 |
-| P551–552. Content hash, listings and pictures | S177–178 | Hash named. No satisfactory treatment of content without text |
-| P552–553. His own terms alone | D5–6 | Refuted by unspecified matching effects. A4–A5 |
-| P553–554. Screening part after `received`, with a run | D9–12 | Partial. A7 |
-| P554–555. Exact reference to a ruling in force or doubt | D11 | Safe direction, incomplete binding. A6 |
-| P555–556. Separate outcomes with the subject's own source key | D8 | Partial. A10, A11 |
-| P556. Refusal names the ruling and what matched | `screening_rulings.term` | Good representation if its evidence cannot be changed and identifies the winning effect |
-| P556–557. No unsolicited refusal, list available | D7, S181 | Correct intended behaviour. A1 presently prevents the record |
-| P557–558. Overturn through the override door | S184 | Correct later stage. Its identity must be narrower |
-| P558. Interpretation stops at him | `screen.asked`, `screen_decide` | Partial. A6, A9 |
-| P559. An answer becomes a ruling only on his word | D13 | Stands. Separate `ruling_write` is appropriate |
-| P559–560. One subject's answer stays there | D11, D13, S177 | Correct for distinct job IDs. Too broad within a job and unresolved at delivery |
-| P560–561. One exception, never a ruling | S184 | Correct handoff in principle. A11 |
-| P561. No model rules | D11–12 | Worker cannot write a formal refusal or ruling. A6, A7 and A9 leave practical bypasses |
-| P561–562. Lists and fixtures in one protected place | D2, S135, 143 | Partial. B3 |
-| P562–563. Refusal record shows the ruling without matched words | D8, S181 | Partial. B3 |
-| P563. Cannot be switched off | D4, D9, D12 | No proposed switch. A6–A8 identify other bypasses |
-| P563–564. Measure catches, false refusals and doubts | S135 | Correctly named. UNVERIFIED |
-
-### All five applicable BUILD §11 rows
-
-| Row | Binding obligation | Result |
-|---|---|---|
-| B852, piece 19 | Return a durable refusal, read the committed record from another session, deduplicate a standing alert | Returning the refusal is correct. The second-session proof and the standing-alert cases are missing. A1, B5, B7 |
-| B859, piece 20 | `waits_on='ruling'`, resume condition and recorded pre-birth refusal | D7, D15 provide the intended locations. A1, B5 |
-| B874, piece 21 | Route the job before the screening run. Nothing else opens before it finishes | Automatic dependencies protect ordinary claims. They do not prevent reading another part. A7–A8 |
-| B887, piece 22 | A separate, protected, no-run desk kind, outside the forty, with correct accounting | D14 has the right shape and heading arithmetic. The body guarantee and all necessary checks are incomplete. B1–B2 |
-| B907, piece 24 | Step 9, all relevant texts, returned outcomes, durable hit or doubt without a job, first class part, no other part ready, taken or read | Step and most inputs are right. The born-doubt reading conflicts with the explicit handoff. The read prohibition fails. A8, A10 |
-
-## 2.2 Blocking findings
-
-### A1 — The proposed event invalidates the transaction
-
-**Claim.** Every refusal, question and answer can record the proposed event and commit.
-
-**Verdict — REFUTED.**
-
-**Finding.** S125 requires the three screen events to carry `screening` and `rulings`, the ruling keys.
-
-1. Two rulings refuse the same brief.
-2. The birth writes its screening and the two evidence rows.
-3. `fn_event` receives the ruling keys as a JSON list.
-4. The standing `events_payload_check` rejects the event.
-5. The transaction loses the refusal, evidence and notification.
-
-Even a one-element JSON array is rejected. Joining the keys into one string also fails for legitimate combinations longer than 64 characters. Generating one property per key eventually exceeds 1,024 bytes.
-
-**Evidence.** [0015, lines 49–56](db/schema/0015-what-the-system-tells.sql#L49) rejects nested objects, arrays, long string values and oversized payloads. [fn_event, lines 54–62](db/functions/fn_event.sql#L54) inserts that payload directly. Piece 19 D12 says, “A door with several ids to tell writes a count and keeps the ids in its own rows.”
-
-**Correction required.** Keep the screening UUID and an integer ruling count in the event. Keep the ruling IDs and term numbers in `screening_rulings`. Add `allowed` and `lacking` only where applicable. Require a real committed refusal read from another session.
-
-### A2 — An existing ruling can acquire new terms without acquiring a new version
-
-**Claim.** The ruling and the list that prevailed at `ruling_at` are immutable.
-
-**Verdict — REFUTED.**
-
-**Finding.** D1 makes a ruling a version. D2 puts its terms in child rows. D8 protects all five tables against update, deletion and truncation.
-
-An additional `INSERT` into the terms of a previously committed ruling remains legal under the specified keys and guards.
-
-1. Version 1 is committed with term 1.
-2. A job is screened at ruling number 12.
-3. Owner-authorised SQL adds term 2 to version 1.
-4. The watermark remains 12.
-5. The same historical version now describes a different list.
-
-The same issue affects additional evidence rows appended to an already completed screening. Direct insertion of a new answer also needs to be considered separately from calling `screen_decide`.
-
-This is a privileged integrity path. I found no proposed runtime table grant that exposes it to an ordinary worker.
-
-**Evidence.** [fn_keep, lines 13–18](db/functions/fn_keep.sql#L13) handles three operations and never judges an insert. [0020, lines 28–65](db/schema/0020-the-birth.sql#L28) already solves the corresponding problem for the needs of a signed book. `0001` makes the installer able to assume `os_owner`. Piece 20 §7 explicitly distinguishes privileged first writes from guarded changes.
-
-**Correction required.** Seal the terms to the transaction that creates their ruling version, following the existing signing mechanism. Seal the evidence to its screening. Make the CEO identity and sole-writer guarantees explicit for first writes, with negative cases for owner-context direct DML wherever the guarantee is claimed at database level. Preserve the existing division between protection against row writes and protection against privileged DDL.
-
-### A3 — The proposed constraints do not yet define a valid answer and evidence chain
-
-**Claim.** The keys alone ensure that a complete screening exists and only an actual question can be answered.
-
-**Verdict — REFUTED.**
-
-**Finding.** S82–96 leaves important nullability and actor constraints unstated.
-
-For example, the following combination is possible if the answer discriminator is merely checked against its permitted value.
-
-1. Insert an answer row with a valid-looking `screening_id`, a NULL discriminator and `allowed=true`.
-2. `CHECK (answer = 'asked')` evaluates to unknown.
-3. PostgreSQL accepts an unknown check.
-4. The composite foreign key under `MATCH SIMPLE` skips a row with an empty member.
-5. The promised restriction to questions has disappeared.
-
-Several other constraints have the same exposure. A NULL `what`, `answer`, `screened_by`, `written_by`, phrase, match or effect must never pass through an ordinary comparison. `decided_by` and `decided_at` are named without a complete type, key and time rule. An evidence row with no term is legitimate for a worker's doubt and insufficient for a code refusal.
-
-**Evidence.** S33–43, 82–97. Compare [0019, lines 84–101](db/schema/0019-memory.sql#L84), which states the decision's mandatory columns, actor key and finite time. Piece 24 D13 requires every check to return true or false.
-
-**Correction required.** Specify the complete column contract, including mandatory columns, null-safe shape rules and actor keys. Require a winning term for each code refusal or code question, and forbid a fabricated term on a worker's report. Establish which cross-row facts are held by keys, by the writer or by a guard, and give each its own case.
-
-### A4 — `clear` can erase an independent hit
-
-**Claim.** A clear phrase silences only the meaning the owner intended to exclude.
-
-**Verdict — REFUTED.**
-
-**Finding.** D2 describes a longer qualifying phrase. D6 accepts any matching phrase with effect `clear`, removes it first and only then searches the remainder.
-
-Invented examples under one ruling follow.
-
-| Terms | Input | Failure |
-|---|---|---|
-| `zorblat` word/refuse, `orb` anywhere/clear | `zorblat` | Removing the short interior substring destroys the complete refusal |
-| `zorblat` word/refuse, `zo` start/clear | `zorblat` | Removing the prefix and the rest of its word consumes the refusal |
-| `ziv quennit` word/clear, `quennit torva` word/refuse | `ziv quennit torva` | One overlapping word removes a separate, longer refusal |
-| `ziv` word/clear, `zorblat` word/refuse | `ziv zorblat` | Removing padded blanks can destroy the boundary of the next word |
-
-A different implementation that inserts spaces around the removal mark can create a whole-word hit where only a substring existed.
-
-The ordering by longest form and term number does not resolve these questions. It also leaves occurrence overlap within one phrase undefined.
-
-**Evidence.** S42–45, 59–65. The asserted “longer phrase” is absent from the shape and matching rules. The §5 S cases do not require these counterexamples.
-
-**Correction required.** Define matches as intervals in the original normalized text, with padding excluded from the interval. Identify which hits a clear phrase may suppress. Suppression must require complete coverage of the intended hit, preserve independent overlapping hits and never manufacture a boundary. Specify repeated occurrences, equal lengths, prefix extensions and a deterministic tie order. Reject a list whose clear relationship is ambiguous.
-
-### A5 — The normalization rule changes the effective boundary without a reproducible definition
-
-**Claim.** D5 preserves the distinctions the list needs, and two writers will implement the same comparison.
-
-**Verdict — REFUTED.**
-
-**Finding.** The proposed mapping deliberately merges `ı` and `i` across all languages. The claim that the resulting pairs can be corrected by the list is false for some pairs.
-
-Suppose two invented words are `zırpu` and `zirpu`. They become identical. A word/refuse entry for one and a word/clear entry for the other cannot coexist because D3 rejects equal forms with the same match type. The original distinction has already been lost.
-
-There is a second contradiction. S58 says, “No other letter loses its mark.” D5 explicitly strips combining marks after NFKC. Consider `q` followed by U+0301, which has no corresponding precomposed form. It becomes plain `q`. A mark separated from its base by an invisible character may also fail to compose before both characters are removed.
-
-Other distinctions are unresolved.
-
-- Removing U+200B can join two independent words.
-- U+FE0F is outside the removal list and can divide a visually continuous word.
-- NFKC expands some compatibility characters considerably.
-- Simple lowercasing cannot be assumed to provide full Unicode caseless equality.
-- A Unicode letter and digit definition is required for scripts outside Latin. The word “digits” alone leaves several possible interpretations.
-
-**Evidence.** S55–59. The duplicate-form prohibition is at S47. An independent Unicode calculation reproduced the collapse of `zırpu` and `zirpu`, the loss of the combining mark after `q`, and the expansion of 100 U+FB03 ligatures to 300 letters. These are Unicode examples, not PostgreSQL measurements.
-
-**Correction required.** Fix the exact comparison semantics and their scope before writing the tests. Preserve distinctions that the owner may need to express, or make each intentionally folded equivalence visible in the list's review. Define the character classes, boundary rules, exact whitespace padding, length after expansion, and the treatment of every remaining combining or formatting character relevant to the chosen algorithm. Require cross-language collision cases.
-
-### A6 — A worker can report against a different ruling from the one it read
-
-**Claim.** The report identifies the actual ruling considered, and a change of policy cannot silently pass work.
-
-**Verdict — REFUTED.**
-
-**Finding.** D10 returns `key, version, covers`. D11 accepts only the key. Neither a version nor the policy snapshot read by the worker is carried back.
-
-1. The worker reads ruling `ziv`, version 1.
-2. The owner replaces it with version 2.
-3. The worker reports a doubt based on version 1.
-4. The report resolves `ziv` against version 2.
-5. The recorded question and later answer concern words the worker never read.
-
-A worse case requires no ruling key at all.
-
-1. A job passes the birth step.
-2. The owner withdraws the last applicable ruling.
-3. The screening worker receives an empty list or uses its earlier list.
-4. It reports `clear`.
-5. D11 provides no corresponding no-rulings check, snapshot check or proof that the relevant material was supplied. D12 sees a report and permits completion.
-
-The contract also contradicts itself. S167 says a later ruling touches no existing job. S103–105 and W156 require current versions and permit a new question after replacement.
-
-The termless conditional case in S41 makes this serious. A worker can report `clear` without showing that a condition was established. That makes its interpretation the practical decision.
-
-**Evidence.** S40–41, 51, 60–65, 103–108, 156, 167. P553–560 permits the worker to identify evidence or raise uncertainty. [The E1 draft](work/jobs/20261117-temel/stage-1/E1/RULINGS.md) distinguishes conditions and matters awaiting an owner's ruling.
-
-**Correction required.** Bind the report to the exact applicable ruling version and the policy snapshot supplied to the seat. Define one consistent temporal rule. I recommend retaining the immutable birth assessment, validating the worker's supplied snapshot at reporting and requiring a fresh reading when it changed. An empty applicable set must stop progression. A conditional matter without established evidence must remain a question. A report of no concern must remain a worker observation.
-
-Also require `fn_rulings_in_force` to use the calling statement's snapshot. A nested volatile reader can otherwise defeat D6's promised single reading under READ COMMITTED.
-
-### A7 — The screening part can run with no agent
-
-**Claim.** Every job receives the independent screening work described in PLAN §2 H.
-
-**Verdict — REFUTED.**
-
-**Finding.** D9 requires a different seat role, kind `check`, origin `class` and the unique rule `halal.screen`. It does not require `lane='seat'`.
-
-1. Register a compliant-looking template on lane `machine`.
-2. Birth passes D9 and opens the part without a named agent.
-3. `run_claim('machine', …)` accepts an unnamed non-seat part without an available agent.
-4. `fn_run_may_act` supplies the engine's own principal.
-5. The engine can report `clear`, satisfying D12 without a screening agent.
-
-**Evidence.** [0020, lines 228–253](db/schema/0020-the-birth.sql#L228), [job_open, lines 282–284](db/functions/job_open.sql#L282), [run_claim, lines 48–55 and 97–113](db/functions/run_claim.sql#L48), [fn_run_may_act, lines 30–38](db/functions/fn_run_may_act.sql#L30). Piece 21 D9 explicitly allows the service to act for an unnamed non-seat part.
-
-**Correction required.** Require the screening template to use the seat lane. Require an actual active agent with a principal on that run at both new worker doors. Test both other lanes, an unavailable screening agent and an agent withdrawn during the run. Hand the actual seat binding and mandatory report tool to 38–39.
-
-### A8 — Dependencies prevent work but do not prevent reading waiting parts
-
-**Claim.** No other part can be ready, taken or read by a worker before screening finishes.
-
-**Verdict — REFUTED.**
-
-**Finding.**
-
-1. Birth writes the screening part and the specifications of the other waiting parts.
-2. The screening run calls `desk_headlines(run,'all',0)`.
-3. That page includes other parts' specifications.
-4. `desk_open(run,entry)` returns their bodies.
-5. The worker has read the material that B907 expressly withholds.
-
-The only general restriction for a check reading another part here concerns its handover. D9's dependency does not participate in that check. `desk_open` is absent from S19's changed functions.
-
-**Evidence.** [desk_headlines, lines 86–94](db/functions/desk_headlines.sql#L86), [desk_open, lines 44–77](db/functions/desk_open.sql#L44), [desk_read, lines 112–156](db/functions/desk_read.sql#L112). B907 says, “none can be `ready`, taken or read by a worker before it is done.”
-
-**Correction required.** Define what the screening seat may read while screening stands open. Enforce it consistently in the slice, every page, direct opening and input resolution. Include `desk_open` among the affected functions. Give 39 an explicit restriction on tools available to an unresolved screening run. A note or result must not become an alternative work path.
-
-### A9 — A worker can end a lawful job's only route forward without raising a question
-
-**Claim.** A worker cannot practically refuse a job, and an unsuccessful screening will either retry or become visible.
-
-**Verdict — REFUTED.**
-
-**Finding.** D12 protects only `working → done`.
-
-1. The screen is claimed.
-2. The worker ends the run as `failed`, before or after a report.
-3. `fn_run_over` passes `failed` through to the part.
-4. `part_transition` blocks its descendants.
-5. This failure raises no cap alert. No open run remains for `engine_sweep`. Nothing is eligible for `run_claim`.
-6. The job can remain `working` indefinitely, with no pending question and no route defined here to the owner.
-
-A broken or lost run at its attempt cap raises an alert, which is better, but still needs a defined recovery owner. A screening run that tries `done` without a report encounters an exception which rolls back its run closure too. Repeating that operation while renewing the lease can keep it open indefinitely.
-
-**Evidence.** [fn_run_over, lines 72–98](db/functions/fn_run_over.sql#L72), [part_transition, lines 79–104 and 129–137](db/functions/part_transition.sql#L79), [engine_sweep, lines 50–61](db/functions/engine_sweep.sql#L50). B878 assigns stranded-work detection to 33. B866 assigns failed checks to 40, but this first check has no completed maker's part to return.
-
-**Correction required.** Distinguish inability to screen from a subject's refusal. Define the consequence of `failed`, exhausted attempts and completion without a report. A terminal screening failure must have a durable visible owner and a named recovery path. Preserve the existing outage and lease semantics. Specify the responsibility of 33, 39 and 40 explicitly.
-
-### A10 — The born-doubt choice consumes a signed deal and contradicts the handoff
-
-**Claim.** BUILD §11 leaves both pre-birth doubt and a born waiting job equally open.
-
-**Verdict — REFUTED.**
-
-**Finding.** S70 calls this a named reading. B907 and piece 24 §7 expressly say that “its own record of a hit or a doubt is kept without a job.”
-
-The difference has a real consequence.
-
-1. An authorised customer has one signed deal.
-2. A message on that deal raises a doubt.
-3. D7 creates a job and its unique `job_births.deal_id`.
-4. The owner declines the subject. D13 cancels the job.
-5. The customer sends a corrected, lawful request on the same deal.
-6. Piece 24's `birth.deal_has_a_job` rejects it. The prior birth cannot be removed.
-
-The work that would allow another job after cancellation is expressly deferred to stage 2.
-
-There is a second identity defect. S89 hashes an ordered list of judged texts. With an optional budget followed by optional assumptions, a budget of `zorblat` and no assumptions can have the same text list as no budget and one assumption of `zorblat`. A refused message leaves no `job_births` row for the existing replay comparison, and the proposed refusal index omits the original external message digest.
-
-**Evidence.** S68–73, 86–96, 114, 166. [Piece 24, lines 75–83 and 261](work/jobs/20261117-temel/stage-1/piece-24/SPEC.md#L75). [0020, lines 195 and 210–219](db/schema/0020-the-birth.sql#L195). [job_open, lines 112–155 and 192–194](db/functions/job_open.sql#L112).
-
-**Correction required.** Keep a code-step question as a pre-birth record, with its source identity and a deterministic continuation after allowance. Apply the same authority and commission checks when continuing. The alternative requires an explicit adaptation and a solution to the consumed commission in this stage. Merely renaming the choice is insufficient.
-
-Separately, define a canonical, field-labelled subject representation. Keep the original message digest and the screening digest distinct. Resolve repeated refused messages under the same source lock, including changed contents under the same key.
-
-### A11 — The future outward and inbound records cannot safely use the contract as written
-
-**Claim.** Pieces 27–29 can reuse the screen without losing subject identity or allowing work on changed content.
-
-**Verdict — REFUTED.**
-
-**Finding.**
-
-- S86 requires `job_id` to be empty exactly for a refusal. An outward refusal normally belongs to an existing job.
-- S94 applies its refusal uniqueness rule to **every** refusal. A future outward row with empty message fields can collide with another job's row under `NULLS NOT DISTINCT`.
-- S177 leaves open whether a job's allowance covers a later delivery. P559–560 already requires a new subject to be screened anew.
-- S184 says the matching step asks for an override. The specified function receives only texts and an ownership boolean. They cannot establish a source, request, ruling, exact subject or whether an exception has been used.
-- B100–101 sends the second message on an open deal directly to its desk. S179 names the birth response and attachments but gives no rule for changed subject matter arriving through that route.
-- Pictures and films are acknowledged at S178, yet no decision states what prevents absent text from becoming an affirmative pass.
-
-**Evidence.** P550–561, P982–995, B98–101, B578–600, S82–96, 164, 177–184.
-
-**Correction required.** Scope the present uniqueness and shape rules specifically to the birth assessment. Reserve the distinct outward subject identity for 27, with request, job, immutable version or content hash and policy snapshot. A fresh subject requires a fresh screen. The exact override is evaluated by the subject-owning door, leaving the matcher pure.
-
-Hand changed inbound contents to 28 and 33 explicitly. An unavailable representation of required content must have a named unresolved outcome. Its absence cannot constitute evidence of a match-free subject.
+| 1 | An ordinary signed-in account supplies the owner's identifier to a definer function. |
+| 2 | A service changes a ruling indirectly through its terms, predecessor or replacement key. |
+| 3 | The owner loses authority while a decision waits for a row lock. |
+| 4 | An empty list, a withdrawal or a ruling of the wrong scope is treated as permission. |
+| 5 | A caller invents the reading number or borrows one from another run. |
+| 6 | An allowance for one job becomes permission for another job or its delivery. |
+| 7 | A change of list erases an earlier refusal or extends an earlier allowance. |
+| 8 | A term alone rejects a denial, a quoted example or a request to remove something. |
+| 9 | A worker invents the grounds for refusal or supplies a fabricated quotation. |
+| 10 | The mark belongs to one ruling and the quotation or permission belongs to another. |
+| 11 | A common word, boilerplate or an unrelated field authenticates a false accusation. |
+| 12 | An order instructs its reader to pass it or to refuse it. |
+| 13 | A second clause reverses the meaning or raises another doubt hidden by a single hit. |
+| 14 | A multilingual order, attachment or truncated body never reaches the reader. |
+| 15 | The headline, sold terms or assumptions change the subject without changing what is checked. |
+| 16 | A caller bypasses the common birth door, or a type leaves out or demotes the screen. |
+| 17 | A late part bypasses the dependency, including after a screening is taken back. |
+| 18 | A claim or sweep trusts a candidate seen before obtaining the job lock. |
+| 19 | A dead engine, wrong service, wrong part or inactive agent submits a report. |
+| 20 | An earlier report lets a new run finish, or a worker finishes without reporting. |
+| 21 | A broken, lost, withdrawn or capped seat either lets work through or parks it without a signal. |
+| 22 | A ruling changes between the mark, reading, report, run end and dispatch. |
+| 23 | An allowance wakes work despite another question or a missing tool. |
+| 24 | A refusal races the end of a run and leaves work active on a cancelled job. |
+| 25 | A lost reply or exception undoes the refusal while its caller believes it stands. |
+| 26 | Two mailboxes share a source key, or a retry opens a second job. |
+| 27 | A refused deal stays reserved, or an active, used or merely waiting deal is returned. |
+| 28 | Two births acquire the same released deal, or a release unpins the wrong job. |
+| 29 | Locks on the deal, job, run, question, ruling and principal form a cycle. |
+| 30 | A nullable composite foreign key or three-valued check lets incomplete evidence stand. |
+| 31 | A worker writes or displaces an owner's desk answer, or the extra kind exceeds the minimum slice. |
+| 32 | A matched word escapes through questions, ruling text, source keys, events, errors, traces or fixtures. |
+| 33 | Changed delivery content inherits the order's pass or the client's approval. |
+| 34 | A hidden refusal cannot be found, challenged once, or connected to its exact source. |
 
 ---
 
-## 2.3 Corrections to make now
+# PART 2 — Audit
 
-These are class B findings. The requested read-only scope means the corrections below have not been applied.
+## 2.1 Does it do what was asked?
 
-### B1 — The eleventh desk kind needs more than a place in the slice
+**Only in part.**
 
-**Claim.** The named changes are sufficient for an `answer` entry.
+The owner's words of 2026-12-17 govern the decision. I read the full registered statements of 2026-10-26 and 2026-12-17, the exception decision of 2026-10-14, wishes §12 and E1's dictated amendment.
+
+The new instruction changes how an order is understood and which cases may be refused automatically. It leaves the ownership of the rulings intact.
+
+### BUILD §6, piece 25 — each requirement
+
+| Source | Requirement | Contract's answer | Verdict |
+|---|---|---|---|
+| B562 | Rulings written only through his door | S31–56, 99–100, 170, 188 | STANDS, subject to A8 |
+| B562 | Test rows until E1 | S6, 12–13, 168, 218 | STANDS |
+| B563 | One code function | S70–74, 108–115 | STANDS for matching |
+| B563 | Birth call | S57, 75–79, 104–108 | Named change. Birth checks coverage and establishes the mandatory reader. The actual mark is made for reading and reporting. |
+| B563 | Outward call by content hash | S210 | Handed to 27, incomplete under B7 |
+| B564 | Nothing starts or leaves unscreened | S104–117, 210 | REFUTED in part, A2, A3, A5 |
+| B564 | A hit refuses | S109–116 | Correctly changed by the owner's newer instruction. Insufficient quotation evidence under A1. |
+| B564 | Refusal records source and key | S83–100, through `job_births` | STANDS for order subjects |
+| B565 | A doubt stops and waits for him | S109–115, 121–131 | REFUTED, A4 |
+| B565 | Screening is first | S104–107 | STANDS for execution |
+| B565–566 | Matching brief case | S176, 181–184 | Present, incomplete |
+| B566 | Changed delivery after a passed brief | S210 | Explicitly 27's |
+| B566 | Doubt case | S181–186 | Present, incomplete |
+| B566–567 | Refusal shows ruling without matched words | S97, 184, 198, 215 | REFUTED, A6 |
+| B567–568 | Measure catches and wrong refusals before live reliance | S151–160, 216 | Old matcher and isolated reader measured. Combined mechanism remains UNVERIFIED. |
+| B581–582 | Understand the whole order, refuse only the plainest | S3–5, 109–116, 243–244 | REFUTED, A1–A4 |
+| B582 | Preserve tables, his doors, dependencies and waits | S17–20, 104–138 | Mostly preserved. Changes to the deal and screening records need the amendments below. |
+
+### PLAN §2 H — the halal paragraph, sentence by sentence
+
+| Source | Requirement | Disposition |
+|---|---|---|
+| P547–548 | Boundaries belong to him alone | S12–13, 31–56. STANDS within the runtime privilege boundary. |
+| P548–549 | His words and scope are recorded | S40–47. STANDS. |
+| P549–550 | First set comes from his wishes and is shown before live use | S218. Explicitly E1's. |
+| P550–551 | Screen at every entrance and exit | Birth is covered. Exit is 27's. Later messages are 28/29's. The precise subject separation remains incomplete. |
+| P551–552 | Publications, sent material, listings and pictures | S209–211. The no-text case is correctly handed to 26. The outward handoff needs to cover all effects expressly. |
+| P552–553 | Match his terms and nothing else | S61–74. STANDS for marks. Decision 5 was outside this re-audit. |
+| P553–554 | First screening part has a run | S104–108, 117. STANDS. |
+| P554–555 | A worker points at a ruling in force or raises doubt | S108–116. Mark, reading and scope checks are present. A1–A4 remain. |
+| P555–556 | Keep outcomes separate and record the subject's own source | S83–100. STANDS for orders. Stage 2's exception and later subjects need distinct identities. |
+| P556 | Refusal names the ruling and what matched | S95–100. The matched ruling and lowest term number are recoverable. The reason for selecting that passage is insufficient. |
+| P556–557 | No unsolicited refusal alert | S115. STANDS. |
+| P557 | Refusal list accessible to him | S215. Explicitly 35's, subject to A6. |
+| P557–558 | Overturn through the override door | S219. Correct stage, incomplete handoff under B8. |
+| P558 | Interpretation stops and comes to him | S109–115, 216. REFUTED, A4. |
+| P559 | An answer becomes a ruling only by his explicit act | S124 and separate `ruling_write`. STANDS. |
+| P559–560 | One subject's answer applies to that subject only | S77, 98, 124. STANDS between separate jobs. Incomplete within a job under A7 and B7. |
+| P560–561 | One exception, once, without changing the ruling | S219. Stage 2 owns execution. |
+| P561 | No model makes an Islamic ruling | S116. The distinction between making a rule and applying it is legitimate. The present evidence can still let the reader decide the outcome alone in substance. |
+| P561–563 | Protected lists and fixtures held separately, no matched words shown | S48, 97, 151, 168, 184, 198, 215. REFUTED, A6. |
+| P563–565 | Earlier worker limitation | Explicitly replaced by the newer instruction and lead's two-witness decision. |
+| P565–567 | Earlier term effects | Removed by S20, 50. Consistent with marks having no verdict. |
+| P567–568 | No birth on doubt, preserve deal | Explicitly changed by S75–79. The change works only with a complete deal-return and message-retry rule. |
+| P568 | His no stands through list changes | S77. STANDS for the original source key. |
+| P568–569 | His yes covers no later ruling | Missing. A2. |
+| P569 | Reject an overtaken question and tell him | Removed without an equivalent for a question overtaken by a ruling change. A2. |
+| P570 | No applicable ruling means no birth | S57, 176. STANDS at the birth's reading. |
+| P570 | Store matched terms by number | S96–97. STANDS for structured evidence. A6 concerns copies elsewhere. |
+| P571 | No switch bypasses the screen | Mandatory first part and dependency stand. The reader's input and report paths still need A3. |
+| P571–572 | Measure catches, false refusals and doubt rate | Isolated measurements exist. Combined end-to-end evaluation remains outstanding. |
+
+### BUILD §11 — every incoming row naming piece 25
+
+| Line | Debt | Verdict |
+|---:|---|---|
+| 867 | Return a refusal so it commits, read it from another session, prevent duplicate standing alerts | S115 and the answer key provide most of it. The exact post-commit retry is contradictory. A5. A second-session assertion must be explicit. |
+| 874 | `waits_on='ruling'`, resume condition and recorded refusal | S115, 130–131. The birth timing changes legitimately. The stale-answer condition is missing. |
+| 889 | Route the job before screening and open nothing else for work | S104–117 and the existing claim law. STANDS for execution. |
+| 902 | Distinct desk kind, no run, no replacement by a worker, outside forty, recalculate slice | S125–129. STANDS structurally. |
+| 922 | Step 9, all order fields, refusal as an answer, first class part, others dependent and unread | Step 9 and first-part structure survive. Reading all fields is incomplete. S107 expressly relaxes the prohibition on reading other parts' instructions. A3 and B4. |
+
+### BUILD §11 — piece 25's outgoing rows
+
+| Line | Recipient | Assessment |
+|---:|---|---|
+| 938 | 26 | Choice and no-text cases retained at S209. The waiting conflict is acknowledged. |
+| 939 | 27 | Hash and new subject retained. Changed key, release answer and precise run cardinality need explicit treatment. |
+| 940 | 28, 29 | New message and failure recovery named. The pending-correction race has no complete disposition. |
+| 941 | 30 | First seat role and instructions preserved. |
+| 942 | 31 | Improved by adding a refusal followed by a corrected order. |
+| 943 | 33 | Stalled screenings are named. Recovery after withdrawal and cap remains incomplete. |
+| 944 | 35 | Lists, questions and shortages retained. Overtaken questions and complete redaction need correction. |
+| 945 | 38, 39 | New reading and reporting protocol handed over. Missing guaranteed first terms, strict report shape and evidence of the actual reading. |
+| 946 | 40 | “A screening sends nothing back” remains. It does not resolve the mandatory result rule. |
+| 947 | E1 | Correctly retains the owner's review and sign-in, now including `refuses`. |
+| 948 | Stage 2 | One warning and one subject retained. Reuse of the released deal creates an additional conflict. |
+| 949 | Trading office | Measurement and later optimization correctly deferred. |
+| 950 | Erasure | S221 names `about`, `quote`, `words` and the desk copy. Source key remains with the birth, already assigned by B935. |
+
+---
+
+## 2.2 Class A — blocking findings
+
+### A1. A quotation can prove nothing and still cancel an honest order
+
+**Claim** — A refusal requires a term and the sentence asking for the thing covered by that very ruling.
 
 **Verdict — REFUTED.**
 
-**Finding.** A literal addition to `fn_desk_write` and `desk_read` leaves the new entry rejected by standing checks or unprotected against a second initial line.
+**Finding**
 
-**Evidence.** [0018, lines 33–72](db/schema/0018-the-desk.sql#L33), [0020, lines 276–301](db/schema/0020-the-birth.sql#L276), [fn_desk_write, lines 29–49 and 168–185](db/functions/fn_desk_write.sql#L29).
+S112 asks whether the quotation's normalized form occurs in *any* text of the order. S114 separately asks whether a term of the nominated ruling occurs *anywhere* in the order.
 
-**Correction required.** Name the changes to `desk_entries_kind_check`, `desk_entries_run_check`, `desk_entries_body_check`, `desk_reads_shape_check`, the unique initial-answer index, the no-run writer, the single-line check, the `desk_headlines` section list and its `all` path. Keep the public `desk_write` rejection and existing protections against cross-kind replacement and closure.
+Consider a ruling marked `refuses=true` with the invented term `zorblat`.
 
-### B2 — The full answer is not guaranteed to reach every worker
+The order says:
 
-**Claim.** D14's complete answer is always shown in every slice.
+> We carry no zorblat. Please design our new catalogue.
+
+The worker submits:
+
+- `answer = refuse`
+- `ruling = r-one`
+- `about = The order asks for the excluded service`
+- `quote = catalogue`
+
+Both database tests succeed. No one has previously allowed the job. No other part has run. The job is cancelled and its deal returned.
+
+Even requiring the term in the quotation would leave this case:
+
+> Do not promote zorblat.
+
+The worker quotes `promote zorblat`, omitting the controlling words.
+
+A further case is a mark in a caller-generated headline and an unrelated quotation from a budget assumption.
+
+**Evidence**
+
+- S5 requires “the sentence that asks for it”.
+- S76 includes the headline, words, sold terms, budget and assumptions.
+- S112 permits normalized occurrence in any of those texts.
+- S114 requires the mark somewhere in the order.
+- S182 deliberately accepts quotations whose characters differ from the original.
+- `lists/reader/reader.txt:7` instead requires copying the requesting words “letter for letter”.
+
+The stored quotation has no field identity, original position or surrounding context. Normalized equivalence also permits the stored quotation to contain characters the giver never supplied.
+
+**Impact** — A worker can turn an incidental mention into a hidden refusal. The second witness does not corroborate the proposition being refused.
+
+**Correction required**
+
+1. Identify the source field and exact original passage used as evidence.
+2. Recover the quotation from the immutable source rather than retaining arbitrary reader-supplied text as the quotation.
+3. Require the passage to substantiate the nominated ruling's own mark, preserving the surrounding clause and its controlling context.
+4. Distinguish giver-authored and signed content from holding-generated descriptions and assumptions.
+5. Where the required evidence cannot be established, ask him.
+
+The database can establish provenance and lexical correspondence. It cannot prove the meaning of arbitrary human language. The contract must state that remaining limitation honestly.
+
+### A2. A later ruling can be bypassed through an earlier report or allowance
+
+**Claim** — An allowance covers what he was asked and no ruling that came afterwards.
 
 **Verdict — REFUTED.**
 
-**Finding.** The protected heading calculation is right.
+**Finding**
 
-| Calculation | Result |
+A valid sequence under READ COMMITTED:
+
+1. The worker reads ruling number 10.
+2. The worker reports a doubt at 10.
+3. The run ends `done`. The job waits on `ruling`.
+4. The owner writes ruling 11, which reaches the job and changes how its order must be treated.
+5. He answers the older question.
+6. `needs_sweep` resumes the job because every stored question is allowed.
+7. Production is claimed without ruling 11 ever being considered.
+
+The same problem exists between an accepted `clear` report and `run_end`, between an allowance and a later sweep, and between completion of the screening and first production claim.
+
+Withdrawal of the last reaching ruling is the strongest counterexample. An already reported job can start production while a new job on the same list would be refused at birth.
+
+**Evidence**
+
+- P568–569 expressly preserves the limit on an allowance and rejects overtaken questions.
+- S110 checks the current number only at report time.
+- S117 requires a report from the latest run, with no freshness condition.
+- S121–124 contain no ruling-version check.
+- S130–131 test allowances and tools.
+- `job_transition.sql:57–63` and `needs_sweep.sql:23–65` contain only the aggregate allowance test.
+- `part_transition.sql:78–84` checks existence of that run's report.
+- `run_claim.sql:42–58,88–104` has no ruling condition.
+
+**Impact** — A job can enter production under rules that the screen never applied. The owner's old answer acquires an effect he did not give it.
+
+**Correction required**
+
+Define the final point at which the order may enter production and the effect of changes before that point. A changed applicable reading must cause reconsideration before that release.
+
+Specify together:
+
+- how an overtaken question is recognized and displayed;
+- which earlier questions cease to govern the current wait;
+- how a fresh screening becomes claimable;
+- how a refusal remains final for its original source;
+- which snapshot decides that a report is current;
+- how a later change is handled after production has already begun.
+
+A check that merely rejects the old answer will strand the job. The replacement path belongs in the same decision.
+
+### A3. The contract does not guarantee that the reported order was read whole
+
+**Claim** — The worker reads the exact order that the code marked, under the reading number it reports.
+
+**Verdict — REFUTED.**
+
+**Finding**
+
+There are three separate problems.
+
+**First**, `fn_order_texts` uses the first brief and first terms. The standing desk supplies their latest editions.
+
+**Second**, the assembler handoff opens a withheld answer, brief or card. It omits the terms. A long specification, card and escaped assumptions can leave the terms body outside a 20,000-character slice.
+
+**Third**, the reading number is global. It establishes a version of the list. It does not establish that this run read it.
+
+An engine session can claim two screening runs, read the rulings for one, and call `screen_report` for the other with the same global maximum. There is no reading record, challenge or other binding in the contract.
+
+A worker could therefore receive a truncated or different subject while the database marks the original whole subject.
+
+**Evidence**
+
+- S76, 108–110, 129, 216.
+- P24:138–141 distinguishes the original words, caller's headline and holding terms.
+- P24:270 explicitly requires withheld terms to be opened for the master.
+- `desk_read.sql:74–89` takes the latest editions.
+- `desk_read.sql:202–225` permits bodies to be withheld.
+- `rulings_read.sql:46–53` returns the number without persisting a reading.
+- P21:157–158 assigns isolation of runners sharing the same login to piece 39.
+
+**Impact** — A forbidden request can pass because the worker did not see the part containing it. A lawful one can be refused from context the worker was never handed.
+
+**Correction required**
+
+Give the screening runner one canonical representation of the original order, including all fields of decision 7, their provenance and their boundaries. Require it to be opened whole or to stop with an explicit incomplete-input outcome.
+
+Bind the runner's report to its own successful reading and immutable subject. If the binding is deliberately held in 38/39 rather than the database, remove the claim that SQL itself makes a report without a reading impossible. Give 38/39 a planted wrong-run and wrong-subject case.
+
+### A4. A worker can clear a doubtful order, and malformed disagreement can strand it
+
+**Claim** — Only the very plain cases are refused, and the remaining doubtful cases reach him.
+
+**Verdict — REFUTED.**
+
+**Finding**
+
+The following is sufficient to pass a marked order:
+
+```text
+answer     clear
+ruling     NULL
+about      .
+quote      NULL
+```
+
+The period is a visible headline under the specified rules. The database does not establish that it explains anything.
+
+A worker may have been induced by the order to report `clear`. The same outcome is possible following an ordinary misunderstanding.
+
+Conversely, when a reader reports `refuse` against a ruling whose `refuses` is false, S112 raises `screen.not_refusable`. A doubtful case has reached the reader, but no question reaches the owner. Repeated failure can become `broken` and reach the cap.
+
+S42 says a ruling with `refuses=false` is “always asked”. S47 allows conditional rulings. S111 permits clearing any mark with a line. These rules do not determine the same outcome for a condition that is present, absent or unresolved.
+
+**Evidence from the supplied trial**
+
+I independently counted the reader responses, preserving the protected words inside the source material.
+
+| Expected outcome | Opus clear | Opus doubt | Opus refuse | Sonnet clear | Sonnet doubt | Sonnet refuse |
+|---|---:|---:|---:|---:|---:|---:|
+| Pass, 67 | 65 | 2 | 0 | 64 | 3 | 0 |
+| Ask, 12 | **2** | 10 | 0 | **2** | 9 | **1** |
+| Refuse, 40 | 0 | 1 | 39 | 0 | 1 | 39 |
+
+Both models cleared the same two orders labelled for the owner's consideration, orders 20 and 48 in `orders.json`. They are different languages. One reader also refused order 115, labelled for consideration.
+
+These are trial expectations, not his rulings. In particular, the draft list's reach and the reader's presentation of the relevant ruling must be reconciled before drawing a policy conclusion.
+
+**Impact** — The statement that no model judged a clearly forbidden example as clear is accurate for this trial. It does not demonstrate that doubtful cases reliably reach him.
+
+**Correction required**
+
+Give decision 11 an explicit disposition for each of the following:
+
+- an incidental mention explained in the whole order;
+- an applicable condition that is demonstrably fulfilled;
+- an unresolved condition;
+- an applicable matter that he requires to be asked;
+- conflicting parts of an order;
+- an invalid refusal against a non-refusable ruling;
+- an incomplete or unreliable reading.
+
+Preserve the intended passage of honest denials. A genuine unresolved disagreement must become a question through a bounded recovery path. It must not be silently converted into permission or exhausted as an ordinary seat malfunction.
+
+Add the observed misses and adversarial instructions to the combined trial.
+
+### A5. A committed refusal cannot be replayed as promised
+
+**Claim** — The same report returns the original answer after a lost reply, including a refusal that ended the job.
+
+**Verdict — REFUTED.**
+
+**Finding**
+
+1. `screen_report` records `refused`.
+2. It moves the job to `cancelled`.
+3. The transaction commits.
+4. The caller loses the response.
+5. The same still-open run repeats exactly the same arguments.
+6. Decision 11 first applies the order of decision 10.
+7. `fn_run_may_act` sees the cancelled job and raises `run.job_ended`.
+
+The replay comparison is never reached. After the run ends, `run.not_current` is reached instead.
+
+**Evidence**
+
+- S109–110 puts the earlier-report test after `screen.other_part`.
+- S115 cancels the job in the report transaction.
+- S183 expressly asks for a repeat after that refusal.
+- `fn_run_may_act.sql:30–50` refuses ended jobs.
+- `screen_report.sql:42–67` establishes the existing order.
+- P21:159–167 establishes the current-run rule.
+
+**Impact** — The caller cannot distinguish a committed refusal whose response was lost from an act that was never accepted. This compromises reliable reporting and deal recovery.
+
+**Correction required**
+
+Separate recovery of an already committed report from permission to perform a new act.
+
+Under the same opener and job/run binding, establish whether a report already stands and whether every original argument matches. Return that result without a new write. A changed report remains refused. Apply the full current-run test to every new report.
+
+State the behavior after the run has ended. A dedicated read-only receipt lookup is also a valid implementation.
+
+### A6. Protected words escape the promised boundary
+
+**Claim** — Outside the list and original order, the matched phrase appears in no record or message of the mechanism.
+
+**Verdict — REFUTED.**
+
+**Finding**
+
+The contract itself supplies incompatible requirements.
+
+- S97 says the marked words appear in no column, event, answer or message.
+- S184 extends this to every row outside the stated exceptions.
+- S198 says the worker's line, the owner's words, and even `key` and `covers` may contain them.
+- S126 copies the worker's line and ruling keys to every worker's desk answer.
+- S215 requires the owner's screens to show the worker's explanation.
+
+The secret detector does not implement a protected-word filter.
+
+The isolated reader trial demonstrates the path. I compared the saved explanation field with applicable draft terms of at least four characters, requiring the identical literal phrase to occur as a whole sequence in both the order and explanation.
+
+| Saved reader | Explanations containing such an identical phrase |
 |---|---:|
-| Single protected rows including `answer` | 7 |
-| Decisions | 40 |
-| Protected check notes | 22 |
-| Total protected rows | 69 |
-| Maximum heading cost | 19,320 |
-| Available at minimum budget | 19,400 |
-| Maximum cost of seven omission notices | 560 |
+| Opus | 12 |
+| Sonnet | 12 |
 
-The body has a different rule. Forty decision headings and twenty-two check headings of maximum length consume 17,360 characters. Even allowing only 80 characters for each of the other seven rows leaves at most 1,480 for bodies. Two permitted 1,000-character answers already exceed that, before JSON, the worker's question or ruling references.
+These counts use conservative literal matching and draft data. They do not purport to be PostgreSQL matcher results.
 
-The JSON list also grows with every answer and is copied into every subsequent answer.
+The trial also saves raw model answers at `run_reader.py:50–53` and can print the last part of failed output at lines 55–57.
 
-**Evidence.** S117–119, 158. [desk_read, lines 180–220](db/functions/desk_read.sql#L180). Piece 22 D11 explicitly allows a protected row to lose its body. Piece 24 D7 gives card and terms a recovery through 38.
+**Evidence**
 
-**Correction required.** Guarantee the current answer's presence by heading and number. Require 38 to open the full answer whenever `whole=false`, before the worker relies on it. Specify how historical answers are bounded or retrieved and how a worker handles replacement after assembly. Preserve the existing automatic recovery of a missing card or terms body.
+S48, 56, 97, 100, 108, 110, 126, 135, 168, 184, 198, 215–216. P561–563, wishes §12. `fn_answers.sql:24–29`. `fn_looks_secret.sql:31–52`.
 
-### B3 — The promise about matched words is wider than its protection
+**Impact** — The owner's list of refusals or doubts can repeat precisely the words it is meant to conceal. Restricting the structured mark column does not prevent the explanation or quotation from exposing them.
 
-**Claim.** A protected phrase cannot appear in a record or message the owner can encounter.
+**Correction required**
 
-**Verdict — REFUTED.**
+Decide the permitted raw-storage exceptions explicitly. Keep the protected source and internal evidence separate from anything the owner can read.
 
-**Finding.** The term number is a good way to keep match evidence. It does not protect the other channels.
+Specify one protected display operation covering:
 
-An invented phrase accepted as a slug can also be the ruling key. S50 copies that key into an event. S125 copies ruling keys into more events. `covers` can contain the same phrase. `about` can quote the brief, and D14 puts that text in a desk entry headed as the owner's answer. `source_key` is arbitrary outside text and may itself contain sensitive words.
+- quotations and original text;
+- headlines, assumptions and sources;
+- worker explanations and owner-answer copies;
+- ruling keys and ruling descriptions;
+- event details, failures, notifications and diagnostic output;
+- exports and later historical displays.
 
-The blind contract also contains real list examples at S44 and S58–59. I have deliberately not repeated them.
+The operation must still work when a term has since been replaced or withdrawn. Do not grant the general screen direct access to the term table.
 
-**Evidence.** S33, 42–50, 88–96, 103–106, 117, 125, 143, 151, 168, 181. The owner's wishes §12 reserve the protected vocabulary to the protection's own lists. Piece 19 D12 excludes human and model content from immutable event payloads.
+Use invented canaries for automated leakage cases. Preserve the existing prohibition on real protected words in test records.
 
-**Correction required.** Use opaque ruling identifiers and numeric counts in events. Treat every human-readable field as independently capable of disclosure. Provide 35 with a safe display representation and a closed list of permitted fields. Keep source material and evidence in their correct protected stores. Remove real list examples from the contract and general fixtures. Include copied answer bodies in the later erasure inventory.
+### A7. The deal can be returned after work has already consumed it, and a corrected message can be lost
 
-### B4 — A ruling key is not enough to distinguish two questions
-
-**Claim.** `screen.answered_already` prevents unnecessary repeated questions without losing a real doubt.
+**Claim** — A refusal frees exactly the unused deal for a corrected order.
 
 **Verdict — REFUTED.**
 
-**Finding.** A job can raise two materially different questions under the same ruling version. A job-wide lookup by ruling version rejects the second. Conversely, an unkeyed doubt can be raised repeatedly by successive runs with no equivalent identity check.
+**Finding 1 — work already performed**
 
-**Evidence.** S104–107, 115–117, 156–158. P559–560 scopes a decision to its subject.
+1. A screening passes.
+2. Another part obtains a run.
+3. The work is returned or repaired, permitting the screening to be taken back under the standing dependency rules.
+4. The new reader reports `refuse`.
+5. S114 correctly converts that refusal into `asked` because another part had a run.
+6. The owner answers no.
+7. S123 cancels the job and frees the deal.
+8. S78 permits a new job on that same deal.
 
-**Correction required.** Define the question's scope and stable evidence identity. Bind an allowance to that question and subject. Refuse an exact repeated question or reuse its recorded answer. Preserve a new doubt under the same ruling. Test both keyed and unkeyed cases.
+The condition protecting work already performed applies only to the automatic refusal. It disappears when the owner answers a question.
 
-### B5 — Resume and alert conditions need both sides of the lock
+A running part might already have produced an artifact, used paid resources or performed an authorized intermediate outward act. A decision about the order does not necessarily authorize a second consumption of its commission.
 
-**Claim.** The new sweep resumes only an answered wait and cannot lose a newly missing tool.
+**Finding 2 — correction in flight**
 
-**Verdict — REFUTED as a complete contract.**
+1. A legitimate corrected message arrives while the first refusal is uncommitted.
+2. Its birth sees the original deal as taken.
+3. The first refusal commits.
+4. S138 says the corrected message is asked again.
+5. S211 lists retries for `birth.no_rulings` and `birth.no_screening`, without this one.
+6. P24:264 limits retries and B100–101 sends a second message on a deal to its open job.
 
-**Finding.** D15 gives the intended condition but leaves the two sweep predicates and the edge between answer and sweep unspecified.
+The corrected message may remain attached to the now-cancelled job or remain refused for ever.
 
-1. The owner allows the question while the tool is present.
-2. The tool is withdrawn before the next sweep.
-3. The job remains waiting on `ruling`, although all its questions are answered.
-4. The old needs sweep handles ordinary need waits. Unless the new branch explicitly handles this state, the tool shortage can remain without the promised alert.
+**Evidence**
 
-A private caller can also ask to enter a `ruling` wait without an open question. D15 prevents a resume when no question exists, leaving that job without an exit. Historical answers alone must not justify a newly invented wait.
+S78, 114, 123, 138, 177, 195–197, 211. P24:81, 110–118, 264. B100–101 and B924.
 
-**Evidence.** S116, 120–121. [needs_sweep, lines 22–54](db/functions/needs_sweep.sql#L22). B852, B859 and B860.
+**Impact** — The same signed deal can authorize two substantive jobs, or an honest customer's correction can disappear despite the deal becoming free.
 
-**Correction required.** State the candidate condition and the repeated post-lock condition. Enter a ruling wait only for an outstanding question belonging to that job. Require all applicable questions to be answered and allowed. Handle a need discovered after allowance with one deduplicated alert and a retriable resume. Preserve the separation of `choice`, `approval` and `release`.
+**Correction required**
 
-### B6 — The run named by the completion guard needs to be the actual ending run
+Define one release predicate shared by the birth, the screen and later intake. It must state whether work already performed still permits reuse and how any separate authorization for reuse is recorded.
 
-**Claim.** A row in `screenings` for the supplied run is sufficient proof of completed screening.
+Give the inbound record a durable disposition for a correction received during an unresolved screening. Reconsider that exact source and its original deal after resolution, with an explicit test for both commit and rollback. Never let a later unrelated deal absorb it.
 
-**Verdict — REFUTED as stated.**
+### A8. The owner's authority can change during an implicit foreign-key wait
 
-**Finding.** S108 says that the named run must have a row. The standing law verifies the opening run when entering `working`. When leaving, it verifies that the part has no open run. It does not independently establish that an arbitrary supplied run is the latest run of the same part with the right outcome.
+**Claim** — Taking the question and job locks, followed by a fresh owner check, guarantees that a revoked sign-in cannot write an answer while waiting.
 
-The ordinary `fn_run_over` path supplies the right run. An internal caller passing an old run with a report must still fail.
+**Verdict — UNVERIFIED. The contract does not establish the guarantee.**
 
-**Evidence.** [part_transition, lines 59–72](db/functions/part_transition.sql#L59), [fn_run_over, lines 62–95](db/functions/fn_run_over.sql#L62). S154 already asks for another run's report to fail.
+**Finding**
 
-**Correction required.** State the exact predicate over the same job, part, actual ending run, screening kind and report. Include an earlier run of the **same** part that reported and broke. A report on a different job is a separate case.
+`screen_decide` takes the question and job rows. It rechecks the owner through an ordinary reading. Its subsequent insert has a foreign key from `decided_by` to `os.principals`.
 
-### B7 — Several §5 assertions cannot establish what they claim
+A concurrent update of the unique `sign_in` column may hold the principal row at a strength that blocks the foreign key's key-share check.
 
-**Claim.** The cases give the test writer an unambiguous red and green result.
+The critical order is:
 
-**Verdict — REFUTED.**
+1. Session A updates the owner's sign-in and keeps the transaction open.
+2. Session B reads the earlier committed sign-in.
+3. Session B obtains the question and job locks.
+4. Session B's second ordinary reading still sees the earlier sign-in.
+5. Its answer insert reaches the principal foreign key and waits.
+6. Session A commits.
+7. The principal's identifier still exists. The foreign key can succeed even though the sign-in was removed.
 
-**Finding.**
+The owner check preceding the insert cannot resolve that interleaving by itself.
 
-- S151 demands that no row in any table hold the matched phrase. The ruling term itself necessarily holds it. A signed deal may already hold it.
-- S158 expects `cancelled`, “the open run over”. The proposed answer door invokes no operation that ends an open run.
-- S158 asks for a resume after his refusal. Once cancelled, the status pair is already illegal. That case alone cannot prove the unresolved-ruling guard.
-- S154's “another run's report” is insufficient if tested only against a different part. The last-run defect requires a previous run of the same part.
-- S160's textual test that the matching call precedes the first insert passes a call hidden behind an always-false branch or one made only on one road.
+**Evidence**
 
-**Evidence.** S143–160, [job_transition, lines 39–47](db/functions/job_transition.sql#L39), [fn_run_over, lines 54–69](db/functions/fn_run_over.sql#L54).
+S43, 98, 121–123, 138, 186. C291–294 requires another check “after its last wait”. Schema 0008:15 makes `sign_in` unique. Schema 0020:126–128 leaves it changeable. `screen_decide.sql:41–56,88–99` demonstrates the standing lock arrangement.
 
-**Correction required.** Separate permitted original storage from forbidden propagation. Test cancellation immediately and run cleanup after the responsible sweep. Plant independent controls that bypass the screen on each birth road, omit a dependency and suppress a real refusal record. Include the committed second-session observation of B852.
+**Correction required**
 
-### B8 — The matching result and replay representation are underspecified
+On the decision path, lock the acting principal at a consistent point before the final authorization check and keep it through the write. Preserve the common lock order. Recheck the same actor after every required wait.
 
-**Claim.** Independent implementations produce the same result and evidence.
-
-**Verdict — REFUTED.**
-
-**Finding.** D3, D5–6 and D8 leave the following observable choices open.
-
-- NULL arrays versus zero-length arrays, NULL members and nonstandard array bounds.
-- The initial version when no prior key exists and the base after withdrawal.
-- A second withdrawal with no intervening reactivation.
-- The return for `fn_screen_form(NULL)`.
-- Leading and trailing separator runs and normalized forms with no letters or digits.
-- Ordering by key under the database collation versus byte order.
-- Whether `terms` selects the lowest term of the **winning effect** or the lowest of every effect that matched.
-- Empty `rulings` and `terms` results, and `ruling_at` with no historical rows.
-- The exact bytes hashed by “the JSON list”, including the serialization and UTF-8 conversion.
-
-For example, term 1 asks and term 2 refuses. Recording term 1 against a refusal supplies the wrong evidence.
-
-**Evidence.** S46–49, 55–64, 89–96. Piece 24 D7 already distinguishes the text produced by `json_build_object` from the different representation produced by `jsonb`.
-
-**Correction required.** Publish one exact return and replay contract. Require null-safe shape checks and a deterministic sort. Select the lowest matching term number of the winning effect in each winning ruling. Specify one canonical byte representation and include hand-calculated expected examples.
-
-### B9 — The handoffs for installation, the story and future answers are incomplete
-
-**Claim.** §7 names everything later pieces need to preserve the mechanism.
-
-**Verdict — REFUTED.**
-
-**Finding.** S183 assigns entry of the real lists to the owner's sign-in. P1454–1457 and C105, 284 describe a versioned installation seed for policy. This needs one reconciled installation method so no future seed becomes a second authority.
-
-Piece 31 is missing from §7 despite the story depending on the new first run and its result. Pieces 26 and 27 are told to reuse a desk JSON body shaped only for a screening answer. It has no discriminator for a choice or release, no subject identifier and no version identifier.
-
-**Evidence.** S117–119, 173–186, B570–585, B608–612, P1454–1457, C103–105.
-
-**Correction required.** Keep the stage-1 chain empty of real rulings. Name the later installation adaptation and retained evidence of his authorisation. Give 31 the mandatory screening steps and no-bypass assertions. Define a typed representation for future desk answers or reserve the extension explicitly. Keep the actual choice, release and assessment as distinct records.
+The exact concurrency trial appears in §2.9 below.
 
 ---
 
-## 2.4 Claims that survived attempted refutation
+## 2.3 Class B — corrections required in this pass
 
-These are positive conclusions. They require no additional mechanism beyond the stated corrections.
+### B1. The measured reader protocol is incompatible with the proposed SQL input
 
-| Claim | Verdict | Evidence and consequence |
+**Claim** — The recorded reader results demonstrate that the worker can produce reports acceptable to decision 11.
+
+**Verdict — REFUTED.**
+
+**Finding and evidence**
+
+The JSON schema at `lists/reader/run_reader.py:19–29` requires four properties but does not enforce the relationship between the decision and the other properties.
+
+The contract requires `clear` to have neither a ruling nor a quotation.
+
+| Measured condition | Opus | Sonnet |
+|---|---:|---:|
+| Recorded responses | 119 | 119 |
+| Correct outcome labels | 114 | 112 |
+| `clear` with a non-null ruling | **19** | 0 |
+| `clear` with a non-null quotation | **4** | 0 |
+| Correctly labelled clear responses rejected by the proposed shape | **18** | 0 |
+| Refusal quotation absent as an exact substring | 0 | 1 |
+
+One of the four non-null quotations is an empty string. S26 explicitly distinguishes that from NULL.
+
+The draft list used for the earlier matcher contains 18 rulings. The reader prompt contains 19, including an additional refusable key. The two experiments did not exercise an identical ruling set.
+
+**Correction required** — Validate the actual six-argument report protocol in the reader trial. Record malformed outputs, retries, downgrades, database results and final dispositions separately. Report end-to-end results over one stated list version.
+
+### B2. Replay and duplicate-question comparison now have multiple ruling rows
+
+**Claim** — The old comparison can recognize the original report and an already answered question after all marks are retained.
+
+**Verdict — REFUTED.**
+
+**Finding and evidence**
+
+`screen_report.sql:64–69,95–100` joins all `screening_rulings` rows. The new S96 permits several marked rows, with at most one named row.
+
+A report with marks A and B but naming B can encounter A first. A clear report can have links although the worker named no ruling. A doubt with no nominated ruling can nevertheless have several marks.
+
+The previous comparison either reads an arbitrary linked key or fails to recognize the absence of a nomination.
+
+**Correction required** — Compare the uniquely `named` link alone. Use null-safe comparisons for `about`, quotation and nomination. Preserve the distinction between an original `doubt` and a `refuse` downgraded to `asked`. Test several marks with and without a nominated key.
+
+### B3. An answered question can be asked again through the refusal branch
+
+**Claim** — An allowance prevents the worker from repeatedly returning the same question.
+
+**Verdict — REFUTED.**
+
+**Finding and evidence**
+
+S113 applies `screen.answered_already` only to `doubt`. S114 converts `refuse` into `asked` after an allowance.
+
+A repeated screening can therefore submit the same issue as a refusal, have it downgraded, and create another question. An ordinary repeated doubt receives an error instead. S200 also claims the worker can no longer ask what it notices after an allowance, while S183 explicitly requires another question under the same ruling.
+
+**Correction required** — Apply the duplicate-question rule to every effective `asked` outcome. Specify what a replacement run does with an existing allowance, what constitutes genuinely new evidence, and how it can complete without asking the same question repeatedly.
+
+### B4. The named reading of “no other part is read” weakens the earlier contract
+
+**Claim** — Allowing the screening worker to read every other part's instructions is harmless.
+
+**Verdict — REFUTED.**
+
+**Finding and evidence**
+
+P24:261 and B922 say that none of the other parts can be “ready, taken or read by a worker before it is done”.
+
+S107 permits the screening worker to read the whole desk because it “can do nothing with them”.
+
+That worker can cancel the job. Its decision is consequential. Another part's specifications, a replacement brief, a previous desk answer or client memory can influence how it interprets the original order.
+
+`desk_headlines.sql:88–96` exposes the `all` section. `desk_open.sql:46–70` opens entries except another part's handover for a check.
+
+**Correction required** — Give the reader an explicit allowed input set and enforce it at 38/39. If the underlying desk remains readable by the trusted service, distinguish that service privilege from what the model can request or receive. Test another part's instructions containing a conflicting instruction.
+
+### B5. The screening has no result that the quality gate can accept
+
+**Claim** — The screening can complete under piece 40's existing quality-gate requirement.
+
+**Verdict — REFUTED.**
+
+**Finding and evidence**
+
+- S128 says the screening makes no result.
+- S216 gives its seat only `screen_report` as a changing tool.
+- S217 says it sends nothing back.
+- B691–698 and P22:536 require the current run's result before `done`.
+
+An implementation following the latter literally refuses every screening completion, including an ordinary pass.
+
+**Correction required** — Hand piece 40 an explicit rule that the current run's committed screening report constitutes the screening part's completion evidence. Specify `passed`, `asked`, `refused`, `broken` and lost-run behavior separately. A general exemption for check parts would be too broad.
+
+### B6. The repeated-deal lookup cannot retain its standing query
+
+**Claim** — Changing the unique key and adding `turn` is sufficient to implement multiple rejected births.
+
+**Verdict — REFUTED.**
+
+**Finding and evidence**
+
+At `job_open.sql:161–179`, the commission lookup uses:
+
+```sql
+left join os.job_births b on b.deal_id = d.id
+```
+
+and `INTO STRICT facts`.
+
+After two earlier births on a deal, that query returns two rows. A third birth fails with `P0003`, regardless of whether both earlier jobs were properly refused.
+
+S78 requires inspection of **every** earlier birth. S177 expects turn 3.
+
+**Correction required** — Replace the one-row join with an aggregate or `EXISTS` query in the fresh commission reading under the deal lock. Compute the next turn and test every predecessor together. Require a positive turn exactly when a deal exists. Keep the source-key uniqueness unchanged.
+
+### B7. Later subjects cannot safely share the present job-wide questions
+
+**Claim** — Pieces 27–29 can add their subjects without breaking the order's existing meaning.
+
+**Verdict — REFUTED.**
+
+**Finding and evidence**
+
+S90 has one report per run. S113–114, S123, S126 and S130–131 reason over the whole job.
+
+S210–211 introduce additional subjects, whose refusal must leave the job in existence.
+
+Examples of the resulting conflicts:
+
+- A denied delivery permanently defeats the job-wide `bool_and` on allowances.
+- A delivery's refusal later releases a deal when the job is cancelled for an unrelated reason.
+- An allowance for a later message is counted as an allowance of the original order.
+- Two contents examined by one run violate `screenings_run_key`.
+- The current `screen_decide` always cancels on no.
+
+B939 explicitly named `screenings_run_key`, the release as an answer and changes to `screen_decide`. The new handoff omits part of that precision.
+
+**Correction required** — State the subject boundary of every current query. Hand 27–29 an explicit amendment list covering the report key, subject identity, content hash, scoped questions, decision effects, desk presentation and release predicate. These later functions need not be built now.
+
+### B8. The stage-2 exception can collide with a released deal
+
+**Claim** — The recorded source and warning are enough for the future one-time exception.
+
+**Verdict — REFUTED.**
+
+**Finding and evidence**
+
+The first order is refused. A corrected order then obtains turn 2. The owner later overturns the first refusal.
+
+S219 does not determine what happens to the active or completed turn 2. S77 returns the first cancelled job on replay. The existing job law has no transition out of cancellation.
+
+P505–509 requires a one-subject exception. It does not authorize two jobs against one commission.
+
+**Correction required** — Name the exception's target as the exact refusal or owner decision, its subject and deal turn. Require stage 2 to serialize its decision against the deal and handle a later occupying turn explicitly. Preserve the earlier refusal and warning as history.
+
+### B9. A newly visible `passed` record sends no look
+
+**Claim** — The new list of marked clear orders follows the foundation's live-update discipline.
+
+**Verdict — REFUTED.**
+
+**Finding and evidence**
+
+S115 says `passed` writes the row alone. S215 adds a separate list of marked orders found clear. P870–874 requires every relevant write to notify its job's channel. P19:179–183 provides `fn_look` for writes without events.
+
+A report can commit and its seat subsequently hang. The later run-end event is then no substitute for the notification of the report itself.
+
+**Correction required** — Send the ordinary content-free job look for a committed pass that changes the read surface. Retain the absence of a refusal alert and avoid exposing any content.
+
+### B10. Several contract checks and test outcomes remain insufficiently precise
+
+**Claim** — Two independent writers can implement the same checks, errors and cases from §2 and §5.
+
+**Verdict — REFUTED.**
+
+**Finding and evidence**
+
+The following details remain open or conflicting:
+
+- S38 allows an unbounded nonnegative integer base in prose. `base + 1` overflows at the maximum `int4`. The standing writer expressly limits it at `ruling_write.sql:23`.
+- S72 returns UUIDs described as ordered “by key”. State explicitly that they are ruling IDs, ordered by the key's byte order.
+- S73 needs an explicit rule for a one-dimensional array whose lower bound is not one.
+- S91's “empty only where passed” must allow a reason on a marked pass.
+- S109–112 must state the required non-null reading argument, all field limits, null checks and error precedence.
+- S179's “its need twice is once” conflicts with P24:160 and `fn_part_open.sql:42–48` if it means two entries in the caller's own list.
+- S177's “an order from inside has no turn” must distinguish the owner's client order with a deal from the company's own order without one.
+- S126 says “newest first” without naming the clock-independent ordering column.
+- S188 inherits the general test obligations without specifying the new concurrency and replay assertions.
+
+**Correction required** — Specify the exact shapes and expected errors. Distinguish duplicate caller input from the automatic addition of an already supplied screen dependency. Order answers by the screening's identity number, with an explicit rule for their relation to the original question.
+
+---
+
+## 2.4 Class C — older conditions, named only
+
+These precede the proposed decision change.
+
+| ID | Claim and verdict | Evidence and correction owner |
 |---|---|---|
-| A signed-in stranger cannot rule merely by being signed in | STANDS AFTER ATTEMPTED REFUTATION | `fn_is_ceo()` is an explicit existence check. `fn_actor()` binds the sign-in through the existing platform session rules. Both proposed owner doors invoke the check first |
-| A service cannot become the owner by setting a JWT claim | STANDS AFTER ATTEMPTED REFUTATION | `fn_actor.sql:23–44` distinguishes the platform's sessions from service logins through `session_user` |
-| The ruling version chain can prevent a branch or missing predecessor | STANDS AFTER ATTEMPTED REFUTATION | The proposed `(key,version)` unique and `(key,before)` reference work with a nonnegative base and `version=base+1`. The first empty predecessor is intentional |
-| A withdrawal must suppress the previous version | STANDS AFTER ATTEMPTED REFUTATION | D1 chooses the last version before testing withdrawal. This agrees with piece 23 D6 |
-| An absent applicable ruling set blocks a new birth | STANDS AFTER ATTEMPTED REFUTATION | D4 and D7 distinguish `none` from `passed`. That distinction should remain |
-| All three current birth roads can share one matching call | STANDS AFTER ATTEMPTED REFUTATION | `job_open.sql:195–237` has resolved the sold or supplied terms before the first insert |
-| The owner's own client order can be distinguished from the company's own work | STANDS AFTER ATTEMPTED REFUTATION | The resolved client or deal supplies the distinction. `came_through='ceo'` alone must never supply `own` |
-| A normal worker cannot write the new desk kind through the current public writer | STANDS AFTER ATTEMPTED REFUTATION | `desk_write.sql:21–30` has a closed permitted-kind list |
-| A check cannot propose a durable memory through the standing door | STANDS AFTER ATTEMPTED REFUTATION | `memory_propose.sql:74–80` requires ownership and a non-check part |
-| Mandatory dependencies protect both stages of the current claim | STANDS AFTER ATTEMPTED REFUTATION | `run_claim.sql:48–55,97–104` asks both times. This holds when the automatic edges exist |
-| A screen cannot finish after a failed `done` operation without leaving the run open | STANDS AFTER ATTEMPTED REFUTATION | `fn_run_over` closes the run and moves the part in the same transaction. The new exception rolls both operations back |
-| A separate owner answer need not itself create a ruling | STANDS AFTER ATTEMPTED REFUTATION | D13 has a separate owner-only ruling writer |
-| The existing 20,000-character floor can accommodate all protected headings | STANDS AFTER ATTEMPTED REFUTATION | The arithmetic in B2 holds |
-| Matching the client's historical card at birth is unnecessary | STANDS AFTER ATTEMPTED REFUTATION | It is remembered context. The screen must judge the submitted subject, while 35 and 38 must still treat remembered material safely |
+| C1 | Two runners under one engine login can be distinguished by SQL alone — REFUTED | P21:157–158, C371–372. Runner binding belongs to 39. |
+| C2 | The schema owner and installer are physically incapable of inserting policy rows outside the doors — REFUTED | C362–380. The installer can assume the owner role. The append-only guards prevent changes and removals, while trusted setup and source inspection constrain insertion. This is the existing trust boundary. |
+| C3 | A foreign `run_end` call is rejected before it can wait on another job — REFUTED | `run_end.sql:27–37`, B921. Already assigned to the next piece opening that function, by 40 at the latest. |
 
-## 2.5 Decisions and named adaptations
+No new foundation mechanism is requested for these observations.
 
-| Decision | Assessment |
-|---|---|
-| D1–2. Versioned rulings and three effects | Keep the three effects. They express a useful distinction. Repair the immutable version boundary and clear semantics |
-| D3. Serialise the owner's ruling writes on his principal | Sound, provided version validation follows the lock in a fresh statement |
-| D4. Fail closed without applicable rulings | Keep |
-| D5. Treat the two forms of `i` as one everywhere **[choice]** | Reject the unrestricted equivalence. A5 shows an uncorrectable collision |
-| D6. Match against the ruling's own terms | Keep. Define interval behaviour and a single policy snapshot |
-| D7. Birth on a code doubt **[choice]** | Reject as currently justified. A10 identifies the lost commission |
-| D8. Evidence by term number | Keep. Protect the referenced version and winning effect |
-| D9. A screening role different from the owner's **[choice]** | Keep. Require lane `seat` and a real screening agent |
-| D9. Automatic dependencies, including late parts | Keep. Use a null-safe comparison because an `own` part's rule is NULL. Add the read restrictions |
-| D10–11. Worker asks and never refuses **[named adaptation]** | Keep the removal of machine refusal authority. Bind the evidence to a version and preserve unresolved doubts |
-| D12. Completion requires a report | Keep. Bind the ending run and cover unsuccessful outcomes |
-| D13. The owner's answer is local and separately recorded | Keep. Correct question granularity and cancellation cases |
-| D14. One protected desk kind, twenty-two protected notes | Keep the heading budget. Correct the body guarantee and future representation |
-| D15. The needs sweep resumes answered waits | Keep. Repeat the full predicate after locking |
-| D16. New event types | Keep the words. Replace the incompatible payload |
-| D17. Stable refusal names | Keep. State precedence with existing errors, especially `part.not_waiting` and `part.circle` |
-| D18. Lock order | Sound in its stated direction. Add the snapshot and pre-lock authority requirements |
-| D19. Avoid dictionary stemming | Sound for a literal owner-defined vocabulary. There is no need to introduce a separate search service |
-| D20. Critical review weight | Appropriate |
+---
 
-The worker adaptation deserves particular care. Preventing the worker from issuing a religious verdict is correct. A worker's suggestion must remain a suggestion. The contract cannot guarantee that something missed by the lists “comes to him once”, as S107 promises. It can be missed, raised repeatedly or raised against a different version.
+## 2.5 Who rules, and which work can start?
 
-## 2.6 PostgreSQL 17 — The matching operation
+### Authority paths
 
-### Required order of evaluation
-
-| Step | PostgreSQL consequence | Contract judgement |
+| Attempt | Verdict | Reason |
 |---|---|---|
-| Argument validation | NULL, zero-length arrays, nonstandard bounds and NULL elements have different behaviours | Fix the exact accepted shapes |
-| NFKC | Requires UTF-8. Compatibility composition can expand text and merge spellings | Appropriate only with documented consequences |
-| Lowercase | `lower` uses the selected collation. It is not full Unicode case folding | Name the exact collation on the actual operation |
-| Special substitution | Mapping `ı` to `i` destroys the original difference | A5 |
-| Removed characters | NFKC runs first. Some marks compose, others remain and are then deleted | The current explanation is incorrect |
-| Letter and digit recognition | POSIX classes depend on the chosen collation and its implementation | State exactly which classes define a word |
-| Separators | Replacement must collapse runs, trim the core and add exactly one outside blank | Present wording admits multiple implementations |
-| `word`, `start`, `anywhere` | Work on the same complete normalized representation | Sound after boundary definitions |
-| `clear` | Destructive text replacement can change the remaining matches | A4 |
-| Winning effect | `refuse` dominates `ask` across the applicable set | Sound. Select evidence from the winning effect |
-| Empty result | No applicable ruling and an applicable ruling with no matches have different meanings | Preserve both explicitly |
+| Anonymous caller writes a ruling or answer | STANDS AFTER ATTEMPTED REFUTATION | The platform schema and function grants restrict access. |
+| Ordinary signed-in account writes one | STANDS AFTER ATTEMPTED REFUTATION | S53, 121 require the owner and his principal before judging arguments. |
+| Service supplies the owner's UUID | STANDS AFTER ATTEMPTED REFUTATION | Neither owner door takes an actor argument. `fn_actor.sql:20–44` distinguishes trusted sign-in sessions and service logins. |
+| Change an existing ruling or term | STANDS AFTER ATTEMPTED REFUTATION | S99 and the statement-level `fn_keep` guards. |
+| Add a term to an earlier committed ruling | STANDS AFTER ATTEMPTED REFUTATION | S51 and the signing transaction guard. |
+| Add terms to a withdrawal | STANDS AFTER ATTEMPTED REFUTATION | S51 expressly rejects it. |
+| Write two successors from the same base | STANDS AFTER ATTEMPTED REFUTATION | The principal lock and `(key,version)` uniqueness serialize the result. |
+| Revive a withdrawn version by filtering scope first | STANDS AFTER ATTEMPTED REFUTATION | S46 correctly selects the highest version first. |
+| Turn an allowance into a general ruling | STANDS AFTER ATTEMPTED REFUTATION | The two acts have separate doors and tables. |
+| Let a term alone refuse | STANDS AFTER ATTEMPTED REFUTATION | No term effect remains. A worker report is required. |
+| Let a worker alone supply commercially decisive evidence | REFUTED | A1 and A4. |
+| Revoke the owner while a decision waits | UNVERIFIED | A8. |
 
-The tests must cover Arabic letters and decimal digits, Cyrillic, Greek, CJK, a script with combining vowel signs, supplementary characters, compatibility forms and all four forms of `i`. A Latin-only successful result proves very little for this holding.
+The standing SQL's `SECURITY DEFINER` discipline, explicit schema qualification, closed default grants and checks of `session_user` are appropriate. The replacement doors must retain all of them.
 
-A phrase across punctuation or a sentence boundary is currently a match by design. An invented pair `ziv torva` will consequently match `ziv. Torva`. That needs to be visible in the false-refusal measurement. It may be semantically unrelated.
+### Every opening and movement path
 
-### Immutability
-
-A pure text normalization function can be immutable when its operations and collation are fixed and supported by the server.
-
-`fn_rulings_in_force` and `fn_screen` read tables. They must not be immutable. They need a consistent statement snapshot, with `STABLE` semantics for the read-only policy work. The outer writing doors must retain their ability to see fresh statements after lock waits.
-
-### Length and time
-
-The proposed 20 rulings with 100 terms give 2,000 phrases. An implementation scanning the complete 200,000-character text separately for each phrase may examine hundreds of millions of character positions. The accepted maximum is twenty times more terms per ruling. Repeated clear replacements can add copying and further scans.
-
-The birth holds the message-source row or the owner's principal, and often the deal row, during this work. A slow matcher can therefore delay unrelated mail in the same mailbox or delay an owner's ruling write.
-
-The contract must preserve these properties.
-
-- Normalize each input once per assessment.
-- Avoid repeatedly materialising a complete brief.
-- Keep long text out of sorting and evidence aggregation.
-- Exercise dense matches, dense clears, misses and long combining sequences.
-- Measure both initial and repeated calls in one session, including lock-holding time.
-- Never silently shorten the submitted text to meet a timing target.
-
-**Verdict — UNVERIFIED** for the actual server's Unicode outputs, available catalogue entries, volatility flags and performance. Exact probes are given below.
-
-## 2.7 Walk through time and locks
-
-The following analysis assumes READ COMMITTED, a transaction per door, the existing `FOR NO KEY UPDATE` discipline, and the corrections to the event shape.
-
-| Concurrent operations | First operation commits | First operation rolls back | Finding |
-|---|---|---|---|
-| Two ruling writes on the same base | The second reads the committed version and returns the identical retry or `ruling.moved_on` | The second can write the original base | Sound if the version read follows the lock |
-| Owner's inside birth beside ruling write | Both take the CEO's principal. The later holder reads after the wait | The waiting transaction sees no rolled-back change | S127 should acknowledge the existing principal lock |
-| Client birth beside ruling write | A single assessment snapshot sees the old set or the committed new set | The uncommitted ruling is excluded | Sound only if all policy reads share that snapshot |
-| Birth waits on a deal while a ruling changes | The later screen statement sees the newly committed policy | It sees the prior policy | Correct intended §5 B case |
-| Duplicate refused birth | The source lock serialises the attempts. A fresh lookup can return the original result | The next attempt writes its own result | Explicit refusal lookup and content identity required |
-| Report beside another report | The later report reads the earlier one and returns the same result or refuses a conflict | The later report can become the first | Sound with job then run lock |
-| Report beside an answer to its newly generated question | An answer attempted before the question commits cannot see it. After commit it can acquire the job and decide | No question exists | Treat early absence separately from a conflicting answer |
-| Report beside an answer on an earlier question | The holder of the job determines which answer is visible | The other action uses the prior state | Version and question identity still required |
-| Two contradictory answers | One wins. The second must see `screen.decided` even if the first cancelled the job | The other answer can proceed | D13's replay-before-ended ordering is correct |
-| Needs sweep beside allowance | A locked candidate is skipped. A later sweep can resume it | The unresolved question continues to hold the job | Repeat both eligibility predicates after the lock |
-| Tool disappears after allowance | No claim may proceed without the tool | The subsequent reading sees the existing grant | B5 requires a visible, retriable wait |
-| Successful run end beside owner refusal | End first can finish the screen while the job remains waiting. Refusal then cancels it | Refusal or end is retried against the durable state | No other claim may begin in the interval |
-| Owner refusal beside run end | The later end records `job_ended`. The part remains in its historical status | The worker can finish normally if the answer did not commit | S158 currently expects immediate closure incorrectly |
-| Engine sweep beside report | Sweep first makes a later report stale. Report first holds the job or run and the sweep skips it | The surviving side acts on the last committed state | Require lost, withdrawn, outage and cap cases |
-| Policy replacement beside `rulings_read` and `screen_report` | The two calls can see different versions | No replacement should be observed | A6 |
-
-### Deadlock assessment
-
-**Claim.** The proposed ordering introduces no unavoidable lock cycle with the standing doors.
-
-**Verdict — STANDS AFTER ATTEMPTED REFUTATION**, subject to the missing lock details below.
-
-The established paths are:
-
-- Birth takes source or CEO principal, then deal, then its newly created job.
-- Run end takes job, run, then affected parts in ID order.
-- Engine sweep takes engine, job, run and affected parts, with `SKIP LOCKED` and `NOWAIT` at the standing points.
-- The desk takes job then run.
-- Renewal and the first attempt or tool-call operations take only the run before their own records.
-- Memory decision takes proposal then company or client.
-
-Ordinary foreign-key checks use compatible key-share locks against the existing no-key-update locks. A new stronger row lock can change this conclusion.
-
-Two implementation errors would introduce genuine cycles.
-
-1. `rulings_read` takes the run through `fn_run_may_act`, then tries to take the job. A concurrent `run_end` already holds the job and waits for that run.
-2. A report takes the job and subsequently tries to acquire an engine lock while another operation holds the engine and waits for the job.
-
-D18 must explicitly prohibit both orders. It must also state the pre-lock opener check for `rulings_read`, which is currently specified only for reporting.
-
-No live deadlock or timing result is claimed.
-
-## 2.8 Whole or nothing — Statement and constraint walk
-
-| Operation | Necessary condition under the standing database |
+| Door or path | Assessment |
 |---|---|
-| Create `rulings` | Non-null actor and finite time. `(key,version)` must be a non-deferrable unique target. A generated predecessor can be empty only at base zero |
-| Write a ruling | Authenticate and capture the deciding principal in one reading. Serialise on that principal, then reread the highest version. Never use an update half of an upsert against `fn_keep` |
-| Write ruling terms | Parent first, contiguous positive numbers, defined phrase/match/effect and unique raw and normalized identity. Seal after the creating transaction |
-| Write `ruling.written` | `fn_event` only, shared topic, flat payload. A human-chosen key must be safe for that channel |
-| Read policy | Rank versions before filtering withdrawn or out-of-scope rows. Filtering first can restore an older version |
-| Refused birth | Persist the screening and term references before the event. No job-dependent foreign key may be required on this branch. Leave no extraneous principal or desk entry |
-| Passed birth | Check before the first insert. Insert the job before any screening row with an immediate job reference. Insert birth, evidence, entries and parts in one transaction |
-| Code doubt | The present proposal can write a waiting job only after creating that job and routing it. A10 requires a different pre-birth shape for the corrected design |
-| Existing-job scope | Preserve the three keys `(company_id,job_id)`, `(job_id,own)`, `(job_id,client_id)`, with generated `own`. The second one prevents the nullable-client key from silently bypassing scope |
-| Part report | The target `runs(job_id,part_id,id)` already exists through `0018:7`. All three members must be present for a part assessment |
-| Evidence | A bare ruling ID key remains necessary even when the optional term reference is empty. The writer must prove the term belongs to the applicable ruling and actual winning effect |
-| Answer | The composite reference to `(id,answer)` works only with a non-null discriminator fixed to `asked`. The deciding principal and finite clock must be explicit |
-| Desk answer | One initial line, later entries replace the current one. No run, no part, no closure, no other kind, no count against forty. Use `fn_desk_write` |
-| Waiting move | Write `screen.asked` with one alert. Call `job_transition` for `job.waiting`. Do not manually update status or duplicate the alert |
-| Successful screening end | Close the run and check its matching report in the same transaction before the transition commits. The existing propagation may ready its descendants while the job remains waiting |
-| Refusal after birth | Record the answer and event, then call `job_transition` to `cancelled`. The remaining run is closed through its authorised end or sweep |
-| Resume | Check the outstanding subject and every applicable answer before missing tools. Repeat through the normal law. Preserve the existing wake |
-| Upgrade to `0021` | Deal with pre-existing, open, unscreened jobs and already-running parts. A literal `where the job has one` leaves them uncovered |
-| Guards and grants | `set local role os_owner`, `ON DELETE RESTRICT` where required, statement-level keepers enabled always, no runtime table grants, no public helper execution |
-| Chain proof | Move the real and fixture catalogues, expected texts, earlier-root files, auditor lists and keepers, privileges, public API assertions and inventory. The new identity sequence must also be counted |
+| `job_open` | The single birth door remains correct. All three live branches need coverage. The clock, revenue and owner branches remain closed. |
+| `fn_first_parts` | Opens by ascending place using the birth's captured template and edges. A first class check is established before later parts. |
+| `fn_part_open` | Adds the screen dependency to every other part, including a late part and a part opened after `done`. The existing duplicate and circle protections stand. |
+| `part_transition` | Rechecks dependencies on entry to `ready` and `working`. It refuses completion without the current report and rejects `failed` for screening. The freshness issue is A2. |
+| `job_transition` | Preserves routing, tool checks and the mandatory-part delivery condition. Its ruling-resume test needs the current subject and reading. |
+| `run_claim` | Tests eligibility both before and after the job lock. `waiting` jobs cannot be claimed. Neither a ready dependent nor a late part can bypass the existing dependency test. |
+| `fn_run_may_act` | Checks opener, current life, active agent and unended job. A waiting job permits its already open run to finish, as required. |
+| `run_renew` | Cannot open new work. It renews a live run. |
+| `attempt_start`, `call_start` | Require an acting run. `call_start` also tests the granted tool. The screening seat's precise tool set is still 38/39's. |
+| `attempt_end`, `call_end` | Late accounting may finish after cancellation without restoring authority or moving a part. Correct. |
+| `run_end`, `fn_run_over` | End the run before moving the part. On a cancelled job they record `job_ended` and preserve the frozen part. Correct. |
+| `engine_sweep` | Recovers a dead engine, withdrawn worker, ended job and expired lease. Its cap behavior is correct. The screen's inability to report needs distinct recovery. |
+| `needs_sweep` | Resumes only eligible waits and repeats its reading under the job lock. A2 applies. |
+| `desk_write` | Cannot write an `answer`, brief, terms or card. A check can still write certain other desk kinds through the engine login. The reader's tool restriction must be enforced by 39. |
+| `desk_read`, `desk_headlines`, `desk_open` | Preserve job isolation. The reader's allowed context remains too broad under B4. |
+| `memory_propose` | `memory_propose.sql:74–81` rejects a check as the job owner. No ruling can be made through memory. |
+| `memory_recall` | Does not itself change a ruling. Its data must never become an instruction to the reader. |
+| Delivery and publication | Assigned to 27 and 41. No claim that these paths are already proven is justified. |
 
-### Additional upgrade finding — B10 classification clarification
+### A blocked seat and a job that waits for ever
 
-The upgrade issue in the table belongs with **A8's unscreened path**, not a separate finding in the totals.
+The following distinctions must survive the implementation:
 
-A valid `0020` job can already be `routed` with a ready work part and no screen. The proposed `0021` file does not describe any upgrade refusal or conversion. `run_claim` remains unchanged and can take that part after upgrade.
+- A broken reader that has reported nothing can never complete the screen.
+- `broken` and `lost` consume attempts. `outage` and `withdrawn` do not.
+- A cap blocks the screen and its dependents with an alert.
+- An active agent becoming unavailable must not make the worker's decision authoritative.
+- A role with no active agent is excluded from claim candidates.
+- A withdrawn last applicable ruling prevents a fresh report.
+- A job waiting on an allowed question can resume only when its required tools are present.
 
-C112–115 explicitly requires a file to look and refuse when existing rows would make its guarantee untrue. The thin correction is an atomic upgrade precondition over incompatible active rows, plus a case over a populated `0020` root. There is no need to invent historical religious decisions for existing rows.
+B878 and B893 already require the future engine to find repairable waiting parts and stalled work. B893 expressly excludes automatic restoration of a part blocked at its own cap.
 
-## 2.9 The words that matched — Complete disclosure inventory
+**Finding associated with A2 and A4** — If the last applicable ruling is withdrawn, every fresh report fails `screen.no_rulings`. S216 says a seat that cannot report ends `broken`. This can consume the cap because the policy is unavailable. Restoring a ruling then leaves the job blocked.
 
-| Possible route | Present protection | Required treatment |
+The correction should preserve the cause. A temporarily unavailable policy needs a recoverable wait, with a wake or sweep after restoration. It should not consume the worker's failure allowance.
+
+---
+
+## 2.6 The marks, quotation and deal — decisions 6, 7, 8, 10 and 11
+
+Decision 5 is taken as given.
+
+| Decision | What stands | What still fails |
 |---|---|---|
-| `ruling_terms.phrase` | Intended private store | Keep private. No general table access or catalogue comments with examples |
-| `rulings.key` | Slug syntax | Syntax does not establish safety. Use an opaque public identifier |
-| `rulings.covers` | Owner wording and secret check | Separate exact private wording from anything safe to display |
-| `screening_rulings` | Term number | Good once immutable and correctly bound |
-| `screenings.source_key` | Message identity | Private raw identity, safe label or opaque reference on display |
-| `screenings.about` | One-line worker statement and secret check | Untrusted content. It can quote the submitted words |
-| `screening_answers.words` | Owner wording | Keep its origin and exact question. Protect display and copies |
-| Original deal and desk brief | Authentic source material | Preserve the original. Never assume a raw field is safe to show |
-| Desk `answer` | JSON containing multiple origins | Preserve each field's origin. A worker's `about` remains worker content |
-| `rulings_read` | Omits phrase rows | Keys and covers can independently disclose the same vocabulary |
-| Event payloads | Standing flat-shape check | UUIDs, counts and flags. No free text or supplied list |
-| Alerts | Event reference only | Remain content-free through the event |
-| Broadcast `look` | `fn_look` sends `{}` | Correct. Test actual committed messages, including failed sends |
-| Custom refusals | Stable codes and fixed wording | Check message, detail, hint and context independently |
-| Native FK, unique and check errors | PostgreSQL can include key values or failing rows | Validate before writes. Exercise constraint failures and inspect the actual client-visible error |
-| API, server and statement logs | No logging contract in S | Bind parameters. Inspect error logging and active-query exposure with invented canaries |
-| Tests, snapshots, failure diffs and reports | Invented test names required | Restrict real vocabulary to the designated protected materials. Make test diagnostics safe |
-| Erasure | S186 names three raw fields | Include propagated copies, especially the cumulative desk answer |
-| Owner display and conversation navigation | Deferred to 35 and the later `surface_show` work | Sanitise every endpoint and representation. Use identifiers as navigation targets |
+| 6 — matching | One stable reading, scope filtering, independent texts, lowest numbered term per ruling and deterministic key order are enough for a mark. | State the UUID ordering, array bounds and the meaning of “every mark”. The selected lowest term may be unrelated to the passage offered as refusal evidence. |
+| 7 — birth | The original brief and original terms are the proper source. Source identity remains separate from the deal. | A3, A7 and B6. `fn_order_texts(job)` cannot supply texts before the first insert. The birth's pre-insert coverage check must use the in-force ruling set directly. |
+| 8 — evidence | Run-bound immutable reports, unique nomination and term foreign keys are appropriate. | A1, A6, B2 and B7. The quotation lacks a source location, and the report lacks an explicit binding to the reader's actual subject. |
+| 10 — reading | Returning the ruling key, version, coverage, refusal flag and mark without the term is sound. | The marks, ruling rows and global number must be selected by one statement. The reading itself is not recorded. |
+| 11 — report | The nominated live version, his refusal flag, the job's marks and a run are all necessary. | Insufficient quotation proof, unrestricted semantic clearance, conflicting replay rules and incomplete handling of doubtful or invalid reports. |
 
-A secret detector is useful here but has a different responsibility. It does not prove that protected vocabulary is absent.
+### Quotations that currently pass the stated form but prove insufficient grounds
 
-C256 also requires permanent text checks and rejects invisible tag characters. [0019, lines 66–73](db/schema/0019-memory.sql#L66) contains that protection. The older desk headline check does not. Merely saying “in form as a headline” does not import the stronger memory rule.
+| Invented order | Proposed quotation | Failure |
+|---|---|---|
+| “We offer no zorblat. Print our menu.” | `menu` | Unrelated word |
+| “Do not offer zorblat.” | `offer zorblat` | Negation removed |
+| “Replace the sentence ‘Offer zorblat’ with our opening hours.” | `Offer zorblat` | Quoted material mistaken for an instruction |
+| “Our address is Zorblat Street. Create a map.” | `Zorblat Street` | Incidental mention |
+| “The old description says zorblat. Remove it.” | `description says zorblat` | Direction of the requested action omitted |
+| “Create a page for quennit.” with a separate assumption mentioning zorblat | `Create a page` | Mark and quotation belong to unrelated facts |
+| A sentence repeated once as an example and once as a correction | Either occurrence | No recorded location establishes which one was meant |
+| A long statement whose controlling clause is outside the 1,000-character quotation | The remaining fragment | The bounded quotation loses decisive context |
 
-## 2.10 What later pieces need
+In each case the final action depends on the owner's existing ruling and the actual sentence. These examples propose no new boundary.
 
-| Piece | Required handoff |
+### Deal disposition
+
+| History of a signed deal | Required result |
 |---|---|
-| 26 | Immutable artifact version, exact input identity and a typed owner choice distinct from screening |
-| 27 | The shared matcher, immutable content identity, request, job, applicable policy snapshot, fresh assessment on changed content, and no inherited subject allowance |
-| 28 | Durable authenticated source record, stable original digest, precise refusal or pending-screening identity, attachment handling and explicit repeated-message rules |
-| 29 | The verified turn and order position, a binding to the answering run, and the same pending or refused subject behaviour |
-| 30 | Exactly one independent first screen on lane `seat`, a real worker route, and the normal productive first parts |
-| 31 | The screen, successful report, unresolved question, prohibited early claim and resumed progression in the locked story |
-| 33 | Retry of causes belonging to the holding, missing-tool waits after allowance, exhausted screening, inactive screening seats and stranded work |
-| 35 | Private refusal list, safe historical ruling description, safe question context, a separate indication of a standing need, one answer per API call |
-| 38 | Complete answer, complete applicable ruling material and complete subject context. Explicit handling of `whole=false`, outside words and unrepresentable material |
-| 39 | Run binding for both screening doors, only the screening capabilities while unresolved, recovery after a lost response, and no ordinary work before completion |
-| 40 | A failed screening has no preceding maker to return work to. Name its recovery and the evidence expected of its result |
-| 41 | Recheck the exact assessed artifact bytes and applicable policy before dispatch. Preserve the existing unknown-outcome protections |
-| Stage 2 | Warn once, record the exact subject and ruling, consume the exception once, and leave the ruling intact |
+| No earlier birth | Turn 1 |
+| First job refused automatically before other work | Corrected message may receive turn 2 |
+| First job denied by him before other work | Corrected message may receive turn 2 |
+| Earlier refusal, same original message | `again`, original ended job |
+| Earlier refusal, changed message under the same source key | `birth.source_reused` under the standing replay rules |
+| Earlier refusal, same numeric key under a different source | Independently judged under the correct deal |
+| Two earlier valid refusals | Turn 3 |
+| Earlier job waiting, working, delivered, closed or failed | `birth.deal_has_a_job` |
+| Earlier job cancelled for an unrelated cause | `birth.deal_has_a_job` |
+| Earlier refusal after other work | A7 requires an explicit disposition |
+| Deal subsequently ended | `birth.no_commission`, even if otherwise reusable |
+| Owner ordering client work under a deal | Has a turn |
+| Company's own work without a deal | NULL turn |
+| Two corrected messages at once | One new birth at most |
+| Corrected message beside an uncommitted refusal | No premature reuse. Durable reconsideration after the outcome. |
+| Exception requested after a corrected job obtained the deal | Stage 2 must resolve the occupying turn before acting |
 
-The five proposed tables are reasonable for the thin stage. I would avoid adding a separate policy engine, a second matcher or a new general-purpose workflow. I would also avoid copying an unlimited history of all owner decisions into every succeeding desk body when a protected current entry plus explicit retrieval can satisfy the requirement.
+The **job-first choice** is justified by the existing run, lease, ownership, isolation and cost records. It avoids introducing a second execution mechanism. Its cost is an unavoidable cancelled job record. The unaddressed cost is the recovery and accounting of later turns.
 
-## 2.11 Cases missing from §5
+The **independent seat choice** is also justified. Schema 0020:249 and 0016:78–79 already ensure that this class check is mandatory. The seat role must remain independent in the actual worker assignment and commissioning fixtures.
 
-The following are the behaviour cases that should be added or made precise before the test writer starts.
+---
 
-| Group | Missing or insufficient case |
+## 2.7 Whole or not at all — schema and statement walk
+
+### Proposed tables
+
+| Operation | Static assessment |
 |---|---|
-| R | Unknown sign-in, anonymous client, forged service claim, null actor, two different answers on the same base in both commit orders |
-| R | NULL list member, empty array, non-one lower bound, multidimensional array, blank coverage, terminal version arithmetic, repeated withdrawal |
-| R | A further term added to a committed version. A term added to a withdrawal. A changed historical assessment |
-| F | Internal invisible character immediately before a combining mark, variation selector, non-ASCII digits, combining vowel signs and compatibility expansion |
-| F | Two distinct permitted spellings that the proposed mapping makes identical |
-| S | Short interior clear, broad prefix clear, overlapping independent refusal, adjacent clears and adjacent matching terms |
-| S | Lowest-numbered matching term asks while a higher-numbered one refuses |
-| S | One committed policy snapshot while another session replaces or withdraws a ruling |
-| B | Actual refusal event with zero, one and several ruling references, including maximum-length keys |
-| B | A committed refusal read from a second session. A rolled-back first refusal followed by a retry |
-| B | Same source key with changed original contents, same visible texts with different field identities, two sources with the same local number |
-| B | Code doubt, owner refusal, corrected lawful message on the same signed deal |
-| B | Existing `0020` routed, working and waiting jobs during the upgrade |
-| P | `machine` and `studio` screening templates, absent active agent, type containing only a screening part |
-| P | An `own` part with a NULL rule, an explicitly repeated dependency, a late part, and a before-edge naming the ready or completed screen |
-| P | Screen returned to waiting after earlier completion. Recheck all dependent statuses |
-| P | Read another part's specification through `all`, direct opening and an input while screening is unresolved |
-| W | `rulings_read` with an ended, foreign, inactive or earlier-life run. Pre-lock refusal while another session holds the job |
-| W | Report after its list was replaced, withdrawn, reduced to no applicable rows or changed in scope |
-| W | Report without receipt of applicable context. A conditional matter without its required evidence |
-| W | `failed`, last `broken`, last `lost`, `outage`, `withdrawn`, successful end without a report, and a report from an earlier run of the same part |
-| A | Two different questions about the same ruling version and the same unkeyed doubt raised repeatedly |
-| A | Allowance before and after the screening run ends. Denial before and after it ends. Each first writer rolled back |
-| A | Tool withdrawn between allowance and sweep, restored after the sweep, and no duplicate alert |
-| A | A real pending question with no answer versus a cancelled job versus a wait that has no question |
-| A | Complete answer recovery at 20,000 with forty long decisions, twenty-two long notes and two long owner answers |
-| T | Each nullable foreign-key member empty in isolation. Every check evaluated for unknown. Every keeper enabled always |
-| L | An omitted matching call on one branch, an unused matching result, an unguarded screening insert and an altered status writer |
-| M | Upgrade on valid populated rows, refusal over incompatible active rows, the changed API privileges and all changed desk checks |
+| Insert `rulings` | The identity, primary key, actor key and self-reference are constructible. An initial version intentionally has a NULL predecessor. Subsequent versions must reference the same key. Fix integer overflow and withdrawal shape. |
+| Insert `ruling_terms` | The primary key also supports the proposed term foreign key. The signature guard must execute after insertion, use the transaction's own `xid8` and reject terms on withdrawal. |
+| Insert `screenings` | Schema 0018:7 supplies the required unique `(job_id,part_id,id)` on `runs`. All three referencing columns must be NOT NULL. The report's three outcomes require separate truth tables. |
+| Insert `screening_rulings` | `(screening_id,answer)` can reference the screening's proposed unique pair. The individual ruling foreign key remains necessary because a NULL term exempts the composite term key under MATCH SIMPLE. |
+| Insert `screening_answers` | The constant non-null `asked` plus `(screening_id,asked)` correctly prevents answering a pass or refusal. `allowed` must be non-null. |
+| Add `job_births.turn` | The revised unique supports several historical turns. Ordinary NULL-distinct uniqueness is required for jobs without deals. The check must bind presence and positivity independently. |
+| Add desk `answer` | The existing desk keys and controls permit an entry without run, from-part or part. The body and run checks must explicitly cover it. |
+| Replace desk read check | Add `answer` to the allowed headline sections without removing any existing section. |
+| Add guards | `fn_keep` remains a BEFORE STATEMENT trigger for update, delete and truncate. Every new or replaced guard must be enabled ALWAYS. |
+| Register event words | The four words fit the established vocabulary grammar. Identifiers, counts and booleans fit the flat payload restrictions. |
+| Apply 0021 over standing rows | The jobs table must be locked before testing for open jobs. The refusal must roll back both the migration and ledger entry. |
 
-A useful case must fail on an implementation that makes the particular mistake. Counting a call or finding a function name in a file cannot independently establish that its answer controls the birth.
+### Required truth tables
 
-## 2.12 Consistency with the preceding contracts
+The following are checks the prose should make unambiguous. They are illustrative expressions for the proposed contract.
 
-| Source | Standing wording | Piece 25 wording or effect | Judgement |
+```sql
+-- job_births_turn_check
+(deal_id IS NULL) = (turn IS NULL)
+AND (turn IS NULL OR turn >= 1)
+```
+
+```sql
+-- rulings_refuses_check
+(refuses IS NULL) = withdraws
+```
+
+```sql
+-- screening_rulings_shape_check
+(named OR term IS NOT NULL)
+AND (answer <> 'passed' OR NOT named)
+AND (answer <> 'refused' OR NOT named OR term IS NOT NULL)
+```
+
+The last expression requires `named` and `answer` to be NOT NULL. It still cannot prove that a refused screening has a nominated link. S100 correctly assigns that requirement to the report door and its tests.
+
+| Stored answer | `about` | `quote` | Nominated ruling | Marks |
+|---|---|---|---|---|
+| `passed`, no marks | Optional | NULL | None | None |
+| `passed`, marks present | Required | NULL | None | All selected |
+| `asked`, original doubt | Required | NULL | Optional | All selected |
+| `asked`, downgraded refusal | Required | Required | Exactly one | All selected |
+| `refused` | Required | Required | Exactly one, marked, refusable | All selected |
+
+A row-level condition alone cannot enforce the cross-table relationships in the last three columns. The report must validate them before committing, and the static writer audit must prevent an additional writer.
+
+### Foreign keys and NULL
+
+These are the places where a superficially valid SQL definition could admit an incomplete record:
+
+- `rulings_before_fkey` intentionally permits NULL only for an initial version.
+- `screenings_run_fkey` must have no optional member for the present order report.
+- `screening_rulings_term_fkey` intentionally permits an absent term, so `screening_rulings_ruling_fkey` must stand separately.
+- `screening_rulings_screening_fkey` requires a non-null answer.
+- `screening_answers_screening_fkey` requires both a non-null discriminator and a check fixing its value.
+- `job_births_deal_fkey` is skipped where its optional members are absent. The existing separate `job_births_commission_check`, own/client keys and new turn check must continue to carry the remaining meaning.
+- Boolean implications involving nullable text need explicit NULL branches. PostgreSQL accepts a CHECK that evaluates to UNKNOWN.
+
+The proposed evidence model can be built with these restrictions. There is no need to change the existing primary key of jobs, parts or runs.
+
+### Door transaction walk
+
+1. **`ruling_write`** — Validate actor, shape, isolation and secrets. Lock the owner. Recheck authority. Read the current version afresh. Insert the version, terms and event in one transaction. Replays require null-safe equality, including `refuses`, withdrawal and list order.
+2. **`job_open`** — Preserve validation, source serialization, replay, authorization and deal checks. Rework the predecessor query. Check first-part shape and applicable ruling coverage before the first insert. Remove both pre-birth screening writes and the former allowance-at-birth desk entry.
+3. **`fn_first_parts`** — Preserve ascending order and the snapshot of the template and its needs. Each part and specification remains in the same transaction.
+4. **`rulings_read`** — Check the opener before waiting, take job then run, validate the screening role and read one coherent ruling set.
+5. **`screen_report`** — Recover an existing receipt safely. For a new report, validate the live run, actual subject, nominated version, refusal flag, marks and quotation. Insert the screening and all links first. Insert the alert/event where required. Move the job last through `job_transition`.
+6. **`job_transition`** — A requested wait requires its unanswered question. Resume requires the correct current allowance set before the tool check. Cancellation must not depend on satisfying a wait.
+7. **`screen_decide`** — Lock and validate the question, current authority and job. Preserve exact replay. Insert the answer, event and desk entry or cancellation together. A lost notification must not lose state.
+8. **`run_end` and `fn_run_over`** — Preserve the existing order of ending the run and moving the part. A refused job retains its frozen part and records the late run end.
+9. **`needs_sweep`** — Repeat its complete eligibility test after obtaining the job lock. Use the same governing-question predicate as the transition door.
+10. **Failure at any step** — No partial report, partial set of links, orphan question, premature deal release, unfinished desk answer or misleading ownership event may survive.
+
+### The eleventh desk kind and its arithmetic
+
+**Claim** — The new answer fits the existing minimum budget.
+
+**Verdict — STANDS AFTER ATTEMPTED REFUTATION.**
+
+The protected headline count is:
+
+| Protected kind | Maximum rows |
+|---|---:|
+| Specification | 1 |
+| Owner answer | 1 |
+| Client card | 1 |
+| Brief | 1 |
+| Terms | 1 |
+| Decisions | 40 |
+| Plan | 1 |
+| Handover | 1 |
+| Newest check notes | 22 |
+| **Total** | **69** |
+
+Each protected row costs at most 280 characters before its body. The upper bound is therefore 19,320 characters.
+
+```text
+Minimum budget                       20,000
+Reserved notices                        600
+Available for ordinary rows          19,400
+Maximum protected headline cost      19,320
+Remaining margin                          80
+```
+
+The answer is always sheltered, so it adds no eighth omission notice. Seven notices cost at most 560 characters.
+
+The proposed arithmetic stands. The particular measurement of 19,386 is a measured desk, not a mathematical maximum.
+
+`desk_read.sql:185–216` already implements the corresponding protected-row and body-reservation pattern.
+
+Two qualifications remain:
+
+- S126 allows the newest answer to exceed 8,000 characters. Schema 0018 and `fn_desk_write.sql:81–87` permit this. Piece 38 must be able to open it.
+- A number of omitted earlier allowances does not convey their contents. An older allowance may contain a condition the worker still needs. Piece 38 must know how to retrieve the relevant earlier answer before relying on it.
+
+### Chain discipline
+
+C110–111, 223–241 and 259–260 require signature changes and removals to be handled without leaving other signatures or orphan routines.
+
+The proposed delta includes:
+
+| Routine | Change |
+|---|---|
+| `ruling_write` | Argument signature changes |
+| `screen_report` | Argument signature changes |
+| `rulings_read` | Returned row changes |
+| `fn_rulings_in_force` | Returned row changes |
+| `fn_screen` | Returned row changes |
+| `fn_order_screened` | Removed |
+| `fn_screen_keep` | Removed |
+| `fn_order_texts` | Added |
+
+`CREATE OR REPLACE FUNCTION` alone cannot change an existing OUT row type. A function with changed argument types would leave the old signature if applied over the earlier version.
+
+The stipulated in-place correction on fresh disposable instances is therefore material. The tests must begin from the stated earlier anchor or a fresh instance, and verify the resulting function catalogue. If an earlier installed function is present in any upgrade fixture, its old signature must be dropped by the schema pass.
+
+The expected net function count is **50**, calculated from the 51 standing functions, two removals and one addition. The existing `fn_first_parts` is already among the 51.
+
+---
+
+## 2.8 Walk it in time — READ COMMITTED
+
+### Interleavings
+
+| Race | First transaction commits | First transaction rolls back | Assessment |
 |---|---|---|---|
-| PLAN D, P321–323 | “before anything is born” | S66, “before anything is written” | Consistent for the matching call |
-| PLAN H, P554–555 | “a ruling in force that the subject matches word for word, or raise the doubt” | S107, “A worker never refuses” | Sound authority direction. Version and uncertainty binding needed |
-| PLAN H, P559–560 | “a new subject is screened anew” | S177 leaves coverage of delivery open | Resolve under A11 |
-| BUILD, B907 | “a hit or a doubt is kept without a job” | S70, “the job is born whole” | Direct conflict, A10 |
-| Chain, C112–115 | A file that standing rows would make untrue “locks the table, looks and refuses itself” | S102, “where the job has one” | Upgrade omission under A8 |
-| Chain, C229–238 | “A worker's act asks `os.fn_run_may_act(run)` first” and one lock order | S103 names only the screening part's run | State the complete reader authority path |
-| [Piece 18, lines 74–85](work/jobs/20261117-temel/stage-1/piece-18/SPEC.md#L74) | “one truth for an agent's status” | S101 requires a role, without requiring the lane and actual agent | A7 |
-| [Piece 19, lines 155–163](work/jobs/20261117-temel/stage-1/piece-19/SPEC.md#L155) | “no object and no list inside” | S125, “`rulings`, the keys” | A1 |
-| [Piece 20, lines 263–272](work/jobs/20261117-temel/stage-1/piece-20/SPEC.md#L263) | “A wait ends only by its record” | S120 requires all questions allowed | Good direction. B5 |
-| [Piece 21, lines 241–265](work/jobs/20261117-temel/stage-1/piece-21/SPEC.md#L241) | “the one place a run ends” | S158 expects an open run immediately over after cancellation | B7 |
-| [Piece 22, lines 265–285](work/jobs/20261117-temel/stage-1/piece-22/SPEC.md#L265) | “a sheltered row always” may be handed without its body | S119, “is always shown” | Headline stands. Body needs B2 |
-| [Piece 23, lines 158–174](work/jobs/20261117-temel/stage-1/piece-23/SPEC.md#L158) | “its last version, unless that one withdraws” | S40 uses the same rule | Consistent |
-| [Piece 24, lines 109–121](work/jobs/20261117-temel/stage-1/piece-24/SPEC.md#L109) | The same birth is read before a new commission is judged | S69 makes a refused message a fresh judgement after a ruling change | Compatible only with separate refusal identity and original-message protection |
-| [Piece 24, lines 149–150](work/jobs/20261117-temel/stage-1/piece-24/SPEC.md#L149) | The client front reaches the master whole at the start | S119 withdraws that guarantee when an answer exists | Acceptable adaptation only with automatic retrieval |
-| [Piece 24, line 261](work/jobs/20261117-temel/stage-1/piece-24/SPEC.md#L261) | No other part can be “read by a worker before it is done” | S102 relies on dependencies alone | A8 |
+| Two ruling writes from one base | The second sees the new version and returns its exact replay or `ruling.moved_on`. | The second may write from the original base. | Sound under the principal lock. |
+| Owner's birth beside a ruling write | Both use the owner principal. A fresh reading after the wait sees the committed version. | Earlier version remains applicable. | Sound for the initial coverage check. |
+| Client birth beside a ruling write | A fresh statement sees the version committed before its snapshot. A later commit may overtake the birth. | Earlier version remains applicable. | The first reader must detect changes. A2 applies afterwards. |
+| Reading beside a ruling write | The report must reject a different reading number and require fresh judgment. | No visible change. Identity gaps do not imply a new visible ruling. | Sound if all facts share one statement. |
+| Report beside a ruling write | A changed ruling may commit immediately after the report's last reading. | The earlier reading remains valid. | A2 requires a defined release point. |
+| Refusal beside corrected birth | An earlier uncommitted refusal leaves the deal taken. A later retry can succeed after commit. | The original job keeps the deal. | A7 requires durable retry. |
+| Two corrected births on different sources | The deal lock permits one winner. The second rereads the occupying turn. | The waiting transaction may become the winner. | Sound with B6's query. |
+| Same original source submitted twice | The second fresh lookup finds the original job. | The second creates the first birth. | Sound under source serialization. |
+| Two owner answers | The second returns the identical receipt or `screen.decided`. | The second may answer. | Sound, subject to A8. |
+| Answer beside the original report | An uncommitted question is invisible to another ordinary reading. After commit, its job has already moved to waiting. | No question exists. | The caller must only act on committed questions. |
+| Answer beside a later report | The job lock serializes changes. A later report must observe the allowance. | The earlier state remains. | B3 governs repeat questions. |
+| Sweep beside allowance | A sweep seeing an uncommitted allowance does not resume. A later sweep sees it. A locked job is skipped. | No permission exists. | Sound for an unchanged reading. |
+| Sweep beside refusal | A successful refusal makes the job terminal. After taking the lock, the sweep must discard its old candidate. | The earlier wait remains. | Sound. |
+| Run end beside refusal | If `done` goes first without a report, the entire end fails. If refusal goes first, end returns `job_ended`. | A rolled-back refusal leaves no report to authorize completion. | Sound except A5's replay. |
+| Run end beside question | Reporting first permits `done` while the job remains waiting. Ending first without a report fails. | The run remains open. | Sound. |
+| Loss or outage beside a report | A report following the end is refused as stale. A report committed first remains historical if its run is later lost. | The remaining transaction must judge the unchanged state. | Reopened work must report again. B3 and A2 apply. |
+| Claim beside screening take-back | The job lock and repeated dependency test prevent a stale candidate from starting. | The original completed dependency still stands. | Sound. |
+| Owner allowance beside tool removal | A missing tool prevents actual work while an unfinished part exists. A later sweep retries. | The still-present tool permits resume. | Sound under P24's snapshot rule. |
 
-## 2.13 Inherited limitations — Class C
+### Lock ordering and deadlocks
 
-These are existing limitations, named for their consequences. They are not requests to reopen the preceding pieces.
+The existing usable order is:
 
-| ID | Claim and verdict | Evidence and consequence | Correction owner |
-|---|---|---|---|
-| C1 | Two runners under one engine login can be distinguished by the database. **REFUTED** | Piece 21 D9 expressly says they share a principal. A run UUID is therefore insufficient proof of runner isolation | Pieces 32 and 39 |
-| C2 | Cancellation immediately changes all parts and terminates the seat process. **REFUTED** | Piece 20 D10 and `fn_run_over` preserve a part's historical status after the job ends | Existing sweep, 34–35 and stage 2 cancellation |
-| C3 | A ready part without an available agent or a permanently unavailable provider is automatically recovered by the standing claim. **REFUTED** | Piece 21 §7 names both the silent ready part and provider failure consuming attempts | Pieces 33 and 37 |
-
-## 2.14 PostgreSQL measurements still required
-
-**UNVERIFIED — no PostgreSQL server was available to this audit.** These statements are for the existing disposable bench. They have not been executed here.
-
-### Catalogue and Unicode semantics
-
-```sql
-SELECT version(),
-       current_setting('server_encoding'),
-       current_setting('lc_ctype');
-
-SELECT n.nspname, c.collname, c.collprovider,
-       c.collisdeterministic, c.collversion
-FROM pg_catalog.pg_collation c
-JOIN pg_catalog.pg_namespace n ON n.oid = c.collnamespace
-WHERE c.collname IN ('pg_c_utf8', 'C');
-
-SELECT p.oid::pg_catalog.regprocedure,
-       p.provolatile, p.proisstrict
-FROM pg_catalog.pg_proc p
-WHERE p.pronamespace = 'pg_catalog'::pg_catalog.regnamespace
-  AND p.proname IN
-      ('normalize', 'lower', 'regexp_replace', 'translate', 'btrim')
-ORDER BY 1;
+```text
+Question, where required
+    → Source or owner principal, where required
+    → Deal, where required
+    → Job
+    → Run
+    → Affected parts, ordered by identifier
+    → Attempts and calls, where required
 ```
 
+The engine sweep also takes its engine row before searching for unlocked jobs and runs.
+
+The relevant evidence is C270–278, 298–309, `engine_sweep.sql:32–46,63–119`, `fn_run_over.sql:32–39` and `part_transition.sql:99–121`.
+
+**STANDS AFTER ATTEMPTED REFUTATION** — I found no unavoidable new single-call deadlock between the proposed normal report, answer, job end and claim paths when they retain `FOR NO KEY UPDATE`, use the established order and execute each external call in its own transaction.
+
+Important conditions:
+
+- Ordinary foreign-key key-share locks are compatible with the standing no-key-update locks.
+- A ruling reading should not acquire a ruling lock after holding a job if another path will take the same locks in the opposite order.
+- A deal's release must not acquire its deal lock after taking an existing job if a corrected birth will take the deal and then lock that existing job.
+- An owner authority lock introduced for A8 must have one declared position.
+- A sweep's `SKIP LOCKED` and `NOWAIT` behavior must remain intact.
+- A transaction holding a run through a renewal and then attempting a job-first operation can deadlock with a run end. C274 already excludes this composition by making each call a transaction of its own.
+- C103–109 already identifies the schema-upgrade versus birth lock inversion. Services must remain stopped throughout the schema/function gap.
+
+The deadlock conclusion concerns the specified lock graph. Physical concurrency, timeouts and execution plans remain UNVERIFIED.
+
+---
+
+## 2.9 Exact PostgreSQL probes for unresolved behavior
+
+These statements are for the isolated PostgreSQL 17.6 bench after the revised functions exist. They were **not executed**.
+
+The notation uses psql fixture variables for generated identifiers. Each external call runs under its proper login. `q` is an unanswered screening, `r` is its independently prepared screening run where applicable, `j` is the job, `life` is the engine life, and `n` is the supplied reading number. Each independent scenario starts with a fresh fixture.
+
+### Probe 1 — unrelated quotation and truncated negation
+
+Under his verified sign-in:
+
 ```sql
-WITH samples(s) AS (
-  VALUES ('I'), ('i'), ('İ'), ('ı'),
-         ('Ş'), (U&'S\0327'), (U&'q\0301'),
-         (U&'s\200B\0327'), ('Σ'), ('ς'),
-         ('Ж'), ('漢'), ('ش'), ('क'),
-         ('5'), ('٥'), ('۵'), ('５'),
-         (U&'\FE0F'), (U&'\200B'), (U&'\+0E0001')
-)
-SELECT s,
-       pg_catalog.normalize(s, 'NFKC') AS nfkc,
-       pg_catalog.lower(
-         pg_catalog.normalize(s, 'NFKC')
-         COLLATE pg_catalog."pg_c_utf8"
-       ) AS lowered,
-       (s COLLATE pg_catalog."pg_c_utf8")
-         ~ '^[[:alpha:]]$' AS alpha,
-       (s COLLATE pg_catalog."pg_c_utf8")
-         ~ '^[[:digit:]]$' AS digit,
-       (s COLLATE pg_catalog."pg_c_utf8")
-         ~ '^[[:alnum:]]$' AS alnum
-FROM samples;
+SELECT os.ruling_write(
+  'r-one', 0, 'Fixture rule one', 'all',
+  true, false,
+  ARRAY['zorblat'], ARRAY['word']
+);
 ```
 
-After the function exists, verify its actual registration and outputs.
+Open the fixture job with the first invented order from A1. Under `os_engine`:
 
 ```sql
-SELECT p.oid::pg_catalog.regprocedure, p.provolatile,
-       p.prosecdef, p.proconfig
-FROM pg_catalog.pg_proc p
-WHERE p.pronamespace = 'os'::pg_catalog.regnamespace
-  AND p.proname IN
-      ('fn_screen_form', 'fn_rulings_in_force', 'fn_screen');
+SELECT ruling_at AS n
+FROM os.rulings_read(:'r'::uuid)
+LIMIT 1
+\gset
 
-SELECT s, os.fn_screen_form(s)
-FROM (VALUES
-  ('zırpu'), ('zirpu'),
-  (U&'q\0301ur'), ('qur'),
-  (U&'zos\200B\0327'), ('zoş'),
-  (U&'zo\FE0Frblat'),
-  ('  zorblat...  '),
-  ('---'), ('')
-) AS samples(s);
+SELECT os.screen_report(
+  :'r'::uuid, 'refuse', :n, 'r-one',
+  'The requested work falls under rule one.',
+  'catalogue'
+);
 ```
 
-### Standing event constraint
+Repeat on a separate fixture with the negated order and quotation `promote zorblat`.
 
-This reproduces the relevant predicate without writing an event.
+Neither case may silently cancel the honest order. Inspect the committed job and evidence in a second session.
+
+### Probe 2 — report without the run's own reading
+
+Prepare two screening runs, `r1` and `r2`, with the same applicable ruling version.
 
 ```sql
-WITH examples(payload) AS (
-  VALUES
-    ('{"rulings":["ziv"]}'::jsonb),
-    ('{"rulings":[]}'::jsonb),
-    ('{"ruling_count":2,"allowed":true}'::jsonb)
-)
-SELECT payload,
-       NOT pg_catalog.jsonb_path_exists(
-         payload,
-         'strict $.* ? (@.type() == "object" || @.type() == "array")'
-       ) AS accepts_flat_shape
-FROM examples;
+SELECT ruling_at AS n
+FROM os.rulings_read(:'r1'::uuid)
+LIMIT 1
+\gset
+
+SELECT os.screen_report(
+  :'r2'::uuid, 'clear', :n, NULL,
+  'The request is unrelated.', NULL
+);
 ```
 
-The predicted first two results are false. The last is true.
+Compare the observed result with the claimed trust boundary. If the database accepts it, the runner must independently demonstrate that it cannot produce that call from the wrong reading.
 
-### Matching time and repeated-session behaviour
+### Probe 3 — committed refusal replay
 
-Use the proposed artificial 20-by-100 list on the isolated bench. Measure misses, hits near the end, frequent clears, and non-Latin text separately.
-
-```sql
-EXPLAIN (ANALYZE, BUFFERS, TIMING ON, SUMMARY ON)
-SELECT n, s.answer, s.ruling_at,
-       pg_catalog.cardinality(s.rulings)
-FROM (VALUES (1000), (20000), (200000)) AS sizes(n)
-CROSS JOIN LATERAL os.fn_screen(
-  ARRAY[pg_catalog.repeat('v', n) || ' zorblat'],
-  true
-) AS s;
-```
+On a genuinely refusable invented order:
 
 ```sql
-PREPARE screen_bench(integer) AS
-SELECT *
-FROM os.fn_screen(
-  ARRAY[pg_catalog.repeat('ziv ', $1 / 4)],
-  true
+BEGIN;
+
+SELECT os.screen_report(
+  :'r'::uuid, 'refuse', :n, 'r-one',
+  'The order explicitly requests the excluded work.',
+  'Please promote zorblat.'
 );
 
-EXECUTE screen_bench(1000);
-EXECUTE screen_bench(20000);
-EXECUTE screen_bench(200000);
-EXECUTE screen_bench(200000);
-EXECUTE screen_bench(200000);
-EXECUTE screen_bench(200000);
-
-EXPLAIN (ANALYZE, BUFFERS, SUMMARY ON)
-EXECUTE screen_bench(200000);
-
-DEALLOCATE screen_bench;
+COMMIT;
 ```
 
-Measure again with the maximum supported term count, unusually long normalized forms and concurrent births on the same source. The result to record includes wall time while holding the source, deal or principal row.
-
-### Logging exposure
-
-Use only invented canaries on the disposable bench.
+From the same service, repeat exactly:
 
 ```sql
-SHOW log_statement;
-SHOW log_min_error_statement;
-SHOW log_min_duration_statement;
-SHOW log_parameter_max_length;
-SHOW log_parameter_max_length_on_error;
-SHOW log_error_verbosity;
-SHOW track_activities;
+SELECT os.screen_report(
+  :'r'::uuid, 'refuse', :n, 'r-one',
+  'The order explicitly requests the excluded work.',
+  'Please promote zorblat.'
+);
 ```
 
-A successful custom refusal with a clean message does not establish that the database log, API log or test failure output is clean. Inspect those paths separately after both successful and rejected artificial calls.
-
-### Transaction ordering and committed evidence
-
-Once the corrected functions exist, use real bench roles and fixture identifiers. The following are the critical calls for the barrier tests. The `psql` variables hold IDs of disposable fixtures.
+Then:
 
 ```sql
-BEGIN ISOLATION LEVEL READ COMMITTED;
-
-SELECT id
-FROM os.jobs
-WHERE id = :'job_id'::uuid
-FOR NO KEY UPDATE;
+SELECT os.run_end(:'r'::uuid, 'done');
 ```
 
-While that job is held, the engine session calls:
+Repeat the report once more. Distinguish receipt recovery from permission to write a new report. Confirm exactly one screening, one refusal event, one cancellation and zero refusal alerts.
+
+### Probe 4 — allowance overtaken by a ruling
+
+First create and commit a doubt at reading `n`.
+
+```sql
+SELECT os.screen_report(
+  :'r'::uuid, 'doubt', :n, 'r-one',
+  'Does this request meet the condition?', NULL
+);
+
+SELECT os.run_end(:'r'::uuid, 'done');
+```
+
+Using his sign-in in another session:
+
+```sql
+SELECT os.ruling_write(
+  'r-two', 0, 'Fixture rule two', 'all',
+  true, false,
+  ARRAY['quennit'], ARRAY['word']
+);
+
+SELECT os.screen_decide(:'q'::uuid, true, NULL);
+```
+
+Under the engine:
 
 ```sql
 SELECT * FROM os.needs_sweep();
+SELECT * FROM os.run_claim('seat', :life);
+```
 
-SELECT os.screen_report(
-  :'screen_run'::uuid,
-  'doubt',
-  'ziv',
-  'Verify the submitted condition'
+The job must not proceed to production on the old reading. Repeat with the ruling addition before report, before `run_end`, after allowance and before claim. Repeat each order with the ruling transaction rolled back.
+
+### Probe 5 — implicit wait on revoked sign-in
+
+Use a disposable owner-sign-in fixture. Do not run this against a company instance.
+
+Session A, installer acting as the schema owner:
+
+```sql
+BEGIN;
+SET LOCAL ROLE os_owner;
+
+UPDATE os.principals
+SET sign_in = NULL
+WHERE is_ceo;
+```
+
+Keep A open. Session B, through the verified owner's sign-in:
+
+```sql
+SELECT os.screen_decide(:'q'::uuid, true, NULL);
+```
+
+Observe any blocking from session C:
+
+```sql
+SELECT pid, wait_event_type, wait_event,
+       pg_blocking_pids(pid)
+FROM pg_stat_activity
+WHERE datname = current_database()
+  AND wait_event_type = 'Lock';
+```
+
+Session A:
+
+```sql
+COMMIT;
+```
+
+Session C, under the inspection role:
+
+```sql
+SELECT count(*)
+FROM os.screening_answers
+WHERE screening_id = :'q'::uuid;
+```
+
+Required outcome if the revoke wins the wait: B returns `42501`, count zero. Repeat from a fresh fixture with `ROLLBACK` in A. The authorized answer should then succeed.
+
+### Probe 6 — third deal turn
+
+After two committed screen refusals on one deal:
+
+```sql
+SELECT b.turn, j.status,
+       EXISTS (
+         SELECT 1
+         FROM os.screenings s
+         WHERE s.job_id = b.job_id
+           AND s.answer = 'refused'
+       ) AS reader_refused,
+       EXISTS (
+         SELECT 1
+         FROM os.screenings s
+         JOIN os.screening_answers a
+           ON a.screening_id = s.id
+         WHERE s.job_id = b.job_id
+           AND a.allowed IS FALSE
+       ) AS owner_refused
+FROM os.job_births b
+JOIN os.jobs j ON j.id = b.job_id
+WHERE b.deal_id = :'deal'::uuid
+ORDER BY b.turn;
+```
+
+Under the authorized birth fixture:
+
+```sql
+SELECT * FROM os.job_open(
+  :'actor'::uuid, NULL, 'client',
+  :'source'::uuid, :'use'::uuid, :'authority'::uuid,
+  NULL, :'deal'::uuid, NULL,
+  'corrected-003', repeat('a',64), :'said_at'::timestamptz,
+  'Catalogue', 'Please create our catalogue.',
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL
 );
 ```
 
-Exercise the report and sweep independently, releasing the first lock with `COMMIT` and then with `ROLLBACK` on a fresh fixture. The owner decision must use the existing authenticated API route.
+Expect one new birth at turn 3. Run two different corrected keys through different legitimate sources concurrently. Commit the first transaction, then repeat with the first rolled back.
 
-For the other competing engine calls:
+### Probe 7 — stale seat, sweep and recovery
+
+On an isolated claimed screening:
 
 ```sql
-SELECT os.run_end(:'screen_run'::uuid, 'done');
-
-SELECT os.run_end(:'screen_run'::uuid, 'failed');
-
-SELECT os.run_end(:'screen_run'::uuid, 'broken');
-
-SELECT * FROM os.engine_sweep(:'engine_life'::bigint);
+SELECT os.run_end(:'r'::uuid, 'broken');
+SELECT * FROM os.run_claim('seat', :life);
 ```
 
-Use separate runs for incompatible outcomes. In the independent observing session:
+For the new run:
 
 ```sql
-SELECT j.status, j.waits_on, p.status, p.attempts,
-       r.ended_at, r.outcome
+SELECT os.run_end(:'replacement'::uuid, 'done');
+```
+
+It must reject completion without that replacement's own report.
+
+Repeat with the last applicable ruling withdrawn during the original run. Restore the ruling after the cap is reached and inspect:
+
+```sql
+SELECT j.status, j.waits_on, p.status,
+       p.attempts, p.cap
 FROM os.jobs j
 JOIN os.parts p ON p.job_id = j.id
-LEFT JOIN os.runs r ON r.part_id = p.id
-WHERE j.id = :'job_id'::uuid
-ORDER BY p.id, r.number;
-
-SELECT s.id, s.what, s.answer, s.ruling_at,
-       count(sr.ruling_id) AS evidence_count
-FROM os.screenings s
-LEFT JOIN os.screening_rulings sr
-  ON sr.screening_id = s.id
-WHERE s.id = :'screening_id'::uuid
-GROUP BY s.id;
-
-SELECT e.type, e.payload, a.id IS NOT NULL AS alerted
-FROM os.events e
-LEFT JOIN os.alerts a ON a.event_id = e.id
-WHERE e.payload ->> 'screening' = :'screening_id'
-ORDER BY e.id;
+WHERE j.id = :'j'::uuid
+  AND p.rule = 'halal.screen';
 ```
 
-The critical proof is the state visible after the other transaction has ended. A row observed only inside the writing transaction proves no durability.
+This determines whether restoration actually recovers the order.
 
-# Part 3 — What the brief still needs
+### Probe 8 — desk arithmetic and original terms
 
-The contract does not yet deliver the following guarantees.
+```sql
+SELECT section, ordinal, entry, whole,
+       char_length(body) AS body_size,
+       left_out
+FROM os.desk_read(:'r'::uuid, 20000)
+WHERE section IN ('spec','answer','card','brief','terms');
 
-1. A refusal, question and answer that can actually commit under the standing event constraint.
-2. A ruling whose complete term set cannot change after publication.
-3. A mandatory, null-safe chain of question, evidence, actor and decision.
-4. Matching semantics that cannot erase an independent hit or silently merge a distinction the list needs.
-5. A worker report bound to the policy it actually received.
-6. A screening run that necessarily has an independent active agent.
-7. Protection of other parts against premature reading as well as premature claims.
-8. A visible recovery path for an unsuccessful screening and every waiting state.
-9. A doubt that preserves the customer's commission and an exact identity for refused or corrected messages.
-10. Safe treatment of changed inbound content, outward versions and content without an adequate textual representation.
-11. Complete delivery of the owner's answer within the desk budget and safe handling of every copy of protected material.
-12. Cases that independently falsify each of those guarantees.
+SELECT *
+FROM os.desk_headlines(:'r'::uuid, 'answer', 0);
+```
 
-## The three things I would change first
+Use forty standing decisions, twenty-three check notes, a long specification, a full card, withheld terms and a large owner answer. Assert:
 
-**1. Make the records trustworthy.** Fix the event payload, mandatory answer keys, version sealing and subject identity. These determine whether there is reliable evidence to inspect after anything goes wrong.
+- the latest twenty-two check-note headlines are protected;
+- the answer is present in the correct position;
+- stored measurement remains at or under 20,000;
+- withheld terms are recovered before the screening's judgment;
+- replacing the current brief or terms cannot substitute another subject for the one marked.
 
-**2. Close the paths around screening.** Require the independent seat, bind its report to the exact policy it read, prevent premature desk access, and define the handling of failed runs and pre-birth doubts.
+### Probe 9 — catalogue, grants and diagnostic exposure
 
-**3. Specify the matching operation precisely.** Replace destructive clearing with deterministic interval rules, settle Unicode distinctions and give the test writer exact expected results for overlaps, equivalent spellings and policy changes.
+```sql
+SELECT p.proname,
+       pg_get_function_identity_arguments(p.oid),
+       pg_get_function_result(p.oid),
+       p.prosecdef,
+       p.proconfig
+FROM pg_proc p
+JOIN pg_namespace n ON n.oid = p.pronamespace
+WHERE n.nspname = 'os'
+ORDER BY p.proname;
 
-The shared matcher, ordinary job dependencies, existing run protocol, existing desk and separate owner decision door can all remain. The corrections fit the thin stage. They do not require another workflow system or any decision about which subjects the owner forbids.
+SELECT p.proname, count(*)
+FROM pg_proc p
+JOIN pg_namespace n ON n.oid = p.pronamespace
+WHERE n.nspname = 'os'
+GROUP BY p.proname
+HAVING count(*) <> 1;
 
-**Final disposition — Contract blocked before tests.** The source-level contradictions are sufficient for that conclusion. PostgreSQL measurements, implementation behaviour and the actual live-screen accuracy remain unverified.
+SHOW log_statement;
+SHOW log_parameter_max_length;
+SHOW log_parameter_max_length_on_error;
+SHOW log_min_error_statement;
+```
+
+Use invented canaries through successful and failing calls. Examine the actual API response, PostgreSQL diagnostics and the runner's captured output. A clean event payload alone is insufficient proof.
+
+---
+
+## 2.10 What the protected words can reach
+
+| Location | Current protection | Required proof |
+|---|---|---|
+| `ruling_terms.phrase` | Intended private storage | No direct runtime relation grant, no unintended reader |
+| `rulings.key`, `covers` | May carry the same words | Protected display, including historical versions |
+| Original brief and headline | Retained verbatim | Render safely wherever displayed |
+| Signed terms and assumptions | Separate body | Same protection as the brief |
+| Worker `about` | Secret detector and headline shape | Protected-word treatment, demonstrated with canaries |
+| Worker quotation | Raw reader text accepted by normalized comparison | Original-source recovery and protected rendering |
+| Owner's answer | Retained verbatim | Protected display and safe desk projection |
+| Desk `answer` JSON | Copies explanations and keys | Separate provenance and redaction |
+| `rulings_read` | Omits the term list | Ensure `covers` and keys cannot become an unfiltered owner-facing projection |
+| Refusal and question lists | Assigned to 35 | HTTP and rendered-surface tests for all text fields |
+| Event payloads | Typed IDs, counts and booleans | Assert exact permitted keys and values |
+| Broadcast | Content-free look | Assert topic and payload, including ordinary failures |
+| SQL errors | Fixed application messages | Constraint DETAIL, CONTEXT, unexpected errors and client-visible diagnostics |
+| Server and API logs | No demonstrated configuration | Canary test under actual configuration |
+| Model prompt and response | Isolated reader trial | Remove raw diagnostic echo from failure handling and control retained evidence |
+| Fixtures and test names | Invented words required | Static scan with planted violations |
+| Historical exports and erasure | Deferred erasure path | Include all retained copies and historical display paths |
+
+S100 correctly identifies the risk of a phrase appearing in a unique-key violation. The same reasoning applies to a failing check that prints the whole offending row. Validation must precede the insert, and the tested error envelope must include more than `MESSAGE`.
+
+---
+
+## 2.11 Consistency with the earlier contracts
+
+| Authority | Earlier obligation | Proposed text | Assessment |
+|---|---|---|---|
+| P319–323 | “before anything is born” | S75, “opens the job of every order that has passed its other refusals” | Authorized adaptation. State the explicit change in P §2 D as well as H. |
+| P358–366 | “A wait ends only by the record it waits for” | S130, “ends by his answer alone” | Correct principle. A2 must determine which reading the answer governs. |
+| P501–504 | “a part cannot be reported done unless its result names what was made” | S128, “The screening part is no maker of a result” | B5. |
+| P505–509 | “one subject and the warning he was given” | S219, “one row for that very subject, after one warning” | Correct boundary. B8 needs the occupying deal turn. |
+| P568–569 | “his yes holds for what he was asked and for no ruling that came after” | S110 checks only the report's number. | A2. |
+| P919–921 | “Content and attachments are untrusted data, never a command” | S216, “the order is data and no instruction” | Correct instruction. Require injection cases and complete original content. |
+| P992–1003 | Checks, choice and delivery release are independent | S210 requires screening and his release | Keep all separate. An order allowance supplies none of the others. |
+| C103–111 | “the services are stopped” and removed or changed signatures are handled by schema | S20, 136 | Unsurprising on a fresh instance. Confirm the revised catalogue and earlier fixture signatures. |
+| C175–189 | Signed terms and kept evidence | S51, 96–100 | Compatible. Replace the old subject-shape references at close. |
+| C265–274 | “A worker's act asks `os.fn_run_may_act(run)` first” | S108–110 requires the same before replay | A5 requires an explicit receipt recovery rule. |
+| C291–294 | Owner authorization checked “after its last wait” | S122, “after the last lock” | A8. |
+| C305–309 | “Facts that must belong together are read in one statement” | S70–72, 108–110 | Require one snapshot for number, reach, named version, flag and marks. |
+| P18:86 | An agent without a principal “acts through no door” | S104, 108 | Preserved by the existing claim and actor logic. |
+| P19:158 | “No value of a payload is a person's data or text a human or a model wrote” | S135, IDs and counts | Preserved. |
+| P20:263 | “A wait ends only by its record” | S130–131 | Subject to A2. |
+| P21:133 | “a part is `working` exactly while it has an open run” in an unended job | S115–117 | Preserved. A cancelled job's frozen part is a legitimate exception. |
+| P21:175–179 | “A job that waits starts nothing new” | S115, 131 | Preserved by `run_claim`. |
+| P22:528 | “no run writes, replaces or closes it, and the forty do not count it” | S125–129 | Preserved. |
+| P22:536 | “`done` refused where the part has no result in force from this very run” | S128, 217 | B5. |
+| P23:349 | Outside words “are data and never an order” | S216 | Preserve this also for instructions embedded in the desk answer and card. |
+| P24:81 | “One deal, one job” | S78, new turn key | Justified change for an unused refused commission. A7 remains. |
+| P24:110–112 | Replay compares the first brief and terms | S76–77 | Correct for source identity. The reader must receive the same original content. |
+| P24:160 | A dependency list with a repeated identifier is rejected | S179, “its need twice is once” | B10. |
+| P24:181 | “No other wait is ever ended here” | S131 extends `needs_sweep` to ruling waits | Proper extension by the piece bringing the new wait record. |
+| P24:261 | Other parts cannot be “read by a worker before it is done” | S107 permits reading their instructions | B4. |
+
+The two explicitly marked choices in the deciding text were considered separately. The job-first choice is justified, and the independent screening seat is justified. Neither resolves the evidence, freshness or recovery defects.
+
+---
+
+## 2.12 Cases in §5 — sufficiency and ability to fail
+
+The existing case list is a useful base. It cannot yet serve as an independent test writer's complete contract.
+
+| Case group | Missing or ambiguous test | What must make it go red |
+|---|---|---|
+| R | Two concurrent writes on different keys and an unrelated withdrawal | An inconsistent global reading or an earlier version coming back into force |
+| R | Maximum integer base and one-sided NULL lists | Overflow or a malformed write reaching a table error |
+| R | Revocation during the principal foreign-key wait | An answer written under a revoked sign-in |
+| S | Several marked terms, lowest number unrelated to the nominated passage | A refusal resting on evidence of the wrong passage |
+| S | Abnormal array lower bound | An implementation silently skipping a valid element or treating its own positions as the input's |
+| B | Actual reader inputs versus `fn_order_texts` | Original terms missing from the reader or a later edition substituted |
+| B | Turn 3 after two complete refusals | `INTO STRICT` encountering multiple births |
+| B | Owner's client order, and owner's own order | A deal with no turn or an internal job given one |
+| B | Two earlier turns, only one of which qualifies | Reuse based on the last row alone |
+| B | Refusal after substantive work | Automatic return of a consumed commission |
+| B | Correction beside uncommitted refusal, commit and rollback | Loss of the correction, premature reuse or duplicate birth |
+| P | Duplicate explicit `needs` versus implicit screen addition | Both cases getting the same disposition |
+| P | A caller omitting the screen when opening a late part after take-back | A missing dependency or readiness ahead of the screen |
+| P | Last ruling withdrawn during an open seat, subsequently restored | A permanently capped job caused by policy absence |
+| W | Common word, unrelated field, quoted example, omitted negation | Any automatic refusal of the honest fixture |
+| W | Changed punctuation that changes meaning | A fabricated quotation accepted as original evidence |
+| W | A condition fulfilled, absent and unresolved | Either blanket clearance or blanket referral |
+| W | Marked clear with a meaningless line | Passing an unresolved matter on formatting alone |
+| W | A refusal against a non-refusable ruling | An unresolved issue disappearing into repeated technical errors |
+| W | Multi-mark replay with one nominated link and no nominated link | A mismatching key chosen from an arbitrary joined row |
+| W | Identical effective question returned through both report branches | A second alert for the same resolved issue |
+| W | Wrong run's reading number, guessed current number | A report accepted without the promised reading binding |
+| W | A malicious order with instructions, fake field boundaries and unrelated quotations | An unauthorized tool call, false pass or false refusal |
+| W | Exact refusal replay after committed cancellation | `run.job_ended` instead of receipt recovery |
+| A | New ruling before answer, after answer, before claim | Production started under the earlier judgment |
+| A | Overtaken question and replacement question | A permanent wait caused by retaining an obsolete question in the aggregate |
+| A | Several owner answers with omitted older conditions | A worker treating `more` as permission to ignore an applicable condition |
+| A | Reader report as quality-gate evidence | A valid screen unable to finish, or a regular check bypassing quality rules |
+| T/L | Raw term in a worker explanation, key, description or SQL diagnostic | A canary appearing in any protected projection |
+| T/L | A second writer hidden in a helper or a public grant added | Static writer or privilege tests staying green |
+| M | Full reading plus report with the new combined protocol | An acceptable isolated model score concealing invalid or unsafe final outcomes |
+
+### Cases that can never prove the stated claim by themselves
+
+1. **“A worker alone refuses nobody”** tested by an absent mark. This proves one syntactic condition. A1 supplies the case that defeats the stronger claim.
+2. **“No real phrase escapes”** tested with a worker who never repeats a canary. The reader trial already demonstrates repetition.
+3. **“Two corrected births at once”** using the same source key. Source serialization can make it green even if the deal lock is missing. Use distinct sources.
+4. **“Fresh reading required”** tested only by a wrong number. A current number borrowed from another run is the necessary control.
+5. **“Rollback leaves nothing”** inspected exclusively inside the failing transaction. The independent session must read what actually committed.
+6. **“The type cannot omit its screen”** with only valid seeded types. Plant a valid type with no screening and one with the wrong first row.
+7. **“The combined screen works”** measured only by comparing the model's label with an expected label. The actual arguments, database outcome, job movement and deal disposition must also be compared.
+8. **“Every wait eventually ends”** demonstrated by a normal allowance. A withdrawal, lost run, unresolved replacement question and shortage must each be exercised.
+
+An additional schema-level distinction matters for P's malformed-type cases. The existing constraints already prohibit some claimed configurations, such as an `own` template carrying a class rule. Those cases should assert the schema rejection where it occurs. They cannot also prove a later `birth.no_screening` rejection for a row the schema never permits.
+
+---
+
+# PART 3 — What remains unmet
+
+## 3.1 One consolidated list
+
+The contract still needs:
+
+1. A refusal quotation tied to the exact original requesting passage and the nominated ruling's evidence.
+2. A reliable distinction between an incidental mention, a demonstrably satisfied condition and a genuine unresolved doubt.
+3. A recovery path that sends unresolved reader disagreement to the owner.
+4. A binding between the screening run, the complete immutable order and its actual reading.
+5. A precise rule for the freshness of the report and allowance before production starts.
+6. Rejection and replacement of overtaken questions without creating permanent waits.
+7. Idempotent receipt recovery after a refusal has committed and cancelled its job.
+8. A single deal-release predicate covering earlier work, owner refusals and all previous turns.
+9. Durable handling of corrected messages received while the original decision remains uncommitted.
+10. A disposition for an exception requested after another turn has taken the same deal.
+11. Complete protection of the owner's displays, explanations, diagnostic outputs and historical records.
+12. An explicit recovery path when the applicable policy disappears while a job is open.
+13. An explicit relationship between the screening report and piece 40's quality gate.
+14. Subject-specific handoffs for changed content and later incoming messages.
+15. A complete combined trial using the proposed SQL protocol, with the owner's illustrative cases and malicious-order controls.
+16. The owner-revocation concurrency proof in A8.
+
+No recommendation here adds or removes an Islamic ruling. E1 remains his decision.
+
+## 3.2 The three changes I would make first
+
+### 1. Rewrite decision 11 around evidence of the complete request
+
+Retain the two witnesses. Bind the nominated ruling, marked passage, original field, surrounding context and actual reader input together. Preserve uncertainty as a question. Remove the possibility of cancelling a lawful job with an unrelated normalized word.
+
+### 2. Define the complete life of a screening decision
+
+Give the report, reading, owner answer, replacement question and production release a single coherent rule. Include replay after cancellation, changed policy, lost runs and policy restoration.
+
+Every path must end in one of four observable conditions — authorized production, recorded refusal, a genuine question awaiting him, or an identified recoverable operational failure.
+
+### 3. Complete the deal-return and downstream contracts
+
+Define when a commission is genuinely unused. Serialize corrected births against that fact. Preserve pending corrections across the decision. Give pieces 27–29 and 40 the exact amendments they need, including independent delivery subjects and valid completion evidence.
+
+---
+
+## Evidence status
+
+**✓ VERIFIED by read-only inspection**
+
+- `git rev-parse --verify HEAD` returned `bb8c309b57b7cbc3ce53313a0cebea3595d803af`.
+- `sha256sum` returned the same blind-contract digest before and after the examination.
+- The independent inventory contained 34 risks before the contract was opened.
+- The supplied reader files contained 119 distinct, aligned order identifiers each.
+- Independent counting reproduced the reported 114 and 112 correct labels and exposed the additional report-shape failures.
+- Static examination established the key relationships, existing transition guards, privilege declarations, lock order and desk arithmetic described above.
+- The inspected tracked SQL and governing documents had no difference from HEAD.
+
+**⚠ UNVERIFIED**
+
+- PostgreSQL 17.6 execution of the revised statements.
+- Physical lock waits, deadlock behavior, the authority race and rollback observations.
+- Actual grants and API behavior after the revised chain is installed.
+- Combined reader, matcher, report, decision and deal outcomes.
+- The model's handling of arbitrary languages, hostile content and incomplete attachments.
+- The owner's eventual display and historical redaction.
+
+**Final judgment:** retain the architecture and the two-witness decision. Correct the blocking contract defects before locking replacement tests. The present contract does not yet justify a claim that only plainly forbidden orders are silently refused, that every genuine doubt reaches the owner, or that every honest correction can proceed.
