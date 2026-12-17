@@ -14,14 +14,14 @@ export type Store = {
  * Names in refusals are untrusted and must be displayed as JSON strings.
  */
 export async function openStore(root: string): Promise<Store> {
-  // Retain no descriptor between calls. Check the folders afresh each time.
-  return withStore<Store>(root, async () => ({
+  // Keep the device and inode, without holding a descriptor between calls.
+  const id = await withStore(root, undefined, async folders => folders.root.id);
+  return {
     async take(room, place) {
-      return withStore(root, (folders, scope) => take(folders, scope, room, place));
+      return withStore(root, id, (folders, scope) => take(folders, scope, room, place));
     },
     async layOut(files, hash, into) {
-      const rows = parse(files, hash);
-      return withStore(root, (folders, scope) => layOut(folders, scope, rows, into));
+      return withStore(root, id, (folders, scope) => layOut(folders, scope, parse(files, hash), into));
     },
-  }));
+  };
 }

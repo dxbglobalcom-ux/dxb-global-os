@@ -12,6 +12,8 @@ declare
   original os.approvals;
   facts pg_catalog.record;
   result pg_catalog.text;
+  payload pg_catalog.jsonb;
+  lacking pg_catalog.int8 := 0;
 begin
   if fn_approval_give.ask is null or fn_approval_give.artifact is null or fn_approval_give.artifact < 1 or
      fn_approval_give.deal is null or fn_approval_give.approved is null or
@@ -72,9 +74,9 @@ begin
     raise exception 'os.fn_approval_give: approval.job_ended: the job has ended' using errcode = 'OS001';
   end if;
 
-  -- Read all four conditions together after the waits. The message can
-  -- predate the question, but must follow the making of the offered version.
-  select j.company_id, j.client_id, s.channel_id, a.contact_id, a.party_id, p.id as giver,
+  -- Read the four conditions and any conflicting answer together after
+  -- the waits. A message can predate the question but must follow the version.
+  select j.company_id, j.client_id, j.book_id, s.channel_id, a.contact_id, a.party_id, p.id as giver,
          r.id = j.client_id and r.kind = 'client' and c.erased_at is null and p.id is not null
            and (s.party_id is null or s.party_id = a.party_id)
            and a.starts_at <= fn_approval_give.said_at and (a.ends_at is null or fn_approval_give.said_at < a.ends_at)
@@ -84,7 +86,13 @@ begin
            and u.starts_at <= fn_approval_give.said_at and (u.ends_at is null or fn_approval_give.said_at < u.ends_at)
            as theirs,
          b.deal_id = fn_approval_give.deal as same_deal,
-         f.made_at < fn_approval_give.said_at as offered, pg_catalog.clock_timestamp() as given_at
+         f.made_at < fn_approval_give.said_at as offered,
+         exists (
+           select 1 from os.approvals prior
+            where prior.job_id = j.id and prior.artifact = fn_approval_give.artifact
+              and prior.approved <> fn_approval_give.approved and prior.said_at >= fn_approval_give.said_at
+         ) as overtaken,
+         pg_catalog.clock_timestamp() as given_at
     into strict facts
     from os.jobs j cross join os.message_sources s
     left join os.contact_authorities a on a.id = fn_approval_give.authority
@@ -109,6 +117,10 @@ begin
     raise exception 'os.fn_approval_give: approval.other_version: the message must answer for the offered version'
       using errcode = 'OS001';
   end if;
+  if facts.overtaken then
+    raise exception 'os.fn_approval_give: approval.overtaken: a contrary answer was given at the same time or later'
+      using errcode = 'OS001';
+  end if;
   if fn_approval_give.said_at > facts.given_at then
     raise exception 'os.fn_approval_give: the clock moved behind the message' using errcode = 'invalid_parameter_value';
   end if;
@@ -120,8 +132,14 @@ begin
     fn_approval_give.deal, fn_approval_give.source, fn_approval_give.use, facts.channel_id, fn_approval_give.authority,
     facts.contact_id, facts.party_id, facts.giver, fn_approval_give.approved, fn_approval_give.words,
     fn_approval_give.source_key, fn_approval_give.digest, fn_approval_give.said_at, facts.given_at);
-  perform os.fn_event('approval.answered', facts.giver, null, null, parent, null, null,
-    pg_catalog.jsonb_build_object('ask', fn_approval_give.ask, 'approved', fn_approval_give.approved), false);
+  payload := pg_catalog.jsonb_build_object('ask', fn_approval_give.ask, 'approved', fn_approval_give.approved);
+  if facts.book_id is not null then
+    select pg_catalog.count(*) into lacking from os.fn_needs_unmet(facts.book_id);
+    if lacking > 0 then
+      payload := payload || pg_catalog.jsonb_build_object('lacking', lacking);
+    end if;
+  end if;
+  perform os.fn_event('approval.answered', facts.giver, null, null, parent, null, null, payload, lacking > 0);
   perform os.fn_answers_write(parent, facts.giver);
   notify os_wake;
   return result;

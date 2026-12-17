@@ -87,9 +87,12 @@ export async function handIn(scope: Scope, room: FileHandle, place: string) {
 
 // A concurrent opener can find a directory between mkdir and sync.
 // Both make the names durable before relying on them.
-export async function withStore<T>(path: string, run: (folders: Folders, scope: Scope) => Promise<T>) {
+export async function withStore<T>(
+  path: string, expectedId: string | undefined, run: (folders: Folders, scope: Scope) => Promise<T>,
+) {
   return scoped(async scope => {
     const root = await walk(scope, components(path, "bad_root"), "bad_root");
+    if (expectedId !== undefined && root.id !== expectedId) throw new Fault("bad_root");
     checkOwner(root.stat, "bad_root", true);
     const base = await folder(scope, held(root.current) + "/.", "bad_root", read);
     async function child(name: string) {

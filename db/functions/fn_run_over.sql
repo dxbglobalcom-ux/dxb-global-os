@@ -17,6 +17,8 @@ declare
   counted  pg_catalog.bool;
   at_cap   pg_catalog.bool;
   gate     pg_catalog.bool;
+  asked    pg_catalog.bool := false;
+  chosen_version pg_catalog.int4;
   unfinished pg_catalog.bool;
 begin
   if run is null or fn_run_over.outcome is null or
@@ -41,7 +43,7 @@ begin
   select r.part_id, r.opened_by, r.ended_at is not null,
          j.status in ('delivered', 'closed', 'cancelled', 'failed'),
          case when r.agent_id is null then r.opened_by else s.id end,
-         p.rule in ('ceo.choice', 'client.approval')
+         (p.rule in ('ceo.choice', 'client.approval')) is true
     into strict child, holder, ended, job_over, worker, gate
     from os.runs r join os.jobs j on j.id = r.job_id
     join os.parts p on p.id = r.part_id
@@ -70,14 +72,38 @@ begin
        where d.part_id = child and n.status <> 'done'
     ) into unfinished;
   end if;
-  -- The worker can finish asking without finishing the gate. A new
-  -- prerequisite holds it even if an answer arrived during this run.
+  -- The question survives even a lost worker. Only the run that put it
+  -- has earned that progress, regardless of when the answer arrives.
+  if gate and result in ('done', 'broken', 'lost') then
+    asked := exists (select 1 from os.asks q where q.run_id = fn_run_over.run);
+  end if;
   if result = 'done' and gate then
+    chosen_version := os.fn_gate_met(child);
     if unfinished then
       became := 'waiting';
-    elsif os.fn_gate_met(child) is not null then
+    elsif chosen_version is not null then
       became := 'done';
-    elsif exists (select 1 from os.asks q where q.run_id = fn_run_over.run) then
+      -- Keep this test in step with part_transition. Every work part directly
+      -- behind this gate must carry the answer in its current spec.
+      if asked and exists (
+        select 1 from os.part_dependencies d join os.parts p on p.id = d.part_id
+         where d.needs_id = child and p.kind = 'work' and not exists (
+           select 1 from os.desk_entries e join os.desk_inputs i on i.job_id = e.job_id and i.spec = e.number
+            where e.job_id = parent and e.part_id = p.id and e.kind = 'spec' and not e.closes
+              and i.artifact = chosen_version
+              and not exists (select 1 from os.desk_entries s where s.job_id = parent and s.replaces = e.number)
+         )
+      ) then
+        became := 'ready';
+      end if;
+    elsif asked then
+      became := 'ready';
+    -- A new prerequisite may have finished before its opener. Consult
+    -- this job's events only when we would otherwise refuse the run.
+    elsif exists (
+      select 1 from os.events e join os.part_dependencies d on d.job_id = e.job_id and d.needs_id = e.part_id
+       where e.job_id = parent and e.type = 'part.opened' and e.run_id = fn_run_over.run and d.part_id = child
+    ) then
       became := 'ready';
     else
       raise exception 'os.fn_run_over: part.not_asked: ask a question or open the work needed first' using errcode = 'OS001';
@@ -93,14 +119,14 @@ begin
     return;
   end if;
 
-  counted := result in ('broken', 'lost');
+  counted := result in ('broken', 'lost') and not asked;
   acting := service;
   if result in ('done', 'failed') then
     acting := worker;
     became := coalesce(became, result);
   else
-    -- Keep this threshold in step with engine_sweep. It must lock dependents before
-    -- calling us, and there is no shared door for the test.
+    -- Keep the threshold in step with engine_sweep. It locks the possible
+    -- dependents before we decide whether this loss counts.
     select counted and p.attempts >= p.cap - 1 into at_cap from os.parts p where p.id = child;
     if at_cap then
       became := 'blocked';

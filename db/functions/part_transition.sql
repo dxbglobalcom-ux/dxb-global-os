@@ -40,7 +40,7 @@ begin
   if not found then
     raise exception 'os.part_transition: the part has no job to lock' using errcode = 'invalid_parameter_value';
   end if;
-  select j.status, p.status, p.rule = 'halal.screen', p.rule in ('ceo.choice', 'client.approval')
+  select j.status, p.status, p.rule = 'halal.screen', (p.rule in ('ceo.choice', 'client.approval')) is true
     into job_status, previous, screening, gate
     from os.parts p join os.jobs j on j.id = p.job_id
    where p.id = part and p.job_id = parent;
@@ -86,6 +86,9 @@ begin
       raise exception 'os.part_transition: part.not_screened: the latest run must report first' using errcode = 'OS001';
     end if;
   end if;
+  if gate and previous = 'working' and part_transition.status = 'failed' then
+    raise exception 'os.part_transition: part.gate_cannot_fail: ask the question or report a broken seat' using errcode = 'OS001';
+  end if;
   if previous = 'done' and exists (
     select 1 from os.part_dependencies d join os.parts p on p.id = d.part_id
      where d.needs_id = part and p.status in ('working', 'done')
@@ -125,8 +128,8 @@ begin
     if chosen_version is null then
       raise exception 'os.part_transition: part.gate_open: the gate needs a positive answer' using errcode = 'OS001';
     end if;
-    -- Every work part directly behind this gate must carry the answer.
-    -- A superseded spec cannot stand in for today's instructions.
+    -- Keep this test in step with fn_run_over. Every work part directly
+    -- behind this gate must carry the answer in its current spec.
     if exists (
       select 1 from os.part_dependencies d join os.parts p on p.id = d.part_id
        where d.needs_id = part_transition.part and p.kind = 'work' and not exists (

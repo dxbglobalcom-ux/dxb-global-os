@@ -74,10 +74,17 @@ begin
   if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
     raise exception 'os.artifact_put: law.read_committed: use a read committed transaction' using errcode = 'OS001';
   end if;
-  if os.fn_looks_secret(artifact_put.name) or os.fn_looks_secret(artifact_put.about) or
-     exists (select 1 from pg_catalog.unnest(paths) p(value) where os.fn_looks_secret(p.value)) then
-    raise exception 'os.artifact_put: artifact.looks_secret: check the name, description and paths' using errcode = 'OS001';
+  if os.fn_looks_secret(artifact_put.name) then
+    raise exception 'os.artifact_put: artifact.looks_secret: check the name' using errcode = 'OS001';
   end if;
+  if os.fn_looks_secret(artifact_put.about) then
+    raise exception 'os.artifact_put: artifact.looks_secret: check the description' using errcode = 'OS001';
+  end if;
+  for i in 1 .. pg_catalog.cardinality(paths) loop
+    if os.fn_looks_secret(paths[i]) then
+      raise exception 'os.artifact_put: artifact.looks_secret: check file %', i using errcode = 'OS001';
+    end if;
+  end loop;
   service := os.fn_actor();
   if service is null then
     raise exception 'os.artifact_put: the session has no principal' using errcode = 'insufficient_privilege';

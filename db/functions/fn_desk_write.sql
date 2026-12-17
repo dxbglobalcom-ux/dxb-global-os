@@ -187,9 +187,9 @@ begin
     raise exception 'os.fn_desk_write: desk.not_in_force: input % is no longer in force', stale_input using errcode = 'OS001';
   end if;
 
-  -- Until a gate finishes the owner can still revise the spec. After that,
-  -- each replacement must keep every answer the gate handed to this part.
-  if fn_desk_write.kind = 'spec' and part_kind = 'work' and part_status in ('waiting', 'ready') then
+  -- A failed or blocked part can return with these instructions too.
+  -- Every work spec must keep the answers of its finished gates.
+  if fn_desk_write.kind = 'spec' and part_kind = 'work' then
     if exists (
       with answers as materialized (
         select os.fn_gate_met(g.id) as picked

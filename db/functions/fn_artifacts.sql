@@ -27,8 +27,8 @@ begin
     select distinct os.fn_gate_met(p.id) as artifact from os.parts p
      where p.job_id = $1 and p.rule = 'ceo.choice'
   ), answers as (
-    -- Only one question can be open. Its number orders answers without
-    -- trusting the time on a message or the clock of the server.
+    -- One question at a time. Its number orders the answers, and
+    -- fn_approval_give rejects conflicting messages sent earlier or at a tie.
     select distinct on (a.artifact) a.artifact, a.approved
       from os.approvals a join os.asks q on q.id = a.ask_id
      where a.job_id = $1 and q.job_id = $1 order by a.artifact, q.number desc
