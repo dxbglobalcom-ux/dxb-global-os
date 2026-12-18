@@ -68,13 +68,34 @@ All three started in the same recorded second. Each received the code, tests, sc
 
 The [review regressions](tests/test_review.py) exercise the entry point, including a declined, supplied, optional or requested film and the office, policy and gap routes. The [wording checks](tests/test_phrasing.py) and [history checks](tests/test_office_history.py) retain their original cases. The new counterexamples failed on the original code in a private control copy. A further regression test showed an unrelated future product could block an existing shop after the description checks were added. A well-formed new line can now appear in private discovery without being included in an offer. The same product as requested work or a bundle component holds before calculation until its wording is available.
 
-
 ## Verification after the corrections
 
-The four commands above returned exit 0 in the checkout. The office suite ran 77 tests, the earlier desk ran 55, and the customer examples and language matrix ran three each. All 138 passed. Both the original and the configured store histories still reached the account owner with zero effects. The configured example also retires the consumed reminder window.
+The four commands above returned exit 0 in the working tree, a fresh `git archive aba9ac60` and a separate clean Git checkout at the same revision. All 25 files in the corrections commit matched their recorded hashes before and after the archive run.
+
+| Scope | Methods | Passed | Failed | Skipped |
+|---|---:|---:|---:|---:|
+| Office and regression tests | 77 | 77 | 0 | 0 |
+| Earlier sales desk, including local voice and outcome calculations | 55 | 55 | 0 | 0 |
+| Customer examples, with private and public checks | 3 | 3 | 0 | 0 |
+| Product and language matrix | 3 | 3 | 0 | 0 |
+| **Total** | **138** | **138** | **0** | **0** |
+
+The matrix checks the product name, cents and billing period on the same line. Changed review periods and revision counts are checked in their own sentences so a number in a date cannot pass by accident. A separate local run checked all 36 pairs of supported conversation and storefront languages in offers, factual prices and selections. After confirming a voice-derived request, changing either the number of styles or the storefront language required fresh confirmation. These checks do not replace a native reader.
+
+- The trial store retained its original offer reference when replaying the `361b2da7` data with the corrected engine. Both that history and the configured store history still reached `transferred / assigned` with `assigned_owner=account` and zero effects on 3 January 2027, a simulated date after expiry. A further 239 private checks covered history prefixes, restrictions, redelivery, altered events, wrong recipients or sources and expired cases.
+- Each installed `dxb-sales-desk` path resolved to the same desk. Running both `--customer` examples through each path produced byte-identical JSON to the archive. This tests the installed paths and command, without assuming model routing or tool choice.
+- In the archive, `strace -f` covered network operations, file opens, creation, renaming, removal, truncation and process launches. The two examples in both views ran with an empty environment apart from the interpreter path, locale and a nonexistent home. Four runs produced zero network or file-write attempts, and only the initial interpreter launched.
+- `python3 -I -B learn.py examples/outcomes.json` reproduced the earlier synthetic batch of one win, one loss and one open opportunity. Its two closed forecasts totalled 25,000 cents once. Two fictional reconciliations totalled 9,900 cents. Neither number is actual profit from this office.
+
+## Surrounding checks
+
+- `pnpm foundation:typecheck` exited 0 with the initial build and in both clean copies of the corrections. The TypeScript check covers shared project code. The Python behavior is exercised by the four commands above.
+- The initial `pnpm tools:test` run passed 1,019 of 1,020 tests. The only failure was the [B43 canvas comparison](../../../../../tools/tests/studio/motion-graphics-film.host.test.ts#L604). Its last channel measured 3 units out of 255 where the fixture expects 2. Running `pnpm tools:test tools/tests/studio/motion-graphics-film.host.test.ts -t 'a still picture reads back within a level'` separately on the pre-build `84834e20` sources reproduced the same mismatch. H7 changed neither the renderer nor that test.
+- The shared tools also exercise Git history. An archive without Git metadata returned 997 of 1,020 with 22 additional failures across the governance, continuity and records tests. The full repeat in a clean, detached Git checkout of `aba9ac60` with the same dependencies passed all 22 of those checks. It returned 1,019 passes, one B43 failure and no skips. The working tree stayed clean.
+- The foundation’s shared bench was reserved by another active job. No foundation lock, runtime or bench file was changed by H7. H7 did not run `pnpm foundation:verify --all` on that bench.
 
 ## Scope of the evidence
 
-The master still interprets the original enquiry. A separately supplied record can be inconsistent with the message and still be structurally valid. The local program checks that record and the fixed examples. It has no way to establish honesty, consent, true inventory, signing authority or the completeness of a history. No revenue was booked. The [speech results](../Evidence.md#voice) require a separate confirmation route. The reader’s assessment of the six texts and real channel behavior remain unverified.
+The master still interprets the original enquiry. A separately supplied record can be inconsistent with the message and still be structurally valid. The local program checks that record and the fixed examples. It has no way to establish honesty, consent, true inventory, signing authority or the completeness of a history. No revenue was booked. The [speech results](../Evidence.md#voice) require a separate confirmation route. ⚠ UNVERIFIED — requires human-eye confirmation. The wording still needs native readers. Live channels and actual customer outcomes have not been tested.
 
 Real intake, pre-sale grants, revocation, actual terms, sending, signature, finance and production require their existing owners and tests. The [pre-sale requirement](../Office.md#h7-input-for-b85-and-b64-before-stage-2-contracts) remains open before stage 2 contracts are fixed. The stage 3 seller decision, live policies, production model and launch remain with the CEO.
