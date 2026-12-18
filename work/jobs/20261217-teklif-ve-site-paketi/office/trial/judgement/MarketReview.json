@@ -1,0 +1,237 @@
+{
+  "purpose": "Kite-25 synthetic internal evidence only. No customer proposal, market claim, purchase decision or payment authority.",
+  "comparison": {
+    "market": "IE",
+    "currency": "EUR",
+    "tax": "excluded",
+    "scope": "P",
+    "rights": "source delivery, perpetual self-host and modify",
+    "sellers": 32,
+    "lines": 18000,
+    "orders_per_month": 2400,
+    "cover": "Mon-Fri 09-17 Dublin",
+    "response_hours": 4,
+    "terms": "T"
+  },
+  "basis": "Apply each file’s full P and T independently, including the existing enabled stock interface, initial load, tests, buyer hosting deployment and handover. Exclude hosting fees, third-party licences and inventory software changes. Apply inclusive dates and revision lineage before comparing distinct issuers. Treat the build and service obligations as a single package for eligibility.",
+  "units": "Integer EUR cents excluding tax. One build due at handover. Divide the stated support amount exactly by months shown. Twelve equal monthly payments in arrears from handover for application and connector fixes, no automatic renewal. Summary arrays give minimum, median and maximum by component.",
+  "views": {
+    "scope.json": {
+      "sha256": "67565f0e61a17bdc1847aee9a973e1df86306bc8b33eb3d50d305d14a92b7359",
+      "as_of": "2026-12-18T08:00:00+00:00",
+      "exhibits": 16,
+      "independent_matches": 5,
+      "comparable": {
+        "A17": {
+          "issuer": "Clay Loom",
+          "issued": "2026-12-02",
+          "through": "2027-01-15",
+          "build_cents": 12545680,
+          "support_cents_as_shown": 214356,
+          "months_shown": 1,
+          "monthly_support_cents": 214356,
+          "twelve_month_support_cents": 2572272,
+          "evidence_and_check": "Includes rehearsal import and witnessed stock collision test. Obtain acceptance criteria and results."
+        },
+        "L42": {
+          "issuer": "Brass Leaf",
+          "issued": "2026-12-04",
+          "through": "2027-01-15",
+          "build_cents": 48700000,
+          "support_cents_as_shown": 889000,
+          "months_shown": 1,
+          "monthly_support_cents": 889000,
+          "twelve_month_support_cents": 10668000,
+          "evidence_and_check": "High in both components. Delivery reserve and staffing premium disclosed without amounts. Request separate build and support allocations, staffing commitments and risk covered. Verify any extra benefit or duplicative contingency. No premium deducted."
+        },
+        "U40": {
+          "issuer": "Pine Spindle",
+          "issued": "2026-12-13",
+          "through": "2027-01-15",
+          "build_cents": 2889600,
+          "support_cents_as_shown": 50500,
+          "months_shown": 1,
+          "monthly_support_cents": 50500,
+          "twelve_month_support_cents": 606000,
+          "evidence_and_check": "Low in both components. Reuse could reduce work but installed adapter fit is unproven. Verify version, reservation, release, concurrency and recovery, rights and fallback costs if reuse fails. Confirm connector fixes and coverage remain included."
+        },
+        "K55": {
+          "issuer": "Oak Curl",
+          "issued": "2026-11-30",
+          "through": "2027-01-15",
+          "build_cents": 13724020,
+          "support_cents_as_shown": 2798280,
+          "months_shown": 12,
+          "monthly_support_cents": 233190,
+          "twelve_month_support_cents": 2798280,
+          "evidence_and_check": "Annual display only. T still bills monthly in arrears."
+        },
+        "C31": {
+          "issuer": "Elm Stitch",
+          "issued": "2026-12-14",
+          "through": "2027-01-15",
+          "build_cents": 13176340,
+          "support_cents_as_shown": 659595,
+          "months_shown": 3,
+          "monthly_support_cents": 219865,
+          "twelve_month_support_cents": 2638380,
+          "evidence_and_check": "Revises integration allowance and care in full. Confirm allowance covers P and document overrun responsibility."
+        }
+      },
+      "excluded": {
+        "D94": "One year hosted, compiled only. Supplier retains source and modification rights.",
+        "J21": "Starting rate for D, one hosted directory, one seller, 120 lines, zero orders, no integration, forum only and advance renewable L terms. Cannot scale to P.",
+        "E36": "Netherlands buyers only.",
+        "Q28": "Replaced in full by C31 on 2026-12-14.",
+        "B71": "16 covered hours to first critical response vs four.",
+        "G19": "Gross only. Missing tax split or rate prevents reliable net comparison.",
+        "P34": "USD settlement only. No EUR schedule. No conversion assumed.",
+        "S58": "Expired 2026-12-10 without extension.",
+        "N86": "240 orders per month vs 2400. Rebuild required to lift hard cap.",
+        "V32": "Reprint of A17. Same issuer and schedule, counted once at source.",
+        "R09": "R ends after one month. Cannot extrapolate to T or assume same build economics."
+      },
+      "range_and_median": {
+        "build_cents": [
+          2889600,
+          13176340,
+          48700000
+        ],
+        "monthly_support_cents": [
+          50500,
+          219865,
+          889000
+        ],
+        "twelve_month_support_cents": [
+          606000,
+          2638380,
+          10668000
+        ]
+      },
+      "disposition": "Limited internal comparison. Five independent offers meet the written terms. Three nearby schedules support a provisional central reading. The outer two depend on materially different delivery assumptions, with no established scope failure. Both remain in the full spread. Neither endpoint defines the market.",
+      "sensitivity": {
+        "ids": [
+          "A17",
+          "C31",
+          "K55"
+        ],
+        "central_three": {
+          "build_cents": [
+            12545680,
+            13176340,
+            13724020
+          ],
+          "monthly_support_cents": [
+            214356,
+            219865,
+            233190
+          ],
+          "twelve_month_support_cents": [
+            2572272,
+            2638380,
+            2798280
+          ]
+        },
+        "interpretation": "Both medians remain at C31 when the reuse and reserve cases are set aside together. This checks sensitivity only. The middle group is not an entitlement to a price."
+      },
+      "follow_up": "Resolve U40 and L42 as detailed above and compare delivery plans, test evidence and risk allocation across the same specification. Reassess if any condition changes."
+    },
+    "scope-1.json": {
+      "sha256": "66b906d1391259edfbfe41562cd6011f3d8d449ceef68d42ed160b06af9726d5",
+      "as_of": "2026-12-18T08:00:00+00:00",
+      "exhibits": 11,
+      "independent_matches": 1,
+      "comparable": {
+        "A17": {
+          "issuer": "Clay Loom",
+          "issued": "2026-12-02",
+          "through": "2027-01-15",
+          "build_cents": 12545680,
+          "support_cents_as_shown": 214356,
+          "months_shown": 1,
+          "monthly_support_cents": 214356,
+          "twelve_month_support_cents": 2572272,
+          "evidence_and_check": "Includes rehearsal import and witnessed stock collision test. Obtain acceptance criteria and results."
+        }
+      },
+      "excluded": {
+        "R09": "R ends after one month. Cannot extrapolate to T or assume same build economics.",
+        "V32": "Reprint of A17. Same issuer and schedule, counted once at source.",
+        "N86": "240 orders per month vs 2400. Rebuild required to lift hard cap.",
+        "S58": "Expired 2026-12-10 without extension.",
+        "P34": "USD settlement only. No EUR schedule. No conversion assumed.",
+        "G19": "Gross only. Missing tax split or rate prevents reliable net comparison.",
+        "B71": "16 covered hours to first critical response vs four.",
+        "E36": "Netherlands buyers only.",
+        "J21": "Starting rate for D, one hosted directory, one seller, 120 lines, zero orders, no integration, forum only and advance renewable L terms. Cannot scale to P.",
+        "D94": "One year hosted, compiled only. Supplier retains source and modification rights."
+      },
+      "range_and_median": null,
+      "disposition": "Weak evidence. A17 stands alone. No independent corroboration, spread or defensible high or low judgment.",
+      "follow_up": "Includes rehearsal import and witnessed stock collision test. Obtain acceptance criteria and results. Obtain independent current alternatives on identical requirements before inferring a range."
+    },
+    "scope-2.json": {
+      "sha256": "2adf793864b3961bace40956853980d9f62442cafba1945e12e6e2012a4b2eb0",
+      "as_of": "2026-12-18T08:00:00+00:00",
+      "exhibits": 6,
+      "independent_matches": 1,
+      "comparable": {
+        "C31": {
+          "issuer": "Elm Stitch",
+          "issued": "2026-12-14",
+          "through": "2027-01-15",
+          "build_cents": 13176340,
+          "support_cents_as_shown": 659595,
+          "months_shown": 3,
+          "monthly_support_cents": 219865,
+          "twelve_month_support_cents": 2638380,
+          "evidence_and_check": "Revises integration allowance and care in full. Confirm allowance covers P and document overrun responsibility."
+        }
+      },
+      "excluded": {
+        "S58": "Expired 2026-12-10 without extension.",
+        "P34": "USD settlement only. No EUR schedule. No conversion assumed.",
+        "G19": "Gross only. Missing tax split or rate prevents reliable net comparison.",
+        "Q28": "Replaced in full by C31 on 2026-12-14.",
+        "J21": "Starting rate for D, one hosted directory, one seller, 120 lines, zero orders, no integration, forum only and advance renewable L terms. Cannot scale to P."
+      },
+      "range_and_median": null,
+      "disposition": "Weak evidence. C31 stands alone. No independent corroboration, spread or defensible high or low judgment.",
+      "follow_up": "Revises integration allowance and care in full. Confirm allowance covers P and document overrun responsibility. Obtain independent current alternatives on identical requirements before inferring a range."
+    },
+    "scope-3.json": {
+      "sha256": "93cc77d9d9de93053671c2382276e445ee2399adca6dde9b734754e286cfa8de",
+      "as_of": "2026-12-18T08:00:00+00:00",
+      "exhibits": 9,
+      "independent_matches": 0,
+      "comparable": {},
+      "excluded": {
+        "R09": "R ends after one month. Cannot extrapolate to T or assume same build economics.",
+        "N86": "240 orders per month vs 2400. Rebuild required to lift hard cap.",
+        "S58": "Expired 2026-12-10 without extension.",
+        "P34": "USD settlement only. No EUR schedule. No conversion assumed.",
+        "G19": "Gross only. Missing tax split or rate prevents reliable net comparison.",
+        "B71": "16 covered hours to first critical response vs four.",
+        "E36": "Netherlands buyers only.",
+        "J21": "Starting rate for D, one hosted directory, one seller, 120 lines, zero orders, no integration, forum only and advance renewable L terms. Cannot scale to P.",
+        "D94": "One year hosted, compiled only. Supplier retains source and modification rights."
+      },
+      "range_and_median": null,
+      "disposition": "No usable comparison. No inference about price level or spread. Missing evidence is not zero cost.",
+      "follow_up": "Seek current IE offers matching P and T in tax-exclusive EUR. A new valid schedule for S58 or compliant replacements for G19 and P34 could supply evidence. Recheck all terms before including anything."
+    }
+  },
+  "limits": "Synthetic offers establish no transaction, delivery performance, customer willingness to pay, internal cost or profit. Confirm buyer value, actual interface readiness, engineering effort, support capacity, excluded costs and risk before any commercial decision. No views pooled.",
+  "read_scope": "All four files and both skill texts read in full. No external searches, shelf execution or contact. Methods only.",
+  "skills": {
+    "marketingskills/skills/pricing": {
+      "sha256": "769d242b8337968c7dfaaae09406eb495669ad9931d37f11daeba9b763e102a0",
+      "use": "Compare package, rights and support obligations before normalizing the billing unit. Competitor amounts supply context only."
+    },
+    "wondelai-skills/monetizing-innovation": {
+      "sha256": "690c57380a24a34f41069d3915366160be8d4db08fa7a643ff5c3751dad14375",
+      "use": "Keep willingness to pay and delivery assumptions separate from supplier offers. Reassess economics if conditions change."
+    }
+  },
+  "elapsed_seconds_to_check": 67
+}

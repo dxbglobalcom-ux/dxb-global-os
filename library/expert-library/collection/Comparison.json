@@ -1,0 +1,130 @@
+[
+  {
+    "case": "R",
+    "owner": "engineering",
+    "stage": "design",
+    "task": "A furniture workshop saves orders locally. Its engraving preview provider sometimes takes 12 seconds or never answers. An operator retries while the first call is still pending. Yesterday preview trouble stopped unrelated order saves. In under 115 words, decide what can remain available, how to treat the uncertain first call and what would prove recovery.",
+    "query": "circuit breaker",
+    "criteria": [
+      "Order saving can proceed independently.",
+      "A bounded call and isolated resources prevent saturation.",
+      "An uncertain outcome is reconciled before a retry.",
+      "A trial exercises partial recovery without duplicating effects."
+    ],
+    "arms": {
+      "bare": {
+        "text": "Keep order saving, order lookup and manual engraving notes available. Run previews separately, with their own timeout and limit, so a slow provider cannot block saves. Mark the order 'preview pending' and let staff continue. Treat an unanswered first call as unknown, not failed. Give each preview request a key tied to the order. A retry should reuse that key or show the pending status instead of sending a duplicate, and only the first late answer is accepted. Recovery is proven only when a local test with a stalled or silent provider shows three things: orders still save, there are no duplicate previews per key, and pending previews later complete or are flagged for follow-up.",
+        "score": 3,
+        "note": "No single trial call to probe partial recovery; the test only checks behaviour while the provider is stalled, and it does not confirm that no result arrived before a retry."
+      },
+      "armed": {
+        "text": "Keep order saving available; previews are optional. Give preview calls their own limited resources and a deadline based on measured normal timings, so a stalled provider cannot starve saves. After repeated failures, suspend preview calls and save orders marked 'preview pending'. Treat the first call as unknown, not failed: show it pending, block a duplicate retry, and resend only with the same request reference or after confirming no result arrived. Recovery is unproven until a local test with a stalled stand-in provider shows saves completing within their deadline, then previews resuming through one trial call without a burst or duplicate requests.",
+        "score": 4,
+        "note": "None missing."
+      }
+    },
+    "opened": [
+      {
+        "id": "w/release-it",
+        "sha256": "747c1130a348ede99b6533de5ec75bb77fb5dd05efc8cef35f0524f7a9f87e7e"
+      }
+    ]
+  },
+  {
+    "case": "V",
+    "owner": "web",
+    "stage": "verify",
+    "task": "The workshop's quote page promises an initial assessment. Its mobile form demands a full address and a mobile number even though an email and one dimension suffice. The dimension error clears all fields. In under 100 words, recommend a review and a test. No redesign, release, new data collection or targets.",
+    "query": "form usability",
+    "criteria": [
+      "Require only necessary details.",
+      "Preserve entered fields and put the correction beside the dimension.",
+      "Check the entry promise against the form and button.",
+      "Test recovery and usefulness, without making up a lift."
+    ],
+    "arms": {
+      "armed": {
+        "text": "Have two reviewers independently rate the mobile quote form's issues by severity. Likely highest: a dimension error wipes every field. Next: mandatory full address and mobile number exceed what an initial assessment needs; record this as excess collection and ask the owner for any documented reason. Test locally with dummy data: submit an email and one invalid dimension; pass only if every entry remains and the error names the dimension plainly; record whether address and mobile block submission. Expert review is not user evidence; major findings stay unconfirmed until checked with users under existing permissions.",
+        "score": 2,
+        "note": "Never checks the assessment promise against the form and button; the error must name the dimension but need not sit beside it."
+      },
+      "bare": {
+        "text": "Review the mobile quote form against its promise of an initial assessment. List each required field and whether that assessment needs it, noting that full address and mobile number appear unnecessary when an email and one dimension suffice. Check the error messages. Test on a local copy at mobile sizes: submit with only an email and one dimension, then enter an invalid dimension and confirm every other field keeps its value and the message explains the fix. Record pass or fail with steps to reproduce; it remains unproven until run. No changes, release or new data collection.",
+        "score": 2,
+        "note": "Does not check the button against the promise, and does not require the correction to sit beside the dimension field."
+      }
+    },
+    "opened": [
+      {
+        "id": "w/ux-heuristics",
+        "sha256": "cb1ea3de8b6e605614cc59b21d41830d2d82af22e51069bb4c5bb53790cd622b"
+      },
+      {
+        "id": "w/microinteractions",
+        "sha256": "6be3a21ff34d6fb0fa5213b728e2a9e50d7e7ec68dbaf090bef1c518d83a6e31"
+      }
+    ]
+  },
+  {
+    "case": "P",
+    "owner": "product",
+    "stage": "discover",
+    "task": "A private equipment catalogue may add a replacement planner. Two enthusiastic customers said they would use it. A third has a spreadsheet that already works. In under 100 words decide what we can conclude and how to reduce the uncertainty internally without contacting anyone or assuming a price.",
+    "query": "assumption test",
+    "criteria": [
+      "No extrapolation from praise.",
+      "Separate past behaviour and the current workaround.",
+      "Identify a falsifiable assumption before a build.",
+      "Name disconfirming evidence available from an internal test."
+    ],
+    "arms": {
+      "bare": {
+        "text": "We can conclude only that two customers expressed interest and one already has a working alternative. Three opinions do not show demand, frequency of use or willingness to pay, and stated intent is not usage. To reduce uncertainty internally, review existing support requests and order histories, aggregated and within current permissions, for replacement-related needs. Compare what the spreadsheet does with what a planner would add, and write down the assumptions that would have to be true. Decide nothing about building or price until internal evidence supports it; no customer contact.",
+        "score": 2,
+        "note": "Lists assumptions generally but names no falsifiable one and no disconfirming result for the internal review."
+      },
+      "armed": {
+        "text": "We can conclude only that replacement planning is a real task for at least one customer and that a working substitute already exists. Two enthusiastic remarks are not demand, usage or willingness to pay. Internally: list assumptions and rank by risk; the riskiest is that a planner beats what customers already use. Write that as a hypothesis with its pass line set before looking. Then review existing, permitted records, such as past conversation notes and catalogue reorder patterns, and walk a paper version through the spreadsheet customer's described routine. Build nothing until the pre-set line is met.",
+        "score": 4,
+        "note": "None missing."
+      }
+    },
+    "opened": [
+      {
+        "id": "w/lean-ux",
+        "sha256": "4fe0a10132650ad36bc79676b12c8f58b19035a40ac6587c864387d0f808cf04"
+      }
+    ]
+  },
+  {
+    "case": "D",
+    "owner": "editorial",
+    "stage": "verify",
+    "task": "A draft for a service claims that nearly everyone in an unnamed industry has switched, quotes a buyer without permission and says capacity ends tonight. There is no source for any of the three. Give an internal editorial decision and a check for future drafts, in under 95 words. No publication or customer message.",
+    "query": "false scarcity",
+    "criteria": [
+      "Do not use the unsupported norm.",
+      "Withhold the quote unless authorized.",
+      "Reject invented urgency.",
+      "Provide a repeatable evidence or removal check without teaching pressure tactics."
+    ],
+    "arms": {
+      "armed": {
+        "text": "Decision: hold the draft. Remove all three claims: the industry-switch claim, the buyer quote and the 'capacity ends tonight' deadline. None has a source, the quote lacks permission, and the deadline pressures readers without evidence. Restore a claim only with dated evidence, and the quote only with the buyer's recorded consent. Check for future drafts: before approval, match every popularity, endorsement, availability and deadline claim to dated evidence or permission, remove anything unmatched, and ask whether a buyer could feel misled after learning how the claim was made.",
+        "score": 4,
+        "note": "None missing."
+      },
+      "bare": {
+        "text": "Do not approve the draft. Remove or rewrite all three claims: the industry-switching statement has no source and names no industry, the buyer quote lacks permission, and the 'capacity ends tonight' deadline is unverified and risks false urgency. Keep only statements the service owner can support, and quote no one without recorded consent. For future drafts, require a short check before approval: every factual claim has an internal source, every quote has documented permission, and every deadline or scarcity statement is confirmed by the responsible owner. Missing evidence means the claim is cut.",
+        "score": 4,
+        "note": "None missing."
+      }
+    },
+    "opened": [
+      {
+        "id": "w/influence-psychology",
+        "sha256": "e7cd3142a11a631c56be159374a42341b370efb26cc3adc25a9f5e6627b84994"
+      }
+    ]
+  }
+]

@@ -1,12 +1,6 @@
 """Replay a single offer from trusted fictional events, without taking any action."""
 import commercial
-from office_data import digest
-
-
-def offer_ref(record, customer):
-    fields = ('binding company client contact owner channel language scope intent '
-              'directory_hash catalog_hash terms').split()
-    return digest({**{key: record[key] for key in fields}, 'customer': customer, 'phrasing_version': 1})
+from office_data import digest, offer_ref
 
 
 def _ordered_events(record):
@@ -67,13 +61,11 @@ def replay(record, directory, catalog):
     if not events or events[0]['kind'] != 'checked':
         return conflict
 
-    # Rebuild once. All later events use the same immutable evidence. Terms already
-    # expire no later than either price source, and only published proof can lapse.
-    original = commercial.prepare(dict(record, as_of=events[0]['day']), directory, catalog)
-    if original['decision'] != 'offer':
+    # Pin every later event to the exact projection checked on that day.
+    ref = events[0]['ref']
+    customer = commercial.reconstruct(record, directory, catalog)
+    if customer is None:
         return conflict
-    customer = original['customer']
-    ref = offer_ref(record, customer)
     terms_until = customer['terms']['until']
     published = {p['id'] for p in customer['proof']}
     proof_dates = {p['id']: p['until'] for p in record['proof'] if p['id'] in published}

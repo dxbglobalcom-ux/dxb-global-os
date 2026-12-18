@@ -6,7 +6,7 @@ import offer
 import phrasing
 import portfolio
 import product_scope
-from office_data import digest, is_code, is_day, is_version, valid_codes, valid_standard
+from office_data import digest, is_code, is_day, is_version, offer_ref, valid_codes, valid_standard
 
 
 def _check(condition):
@@ -46,6 +46,8 @@ def _request(record):
     _check(valid_codes(explicit + required + excluded))
     _check(all(line['for'] in explicit for line in scope['required']))
     request = {key: record[key] for key in ('company', 'market', 'currency', 'channel', 'as_of', 'screen')}
+    if 'proposed' in scope:
+        request['proposed'] = scope['proposed']
     return dict(request, main=scope['main'], required=scope['requested'] + required,
                 scope='Confirmed trial scope', extras=scope['extras'], needs=scope['needs'], exclude=excluded)
 
@@ -118,9 +120,13 @@ def _resolved(record, rows, contents, offered):
     return set(matches.values()) <= contents[scope['main']].union(parents)
 
 
-def _selection(scope, request, items, contents):
+def _selection(scope, request, items, contents, historical):
     """Preflight the worksheet's selection without computing any amounts."""
     selection = dict(request, exclude=[k for k in request['exclude'] if k in items])
+    if historical:
+        options = offer.historical_options(selection, items)
+        selection['proposed'] = options[:2] if historical == 'first_two' else options
+        request = dict(request, proposed=selection['proposed'])
     chosen, _, _, included, _ = offer.select(selection, items)
     # An independent request cannot disappear inside another line's prerequisite.
     explicit = {scope['main'], *scope['requested']}
@@ -131,7 +137,7 @@ def _selection(scope, request, items, contents):
     billed = [key for key, _ in chosen]
     covered = set().union(*(contents[key] for key in billed))
     _check(covered.union(request['exclude']) <= product_scope.ITEMS)
-    return billed, covered
+    return request, billed, covered
 
 
 def _terms(record, directory, catalog, billed, covered):
@@ -191,6 +197,24 @@ def _stop(decision='hold', reason='commercial_check', **internal):
 
 def prepare(record, directory, catalog):
     """Receive a shape-checked operator record after the entry decisions."""
+    return _prepare(record, directory, catalog, historical=None)
+
+
+def reconstruct(record, directory, catalog):
+    """Only return the projection bound to the first historical check."""
+    if not record['events'] or record['events'][0]['kind'] != 'checked':
+        return None
+    checked = record['events'][0]
+    original = dict(record, as_of=checked['day'])
+    versions = [None] if 'proposed' in record['scope'] else [None, 'automatic', 'first_two']
+    for version in versions:
+        result = _prepare(original, directory, catalog, historical=version)
+        if result['decision'] == 'offer' and offer_ref(record, result['customer']) == checked['ref']:
+            return result['customer']
+    return None
+
+
+def _prepare(record, directory, catalog, *, historical):
     try:
         _check(record['intent'] in ('price', 'offer') and record['currency'] == 'EUR')
         scope = record['scope']
@@ -204,8 +228,12 @@ def prepare(record, directory, catalog):
         _check(discovery['status'] == 'review' and needed <= set(discovery['candidates']))
         _check(needed <= items.keys())
         _check(product_scope.valid_details(scope.get('details'), {scope['main'], *scope['requested']}))
-        items = _local_items(request, rows, items, set(discovery['candidates']))
-        billed, all_covered = _selection(scope, request, items, contents)
+        candidates = set(discovery['candidates'])
+        if not historical:
+            # Keep future work discoverable, but never offer an undescribed component.
+            candidates = {key for key in candidates if key in contents and contents[key] <= product_scope.ITEMS}
+        items = _local_items(request, rows, items, candidates)
+        request, billed, all_covered = _selection(scope, request, items, contents, historical)
         if not _resolved(record, rows, contents, all_covered):
             return _stop('hold', 'unresolved_requirement')
 

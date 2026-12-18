@@ -98,7 +98,7 @@ class Discovery(CommercialCase):
         for code in ('film', 'dub'):
             self.item(code)['triggers'] = self.row(code)['tags'] = ['same']
         self.bind_data()
-        self.scope['needs'] = ['same']
+        self.scope.update(needs=['same'], proposed=['film', 'dub'])
         self.assertEqual(self.prepare()['customer']['options'], ['dub', 'film'])
 
     def test_disagreeing_trigger_never_offered(self):

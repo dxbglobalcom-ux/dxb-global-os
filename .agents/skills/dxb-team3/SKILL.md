@@ -79,6 +79,13 @@ FIX       a fork or a writing helper fixes; the lead verifies; no second audit r
 COMMIT the fixes → TELL him in a few lines (§6) → STATE, when nothing is left in hand
 ```
 
+**Methods for the current job.** The [shared library](../../../library/expert-library/collection/README.md)
+connects the office’s master to the marketing, business, product and engineering methods relevant to
+a decision. Use `node library/expert-library/collection/lookup.mjs find "price objection"` with the
+actual need in place of the example, then `read ID` for the chosen method and its limits. A specialist
+method supplies guidance, never authority or an extra owner. The master may find a better approach.
+<!-- CEO-OK: holding-use-of-both-skill-collections-2026-12-18 -->
+
 **The stage table, in every session** <!-- CEO-OK: stage-table-shown-first-in-every-piece-2026-12-16 --> <!-- CEO-OK: stage-table-in-every-session-who-does-what-2026-12-17 -->:
 Report the work he commissioned. For the holding, show only the stages of the system being built.
 Session settings, handover mechanics and routine updates do not count as stages. Answer questions directly.

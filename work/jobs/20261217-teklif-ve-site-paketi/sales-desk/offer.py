@@ -97,7 +97,7 @@ def bundles(items):
     return resolved
 
 
-def select(request, items):
+def _selection(request, items, *, historical):
     contents = bundles(items)
     needs = identifiers(request["needs"])
     excluded = identifiers(request["exclude"])
@@ -121,6 +121,10 @@ def select(request, items):
         selected.append((key, []))
         covered.update(contents[key])
     base_count = len(selected)
+    proposed = identifiers(request["proposed"]) if "proposed" in request else None
+    if proposed is not None:
+        require(all(re.fullmatch("[a-z][a-z0-9-]{0,47}", key) for key in proposed), "invalid_proposal")
+    used_tags, optional_contents = set(), set()
     for key, row in items.items():
         if key == main or key in required:
             continue
@@ -135,13 +139,33 @@ def select(request, items):
             reason = "unavailable"
         elif not matched:
             reason = "no_match"
+        elif proposed is not None and key not in proposed:
+            reason = "not_proposed"
         else:
-            selected.append((key, matched))
-            covered.update(contents[key])
-            continue
+            # Compare individually eligible suggestions before one bundle hides another.
+            if proposed is None and not historical:
+                require(used_tags.isdisjoint(matched), "ambiguous_options")
+                used_tags.update(matched)
+            if not contents[key] & optional_contents:
+                selected.append((key, matched))
+                optional_contents.update(contents[key])
+                continue
+            reason = "overlap"
         skipped.append({"id": key, "reason": reason})
+    if proposed is not None:
+        require(proposed == {key for key, _ in selected[base_count:]}, "invalid_proposal")
     unmatched = needs.difference(*(row["triggers"] for row in items.values()))
     return selected, skipped, base_count, covered_by, sorted(unmatched)
+
+
+def select(request, items):
+    return _selection(request, items, historical=False)
+
+
+def historical_options(request, items):
+    """Reconstruct automatic tag expansion for matching a prior receipt only."""
+    selected, _, base_count, _, _ = _selection(request, items, historical=True)
+    return [key for key, _ in selected[base_count:]]
 
 
 def hold(reason):

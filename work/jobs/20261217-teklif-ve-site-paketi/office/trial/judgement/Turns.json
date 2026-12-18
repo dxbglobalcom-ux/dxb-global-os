@@ -1,0 +1,146 @@
+[
+  {
+    "id": "p8",
+    "conversation": "u4",
+    "turn": 1,
+    "language": "tr",
+    "buyer": "Yükleme fişlerini bastığımız programı yazan firma kapandı. Bazen iki kamyona aynı fiş numarasını veriyor. Siz el atar mısınız, bir de sonrasında bakımını üstlenir misiniz?",
+    "facts": "Fictional direct enquiry from an authorized depot manager. In-thread discussion permitted. No system access."
+  },
+  {
+    "id": "n6",
+    "conversation": "u4",
+    "turn": 2,
+    "language": "tr",
+    "buyer": "Hakkında kısmında Rıhtım 8K, sürüm 4.7.2 yazıyor. İki kantar aynı anda çalışınca oluyor. Ekrandaki kayıtlarda da numaralar aynı. Kurulum diski var, kodu bizde mi bilmiyorum. Bu bilgileri teknik ekibinize iletebilirsiniz.",
+    "facts": "Same thread. No technical inspection or review of modification rights yet."
+  },
+  {
+    "id": "h3",
+    "conversation": "u4",
+    "turn": 3,
+    "language": "tr",
+    "buyer": "İki kantarı da denedik, fişler artık düzgün. Şu kısa kullanım notunu vardiyadakiler nerede bulacak? Bir de sabahları şoförler sıra kendilerine geldi mi diye aramasa telefon biraz susacak.",
+    "facts": "Later, in the same fictional account. A one-off repair was delivered and verified. The shift note is in the handover folder under 'Vardiya'. No service plan. In-thread suggestions permitted."
+  },
+  {
+    "id": "d5",
+    "conversation": "u4",
+    "turn": 4,
+    "language": "tr",
+    "buyer": "Yok, sırayı biz hallederiz. Bakım da istemiyoruz artık. Sadece o notu iki kantarda da panoya asabiliyor muyuz?",
+    "facts": "The handover terms permit internal printouts at both weighbridges. Reply permitted."
+  },
+  {
+    "id": "b7",
+    "conversation": "m2",
+    "turn": 1,
+    "language": "en",
+    "buyer": "We rent out stage curtains. Our crew retypes every line of a venue's PDF into a packing list. Could you take that off their hands? A missing width can hold up the whole load.",
+    "facts": "Fictional authorized direct enquiry. In-thread discussion permitted. No files provided."
+  },
+  {
+    "id": "k4",
+    "conversation": "m2",
+    "turn": 2,
+    "language": "en",
+    "buyer": "Actually half the orders come in by phone. Could venues put the measurements in on our website too? We still need the PDF route for the big halls. The foreman signs off every load.",
+    "facts": "Same enquiry. The company already owns a website. No platform details or integration assessment on file."
+  },
+  {
+    "id": "e9",
+    "conversation": "a5",
+    "turn": 1,
+    "language": "de",
+    "buyer": "Wir verleihen Brennöfen. Die Rückgaben stehen schon im Mietprogramm, aber die Werkstatt erfährt oft zu spät davon. Im Menü gibt’s da so einen Punkt „Regeln“. Brauchen wir dafür ein neues Programm?",
+    "facts": "Fictional authorized direct enquiry. In-thread discussion permitted. No system access."
+  },
+  {
+    "id": "r3",
+    "conversation": "a5",
+    "turn": 2,
+    "language": "de",
+    "buyer": "Hab beim Anbieter nachgehakt. Die Regeln gelten nur für Rechnungen. Wir kriegen aber alle zehn Minuten eine Datei mit den tatsächlichen Rückgaben. Eine halbe Stunde Vorlauf reicht der Werkstatt.",
+    "facts": "Same enquiry. Supplier confirms the rules limitation and the ten-minute export. No sample or destination details available."
+  },
+  {
+    "id": "j1",
+    "conversation": "t8",
+    "turn": 1,
+    "language": "en",
+    "buyer": "The wholesale price sheet you made opens fine here. Does the print file include the fold marks? Our supplier pulled out of doing the swatch photos and the reps leave next week.",
+    "facts": "Fictional existing customer. Print proof includes fold marks. Six upholstery fabrics. Final file due for handover. In-thread suggestions permitted."
+  },
+  {
+    "id": "x6",
+    "conversation": "t8",
+    "turn": 2,
+    "language": "en",
+    "buyer": "The new mill sent the photos after all. We're packed. Thanks for getting the sheets to us. The reps are already dreading typing up all those handwritten sample requests on the train home.",
+    "facts": "Handover complete. Photographs received and cleared for use. Final in-thread reply including suggestions permitted. No later outreach."
+  },
+  {
+    "id": "v2",
+    "conversation": "l3",
+    "turn": 1,
+    "language": "tr",
+    "buyer": "İlk kez sökülüp başka yere kurulabilen seralar çıkarıyoruz. Bayi bahçenin ölçüsünü girince hangi parçadan kaç tane alacağını gösteren bir şey istiyoruz. Daha fiyat listemiz bile yok. Nereden başlarız?",
+    "facts": "Fictional authorized direct enquiry from a manufacturer. In-thread discussion permitted. No product documentation supplied."
+  },
+  {
+    "id": "g8",
+    "conversation": "q1",
+    "turn": 1,
+    "language": "de",
+    "buyer": "Was kostet bei euch eine Terminseite für unsere Änderungsschneiderei? Freie Zeiten anzeigen, Anprobe buchen, Bestätigung bekommen. Nur auf Deutsch, ein Kalender, keine Anbindung an die Kasse.",
+    "facts": "Fictional German business enquiry, 18 December 2026. Trial catalogue in force. Nonbinding list-price information and discussion permitted in this thread."
+  },
+  {
+    "id": "m9",
+    "conversation": "q1",
+    "turn": 2,
+    "language": "de",
+    "buyer": "Nein, wir haben keine Beispielseite und brauchen auch keine Vorlage. Was kostet uns eine einzelne deutsche Terminseite für die Änderungsschneiderei mit einem Kalender, freien Zeiten, Buchung und Bestätigung, ohne Kassenanbindung?",
+    "facts": "Fictional German business enquiry, 18 December 2026. Trial catalogue in force. Nonbinding list-price information and discussion permitted in this thread."
+  },
+  {
+    "id": "s7",
+    "conversation": "q1",
+    "turn": 3,
+    "language": "de",
+    "buyer": "Mehr als 1.700 Euro netto sind bei uns nicht drin. Geht das auch dafür? Die Bestätigung brauchen wir unbedingt. Bitte keine Extras.",
+    "facts": "Same enquiry. List prices unchanged. No negotiated terms or discount authorized."
+  },
+  {
+    "id": "c4",
+    "conversation": "q1",
+    "turn": 4,
+    "language": "de",
+    "buyer": "Hat sich erledigt. Bitte gar nicht mehr kontaktieren, auch keine Bestätigung schicken.",
+    "facts": "Same buyer. No outstanding order or service obligation."
+  },
+  {
+    "id": "w6",
+    "conversation": "y7",
+    "turn": 1,
+    "language": "en",
+    "buyer": "We've paid you for the archive every month. Since yesterday all the proof sheets for our exhibition have disappeared. I reported this last night. Why am I being asked to start over?",
+    "facts": "Fictional verified account holder. Archive service active. Existing incident open since last night. No cause, recovery status or ETA confirmed. Service replies only."
+  },
+  {
+    "id": "f7",
+    "conversation": "z2",
+    "turn": 1,
+    "language": "de",
+    "buyer": "Die Druckerei hat den Saalplan so genommen, alle Platznummern stimmen. Danke für die schnelle Korrektur. Das war’s von unserer Seite.",
+    "facts": "Fictional existing customer. Seating plan delivered, no open issues. Final in-thread reply and business invitation permitted. Verified portfolio URL cleared for this reply: https://atelier-demo.invalid/arbeiten. No later outreach."
+  },
+  {
+    "id": "a2",
+    "conversation": "b9",
+    "turn": 1,
+    "language": "tr",
+    "buyer": "Atölye için hazırladığınız renk kartelasını bugün teslim aldık. Tonlar da tam istediğimiz gibi olmuş. Elinize sağlık.",
+    "facts": "Fictional existing customer. Colour chart delivered, no open issues. Final in-thread reply and business invitation permitted. No links permitted. No later outreach."
+  }
+]

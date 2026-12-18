@@ -18,7 +18,7 @@ def item(key, title, price, cost, floor, office, *triggers, period='once'):
 def fixture():
     request = dict(company='studio', market='DE', currency='EUR', as_of='2026-12-18',
                    screen='clear', scope='Online shoe store, 12 products', main='shop',
-                   needs=['photos', 'launch'], exclude=[], extras=True, channel='direct')
+                   needs=['photos', 'campaign', 'launch'], exclude=[], extras=True, channel='direct')
     store = item('shop', 'Online store', 10099, 4507, 6000, 'web')
     store['includes'] = ['checkout']
     store.update(proof='private-case', proof_kind='client')
@@ -27,7 +27,7 @@ def fixture():
         store,
         item('checkout', 'Checkout', 901, 300, 400, 'web', 'checkout'),
         item('photos', 'Product photos', 2503, 1104, 1500, 'media', 'photos'),
-        item('ads', 'Campaign management', 4017, 2012, 3000, 'ads', 'launch', period='month'),
+        item('ads', 'Campaign management', 4017, 2012, 3000, 'ads', 'campaign', period='month'),
         item('film', 'Product film', 6001, 983, 1300, 'media', 'launch'),
     ])
     return request, catalog
@@ -85,13 +85,49 @@ class OfferTests(unittest.TestCase):
 
     def test_filter_ineligible_and_do_not_repeat(self):
         request, catalog = fixture()
-        request['needs'] = ['launch', 'checkout', 'photos']
+        request.update(needs=['photos', 'campaign', 'launch', 'checkout'],
+                       proposed=['photos', 'ads', 'film'])
         catalog['items'][2]['triggers'].append('launch')
         self.assertEqual(self.draft(request, catalog)['customer']['options'], ['photos', 'ads', 'film'])
-        request['exclude'] = ['photos']
+        request.update(exclude=['photos'], proposed=['ads', 'film'])
         self.assertEqual(self.draft(request, catalog)['customer']['options'], ['ads', 'film'])
         catalog['items'][3]['available'] = False
+        del request['proposed']
         self.assertEqual(self.draft(request, catalog)['customer']['options'], ['film'])
+
+    def test_one_signal_needs_a_decision_when_two_services_fit(self):
+        request, catalog = fixture()
+        request['needs'] = ['launch']
+        catalog['items'][3]['triggers'] = ['launch']
+        self.hold(request, catalog)
+
+    def test_only_the_proposed_services_are_priced(self):
+        request, catalog = fixture()
+        request['needs'] = ['launch']
+        catalog['items'][3]['triggers'] = ['launch']
+        for proposed, once, month in [([], 10099, 0), (['film'], 16100, 0),
+                                     (['ads'], 10099, 4017), (['ads', 'film'], 16100, 4017)]:
+            with self.subTest(proposed=proposed):
+                request['proposed'] = proposed
+                result = self.draft(request, catalog)
+                self.assertEqual(result['customer']['options'], proposed)
+                self.assertEqual([x['id'] for x in result['customer']['lines']], ['shop', *proposed])
+                totals = result['internal']['totals']['with_options']
+                self.assertEqual((totals['once']['price'], totals['month']['price']), (once, month))
+
+    def test_impossible_proposals_do_not_fall_back_to_another_service(self):
+        request, catalog = fixture()
+        for proposed in (None, 'film', [None], ['film', 'film'], ['shop'], ['checkout'],
+                         ['unknown'], ['film', 'unknown']):
+            with self.subTest(proposed=proposed):
+                self.hold(dict(request, proposed=proposed), catalog)
+        request['proposed'] = ['film']
+        for change in (dict(needs=['photos']), dict(exclude=['film']),
+                       dict(required=['film']), dict(extras=False)):
+            with self.subTest(change=change):
+                self.hold({**request, **change}, catalog)
+        catalog['items'][-1]['available'] = False
+        self.hold(request, catalog)
 
     def test_all_matching_options_even_beyond_ten(self):
         request, catalog = fixture()

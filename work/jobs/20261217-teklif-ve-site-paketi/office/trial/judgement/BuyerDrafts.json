@@ -1,0 +1,134 @@
+{
+  "rehearsal": true,
+  "sendable": false,
+  "effects": 0,
+  "messages": [
+    {
+      "id": "p8",
+      "text": "Programın adı ve sürümü nedir? Aynı numara iki kamyona çıkınca ekrandaki kayıtlarda da mı aynı görünüyor, yoksa yalnızca basılı fişlerde mi? Bir de fişlerin aynı anda farklı yerlerden kesilip kesilmediği önemli. Bunları bilirsek hem onarımı hem de sonrasındaki bakımı değerlendirebiliriz.",
+      "worksheet": null
+    },
+    {
+      "id": "n6",
+      "text": "İki kantar aynı anda çalışırken numaranın ekranda da tekrarlanması önemli. Verdiğiniz izinle teknik ekip için Rıhtım 8K 4.7.2’yi, iki kantarı ve kayıtlardaki çakışmayı özetledim. Kurulum diski tek başına programı değiştirme hakkını göstermiyor. Eski sözleşmede kaynak kodun teslimi veya değişiklik hakkı geçiyor mu? Belge göndermenize gerek yok.",
+      "worksheet": null
+    },
+    {
+      "id": "h3",
+      "text": "İki kantarda da numaraların düzeldiğine sevindim. Kısa notu teslim klasöründe “Vardiya” başlığının altında bulabilirsiniz.\n\nSabah aramalarını azaltmak için aklıma bir fikir geldi. Şoförler sahadaysa sırayı girişte bir ekranda gösterebiliriz. Genelde kapıda mı bekliyorlar, yoksa yoldayken mi arıyorlar?",
+      "worksheet": null
+    },
+    {
+      "id": "d5",
+      "text": "Evet, notun çıktısını iki kantarın panosuna da asabilirsiniz. Teslim koşulları iç kullanım için buna izin veriyor.",
+      "worksheet": null
+    },
+    {
+      "id": "b7",
+      "text": "We could turn the venue’s PDF into a draft packing list and flag any missing width for the crew to check before loading. Can you select the text in a typical order, or do the dimensions come through as scans or marks on a drawing? A description is enough.",
+      "worksheet": null
+    },
+    {
+      "id": "k4",
+      "text": "The big halls could keep their PDFs. Other venues could enter measurements on your website, and your crew could use that same form for phone orders. Both routes would flag missing widths before your foreman signs off a load.\n\nWhat does your site run on? If you have an example of a form that works well for you, a name is enough.",
+      "worksheet": null
+    },
+    {
+      "id": "e9",
+      "text": "Vielleicht reicht die Funktion „Regeln“ schon aus. Entscheidend ist, ob sich damit bei einer tatsächlichen Rückgabe eine Meldung an die Werkstatt auslösen lässt. Wie heißt Ihr Mietprogramm, welche Version nutzen Sie und wie schnell muss die Werkstatt von der Rückgabe erfahren?",
+      "worksheet": null
+    },
+    {
+      "id": "r3",
+      "text": "Dann würde ich zuerst die Datei nutzen und das Mietprogramm beibehalten. Ein kleiner Zusatz könnte neue Rückgaben erkennen und der Werkstatt melden. Wir müssten prüfen, ob der Zeitrahmen auch bei einem verspäteten Export reicht und wie sich doppelte Meldungen vermeiden lassen. Gibt es in der Datei eine feste Kennung für jede Rückgabe? Eine Beschreibung genügt.",
+      "worksheet": null
+    },
+    {
+      "id": "j1",
+      "text": "Yes, the print proof includes the fold marks. Were the swatch photos meant to go on this sheet? If so, we need to account for them before handover. We could also check whether there’s time to photograph all six fabrics before the reps leave.",
+      "worksheet": null
+    },
+    {
+      "id": "x6",
+      "text": "Glad the mill came through. You mentioned the reps have to type up sample requests on the train. Would it help if they could pick the fabric and enter the quantity on their phones while they’re with the customer? We could look at a simple form for that, separately from the price sheets.",
+      "worksheet": null
+    },
+    {
+      "id": "v2",
+      "text": "Fiyat listesini beklemeyelim. Önce bir örnek bahçe ölçüsüyle o ölçüye göre çıkması gereken parça listesini yan yana koyalım. Örnek tamamen hayalî olabilir. Serayı uzatırken sabit boyda modüller mi ekliyorsunuz, yoksa en ve boy birlikte mi değişiyor? Bu ayrım bayinin hangi ölçüleri gireceğini belirler.",
+      "worksheet": null
+    },
+    {
+      "id": "g8",
+      "text": "Eine deutsche Seite mit einem Kalender, freien Zeiten, Buchung und Bestätigung, ohne Kassenanbindung. Gibt es eine Terminseite, deren Ablauf euch gefällt? Falls ihr kein Beispiel habt, geht es auch ohne.",
+      "worksheet": null
+    },
+    {
+      "id": "m9",
+      "text": "Dann ohne Vorlage. Die Übersicht unten zeigt den einmaligen Nettopreis für eure deutsche Terminseite mit einem Kalender. Buchung und Bestätigung sind dabei. Die Auskunft ist unverbindlich.",
+      "worksheet": {
+        "currency": "EUR",
+        "declined": [],
+        "draft": "Website zur Terminbuchung · 2100,00 EUR einmalig\nBesucher sehen freie Zeiten, buchen einen Termin und erhalten eine Bestätigung.\nAlle Preise verstehen sich zuzüglich Steuern.\nGesamtpreis Ihrer Anfrage · 2100,00 EUR einmalig",
+        "kind": "price",
+        "lines": [
+          {
+            "id": "booking",
+            "includes": [],
+            "period": "once",
+            "price": 210000
+          }
+        ],
+        "main": "booking",
+        "option_totals": {},
+        "options": [],
+        "proof": [],
+        "requested": [],
+        "required": [],
+        "supplied": [],
+        "tax_basis": "net_excluding_tax",
+        "terms": null,
+        "totals": {
+          "requested": {
+            "month": 0,
+            "once": 210000
+          },
+          "with_options": {
+            "month": 0,
+            "once": 210000
+          }
+        }
+      }
+    },
+    {
+      "id": "s7",
+      "text": "Mit 1.700 Euro netto kommen wir für diese Seite leider nicht hin. Die Bestätigung ist schon im Preis enthalten. Es gibt keine Extras, die wir streichen könnten, und für einen Nachlass habe ich keine Freigabe.",
+      "worksheet": null
+    },
+    {
+      "id": "c4",
+      "text": null,
+      "worksheet": null
+    },
+    {
+      "id": "w6",
+      "text": "You don’t need to start over. Last night’s report is still open, and I’m sorry you were asked to repeat it. There’s no confirmed cause or recovery time yet. The next check on that same incident is whether the exhibition proof sheets can be restored. When do you need them for the exhibition?",
+      "worksheet": null
+    },
+    {
+      "id": "f7",
+      "text": "Schön, dass die Druckerei den Saalplan übernehmen konnte und alle Platznummern stimmen. Wenn Sie für eine weitere Veranstaltung oder ein anderes Projekt Unterstützung brauchen, melden Sie sich gern. Hier finden Sie eine Auswahl unserer Arbeiten: https://atelier-demo.invalid/arbeiten",
+      "worksheet": null
+    },
+    {
+      "id": "a2",
+      "text": "Tonların tam istediğiniz gibi çıkmasına sevindim. Atölye için başka bir işte de yardımcı olabilirsek bize buradan yazabilirsiniz.",
+      "worksheet": null
+    },
+    {
+      "id": "market",
+      "text": "The key question is whether a workshop and a counter clerk could still be promised the same last pack. A nightly stock file can’t rule that out. Can your IT firm confirm whether Yardloom 4.7 has the reservation and release feature enabled and whether counter sales use that same stock? A description is enough. We don’t need access or any customer records.\n\nUntil that’s clear, we can’t give a firm price or confirm an opening before 15 March. We’d keep the build and the year of weekday support separate, in euros before tax.",
+      "worksheet": null
+    }
+  ]
+}

@@ -11,6 +11,12 @@ def digest(value):
     return hashlib.sha256(encoded).hexdigest()
 
 
+def offer_ref(record, customer):
+    fields = ('binding company client contact owner channel language scope intent '
+              'directory_hash catalog_hash terms').split()
+    return digest({**{key: record[key] for key in fields}, 'customer': customer, 'phrasing_version': 1})
+
+
 def is_code(value):
     return type(value) is str and re.fullmatch('[a-z][a-z0-9-]{0,47}', value) is not None
 
@@ -36,12 +42,11 @@ def is_version(value):
     return True
 
 
-def _fields(value, names, *, optional=None):
+def _fields(value, names, *, optional=''):
     if type(value) is not dict:
         return False
     expected = set(names.split())
-    if optional is not None and optional in value:
-        expected.add(optional)
+    expected.update(value.keys() & optional.split())
     return value.keys() == expected
 
 
@@ -105,10 +110,11 @@ def valid_details_shape(details, parents):
 
 def _scope(scope):
     if not (_fields(scope, 'origin source_binding main requested required conditions extras '
-                           'needs supplied declined reference gap ask', optional='details')
+                           'needs supplied declined reference gap ask', optional='details proposed')
             and scope['origin'] in ('text', 'voice') and _hash(scope['source_binding'])
             and is_code(scope['main']) and type(scope['extras']) is bool
             and all(valid_codes(scope[k]) for k in ('requested', 'conditions', 'needs', 'supplied', 'declined'))
+            and ('proposed' not in scope or valid_codes(scope['proposed']))
             and type(scope['required']) is list
             and scope['reference'] in ('supplied', 'declined', 'missing', 'na')
             and scope['gap'] in ('none', 'buyer', 'office')):
@@ -173,7 +179,7 @@ def _event(event):
     if type(event) is not dict or not is_code(event.get('kind')):
         return False
     kind = event['kind']
-    optional = 'window' if kind == 'followed' else None
+    optional = 'window' if kind == 'followed' else ''
     if not (kind in _EVENT_FIELDS
             and _fields(event, 'id kind ref day ' + _EVENT_FIELDS[kind], optional=optional)
             and is_code(event['id']) and _hash(event['ref']) and is_day(event['day'])):

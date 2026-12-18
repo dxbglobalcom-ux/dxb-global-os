@@ -1,4 +1,4 @@
-"""Explicit requirements cannot disappear behind a suggestion cap."""
+"""Explicit requests remain part of the order when extras are declined."""
 from test_offer import fixture, prepare
 import unittest
 

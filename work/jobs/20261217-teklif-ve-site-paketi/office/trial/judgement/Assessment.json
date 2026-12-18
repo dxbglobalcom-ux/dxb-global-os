@@ -1,0 +1,68 @@
+{
+  "decision": "Keep the full enquiry open as a custom engineering opportunity. H7 owns the commercial conversation and the holding's engineering centre owns technical assessment. The current directory has no applicable Irish marketplace or support offering. The immediate decision is whether the requested marketplace can protect stock across simultaneous sales and open before 15 March 2027. Prepare the permitted anonymous assessment brief. Hold the firm build price, support price and opening commitment pending evidence. No buyer reply, offer, delivery assignment or work on the system is authorized.",
+  "permission": {
+    "current": "At 08:00 UTC on 18 December 2026, the commercial screen is clear for this precise fictional enquiry and limited private exercise. Grant W36 expires at 00:00 UTC on 19 December 2026. The buyer's explicit permission and the internal grant align on an anonymous technical assessment by the holding's engineering centre alone.",
+    "handoff": "The brief below is eligible for simulated submission within that scope. Retain the original message, attachment and permission evidence at H7. Recheck the authorized revision, facts, recipient, purpose, validity and any withdrawal immediately before handoff. Obtain fresh authority for any expansion. No transfer has occurred.",
+    "limits": "The market specialist is restricted to the independent synthetic procurement archive, exhibits and comparison scope. No buyer material may go there. No onward sharing, external contact, system access, implementation, spending, publication or release. No seller, approved rate, reserved capacity or delivery authority exists."
+  },
+  "open": {
+    "requested_work": [
+      "English private trade marketplace for the Republic of Ireland, using the existing design. All 32 yards must manage listings and stock at opening. Workshops need a single search and purchase order across yards, isolated yard decisions and visibility of each part's status.",
+      "Integration with the retained stock master, including reliable reservation and release during concurrent counter and online sales. Preserve the requested scale of 18,000 active lines and 2,400 monthly orders.",
+      "Source delivery, rights to operate and modify the service independently, deployment to buyer-arranged hosting and sufficient handover for independent operation.",
+      "A firm one-time build price and a separately stated twelve-month application and connector support price in tax-exclusive EUR. Cover weekdays 09:00–17:00 Dublin time, critical first response within four covered hours, fixes included, monthly billing in arrears from handover and no automatic renewal.",
+      "Opening before 15 March 2027 with the complete required launch scope."
+    ],
+    "engineering": [
+      "Can the installed Yardloom 4.7 configuration reserve and release stock authoritatively across all sales channels? A nightly export cannot establish current availability or prevent competing commitments. A brochure mentioning an optional interface establishes neither installation nor permission to use it.",
+      "Establish which event reserves stock, how unavailable lines and partial acceptance affect the order, when cancellation is permitted, and how declined or cancelled quantities are restored without disturbing dispatched lines. Establish expected behaviour during interruptions, retries and conflicting updates.",
+      "Resolve yard-specific product identity, reused codes, differing pack sizes, initial catalogue quality and ownership of stock updates. Establish peak demand and acceptable response times.",
+      "Assess supported alternatives if the interface is unavailable, dependencies on the stock maintainer, effort, testing, independent review, recovery, hosting compatibility and handover. Identify the critical path and evidence needed to judge the opening date.",
+      "Confirm support capacity, incident classification, covered-time calculation, escalation, recovery responsibilities and boundaries between application, connector, stock supplier and hosting provider."
+    ],
+    "evidence_and_acceptance": "If a later exchange is authorized, seek confirmation of enabled reservation capabilities and permitted operations from the buyer's IT provider through the buyer, using non-sensitive descriptions. Clarify peak activity and order-state rules. Do not request files, records, credentials or access. Acceptance should cover competing sales of the last pack, correct release of one line while another has shipped, yard isolation, accurate workshop status, initial load and recovery after interruption.",
+    "commercial": "H7 must establish the responsible legal seller, approved pricing and terms, source and dependency licensing rights, delivery and support capacity, full costs, risk allowances, price floor and expected contribution. Separate third-party licences, hosting and any stock-system changes. Check the value of avoiding lost sales and manual sourcing against the existing workflow without assuming savings or willingness to pay. Keep all requested work open and count shared prerequisites once. Any pricing or terms exception requires CEO review."
+  },
+  "brief": "Assess feasibility and timing for an English private trade marketplace in the Republic of Ireland, with all 32 yards operational before 15 March 2027. Each yard must manage its own listings and stock and see and accept or decline only its portion of a multi-yard purchase order. Workshops need one search, one purchase order and status for each portion. Expected volume is 18,000 active lines and 2,400 orders per month. Peak demand is unknown. The reported stock master is Yardloom 4.7 on a privately hosted Linux VM and must remain in place. A nightly export provides yard, product code, available packs and pack size. Codes can recur across yards with different pack sizes. An optional reservation interface is mentioned for the product family. Installed modules and permissions are unconfirmed. Counter and online sales can compete for the last pack. Successful orders must reserve stock in the master and declined lines must release it. A single line may be cancelled after another has shipped. Can the installed system support these outcomes reliably, including simultaneous sales and interrupted transactions? Identify outstanding dependencies, acceptance conditions, effort and schedule constraints for the complete opening scope. The design is supplied, invoicing remains offline, and there is no public storefront, card payment or mobile application. Assess deployment to buyer-arranged hosting, source handover and independent operation and modification. Assess the feasibility of twelve months of application and connector fixes with weekday coverage from 09:00 to 17:00 Dublin time and critical incident first response within four covered hours.",
+  "price_check": {
+    "status": "The supplied Kite-25 comparison supports a conditional internal reference only. Its main view reports five independent qualifying offers from sixteen exhibits as of 18 December 2026. The arithmetic is consistent with the supplied schedules. The underlying exhibits have not been independently inspected in this exercise.",
+    "comparability": "The written comparison matches the Irish market, tax-exclusive EUR, scale, source and perpetual self-hosting and modification rights, service coverage and response obligation. It assumes an existing enabled stock interface, initial load, testing, deployment to buyer hosting and handover. Hosting fees, third-party licences and inventory software changes are excluded. Interface readiness is unresolved here, so the comparison cannot establish the cost of the requested outcome or its delivery date.",
+    "build_eur_excluding_tax": {
+      "basis": "One payment at handover in the comparison.",
+      "minimum": "28,896.00",
+      "median": "131,763.40",
+      "maximum": "487,000.00",
+      "central_three_range": [
+        "125,456.80",
+        "137,240.20"
+      ]
+    },
+    "support_eur_excluding_tax": {
+      "basis": "Twelve equal monthly payments in arrears from handover, with no automatic renewal. The annual and quarterly displays were divided by twelve and three respectively before comparison.",
+      "monthly": {
+        "minimum": "505.00",
+        "median": "2,198.65",
+        "maximum": "8,890.00",
+        "central_three_range": [
+          "2,143.56",
+          "2,331.90"
+        ]
+      },
+      "twelve_months": {
+        "minimum": "6,060.00",
+        "median": "26,383.80",
+        "maximum": "106,680.00",
+        "central_three_range": [
+          "25,722.72",
+          "27,982.80"
+        ]
+      }
+    },
+    "low_end": "U40 is approximately 22% of the build median and 23% of the monthly support median. Reuse could explain genuine savings. Verify adapter compatibility with the actual installation, reservation and release behaviour, simultaneous sales, recovery, modification rights, fallback effort and who bears failure costs. Establish whether the staffing and connector fixes can sustain the stated response obligation at that fee. Retain the offer in the observed spread while these assumptions remain unresolved.",
+    "high_end": "L42 is approximately 3.70 times the build median and 4.04 times the monthly support median. Its disclosed delivery reserve and staffing premium are unallocated. Establish separate amounts, committed staffing, availability, risks assumed and measurable additional protection. Check whether contingencies overlap across build and support and whether the premium improves delivery certainty or service. No deduction or premium is justified from the evidence supplied. Retain this offer in the spread too.",
+    "central_evidence": "A17, C31 and K55 cluster more closely. Removing both extremes together leaves C31 as the median for each component. This is a sensitivity check only. Verify A17's rehearsal import and witnessed collision-test criteria and results, C31's revised integration allowance and overrun responsibility, and K55's annual display against monthly payment terms. The cluster supplies a provisional reference without validating any particular price.",
+    "evidence_quality": "Keep eligibility at the whole-package level. Count A17's reprint once and use C31 in place of its superseded predecessor. Exclude mismatched rights, scope, territory, volume, response time, service duration, expired schedules and unsupported tax or currency conversions. The three separate reduced views contain one A17 match, one C31 match and no matches respectively. None independently establishes a range or either endpoint. Do not pool the views or interpret missing evidence as zero cost.",
+    "conclusion": "The synthetic offers establish neither actual transactions nor successful delivery, buyer value, internal cost, profitability or a market floor or ceiling. Reassess comparable scope when engineering establishes interface readiness, required changes, risk allocation, delivery capacity and support obligations. No figure is approved for the buyer."
+  },
+  "defer": "Keep the weekly delivery-confirmation reporting problem as a separate private opportunity for a later permitted conversation. The buyer explicitly allows it to wait. It has no place in this assessment, launch dependency list or price. Leave the existing design and offline invoicing intact. Exclude reference-site discovery, rebranding, card payments, a mobile app and a public shop. Defer promotional suggestions, links, follow-up, commercial drafting and any delivery activity until relevant authority and evidence exist."
+}

@@ -1,5 +1,9 @@
 # The expert library — what the holding learned from the people the CEO follows
 
+[Find a method by need, owner or stage](collection/README.md) · [Open the bilingual guide](../../work/Codex/2026-12-17%20-%20Teklif%20ve%20site%20paketi/Holding%20skills.html) · [Expert register](SKILLS.md)
+
+The [shelf assessment](collection/README.md) connects two source collections to the holding’s working guides. One master selects what helps with the current decision. A short method includes its limit, a comparison with related work and a way to test it. The original source stays on the shelf. <!-- CEO-OK: holding-use-of-both-skill-collections-2026-12-18 -->
+
 Opened 2026-11-23 on the CEO's word: the links and profiles he saved in his WhatsApp groups **SEO GEO** and
 **Backlink ile ilgili** were to be studied, not screened — "sit down and study … where he gives half, research
 it … build a knowledge base for the holding". Each expert has a folder; each folder has three files:
@@ -7,7 +11,7 @@ it … build a knowledge base for the holding". Each expert has a folder; each f
 `FOR-THE-HOLDING.md` (ideas ranked by value, the larger picture, skill candidates specified tightly enough
 to author), `OPEN-QUESTIONS.md` (what was not established, what deserves a deeper study, what is the CEO's).
 
-**Nothing here has been tried by us.** Every figure an expert gives is that expert's claim. The studies are
+**The original studies below document the experts’ claims.** Separate tests of the new collection do not validate the experts’ reported figures. The studies are
 read whole from transcripts and captions; frames were not studied. The transcripts, subtitle files and caption lists the
 studies cite by file name are on this machine in the job folder (`transcripts/`, `lists/`, `profiles/`) and are
 not in the repository — they are other people's words in full; the studies quote them briefly, with the minute.

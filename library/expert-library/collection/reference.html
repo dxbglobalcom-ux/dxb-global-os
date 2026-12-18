@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>DxB Global</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --ink: #f2f2ef;
+    --subtle: #b6bec7;
+    --rule: #303740;
+    --gold: #eed29f;
+    --paper: #101318;
+    --edge: clamp(20px, 2.5vw, 48px);
+    font: 16px/1.5 system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  * { box-sizing: border-box; }
+  body, h1, h2, h3, p, dl, dd { margin: 0; }
+  body { overflow-wrap: anywhere; }
+  button, input, select {
+    color: inherit;
+    font: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+  button, select, summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2 { font-family: Georgia, 'Liberation Serif', serif; font-weight: 400; line-height: 1.12; }
+  .small, label, #count, summary { font-size: .865rem; }
+  .kicker, h3 { font-weight: 650; font-size: .8rem; letter-spacing: .075em; text-transform: uppercase; }
+  .muted, label { color: var(--subtle); }
+  .gold, h3, summary, #back { color: var(--gold); }
+  .line, header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+  header {
+    background: #0a0d11;
+    border-bottom: 1px solid var(--rule);
+    padding: 1.3rem var(--edge);
+    gap: 1.6rem;
+  }
+  .identity { display: flex; gap: 1.05rem; align-items: center; }
+  .identity svg { color: var(--gold); width: 43px; flex-shrink: 0; }
+  .identity .kicker { letter-spacing: .18em; }
+  h1 { font-size: clamp(1.7rem, 2.22vw, 2.5rem); margin-top: .18rem; }
+  .edition { margin-left: auto; text-align: right; max-width: 46%; }
+  #edition { margin-bottom: .15rem; }
+  #language { border: 1px solid #59616b; padding: .6rem 1rem; font-weight: 550; }
+  #language:hover, #reset:hover, #back:hover, summary:hover { background: #252b33; }
+  aside { background: #0b0e13; border-right: 1px solid var(--rule); }
+  .controls { padding: 1.45rem var(--edge) 0; }
+  #query {
+    width: 100%;
+    padding: .75rem 1rem .75rem 2.85rem;
+    border: 1px solid #66717e;
+    background: #141920;
+  }
+  #query::placeholder { opacity: 1; color: var(--subtle); }
+  .search { position: relative; }
+  .search svg { position: absolute; top: 50%; left: .9rem; transform: translateY(-50%); pointer-events: none; }
+  .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem 1rem; margin: 1rem 0 .6rem; }
+  select { display: block; width: 100%; color: var(--ink); padding: .45rem 0; border-bottom: 1px solid #46515b; font-size: .925rem; }
+  option { background: #171d25; }
+  #reset, #back { font-size: .875rem; padding: .6rem .45rem; color: var(--gold); }
+  #count { font-variant-numeric: tabular-nums; }
+  #hint { margin-bottom: .85rem; }
+  #results { border-top: 1px solid var(--rule); scrollbar-color: #59616b transparent; }
+  #results a {
+    padding: 1rem var(--edge);
+    display: block;
+    border-bottom: 1px solid var(--rule);
+  }
+  #results a:hover { background: #1b2029; }
+  #results a[aria-current] { background: #202630; box-shadow: inset 3px 0 var(--gold); }
+  #results strong { font-weight: 560; line-height: 1.38; display: block; }
+  #results [aria-current] strong { color: var(--gold); }
+  #results .line { margin-top: .38rem; flex-wrap: wrap; gap: 0 .8rem; }
+  .mode { font-weight: 600; }
+  .apply { color: #a4d6c6; }
+  .adapt { color: var(--gold); }
+  .check { color: #adcbef; }
+  .hold, .conflict { color: #ffb6ad; }
+  .recheck { color: var(--gold); }
+  #detail { scrollbar-color: #59616b transparent; }
+  article {
+    margin: 0 auto;
+    max-width: 56rem;
+    padding: clamp(2rem, 3.2vw, 4rem) 0 4rem;
+    font-size: clamp(1.02rem, 1.15vw, 1.18rem);
+    line-height: 1.62;
+  }
+  #detail { padding-inline: clamp(2rem, 4vw, 6rem); }
+  #back { display: none; }
+  .context { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; }
+  .context .kicker { color: var(--gold); }
+  h2 { margin: .62rem 0 .72rem; font-size: clamp(2rem, 3.12vw, 3.6rem); text-wrap: balance; }
+  .need { font-size: 1.13em; color: #d3dae2; line-height: 1.45; }
+  .verdict { border-block: 1px solid var(--rule); padding: .85rem 0; margin: 1.45rem 0; }
+  .verdict .line { align-items: baseline; flex-wrap: wrap; gap: .25rem .8rem; }
+  .verdict .source { margin-top: .45rem; }
+  .verdict .mode { font-size: .95rem; }
+  section { margin-top: 1.45em; }
+  h3 { margin-bottom: .38rem; }
+  .related { display: grid; margin: 1rem 0; }
+  .related a { color: var(--gold); border-top: 1px solid var(--rule); padding: .8rem 0; }
+  .related a:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .related .mode { text-align: right; }
+  details { margin-top: 1.8rem; border-block: 1px solid var(--rule); }
+  summary { padding: .95rem 0; }
+  dl { display: grid; grid-template-columns: minmax(6rem, 23%) 1fr; gap: .6rem 1rem; padding: .5rem 0 1.35rem; }
+  dt { color: var(--subtle); }
+  #notice { margin-top: 1.35rem; }
+  @media (min-width: 960px) and (min-height: 640px) {
+    body { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0,1fr); }
+    main { display: grid; grid-template-columns: clamp(25rem, 36%, 35rem) minmax(0,1fr); }
+    aside { display: grid; grid-template-rows: auto minmax(0,1fr); min-height: 0; overflow-y: auto; }
+    #results { overflow-y: auto; min-height: 10rem; }
+    #detail { overflow-y: auto; }
+  }
+  @media (max-width: 959px), (max-height: 639px) {
+    header { flex-wrap: wrap; gap: .75rem; padding-block: 1rem; }
+    .edition { margin: 0; order: 1; max-width: 100%; text-align: left; }
+    .identity { gap: .7rem; }
+    .identity svg { width: 30px; }
+    .identity .kicker { font-size: .7rem; }
+    h1 { font-size: 1.5rem; }
+    #language { padding-inline: .75rem; }
+    .controls { padding-top: 1rem; }
+    #results { max-height: 42vh; overflow-y: auto; }
+    #detail { padding-inline: var(--edge); }
+    #back { display: inline-block; }
+    article { padding-top: 1rem; }
+    .related .line { flex-wrap: wrap; gap: .2rem .8rem; }
+  }
+  @media (max-width: 480px) {
+    :root { --edge: 16px; }
+    .filters { gap: .5rem .75rem; }
+    select { font-size: .875rem; }
+    header .small { font-size: .81rem; }
+    .identity svg { display: none; }
+    dl { display: block; }
+    dd { margin-bottom: .8rem; }
+  }
+  @media (max-width: 367px) {
+    .filters { grid-template-columns: 1fr; }
+  }
+  @media print {
+    :root { color-scheme: light; background: white; }
+    * { background: white !important; color: black !important; }
+    body, main, header { display: block; height: auto; }
+    aside, button, #back, .related, details { display: none; }
+    #detail { overflow: visible; padding: 0; }
+    .edition { max-width: none; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="identity">
+    <svg viewBox="0 0 44 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path d="M22 44V12Q14 5 3 5v31q11 0 19 8 8-8 19-8V5q-11 0-19 7"/>
+      <path d="M9 12q5 1 8 4m-8 3q5 1 8 4m-8 3q5 1 8 4M28 15l7-4v16l-3.5-1-3.5 5z"/>
+    </svg>
+    <div><div class="kicker gold">DxB Global</div><h1></h1></div>
+  </div>
+  <div class="edition small"><p id="edition"></p><p id="intro" class="muted"></p></div>
+  <button id="language" class="small"></button>
+</header>
+<main>
+  <aside id="directory">
+    <div class="controls">
+      <div class="search">
+        <svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="9" cy="9" r="6.8"/><path d="M14 14l6 6"/>
+        </svg>
+        <input type="search" autocapitalize="off" autocomplete="off" id="query" maxlength="512">
+      </div>
+      <div class="filters">
+        <label><span></span><select id="source"></select></label>
+        <label><span></span><select id="owner"></select></label>
+        <label><span></span><select id="stage"></select></label>
+        <label><span></span><select id="mode"></select></label>
+      </div>
+      <div class="line"><p id="count" role="status"></p><button id="reset"></button></div>
+      <p class="small muted" id="hint"></p>
+    </div>
+    <nav id="results"></nav>
+  </aside>
+  <div id="detail" tabindex="-1"></div>
+</main>
+<script type="application/json" id="catalog"><!-- catalog --></script>
+<script>
+'use strict'
+<!-- methods -->
+
+const strings = {
+  tr: {
+    title: 'Yöntem kütüphanesi', directory: 'Yöntem dizini', total: 'yöntem', found: 'sonuç',
+    edition: 'Çevrimdışı baskı', intro: 'İşin ustası yöntemi seçer, gerekçesini ve sonucu kaydeder.',
+    language: 'EN', switch: 'İngilizceye geç', query: 'İhtiyaç, yöntem veya kitap ara',
+    source: 'Koleksiyon', owner: 'İş alanı', stage: 'Aşama', mode: 'Kullanım', all: 'Tümü',
+    reset: 'Aramayı temizle', back: '↑ Dizine dön', empty: 'Eşleşme bulunamadı',
+    retry: 'Başka bir ifade deneyin veya tüm yöntemleri görmek için aramayı temizleyin.',
+    hint: 'Bekletilenleri aramak için “Kullanım” menüsünden “Kullanıma kapalı” seçeneğini seçin.',
+    compare: 'Diğer yöntemlerle iş bölümü', related: 'İlgili yöntemler',
+    limit: 'Sınırlar ve düzeltmeler', measure: 'Sonuç nasıl ölçülür?', warning: 'Neden bekletiliyor?',
+    origin: 'Kaynakta belirtilen eser veya çerçeve', record: 'Kaynak kaydı', expert: 'İlgili uzmanlık tarifleri',
+    technical: ['Yöntem kodu', 'Kaynak deposu', 'Sürüm', 'Dosya', 'Satır', 'Özgün başlık', 'Kaynak kimliği', 'SHA-256'],
+    notice: 'Bu tarihli kopya işlem başlatmaz. Kullanımdan önce güncel kaynağı doğrulayın.',
+    modes: { apply: 'Uygulanabilir', adapt: 'Uyarlanmış', check: 'Yalnızca kontrol', hold: 'Kullanıma kapalı' },
+    steps: { apply: 'Yöntem', adapt: 'Düzeltilmiş yöntem', check: 'Kontrol ölçütleri', hold: 'Kısıt ve alternatif' },
+    freshness: { stable: 'Genel ilke', conflict: 'Kaynakla uyuşmazlık', recheck: 'Güncel bilgiyi yeniden doğrula' },
+    owners: {
+      sales: 'Satış', web: 'İnternet sitesi', engineering: 'Mühendislik', product: 'Ürün', media: 'Medya',
+      editorial: 'Yayıncılık', growth: 'Büyüme', operations: 'Operasyon', strategy: 'Strateji',
+      research: 'Araştırma', commerce: 'Ticaret', advertising: 'Reklam'
+    },
+    stages: {
+      discover: 'İhtiyaç analizi', position: 'Konumlandırma', scope: 'Kapsam', price: 'Fiyatlandırma',
+      design: 'Tasarım', build: 'Geliştirme', communicate: 'İletişim', verify: 'Doğrulama',
+      deliver: 'Teslimat', retain: 'Müşteriyi koruma', improve: 'İyileştirme'
+    }
+  },
+  en: {
+    title: 'Method library', directory: 'Method index', total: 'methods', found: 'results',
+    edition: 'Offline edition', intro: 'The master in charge chooses the approach and records the reason and outcome.',
+    language: 'TR', switch: 'Switch to Turkish', query: 'Search needs, methods or books',
+    source: 'Collection', owner: 'Area of work', stage: 'Stage', mode: 'Use', all: 'All',
+    reset: 'Clear search', back: '↑ Back to index', empty: 'No matches',
+    retry: 'Try different wording or clear the search to see the full library.',
+    hint: 'To search held entries, select “On hold” under Use.',
+    compare: 'How the work is divided', related: 'Related methods',
+    limit: 'Limits and corrections', measure: 'How to measure the result', warning: 'Reason for the hold',
+    origin: 'Work or framework cited by the source', record: 'Source record', expert: 'Related expert specifications',
+    technical: ['Method ID', 'Repository', 'Version', 'File', 'Line', 'Original heading', 'Revision', 'SHA-256'],
+    notice: 'This offline edition is for reading only. Verify the current source before use.',
+    modes: { apply: 'Applicable', adapt: 'Adapted', check: 'Review only', hold: 'On hold' },
+    steps: { apply: 'Method', adapt: 'Corrected method', check: 'Review criteria', hold: 'Restriction and alternative' },
+    freshness: { stable: 'Durable principle', conflict: 'Source conflict', recheck: 'Recheck current facts' },
+    owners: {
+      sales: 'Sales', web: 'Website', engineering: 'Engineering', product: 'Product', media: 'Media',
+      editorial: 'Editorial', growth: 'Growth', operations: 'Operations', strategy: 'Strategy',
+      research: 'Research', commerce: 'Commerce', advertising: 'Advertising'
+    },
+    stages: {
+      discover: 'Discovery', position: 'Positioning', scope: 'Scope', price: 'Pricing', design: 'Design',
+      build: 'Development', communicate: 'Communication', verify: 'Verification', deliver: 'Delivery',
+      retain: 'Retention', improve: 'Improvement'
+    }
+  }
+}
+
+const $ = selector => document.querySelector(selector)
+const library = JSON.parse($('#catalog').textContent)
+const cards = new Map(library.cards.map(card => [card.id, card]))
+const shelves = {m: 'Marketing Skills', w: 'Wondelai'}
+const query = $('#query')
+const results = $('#results')
+const detail = $('#detail')
+const filters = [...document.querySelectorAll('select')]
+const compact = matchMedia('(max-width: 959px), (max-height: 639px)')
+let lang = 'tr'
+let copy = strings[lang]
+let current
+let links = new Map()
+
+function node(tag, value, classes) {
+  const item = document.createElement(tag)
+  if (value !== undefined) item.textContent = value
+  if (classes) item.className = classes
+  return item
+}
+
+function translate() {
+  copy = strings[lang]
+  document.documentElement.lang = lang
+  document.title = copy.title + ' · DxB Global'
+  $('h1').textContent = copy.title
+  $('#intro').textContent = copy.intro
+  const date = new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'en-GB',
+    { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(library.asOf))
+  $('#edition').textContent = [library.cards.length + ' ' + copy.total, copy.edition, date].join(' · ')
+  $('#language').textContent = copy.language
+  $('#language').setAttribute('aria-label', copy.switch)
+  $('#reset').textContent = copy.reset
+  $('#hint').textContent = copy.hint
+  results.setAttribute('aria-label', copy.directory)
+  query.placeholder = copy.query
+  query.setAttribute('aria-label', copy.query)
+  const choices = {source: shelves, owner: copy.owners, stage: copy.stages, mode: copy.modes}
+  for (const select of filters) {
+    const key = select.id
+    const saved = select.value
+    select.previousElementSibling.textContent = copy[key]
+    const options = Object.entries(choices[key])
+    if (key === 'owner') options.sort((a,b) => a[1].localeCompare(b[1], lang))
+    select.replaceChildren(new Option(copy.all, ''))
+    for (const [value, label] of options) {
+      const count = key === 'source' ? library.cards.filter(card => card.id[0] === value).length : null
+      select.add(new Option(count === null ? label : label + ' (' + count + ')', value))
+    }
+    select.value = saved
+  }
+}
+
+function badge(mode) {
+  return node('span', copy.modes[mode], 'mode ' + mode)
+}
+
+function record(card) {
+  const {source, id, anchor} = card
+  const [shelf, slug] = id.split('/')
+  const {repository, revision, root} = library.sources[shelf]
+  const fields = [id, repository, source.version, root + '/' + slug + '/SKILL.md', anchor, source.heading, revision, source.sha256]
+  const box = node('details')
+  const rows = node('dl', undefined, 'small')
+  fields.forEach((value,i) => rows.append(node('dt', copy.technical[i]), node('dd', value)))
+  const experts = card.related.filter(key => library.experts[key]).map(key => key + ' · ' + library.experts[key])
+  if (experts.length) rows.append(node('dt', copy.expert), node('dd', experts.join(' / ')))
+  box.append(node('summary', copy.record), rows)
+  return box
+}
+
+function section(title, text) {
+  const block = node('section')
+  block.append(node('h3', title), node('p', text))
+  return block
+}
+
+// Keep book titles and names intact. Localize the connecting prose in the source index.
+function attributionText(origin) {
+  if (lang === 'en') return origin
+  return origin.replace(/'s? (?=")/g, ' · ').replace(/^(Apple|Google)'s /, '$1 · ')
+    .replaceAll(' & ', ' ve ').replace("Jakob Nielsen's 10 Heuristics", 'Jakob Nielsen · 10 kullanılabilirlik ilkesi')
+    .replace(/^Techniques from (.*), Awwwards winners$/, '$1 ve Awwwards kazananlarının teknikleri')
+}
+
+function read(card) {
+  const text = card[lang]
+  const page = node('article')
+  const context = node('div', undefined, 'context')
+  context.append(node('span', copy.owners[card.owner], 'kicker'),
+    node('span', card.stages.map(stage => copy.stages[stage]).join(' · '), 'small muted'))
+  const status = node('div', undefined, 'verdict small')
+  const line = node('div', undefined, 'line')
+  line.append(badge(card.mode), node('span', copy.freshness[card.freshness], 'muted ' + card.freshness))
+  const attribution = node('div', shelves[card.id[0]], 'source muted')
+  if (card.source.origin) {
+    const work = node('cite', attributionText(card.source.origin))
+    work.title = copy.origin
+    attribution.append(' · ', work)
+  }
+  status.append(line, attribution)
+  page.append(context, node('h2', text.title), node('p', text.need, 'need'), status)
+  const limit = section(card.mode === 'hold' ? copy.warning : copy.limit, text.limit)
+  const method = section(copy.steps[card.mode], text.method)
+  if (card.mode === 'hold') page.append(limit, method)
+  else page.append(method, limit)
+  page.append(section(copy.measure, text.measure), section(copy.compare, text.compare))
+
+  const related = node('nav', undefined, 'related')
+  related.setAttribute('aria-label', copy.related)
+  for (const key of card.related) {
+    const other = cards.get(key)
+    if (!other || other.mode === 'hold') continue
+    const link = node('a', undefined, 'line small')
+    link.href = '#' + key
+    link.append(node('span', other[lang].title + ' →'), badge(other.mode))
+    related.append(link)
+  }
+  if (related.childElementCount) page.append(related)
+  const notice = node('p', copy.notice, 'small muted')
+  notice.id = 'notice'
+  page.append(record(card), notice)
+  return page
+}
+
+function selectCard(id, focus = false) {
+  links.get(current)?.removeAttribute('aria-current')
+  current = id
+  const link = links.get(id)
+  if (link) {
+    link.setAttribute('aria-current', 'true')
+    const offset = link.getBoundingClientRect().top - results.getBoundingClientRect().top
+    if (offset < 0 || offset + link.offsetHeight > results.clientHeight)
+      results.scrollTop += offset - 1
+  }
+  const back = node('button', copy.back)
+  back.id = 'back'
+  back.onclick = () => {
+    query.focus({preventScroll: true})
+    window.scrollTo(0, 0)
+  }
+  if (link) detail.replaceChildren(back, read(cards.get(id)))
+  else {
+    const empty = node('article')
+    empty.append(node('h2', copy.empty), node('p', copy.retry))
+    detail.replaceChildren(empty)
+  }
+  detail.scrollTop = 0
+  if (focus) {
+    detail.focus({preventScroll: true})
+    if (compact.matches) detail.scrollIntoView()
+  }
+}
+
+function update(preferred, focus = false) {
+  const {source, owner, stage, mode} = Object.fromEntries(filters.map(field => [field.id, field.value]))
+  const matches = search(library, query.value, {lang, owner, stage, mode, limit: cards.size})
+    .results.filter(row => !source || row.id[0] === source)
+  $('#count').textContent = matches.length + ' / ' + cards.size + ' ' + copy.found
+  $('#hint').hidden = !query.value.trim() || Boolean(mode)
+  links.clear()
+  const items = document.createDocumentFragment()
+  for (const row of matches) {
+    const link = node('a')
+    link.href = '#' + row.id
+    link.dataset.id = row.id
+    const meta = node('div', undefined, 'line small muted')
+    meta.append(node('span', copy.owners[row.owner] + ' · ' + shelves[row.id[0]]), badge(row.mode))
+    link.append(node('strong', row.title), meta)
+    links.set(row.id, link)
+    items.append(link)
+  }
+  results.replaceChildren(items)
+  results.scrollTop = 0
+  selectCard(links.has(preferred) ? preferred : matches[0]?.id, focus)
+}
+
+function reset() {
+  query.value = ''
+  for (const filter of filters) filter.value = ''
+}
+
+function openEntry(id) {
+  if (!cards.has(id)) return
+  if (links.has(id)) selectCard(id, true)
+  else {
+    reset()
+    update(id, true)
+  }
+}
+
+function refresh() {
+  if (location.hash) history.replaceState(null, '', location.href.split('#')[0])
+  update()
+}
+
+$('#language').onclick = () => {
+  lang = lang === 'tr' ? 'en' : 'tr'
+  const expanded = Boolean($('details[open]'))
+  translate()
+  update(current)
+  if (expanded) $('details').open = true
+}
+query.oninput = refresh
+query.onkeydown = event => {
+  if (event.isComposing || !results.firstElementChild) return
+  if (event.key === 'Enter') results.firstElementChild.click()
+  if (event.key === 'ArrowDown') {
+    event.preventDefault()
+    results.firstElementChild.focus()
+  }
+}
+for (const filter of filters) filter.onchange = refresh
+$('#reset').onclick = () => {
+  reset()
+  refresh()
+  query.focus()
+}
+// A normal link also works in a new tab. Re-selecting the same hash still moves focus.
+$('main').onclick = event => {
+  const link = event.target.closest('a')
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return
+  event.preventDefault()
+  const id = link.hash.slice(1)
+  if (location.hash !== link.hash) history.pushState(null, '', link.hash)
+  openEntry(id)
+}
+addEventListener('hashchange', () => {
+  const id = location.hash.slice(1)
+  if (cards.has(id)) openEntry(id)
+  else update()
+})
+translate()
+const target = location.hash.slice(1)
+update(target, cards.has(target))
+</script>
+</body>
+</html>

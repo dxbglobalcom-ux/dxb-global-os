@@ -1,5 +1,7 @@
 # The skill register — every skill candidate of the fourteen studies, written once
 
+The [shared collection](collection/README.md) cross-references the numbered specifications below as `E1`, `E2` and so on. The source collection and these specifications have distinct counts. A cross-reference indicates overlapping craft and never implies an installed capability.
+
 The eight studies name 77 skill candidates between them, and many are the same skill reached from two or
 three experts. This register merges them, and takes four more from the research of the rival's unowned
 services (`local-and-profile-services/METHODS.md`, short name **LP**). Two later studies, verified first (each

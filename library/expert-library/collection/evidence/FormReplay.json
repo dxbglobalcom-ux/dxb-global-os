@@ -1,0 +1,11 @@
+{
+  "before": [
+    "w/ux-heuristics",
+    "w/microinteractions"
+  ],
+  "after": [
+    "w/ux-heuristics",
+    "w/microinteractions"
+  ],
+  "answer": "Review: from the entry point, compare the quote page's initial-assessment promise with the mobile form. Flag the required full address and mobile number as unnecessary when an email and one dimension suffice. Report the dimension error once, as the failed recovery step: it clears valid entries. Rank issues by frequency, impact and recoverability. Test: on a narrow screen and by keyboard, have first-time visitors enter one invalid dimension. Check whether they can predict the next action and correct it without retyping. This expert review is not user evidence, and there is no proof of impact yet."
+}

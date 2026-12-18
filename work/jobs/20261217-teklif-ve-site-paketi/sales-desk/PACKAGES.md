@@ -6,9 +6,9 @@ Start with what the buyer wants to accomplish. Define the result they could chec
 
 Follow [the routing guide](PORTFOLIO.md#find-the-owner). Sketch the workflow from trigger to outcome. Identify who acts, which system holds the authoritative record, how costly a mistake would be and what happens on failure. Compare a supported change to the current setup, an integration and a custom build where they make sense. Ask only for facts the available evidence cannot settle.
 
-For a garage diary, check what the current version permits before proposing a replacement. A request to collect preferred times may need only a staff queue. Automatic confirmation requires a reliable availability check and protection against double booking. If the owner also wants a website, Web must know which of those promises the booking page can make. Include both requests and price shared work once. If maintenance is requested, separate recurring coverage from the initial repair and establish which party owns each part.
+For an existing system, pin down the product, version if known, where it runs and who supports it. For a fault, distinguish what the buyer expected from what they saw and the impact on work. Leave causes open. A garage collecting preferred times may need only a staff queue. Automatic confirmation depends on reliable availability and protection against double booking. If the owner also wants a website, preserve both requests and price shared work once. Separate requested maintenance from any initial repair and establish which party would cover what, including hours and recovery.
 
-Ask a specialist when the answer could change feasibility, effort, risk, proof or timing. Give a minimal technical brief and a concrete question. For example, “Can this version reserve a bay while staff are also booking by phone? What test would show that?” Record the source, answer, effect on scope, time and cost if known. Independent checks can run together. An unresolved dependency holds the affected promise. The master resolves conflicting answers before quoting.
+When feasibility, effort, risk or timing depends on a specialist, follow [permission before engineering](PORTFOLIO.md#permission-before-engineering). Identify what would settle the question. For example, the booking page cannot promise a confirmed bay until the centre verifies how the diary handles simultaneous requests. Record the source of any finding and its effect on scope, time and cost. Conflicting or missing evidence holds the affected promise.
 
 ## Before a price
 
@@ -36,4 +36,4 @@ Quote extra languages or pages beyond scope, custom integrations, new photograph
 - “The product shots are ready.” Keep photography out. A release video is relevant only when the launch brief supports it.
 - “Our team will handle the ads.” Exclude management even when the buyer is launching.
 - “We have twelve stores, each with its own inventory.” Check the stock sources. The centre leads custom integration and Web checks how availability appears at checkout.
-- “We have a site but no one can book.” Diagnose the booking path first. A full rebuild needs evidence.
+- “We have a site but no one can book.” Ask where the booking stops. Check whether this belongs to the account owner. A full rebuild needs evidence.
