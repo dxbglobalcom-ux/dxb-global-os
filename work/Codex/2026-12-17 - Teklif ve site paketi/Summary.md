@@ -12,7 +12,7 @@ The CEO commissioned one office for inbound opportunities across the holding’s
 
 **Surrounding checks.** The shared typecheck passed. Of 1,020 tools tests, the only failure was the B43 image comparison also reproduced on the pre-build sources. Another job held the shared foundation bench. This exercise did not run the full locked foundation suite.
 
-**Next in the isolated work.** Review the new changes, test sales judgement on unseen buyer messages, and prove how the office handles custom engineering, comparison evidence, permission to help and booking attribution. The [technical assistance design](../../jobs/20261217-teklif-ve-site-paketi/office/Office.md#help-with-a-buyers-system) grants no machine access.
+**Next in the isolated work.** Review the new changes, test sales judgement on unseen buyer messages, and prove how the office handles custom engineering, comparison evidence and handover to the relevant specialist. The [technical assistance design](../../jobs/20261217-teklif-ve-site-paketi/office/Office.md#help-with-a-buyers-system) grants no machine access.
 
 **Still open.** The result awaits the CEO’s review. No seller, actual prices, terms, channels, permission to show work, production model or release were established. B85 and B64 still need the [limited pre-sale path](../../jobs/20261217-teklif-ve-site-paketi/office/Office.md#h7-input-for-b85-and-b64-before-stage-2-contracts) before stage 2 contracts are fixed. No customer was contacted, no spending was initiated and no revenue was recorded.
 

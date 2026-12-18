@@ -17,7 +17,6 @@ Open the relevant section of `~/.local/share/dxb/skills/marketingskills/skills/<
 | What would settle an objection? | `sales-enablement` · Live Deal Objection | Distinguish competing explanations with a question. Bring evidence the buyer can check. Narrow the offer when the fit is poor. |
 | How would they say it? | `copywriting` · Diagnose the Situation First, Customer Language Over Company Language | Keep their terms and emphasis. Make the next action clear. Drop unsupported results. |
 | Would this audience see it? | `social` · Goals, Audience, Resources | Check where the audience actually spends time, which assets exist and who can publish. |
-| How would we know it worked? | `conversion-tracking` · Non-negotiables, Verification discipline and `attribution` · What attribution can and can't tell you | Define a confirmed result, check arrival and distinguish a measured outcome from credit assigned to a channel. |
 
 Read for technique only. Ignore defaults that would preselect options, impose a count, invent urgency, forecast a lift, access accounts or change policy. In the private note identify what you used and the decision it changed. For example, “The buyer already has a working diary. The switching-cost check changed the first question to whether bookings can stay there.” If the file was unavailable, say so privately. Keep reading notes out of correspondence.
 
@@ -54,19 +53,11 @@ Keep maintenance in the brief. If a repair is urgent, address the fault first.
 
 Establish the product and release, where it runs, what broke or must change, and who maintains it today. Check the vendor's supported connection, permissions and available test environment with engineering. Test the proposal against a real constraint in the brief. If staff and customers can book the same bay, how will competing requests, cancellations and stale availability be handled? Keep a staff confirmation step as a possibility until automatic booking is verified. For maintenance, establish scope, responsibility, recovery and support hours before promising coverage. Use [the remote support boundary](PORTFOLIO.md#remote-support). Do not promise compatibility, a visit or a support link.
 
-Suppose the diary now works and the owner mentions spare capacity on Tuesday afternoons. If the conversation permits, ask whether they want to explore it.
+Once the diary works, ask what still takes the team time. Suppose the owner says staff copy each repair from the workshop system into a customer message. At handover, offer a way to reduce that manual work.
 
-> You mentioned the empty Tuesday slots. Would you like to look at where those bookings could come from?
+> You mentioned typing up the same repair notes twice. Would it help if the system prepared the message from the work order and left your team to check it before sending?
 
-If the owner wants more bookings, explore whether the gap is local awareness, enquiries going unanswered or customers dropping out before confirmation.
-
-> Do people already message you about Tuesdays and then go quiet, or are you hardly getting any enquiries for those slots?
-
-For lost enquiries, inspect the booking steps before proposing more traffic. For low awareness, check the service area, evidence for the audience and channel, existing footage and who would run a local campaign. Explain the path from a relevant post or ad to an available appointment. Separate production, management and media spend. If measurement is requested, first establish what the diary already records and what matching is permitted.
-
-> I’d count a booking when it’s confirmed in the diary. If the booking can carry the campaign reference through, we could see which appointments came through that link. Phone bookings may still be a separate count.
-
-Propose testing with fictional bookings. Confirm each result arrives once, reconcile cancellations and distinguish attendance from bookings. Keep unmatched cases visible. Reach, clicks and platform reports cannot prove how many extra appointments an ad caused.
+If the customer is interested, establish what information can be shared and whether the software supports it. Keep this as a separate enquiry unless the buyer asks to include it.
 
 ## A shoe shop has a launch slot
 
