@@ -1,6 +1,6 @@
 # Using the holding’s method library
 
-[Open the Turkish and English inventory](../../../work/Codex/2026-12-17%20-%20Teklif%20ve%20site%20paketi/Holding%20skills.html) · [Sales desk](../../../work/jobs/20261217-teklif-ve-site-paketi/sales-desk/SKILL.md) · [Source checks](evidence/Sources.md) · [Paired exercise](Comparison.json)
+[Open the Turkish and English inventory](../../../work/Codex/2026-12-17%20-%20Teklif%20ve%20site%20paketi/Holding%20skills.html) · [Sales desk](../../../work/jobs/20261217-teklif-ve-site-paketi/sales-desk/SKILL.md) · [Source checks](evidence/Sources.md) · [Independent review and checks](evidence/Review.md) · [Paired exercise](Comparison.json)
 
 The CEO asked for all 53 Marketing Skills and 66 top-level Wondelai skills to be assessed for the whole holding. The person responsible for a job needs to see what could help, which parts to leave out and how to tell whether the result improved. <!-- CEO-OK: holding-use-of-both-skill-collections-2026-12-18 -->
 
@@ -12,13 +12,14 @@ The master retains the job and the decision. Describe the uncertainty in a few w
 desk=library/expert-library/collection/lookup.mjs
 node "$desk" find "price objection" --stage price
 node "$desk" find "fiyat itirazı" --lang tr
+node "$desk" find "fiyatı yüksek" --lang tr
 node "$desk" read w/negotiation
 node "$desk" find "circuit breaker" --owner engineering
 node "$desk" list --mode hold
 node "$desk" verify
 ```
 
-Search returns possible readings with matching terms. A stage or domain filter narrows the search only when requested. A result window limits what the master reads at once, never the number of appropriate customer choices. Use another query or omit a filter when useful. A match does not establish buyer need. Select the most useful reading or use a better approach. If the buyer stops contact, respect that immediately.
+Search returns possible readings with matching terms. It checks both languages, regardless of the display language. A whole keyword counts more than a passing mention. Common Turkish noun endings receive partial credit. Full titles and exact IDs remain useful when you know the source. This is a word search. An unfamiliar phrasing can miss a good method. A stage or domain filter narrows the search only when requested. A result window limits what the master reads at once, never the number of appropriate customer choices. Use another query or omit a filter when useful. A match does not establish buyer need. Select the most useful reading or use a better approach. If the buyer stops contact, respect that immediately.
 
 `read` opens the selected **curated method** after checking the matching local source. It identifies the source version, heading, line and digest. A missing or changed source blocks that reading. Browse results and the dated [portable document](../../../work/Codex/2026-12-17%20-%20Teklif%20ve%20site%20paketi/Holding%20skills.html) remain a reference to a snapshot. They do not prove the local shelf is current. No upstream instruction, plugin, script, account or seller permission is activated. The source identifier, heading and original titles remain intact for attribution.
 
@@ -42,7 +43,7 @@ An operating record should identify the issue, source ID and version, what chang
 
 ## Evidence from the work
 
-The four fictional tasks in [Comparison.json](Comparison.json) were written with four checks each before the answers were generated. Opus 5.5 at high answered twice with the same task and limits. A medium selection used live local search metadata. Only the selected references were supplied in the assisted condition. A fresh Opus 5.5 high reading graded the anonymized answers in different orders using the same four criteria per case. This is a same-provider exercise, not a buyer outcome.
+The four fictional tasks in [Comparison.json](Comparison.json) were written with four checks each before the answers were generated. Opus 5.5 at high answered twice with the same task and limits. The selector at medium saw the first five results of each local search without filtering by stage or owner. The owner and stage in the exercise describe the job. A method can help across those boundaries. Only the selected references were supplied in the assisted condition. A fresh Opus 5.5 high reading graded the anonymized answers in different orders using the same four criteria per case. This is a same-provider exercise, not a buyer outcome.
 
 | Task | Without | With | What changed |
 |---|---:|---:|---|

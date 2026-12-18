@@ -10,30 +10,63 @@ function foldSearch(text) {
     .replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
 }
 
+// Check common Turkish plural, possessive and case endings in order.
+// Folding merges ı/i and ü/u, so each high vowel appears once.
+const turkishEndings = [
+  ['ler', 'lar'],
+  ['i', 'u', 'si', 'su'],
+  ['i', 'u', 'yi', 'yu', 'ni', 'nu', 'e', 'a', 'ye', 'ya', 'ne', 'na', 'de', 'da', 'te', 'ta',
+    'nde', 'nda', 'den', 'dan', 'ten', 'tan', 'nden', 'ndan', 'in', 'un', 'nin', 'nun',
+    'le', 'la', 'yle', 'yla']
+]
+
+// True when word is base plus at least one ending, each slot used at most once.
+// Buffer n, s and y follow a vowel. An ending that opens with a vowel follows a consonant.
+function inflects(word, base, slot = 0) {
+  if (!word.startsWith(base)) return false
+  if (word === base) return slot > 0
+  const vowelFinal = /[aeiou]$/.test(base)
+  for (let i = slot; i < turkishEndings.length; i++) {
+    for (const ending of turkishEndings[i]) {
+      const joins = /^[aeiou]/.test(ending) ? !vowelFinal : /^[nsy]/.test(ending) ? vowelFinal : true
+      const next = base + ending
+      if (joins && inflects(word, next, i + 1)) return true
+    }
+  }
+  return false
+}
+
 function matchMethod(card, phrase, words) {
   // A phrase counts once, even if it recurs in a translation or several synonyms.
   // Record each word at its strongest match to avoid rewarding longer entries.
   const signals = new Map()
   let bonus = 0
-  function weigh(text, weight) {
+  function weigh(text, weight, { keyword, turkish } = {}) {
     const field = foldSearch(text)
     if (!field) return
     const padded = ' ' + field + ' '
+    const fieldWords = turkish ? field.split(' ').filter(base => base.length >= 5) : []
     if (field === phrase) bonus = Math.max(bonus, 100 + weight)
     else if (padded.includes(' ' + phrase + ' ') || (field.includes(' ') && (' ' + phrase + ' ').includes(padded)))
       bonus = Math.max(bonus, 20 + weight)
+    // A curated one-word term named inside a longer request outranks incidental overlap.
+    else if (keyword && words.has(field)) bonus = Math.max(bonus, 10 + weight)
+    // An inflected Turkish form counts just below the same field's exact word.
     for (const word of words) {
-      if (padded.includes(' ' + word + ' ') && weight > (signals.get(word) ?? 0))
-        signals.set(word, weight)
+      const credit = padded.includes(' ' + word + ' ') ? weight
+        : fieldWords.some(base => inflects(word, base)) ? weight - 0.5 : 0
+      if (credit > (signals.get(word) ?? 0)) signals.set(word, credit)
     }
   }
 
   weigh(card.id.slice(2), 4)
   weigh(card.source.origin, 3)
-  for (const copy of [card.en, card.tr]) {
-    weigh(copy.title, 5)
-    for (const term of copy.terms) weigh(term, 4)
-    weigh(copy.need, 2)
+  for (const lang of ['en', 'tr']) {
+    const copy = card[lang]
+    const turkish = lang === 'tr'
+    weigh(copy.title, 5, { turkish })
+    for (const term of copy.terms) weigh(term, 4, { turkish, keyword: true })
+    weigh(copy.need, 2, { turkish })
   }
   const score = bonus + [...signals.values()].reduce((sum, weight) => sum + weight, 0)
   return { score, matched: [...signals.keys()] }

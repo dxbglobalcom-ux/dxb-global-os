@@ -108,6 +108,58 @@ test('choose by need across languages, accents, punctuation, titles and framewor
   }
 })
 
+test('find an appropriate method from ordinary sales questions in either language', () => {
+  const run = cli(homedir())
+  for (const [query, expected, lang] of [
+    ['indirim', 'w/negotiation', 'tr'],
+    ['müşteri teklifi pahalı buldu', 'w/negotiation', 'tr'],
+    ['müşteri indirim istiyor', 'w/negotiation', 'tr'],
+    ['indirim talebi', 'w/negotiation', 'tr'],
+    ['teklif çok pahalı', 'w/negotiation', 'tr'],
+    ['fiyatı düşürmek', 'w/negotiation', 'tr'],
+    ['pazarlık', 'w/negotiation', 'tr'],
+    ['fiyatı yüksek', 'w/negotiation', 'tr'],
+    ['fiyat itirazını nasıl karşılarız', 'w/negotiation', 'tr'],
+    ['The buyer asks for a discount.', 'w/negotiation', 'en'],
+    ['Too expensive?', 'w/negotiation', 'en'],
+    ['customer asks for a discount', 'w/negotiation', 'en'],
+    ['fiyati yuksek', 'w/negotiation', 'en'],
+    ['the price is too high', 'w/negotiation', 'en'],
+    ['ek hizmet', 'm/offers', 'tr'],
+    ['ÇAPRAZ SATIŞ', 'm/offers', 'tr'],
+    ['additional services', 'm/offers', 'en'],
+    ['cross selling', 'm/offers', 'en'],
+    ['Optional extras', 'm/offers', 'en'],
+    ['değer önerisi', 'w/hundred-million-offers', 'tr'],
+    ['Value proposition', 'w/hundred-million-offers', 'en'],
+    ['Müşteri başka firmanın teklifinin daha ucuz olduğunu söylüyor', 'm/sales-enablement', 'tr'],
+    ['rakibin teklifi daha ucuz', 'm/sales-enablement', 'tr'],
+    ['rakiplerin tekliflerini karşılaştırmak', 'm/sales-enablement', 'tr'],
+    ['the competing quote is lower', 'm/sales-enablement', 'en'],
+    ['ürün fiyatı', 'm/schema', 'tr'],
+    ['Müşteri daha önce ne denedi', 'w/mom-test', 'tr'],
+    ['Önceki denemeler', 'w/mom-test', 'tr'],
+    ['What have they tried?', 'w/mom-test', 'en'],
+    ['Previous attempts', 'w/mom-test', 'en'],
+  ]) {
+    const matches = success(run('find', query, '--lang', lang))
+    assert.equal(matches.results[0]?.id, expected, query)
+  }
+})
+
+test('Turkish noun endings add evidence without allowing arbitrary prefix matches', async () => {
+  const { search } = await import('./methods.mjs')
+  const book = catalog()
+  for (const lang of ['en', 'tr']) {
+    const [match] = search(book, 'rakiplerden aldığımız teklifler', { lang }).results
+    assert.equal(match?.id, 'm/sales-enablement')
+    assert.ok(match.matched.includes('rakiplerden'))
+    assert.ok(match.matched.includes('teklifler'))
+    for (const query of ['fiyatzzzz', 'teklifxxler', 'pazarlikzzz', 'discountish'])
+      assert.deepEqual(search(book, query, { lang }).results, [], query)
+  }
+})
+
 test('shared search and command agree on ranking, windows and strict filters', async () => {
   const { search } = await import('./methods.mjs')
   const run = cli(homedir())

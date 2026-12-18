@@ -1772,7 +1772,10 @@
           "service offer",
           "buyer effort",
           "proof of value",
-          "first result"
+          "first result",
+          "additional services",
+          "cross-selling",
+          "optional extras"
         ]
       },
       "tr": {
@@ -1786,7 +1789,10 @@
           "hizmet teklifi",
           "alıcı yükü",
           "fayda kanıtı",
-          "ilk sonuç"
+          "ilk sonuç",
+          "ek hizmet",
+          "çapraz satış",
+          "isteğe bağlı seçenek"
         ]
       },
       "source": {
@@ -2375,7 +2381,9 @@
           "objection handling",
           "competing quote",
           "scope comparison",
-          "sales brief"
+          "sales brief",
+          "cheaper competitor",
+          "rival offer"
         ]
       },
       "tr": {
@@ -2389,7 +2397,9 @@
           "itiraz karşılama",
           "rakip teklifi",
           "kapsam karşılaştırması",
-          "satış özeti"
+          "satış özeti",
+          "ucuz teklif",
+          "rakip firma"
         ]
       },
       "source": {
@@ -4218,7 +4228,9 @@
           "offer design",
           "buyer effort",
           "market fit",
-          "bundle value"
+          "bundle value",
+          "value proposition",
+          "worth paying for"
         ]
       },
       "tr": {
@@ -4232,7 +4244,9 @@
           "teklif tasarımı",
           "alıcı yükü",
           "pazar uyumu",
-          "paket değeri"
+          "paket değeri",
+          "değer önerisi",
+          "ödemeye değer"
         ]
       },
       "source": {
@@ -4992,7 +5006,10 @@
           "buyer interview",
           "past behaviour",
           "leading questions",
-          "voluntary commitment"
+          "voluntary commitment",
+          "previous attempts",
+          "already tried",
+          "what have they tried"
         ]
       },
       "tr": {
@@ -5006,7 +5023,10 @@
           "alıcı görüşmesi",
           "geçmiş davranış",
           "yönlendirici soru",
-          "gönüllü taahhüt"
+          "gönüllü taahhüt",
+          "önceki denemeler",
+          "daha önce ne denedi",
+          "denenen çözümler"
         ]
       },
       "source": {
@@ -5091,12 +5111,15 @@
           "price objection",
           "seller negotiation",
           "walk away point",
-          "scope tradeoff"
+          "scope tradeoff",
+          "discount",
+          "too expensive",
+          "price too high"
         ]
       },
       "tr": {
         "title": "Fiyat itirazına hazırlık",
-        "need": "Teslimatı koruyarak daha düşük bütçeye nasıl yanıt veririz?",
+        "need": "Alıcı fiyatı düşürmek istiyor. Teslimatı koruyarak daha düşük bir bütçeye nasıl uyabiliriz?",
         "method": "Alıcının belirttiği kaygıyı, satıcının hedefini, yetki kapsamındaki alt sınırı, anlaşma olmazsa izlenecek yolu ve açık soruları tek sayfaya yaz. Kısıtı özetle ve alıcıya düzeltme fırsatı tanı. Düşük fiyatı belirli bir kapsam veya takvim değişikliğiyle eşleştir ve açık kalan noktaları kaydet.",
         "limit": "Sabit pazarlık yüzdelerini, beden dili oranlarını ve yapılmamış iç görüşmeleri çıkar. İstisnaları ve sözleşmeleri taahhüt öncesinde CEO’ya ilet.",
         "measure": "Alt sınırın altına inen indirim veya teslimatı açıklama yapmadan değiştiren ucuz seçenek incelemeden geçmez.",
@@ -5105,7 +5128,10 @@
           "fiyat itirazı",
           "satıcı pazarlığı",
           "vazgeçme sınırı",
-          "kapsam değişikliği"
+          "kapsam değişikliği",
+          "indirim",
+          "pahalı",
+          "pazarlık"
         ]
       },
       "source": {

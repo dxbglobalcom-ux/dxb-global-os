@@ -281,5 +281,30 @@ class Market(unittest.TestCase):
                          '687f6c63095b59809dca26b9b714977c0e26fab4fb00cccc9c30795fbbfb7d57')
 
 
+class MethodGuide(unittest.TestCase):
+    def test_decisions_use_the_current_library_mode(self):
+        library = HERE.parents[5] / 'library/expert-library/collection'
+        cards = {card['id']: card for card in read(library / 'catalog.json')['cards']}
+        guide = (DESK / 'SALES.md').read_text(encoding='utf-8')
+        choices = guide.split('## Choose the reading before you write', 1)[1].split('## Decide what belongs', 1)[0]
+        rows = [line.split('|')[1:-1] for line in choices.splitlines() if line.startswith('|')]
+        methods = {}
+        for cells in rows[2:]:  # Skip the column headings and divider.
+            self.assertEqual(len(cells), 4, cells)
+            key = re.fullmatch(r'`([mw]/[a-z0-9-]+)`', cells[1].strip())
+            self.assertIsNotNone(key, cells[1])
+            method = key[1]
+            self.assertIn(method, cards)
+            self.assertNotIn(method, methods)
+            mode = cells[2].strip().lower()
+            self.assertIn(mode, ('apply', 'adapt', 'check'))
+            self.assertEqual(mode, cards[method]['mode'], method)
+            methods[method] = mode
+        self.assertEqual(methods.get('m/marketing-psychology'), 'check')
+        self.assertEqual(methods.get('w/negotiation'), 'apply')
+        self.assertEqual(methods.get('m/offers'), 'adapt')
+        self.assertNotRegex(choices, r'marketingskills/skills/|wondelai-skills/|/SKILL\.md')
+
+
 if __name__ == '__main__':
     unittest.main()
