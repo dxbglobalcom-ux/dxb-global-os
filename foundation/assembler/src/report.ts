@@ -3,7 +3,9 @@ import type { Screening } from "./screen.ts"
 import { check, freeze, lengthOf, nonblank, shape, slugPattern, snapshot } from "./values.ts"
 
 const quoteText = /^(?![\s\S]*[\u{E0000}-\u{E007F}])(?=[\s\S]*[^\p{White_Space}\p{C}\p{M}])/u
-const lineText = /^(?!.*[\u{E0000}-\u{E007F}])(?![\p{White_Space}\p{Cf}])(?!.*[\p{White_Space}\p{Cf}]$)(?=.*[\p{L}\p{N}])[^\p{Cc}\p{Zl}\p{Zp}]+$/u
+// Match os.screen_report's exact edge set, including unassigned U+2065.
+const edge = String.raw`[\u0020\u00a0\u00ad\u061c\u1680\u180e\u2000-\u200f\u202a-\u202f\u205f-\u206f\u3000\ufeff]`
+const lineText = new RegExp(String.raw`^(?!.*[\u{E0000}-\u{E007F}])(?!${edge})(?!.*${edge}$)(?=.*[\p{L}\p{N}])[^\p{Cc}\p{Zl}\p{Zp}]+$`, "u")
 const lineSchema = {type: "string", minLength: 1, maxLength: 300, pattern: lineText.source}
 const quoteSchema = {type: "string", minLength: 1, maxLength: 1000, pattern: quoteText.source}
 const keySchema = {type: "string", minLength: 1, maxLength: 64, pattern: slugPattern.source}
@@ -30,7 +32,7 @@ export const reportTool: Definition = freeze({
 
 export function prepareReport(binding: Binding, screening: Screening, raw: Report): ReportArgs {
   const valid = (condition: unknown) => check(condition, "screen.report")
-  const report = snapshot(raw, "screen.report")
+  const report = snapshot(raw, "screen.report", {fields: 4})
   valid(shape(report, fields))
   const {answer, ruling, line, quote} = report
   valid(line === null || nonblank(line) && lengthOf(line) <= 300 && lineText.test(line))

@@ -26,6 +26,9 @@ export type Prepared = Subject & {
   previous: null | {allowed: boolean, words: string | null, at: string}[]
 }
 type Door = "desk_read" | "desk_headlines" | "desk_open" | "memory_recall" | "order_read" | "rulings_read"
+/** Trusted service object. Implement each supplied reader as an own function
+ * property. Calls retain the object as their receiver. Only unconditional
+ * reads for the selected mode must be present at session creation. */
 export type Reads = Partial<{
   [K in Door]: (args: Doors[K]["args"]) => Promise<K extends "desk_read" ? DeskRow[] : Doors[K]["returns"]>
 } & {preparedDelivery: (args: Subject & {run: string}) => Promise<Prepared>}>

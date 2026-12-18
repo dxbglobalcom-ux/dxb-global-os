@@ -1,7 +1,7 @@
 import { types } from "node:util"
 
 export type Code = "context.input" | "context.source" | "context.tools" | "context.read" | "context.binding"
-  | "context.limit" | "context.moved" | "context.busy" | "context.standing" | "screen.report" | "screen.no_rulings"
+  | "memory.no_such_entry" | "context.limit" | "context.moved" | "context.busy" | "context.standing" | "screen.report" | "screen.no_rulings"
 
 export class ContextRefused extends Error {
   readonly code: Code
@@ -44,14 +44,20 @@ export function compare(a: string, b: string) {
   return Buffer.compare(Buffer.from(a), Buffer.from(b))
 }
 
+type CopyBudget = {fields: number, arrayLength?: number, textUnits?: number, dates?: boolean}
+
 // Read data descriptors only. JSON re-encoding would run getters and toJSON,
 // silently erase properties and allow invalid scalar values to reach the prompt.
-export function snapshot<T>(value: T, code: Code = "context.input", dates = false): T {
+export function snapshot<T>(value: T, code: Code, budget: CopyBudget): T {
+  let {fields, arrayLength = fields, textUnits = Infinity, dates = false} = budget
+  const overflow = code === "context.binding" || code === "screen.report" ? code : "context.limit"
   const done = new Map<object, object>()
   const path = new Set<object>()
   function copy(item: unknown): unknown {
     if (item === null || typeof item === "boolean" || Number.isFinite(item)) return item
     if (text(item)) {
+      textUnits -= item.length
+      check(textUnits >= 0, overflow)
       check(!/[\ud800-\udfff]/u.test(item), code)
       return item
     }
@@ -65,10 +71,15 @@ export function snapshot<T>(value: T, code: Code = "context.input", dates = fals
     const array = Array.isArray(item)
     const proto = Object.getPrototypeOf(item)
     check(array ? proto === Array.prototype : proto === null || proto === Object.prototype, code)
-    const result = array ? [] : {}
-    path.add(item)
+    // Ordinary arrays have an own length data property. Reject a batch
+    // before allocating its key list and reserve all siblings before descent.
+    if (array) check(item.length <= arrayLength && item.length <= fields, overflow)
     const keys = Reflect.ownKeys(item)
     if (array) check(keys.length === item.length + 1, code)
+    fields -= array ? item.length : keys.length
+    check(fields >= 0, overflow)
+    const result = array ? [] : {}
+    path.add(item)
     for (const [index, key] of keys.entries()) {
       if (array && key === "length") continue
       check(text(key) && !/[\ud800-\udfff]/u.test(key) && (!array || key === String(index)), code)
@@ -82,8 +93,19 @@ export function snapshot<T>(value: T, code: Code = "context.input", dates = fals
   }
   try {
     return copy(value) as T
-  } catch {
+  } catch (error) {
+    if (error instanceof ContextRefused) throw error
     throw new ContextRefused(code)
+  }
+}
+
+// Desk projections arrive as JSON text. Keep the original text for delivery
+// and validate the decoded values separately before using any of their fields.
+export function projectionData(body: string): unknown {
+  try {
+    return snapshot(JSON.parse(body), "context.source", {fields: body.length})
+  } catch {
+    throw new ContextRefused("context.source")
   }
 }
 

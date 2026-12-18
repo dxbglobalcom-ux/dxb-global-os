@@ -1,6 +1,6 @@
 import { sections, type DeskRow, type Head, type Opening } from "./types.ts"
 import type { Reader } from "./reads.ts"
-import { check, id, natural, nonblank, text, uuid, shape, lengthOf } from "./values.ts"
+import { check, id, lengthOf, natural, nonblank, object, positive, projectionData, shape, slug, text, uuid } from "./values.ts"
 
 const maximum = new Map<string, number>([
   ["spec", 1], ["answer", 1], ["brief", 1], ["terms", 1], ["card", 1], ["plan", 1],
@@ -156,8 +156,29 @@ export async function openEntry(reader: Reader, entry: number, expectedAt?: numb
   return row
 }
 
+export function withheldFront(body: string) {
+  const card = projectionData(body)
+  check(object(card) && shape(card, "front names more") && Array.isArray(card.front)
+    && Array.isArray(card.names) && natural(card.more))
+  const withheld: {kind: string, version: number}[] = []
+  for (const item of card.front) {
+    check(shape(item, "kind version origin headline body whole"))
+    const {kind, version, origin, headline, body, whole} = item
+    check(slug(kind) && positive(version) && (origin === "inside" || origin === "outside") && nonblank(headline))
+    check(typeof whole === "boolean" && (body === null || whole && text(body)))
+    if (!whole) withheld.push({kind, version})
+  }
+  return withheld
+}
+
 export function status(row: Head | Opening) {
   const messages: string[] = []
+  if ("artifact" in row && row.artifact !== null) {
+    const pin = "@" + row.artifact
+    messages.push("Pinned artifact " + pin + (row.stands ? " is in force" : " is not in force"))
+    if (row.latest !== null) messages.push("Newer version @" + row.latest + ". " + pin + " remains the input")
+    return messages
+  }
   if ("latest" in row && row.latest !== null) messages.push((row.ended ? "Closed by " : "Replaced by ") + row.latest)
   if ("replaced_by" in row && row.replaced_by !== null) messages.push("Historical, replaced by " + row.replaced_by)
   if ("closes" in row && row.closes) messages.push("Closes " + row.replaces)

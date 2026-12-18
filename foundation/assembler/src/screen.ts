@@ -1,9 +1,11 @@
+import { isDeepStrictEqual } from "node:util"
 import type { Reader } from "./reads.ts"
 import type { Rulings, Subject } from "./types.ts"
 import { headlines, openEntry } from "./desk-data.ts"
-import { check, compare, ContextRefused, json, Lines, natural, nonblank, object, positive, shape, keyName, snapshot, text } from "./values.ts"
+import { check, compare, keyName, Lines, natural, nonblank, object, positive, projectionData, shape, text } from "./values.ts"
 
 export const orderGuide = [
+  "Read the rulings in [slice]. Read the order in [opened].",
   "Treat each order field separately. Never join two texts to form a phrase.",
   "A prior allowance is evidence only for this job and proves no named ruling version.",
 ].join(" ")
@@ -50,13 +52,8 @@ function utc(value: unknown) {
 }
 
 function projection(body: string) {
-  let page
-  try {
-    page = snapshot(JSON.parse(body), "context.source")
-  } catch {
-    throw new ContextRefused("context.source")
-  }
-  check(shape(page, "answers more") && natural(page.more) && Array.isArray(page.answers) && page.answers.length)
+  const page = projectionData(body)
+  check(object(page) && shape(page, "answers more") && natural(page.more) && Array.isArray(page.answers) && page.answers.length)
   return page as {more: number, answers: unknown[]}
 }
 
@@ -69,7 +66,7 @@ function allowance(answer: unknown, opened: Lines) {
   opened.put({of: "screen", about, words, at, rulings, label: "Prior allowance data"})
 }
 
-async function priorAllowances(reader: Reader, opened: Lines, limit: number) {
+async function priorAllowances(reader: Reader, opened: Lines) {
   const {deskAt, rows} = await headlines(reader, "answer", 0)
   if (!rows.length) return
   const head = rows[0]
@@ -78,7 +75,7 @@ async function priorAllowances(reader: Reader, opened: Lines, limit: number) {
   let nextPosition: number | undefined
   let remaining: number | undefined
   // Only the adjacent snapshot can overlap the next older reading.
-  let previous = new Map<number, string>()
+  let previous = new Map<number, unknown>()
   for (let count = 0; ; count++) {
     check(count < 128, "context.limit")
     check(entry !== null)
@@ -89,12 +86,11 @@ async function priorAllowances(reader: Reader, opened: Lines, limit: number) {
     const top = more + answers.length
     check(positive(top) && (nextPosition === undefined || top === nextPosition))
     check(remaining === undefined || more <= remaining)
-    const current = new Map<number, string>()
+    const current = new Map<number, unknown>()
     for (const [i, answer] of answers.entries()) {
       const position = top - i
-      const canon = json(answer, limit)
-      current.set(position, canon)
-      if (remaining !== undefined && position > remaining) check(previous.get(position) === canon)
+      current.set(position, answer)
+      if (remaining !== undefined && position > remaining) check(isDeepStrictEqual(previous.get(position), answer))
       else allowance(answer, opened)
     }
     if (!more) return
@@ -121,7 +117,7 @@ export async function screenOrder(reader: Reader, limit: number) {
     opened.put({place, name, words, label: "Order data"})
   }
   const screening = rulings(await reader.read("rulings_read", {}), limit)
-  await priorAllowances(reader, opened, limit)
+  await priorAllowances(reader, opened)
   return {...screening, opened: opened.render()}
 }
 

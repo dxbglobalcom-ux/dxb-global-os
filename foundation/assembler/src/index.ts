@@ -22,7 +22,7 @@ function authenticate(packet: Packet, run: string, proof: Subject[]) {
   if (artifact === undefined) check(proof.length === 0, "context.binding")
   else {
     check(proof.length === 1, "context.binding")
-    const subject = snapshot(proof[0], "context.binding")
+    const subject = snapshot(proof[0], "context.binding", {fields: 2})
     check(shape(subject, "artifact manifestHash") && subject.artifact === artifact
       && subject.manifestHash === manifestHash, "context.binding")
   }
@@ -61,7 +61,7 @@ export async function openContext(request: Ask, reads: Reads): Promise<Session> 
   try {
     const {ask, limits, tools, bookText, toolsText, withheld} = configure(request)
     const {run, model, mode} = ask
-    const reader = new Reader(run, reads)
+    const reader = new Reader(ask, reads, limits)
     const {seat, standing} = await instructions(ask, limits.total)
     let desk: Desk | undefined
     let screening: (Screening & {opened: string}) | undefined

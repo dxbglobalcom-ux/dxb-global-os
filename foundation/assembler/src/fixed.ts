@@ -1,3 +1,4 @@
+import { types } from "node:util"
 import { readFile } from "node:fs/promises"
 import { createHash } from "node:crypto"
 import { reportTool } from "./report.ts"
@@ -62,8 +63,17 @@ function definitions(ask: Ask): Definition[] {
   return given
 }
 
+function ownValue(value: unknown, key: string): unknown {
+  if (!value || typeof value !== "object" || types.isProxy(value)) return
+  return Object.getOwnPropertyDescriptor(value, key)?.value
+}
+
 export function configure(request: Ask) {
-  const ask = snapshot(request)
+  // Read only data descriptors for the provisional ceiling. The full copy
+  // validates the envelope, including the limits and the selected mode.
+  const total = ownValue(ownValue(request, "limits"), "total")
+  const fields = (positive(total) ? total : defaults.total) + 9 + 3 + 4 + 3 + Object.keys(defaults).length
+  const ask = snapshot(request, "context.input", {fields})
   input(object(ask))
   const {mode, run, model, seat, book} = ask
   input(["turn", "work", "screen", "delivery"].includes(mode) && uuid(run) && nonblank(model))

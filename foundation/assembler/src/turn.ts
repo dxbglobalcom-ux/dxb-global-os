@@ -87,7 +87,13 @@ function validate(request: Turn, ask: Ask) {
 }
 
 export async function nextTurn(raw: Turn, ask: Ask, limits: Limits, reader: Reader, desk: Desk | undefined, previous: string) {
-  const request = snapshot(raw)
+  // Even an empty message needs a speaker and framing. Each message
+  // costs three fields to copy. The remaining fields cover all turn options,
+  // lookup, memory and observations. Each scalar uses at most two UTF-16 units.
+  const messages = Math.floor(limits.total / '{"speaker":"ceo","text":""}'.length)
+  const request = snapshot(raw, "context.input", {
+    arrayLength: messages, fields: 3 * messages + 6 + 2 + 3 + observations.length, textUnits: limits.total * 2,
+  })
   const tokens = validate(request, ask)
   const history = new Lines(limits.total, previous)
   const turn = new Lines(limits.total)
