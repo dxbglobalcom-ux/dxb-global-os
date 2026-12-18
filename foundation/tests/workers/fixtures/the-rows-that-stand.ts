@@ -89,7 +89,7 @@ export const KEPT = "ROWS_KEPT rows=11 sequences=0";
 export const THE_TEXT_AT_FILE_ELEVEN = fileURLToPath(new URL("../expected/the-chain-at-file-11.snapshot.txt", import.meta.url));
 export const EQUAL_AT_FILE_ELEVEN = "SNAPSHOT_EQUAL lines=1018";
 /** Today's committed text, the twenty-three files' (foundation/tests/snapshot/expected/real.snapshot.txt). */
-export const EQUAL_TODAY = "SNAPSHOT_EQUAL lines=11311";
+export const EQUAL_TODAY = "SNAPSHOT_EQUAL lines=11390";
 
 /** The ten tables of SPEC §1, by name. */
 export const THE_TEN = ["departments", "tools", "seat_roles", "seat_role_tools", "agents", "job_types", "books", "book_tools", "model_makers", "models"] as const;

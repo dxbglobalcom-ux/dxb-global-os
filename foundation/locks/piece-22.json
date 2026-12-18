@@ -152,7 +152,7 @@
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "2d46fcfbff529c48d3c1c88f6030c200b24f9ddd",
     "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
-    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "196d7543610056046631f2e4db52e891ae67e38e",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "caa92bc91eb36c4890616c88f7f40c7dc846a6f5",
     "foundation/tests/workers/fixtures/the-workers.ts": "0b7262594868079374ec47253bcc67c2099c6ba0",
     "foundation/tsconfig.json": "94cd0fbf4f011265d0c39683e9f4f0e4808627d2",
     "pnpm-lock.yaml": "6ae54126e05852bd73b4b6203c765b89915b2fa0",

@@ -2048,49 +2048,54 @@ function-body os.action_decide(uuid,text,boolean,text) 00045|  if found then
 function-body os.action_decide(uuid,text,boolean,text) 00046|    if prior.approved <> $3 or prior.decided_by <> acting or prior.words is distinct from $4 then
 function-body os.action_decide(uuid,text,boolean,text) 00047|      raise exception 'os.action_decide: action.decided: another decision already stands' using errcode = 'OS001';
 function-body os.action_decide(uuid,text,boolean,text) 00048|    end if;
-function-body os.action_decide(uuid,text,boolean,text) 00049|    if os.fn_action_status($1) = 'void' then return 'void'; end if;
-function-body os.action_decide(uuid,text,boolean,text) 00050|    return answer;
-function-body os.action_decide(uuid,text,boolean,text) 00051|  end if;
-function-body os.action_decide(uuid,text,boolean,text) 00052|  if os.fn_action_status($1) = 'void' then return 'void'; end if;
-function-body os.action_decide(uuid,text,boolean,text) 00053|  if os.fn_reply_pending(proposal.job_id) then
-function-body os.action_decide(uuid,text,boolean,text) 00054|    raise exception 'os.action_decide: action.reply_held: a client message needs review' using errcode = 'OS001';
-function-body os.action_decide(uuid,text,boolean,text) 00055|  end if;
-function-body os.action_decide(uuid,text,boolean,text) 00056|  if os.fn_action_recheck($1, acting, false) = 'void' then
-function-body os.action_decide(uuid,text,boolean,text) 00057|    answer := 'void';
-function-body os.action_decide(uuid,text,boolean,text) 00058|  else
-function-body os.action_decide(uuid,text,boolean,text) 00059|    if os.fn_action_eligibility($1, 'question') is distinct from 'eligible' then
-function-body os.action_decide(uuid,text,boolean,text) 00060|      raise exception 'os.action_decide: action.conflict: the request has no open question' using errcode = 'OS001';
-function-body os.action_decide(uuid,text,boolean,text) 00061|    end if;
-function-body os.action_decide(uuid,text,boolean,text) 00062|    event_number := os.fn_event('release.answered', acting, null, null, null, proposal.part_id, null,
-function-body os.action_decide(uuid,text,boolean,text) 00063|      pg_catalog.jsonb_build_object('request', $1, 'approved', $3), false);
-function-body os.action_decide(uuid,text,boolean,text) 00064|    select coalesce(pg_catalog.max(e.number), 0) + 1 into desk_number
-function-body os.action_decide(uuid,text,boolean,text) 00065|      from os.desk_entries e where e.job_id = proposal.job_id;
-function-body os.action_decide(uuid,text,boolean,text) 00066|    insert into os.releases (
-function-body os.action_decide(uuid,text,boolean,text) 00067|      request_id, job_id, artifact, manifest_hash, action_hash, class, approved, decided_by, decided_at,
-function-body os.action_decide(uuid,text,boolean,text) 00068|      words, event_id, entry, outbox_id
-function-body os.action_decide(uuid,text,boolean,text) 00069|    ) values (
-function-body os.action_decide(uuid,text,boolean,text) 00070|      proposal.id, proposal.job_id, proposal.artifact, proposal.manifest_hash, proposal.action_hash,
-function-body os.action_decide(uuid,text,boolean,text) 00071|      proposal.class, $3, acting, pg_catalog.clock_timestamp(), $4, event_number, desk_number,
-function-body os.action_decide(uuid,text,boolean,text) 00072|      case when $3 then proposal.id end
-function-body os.action_decide(uuid,text,boolean,text) 00073|    );
-function-body os.action_decide(uuid,text,boolean,text) 00074|    perform os.fn_answers_write(proposal.job_id, acting);
-function-body os.action_decide(uuid,text,boolean,text) 00075|    if not exists (
-function-body os.action_decide(uuid,text,boolean,text) 00076|      select 1 from os.desk_entries e where e.job_id = proposal.job_id and e.number = desk_number
-function-body os.action_decide(uuid,text,boolean,text) 00077|        and e.kind = 'answer' and e.actor_id = acting
-function-body os.action_decide(uuid,text,boolean,text) 00078|        and e.body::pg_catalog.jsonb -> 'answers' -> 0 ->> 'request' = proposal.id::pg_catalog.text
-function-body os.action_decide(uuid,text,boolean,text) 00079|    ) then
-function-body os.action_decide(uuid,text,boolean,text) 00080|      raise exception 'os.action_decide: the protected answer is missing' using errcode = '23001';
-function-body os.action_decide(uuid,text,boolean,text) 00081|    end if;
-function-body os.action_decide(uuid,text,boolean,text) 00082|    if $3 then perform os.fn_action_queue(proposal.id, acting); end if;
-function-body os.action_decide(uuid,text,boolean,text) 00083|    notify os_wake;
-function-body os.action_decide(uuid,text,boolean,text) 00084|  end if;
-function-body os.action_decide(uuid,text,boolean,text) 00085|  perform 1 where os.fn_is_ceo() and os.fn_actor() = acting;
-function-body os.action_decide(uuid,text,boolean,text) 00086|  if not found then
-function-body os.action_decide(uuid,text,boolean,text) 00087|    raise exception 'os.action_decide: the same CEO must still be signed in' using errcode = '42501';
-function-body os.action_decide(uuid,text,boolean,text) 00088|  end if;
-function-body os.action_decide(uuid,text,boolean,text) 00089|  return answer;
-function-body os.action_decide(uuid,text,boolean,text) 00090|end
-function-body os.action_decide(uuid,text,boolean,text) 00091|
+function-body os.action_decide(uuid,text,boolean,text) 00049|    -- Replay observes permanent loss under the existing locks. Only the sweep
+function-body os.action_decide(uuid,text,boolean,text) 00050|    -- or another authoritative recheck records it.
+function-body os.action_decide(uuid,text,boolean,text) 00051|    if prior.approved and os.fn_action_check(proposal, 'dispatch') in
+function-body os.action_decide(uuid,text,boolean,text) 00052|       ('void', 'version', 'check', 'choice', 'screen', 'desk', 'authority', 'job') then
+function-body os.action_decide(uuid,text,boolean,text) 00053|      return 'void';
+function-body os.action_decide(uuid,text,boolean,text) 00054|    end if;
+function-body os.action_decide(uuid,text,boolean,text) 00055|    return answer;
+function-body os.action_decide(uuid,text,boolean,text) 00056|  end if;
+function-body os.action_decide(uuid,text,boolean,text) 00057|  if os.fn_action_status($1) = 'void' then return 'void'; end if;
+function-body os.action_decide(uuid,text,boolean,text) 00058|  if os.fn_reply_pending(proposal.job_id) then
+function-body os.action_decide(uuid,text,boolean,text) 00059|    raise exception 'os.action_decide: action.reply_held: a client message needs review' using errcode = 'OS001';
+function-body os.action_decide(uuid,text,boolean,text) 00060|  end if;
+function-body os.action_decide(uuid,text,boolean,text) 00061|  if os.fn_action_recheck($1, acting, false) = 'void' then
+function-body os.action_decide(uuid,text,boolean,text) 00062|    answer := 'void';
+function-body os.action_decide(uuid,text,boolean,text) 00063|  else
+function-body os.action_decide(uuid,text,boolean,text) 00064|    if os.fn_action_eligibility($1, 'question') is distinct from 'eligible' then
+function-body os.action_decide(uuid,text,boolean,text) 00065|      raise exception 'os.action_decide: action.conflict: the request has no open question' using errcode = 'OS001';
+function-body os.action_decide(uuid,text,boolean,text) 00066|    end if;
+function-body os.action_decide(uuid,text,boolean,text) 00067|    event_number := os.fn_event('release.answered', acting, null, null, null, proposal.part_id, null,
+function-body os.action_decide(uuid,text,boolean,text) 00068|      pg_catalog.jsonb_build_object('request', $1, 'approved', $3), false);
+function-body os.action_decide(uuid,text,boolean,text) 00069|    select coalesce(pg_catalog.max(e.number), 0) + 1 into desk_number
+function-body os.action_decide(uuid,text,boolean,text) 00070|      from os.desk_entries e where e.job_id = proposal.job_id;
+function-body os.action_decide(uuid,text,boolean,text) 00071|    insert into os.releases (
+function-body os.action_decide(uuid,text,boolean,text) 00072|      request_id, job_id, artifact, manifest_hash, action_hash, class, approved, decided_by, decided_at,
+function-body os.action_decide(uuid,text,boolean,text) 00073|      words, event_id, entry, outbox_id
+function-body os.action_decide(uuid,text,boolean,text) 00074|    ) values (
+function-body os.action_decide(uuid,text,boolean,text) 00075|      proposal.id, proposal.job_id, proposal.artifact, proposal.manifest_hash, proposal.action_hash,
+function-body os.action_decide(uuid,text,boolean,text) 00076|      proposal.class, $3, acting, pg_catalog.clock_timestamp(), $4, event_number, desk_number,
+function-body os.action_decide(uuid,text,boolean,text) 00077|      case when $3 then proposal.id end
+function-body os.action_decide(uuid,text,boolean,text) 00078|    );
+function-body os.action_decide(uuid,text,boolean,text) 00079|    perform os.fn_answers_write(proposal.job_id, acting);
+function-body os.action_decide(uuid,text,boolean,text) 00080|    if not exists (
+function-body os.action_decide(uuid,text,boolean,text) 00081|      select 1 from os.desk_entries e where e.job_id = proposal.job_id and e.number = desk_number
+function-body os.action_decide(uuid,text,boolean,text) 00082|        and e.kind = 'answer' and e.actor_id = acting
+function-body os.action_decide(uuid,text,boolean,text) 00083|        and e.body::pg_catalog.jsonb -> 'answers' -> 0 ->> 'request' = proposal.id::pg_catalog.text
+function-body os.action_decide(uuid,text,boolean,text) 00084|    ) then
+function-body os.action_decide(uuid,text,boolean,text) 00085|      raise exception 'os.action_decide: the protected answer is missing' using errcode = '23001';
+function-body os.action_decide(uuid,text,boolean,text) 00086|    end if;
+function-body os.action_decide(uuid,text,boolean,text) 00087|    if $3 then perform os.fn_action_queue(proposal.id, acting); end if;
+function-body os.action_decide(uuid,text,boolean,text) 00088|    notify os_wake;
+function-body os.action_decide(uuid,text,boolean,text) 00089|  end if;
+function-body os.action_decide(uuid,text,boolean,text) 00090|  perform 1 where os.fn_is_ceo() and os.fn_actor() = acting;
+function-body os.action_decide(uuid,text,boolean,text) 00091|  if not found then
+function-body os.action_decide(uuid,text,boolean,text) 00092|    raise exception 'os.action_decide: the same CEO must still be signed in' using errcode = '42501';
+function-body os.action_decide(uuid,text,boolean,text) 00093|  end if;
+function-body os.action_decide(uuid,text,boolean,text) 00094|  return answer;
+function-body os.action_decide(uuid,text,boolean,text) 00095|end
+function-body os.action_decide(uuid,text,boolean,text) 00096|
 function-body os.action_request(uuid,text,integer,uuid,uuid) 00001|
 function-body os.action_request(uuid,text,integer,uuid,uuid) 00002|declare
 function-body os.action_request(uuid,text,integer,uuid,uuid) 00003|  proposal os.action_requests%rowtype;
@@ -4024,101 +4029,104 @@ function-body os.fn_action_desk(os.action_requests) 00001|
 function-body os.fn_action_desk(os.action_requests) 00002|declare
 function-body os.fn_action_desk(os.action_requests) 00003|  reviewed os.desk_reads%rowtype;
 function-body os.fn_action_desk(os.action_requests) 00004|  spec_number pg_catalog.int4;
-function-body os.fn_action_desk(os.action_requests) 00005|  invalid pg_catalog.bool;
-function-body os.fn_action_desk(os.action_requests) 00006|  inputs pg_catalog.text;
-function-body os.fn_action_desk(os.action_requests) 00007|  decisions pg_catalog.text;
-function-body os.fn_action_desk(os.action_requests) 00008|  movement pg_catalog.text;
-function-body os.fn_action_desk(os.action_requests) 00009|begin
-function-body os.fn_action_desk(os.action_requests) 00010|  issue := 'desk_moved';
-function-body os.fn_action_desk(os.action_requests) 00011|  select r.* into reviewed from os.desk_reads r
-function-body os.fn_action_desk(os.action_requests) 00012|   where r.run_id = proposal.run_id and r.what = 'slice' order by r.id desc limit 1;
-function-body os.fn_action_desk(os.action_requests) 00013|  if not found or reviewed.id <> proposal.slice_id or reviewed.slice_key is null
-function-body os.fn_action_desk(os.action_requests) 00014|     or reviewed.event_at is null or reviewed.entries = 0 or reviewed.part_id <> proposal.part_id
-function-body os.fn_action_desk(os.action_requests) 00015|     or reviewed.job_id <> proposal.job_id then return next; return; end if;
-function-body os.fn_action_desk(os.action_requests) 00016|  select pg_catalog.max(e.number) into spec_number from os.desk_entries e
-function-body os.fn_action_desk(os.action_requests) 00017|   where e.job_id = proposal.job_id and e.part_id = proposal.part_id and e.kind = 'spec';
-function-body os.fn_action_desk(os.action_requests) 00018|  if spec_number is null or spec_number > reviewed.desk_at or exists (
-function-body os.fn_action_desk(os.action_requests) 00019|    select 1 from os.desk_entries e
-function-body os.fn_action_desk(os.action_requests) 00020|     where e.job_id = proposal.job_id and e.number > reviewed.desk_at
-function-body os.fn_action_desk(os.action_requests) 00021|       and (e.kind in ('decision', 'brief', 'terms') or (e.kind = 'answer' and not exists (
-function-body os.fn_action_desk(os.action_requests) 00022|         select 1 from os.releases a where a.request_id = proposal.id and a.entry = e.number
-function-body os.fn_action_desk(os.action_requests) 00023|       )))
-function-body os.fn_action_desk(os.action_requests) 00024|  ) then return next; return; end if;
-function-body os.fn_action_desk(os.action_requests) 00025|
-function-body os.fn_action_desk(os.action_requests) 00026|  -- Entry identity survives only until replaced. A result additionally
-function-body os.fn_action_desk(os.action_requests) 00027|  -- needs the last successful run of a part still marked done.
-function-body os.fn_action_desk(os.action_requests) 00028|  select pg_catalog.bool_or(case when i.entry is not null then
-function-body os.fn_action_desk(os.action_requests) 00029|             e.number is null or e.closes or exists (
-function-body os.fn_action_desk(os.action_requests) 00030|               select 1 from os.desk_entries n where n.job_id = i.job_id and n.replaces = i.entry
-function-body os.fn_action_desk(os.action_requests) 00031|             ) or (e.kind = 'result' and (p.status is distinct from 'done' or r.outcome is distinct from 'done'
-function-body os.fn_action_desk(os.action_requests) 00032|                 or exists (select 1 from os.runs n where n.part_id = r.part_id and n.number > r.number)))
-function-body os.fn_action_desk(os.action_requests) 00033|           else v.number is null or (not v.in_force and not exists (
-function-body os.fn_action_desk(os.action_requests) 00034|             select 1 from os.parts g where g.job_id = i.job_id and g.rule in ('ceo.choice', 'client.approval')
-function-body os.fn_action_desk(os.action_requests) 00035|               and os.fn_gate_met(g.id) = i.artifact
-function-body os.fn_action_desk(os.action_requests) 00036|           )) end),
-function-body os.fn_action_desk(os.action_requests) 00037|         os.fn_action_frame(array['inputs', pg_catalog.count(*)::pg_catalog.text]) ||
-function-body os.fn_action_desk(os.action_requests) 00038|           coalesce(pg_catalog.string_agg(os.fn_action_frame(array[i.number::pg_catalog.text,
-function-body os.fn_action_desk(os.action_requests) 00039|             i.entry::pg_catalog.text, i.artifact::pg_catalog.text,
-function-body os.fn_action_desk(os.action_requests) 00040|             coalesce(e.run_id, a.run_id)::pg_catalog.text]), '' order by i.number), '')
-function-body os.fn_action_desk(os.action_requests) 00041|    into invalid, inputs from os.desk_inputs i
-function-body os.fn_action_desk(os.action_requests) 00042|    left join os.desk_entries e on e.job_id = i.job_id and e.number = i.entry
-function-body os.fn_action_desk(os.action_requests) 00043|    left join os.runs r on r.id = e.run_id
-function-body os.fn_action_desk(os.action_requests) 00044|    left join os.parts p on p.id = e.part_id
-function-body os.fn_action_desk(os.action_requests) 00045|    left join os.artifacts a on a.job_id = i.job_id and a.number = i.artifact
-function-body os.fn_action_desk(os.action_requests) 00046|    left join os.fn_artifacts(proposal.job_id) v on v.number = i.artifact
-function-body os.fn_action_desk(os.action_requests) 00047|   where i.job_id = proposal.job_id and i.spec = spec_number;
-function-body os.fn_action_desk(os.action_requests) 00048|  if invalid then return next; return; end if;
-function-body os.fn_action_desk(os.action_requests) 00049|
-function-body os.fn_action_desk(os.action_requests) 00050|  -- One watermark covers both intervals. A version that reappears
-function-body os.fn_action_desk(os.action_requests) 00051|  -- after withdrawal still lost its review at the intervening event.
-function-body os.fn_action_desk(os.action_requests) 00052|  with recursive relevant(id) as (
-function-body os.fn_action_desk(os.action_requests) 00053|    select proposal.part_id
-function-body os.fn_action_desk(os.action_requests) 00054|    union
-function-body os.fn_action_desk(os.action_requests) 00055|    select dep.needs_id from relevant t join os.part_dependencies dep on dep.part_id = t.id
-function-body os.fn_action_desk(os.action_requests) 00056|  ), named as (
-function-body os.fn_action_desk(os.action_requests) 00057|    select coalesce(e.from_part_id, a.part_id) as part_id, a.name
-function-body os.fn_action_desk(os.action_requests) 00058|      from os.desk_inputs i
-function-body os.fn_action_desk(os.action_requests) 00059|      left join os.desk_entries e on e.job_id = i.job_id and e.number = i.entry
-function-body os.fn_action_desk(os.action_requests) 00060|      left join os.artifacts a on a.job_id = i.job_id and a.number = i.artifact
-function-body os.fn_action_desk(os.action_requests) 00061|     where i.job_id = proposal.job_id and i.spec = spec_number
-function-body os.fn_action_desk(os.action_requests) 00062|  ), changes as (
-function-body os.fn_action_desk(os.action_requests) 00063|    select pg_catalog.split_part(ev.type, '.', 2) as movement, ev.part_id, ev.run_id, ev.payload ->> 'from' as prior
-function-body os.fn_action_desk(os.action_requests) 00064|      from os.events ev where ev.job_id = proposal.job_id and ev.id > reviewed.event_at
-function-body os.fn_action_desk(os.action_requests) 00065|       and pg_catalog.split_part(ev.type, '.', 1) = 'part' and ev.part_id is distinct from proposal.part_id
-function-body os.fn_action_desk(os.action_requests) 00066|  )
-function-body os.fn_action_desk(os.action_requests) 00067|  select case
-function-body os.fn_action_desk(os.action_requests) 00068|    when exists (
-function-body os.fn_action_desk(os.action_requests) 00069|      select 1 from changes x join os.artifacts later on later.run_id = x.run_id
-function-body os.fn_action_desk(os.action_requests) 00070|        join os.artifacts original on original.job_id = proposal.job_id and original.number = proposal.artifact
-function-body os.fn_action_desk(os.action_requests) 00071|       where x.movement = 'done' and later.name = original.name
-function-body os.fn_action_desk(os.action_requests) 00072|    ) then 'version'
-function-body os.fn_action_desk(os.action_requests) 00073|    when exists (
-function-body os.fn_action_desk(os.action_requests) 00074|      select 1 from changes x join os.artifact_checks c on c.run_id = x.run_id
-function-body os.fn_action_desk(os.action_requests) 00075|       where x.movement = 'done' and c.artifact = proposal.artifact
-function-body os.fn_action_desk(os.action_requests) 00076|    ) then 'check'
-function-body os.fn_action_desk(os.action_requests) 00077|    when exists (
-function-body os.fn_action_desk(os.action_requests) 00078|      select 1 from changes x where
-function-body os.fn_action_desk(os.action_requests) 00079|         ((x.prior = 'done' or x.movement = 'opened') and (x.part_id in (select t.id from relevant t)
-function-body os.fn_action_desk(os.action_requests) 00080|           or x.part_id in (select n.part_id from named n)))
-function-body os.fn_action_desk(os.action_requests) 00081|         or (x.movement = 'done' and exists (
-function-body os.fn_action_desk(os.action_requests) 00082|           select 1 from os.artifacts a join named n on n.name = a.name where a.run_id = x.run_id
-function-body os.fn_action_desk(os.action_requests) 00083|         ))
-function-body os.fn_action_desk(os.action_requests) 00084|    ) then 'desk'
-function-body os.fn_action_desk(os.action_requests) 00085|  end into movement;
-function-body os.fn_action_desk(os.action_requests) 00086|  if movement is not null then
-function-body os.fn_action_desk(os.action_requests) 00087|    if proposal.number is not null then issue := movement; end if;
-function-body os.fn_action_desk(os.action_requests) 00088|    return next; return;
-function-body os.fn_action_desk(os.action_requests) 00089|  end if;
-function-body os.fn_action_desk(os.action_requests) 00090|  select os.fn_action_frame(array['decisions', pg_catalog.count(*)::pg_catalog.text]) ||
-function-body os.fn_action_desk(os.action_requests) 00091|         coalesce(pg_catalog.string_agg(os.fn_action_frame(array[e.number::pg_catalog.text]), '' order by e.number), '')
-function-body os.fn_action_desk(os.action_requests) 00092|    into decisions from os.desk_entries e
-function-body os.fn_action_desk(os.action_requests) 00093|   where e.job_id = proposal.job_id and e.kind = 'decision' and not e.closes
-function-body os.fn_action_desk(os.action_requests) 00094|     and not exists (select 1 from os.desk_entries n where n.job_id = e.job_id and n.replaces = e.number);
-function-body os.fn_action_desk(os.action_requests) 00095|  proof := os.fn_action_frame(array['evidence-v1', 'spec', '1', spec_number::pg_catalog.text]) || inputs || decisions;
-function-body os.fn_action_desk(os.action_requests) 00096|  issue := null;
-function-body os.fn_action_desk(os.action_requests) 00097|  return next;
-function-body os.fn_action_desk(os.action_requests) 00098|end
-function-body os.fn_action_desk(os.action_requests) 00099|
+function-body os.fn_action_desk(os.action_requests) 00005|  release_entry pg_catalog.int4;
+function-body os.fn_action_desk(os.action_requests) 00006|  invalid pg_catalog.bool;
+function-body os.fn_action_desk(os.action_requests) 00007|  inputs pg_catalog.text;
+function-body os.fn_action_desk(os.action_requests) 00008|  decisions pg_catalog.text;
+function-body os.fn_action_desk(os.action_requests) 00009|  movement pg_catalog.text;
+function-body os.fn_action_desk(os.action_requests) 00010|begin
+function-body os.fn_action_desk(os.action_requests) 00011|  issue := 'desk_moved';
+function-body os.fn_action_desk(os.action_requests) 00012|  select r.* into reviewed from os.desk_reads r
+function-body os.fn_action_desk(os.action_requests) 00013|   where r.run_id = proposal.run_id and r.what = 'slice' order by r.id desc limit 1;
+function-body os.fn_action_desk(os.action_requests) 00014|  if not found or reviewed.id <> proposal.slice_id or reviewed.slice_key is null
+function-body os.fn_action_desk(os.action_requests) 00015|     or reviewed.event_at is null or reviewed.entries = 0 or reviewed.part_id <> proposal.part_id
+function-body os.fn_action_desk(os.action_requests) 00016|     or reviewed.job_id <> proposal.job_id then return next; return; end if;
+function-body os.fn_action_desk(os.action_requests) 00017|  select pg_catalog.max(e.number) into spec_number from os.desk_entries e
+function-body os.fn_action_desk(os.action_requests) 00018|   where e.job_id = proposal.job_id and e.part_id = proposal.part_id and e.kind = 'spec';
+function-body os.fn_action_desk(os.action_requests) 00019|  select a.entry into release_entry from os.releases a
+function-body os.fn_action_desk(os.action_requests) 00020|   where a.request_id = proposal.id and a.job_id = proposal.job_id;
+function-body os.fn_action_desk(os.action_requests) 00021|  if spec_number is null or spec_number > reviewed.desk_at or exists (
+function-body os.fn_action_desk(os.action_requests) 00022|    select 1 from os.desk_entries e
+function-body os.fn_action_desk(os.action_requests) 00023|     where e.job_id = proposal.job_id and e.number > reviewed.desk_at
+function-body os.fn_action_desk(os.action_requests) 00024|       and (e.kind in ('decision', 'brief', 'terms')
+function-body os.fn_action_desk(os.action_requests) 00025|         or (e.kind = 'answer' and e.number is distinct from release_entry))
+function-body os.fn_action_desk(os.action_requests) 00026|  ) then return next; return; end if;
+function-body os.fn_action_desk(os.action_requests) 00027|
+function-body os.fn_action_desk(os.action_requests) 00028|  -- Only this release may replace the answer named in the reviewed spec.
+function-body os.fn_action_desk(os.action_requests) 00029|  -- A result also needs the last successful run of a part still marked done.
+function-body os.fn_action_desk(os.action_requests) 00030|  select pg_catalog.bool_or(case when i.entry is not null then
+function-body os.fn_action_desk(os.action_requests) 00031|             e.number is null or e.closes or exists (
+function-body os.fn_action_desk(os.action_requests) 00032|               select 1 from os.desk_entries n where n.job_id = i.job_id and n.replaces = i.entry
+function-body os.fn_action_desk(os.action_requests) 00033|                 and (e.kind <> 'answer' or n.kind <> 'answer' or n.closes or n.number is distinct from release_entry)
+function-body os.fn_action_desk(os.action_requests) 00034|             ) or (e.kind = 'result' and (p.status is distinct from 'done' or r.outcome is distinct from 'done'
+function-body os.fn_action_desk(os.action_requests) 00035|                 or exists (select 1 from os.runs n where n.part_id = r.part_id and n.number > r.number)))
+function-body os.fn_action_desk(os.action_requests) 00036|           else v.number is null or (not v.in_force and not exists (
+function-body os.fn_action_desk(os.action_requests) 00037|             select 1 from os.parts g where g.job_id = i.job_id and g.rule in ('ceo.choice', 'client.approval')
+function-body os.fn_action_desk(os.action_requests) 00038|               and os.fn_gate_met(g.id) = i.artifact
+function-body os.fn_action_desk(os.action_requests) 00039|           )) end),
+function-body os.fn_action_desk(os.action_requests) 00040|         os.fn_action_frame(array['inputs', pg_catalog.count(*)::pg_catalog.text]) ||
+function-body os.fn_action_desk(os.action_requests) 00041|           coalesce(pg_catalog.string_agg(os.fn_action_frame(array[i.number::pg_catalog.text,
+function-body os.fn_action_desk(os.action_requests) 00042|             i.entry::pg_catalog.text, i.artifact::pg_catalog.text,
+function-body os.fn_action_desk(os.action_requests) 00043|             coalesce(e.run_id, a.run_id)::pg_catalog.text]), '' order by i.number), '')
+function-body os.fn_action_desk(os.action_requests) 00044|    into invalid, inputs from os.desk_inputs i
+function-body os.fn_action_desk(os.action_requests) 00045|    left join os.desk_entries e on e.job_id = i.job_id and e.number = i.entry
+function-body os.fn_action_desk(os.action_requests) 00046|    left join os.runs r on r.id = e.run_id
+function-body os.fn_action_desk(os.action_requests) 00047|    left join os.parts p on p.id = e.part_id
+function-body os.fn_action_desk(os.action_requests) 00048|    left join os.artifacts a on a.job_id = i.job_id and a.number = i.artifact
+function-body os.fn_action_desk(os.action_requests) 00049|    left join os.fn_artifacts(proposal.job_id) v on v.number = i.artifact
+function-body os.fn_action_desk(os.action_requests) 00050|   where i.job_id = proposal.job_id and i.spec = spec_number;
+function-body os.fn_action_desk(os.action_requests) 00051|  if invalid then return next; return; end if;
+function-body os.fn_action_desk(os.action_requests) 00052|
+function-body os.fn_action_desk(os.action_requests) 00053|  -- One watermark covers both intervals. A version that reappears
+function-body os.fn_action_desk(os.action_requests) 00054|  -- after withdrawal still lost its review at the intervening event.
+function-body os.fn_action_desk(os.action_requests) 00055|  with recursive relevant(id) as (
+function-body os.fn_action_desk(os.action_requests) 00056|    select proposal.part_id
+function-body os.fn_action_desk(os.action_requests) 00057|    union
+function-body os.fn_action_desk(os.action_requests) 00058|    select dep.needs_id from relevant t join os.part_dependencies dep on dep.part_id = t.id
+function-body os.fn_action_desk(os.action_requests) 00059|  ), named as (
+function-body os.fn_action_desk(os.action_requests) 00060|    select coalesce(e.from_part_id, a.part_id) as part_id, a.name
+function-body os.fn_action_desk(os.action_requests) 00061|      from os.desk_inputs i
+function-body os.fn_action_desk(os.action_requests) 00062|      left join os.desk_entries e on e.job_id = i.job_id and e.number = i.entry
+function-body os.fn_action_desk(os.action_requests) 00063|      left join os.artifacts a on a.job_id = i.job_id and a.number = i.artifact
+function-body os.fn_action_desk(os.action_requests) 00064|     where i.job_id = proposal.job_id and i.spec = spec_number
+function-body os.fn_action_desk(os.action_requests) 00065|  ), changes as (
+function-body os.fn_action_desk(os.action_requests) 00066|    select pg_catalog.split_part(ev.type, '.', 2) as movement, ev.part_id, ev.run_id, ev.payload ->> 'from' as prior
+function-body os.fn_action_desk(os.action_requests) 00067|      from os.events ev where ev.job_id = proposal.job_id and ev.id > reviewed.event_at
+function-body os.fn_action_desk(os.action_requests) 00068|       and pg_catalog.split_part(ev.type, '.', 1) = 'part' and ev.part_id is distinct from proposal.part_id
+function-body os.fn_action_desk(os.action_requests) 00069|  )
+function-body os.fn_action_desk(os.action_requests) 00070|  select case
+function-body os.fn_action_desk(os.action_requests) 00071|    when exists (
+function-body os.fn_action_desk(os.action_requests) 00072|      select 1 from changes x join os.artifacts later on later.run_id = x.run_id
+function-body os.fn_action_desk(os.action_requests) 00073|        join os.artifacts original on original.job_id = proposal.job_id and original.number = proposal.artifact
+function-body os.fn_action_desk(os.action_requests) 00074|       where x.movement = 'done' and later.name = original.name
+function-body os.fn_action_desk(os.action_requests) 00075|    ) then 'version'
+function-body os.fn_action_desk(os.action_requests) 00076|    when exists (
+function-body os.fn_action_desk(os.action_requests) 00077|      select 1 from changes x join os.artifact_checks c on c.run_id = x.run_id
+function-body os.fn_action_desk(os.action_requests) 00078|       where x.movement = 'done' and c.artifact = proposal.artifact
+function-body os.fn_action_desk(os.action_requests) 00079|    ) then 'check'
+function-body os.fn_action_desk(os.action_requests) 00080|    when exists (
+function-body os.fn_action_desk(os.action_requests) 00081|      select 1 from changes x where
+function-body os.fn_action_desk(os.action_requests) 00082|         ((x.prior = 'done' or x.movement = 'opened') and (x.part_id in (select t.id from relevant t)
+function-body os.fn_action_desk(os.action_requests) 00083|           or x.part_id in (select n.part_id from named n)))
+function-body os.fn_action_desk(os.action_requests) 00084|         or (x.movement = 'done' and exists (
+function-body os.fn_action_desk(os.action_requests) 00085|           select 1 from os.artifacts a join named n on n.name = a.name where a.run_id = x.run_id
+function-body os.fn_action_desk(os.action_requests) 00086|         ))
+function-body os.fn_action_desk(os.action_requests) 00087|    ) then 'desk'
+function-body os.fn_action_desk(os.action_requests) 00088|  end into movement;
+function-body os.fn_action_desk(os.action_requests) 00089|  if movement is not null then
+function-body os.fn_action_desk(os.action_requests) 00090|    if proposal.number is not null then issue := movement; end if;
+function-body os.fn_action_desk(os.action_requests) 00091|    return next; return;
+function-body os.fn_action_desk(os.action_requests) 00092|  end if;
+function-body os.fn_action_desk(os.action_requests) 00093|  select os.fn_action_frame(array['decisions', pg_catalog.count(*)::pg_catalog.text]) ||
+function-body os.fn_action_desk(os.action_requests) 00094|         coalesce(pg_catalog.string_agg(os.fn_action_frame(array[e.number::pg_catalog.text]), '' order by e.number), '')
+function-body os.fn_action_desk(os.action_requests) 00095|    into decisions from os.desk_entries e
+function-body os.fn_action_desk(os.action_requests) 00096|   where e.job_id = proposal.job_id and e.kind = 'decision' and not e.closes
+function-body os.fn_action_desk(os.action_requests) 00097|     and not exists (select 1 from os.desk_entries n where n.job_id = e.job_id and n.replaces = e.number);
+function-body os.fn_action_desk(os.action_requests) 00098|  proof := os.fn_action_frame(array['evidence-v1', 'spec', '1', spec_number::pg_catalog.text]) || inputs || decisions;
+function-body os.fn_action_desk(os.action_requests) 00099|  issue := null;
+function-body os.fn_action_desk(os.action_requests) 00100|  return next;
+function-body os.fn_action_desk(os.action_requests) 00101|end
+function-body os.fn_action_desk(os.action_requests) 00102|
 function-body os.fn_action_eligibility(uuid,text) 00001|
 function-body os.fn_action_eligibility(uuid,text) 00002|declare
 function-body os.fn_action_eligibility(uuid,text) 00003|  proposal os.action_requests%rowtype;
@@ -4492,45 +4500,52 @@ function-body os.fn_action_rule(text) 00005|        or (r.effect = 'probe' and r
 function-body os.fn_action_rule(text) 00006|
 function-body os.fn_action_stale() 00001|
 function-body os.fn_action_stale() 00002|begin
-function-body os.fn_action_stale() 00003|  -- Cheap differences first. In particular neither an absent receipt
-function-body os.fn_action_stale() 00004|  -- nor the ordinary pause, release answer or resume calls the evaluator.
-function-body os.fn_action_stale() 00005|  -- No limit before the job locks, so a busy prefix cannot hide a loss.
-function-body os.fn_action_stale() 00006|  return query
-function-body os.fn_action_stale() 00007|    with candidates as materialized (
-function-body os.fn_action_stale() 00008|      select a.id from os.action_requests a
-function-body os.fn_action_stale() 00009|        join os.jobs j on j.id = a.job_id
-function-body os.fn_action_stale() 00010|        left join os.releases r on r.request_id = a.id
-function-body os.fn_action_stale() 00011|        left join os.desk_reads s on s.id = a.slice_id
-function-body os.fn_action_stale() 00012|        left join os.screenings sc on sc.id = a.screening_id
-function-body os.fn_action_stale() 00013|        left join os.delivery_reads b on b.run_id = sc.run_id
-function-body os.fn_action_stale() 00014|       where r.approved is not false
-function-body os.fn_action_stale() 00015|         and not exists (select 1 from os.action_requests n where n.effect = a.effect and n.line = a.line and n.previous = a.id)
-function-body os.fn_action_stale() 00016|         and not exists (select 1 from os.action_voids v where v.request_id = a.id)
-function-body os.fn_action_stale() 00017|         and not exists (select 1 from os.delivery_receipts t where t.request_id = a.id)
-function-body os.fn_action_stale() 00018|         and (j.status in ('cancelled', 'failed', 'closed', 'delivered') or
-function-body os.fn_action_stale() 00019|           (a.effect = 'delivery' and (
-function-body os.fn_action_stale() 00020|             a.ruling_at <> (select pg_catalog.max(x.number) from os.rulings x)
-function-body os.fn_action_stale() 00021|             or exists (select 1 from os.delivery_reads x
-function-body os.fn_action_stale() 00022|                         where x.job_id = a.job_id and x.artifact = a.artifact and x.ordinal > b.ordinal)
-function-body os.fn_action_stale() 00023|             or exists (select 1 from os.delivery_faults x
-function-body os.fn_action_stale() 00024|                         where x.job_id = a.job_id and x.artifact = a.artifact and x.ordinal > b.ordinal)
-function-body os.fn_action_stale() 00025|             or exists (select 1 from os.events e where e.job_id = a.job_id and e.id > a.event_at
-function-body os.fn_action_stale() 00026|                         and e.part_id <> a.part_id and pg_catalog.split_part(e.type, '.', 1) = 'part'
-function-body os.fn_action_stale() 00027|                         and (pg_catalog.split_part(e.type, '.', 2) in ('opened', 'done') or e.payload ->> 'from' = 'done'))
-function-body os.fn_action_stale() 00028|             or exists (select 1 from os.desk_entries d where d.job_id = a.job_id and d.number > s.desk_at
-function-body os.fn_action_stale() 00029|                         and d.number is distinct from r.entry)
-function-body os.fn_action_stale() 00030|             or exists (select 1 from os.job_corrections c where c.job_id = a.job_id)
-function-body os.fn_action_stale() 00031|             or not exists (select 1 from os.fn_action_route(a.job_id, pg_catalog.clock_timestamp()) route
-function-body os.fn_action_stale() 00032|                             where route.issue is null and route.endpoint_hash = a.endpoint_hash)
-function-body os.fn_action_stale() 00033|           )))
-function-body os.fn_action_stale() 00034|    )
-function-body os.fn_action_stale() 00035|    select a.job_id, a.id from candidates c join os.action_requests a on a.id = c.id
-function-body os.fn_action_stale() 00036|     where os.fn_action_check(a, case when os.fn_action_status(a.id) = 'pending'
-function-body os.fn_action_stale() 00037|                                     then 'question' else 'dispatch' end)
-function-body os.fn_action_stale() 00038|           in ('version', 'check', 'choice', 'screen', 'desk', 'authority', 'job')
-function-body os.fn_action_stale() 00039|     order by a.number;
-function-body os.fn_action_stale() 00040|end
-function-body os.fn_action_stale() 00041|
+function-body os.fn_action_stale() 00003|  -- Cancellation and failure recheck every head (including probes) in
+function-body os.fn_action_stale() 00004|  -- job_transition. Completion requires settled actions. Late outcomes
+function-body os.fn_action_stale() 00005|  -- on ended jobs belong to reconciliation.
+function-body os.fn_action_stale() 00006|  --
+function-body os.fn_action_stale() 00007|  -- Each job has one delivery line and each successor has a higher
+function-body os.fn_action_stale() 00008|  -- number. Find its head before filtering, so a settled head cannot
+function-body os.fn_action_stale() 00009|  -- expose a predecessor. Never limit the set of jobs before locking.
+function-body os.fn_action_stale() 00010|  return query
+function-body os.fn_action_stale() 00011|    with candidates as materialized (
+function-body os.fn_action_stale() 00012|      select a.* from os.jobs j
+function-body os.fn_action_stale() 00013|        cross join lateral (
+function-body os.fn_action_stale() 00014|          select q.* from os.action_requests q
+function-body os.fn_action_stale() 00015|           where q.job_id = j.id and q.effect = 'delivery'
+function-body os.fn_action_stale() 00016|           order by q.number desc limit 1
+function-body os.fn_action_stale() 00017|        ) a
+function-body os.fn_action_stale() 00018|        left join os.releases r on r.request_id = a.id
+function-body os.fn_action_stale() 00019|        left join os.desk_reads s on s.id = a.slice_id
+function-body os.fn_action_stale() 00020|        left join os.screenings sc on sc.id = a.screening_id
+function-body os.fn_action_stale() 00021|        left join os.delivery_reads b on b.run_id = sc.run_id
+function-body os.fn_action_stale() 00022|       where j.status in ('working', 'waiting')
+function-body os.fn_action_stale() 00023|         and r.approved is not false
+function-body os.fn_action_stale() 00024|         and not exists (select 1 from os.action_voids v where v.request_id = a.id)
+function-body os.fn_action_stale() 00025|         and not exists (select 1 from os.delivery_receipts t where t.request_id = a.id)
+function-body os.fn_action_stale() 00026|         and (
+function-body os.fn_action_stale() 00027|             a.ruling_at <> (select pg_catalog.max(x.number) from os.rulings x)
+function-body os.fn_action_stale() 00028|             or exists (select 1 from os.delivery_reads x
+function-body os.fn_action_stale() 00029|                         where x.job_id = a.job_id and x.artifact = a.artifact and x.ordinal > b.ordinal)
+function-body os.fn_action_stale() 00030|             or exists (select 1 from os.delivery_faults x
+function-body os.fn_action_stale() 00031|                         where x.job_id = a.job_id and x.artifact = a.artifact and x.ordinal > b.ordinal)
+function-body os.fn_action_stale() 00032|             or exists (select 1 from os.events e where e.job_id = a.job_id and e.id > a.event_at
+function-body os.fn_action_stale() 00033|                         and e.part_id <> a.part_id and pg_catalog.split_part(e.type, '.', 1) = 'part'
+function-body os.fn_action_stale() 00034|                         and (pg_catalog.split_part(e.type, '.', 2) in ('opened', 'done') or e.payload ->> 'from' = 'done'))
+function-body os.fn_action_stale() 00035|             or exists (select 1 from os.desk_entries d where d.job_id = a.job_id and d.number > s.desk_at
+function-body os.fn_action_stale() 00036|                         and d.number is distinct from r.entry)
+function-body os.fn_action_stale() 00037|             or exists (select 1 from os.job_corrections c where c.job_id = a.job_id)
+function-body os.fn_action_stale() 00038|             or not exists (select 1 from os.fn_action_route(a.job_id, pg_catalog.clock_timestamp()) route
+function-body os.fn_action_stale() 00039|                             where route.issue is null and route.endpoint_hash = a.endpoint_hash)
+function-body os.fn_action_stale() 00040|         )
+function-body os.fn_action_stale() 00041|    )
+function-body os.fn_action_stale() 00042|    select a.job_id, a.id from candidates a
+function-body os.fn_action_stale() 00043|     where os.fn_action_check(a::os.action_requests, case when os.fn_action_status(a.id) = 'pending'
+function-body os.fn_action_stale() 00044|                                                         then 'question' else 'dispatch' end)
+function-body os.fn_action_stale() 00045|           in ('version', 'check', 'choice', 'screen', 'desk', 'authority', 'job')
+function-body os.fn_action_stale() 00046|     order by a.number;
+function-body os.fn_action_stale() 00047|end
+function-body os.fn_action_stale() 00048|
 function-body os.fn_action_status(uuid) 00001|
 function-body os.fn_action_status(uuid) 00002|declare
 function-body os.fn_action_status(uuid) 00003|  fact pg_catalog.text;
@@ -4540,23 +4555,30 @@ function-body os.fn_action_status(uuid) 00006|    return 'sent';
 function-body os.fn_action_status(uuid) 00007|  end if;
 function-body os.fn_action_status(uuid) 00008|  fact := os.fn_dispatch_fact($1);
 function-body os.fn_action_status(uuid) 00009|  if fact is not null then
-function-body os.fn_action_status(uuid) 00010|    return case when fact in ('not_sent', 'executing') then fact else 'unknown' end;
-function-body os.fn_action_status(uuid) 00011|  end if;
-function-body os.fn_action_status(uuid) 00012|  return (
-function-body os.fn_action_status(uuid) 00013|    select case when v.request_id is not null then 'void'
-function-body os.fn_action_status(uuid) 00014|                when r.approved is false then 'rejected'
-function-body os.fn_action_status(uuid) 00015|                when o.request_id is null then 'pending'
-function-body os.fn_action_status(uuid) 00016|                when (a.effect = 'delivery' and os.fn_reply_pending(a.job_id))
-function-body os.fn_action_status(uuid) 00017|                  or (j.status = 'waiting' and j.waits_on not in ('release', 'need')) then 'deferred'
-function-body os.fn_action_status(uuid) 00018|                else 'queued' end
-function-body os.fn_action_status(uuid) 00019|      from os.action_requests a join os.jobs j on j.id = a.job_id
-function-body os.fn_action_status(uuid) 00020|      left join os.action_voids v on v.request_id = a.id
-function-body os.fn_action_status(uuid) 00021|      left join os.releases r on r.request_id = a.id
-function-body os.fn_action_status(uuid) 00022|      left join os.outbox o on o.request_id = a.id
-function-body os.fn_action_status(uuid) 00023|     where a.id = $1
-function-body os.fn_action_status(uuid) 00024|  );
-function-body os.fn_action_status(uuid) 00025|end
-function-body os.fn_action_status(uuid) 00026|
+function-body os.fn_action_status(uuid) 00010|    -- A probe has no delivery receipt. Only its queued, unvoided request
+function-body os.fn_action_status(uuid) 00011|    -- can be settled by the receiver's confirmation alone.
+function-body os.fn_action_status(uuid) 00012|    if fact = 'sent' and exists (
+function-body os.fn_action_status(uuid) 00013|      select 1 from os.action_requests a join os.outbox o on o.request_id = a.id
+function-body os.fn_action_status(uuid) 00014|       where a.id = $1 and a.effect = 'probe' and a.class = 'autonomous'
+function-body os.fn_action_status(uuid) 00015|         and not exists (select 1 from os.action_voids v where v.request_id = a.id)
+function-body os.fn_action_status(uuid) 00016|    ) then return 'sent'; end if;
+function-body os.fn_action_status(uuid) 00017|    return case when fact in ('not_sent', 'executing') then fact else 'unknown' end;
+function-body os.fn_action_status(uuid) 00018|  end if;
+function-body os.fn_action_status(uuid) 00019|  return (
+function-body os.fn_action_status(uuid) 00020|    select case when v.request_id is not null then 'void'
+function-body os.fn_action_status(uuid) 00021|                when r.approved is false then 'rejected'
+function-body os.fn_action_status(uuid) 00022|                when o.request_id is null then 'pending'
+function-body os.fn_action_status(uuid) 00023|                when (a.effect = 'delivery' and os.fn_reply_pending(a.job_id))
+function-body os.fn_action_status(uuid) 00024|                  or (j.status = 'waiting' and j.waits_on not in ('release', 'need')) then 'deferred'
+function-body os.fn_action_status(uuid) 00025|                else 'queued' end
+function-body os.fn_action_status(uuid) 00026|      from os.action_requests a join os.jobs j on j.id = a.job_id
+function-body os.fn_action_status(uuid) 00027|      left join os.action_voids v on v.request_id = a.id
+function-body os.fn_action_status(uuid) 00028|      left join os.releases r on r.request_id = a.id
+function-body os.fn_action_status(uuid) 00029|      left join os.outbox o on o.request_id = a.id
+function-body os.fn_action_status(uuid) 00030|     where a.id = $1
+function-body os.fn_action_status(uuid) 00031|  );
+function-body os.fn_action_status(uuid) 00032|end
+function-body os.fn_action_status(uuid) 00033|
 function-body os.fn_action_worker(uuid) 00001|
 function-body os.fn_action_worker(uuid) 00002|declare
 function-body os.fn_action_worker(uuid) 00003|  service pg_catalog.uuid := os.fn_actor();
@@ -6973,96 +6995,100 @@ function-body os.fn_run_over(uuid,text,uuid) 00066|  elsif result = 'job_ended' 
 function-body os.fn_run_over(uuid,text,uuid) 00067|    raise exception 'os.fn_run_over: the job has not ended' using errcode = 'invalid_parameter_value';
 function-body os.fn_run_over(uuid,text,uuid) 00068|  elsif worker is null and result in ('done', 'failed', 'broken') then
 function-body os.fn_run_over(uuid,text,uuid) 00069|    result := 'withdrawn';
-function-body os.fn_run_over(uuid,text,uuid) 00070|  end if;
-function-body os.fn_run_over(uuid,text,uuid) 00071|
-function-body os.fn_run_over(uuid,text,uuid) 00072|  if (result = 'done' and (gate or final_gate)) or result in ('broken', 'lost', 'outage', 'withdrawn') then
-function-body os.fn_run_over(uuid,text,uuid) 00073|    select exists (
-function-body os.fn_run_over(uuid,text,uuid) 00074|      select 1 from os.part_dependencies d join os.parts n on n.id = d.needs_id
-function-body os.fn_run_over(uuid,text,uuid) 00075|       where d.part_id = child and n.status <> 'done'
-function-body os.fn_run_over(uuid,text,uuid) 00076|    ) into unfinished;
-function-body os.fn_run_over(uuid,text,uuid) 00077|  end if;
-function-body os.fn_run_over(uuid,text,uuid) 00078|  -- The question survives even a lost worker. Only the run that put it
-function-body os.fn_run_over(uuid,text,uuid) 00079|  -- has earned that progress, regardless of when the answer arrives.
-function-body os.fn_run_over(uuid,text,uuid) 00080|  if (gate or final_gate) and result in ('done', 'broken', 'lost') then
-function-body os.fn_run_over(uuid,text,uuid) 00081|    asked := exists (select 1 from os.asks q where q.run_id = fn_run_over.run);
-function-body os.fn_run_over(uuid,text,uuid) 00082|    prepared := exists (
-function-body os.fn_run_over(uuid,text,uuid) 00083|      select 1 from os.events e join os.part_dependencies d on d.job_id = e.job_id and d.needs_id = e.part_id
-function-body os.fn_run_over(uuid,text,uuid) 00084|       where e.job_id = parent and e.type = 'part.opened' and e.run_id = fn_run_over.run and d.part_id = child
-function-body os.fn_run_over(uuid,text,uuid) 00085|    );
-function-body os.fn_run_over(uuid,text,uuid) 00086|  end if;
-function-body os.fn_run_over(uuid,text,uuid) 00087|  if result = 'done' and final_gate and request is null then
-function-body os.fn_run_over(uuid,text,uuid) 00088|    if not prepared then
-function-body os.fn_run_over(uuid,text,uuid) 00089|      raise exception 'os.fn_run_over: part.not_asked: prepare the revision or request its release' using errcode = 'OS001';
-function-body os.fn_run_over(uuid,text,uuid) 00090|    end if;
-function-body os.fn_run_over(uuid,text,uuid) 00091|    became := case when unfinished then 'waiting' else 'ready' end;
-function-body os.fn_run_over(uuid,text,uuid) 00092|  end if;
-function-body os.fn_run_over(uuid,text,uuid) 00093|  if result = 'done' and gate then
-function-body os.fn_run_over(uuid,text,uuid) 00094|    chosen_version := os.fn_gate_met(child);
-function-body os.fn_run_over(uuid,text,uuid) 00095|    if unfinished then
-function-body os.fn_run_over(uuid,text,uuid) 00096|      became := 'waiting';
-function-body os.fn_run_over(uuid,text,uuid) 00097|    elsif chosen_version is not null then
-function-body os.fn_run_over(uuid,text,uuid) 00098|      became := 'done';
-function-body os.fn_run_over(uuid,text,uuid) 00099|      -- Keep this test in step with part_transition. Every work part directly
-function-body os.fn_run_over(uuid,text,uuid) 00100|      -- behind this gate must carry the answer in its current spec.
-function-body os.fn_run_over(uuid,text,uuid) 00101|      if asked and exists (
-function-body os.fn_run_over(uuid,text,uuid) 00102|        select 1 from os.part_dependencies d join os.parts p on p.id = d.part_id
-function-body os.fn_run_over(uuid,text,uuid) 00103|         where d.needs_id = child and p.kind = 'work' and not exists (
-function-body os.fn_run_over(uuid,text,uuid) 00104|           select 1 from os.desk_entries e join os.desk_inputs i on i.job_id = e.job_id and i.spec = e.number
-function-body os.fn_run_over(uuid,text,uuid) 00105|            where e.job_id = parent and e.part_id = p.id and e.kind = 'spec' and not e.closes
-function-body os.fn_run_over(uuid,text,uuid) 00106|              and i.artifact = chosen_version
-function-body os.fn_run_over(uuid,text,uuid) 00107|              and not exists (select 1 from os.desk_entries s where s.job_id = parent and s.replaces = e.number)
-function-body os.fn_run_over(uuid,text,uuid) 00108|         )
-function-body os.fn_run_over(uuid,text,uuid) 00109|      ) then
-function-body os.fn_run_over(uuid,text,uuid) 00110|        became := 'ready';
-function-body os.fn_run_over(uuid,text,uuid) 00111|      end if;
-function-body os.fn_run_over(uuid,text,uuid) 00112|    elsif asked then
-function-body os.fn_run_over(uuid,text,uuid) 00113|      became := 'ready';
-function-body os.fn_run_over(uuid,text,uuid) 00114|    elsif prepared then
-function-body os.fn_run_over(uuid,text,uuid) 00115|      became := 'ready';
-function-body os.fn_run_over(uuid,text,uuid) 00116|    else
-function-body os.fn_run_over(uuid,text,uuid) 00117|      raise exception 'os.fn_run_over: part.not_asked: ask a question or open the work needed first' using errcode = 'OS001';
-function-body os.fn_run_over(uuid,text,uuid) 00118|    end if;
-function-body os.fn_run_over(uuid,text,uuid) 00119|  end if;
-function-body os.fn_run_over(uuid,text,uuid) 00120|  update os.runs r set ended_at = pg_catalog.clock_timestamp(), outcome = result
-function-body os.fn_run_over(uuid,text,uuid) 00121|   where r.id = run returning r.outcome into strict ended_as;
-function-body os.fn_run_over(uuid,text,uuid) 00122|
-function-body os.fn_run_over(uuid,text,uuid) 00123|  if job_over then
-function-body os.fn_run_over(uuid,text,uuid) 00124|    perform os.fn_look('os:job:' || parent::pg_catalog.text);
-function-body os.fn_run_over(uuid,text,uuid) 00125|    select p.status into strict became from os.parts p where p.id = child;
-function-body os.fn_run_over(uuid,text,uuid) 00126|    return next;
-function-body os.fn_run_over(uuid,text,uuid) 00127|    return;
-function-body os.fn_run_over(uuid,text,uuid) 00128|  end if;
-function-body os.fn_run_over(uuid,text,uuid) 00129|
-function-body os.fn_run_over(uuid,text,uuid) 00130|  counted := result in ('broken', 'lost') and not asked and not prepared;
-function-body os.fn_run_over(uuid,text,uuid) 00131|  acting := service;
-function-body os.fn_run_over(uuid,text,uuid) 00132|  if result = 'paused' then
-function-body os.fn_run_over(uuid,text,uuid) 00133|    acting := worker;
-function-body os.fn_run_over(uuid,text,uuid) 00134|    became := 'waiting';
-function-body os.fn_run_over(uuid,text,uuid) 00135|  elsif result in ('done', 'failed') then
-function-body os.fn_run_over(uuid,text,uuid) 00136|    acting := worker;
-function-body os.fn_run_over(uuid,text,uuid) 00137|    became := coalesce(became, result);
-function-body os.fn_run_over(uuid,text,uuid) 00138|  else
-function-body os.fn_run_over(uuid,text,uuid) 00139|    -- Keep the threshold in step with engine_sweep. It locks the possible
-function-body os.fn_run_over(uuid,text,uuid) 00140|    -- dependents before we decide whether this loss counts.
-function-body os.fn_run_over(uuid,text,uuid) 00141|    select counted and p.attempts >= p.cap - 1 into at_cap from os.parts p where p.id = child;
-function-body os.fn_run_over(uuid,text,uuid) 00142|    if at_cap then
-function-body os.fn_run_over(uuid,text,uuid) 00143|      became := 'blocked';
-function-body os.fn_run_over(uuid,text,uuid) 00144|    elsif unfinished then
-function-body os.fn_run_over(uuid,text,uuid) 00145|      became := 'waiting';
-function-body os.fn_run_over(uuid,text,uuid) 00146|    else
-function-body os.fn_run_over(uuid,text,uuid) 00147|      became := 'ready';
-function-body os.fn_run_over(uuid,text,uuid) 00148|    end if;
-function-body os.fn_run_over(uuid,text,uuid) 00149|  end if;
-function-body os.fn_run_over(uuid,text,uuid) 00150|
-function-body os.fn_run_over(uuid,text,uuid) 00151|  -- The job protects the count. Let the law lock all affected parts in id order before
-function-body os.fn_run_over(uuid,text,uuid) 00152|  -- writing it, since a part the cap blocks can have a dependent with a smaller id.
-function-body os.fn_run_over(uuid,text,uuid) 00153|  perform os.part_transition(child, became, acting, run, request);
-function-body os.fn_run_over(uuid,text,uuid) 00154|  if counted then
-function-body os.fn_run_over(uuid,text,uuid) 00155|    update os.parts p set attempts = p.attempts + 1 where p.id = child and p.attempts < p.cap;
-function-body os.fn_run_over(uuid,text,uuid) 00156|  end if;
-function-body os.fn_run_over(uuid,text,uuid) 00157|  return next;
-function-body os.fn_run_over(uuid,text,uuid) 00158|end
-function-body os.fn_run_over(uuid,text,uuid) 00159|
+function-body os.fn_run_over(uuid,text,uuid) 00070|  elsif result = 'done' and request is null and os.fn_dependent_held(parent, child) then
+function-body os.fn_run_over(uuid,text,uuid) 00071|    -- Intake can win the job lock after staging. Drain this run through
+function-body os.fn_run_over(uuid,text,uuid) 00072|    -- the ordinary withdrawal path before its work can gain force.
+function-body os.fn_run_over(uuid,text,uuid) 00073|    result := 'withdrawn';
+function-body os.fn_run_over(uuid,text,uuid) 00074|  end if;
+function-body os.fn_run_over(uuid,text,uuid) 00075|
+function-body os.fn_run_over(uuid,text,uuid) 00076|  if (result = 'done' and (gate or final_gate)) or result in ('broken', 'lost', 'outage', 'withdrawn') then
+function-body os.fn_run_over(uuid,text,uuid) 00077|    select exists (
+function-body os.fn_run_over(uuid,text,uuid) 00078|      select 1 from os.part_dependencies d join os.parts n on n.id = d.needs_id
+function-body os.fn_run_over(uuid,text,uuid) 00079|       where d.part_id = child and n.status <> 'done'
+function-body os.fn_run_over(uuid,text,uuid) 00080|    ) into unfinished;
+function-body os.fn_run_over(uuid,text,uuid) 00081|  end if;
+function-body os.fn_run_over(uuid,text,uuid) 00082|  -- The question survives even a lost worker. Only the run that put it
+function-body os.fn_run_over(uuid,text,uuid) 00083|  -- has earned that progress, regardless of when the answer arrives.
+function-body os.fn_run_over(uuid,text,uuid) 00084|  if (gate or final_gate) and result in ('done', 'broken', 'lost') then
+function-body os.fn_run_over(uuid,text,uuid) 00085|    asked := exists (select 1 from os.asks q where q.run_id = fn_run_over.run);
+function-body os.fn_run_over(uuid,text,uuid) 00086|    prepared := exists (
+function-body os.fn_run_over(uuid,text,uuid) 00087|      select 1 from os.events e join os.part_dependencies d on d.job_id = e.job_id and d.needs_id = e.part_id
+function-body os.fn_run_over(uuid,text,uuid) 00088|       where e.job_id = parent and e.type = 'part.opened' and e.run_id = fn_run_over.run and d.part_id = child
+function-body os.fn_run_over(uuid,text,uuid) 00089|    );
+function-body os.fn_run_over(uuid,text,uuid) 00090|  end if;
+function-body os.fn_run_over(uuid,text,uuid) 00091|  if result = 'done' and final_gate and request is null then
+function-body os.fn_run_over(uuid,text,uuid) 00092|    if not prepared then
+function-body os.fn_run_over(uuid,text,uuid) 00093|      raise exception 'os.fn_run_over: part.not_asked: prepare the revision or request its release' using errcode = 'OS001';
+function-body os.fn_run_over(uuid,text,uuid) 00094|    end if;
+function-body os.fn_run_over(uuid,text,uuid) 00095|    became := case when unfinished then 'waiting' else 'ready' end;
+function-body os.fn_run_over(uuid,text,uuid) 00096|  end if;
+function-body os.fn_run_over(uuid,text,uuid) 00097|  if result = 'done' and gate then
+function-body os.fn_run_over(uuid,text,uuid) 00098|    chosen_version := os.fn_gate_met(child);
+function-body os.fn_run_over(uuid,text,uuid) 00099|    if unfinished then
+function-body os.fn_run_over(uuid,text,uuid) 00100|      became := 'waiting';
+function-body os.fn_run_over(uuid,text,uuid) 00101|    elsif chosen_version is not null then
+function-body os.fn_run_over(uuid,text,uuid) 00102|      became := 'done';
+function-body os.fn_run_over(uuid,text,uuid) 00103|      -- Keep this test in step with part_transition. Every work part directly
+function-body os.fn_run_over(uuid,text,uuid) 00104|      -- behind this gate must carry the answer in its current spec.
+function-body os.fn_run_over(uuid,text,uuid) 00105|      if asked and exists (
+function-body os.fn_run_over(uuid,text,uuid) 00106|        select 1 from os.part_dependencies d join os.parts p on p.id = d.part_id
+function-body os.fn_run_over(uuid,text,uuid) 00107|         where d.needs_id = child and p.kind = 'work' and not exists (
+function-body os.fn_run_over(uuid,text,uuid) 00108|           select 1 from os.desk_entries e join os.desk_inputs i on i.job_id = e.job_id and i.spec = e.number
+function-body os.fn_run_over(uuid,text,uuid) 00109|            where e.job_id = parent and e.part_id = p.id and e.kind = 'spec' and not e.closes
+function-body os.fn_run_over(uuid,text,uuid) 00110|              and i.artifact = chosen_version
+function-body os.fn_run_over(uuid,text,uuid) 00111|              and not exists (select 1 from os.desk_entries s where s.job_id = parent and s.replaces = e.number)
+function-body os.fn_run_over(uuid,text,uuid) 00112|         )
+function-body os.fn_run_over(uuid,text,uuid) 00113|      ) then
+function-body os.fn_run_over(uuid,text,uuid) 00114|        became := 'ready';
+function-body os.fn_run_over(uuid,text,uuid) 00115|      end if;
+function-body os.fn_run_over(uuid,text,uuid) 00116|    elsif asked then
+function-body os.fn_run_over(uuid,text,uuid) 00117|      became := 'ready';
+function-body os.fn_run_over(uuid,text,uuid) 00118|    elsif prepared then
+function-body os.fn_run_over(uuid,text,uuid) 00119|      became := 'ready';
+function-body os.fn_run_over(uuid,text,uuid) 00120|    else
+function-body os.fn_run_over(uuid,text,uuid) 00121|      raise exception 'os.fn_run_over: part.not_asked: ask a question or open the work needed first' using errcode = 'OS001';
+function-body os.fn_run_over(uuid,text,uuid) 00122|    end if;
+function-body os.fn_run_over(uuid,text,uuid) 00123|  end if;
+function-body os.fn_run_over(uuid,text,uuid) 00124|  update os.runs r set ended_at = pg_catalog.clock_timestamp(), outcome = result
+function-body os.fn_run_over(uuid,text,uuid) 00125|   where r.id = run returning r.outcome into strict ended_as;
+function-body os.fn_run_over(uuid,text,uuid) 00126|
+function-body os.fn_run_over(uuid,text,uuid) 00127|  if job_over then
+function-body os.fn_run_over(uuid,text,uuid) 00128|    perform os.fn_look('os:job:' || parent::pg_catalog.text);
+function-body os.fn_run_over(uuid,text,uuid) 00129|    select p.status into strict became from os.parts p where p.id = child;
+function-body os.fn_run_over(uuid,text,uuid) 00130|    return next;
+function-body os.fn_run_over(uuid,text,uuid) 00131|    return;
+function-body os.fn_run_over(uuid,text,uuid) 00132|  end if;
+function-body os.fn_run_over(uuid,text,uuid) 00133|
+function-body os.fn_run_over(uuid,text,uuid) 00134|  counted := result in ('broken', 'lost') and not asked and not prepared;
+function-body os.fn_run_over(uuid,text,uuid) 00135|  acting := service;
+function-body os.fn_run_over(uuid,text,uuid) 00136|  if result = 'paused' then
+function-body os.fn_run_over(uuid,text,uuid) 00137|    acting := worker;
+function-body os.fn_run_over(uuid,text,uuid) 00138|    became := 'waiting';
+function-body os.fn_run_over(uuid,text,uuid) 00139|  elsif result in ('done', 'failed') then
+function-body os.fn_run_over(uuid,text,uuid) 00140|    acting := worker;
+function-body os.fn_run_over(uuid,text,uuid) 00141|    became := coalesce(became, result);
+function-body os.fn_run_over(uuid,text,uuid) 00142|  else
+function-body os.fn_run_over(uuid,text,uuid) 00143|    -- Keep the threshold in step with engine_sweep. It locks the possible
+function-body os.fn_run_over(uuid,text,uuid) 00144|    -- dependents before we decide whether this loss counts.
+function-body os.fn_run_over(uuid,text,uuid) 00145|    select counted and p.attempts >= p.cap - 1 into at_cap from os.parts p where p.id = child;
+function-body os.fn_run_over(uuid,text,uuid) 00146|    if at_cap then
+function-body os.fn_run_over(uuid,text,uuid) 00147|      became := 'blocked';
+function-body os.fn_run_over(uuid,text,uuid) 00148|    elsif unfinished then
+function-body os.fn_run_over(uuid,text,uuid) 00149|      became := 'waiting';
+function-body os.fn_run_over(uuid,text,uuid) 00150|    else
+function-body os.fn_run_over(uuid,text,uuid) 00151|      became := 'ready';
+function-body os.fn_run_over(uuid,text,uuid) 00152|    end if;
+function-body os.fn_run_over(uuid,text,uuid) 00153|  end if;
+function-body os.fn_run_over(uuid,text,uuid) 00154|
+function-body os.fn_run_over(uuid,text,uuid) 00155|  -- The job protects the count. Let the law lock all affected parts in id order before
+function-body os.fn_run_over(uuid,text,uuid) 00156|  -- writing it, since a part the cap blocks can have a dependent with a smaller id.
+function-body os.fn_run_over(uuid,text,uuid) 00157|  perform os.part_transition(child, became, acting, run, request);
+function-body os.fn_run_over(uuid,text,uuid) 00158|  if counted then
+function-body os.fn_run_over(uuid,text,uuid) 00159|    update os.parts p set attempts = p.attempts + 1 where p.id = child and p.attempts < p.cap;
+function-body os.fn_run_over(uuid,text,uuid) 00160|  end if;
+function-body os.fn_run_over(uuid,text,uuid) 00161|  return next;
+function-body os.fn_run_over(uuid,text,uuid) 00162|end
+function-body os.fn_run_over(uuid,text,uuid) 00163|
 function-body os.fn_screen(text[],boolean) 00001|
 function-body os.fn_screen(text[],boolean) 00002|declare
 function-body os.fn_screen(text[],boolean) 00003|  original pg_catalog.text;
@@ -8097,145 +8123,179 @@ function-body os.needs_sweep() 00004|  candidate pg_catalog.uuid;
 function-body os.needs_sweep() 00005|  item pg_catalog.record;
 function-body os.needs_sweep() 00006|  decision pg_catalog.text;
 function-body os.needs_sweep() 00007|  resume pg_catalog.bool;
-function-body os.needs_sweep() 00008|  progressed pg_catalog.bool;
-function-body os.needs_sweep() 00009|begin
-function-body os.needs_sweep() 00010|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
-function-body os.needs_sweep() 00011|    raise exception 'os.needs_sweep: law.read_committed: use a read committed transaction' using errcode = 'OS001';
-function-body os.needs_sweep() 00012|  end if;
-function-body os.needs_sweep() 00013|  service := os.fn_actor();
-function-body os.needs_sweep() 00014|  if service is null then
-function-body os.needs_sweep() 00015|    raise exception 'os.needs_sweep: the session has no principal' using errcode = 'insufficient_privilege';
-function-body os.needs_sweep() 00016|  end if;
-function-body os.needs_sweep() 00017|  answer := 'nothing';
-function-body os.needs_sweep() 00018|
-function-body os.needs_sweep() 00019|  -- A busy stale head must not hide a later eligible one. A missing
-function-body os.needs_sweep() 00020|  -- receipt in itself is never evidence of a failed or stale sending.
-function-body os.needs_sweep() 00021|  for item in select a.job_id, a.request_id from os.fn_action_stale() a loop
-function-body os.needs_sweep() 00022|    perform j.id from os.jobs j where j.id = item.job_id for no key update skip locked;
-function-body os.needs_sweep() 00023|    if not found then
-function-body os.needs_sweep() 00024|      answer := 'again';
-function-body os.needs_sweep() 00025|      continue;
-function-body os.needs_sweep() 00026|    end if;
-function-body os.needs_sweep() 00027|    decision := os.fn_action_recheck(item.request_id, service, true);
-function-body os.needs_sweep() 00028|    if decision = 'void' then
-function-body os.needs_sweep() 00029|      answer := 'again';
-function-body os.needs_sweep() 00030|      job := item.job_id;
-function-body os.needs_sweep() 00031|      return next;
-function-body os.needs_sweep() 00032|      return;
-function-body os.needs_sweep() 00033|    elsif decision = 'busy' then
-function-body os.needs_sweep() 00034|      answer := 'again';
-function-body os.needs_sweep() 00035|    end if;
-function-body os.needs_sweep() 00036|  end loop;
-function-body os.needs_sweep() 00037|
-function-body os.needs_sweep() 00038|  -- Resolve the matching part independently of the job wait. Reopen
-function-body os.needs_sweep() 00039|  -- a rejected final before measuring whether equipment is needed again.
-function-body os.needs_sweep() 00040|  for candidate in
-function-body os.needs_sweep() 00041|    select distinct j.id from os.jobs j join (
-function-body os.needs_sweep() 00042|      select p.job_id from os.parts p where p.status = 'waiting' and p.request_id is not null
-function-body os.needs_sweep() 00043|        and os.fn_action_status(p.request_id) in ('rejected', 'void', 'not_sent', 'sent')
-function-body os.needs_sweep() 00044|      union all
-function-body os.needs_sweep() 00045|      select p.job_id from os.parts p join os.events e on e.id = p.status_event_id
-function-body os.needs_sweep() 00046|        join os.action_requests q on q.run_id = e.run_id
-function-body os.needs_sweep() 00047|       where p.rule = 'delivery.final' and p.status = 'done' and q.purpose = 'final'
-function-body os.needs_sweep() 00048|         and os.fn_action_status(q.id) in ('rejected', 'void', 'not_sent')
-function-body os.needs_sweep() 00049|      union all
-function-body os.needs_sweep() 00050|      select c.job_id from os.job_corrections c where not exists (
-function-body os.needs_sweep() 00051|        select 1 from os.correction_returns k where k.correction_id = c.id
-function-body os.needs_sweep() 00052|      )
-function-body os.needs_sweep() 00053|    ) m on m.job_id = j.id where j.status in ('working', 'waiting')
-function-body os.needs_sweep() 00054|  loop
-function-body os.needs_sweep() 00055|    perform j.id from os.jobs j where j.id = candidate for no key update skip locked;
-function-body os.needs_sweep() 00056|    if not found then
-function-body os.needs_sweep() 00057|      answer := 'again';
-function-body os.needs_sweep() 00058|      continue;
-function-body os.needs_sweep() 00059|    end if;
-function-body os.needs_sweep() 00060|    begin
-function-body os.needs_sweep() 00061|      perform p.id from os.parts p where p.job_id = candidate order by p.id for no key update nowait;
-function-body os.needs_sweep() 00062|      progressed := os.fn_return_parts(candidate, service);
-function-body os.needs_sweep() 00063|    exception when lock_not_available then
-function-body os.needs_sweep() 00064|      answer := 'again';
-function-body os.needs_sweep() 00065|      continue;
-function-body os.needs_sweep() 00066|    end;
-function-body os.needs_sweep() 00067|    if progressed then
-function-body os.needs_sweep() 00068|      notify os_wake;
-function-body os.needs_sweep() 00069|      answer := 'again';
-function-body os.needs_sweep() 00070|      job := candidate;
-function-body os.needs_sweep() 00071|      return next;
-function-body os.needs_sweep() 00072|      return;
-function-body os.needs_sweep() 00073|    end if;
-function-body os.needs_sweep() 00074|  end loop;
-function-body os.needs_sweep() 00075|
-function-body os.needs_sweep() 00076|  -- The wide pass computes missing tools once, not once per job.
-function-body os.needs_sweep() 00077|  for candidate in
-function-body os.needs_sweep() 00078|    select j.id from os.jobs j
-function-body os.needs_sweep() 00079|     where j.status in ('routed', 'working', 'waiting')
-function-body os.needs_sweep() 00080|       and (j.status = 'routed' or
-function-body os.needs_sweep() 00081|            (j.status = 'waiting' and os.fn_wait_answered(j.id, j.waits_on)) or
-function-body os.needs_sweep() 00082|            (j.status = 'working' and not exists (
-function-body os.needs_sweep() 00083|              select 1 from os.runs r where r.job_id = j.id and r.ended_at is null
-function-body os.needs_sweep() 00084|            )))
-function-body os.needs_sweep() 00085|       and (j.status = 'waiting') = (
-function-body os.needs_sweep() 00086|         j.book_id is null or j.book_id not in (select n.book from os.fn_needs_unmet(null) n)
-function-body os.needs_sweep() 00087|         or not exists (
-function-body os.needs_sweep() 00088|           select 1 from os.parts p where p.job_id = j.id and p.status in ('waiting', 'ready', 'working', 'blocked')
-function-body os.needs_sweep() 00089|         )
-function-body os.needs_sweep() 00090|       )
-function-body os.needs_sweep() 00091|  loop
-function-body os.needs_sweep() 00092|    perform j.id from os.jobs j where j.id = candidate for no key update skip locked;
-function-body os.needs_sweep() 00093|    if not found then
-function-body os.needs_sweep() 00094|      answer := 'again';
-function-body os.needs_sweep() 00095|      continue;
-function-body os.needs_sweep() 00096|    end if;
-function-body os.needs_sweep() 00097|    select j.status = 'waiting' into resume from os.jobs j
-function-body os.needs_sweep() 00098|     where j.id = candidate and
-function-body os.needs_sweep() 00099|       (j.status = 'routed' or
-function-body os.needs_sweep() 00100|        (j.status = 'waiting' and os.fn_wait_answered(j.id, j.waits_on)) or
-function-body os.needs_sweep() 00101|        (j.status = 'working' and not exists (
-function-body os.needs_sweep() 00102|          select 1 from os.runs r where r.job_id = j.id and r.ended_at is null
-function-body os.needs_sweep() 00103|        )))
-function-body os.needs_sweep() 00104|       and (j.status = 'waiting') = (
-function-body os.needs_sweep() 00105|         j.book_id is null or j.book_id not in (select n.book from os.fn_needs_unmet(null) n)
-function-body os.needs_sweep() 00106|         or not exists (
-function-body os.needs_sweep() 00107|           select 1 from os.parts p where p.job_id = j.id and p.status in ('waiting', 'ready', 'working', 'blocked')
-function-body os.needs_sweep() 00108|         )
-function-body os.needs_sweep() 00109|       );
-function-body os.needs_sweep() 00110|    if not found then continue; end if;
-function-body os.needs_sweep() 00111|    if resume then
-function-body os.needs_sweep() 00112|      perform os.job_transition(candidate, 'working', service, null, null);
-function-body os.needs_sweep() 00113|      answer := 'resumed';
-function-body os.needs_sweep() 00114|    else
-function-body os.needs_sweep() 00115|      perform os.job_transition(candidate, 'waiting', service, 'need', null);
-function-body os.needs_sweep() 00116|      answer := 'waits';
-function-body os.needs_sweep() 00117|    end if;
-function-body os.needs_sweep() 00118|    job := candidate;
-function-body os.needs_sweep() 00119|    return next;
-function-body os.needs_sweep() 00120|    return;
-function-body os.needs_sweep() 00121|  end loop;
-function-body os.needs_sweep() 00122|
-function-body os.needs_sweep() 00123|  -- Settlement also runs after restart, without requiring a tool change,
-function-body os.needs_sweep() 00124|  -- a fresh notification, a waiting job or a live executor.
-function-body os.needs_sweep() 00125|  for candidate in
-function-body os.needs_sweep() 00126|    select j.id from os.jobs j join os.job_completion_terms t on t.job_id = j.id
-function-body os.needs_sweep() 00127|     where j.status = 'working' and t.profile_id is not null
-function-body os.needs_sweep() 00128|       and not exists (select 1 from os.parts p where p.job_id = j.id
-function-body os.needs_sweep() 00129|                         and (p.status not in ('done', 'failed') or (p.mandatory and p.status <> 'done')))
-function-body os.needs_sweep() 00130|       and not exists (select 1 from os.runs r where r.job_id = j.id and r.ended_at is null)
-function-body os.needs_sweep() 00131|       and not os.fn_reply_pending(j.id)
-function-body os.needs_sweep() 00132|  loop
-function-body os.needs_sweep() 00133|    perform j.id from os.jobs j where j.id = candidate for no key update skip locked;
-function-body os.needs_sweep() 00134|    if not found then
-function-body os.needs_sweep() 00135|      answer := 'again';
-function-body os.needs_sweep() 00136|      continue;
-function-body os.needs_sweep() 00137|    end if;
-function-body os.needs_sweep() 00138|    if os.fn_job_complete(candidate, service) then
-function-body os.needs_sweep() 00139|      answer := 'again';
-function-body os.needs_sweep() 00140|      job := candidate;
-function-body os.needs_sweep() 00141|      exit;
-function-body os.needs_sweep() 00142|    end if;
-function-body os.needs_sweep() 00143|  end loop;
-function-body os.needs_sweep() 00144|  return next;
-function-body os.needs_sweep() 00145|end
-function-body os.needs_sweep() 00146|
+function-body os.needs_sweep() 00008|  -- Roll back just the candidate that acquired locks but made no change.
+function-body os.needs_sweep() 00009|  -- No helper returns a negative result after a write. Let errors escape.
+function-body os.needs_sweep() 00010|  skipped constant pg_catalog.text := 'os.needs_sweep: skip unchanged candidate';
+function-body os.needs_sweep() 00011|begin
+function-body os.needs_sweep() 00012|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
+function-body os.needs_sweep() 00013|    raise exception 'os.needs_sweep: law.read_committed: use a read committed transaction' using errcode = 'OS001';
+function-body os.needs_sweep() 00014|  end if;
+function-body os.needs_sweep() 00015|  service := os.fn_actor();
+function-body os.needs_sweep() 00016|  if service is null then
+function-body os.needs_sweep() 00017|    raise exception 'os.needs_sweep: the session has no principal' using errcode = 'insufficient_privilege';
+function-body os.needs_sweep() 00018|  end if;
+function-body os.needs_sweep() 00019|  answer := 'nothing';
+function-body os.needs_sweep() 00020|
+function-body os.needs_sweep() 00021|  -- A busy stale head must not hide a later eligible one. A missing
+function-body os.needs_sweep() 00022|  -- receipt in itself is never evidence of a failed or stale sending.
+function-body os.needs_sweep() 00023|  for item in select a.job_id, a.request_id from os.fn_action_stale() a loop
+function-body os.needs_sweep() 00024|    begin
+function-body os.needs_sweep() 00025|      perform j.id from os.jobs j where j.id = item.job_id for no key update skip locked;
+function-body os.needs_sweep() 00026|      if not found then
+function-body os.needs_sweep() 00027|        answer := 'again';
+function-body os.needs_sweep() 00028|        continue;
+function-body os.needs_sweep() 00029|      end if;
+function-body os.needs_sweep() 00030|      decision := os.fn_action_recheck(item.request_id, service, true);
+function-body os.needs_sweep() 00031|      if decision = 'busy' then answer := 'again'; end if;
+function-body os.needs_sweep() 00032|      if decision is distinct from 'void' then raise sqlstate 'OS027' using message = skipped; end if;
+function-body os.needs_sweep() 00033|    exception when sqlstate 'OS027' then
+function-body os.needs_sweep() 00034|      if sqlerrm <> skipped then raise; end if;
+function-body os.needs_sweep() 00035|      continue;
+function-body os.needs_sweep() 00036|    end;
+function-body os.needs_sweep() 00037|    answer := 'again';
+function-body os.needs_sweep() 00038|    job := item.job_id;
+function-body os.needs_sweep() 00039|    return next;
+function-body os.needs_sweep() 00040|    return;
+function-body os.needs_sweep() 00041|  end loop;
+function-body os.needs_sweep() 00042|
+function-body os.needs_sweep() 00043|  -- Resolve the matching part independently of the job wait. Reopen
+function-body os.needs_sweep() 00044|  -- a rejected final before measuring whether equipment is needed again.
+function-body os.needs_sweep() 00045|  -- Filter terminal jobs before evaluating any request's dispatch history.
+function-body os.needs_sweep() 00046|  for candidate in
+function-body os.needs_sweep() 00047|    with live_waits as materialized (
+function-body os.needs_sweep() 00048|      select p.job_id, p.request_id, true as paused
+function-body os.needs_sweep() 00049|        from os.jobs j join os.parts p on p.job_id = j.id
+function-body os.needs_sweep() 00050|       where j.status in ('working', 'waiting') and p.status = 'waiting' and p.request_id is not null
+function-body os.needs_sweep() 00051|      union all
+function-body os.needs_sweep() 00052|      select p.job_id, q.id, false
+function-body os.needs_sweep() 00053|        from os.jobs j join os.parts p on p.job_id = j.id
+function-body os.needs_sweep() 00054|        join os.events e on e.id = p.status_event_id
+function-body os.needs_sweep() 00055|        join os.action_requests q on q.run_id = e.run_id
+function-body os.needs_sweep() 00056|       where j.status in ('working', 'waiting') and p.rule = 'delivery.final' and p.status = 'done'
+function-body os.needs_sweep() 00057|         and q.purpose = 'final'
+function-body os.needs_sweep() 00058|    )
+function-body os.needs_sweep() 00059|    select w.job_id from live_waits w
+function-body os.needs_sweep() 00060|     where case os.fn_action_status(w.request_id)
+function-body os.needs_sweep() 00061|             when 'sent' then w.paused
+function-body os.needs_sweep() 00062|             when 'rejected' then true
+function-body os.needs_sweep() 00063|             when 'void' then true
+function-body os.needs_sweep() 00064|             when 'not_sent' then true
+function-body os.needs_sweep() 00065|             else false
+function-body os.needs_sweep() 00066|           end
+function-body os.needs_sweep() 00067|    union
+function-body os.needs_sweep() 00068|    select c.job_id from os.job_corrections c join os.jobs j on j.id = c.job_id
+function-body os.needs_sweep() 00069|     where j.status in ('working', 'waiting') and not exists (
+function-body os.needs_sweep() 00070|       select 1 from os.correction_returns k where k.correction_id = c.id
+function-body os.needs_sweep() 00071|     )
+function-body os.needs_sweep() 00072|  loop
+function-body os.needs_sweep() 00073|    begin
+function-body os.needs_sweep() 00074|      perform j.id from os.jobs j where j.id = candidate for no key update skip locked;
+function-body os.needs_sweep() 00075|      if not found then
+function-body os.needs_sweep() 00076|        answer := 'again';
+function-body os.needs_sweep() 00077|        continue;
+function-body os.needs_sweep() 00078|      end if;
+function-body os.needs_sweep() 00079|      begin
+function-body os.needs_sweep() 00080|        perform p.id from os.parts p where p.job_id = candidate order by p.id for no key update nowait;
+function-body os.needs_sweep() 00081|      exception when lock_not_available then
+function-body os.needs_sweep() 00082|        answer := 'again';
+function-body os.needs_sweep() 00083|        raise sqlstate 'OS027' using message = skipped;
+function-body os.needs_sweep() 00084|      end;
+function-body os.needs_sweep() 00085|      if os.fn_return_parts(candidate, service) is not true then
+function-body os.needs_sweep() 00086|        raise sqlstate 'OS027' using message = skipped;
+function-body os.needs_sweep() 00087|      end if;
+function-body os.needs_sweep() 00088|    exception when sqlstate 'OS027' then
+function-body os.needs_sweep() 00089|      if sqlerrm <> skipped then raise; end if;
+function-body os.needs_sweep() 00090|      continue;
+function-body os.needs_sweep() 00091|    end;
+function-body os.needs_sweep() 00092|    notify os_wake;
+function-body os.needs_sweep() 00093|    answer := 'again';
+function-body os.needs_sweep() 00094|    job := candidate;
+function-body os.needs_sweep() 00095|    return next;
+function-body os.needs_sweep() 00096|    return;
+function-body os.needs_sweep() 00097|  end loop;
+function-body os.needs_sweep() 00098|
+function-body os.needs_sweep() 00099|  -- The wide pass computes missing tools once, not once per job.
+function-body os.needs_sweep() 00100|  for candidate in
+function-body os.needs_sweep() 00101|    select j.id from os.jobs j
+function-body os.needs_sweep() 00102|     where j.status in ('routed', 'working', 'waiting')
+function-body os.needs_sweep() 00103|       and (j.status = 'routed' or
+function-body os.needs_sweep() 00104|            (j.status = 'waiting' and os.fn_wait_answered(j.id, j.waits_on)) or
+function-body os.needs_sweep() 00105|            (j.status = 'working' and not exists (
+function-body os.needs_sweep() 00106|              select 1 from os.runs r where r.job_id = j.id and r.ended_at is null
+function-body os.needs_sweep() 00107|            )))
+function-body os.needs_sweep() 00108|       and (j.status = 'waiting') = (
+function-body os.needs_sweep() 00109|         j.book_id is null or j.book_id not in (select n.book from os.fn_needs_unmet(null) n)
+function-body os.needs_sweep() 00110|         or not exists (
+function-body os.needs_sweep() 00111|           select 1 from os.parts p where p.job_id = j.id and p.status in ('waiting', 'ready', 'working', 'blocked')
+function-body os.needs_sweep() 00112|         )
+function-body os.needs_sweep() 00113|       )
+function-body os.needs_sweep() 00114|  loop
+function-body os.needs_sweep() 00115|    begin
+function-body os.needs_sweep() 00116|      perform j.id from os.jobs j where j.id = candidate for no key update skip locked;
+function-body os.needs_sweep() 00117|      if not found then
+function-body os.needs_sweep() 00118|        answer := 'again';
+function-body os.needs_sweep() 00119|        continue;
+function-body os.needs_sweep() 00120|      end if;
+function-body os.needs_sweep() 00121|      select j.status = 'waiting' into resume from os.jobs j
+function-body os.needs_sweep() 00122|       where j.id = candidate and
+function-body os.needs_sweep() 00123|         (j.status = 'routed' or
+function-body os.needs_sweep() 00124|          (j.status = 'waiting' and os.fn_wait_answered(j.id, j.waits_on)) or
+function-body os.needs_sweep() 00125|          (j.status = 'working' and not exists (
+function-body os.needs_sweep() 00126|            select 1 from os.runs r where r.job_id = j.id and r.ended_at is null
+function-body os.needs_sweep() 00127|          )))
+function-body os.needs_sweep() 00128|         and (j.status = 'waiting') = (
+function-body os.needs_sweep() 00129|           j.book_id is null or j.book_id not in (select n.book from os.fn_needs_unmet(null) n)
+function-body os.needs_sweep() 00130|           or not exists (
+function-body os.needs_sweep() 00131|             select 1 from os.parts p where p.job_id = j.id and p.status in ('waiting', 'ready', 'working', 'blocked')
+function-body os.needs_sweep() 00132|           )
+function-body os.needs_sweep() 00133|         );
+function-body os.needs_sweep() 00134|      if not found then raise sqlstate 'OS027' using message = skipped; end if;
+function-body os.needs_sweep() 00135|    exception when sqlstate 'OS027' then
+function-body os.needs_sweep() 00136|      if sqlerrm <> skipped then raise; end if;
+function-body os.needs_sweep() 00137|      continue;
+function-body os.needs_sweep() 00138|    end;
+function-body os.needs_sweep() 00139|    if resume then
+function-body os.needs_sweep() 00140|      perform os.job_transition(candidate, 'working', service, null, null);
+function-body os.needs_sweep() 00141|      answer := 'resumed';
+function-body os.needs_sweep() 00142|    else
+function-body os.needs_sweep() 00143|      perform os.job_transition(candidate, 'waiting', service, 'need', null);
+function-body os.needs_sweep() 00144|      answer := 'waits';
+function-body os.needs_sweep() 00145|    end if;
+function-body os.needs_sweep() 00146|    job := candidate;
+function-body os.needs_sweep() 00147|    return next;
+function-body os.needs_sweep() 00148|    return;
+function-body os.needs_sweep() 00149|  end loop;
+function-body os.needs_sweep() 00150|
+function-body os.needs_sweep() 00151|  -- Settlement also runs after restart, without requiring a tool change,
+function-body os.needs_sweep() 00152|  -- a fresh notification, a waiting job or a live executor.
+function-body os.needs_sweep() 00153|  for candidate in
+function-body os.needs_sweep() 00154|    select j.id from os.jobs j join os.job_completion_terms t on t.job_id = j.id
+function-body os.needs_sweep() 00155|     where j.status = 'working' and t.profile_id is not null
+function-body os.needs_sweep() 00156|       and not exists (select 1 from os.parts p where p.job_id = j.id
+function-body os.needs_sweep() 00157|                         and (p.status not in ('done', 'failed') or (p.mandatory and p.status <> 'done')))
+function-body os.needs_sweep() 00158|       and not exists (select 1 from os.runs r where r.job_id = j.id and r.ended_at is null)
+function-body os.needs_sweep() 00159|       and not os.fn_reply_pending(j.id)
+function-body os.needs_sweep() 00160|  loop
+function-body os.needs_sweep() 00161|    begin
+function-body os.needs_sweep() 00162|      perform j.id from os.jobs j where j.id = candidate for no key update skip locked;
+function-body os.needs_sweep() 00163|      if not found then
+function-body os.needs_sweep() 00164|        answer := 'again';
+function-body os.needs_sweep() 00165|        continue;
+function-body os.needs_sweep() 00166|      end if;
+function-body os.needs_sweep() 00167|      if os.fn_job_complete(candidate, service) is not true then
+function-body os.needs_sweep() 00168|        raise sqlstate 'OS027' using message = skipped;
+function-body os.needs_sweep() 00169|      end if;
+function-body os.needs_sweep() 00170|    exception when sqlstate 'OS027' then
+function-body os.needs_sweep() 00171|      if sqlerrm <> skipped then raise; end if;
+function-body os.needs_sweep() 00172|      continue;
+function-body os.needs_sweep() 00173|    end;
+function-body os.needs_sweep() 00174|    answer := 'again';
+function-body os.needs_sweep() 00175|    job := candidate;
+function-body os.needs_sweep() 00176|    exit;
+function-body os.needs_sweep() 00177|  end loop;
+function-body os.needs_sweep() 00178|  return next;
+function-body os.needs_sweep() 00179|end
+function-body os.needs_sweep() 00180|
 function-body os.order_read(uuid) 00001|
 function-body os.order_read(uuid) 00002|declare
 function-body os.order_read(uuid) 00003|  service pg_catalog.uuid;
@@ -8854,115 +8914,134 @@ function-body os.run_claim(text,bigint) 00030|    raise exception 'os.run_claim:
 function-body os.run_claim(text,bigint) 00031|  end if;
 function-body os.run_claim(text,bigint) 00032|
 function-body os.run_claim(text,bigint) 00033|  -- Which workers stand matters here. Their load matters only for the one part we take.
-function-body os.run_claim(text,bigint) 00034|  candidates := array(
-function-body os.run_claim(text,bigint) 00035|    with workers as (
-function-body os.run_claim(text,bigint) 00036|      select a.id, a.seat_role_id from os.agents a join os.principals s on s.agent_id = a.id
-function-body os.run_claim(text,bigint) 00037|       where a.status = 'active'
-function-body os.run_claim(text,bigint) 00038|    )
-function-body os.run_claim(text,bigint) 00039|    select j.id from os.jobs j join os.parts p on p.job_id = j.id
-function-body os.run_claim(text,bigint) 00040|     where p.status = 'ready' and p.request_id is null and p.lane = run_claim.lane
-function-body os.run_claim(text,bigint) 00041|       and case when p.rule = 'reply.read'
-function-body os.run_claim(text,bigint) 00042|           then (j.status = 'working' or (j.status = 'waiting' and j.waits_on in ('release', 'approval')))
-function-body os.run_claim(text,bigint) 00043|                and os.fn_reply_bound(p.id)
-function-body os.run_claim(text,bigint) 00044|           else j.status in ('routed', 'working') and not os.fn_dependent_held(j.id, p.id) end
-function-body os.run_claim(text,bigint) 00045|       and (j.book_id is null or j.book_id not in (select n.book from os.fn_needs_unmet(null) n))
-function-body os.run_claim(text,bigint) 00046|       and case when p.agent_id is not null then p.agent_id in (select w.id from workers w)
-function-body os.run_claim(text,bigint) 00047|                else p.lane <> 'seat' or p.seat_role_id in (select w.seat_role_id from workers w) end
-function-body os.run_claim(text,bigint) 00048|       and not exists (
-function-body os.run_claim(text,bigint) 00049|         select 1 from os.part_dependencies d join os.parts n on n.id = d.needs_id
-function-body os.run_claim(text,bigint) 00050|          where d.part_id = p.id and n.status <> 'done'
-function-body os.run_claim(text,bigint) 00051|       )
-function-body os.run_claim(text,bigint) 00052|     group by j.id, j.priority, j.due_at
-function-body os.run_claim(text,bigint) 00053|     order by j.priority desc, j.due_at nulls last, pg_catalog.min(p.status_event_id), j.id
-function-body os.run_claim(text,bigint) 00054|  );
-function-body os.run_claim(text,bigint) 00055|  job_count := pg_catalog.cardinality(candidates);
-function-body os.run_claim(text,bigint) 00056|  if job_count = 0 then
-function-body os.run_claim(text,bigint) 00057|    answer := 'nothing';
-function-body os.run_claim(text,bigint) 00058|    return next;
-function-body os.run_claim(text,bigint) 00059|    return;
-function-body os.run_claim(text,bigint) 00060|  end if;
-function-body os.run_claim(text,bigint) 00061|
-function-body os.run_claim(text,bigint) 00062|  -- Only if every job was held do we try the first once more, this time with a bounded wait.
-function-body os.run_claim(text,bigint) 00063|  -- Only a timeout on that job lock becomes 'again'. A timeout writing the run aborts the claim.
-function-body os.run_claim(text,bigint) 00064|  answer := 'again';
-function-body os.run_claim(text,bigint) 00065|  for i in 1 .. job_count + 1 loop
-function-body os.run_claim(text,bigint) 00066|    if i <= job_count then
-function-body os.run_claim(text,bigint) 00067|      candidate := candidates[i];
-function-body os.run_claim(text,bigint) 00068|      perform j.id from os.jobs j where j.id = candidate for no key update skip locked;
-function-body os.run_claim(text,bigint) 00069|      if not found then
-function-body os.run_claim(text,bigint) 00070|        continue;
-function-body os.run_claim(text,bigint) 00071|      end if;
-function-body os.run_claim(text,bigint) 00072|      held_any := true;
-function-body os.run_claim(text,bigint) 00073|    else
-function-body os.run_claim(text,bigint) 00074|      exit when held_any;
-function-body os.run_claim(text,bigint) 00075|      candidate := candidates[1];
-function-body os.run_claim(text,bigint) 00076|      begin
-function-body os.run_claim(text,bigint) 00077|        perform j.id from os.jobs j where j.id = candidate for no key update;
-function-body os.run_claim(text,bigint) 00078|      exception when lock_not_available then
-function-body os.run_claim(text,bigint) 00079|        exit;
-function-body os.run_claim(text,bigint) 00080|      end;
-function-body os.run_claim(text,bigint) 00081|      exit when not found;
-function-body os.run_claim(text,bigint) 00082|    end if;
-function-body os.run_claim(text,bigint) 00083|
-function-body os.run_claim(text,bigint) 00084|    -- The job is ours. Repeat the entire test on a fresh snapshot, including the job's status.
-function-body os.run_claim(text,bigint) 00085|    -- For an unnamed seat count open runs across all services and lanes just once.
-function-body os.run_claim(text,bigint) 00086|    with workers as (
-function-body os.run_claim(text,bigint) 00087|      select a.id, a.seat_role_id from os.agents a join os.principals s on s.agent_id = a.id
-function-body os.run_claim(text,bigint) 00088|       where a.status = 'active'
-function-body os.run_claim(text,bigint) 00089|    ), first_part as (
-function-body os.run_claim(text,bigint) 00090|      select p.id, p.agent_id, p.lane, p.seat_role_id, j.status, j.book_id
-function-body os.run_claim(text,bigint) 00091|        from os.jobs j join os.parts p on p.job_id = j.id
-function-body os.run_claim(text,bigint) 00092|       where j.id = candidate
-function-body os.run_claim(text,bigint) 00093|         and p.status = 'ready' and p.request_id is null and p.lane = run_claim.lane
-function-body os.run_claim(text,bigint) 00094|         and case when p.rule = 'reply.read'
-function-body os.run_claim(text,bigint) 00095|             then (j.status = 'working' or (j.status = 'waiting' and j.waits_on in ('release', 'approval')))
-function-body os.run_claim(text,bigint) 00096|                  and os.fn_reply_bound(p.id)
-function-body os.run_claim(text,bigint) 00097|             else j.status in ('routed', 'working') and not os.fn_dependent_held(j.id, p.id) end
-function-body os.run_claim(text,bigint) 00098|         and (j.book_id is null or j.book_id not in (select n.book from os.fn_needs_unmet(null) n))
-function-body os.run_claim(text,bigint) 00099|         and case when p.agent_id is not null then p.agent_id in (select w.id from workers w)
-function-body os.run_claim(text,bigint) 00100|                  else p.lane <> 'seat' or p.seat_role_id in (select w.seat_role_id from workers w) end
-function-body os.run_claim(text,bigint) 00101|         and not exists (
-function-body os.run_claim(text,bigint) 00102|           select 1 from os.part_dependencies d join os.parts n on n.id = d.needs_id
-function-body os.run_claim(text,bigint) 00103|            where d.part_id = p.id and n.status <> 'done'
-function-body os.run_claim(text,bigint) 00104|         )
-function-body os.run_claim(text,bigint) 00105|       order by p.status_event_id, p.id limit 1
-function-body os.run_claim(text,bigint) 00106|    )
-function-body os.run_claim(text,bigint) 00107|    select f.id, f.status, f.book_id,
-function-body os.run_claim(text,bigint) 00108|           case when f.agent_id is not null or f.lane <> 'seat' then f.agent_id else (
-function-body os.run_claim(text,bigint) 00109|             select w.id from workers w left join os.runs r on r.agent_id = w.id and r.ended_at is null
-function-body os.run_claim(text,bigint) 00110|              where w.seat_role_id = f.seat_role_id
-function-body os.run_claim(text,bigint) 00111|              group by w.id order by pg_catalog.count(r.id), w.id limit 1
-function-body os.run_claim(text,bigint) 00112|           ) end
-function-body os.run_claim(text,bigint) 00113|      into part, job_status, pinned, agent from first_part f;
-function-body os.run_claim(text,bigint) 00114|    if not found then
-function-body os.run_claim(text,bigint) 00115|      continue;
-function-body os.run_claim(text,bigint) 00116|    end if;
-function-body os.run_claim(text,bigint) 00117|
-function-body os.run_claim(text,bigint) 00118|    select coalesce(pg_catalog.max(r.number), 0) + 1 into next_number
-function-body os.run_claim(text,bigint) 00119|      from os.runs r where r.part_id = run_claim.part;
-function-body os.run_claim(text,bigint) 00120|    claimed := pg_catalog.clock_timestamp();
-function-body os.run_claim(text,bigint) 00121|    job := candidate;
-function-body os.run_claim(text,bigint) 00122|    run := pg_catalog.gen_random_uuid();
-function-body os.run_claim(text,bigint) 00123|    -- Do not hold the engine while looking for work. Read its life and looks together at the claim.
-function-body os.run_claim(text,bigint) 00124|    insert into os.runs (id, job_id, part_id, number, agent_id, opened_by, life, claimed_at, renewed_at, renewed_look)
-function-body os.run_claim(text,bigint) 00125|    select run_claim.run, run_claim.job, run_claim.part, next_number, run_claim.agent, service, e.life, claimed, claimed, e.looks
-function-body os.run_claim(text,bigint) 00126|      from os.engines e where e.principal_id = service and e.life = run_claim.life;
-function-body os.run_claim(text,bigint) 00127|    if not found then
-function-body os.run_claim(text,bigint) 00128|      raise exception 'os.run_claim: engine.life_over: this engine life is not current' using errcode = 'OS001';
-function-body os.run_claim(text,bigint) 00129|    end if;
-function-body os.run_claim(text,bigint) 00130|    if job_status = 'routed' then
-function-body os.run_claim(text,bigint) 00131|      perform os.job_transition(job, 'working', service, null, run);
-function-body os.run_claim(text,bigint) 00132|    elsif pinned is not null and exists (select 1 from os.fn_needs_unmet(pinned)) then
-function-body os.run_claim(text,bigint) 00133|      -- A claim on a working job has no job move to catch a loss during the insert.
-function-body os.run_claim(text,bigint) 00134|      raise exception 'os.run_claim: job.need_unmet: equip the seats before starting work' using errcode = 'OS001';
+function-body os.run_claim(text,bigint) 00034|  -- A pre-0023 program.use can have an unnamed immutable part. Resolve
+function-body os.run_claim(text,bigint) 00035|  -- its reviewed recipient on each snapshot, independently of activity.
+function-body os.run_claim(text,bigint) 00036|  -- An unavailable recipient must never fall back to another seat member.
+function-body os.run_claim(text,bigint) 00037|  candidates := array(
+function-body os.run_claim(text,bigint) 00038|    with workers as (
+function-body os.run_claim(text,bigint) 00039|      select a.id, a.seat_role_id from os.agents a join os.principals s on s.agent_id = a.id
+function-body os.run_claim(text,bigint) 00040|       where a.status = 'active'
+function-body os.run_claim(text,bigint) 00041|    )
+function-body os.run_claim(text,bigint) 00042|    select j.id from os.jobs j join os.parts p on p.job_id = j.id
+function-body os.run_claim(text,bigint) 00043|    left join lateral (
+function-body os.run_claim(text,bigint) 00044|      select r.agent_id from os.job_completion_terms t
+function-body os.run_claim(text,bigint) 00045|        join os.completion_profiles f on f.id = t.profile_id and f.trial = 'internal_program'
+function-body os.run_claim(text,bigint) 00046|        join os.principals r on r.id = f.recipient_id
+function-body os.run_claim(text,bigint) 00047|       where t.job_id = p.job_id and p.rule = 'program.use' and p.agent_id is null
+function-body os.run_claim(text,bigint) 00048|    ) recipient on true
+function-body os.run_claim(text,bigint) 00049|     where p.status = 'ready' and p.request_id is null and p.lane = run_claim.lane
+function-body os.run_claim(text,bigint) 00050|       and case when p.rule = 'reply.read'
+function-body os.run_claim(text,bigint) 00051|           then (j.status = 'working' or (j.status = 'waiting' and j.waits_on in ('release', 'approval')))
+function-body os.run_claim(text,bigint) 00052|                and os.fn_reply_bound(p.id)
+function-body os.run_claim(text,bigint) 00053|           else j.status in ('routed', 'working') and not os.fn_dependent_held(j.id, p.id) end
+function-body os.run_claim(text,bigint) 00054|       and (j.book_id is null or j.book_id not in (select n.book from os.fn_needs_unmet(null) n))
+function-body os.run_claim(text,bigint) 00055|       and case when recipient.agent_id is not null then
+function-body os.run_claim(text,bigint) 00056|                  (recipient.agent_id, p.seat_role_id) in (select w.id, w.seat_role_id from workers w)
+function-body os.run_claim(text,bigint) 00057|                when p.agent_id is not null then p.agent_id in (select w.id from workers w)
+function-body os.run_claim(text,bigint) 00058|                else p.lane <> 'seat' or p.seat_role_id in (select w.seat_role_id from workers w) end
+function-body os.run_claim(text,bigint) 00059|       and not exists (
+function-body os.run_claim(text,bigint) 00060|         select 1 from os.part_dependencies d join os.parts n on n.id = d.needs_id
+function-body os.run_claim(text,bigint) 00061|          where d.part_id = p.id and n.status <> 'done'
+function-body os.run_claim(text,bigint) 00062|       )
+function-body os.run_claim(text,bigint) 00063|     group by j.id, j.priority, j.due_at
+function-body os.run_claim(text,bigint) 00064|     order by j.priority desc, j.due_at nulls last, pg_catalog.min(p.status_event_id), j.id
+function-body os.run_claim(text,bigint) 00065|  );
+function-body os.run_claim(text,bigint) 00066|  job_count := pg_catalog.cardinality(candidates);
+function-body os.run_claim(text,bigint) 00067|  if job_count = 0 then
+function-body os.run_claim(text,bigint) 00068|    answer := 'nothing';
+function-body os.run_claim(text,bigint) 00069|    return next;
+function-body os.run_claim(text,bigint) 00070|    return;
+function-body os.run_claim(text,bigint) 00071|  end if;
+function-body os.run_claim(text,bigint) 00072|
+function-body os.run_claim(text,bigint) 00073|  -- Only if every job was held do we try the first once more, this time with a bounded wait.
+function-body os.run_claim(text,bigint) 00074|  -- Only a timeout on that job lock becomes 'again'. A timeout writing the run aborts the claim.
+function-body os.run_claim(text,bigint) 00075|  answer := 'again';
+function-body os.run_claim(text,bigint) 00076|  for i in 1 .. job_count + 1 loop
+function-body os.run_claim(text,bigint) 00077|    if i <= job_count then
+function-body os.run_claim(text,bigint) 00078|      candidate := candidates[i];
+function-body os.run_claim(text,bigint) 00079|      perform j.id from os.jobs j where j.id = candidate for no key update skip locked;
+function-body os.run_claim(text,bigint) 00080|      if not found then
+function-body os.run_claim(text,bigint) 00081|        continue;
+function-body os.run_claim(text,bigint) 00082|      end if;
+function-body os.run_claim(text,bigint) 00083|      held_any := true;
+function-body os.run_claim(text,bigint) 00084|    else
+function-body os.run_claim(text,bigint) 00085|      exit when held_any;
+function-body os.run_claim(text,bigint) 00086|      candidate := candidates[1];
+function-body os.run_claim(text,bigint) 00087|      begin
+function-body os.run_claim(text,bigint) 00088|        perform j.id from os.jobs j where j.id = candidate for no key update;
+function-body os.run_claim(text,bigint) 00089|      exception when lock_not_available then
+function-body os.run_claim(text,bigint) 00090|        exit;
+function-body os.run_claim(text,bigint) 00091|      end;
+function-body os.run_claim(text,bigint) 00092|      exit when not found;
+function-body os.run_claim(text,bigint) 00093|    end if;
+function-body os.run_claim(text,bigint) 00094|
+function-body os.run_claim(text,bigint) 00095|    -- The job is ours. Repeat the entire test on a fresh snapshot, including the job's status.
+function-body os.run_claim(text,bigint) 00096|    -- For an unnamed seat count open runs across all services and lanes just once.
+function-body os.run_claim(text,bigint) 00097|    with workers as (
+function-body os.run_claim(text,bigint) 00098|      select a.id, a.seat_role_id from os.agents a join os.principals s on s.agent_id = a.id
+function-body os.run_claim(text,bigint) 00099|       where a.status = 'active'
+function-body os.run_claim(text,bigint) 00100|    ), first_part as (
+function-body os.run_claim(text,bigint) 00101|      select p.id, coalesce(p.agent_id, recipient.agent_id) as agent_id, p.lane, p.seat_role_id, j.status, j.book_id
+function-body os.run_claim(text,bigint) 00102|        from os.jobs j join os.parts p on p.job_id = j.id
+function-body os.run_claim(text,bigint) 00103|      left join lateral (
+function-body os.run_claim(text,bigint) 00104|        select r.agent_id from os.job_completion_terms t
+function-body os.run_claim(text,bigint) 00105|          join os.completion_profiles f on f.id = t.profile_id and f.trial = 'internal_program'
+function-body os.run_claim(text,bigint) 00106|          join os.principals r on r.id = f.recipient_id
+function-body os.run_claim(text,bigint) 00107|         where t.job_id = p.job_id and p.rule = 'program.use' and p.agent_id is null
+function-body os.run_claim(text,bigint) 00108|      ) recipient on true
+function-body os.run_claim(text,bigint) 00109|       where j.id = candidate
+function-body os.run_claim(text,bigint) 00110|         and p.status = 'ready' and p.request_id is null and p.lane = run_claim.lane
+function-body os.run_claim(text,bigint) 00111|         and case when p.rule = 'reply.read'
+function-body os.run_claim(text,bigint) 00112|             then (j.status = 'working' or (j.status = 'waiting' and j.waits_on in ('release', 'approval')))
+function-body os.run_claim(text,bigint) 00113|                  and os.fn_reply_bound(p.id)
+function-body os.run_claim(text,bigint) 00114|             else j.status in ('routed', 'working') and not os.fn_dependent_held(j.id, p.id) end
+function-body os.run_claim(text,bigint) 00115|         and (j.book_id is null or j.book_id not in (select n.book from os.fn_needs_unmet(null) n))
+function-body os.run_claim(text,bigint) 00116|         and case when recipient.agent_id is not null then
+function-body os.run_claim(text,bigint) 00117|                    (recipient.agent_id, p.seat_role_id) in (select w.id, w.seat_role_id from workers w)
+function-body os.run_claim(text,bigint) 00118|                  when p.agent_id is not null then p.agent_id in (select w.id from workers w)
+function-body os.run_claim(text,bigint) 00119|                  else p.lane <> 'seat' or p.seat_role_id in (select w.seat_role_id from workers w) end
+function-body os.run_claim(text,bigint) 00120|         and not exists (
+function-body os.run_claim(text,bigint) 00121|           select 1 from os.part_dependencies d join os.parts n on n.id = d.needs_id
+function-body os.run_claim(text,bigint) 00122|            where d.part_id = p.id and n.status <> 'done'
+function-body os.run_claim(text,bigint) 00123|         )
+function-body os.run_claim(text,bigint) 00124|       order by p.status_event_id, p.id limit 1
+function-body os.run_claim(text,bigint) 00125|    )
+function-body os.run_claim(text,bigint) 00126|    select f.id, f.status, f.book_id,
+function-body os.run_claim(text,bigint) 00127|           case when f.agent_id is not null or f.lane <> 'seat' then f.agent_id else (
+function-body os.run_claim(text,bigint) 00128|             select w.id from workers w left join os.runs r on r.agent_id = w.id and r.ended_at is null
+function-body os.run_claim(text,bigint) 00129|              where w.seat_role_id = f.seat_role_id
+function-body os.run_claim(text,bigint) 00130|              group by w.id order by pg_catalog.count(r.id), w.id limit 1
+function-body os.run_claim(text,bigint) 00131|           ) end
+function-body os.run_claim(text,bigint) 00132|      into part, job_status, pinned, agent from first_part f;
+function-body os.run_claim(text,bigint) 00133|    if not found then
+function-body os.run_claim(text,bigint) 00134|      continue;
 function-body os.run_claim(text,bigint) 00135|    end if;
-function-body os.run_claim(text,bigint) 00136|    perform os.part_transition(part, 'working', service, run, null);
-function-body os.run_claim(text,bigint) 00137|    answer := 'taken';
-function-body os.run_claim(text,bigint) 00138|    exit;
-function-body os.run_claim(text,bigint) 00139|  end loop;
-function-body os.run_claim(text,bigint) 00140|  return next;
-function-body os.run_claim(text,bigint) 00141|end
-function-body os.run_claim(text,bigint) 00142|
+function-body os.run_claim(text,bigint) 00136|
+function-body os.run_claim(text,bigint) 00137|    select coalesce(pg_catalog.max(r.number), 0) + 1 into next_number
+function-body os.run_claim(text,bigint) 00138|      from os.runs r where r.part_id = run_claim.part;
+function-body os.run_claim(text,bigint) 00139|    claimed := pg_catalog.clock_timestamp();
+function-body os.run_claim(text,bigint) 00140|    job := candidate;
+function-body os.run_claim(text,bigint) 00141|    run := pg_catalog.gen_random_uuid();
+function-body os.run_claim(text,bigint) 00142|    -- Do not hold the engine while looking for work. Read its life and looks together at the claim.
+function-body os.run_claim(text,bigint) 00143|    insert into os.runs (id, job_id, part_id, number, agent_id, opened_by, life, claimed_at, renewed_at, renewed_look)
+function-body os.run_claim(text,bigint) 00144|    select run_claim.run, run_claim.job, run_claim.part, next_number, run_claim.agent, service, e.life, claimed, claimed, e.looks
+function-body os.run_claim(text,bigint) 00145|      from os.engines e where e.principal_id = service and e.life = run_claim.life;
+function-body os.run_claim(text,bigint) 00146|    if not found then
+function-body os.run_claim(text,bigint) 00147|      raise exception 'os.run_claim: engine.life_over: this engine life is not current' using errcode = 'OS001';
+function-body os.run_claim(text,bigint) 00148|    end if;
+function-body os.run_claim(text,bigint) 00149|    if job_status = 'routed' then
+function-body os.run_claim(text,bigint) 00150|      perform os.job_transition(job, 'working', service, null, run);
+function-body os.run_claim(text,bigint) 00151|    elsif pinned is not null and exists (select 1 from os.fn_needs_unmet(pinned)) then
+function-body os.run_claim(text,bigint) 00152|      -- A claim on a working job has no job move to catch a loss during the insert.
+function-body os.run_claim(text,bigint) 00153|      raise exception 'os.run_claim: job.need_unmet: equip the seats before starting work' using errcode = 'OS001';
+function-body os.run_claim(text,bigint) 00154|    end if;
+function-body os.run_claim(text,bigint) 00155|    perform os.part_transition(part, 'working', service, run, null);
+function-body os.run_claim(text,bigint) 00156|    answer := 'taken';
+function-body os.run_claim(text,bigint) 00157|    exit;
+function-body os.run_claim(text,bigint) 00158|  end loop;
+function-body os.run_claim(text,bigint) 00159|  return next;
+function-body os.run_claim(text,bigint) 00160|end
+function-body os.run_claim(text,bigint) 00161|
 function-body os.run_end(uuid,text) 00001|
 function-body os.run_end(uuid,text) 00002|declare
 function-body os.run_end(uuid,text) 00003|  service pg_catalog.uuid;
@@ -11002,7 +11081,7 @@ ledger 2 0002-os.sql schema 5b814cb9fd1e86a0a7f68ae70c7938c86afc578f0964ffa2f8f0
 ledger 20 0020-the-birth.sql schema a681754e3c4550dccc04c05b36543997cc4db22c68d2e13ebca91f29ed6da10a runner 1
 ledger 21 0021-the-halal-screen.sql schema c4a4886bb4586f0de6aa1246ec7c6cd88a3c8e2143c126d358a2a6c6487e239f runner 1
 ledger 22 0022-what-a-job-makes.sql schema 2366234a5ca5a4d901c6acb3ba7d29d8528217972260d10fdb7ef5f92b1c0c84 runner 1
-ledger 23 0023-the-outward-path.sql schema d00144879267e748e09ff796fd36f8e656e5ca09af1754b88afe3bacf4f69d9e runner 1
+ledger 23 0023-the-outward-path.sql schema 3584630451afb02e90e28bc8df3f5c4c017ae36fddec646b659c05974606dfd8 runner 1
 ledger 3 0003-definer-functions-closed.sql schema 3af9f1be460c727cc9ef75dc2eb5cd0ebd356806ee9d255ef7a2ee697642f72c runner 1
 ledger 4 0004-liveness.sql schema 25d7cecd04fc20ab7d6ae6755a3b4a445a065f7b8e4f4e525ed827ea3917df88 runner 1
 ledger 5 0005-broadcast.sql schema d8a0702b656eaae008a7f9f918e204f3ec240dde7b490d47edea678056a875e8 runner 1

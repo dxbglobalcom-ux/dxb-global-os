@@ -3442,7 +3442,7 @@ ledger 2 0002-os.sql schema 5b814cb9fd1e86a0a7f68ae70c7938c86afc578f0964ffa2f8f0
 ledger 20 0020-the-birth.sql schema a681754e3c4550dccc04c05b36543997cc4db22c68d2e13ebca91f29ed6da10a runner 1
 ledger 21 0021-the-halal-screen.sql schema c4a4886bb4586f0de6aa1246ec7c6cd88a3c8e2143c126d358a2a6c6487e239f runner 1
 ledger 22 0022-what-a-job-makes.sql schema 2366234a5ca5a4d901c6acb3ba7d29d8528217972260d10fdb7ef5f92b1c0c84 runner 1
-ledger 23 0023-the-outward-path.sql schema d00144879267e748e09ff796fd36f8e656e5ca09af1754b88afe3bacf4f69d9e runner 1
+ledger 23 0023-the-outward-path.sql schema 3584630451afb02e90e28bc8df3f5c4c017ae36fddec646b659c05974606dfd8 runner 1
 ledger 24 9003-inside.sql schema 13a3302273963eb8556b39a167fdad49fb0a448839ef2daeb595455e45be9560 runner 1
 ledger 25 9004-outside.sql schema bd7fbc6021beec85907e9cdbf3e84ceca8e4e1f3db47648a68fb66db9a538eed runner 1
 ledger 3 0003-definer-functions-closed.sql schema 3af9f1be460c727cc9ef75dc2eb5cd0ebd356806ee9d255ef7a2ee697642f72c runner 1

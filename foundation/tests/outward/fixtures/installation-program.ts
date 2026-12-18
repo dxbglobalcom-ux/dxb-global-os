@@ -56,10 +56,10 @@ export function programDefinition(w: Scene, p: InternalProgram, company = w.comp
            ('${p.use}','${p.profile}','use','${instructions}','${p.recipient}','${w.tool}','[5,6]'::bytea,'11'::bytea);`;
 }
 
-export function reviewedProgram(w: Scene, p: InternalProgram, job: string, fault?: "company" | "duplicate") {
-  const assignment = `insert into pg_temp.reviewed_completion_mappings(job_id,profile_id) values ('${job}','${p.profile}');`;
+export function reviewedProgram(w: Scene, p: InternalProgram, job: string, fault?: "company" | "duplicate", extraCases = "") {
+  const assignment = `reviewed_mappings := reviewed_mappings || jsonb_build_array(jsonb_build_object('job_id','${job}','profile_id','${p.profile}'));`;
   return reviewedRoot(programDefinition(w, p, fault === "company" ? w.otherCompany : w.company) +
-    "\n" + assignment + (fault === "duplicate" ? "\n" + assignment : ""));
+    "\n" + extraCases + "\n" + assignment + (fault === "duplicate" ? "\n" + assignment : ""));
 }
 
 export async function buildProgram(w: Scene, p: { check: string; use?: string }, job: string, source = program) {
@@ -96,17 +96,28 @@ export async function runProgram(w: Scene, p: InternalProgram, job: string, arti
 }
 
 export async function finishProgram(w: Scene, p: InternalProgram, job: string) {
-  const { artifact, hash } = await buildProgram(w, p, job);
+  await finishBuiltProgram(w, p, job, await buildProgram(w, p, job));
+}
+
+export async function finishBuiltProgram(w: Scene, p: InternalProgram, job: string,
+  { artifact, hash, spec }: { artifact: number; hash: string; spec: number }) {
   const check = await runProgram(w, p, job, artifact, "check");
   const sweep = () => one(w.engine, ...call("needs_sweep"));
   expect(await sweep()).toEqual({ answer: "nothing", job: null });
   const use = await runProgram(w, p, job, artifact, "use");
   expect(use.call).not.toBe(check.call);
   expect(await one(w.reader, "select status from os.jobs where id=$1", [job])).toEqual({ status: "working" });
-  expect((await sweep()).answer).toBe("again");
-  expect(await one(w.reader, `select j.status,c.company_id,c.artifact,c.manifest_hash from os.jobs j
+  expect((await w.reader.query(`select purpose,case_id,spec,run_id,call_id,artifact,manifest_hash,matched
+    from os.program_executions where job_id=$1 order by purpose`, [job])).rows).toEqual([
+    { purpose: "check", case_id: p.check, spec, run_id: check.run, call_id: check.call, artifact, manifest_hash: hash, matched: true },
+    { purpose: "use", case_id: p.use, spec, run_id: use.run, call_id: use.call, artifact, manifest_hash: hash, matched: true },
+  ]);
+  expect(await sweep()).toEqual({ answer: "again", job });
+  expect(await one(w.reader, `select j.status,c.company_id,c.artifact,c.manifest_hash,
+    c.kind,c.check_call,c.use_call,c.actor_id from os.jobs j
     join os.job_completions c on c.job_id=j.id where j.id=$1`, [job]))
-    .toEqual({ status: "closed", company_id: w.company, artifact, manifest_hash: hash });
+    .toEqual({ status: "closed", company_id: w.company, artifact, manifest_hash: hash,
+      kind: "use", check_call: check.call, use_call: use.call, actor_id: w.service });
   expect(await sweep()).toEqual({ answer: "nothing", job: null });
   expect((await w.reader.query(`select type,actor_id from os.events where job_id=$1
     and type in ('job.delivered','job.closed') order by id`, [job])).rows)

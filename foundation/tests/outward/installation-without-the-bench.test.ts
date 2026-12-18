@@ -67,7 +67,7 @@ describe("piece 27 — installation files", () => {
     expect(Object.keys(schema).filter(name => name.startsWith("0023"))).toEqual([migration]);
     const seeds = writers(schema);
     for (const table of tables) {
-      expect(seeds.get(table), table).toEqual(["action_rules", "job_completion_terms"].includes(table) ? [migration] : []);
+      expect(seeds.get(table), table).toEqual(["action_rules", "job_completion_terms", "program_inputs"].includes(table) ? [migration] : []);
     }
     const files = chainFiles("functions");
     const actual = writers(files);

@@ -9,6 +9,7 @@ import { answerHistory, choice, clientAnswer, releaseAnswer } from "../fixtures/
 import { answer, decline, deny, dispatch, unchanged } from "../fixtures/authority.ts";
 import { agreed, atomic, change, closed, corrected, dispose, offer, receive, reviseFor,
   type Incoming, type Offered } from "../fixtures/completion-site.ts";
+import { holds } from "./completion-site-holds.ts";
 import { submit } from "./delivery-story.ts";
 import { accept, decide, request, sweep } from "../fixtures/delivery.ts";
 
@@ -191,4 +192,5 @@ export function corrections(test: Step) {
     const next = await reviseFor(w, q, [first, second]);
     await request(w, next);
   });
+  holds(test);
 }

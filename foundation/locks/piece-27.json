@@ -110,22 +110,24 @@
     "foundation/tests/memory/fixtures/source.ts": "ac2609350c233e7b91b56d8b577a98a0b935e398",
     "foundation/tests/outward/authority-on-a-fresh-instance.test.ts": "e300261a083981b6cb7717d6598c9edc067d1de7",
     "foundation/tests/outward/authority-vectors.test.ts": "8345de9d42931c4832c88436cd83f7460ad14272",
-    "foundation/tests/outward/cases/authority-decision.ts": "abc3d41443099822aa85c586ec8ce9478ebeedd5",
+    "foundation/tests/outward/cases/authority-decision.ts": "bf9a377e6ae9a0a88aa165cd5544ca574c048b7d",
     "foundation/tests/outward/cases/authority-identity.ts": "fdf02e4ad6e045e676cc3b580b67016697450ae8",
     "foundation/tests/outward/cases/authority-probe.ts": "e808fd6871722f7705e2ee62193e59e8669dbaed",
     "foundation/tests/outward/cases/authority-races.ts": "80d3fefb35cf0a0d0fe6406459953c8faf1942e5",
     "foundation/tests/outward/cases/authority-route.ts": "5ca9c54246b4b75d4fd97843036031dd68f168a7",
     "foundation/tests/outward/cases/authority-workers.ts": "b3db0c755e614691246b4425ff4cc7f548201ffb",
     "foundation/tests/outward/cases/completion-program-client.ts": "839b7efb690e808a191a39256d646a1776adf3b7",
-    "foundation/tests/outward/cases/completion-program.ts": "408602a058823dc1bae5c14963b21db74bdf60b8",
+    "foundation/tests/outward/cases/completion-program.ts": "05b7a068608876cdc2d0d92f0b8e44b8dae950be",
     "foundation/tests/outward/cases/completion-site-close.ts": "4b66c05f849ca38f8a8aba3d6a69dabeafeede5c",
-    "foundation/tests/outward/cases/completion-site-corrections.ts": "295e8f82820570a02a1999956785368db20bd623",
+    "foundation/tests/outward/cases/completion-site-corrections.ts": "a7d33fe90a173626e335d9ff3244650aa2d4e007",
+    "foundation/tests/outward/cases/completion-site-holds.ts": "8012480fba0376c89c30aec6b2d1314500a44d07",
     "foundation/tests/outward/cases/completion-site-replies.ts": "0a74605ae460d6adc882d5c46cbc3a950957eac4",
     "foundation/tests/outward/cases/content-binding.ts": "ced5a60f6787e93f665ae43fa53198e164d08bea",
     "foundation/tests/outward/cases/content-faults.ts": "2604982dfc876d85bf51c678fd261a927d3f2bde",
     "foundation/tests/outward/cases/content-limits.ts": "01d8dc47ef33473f0a8c8970e0f881f18907893f",
     "foundation/tests/outward/cases/content-matching.ts": "162ec7284a122ac50516731da6839e82f8a16246",
     "foundation/tests/outward/cases/content-privacy.ts": "f142a039a25c24414e35a122d016d95075c7ddbd",
+    "foundation/tests/outward/cases/delivery-answer-input.ts": "20c7ba436b86c5571c44625822f9ce5bba469996",
     "foundation/tests/outward/cases/delivery-client.ts": "8ed3ddb3d46a6915813d376301ac5057f2be08a7",
     "foundation/tests/outward/cases/delivery-desk.ts": "635f660f8d3490a2c948144f25856c68774c83e9",
     "foundation/tests/outward/cases/delivery-story.ts": "6ed2820357495e98b004a4eb7abbb764e2f8f861",
@@ -135,7 +137,7 @@
     "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts": "bc6a254a97d316f4566bd7f43a1c7069c9f6ecaf",
     "foundation/tests/outward/content-on-a-fresh-instance.test.ts": "4290dba3553b2c130bdebc26be963b06ca01b0b7",
     "foundation/tests/outward/delivery-copy.test.ts": "36c0f3963f39a0c120f9df52991f178143b8ecfc",
-    "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts": "b3320bf107cb995bf4dc3c1d208e53cb1f564afe",
+    "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts": "52d793c17bd4646ecec61f75a077ba5788c89a57",
     "foundation/tests/outward/delivery-scale-on-a-fresh-instance.test.ts": "53a17e664bcb6e9520e53b24d8abc29e228691a2",
     "foundation/tests/outward/fixtures/answer-history.ts": "11f50dededa10dcc49ef65bb27c1d3ac29888aff",
     "foundation/tests/outward/fixtures/authority-hashes.ts": "9a3936d4f78a1fbfe7184efb6d342a993dacd1ab",
@@ -149,15 +151,18 @@
     "foundation/tests/outward/fixtures/delivery.ts": "b09d30b70fd374087ccef5cb89dc16e670a76190",
     "foundation/tests/outward/fixtures/installation-bindings.ts": "fb9a09128f88400f5ac7447e4ea4855f4baecc29",
     "foundation/tests/outward/fixtures/installation-catalogue.ts": "0e09f5fb1c5c5f54edd783a7a2c340c22872a793",
-    "foundation/tests/outward/fixtures/installation-program.ts": "77c11d6f41c07a63db1899fe5b510a7b82b1185d",
+    "foundation/tests/outward/fixtures/installation-program.ts": "50722a8ef7caab70d093b982c0468299277b7745",
     "foundation/tests/outward/fixtures/installation-upgrade.ts": "0d673225eeebcafa349a3b193262dd63a476ee73",
     "foundation/tests/outward/fixtures/installation.ts": "af5581b1fd4b97cb8ce82e1295125138ba073c4a",
     "foundation/tests/outward/installation-anchor-on-a-fresh-instance.test.ts": "92681d93872691c88afb7d4aa1dc5eb14fec736f",
     "foundation/tests/outward/installation-blockers-on-a-fresh-instance.test.ts": "ffc4d4f3c940baec6114a6dab2954c309ac3f00d",
     "foundation/tests/outward/installation-live-on-a-fresh-instance.test.ts": "6128ac9637d6cb92722974f4ab9def0f9fad9a6c",
     "foundation/tests/outward/installation-on-a-fresh-instance.test.ts": "a3e7dcc370469be7adddc3fd9fd6f1077bfed13a",
+    "foundation/tests/outward/installation-recipient-on-a-fresh-instance.test.ts": "0850cd705b8bffe23bba24248dd7612700ecd3cb",
+    "foundation/tests/outward/installation-spec-on-a-fresh-instance.test.ts": "f3e7f32c38fa01b97a4e6416b6bf4cedacb1de6f",
     "foundation/tests/outward/installation-upgrade-on-a-fresh-instance.test.ts": "bcf19c2f2bce1516066ece4fe16131888f0e2fa3",
-    "foundation/tests/outward/installation-without-the-bench.test.ts": "f33fe8b61b7370f776549b8d161b29e41b7c2199",
+    "foundation/tests/outward/installation-without-the-bench.test.ts": "eb9cc53556b3257e4bb05635c74823947c8ae5e9",
+    "foundation/tests/outward/sweep-history-on-a-fresh-instance.test.ts": "0a0fc8c5f47bdfbc0c634b280f3609a4c5076c1d",
     "foundation/tests/package.json": "beeaae77c7c47ecc84b5b3889f998f5e3b9a0711",
     "foundation/tests/passes/fixtures/a-role-of-its-own.ts": "3673c52e2de5c87fe6d759db26b0b309abf0c843",
     "foundation/tests/passes/fixtures/looking-at-os.ts": "f0b4d4a6fd1de625ffdf6a8235fb2a9d5605ff5a",
@@ -196,8 +201,8 @@
     "foundation/tests/shape/fixtures/the-owners-acts.ts": "7f362e7dfa51195be6f21855b00245a56e38779a",
     "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
     "foundation/tests/shape/fixtures/the-shape.ts": "f549b4380c662bbec47b195c95d1afeb91056c40",
-    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "edd1c3c6e51e018b44f22ba96a3f252c61060c9e",
-    "foundation/tests/snapshot/expected/real.snapshot.txt": "b59a42125e85ecd1cb74ce84ead79b9b6b43af8d",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "73ae264002ad2e66c27a7282a802d7ce9b256af8",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "4938486dceab92ebae7106577f8c5a425be99bf3",
     "foundation/tests/snapshot/fixtures/changes.ts": "5cc92f33578bb8a1c7362990dd481da5bbd8f49b",
     "foundation/tests/snapshot/fixtures/outward.ts": "1bfdf025cc181be2336c6bebe3ac4e34b9a050ec",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
@@ -230,7 +235,7 @@
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "2d46fcfbff529c48d3c1c88f6030c200b24f9ddd",
     "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
-    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "196d7543610056046631f2e4db52e891ae67e38e",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "caa92bc91eb36c4890616c88f7f40c7dc846a6f5",
     "foundation/tests/workers/fixtures/the-workers.ts": "0b7262594868079374ec47253bcc67c2099c6ba0",
     "foundation/tsconfig.json": "94cd0fbf4f011265d0c39683e9f4f0e4808627d2",
     "pnpm-lock.yaml": "6ae54126e05852bd73b4b6203c765b89915b2fa0",
@@ -517,6 +522,38 @@
       "suite": [
         "piece 27 — authority, identity and atomic release"
       ],
+      "name": "G6 A new ruling invalidates an identical approval replay before the sweep writes the void",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "G7 A temporary reply hold defers dispatch without invalidating the signed approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "G8 A ruling during execution cannot erase approval while reconciling or after confirmation",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
+      "name": "G9 A later ruling preserves the original rejection and creates no queue or void",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/authority-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — authority, identity and atomic release"
+      ],
       "name": "Instance down",
       "count": 1
     },
@@ -593,7 +630,47 @@
       "suite": [
         "piece 27 — the program checked, used or accepted"
       ],
+      "name": "L12 An unrelated autonomous operation blocks internal closure only while unresolved / sent",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-program-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the program checked, used or accepted"
+      ],
       "name": "L12 An unrelated autonomous operation blocks internal closure only while unresolved",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-program-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the program checked, used or accepted"
+      ],
+      "name": "L13 A sweep with two failed use totals releases both jobs before commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-program-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the program checked, used or accepted"
+      ],
+      "name": "L14 A sweep closes the matching job and keeps only that job locked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-program-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the program checked, used or accepted"
+      ],
+      "name": "L15 A busy part leaves its job unlocked until the receipt can advance that part",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-program-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — the program checked, used or accepted"
+      ],
+      "name": "L16 A sent dispatch fact cannot replace the receipt for a gated sample",
       "count": 1
     },
     {
@@ -834,6 +911,54 @@
         "piece 27 — site acceptance and client corrections"
       ],
       "name": "L36 New instructions must cover a correction received after the producer finished",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L37 Intake wins the job lock after staging. An unrelated reply allows a fresh attempt",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L38 A covered correction still bars staged work after its reply hold is resolved",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L39 A winning end publishes once. An unrelated reply that waited on it cannot undo the work",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L40 A hold resolved as unrelated before the end preserves the original run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L41 An actual worker failure during a hold still consumes one attempt",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/completion-site-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — site acceptance and client corrections"
+      ],
+      "name": "L42 A correction after publication returns the dependent before its gate and keeps the prior end",
       "count": 1
     },
     {
@@ -1375,6 +1500,22 @@
       "suite": [
         "piece 27 — exact deliveries"
       ],
+      "name": "E5 The release may replace its own named answer input exactly once",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
+      "name": "E6 A fresh slice cannot rescue an answer input replaced before the proposal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — exact deliveries"
+      ],
       "name": "Fresh instance",
       "count": 1
     },
@@ -1891,6 +2032,102 @@
       "count": 1
     },
     {
+      "file": "foundation/tests/outward/installation-recipient-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — use by the reviewed recipient after upgrade"
+      ],
+      "name": "A Fresh instance at the unchanged seven-file anchor",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-recipient-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — use by the reviewed recipient after upgrade"
+      ],
+      "name": "A Install the complete earlier chain through 0022 before any new functions",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-recipient-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — use by the reviewed recipient after upgrade"
+      ],
+      "name": "A L An ordinary seat claim chooses the other worker, program.use claims the named recipient",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-recipient-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — use by the reviewed recipient after upgrade"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-spec-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — retain effective 0022 program instructions"
+      ],
+      "name": "A Fresh instance at the unchanged seven-file anchor",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-spec-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — retain effective 0022 program instructions"
+      ],
+      "name": "A Install the complete earlier chain through 0022 before any new functions",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-spec-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — retain effective 0022 program instructions"
+      ],
+      "name": "A L Bind the existing replacement, then check, use and close without repeating the maker",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-spec-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — retain effective 0022 program instructions"
+      ],
+      "name": "A L Refuse ambiguous check cases even though the original spec has a unique pair",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-spec-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — retain effective 0022 program instructions"
+      ],
+      "name": "A L Refuse ambiguous use cases even though the original spec has a unique pair",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-spec-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — retain effective 0022 program instructions"
+      ],
+      "name": "A L Refuse mismatched check cases even though the original spec has a unique pair",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-spec-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — retain effective 0022 program instructions"
+      ],
+      "name": "A L Refuse mismatched use cases even though the original spec has a unique pair",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/installation-spec-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — retain effective 0022 program instructions"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
       "file": "foundation/tests/outward/installation-upgrade-on-a-fresh-instance.test.ts",
       "suite": [
         "piece 27 — preserve a populated 0022, including historical choice and order rows"
@@ -1968,6 +2205,46 @@
         "piece 27 — installation files"
       ],
       "name": "K The writer check sees nested SQL, quoted names and hidden copies but ignores readings and comments",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/sweep-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — sweep with terminal request history"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/sweep-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — sweep with terminal request history"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/sweep-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — sweep with terminal request history"
+      ],
+      "name": "I8 Two active requests remain reachable without a walk of terminal history",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/sweep-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — sweep with terminal request history"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outward/sweep-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 27 — sweep with terminal request history"
+      ],
+      "name": "Real chain and four logins",
       "count": 1
     }
   ]

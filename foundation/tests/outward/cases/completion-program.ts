@@ -1,6 +1,6 @@
 import { expect } from "vitest";
 import { check, end, make, open, rejected } from "../../artifacts/fixtures/world.ts";
-import { add, born, mail, opening, put, type Scene, type Step } from "../../birth/fixtures/scene.ts";
+import { add, asOwner, born, mail, opening, put, type Scene, type Step } from "../../birth/fixtures/scene.ts";
 import { give, plant, revoke } from "../../birth/fixtures/work.ts";
 import { write } from "../../desk/fixtures/desk.ts";
 import { meet, withoutWaiting } from "../../desk/fixtures/barrier.ts";
@@ -10,7 +10,7 @@ import { call, engine, move, one, scalar, take } from "../../runs/fixtures/stage
 import { deny, unchanged } from "../fixtures/authority.ts";
 import { compare, internal, measured, noChoice, report, verdict, working } from "../fixtures/completion-program.ts";
 import { byRule } from "../fixtures/delivery-site.ts";
-import { slice } from "../fixtures/delivery.ts";
+import { decide, delivery, receipt, request, slice, sweep as settleWaits } from "../fixtures/delivery.ts";
 import { withReceiver } from "./delivery-voids.ts";
 import { buildProgram, finishProgram, runProgram } from "../fixtures/installation-program.ts";
 
@@ -204,34 +204,146 @@ export function programReports(test: Step) {
     const good = await runProgram(w, p, p.job, p.artifact, "use");
     expect(good.call).not.toBe(id);
   });
-  check(test, "L12 An unrelated autonomous operation blocks internal closure only while unresolved", async w => {
-    const p = await liveUse(w);
-    expect(await compare(w, p.useRun, p.useCall, p.use, "11", p.artifact)).toBe(true);
-    await end(w, p.useRun);
-    const manager = await take(w, await open(w, p.job));
-    const machine = await open(w, p.job, {
-      run: manager, lane: "machine", seat_role: w.seat, rule: "test.probe", origin: "class",
+  for (const outcome of ["not_sent", "sent"]) {
+    const title = "L12 An unrelated autonomous operation blocks internal closure only while unresolved";
+    check(test, outcome === "not_sent" ? title : title + " / sent", async w => {
+      const p = await liveUse(w);
+      expect(await compare(w, p.useRun, p.useCall, p.use, "11", p.artifact)).toBe(true);
+      await end(w, p.useRun);
+      const manager = await take(w, await open(w, p.job));
+      const machine = await open(w, p.job, {
+        run: manager, lane: "machine", seat_role: w.seat, rule: "test.probe", origin: "class",
+      });
+      await write(w, manager, { kind: "spec", part: machine, headline: "Probe", body: "Test the receiver" });
+      await end(w, manager);
+      const run = await take(w, machine, "machine");
+      const request = await scalar(w.engine, "action_request", run, "probe", null, null, await slice(w, run));
+      await end(w, run);
+      expect(await one(w.reader, "select class,release_id from os.outbox where request_id=$1", [request]))
+        .toEqual({ class: "autonomous", release_id: null });
+      const sweep = () => one(w.engine, ...call("needs_sweep"));
+      await withReceiver(w, { request }, async fact => {
+        for (const stage of ["queued","executing","unknown"]) {
+          if (stage !== "queued") await fact(stage);
+          expect(await unchanged(w, sweep), stage).toEqual({ answer: "nothing", job: null });
+          await status(w, p.job, "working");
+        }
+        await fact(outcome);
+        expect(await sweep()).toEqual({ answer: "again", job: p.job });
+        expect(await scalar(w.owner, "fn_action_status", request)).toBe(outcome);
+        await status(w, p.job, "closed");
+        expect(await one(w.reader, "select artifact from os.job_completions where job_id=$1", [p.job]))
+          .toEqual({ artifact: p.artifact });
+        for (const table of ["delivery_receipts", "releases"]) {
+          expect((await w.reader.query("select request_id from os." + table + " where job_id=$1", [p.job])).rows).toEqual([]);
+        }
+      });
+      // Restoring the receiver removes its temporary fact. Drain the stale
+      // probe here so the next case's first sweep observes only its own job.
+      await settleWaits(w);
     });
-    await write(w, manager, { kind: "spec", part: machine, headline: "Probe", body: "Test the receiver" });
-    await end(w, manager);
-    const run = await take(w, machine, "machine");
-    const request = await scalar(w.engine, "action_request", run, "probe", null, null, await slice(w, run));
-    await end(w, run);
-    const sweep = () => one(w.engine, ...call("needs_sweep"));
-    await withReceiver(w, { request }, async fact => {
-      for (const stage of ["queued","executing","unknown"]) {
-        if (stage !== "queued") await fact(stage);
-        expect(await unchanged(w, sweep), stage).toEqual({ answer: "nothing", job: null });
-        await status(w, p.job, "working");
-      }
-      await fact("not_sent");
-      expect((await sweep()).answer).toBe("again");
-      await status(w, p.job, "closed");
-      expect(await one(w.reader, "select artifact from os.job_completions where job_id=$1", [p.job]))
-        .toEqual({ artifact: p.artifact });
+  }
+
+  check(test, "L16 A sent dispatch fact cannot replace the receipt for a gated sample", async w => {
+    const q = await request(w, await delivery(w));
+    await decide(q);
+    await settleWaits(w);
+    await withReceiver(w, q, async fact => {
+      await fact("sent");
+      const outcome = () => scalar(w.owner, "fn_action_status", q.request);
+      const part = () => one(w.reader, "select status,request_id from os.parts where id=$1", [q.part]);
+      const sweep = () => one(w.engine, ...call("needs_sweep"));
+      expect(await outcome()).toBe("unknown");
+      expect(await unchanged(w, sweep)).toEqual({ answer: "nothing", job: null });
+      expect(await part()).toEqual({ status: "waiting", request_id: q.request });
+      await status(w, q.job, "working");
+      await receipt(w, q);
+      expect(await outcome()).toBe("sent");
+      expect(await sweep()).toEqual({ answer: "again", job: q.job });
+      expect(await part()).toEqual({ status: "ready", request_id: null });
     });
   });
 
+  check(test, "L13 A sweep with two failed use totals releases both jobs before commit", async w => {
+    const jobs = await candidates(w, ["10", "10"]);
+    await unchanged(w, () => sweepLocks(w, jobs, "nothing", null));
+    for (const job of jobs) await status(w, job, "working");
+  });
+
+  check(test, "L14 A sweep closes the matching job and keeps only that job locked", async w => {
+    const jobs = await candidates(w, ["10", "10", "11"]);
+    const winner = jobs[2];
+    await sweepLocks(w, jobs, "again", winner);
+    for (const job of jobs) await status(w, job, job === winner ? "closed" : "working");
+    expect((await w.reader.query(`select c.job_id,e.actor_id from os.job_completions c
+      join os.events e on e.job_id=c.job_id and e.type='job.closed' where c.job_id=any($1::uuid[])`,
+      [jobs])).rows).toEqual([{ job_id: winner, actor_id: w.service }]);
+    await unchanged(w, () => sweepLocks(w, jobs, "nothing", null));
+  });
+
+  check(test, "L15 A busy part leaves its job unlocked until the receipt can advance that part", async w => {
+    const q = await request(w, await delivery(w));
+    await decide(q);
+    await settleWaits(w);
+    await status(w, q.job, "working");
+    await receipt(w, q);
+    const part = () => one(w.reader, "select status,request_id from os.parts where id=$1", [q.part]);
+    expect(await part()).toEqual({ status: "waiting", request_id: q.request });
+    await asOwner(holder => transaction(holder, async () => {
+      await one(holder, "select id from os.parts where id=$1 for no key update", [q.part]);
+      await unchanged(w, () => sweepLocks(w, [q.job], "again", null));
+    }));
+    await sweepLocks(w, [q.job], "again", q.job);
+    expect(await part()).toEqual({ status: "ready", request_id: null });
+  });
+}
+
+// Finish each graph through its own claims before introducing another ready part.
+// The assigned recipient's total is the only difference between the outcomes.
+async function candidates(w: Scene, totals: string[]) {
+  const p = await internal(w);
+  const jobs: string[] = [];
+  for (const total of totals) {
+    const job = await born(w, { ...p.order, source_key: w.id() });
+    const { artifact } = await buildProgram(w, p, job);
+    await runProgram(w, p, job, artifact, "check");
+    const run = await take(w, await byRule(w, job, "program.use"));
+    const id = await measured(w, run, artifact);
+    expect(await compare(w, run, id, p.use, total, artifact)).toBe(total === "11");
+    await end(w, run);
+    await status(w, job, "working");
+    expect(await one(w.reader, "select bool_and(status='done') finished from os.parts where job_id=$1",
+      [job])).toEqual({ finished: true });
+    jobs.push(job);
+  }
+  return jobs;
+}
+
+// Each probe runs in its own autocommit statement on the second connection.
+// A conflict on one row cannot abort the next probe or hide a second leaked lock.
+async function lockedJobs(w: Scene, jobs: string[]) {
+  const locked: string[] = [];
+  for (const job of jobs) {
+    try {
+      await one(w.owner, "select id from os.jobs where id=$1 for no key update nowait", [job]);
+    } catch (error) {
+      expect(error).toMatchObject({ code: "55P03" });
+      locked.push(job);
+    }
+  }
+  return locked;
+}
+
+async function sweepLocks(w: Scene, jobs: string[], answer: "nothing" | "again", job: string | null) {
+  expect(await lockedJobs(w, jobs)).toEqual([]);
+  await w.engine.query("begin");
+  try {
+    await w.engine.query("set local lock_timeout='2s'");
+    expect(await one(w.engine, ...call("needs_sweep"))).toEqual({ answer, job });
+    expect(await lockedJobs(w, jobs)).toEqual(job ? [job] : []);
+    await w.engine.query("commit");
+  } finally { await w.engine.query("rollback"); }
+  expect(await lockedJobs(w, jobs)).toEqual([]);
 }
 
 async function withoutSecondClosure(w: Scene, other: Scene["engine"], job: string) {
