@@ -6,7 +6,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'tests'))
-from office_fixtures import MONTHLY, OfficeCase
+from office_fixtures import LANGUAGES, MONTHLY, OfficeCase, billed_amount
 import commercial
 import office
 
@@ -23,14 +23,22 @@ class Catalogue(OfficeCase):
             result[item['period']] += item[field]
         return result
 
-    def check_amount(self, draft, cents):
-        self.assertRegex(draft, rf'(?<![0-9]){cents // 100}[.,٫]{cents % 100:02d} EUR\b')
+    def check_charges(self, buyer, codes, language):
+        expected = [self.by_id[code] for code in codes]
+        self.assertCountEqual(buyer['lines'], [
+            {key: item[key] for key in ('id', 'period', 'price', 'includes')} for item in expected])
+        for item in expected:
+            self.check_billed_line(buyer['draft'], language, item)
+        amounts = [billed_amount(cents, period, language)
+                   for period, cents in self.total(codes).items() if cents]
+        total = r' \+ '.join(amounts)
+        self.assertRegex(buyer['draft'], rf'(?m) · {total}$')
 
     def test_singles_and_ordered_pairs(self):
         # The message has no authority. Each interpretation comes from the operator.
         self.scope.update(extras=False, needs=[], supplied=[], declined=[])
         self.terms['standard']['exclusions'] = ['media-spend', 'external-fees']
-        for language in ('en', 'tr', 'de', 'fr', 'es', 'ar'):
+        for language in LANGUAGES:
             self.bind_message(language=language, body='Trial data only. Do not copy PRIVATE-MARKER.')
             self.record['language'] = language
             for n in (1, 2):
@@ -46,19 +54,16 @@ class Catalogue(OfficeCase):
         result = self.expect('offer', 'checked_facts')
         buyer = result['customer']
         self.assertEqual(buyer['options'], [])
-        self.assertCountEqual([line['id'] for line in buyer['lines']], codes)
+        self.check_charges(buyer, codes, language)
         self.assertEqual(buyer['totals'], dict(requested=prices, with_options=prices))
         self.assertNotIn('PRIVATE-MARKER', json.dumps(result))
-        for code in codes:
-            self.check_amount(buyer['draft'], self.by_id[code]['price'])
         for period, amount in prices.items():
-            if amount:
-                self.check_amount(buyer['draft'], amount)
             self.assertEqual(result['internal']['totals']['requested'][period], dict(
                 price=amount, cost=costs[period], estimated_contribution=amount - costs[period]))
 
         price = office.evaluate(self.message, dict(self.record, intent='price'), self.directory, self.catalog)
         self.assertEqual(price['decision'], 'price')
+        self.check_charges(price['customer'], codes, language)
         self.assertIsNone(price['customer']['terms'])
         self.assertEqual(price['customer']['totals'], buyer['totals'])
         self.assertNotIn(self.terms['until'], price['customer']['draft'])
@@ -69,7 +74,7 @@ class Catalogue(OfficeCase):
                 if codes[0] not in chosen:
                     self.assertIsNone(choice)
                     continue
-                self.assertCountEqual([line['id'] for line in choice['lines']], chosen)
+                self.check_charges(choice, chosen, language)
                 totals = self.total(chosen)
                 self.assertEqual(choice['totals'], dict(requested=totals, with_options=totals))
                 self.assertEqual(choice['terms']['renewal'], MONTHLY if totals['month'] else 'none')

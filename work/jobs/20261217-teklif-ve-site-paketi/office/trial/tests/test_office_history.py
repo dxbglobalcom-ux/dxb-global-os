@@ -204,15 +204,24 @@ class History(OfficeCase):
                 self.events.clear()
                 self.record['as_of'] = DAY
 
+    def test_expired_check_is_private_but_a_late_send_conflicts(self):
+        self.add('checked')
+        self.record['as_of'] = UNTIL
+        self.expect('wait', 'checked')
+        self.record['as_of'] = '2026-12-24'
+        with self.subTest(state='expired check'):
+            self.expect('hold', 'expired')
+        self.add('sent', self.record['as_of'], receipt=RECEIPT)
+        self.conflict()
+
     def test_expired_choice_and_late_signature(self):
         self.send()
         ref = self.choose('shop')
+        self.record['as_of'] = UNTIL
+        self.assertEqual(self.expect('selected', 'buyer_choice')['ref'], ref)
         self.record['as_of'] = LATE
-        # The contract forbids showing an expired selection, regardless of the private disposition.
-        import office
-        expired = office.evaluate(*self.args)
-        self.assertIsNone(expired['customer'])
-        self.assertIsNone(expired['ref'])
+        with self.subTest(state='expired selection'):
+            self.expect('hold', 'expired')
         self.signature(ref)['day'] = LATE
         self.conflict()
         self.events.pop()

@@ -3,19 +3,19 @@
     "id": "checked-one",
     "kind": "checked",
     "day": "2026-12-18",
-    "ref": "2e1685777cb6b955a66e84971fb700f279536c41ef1184f12dcae509d124ca60"
+    "ref": "7a61d1230e01e8f6f943ee19769a8ce80be207d44f6b27993eca2008c3c7f7be"
   },
   {
     "id": "unknown-one",
     "kind": "unknown",
     "day": "2026-12-18",
-    "ref": "2e1685777cb6b955a66e84971fb700f279536c41ef1184f12dcae509d124ca60"
+    "ref": "7a61d1230e01e8f6f943ee19769a8ce80be207d44f6b27993eca2008c3c7f7be"
   },
   {
     "id": "reconciled-one",
     "kind": "reconciled",
     "day": "2026-12-19",
-    "ref": "2e1685777cb6b955a66e84971fb700f279536c41ef1184f12dcae509d124ca60",
+    "ref": "7a61d1230e01e8f6f943ee19769a8ce80be207d44f6b27993eca2008c3c7f7be",
     "outcome": "sent",
     "receipt": "trial-receipt"
   },
@@ -23,14 +23,20 @@
     "id": "followed-one",
     "kind": "followed",
     "day": "2026-12-20",
-    "ref": "2e1685777cb6b955a66e84971fb700f279536c41ef1184f12dcae509d124ca60",
-    "receipt": "trial-receipt"
+    "ref": "7a61d1230e01e8f6f943ee19769a8ce80be207d44f6b27993eca2008c3c7f7be",
+    "receipt": "trial-receipt",
+    "window": {
+      "permitted": true,
+      "due": "2026-12-20",
+      "until": "2026-12-21",
+      "useful": true
+    }
   },
   {
     "id": "choice-one",
     "kind": "choice",
     "day": "2026-12-21",
-    "ref": "2e1685777cb6b955a66e84971fb700f279536c41ef1184f12dcae509d124ca60",
+    "ref": "7a61d1230e01e8f6f943ee19769a8ce80be207d44f6b27993eca2008c3c7f7be",
     "receipt": "trial-receipt",
     "items": [
       "shop"
@@ -40,7 +46,7 @@
     "id": "signed-one",
     "kind": "signed",
     "day": "2026-12-22",
-    "ref": "1e06fb230d530ed5b9075e65b6c979aa936cacfce401ae9f7c4bb323ea38f024",
+    "ref": "3728813a772c97557a017a7521d33726e05ef74fc0844150c83f574afd5b7302",
     "receipt": "trial-receipt",
     "deal": "trial-deal",
     "company": "demo",
@@ -52,7 +58,7 @@
     "id": "assigned-one",
     "kind": "assigned",
     "day": "2026-12-23",
-    "ref": "1e06fb230d530ed5b9075e65b6c979aa936cacfce401ae9f7c4bb323ea38f024",
+    "ref": "3728813a772c97557a017a7521d33726e05ef74fc0844150c83f574afd5b7302",
     "receipt": "trial-receipt",
     "deal": "trial-deal",
     "owner": "account"

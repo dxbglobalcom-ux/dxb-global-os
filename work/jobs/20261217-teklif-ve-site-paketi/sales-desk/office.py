@@ -11,6 +11,7 @@ if __name__ == '__main__':
 import commercial
 from office_data import digest, scope_items, valid_message, valid_record
 from office_history import needs_reconciliation, offer_ref, replay
+from product_scope import LANGUAGES
 
 _FLAGS = dict(rehearsal=True, sendable=False, effects=0)
 _LIMIT = 1024 * 1024
@@ -37,9 +38,7 @@ def _restriction(message, record):
         return dict(decision='hold', reason='screening_missing')
     if record['channel'] == 'platform':
         return dict(decision='ceo', reason='reserved_channel')
-    if record['events'] and record['intent'] != 'offer':
-        return dict(decision='hold', reason='history_conflict')
-    if record['language'] != message['language']:
+    if record['language'] != message['language'] or record['language'] not in LANGUAGES:
         return dict(decision='clarify', reason='confirm_language')
 
     scope = record['scope']
@@ -63,6 +62,8 @@ def _restriction(message, record):
         return dict(decision='order', reason='store')
     if record['intent'] == 'negotiation':
         return dict(decision='next', reason='verify_terms')
+    if record['events'] and record['intent'] != 'offer':
+        return dict(decision='hold', reason='history_conflict')
     if record['intent'] in ('unknown', 'clarification') or not scope or scope['gap'] == 'buyer':
         return dict(decision='clarify', reason='missing_scope')
     if {'shop', 'site', 'booking'}.intersection(scope_items(scope)):
@@ -78,7 +79,8 @@ def evaluate(message, record, directory, catalog):
     if not valid_message(message) or not valid_record(record):
         return _invalid()
     result = _restriction(message, record)
-    if result is None:
+    restricted = result is not None
+    if not restricted:
         if record['events']:
             result = replay(record, directory, catalog)
         else:
@@ -89,7 +91,7 @@ def evaluate(message, record, directory, catalog):
         return result
     internal = result.get('internal', {}).copy()
     internal['owner'] = 'account' if result['decision'] == 'support' else record['owner']
-    if record['events'] and result['decision'] in ('hold', 'refuse', 'stop', 'ceo', 'clarify'):
+    if record['events'] and (restricted or result['decision'] == 'hold'):
         if needs_reconciliation(record):
             internal['needs_reconciliation'] = True
     return {**_FLAGS, 'customer': None, 'ref': None, **result, 'internal': internal}

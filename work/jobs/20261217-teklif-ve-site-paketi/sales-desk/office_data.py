@@ -36,8 +36,13 @@ def is_version(value):
     return True
 
 
-def _fields(value, names):
-    return type(value) is dict and value.keys() == set(names.split())
+def _fields(value, names, *, optional=None):
+    if type(value) is not dict:
+        return False
+    expected = set(names.split())
+    if optional is not None and optional in value:
+        expected.add(optional)
+    return value.keys() == expected
 
 
 def valid_codes(values):
@@ -81,9 +86,26 @@ def scope_items(scope):
     return [scope['main'], *scope['requested'], *(line['id'] for line in scope['required'])]
 
 
+def valid_details_shape(details, parents):
+    """Only explicit work can carry private quantities or a storefront language."""
+    allowed = {'shop', 'guide'}.intersection(parents)
+    if type(details) is not dict or not details or not details.keys() <= allowed:
+        return False
+    if 'shop' in details:
+        shop = details['shop']
+        if not (_fields(shop, 'styles language') and is_version(shop['styles'])
+                and _language(shop['language'])):
+            return False
+    if 'guide' in details:
+        guide = details['guide']
+        if not (_fields(guide, 'readers') and is_version(guide['readers'])):
+            return False
+    return True
+
+
 def _scope(scope):
     if not (_fields(scope, 'origin source_binding main requested required conditions extras '
-                           'needs supplied declined reference gap ask')
+                           'needs supplied declined reference gap ask', optional='details')
             and scope['origin'] in ('text', 'voice') and _hash(scope['source_binding'])
             and is_code(scope['main']) and type(scope['extras']) is bool
             and all(valid_codes(scope[k]) for k in ('requested', 'conditions', 'needs', 'supplied', 'declined'))
@@ -92,6 +114,8 @@ def _scope(scope):
             and scope['gap'] in ('none', 'buyer', 'office')):
         return False
     parents = {scope['main'], *scope['requested']}
+    if 'details' in scope and not valid_details_shape(scope['details'], parents):
+        return False
     for line in scope['required']:
         if not (_fields(line, 'id for') and is_code(line['id'])
                 and is_code(line['for']) and line['for'] in parents):
@@ -149,7 +173,9 @@ def _event(event):
     if type(event) is not dict or not is_code(event.get('kind')):
         return False
     kind = event['kind']
-    if not (kind in _EVENT_FIELDS and _fields(event, 'id kind ref day ' + _EVENT_FIELDS[kind])
+    optional = 'window' if kind == 'followed' else None
+    if not (kind in _EVENT_FIELDS
+            and _fields(event, 'id kind ref day ' + _EVENT_FIELDS[kind], optional=optional)
             and is_code(event['id']) and _hash(event['ref']) and is_day(event['day'])):
         return False
     if kind == 'reconciled':
@@ -157,6 +183,8 @@ def _event(event):
                 or (event['outcome'] == 'not_sent' and event['receipt'] is None))
     if 'receipt' in event and not is_code(event['receipt']):
         return False
+    if 'window' in event:
+        return _window(event['window'])
     if kind == 'choice':
         return valid_codes(event['items'])
     if kind == 'signed':

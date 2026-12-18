@@ -35,7 +35,8 @@ def day(value):
     return date.fromisoformat(value)
 
 
-def validate(request, catalog):
+def validate_catalog(request, catalog):
+    """Check all rows even when the requested service has no price here."""
     require(isinstance(request, dict) and isinstance(catalog, dict), "invalid_input")
     require(request["screen"] == "clear", "screen_not_clear")
     require(request["channel"] in ("direct", "platform"), "invalid_channel")
@@ -66,6 +67,11 @@ def validate(request, catalog):
             require(type(row[field]) is int and row[field] >= 0, "invalid_amount")
         require(row["price"] >= max(row["floor"], row["cost"]), "review_price")
         items[key] = row
+    return items
+
+
+def validate(request, catalog):
+    items = validate_catalog(request, catalog)
     require(request["main"] in items, "unknown_service")
     return items
 

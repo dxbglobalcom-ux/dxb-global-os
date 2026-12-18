@@ -1,8 +1,8 @@
-"""Checked buyer wording, version 1. Only public facts enter render()."""
+"""Checked buyer wording, version 1. Confirmed quantities stay outside the public schema."""
+import product_scope
 from phrasing_words import WORDS
 from office_data import is_code, is_day, is_version, valid_standard
 
-ITEMS = frozenset('site shop booking photos film ads care search guide rights dub'.split())
 PROOF = {'shop': ('shoe-demo', 'demo'), 'film': ('film-demo', 'concept')}
 _PUBLIC = ('kind currency tax_basis main requested required supplied declined options '
            'lines totals option_totals proof terms')
@@ -18,7 +18,7 @@ def _fields(obj, names):
 
 
 def _item(value):
-    _check(type(value) is str and value in ITEMS)
+    _check(type(value) is str and value in product_scope.ITEMS)
     return value
 
 
@@ -29,7 +29,7 @@ def _items(values):
     return items
 
 
-def _scope(customer):
+def _scope(customer, details):
     """Match each sold item to exactly one line and one role."""
     lines, owner = {}, {}
     _check(type(customer['lines']) is list)
@@ -37,8 +37,8 @@ def _scope(customer):
         _fields(line, 'id price period includes')
         code = _item(line['id'])
         _check(is_version(line['price']) and line['price'] <= 10**12)
-        _check(line['period'] in ('once', 'month'))
         included = _items(line['includes'])
+        _check(all(product_scope.valid_period(item, line['period']) for item in included | {code}))
         _check(code not in included and code not in owner and included.isdisjoint(owner))
         lines[code] = line
         owner[code] = code
@@ -51,6 +51,7 @@ def _scope(customer):
     _check(supplied.isdisjoint(declined) and (supplied | declined).isdisjoint(owner))
     _check(main in lines and main not in requested and requested <= owner.keys())
     explicit = requested | {main}
+    _check(product_scope.valid_details(details, explicit))
     _check(len(options) <= 2 and options <= lines.keys() and options.isdisjoint(explicit))
     _check(customer['kind'] != 'selected' or not options)
     _check(all(owner[code] in explicit for code in requested))
@@ -64,6 +65,10 @@ def _scope(customer):
         _check(child in owner and owner[child] in (child, owner[parent]))
         parents[child] = parent
     _check(lines.keys() <= explicit | options | parents.keys())
+    if product_scope.multiple_readers(details):
+        bundled = ('rights' not in lines and 'rights' not in parents
+                   and owner.get('rights') == owner['guide'])
+        _check(parents.get('rights') == 'guide' or bundled)
     return lines, owner, parents
 
 
@@ -146,12 +151,26 @@ def _conditions(words, terms):
         yield words['renewal']
 
 
-def _draft(words, customer, lines, owner, parents):
+def _description(words, code, details):
+    scope = words['products'][code][1]
+    if code == 'shop':
+        if code not in details:
+            return scope.format(words['shop_limit'])
+        shop = details[code]
+        language = words['languages'][shop['language']]
+        return scope.format(words['shop_size'].format(language, shop['styles']))
+    if code == 'guide' and code in details:
+        readers = details[code]['readers']
+        return words['guide_one' if readers == 1 else 'guide_many'].format(readers)
+    return scope
+
+
+def _draft(words, customer, lines, owner, parents, details):
     products = words['products']
     selected = customer['kind'] == 'selected'
 
     def describe(code):
-        name, scope = products[code]
+        name = products[code][0]
         if code in lines:
             line = lines[code]
             price = _amount(words, {line['period']: line['price']})
@@ -159,8 +178,10 @@ def _draft(words, customer, lines, owner, parents):
         else:
             role = 'included_request' if code in customer['requested'] else 'included'
             yield f"{words[role]} · {name}"
-        yield scope
-        if code in parents:
+        yield _description(words, code, details)
+        if code == 'rights' and (parents.get(code) == 'guide' or product_scope.multiple_readers(details)):
+            yield words['guide_requirement']
+        elif code in parents:
             yield words['required'].format(products[parents[code]][0])
 
     def bundle(code):
@@ -224,17 +245,17 @@ def _draft(words, customer, lines, owner, parents):
         yield words['excluded'].format(words['media-spend'])
 
 
-def render(customer, language):
-    """Return a version 1 draft or None. Rewrites and private fields cannot enter."""
+def render(customer, language, *, details=None):
+    """Return a checked draft or None. Only explicit products can carry details."""
     try:
-        _check(type(language) is str and language in WORDS)
+        _check(type(language) is str and language in product_scope.LANGUAGES)
         _fields(customer, _PUBLIC)
         _check(customer['kind'] in ('price', 'offer', 'selected'))
         _check(customer['currency'] == 'EUR' and customer['tax_basis'] == 'net_excluding_tax')
-        lines, owner, parents = _scope(customer)
+        lines, owner, parents = _scope(customer, details)
         _verify_totals(customer, lines)
         _verify_terms(customer, owner)
         _verify_proof(customer['proof'], lines)
-        return '\n'.join(_draft(WORDS[language], customer, lines, owner, parents))
+        return '\n'.join(_draft(WORDS[language], customer, lines, owner, parents, details or {}))
     except (ValueError, KeyError, TypeError):
         return None

@@ -3,6 +3,7 @@ from contextlib import contextmanager
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 import unittest
 
@@ -12,6 +13,42 @@ DAY = '2026-12-18'
 UNTIL = '2026-12-23'
 MONTHLY = 'monthly-cancel-before-renewal'
 PUBLIC = {'rehearsal': True, 'sendable': False, 'effects': 0}
+LANGUAGES = ('en', 'tr', 'de', 'fr', 'es', 'ar')
+
+# Buyer-facing labels and billing units, independent of the renderer's resources.
+LABELS = {
+    'site': ('Company website', 'Kurumsal web sitesi', 'Unternehmenswebsite',
+             'Site d’entreprise', 'Sitio web de empresa', 'موقع الشركة'),
+    'shop': ('Online shop', 'İnternet mağazası', 'Onlineshop',
+             'Boutique en ligne', 'Tienda en línea', 'المتجر الإلكتروني'),
+    'booking': ('Booking website', 'Randevu sitesi', 'Website zur Terminbuchung',
+                'Site de prise de rendez-vous', 'Sitio web de reservas', 'موقع حجز المواعيد'),
+    'photos': ('Product photos', 'Ürün fotoğrafları', 'Produktfotos',
+               'Photos de produits', 'Fotos de producto', 'صور المنتجات'),
+    'film': ('Product film', 'Ürün filmi', 'Produktfilm',
+             'Film produit', 'Vídeo de producto', 'فيديو المنتج'),
+    'ads': ('Campaign management', 'Reklam yönetimi', 'Kampagnenbetreuung',
+            'Gestion de campagne', 'Gestión de campaña', 'إدارة حملة إعلانية'),
+    'care': ('Website maintenance', 'Site bakımı', 'Websitepflege',
+             'Maintenance du site', 'Mantenimiento web', 'صيانة الموقع'),
+    'search': ('Search and content', 'Arama ve içerik', 'Suche und Redaktion',
+               'Référencement et rédaction', 'Búsquedas y contenidos', 'البحث والمحتوى'),
+    'guide': ('Digital guide', 'Dijital rehber', 'Digitaler Leitfaden',
+              'Guide numérique', 'Guía digital', 'الدليل الرقمي'),
+    'rights': ('Distribution licence', 'Dağıtım lisansı', 'Vertriebslizenz',
+               'Licence de diffusion', 'Licencia de distribución', 'ترخيص التوزيع'),
+    'dub': ('German narration', 'Almanca seslendirme', 'Deutsche Vertonung',
+            'Narration en allemand', 'Locución en alemán', 'تعليق صوتي بالألمانية'),
+}
+PERIODS = {
+    'once': ('once', 'tek seferlik', 'einmalig', 'en une fois', 'una sola vez', 'لمرة واحدة'),
+    'month': ('per month', 'aylık', 'monatlich', 'par mois', 'al mes', 'شهريًا'),
+}
+
+
+def billed_amount(cents, period, language):
+    unit = PERIODS[period][LANGUAGES.index(language)]
+    return rf'{cents // 100}[.,٫]{cents % 100:02d} EUR {re.escape(unit)}'
 
 
 def digest(value):
@@ -34,8 +71,9 @@ def proof(item='shop'):
 @contextmanager
 def no_pricing(*, allow_preparation=False):
     """Observe calls even where the target imported the function by name."""
+    import offer
     import portfolio
-    watched = {portfolio.worksheet.__code__}
+    watched = {portfolio.worksheet.__code__, offer.prepare.__code__}
     if not allow_preparation:
         import commercial
         watched.add(commercial.prepare.__code__)
@@ -43,7 +81,7 @@ def no_pricing(*, allow_preparation=False):
 
     def observe(frame, event, arg):
         if event == 'call' and frame.f_code in watched:
-            calls.append(frame.f_code.co_name)
+            calls.append(f"{frame.f_globals['__name__']}.{frame.f_code.co_name}")
 
     previous = sys.getprofile()
     try:
@@ -92,6 +130,11 @@ class OfficeCase(unittest.TestCase):
 
     def row(self, code):
         return next(x for x in self.directory['rows'] if x['id'] == code)
+
+    def check_billed_line(self, draft, language, item):
+        label = LABELS[item['id']][LANGUAGES.index(language)]
+        amount = billed_amount(item['price'], item['period'], language)
+        self.assertRegex(draft, rf'(?m)^{re.escape(label)} · {amount}$')
 
     def expect(self, decision, reason):
         import office

@@ -1,10 +1,14 @@
 """Checked drafts. Assert facts, not the editor's exact sentences."""
 from copy import deepcopy
+import re
 from unittest.mock import patch
 
-from office_fixtures import OfficeCase, UNTIL
+from office_fixtures import LANGUAGES, MONTHLY, OfficeCase, UNTIL, billed_amount, no_pricing
 
-LANGUAGES = ('en', 'tr', 'de', 'fr', 'es', 'ar')
+DAY_UNITS = dict(en='days', tr='gün', de='Tage', fr='jours', es='días', ar='الأيام')
+REVISION_LABELS = dict(en='Revisions included', tr='Fiyata dahil düzeltme sayısı',
+                       de='Enthaltene Korrekturen', fr='Nombre de révisions comprises',
+                       es='Número de revisiones incluidas', ar='عدد التعديلات المشمولة')
 
 
 class Draft(OfficeCase):
@@ -22,6 +26,16 @@ class Draft(OfficeCase):
                    dict(item='film', id='film-demo', kind='concept')],
             terms={k: v for k, v in self.terms.items() if k not in ('policy', 'capacity')})
 
+    def check_terms(self, draft, language, *, until, delivery, days, revisions):
+        self.assertEqual(re.findall(r'\b[0-9]{4}-[0-9]{2}-[0-9]{2}\b', draft), [until])
+        revision_label = REVISION_LABELS[language]
+        day_lines = [line for line in draft.splitlines() if DAY_UNITS[language] in line]
+        review = [line for line in day_lines if revision_label in line]
+        self.assertEqual(len(review), 1, draft)
+        self.assertEqual(re.findall('[0-9]+', review[0]), [str(days), str(revisions)])
+        self.assertTrue(review[0].endswith(f'{revision_label} · {revisions}'), review[0])
+        self.assertIn([str(delivery)], [re.findall('[0-9]+', line) for line in day_lines])
+
     def test_six_locales_exact_cents_and_terms(self):
         import phrasing
         drafts = set()
@@ -32,21 +46,35 @@ class Draft(OfficeCase):
                 self.assertEqual(self.offer, before)
                 self.assertIsInstance(draft, str)
                 self.assertIn('EUR', draft)
-                for amount in ('3100[.,٫]01', '800[.,٫]03', '420[.,٫]02', '3900[.,٫]04'):
-                    self.assertRegex(draft, amount)
+                for item in before['lines']:
+                    self.check_billed_line(draft, language, item)
+                total = billed_amount(390004, 'once', language)
+                monthly = billed_amount(42002, 'month', language)
+                self.assertRegex(draft, rf'(?m) · {total} \+ {monthly}$')
                 self.assertNotRegex(draft, r'https?://|www\.|[٠-٩]|4320[.,٫]06')
-                for term in ('demo', UNTIL, '13', '7', '2'):
-                    self.assertIn(term, draft)
+                self.assertIn('demo', draft)
+                self.check_terms(draft, language, until=UNTIL, delivery=13, days=7, revisions=2)
                 drafts.add(draft)
                 price = phrasing.render(dict(self.offer, kind='price', terms=None), language)
                 self.assertIsInstance(price, str)
                 self.assertNotIn(UNTIL, price)
                 self.assertNotIn('13', price)
+                for item in before['lines']:
+                    self.check_billed_line(price, language, item)
                 self.assertNotEqual(draft, price)
                 without_proof = phrasing.render(dict(self.offer, proof=[]), language)
                 self.assertIsInstance(without_proof, str)
                 self.assertNotEqual(draft, without_proof)
         self.assertEqual(len(drafts), len(LANGUAGES))
+
+    def test_revised_dates_and_review_terms_replace_previous_values(self):
+        import phrasing
+        self.offer['terms'].update(until='2026-12-29', delivery_days=16)
+        self.offer['terms']['standard'].update(acceptance_days=14, revisions=3)
+        for language in LANGUAGES:
+            with self.subTest(language=language):
+                self.check_terms(phrasing.render(self.offer, language), language,
+                                 until='2026-12-29', delivery=16, days=14, revisions=3)
 
     def test_english_draft_covers_real_terms(self):
         import phrasing
@@ -82,15 +110,18 @@ class Draft(OfficeCase):
 
 
 class CustomerLanguage(OfficeCase):
-    def test_all_eleven_examples_in_each_language_without_raw_titles(self):
+    def request_all(self):
         self.scope.update(requested=[x['id'] for x in self.catalog['items'] if x['id'] != 'shop'],
                           extras=False, needs=[], supplied=[], declined=[])
-        for item in self.catalog['items']:
-            item['title'] = 'PrivatePlaceholder'
-        self.bind_data()
         self.terms['standard'].update(exclusions=['external-fees', 'hosting', 'media-spend'],
                                        prerequisites=['rights-confirmed', 'scope-confirmed'],
                                        buyer_inputs=['materials', 'feedback'])
+
+    def test_all_eleven_examples_in_each_language_without_raw_titles(self):
+        self.request_all()
+        for item in self.catalog['items']:
+            item['office'] = 'PrivatePlaceholder'
+        self.bind_data()
         for language in LANGUAGES:
             with self.subTest(language=language):
                 self.bind_message(language=language)
@@ -99,6 +130,33 @@ class CustomerLanguage(OfficeCase):
                 self.assertEqual(len(customer['lines']), 11)
                 self.assertNotIn('PrivatePlaceholder', str(customer))
                 self.assertIn('EUR', customer['draft'])
+                for item in self.catalog['items']:
+                    self.assertNotIn(item['title'], str(customer))
+                    self.check_billed_line(customer['draft'], language, item)
+
+    def test_substituted_titles_cannot_authorize_the_same_offer(self):
+        self.request_all()
+        for item in self.catalog['items']:
+            item['title'] = 'PrivatePlaceholder'
+        self.bind_data()
+        for language in LANGUAGES:
+            with self.subTest(language=language), no_pricing(allow_preparation=True):
+                self.bind_message(language=language)
+                self.record['language'] = language
+                result = self.expect('hold', 'commercial_check')
+                self.assertNotIn('PrivatePlaceholder', str(result))
+
+    def test_changed_scope_or_billing_period_under_the_same_id(self):
+        contradiction = 'One language, 3 styles and no checkout'
+        for code, change in [('shop', dict(title=contradiction)),
+                             ('shop', dict(period='month')), ('ads', dict(period='once'))]:
+            with self.subTest(code=code, change=change), patch.dict(self.item(code), change):
+                # Keep the renewal rule consistent so it cannot mask period drift.
+                self.terms['renewal'] = 'none' if code == 'ads' else MONTHLY
+                self.bind_data()
+                with no_pricing(allow_preparation=True):
+                    result = self.expect('hold', 'commercial_check')
+                    self.assertNotIn(contradiction, str(result))
 
     def test_proof_and_factual_answer(self):
         offer = self.expect('offer', 'checked_facts')

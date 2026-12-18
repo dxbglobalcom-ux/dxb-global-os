@@ -74,8 +74,12 @@ def replay(record, directory, catalog):
         return conflict
     customer = original['customer']
     ref = offer_ref(record, customer)
+    terms_until = customer['terms']['until']
     published = {p['id'] for p in customer['proof']}
-    until = min([record['terms']['until']] + [p['until'] for p in record['proof'] if p['id'] in published])
+    proof_dates = {p['id']: p['until'] for p in record['proof'] if p['id'] in published}
+    draft_until = min([terms_until, *proof_dates.values()])
+    # Keep one stable choice and signature even if an illustration lapses first.
+    selection_proof = {key for key, until in proof_dates.items() if until >= terms_until}
 
     state = 'new'
     checks = 0
@@ -87,7 +91,9 @@ def replay(record, directory, catalog):
             return conflict
         if receipt is not None and event.get('receipt') != receipt:
             return conflict
-        if kind in ('checked', 'sent', 'unknown', 'followed', 'choice', 'signed') and day > until:
+        if kind in ('checked', 'sent', 'unknown', 'followed') and day > draft_until:
+            return conflict
+        if kind in ('choice', 'signed') and day > terms_until:
             return conflict
 
         if kind == 'checked':
@@ -98,10 +104,11 @@ def replay(record, directory, catalog):
             receipt = event['receipt']
             kind = 'sent' if receipt is not None else 'failed'
         elif kind == 'followed':
-            if not _due(record['follow_up'], day):
+            if not _due(event.get('window', record['follow_up']), day):
                 return conflict
         elif kind == 'choice':
-            selection = commercial.select(customer, event['items'], record['language'])
+            selection = commercial.select(customer, event['items'], record['language'],
+                                          details=record['scope'].get('details'), proof_ids=selection_proof)
             if selection is None:
                 return conflict
             selection_ref = digest([ref, receipt, sorted(event['items']), selection])
@@ -114,13 +121,13 @@ def replay(record, directory, catalog):
                 return conflict
         state = kind
 
-    current = record['as_of'] <= until
+    today = record['as_of']
+    if (state == 'checked' and today > draft_until) or (state == 'choice' and today > terms_until):
+        return dict(decision='hold', reason='expired')
     if state == 'choice':
-        if not current:
-            return conflict
         return dict(decision='selected', reason='buyer_choice', customer=selection, ref=selection_ref,
                     internal=dict(selection_ref=selection_ref, selected_totals=selection['totals']['requested']))
-    if state == 'sent' and current and _due(record['follow_up'], record['as_of']):
+    if state == 'sent' and today <= draft_until and _due(record['follow_up'], today):
         return dict(decision='follow_up', reason='useful_update')
     if state == 'assigned':
         return dict(decision='transferred', reason='assigned', internal=dict(assigned_owner=events[-1]['owner']))

@@ -5,6 +5,7 @@ import re
 import offer
 import phrasing
 import portfolio
+import product_scope
 from office_data import digest, is_code, is_day, is_version, valid_codes, valid_standard
 
 
@@ -49,15 +50,28 @@ def _request(record):
                 scope='Confirmed trial scope', extras=scope['extras'], needs=scope['needs'], exclude=excluded)
 
 
-def _local_items(request, rows, catalog, candidates):
-    """Match the worksheet's eligibility before pricing, preserving input data."""
-    items = offer.validate(request, catalog)
+def _catalog(record, request, rows, catalog):
+    """Validate the source independently of whether it prices the requested work."""
+    _source(catalog, 'source company market currency tax_basis valid_until items',
+            record['catalog_hash'], record['as_of'])
+    items = offer.validate_catalog(request, catalog)
     fields = set('id title office price cost floor period triggers includes available proof proof_kind'.split())
     for key, item in items.items():
-        row = rows[key]
-        _check(item.keys() == fields and row['seller'] == request['company'])
+        _check(item.keys() == fields and rows[key]['seller'] == request['company'])
+        # Discovery can see new products. _selection limits the whole offer to reviewed ids.
+        if key in product_scope.ITEMS:
+            _check(product_scope.valid_product(item))
         _check(0 < item['price'] <= 10**12 and valid_codes(item['includes']) and valid_codes(item['triggers']))
         _check(item['proof'] is None or is_code(item['proof']))
+        # A bundle has one billing period. Independent lines can differ.
+        _check(all(items[part]['period'] == item['period'] for part in item['includes']))
+    return items, offer.bundles(items)
+
+
+def _local_items(request, rows, items, candidates):
+    """Match the worksheet's eligibility before pricing, preserving input data."""
+    for key, item in items.items():
+        row = rows[key]
         ready = row['ready'] and request['market'] in row['markets']
         matching = key in candidates and set(item['triggers']) == set(row['tags'])
         # Distribution rights can be explicit or essential, never an upsell.
@@ -72,26 +86,36 @@ def _local_items(request, rows, catalog, candidates):
     return {key: items[key] for key in sorted(items, key=rank)}
 
 
-def _resolved(record, rows, contents, confirmed, offered):
-    """Only confirmed work can satisfy a condition, even if a guide is optional."""
+def _resolved(record, rows, contents, offered):
+    """A condition must survive every choice that retains its parent."""
     scope = record['scope']
     tags = set(scope['conditions'])
-    if 'team-rights' in scope['needs']:
+    if 'team-rights' in scope['needs'] or product_scope.multiple_readers(scope.get('details')):
         tags.add('team-rights')
     matches = {}
     for key, row in rows.items():
         if row['seller'] == record['company'] and row['ready'] and record['market'] in row['markets']:
             for tag in tags.intersection(row['tags']):
-                if tag in matches or key not in confirmed:
+                if tag in matches:
                     return False
                 matches[tag] = key
     if tags != matches.keys():
         return False
-    if 'team-rights' not in tags:
-        return True
-    return matches['team-rights'] == 'rights' and (
-        'guide' not in offered or 'rights' in contents['guide']
-        or {'id': 'rights', 'for': 'guide'} in scope['required'])
+    parents = {line['id']: line['for'] for line in scope['required']}
+    if 'team-rights' in tags and matches['team-rights'] != 'rights':
+        return False
+    if 'team-rights' in tags and 'guide' in offered:
+        # The guide is the known parent, even when requested alongside the main work.
+        confirmed = {scope['main'], *scope['requested'], *parents}
+        if not any('guide' in contents[item] for item in confirmed):
+            return False
+        if 'rights' in parents:
+            if parents['rights'] != 'guide':
+                return False
+        elif 'rights' not in contents['guide']:
+            return False
+        del matches['team-rights']
+    return set(matches.values()) <= contents[scope['main']].union(parents)
 
 
 def _selection(scope, request, items, contents):
@@ -105,12 +129,8 @@ def _selection(scope, request, items, contents):
         if line['id'] in included:
             _check(line['id'] in contents[line['for']])
     billed = [key for key, _ in chosen]
-    # A component has no separate period in the projection. Do not lose one
-    # inside a line with a different period. Independent lines can differ.
-    for key in billed:
-        _check(all(items[part]['period'] == items[key]['period'] for part in contents[key]))
     covered = set().union(*(contents[key] for key in billed))
-    _check(covered.union(request['exclude']) <= phrasing.ITEMS)
+    _check(covered.union(request['exclude']) <= product_scope.ITEMS)
     return billed, covered
 
 
@@ -138,8 +158,8 @@ def _proof(record, items, billed):
     return result
 
 
-def _render(customer, language):
-    draft = phrasing.render(customer, language)
+def _render(customer, language, details):
+    draft = phrasing.render(customer, language, details=details)
     _check(type(draft) is str and draft.strip())
     return dict(customer, draft=draft)
 
@@ -162,7 +182,7 @@ def _project(record, sheet, items, contents):
     customer = dict(scope, kind=record['intent'], currency=public['currency'], tax_basis=sheet['tax_basis'],
                     options=public['options'], lines=lines, totals=totals, option_totals=options,
                     proof=_proof(record, items, {line['id'] for line in lines}), terms=terms)
-    return _render(customer, record['language'])
+    return _render(customer, record['language'], record['scope'].get('details'))
 
 
 def _stop(decision='hold', reason='commercial_check', **internal):
@@ -176,19 +196,17 @@ def prepare(record, directory, catalog):
         scope = record['scope']
         request = _request(record)
         rows = _directory(record, directory)
-        _source(catalog, 'source company market currency tax_basis valid_until items',
-                record['catalog_hash'], record['as_of'])
+        items, contents = _catalog(record, request, rows, catalog)
         needed = {request['main'], *request['required']}
         if not needed <= rows.keys():
             return _stop('gap', 'not_in_portfolio')
         discovery = portfolio.discover(request, directory['rows'])
         _check(discovery['status'] == 'review' and needed <= set(discovery['candidates']))
-        items = _local_items(request, rows, catalog, set(discovery['candidates']))
         _check(needed <= items.keys())
-        contents = offer.bundles(items)
-        confirmed = set().union(*(contents[key] for key in needed))
+        _check(product_scope.valid_details(scope.get('details'), {scope['main'], *scope['requested']}))
+        items = _local_items(request, rows, items, set(discovery['candidates']))
         billed, all_covered = _selection(scope, request, items, contents)
-        if not _resolved(record, rows, contents, confirmed, all_covered):
+        if not _resolved(record, rows, contents, all_covered):
             return _stop('hold', 'unresolved_requirement')
 
         if scope['gap'] == 'office':
@@ -206,13 +224,14 @@ def prepare(record, directory, catalog):
         return _stop()
 
 
-def select(customer, items, language):
+def select(customer, items, language, *, details=None, proof_ids=None):
     """Keep offer order and prices, regardless of the order in the buyer's choice."""
     try:
         _check(valid_codes(items) and type(customer) is dict and customer['kind'] == 'offer')
         selected = deepcopy(customer)
         draft = selected.pop('draft')
-        _check(type(draft) is str and draft and phrasing.render(selected, language) == draft)
+        _check(product_scope.valid_details(details, {selected['main'], *selected['requested']}))
+        _check(type(draft) is str and _render(selected, language, details)['draft'] == draft)
         chosen = set(items)
         lines = [line for line in selected['lines'] if line['id'] in chosen]
         _check(len(lines) == len(chosen) and selected['main'] in chosen)
@@ -221,7 +240,9 @@ def select(customer, items, language):
             _check((line['id'] in covered) == (line['for'] in covered))
         requested = [key for key in selected['requested'] + selected['options'] if key in covered]
         required = [line for line in selected['required'] if line['for'] in covered]
-        proof = [entry for entry in selected['proof'] if entry['item'] in chosen]
+        _check(proof_ids is None or isinstance(proof_ids, (set, frozenset)))
+        proof = [entry for entry in selected['proof'] if entry['item'] in chosen
+                 and (proof_ids is None or entry['id'] in proof_ids)]
         amounts = dict(once=0, month=0)
         for line in lines:
             amounts[line['period']] += line['price']
@@ -230,6 +251,7 @@ def select(customer, items, language):
         selected.update(kind='selected', lines=lines, requested=requested, required=required,
                         options=[], proof=proof, totals=dict(requested=amounts, with_options=amounts.copy()),
                         option_totals={})
-        return _render(selected, language)
+        retained = {key: value for key, value in (details or {}).items() if key in covered}
+        return _render(selected, language, retained or None)
     except (ValueError, KeyError, TypeError, RecursionError, OverflowError):
         return None

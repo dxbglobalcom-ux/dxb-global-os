@@ -48,6 +48,8 @@ class Walkthrough(unittest.TestCase):
         record = read('store.json')
         result = self.run_office('store', record, 'offer', 'checked_facts')
         buyer = result['customer']
+        self.assertRegex(buyer['draft'], r'\b8\b')
+        self.assertIn('German', buyer['draft'])
         self.assertEqual(buyer['requested'], [])
         self.assertEqual(buyer['options'], ['film'])
         self.assertEqual(buyer['supplied'], ['photos'])
@@ -64,6 +66,8 @@ class Walkthrough(unittest.TestCase):
     def test_nine_readers_need_the_licence_even_without_extras(self):
         record = read('guide.json')
         buyer = self.run_office('guide', record, 'offer', 'checked_facts')['customer']
+        self.assertRegex(buyer['draft'], r'\b9\b')
+        self.assertIn('Required for', buyer['draft'])
         self.assertEqual(buyer['options'], [])
         self.assertEqual({line['id']: line['price'] for line in buyer['lines']},
                          {'guide': 4000, 'rights': 14000})
@@ -82,6 +86,10 @@ class Walkthrough(unittest.TestCase):
             record['as_of'] = event['day']
             record['events'].append(event)
             step = self.run_office('store', record, decision, reason)
+            if reason == 'followed':
+                self.assertEqual(event['window'], record['follow_up'])
+                record['follow_up'] = None
+                self.run_office('store', record, 'wait', 'followed')
             if decision == 'selected':
                 self.assertEqual([x['id'] for x in step['customer']['lines']], ['shop'])
                 self.assertEqual(step['internal']['selected_totals'], dict(once=310000, month=0))
@@ -96,6 +104,7 @@ class Walkthrough(unittest.TestCase):
                 self.assertNotIn('assigned_owner', step['internal'])
             if decision == 'transferred':
                 self.assertEqual(step['internal']['assigned_owner'], 'account')
+        record['as_of'] = '2027-01-03'
         record['events'].append(events[-1])
         replay = self.run_office('store', record, 'transferred', 'assigned')
         self.assertEqual(replay, step)
