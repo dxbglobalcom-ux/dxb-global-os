@@ -1,0 +1,43 @@
+[
+  {
+    "setup_ms": 86948.25,
+    "decisions": 200000,
+    "live": 40
+  },
+  {
+    "label": "slice",
+    "reads": 400134,
+    "ms": 74.158,
+    "rows": 52,
+    "hits": 9321,
+    "temp": 732
+  },
+  {
+    "label": "submission",
+    "reads": 800072,
+    "ms": 196.724,
+    "rows": 1,
+    "hits": 18233,
+    "temp": 1952
+  },
+  {
+    "authenticated_timeout_ms": 8009.58
+  },
+  {
+    "authenticated_decision_ms": 313.35
+  },
+  {
+    "label": "dispatch",
+    "reads": 400039,
+    "ms": 90.682,
+    "rows": 1,
+    "hits": 10212,
+    "temp": 976
+  },
+  {
+    "heldMs": 18139.54,
+    "drainedMs": 13743.71,
+    "healthy": 32,
+    "busy": 12
+  }
+]

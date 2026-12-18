@@ -636,6 +636,12 @@ on this job. Bind verified internal use to its version and recipient separately 
 `needs_sweep` rechecks and closes eligible jobs even after restart. 28 supplies verified inbound facts and
 41 supplies dispatch proof. Neither a receipt writer nor a worker closes a job.
 
+**27 build evidence, 2026-12-18.** The [implementation record](piece-27/evidence/IMPLEMENTATION.md)
+links the independent 0022 baseline, the 0023 catalogue, compatibility controls and clean-copy verdict.
+Test bindings `97d40b61`, product `d8c6025d`, 216 of 216 registered cases. The earlier cases passed
+after the affected fixtures were corrected. The [clean installation and anchor upgrade](piece-27/evidence/chain-proof.out)
+matched. No external delivery. The independent implementation review and its corrections remain due.
+
 **28 — what comes in: the reader's login and the inbound record.** [F-h] The reader's login class (a fifth login:
 its chain file, its liveness row, the separation line, the bench's logins step, and the stage-0 locks it moves,
 named in the SPEC), the source token bound to its company and channel, `inbound_messages`, `inbound_receive` —

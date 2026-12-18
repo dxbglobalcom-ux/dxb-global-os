@@ -1,0 +1,14 @@
+pnpm -s foundation:verify piece-27 --rev d8c6025d7d5e8944a3b0852a1496c31e2c6c231d
+exit 0
+{"setup_ms":86999.74,"decisions":200000,"live":40}
+{"label":"slice","reads":400144,"ms":85.524,"rows":52,"hits":9352,"temp":732}
+{"label":"submission","reads":800072,"ms":186.933,"rows":1,"hits":18231,"temp":1952}
+{"authenticated_timeout_ms":8009.91}
+{"authenticated_decision_ms":275.36}
+{"label":"dispatch","reads":400039,"ms":85.139,"rows":1,"hits":10218,"temp":976}
+{"heldMs":17447.97,"drainedMs":13565.579999999998,"healthy":32,"busy":12}
+Test Files  14 passed (14)
+Tests  216 passed (216)
+Duration  799.64s (transform 451ms, setup 0ms, collect 1.41s, tests 796.73s, environment 1ms, prepare 435ms)
+LOCK_GREEN piece=piece-27 lock=97d40b61551cc916f60ebfb0a48fe8181d9b197d candidate=9e0bb4cd778ce6b3c0479e39be5afd1866d597aa cases=216
+INSTANCE_ABSENT
