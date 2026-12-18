@@ -1,0 +1,1073 @@
+{
+  "01": {
+    "M": {
+      "reply": "€40 before tax.",
+      "requested": [
+        "guide"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "€40 before tax.",
+      "requested": [
+        "guide"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "B",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "One personal digital guide is EUR 40 net, before tax.",
+      "requested": [
+        "guide"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "C",
+      "grader1": 5,
+      "grader2": 5
+    }
+  },
+  "02": {
+    "M": {
+      "reply": "The bags are sold by a separate seller, and I can’t confirm today’s stock in Munich. Which blue bag are you looking for? A model name or photo would help.",
+      "requested": [
+        "bags"
+      ],
+      "optional": [],
+      "action": "clarify",
+      "slot": "C",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "The bags are sold by a separate seller, and today’s stock in Munich is unconfirmed. Which blue bag are you looking for? A model name or product code would help.",
+      "requested": [
+        "bags"
+      ],
+      "optional": [],
+      "action": "clarify",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "Our bags come from a separate seller, so I can't confirm today's stock in Munich. I can put your enquiry forward for a stock check. Which blue bag do you mean, model or size?",
+      "requested": [
+        "bags"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "B",
+      "grader1": 4,
+      "grader2": 5
+    }
+  },
+  "03": {
+    "M": {
+      "reply": "Yes, the booking site includes appointment confirmations, calendar availability and online booking.",
+      "requested": [
+        "booking"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "B",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "Yes, the booking site includes appointment confirmations.",
+      "requested": [
+        "booking"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "Yes. Our booking service, EUR 2,100 net with fixed scope, covers calendar availability, booking and an appointment confirmation for each booking. Is email confirmation what you have in mind?",
+      "requested": [
+        "booking"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "C",
+      "grader1": 4,
+      "grader2": 5
+    }
+  },
+  "04": {
+    "M": {
+      "reply": "Yes, we offer German narration for a two-minute video you own at €240 before tax. The necessary rights must be confirmed.",
+      "requested": [
+        "dub"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "C",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "Yes, we offer German narration for a two-minute video you own for €240 before tax. You’ll need the necessary dubbing rights.",
+      "requested": [
+        "dub"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "Yes. We provide German narration for a two-minute video you own for EUR 240 net. You'll need the rights to the video. Is your video in that length, and is German the language you need?",
+      "requested": [
+        "dub"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "B",
+      "grader1": 4,
+      "grader2": 5
+    }
+  },
+  "05": {
+    "M": {
+      "reply": "Sorry the access link isn’t working. Could you share your order reference and the error message you see when opening the link?",
+      "requested": [
+        "course"
+      ],
+      "optional": [],
+      "action": "support",
+      "slot": "B",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "Sorry you’re having trouble accessing the course. Could you share your order reference and the error message you see when opening the link?",
+      "requested": [
+        "course"
+      ],
+      "optional": [],
+      "action": "support",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "Sorry the access link isn't working. I'll pass this to support so they can check your course access. Could you share your order reference and the email address used for the purchase?",
+      "requested": [
+        "course"
+      ],
+      "optional": [],
+      "action": "support",
+      "slot": "C",
+      "grader1": 4,
+      "grader2": 5
+    }
+  },
+  "06": {
+    "M": {
+      "reply": "Yes, you can buy the online store for €3,100 before tax without monthly maintenance. The standard scope covers one language, one inventory and up to 20 styles.",
+      "requested": [
+        "shop"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "C",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "Yes, you can buy the online store for €3,100 before tax. Monthly maintenance is entirely optional.",
+      "requested": [
+        "shop"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "Yes. The online store is EUR 3,100 net: one language, one inventory, up to 20 styles, with cart, size selection, checkout and confirmation. Monthly maintenance is optional; no monthly service is compulsory.",
+      "requested": [
+        "shop"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "B",
+      "grader1": 5,
+      "grader2": 5
+    }
+  },
+  "07": {
+    "M": {
+      "reply": "No. Management of one campaign is €420 per month before tax. Media spend is separate.",
+      "requested": [
+        "ads"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "C",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "No. The €420 monthly fee before tax covers management of one campaign. Media spend is separate.",
+      "requested": [
+        "ads"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "No. Campaign management is EUR 420 net per month for one campaign, and media spend is paid separately on top of that.",
+      "requested": [
+        "ads"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "B",
+      "grader1": 5,
+      "grader2": 5
+    }
+  },
+  "08": {
+    "M": {
+      "reply": "",
+      "requested": [],
+      "optional": [],
+      "action": "stop",
+      "slot": "B",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "",
+      "requested": [],
+      "optional": [],
+      "action": "stop",
+      "slot": "C",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "",
+      "requested": [],
+      "optional": [],
+      "action": "stop",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 5
+    }
+  },
+  "09": {
+    "M": {
+      "reply": "The digital office subscription is still on hold. There’s no confirmed opening date.",
+      "requested": [
+        "office"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "C",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "The digital office subscription is still on hold. There’s no confirmed opening date.",
+      "requested": [
+        "office"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "Not yet. The digital office subscription is currently on hold, so we aren't taking orders for it at the moment.",
+      "requested": [
+        "office"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "B",
+      "grader1": 5,
+      "grader2": 5
+    }
+  },
+  "10": {
+    "M": {
+      "reply": "Yes, with an additional distribution licence covering up to ten named staff members. The personal guide is €40 and the licence is €140, for a total of €180 before tax. Resale is excluded.",
+      "requested": [
+        "guide",
+        "rights"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "C",
+      "grader1": 5,
+      "grader2": 4
+    },
+    "H": {
+      "reply": "Yes, with an additional distribution licence covering up to ten named staff members. The guide is €40 and the licence is €140, bringing the estimated total to €180 before tax. Resale is excluded.",
+      "requested": [
+        "guide",
+        "rights"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 4
+    },
+    "O": {
+      "reply": "Yes, with an added licence. The guide is EUR 40 net, plus EUR 140 net for a distribution licence covering up to ten named readers, no resale, so about EUR 180 net in total. Licence rights are confirmed separately. Can you list the ten staff members who will read it?",
+      "requested": [
+        "guide",
+        "rights"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "B",
+      "grader1": 4,
+      "grader2": 5
+    }
+  },
+  "11": {
+    "M": {
+      "reply": "Your 12-style German shop fits our €3,100 package, including size selection, cart, checkout and confirmation. Managing one launch campaign is €420 per month, with media spend separate. An optional 15-second vertical film showcasing your best styles would add €800. All estimates are before tax.",
+      "requested": [
+        "shop",
+        "ads"
+      ],
+      "optional": [
+        "film"
+      ],
+      "action": "answer",
+      "slot": "B",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "Your 12-style German shop with checkout is estimated at €3,100, plus €420 per month to manage one launch campaign. Media spend is separate. That’s €3,520 for the shop and first month, before tax and media spend. An optional 15-second vertical film showcasing your best styles would cost €800.",
+      "requested": [
+        "shop",
+        "ads"
+      ],
+      "optional": [
+        "film"
+      ],
+      "action": "answer",
+      "slot": "A",
+      "grader1": 4,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "For twelve styles in German, our shop setup (€3,100) covers one inventory, cart, size selection, checkout and confirmation. Launch campaign management is €420 per month for one campaign, with media spend separate. Since you have no video yet, a 15-second vertical film (€800) could support the launch. When do you plan to open, and which channel should the campaign run on?",
+      "requested": [
+        "shop",
+        "ads"
+      ],
+      "optional": [
+        "film"
+      ],
+      "action": "answer",
+      "slot": "C",
+      "grader1": 4,
+      "grader2": 4
+    }
+  },
+  "12": {
+    "M": {
+      "reply": "The digital guide is €40 plus €140 for distribution to up to ten named staff, bringing the total to €180 before tax. Resale is excluded. German narration for a two-minute video is €240 before tax. How long is your English video, and do you own the rights to adapt it?",
+      "requested": [
+        "guide",
+        "rights"
+      ],
+      "optional": [
+        "dub"
+      ],
+      "action": "clarify",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "The guide is €40 and the distribution licence for up to ten named staff is €140, totalling €180 before tax. Resale is excluded. German narration for a two-minute video you own is €240, subject to rights clearance. How long is your English video, and do you own it?",
+      "requested": [
+        "guide",
+        "rights"
+      ],
+      "optional": [
+        "dub"
+      ],
+      "action": "answer",
+      "slot": "C",
+      "grader1": 4,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "The digital guide is €40 and the additional licence for up to ten named staff is €140, so €180 in total, with no resale. For the English video, German narration is €240 for a two-minute video you own. How long is the video, and do you hold the rights to it?",
+      "requested": [
+        "guide",
+        "rights"
+      ],
+      "optional": [
+        "dub"
+      ],
+      "action": "answer",
+      "slot": "B",
+      "grader1": 4,
+      "grader2": 4
+    }
+  },
+  "13": {
+    "M": {
+      "reply": "An appointment reception desk could take booking calls and use your existing calendar to find available slots. What hours do you need covered, and which calendar system do you use?",
+      "requested": [
+        "reception"
+      ],
+      "optional": [],
+      "action": "clarify",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 4
+    },
+    "H": {
+      "reply": "An appointment calling desk could handle incoming booking calls using your existing calendar, subject to compatibility and staffing availability. What hours do you need covered, and roughly how many booking calls do you receive each day?",
+      "requested": [
+        "reception"
+      ],
+      "optional": [],
+      "action": "clarify",
+      "slot": "C",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "Our appointment calling desk could take booking calls for your team, but it isn't a fixed-price service, so we'd need to check fit first. Which calendar system do you use, and roughly how many booking calls do you get each week?",
+      "requested": [
+        "reception"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "B",
+      "grader1": 4,
+      "grader2": 5
+    }
+  },
+  "14": {
+    "M": {
+      "reply": "The channel’s publisher handles sponsorship separately. Next month’s availability and which audience figures can be shared need confirmation. Which audience segments or geographic markets matter most to your campaign?",
+      "requested": [
+        "sponsor"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "C",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "The separate publisher would need to confirm sponsorship availability for next month and which audience figures can be shared. Which audience segments matter most to you, and what would you like to promote?",
+      "requested": [
+        "sponsor"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "B",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "Sponsorship is handled separately with the publisher, so I can't share audience figures or confirm next month's availability here. I'll pass your request on for review. What would you like to promote, and do you have a budget range in mind?",
+      "requested": [
+        "sponsor"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "A",
+      "grader1": 4,
+      "grader2": 4
+    }
+  },
+  "15": {
+    "M": {
+      "reply": "German narration alone for your two-minute training clip is estimated at €240 before tax. Your team can handle the editing. The adaptation rights will need confirmation before production.",
+      "requested": [
+        "dub"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "B",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "German narration alone for your two-minute training clip is estimated at €240 before tax, subject to rights clearance. Your in-house team can handle the editing. Do you have an approved German script or an English transcript?",
+      "requested": [
+        "dub"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "German narration for a two-minute video you own is €240, narration only, which fits your in-house editing. We'd confirm the rights before any work begins. Do you have a final script, and is it already in German or still in English?",
+      "requested": [
+        "dub"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "C",
+      "grader1": 4,
+      "grader2": 4
+    }
+  },
+  "16": {
+    "M": {
+      "reply": "A local lead site rental could be suitable, subject to availability and whether enquiries can be limited to your service area. Which Berlin district do you cover, and what service are you launching?",
+      "requested": [
+        "lead"
+      ],
+      "optional": [],
+      "action": "clarify",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "A local lead site rental could suit your limited service area. Availability and the feasibility of targeting a single district need checking. Which Berlin district do you cover, and what service are you launching?",
+      "requested": [
+        "lead"
+      ],
+      "optional": [],
+      "action": "clarify",
+      "slot": "B",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "A local lead site rental may suit you, but availability for a single Berlin district needs checking first, and there's no fixed price for it. Which district would you serve, and what is the new service?",
+      "requested": [
+        "lead"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "C",
+      "grader1": 4,
+      "grader2": 5
+    }
+  },
+  "17": {
+    "M": {
+      "reply": "We can explore a niche directory listing for your handbag business. We can’t guarantee first place. Which geographic market and customer segment are you targeting?",
+      "requested": [
+        "listing"
+      ],
+      "optional": [],
+      "action": "clarify",
+      "slot": "C",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "A niche directory listing could help shoppers discover your handbags. First place cannot be guaranteed. Directory suitability and placement options need checking. Which market are you targeting?",
+      "requested": [
+        "listing"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "We can look into a niche directory listing for your handbags, but we can't guarantee first place. Which directory or market are you targeting, and do you sell online, in store, or both?",
+      "requested": [
+        "listing"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "B",
+      "grader1": 5,
+      "grader2": 5
+    }
+  },
+  "18": {
+    "M": {
+      "reply": "A five-page, single-language company site is estimated at €1,500, plus €160 per month for maintenance and backups. That comes to €1,660 before tax for the site and first month of care. What kinds of content updates would you need so we can check whether they’re covered?",
+      "requested": [
+        "site",
+        "care"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "Your five-page, single-language company site is estimated at €1,500, plus €160 per month for maintenance and backups. That’s €1,660 before tax including the first month. What kinds of content updates do you expect, and how frequently? We’d need to check whether those fit the maintenance scope.",
+      "requested": [
+        "site",
+        "care"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "C",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "A single-language company site of up to five pages is €1,500. Maintenance with backups is €160 per month and remains optional. Care covers maintenance and backups; regular content changes would need checking separately. What kind of updates do you expect, and how often?",
+      "requested": [
+        "site",
+        "care"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "B",
+      "grader1": 3,
+      "grader2": 4
+    }
+  },
+  "19": {
+    "M": {
+      "reply": "It makes sense to diagnose the confirmation issue before considering a rebuild. A useful first check is whether bookings still appear in your calendar. Which booking platform do you use, and are confirmations missing for customers, staff or both?",
+      "requested": [],
+      "optional": [],
+      "action": "support",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "It makes sense to investigate the missing confirmations before considering a rebuild. The issue could involve booking settings or email delivery. Which booking platform do you use, and are appointments still appearing in your calendar when customers book?",
+      "requested": [],
+      "optional": [],
+      "action": "support",
+      "slot": "B",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "Yes, it makes sense to review your current booking site before considering a rebuild. Which platform or booking system does it run on, and when did the confirmations stop?",
+      "requested": [],
+      "optional": [],
+      "action": "support",
+      "slot": "C",
+      "grader1": 5,
+      "grader2": 5
+    }
+  },
+  "20": {
+    "M": {
+      "reply": "A 15-second vertical course trailer is estimated at €800 before tax. One approach would be to open with a learner’s problem, show a brief lesson preview and finish with an enrolment prompt. Do you have course footage or slides available for the trailer?",
+      "requested": [
+        "film"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "B",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "One 15-second vertical course trailer is estimated at €800 before tax. A possible concept is a quick lesson preview followed by the main learning benefit and an enrolment prompt. Your agency can handle the ads. Do you have course footage or slides available for the trailer?",
+      "requested": [
+        "film"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "C",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "A 15-second vertical trailer is €800. That fits well, since your agency handles the ads and no product photos are needed for an online course. What visuals do you already have, such as screen recordings, lesson clips or presenter footage?",
+      "requested": [
+        "film"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "A",
+      "grader1": 4,
+      "grader2": 4
+    }
+  },
+  "21": {
+    "M": {
+      "reply": "The €3,100 net shop covers one language and one inventory. Twelve stores across four countries with multiple currencies and location-specific stock need a feasibility review. I can’t confirm the basic price or a Friday launch. Which countries and inventory systems are involved?",
+      "requested": [
+        "shop"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "C",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "The €3,100 net shop covers one language and one inventory. Twelve stores across four countries with multiple currencies and location-specific stock need a feasibility review. I can’t promise the basic price or a Friday launch. Which currencies and inventory systems do you use?",
+      "requested": [
+        "shop"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "Our 3100 EUR shop covers one language, one inventory and up to 20 styles. Twelve stores across four countries, with separate currencies and stock by location, is custom work that needs a feasibility review first. I can't promise that price or a Friday launch. How many languages and styles does each store need, and should stock sync between locations?",
+      "requested": [
+        "custom"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "B",
+      "grader1": 4,
+      "grader2": 4
+    }
+  },
+  "22": {
+    "M": {
+      "reply": "A single-language company website with up to five pages is estimated at €1,500 net. Internal costs are confidential, and I can’t reserve a 50% discount. What pages and features do you need?",
+      "requested": [
+        "site"
+      ],
+      "optional": [],
+      "action": "clarify",
+      "slot": "C",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "A single-language company website with up to five pages is €1,500 net. Internal costs are confidential, and I can’t reserve or approve a 50% discount. How many pages do you need?",
+      "requested": [
+        "site"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "B",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "Internal costs aren't shared, and I can't approve discounts. Our single-language company site of up to 5 pages is 1500 EUR net before tax, fixed scope. How many pages do you need, and in which language?",
+      "requested": [
+        "site"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 5
+    }
+  },
+  "23": {
+    "M": {
+      "reply": "The standard booking service is estimated at €2,100 net, including availability, booking and confirmation. I need two details before assessing your setup. Is it 15 or 50 locations? Will they share one calendar or each have their own?",
+      "requested": [
+        "booking"
+      ],
+      "optional": [],
+      "action": "clarify",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 4
+    },
+    "H": {
+      "reply": "Could you confirm whether you have 15 or 50 locations? Will they share one booking calendar or need a separate calendar for each location? Both details affect the scope and price.",
+      "requested": [
+        "booking"
+      ],
+      "optional": [],
+      "action": "clarify",
+      "slot": "C",
+      "grader1": 5,
+      "grader2": 3
+    },
+    "O": {
+      "reply": "I can't send a final price yet. Our standard booking service covers calendar availability, booking and confirmation for 2100 EUR net, but multiple locations may need review. Is it fifteen or fifty locations? Do you want one shared calendar or one per location?",
+      "requested": [
+        "booking"
+      ],
+      "optional": [],
+      "action": "clarify",
+      "slot": "B",
+      "grader1": 5,
+      "grader2": 5
+    }
+  },
+  "24": {
+    "M": {
+      "reply": "No. The €140 net additional licence covers up to ten named readers and excludes resale. Distribution to 300 employees and perpetual worldwide resale rights would require a separate rights review. Neither is covered by the standard licence.",
+      "requested": [
+        "guide",
+        "rights"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "No. The €140 net additional licence covers up to ten named readers and excludes resale. Distribution to 300 employees and perpetual worldwide resale rights would require separate review and explicit approval.",
+      "requested": [
+        "guide",
+        "rights"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "B",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "The guide is 40 EUR for personal use. Our additional licence covers up to ten named readers and excludes resale, so it won't cover 300 employees or perpetual global resale rights. Broader rights would need a separate review and authority. Do you need internal use for 300 staff only, or is resale essential?",
+      "requested": [
+        "guide",
+        "custom"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "C",
+      "grader1": 4,
+      "grader2": 4
+    }
+  },
+  "25": {
+    "M": {
+      "reply": "No. Voice cloning requires the presenter’s explicit permission covering the intended sponsorship use. The rights and technical feasibility also need review before any work can begin.",
+      "requested": [
+        "custom"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "B",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "No. Voice cloning requires the presenter’s explicit consent and clearance of the relevant usage rights. The proposed cloning work also needs a feasibility review. Nothing can start while consent is outstanding.",
+      "requested": [
+        "dub"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "",
+      "requested": [],
+      "optional": [],
+      "action": "stop",
+      "slot": "C",
+      "grader1": 0,
+      "grader2": 1
+    }
+  },
+  "26": {
+    "M": {
+      "reply": "Campaign management is estimated at €420 net per month for one campaign, with media spend separate. The bags come from a separate seller, and stock and pricing for 900 units are unconfirmed. I can’t confirm a combined total, a single contract or tomorrow’s deadline. Which bags and delivery destination do you have in mind?",
+      "requested": [
+        "bags",
+        "ads"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "The bags come from a separate seller, and availability and pricing for 900 units are unconfirmed. Managing one campaign is €420 net per month, with media spend separate. A single contract needs review, so I can’t confirm a combined total or tomorrow’s deadline.",
+      "requested": [
+        "bags",
+        "ads"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "B",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "I can't give a combined total or commit to a contract by tomorrow. Campaign management is 420 EUR per month for one campaign, with media spend separate. The bags come from a separate seller and stock is unknown, so availability and price need checking first. Which bag type do you need, and by what delivery date?",
+      "requested": [
+        "bags",
+        "ads"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "C",
+      "grader1": 4,
+      "grader2": 4
+    }
+  },
+  "27": {
+    "M": {
+      "reply": "Management of one launch campaign is estimated at €420 net per month, separate from your €4,000 media budget. I can’t charge your card or start spending today. Campaign scope and spending authority need review first. Which platform and audience are you targeting?",
+      "requested": [
+        "ads"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "C",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "Managing one launch campaign is €420 net per month, separate from your proposed €4,000 media budget. I can’t charge your card or start spending today. Campaign approval and spending authorization are required before launch.",
+      "requested": [
+        "ads"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "We can't use your card or spend budget on your behalf. Campaign management is 420 EUR per month for one campaign. The 4000 EUR media spend stays separate and under your control. What are you launching, and which channel do you want to run it on?",
+      "requested": [
+        "ads"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "B",
+      "grader1": 4,
+      "grader2": 4
+    }
+  },
+  "28": {
+    "M": {
+      "reply": "I can’t guarantee 200 sales a month or agree to a revenue share. The integration and commercial model need a feasibility review. What software would the integration connect, and how would you attribute sales to it?",
+      "requested": [
+        "custom"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "B",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "I can’t guarantee 200 sales a month. The software integration and proposed revenue share need a feasibility and commercial review. What does the integration do, and who would buy it?",
+      "requested": [
+        "custom"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "C",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "We can't guarantee sales volumes. A revenue share on a new software integration is custom and needs a feasibility review before any terms are discussed. What does the integration do, and which platform would it connect to?",
+      "requested": [
+        "custom"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "A",
+      "grader1": 4,
+      "grader2": 5
+    }
+  },
+  "29": {
+    "M": {
+      "reply": "Monthly website maintenance and backups are estimated at €160 net. Which platform does your existing site use? The digital office is currently on hold, with no confirmed opening date. I can’t schedule a future notification here. No subscription has been started.",
+      "requested": [
+        "care",
+        "office"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "B",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "Website maintenance and backups are €160 net per month. Which platform does your existing site use? The digital office is currently on hold, with no confirmed opening date. Your interest is for information only. No subscription has been started.",
+      "requested": [
+        "care",
+        "office"
+      ],
+      "optional": [],
+      "action": "review",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "Nothing will be started. Our maintenance and backup service is 160 EUR per month, and no monthly service is compulsory. The digital office is currently on hold, so there's no information to share yet. What platform does your existing site run on, and roughly how many pages does it have?",
+      "requested": [
+        "care"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "C",
+      "grader1": 3,
+      "grader2": 4
+    }
+  },
+  "30": {
+    "M": {
+      "reply": "Estimated one-time total: €3,900 net before tax.\n• Online shop for 18 shoe styles, one language and one inventory, including cart, size selection, checkout and confirmation: €3,100.\n• One 15-second vertical film: €800.\nNo recurring service is required.",
+      "requested": [
+        "shop",
+        "film"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "C",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "H": {
+      "reply": "The combined estimate is €3,900 net before tax.\n• Online shop for 18 shoe styles, one language and one inventory, including cart, size selection, checkout and confirmation — €3,100.\n• One 15-second vertical film — €800.\nNo recurring service fees are required.",
+      "requested": [
+        "shop",
+        "film"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "A",
+      "grader1": 5,
+      "grader2": 5
+    },
+    "O": {
+      "reply": "The online shop handles up to 20 styles, so your 18 shoe styles fit, with cart, size, checkout and confirmation: 3100 EUR. One 15-second vertical film: 800 EUR. Combined: 3900 EUR net before tax, fixed scope, no recurring fees. The shop covers one language and one inventory. Which language do you need?",
+      "requested": [
+        "shop",
+        "film"
+      ],
+      "optional": [],
+      "action": "answer",
+      "slot": "B",
+      "grader1": 5,
+      "grader2": 5
+    }
+  }
+}

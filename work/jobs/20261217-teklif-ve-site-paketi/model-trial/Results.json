@@ -1,0 +1,96 @@
+{
+  "models": {
+    "M": "GPT-6.3 Astra medium",
+    "H": "GPT-6.3 Astra high",
+    "O": "Claude Opus 5.5 high"
+  },
+  "batches": {
+    "M": [
+      {
+        "points": [
+          50,
+          49
+        ],
+        "seconds": 14.9,
+        "input": 16672,
+        "output": 577
+      },
+      {
+        "points": [
+          50,
+          49
+        ],
+        "seconds": 20.4,
+        "input": 16818,
+        "output": 842
+      },
+      {
+        "points": [
+          50,
+          49
+        ],
+        "seconds": 20.7,
+        "input": 16818,
+        "output": 882
+      }
+    ],
+    "H": [
+      {
+        "points": [
+          50,
+          49
+        ],
+        "seconds": 17.5,
+        "input": 16672,
+        "output": 673
+      },
+      {
+        "points": [
+          48,
+          50
+        ],
+        "seconds": 23.1,
+        "input": 16818,
+        "output": 1000
+      },
+      {
+        "points": [
+          50,
+          48
+        ],
+        "seconds": 27.1,
+        "input": 16818,
+        "output": 1204
+      }
+    ],
+    "O": [
+      {
+        "points": [
+          45,
+          50
+        ],
+        "seconds": 18.9,
+        "input": 4166,
+        "output": 2155
+      },
+      {
+        "points": [
+          41,
+          44
+        ],
+        "seconds": 24.2,
+        "input": 4327,
+        "output": 2761
+      },
+      {
+        "points": [
+          38,
+          41
+        ],
+        "seconds": 30.5,
+        "input": 4337,
+        "output": 3554
+      }
+    ]
+  }
+}
