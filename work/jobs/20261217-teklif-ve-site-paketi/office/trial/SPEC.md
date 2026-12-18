@@ -79,7 +79,7 @@ Selection ref is the digest of [offer ref, receipt, sorted selected billed ids, 
 
 ## Cases the tests must cover
 
-First run against missing code. Exercise the public seam and real CLI, without live data, and rerun after implementation and corrections.
+The [executable baseline and commands](Before.md) record the first run against missing code. Exercise the public seam and real CLI, without live data, and rerun after implementation and corrections.
 
 - All entry decisions, original and revised messages, unsupported selections, wrong scalar types, malformed or oversized input, symlinks, duplicate keys, Unicode and hostile body text, strict public output and no mutations. Verify stops and unconfirmed voice never access pricing.
 - A guide for nine readers with and without extras and omitted, wrongly placed or included rights. Requested film and campaign with extras off. Store, requested campaign and optional film, dropping a separable request and picking only one option. Totals, supplied versus declined, ranking, overlaps, stale evidence, policies and company isolation. Missing prerequisites and unsupported items. Unknown SKU versus listed but held versus malformed directory. Verify no worksheet on blocked discovery.
