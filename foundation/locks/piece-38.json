@@ -24,17 +24,20 @@
     "foundation/lock/src/whole.ts": "d9a5946eeb3f6ef31b50b5fddcb75c3cb13fcc7c",
     "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
     "foundation/tests/assembler/delivery.test.ts": "7acf0c4ac68fec431b21eb3810ac7aa9e6f3648d",
-    "foundation/tests/assembler/desk.test.ts": "e9db84a1acde41433fa6e76e802aef79974e2cd1",
+    "foundation/tests/assembler/desk.test.ts": "9b9ee55c8a29af839587cbefdf82d47a960e3309",
     "foundation/tests/assembler/desk.ts": "0d8783d41bd572066bf4e6521e77d96aef21148f",
     "foundation/tests/assembler/evidence.test.ts": "0935844ff3618064c6f63136963259aef4872bad",
     "foundation/tests/assembler/lookups.test.ts": "2f027ddf6f219ff94453eb8823f44a6f4f383f81",
     "foundation/tests/assembler/node.test.ts": "e2080fe9da2f26c7f64d76257be3e8ad504ff574",
     "foundation/tests/assembler/public.ts": "91ba3e13ec876a123e0f163c67fd6b77fa1ff41f",
     "foundation/tests/assembler/reader.test.ts": "6e082c1ada9fca586de7f3e7ede75e78aaa4aa77",
+    "foundation/tests/assembler/reading-contract.test.ts": "4af79f29d80472abdd5c61b35b1d576bd489ef2e",
+    "foundation/tests/assembler/reading-edges.test.ts": "f6a060fe68c72cb9492e8aabab39b6b02284e6ce",
     "foundation/tests/assembler/reports.test.ts": "f6afabb40d044d31e66db3e363c66d007625ec54",
+    "foundation/tests/assembler/review-labels.test.ts": "c3c0b53c6d12d96764a459c02de5fe5e65cb1f73",
     "foundation/tests/assembler/screen.ts": "4fc57dd518755d9ff46bb69ab1aaee40744d4892",
     "foundation/tests/assembler/start.test.ts": "c55c32d79dcf2f419d966bf4dda3de2749abcf37",
-    "foundation/tests/assembler/turns.test.ts": "78ec64b2f50383d5d4f4a89ecd4da39676955b2b",
+    "foundation/tests/assembler/turns.test.ts": "605220338fab032349c5a653f0645ca607aedb71",
     "foundation/tests/package.json": "beeaae77c7c47ecc84b5b3889f998f5e3b9a0711",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tsconfig.json": "bab3eb217545ff0d2b49e82746951158f235547e",
@@ -270,6 +273,108 @@
       "count": 1
     },
     {
+      "file": "foundation/tests/assembler/reading-contract.test.ts",
+      "suite": [],
+      "name": "a missing mandatory rulings reader refuses screening before reading the order",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/assembler/reading-contract.test.ts",
+      "suite": [],
+      "name": "an exact recall failure via 'SQL prefix' preserves its code and commits no history",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/assembler/reading-contract.test.ts",
+      "suite": [],
+      "name": "an exact recall failure via 'adapter code' preserves its code and commits no history",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/assembler/reading-contract.test.ts",
+      "suite": [],
+      "name": "an exact recall failure via 'outage' preserves its code and commits no history",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/assembler/reading-contract.test.ts",
+      "suite": [],
+      "name": "headlines input records identify the pin, its newer version and its standing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/assembler/reading-contract.test.ts",
+      "suite": [],
+      "name": "initial input records identify the pin, its newer version and its standing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/assembler/reading-contract.test.ts",
+      "suite": [],
+      "name": "required and optional read methods run with the service adapter as their receiver",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/assembler/reading-contract.test.ts",
+      "suite": [],
+      "name": "unused optional tools need no read method to open a work session",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/assembler/reading-edges.test.ts",
+      "suite": [],
+      "name": "a filtered verdict cannot spend the order budget or hide the prior allowance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/assembler/reading-edges.test.ts",
+      "suite": [],
+      "name": "a repeated decision is 'more' when its first heading is 'more'",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/assembler/reading-edges.test.ts",
+      "suite": [],
+      "name": "a repeated decision is 'same' when its first heading is 'full'",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/assembler/reading-edges.test.ts",
+      "suite": [],
+      "name": "an excessive batch of valid messages leaves the last successful history and turn count intact",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/assembler/reading-edges.test.ts",
+      "suite": [],
+      "name": "looking up the initial brief reads its new status while briefPage keeps the local snapshot",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/assembler/reading-edges.test.ts",
+      "suite": [],
+      "name": "reportFor preserves a visible multilingual line exactly",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/assembler/reading-edges.test.ts",
+      "suite": [],
+      "name": "reportFor refuses 'leading' U+2065 without echoing the line",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/assembler/reading-edges.test.ts",
+      "suite": [],
+      "name": "reportFor refuses 'trailing' U+2065 without echoing the line",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/assembler/reading-edges.test.ts",
+      "suite": [],
+      "name": "the advertised report line pattern excludes U+2065 at either edge",
+      "count": 1
+    },
+    {
       "file": "foundation/tests/assembler/reports.test.ts",
       "suite": [],
       "name": "authority, visibility and Unicode edges are checked against the exact packet",
@@ -279,6 +384,24 @@
       "file": "foundation/tests/assembler/reports.test.ts",
       "suite": [],
       "name": "the advertised schema and the actual report independently enforce the shape of all alternatives",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/assembler/review-labels.test.ts",
+      "suite": [],
+      "name": "a decision lookup accepts explicit page one just like the default and has no page two",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/assembler/review-labels.test.ts",
+      "suite": [],
+      "name": "the card names only the specific front version missing at birth",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/assembler/review-labels.test.ts",
+      "suite": [],
+      "name": "the order reader locates rulings in [slice] and the order in [opened]",
       "count": 1
     },
     {
@@ -361,6 +484,7 @@
     }
   ],
   "remade": [
-    "Use native strict equality for own constructor data in Vitest 3.2 and preserve the 51 cases with a changed-value control."
+    "Use native strict equality for own constructor data in Vitest 3.2 and preserve the 51 cases with a changed-value control.",
+    "Keep all 51 cases. Strengthen page, memory and desk checks and add 20 review regressions for status, lookups, screening and bounded context."
   ]
 }
