@@ -48,7 +48,12 @@ begin
     if prior.approved <> $3 or prior.decided_by <> acting or prior.words is distinct from $4 then
       raise exception 'os.action_decide: action.decided: another decision already stands' using errcode = 'OS001';
     end if;
-    if os.fn_action_status($1) = 'void' then return 'void'; end if;
+    -- Replay observes permanent loss under the existing locks. Only the sweep
+    -- or another authoritative recheck records it.
+    if prior.approved and os.fn_action_check(proposal, 'dispatch') in
+       ('void', 'version', 'check', 'choice', 'screen', 'desk', 'authority', 'job') then
+      return 'void';
+    end if;
     return answer;
   end if;
   if os.fn_action_status($1) = 'void' then return 'void'; end if;

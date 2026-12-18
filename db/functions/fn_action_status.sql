@@ -9,6 +9,13 @@ begin
   end if;
   fact := os.fn_dispatch_fact($1);
   if fact is not null then
+    -- A probe has no delivery receipt. Only its queued, unvoided request
+    -- can be settled by the receiver's confirmation alone.
+    if fact = 'sent' and exists (
+      select 1 from os.action_requests a join os.outbox o on o.request_id = a.id
+       where a.id = $1 and a.effect = 'probe' and a.class = 'autonomous'
+         and not exists (select 1 from os.action_voids v where v.request_id = a.id)
+    ) then return 'sent'; end if;
     return case when fact in ('not_sent', 'executing') then fact else 'unknown' end;
   end if;
   return (

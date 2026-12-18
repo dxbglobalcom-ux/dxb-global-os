@@ -839,20 +839,22 @@ comment on function os.fn_moved() is 'guard: bind each movement to its own event
 -- it would have collided with a reserved rule above. A compatible job
 -- must already have the complete internal graph and assignment. Never
 -- infer a profile from a type name or from the absence of a client.
-create temporary table reviewed_completion_mappings (job_id uuid, profile_id uuid) on commit drop;
-
--- reviewed completion mappings
-
 do $upgrade$
+declare
+  reviewed_mappings jsonb := '[]'::jsonb;
+  input_count bigint;
 begin
+  -- reviewed completion mappings
+
   if exists (
     with live as (
-      select * from os.jobs where status in ('received','routed','working','waiting')
+      select id from os.jobs where status in ('received','routed','working','waiting')
+    ), reviewed as (
+      select job_id, profile_id, count(*) over (partition by job_id) as copies
+        from jsonb_to_recordset(reviewed_mappings) as m(job_id uuid, profile_id uuid)
     )
-    select from live j full join pg_temp.reviewed_completion_mappings m on m.job_id = j.id
-     where j.id is null or m.profile_id is null
-  ) or exists (
-    select from pg_temp.reviewed_completion_mappings group by job_id having count(*) <> 1
+    select from live j full join reviewed m on m.job_id = j.id
+     where j.id is null or m.profile_id is null or m.copies <> 1
   ) then
     raise exception '0023: completion mapping' using errcode = 'object_not_in_prerequisite_state';
   end if;
@@ -861,7 +863,7 @@ begin
   -- birth. A matching name on a different seat or with a missing edge
   -- does not establish that the commissioned checks can be performed.
   if exists (
-    select from pg_temp.reviewed_completion_mappings m
+    select from jsonb_to_recordset(reviewed_mappings) as m(job_id uuid, profile_id uuid)
      where not exists (
        select from os.jobs j
        join os.job_births b on b.job_id = j.id
@@ -872,8 +874,6 @@ begin
        join os.parts maker on maker.job_id = j.id and maker.rule = 'program.build' and maker.kind = 'work'
        join os.parts test on test.job_id = j.id and test.rule = 'program.check' and test.kind = 'check'
        join os.parts consumer on consumer.job_id = j.id and consumer.rule = 'program.use' and consumer.kind = 'check'
-       join os.desk_entries spec on spec.job_id = j.id and spec.part_id = maker.id and spec.kind = 'spec'
-                                and spec.replaces is null
       where j.id = m.job_id and j.own and b.deal_id is null and p.trial = 'internal_program'
         and p.required_rules @> array['halal.screen','program.build','program.check','program.use']
         and p.check_rules = array['program.check']
@@ -884,6 +884,7 @@ begin
             select from os.parts t where t.job_id = j.id and t.rule = required.rule
               and t.origin = 'class' and t.mandatory and t.lane = 'seat'))
         and test.seat_role_id <> maker.seat_role_id and consumer.seat_role_id = p.seat_role_id
+        and consumer.seat_role_id not in (maker.seat_role_id, test.seat_role_id)
         and (consumer.agent_id is null or consumer.agent_id = a.id)
         and exists (select from os.part_dependencies where part_id = test.id and needs_id = maker.id)
         and exists (select from os.part_dependencies where part_id = consumer.id and needs_id = maker.id)
@@ -891,22 +892,45 @@ begin
         and exists (
           select from os.desk_entries terms where terms.job_id = j.id and terms.kind = 'terms'
             and terms.replaces is null and terms.body::jsonb ->> 'output' = p.purpose)
-        and not exists (
-          select from (values ('check', test.seat_role_id), ('use', consumer.seat_role_id)) needed(purpose, seat)
-           where (select count(*) from os.program_cases c
-                   join os.seat_role_tools g on g.tool_id = c.tool_id and g.seat_role_id = needed.seat
-                  where c.profile_id = p.id and c.purpose = needed.purpose and c.instructions = spec.body) <> 1)
      )
   ) then
     raise exception '0023: completion mapping' using errcode = 'object_not_in_prerequisite_state';
   end if;
+
+  insert into os.job_completion_terms (job_id, profile_id, company_id, job_type_id, book_id, client_id, deal_id)
+  select j.id, m.profile_id, j.company_id, j.job_type_id, j.book_id, j.client_id, b.deal_id
+    from jsonb_to_recordset(reviewed_mappings) as m(job_id uuid, profile_id uuid)
+    join os.jobs j on j.id = m.job_id join os.job_births b on b.job_id = j.id;
+
+  -- Bind only the producer's still-effective instructions, even if its
+  -- maker has finished. Count competing cases before checking grants so
+  -- a missing grant cannot turn ambiguous evidence into a unique match.
+  with effective as (
+    select t.job_id, t.profile_id, e.number, e.body, count(*) over (partition by t.job_id) as specs
+      from os.job_completion_terms t
+      join os.parts maker on maker.job_id = t.job_id and maker.rule = 'program.build'
+      join os.desk_entries e on e.job_id = t.job_id and e.part_id = maker.id and e.kind = 'spec' and not e.closes
+     where not exists (select from os.desk_entries newer where newer.job_id = e.job_id and newer.replaces = e.number)
+  ), matches as (
+    select s.job_id, s.number, c.purpose, c.id, c.tool_id,
+           count(*) over (partition by s.job_id, c.purpose) as choices
+      from effective s join os.program_cases c on c.profile_id = s.profile_id and c.instructions collate "C" = s.body
+     where s.specs = 1
+  )
+  insert into os.program_inputs (job_id, spec, purpose, case_id)
+  select m.job_id, m.number, m.purpose, m.id
+    from matches m
+    join os.parts reader on reader.job_id = m.job_id and reader.rule = 'program.' || m.purpose
+    join os.seat_role_tools g on g.seat_role_id = reader.seat_role_id and g.tool_id = m.tool_id
+   where m.choices = 1;
+  get diagnostics input_count = row_count;
+  -- Each job contributes at most one check and one use. The use case's
+  -- composite key fixes its recipient to the reviewed profile.
+  if input_count <> 2::bigint * jsonb_array_length(reviewed_mappings) then
+    raise exception '0023: completion mapping' using errcode = 'object_not_in_prerequisite_state';
+  end if;
 end
 $upgrade$;
-
-insert into os.job_completion_terms (job_id, profile_id, company_id, job_type_id, book_id, client_id, deal_id)
-select j.id, m.profile_id, j.company_id, j.job_type_id, j.book_id, j.client_id, b.deal_id
-  from pg_temp.reviewed_completion_mappings m
-  join os.jobs j on j.id = m.job_id join os.job_births b on b.job_id = j.id;
 
 -- Each fact has a single writer. Even its owner cannot revise history.
 create trigger delivery_accounts_kept before update or delete or truncate on os.delivery_accounts

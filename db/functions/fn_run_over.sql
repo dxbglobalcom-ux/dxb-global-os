@@ -72,6 +72,10 @@ begin
     raise exception 'os.fn_run_over: the job has not ended' using errcode = 'invalid_parameter_value';
   elsif worker is null and result in ('done', 'failed', 'broken') then
     result := 'withdrawn';
+  elsif result = 'done' and request is null and os.fn_dependent_held(parent, child) then
+    -- Intake can win the job lock after staging. Drain this run through
+    -- the ordinary withdrawal path before its work can gain force.
+    result := 'withdrawn';
   end if;
 
   if (result = 'done' and (gate or final_gate)) or result in ('broken', 'lost', 'outage', 'withdrawn') then

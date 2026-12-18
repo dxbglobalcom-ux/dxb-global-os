@@ -5,6 +5,7 @@ as $door$
 declare
   reviewed os.desk_reads%rowtype;
   spec_number pg_catalog.int4;
+  release_entry pg_catalog.int4;
   invalid pg_catalog.bool;
   inputs pg_catalog.text;
   decisions pg_catalog.text;
@@ -18,19 +19,21 @@ begin
      or reviewed.job_id <> proposal.job_id then return next; return; end if;
   select pg_catalog.max(e.number) into spec_number from os.desk_entries e
    where e.job_id = proposal.job_id and e.part_id = proposal.part_id and e.kind = 'spec';
+  select a.entry into release_entry from os.releases a
+   where a.request_id = proposal.id and a.job_id = proposal.job_id;
   if spec_number is null or spec_number > reviewed.desk_at or exists (
     select 1 from os.desk_entries e
      where e.job_id = proposal.job_id and e.number > reviewed.desk_at
-       and (e.kind in ('decision', 'brief', 'terms') or (e.kind = 'answer' and not exists (
-         select 1 from os.releases a where a.request_id = proposal.id and a.entry = e.number
-       )))
+       and (e.kind in ('decision', 'brief', 'terms')
+         or (e.kind = 'answer' and e.number is distinct from release_entry))
   ) then return next; return; end if;
 
-  -- Entry identity survives only until replaced. A result additionally
-  -- needs the last successful run of a part still marked done.
+  -- Only this release may replace the answer named in the reviewed spec.
+  -- A result also needs the last successful run of a part still marked done.
   select pg_catalog.bool_or(case when i.entry is not null then
              e.number is null or e.closes or exists (
                select 1 from os.desk_entries n where n.job_id = i.job_id and n.replaces = i.entry
+                 and (e.kind <> 'answer' or n.kind <> 'answer' or n.closes or n.number is distinct from release_entry)
              ) or (e.kind = 'result' and (p.status is distinct from 'done' or r.outcome is distinct from 'done'
                  or exists (select 1 from os.runs n where n.part_id = r.part_id and n.number > r.number)))
            else v.number is null or (not v.in_force and not exists (

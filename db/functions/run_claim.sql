@@ -39,19 +39,30 @@ begin
   end if;
 
   -- Which workers stand matters here. Their load matters only for the one part we take.
+  -- A pre-0023 program.use can have an unnamed immutable part. Resolve
+  -- its reviewed recipient on each snapshot, independently of activity.
+  -- An unavailable recipient must never fall back to another seat member.
   candidates := array(
     with workers as (
       select a.id, a.seat_role_id from os.agents a join os.principals s on s.agent_id = a.id
        where a.status = 'active'
     )
     select j.id from os.jobs j join os.parts p on p.job_id = j.id
+    left join lateral (
+      select r.agent_id from os.job_completion_terms t
+        join os.completion_profiles f on f.id = t.profile_id and f.trial = 'internal_program'
+        join os.principals r on r.id = f.recipient_id
+       where t.job_id = p.job_id and p.rule = 'program.use' and p.agent_id is null
+    ) recipient on true
      where p.status = 'ready' and p.request_id is null and p.lane = run_claim.lane
        and case when p.rule = 'reply.read'
            then (j.status = 'working' or (j.status = 'waiting' and j.waits_on in ('release', 'approval')))
                 and os.fn_reply_bound(p.id)
            else j.status in ('routed', 'working') and not os.fn_dependent_held(j.id, p.id) end
        and (j.book_id is null or j.book_id not in (select n.book from os.fn_needs_unmet(null) n))
-       and case when p.agent_id is not null then p.agent_id in (select w.id from workers w)
+       and case when recipient.agent_id is not null then
+                  (recipient.agent_id, p.seat_role_id) in (select w.id, w.seat_role_id from workers w)
+                when p.agent_id is not null then p.agent_id in (select w.id from workers w)
                 else p.lane <> 'seat' or p.seat_role_id in (select w.seat_role_id from workers w) end
        and not exists (
          select 1 from os.part_dependencies d join os.parts n on n.id = d.needs_id
@@ -95,8 +106,14 @@ begin
       select a.id, a.seat_role_id from os.agents a join os.principals s on s.agent_id = a.id
        where a.status = 'active'
     ), first_part as (
-      select p.id, p.agent_id, p.lane, p.seat_role_id, j.status, j.book_id
+      select p.id, coalesce(p.agent_id, recipient.agent_id) as agent_id, p.lane, p.seat_role_id, j.status, j.book_id
         from os.jobs j join os.parts p on p.job_id = j.id
+      left join lateral (
+        select r.agent_id from os.job_completion_terms t
+          join os.completion_profiles f on f.id = t.profile_id and f.trial = 'internal_program'
+          join os.principals r on r.id = f.recipient_id
+         where t.job_id = p.job_id and p.rule = 'program.use' and p.agent_id is null
+      ) recipient on true
        where j.id = candidate
          and p.status = 'ready' and p.request_id is null and p.lane = run_claim.lane
          and case when p.rule = 'reply.read'
@@ -104,7 +121,9 @@ begin
                   and os.fn_reply_bound(p.id)
              else j.status in ('routed', 'working') and not os.fn_dependent_held(j.id, p.id) end
          and (j.book_id is null or j.book_id not in (select n.book from os.fn_needs_unmet(null) n))
-         and case when p.agent_id is not null then p.agent_id in (select w.id from workers w)
+         and case when recipient.agent_id is not null then
+                    (recipient.agent_id, p.seat_role_id) in (select w.id, w.seat_role_id from workers w)
+                  when p.agent_id is not null then p.agent_id in (select w.id from workers w)
                   else p.lane <> 'seat' or p.seat_role_id in (select w.seat_role_id from workers w) end
          and not exists (
            select 1 from os.part_dependencies d join os.parts n on n.id = d.needs_id
