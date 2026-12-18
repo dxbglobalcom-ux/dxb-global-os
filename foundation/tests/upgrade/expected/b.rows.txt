@@ -1,4 +1,6 @@
 rows-format 1
+row os.action_rules {"risk": "locked", "class": "gated", "effect": "delivery", "revision": 1}
+row os.action_rules {"risk": "ordinary", "class": "autonomous", "effect": "probe", "revision": 1}
 row os.companies {"id": "00000000-0000-4000-8000-000000000101", "kind": "holding", "name": "DxB Global", "slug": "dxb-global", "currency": null, "jurisdiction": null}
 row os.liveness {"id": "engine", "kind": "process", "login": "os_engine", "failure": null, "observed": "answers", "readiness": null, "observed_at": "2026-11-28T09:00:00+00:00"}
 row os.liveness {"id": "executor", "kind": "process", "login": "os_executor", "failure": "the queue did not answer", "observed": "failed", "readiness": null, "observed_at": "2026-11-28T09:05:00+00:00"}
@@ -15,11 +17,13 @@ row os.widgets {"id": 30, "qty": 3, "code": "P-3", "kind": null, "size": 30, "gr
 row os.widgets {"id": 40, "qty": 4, "code": "P-4 one\\ntwo\\\\three\\rfour ş", "kind": "bolt", "size": 40, "grade": 3, "amount": -7.0001, "ratio4": 1.25, "ratio8": -0.000000025}
 row os.widgets {"id": 50, "qty": 5, "code": "P-5", "kind": "nut", "size": 50, "grade": 3, "amount": 0.0000, "ratio4": -0.75, "ratio8": 100}
 row os_clock.version {"bam_on": null, "cron_on": null, "flow_on": null, "version": 36}
+sequence-position os.action_requests_number_seq 1 called f ascending t
 sequence-position os.artifact_checks_number_seq 1 called f ascending t
 sequence-position os.asks_number_seq 1 called f ascending t
 sequence-position os.desk_reads_id_seq 1 called f ascending t
 sequence-position os.events_id_seq 1 called f ascending t
 sequence-position os.memory_reads_id_seq 1 called f ascending t
+sequence-position os.outbox_number_seq 1 called f ascending t
 sequence-position os.rulings_number_seq 1 called f ascending t
 sequence-position os.screenings_number_seq 1 called f ascending t
 sequence-position os.ticket_seq 110 called t ascending t

@@ -149,58 +149,25 @@ function waits(test: Step) {
     await deny(w, waiting, "job.no_such_move", w.owner);
   });
 
-  worker(test, "A5 Restoring a need leaves his question open, his answer leaves three other waits intact", async w => {
-    await version(w, [w.seat]);
-    const s = await seated(w);
-    const id = await ask(w, s);
-    await done(w, s);
-    const others = [];
-    for (const wait of ["approval", "choice", "release"] as const) {
-      const gate = wait === "release" ? null : await offer(w, wait);
-      const job = gate?.job ?? await born(w, own(w));
-      if (gate) expect(await scalar(w.engine, "run_end", gate.run, "done")).toBe("ready");
-      else await scalar(w.owner, "job_transition", job, "waiting", w.service, wait, null);
-      others.push({ job, wait, gate });
-    }
-    await revoke(w);
-    let held: string;
-    try {
-      held = await born(w, own(w));
-      await status(w, held, "waiting", "need");
-    } finally { await give(w); }
-    await resumed(w, held);
-    await move(w, "job", held, "cancelled");
-    await nothing(w);
-    await status(w, s.job, "waiting", "ruling");
-    expect(await decide(id)).toEqual({ status: 200, body: "allowed" });
-    await resumed(w, s.job);
-    await move(w, "job", s.job, "cancelled");
-    await nothing(w);
-    for (const { job, wait, gate } of others) {
-      await status(w, job, "waiting", wait);
-      if (gate) {
-        await deny(w, call("job_transition", job, "working", w.service, null, null), "job." + wait + "_open", w.owner);
-        await gate.answer();
-      }
-      await move(w, "job", job, "working");
-      await status(w, job, "working");
-    }
-  });
+  separateWaits(test);
 
-  worker(test, "A6 An owner-supplied ruling wait with no question cannot resume", async w => {
+  worker(test, "A6 A ruling wait needs a matching question in the event", async w => {
     const s = await seated(w);
-    // Construct a pre-existing, inconsistent wait with its genuine event.
-    // The status guard remains active throughout.
-    await w.owner.query("begin");
-    try {
-      const event = await scalar(w.owner, "fn_event", "job.waiting", w.service, null, null, s.job, null, null,
-        { from: "working", on: "ruling" }, false);
-      await w.owner.query("update os.jobs set status='waiting',waits_on='ruling',status_event_id=$2 where id=$1", [s.job, event]);
-      await w.owner.query("commit");
-    } finally { await w.owner.query("rollback"); }
-    await status(w, s.job, "waiting", "ruling");
-    await deny(w, call("job_transition", s.job, "working", w.service, null, null), "job.ruling_open", w.owner);
-    await nothing(w);
+    await deny(w, call("job_transition", s.job, "waiting", w.service, "ruling", null), "job.no_question", w.owner);
+    for (const extra of [{}, { subject: "order", screening: w.missing }]) {
+      await still(w, () => transaction(w.owner, async () => {
+        const event = await scalar(w.owner, "fn_event", "job.waiting", w.service, null, null, s.job, null, null,
+          { from: "working", on: "ruling", ...extra }, false);
+        expect(await rejected(w.owner, [
+          "update os.jobs set status='waiting',waits_on='ruling',status_event_id=$2 where id=$1", [s.job, event],
+        ])).toMatchObject({ code: "23001", message: "os.fn_moved: os.jobs must name the open screening and its subject" });
+      }));
+    }
+    await status(w, s.job, "working");
+    const id = await ask(w, s);
+    expect(await one(w.reader, `select e.payload from os.jobs j join os.events e on e.id=j.status_event_id
+      where j.id=$1 and e.type='job.waiting'`, [s.job]))
+      .toEqual({ payload: { from: "working", on: "ruling", subject: "order", screening: id } });
   });
 
   worker(test, "A25 One allowance and one owner-written no keep both resume paths closed", async w => {
@@ -280,5 +247,64 @@ export function decisions(test: Step) {
         });
     }
     expect(await decide(id)).toEqual({ status: 200, body: "allowed" });
+  });
+}
+
+export function separateWaits(test: Step, beforeRelease = false) {
+  const othersHeld = beforeRelease ? "three other waits intact" : "the choice wait intact";
+  worker(test, "A5 Restoring a need leaves his question open, his answer leaves " + othersHeld, async w => {
+    await version(w, [w.seat]);
+    const s = await seated(w);
+    const id = await ask(w, s);
+    await done(w, s);
+    const others = [];
+    for (const wait of (beforeRelease ? ["approval", "choice", "release"] as const : ["choice"] as const)) {
+      const gate = wait === "release" ? null : await offer(w, wait);
+      const job = gate?.job ?? await born(w, own(w));
+      if (gate) expect(await scalar(w.engine, "run_end", gate.run, "done")).toBe("ready");
+      else await scalar(w.owner, "job_transition", job, "waiting", w.service, wait, null);
+      others.push({ job, wait, gate });
+    }
+    await revoke(w);
+    let held: string;
+    try {
+      held = await born(w, own(w));
+      await status(w, held, "waiting", "need");
+    } finally { await give(w); }
+    await resumed(w, held);
+    await move(w, "job", held, "cancelled");
+    await nothing(w);
+    await status(w, s.job, "waiting", "ruling");
+    expect(await decide(id)).toEqual({ status: 200, body: "allowed" });
+    await resumed(w, s.job);
+    await move(w, "job", s.job, "cancelled");
+    await nothing(w);
+    for (const { job, wait, gate } of others) {
+      await status(w, job, "waiting", wait);
+      if (gate) {
+        await deny(w, call("job_transition", job, "working", w.service, null, null), "job." + wait + "_open", w.owner);
+        await gate.answer();
+      }
+      await move(w, "job", job, "working");
+      await status(w, job, "working");
+    }
+  });
+}
+
+export function orphanWaitAt22(test: Step) {
+  worker(test, "A6 An owner-supplied ruling wait with no question cannot resume", async w => {
+    const s = await seated(w);
+    // Construct a pre-existing, inconsistent wait with its genuine event.
+    // The status guard remains active throughout.
+    await w.owner.query("begin");
+    try {
+      const event = await scalar(w.owner, "fn_event", "job.waiting", w.service, null, null, s.job, null, null,
+        { from: "working", on: "ruling" }, false);
+      await w.owner.query("update os.jobs set status='waiting',waits_on='ruling',status_event_id=$2 where id=$1", [s.job, event]);
+      await w.owner.query("commit");
+    } finally { await w.owner.query("rollback"); }
+    await status(w, s.job, "waiting", "ruling");
+    await deny(w, call("job_transition", s.job, "working", w.service, null, null), "job.ruling_open", w.owner);
+    await nothing(w);
   });
 }

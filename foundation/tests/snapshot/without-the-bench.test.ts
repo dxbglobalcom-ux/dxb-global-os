@@ -234,7 +234,7 @@ describe("A.3 the texts carry the chains' ledger: each schema file's SHA-256, as
   const expectedLedger = (names: readonly string[]): string[] =>
     names.map((name, at) => `ledger ${at + 1} ${name} schema ${sha256(schemaFileOfTheFixture(name))} runner 1`);
 
-  it("real: the files of db/schema, by position — in the text's order of bytes, where positions 10 through 19 precede 2 and positions 20 through 22 follow it", () => {
+  it("real: the files of db/schema, by position — in the text's order of bytes, where positions 10 through 19 precede 2 and positions 20 through 23 follow it", () => {
     const names = readChain(REAL_ROOT).files.map((file) => file.name);
     expect(names).toEqual([...REAL_SCHEMA_FILES]);
     expect(ledgerLines(EXPECTED_REAL)).toEqual(sortedByBytes(expectedLedger(names)));
@@ -246,22 +246,22 @@ describe("A.3 the texts carry the chains' ledger: each schema file's SHA-256, as
     expect(passes.reference?.map((file) => file.name)).toEqual([...REAL_REFERENCE_FILES]);
   });
 
-  it("fixture: the real twenty-two, then the fixture's own — in the text's order of bytes, where positions 10 through 19 precede 2 and positions 20 through 24 follow it", () => {
+  it("fixture: the real twenty-three, then the fixture's own — in the text's order of bytes, where positions 10 through 19 precede 2 and positions 20 through 25 follow it", () => {
     expect(ledgerLines(EXPECTED_FIXTURE)).toEqual(sortedByBytes(expectedLedger([...REAL_SCHEMA_FILES, ...FIXTURE_SCHEMA_FILES])));
   });
 
-  it("the fixture chain, assembled, reads with no offence: its schema files, its function files — its own three and the real chain's seven it carries (two doors and five guards) — and its reference files — its own and the real chain's five it carries", () => {
+  it("the fixture chain, assembled, reads with no offence: its schema files, its function files — its own three and the real chain's ten it carries (two doors and eight guards) — and its reference files — its own and the real chain's six it carries", () => {
     const root = fixtureRoot();
     const chain = readChain(root);
     expect(chain.offences).toEqual([]);
     expect(chain.files.map((file) => file.name)).toEqual([...REAL_SCHEMA_FILES, ...FIXTURE_SCHEMA_FILES]);
     const passes = readPasses(root);
     expect(passes.offences).toEqual([]);
-    expect(passes.functions?.map((file) => file.name)).toEqual(["count_widgets.sql", "fn_actor.sql", "fn_book_signed.sql", "fn_fixed.sql", "fn_is_ceo.sql", "fn_keep.sql", "fn_moved.sql", "fn_ruling_signed.sql", "next_ticket.sql", "widgets_touch.sql"]);
-    // The real chain's seven are its own bytes, read from db/functions at run time — no copy stands in the repository.
+    expect(passes.functions?.map((file) => file.name)).toEqual(["count_widgets.sql", "fn_action_previous.sql", "fn_actor.sql", "fn_book_signed.sql", "fn_delivery_outcome.sql", "fn_fixed.sql", "fn_is_ceo.sql", "fn_keep.sql", "fn_moved.sql", "fn_route_generation.sql", "fn_ruling_signed.sql", "next_ticket.sql", "widgets_touch.sql"]);
+    // The real chain's ten are its own bytes, read from db/functions at run time — no copy stands in the repository.
     for (const name of REAL_FUNCTION_FILES) expect(readFileSync(join(root, "functions", name)).equals(readFileSync(join(REAL_ROOT, "functions", name))), name).toBe(true);
-    expect(passes.reference?.map((file) => file.name)).toEqual(["channel_kinds.json", "event_types.json", "kinds.json", "memory_kinds.json", "platforms.json", "relationship_kinds.json"]);
-    // The real chain's five are its own bytes too, read from db/reference at run time.
+    expect(passes.reference?.map((file) => file.name)).toEqual(["action_handlers.json", "channel_kinds.json", "event_types.json", "kinds.json", "memory_kinds.json", "platforms.json", "relationship_kinds.json"]);
+    // The real chain's six are its own bytes too, read from db/reference at run time.
     for (const name of REAL_REFERENCE_FILES) expect(readFileSync(join(root, "reference", name)).equals(readFileSync(join(REAL_ROOT, "reference", name))), name).toBe(true);
   });
 });

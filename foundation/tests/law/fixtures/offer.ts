@@ -17,14 +17,22 @@ async function commission(w: Work, job: string) {
   const { party } = await one(w.reader, "select party_id as party from os.clients where id=$1", [w.client]);
   const [deal, person, right, mail, route, source] = Array.from({ length: 6 }, w.id);
   const scope = { company_id: w.company, client_id: w.client, job_type_id: w.type };
+  const buyer = { ...contact(person, party, "Buyer", "buyer@example.test") };
+  const mailbox = { ...channel(mail, "mail", w.id() + "@example.test", "mailbox", { company: w.company }) };
+  // The pinned 0022 fixture predates route generations. Do not send a
+  // column from the later chain to that historical installer.
+  if (!w.outward) {
+    delete buyer.route_generation;
+    delete mailbox.route_generation;
+  }
   const rows = [
     insert("deals", { ...scope, id: deal, output: "Vora", done: "Luma", measure: "Quen", value_tier: "normal", signed_at: JAN }),
     insert("job_births", { ...scope, job_id: job, came_through: "ceo", giver_id: w.giver, deal_id: deal, turn: 1,
       source_key: w.id(), said_at: JAN, born_at: JAN }),
-    insert("contacts", contact(person, party, "Buyer", "buyer@example.test")),
+    insert("contacts", buyer),
     insert("principals", { id: w.id(), kind: "external", contact_id: person }),
     insert("contact_authorities", authority(right, person, w.client, party, JAN)),
-    insert("channels", channel(mail, "mail", w.id() + "@example.test", "mailbox", { company: w.company })),
+    insert("channels", mailbox),
     insert("channel_uses", use(route, mail, w.company, "own", null, "owner", JAN)),
     insert("message_sources", { id: source, channel_id: mail, name: "account" }),
   ];
@@ -74,7 +82,8 @@ export async function checkWait(w: Work, before: RecordOfWork, { job, part, run,
     events: [...before.events,
       { ...common, id: asked.id, type: kind === "ruling" ? "screen.asked" : kind + ".asked",
         part_id: part, payload: kind === "ruling" ? { screening: id, rulings: 0 } : { ask: id } },
-      { ...common, id: held.id, type: "job.waiting", part_id: null, payload: { from: "working", on: kind } }],
+      { ...common, id: held.id, type: "job.waiting", part_id: null, payload: { from: "working", on: kind,
+          ...(kind === "ruling" && w.outward ? { screening: id, subject: "order" } : {}) } }],
   });
 }
 
@@ -90,6 +99,14 @@ export async function question(w: Work, job: string, kind: "choice" | "approval"
   const gate = await part(w, job, { origin: "class", rule: choice ? "ceo.choice" : "client.approval", agent_id: w.agent });
   await reachPart(w, gate, "working");
   const { run, actor } = await current(w, gate);
+  if (w.outward) {
+    // A gate alone no longer authorizes its worker to speak for the owner.
+    const before = await read(w);
+    await expect(engine(c => scalar(c, "artifact_ask", run, kind, "First delivery", offered)))
+      .rejects.toMatchObject({ code: "OS001", message: expect.stringMatching(/^os.artifact_ask: ask.no_gate:/) });
+    expect(await read(w)).toEqual(before);
+    expect((await w.owner.query("update os.jobs set owner_id=$1 where id=$2 and owner_id=$3", [actor, job, w.holder])).rowCount).toBe(1);
+  }
   const before = await read(w);
   const ask = await engine(c => scalar(c, "artifact_ask", run, kind, "First delivery", offered));
   await checkWait(w, before, { job, part: gate, run, actor, kind, id: ask });

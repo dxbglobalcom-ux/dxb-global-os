@@ -11,7 +11,7 @@ import { signIn } from "../memory/fixtures/doors.ts";
 import { COMMAND_MS } from "../roles/fixtures/the-run.ts";
 import { one, scalar } from "../runs/fixtures/stage.ts";
 import { instanceAt } from "./fixtures/before-memory.ts";
-import { deliverArtifacts } from "./fixtures/the-upgrade.ts";
+import { deliverArtifacts, deliverOutward } from "./fixtures/the-upgrade.ts";
 
 async function commission(w: Scene) {
   const job = await born(w, { ...mail(w), headline: "G", words: "Begin" });
@@ -50,4 +50,6 @@ describe("piece 26 — versions over a live desk at file 21", () => {
 
   step("M A new client order after 0022 receives its own card and both first specs", COMMAND_MS,
     () => scene(async w => { await commission(w); }));
+
+  step("M After both jobs end, 0023 preserves all history and the final catalogue", 3 * COMMAND_MS, deliverOutward);
 });

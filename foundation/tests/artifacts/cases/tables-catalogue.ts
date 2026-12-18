@@ -53,20 +53,29 @@ const keys: Record<string, string[]> = {
   runs: ["UNIQUE (id, job_id)"], job_births: ["UNIQUE (job_id, deal_id)"],
 };
 
+const additional: Record<string, string[]> = {
+  asks: ["UNIQUE (sending)", "asks_answer_key UNIQUE (id, job_id, part_id, sending)",
+    "asks_reply_key UNIQUE (id, job_id, sending)",
+    "asks_sending_fkey (sending, job_id, part_id) REFERENCES os.delivery_receipts(request_id, job_id, part_id)"],
+  approvals: ["approvals_correction_key UNIQUE (ask_id, job_id, artifact, deal_id)",
+    "approvals_completion_key UNIQUE (ask_id, job_id, approved)"],
+};
+
 export async function keyNames(w: Scene, table: string) {
   await w.reader.query("set search_path = pg_catalog, pg_temp");
   const { rows } = await w.reader.query(`select conname,contype,convalidated,confdeltype,
     pg_get_constraintdef(oid) def from pg_constraint where conrelid=$1::regclass and contype in ('f','p','u')`,
   ["os." + table]);
+  const expected = [...keys[table], ...(w.outward ? additional[table] ?? [] : [])];
   const names = new Map<string, string>();
   for (const r of rows) {
     const def = r.def.replaceAll('"', "").replace(/^FOREIGN KEY /, "").split(/ ON | DEFERRABLE/)[0];
-    if (!keys[table].some(k => k === def || k === r.conname + " " + def)) continue;
+    if (!expected.some(k => k === def || k === r.conname + " " + def)) continue;
     expect(r.convalidated, r.conname).toBe(true);
     if (r.contype === "f") expect(r.confdeltype, r.conname).toBe("r");
     names.set(def.split(" REFERENCES")[0], r.conname);
   }
-  expect(names.size, table + ": " + rows.map(r => r.conname + " " + r.def).join(", ")).toBe(keys[table].length);
+  expect(names.size, table + ": " + rows.map(r => r.conname + " " + r.def).join(", ")).toBe(expected.length);
   return names;
 }
 
@@ -132,6 +141,7 @@ export function checks(test: Step) {
   check(test, "T No new check answers unknown for any subset of nullable columns", async w => {
     for (const table of [...tables, ...changed]) {
       const fields = { ...axes[table] };
+      if (table === "asks") fields.sending = [null, w.missing];
       if (table === "tool_calls") fields.job_id = [null, w.missing];
       let grid: object[] = [{}];
       for (const [name, values] of Object.entries(fields)) {

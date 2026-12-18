@@ -69,8 +69,8 @@ async function standingInTheCoveredSchemas(client: Client): Promise<{ ledger: st
 }
 
 export function clean(step: Step): void {
-  step("B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=22 standing=22 functions=62 reference=5; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL", 3 * COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up"], COMMAND_MS), "CHAIN_GREEN applied=22 standing=22 functions=62 reference=5", 0);
+  step("B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=23 standing=23 functions=106 reference=6; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL", 3 * COMMAND_MS, async () => {
+    expectChainSaid(await chainCommand(["up"], COMMAND_MS), "CHAIN_GREEN applied=23 standing=23 functions=106 reference=6", 0);
     await expectEqual(EXPECTED_REAL, linesOf(EXPECTED_REAL));
   });
 

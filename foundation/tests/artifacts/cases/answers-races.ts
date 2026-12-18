@@ -8,6 +8,7 @@ import { check, refusal, rejected, rpc, still, watch } from "../fixtures/world.t
 import {
   approval, give, message, neighbour, pick, question, refused, verdict, type His, type Question,
 } from "../fixtures/answers.ts";
+import { sentReply } from "../fixtures/confirmed.ts";
 import { checkOrder, hold, pair, singleEffect, type End, type Lock } from "../fixtures/answers-locks.ts";
 
 async function rebind(w: Scene, seat: Question, door: His, at: Lock, end: End) {
@@ -114,8 +115,7 @@ function clientLocks(test: Step) {
     const table = field === "authority" ? "contact_authorities" : "channel_uses";
     const rule = field === "authority" ? "approval.not_authorised" : "approval.channel_not_theirs";
     check(test, "K9 Recheck after the observed wait / " + [field, at, end].join(" "), async w => {
-      const seat = await question(w, "approval");
-      const q = message(w, seat.id);
+      const { seat, q } = await sentReply(w);
       await asOwner(async rival => {
         const holder = await hold(w, seat, at);
         const act = () => meet(w, w.owner, rival, end,
@@ -137,8 +137,8 @@ function clientRaces(test: Step) {
     for (const mode of ["repeat", "change", "second", "other source"]) {
       const label = [yes ? "yes" : "no", mode, end].join(" ");
       check(test, "K10 Two messages for one question / " + label, async w => {
-        const seat = await question(w, "approval");
-        const q = { ...message(w, seat.id), words: "Zelu", approved: yes };
+        const { seat, q: original } = await sentReply(w);
+        const q = { ...original, words: "Zelu", approved: yes };
         const other = mode === "repeat" ? q : {
           ...q, approved: !yes, words: "Vox", digest: "dc".repeat(32),
           source: mode === "other source" ? await source(w, w.channel, w.party) : q.source,
@@ -187,6 +187,12 @@ function acrossJobs(test: Step) {
         .toEqual({ job_id: winner.job, number: String(n) });
     });
 
+  }
+}
+
+export function crossClientAt22(test: Step) {
+  for (const end of endings) for (const reverse of [true, false]) {
+    const label = [reverse ? "right" : "left", end].join(" ");
     check(test, "K12 One message key across two clients / " + label, async w => {
       const other = await neighbour(w);
       const a = await question(w, "approval");

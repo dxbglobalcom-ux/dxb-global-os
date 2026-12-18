@@ -25,7 +25,7 @@ export const SCHEMAS: readonly Schema[] = [
 /**
  * A relation of the three schemas: its name as a statement spells it, its bare name as the server's refusals name it,
  * the word those refusals and the readings of a role's reach use, its kind as pg_class says it (`r` table, `p`
- * partitioned table, `v` view, `S` sequence — the identities of events, desk reads, memory reads, rulings, screenings, artifact checks, questions and verdicts), the column an UPDATE
+ * partitioned table, `v` view, `S` sequence — the identities of events, desk reads, memory reads, rulings, screenings, artifact checks, questions, verdicts, requests and outbox items), the column an UPDATE
  * form names, and its owner.
  */
 export type Relation = { name: string; schema: string; bare: string; word: "table" | "view" | "sequence"; kind: "r" | "p" | "v" | "S"; column: string; owner: Owner };
@@ -35,16 +35,22 @@ const ofOs = (bare: string, kind: Relation["kind"], column: string): Relation =>
 const ofTheClock = (bare: string, kind: "r" | "p", column: string): Relation => ({ name: `os_clock.${bare}`, schema: "os_clock", bare, word: "table", kind, column, owner: "os_owner" });
 
 /**
- * The seventy-nine relations (real.snapshot.txt, `relation` lines), in the text's order of bytes: os — 59 tables (piece 17
+ * The 103 relations (real.snapshot.txt, `relation` lines), in the text's order of bytes: os — 81 tables (piece 17
  * brought twelve: nine of the holding's shape and three vocabularies; piece 18 ten: who works, the menu and the register;
  * piece 19 three: the catalogue of event types, the log of events and its alerts; piece 20 three: jobs, parts and
  * dependencies; piece 21 four for the engine and its runs; piece 22 three for the desk; piece 23 five for memory;
- * piece 24 five for birth; piece 25 five for screening; piece 26 seven for versions and answers),
- * 1 view and 8 sequences.
+ * piece 24 five for birth; piece 25 five for screening; piece 26 seven for versions and answers;
+ * piece 27 twenty-two for deliveries, corrections and completion),
+ * 1 view and 10 sequences.
  * os_chain holds the ledger and os_clock has 8 tables and 2 partitioned tables. The column is `id` where a table
  * has one, else the first column of its key. A sequence's column is `last_value`.
  */
 export const RELATIONS: readonly Relation[] = [
+  ofOs("action_handlers", "r", "slug"),
+  ofOs("action_requests", "r", "id"),
+  ofOs("action_requests_number_seq", "S", "last_value"),
+  ofOs("action_rules", "r", "effect"),
+  ofOs("action_voids", "r", "request_id"),
   ofOs("agents", "r", "id"),
   ofOs("alerts", "r", "id"),
   ofOs("approvals", "r", "ask_id"),
@@ -61,11 +67,19 @@ export const RELATIONS: readonly Relation[] = [
   ofOs("channels", "r", "id"),
   ofOs("choices", "r", "ask_id"),
   ofOs("clients", "r", "id"),
+  ofOs("commission_terms", "r", "deal_id"),
   ofOs("companies", "r", "id"),
   ofOs("company_legal_homes", "r", "company_id"),
+  ofOs("completion_profiles", "r", "id"),
   ofOs("contact_authorities", "r", "id"),
   ofOs("contacts", "r", "id"),
+  ofOs("correction_inputs", "r", "job_id"),
+  ofOs("correction_returns", "r", "correction_id"),
   ofOs("deals", "r", "id"),
+  ofOs("delivery_accounts", "r", "company_id"),
+  ofOs("delivery_faults", "r", "run_id"),
+  ofOs("delivery_reads", "r", "run_id"),
+  ofOs("delivery_receipts", "r", "request_id"),
   ofOs("departments", "r", "id"),
   ofOs("desk_entries", "r", "job_id"),
   ofOs("desk_inputs", "r", "job_id"),
@@ -76,6 +90,9 @@ export const RELATIONS: readonly Relation[] = [
   ofOs("events", "r", "id"),
   ofOs("events_id_seq", "S", "last_value"),
   ofOs("job_births", "r", "job_id"),
+  ofOs("job_completion_terms", "r", "job_id"),
+  ofOs("job_completions", "r", "job_id"),
+  ofOs("job_corrections", "r", "id"),
   ofOs("job_type_part_needs", "r", "job_type_id"),
   ofOs("job_type_parts", "r", "job_type_id"),
   ofOs("job_types", "r", "id"),
@@ -90,14 +107,22 @@ export const RELATIONS: readonly Relation[] = [
   ofOs("message_sources", "r", "id"),
   ofOs("model_makers", "r", "id"),
   ofOs("models", "r", "id"),
+  ofOs("outbox", "r", "request_id"),
+  ofOs("outbox_number_seq", "S", "last_value"),
   ofOs("part_dependencies", "r", "part_id"),
   ofOs("parties", "r", "id"),
   ofOs("parts", "r", "id"),
   ofOs("platforms", "r", "slug"),
   ofOs("principals", "r", "id"),
+  ofOs("program_cases", "r", "id"),
+  ofOs("program_executions", "r", "call_id"),
+  ofOs("program_inputs", "r", "job_id"),
   ofOs("realtime_messages", "v", "id"),
   ofOs("relationship_kinds", "r", "slug"),
   ofOs("relationships", "r", "id"),
+  ofOs("releases", "r", "request_id"),
+  ofOs("reply_dispositions", "r", "source_id"),
+  ofOs("reply_holds", "r", "source_id"),
   ofOs("ruling_terms", "r", "ruling_id"),
   ofOs("rulings", "r", "id"),
   ofOs("rulings_number_seq", "S", "last_value"),
@@ -173,7 +198,7 @@ export const ITEMS_IN_THE_THREE: readonly string[] = [
   ...RELATIONS.map((relation) => `${cellOf(relation)} ${relation.name} SELECT to ${AUDITOR} by ${relation.owner} grantable=false`),
 ].sort();
 
-/** Every dependency of the cluster on the auditor (pg_shdepend): an ACL entry on each of these seventy-two, in this database, and nothing else — no owner's, no policy's, no other database's. */
+/** Every dependency of the cluster on the auditor (pg_shdepend): an ACL entry on each schema and relation, in this database, and nothing else — no owner's, no policy's, no other database's. */
 export const ITS_SHARED_DEPENDENCIES: readonly string[] = [
   ...SCHEMAS.map((schema) => `a schema ${schema.name}`),
   ...RELATIONS.map((relation) => `a ${relation.word} ${relation.name}`),

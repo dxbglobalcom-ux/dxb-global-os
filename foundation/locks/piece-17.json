@@ -53,6 +53,7 @@
     "foundation/tests/fixed/fixtures/reading-the-catalogue.ts": "41252cc9b5fc98d68090ebeb7e191f031929e6c4",
     "foundation/tests/fixed/fixtures/the-guards-road.ts": "eeb74ede2d7058c629d72e90de279a7a48b373ed",
     "foundation/tests/fixed/fixtures/the-root.ts": "f4dfafb970a08ea62920a158c77d0f519490e5af",
+    "foundation/tests/liveness/fixtures/house-form.ts": "c39ab737eb7ec6a5cf42d5240bef8c5a4b58c329",
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
     "foundation/tests/package.json": "beeaae77c7c47ecc84b5b3889f998f5e3b9a0711",
@@ -66,7 +67,7 @@
     "foundation/tests/roles/fixtures/tcp-logins.ts": "dc5f5391f93b3ba8b70619b1dae6ebfe0fb0ff7c",
     "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
     "foundation/tests/roles/fixtures/the-run.ts": "365a3c6d83e4ac1b302d43ff520784a410e55132",
-    "foundation/tests/separation/expected/real.separation.txt": "27651e597da7b855176f4de8647ac6931327381b",
+    "foundation/tests/separation/expected/real.separation.txt": "e8b647136f6d821ac1a3b752a82044baa409b564",
     "foundation/tests/separation/fixtures/attempts-catalogue.ts": "c5101873e1d89412a228ea2fe90c15f6175e2682",
     "foundation/tests/separation/fixtures/attempts-cells.ts": "8e0074a29139d69404fa66ae7ee81d65185a45b3",
     "foundation/tests/separation/fixtures/attempts-classes.ts": "032db1d9ed00eaaeb739952c10c3af771ad04cbd",
@@ -91,21 +92,22 @@
     "foundation/tests/shape/cases/the-parties.ts": "abfa9fc5870c4ee912f1c8c34b3ef63dbadc4467",
     "foundation/tests/shape/cases/the-relationships.ts": "5920b5ca197265988a2c488289245a795c4b30c5",
     "foundation/tests/shape/cases/the-uses.ts": "d7be15af78e8e692f3c23d695c864292b1cf493c",
-    "foundation/tests/shape/cases/the-vocabularies.ts": "903e68da38c707d53b7fdcd4dccfd373e176e364",
+    "foundation/tests/shape/cases/the-vocabularies.ts": "126cdea122592a8bde5b37507310031aeacceeb3",
     "foundation/tests/shape/cases/two-companies-with-two-clients-each.ts": "44b7af3aa7b91cb60ea8aade7633e2f93dbe12ec",
     "foundation/tests/shape/cases/what-later-tables-will-point-at.ts": "85ddf0418f73d9adebef79d482238a730c95cbc2",
     "foundation/tests/shape/cases/what-stays-open-until-piece-19.ts": "9311948956a858416d88e86500f167b232cfe035",
     "foundation/tests/shape/cases/what-stays-open.ts": "be24d39d635e419ac62abe1be8788ddd6ef5827f",
     "foundation/tests/shape/fixtures/the-owners-acts.ts": "7f362e7dfa51195be6f21855b00245a56e38779a",
     "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
-    "foundation/tests/shape/fixtures/the-shape.ts": "b086471f67eb4fea79c222bb06638e2334ad909a",
+    "foundation/tests/shape/fixtures/the-shape.ts": "f549b4380c662bbec47b195c95d1afeb91056c40",
     "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts": "774773160daf1ef38dcf9110f36b71fbf926cc5d",
     "foundation/tests/shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts": "2bda516c4c53134b78c48a547e475bd74bf1b53f",
-    "foundation/tests/shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts": "02d2dc076522184d86f679bbfe516e7c5d043121",
+    "foundation/tests/shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts": "4a74ee82789d04962edb4c97dd6f491f1042fd97",
     "foundation/tests/shape/without-the-bench.test.ts": "d1d9469f5b86548d17ff5caff5b1ab6092425db2",
-    "foundation/tests/snapshot/fixtures/changes.ts": "57dc9519110afa304afd9480d755580a0ca03ee3",
+    "foundation/tests/snapshot/fixtures/changes.ts": "5cc92f33578bb8a1c7362990dd481da5bbd8f49b",
+    "foundation/tests/snapshot/fixtures/outward.ts": "1bfdf025cc181be2336c6bebe3ac4e34b9a050ec",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "27916d28a3705900fa22573e88de1e800d0b0e30",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "e684fde425cd7a3e5cd797ea69ab0894a714c043",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/upgrade/real/from.txt": "8e960a8ff70d8ee9a4fab41095a40016e9093acf",
@@ -604,7 +606,7 @@
       "suite": [
         "piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files"
       ],
-      "name": "T1.10 a failed pass leaves nothing of itself — the pass (foundation/chain/src/reference-pass.ts) writes the tables by name, each after any it references: channel_kinds, platforms, relationship_kinds; it adds to them all before it removes, and removes in the opposite order — so in a copy whose channel_kinds.json gains t1-10-7-new and whose relationship_kinds.json lacks supplier, the new channel kind is inserted before the removal of supplier is refused. The addition alone, from a copy of its own, is taken (CHAIN_GREEN applied=0 standing=22 functions=62 reference=5, t1-10-7-new there) and the root's run takes it out; then, a supplier relationship standing, the copy with both changes → the refusal at reference/relationship_kinds.json, CHAIN_RED reference-failed applied=0, exit 1 — and both tables, read after it, are db/reference's files: t1-10-7-new absent, supplier there",
+      "name": "T1.10 a failed pass leaves nothing of itself — the pass (foundation/chain/src/reference-pass.ts) writes the tables by name, each after any it references: channel_kinds, platforms, relationship_kinds; it adds to them all before it removes, and removes in the opposite order — so in a copy whose channel_kinds.json gains t1-10-7-new and whose relationship_kinds.json lacks supplier, the new channel kind is inserted before the removal of supplier is refused. The addition alone, from a copy of its own, is taken (CHAIN_GREEN applied=0 standing=23 functions=106 reference=6, t1-10-7-new there) and the root's run takes it out; then, a supplier relationship standing, the copy with both changes → the refusal at reference/relationship_kinds.json, CHAIN_RED reference-failed applied=0, exit 1 — and both tables, read after it, are db/reference's files: t1-10-7-new absent, supplier there",
       "count": 1
     },
     {
@@ -628,7 +630,7 @@
       "suite": [
         "piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files"
       ],
-      "name": "T1.10 a kind taken out of a copy of its file leaves at the next run: a copy of the root whose channel_kinds.json lacks calendar — chain up --root <copy> → CHAIN_GREEN applied=0 standing=22 functions=62 reference=5, and os.channel_kinds is the copy's file, calendar gone; the root's own run, in a finally → CHAIN_GREEN applied=0 standing=22 functions=62 reference=5, and the table is db/reference's file again, calendar back",
+      "name": "T1.10 a kind taken out of a copy of its file leaves at the next run: a copy of the root whose channel_kinds.json lacks calendar — chain up --root <copy> → CHAIN_GREEN applied=0 standing=23 functions=106 reference=6, and os.channel_kinds is the copy's file, calendar gone; the root's own run, in a finally → CHAIN_GREEN applied=0 standing=23 functions=106 reference=6, and the table is db/reference's file again, calendar back",
       "count": 1
     },
     {
@@ -652,7 +654,7 @@
       "suite": [
         "piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files"
       ],
-      "name": "T1.10 why client is held: with client taken out of a copy of relationship_kinds.json — chain up --root <copy> → CHAIN_GREEN applied=0 standing=22 functions=62 reference=5, client gone — a client relationship can no longer be written (23503 relationships_kind_fkey); the root's own run, in a finally, puts client back, and the same client relationship, with its clients row, is accepted and read back",
+      "name": "T1.10 why client is held: with client taken out of a copy of relationship_kinds.json — chain up --root <copy> → CHAIN_GREEN applied=0 standing=23 functions=106 reference=6, client gone — a client relationship can no longer be written (23503 relationships_kind_fkey); the root's own run, in a finally, puts client back, and the same client relationship, with its clients row, is accepted and read back",
       "count": 1
     },
     {
@@ -724,7 +726,7 @@
       "suite": [
         "piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files"
       ],
-      "name": "the real chain is twenty-two schema files, sixty-two function files and five vocabularies: the set-up's chain up said CHAIN_GREEN applied=22 standing=22 functions=62 reference=5",
+      "name": "the real chain is twenty-three schema files, 106 function files and six vocabularies: the set-up's chain up said CHAIN_GREEN applied=23 standing=23 functions=106 reference=6",
       "count": 1
     },
     {

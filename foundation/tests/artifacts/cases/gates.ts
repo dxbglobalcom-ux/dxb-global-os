@@ -5,7 +5,7 @@ import { plant } from "../../birth/fixtures/work.ts";
 import { write } from "../../desk/fixtures/desk.ts";
 import { resumed, status } from "../../halal/fixtures/answers.ts";
 import { call, move, one, scalar, sweep, take, tick } from "../../runs/fixtures/stage.ts";
-import { barred, fault, held, idle, instruct, kinds, lanes, met, pair, pear, respond, sentBack } from "../fixtures/decision.ts";
+import { barred, fault, held, idle, instruct, lanes, met, pair, pear, respond, sentBack } from "../fixtures/decision.ts";
 import { ask, check, deny, end, gate, make, open, opening, rules, type Kind } from "../fixtures/world.ts";
 
 async function dependents(w: Scene, job: string, part: string) {
@@ -185,11 +185,12 @@ function separate(test: Step, kind: Kind) {
     await met(w, b, 2);
     await met(w, a.part, 1);
     await end(w, run);
-    await move(w, "job", job, "delivered");
+    if (w.outward) await deny(w, call("job_transition", job, "delivered", w.actor, null, null), "job.no_completion", w.owner);
+    else await move(w, "job", job, "delivered");
   });
 }
 
-export function gates(test: Step) {
+export function gates(test: Step, kinds: readonly Kind[] = ["choice"]) {
   for (const kind of kinds) {
     fromType(test, kind);
     repeat(test, kind);
@@ -237,6 +238,9 @@ export function gates(test: Step) {
     });
   }
 
+}
+
+export function additionalGates(test: Step) {
   check(test, "A5 An internal job cannot be born with a client gate", async w => {
     await first(w, { origin: "class", rule: rules.approval, seat_role_id: w.seat, place: 3 });
     await barred(w, birth(own(w)), "fn_part_open", "part.no_client", w.owner);

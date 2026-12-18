@@ -6,7 +6,7 @@ const tail = "request uuid,kind text,part uuid,headline text,body text,replaces 
 const expected = [
   "desk_write(run uuid," + tail + ") integer",
   "fn_desk_write(job uuid,from_part uuid,run uuid,actor uuid," + tail + ") integer",
-  "desk_read(run uuid,budget integer) section text,ordinal integer,entry integer,kind text,part uuid,headline text,body text,whole boolean,place text,why text,outcome text,stands boolean,latest integer,ended boolean,left_out integer,desk_at integer,artifact integer",
+  "desk_read(run uuid,budget integer) section text,ordinal integer,entry integer,kind text,part uuid,headline text,body text,whole boolean,place text,why text,outcome text,stands boolean,latest integer,ended boolean,left_out integer,desk_at integer,artifact integer,slice_key uuid",
   "desk_headlines(run uuid,section text,after integer) ordinal integer,entry integer,kind text,part uuid,headline text,place text,why text,outcome text,stands boolean,latest integer,ended boolean,desk_at integer,artifact integer",
   "desk_open(run uuid,entry integer) kind text,part uuid,from_part uuid,outcome text,stands boolean,written_at timestamp with time zone,headline text,body text,replaces integer,replaced_by integer,closes boolean,inputs integer[],places text[],reasons text[],desk_at integer,artifacts integer[]",
 ];

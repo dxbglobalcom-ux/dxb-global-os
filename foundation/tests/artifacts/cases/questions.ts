@@ -5,7 +5,7 @@ import { give, revoke, version } from "../../birth/fixtures/work.ts";
 import { withoutWaiting } from "../../desk/fixtures/barrier.ts";
 import { beforeLooks, looks, resumed, status } from "../../halal/fixtures/answers.ts";
 import { call, move, one, scalar, take } from "../../runs/fixtures/stage.ts";
-import { barred, fault, held, idle, kinds, pair, pear, missingNumber, respond, sentBack } from "../fixtures/decision.ts";
+import { barred, fault, held, idle, pair, pear, missingNumber, respond, sentBack } from "../fixtures/decision.ts";
 import { approval, failAfter, give as approve, message, question as clientQuestion } from "../fixtures/answers.ts";
 import { foreign } from "../fixtures/versions.ts";
 import { ask, check, deny, end, gate, make, open, rejected, risky, rules, start, still, type Kind } from "../fixtures/world.ts";
@@ -36,7 +36,8 @@ function shapes(test: Step) {
     await deny(w, question(g.run), "42501", w.owner);
     await deny(w, question(g.run, [1, 2], risky), "ask.looks_secret");
     await deny(w, question(w.id(), [1, 2], risky), "ask.looks_secret");
-    await deny(w, question(g.run, [1], "One", "approval"), "ask.no_gate");
+    await deny(w, question(g.run, [1], "One", "approval"), "22023");
+    await deny(w, call("artifact_ask", g.run, "approval", "One", [1], w.id()), "ask.no_gate");
     const ids = [8, 3, 9, 4, 7, 5, 1, 10, 6, 2];
     const id = await ask(w, g.run, "choice", ids, "Ü".repeat(200));
     expect((await w.reader.query("select artifact from os.ask_versions where ask_id=$1 order by place", [id])).rows)
@@ -81,7 +82,7 @@ async function answerAlert(w: Scene, job: string, kind: Kind, payload: object) {
     .toEqual({ payload, alert: expect.any(String) });
 }
 
-function waits(test: Step) {
+export function waits(test: Step, kinds: readonly Kind[] = ["choice"]) {
   for (const kind of kinds) {
     check(test, "Q4 One wait, exact replay through both ends, unfinished work may finish / " + kind, async w => {
       const job = await pair(w);
@@ -95,7 +96,7 @@ function waits(test: Step) {
       await looks(w, job, before, 2);
       expect(await one(w.reader, "select * from os.asks where id=$1", [id])).toEqual({
         id, number: expect.any(String), job_id: job, part_id: g.part, run_id: g.run,
-        kind, about: "Choose", asked_by: w.worker, asked_at: expect.any(Date),
+        ...(w.outward ? { sending: null } : {}), kind, about: "Choose", asked_by: w.worker, asked_at: expect.any(Date),
       });
       expect((await w.reader.query("select ask_id,job_id,artifact,place::int from os.ask_versions where ask_id=$1 order by place", [id])).rows)
         .toEqual(ids.map((artifact, i) => ({ ask_id: id, artifact, job_id: job, place: i + 1 })));
@@ -111,7 +112,7 @@ function waits(test: Step) {
         expect(await still(w, () => ask(w, g.run, kind, ids))).toBe(id);
         await deny(w, question(g.run, ids, "Other", kind), "ask.already_asked");
         await deny(w, question(g.run, ids, risky, kind), "ask.looks_secret");
-        const other = kind === "choice" ? question(g.run, [2], "Choose", "approval") : question(g.run);
+        const other = kind === "choice" ? call("artifact_ask", g.run, "approval", "Choose", [2], w.id()) : question(g.run);
         await deny(w, other, "ask.already_asked");
         await deny(w, question(g.run, kind === "choice" ? [1, 2] : [1], "Choose", kind), "ask.already_asked");
       };
@@ -190,22 +191,6 @@ function waits(test: Step) {
 export function questions(test: Step) {
   shapes(test);
   waits(test);
-  check(test, "Q5b A missing tool alerts on a client no, including rollback and retry", async w => {
-    await version(w, [w.seat]);
-    const seat = await clientQuestion(w, "approval");
-    const q = { ...message(w, seat.id), approved: false, words: "Revise" };
-    await revoke(w);
-    try {
-      await failAfter(w, "alerts", () => rejected(w.owner, approval(q)));
-      expect(await approve(w, q)).toEqual(["refused"]);
-      expect(await still(w, () => approve(w, q))).toEqual(["refused"]);
-      await answerAlert(w, seat.job, "approval", { ask: seat.id, approved: false, lacking: 1 });
-      await held(w, seat.job, "approval");
-    } finally { await give(w); }
-    await resumed(w, seat.job);
-    await sentBack(w, seat.run);
-  });
-
   check(test, "Q9 A taken-back screen waits for the choice before asking again", async w => {
     const job = await pair(w);
     const g = await gate(w, job, "choice");
@@ -234,5 +219,23 @@ export function foreignQuestion(test: Step) {
     await foreign(w, part, run => withoutWaiting(w, job, async () => {
       await deny(w, question(run), "run.not_yours");
     }));
+  });
+}
+
+export function missingToolAt22(test: Step) {
+  check(test, "Q5b A missing tool alerts on a client no, including rollback and retry", async w => {
+    await version(w, [w.seat]);
+    const seat = await clientQuestion(w, "approval");
+    const q = { ...message(w, seat.id), approved: false, words: "Revise" };
+    await revoke(w);
+    try {
+      await failAfter(w, "alerts", () => rejected(w.owner, approval(q)));
+      expect(await approve(w, q)).toEqual(["refused"]);
+      expect(await still(w, () => approve(w, q))).toEqual(["refused"]);
+      await answerAlert(w, seat.job, "approval", { ask: seat.id, approved: false, lacking: 1 });
+      await held(w, seat.job, "approval");
+    } finally { await give(w); }
+    await resumed(w, seat.job);
+    await sentBack(w, seat.run);
   });
 }

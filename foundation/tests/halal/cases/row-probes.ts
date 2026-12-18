@@ -44,7 +44,7 @@ const version = (w: Scene) => ({ id: w.id(), key: w.id(), base: 0, version: 1, w
 // candidate report by hand, but its run is always an actual claim.
 async function candidate(w: Scene, ruling_at: string) {
   const work = await ready(w, undefined, { kind: "check", origin: "class", rule: "halal.screen" });
-  return { id: w.id(), answer: "asked", about: "Ziv", ruling_at, job_id: work.job, part_id: work.part,
+  return { id: w.id(), subject: "order", answer: "asked", about: "Ziv", ruling_at, job_id: work.job, part_id: work.part,
     run_id: await take(w, work.part), screened_by: w.worker, screened_at: now };
 }
 
@@ -138,7 +138,11 @@ export function probes(test: Step) {
   check(test, "T One report per run, its answer, line, quotation, reading and actor", async w => {
     const { part } = await subject(w);
     const bad = probe(w, "screenings", part);
-    await empty(w, "screenings", part, "id answer ruling_at job_id part_id run_id screened_by screened_at");
+    await empty(w, "screenings", part, "id answer ruling_at job_id part_id run_id screened_by screened_at subject");
+    for (const patch of [{ subject: "bad" }, { artifact: 1 }, { manifest_hash: "ab".repeat(32) },
+      { subject: "delivery" }, { subject: "delivery", artifact: 1 }, { subject: "delivery", manifest_hash: "ab".repeat(32) }]) {
+      await bad("_subject_check", patch);
+    }
     await bad("_actor_fkey", { screened_by: w.missing });
     await bad("_ruling_at_fkey", { ruling_at: "-1" });
     for (const answer of ["torva", "allowed"]) await bad("_answer_check", { answer });

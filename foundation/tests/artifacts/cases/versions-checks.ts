@@ -9,47 +9,6 @@ const reply = (w: Scene, run: string, passed: boolean, words: string | null, art
   scalar(w.engine, "artifact_check", run, artifact, passed, words);
 
 export function checks(test: Step) {
-  check(test, "C1 A word is bound to the run and version, even after delivery", async w => {
-    const s = await start(w);
-    await make(w, s.run, "page");
-    await make(w, s.run, "back");
-    await end(w, s.run);
-    const c = await work(w, s.job, "check", w.otherSeat);
-    const { id } = await one(w.reader, "select id from os.principals where agent_id=$1", [w.otherAgent]);
-    const ids = await beforeLooks(w);
-    const words = "ç".repeat(999) + "🌐";
-    const pass = () => reply(w, c.run, true, null);
-    const fail = () => reply(w, c.run, false, words, 2);
-    expect(await pass()).toBe("passed");
-    expect(await fail()).toBe("failed");
-    await looks(w, s.job, ids, 2);
-    const after = async () => {
-      expect(await still(w, pass)).toBe("passed");
-      expect(await still(w, fail)).toBe("failed");
-      for (const q of [judge(c.run, 1, true, "Margin"), judge(c.run, 2, false, "Line"), judge(c.run, 2, true, words)]) {
-        await deny(w, q, "check.already_said");
-      }
-      await deny(w, judge(c.run, 1, true, risky), "check.looks_secret");
-    };
-    await after();
-    await end(w, c.run);
-    await after();
-    await move(w, "job", c.job, "delivered");
-    await after();
-    const scope = { job_id: c.job, run_id: c.run, part_id: c.part };
-    expect((await w.reader.query(`select job_id,artifact,run_id,part_id,checked_by,passed,words
-      from os.artifact_checks where run_id=$1 order by number`, [c.run])).rows).toEqual([
-      { ...scope, checked_by: id, artifact: 1, passed: true, words: null },
-      { ...scope, checked_by: id, artifact: 2, passed: false, words },
-    ]);
-    expect((await w.reader.query(`select e.job_id,e.run_id,e.actor_id,e.payload,a.id as alert
-      from os.events e left join os.alerts a on a.event_id=e.id where e.run_id=$1 and e.type='artifact.checked'
-      order by e.id`, [c.run])).rows).toEqual([
-      { job_id: c.job, run_id: c.run, actor_id: id, payload: { artifact: 1, passed: true }, alert: null },
-      { job_id: c.job, run_id: c.run, actor_id: id, payload: { artifact: 2, passed: false }, alert: null },
-    ]);
-  });
-
   check(test, "C2 Shape before privacy, checker before lookup, force before maker", async w => {
     const s = await made(w);
     const c = await work(w, s.job, "check", w.otherSeat);
@@ -189,5 +148,52 @@ export function checks(test: Step) {
     expect(await make(w, fresh.run, "cover")).toBe(3);
     await end(w, fresh.run);
     expect(await reply(w, review.run, true, null, 3)).toBe("passed");
+  });
+}
+
+export function afterCheck(test: Step, beforeRelease = false) {
+  const endState = beforeRelease ? "delivery" : "cancellation";
+  check(test, "C1 A word is bound to the run and version, even after " + endState, async w => {
+    const s = await start(w);
+    await make(w, s.run, "page");
+    await make(w, s.run, "back");
+    await end(w, s.run);
+    const c = await work(w, s.job, "check", w.otherSeat);
+    const { id } = await one(w.reader, "select id from os.principals where agent_id=$1", [w.otherAgent]);
+    const ids = await beforeLooks(w);
+    const words = "ç".repeat(999) + "🌐";
+    const pass = () => reply(w, c.run, true, null);
+    const fail = () => reply(w, c.run, false, words, 2);
+    expect(await pass()).toBe("passed");
+    expect(await fail()).toBe("failed");
+    await looks(w, s.job, ids, 2);
+    const after = async () => {
+      expect(await still(w, pass)).toBe("passed");
+      expect(await still(w, fail)).toBe("failed");
+      for (const q of [judge(c.run, 1, true, "Margin"), judge(c.run, 2, false, "Line"), judge(c.run, 2, true, words)]) {
+        await deny(w, q, "check.already_said");
+      }
+      await deny(w, judge(c.run, 1, true, risky), "check.looks_secret");
+    };
+    await after();
+    await end(w, c.run);
+    await after();
+    if (w.outward) {
+      await deny(w, call("job_transition", c.job, "delivered", w.actor, null, null), "job.no_completion", w.owner);
+      await move(w, "job", c.job, "cancelled");
+    } else await move(w, "job", c.job, "delivered");
+    await after();
+    const scope = { job_id: c.job, run_id: c.run, part_id: c.part };
+    expect((await w.reader.query(`select job_id,artifact,run_id,part_id,checked_by,passed,words
+      from os.artifact_checks where run_id=$1 order by number`, [c.run])).rows).toEqual([
+      { ...scope, checked_by: id, artifact: 1, passed: true, words: null },
+      { ...scope, checked_by: id, artifact: 2, passed: false, words },
+    ]);
+    expect((await w.reader.query(`select e.job_id,e.run_id,e.actor_id,e.payload,a.id as alert
+      from os.events e left join os.alerts a on a.event_id=e.id where e.run_id=$1 and e.type='artifact.checked'
+      order by e.id`, [c.run])).rows).toEqual([
+      { job_id: c.job, run_id: c.run, actor_id: id, payload: { artifact: 1, passed: true }, alert: null },
+      { job_id: c.job, run_id: c.run, actor_id: id, payload: { artifact: 2, passed: false }, alert: null },
+    ]);
   });
 }

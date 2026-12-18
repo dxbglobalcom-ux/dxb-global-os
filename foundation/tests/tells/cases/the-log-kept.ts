@@ -1,3 +1,4 @@
+import { truncateStartingAt } from "../../law/fixtures/job-cascade.ts";
 import type { Client } from "pg";
 import { expect } from "vitest";
 import { qualifiedLinesOf } from "../../fixed/fixtures/reading-the-catalogue.ts";
@@ -21,25 +22,44 @@ import { itsAlerts, theEvent, told } from "../fixtures/the-writer.ts";
 // guard hung wrongly, on a table of the case's own, speaks when it is touched (39P01). Each case is the owner's acts in
 // a transaction rolled back, its word written inside it: nothing of it stays, and nothing enters the catalogue.
 
-/** Every path into os.events, through the keys of 0016 and 0017 as well. Each starting table and the first kept
+/** Every path into os.events, including the request on a paused part at 0023. Each starting table and the first kept
  * table reached, by distance and then creation order on a fresh instance. */
 const REACHING_THE_LOG = [
+  ["action_handlers", "action_requests"],
+  ["action_requests", "action_requests"],
+  ["action_rules", "action_rules"],
   ["agents", "parts"],
+  ["artifacts", "artifacts"],
   ["books", "book_tools"],
+  ["channel_kinds", "message_sources"],
+  ["channel_uses", "job_births"],
+  ["channels", "message_sources"],
   ["clients", "events"],
   ["companies", "events"],
+  ["contact_authorities", "job_births"],
   ["contacts", "events"],
+  ["deals", "deals"],
+  ["delivery_reads", "delivery_reads"],
   ["departments", "parts"],
+  ["desk_entries", "desk_entries"],
+  ["desk_reads", "desk_reads"],
   ["engines", "engines"],
   ["event_types", "events"],
+  ["job_births", "job_births"],
   ["job_types", "jobs"],
   ["jobs", "jobs"],
+  ["message_sources", "message_sources"],
+  ["outbox", "outbox"],
   ["parties", "message_sources"],
   ["parts", "parts"],
+  ["platforms", "message_sources"],
   ["principals", "events"],
   ["relationship_kinds", "events"],
   ["relationships", "events"],
+  ["releases", "releases"],
+  ["rulings", "rulings"],
   ["runs", "runs"],
+  ["screenings", "screenings"],
   ["seat_roles", "book_tools"],
 ] as const;
 
@@ -116,18 +136,12 @@ export function theLogKept(aCase: Step): void {
         ["MERGE's delete", ["merge into os.events e using (select $1::pg_catalog.int8 as id) s on e.id = s.id when matched then delete", [made]], refusedOnTheLog("DELETE")],
         ["truncate os.events cascade", "truncate os.events cascade", refusedOnTheLog("TRUNCATE")],
         ["os.events and os.alerts truncated together, cascade", "truncate os.events, os.alerts cascade", refusedOnTheLog("TRUNCATE")],
-        ["the log and every referencing table together", "truncate os.events, os.alerts, os.jobs, os.parts, os.part_dependencies, os.runs, os.run_attempts, os.tool_calls, os.desk_entries, os.desk_inputs, os.desk_reads, os.memory_proposals, os.memory_decisions, os.memory_entries, os.memory_reads, os.job_births, os.screenings, os.screening_rulings, os.screening_answers, os.approvals, os.artifact_checks, os.artifacts, os.ask_versions, os.asks, os.choices, os.verdicts", refusedOnTheLog("TRUNCATE")],
+        ["the log and every referencing table together", truncateStartingAt("events"), refusedOnTheLog("TRUNCATE")],
         // These cascades reach kept leaves without reaching the event log.
         ["memory kinds", "truncate os.memory_kinds cascade", THE_KEEPER.refused("os.memory_proposals", "TRUNCATE")],
         ["model makers", "truncate os.model_makers cascade", THE_KEEPER.refused("os.run_attempts", "TRUNCATE")],
         ["models", "truncate os.models cascade", THE_KEEPER.refused("os.run_attempts", "TRUNCATE")],
         ["tools", "truncate os.tools cascade", THE_KEEPER.refused("os.book_tools", "TRUNCATE")],
-        ["deals", "truncate os.deals cascade", THE_KEEPER.refused("os.deals", "TRUNCATE")],
-        ["authorities", "truncate os.contact_authorities cascade", THE_KEEPER.refused("os.job_births", "TRUNCATE")],
-        ["uses", "truncate os.channel_uses cascade", THE_KEEPER.refused("os.job_births", "TRUNCATE")],
-        ["channels", "truncate os.channels cascade", THE_KEEPER.refused("os.message_sources", "TRUNCATE")],
-        ["platforms", "truncate os.platforms cascade", THE_KEEPER.refused("os.message_sources", "TRUNCATE")],
-        ["channel kinds", "truncate os.channel_kinds cascade", THE_KEEPER.refused("os.message_sources", "TRUNCATE")],
         ...REACHING_THE_LOG.map(([table, first]): Act => [`truncate os.${table} cascade — its cascade reaches the log`, `truncate os.${table} cascade`, THE_KEEPER.refused(`os.${first}`, "TRUNCATE")]),
       ];
       expect(await answered(owner, acts)).toEqual(asExpected(acts));

@@ -8,9 +8,9 @@ import { denied, tables } from "../fixtures/columns.ts";
 const signatures = [
   "ruling_write(key text,base integer,covers text,reach text,refuses boolean,withdraws boolean,phrases text[],matches text[]) integer",
   "screen_decide(screening uuid,allow boolean,words text) text",
-  "rulings_read(run uuid) ruling_at bigint,key text,version integer,covers text,refuses boolean,marked boolean",
+  "rulings_read(run uuid,artifact integer,contents bytea[]) ruling_at bigint,key text,version integer,covers text,refuses boolean,marked boolean",
   "order_read(run uuid) place integer,name text,words text",
-  "screen_report(run uuid,answer text,ruling_at bigint,ruling text,about text,quote text) text",
+  "screen_report(run uuid,answer text,ruling_at bigint,ruling text,about text,quote text,artifact integer,contents bytea[]) text",
   "fn_screen_form(words text) text",
   "fn_rulings_in_force() id uuid,number bigint,key text,version integer,covers text,reach text,refuses boolean",
   "fn_screen(words text[],own boolean) reaches boolean,ruling_at bigint,rulings uuid[],terms integer[]",
@@ -35,7 +35,7 @@ const catalogue = `
       select string_agg(a.attname || ' ' || a.atttypid::regtype::text, ',' order by a.attnum)
         from pg_attribute a where a.attrelid=t.typrelid and a.attnum>0 and not a.attisdropped)
     else (case when p.proretset then 'setof ' else '' end) || p.prorettype::regtype::text end as signature,
-    p.proname,p.proretset,p.provolatile,
+    p.proname,p.proretset,p.provolatile,p.pronargdefaults,pg_get_expr(p.proargdefaults,0) defaults,
     p.proowner='os_owner'::regrole and p.prokind='f' and p.prosecdef and
       'search_path=pg_catalog, pg_temp'=any(p.proconfig) as secured
   from pg_proc p join pg_type t on t.oid=p.prorettype
@@ -76,6 +76,10 @@ export function permissions(test: Step) {
     expect(rows.map(r => r.signature).sort()).toEqual([...signatures].sort());
     for (const row of rows) {
       expect(row.secured, row.proname).toBe(true);
+      if (["rulings_read", "screen_report"].includes(row.proname)) {
+        expect(row.pronargdefaults).toBe(2);
+        expect(row.defaults).toMatch(/^NULL(::integer)?, NULL(::bytea\[\])?$/i);
+      }
       if (row.proname === "fn_screen_form") expect(row.provolatile).toBe("i");
       if (["fn_screen", "fn_rulings_in_force", "fn_order_texts"].includes(row.proname)) expect(row.provolatile).toBe("s");
       if (["fn_rulings_in_force", "rulings_read", "fn_order_texts", "order_read"].includes(row.proname)) expect(row.proretset).toBe(true);

@@ -4,7 +4,7 @@ import { write } from "../../desk/fixtures/desk.ts";
 import { transaction } from "../../memory/fixtures/doors.ts";
 import { claim, move, one, part, scalar, take } from "../../runs/fixtures/stage.ts";
 import { called, open, opened } from "../fixtures/part-opening.ts";
-import { born, deny, first, mail, own, put, type Scene, type Step } from "../fixtures/scene.ts";
+import { born, deny, finishUnconfigured, first, mail, own, put, type Scene, type Step } from "../fixtures/scene.ts";
 import { onlyPart } from "../fixtures/work.ts";
 
 const state = (w: Scene, id: string) => one(w.reader,
@@ -75,14 +75,18 @@ async function deliver(w: Scene, withDesigns: boolean) {
   await done(w, await take(w, merge));
   expect((await state(w, review)).status).toBe("ready");
   await done(w, await take(w, review));
-  await move(w, "job", job, "delivered");
-  expect(await one(w.reader, "select status from os.jobs where id=$1", [job])).toEqual({ status: "delivered" });
+  await finishUnconfigured(w, job);
+  expect(await one(w.reader, "select status from os.jobs where id=$1", [job])).toEqual({ status: w.outward ? "working" : "delivered" });
 }
 
-export function before(test: Step) {
+export function throughReview(test: Step) {
   check(test, "P7 The class check waits past the plan for the new merge", w => deliver(w, false));
   check(test, "P7 Three designs, merge, class check and delivery", w => deliver(w, true));
 
+}
+
+export function before(test: Step) {
+  throughReview(test);
   check(test, "P8 Two waiting parts retain their events and attempts", async w => {
     const job = await born(w, own(w));
     const screen = await clear(w, job);

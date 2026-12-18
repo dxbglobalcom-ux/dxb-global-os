@@ -24,10 +24,10 @@ import { theOwnerSays, theRows } from "../fixtures/the-table.ts";
 // door's grants what its file says. The schema's half stands as it was — a schema file runs once — and the snapshot's
 // check names it.
 
-/** `chain up` on an instance the chain already built: nothing to apply, the twenty-two files standing, the sixty-two function files run again and the five vocabularies made equal again — exit 0. */
+/** `chain up` on an instance the chain already built: nothing to apply, the twenty-three files standing, the 106 function files run again and the six vocabularies made equal again — exit 0. */
 async function expectTheChainGreenAgain(): Promise<void> {
   const said = await chainCommand(["up"], COMMAND_MS);
-  expect(said.lines.at(-1), `${said.lines.join("\n")}\n${said.stderr.slice(-1_500)}`).toBe("CHAIN_GREEN applied=0 standing=22 functions=62 reference=5");
+  expect(said.lines.at(-1), `${said.lines.join("\n")}\n${said.stderr.slice(-1_500)}`).toBe("CHAIN_GREEN applied=0 standing=23 functions=106 reference=6");
   expect(said.code).toBe(0);
 }
 
@@ -47,7 +47,7 @@ const theReaderMayCallTheDoor = (): Promise<unknown> =>
   onTheInstance((installer) => valueOf(installer, "select pg_catalog.has_function_privilege('os_reader', 'os.liveness_beat()'::pg_catalog.regprocedure, 'EXECUTE')"));
 
 export function theChainAgain(aCase: Step): void {
-  aCase("T1.8 a second run of the chain keeps what was observed: after beats, chain up → CHAIN_GREEN applied=0 standing=22 functions=62 reference=5, exit 0; every row read whole is as it stood, to the transaction that wrote it; rows --kept on the rows taken before (the holding's row of os.companies, the three of os.liveness, the five of os.principals and the clock's version row; and the positions of the sequences of os.artifact_checks, os.asks, os.desk_reads, os.events, os.memory_reads, os.rulings, os.screenings and os.verdicts) → ROWS_KEPT rows=10 sequences=8", 4 * COMMAND_MS + LOOK_MS, async () => {
+  aCase("T1.8 a second run of the chain keeps what was observed: after beats, chain up → CHAIN_GREEN applied=0 standing=23 functions=106 reference=6, exit 0; every row read whole is as it stood, to the transaction that wrote it; rows --kept on the rows taken before (the two action rules, the holding's row of os.companies, the three of os.liveness, the five of os.principals and the clock's version row; and the positions of the sequences of os.action_requests, os.artifact_checks, os.asks, os.desk_reads, os.events, os.memory_reads, os.outbox, os.rulings, os.screenings and os.verdicts) → ROWS_KEPT rows=12 sequences=10", 4 * COMMAND_MS + LOOK_MS, async () => {
     await beatBy("os_engine");
     await beatBy("os_executor");
     const before = await theRows();
@@ -60,16 +60,16 @@ export function theChainAgain(aCase: Step): void {
       const rowsTakenBefore = join(directory, "rows.txt");
       writeFileSync(rowsTakenBefore, taken.stdout);
       const said = await chainCommand(["up"], COMMAND_MS);
-      expect(said.lines.at(-1), `${said.lines.join("\n")}\n${said.stderr.slice(-1_500)}`).toBe("CHAIN_GREEN applied=0 standing=22 functions=62 reference=5");
+      expect(said.lines.at(-1), `${said.lines.join("\n")}\n${said.stderr.slice(-1_500)}`).toBe("CHAIN_GREEN applied=0 standing=23 functions=106 reference=6");
       expect(said.code).toBe(0);
       expect(await theRows()).toEqual(before);
-      await expectKept(rowsTakenBefore, 10, 8);
+      await expectKept(rowsTakenBefore, 12, 10);
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }
   });
 
-  aCase("§10.2.2 a beat after the door is made again: chain up → CHAIN_GREEN applied=0 standing=22 functions=62 reference=5, and the door's row of the catalogue was written by that run; then each of the three beats its own row alone", 2 * COMMAND_MS + LOOK_MS, async () => {
+  aCase("§10.2.2 a beat after the door is made again: chain up → CHAIN_GREEN applied=0 standing=23 functions=106 reference=6, and the door's row of the catalogue was written by that run; then each of the three beats its own row alone", 2 * COMMAND_MS + LOOK_MS, async () => {
     const before = await theDoorWrittenBy();
     expect(before).toEqual(expect.any(String));
     await expectTheChainGreenAgain();
@@ -80,7 +80,7 @@ export function theChainAgain(aCase: Step): void {
     for (const login of CALLERS) await expectOwnRowAlone(login, () => beatBy(login));
   });
 
-  aCase("§10.1, turned by piece 14's SPEC §6.3 item 2: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is CHAIN_GREEN applied=0 standing=22 functions=62 reference=5 and takes the door's grant back — os_reader may not execute the door; snapshot --check on the text taken before says the schema's line alone and SNAPSHOT_RED expected_only=1 database_only=0, exit 1; the intake's beat is 42501 at the schema; the owner gives USAGE back: SNAPSHOT_EQUAL, and the intake beats again", 5 * COMMAND_MS + LOOK_MS, async () => {
+  aCase("§10.1, turned by piece 14's SPEC §6.3 item 2: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is CHAIN_GREEN applied=0 standing=23 functions=106 reference=6 and takes the door's grant back — os_reader may not execute the door; snapshot --check on the text taken before says the schema's line alone and SNAPSHOT_RED expected_only=1 database_only=0, exit 1; the intake's beat is 42501 at the schema; the owner gives USAGE back: SNAPSHOT_EQUAL, and the intake beats again", 5 * COMMAND_MS + LOOK_MS, async () => {
     const directory = mkdtempSync(join(tmpdir(), "dxb-foundation-liveness-"));
     try {
       const taken = await snapshotPrinted();

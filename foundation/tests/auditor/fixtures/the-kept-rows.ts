@@ -1,4 +1,4 @@
-// Pieces 20–26 §5 M. A second connection cannot see an uncommitted row. On the bench's superuser connection alone
+// Pieces 20–27 §5 M. A second connection cannot see an uncommitted row. On the bench's superuser connection alone
 // the owner plants the kept rows and the same transaction reads them under each identity. No grant changes and
 // no keeper is disabled. The auditor also reads every relation over its own TCP connection in cases/it-reads.ts.
 import { AUDITOR } from "./the-lists.ts";
@@ -20,6 +20,15 @@ const APPROVAL_RUN = "a0d0a0d0-0000-4000-8000-000000000063";
 const CHOICE = "a0d0a0d0-0000-4000-8000-000000000064";
 const APPROVAL = "a0d0a0d0-0000-4000-8000-000000000065";
 const VERDICT = "a0d0a0d0-0000-4000-8000-000000000066";
+const SCREEN_RUN = "a0d0a0d0-0000-4000-8000-000000000067";
+const VOID_RUN = "a0d0a0d0-0000-4000-8000-000000000068";
+const SAMPLE_RUN = "a0d0a0d0-0000-4000-8000-000000000069";
+const DELIVERY = "a0d0a0d0-0000-4000-8000-000000000070";
+const VOID = "a0d0a0d0-0000-4000-8000-000000000071";
+const SENDING = "a0d0a0d0-0000-4000-8000-000000000072";
+const PROFILE = "a0d0a0d0-0000-4000-8000-000000000073";
+const CORRECTION = "a0d0a0d0-0000-4000-8000-000000000074";
+const CASE = "a0d0a0d0-0000-4000-8000-000000000075";
 const JOB = "a0d0a0d0-0000-4000-8000-000000000041";
 const FIRST = "a0d0a0d0-0000-4000-8000-000000000042";
 const SECOND = "a0d0a0d0-0000-4000-8000-000000000043";
@@ -110,7 +119,47 @@ const COUNTS = `
          (select count(*) from os.ask_versions where job_id = '${JOB}' and ((ask_id = '${CHOICE}' and place = artifact) or (ask_id = '${APPROVAL}' and artifact = 2 and place = 1))),
          (select count(*) from os.choices where ask_id = '${CHOICE}' and picked = 2 and decided_by = '${CEO}'),
          (select count(*) from os.approvals where ask_id = '${APPROVAL}' and artifact = 2 and deal_id = '${DEAL}' and approved and given_by = '${GIVER}'),
-         (select count(*) from os.verdicts where request_id = '${VERDICT}' and job_id = '${JOB}' and artifact = 2 and given_by = '${CEO}');`;
+         (select count(*) from os.verdicts where request_id = '${VERDICT}' and job_id = '${JOB}' and artifact = 2 and given_by = '${CEO}'),
+         (select count(*) from os.delivery_accounts),
+         (select count(*) from os.delivery_faults),
+         (select count(*) from os.delivery_reads),
+         (select count(*) from os.action_requests),
+         (select count(*) from os.action_voids),
+         (select count(*) from os.releases),
+         (select count(*) from os.outbox),
+         (select count(*) from os.delivery_receipts),
+         (select count(*) from os.reply_holds),
+         (select count(*) from os.reply_dispositions),
+         (select count(*) from os.job_corrections),
+         (select count(*) from os.correction_returns),
+         (select count(*) from os.correction_inputs),
+         (select count(*) from os.completion_profiles),
+         (select count(*) from os.commission_terms),
+         (select count(*) from os.job_completion_terms),
+         (select count(*) from os.program_cases),
+         (select count(*) from os.program_inputs),
+         (select count(*) from os.program_executions),
+         (select count(*) from os.job_completions),
+         (select count(*) from os.delivery_accounts where owner_id = '${JOB_PARENTS.principal}'),
+         (select count(*) from os.delivery_faults where run_id = '${CHECK_RUN}'),
+         (select count(*) from os.delivery_reads where run_id = '${SCREEN_RUN}'),
+         (select count(*) from os.action_requests where id in ('${VOID}', '${SENDING}')),
+         (select count(*) from os.action_voids where request_id = '${VOID}'),
+         (select count(*) from os.releases where request_id = '${SENDING}' and approved),
+         (select count(*) from os.outbox where release_id = '${SENDING}'),
+         (select count(*) from os.delivery_receipts where request_id = '${SENDING}'),
+         (select count(*) from os.reply_holds where ask_id = '${APPROVAL}'),
+         (select count(*) from os.reply_dispositions where source_id = '${SOURCE}' and kind = 'correction'),
+         (select count(*) from os.job_corrections where id = '${CORRECTION}'),
+         (select count(*) from os.correction_returns where correction_id = '${CORRECTION}'),
+         (select count(*) from os.correction_inputs where correction_id = '${CORRECTION}'),
+         (select count(*) from os.completion_profiles where id = '${PROFILE}'),
+         (select count(*) from os.commission_terms where deal_id = '${DEAL}'),
+         (select count(*) from os.job_completion_terms where profile_id = '${PROFILE}'),
+         (select count(*) from os.program_cases where id = '${CASE}'),
+         (select count(*) from os.program_inputs where case_id = '${CASE}'),
+         (select count(*) from os.program_executions where call_id = '${CALL}' and matched),
+         (select count(*) from os.job_completions where sending = '${SENDING}' and check_call = '${CALL}');`;
 
 export const READ_THE_KEPT_ROWS = [
   `
@@ -155,8 +204,8 @@ export const READ_THE_KEPT_ROWS = [
   insert into os.runs (id, job_id, part_id, number, agent_id, opened_by, life, claimed_at, renewed_at, renewed_look, ended_at, outcome)
     values ('${RUN}', '${JOB}', '${FIRST}', 1, '${JOB_PARENTS.agent}', '${ENGINE}', 1, now(), now(), 0, now(), 'outage');
   insert into os.principals (id, kind, agent_id) values (gen_random_uuid(), 'agent', '${JOB_PARENTS.agent}');
-  insert into os.screenings (id, answer, ruling_at, job_id, part_id, run_id, about, screened_by, screened_at)
-    select '${QUESTION}', 'asked', number, '${JOB}', '${FIRST}', '${RUN}', 'Ziv torva',
+  insert into os.screenings (id, subject, answer, ruling_at, job_id, part_id, run_id, about, screened_by, screened_at)
+    select '${QUESTION}', 'order', 'asked', number, '${JOB}', '${FIRST}', '${RUN}', 'Ziv torva',
            (select id from os.principals where agent_id = '${JOB_PARENTS.agent}'), now()
       from os.rulings where id = '${RULING}';
   insert into os.screening_rulings (screening_id, ruling_id, answer, named, term)
@@ -179,18 +228,6 @@ export const READ_THE_KEPT_ROWS = [
       cross join lateral (select 'artifact 1' || chr(10) || 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0 ' || label || chr(10) as files) as manifest;
   insert into os.artifact_checks (job_id, artifact, part_id, run_id, passed, checked_by, checked_at)
     select '${JOB}', 2, '${CHECK_PART}', '${CHECK_RUN}', true, id, now() from os.principals where agent_id = '${JOB_PARENTS.agent}';
-  insert into os.asks (id, kind, job_id, part_id, run_id, about, asked_by, asked_at)
-    values ('${CHOICE}', 'choice', '${JOB}', '${CHOICE_PART}', '${CHOICE_RUN}', 'Which one?', '${JOB_PARENTS.principal}', now()),
-           ('${APPROVAL}', 'approval', '${JOB}', '${APPROVAL_PART}', '${APPROVAL_RUN}', 'Use this?', '${JOB_PARENTS.principal}', now());
-  insert into os.ask_versions (ask_id, artifact, job_id, place)
-    values ('${CHOICE}', 1, '${JOB}', 1), ('${CHOICE}', 2, '${JOB}', 2), ('${APPROVAL}', 2, '${JOB}', 1);
-  insert into os.choices (ask_id, kind, picked, decided_by, decided_at)
-    values ('${CHOICE}', 'choice', 2, '${CEO}', now());
-  insert into os.approvals (ask_id, kind, job_id, artifact, company_id, client_id, deal_id, source_id, use_id, channel_id,
-                            authority_id, contact_id, party_id, given_by, approved, source_key, digest, said_at, given_at)
-    select '${APPROVAL}', 'approval', job_id, 2, company_id, client_id, deal_id, source_id, use_id, channel_id,
-           authority_id, contact_id, party_id, giver_id, true, 'aud-approved', repeat('c', 64), now(), now()
-      from os.job_births where job_id = '${JOB}';
   insert into os.verdicts (request_id, job_id, artifact, level, words, given_by, given_at)
     values ('${VERDICT}', '${JOB}', 2, 'praised', 'Clear.', '${CEO}', now());
   insert into os.tool_calls (id, run_id, tool_id, started_at, job_id, artifact)
@@ -220,6 +257,89 @@ export const READ_THE_KEPT_ROWS = [
   insert into os.events (type, actor_id, company_id, client_id, job_id, part_id, run_id, payload)
     values ('${WORD}', '${JOB_PARENTS.principal}', '${JOB_PARENTS.company}', '${JOB_PARENTS.client}', '${JOB}', '${SECOND}', '${RUN}', '{}');
   insert into os.alerts (id, event_id) select '${ALERT}', e.id from os.events e where e.type = '${WORD}';
+
+  -- These are visibility probes. The approval's sending has a full set of keys.
+  insert into os.delivery_accounts (company_id, client_id, owner_id, seat_role_id)
+    values ('${JOB_PARENTS.company}', '${JOB_PARENTS.client}', '${JOB_PARENTS.principal}', '${JOB_PARENTS.seatRole}');
+  insert into os.runs (id, job_id, part_id, number, agent_id, opened_by, life, claimed_at, renewed_at, renewed_look, ended_at, outcome)
+    select id, '${JOB}', part, n, '${JOB_PARENTS.agent}', '${ENGINE}', 1, now(), now(), 0, now(), outcome
+      from (values ('${SCREEN_RUN}'::uuid, '${CHECK_PART}'::uuid, 2, 'done'),
+                   ('${VOID_RUN}'::uuid, '${APPROVAL_PART}'::uuid, 2, 'paused'),
+                   ('${SAMPLE_RUN}'::uuid, '${APPROVAL_PART}'::uuid, 3, 'paused')) as readings(id, part, n, outcome);
+  insert into os.delivery_faults (run_id, job_id, part_id, artifact, manifest_hash, reason, actor_id, reported_at, ordinal)
+    select '${CHECK_RUN}', job_id, '${CHECK_PART}', number, hash, 'missing', '${JOB_PARENTS.principal}', now(), 1
+      from os.artifacts where job_id = '${JOB}' and number = 1;
+  insert into os.delivery_reads (run_id, job_id, part_id, artifact, manifest_hash, ruling_at, reader_id, substantive, read_at, ordinal)
+    select '${SCREEN_RUN}', job_id, '${CHECK_PART}', number, hash, (select number from os.rulings where id = '${RULING}'),
+           '${JOB_PARENTS.principal}', true, now(), 2 from os.artifacts where job_id = '${JOB}' and number = 2;
+  insert into os.screenings (id, subject, answer, job_id, part_id, run_id, artifact, manifest_hash, ruling_at, screened_by, screened_at)
+    select '${DELIVERY}', 'delivery', 'passed', job_id, part_id, run_id, artifact, manifest_hash, ruling_at, reader_id, now()
+      from os.delivery_reads where run_id = '${SCREEN_RUN}';
+  insert into os.desk_reads (job_id, part_id, run_id, what, desk_at, entries, characters, budget, left_out, read_at, slice_key, event_at)
+    select '${JOB}', '${APPROVAL_PART}', id, 'slice', 2, 2, 103, 20000, 0, now(), gen_random_uuid(), 0
+      from os.runs where id in ('${VOID_RUN}', '${SAMPLE_RUN}');
+  insert into os.action_requests (id, job_id, company_id, part_id, run_id, requested_by, requested_at, effect, rule_revision, class,
+        handler, line, previous, slice_id, event_at, action_hash, purpose, client_id, deal_id, contact_id, party_id, authority_id,
+        channel_id, use_id, artifact, screening_id, ruling_at, evidence_format, manifest_hash, endpoint_hash, destination_hash, evidence_hash)
+    select case r.run_id when '${VOID_RUN}' then '${VOID}'::uuid else '${SENDING}'::uuid end,
+           b.job_id, b.company_id, r.part_id, r.run_id, '${JOB_PARENTS.principal}', now(), 'delivery', 1, 'gated', 'test', b.job_id,
+           case when r.run_id = '${SAMPLE_RUN}' then '${VOID}'::uuid end, r.id, r.event_at, repeat('a',64), 'sample', b.client_id,
+           b.deal_id, b.contact_id, b.party_id, b.authority_id, b.channel_id, b.use_id, s.artifact, s.id, s.ruling_at, 1,
+           s.manifest_hash, repeat('b',64), repeat('c',64), repeat('d',64)
+      from os.job_births b join os.desk_reads r using(job_id) join os.screenings s using(job_id)
+     where s.id = '${DELIVERY}' and r.run_id in ('${VOID_RUN}', '${SAMPLE_RUN}') order by r.run_id;
+  insert into os.action_voids (request_id, reason, actor_id, voided_at)
+    values ('${VOID}', 'authority', '${JOB_PARENTS.principal}', now());
+  insert into os.releases (request_id, job_id, artifact, manifest_hash, action_hash, class, approved, decided_by, decided_at, event_id, entry, outbox_id)
+    select id, job_id, artifact, manifest_hash, action_hash, class, true, '${CEO}', now(),
+           (select event_id from os.alerts where id = '${ALERT}'), 1, id from os.action_requests where id = '${SENDING}';
+  insert into os.outbox (request_id, action_hash, class, handler, release_id, approved, queued_at)
+    select id, action_hash, class, handler, id, true, now() from os.action_requests where id = '${SENDING}';
+  insert into os.delivery_receipts (request_id, receipt_id, job_id, part_id, artifact, manifest_hash, action_hash, class, sent_at)
+    select id, gen_random_uuid(), job_id, part_id, artifact, manifest_hash, action_hash, class, now()
+      from os.action_requests where id = '${SENDING}';
+  insert into os.asks (id, kind, job_id, part_id, run_id, sending, about, asked_by, asked_at)
+    values ('${CHOICE}', 'choice', '${JOB}', '${CHOICE_PART}', '${CHOICE_RUN}', null, 'Which one?', '${JOB_PARENTS.principal}', now()),
+           ('${APPROVAL}', 'approval', '${JOB}', '${APPROVAL_PART}', '${APPROVAL_RUN}', '${SENDING}', 'Use this?', '${JOB_PARENTS.principal}', now());
+  insert into os.ask_versions (ask_id, artifact, job_id, place)
+    values ('${CHOICE}', 1, '${JOB}', 1), ('${CHOICE}', 2, '${JOB}', 2), ('${APPROVAL}', 2, '${JOB}', 1);
+  insert into os.choices (ask_id, kind, picked, decided_by, decided_at)
+    values ('${CHOICE}', 'choice', 2, '${CEO}', now());
+  insert into os.approvals (ask_id, kind, job_id, artifact, company_id, client_id, deal_id, source_id, use_id, channel_id,
+                            authority_id, contact_id, party_id, given_by, approved, source_key, digest, said_at, received_at, given_at)
+    select '${APPROVAL}', 'approval', job_id, 2, company_id, client_id, deal_id, source_id, use_id, channel_id,
+           authority_id, contact_id, party_id, giver_id, true, 'aud-approved', repeat('c', 64), now(), now(), now()
+      from os.job_births where job_id = '${JOB}';
+
+  insert into os.reply_holds (source_id, source_key, digest, received_at, job_id, client_id, deal_id, sending, ask_id)
+    values ('${SOURCE}', 'change', repeat('d',64), now(), '${JOB}', '${JOB_PARENTS.client}', '${DEAL}', '${SENDING}', '${APPROVAL}');
+  insert into os.reply_dispositions (source_id, source_key, kind, evidence, reader_id, decided_at)
+    values ('${SOURCE}', 'change', 'correction', repeat('d',64), '${JOB_PARENTS.principal}', now());
+  insert into os.job_corrections (id, job_id, part_id, ask_id, sending, artifact, deal_id, words, source_id, use_id, authority_id,
+                                  source_key, digest, said_at, received_at)
+    values ('${CORRECTION}', '${JOB}', '${APPROVAL_PART}', '${APPROVAL}', '${SENDING}', 2, '${DEAL}', 'Change title', '${SOURCE}', '${JOB_PARENTS.use}',
+            '${JOB_PARENTS.authority}', 'change', repeat('d',64), now(), now());
+  insert into os.correction_returns (correction_id, job_id, event_id)
+    select '${CORRECTION}', '${JOB}', event_id from os.alerts where id = '${ALERT}';
+  insert into os.correction_inputs (job_id, spec, correction_id) values ('${JOB}', 2, '${CORRECTION}');
+  insert into os.completion_profiles (id, company_id, job_type_id, book_id, trial, required_rules, check_rules, choice, acceptance, final, settlement)
+    values ('${PROFILE}', '${JOB_PARENTS.company}', '${JOB_PARENTS.jobType}', '${BOOK}', 'client_program', '{program.check}', '{program.check}', false, true, false, 'acceptance');
+  insert into os.commission_terms (deal_id, profile_id, output, check_rules, corrections)
+    values ('${DEAL}', '${PROFILE}', 'Reply', '{program.check}', true);
+  insert into os.job_completion_terms (job_id, profile_id, company_id, job_type_id, book_id, client_id, deal_id)
+    values ('${JOB}', '${PROFILE}', '${JOB_PARENTS.company}', '${JOB_PARENTS.jobType}', '${BOOK}', '${JOB_PARENTS.client}', '${DEAL}');
+  insert into os.program_cases (id, profile_id, purpose, instructions, tool_id, fixture, expected)
+    values ('${CASE}', '${PROFILE}', 'check', 'Compare output', '${JOB_PARENTS.tool}', 'input', 'output');
+  insert into os.program_inputs (job_id, spec, purpose, case_id) values ('${JOB}', 2, 'check', '${CASE}');
+  insert into os.program_executions (job_id, part_id, run_id, call_id, case_id, spec, purpose, tool_id, actor_id, artifact, manifest_hash,
+                                     fixture, expected, actual, fixture_hash, expected_hash, actual_hash, matched, reported_at)
+    select '${JOB}', '${FIRST}', '${RUN}', '${CALL}', c.id, 2, c.purpose, c.tool_id, '${JOB_PARENTS.principal}', 2, a.hash,
+           c.fixture, c.expected, c.expected, c.fixture_hash, c.expected_hash, c.expected_hash, true, now()
+      from os.program_cases c cross join os.artifacts a where c.id = '${CASE}' and a.job_id = '${JOB}' and a.number = 2;
+  insert into os.job_completions (job_id, company_id, artifact, manifest_hash, kind, sending, ask_id, check_call, actor_id, completed_at)
+    select job_id, '${JOB_PARENTS.company}', artifact, manifest_hash, 'acceptance', '${SENDING}', '${APPROVAL}', '${CALL}', '${ENGINE}', now()
+      from os.delivery_receipts where request_id = '${SENDING}';
+  set constraints all immediate;
   reset role;`,
   COUNTS,
   `set local session authorization ${AUDITOR}`,

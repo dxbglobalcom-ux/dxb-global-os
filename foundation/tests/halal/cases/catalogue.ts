@@ -11,6 +11,10 @@ const keys = [
   "ruling_terms_ruling_fkey (ruling_id) REFERENCES os.rulings(id)",
   "screenings PRIMARY KEY (id)", "screenings_number_key UNIQUE (number)", "screenings_answer_key UNIQUE (id, answer)",
   "screenings_run_key UNIQUE (run_id)",
+  "screenings_subject_key UNIQUE (id, job_id, artifact, manifest_hash, ruling_at)",
+  "screenings_version_fkey (job_id, artifact, manifest_hash) REFERENCES os.artifacts(job_id, number, hash)",
+  "screenings_read_fkey (job_id, part_id, delivery_run, artifact, manifest_hash, ruling_at, screened_by) " +
+    "REFERENCES os.delivery_reads(job_id, part_id, run_id, artifact, manifest_hash, ruling_at, reader_id)",
   "screenings_ruling_at_fkey (ruling_at) REFERENCES os.rulings(number)",
   "screenings_run_fkey (job_id, part_id, run_id) REFERENCES os.runs(job_id, part_id, id)",
   "screenings_actor_fkey (screened_by) REFERENCES os.principals(id)",
@@ -70,6 +74,7 @@ export function catalogue(test: Step) {
     expect(await one(w.reader, `select atttypid::regtype::text as type,attnotnull from pg_attribute
       where attrelid='os.job_births'::regclass and attname='turn'`)).toEqual({ type: "integer", attnotnull: false });
     for (const [table, index, unique, fields] of [
+      ["screenings", "screenings_delivery_idx", false, ["job_id", "artifact", "ruling_at", "number"]],
       ["screenings", "screenings_job_idx", false, ["job_id"]],
       ["screening_rulings", "screening_rulings_named_idx", true, ["screening_id"]],
       ["desk_entries", "desk_entries_one_answer_idx", true, ["job_id"]],
@@ -80,7 +85,10 @@ export function catalogue(test: Step) {
       ["os." + index, "os." + table]);
       expect(row.indisunique).toBe(unique);
       expect(row.fields).toEqual(fields);
-      if (unique) expect(row.predicate).toBeTypeOf("string");
+      if (index === "screenings_delivery_idx") {
+        expect((await w.reader.query(`select subject from (values('order'),('delivery')) s(subject)
+          where ${row.predicate}`)).rows).toEqual([{ subject: "delivery" }]);
+      } else if (unique) expect(row.predicate).toBeTypeOf("string");
       else expect(row.predicate).toBeNull();
       if (table === "screening_rulings") {
         const selected = await w.reader.query(`select id from (values
@@ -106,10 +114,13 @@ const grids = {
   ruling_terms: `select gen_random_uuid() ruling_id,1 number,'zor'::text phrase,'word'::text as match`,
   screenings: `select gen_random_uuid() id,1::bigint number,answer,1::bigint ruling_at,
     gen_random_uuid() job_id,gen_random_uuid() part_id,gen_random_uuid() run_id,
-    about,quote,gen_random_uuid() screened_by,now() screened_at
+    about,quote,gen_random_uuid() screened_by,now() screened_at,subject,artifact,manifest_hash
     from (values('passed'),('asked'),('refused'),('other')) a(answer)
     cross join (values(null::text),('zor')) b(about)
-    cross join (values(null::text),('torva')) q(quote)`,
+    cross join (values(null::text),('torva')) q(quote)
+    cross join (values('order'),('delivery'),('unknown')) s(subject)
+    cross join (values(null::integer),(1)) v(artifact)
+    cross join (values(null::text),(repeat('a',64))) h(manifest_hash)`,
   screening_rulings: `select gen_random_uuid() screening_id,gen_random_uuid() ruling_id,answer,named,term
     from (values('passed'),('asked'),('refused')) a(answer)
     cross join (values(true),(false)) n(named)
@@ -124,12 +135,14 @@ const grids = {
     cross join (values(null::text),('zor'),('')) b(body)
     cross join (values(null::int),(1)) r(replaces)` + ids("part_id from_part_id run_id"),
   desk_reads: `select 1::bigint id,gen_random_uuid() job_id,gen_random_uuid() part_id,gen_random_uuid() run_id,
-    what,1 desk_at,1 entries,1 characters,entry,section,budget,left_out,now() read_at
+    what,1 desk_at,1 entries,1 characters,entry,section,budget,left_out,now() read_at, slice_key, event_at
     from (values('entry'),('slice'),('headlines')) w(what)
     cross join (values(null::int),(1)) e(entry)
     cross join (values(null::text),('answer'),('foreign')) s(section)
     cross join (values(null::int),(20000)) b(budget)
-    cross join (values(null::int),(0)) l(left_out)`,
+    cross join (values(null::int),(0)) l(left_out)
+      cross join (values(null::uuid),(gen_random_uuid())) k(slice_key)
+      cross join (values(null::bigint),(-1),(0),(1)) m(event_at)`,
 };
 
 export function checks(test: Step) {

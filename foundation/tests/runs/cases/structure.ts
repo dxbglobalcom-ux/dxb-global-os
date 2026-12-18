@@ -26,6 +26,7 @@ const primaryAndUnique = [
   "run_attempts - PRIMARY KEY (id)",
   "run_attempts - UNIQUE (run_id, id)",
   "tool_calls - PRIMARY KEY (id)",
+  "tool_calls - UNIQUE (id, run_id, job_id, artifact, tool_id)",
 ];
 const tables = ["os.engines", "os.runs", "os.run_attempts", "os.tool_calls"];
 

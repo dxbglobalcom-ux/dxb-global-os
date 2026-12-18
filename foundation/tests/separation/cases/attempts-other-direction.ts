@@ -14,7 +14,7 @@ import { type Outside, asOutside, nameOf, readsThroughTheSuperuser, roleOf, with
 // that comes in over TCP is refused everything on the new side — its fixture, the ledger, the broadcast's view and
 // door (piece 9's SPEC §9), a table of its own there, and each of the five roles; the three that read it whole are
 // each shown reading it, and what they still may not do. Since piece 16 one of them is refused otherwise: the role of a
-// signed-in client may enter os to call os.fn_is_ceo(), os.memory_decide, os.ruling_write, os.screen_decide, os.choice_decide and os.verdict_write.
+// signed-in client may enter os to call os.fn_is_ceo(), os.memory_decide, os.ruling_write, os.screen_decide, os.choice_decide, os.action_decide and os.verdict_write.
 
 /** §6.C.7: refused everything, at the schema. */
 const REFUSED_EVERYTHING: readonly Outside[] = [
@@ -35,8 +35,9 @@ const NOT_OVER_TCP = ["supabase_etl_admin", "supabase_functions_admin"];
 
 /** Piece 16: the role the data API's login takes for a signed-in client — USAGE on os, and what a door's file grants it. */
 const THE_SIGNED_IN_ROLE: Outside = { login: "authenticator", as: "authenticated" };
-/** The sweep leaves permitted functions uncalled. The case asks all six with no claim. */
+/** The sweep leaves permitted functions uncalled. The case asks all seven with no claim. */
 const PERMITTED_TO_THE_SIGNED_IN_ROLE = [
+  "call os.action_decide(uuid, text, boolean, text)",
   "call os.choice_decide(uuid, integer, text)",
   "call os.fn_is_ceo()",
   "call os.memory_decide(uuid, boolean, text)",
@@ -80,7 +81,7 @@ export function theOtherDirection(step: Step): void {
     expect(await onTheInstance((installer) => valueOf(installer, READ_BOTH_ROWS))).toBe(BOTH_ROWS);
   });
 
-  step("every role outside the new side that may log in is accounted for: eight identities — seven refused everything, and the signed-in role through authenticator refused all but its four doors — three that read it whole, the superuser — and the two the bench's password does not let in (28P01)", LOOK_MS, async () => {
+  step("every role outside the new side that may log in is accounted for: eight identities — seven refused everything, and the signed-in role through authenticator refused all but its seven doors — three that read it whole, the superuser — and the two the bench's password does not let in (28P01)", LOOK_MS, async () => {
     const mayLogIn = await onTheInstance((installer) =>
       columnOf(installer, "select rolname::text from pg_catalog.pg_authid where rolcanlogin and rolname <> all($1::text[])", [[...ROLES.new]]),
     );
@@ -89,7 +90,7 @@ export function theOtherDirection(step: Step): void {
     for (const role of NOT_OVER_TCP) expect(`${role} ${await howRefused(withTheLocalPassword(role))}`).toBe(`${role} ${PASSWORD_REFUSED}`);
   });
 
-  step("C.7 the other direction: authenticator — as itself and as anon and service_role — pgbouncer and the platform's three admins are each refused at the schema (42501) every operation on the fixture, the ledger and the view os.realtime_messages and calls of os.broadcast, os.fn_is_ceo, os.memory_decide, os.ruling_write, os.screen_decide, os.choice_decide and os.verdict_write, a table in os and in os_chain, and each of the five roles", 2 * LOOK_MS, async () => {
+  step("C.7 the other direction: authenticator — as itself and as anon and service_role — pgbouncer and the platform's three admins are each refused at the schema (42501) every operation on the fixture, the ledger and the view os.realtime_messages and calls of os.broadcast, os.fn_is_ceo, os.memory_decide, os.ruling_write, os.screen_decide, os.choice_decide, os.action_decide and os.verdict_write, a table in os and in os_chain, and each of the five roles", 2 * LOOK_MS, async () => {
     for (const who of REFUSED_EVERYTHING) {
       const name = nameOf(who);
       await asOutside(who, async (client) => {
@@ -105,7 +106,7 @@ export function theOtherDirection(step: Step): void {
     }
   });
 
-  step("C.7 (piece 16) authenticated, through authenticator, may enter os and holds there only what a door's file grants it: every operation on the fixture and the view os.realtime_messages, and a call of os.broadcast, os.fn_actor and os.liveness_beat, refused at the object (42501); the ledger and all of os_clock refused at the schema; the catalogue permits exactly os.fn_is_ceo(), os.memory_decide, os.ruling_write, os.screen_decide, os.choice_decide and os.verdict_write — called here without claims, the first answers false and the other five refuse with 42501; a table in os and in os_chain refused, and each of the five roles", 2 * LOOK_MS, async () => {
+  step("C.7 (piece 16) authenticated, through authenticator, may enter os and holds there only what a door's file grants it: every operation on the fixture and the view os.realtime_messages, and a call of os.broadcast, os.fn_actor and os.liveness_beat, refused at the object (42501); the ledger and all of os_clock refused at the schema; the catalogue permits exactly os.fn_is_ceo(), os.memory_decide, os.ruling_write, os.screen_decide, os.choice_decide, os.action_decide and os.verdict_write — called here without claims, the first answers false and the other six refuse with 42501; a table in os and in os_chain refused, and each of the five roles", 2 * LOOK_MS, async () => {
     const name = nameOf(THE_SIGNED_IN_ROLE);
     await asOutside(THE_SIGNED_IN_ROLE, async (client) => {
       const { attempts, untried } = await triedOnTheNewSide(client, roleOf(THE_SIGNED_IN_ROLE));
@@ -119,12 +120,14 @@ export function theOtherDirection(step: Step): void {
       expect(await answersTo(client, [...MAKING, ...ROLES.new.flatMap(becoming)]), name).toEqual([...REFUSED_TO_MAKE, ...ROLES.new.flatMap(refusedToBecome)]);
       expect(await valueOf(client, "select os.fn_is_ceo()::pg_catalog.text"), name).toBe("false");
       expect(await answersTo(client, [
+        FORMS.call("os.action_decide", ["uuid", "text", "boolean", "text"]),
         FORMS.call("os.memory_decide", ["uuid", "boolean", "text"]),
         FORMS.call("os.ruling_write", ["text", "integer", "text", "text", "boolean", "boolean", "text[]", "text[]"]),
         FORMS.call("os.screen_decide", ["uuid", "boolean", "text"]),
         FORMS.call("os.choice_decide", ["uuid", "integer", "text"]),
         FORMS.call("os.verdict_write", ["uuid", "uuid", "integer", "text", "text"]),
       ]), name).toEqual([
+        "42501 os.action_decide: only the CEO may answer",
         "42501 os.memory_decide: only the CEO may decide",
         "42501 os.ruling_write: only the CEO may write a ruling",
         "42501 os.screen_decide: only the CEO may answer",

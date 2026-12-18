@@ -84,7 +84,7 @@ export const relationship = (id: string, company_id: string, party_id: string, k
 /** A clients row as a door writes it: its kind left to the table, which reads it back `client`. */
 export const clientsRow = (id: string, company_id: string, party_id: string): Row => ({ id, company_id, party_id });
 
-export const contact = (id: string, party_id: string, name: string | null, email: string | null, erased_at: string | null = null): Row => ({ id, party_id, name, email, erased_at });
+export const contact = (id: string, party_id: string, name: string | null, email: string | null, erased_at: string | null = null): Row => ({ id, party_id, name, email, erased_at, route_generation: 0 });
 
 export const authority = (id: string, contact_id: string, relationship_id: string, party_id: string, starts_at = JAN, ends_at: string | null = null): Row => ({
   id,
@@ -100,6 +100,7 @@ export const channel = (id: string, platform: string, platform_ref: string, kind
   id,
   platform,
   platform_ref,
+  route_generation: 0,
   kind,
   country,
   holder_company_id: "company" in holder ? holder.company : null,

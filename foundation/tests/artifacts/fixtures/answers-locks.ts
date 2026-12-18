@@ -92,6 +92,8 @@ export async function pair(w: Scene, door: His, args: object[], end: End, separa
 export async function singleEffect(w: Scene, seat: Question, table: "choices" | "approvals" | "verdicts") {
   const prior = await watch(w);
   const ids = await beforeLooks(w);
+  const { entries } = await one(w.reader, "select count(*)::int entries from os.desk_entries where kind='answer' and job_id=$1", [seat.job]);
+  expect(entries).toBe(table === "approvals" && w.outward ? 2 : 0);
   const { events } = await one(w.reader, "select array(select id from os.events) events");
   return async (payload: object) => {
     const after = await watch(w);
@@ -103,6 +105,6 @@ export async function singleEffect(w: Scene, seat: Question, table: "choices" | 
     expect(await one(w.reader, "select payload,job_id from os.events where id<>all($1::bigint[])", [events]))
       .toMatchObject({ job_id: seat.job, payload });
     expect((await w.reader.query("select number from os.desk_entries where kind='answer' and job_id=$1", [seat.job])).rows)
-      .toHaveLength(1);
+      .toHaveLength(entries + 1);
   };
 }

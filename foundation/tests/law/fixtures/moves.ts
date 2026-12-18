@@ -172,7 +172,7 @@ const JOB_ROADS: Record<string, string[]> = {
 export async function reachJob(w: Work, id: string, status: string) {
   let from = "received";
   for (const to of JOB_ROADS[status]) {
-    await jobMove(w, id, from, to, to === "waiting" ? "release" : undefined);
+    await jobMove(w, id, from, to, to === "waiting" ? (w.outward ? "need" : "release") : undefined);
     from = to;
   }
 }

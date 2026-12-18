@@ -66,7 +66,7 @@ export const message = (w: Scene, ask: string) => ({
 });
 export type Message = ReturnType<typeof message>;
 export const approval = (q: Row) => call("fn_approval_give", q.ask, q.artifact, q.deal, q.approved, q.words,
-  q.source, q.use, q.authority, q.source_key, q.digest, q.said_at);
+  q.source, q.use, q.authority, q.source_key, q.digest, q.said_at, ...("sending" in q ? [q.sending, q.received_at] : []));
 export const give = (w: Scene, q: Message) => one(w.owner, ...approval(q)).then(row => Object.values(row));
 export const refuse = (w: Scene, q: Message, changes: Row, rule: string) =>
   deny(w, approval({ ...q, ...changes }), rule, w.owner);

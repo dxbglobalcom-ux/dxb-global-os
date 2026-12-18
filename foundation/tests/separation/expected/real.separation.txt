@@ -8,6 +8,7 @@ becomes supabase_admin os_reader
 default-acl for os_owner in * on T to os_owner USAGE option f
 default-acl for os_owner in * on f to os_owner EXECUTE option f
 default-acl for postgres in * on f to postgres EXECUTE option f
+definer function os.action_decide(uuid,text,boolean,text) owner os_owner
 definer function os.choice_decide(uuid,integer,text) owner os_owner
 definer function os.fn_is_ceo() owner os_owner
 definer function os.memory_decide(uuid,boolean,text) owner os_owner
@@ -102,6 +103,7 @@ grant function net.http_delete(text,jsonb,jsonb,integer,jsonb) to PUBLIC EXECUTE
 grant function net.wait_until_running() to PUBLIC EXECUTE option f by supabase_admin default
 grant function net.wake() to PUBLIC EXECUTE option f by supabase_admin default
 grant function net.worker_restart() to PUBLIC EXECUTE option f by supabase_admin default
+grant function os.action_decide(uuid,text,boolean,text) to authenticated EXECUTE option f by os_owner stored
 grant function os.choice_decide(uuid,integer,text) to authenticated EXECUTE option f by os_owner stored
 grant function os.fn_is_ceo() to authenticated EXECUTE option f by os_owner stored
 grant function os.memory_decide(uuid,boolean,text) to authenticated EXECUTE option f by os_owner stored

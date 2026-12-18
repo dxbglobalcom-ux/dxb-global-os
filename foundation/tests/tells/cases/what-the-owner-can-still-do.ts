@@ -12,7 +12,7 @@ import { theEvent, told } from "../fixtures/the-writer.ts";
 // it is not a statement over the log's rows (decision 4): the owner may switch the guard's trigger off and on inside one
 // transaction, and change and remove what it holds meanwhile; a table the owner makes to inherit from the log reads as
 // the log, and its rows are free; and TRUNCATE … CASCADE is held by no RESTRICT key — the owner's truncate of a tool
-// takes along the grant naming it once the paths to book_tools and tool_calls are removed. No door
+// takes along the grant naming it once the three paths to kept tool records are removed. No door
 // says any of it; the snapshot sees a trigger, its letter and a table. Each is the owner's, in a transaction rolled back,
 // under keys of its own — keysOf(11, n): T4 has no item eleven.
 
@@ -66,7 +66,7 @@ export function whatTheOwnerCanStillDo(aCase: Step): void {
     expect(await stands("os.t4_heir")).toBe(false);
   });
 
-  aCase("T4 §7 TRUNCATE CASCADE of tools reaches book_tools then tool_calls, and of principals reaches events and job_births. Without both tool paths the tool and its RESTRICT grant both go", LOOK_MS, () =>
+  aCase("T4 §7 TRUNCATE CASCADE of tools reaches book_tools, tool_calls and program_cases. Principals reach events and job_births. Without the three tool paths the tool and its RESTRICT grant both go", LOOK_MS, () =>
     asTheOwner(async (owner) => {
       const K = keysOf(11, 3);
       const { slug, toolSlug } = slugsOf(4, 11);
@@ -91,6 +91,11 @@ export function whatTheOwnerCanStillDo(aCase: Step): void {
       ];
       expect(await answered(owner, next)).toEqual(asExpected(next));
       await owner.query("alter table os.tool_calls drop constraint tool_calls_tool_id_fkey");
+      const last: Act[] = [
+        ["tools still reach program_cases", "truncate os.tools cascade", THE_KEEPER.refused("os.program_cases", "TRUNCATE")],
+      ];
+      expect(await answered(owner, last)).toEqual(asExpected(last));
+      await owner.query("alter table os.program_cases drop constraint program_cases_tool_id_fkey");
       await owner.query("truncate os.tools cascade");
       expect(await byKeys(owner, "os.tools", [K(2)])).toEqual([]);
       expect(await rowsOf(owner, "os.seat_role_tools", "t.seat_role_id = $1", [K(1)])).toEqual([]);

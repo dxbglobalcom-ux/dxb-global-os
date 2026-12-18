@@ -26,6 +26,9 @@ async function references(w: Scene) {
     (select jsonb_agg(jsonb_build_array(c.relname,c.relacl,t.tgname,t.tgenabled) order by c.relname,t.tgname)
       from pg_class c left join pg_trigger t on t.tgrelid=c.oid where c.relnamespace='os'::regnamespace
         and c.relname in ('action_rules','action_handlers','desk_reads')) guards,
+    (select pg_get_constraintdef(oid) from pg_constraint where conrelid='os.relationships'::regclass
+      and conname='relationships_client_check') client_check,
+    (select count(*)::int from os.relationships where kind='client' and ends_at is not null) ended_clients,
     to_regprocedure($1)::text helper`, [signature]);
 }
 
@@ -33,7 +36,7 @@ async function missing(w: Scene, d: Delivery, condition: string, reason: string)
   const prior = await references(w);
   expect(prior.helper).toBeNull();
   await control(w, d);
-  // Only the three fixed fixture changes require owner rights. The real
+  // Only the fixed fixture changes require owner rights. The real
   // service calls action_request itself, in the same discarded transaction.
   await w.owner.query("begin");
   try {
@@ -48,6 +51,11 @@ async function missing(w: Scene, d: Delivery, condition: string, reason: string)
           when 'handler' then
             alter table os.action_handlers disable trigger user;
             delete from os.action_handlers where slug='test';
+          when 'relationship' then
+            alter table os.relationships drop constraint relationships_client_check;
+            update os.relationships r set ends_at=clock_timestamp()
+              from os.desk_reads s join os.job_births b on b.job_id=s.job_id
+             where s.slice_key=reviewed_slice and r.id=b.client_id and r.kind='client';
           when 'slice' then
             alter table os.desk_reads disable trigger user;
             update os.desk_reads set slice_key=null,event_at=null where slice_key=reviewed_slice;
@@ -121,17 +129,25 @@ export function classifier(test: Step) {
     });
   }
 
-  for (const which of ["authority", "relationship", "use", "deal", "erased", "absent"]) {
+  for (const which of ["authority", "relationship", "use", "deal", "erased", "absent"] as const) {
     check(test, "B9 A historical birth cannot replace a live recipient / " + which, async w => {
       const d = await delivery(w);
-      const change: Record<string, [string, string]> = {
+      const change: Record<Exclude<typeof which, "relationship">, [string, string]> = {
         authority: ["contact_authorities set ends_at=clock_timestamp()", w.authority],
-        relationship: ["relationships set ends_at=clock_timestamp()", w.client],
         use: ["channel_uses set ends_at=clock_timestamp()", w.use],
         deal: ["deals set ends_at=clock_timestamp()", w.deal],
         erased: ["contacts set name=null,email=null,erased_at=clock_timestamp()", w.contact],
         absent: ["contacts set email=null", w.contact],
       };
+      if (which === "relationship") {
+        // First prove the standing law, then isolate the independent
+        // route check in the discarded engine transaction (birth G2).
+        const ended = await unchanged(w, () => rejected(w.owner,
+          ["update os.relationships set ends_at=clock_timestamp() where id=$1", [w.client]]));
+        expect(ended).toMatchObject({ code: "23514", constraint: "relationships_client_check" });
+        await missing(w, d, "relationship", "action.authority");
+        return;
+      }
       // The exact same statement succeeds and is rolled back with the route intact.
       await control(w, d);
       const [sql, id] = change[which];

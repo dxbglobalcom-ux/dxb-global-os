@@ -4,7 +4,7 @@ import { give, revoke, version } from "../../birth/fixtures/work.ts";
 import { endings, meet, withoutWaiting } from "../../desk/fixtures/barrier.ts";
 import { resumed, status } from "../../halal/fixtures/answers.ts";
 import { call, engine, one, take } from "../../runs/fixtures/stage.ts";
-import { held, kinds, pair, respond, sentBack } from "../fixtures/decision.ts";
+import { held, pair, respond, sentBack } from "../fixtures/decision.ts";
 import { ask, check, gate, still, type Kind } from "../fixtures/world.ts";
 
 async function answered(w: Scene, kind: Kind) {
@@ -41,7 +41,7 @@ async function between({ w, job, kind }: Wait, holder: Scene["engine"], end: typ
   }
 }
 
-export function sweep(test: Step) {
+export function sweep(test: Step, kinds: readonly Kind[] = ["choice"]) {
   for (const kind of kinds) for (const end of endings) {
     check(test, "R6 A newer unanswered question between sweep readings / " + kind + " / " + end, async w => {
       const wait = await answered(w, kind);

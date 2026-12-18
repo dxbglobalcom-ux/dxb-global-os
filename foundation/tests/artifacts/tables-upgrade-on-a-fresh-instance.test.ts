@@ -9,6 +9,8 @@ import {
 import { applyChain, keptOf, rowsOf, snapshotOf } from "@dxb-foundation/chain";
 import { installer, scene } from "../birth/fixtures/scene.ts";
 import { one } from "../runs/fixtures/stage.ts";
+import { removeTheChainRoots } from "../chain/fixtures/chain-on-disk.ts";
+import { previousRoot } from "../outward/fixtures/installation.ts";
 import { birth } from "./fixtures/tables.ts";
 
 const db = join(import.meta.dirname, "../../../db");
@@ -240,11 +242,12 @@ describe("piece 26 — the twenty-second file over standing rows", () => {
           await lockOrder(c, root, job);
           await upgrade(c, root, job);
         });
-        expect(await applyChain({ root: db, target })).toMatchObject({ state: "applied" });
+        expect(await applyChain({ root: previousRoot(), target })).toMatchObject({ state: "applied", standing: 22, applied: [] });
         await setLogins(lock);
         await scene(async w => { await birth(w); });
       } finally {
         lock.release();
+        removeTheChainRoots();
         rmSync(root, { recursive: true, force: true });
       }
     });

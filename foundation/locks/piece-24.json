@@ -40,23 +40,23 @@
     "foundation/tests/bench/fixtures/the-names-the-server-sees.ts": "9f39f78af6e6e961ac5567987dd89bff43121190",
     "foundation/tests/bench/fixtures/unchecked-removals.ts": "f8ae8015a0983528c85258a1f2b122bf1cefec60",
     "foundation/tests/bench/fixtures/where-a-connect-stopped.ts": "3a457c08bcf6eba69a07a027bd7c48a5e0a864bd",
-    "foundation/tests/birth/cases/before.ts": "040ab83ffa63ebbe5472b8f2b54d140d176782c7",
+    "foundation/tests/birth/cases/before.ts": "0e6ea96e14b14099b3faa886634315f19879cc8d",
     "foundation/tests/birth/cases/commission.ts": "baa0bef818cde90f2366cbf38771e3b2000d1fac",
-    "foundation/tests/birth/cases/desk-cards.ts": "39a388bf9df8f5af10c61c24ed32b2d0d6a90e67",
+    "foundation/tests/birth/cases/desk-cards.ts": "60485da62730967eede9d7a65a99889c8c4c27a0",
     "foundation/tests/birth/cases/desk-slices.ts": "ecbec27e9ba4f30301157d20c9e4fcd9d112b943",
     "foundation/tests/birth/cases/desk.ts": "82f8c36ff6bd46c5477349a7874943f98d1a3df2",
     "foundation/tests/birth/cases/first-parts.ts": "d96e1a1fc1cb7a6a29936fcd94f7714dd83a0f71",
     "foundation/tests/birth/cases/givers.ts": "8a8b3bb4d84c1418774e31886dca8eeab2fdc50f",
-    "foundation/tests/birth/cases/needs-finished.ts": "9e0e90dd42a94409b30321e37c53d0f981ecfeac",
+    "foundation/tests/birth/cases/needs-finished.ts": "5c9bd3b503813362cb9f4ddaa3f32396db7e0c38",
     "foundation/tests/birth/cases/needs-races.ts": "996783a10e6c9a6bfb973ce95a44e5d62295555a",
-    "foundation/tests/birth/cases/needs.ts": "7c2d255bff2b582834249fad642596b91f35f4ae",
-    "foundation/tests/birth/cases/parts.ts": "0a520ec8b4525a0bbaeca53d7d734af38bb9fcae",
+    "foundation/tests/birth/cases/needs.ts": "10f3ff78bc8065e38266c2e155d0357ddd0478ac",
+    "foundation/tests/birth/cases/parts.ts": "1a1657c9df96618a14c9fc75e05d0fca29e5dd4a",
     "foundation/tests/birth/cases/publication.ts": "a7039abdf0b8c3d862d719d8a569cc235506c8b0",
-    "foundation/tests/birth/cases/replay.ts": "5ff47869cacd24bb1d60eac7b7f53fafe1a7d0bb",
+    "foundation/tests/birth/cases/replay.ts": "3c92e5189406fee53911e5326724c6050feba8ea",
     "foundation/tests/birth/cases/signing.ts": "84aa6dd051ea6ebf010502fa30dffd81ac96b5b3",
     "foundation/tests/birth/cases/table-births.ts": "8a064b5a7037be023675bb11456a93ce754012c8",
     "foundation/tests/birth/cases/table-catalogue.ts": "6b72e3407de6f5468b688f3c3c2bf1eca53b15f8",
-    "foundation/tests/birth/cases/table-checks.ts": "066182e631d5d9d4ae26902fc7a8a11c636c5ac7",
+    "foundation/tests/birth/cases/table-checks.ts": "bbd9b607e61a1fea67143216d54afe5634794fcf",
     "foundation/tests/birth/cases/table-permissions.ts": "547cf6793c1e9f6f484f18db17060412e4a26271",
     "foundation/tests/birth/cases/table-rows.ts": "c5120fb05acd5d0b19520fcbd797169ffd468350",
     "foundation/tests/birth/cases/together.ts": "40b7b5a3bf6fc2ae0e4467ea8180f8c23f917723",
@@ -69,13 +69,14 @@
     "foundation/tests/birth/fixtures/files.ts": "b534283e4c4ef4f4a2747c19b76fd8c6b18d4a1a",
     "foundation/tests/birth/fixtures/offer.ts": "6cf3c855e893938f29b92a4d6a8dda029a68d6d2",
     "foundation/tests/birth/fixtures/part-opening.ts": "3d31bb8380a0fa06ffabbbfed4eca35ec58b642e",
-    "foundation/tests/birth/fixtures/scene.ts": "3aa0b00c0ebb9ae2e2309331fc021ff711a474e1",
+    "foundation/tests/birth/fixtures/scene.ts": "b9ae8618afd277838ae625aa77f3f1f7c652062b",
     "foundation/tests/birth/fixtures/screened.ts": "e0b101ae21a1aec10e480ba3a3aa95e014954210",
     "foundation/tests/birth/fixtures/table-probes.ts": "9c760b25f8be3f77ae96d8f444b8b6fa4eb7dfa5",
     "foundation/tests/birth/fixtures/work.ts": "34f79299b3d37d2d5f6925fbd9f6ceb0cfd2312a",
     "foundation/tests/birth/needs-on-a-fresh-instance.test.ts": "8826c6b532be3d339072871026c551f4438fbe9e",
     "foundation/tests/birth/on-a-fresh-instance.test.ts": "0ebdf22cf4c4a35e72ed7838faf9301482fc0c6d",
     "foundation/tests/birth/tables-on-a-fresh-instance.test.ts": "fcc661d3bd3a1a51195e5f5f69d0f219b3cbe18b",
+    "foundation/tests/birth/terminal-history-on-a-fresh-instance.test.ts": "fa5f2f8d8720764f333914de7581605f5e77c5ef",
     "foundation/tests/birth/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts": "a3511766f5cb186141196645a8087965501d930a",
     "foundation/tests/birth/without-the-bench.test.ts": "410950a01396e4af508c730256cc537047749051",
     "foundation/tests/chain/fixtures/a-run-in-its-own-process.ts": "c7b305c6eb8551d997855aa2bb15c27ac5931749",
@@ -89,7 +90,7 @@
     "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
     "foundation/tests/desk/fixtures/barrier.ts": "1fce3ca982672457cb663b01709b2e95c7942c8b",
     "foundation/tests/desk/fixtures/desk.ts": "3c7878e0c3400b2a57027d604757f7244963e572",
-    "foundation/tests/desk/fixtures/slice.ts": "228e8e808cf40b650d02f028742ca93287b4f96e",
+    "foundation/tests/desk/fixtures/slice.ts": "6328080d2b4295c6c53dc16c3abe4654a8a8516e",
     "foundation/tests/desk/fixtures/source.ts": "f0631f56fa530a47adf772e11d84472045bb7db2",
     "foundation/tests/fixed/fixtures/one-row-of-each.ts": "f56cc77b3c5e88e781b8f43829eaa117f3fbb01c",
     "foundation/tests/fixed/fixtures/reading-the-catalogue.ts": "41252cc9b5fc98d68090ebeb7e191f031929e6c4",
@@ -98,25 +99,27 @@
     "foundation/tests/halal/fixtures/answers.ts": "cc84c9ea81623f123efe3ffaa37974ae6f04f092",
     "foundation/tests/halal/fixtures/brief.ts": "aba3168724c7a857747e5d44b77363e75e7dce2e",
     "foundation/tests/halal/fixtures/chain-files.ts": "1f18b992506a401a6ff39f7dadef1a36ec6a0473",
-    "foundation/tests/halal/fixtures/columns.ts": "9d06f753ebf5e6cbc545782d7c3d2bc7ace811bf",
+    "foundation/tests/halal/fixtures/columns.ts": "652d1a6882a25802ad5537bc7a018aa0fb6fb780",
     "foundation/tests/halal/fixtures/first.ts": "48b7562fbfe0ac78f47922d3c10730c8d70c099e",
     "foundation/tests/halal/fixtures/gate.ts": "df27c6ae79e58294dc7aeebf13df042522135741",
-    "foundation/tests/halal/fixtures/record.ts": "67d0247f8ae8eea1e4a9666219d06a95edc59062",
+    "foundation/tests/halal/fixtures/record.ts": "120ce45c72e2fc60b827f8b3673a4c4bfb416b2c",
     "foundation/tests/halal/fixtures/rulings.ts": "3410d67a2c0414dff2337869c069b48278f1534e",
     "foundation/tests/halal/fixtures/vanishing.ts": "c7cdf3111aedf1762ed3a4d02da6b44701c3f510",
     "foundation/tests/halal/fixtures/watch.ts": "a4c7e299427bdec8b68f6e259cf2a190f92e6f17",
     "foundation/tests/identity/fixtures/the-baseline.ts": "d5ae08a02ba6c9977b161938f0cdfb677ad05222",
-    "foundation/tests/identity/fixtures/the-decision.ts": "33686272a4b1eaafd21546508115ad4557eaab61",
+    "foundation/tests/identity/fixtures/the-decision.ts": "bbe9b7937c7f51d6f1f05bbf6053dc3943333793",
     "foundation/tests/identity/fixtures/the-platform.ts": "6b707a4b0bf15ab627fcf8515abf6487a84be696",
-    "foundation/tests/identity/fixtures/the-start-up-list.ts": "07041b26be3f6225d826786bf04106d84e523ef3",
+    "foundation/tests/identity/fixtures/the-start-up-list.ts": "8dd41b5a1befb5cbf0320cfbe42c86ead030e286",
     "foundation/tests/identity/fixtures/the-topic-clients.ts": "e12589ba9fbe70353021e15c11a832bd43a7760b",
     "foundation/tests/law/fixtures/evidence.ts": "3aea214122c238534cd59851c29cda5a0ddab201",
-    "foundation/tests/law/fixtures/moves.ts": "fff81537363238a1437e65cd3d33f14ece11ecf5",
-    "foundation/tests/law/fixtures/offer.ts": "e832719f6f4680a2129cab33366d3306d5862cf4",
+    "foundation/tests/law/fixtures/job-cascade.ts": "7beb3dfe698793386c50b7ebbcf8d48237cbad45",
+    "foundation/tests/law/fixtures/moves.ts": "f861596f303f665301fe26dab2049c74c45d5e31",
+    "foundation/tests/law/fixtures/offer.ts": "0308dd1aa73433dba4a2eecd691529c660f6c35e",
     "foundation/tests/law/fixtures/owner-run.ts": "30c5c9ecaf5419896193b3e83a295e0d15012692",
     "foundation/tests/law/fixtures/screen.ts": "b9312df8591ee9da865a589462276de26fb11048",
-    "foundation/tests/law/fixtures/source.ts": "ba20dd8ec1805f2c6a76ccfef83c0d4e2cde8a99",
-    "foundation/tests/law/fixtures/work.ts": "ed9a69f2b4ea5c0d9a3a5645a1424edd3d722402",
+    "foundation/tests/law/fixtures/source.ts": "cf209c71d3065bed645585e32890397312776669",
+    "foundation/tests/law/fixtures/work.ts": "2f56658312931701fdf07aa851c7f66ad7227e8c",
+    "foundation/tests/liveness/fixtures/house-form.ts": "c39ab737eb7ec6a5cf42d5240bef8c5a4b58c329",
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
     "foundation/tests/memory/fixtures/comparisons.ts": "585235f165a4a0ea42859433939cb3f3b65b07f1",
@@ -139,11 +142,11 @@
     "foundation/tests/roles/fixtures/tcp-logins.ts": "dc5f5391f93b3ba8b70619b1dae6ebfe0fb0ff7c",
     "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
     "foundation/tests/roles/fixtures/the-run.ts": "365a3c6d83e4ac1b302d43ff520784a410e55132",
-    "foundation/tests/runs/fixtures/explanation.ts": "3f5c84f0688ca36684da6bb501514cc2e5477da7",
-    "foundation/tests/runs/fixtures/instance.ts": "155ad88cb0d6cf02dac06962f8161fbea48690d5",
+    "foundation/tests/runs/fixtures/explanation.ts": "ed836662ab0f902d3e94178e47623f27dd9a47eb",
+    "foundation/tests/runs/fixtures/instance.ts": "7e41b3dad502a7c6f2a965baf333a357abecf8ae",
     "foundation/tests/runs/fixtures/offer.ts": "68ad87c7eca81800c073836def741406673e728a",
     "foundation/tests/runs/fixtures/source.ts": "d833ebfa1da8b2a61debde5a05c9e5c3abc404f5",
-    "foundation/tests/runs/fixtures/stage.ts": "3485265be6bb416bdf5a11e5217eaf46679b199e",
+    "foundation/tests/runs/fixtures/stage.ts": "b206e44c78446468d69b0247b72442084a802b82",
     "foundation/tests/separation/fixtures/attempts-catalogue.ts": "c5101873e1d89412a228ea2fe90c15f6175e2682",
     "foundation/tests/separation/fixtures/attempts-cells.ts": "8e0074a29139d69404fa66ae7ee81d65185a45b3",
     "foundation/tests/separation/fixtures/attempts-classes.ts": "032db1d9ed00eaaeb739952c10c3af771ad04cbd",
@@ -158,27 +161,27 @@
     "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
     "foundation/tests/shape/fixtures/the-owners-acts.ts": "7f362e7dfa51195be6f21855b00245a56e38779a",
     "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
-    "foundation/tests/shape/fixtures/the-shape.ts": "b086471f67eb4fea79c222bb06638e2334ad909a",
+    "foundation/tests/shape/fixtures/the-shape.ts": "f549b4380c662bbec47b195c95d1afeb91056c40",
     "foundation/tests/tells/fixtures/at-file-16/event_types.json": "4cf9dbc325acb6cdd0b5dc3c8f67c8d7ffa7e127",
     "foundation/tests/tells/fixtures/at-file-16/fn_event.sql": "38dd0138521b4d5110c05415c51065c8777baeff",
     "foundation/tests/tells/fixtures/at-file-16/fn_look.sql": "3ec63890904432e5ee1e71dc1f58bfe458877214",
     "foundation/tests/tells/fixtures/at-file-16/job_transition.sql": "a35fee5e973d2cb81c442a3c1078a466493f1560",
     "foundation/tests/tells/fixtures/at-file-16/part_transition.sql": "ae09e887705c29df2d1f5f2bae5bb36a3b226ff7",
-    "foundation/tests/tells/fixtures/before-memory.ts": "bca5bf7bab694d2905fa51b5424919b2981f3151",
+    "foundation/tests/tells/fixtures/before-memory.ts": "288a2de7182c49fe27e3a6f807ce06de9aab41bb",
     "foundation/tests/tells/fixtures/memory-at-delivery.ts": "cc00c8308faccac2ab11de9e5cf7fad83c8b81bd",
     "foundation/tests/tells/fixtures/reading-a-function-file.ts": "3bb6ec6862459e4c7b02ac764af883b22eeccd46",
-    "foundation/tests/tells/fixtures/the-catalogue.ts": "edc1e414d61893330f0b61fb6887d3f1024e881e",
-    "foundation/tests/tells/fixtures/the-function-files.ts": "0f051496b6844493ae5f431e9832a7e6ed6847f6",
+    "foundation/tests/tells/fixtures/the-catalogue.ts": "2dc53976d80d12681dc724557d81e1f79f4b1f84",
+    "foundation/tests/tells/fixtures/the-function-files.ts": "d9ab57f78e74d6dcd249aad4b33574e0cc436370",
     "foundation/tests/tells/fixtures/the-keeper.ts": "88a81c6b1a92d2f7a5b5412a078440fed38f5f60",
     "foundation/tests/tells/fixtures/the-looks.ts": "92766f5d124e553219798e7e2054af36229ed853",
     "foundation/tests/tells/fixtures/the-root.ts": "bdce158fbe3d24d16f67a436f2a9fb63c13fd996",
     "foundation/tests/tells/fixtures/the-rows.ts": "5d98e49cbd66f4d72d9961387fa7619b8b5cd6ac",
-    "foundation/tests/tells/fixtures/the-upgrade.ts": "dae55ad2516d99e83462371355ea1b623ec3d713",
+    "foundation/tests/tells/fixtures/the-upgrade.ts": "e2da777a6d02466f20b047fa9639f04d813d4a3a",
     "foundation/tests/tells/fixtures/the-writer.ts": "c7ddf76c9cbd8a0b1e8d23ca22844c56154dd15d",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "2d46fcfbff529c48d3c1c88f6030c200b24f9ddd",
     "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
-    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "7489d287fdd491091833961d57903122e614b0ea",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "196d7543610056046631f2e4db52e891ae67e38e",
     "foundation/tests/workers/fixtures/the-workers.ts": "0b7262594868079374ec47253bcc67c2099c6ba0",
     "foundation/tsconfig.json": "94cd0fbf4f011265d0c39683e9f4f0e4808627d2",
     "pnpm-lock.yaml": "6ae54126e05852bd73b4b6203c765b89915b2fa0",
@@ -505,7 +508,7 @@
       "suite": [
         "piece 24 — needs"
       ],
-      "name": "N20 Retired tool cannot hold delivery / all done",
+      "name": "N20 A retired tool cannot substitute for completion terms / all done",
       "count": 1
     },
     {
@@ -513,7 +516,7 @@
       "suite": [
         "piece 24 — needs"
       ],
-      "name": "N20 Retired tool cannot hold delivery / optional failed",
+      "name": "N20 A retired tool cannot substitute for completion terms / optional failed",
       "count": 1
     },
     {
@@ -529,23 +532,7 @@
       "suite": [
         "piece 24 — needs"
       ],
-      "name": "N21 Finished work can resume without the tool / approval",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 24 — needs"
-      ],
       "name": "N21 Finished work can resume without the tool / choice",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/birth/needs-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 24 — needs"
-      ],
-      "name": "N21 Finished work can resume without the tool / release",
       "count": 1
     },
     {
@@ -649,7 +636,7 @@
       "suite": [
         "piece 24 — needs"
       ],
-      "name": "N5 Working from routed and every wait",
+      "name": "N5 Routed, ruling, choice and need waits",
       "count": 1
     },
     {
@@ -1209,7 +1196,7 @@
       "suite": [
         "piece 24 — birth"
       ],
-      "name": "K2 Replay survives closure and reassignment",
+      "name": "K2 Replay survives cancellation and reassignment",
       "count": 1
     },
     {
@@ -1514,22 +1501,6 @@
         "piece 24 — birth"
       ],
       "name": "P5 Master load / cancelled",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 24 — birth"
-      ],
-      "name": "P5 Master load / closed",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/birth/on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 24 — birth"
-      ],
-      "name": "P5 Master load / delivered",
       "count": 1
     },
     {
@@ -2098,6 +2069,182 @@
         "piece 24 — the tables and the grants"
       ],
       "name": "T Type parts and their earlier places obey the named checks and keys",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/terminal-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — earlier waits and finishes at file 22"
+      ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/terminal-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — earlier waits and finishes at file 22"
+      ],
+      "name": "D5 Three mirrored clients keep only their own accepted words at birth while recall moves on",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/terminal-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — earlier waits and finishes at file 22"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/terminal-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — earlier waits and finishes at file 22"
+      ],
+      "name": "K2 Replay survives closure and reassignment",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/terminal-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — earlier waits and finishes at file 22"
+      ],
+      "name": "N20 Retired tool cannot hold delivery / all done",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/terminal-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — earlier waits and finishes at file 22"
+      ],
+      "name": "N20 Retired tool cannot hold delivery / optional failed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/terminal-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — earlier waits and finishes at file 22"
+      ],
+      "name": "N21 Finished screening can resume without the tool only after his ruling",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/terminal-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — earlier waits and finishes at file 22"
+      ],
+      "name": "N21 Finished work can resume without the tool / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/terminal-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — earlier waits and finishes at file 22"
+      ],
+      "name": "N21 Finished work can resume without the tool / choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/terminal-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — earlier waits and finishes at file 22"
+      ],
+      "name": "N21 Finished work can resume without the tool / release",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/terminal-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — earlier waits and finishes at file 22"
+      ],
+      "name": "N22 A single open part still holds the job / blocked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/terminal-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — earlier waits and finishes at file 22"
+      ],
+      "name": "N22 A single open part still holds the job / ready",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/terminal-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — earlier waits and finishes at file 22"
+      ],
+      "name": "N22 A single open part still holds the job / waiting",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/terminal-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — earlier waits and finishes at file 22"
+      ],
+      "name": "N23 The last run ends during a need wait and the next sweep resumes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/terminal-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — earlier waits and finishes at file 22"
+      ],
+      "name": "N5 Working from routed and every wait",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/terminal-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — earlier waits and finishes at file 22"
+      ],
+      "name": "N5b Restoring a tool resumes need and leaves an unanswered ruling and the other waits alone",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/terminal-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — earlier waits and finishes at file 22"
+      ],
+      "name": "P1 Screening and three places to delivery",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/terminal-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — earlier waits and finishes at file 22"
+      ],
+      "name": "P5 Master load / closed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/terminal-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — earlier waits and finishes at file 22"
+      ],
+      "name": "P5 Master load / delivered",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/terminal-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — earlier waits and finishes at file 22"
+      ],
+      "name": "P7 The class check waits past the plan for the new merge",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/terminal-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — earlier waits and finishes at file 22"
+      ],
+      "name": "P7 Three designs, merge, class check and delivery",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/birth/terminal-history-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 24 — earlier waits and finishes at file 22"
+      ],
+      "name": "fresh instance, file 22 with its own doors and four logins",
       "count": 1
     },
     {

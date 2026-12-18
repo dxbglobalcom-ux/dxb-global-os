@@ -36,7 +36,7 @@ const SCHEMA = [
   "0016-jobs-parts-and-the-law.sql",
 ];
 const CHANGED = ["fn_event.sql", "fn_look.sql", "job_transition.sql", "part_transition.sql"];
-const UNCHANGED = ["broadcast.sql", "fn_actor.sql", "fn_fixed.sql", "fn_is_ceo.sql", "fn_keep.sql", "fn_moved.sql", "liveness_beat.sql"];
+const UNCHANGED = ["broadcast.sql", "fn_actor.sql", "fn_fixed.sql", "fn_is_ceo.sql", "fn_keep.sql", "liveness_beat.sql"];
 const CLAIM = "0017-runs-and-the-claim.sql";
 
 function atSixteen(): string {
@@ -44,7 +44,8 @@ function atSixteen(): string {
   const earlier = CHANGED.map((name) => [name, readFileSync(new URL(`./fixtures/at-file-16/${name}`, import.meta.url))]);
   return passesRoot({
     schema: files("schema", SCHEMA),
-    functions: { ...files("functions", UNCHANGED), ...Object.fromEntries(earlier) },
+    functions: { ...files("functions", UNCHANGED), ...Object.fromEntries(earlier),
+      "fn_moved.sql": readFileSync(new URL("./fixtures/at-file-22/fn_moved.sql", import.meta.url)) },
     reference: vocabulariesBeforeMemory(),
   });
 }

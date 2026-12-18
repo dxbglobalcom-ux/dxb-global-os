@@ -1,7 +1,7 @@
 import { expect } from "vitest";
 import { met, sentBack } from "../../artifacts/fixtures/decision.ts";
 import { check, end, open } from "../../artifacts/fixtures/world.ts";
-import { accountant, add, authority, deal, put, use, type Scene, type Step } from "../../birth/fixtures/scene.ts";
+import { add, authority, deal, put, use, type Scene, type Step } from "../../birth/fixtures/scene.ts";
 import { transaction } from "../../memory/fixtures/doors.ts";
 import { call, one, scalar, take } from "../../runs/fixtures/stage.ts";
 import { deny, unchanged } from "../fixtures/authority.ts";
@@ -17,7 +17,7 @@ async function queued(w: Scene, twin = false) {
 }
 
 async function recipient(w: Scene) {
-  const contact = await accountant(w, w.party);
+  const contact = await add(w, "contacts", { party_id: w.party, name: "Other recipient", email: w.id() + "@example.test" });
   await add(w, "principals", { kind: "external", contact_id: contact });
   return authority(w, { contact_id: contact });
 }

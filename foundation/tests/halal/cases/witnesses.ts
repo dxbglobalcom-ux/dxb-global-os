@@ -44,6 +44,12 @@ async function judge(w: Scene, s: Seat, args: Row, finding: Finding) {
     for (const type of ["screen." + answer, "job." + state]) {
       expect(events.rows).toContainEqual({ type, actor_id, job_id: s.job, run_id: s.run });
     }
+    if (answer === "asked") {
+      const row = await one(w.reader, `select e.payload from os.jobs j join os.events e on e.id=j.status_event_id
+        where j.id=$1 and e.type='job.waiting'`, [s.job]);
+      expect(row.payload).toEqual({ from: "working", on: "ruling",
+        ...(w.outward ? { screening: id, subject: "order" } : {}) });
+    }
     await status(w, s.job, state, answer === "asked" ? "ruling" : null);
     await nothing(w);
   }

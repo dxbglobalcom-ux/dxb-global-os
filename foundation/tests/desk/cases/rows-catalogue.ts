@@ -27,6 +27,8 @@ const keys = [
   "desk_inputs_once_key UNIQUE (job_id, spec, entry)",
   "desk_inputs_artifact_key UNIQUE (job_id, spec, artifact)",
   "desk_reads PRIMARY KEY (id)",
+  "desk_reads_slice_key_key UNIQUE (slice_key)",
+  "desk_reads_review_key UNIQUE (job_id, part_id, run_id, id)",
 ];
 
 const tables = ["os.desk_entries", "os.desk_inputs", "os.desk_reads"];
@@ -35,7 +37,7 @@ const fields = {
     "actor_id:uuid replaces:int4? closes:bool headline:text body:text? written_at:timestamptz stands_open:bool* replaces_open:bool*",
   desk_inputs: "job_id:uuid spec:int4 number:int4 entry:int4? place:text? why:text artifact:int4?",
   desk_reads: "id:int8! job_id:uuid part_id:uuid run_id:uuid what:text desk_at:int4 entries:int4 characters:int4 " +
-    "entry:int4? section:text? budget:int4? left_out:int4? read_at:timestamptz",
+    "entry:int4? section:text? budget:int4? left_out:int4? read_at:timestamptz slice_key:uuid? event_at:int8?",
 };
 const kinds = ["brief", "terms", "card", "answer", "plan", "decision", "spec", "result", "handover", "note", "open_item"];
 
@@ -47,7 +49,9 @@ async function indexes(w: Stage) {
     from pg_index x join pg_class t on x.indrelid=t.oid join pg_class c on x.indexrelid=c.oid
     where t.oid=any($1::regclass[]) and not exists
       (select 1 from pg_constraint k where k.conindid=c.oid and k.contype in ('p','u'))`, [tables]);
-  expect(rows).toHaveLength(6);
+  expect(rows).toHaveLength(7);
+  expect(rows).toContainEqual({ name: "desk_reads_latest_idx", names: ["run_id", "what", "id"],
+    tab: "desk_reads", unique_index: false, ready: true, predicate: null });
   for (const [name, names, expected] of [
     ["desk_entries_one_brief_idx", ["job_id"], ["brief"]],
     ["desk_entries_one_answer_idx", ["job_id"], ["answer"]],
@@ -88,12 +92,14 @@ async function twoValued(w: Stage) {
       cross join (values(null::int),(1),(2)) e(entry)
       cross join (values(null::int),(1)) a(artifact)`,
     desk_reads: `select 1::bigint id, $1::uuid job_id, $2::uuid part_id, $3::uuid run_id, what,
-      1 desk_at, 1 entries, 80 characters, entry, section, budget, left_out, now() read_at
+      1 desk_at, 1 entries, 80 characters, entry, section, budget, left_out, now() read_at, slice_key, event_at
       from (values('entry'),('slice'),('headlines'),('unknown')) w(what)
       cross join (values(null::integer),(1),(2)) e(entry)
       cross join (values(null::text),('plan'),('terms'),('card'),('answer'),('bad')) s(section)
       cross join (values(null::int),(24000),(-1)) b(budget)
-      cross join (values(null::int),(0),(-1)) l(left_out)`,
+      cross join (values(null::int),(0),(-1)) l(left_out)
+      cross join (values(null::uuid),(gen_random_uuid())) k(slice_key)
+      cross join (values(null::bigint),(-1),(0),(1)) m(event_at)`,
   };
   for (const [table, grid] of Object.entries(grids)) {
     const checks = await w.reader.query(`

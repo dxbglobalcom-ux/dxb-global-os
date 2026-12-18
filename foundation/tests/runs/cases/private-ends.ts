@@ -114,6 +114,12 @@ export function privateEnds(test: Step) {
     });
   }
 
+  direct(test, "a pause needs this run's request", async (w) => {
+    const { run } = await working(w);
+    await refused(w, w.engine, request(run, "paused"), { code: "OS001", prefix: "os.fn_run_over: run.request_mismatch:" });
+    expect(await one(w.engine, ...request(run, "done"))).toEqual({ ended_as: "done", became: "done" });
+  });
+
   direct(test, "rejects job_ended on a live job without writing", async (w) => {
     const { run } = await working(w);
     const prefix = "os.fn_run_over:";

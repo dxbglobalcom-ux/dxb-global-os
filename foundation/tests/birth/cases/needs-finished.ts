@@ -3,7 +3,7 @@ import { decide } from "../../halal/fixtures/answers.ts";
 import { check, clear, doubt } from "../fixtures/screened.ts";
 import { expect } from "vitest";
 import { call, claim, move, one, scalar, take } from "../../runs/fixtures/stage.ts";
-import { born, deny, first, own, put, type Scene, type Step } from "../fixtures/scene.ts";
+import { born, deny, finishUnconfigured, first, own, put, type Scene, type Step } from "../fixtures/scene.ts";
 import { onlyPart, revoke, version } from "../fixtures/work.ts";
 import { idle, jobState, sweep, waiting } from "./needs.ts";
 
@@ -45,14 +45,15 @@ async function finishGate(w: Scene, kind: "choice" | "approval") {
   return { book, job };
 }
 
-export function finished(test: Step) {
+export function finished(test: Step, beforeRelease = false) {
   for (const optional of [false, true]) {
-    check(test, "N20 Retired tool cannot hold delivery / " + (optional ? "optional failed" : "all done"), async w => {
+    const name = beforeRelease ? "Retired tool cannot hold delivery" : "A retired tool cannot substitute for completion terms";
+    check(test, "N20 " + name + " / " + (optional ? "optional failed" : "all done"), async w => {
       const { book, job } = await completed(w, optional);
       await revoke(w);
       await idle(w);
-      await move(w, "job", job, "delivered");
-      await jobState(w, job, book, "delivered");
+      await finishUnconfigured(w, job);
+      await jobState(w, job, book, w.outward ? "working" : "delivered");
     });
   }
 
@@ -74,10 +75,10 @@ export function finished(test: Step) {
     expect(await decide(question)).toEqual({ status: 200, body: "allowed" });
     await move(w, "job", job, "working");
     await jobState(w, job, book, "working");
-    await move(w, "job", job, "delivered");
+    await finishUnconfigured(w, job);
   });
 
-  for (const wait of ["release", "approval", "choice"] as const) {
+  for (const wait of (beforeRelease ? ["release", "approval", "choice"] as const : ["choice"] as const)) {
     check(test, "N21 Finished work can resume without the tool / " + wait, async w => {
       const { book, job } = wait === "release" ? await completed(w, false) : await finishGate(w, wait);
       if (wait === "release") {
@@ -90,7 +91,7 @@ export function finished(test: Step) {
       if (wait === "release") await move(w, "job", job, "working");
       else await sweep(w, "resumed", job);
       await jobState(w, job, book, "working");
-      await move(w, "job", job, "delivered");
+      await finishUnconfigured(w, job);
     });
   }
 
@@ -131,6 +132,6 @@ export function finished(test: Step) {
     expect(await scalar(w.engine, "run_end", run, "done")).toBe("done");
     await sweep(w, "resumed", job);
     await jobState(w, job, book, "working");
-    await move(w, "job", job, "delivered");
+    await finishUnconfigured(w, job);
   });
 }

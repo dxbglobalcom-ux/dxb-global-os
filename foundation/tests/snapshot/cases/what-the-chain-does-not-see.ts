@@ -17,14 +17,15 @@ const asTheReader = (...statements: string[]): Promise<void> =>
     for (const statement of statements) await client.query(statement);
   });
 
-const ARTIFACT_ASK = "os.artifact_ask(uuid,text,text,integer[])";
+const ACTION_DECIDE = "os.action_decide(uuid,text,boolean,text)";
+const ARTIFACT_ASK = "os.artifact_ask(uuid,text,text,integer[],uuid)";
 const ARTIFACT_CHECK = "os.artifact_check(uuid,integer,boolean,text)";
 const ARTIFACT_OPEN = "os.artifact_open(uuid,integer)";
 const ARTIFACT_PUT = "os.artifact_put(uuid,text,integer,text,text)";
 const ARTIFACTS_READ = "os.artifacts_read(uuid)";
 const ATTEMPT_END = "os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text)";
 const ATTEMPT_START = "os.attempt_start(uuid,uuid,uuid)";
-const BEFORE_BROADCAST = [ARTIFACT_ASK, ARTIFACT_CHECK, ARTIFACT_OPEN, ARTIFACT_PUT, ARTIFACTS_READ, ATTEMPT_END, ATTEMPT_START];
+const BEFORE_BROADCAST = [ACTION_DECIDE, "os.action_request(uuid,text,integer,uuid,uuid)", "os.actions_read(uuid)", ARTIFACT_ASK, ARTIFACT_CHECK, ARTIFACT_OPEN, ARTIFACT_PUT, ARTIFACTS_READ, ATTEMPT_END, ATTEMPT_START];
 const BROADCAST = "os.broadcast(text,text,jsonb)";
 
 export function whatTheChainDoesNotSee(step: Step): void {
@@ -55,19 +56,19 @@ export function whatTheChainDoesNotSee(step: Step): void {
 
   // With os not os_owner's the runner does not become os_owner, and the installer may neither take back a grant on a
   // door os_owner owns nor replace it. The pass goes by the files' names and stops at its first refusal. A door with a
-  // grant is refused at the grant (piece 14 SPEC §6.3 item 2): artifact_ask.sql, the first by name since piece 26, whose
-  // grant to os_engine is not the installer's to take. A door with none is refused at the replacement, by the server's
-  // words: broadcast.sql, reached when the seven before it are given to the installer. Given that one too, the pass stops
+  // grant is refused at the grant (piece 14 SPEC §6.3 item 2): action_decide.sql, the first by name since piece 27, whose
+  // grant to authenticated is not the installer's to take. A door with none is refused at the replacement, by the server's
+  // words: broadcast.sql, reached when the ten before it are given to the installer. Given that one too, the pass stops
   // at call_end.sql, the next. Each time it is rolled back whole and still names no owner. The schema's ACL is stored
   // since 0004 granted on it: the new owner takes the old one's place in every item, as grantee and as grantor —
   // authenticated's USAGE among them since the ninth file (piece 16), granted by the owner of os. A schema's new owner
   // is not its functions' (measured by the check below: no function line differs).
-  step("B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, artifact_ask.sql, whose grant the installer may not take back; the check is red by the schema's owner and its grants, each now the new owner's; the first seven doors given to the installer as well: chain up fails at broadcast.sql, which it may not replace; that one too: at call_end.sql; put back: equal", 4 * COMMAND_MS, async () => {
+  step("B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, action_decide.sql, whose grant the installer may not take back; the check is red by the schema's owner and its grants, each now the new owner's; the first ten doors given to the installer as well: chain up fails at broadcast.sql, which it may not replace; that one too: at call_end.sql; put back: equal", 4 * COMMAND_MS, async () => {
     await asTheSuperuser("alter schema os owner to postgres");
     try {
       const said = await chainCommand(["up"], COMMAND_MS);
       expect(said.lines, said.stderr.slice(-1_500)).toEqual([
-        `FAILED functions/artifact_ask.sql the pass cannot revoke these grants on os.artifact_ask: [${ARTIFACT_ASK} to os_engine by os_owner]`,
+        `FAILED functions/action_decide.sql the pass cannot revoke these grants on os.action_decide: [${ACTION_DECIDE} to authenticated by os_owner]`,
         "CHAIN_RED functions-failed applied=0",
       ]);
       expect(said.code).toBe(1);

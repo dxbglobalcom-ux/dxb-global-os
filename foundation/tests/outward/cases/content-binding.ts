@@ -6,7 +6,6 @@ import { blocked } from "../../halal/fixtures/gate.ts";
 import { call, one, scalar, take } from "../../runs/fixtures/stage.ts";
 import { deny, unchanged } from "../fixtures/authority.ts";
 import { bind, content, current, fault, read, record, report } from "../fixtures/content.ts";
-import { install } from "../fixtures/delivery-site.ts";
 import { binary, readDelivery } from "../fixtures/delivery.ts";
 
 export function binding(test: Step) {
@@ -84,8 +83,10 @@ export function binding(test: Step) {
   });
 
   content(test, "C4 The same local number on another real job cannot supply bytes", async w => {
-    const profile = await install(w);
-    const d = await readDelivery(w, { profile, files: { "leaf.txt": Buffer.from("Alpha") } });
+    const d = await readDelivery(w, { files: { "leaf.txt": Buffer.from("Alpha") } });
+    const { profile_id: profile } = await one(w.reader,
+      "select profile_id from os.job_completion_terms where job_id=$1", [d.job]);
+    expect(profile).toEqual(expect.any(String));
     const other = { ...w, deal: await deal(w) };
     const peer = await readDelivery(other, { profile, files: { "leaf.txt": Buffer.from("Bravo") } });
     expect(peer.job).not.toBe(d.job);

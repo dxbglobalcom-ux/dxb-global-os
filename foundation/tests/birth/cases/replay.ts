@@ -2,7 +2,7 @@ import { onlyPart } from "../fixtures/work.ts";
 import { check, clear } from "../fixtures/screened.ts";
 import { expect } from "vitest";
 import { move, one, scalar, take } from "../../runs/fixtures/stage.ts";
-import { again, authority, born, deal, mail, order, own, refuse, source, use, type Scene, type Step } from "../fixtures/scene.ts";
+import { again, authority, born, deal, finishUnconfigured, mail, order, own, refuse, source, use, type Scene, type Step } from "../fixtures/scene.ts";
 import { endAt, mailbox, neighbour } from "./givers.ts";
 
 async function replace(w: Scene, id: string, entry: number, kind: string, body: string) {
@@ -69,33 +69,7 @@ export function replay(test: Step) {
     await again(w, b, second);
   });
 
-  check(test, "K2 Replay survives closure and reassignment", async w => {
-    const q = mail(w);
-    const id = await born(w, q);
-    const receipt = () => one(w.reader, "select to_jsonb(b)::text as row from os.job_births b where job_id=$1", [id]);
-    const before = await receipt();
-    const newer = await deal(w);
-    await again(w, { ...q, deal: newer }, id);
-    await endAt(w, "deals", w.deal, "2023-01-01T00:00:00Z");
-    await again(w, q, id);
-    await again(w, { ...q, deal: null }, id);
-    await endAt(w, "contact_authorities", w.authority, q.said_at);
-    await again(w, q, id);
-    await refuse(w, { ...q, authority: await authority(w) }, "birth.source_reused");
-    await replace(w, id, 6, "terms", '{"output":"Later"}');
-    await replace(w, id, 7, "brief", "Different");
-    await again(w, q, id);
-    await clear(w, id);
-    expect(await scalar(w.engine, "run_end", await take(w, await onlyPart(w, id)), "done")).toBe("done");
-    await move(w, "job", id, "delivered");
-    await move(w, "job", id, "closed");
-    await again(w, q, id);
-    await endAt(w, "channel_uses", w.use, q.said_at);
-    const transferred = await use(w, null, { company_id: w.otherCompany, starts_at: q.said_at });
-    await refuse(w, { ...q, use: transferred }, "birth.source_reused");
-    await again(w, q, id);
-    expect(await receipt()).toEqual(before);
-  });
+  reassigned(test);
 
   check(test, "K3 His order compares the first record", async w => {
     const q = { ...own(w), due_at: "2030-01-01T00:00:00Z", budget: "10", assumptions: ["One", "Two"] };
@@ -135,5 +109,36 @@ export function replay(test: Step) {
       expect(await one(w.reader, "select source_key,octet_length(source_key) as bytes from os.job_births where job_id=$1", [job]))
         .toEqual({ source_key: key, bytes: 1000 });
     }
+  });
+}
+
+export function reassigned(test: Step, beforeRelease = false) {
+  const end = beforeRelease ? "closure" : "cancellation";
+  check(test, "K2 Replay survives " + end + " and reassignment", async w => {
+    const q = mail(w);
+    const id = await born(w, q);
+    const receipt = () => one(w.reader, "select to_jsonb(b)::text as row from os.job_births b where job_id=$1", [id]);
+    const before = await receipt();
+    const newer = await deal(w);
+    await again(w, { ...q, deal: newer }, id);
+    await endAt(w, "deals", w.deal, "2023-01-01T00:00:00Z");
+    await again(w, q, id);
+    await again(w, { ...q, deal: null }, id);
+    await endAt(w, "contact_authorities", w.authority, q.said_at);
+    await again(w, q, id);
+    await refuse(w, { ...q, authority: await authority(w) }, "birth.source_reused");
+    await replace(w, id, 6, "terms", '{"output":"Later"}');
+    await replace(w, id, 7, "brief", "Different");
+    await again(w, q, id);
+    await clear(w, id);
+    expect(await scalar(w.engine, "run_end", await take(w, await onlyPart(w, id)), "done")).toBe("done");
+    await finishUnconfigured(w, id, true);
+    if (w.outward) await move(w, "job", id, "cancelled");
+    await again(w, q, id);
+    await endAt(w, "channel_uses", w.use, q.said_at);
+    const transferred = await use(w, null, { company_id: w.otherCompany, starts_at: q.said_at });
+    await refuse(w, { ...q, use: transferred }, "birth.source_reused");
+    await again(w, q, id);
+    expect(await receipt()).toEqual(before);
   });
 }

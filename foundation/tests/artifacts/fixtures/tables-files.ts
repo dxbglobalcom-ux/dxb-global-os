@@ -7,11 +7,12 @@ export const writers = new Map([
   ["ask_versions", "artifact_ask"], ["choices", "choice_decide"], ["approvals", "fn_approval_give"],
   ["verdicts", "verdict_write"],
 ]);
-export const answering = ["choice_decide", "verdict_write", "fn_approval_give", "screen_decide"];
+export const answering = ["choice_decide", "verdict_write", "fn_approval_give", "screen_decide", "action_decide"];
 export const required = [migration, "reference/event_types.json", ...[
   "artifact_put", "artifact_open", "artifacts_read", "artifact_check", "artifact_ask", "choice_decide",
   "verdict_write", "fn_approval_give", "fn_artifacts", "fn_gate_met", "fn_answers_write",
   "job_transition", "part_transition", "fn_part_open", "fn_run_over", "needs_sweep", "call_start",
+  "action_decide", "fn_client_reply_verify", "fn_correction_write",
   "fn_answers", "screen_decide", "desk_write", "fn_desk_write", "desk_open", "desk_read", "desk_headlines",
 ].map(path)];
 export const events = ["artifact.added", "artifact.checked", "choice.asked", "choice.answered",
@@ -114,11 +115,12 @@ function lockIndex(stmts: string[][], table: string, clause = "for no key update
 }
 
 const has = (name: string) => (s: string[]) => s.some((_, i) => call(s, i, name));
+export const callsAnswerWriter = (text: string) => has("fn_answers_write")(body(text));
 const actor = (s: string[]) => has("fn_actor")(s) && has("fn_is_ceo")(s);
 const fields: Record<string, [string, number][]> = {
   artifact_put: [["name", 2], ["about", 4]], artifact_check: [["words", 4]],
   artifact_ask: [["about", 3]], choice_decide: [["words", 3]], verdict_write: [["words", 5]],
-  fn_approval_give: [["words", 5]],
+  fn_approval_give: [["words", 5]], fn_correction_write: [["words", 4]], action_decide: [["words", 4]],
 };
 
 function screened(stmts: string[][], name: string, position: number) {
@@ -181,13 +183,19 @@ export function inspect(file: string, text: string) {
     if (first < 0 || (door === "choice_decide" && first >= job) || job < 0 || last <= job) issues.add("lock order");
     if (!stmts.slice(0, first).some(actor) || !stmts.slice(last + 1, write).some(actor)) issues.add("right");
   }
-  if (door === "fn_approval_give") {
+  if (door === "fn_approval_give" || door === "fn_correction_write") {
     const source = lockIndex(stmts, "message_sources"), question = lockIndex(stmts, "asks");
     if (source < 0 || question <= source || job <= question) issues.add("lock order");
-    // These four sources can change while waiting. The immutable
-    // question, its offers and commission can already be in local records.
-    const required = ["contact_authorities", "contacts", "relationships", "channel_uses"];
-    if (!stmts.slice(job + 1).some(s => required.every(t => s.includes(t)))) issues.add("one reading");
+    const verify = stmts.findIndex(has("fn_client_reply_verify"));
+    const write = stmts.findIndex(s => creations(s).length > 0 || has("fn_approval_give")(s));
+    if (verify <= job || verify >= write) issues.add("reply verification");
+  }
+  if (door === "fn_client_reply_verify") {
+    // All mutable rights and the confirmed delivery must be read together.
+    const required = ["contact_authorities", "contacts", "relationships", "channel_uses",
+      "job_births", "ask_versions", "artifacts", "delivery_receipts", "action_requests", "asks"];
+    if (!stmts.some(s => required.every(table => s.some((t, i) =>
+      ["from", "join", ","].includes(t) && relation(s, i + 1).table === table)))) issues.add("one reading");
   }
   return [...issues];
 }

@@ -1,3 +1,4 @@
+import { truncateStartingAt } from "../../law/fixtures/job-cascade.ts";
 import { DatabaseError } from "pg";
 import { expect } from "vitest";
 import { insert, one, part, ready, stage, take, type Stage } from "../../runs/fixtures/stage.ts";
@@ -239,10 +240,17 @@ async function readRows(w: Stage) {
   await accepted(w, entries, a.entry(1));
   await accepted(w, entries, b.entry(2));
   const page = { job_id: a.job, part_id: a.part, run_id: a.run, what: "headlines", desk_at: 1,
-    entries: 0, characters: 0, entry: null, section: "all", budget: null, left_out: null, read_at: at };
+    entries: 0, characters: 0, entry: null, section: "all", budget: null, left_out: null, read_at: at, slice_key: null, event_at: null };
   const slice = { ...page, what: "slice", section: null, budget: 20000, left_out: 0 };
   const open = { ...page, what: "entry", section: null, entry: 1, entries: 1, characters: 87 };
   await required(w, reads, page, ["job_id", "part_id", "run_id", "what", "desk_at", "entries", "characters", "read_at"]);
+  const review = { slice_key: w.id(), event_at: 0 };
+  for (const bad of [{ ...page, ...review }, { ...open, ...review }, { ...slice, event_at: 0 },
+    { ...slice, slice_key: review.slice_key }, { ...slice, ...review, event_at: -1 }]) {
+    await invalid(w, reads, bad, "desk_reads_review_check");
+  }
+  await accepted(w, reads, { ...slice, ...review });
+  await invalid(w, reads, { ...slice, ...review, event_at: 1 }, "desk_reads_slice_key_key", "23505");
   const saved = await accepted(w, reads, page);
   const [sql, values] = insert(reads, { id: saved.id, ...page });
   const override = sql.replace(" values ", " overriding system value values ");
@@ -287,7 +295,8 @@ async function kept(w: Stage) {
   await accepted(w, entries, a.entry(2, { kind: "spec", part_id: a.part }));
   await accepted(w, inputs, { job_id: a.job, spec: 2, number: 1, entry: 1, artifact: null, place: null, why: "Read" });
   await accepted(w, reads, { job_id: a.job, part_id: a.part, run_id: a.run, what: "slice", desk_at: 2,
-    entries: 1, characters: 80, entry: null, section: null, budget: 20000, left_out: 0, read_at: at });
+    entries: 1, characters: 80, entry: null, section: null, budget: 20000, left_out: 0, read_at: at,
+    slice_key: w.id(), event_at: 0 });
   for (const table of tables) {
     const guard = (sql: string, args: unknown[], action: string) => refused(w, w.owner, [sql, args],
       { code: "23001", prefix: `os.fn_keep: os.${table} keeps what is written: ${action}` });
@@ -295,9 +304,7 @@ async function kept(w: Stage) {
       await guard(`delete from os.${table} where job_id=$1`, [id], "DELETE");
       await guard(`update os.${table} set job_id=job_id where job_id=$1`, [id], "UPDATE");
     }
-    const names = [table, ...tables.filter(t => t !== table),
-      "memory_proposals", "memory_decisions", "memory_entries", "memory_reads"].map(t => "os." + t);
-    await guard("truncate " + names.join(", "), [], "TRUNCATE");
+    await guard(truncateStartingAt(table), [], "TRUNCATE");
   }
 }
 

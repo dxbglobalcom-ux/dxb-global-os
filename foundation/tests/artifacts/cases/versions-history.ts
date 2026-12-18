@@ -106,25 +106,6 @@ export function history(test: Step) {
     await states(w, reader, [[1, 1, false, 3], [2, 2, false, 3], [3, 3, true, 3]]);
   });
 
-  check(test, "V7 Put replay compares each argument even after the run and job end", async w => {
-    const { run, job } = await start(w);
-    const act = () => make(w, run, "page", 0, "Page", ink.files);
-    expect(await act()).toBe(1);
-    const replay = async () => {
-      expect(await still(w, act)).toBe(1);
-      for (const query of [send(run, 1), send(run, 0, blank.files),
-        call("artifact_put", run, "page", 0, "Other", ink.files)]) {
-        await deny(w, query, "artifact.already_in");
-      }
-      await deny(w, call("artifact_put", run, "page", 0, risky, ink.files), "artifact.looks_secret");
-    };
-    await replay();
-    await end(w, run);
-    await replay();
-    await move(w, "job", job, "delivered");
-    await replay();
-  });
-
   check(test, "V8 Twin desks keep the same names and numbers local to each client", async w => {
     const left = await made(w);
     const right = await start(w, { ...order(w), deal: await deal(w, { client_id: w.neighbour }) });
@@ -162,5 +143,29 @@ export function history(test: Step) {
     await end(w, review.run);
     expect((await read(w, reader)).map(r => r.checked)).toEqual(["failed", "passed"]);
     expect((await read(w, other)).map(r => r.checked)).toEqual(["passed", null]);
+  });
+}
+
+export function afterPut(test: Step) {
+  check(test, "V7 Put replay compares each argument even after the run and job end", async w => {
+    const { run, job } = await start(w);
+    const act = () => make(w, run, "page", 0, "Page", ink.files);
+    expect(await act()).toBe(1);
+    const replay = async () => {
+      expect(await still(w, act)).toBe(1);
+      for (const query of [send(run, 1), send(run, 0, blank.files),
+        call("artifact_put", run, "page", 0, "Other", ink.files)]) {
+        await deny(w, query, "artifact.already_in");
+      }
+      await deny(w, call("artifact_put", run, "page", 0, risky, ink.files), "artifact.looks_secret");
+    };
+    await replay();
+    await end(w, run);
+    await replay();
+    if (w.outward) {
+      await deny(w, call("job_transition", job, "delivered", w.actor, null, null), "job.no_completion", w.owner);
+      await move(w, "job", job, "cancelled");
+    } else await move(w, "job", job, "delivered");
+    await replay();
   });
 }

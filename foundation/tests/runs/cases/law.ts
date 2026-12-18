@@ -77,32 +77,7 @@ export function law(test: Step) {
     await deny(w, "part_transition", [row.part, "ready", w.actor, run], "part.run_open", w.owner);
   }));
 
-  test("W No alert on any job move or non-cap part move", LOOK_MS, () => stage(async (w) => {
-    for (const path of [
-      ["routed", "working", "waiting", "working", "delivered", "closed"],
-      ["routed", "waiting", "working"],
-      ...[[], ["routed"], ["routed", "working"], ["routed", "waiting"]]
-        .flatMap((road) => [[...road, "cancelled"], [...road, "failed"]]),
-    ]) {
-      const j = await job(w);
-      for (const to of path) await move(w, "job", j, to);
-    }
-    const row = await ready(w, undefined, { attempts: 1 });
-    await status(w, row.part, "ready", 1);
-    for (const answer of ["done", "failed"]) {
-      const run = await take(w, row.part);
-      await status(w, row.part, "working", answer === "done" ? 1 : 0);
-      await scalar(w.engine, "run_end", run, answer);
-      await move(w, "part", row.part, "waiting");
-      await move(w, "part", row.part, "ready");
-    }
-    await scalar(w.engine, "run_end", await take(w, row.part), "broken");
-    const last = await take(w, row.part);
-    await needs(w, row.job, row.part, await part(w, row.job));
-    expect(await scalar(w.engine, "run_end", last, "broken")).toBe("waiting");
-    await status(w, row.part, "waiting", 2);
-    expect(await alerts(w)).toEqual([]);
-  }));
+  jobAlerts(test);
 
   test("W Missing run at the writer and both moves, real run may act across jobs", LOOK_MS, () => stage(async (w) => {
     const j = await job(w);
@@ -268,5 +243,44 @@ export function law(test: Step) {
     } finally {
       await w.owner.query("rollback");
     }
+  }));
+}
+
+export function jobAlerts(test: Step, beforeOutward = false) {
+  test(beforeOutward ? "W No alert on any job move or non-cap part move"
+    : "W Only the need waits alert on unconfigured jobs and non-cap part moves", LOOK_MS, () => stage(async (w) => {
+    expect(w.outward).toBe(!beforeOutward);
+    const expected = [];
+    for (const path of [
+      ["routed", "working", "waiting", "working", "delivered", "closed"],
+      ["routed", "waiting", "working"],
+      ...[[], ["routed"], ["routed", "working"], ["routed", "waiting"]]
+        .flatMap((road) => [[...road, "cancelled"], [...road, "failed"]]),
+    ]) {
+      const j = await job(w);
+      for (const to of path) {
+        if (w.outward && (to === "delivered" || to === "closed")) {
+          await deny(w, "job_transition", [j, to, w.actor, null, null], "job.no_completion", w.owner);
+        } else {
+          const event = await move(w, "job", j, to);
+          if (w.outward && to === "waiting") expected.push({ event_id: event, part_id: null, run_id: null });
+        }
+      }
+    }
+    const row = await ready(w, undefined, { attempts: 1 });
+    await status(w, row.part, "ready", 1);
+    for (const answer of ["done", "failed"]) {
+      const run = await take(w, row.part);
+      await status(w, row.part, "working", answer === "done" ? 1 : 0);
+      await scalar(w.engine, "run_end", run, answer);
+      await move(w, "part", row.part, "waiting");
+      await move(w, "part", row.part, "ready");
+    }
+    await scalar(w.engine, "run_end", await take(w, row.part), "broken");
+    const last = await take(w, row.part);
+    await needs(w, row.job, row.part, await part(w, row.job));
+    expect(await scalar(w.engine, "run_end", last, "broken")).toBe("waiting");
+    await status(w, row.part, "waiting", 2);
+    expect(await alerts(w)).toEqual(expected);
   }));
 }

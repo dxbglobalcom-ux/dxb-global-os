@@ -117,6 +117,7 @@ export function scene(body: (w: Scene) => Promise<void>, start = true) {
     await reader.query("set timezone='UTC'; set statement_timeout='12s'; listen os_wake");
     const id = (): string => randomUUID();
     const w: Scene = {
+      outward: (await one(reader, "select exists(select from os_chain.ledger where file='0023-the-outward-path.sql') outward")).outward,
       id, owner, reader, engine: session, jobs: [], parts: [], wakes: [], slug: "birth-" + id(),
       company: id(), otherCompany: id(), client: id(), neighbour: id(), foreign: id(),
       actor: id(), giver: id(), holder: id(), seat: "1" + id().slice(1), otherSeat: "2" + id().slice(1), home: id(),
@@ -206,6 +207,20 @@ export async function deny(w: Stage, q: ReturnType<typeof call>, rule: string, c
   const door = /os\.(\w+)\(/.exec(q[0])![1];
   return refusal(door, rule, await unchanged(w, () => rejected(c, q)));
 }
+// Only the pre-0023 law let these unconfigured jobs reach a terminal
+// success. The current twin also proves neither move leaves an event.
+export async function finishUnconfigured(w: Scene, job: string, close = false) {
+  if (!w.outward) {
+    await move(w, "job", job, "delivered");
+    if (close) await move(w, "job", job, "closed");
+    return;
+  }
+  for (const state of ["delivered", "closed"]) {
+    await deny(w, call("job_transition", job, state, w.actor, null, null), "job.no_completion");
+  }
+  expect(await one(w.reader, "select status from os.jobs where id=$1", [job])).toEqual({ status: "working" });
+}
+
 export const refuse = (w: Scene, args: Row, rule: string) => deny(w, opening(args), rule);
 export const again = (w: Scene, args: Row, job: string) => unchanged(w, async () => {
   expect(await one(w.owner, ...opening(args))).toEqual({ answer: "again", job });

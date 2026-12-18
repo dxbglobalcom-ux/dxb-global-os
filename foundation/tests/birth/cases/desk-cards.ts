@@ -3,7 +3,7 @@ import { expect } from "vitest";
 import { move, one, scalar } from "../../runs/fixtures/stage.ts";
 import { accept, decide, propose, type Step } from "../../memory/fixtures/doors.ts";
 import { item, named } from "../../memory/fixtures/reading.ts";
-import { born, client as addClient, mail, type Scene } from "../fixtures/scene.ts";
+import { born, client as addClient, finishUnconfigured, mail, type Scene } from "../fixtures/scene.ts";
 import { card, fillCard, master, next } from "../fixtures/desk.ts";
 
 const brand = { kind: "client-brand", key: "main", headline: "Ink", origin: "outside" };
@@ -32,8 +32,8 @@ async function mirrors(w: Scene) {
     const refused = await propose(w, s.run, { key: "refused" });
     expect(await decide(refused, false, "Uncertain")).toEqual({ status: 200, body: null });
     expect(await scalar(w.engine, "run_end", s.run, "done")).toBe("done");
-    await move(w, "job", s.job, "delivered");
-    await move(w, "job", s.job, "closed");
+    await finishUnconfigured(w, s.job, true);
+    if (w.outward) await move(w, "job", s.job, "cancelled");
   }
   for (const [company, client, body] of scopes) {
     const s = await master(w, await next(w, client, company));
@@ -125,8 +125,13 @@ export function cards(test: Step) {
       .toEqual({ front, names: names.slice(0, 1), more: 2 });
   }));
 
-  test("D5 Three mirrored clients keep only their own accepted words at birth while recall moves on", 90_000,
-    () => scene(mirrors));
+  mirroredCards(test);
+
   test("D6 Five front kinds and 51 names in byte order under both limits", 120_000, () => scene(fiftyOne));
   test("D7 Six-character JSON escapes leave every omitted front body named", 30_000, () => scene(escaped));
+}
+
+export function mirroredCards(test: Step) {
+  test("D5 Three mirrored clients keep only their own accepted words at birth while recall moves on", 90_000,
+    () => scene(mirrors));
 }

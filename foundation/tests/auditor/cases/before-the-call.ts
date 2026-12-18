@@ -54,7 +54,7 @@ export function beforeTheChain(aCase: Step): void {
 
 /** What the measurements of 2026-12-07 found, held as cases: what the rest of the proof is built on. */
 export function measuredFirst(aCase: Step, run: TheRun): void {
-  aCase("§7.4 the written-out list is the catalogue's: in os, os_clock and os_chain stand exactly the three schemas with their owners, the seventy-nine relations with their kinds and owners, the sixty-seven functions and the one enum — a relation, function or type the chain adds turns this red until it is named in the relation and routine lists", LOOK_MS, async () => {
+  aCase("§7.4 the written-out list is the catalogue's: in os, os_clock and os_chain stand exactly the three schemas with their owners, the 103 relations with their kinds and owners, the functions and the one enum — a relation, function or type the chain adds turns this red until it is named in the relation and routine lists", LOOK_MS, async () => {
     expect(await onTheInstance(whatStandsInTheThree)).toEqual({
       schemas: SCHEMAS.map((schema) => `${schema.name} ${schema.owner}`).sort(),
       relations: RELATIONS.map((relation) => `${relation.name} ${relation.kind} ${relation.owner}`).sort(),

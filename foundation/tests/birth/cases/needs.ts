@@ -154,64 +154,7 @@ export function needs(test: Step) {
     await waiting(w, await born(w, mail(w)), w.seat, "routed", 2);
   });
 
-  async function deniedMoves(w: Scene, allow: boolean) {
-    const book = await version(w, [w.seat]);
-    const held = [];
-    const unanswered = new Map<string, string>();
-    // The screening worker must get the first claim. Keep a real question
-    // pending for N5b, and let N5 reach the tool check after his answer.
-    for (const wait of ["ruling", "approval", "choice", "release"] as const) {
-      const gate = wait === "choice" || wait === "approval" ? await offer(w, wait) : null;
-      const job = gate?.job ?? await born(w, own(w));
-      if (gate) {
-        expect(await scalar(w.engine, "run_end", gate.run, "done")).toBe("ready");
-        const rule = "job." + wait + "_open";
-        await deny(w, call("job_transition", job, "working", w.service, null, null), rule);
-        if (allow) await gate.answer();
-        else unanswered.set(job, rule);
-      } else if (wait === "ruling") {
-        await deny(w, call("job_transition", job, "waiting", w.service, wait, null), "job.no_question");
-        const question = await doubt(w, job);
-        await deny(w, call("job_transition", job, "working", w.service, null, null), "job.ruling_open");
-        if (allow) expect(await decide(question)).toEqual({ status: 200, body: "allowed" });
-        else unanswered.set(job, "job.ruling_open");
-      } else await scalar(w.owner, "job_transition", job, "waiting", w.service, wait, null);
-      const event = await one(w.reader, `select j.status,j.waits_on,j.status_event_id,a.event_id
-        from os.jobs j left join os.alerts a on a.event_id=j.status_event_id where j.id=$1`, [job]);
-      expect(event).toEqual({ status: "waiting", waits_on: wait, status_event_id: expect.any(String), event_id: null });
-      held.push({ job, wait, event: event.status_event_id });
-    }
-    const routed = await born(w, own(w));
-    await jobState(w, routed, book, "routed");
-    const needJob = await born(w, own(w));
-    await revoke(w);
-    await scalar(w.owner, "job_transition", needJob, "waiting", w.service, "need", null);
-    await jobState(w, needJob, book, "waiting");
-    for (const job of [routed, ...held.map(h => h.job), needJob]) {
-      const rule = unanswered.get(job) ?? "job.need_unmet";
-      await deny(w, call("job_transition", job, "working", w.service, null, null), rule);
-    }
-    await move(w, "job", routed, "cancelled");
-    await deny(w, call("job_transition", routed, "working", w.service, null, null), "job.no_such_move");
-    await idle(w);
-    return { book, held, needJob };
-  }
-
-  check(test, "N5 Working from routed and every wait", async w => {
-    await deniedMoves(w, true);
-  });
-
-  check(test, "N5b Restoring a tool resumes need and leaves an unanswered ruling and the other waits alone", async w => {
-    const { book, held, needJob } = await deniedMoves(w, false);
-    await give(w);
-    await sweep(w, "resumed", needJob);
-    await jobState(w, needJob, book, "working");
-    await idle(w);
-    for (const { job, wait, event } of held) {
-      expect(await one(w.reader, "select status,waits_on,status_event_id from os.jobs where id=$1", [job]))
-        .toEqual({ status: "waiting", waits_on: wait, status_event_id: event });
-    }
-  });
+  toolWaits(test);
 
   for (const point of ["routed", "resumed", "between parts", "open run"]) {
     check(test, "N6 Tool withdrawn / " + point, async w => {
@@ -339,4 +282,66 @@ export async function onlyGrantChanged(w: Scene, prior: Awaited<ReturnType<typeo
   const after = await snapshot(w);
   expect(after.seat_role_tools).not.toEqual(prior.seat_role_tools);
   expect(after).toEqual({ ...prior, seat_role_tools: after.seat_role_tools });
+}
+
+export function toolWaits(test: Step, beforeRelease = false) {
+  async function deniedMoves(w: Scene, allow: boolean) {
+    const book = await version(w, [w.seat]);
+    const held = [];
+    const unanswered = new Map<string, string>();
+    // The screening worker must get the first claim. Keep a real question
+    // pending for N5b, and let N5 reach the tool check after his answer.
+    const waits = beforeRelease ? ["ruling", "approval", "choice", "release"] as const : ["ruling", "choice"] as const;
+    for (const wait of waits) {
+      const gate = wait === "choice" || wait === "approval" ? await offer(w, wait) : null;
+      const job = gate?.job ?? await born(w, own(w));
+      if (gate) {
+        expect(await scalar(w.engine, "run_end", gate.run, "done")).toBe("ready");
+        const rule = "job." + wait + "_open";
+        await deny(w, call("job_transition", job, "working", w.service, null, null), rule);
+        if (allow) await gate.answer();
+        else unanswered.set(job, rule);
+      } else if (wait === "ruling") {
+        await deny(w, call("job_transition", job, "waiting", w.service, wait, null), "job.no_question");
+        const question = await doubt(w, job);
+        await deny(w, call("job_transition", job, "working", w.service, null, null), "job.ruling_open");
+        if (allow) expect(await decide(question)).toEqual({ status: 200, body: "allowed" });
+        else unanswered.set(job, "job.ruling_open");
+      } else await scalar(w.owner, "job_transition", job, "waiting", w.service, wait, null);
+      const event = await one(w.reader, `select j.status,j.waits_on,j.status_event_id,a.event_id
+        from os.jobs j left join os.alerts a on a.event_id=j.status_event_id where j.id=$1`, [job]);
+      expect(event).toEqual({ status: "waiting", waits_on: wait, status_event_id: expect.any(String), event_id: null });
+      held.push({ job, wait, event: event.status_event_id });
+    }
+    const routed = await born(w, own(w));
+    await jobState(w, routed, book, "routed");
+    const needJob = await born(w, own(w));
+    await revoke(w);
+    await scalar(w.owner, "job_transition", needJob, "waiting", w.service, "need", null);
+    await jobState(w, needJob, book, "waiting");
+    for (const job of [routed, ...held.map(h => h.job), needJob]) {
+      const rule = unanswered.get(job) ?? "job.need_unmet";
+      await deny(w, call("job_transition", job, "working", w.service, null, null), rule);
+    }
+    await move(w, "job", routed, "cancelled");
+    await deny(w, call("job_transition", routed, "working", w.service, null, null), "job.no_such_move");
+    await idle(w);
+    return { book, held, needJob };
+  }
+
+  check(test, beforeRelease ? "N5 Working from routed and every wait" : "N5 Routed, ruling, choice and need waits", async w => {
+    await deniedMoves(w, true);
+  });
+
+  check(test, "N5b Restoring a tool resumes need and leaves an unanswered ruling and the other waits alone", async w => {
+    const { book, held, needJob } = await deniedMoves(w, false);
+    await give(w);
+    await sweep(w, "resumed", needJob);
+    await jobState(w, needJob, book, "working");
+    await idle(w);
+    for (const { job, wait, event } of held) {
+      expect(await one(w.reader, "select status,waits_on,status_event_id from os.jobs where id=$1", [job]))
+        .toEqual({ status: "waiting", waits_on: wait, status_event_id: event });
+    }
+  });
 }

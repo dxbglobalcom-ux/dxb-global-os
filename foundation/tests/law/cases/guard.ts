@@ -245,6 +245,36 @@ export function guard(test: Step) {
     }
   }));
 
+  test("L5 A fresh event alone cannot establish release, screening or completion", LOOK_MS, () => withWork(async w => {
+    const t = await target(w, "job");
+    await reachJob(w, t.id, "working");
+    const before = await read(w);
+    await w.owner.query("begin");
+    try {
+      for (const [status, on, evidence] of [
+        ["waiting", "release", { request: w.missing }],
+        ["waiting", "ruling", { screening: w.missing, subject: "order" }],
+        ["delivered", null, {}],
+        ["closed", null, {}],
+      ] as const) {
+        const payload = { from: "working", ...(on ? { on } : {}), ...evidence };
+        const event = await t.staged(t.scope, "job." + status, payload);
+        const planted = await read(w, w.owner);
+        for (const arm of arms) {
+          await t.stopped(t.change(event, arm, status, on));
+          expect(await read(w, w.owner)).toEqual(planted);
+        }
+      }
+      // A need wait is legal with a fresh matching event and no other proof.
+      const need = await t.staged(t.scope, "job.waiting", { from: "working", on: "need" });
+      expect((await w.owner.query(...t.change(need, "update", "waiting", "need"))).rowCount).toBe(1);
+      expect((await read(w, w.owner)).jobs).toContainEqual(expect.objectContaining({
+        id: t.id, status: "waiting", status_event_id: need, waits_on: "need",
+      }));
+    } finally { await w.owner.query("rollback"); }
+    expect(await read(w)).toEqual(before);
+  }));
+
   test("L5 Misplaced guard refuses timing, level, operation and arity", LOOK_MS, async () => {
     const table = "os.law_probe";
     await asTheOwner(async (owner) => {

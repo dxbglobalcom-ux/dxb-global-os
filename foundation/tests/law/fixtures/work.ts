@@ -21,7 +21,7 @@ function addresses() {
   };
 }
 
-export type Work = ReturnType<typeof addresses> & { owner: Client; reader: Client };
+export type Work = ReturnType<typeof addresses> & { owner: Client; reader: Client; outward: boolean };
 
 async function roots(w: Work, beforeBirth: boolean) {
   const version = beforeBirth ? bookBeforeBirth : book;
@@ -59,7 +59,10 @@ async function roots(w: Work, beforeBirth: boolean) {
 // single-statement transactions so even a refusal can be checked from outside.
 export const withWork = (body: (w: Work) => Promise<void>, beforeBirth = false): Promise<void> =>
   onTheInstance((owner) => onTheInstance(async (reader) => {
-    const w = { ...addresses(), owner, reader };
+    // The same fixtures drive upgrades at files 17–22. Choose the row
+    // shape by the installed migration, never by the column under test.
+    const { rows } = await reader.query("select exists(select from os_chain.ledger where file='0023-the-outward-path.sql') outward");
+    const w = { ...addresses(), owner, reader, outward: rows[0].outward as boolean };
     await owner.query("set role os_owner");
     await owner.query("set timezone = 'UTC'");
     await reader.query("set timezone = 'UTC'");
@@ -98,7 +101,8 @@ export function newPart(w: Work, job: string, overrides: Row = {}) {
   return {
     id, job_id: job, company_id: w.company, kind: "work", origin: "own", reason: null, rule: null,
     mandatory: true, lane: "seat", seat_role_id: w.seat, agent_id: null, wake_at: null,
-    not_after: null, status: "waiting", status_event_id: null, attempts: 0, cap: 3, ...overrides,
+    not_after: null, status: "waiting", status_event_id: null, attempts: 0, cap: 3,
+    ...(w.outward ? { request_id: null } : {}), ...overrides,
   };
 }
 

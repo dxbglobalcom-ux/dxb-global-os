@@ -28,10 +28,10 @@ const declarations = [
   "call_start(run uuid,tool uuid,artifact integer) uuid",
   "call_end(call uuid,outcome text,failure text) void",
   "fn_run_may_act(run uuid) job uuid,part uuid,actor uuid",
-  "fn_run_over(run uuid,outcome text) ended_as text,became text",
+  "fn_run_over(run uuid,outcome text,request uuid) ended_as text,became text",
   "fn_event(type text,actor uuid,company uuid,client uuid,job uuid,part uuid,run uuid,payload jsonb,alert boolean) bigint",
   "job_transition(job uuid,status text,actor uuid,waits_on text,run uuid) bigint",
-  "part_transition(part uuid,status text,actor uuid,run uuid) bigint",
+  "part_transition(part uuid,status text,actor uuid,run uuid,request uuid) bigint",
 ];
 
 // Only output fields and their order are fixed for a row. Accept TABLE,
@@ -115,10 +115,10 @@ async function examples(w: Stage): Promise<Record<string, Record<string, unknown
     call_start: { run, tool: w.tool, artifact: null },
     call_end: { call: toolCall, outcome: "done", failure: null },
     fn_run_may_act: { run },
-    fn_run_over: { run, outcome: "done" },
+    fn_run_over: { run, outcome: "done", request: null },
     fn_event: { type: "part.done", actor: w.worker, company: null, client: null, job: null, part, run, payload: {}, alert: false },
     job_transition: { job, status: "waiting", actor: w.actor, waits_on: "release", run },
-    part_transition: { part, status: "done", actor: w.actor, run },
+    part_transition: { part, status: "done", actor: w.actor, run, request: null },
   };
 }
 

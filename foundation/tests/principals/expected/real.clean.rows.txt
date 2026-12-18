@@ -1,4 +1,6 @@
 rows-format 1
+row os.action_rules {"risk": "locked", "class": "gated", "effect": "delivery", "revision": 1}
+row os.action_rules {"risk": "ordinary", "class": "autonomous", "effect": "probe", "revision": 1}
 row os.companies {"id": "00000000-0000-4000-8000-000000000101", "kind": "holding", "name": "DxB Global", "slug": "dxb-global", "currency": null, "jurisdiction": null}
 row os.liveness {"id": "engine", "kind": "process", "login": "os_engine", "failure": null, "observed": null, "readiness": null, "observed_at": null}
 row os.liveness {"id": "executor", "kind": "process", "login": "os_executor", "failure": null, "observed": null, "readiness": null, "observed_at": null}
@@ -9,11 +11,13 @@ row os.principals {"id": "00000000-0000-4000-8000-000000000012", "kind": "servic
 row os.principals {"id": "00000000-0000-4000-8000-000000000013", "kind": "service", "login": "os_intake", "is_ceo": false, "sign_in": null, "agent_id": null, "contact_id": null}
 row os.principals {"id": "00000000-0000-4000-8000-000000000014", "kind": "service", "login": "os_reader", "is_ceo": false, "sign_in": null, "agent_id": null, "contact_id": null}
 row os_clock.version {"bam_on": null, "cron_on": null, "flow_on": null, "version": 36}
+sequence-position os.action_requests_number_seq 1 called f ascending t
 sequence-position os.artifact_checks_number_seq 1 called f ascending t
 sequence-position os.asks_number_seq 1 called f ascending t
 sequence-position os.desk_reads_id_seq 1 called f ascending t
 sequence-position os.events_id_seq 1 called f ascending t
 sequence-position os.memory_reads_id_seq 1 called f ascending t
+sequence-position os.outbox_number_seq 1 called f ascending t
 sequence-position os.rulings_number_seq 1 called f ascending t
 sequence-position os.screenings_number_seq 1 called f ascending t
 sequence-position os.verdicts_number_seq 1 called f ascending t

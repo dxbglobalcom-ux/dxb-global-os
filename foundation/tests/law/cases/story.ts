@@ -2,7 +2,7 @@ import { expect } from "vitest";
 import { one, scalar } from "../../runs/fixtures/stage.ts";
 import { finishDesigns, question } from "../fixtures/offer.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
-import { jobMove, partMove, reachJob, reachPart, twoLosses } from "../fixtures/moves.ts";
+import { jobDenied, jobMove, partMove, reachJob, reachPart, twoLosses } from "../fixtures/moves.ts";
 import { screen } from "../fixtures/screen.ts";
 import { job, needs, part, withWork } from "../fixtures/work.ts";
 
@@ -40,10 +40,16 @@ export function story(test: Step) {
     await reachPart(w, merge, "done");
     await partMove(w, check, "failed", "waiting");
     await reachPart(w, check, "done");
-    await jobMove(w, id, "working", "waiting", "release");
-    await jobMove(w, id, "waiting", "working");
-    await jobMove(w, id, "working", "delivered");
-    await jobMove(w, id, "delivered", "closed");
+    if (w.outward) {
+      await jobDenied(w, id, "waiting", "job.no_request", "release");
+      await jobDenied(w, id, "delivered", "job.no_completion");
+      await jobDenied(w, id, "closed", "job.no_completion");
+    } else {
+      await jobMove(w, id, "working", "waiting", "release");
+      await jobMove(w, id, "waiting", "working");
+      await jobMove(w, id, "working", "delivered");
+      await jobMove(w, id, "delivered", "closed");
+    }
 
     const other = await job(w, { client_id: null });
     await reachJob(w, other, "working");

@@ -19,7 +19,7 @@ const signatures = [
   "fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) type,actor,company,client,job,part,run,payload,alert bigint",
   "fn_moved()  trigger",
   "job_transition(uuid,text,uuid,text,uuid) job,status,actor,waits_on,run bigint",
-  "part_transition(uuid,text,uuid,uuid) part,status,actor,run bigint",
+  "part_transition(uuid,text,uuid,uuid,uuid) part,status,actor,run,request bigint",
 ];
 
 // Inspect the ACLs themselves (including a NULL ACL's defaults, PUBLIC,

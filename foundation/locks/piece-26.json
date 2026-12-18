@@ -24,48 +24,50 @@
     "foundation/lock/src/verify.ts": "186cd50c79244d6d955fadca656ad49d8ef29694",
     "foundation/lock/src/whole.ts": "d9a5946eeb3f6ef31b50b5fddcb75c3cb13fcc7c",
     "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
-    "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts": "09f1bc65225830018e3e45ae3ff8d8959b3cae80",
+    "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts": "ebecb4239a597a8fc3203c7d09b852042058601c",
     "foundation/tests/artifacts/answers-his-on-a-fresh-instance.test.ts": "e607a9840c5099feb5470f0d67c80fb46d5700bc",
     "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts": "de9f943e9cd5cc3e336a752960fc48fe88871dc0",
     "foundation/tests/artifacts/cases/answers-client.ts": "c98c9728730be2dd2be065d7e89dac8d119b1608",
-    "foundation/tests/artifacts/cases/answers-his.ts": "3a03d8698a9f01a7e62f2a58a1538ae84c869d63",
-    "foundation/tests/artifacts/cases/answers-races.ts": "27c3c9915daa6c9949a5c100fc50f1739612411d",
-    "foundation/tests/artifacts/cases/gate-rounds.ts": "332fdff3d1a1e407b8a840fcf29165fe9e9826ff",
-    "foundation/tests/artifacts/cases/gates.ts": "f0890cccd4f4b9f3bfefb836a05e7938c15ff1ef",
+    "foundation/tests/artifacts/cases/answers-his.ts": "a05bfeabe56b79fcf5854daa965a16d071513132",
+    "foundation/tests/artifacts/cases/answers-races.ts": "25f58ee18a22162c4fcd841f651c356adfdc6452",
+    "foundation/tests/artifacts/cases/confirmed.ts": "e60be08082382f408df63fceb12da7ea1e6a59f5",
+    "foundation/tests/artifacts/cases/gate-rounds.ts": "e3aacfd520493dd4fbfd77fc7ad8c930614fd97d",
+    "foundation/tests/artifacts/cases/gates.ts": "ee17e077fa6fb66cd17dcc80e2e4192f6d6307b1",
     "foundation/tests/artifacts/cases/inputs.ts": "070875c4448621ea1b56f3622e17f2fefec536fa",
-    "foundation/tests/artifacts/cases/letters.ts": "309862844408a2dea357b782b4be6fda89b2feab",
-    "foundation/tests/artifacts/cases/questions.ts": "6445a85e278434a661b09aeceb53d2ac0ccd9ce0",
-    "foundation/tests/artifacts/cases/races.ts": "8df6cf9c2e6b971ebf86692a441991f233a350ad",
+    "foundation/tests/artifacts/cases/letters.ts": "8dafabbbb9fc688b9f51c078e4e57a7c3bfa143d",
+    "foundation/tests/artifacts/cases/questions.ts": "4237191e07f9bc18f149a55afd254df3bb3862c1",
+    "foundation/tests/artifacts/cases/races.ts": "3bfd859310338f1485aa6f81c7884d60adc579c4",
     "foundation/tests/artifacts/cases/story.ts": "0afc569bd89d81adbb1d40c280485b84d0d743b8",
-    "foundation/tests/artifacts/cases/sweep.ts": "9068beed261d6892df7f6cc4d5d6ee7d5c8bb25f",
-    "foundation/tests/artifacts/cases/tables-catalogue.ts": "72b4579f087d8f842f79b8b99274e0f2d70e64a2",
-    "foundation/tests/artifacts/cases/tables-doors.ts": "7955e3fb192d6cef09ca53bb848b83843c154d04",
-    "foundation/tests/artifacts/cases/tables-rows.ts": "7b098bd8981d1be90b102f7dd68d660cab6638d2",
-    "foundation/tests/artifacts/cases/versions-checks.ts": "dbd6554c3e9da44848127255b144f4a635b42a72",
-    "foundation/tests/artifacts/cases/versions-history.ts": "3a263719254cf4c88a81c8f3de8ed3035b0e87a9",
+    "foundation/tests/artifacts/cases/sweep.ts": "88c591eb8fc7b05ae8644bb05f8063cdc72c3df4",
+    "foundation/tests/artifacts/cases/tables-catalogue.ts": "3721d3b220a7b70d7e84a2ca69ed8590beb0447a",
+    "foundation/tests/artifacts/cases/tables-doors.ts": "577e3b9f8da68e55bd25223df023aba0c67bbd72",
+    "foundation/tests/artifacts/cases/tables-rows.ts": "88a64c16175736c5d53e05d92b64000b19cc763a",
+    "foundation/tests/artifacts/cases/versions-checks.ts": "e3954e3674ff66d5434faafb10fa02ac7cd2d1d7",
+    "foundation/tests/artifacts/cases/versions-history.ts": "8aa36b08731dabd12a15fd13dbc5f6dccafda91d",
     "foundation/tests/artifacts/cases/versions-lists.ts": "108b9a1832471eefe06200f3ed7fd131a796757e",
     "foundation/tests/artifacts/cases/versions-locks.ts": "9609f8af71ac5c5aa6abebb4e55f7c994872a95f",
     "foundation/tests/artifacts/cases/versions-racing.ts": "47905fa79addee7b9640f1ded9face6502e88982",
     "foundation/tests/artifacts/cases/versions-workers.ts": "b219a361a0457a521f3a9db243ea723a382a8c22",
-    "foundation/tests/artifacts/fixtures/answers-locks.ts": "e95681c5a7a5086fdf33e56152aaea164e4f8b7f",
-    "foundation/tests/artifacts/fixtures/answers.ts": "fda9bf136955179fbf3c480ef95757da15b3dd23",
+    "foundation/tests/artifacts/fixtures/answers-locks.ts": "7715a200d77c910ddf90c9e7998272a3c793eb49",
+    "foundation/tests/artifacts/fixtures/answers.ts": "c08454472a669615df2b1b3d50fbb5c05a3c9a6f",
+    "foundation/tests/artifacts/fixtures/confirmed.ts": "9c6d1232e222d23de0d977fd1b448e1ea82fa67f",
     "foundation/tests/artifacts/fixtures/decision.ts": "f6b847a43c6a43244b90ea838ba5dc6d95302e78",
-    "foundation/tests/artifacts/fixtures/tables-files.ts": "5c97a5a5e68dd1e0cde3129447dc90ddc45c7884",
-    "foundation/tests/artifacts/fixtures/tables.ts": "81ee393ed8ba36f3539452d0f81cf1b7dc8e7c88",
+    "foundation/tests/artifacts/fixtures/tables-files.ts": "d90ca908a58302608f2e8e7cb997bec08c6582bf",
+    "foundation/tests/artifacts/fixtures/tables.ts": "25f9b0dc049febb5547b831b03c97be947b96cec",
     "foundation/tests/artifacts/fixtures/versions.ts": "f51040b8d9d4b536a56f1d0a2da43807f222f072",
     "foundation/tests/artifacts/fixtures/world.ts": "0dfa1af9aca650c9f490f1cfcf2123248ed94985",
     "foundation/tests/artifacts/foreign-on-a-fresh-instance.test.ts": "7a0d357634fdd4cfef927ef346a54ab14c50db61",
-    "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts": "f992f978e67711d7bb21dc2f0ddfd154a66165ae",
+    "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts": "76e464e8753c937b4e11335220759c132ee647f7",
     "foundation/tests/artifacts/inputs-on-a-fresh-instance.test.ts": "8e92be0b6a9cf4fe9b66a2a76ff2b621673069e7",
     "foundation/tests/artifacts/letters-on-a-fresh-instance.test.ts": "154d5427803ca8d72011e255353839fefb660bc0",
     "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts": "2f1b7f67e59e5f0664dce07c954c254127f474d2",
     "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts": "bd784089eec76dabb2391a7eb1ed25d8f750dcb3",
     "foundation/tests/artifacts/story-on-a-fresh-instance.test.ts": "10baa7d311a4e463f2f0141ebff69e241b543853",
-    "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts": "64183deb5bd9109c4ef871fba0db55314f01a95d",
-    "foundation/tests/artifacts/tables-upgrade-on-a-fresh-instance.test.ts": "1cd571b983ff3d772a2219e180fca281816e9554",
-    "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts": "b1eedde564a25e310d0c1c77730947a5ebc3eda4",
+    "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts": "a7d23fd81a996bec7845ef6f3f4f5339af80f3d0",
+    "foundation/tests/artifacts/tables-upgrade-on-a-fresh-instance.test.ts": "08115dffe56010fa0f98e6f6ed18266f696352b8",
+    "foundation/tests/artifacts/versions-on-a-fresh-instance.test.ts": "e4dcd6234e88bf7f7831ab0ea11ad4a9dda69092",
     "foundation/tests/artifacts/versions-racing-on-a-fresh-instance.test.ts": "0a9935cfc375496b8a58296b174d2655ec0b7f71",
-    "foundation/tests/artifacts/without-the-bench.test.ts": "592d27f3b2ad3966521b5f2deb8e1ab16ba4c444",
+    "foundation/tests/artifacts/without-the-bench.test.ts": "74638b5d8ccd247ae77acd28905be0bafdb34f6b",
     "foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts": "cf422d8b76084b6444b51dca93af8dfa03239eb4",
     "foundation/tests/bench/fixtures/a-module-run-by-itself.ts": "d07c6731dc746a97862876e729ad690feea4f52d",
     "foundation/tests/bench/fixtures/a-server-that-stops.ts": "d09f70083f633b3008ac847ba510a0344b84a81e",
@@ -90,7 +92,7 @@
     "foundation/tests/birth/fixtures/files.ts": "b534283e4c4ef4f4a2747c19b76fd8c6b18d4a1a",
     "foundation/tests/birth/fixtures/offer.ts": "6cf3c855e893938f29b92a4d6a8dda029a68d6d2",
     "foundation/tests/birth/fixtures/part-opening.ts": "3d31bb8380a0fa06ffabbbfed4eca35ec58b642e",
-    "foundation/tests/birth/fixtures/scene.ts": "3aa0b00c0ebb9ae2e2309331fc021ff711a474e1",
+    "foundation/tests/birth/fixtures/scene.ts": "b9ae8618afd277838ae625aa77f3f1f7c652062b",
     "foundation/tests/birth/fixtures/screened.ts": "e0b101ae21a1aec10e480ba3a3aa95e014954210",
     "foundation/tests/birth/fixtures/table-probes.ts": "9c760b25f8be3f77ae96d8f444b8b6fa4eb7dfa5",
     "foundation/tests/birth/fixtures/work.ts": "34f79299b3d37d2d5f6925fbd9f6ceb0cfd2312a",
@@ -105,54 +107,56 @@
     "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
     "foundation/tests/desk/fixtures/barrier.ts": "1fce3ca982672457cb663b01709b2e95c7942c8b",
     "foundation/tests/desk/fixtures/desk.ts": "3c7878e0c3400b2a57027d604757f7244963e572",
-    "foundation/tests/desk/fixtures/slice.ts": "228e8e808cf40b650d02f028742ca93287b4f96e",
+    "foundation/tests/desk/fixtures/slice.ts": "6328080d2b4295c6c53dc16c3abe4654a8a8516e",
     "foundation/tests/desk/fixtures/source.ts": "f0631f56fa530a47adf772e11d84472045bb7db2",
     "foundation/tests/fixed/fixtures/one-row-of-each.ts": "f56cc77b3c5e88e781b8f43829eaa117f3fbb01c",
     "foundation/tests/fixed/fixtures/reading-the-catalogue.ts": "41252cc9b5fc98d68090ebeb7e191f031929e6c4",
     "foundation/tests/fixed/fixtures/the-guards-road.ts": "eeb74ede2d7058c629d72e90de279a7a48b373ed",
     "foundation/tests/fixed/fixtures/the-root.ts": "f4dfafb970a08ea62920a158c77d0f519490e5af",
     "foundation/tests/halal/cases/atomic.ts": "9fa04b5f56e50946fd2d5d45f447aca7918af1a8",
-    "foundation/tests/halal/cases/catalogue.ts": "70e6df4ca04362fe2c098e284a544576dc7b30b7",
+    "foundation/tests/halal/cases/catalogue.ts": "09475285c8b8a5b56b8fdf23bf6177cf6c729b43",
     "foundation/tests/halal/cases/competing.ts": "650f38c92c952758a90a42613b0e21920c977843",
     "foundation/tests/halal/cases/cost.ts": "5782c444a12f0747be2f971478f43506a82fe2f0",
-    "foundation/tests/halal/cases/decisions.ts": "10dbc59214d29cb6eb5d11a21b94e64c3d48e400",
+    "foundation/tests/halal/cases/decisions.ts": "a34b38afa7bfb350191459c02db2648f6c1c6053",
     "foundation/tests/halal/cases/form.ts": "2ae85e657f600ff4cef37a35d9646acee19af5eb",
     "foundation/tests/halal/cases/intake.ts": "fe158a2c985dc15990497be837a3afb195cb402d",
     "foundation/tests/halal/cases/matching.ts": "136e805cd0a7ce3ada292ad78cb728e954fb938c",
     "foundation/tests/halal/cases/parts.ts": "2de81c8922a450b06f37c9ef4567566a869b83b4",
-    "foundation/tests/halal/cases/permissions.ts": "af52606f189fd52b4306570fa5343f16f2505f8b",
+    "foundation/tests/halal/cases/permissions.ts": "500551996d507caa6722a2a2f0f34223f886b071",
     "foundation/tests/halal/cases/quotations.ts": "c006739b81ae57e79f2762333d77a398855a7c30",
     "foundation/tests/halal/cases/reports.ts": "27c1b16802e84a85c8273703be233737f47d17b3",
     "foundation/tests/halal/cases/returns.ts": "40d324616f50f08e2bf2721cfba9145637527969",
-    "foundation/tests/halal/cases/row-probes.ts": "62852f8160b0ec5e488102279de9c34130f5bea7",
+    "foundation/tests/halal/cases/row-probes.ts": "e443df1d3c263ea3e8857b861f844b5537e192d9",
     "foundation/tests/halal/cases/rulings.ts": "de9cf22e6b98c25b92e9ccaf55ee7c6f33772f88",
     "foundation/tests/halal/cases/signing.ts": "74177e3705ed36add662104cee0dd900e2abe7bf",
     "foundation/tests/halal/cases/slices.ts": "ca600b6c5804d3933dda698cba57c80900142346",
     "foundation/tests/halal/cases/stacking.ts": "8ba22acf76c4a471b2c1cdf7976b60b3e6e8fd31",
-    "foundation/tests/halal/cases/turns.ts": "a692e8d6070e2d8c8eea6307b5292f72a38d11a0",
-    "foundation/tests/halal/cases/witnesses.ts": "13b1bba549263225003568e4fd24d3b22e4f72a2",
+    "foundation/tests/halal/cases/turns.ts": "05f83c909a5ee9744309d04141ab9c332cff0607",
+    "foundation/tests/halal/cases/witnesses.ts": "1bdeac24d0406693cd48944972e1b1a5f323d786",
     "foundation/tests/halal/fixtures/answers.ts": "cc84c9ea81623f123efe3ffaa37974ae6f04f092",
     "foundation/tests/halal/fixtures/brief.ts": "aba3168724c7a857747e5d44b77363e75e7dce2e",
     "foundation/tests/halal/fixtures/chain-files.ts": "1f18b992506a401a6ff39f7dadef1a36ec6a0473",
-    "foundation/tests/halal/fixtures/columns.ts": "9d06f753ebf5e6cbc545782d7c3d2bc7ace811bf",
+    "foundation/tests/halal/fixtures/columns.ts": "652d1a6882a25802ad5537bc7a018aa0fb6fb780",
     "foundation/tests/halal/fixtures/first.ts": "48b7562fbfe0ac78f47922d3c10730c8d70c099e",
     "foundation/tests/halal/fixtures/gate.ts": "df27c6ae79e58294dc7aeebf13df042522135741",
-    "foundation/tests/halal/fixtures/record.ts": "67d0247f8ae8eea1e4a9666219d06a95edc59062",
+    "foundation/tests/halal/fixtures/record.ts": "120ce45c72e2fc60b827f8b3673a4c4bfb416b2c",
     "foundation/tests/halal/fixtures/rulings.ts": "3410d67a2c0414dff2337869c069b48278f1534e",
     "foundation/tests/halal/fixtures/vanishing.ts": "c7cdf3111aedf1762ed3a4d02da6b44701c3f510",
     "foundation/tests/halal/fixtures/watch.ts": "a4c7e299427bdec8b68f6e259cf2a190f92e6f17",
     "foundation/tests/identity/fixtures/the-baseline.ts": "d5ae08a02ba6c9977b161938f0cdfb677ad05222",
-    "foundation/tests/identity/fixtures/the-decision.ts": "33686272a4b1eaafd21546508115ad4557eaab61",
+    "foundation/tests/identity/fixtures/the-decision.ts": "bbe9b7937c7f51d6f1f05bbf6053dc3943333793",
     "foundation/tests/identity/fixtures/the-platform.ts": "6b707a4b0bf15ab627fcf8515abf6487a84be696",
-    "foundation/tests/identity/fixtures/the-start-up-list.ts": "07041b26be3f6225d826786bf04106d84e523ef3",
+    "foundation/tests/identity/fixtures/the-start-up-list.ts": "8dd41b5a1befb5cbf0320cfbe42c86ead030e286",
     "foundation/tests/identity/fixtures/the-topic-clients.ts": "e12589ba9fbe70353021e15c11a832bd43a7760b",
     "foundation/tests/law/fixtures/evidence.ts": "3aea214122c238534cd59851c29cda5a0ddab201",
-    "foundation/tests/law/fixtures/moves.ts": "fff81537363238a1437e65cd3d33f14ece11ecf5",
-    "foundation/tests/law/fixtures/offer.ts": "e832719f6f4680a2129cab33366d3306d5862cf4",
+    "foundation/tests/law/fixtures/job-cascade.ts": "7beb3dfe698793386c50b7ebbcf8d48237cbad45",
+    "foundation/tests/law/fixtures/moves.ts": "f861596f303f665301fe26dab2049c74c45d5e31",
+    "foundation/tests/law/fixtures/offer.ts": "0308dd1aa73433dba4a2eecd691529c660f6c35e",
     "foundation/tests/law/fixtures/owner-run.ts": "30c5c9ecaf5419896193b3e83a295e0d15012692",
     "foundation/tests/law/fixtures/screen.ts": "b9312df8591ee9da865a589462276de26fb11048",
-    "foundation/tests/law/fixtures/source.ts": "ba20dd8ec1805f2c6a76ccfef83c0d4e2cde8a99",
-    "foundation/tests/law/fixtures/work.ts": "ed9a69f2b4ea5c0d9a3a5645a1424edd3d722402",
+    "foundation/tests/law/fixtures/source.ts": "cf209c71d3065bed645585e32890397312776669",
+    "foundation/tests/law/fixtures/work.ts": "2f56658312931701fdf07aa851c7f66ad7227e8c",
+    "foundation/tests/liveness/fixtures/house-form.ts": "c39ab737eb7ec6a5cf42d5240bef8c5a4b58c329",
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
     "foundation/tests/memory/fixtures/comparisons.ts": "585235f165a4a0ea42859433939cb3f3b65b07f1",
@@ -161,18 +165,40 @@
     "foundation/tests/memory/fixtures/reading.ts": "69650dd9520a51f96d35fc4c8430d075c7f7a671",
     "foundation/tests/memory/fixtures/samples.ts": "b879692aac93227532af2bf696b619a698b7fe88",
     "foundation/tests/memory/fixtures/source.ts": "ac2609350c233e7b91b56d8b577a98a0b935e398",
+    "foundation/tests/outward/fixtures/answer-history.ts": "11f50dededa10dcc49ef65bb27c1d3ac29888aff",
+    "foundation/tests/outward/fixtures/authority-hashes.ts": "9a3936d4f78a1fbfe7184efb6d342a993dacd1ab",
+    "foundation/tests/outward/fixtures/authority-probe.ts": "36a2f3b2e02e9aec64a33425096b33ba4bcfaed1",
+    "foundation/tests/outward/fixtures/authority-release.ts": "8ee169a8ff48b0d3bfc20eb3c2f5c8e37926b852",
+    "foundation/tests/outward/fixtures/authority.ts": "ad67bf2e83e2325d195723bb3ddbf2f87854b02b",
+    "foundation/tests/outward/fixtures/completion-program.ts": "4eef89d438e1a12e38a73e519872ccbd428345ca",
+    "foundation/tests/outward/fixtures/completion-site.ts": "e7876e8cc7d4e2a5c0996430c9f2651cee57eaf8",
+    "foundation/tests/outward/fixtures/content.ts": "cb9932de1e0ac7a3e542adab3dc28df6d8879026",
+    "foundation/tests/outward/fixtures/delivery-site.ts": "bf0aac09f64093c2ca5ce02ac86c9da3645ff4af",
+    "foundation/tests/outward/fixtures/delivery.ts": "b09d30b70fd374087ccef5cb89dc16e670a76190",
+    "foundation/tests/outward/fixtures/installation-bindings.ts": "fb9a09128f88400f5ac7447e4ea4855f4baecc29",
+    "foundation/tests/outward/fixtures/installation-catalogue.ts": "0e09f5fb1c5c5f54edd783a7a2c340c22872a793",
+    "foundation/tests/outward/fixtures/installation-program.ts": "77c11d6f41c07a63db1899fe5b510a7b82b1185d",
+    "foundation/tests/outward/fixtures/installation-upgrade.ts": "0d673225eeebcafa349a3b193262dd63a476ee73",
+    "foundation/tests/outward/fixtures/installation.ts": "af5581b1fd4b97cb8ce82e1295125138ba073c4a",
     "foundation/tests/package.json": "beeaae77c7c47ecc84b5b3889f998f5e3b9a0711",
+    "foundation/tests/passes/fixtures/a-role-of-its-own.ts": "3673c52e2de5c87fe6d759db26b0b309abf0c843",
+    "foundation/tests/passes/fixtures/looking-at-os.ts": "f0b4d4a6fd1de625ffdf6a8235fb2a9d5605ff5a",
+    "foundation/tests/passes/fixtures/outcomes.ts": "05805276464a4be0d15a1db3a24c2bcd40e37602",
+    "foundation/tests/passes/fixtures/pass-files.ts": "14dd9351e612c696ccf11988bf21bd90a1a45fa7",
+    "foundation/tests/passes/fixtures/passes-on-disk.ts": "6f451c09d1ab18fbc07a8cf472bed43df58a8d94",
+    "foundation/tests/passes/fixtures/standing.ts": "1d3fae2df51f20763bccbed9a82e8ed8be99e392",
+    "foundation/tests/passes/fixtures/the-statements-of-a-file.ts": "29b62f49f9a0956623258b25cdae20426ea89714",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
     "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
     "foundation/tests/roles/fixtures/tcp-logins.ts": "dc5f5391f93b3ba8b70619b1dae6ebfe0fb0ff7c",
     "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
     "foundation/tests/roles/fixtures/the-run.ts": "365a3c6d83e4ac1b302d43ff520784a410e55132",
-    "foundation/tests/runs/fixtures/explanation.ts": "3f5c84f0688ca36684da6bb501514cc2e5477da7",
-    "foundation/tests/runs/fixtures/instance.ts": "155ad88cb0d6cf02dac06962f8161fbea48690d5",
+    "foundation/tests/runs/fixtures/explanation.ts": "ed836662ab0f902d3e94178e47623f27dd9a47eb",
+    "foundation/tests/runs/fixtures/instance.ts": "7e41b3dad502a7c6f2a965baf333a357abecf8ae",
     "foundation/tests/runs/fixtures/offer.ts": "68ad87c7eca81800c073836def741406673e728a",
     "foundation/tests/runs/fixtures/source.ts": "d833ebfa1da8b2a61debde5a05c9e5c3abc404f5",
-    "foundation/tests/runs/fixtures/stage.ts": "3485265be6bb416bdf5a11e5217eaf46679b199e",
+    "foundation/tests/runs/fixtures/stage.ts": "b206e44c78446468d69b0247b72442084a802b82",
     "foundation/tests/separation/fixtures/attempts-catalogue.ts": "c5101873e1d89412a228ea2fe90c15f6175e2682",
     "foundation/tests/separation/fixtures/attempts-cells.ts": "8e0074a29139d69404fa66ae7ee81d65185a45b3",
     "foundation/tests/separation/fixtures/attempts-classes.ts": "032db1d9ed00eaaeb739952c10c3af771ad04cbd",
@@ -187,7 +213,15 @@
     "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
     "foundation/tests/shape/fixtures/the-owners-acts.ts": "7f362e7dfa51195be6f21855b00245a56e38779a",
     "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
-    "foundation/tests/shape/fixtures/the-shape.ts": "b086471f67eb4fea79c222bb06638e2334ad909a",
+    "foundation/tests/shape/fixtures/the-shape.ts": "f549b4380c662bbec47b195c95d1afeb91056c40",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "edd1c3c6e51e018b44f22ba96a3f252c61060c9e",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "b59a42125e85ecd1cb74ce84ead79b9b6b43af8d",
+    "foundation/tests/snapshot/fixtures/changes.ts": "5cc92f33578bb8a1c7362990dd481da5bbd8f49b",
+    "foundation/tests/snapshot/fixtures/outward.ts": "1bfdf025cc181be2336c6bebe3ac4e34b9a050ec",
+    "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "e684fde425cd7a3e5cd797ea69ab0894a714c043",
+    "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
+    "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/store/cases/entries.ts": "8bb3669a444a41a8b8bb89e5bbaba473b9f5867b",
     "foundation/tests/store/cases/peer.ts": "ac37cf53ffbb17b25ad7e7490b441489dc6badf4",
     "foundation/tests/store/cases/probe.ts": "e6f2895f01834189c20ec6b40b186eb8d9f47ab5",
@@ -203,10 +237,26 @@
     "foundation/tests/store/package.test.ts": "462d2bd1793bf3b2fb6471d25b0b420e5abb7b53",
     "foundation/tests/store/paths.test.ts": "902c01752b3cded46f48db5f51a6893e501ad122",
     "foundation/tests/store/races.test.ts": "36eb101e461ae77f1b9ffb117a678dc7f75c21c4",
+    "foundation/tests/tells/fixtures/at-file-16/event_types.json": "4cf9dbc325acb6cdd0b5dc3c8f67c8d7ffa7e127",
+    "foundation/tests/tells/fixtures/at-file-16/fn_event.sql": "38dd0138521b4d5110c05415c51065c8777baeff",
+    "foundation/tests/tells/fixtures/at-file-16/fn_look.sql": "3ec63890904432e5ee1e71dc1f58bfe458877214",
+    "foundation/tests/tells/fixtures/at-file-16/job_transition.sql": "a35fee5e973d2cb81c442a3c1078a466493f1560",
+    "foundation/tests/tells/fixtures/at-file-16/part_transition.sql": "ae09e887705c29df2d1f5f2bae5bb36a3b226ff7",
+    "foundation/tests/tells/fixtures/before-memory.ts": "288a2de7182c49fe27e3a6f807ce06de9aab41bb",
+    "foundation/tests/tells/fixtures/memory-at-delivery.ts": "cc00c8308faccac2ab11de9e5cf7fad83c8b81bd",
+    "foundation/tests/tells/fixtures/reading-a-function-file.ts": "3bb6ec6862459e4c7b02ac764af883b22eeccd46",
+    "foundation/tests/tells/fixtures/the-catalogue.ts": "2dc53976d80d12681dc724557d81e1f79f4b1f84",
+    "foundation/tests/tells/fixtures/the-function-files.ts": "d9ab57f78e74d6dcd249aad4b33574e0cc436370",
+    "foundation/tests/tells/fixtures/the-keeper.ts": "88a81c6b1a92d2f7a5b5412a078440fed38f5f60",
+    "foundation/tests/tells/fixtures/the-looks.ts": "92766f5d124e553219798e7e2054af36229ed853",
+    "foundation/tests/tells/fixtures/the-root.ts": "bdce158fbe3d24d16f67a436f2a9fb63c13fd996",
+    "foundation/tests/tells/fixtures/the-rows.ts": "5d98e49cbd66f4d72d9961387fa7619b8b5cd6ac",
+    "foundation/tests/tells/fixtures/the-upgrade.ts": "e2da777a6d02466f20b047fa9639f04d813d4a3a",
+    "foundation/tests/tells/fixtures/the-writer.ts": "c7ddf76c9cbd8a0b1e8d23ca22844c56154dd15d",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "2d46fcfbff529c48d3c1c88f6030c200b24f9ddd",
     "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
-    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "7489d287fdd491091833961d57903122e614b0ea",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "196d7543610056046631f2e4db52e891ae67e38e",
     "foundation/tests/workers/fixtures/the-workers.ts": "0b7262594868079374ec47253bcc67c2099c6ba0",
     "foundation/tsconfig.json": "94cd0fbf4f011265d0c39683e9f4f0e4808627d2",
     "pnpm-lock.yaml": "6ae54126e05852bd73b4b6203c765b89915b2fa0",
@@ -227,7 +277,167 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "A1 No dependent on any lane before the answer or after a negative / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "A10 Yes before the asking run ends / handed on / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "A10 Yes before the asking run ends / missing / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "A10 Yes before the asking run ends / no dependent / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "A11 Only this run's completed prerequisite counts as progress / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "A12 Failed cannot swallow a gate's question / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "A2 Lost after the answer, one question survives / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "A2 Lost before the answer, one question survives / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "A2b Cap one / broken after the answer, one question survives / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "A2b Cap one / broken before the answer, one question survives / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "A2b Cap one / lost after the answer, one question survives / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "A2b Cap one / lost before the answer, one question survives / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "A2c Lost at cap on the next run without a question blocks and alerts / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "A2d A broken asking run preserves an earlier loss / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "A3 Two gates of one kind have independent answers / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "A4 Only the owner seat and work kind, no silent end / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "A7 A gate born with its type, a new question replaces its earlier yes / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "A8 A fault after each write sending the gate back to ready or waiting / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "A9 The merge keeps the answer through repair / blocked / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "A9 The merge keeps the answer through repair / failed / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
       ],
       "name": "B His own sign-in reaches the data service",
       "count": 1
@@ -235,15 +445,39 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
       ],
-      "name": "Fresh instance",
+      "name": "C1 A word is bound to the run and version, even after delivery",
       "count": 1
     },
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "D6 Four voices in event order despite reversed clocks, client text confined to its row",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "D8 None and a client refusal still reach both desks without the private reason",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "H6 A delivered job takes a verdict without a desk entry, a neighbouring number is absent",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
       ],
       "name": "Instance down",
       "count": 1
@@ -251,7 +485,7 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
       ],
       "name": "K1 Only the sender changes, including either side of the authority interval",
       "count": 1
@@ -259,7 +493,7 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
       ],
       "name": "K11 Change just one fact, restore it, then resume / artifact",
       "count": 1
@@ -267,7 +501,7 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
       ],
       "name": "K11 Change just one fact, restore it, then resume / authority",
       "count": 1
@@ -275,7 +509,7 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
       ],
       "name": "K11 Change just one fact, restore it, then resume / deal",
       "count": 1
@@ -283,7 +517,7 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
       ],
       "name": "K11 Change just one fact, restore it, then resume / use",
       "count": 1
@@ -291,7 +525,39 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "K12 One message key across two clients / left commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "K12 One message key across two clients / left rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "K12 One message key across two clients / right commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "K12 One message key across two clients / right rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
       ],
       "name": "K13 Latest answer for the version, separate answers for its two gates",
       "count": 1
@@ -299,7 +565,7 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
       ],
       "name": "K14 A later version of the same name inherits no approval",
       "count": 1
@@ -307,7 +573,7 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
       ],
       "name": "K15 The data API denies approval to the CEO, a stranger and an anonymous caller",
       "count": 1
@@ -315,7 +581,7 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
       ],
       "name": "K16 Opposite answers on one version / no one microsecond before yes",
       "count": 1
@@ -323,7 +589,7 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
       ],
       "name": "K16 Opposite answers on one version / yes one microsecond after no",
       "count": 1
@@ -331,7 +597,7 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
       ],
       "name": "K16 Opposite answers on one version / yes one microsecond before no",
       "count": 1
@@ -339,7 +605,7 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
       ],
       "name": "K16 Opposite answers on one version / yes simultaneous with no",
       "count": 1
@@ -347,7 +613,7 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
       ],
       "name": "K17 A later no stays with its job and version / another job",
       "count": 1
@@ -355,7 +621,7 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
       ],
       "name": "K17 A later no stays with its job and version / another version",
       "count": 1
@@ -363,7 +629,7 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
       ],
       "name": "K2 Use, deal, version and instant vary alone, then together in refusal order",
       "count": 1
@@ -371,7 +637,7 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
       ],
       "name": "K3 Relationship starts one microsecond after the message",
       "count": 1
@@ -379,7 +645,7 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
       ],
       "name": "K4 A client job with no birth cannot borrow a signed deal",
       "count": 1
@@ -387,7 +653,7 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
       ],
       "name": "K5 A quick yes survives replay and the job ending, all arguments matter",
       "count": 1
@@ -395,7 +661,7 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
       ],
       "name": "K6 One number on two sources, mirrored clients, only the offered job gets its answer",
       "count": 1
@@ -403,7 +669,7 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
       ],
       "name": "K7 A no resumes the job with no approval, an ended job takes no first answer",
       "count": 1
@@ -411,7 +677,7 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
       ],
       "name": "K8 Shape, isolation, private text, permissions and faults at every write",
       "count": 1
@@ -419,9 +685,137 @@
     {
       "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 26 — the client’s words"
+        "piece 26 — the client’s words at file 22"
       ],
-      "name": "Real chain and four logins",
+      "name": "Q4 One wait, exact replay through both ends, unfinished work may finish / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "Q5 The question, answer and restored tool are all necessary / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "Q5b A missing tool alerts on a client no, including rollback and retry",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "Q6 Neither resume path accepts a wait with no question / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "Q7 A fault after each question write leaves the job at work / approval",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "R5 The merge must keep the answered version / approval / edit after finish / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "R5 The merge must keep the answered version / approval / edit after finish / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "R5 The merge must keep the answered version / approval / edit before finish / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "R5 The merge must keep the answered version / approval / edit before finish / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "R6 A newer unanswered question between sweep readings / approval / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "R6 A newer unanswered question between sweep readings / approval / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "R7 A required tool withdrawn between sweep readings / approval / commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "R7 A required tool withdrawn between sweep readings / approval / rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "T Every approval member binds its question, deal, authority, source and use",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "T Questions, place, kind and offered version bind each choice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "V7 Put replay compares each argument even after the run and job end",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/answers-client-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the client’s words at file 22"
+      ],
+      "name": "fresh instance, file 22 with its own doors and four logins",
       "count": 1
     },
     {
@@ -493,7 +887,7 @@
       "suite": [
         "piece 26 — his choice and verdict"
       ],
-      "name": "H6 A delivered job takes a verdict without a desk entry, a neighbouring number is absent",
+      "name": "H6 A cancelled job takes a verdict without a desk entry, a neighbouring number is absent",
       "count": 1
     },
     {
@@ -981,38 +1375,6 @@
       "suite": [
         "piece 26 — answers at once"
       ],
-      "name": "K12 One message key across two clients / left commit",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — answers at once"
-      ],
-      "name": "K12 One message key across two clients / left rollback",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — answers at once"
-      ],
-      "name": "K12 One message key across two clients / right commit",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — answers at once"
-      ],
-      "name": "K12 One message key across two clients / right rollback",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/answers-races-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — answers at once"
-      ],
       "name": "K9 Recheck after the observed wait / authority asks commit",
       "count": 1
     },
@@ -1165,23 +1527,7 @@
       "suite": [
         "piece 26 — gates"
       ],
-      "name": "A1 No dependent on any lane before the answer or after a negative / approval",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — gates"
-      ],
       "name": "A1 No dependent on any lane before the answer or after a negative / choice",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — gates"
-      ],
-      "name": "A10 Yes before the asking run ends / handed on / approval",
       "count": 1
     },
     {
@@ -1197,23 +1543,7 @@
       "suite": [
         "piece 26 — gates"
       ],
-      "name": "A10 Yes before the asking run ends / missing / approval",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — gates"
-      ],
       "name": "A10 Yes before the asking run ends / missing / choice",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — gates"
-      ],
-      "name": "A10 Yes before the asking run ends / no dependent / approval",
       "count": 1
     },
     {
@@ -1229,23 +1559,7 @@
       "suite": [
         "piece 26 — gates"
       ],
-      "name": "A11 Only this run's completed prerequisite counts as progress / approval",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — gates"
-      ],
       "name": "A11 Only this run's completed prerequisite counts as progress / choice",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — gates"
-      ],
-      "name": "A12 Failed cannot swallow a gate's question / approval",
       "count": 1
     },
     {
@@ -1261,23 +1575,7 @@
       "suite": [
         "piece 26 — gates"
       ],
-      "name": "A2 Lost after the answer, one question survives / approval",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — gates"
-      ],
       "name": "A2 Lost after the answer, one question survives / choice",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — gates"
-      ],
-      "name": "A2 Lost before the answer, one question survives / approval",
       "count": 1
     },
     {
@@ -1293,23 +1591,7 @@
       "suite": [
         "piece 26 — gates"
       ],
-      "name": "A2b Cap one / broken after the answer, one question survives / approval",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — gates"
-      ],
       "name": "A2b Cap one / broken after the answer, one question survives / choice",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — gates"
-      ],
-      "name": "A2b Cap one / broken before the answer, one question survives / approval",
       "count": 1
     },
     {
@@ -1325,23 +1607,7 @@
       "suite": [
         "piece 26 — gates"
       ],
-      "name": "A2b Cap one / lost after the answer, one question survives / approval",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — gates"
-      ],
       "name": "A2b Cap one / lost after the answer, one question survives / choice",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — gates"
-      ],
-      "name": "A2b Cap one / lost before the answer, one question survives / approval",
       "count": 1
     },
     {
@@ -1357,23 +1623,7 @@
       "suite": [
         "piece 26 — gates"
       ],
-      "name": "A2c Lost at cap on the next run without a question blocks and alerts / approval",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — gates"
-      ],
       "name": "A2c Lost at cap on the next run without a question blocks and alerts / choice",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — gates"
-      ],
-      "name": "A2d A broken asking run preserves an earlier loss / approval",
       "count": 1
     },
     {
@@ -1389,23 +1639,7 @@
       "suite": [
         "piece 26 — gates"
       ],
-      "name": "A3 Two gates of one kind have independent answers / approval",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — gates"
-      ],
       "name": "A3 Two gates of one kind have independent answers / choice",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — gates"
-      ],
-      "name": "A4 Only the owner seat and work kind, no silent end / approval",
       "count": 1
     },
     {
@@ -1445,23 +1679,7 @@
       "suite": [
         "piece 26 — gates"
       ],
-      "name": "A7 A gate born with its type, a new question replaces its earlier yes / approval",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — gates"
-      ],
       "name": "A7 A gate born with its type, a new question replaces its earlier yes / choice",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — gates"
-      ],
-      "name": "A8 A fault after each write sending the gate back to ready or waiting / approval",
       "count": 1
     },
     {
@@ -1477,23 +1695,7 @@
       "suite": [
         "piece 26 — gates"
       ],
-      "name": "A9 The merge keeps the answer through repair / blocked / approval",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — gates"
-      ],
       "name": "A9 The merge keeps the answer through repair / blocked / choice",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/gates-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — gates"
-      ],
-      "name": "A9 The merge keeps the answer through repair / failed / approval",
       "count": 1
     },
     {
@@ -1645,23 +1847,7 @@
       "suite": [
         "piece 26 — letters"
       ],
-      "name": "D6 Four voices in event order despite reversed clocks, client text confined to its row",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/letters-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — letters"
-      ],
       "name": "D7 Stop at the first overflow, keep an oversized newest verdict whole",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/letters-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — letters"
-      ],
-      "name": "D8 None and a client refusal still reach both desks without the private reason",
       "count": 1
     },
     {
@@ -1757,23 +1943,7 @@
       "suite": [
         "piece 26 — questions"
       ],
-      "name": "Q4 One wait, exact replay through both ends, unfinished work may finish / approval",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — questions"
-      ],
       "name": "Q4 One wait, exact replay through both ends, unfinished work may finish / choice",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — questions"
-      ],
-      "name": "Q5 The question, answer and restored tool are all necessary / approval",
       "count": 1
     },
     {
@@ -1789,31 +1959,7 @@
       "suite": [
         "piece 26 — questions"
       ],
-      "name": "Q5b A missing tool alerts on a client no, including rollback and retry",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — questions"
-      ],
-      "name": "Q6 Neither resume path accepts a wait with no question / approval",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — questions"
-      ],
       "name": "Q6 Neither resume path accepts a wait with no question / choice",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/questions-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — questions"
-      ],
-      "name": "Q7 A fault after each question write leaves the job at work / approval",
       "count": 1
     },
     {
@@ -2037,38 +2183,6 @@
       "suite": [
         "piece 26 — races"
       ],
-      "name": "R5 The merge must keep the answered version / approval / edit after finish / commit",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — races"
-      ],
-      "name": "R5 The merge must keep the answered version / approval / edit after finish / rollback",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — races"
-      ],
-      "name": "R5 The merge must keep the answered version / approval / edit before finish / commit",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — races"
-      ],
-      "name": "R5 The merge must keep the answered version / approval / edit before finish / rollback",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — races"
-      ],
       "name": "R5 The merge must keep the answered version / choice / edit after finish / commit",
       "count": 1
     },
@@ -2101,22 +2215,6 @@
       "suite": [
         "piece 26 — races"
       ],
-      "name": "R6 A newer unanswered question between sweep readings / approval / commit",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — races"
-      ],
-      "name": "R6 A newer unanswered question between sweep readings / approval / rollback",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — races"
-      ],
       "name": "R6 A newer unanswered question between sweep readings / choice / commit",
       "count": 1
     },
@@ -2126,22 +2224,6 @@
         "piece 26 — races"
       ],
       "name": "R6 A newer unanswered question between sweep readings / choice / rollback",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — races"
-      ],
-      "name": "R7 A required tool withdrawn between sweep readings / approval / commit",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/races-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — races"
-      ],
-      "name": "R7 A required tool withdrawn between sweep readings / approval / rollback",
       "count": 1
     },
     {
@@ -2221,6 +2303,14 @@
       "suite": [
         "piece 26 — the rows and grants"
       ],
+      "name": "B His own sign-in reaches the data service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the rows and grants"
+      ],
       "name": "Fresh instance",
       "count": 1
     },
@@ -2230,6 +2320,46 @@
         "piece 26 — the rows and grants"
       ],
       "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the rows and grants"
+      ],
+      "name": "K Only the actual recipient can answer the sent version / false",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the rows and grants"
+      ],
+      "name": "K Only the actual recipient can answer the sent version / true",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the rows and grants"
+      ],
+      "name": "Q A gate without a sending cannot ask, wait or count a reply",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the rows and grants"
+      ],
+      "name": "Q5 The tool is needed again after the reply / false",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 26 — the rows and grants"
+      ],
+      "name": "Q5 The tool is needed again after the reply / true",
       "count": 1
     },
     {
@@ -2277,14 +2407,6 @@
       "suite": [
         "piece 26 — the rows and grants"
       ],
-      "name": "T Every approval member binds its question, deal, authority, source and use",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — the rows and grants"
-      ],
       "name": "T Four real logins cannot read the tables or call a door without its grant",
       "count": 1
     },
@@ -2302,14 +2424,6 @@
         "piece 26 — the rows and grants"
       ],
       "name": "T Owned columns, generated fields, always-on guards and the seven events",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/artifacts/tables-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 26 — the rows and grants"
-      ],
-      "name": "T Questions, place, kind and offered version bind each choice",
       "count": 1
     },
     {
@@ -2349,7 +2463,7 @@
       "suite": [
         "piece 26 — the bytes, their makers and their checks"
       ],
-      "name": "C1 A word is bound to the run and version, even after delivery",
+      "name": "C1 A word is bound to the run and version, even after cancellation",
       "count": 1
     },
     {
@@ -3118,6 +3232,14 @@
         "piece 26 — the chain files"
       ],
       "name": "L His right is read anew after the last lock, approval facts in one reading after the job",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/artifacts/without-the-bench.test.ts",
+      "suite": [
+        "piece 26 — the chain files"
+      ],
+      "name": "L One answer writer and five callers, direct and delegated writes",
       "count": 1
     },
     {

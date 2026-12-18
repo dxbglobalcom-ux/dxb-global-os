@@ -67,7 +67,7 @@ export function theAuditReading(step: Step): void {
     await fixtureEqual();
   });
 
-  step("§11.1 row 6 while a login holds a session in which it made a temporary table: SNAPSHOT_EQUAL, and the printed text holds no temporary schema and nothing of that table — pg_temp stands in it only where a function's own search path names it: the seven functions of the real chain the fixture chain carries — two doors and five guards", CASE_MS, async () => {
+  step("§11.1 row 6 while a login holds a session in which it made a temporary table: SNAPSHOT_EQUAL, and the printed text holds no temporary schema and nothing of that table — pg_temp stands in it only where a function's own search path names it: the ten functions of the real chain the fixture chain carries — two doors and eight guards", CASE_MS, async () => {
     await asLogin(loginConnectionString("os_reader"), async (reader) => {
       await reader.query("create temporary table snap_temp (id integer, note text)");
       const temporary = await onTheInstance((client) =>
@@ -83,16 +83,19 @@ export function theAuditReading(step: Step): void {
       await fixtureEqual();
       const printed = await snapshotPrinted();
       expect(printed.code, printed.stderr.slice(-1_500)).toBe(0);
-      // The fixture chain carries seven of the real chain's functions (fixtures/the-chains.ts) — two doors since piece 16,
-      // five guards by piece 25 — whose fixed search path ends in pg_temp, the house form: those seven setting lines alone
+      // The fixture chain carries ten of the real chain's functions (fixtures/the-chains.ts) — two doors since piece 16,
+      // eight guards by piece 27 — whose fixed search path ends in pg_temp, the house form: those ten setting lines alone
       // may hold the word.
       expect(printed.stdout.split("\n").filter((line) => line.includes("pg_temp"))).toEqual([
+        "function-setting os.fn_action_previous() search_path=pg_catalog, pg_temp",
         "function-setting os.fn_actor() search_path=pg_catalog, pg_temp",
         "function-setting os.fn_book_signed() search_path=pg_catalog, pg_temp",
+        "function-setting os.fn_delivery_outcome() search_path=pg_catalog, pg_temp",
         "function-setting os.fn_fixed() search_path=pg_catalog, pg_temp",
         "function-setting os.fn_is_ceo() search_path=pg_catalog, pg_temp",
         "function-setting os.fn_keep() search_path=pg_catalog, pg_temp",
         "function-setting os.fn_moved() search_path=pg_catalog, pg_temp",
+        "function-setting os.fn_route_generation() search_path=pg_catalog, pg_temp",
         "function-setting os.fn_ruling_signed() search_path=pg_catalog, pg_temp",
       ]);
       expect(printed.stdout.includes("pg_toast_temp")).toBe(false);

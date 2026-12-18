@@ -1,7 +1,10 @@
 import { randomInt } from "node:crypto";
 import type { Client } from "pg";
 import { describe, expect } from "vitest";
-import { instance } from "./fixtures/instance.ts";
+import { completion } from "../law/cases/completion.ts";
+import { signIn } from "../memory/fixtures/doors.ts";
+import type { Step } from "../roles/fixtures/the-run.ts";
+import { instance, instanceAt22 } from "./fixtures/instance.ts";
 import { claim, deny, engine, job, move, needs, one, part, ready, scalar, stage, sweep, take, tick, type Stage } from "./fixtures/stage.ts";
 
 // A run begun too early remains a violation even after the dependency
@@ -167,12 +170,22 @@ async function trial(w: Stage, sessions: Client[]) {
   const runs = await w.reader.query("select id,outcome from os.runs where job_id=$1", [parent]);
   expect(runs.rows).toHaveLength(count);
   for (const row of runs.rows) expect(row.outcome, row.id).toBe(expected.get(row.id));
-  await named("job_transition delivered", () => move(w, "job", parent, "delivered"));
+  await checkDelivery(w, parent);
   await check("delivery");
-  expect(await one(w.reader, "select status from os.jobs where id=$1", [parent])).toEqual({ status: "delivered" });
 }
 
-describe("piece 21 — five workers", () => instance((test) => {
+async function checkDelivery(w: Stage, parent: string) {
+  if (w.outward) {
+    await deny(w, "job_transition", [parent, "delivered", w.actor, null, null], "job.no_completion", w.owner);
+    expect(await one(w.engine, "select * from os.needs_sweep()")).toEqual({ answer: "nothing", job: null });
+    expect(await one(w.reader, "select status from os.jobs where id=$1", [parent])).toEqual({ status: "working" });
+  } else {
+    await named("job_transition delivered", () => move(w, "job", parent, "delivered"));
+    expect(await one(w.reader, "select status from os.jobs where id=$1", [parent])).toEqual({ status: "delivered" });
+  }
+}
+
+function workersToDelivery(test: Step) {
   test("C Five workers, forty parts, diamonds and silent losses", 240_000, () =>
     stage((w) => workers((sessions) => trial(w, sessions))));
 
@@ -189,10 +202,16 @@ describe("piece 21 — five workers", () => instance((test) => {
     await move(w, "part", row.part, "ready");
     const run = await take(w, row.part);
     expect(await scalar(w.engine, "run_end", run, "done")).toBe("done");
-    await move(w, "job", row.job, "delivered");
-    expect(await one(w.reader, "select status from os.jobs where id=$1", [row.job])).toEqual({ status: "delivered" });
+    await checkDelivery(w, row.job);
   }));
+}
 
+describe("piece 21 — five workers at 0022", () => instanceAt22(workersToDelivery));
+
+describe("piece 21 — five workers", () => instance((test, sysid) => {
+  signIn(test, sysid);
+  completion(test);
+  workersToDelivery(test);
   test("C Measure one failure across five hundred parts", 180_000, () => stage(async (w) => {
     const row = await ready(w);
     for (let i = 1; i < 500; i++) await needs(w, row.job, await part(w, row.job), row.part);

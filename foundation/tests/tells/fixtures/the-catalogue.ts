@@ -5,14 +5,17 @@ import { expect } from "vitest";
 import { asTheOwner, rowsOf } from "../../shape/fixtures/the-owners-acts.ts";
 import { THE_ROOT } from "./the-root.ts";
 
-// Pieces 20, 23, 24, 25 and 26. The test words precede verdict.given in byte order.
+// Pieces 20, 23, 24, 25, 26 and 27. The test words precede verdict.given in byte order.
 export const THE_WORDS = [
+  { slug: "action.requested" },
+  { slug: "action.voided" },
   { slug: "approval.answered" },
   { slug: "approval.asked" },
   { slug: "artifact.added" },
   { slug: "artifact.checked" },
   { slug: "choice.answered" },
   { slug: "choice.asked" },
+  { slug: "delivery.unreadable" },
   { slug: "job.cancelled" },
   { slug: "job.closed" },
   { slug: "job.delivered" },
@@ -24,6 +27,7 @@ export const THE_WORDS = [
   { slug: "memory.accepted" },
   { slug: "memory.proposed" },
   { slug: "memory.refused" },
+  { slug: "outbox.queued" },
   { slug: "part.blocked" },
   { slug: "part.done" },
   { slug: "part.failed" },
@@ -31,6 +35,7 @@ export const THE_WORDS = [
   { slug: "part.ready" },
   { slug: "part.waiting" },
   { slug: "part.working" },
+  { slug: "release.answered" },
   { slug: "ruling.written" },
   { slug: "screen.answered" },
   { slug: "screen.asked" },

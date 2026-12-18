@@ -78,38 +78,7 @@ function history(test: Step) {
     });
   }
 
-  for (const state of ["routed", "working", "waiting", "cancelled", "failed", "delivered", "closed"]) {
-    worker(test, "B18 No return for another state / " + state, async w => {
-      if (state === "routed") {
-        await writeRuling(w.owner, w.slug);
-        const job = await born(w, first(w));
-        await stopped(w, corrected(w), taken);
-        await observe(w, [[1, job, state]]);
-        return;
-      }
-      // Even a delivered job has no other run here. The reason for
-      // keeping this deal cannot be a run of the master's.
-      const delivered = state === "delivered" || state === "closed";
-      if (delivered) {
-        await one(w.owner, "delete from os.job_type_parts where job_type_id=$1 and place=2 returning place", [w.type]);
-      }
-      try {
-        const s = await start(w);
-        if (state === "waiting") await ask(w, s);
-        if (state === "cancelled" || state === "failed") await move(w, "job", s.job, state);
-        if (delivered) {
-          await speak(w, s, { ...clear, about: "Vun" });
-          await done(w, s);
-          await move(w, "job", s.job, "delivered");
-          if (state === "closed") await move(w, "job", s.job, "closed");
-        }
-        await observe(w, [[1, s.job, state]]);
-        await stopped(w, corrected(w), taken);
-      } finally {
-        if (delivered) await typePart(w, { place: 2 });
-      }
-    });
-  }
+  otherStates(test);
 
   for (const allow of [false, true]) {
     worker(test, "B18 Cancellation after a question / " + (allow ? "allowed" : "unanswered"), async w => {
@@ -139,12 +108,28 @@ function history(test: Step) {
     const s = await start(w);
     await move(w, "job", s.job, "cancelled");
     expect(await scalar(w.engine, "run_end", s.run, "done")).toBe("job_ended");
-    // Only the owner can plant this history. A second identical commission
-    // supplies the job. At insert only, give its receipt the first deal's turn 2.
+    // The historical second turn must name one deal in both kept records.
+    // First prove that the birth alone cannot change it under the new law.
     const extra = await deal(w);
+    const later = { ...first(w), deal: extra };
     await plant(w, "before insert", "job_births",
-      `new.deal_id := '${w.deal}'; new.turn := 2;`, async () => {
-        await born(w, { ...first(w), deal: extra });
+      `new.deal_id := '${w.deal}'; if tg_table_name = 'job_births' then new.turn := 2; end if;`, async () => {
+        if (!w.outward) {
+          await born(w, later);
+          return;
+        }
+        expect(await rejected(w.owner, opening(later))).toMatchObject({
+          code: "23503", constraint: "job_completion_terms_job_id_deal_id_fkey",
+        });
+        await w.owner.query(`create trigger terms_probe before insert on os.job_completion_terms
+          for each row execute function os.birth_probe()`);
+        try {
+          const current = await born(w, later);
+          expect(await one(w.reader, "select deal_id from os.job_completion_terms where job_id=$1", [current]))
+            .toEqual({ deal_id: w.deal });
+        } finally {
+          await w.owner.query("drop trigger terms_probe on os.job_completion_terms");
+        }
       });
     const { job_id: b } = await one(w.reader, "select job_id from os.job_births where deal_id=$1 and turn=2", [w.deal]);
     await finish(w, await nextSeat(w, s, b), false);
@@ -248,4 +233,39 @@ export function turns(test: Step) {
   history(test);
   concurrentCorrections(test);
   concurrentRefusal(test);
+}
+
+export function otherStates(test: Step, terminal = false) {
+  for (const state of terminal ? ["delivered", "closed"] : ["routed", "working", "waiting", "cancelled", "failed"]) {
+    worker(test, "B18 No return for another state / " + state, async w => {
+      if (state === "routed") {
+        await writeRuling(w.owner, w.slug);
+        const job = await born(w, first(w));
+        await stopped(w, corrected(w), taken);
+        await observe(w, [[1, job, state]]);
+        return;
+      }
+      // Even a delivered job has no other run here. The reason for
+      // keeping this deal cannot be a run of the master's.
+      const delivered = state === "delivered" || state === "closed";
+      if (delivered) {
+        await one(w.owner, "delete from os.job_type_parts where job_type_id=$1 and place=2 returning place", [w.type]);
+      }
+      try {
+        const s = await start(w);
+        if (state === "waiting") await ask(w, s);
+        if (state === "cancelled" || state === "failed") await move(w, "job", s.job, state);
+        if (delivered) {
+          await speak(w, s, { ...clear, about: "Vun" });
+          await done(w, s);
+          await move(w, "job", s.job, "delivered");
+          if (state === "closed") await move(w, "job", s.job, "closed");
+        }
+        await observe(w, [[1, s.job, state]]);
+        await stopped(w, corrected(w), taken);
+      } finally {
+        if (delivered) await typePart(w, { place: 2 });
+      }
+    });
+  }
 }

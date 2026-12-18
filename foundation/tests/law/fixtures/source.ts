@@ -99,7 +99,7 @@ export function firstForms(text: string): string[] {
 export const lawArguments = {
   fn_event: "type text, actor uuid, company uuid, client uuid, job uuid, part uuid, run uuid, payload jsonb, alert bool",
   job_transition: "job uuid, status text, actor uuid, waits_on text, run uuid",
-  part_transition: "part uuid, status text, actor uuid, run uuid",
+  part_transition: "part uuid, status text, actor uuid, run uuid, request uuid default null",
 };
 
 // Read the definition, never its comments, revokes or the migration's DROP.
@@ -114,7 +114,7 @@ export function argumentsOf(name: string, text: string) {
 }
 
 type Table = keyof typeof doors;
-const protectedColumns: Record<Table, string[]> = { jobs: ["status", "waits_on", "status_event_id"], parts: ["status", "status_event_id"] };
+const protectedColumns: Record<Table, string[]> = { jobs: ["status", "waits_on", "status_event_id"], parts: ["status", "status_event_id", "request_id"] };
 
 // Bind a SET to its target, including an UPDATE arm of MERGE or ON CONFLICT.
 // Ignore occurrences in conditions, RHS expressions and RETURNING.

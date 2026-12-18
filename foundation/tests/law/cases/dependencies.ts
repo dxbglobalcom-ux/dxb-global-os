@@ -1,5 +1,5 @@
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
-import { block, jobMove, move, partDenied, partMove, reachJob, reachPart, taken, twoLosses } from "../fixtures/moves.ts";
+import { block, jobDenied, jobMove, move, partDenied, partMove, reachJob, reachPart, taken, twoLosses } from "../fixtures/moves.ts";
 import { job, needs, part, withWork, type Work } from "../fixtures/work.ts";
 
 async function working(w: Work) {
@@ -111,8 +111,12 @@ export function dependencies(test: Step) {
         if (from === "blocked") await block(w, parent, id);
         else await reachPart(w, id, from);
       }
-      await jobMove(w, parent, "working", deliver ? "delivered" : end);
-      if (end === "closed") await jobMove(w, parent, "delivered", "closed");
+      if (deliver && w.outward) {
+        await jobDenied(w, parent, end, "job.no_completion");
+        // Even a refused delivery can still be cancelled and frozen.
+        await jobMove(w, parent, "working", "cancelled");
+      } else await jobMove(w, parent, "working", deliver ? "delivered" : end);
+      if (!w.outward && end === "closed") await jobMove(w, parent, "delivered", "closed");
       for (const id of frozen) for (const to of statuses) await partDenied(w, id, to, "part.job_ended");
     });
   });

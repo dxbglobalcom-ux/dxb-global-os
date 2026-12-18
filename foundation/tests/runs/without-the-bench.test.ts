@@ -41,7 +41,7 @@ describe("piece 21 — runs without the bench", () => {
   it("E Refusal explanations exclude unsupplied outcomes even beside a rule naming one", () => {
     for (const prefix of ["os.run_renew: run.job_ended:", "os.run_end:"]) {
       checkExplanation(prefix + " no further action", prefix, []);
-      for (const word of ["broken", "lost", "outage", "withdrawn", "job_ended", "answered", "refused"]) {
+      for (const word of ["broken", "lost", "outage", "withdrawn", "job_ended", "paused", "answered", "refused"]) {
         const message = prefix + " result (" + word.toUpperCase() + ")";
         expect(() => checkExplanation(message, prefix, ["done"])).toThrow();
         checkExplanation(message, prefix, [word]);

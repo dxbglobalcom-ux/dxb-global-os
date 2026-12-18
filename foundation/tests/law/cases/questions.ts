@@ -168,9 +168,10 @@ export function delivery(test: Step) {
           if (status === "blocked") await block(w, id, p);
           else await reachPart(w, p, status);
         }
-        // Section 7 limits delivery to judging rows that exist.
-        if (status === "absent" || (!mandatory && status === "failed")) await jobMove(w, id, "working", "delivered");
-        else await jobDenied(w, id, "delivered", mandatory ? "job.mandatory_part_not_done" : "job.part_open");
+        if (status === "absent" || (!mandatory && status === "failed")) {
+          if (w.outward) await jobDenied(w, id, "delivered", "job.no_completion");
+          else await jobMove(w, id, "working", "delivered");
+        } else await jobDenied(w, id, "delivered", mandatory ? "job.mandatory_part_not_done" : "job.part_open");
       }
     });
   });
@@ -191,13 +192,15 @@ export function delivery(test: Step) {
     expect((await w.owner.query(...insert("seat_role_tools", give))).rowCount).toBe(1);
     await reachJob(w, id, "working");
     await reachPart(w, child, "done");
-    await jobMove(w, id, "working", "waiting", "release");
+    if (w.outward) await jobDenied(w, id, "waiting", "job.no_request", "release");
+    await jobMove(w, id, "working", "waiting", w.outward ? "need" : "release");
     expect((await w.owner.query("delete from os.seat_role_tools where seat_role_id=$1 and tool_id=$2",
       [w.seat, required])).rowCount).toBe(1);
     expect((await w.owner.query("select * from os.fn_needs_unmet($1)", [version])).rows)
       .toEqual([{ book: version, seat_role: w.seat, tool: required }]);
     await jobMove(w, id, "waiting", "working");
-    await jobMove(w, id, "working", "delivered");
+    if (w.outward) await jobDenied(w, id, "delivered", "job.no_completion");
+    else await jobMove(w, id, "working", "delivered");
   }));
 
   test("L6 Choice holds delivery. Need raises an alert. Three waits need answers", 60_000, () => withWork(async (w) => {
@@ -211,12 +214,19 @@ export function delivery(test: Step) {
     for (const on of ["need", "approval", "release", "choice"] as const) {
       if (on === "approval" || on === "choice") {
         await jobDenied(w, id, "waiting", "job.no_ask", on);
+        // The current receipt-bound question and its working control are
+        // exercised on the configured job in the sweep case.
+        if (on === "approval" && w.outward) continue;
         const answer = await question(w, id, on);
         await jobDenied(w, id, "delivered", "job.no_such_move");
         await answer();
+      } else if (on === "release" && w.outward) {
+        await jobDenied(w, id, "waiting", "job.no_request", on);
+        continue;
       } else await jobMove(w, id, "working", "waiting", on);
       await jobMove(w, id, "waiting", "working");
     }
-    await jobMove(w, id, "working", "delivered");
+    if (w.outward) await jobDenied(w, id, "delivered", "job.no_completion");
+    else await jobMove(w, id, "working", "delivered");
   }));
 }

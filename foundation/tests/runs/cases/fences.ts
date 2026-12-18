@@ -51,7 +51,7 @@ export function fences(test: Step) {
       await deny(w, "call_end", [id, "done", null], "22023");
     }
     await deny(w, "attempt_start", [run, w.model, w.missing], "22023");
-    for (const word of [null, "", "DONE", "lost", "outage", "withdrawn", "job_ended"]) {
+    for (const word of [null, "", "DONE", "lost", "outage", "withdrawn", "job_ended", "paused"]) {
       await deny(w, "run_end", [run, word], "22023");
     }
     await restart(w);

@@ -123,9 +123,11 @@ describe("piece 27 — the installed chain", () => instance((test, sysid) => {
       const before = await state();
       const words = JSON.parse(reference["event_types.json"]).filter((r: { slug: string }) => r.slug !== "action.requested");
       for (const file of ["action_handlers.json", "event_types.json"]) {
+        // Remove one referenced word at a time. Deletes run in reverse order,
+        // so removing both together never reaches the handler constraint.
         const handlers = file === "action_handlers.json" ? [] : [{ slug: "test" }, { slug: "unused" }];
         const root = passesRoot({ schema, reference: { ...reference, "action_handlers.json": JSON.stringify(handlers),
-          "event_types.json": JSON.stringify(words) } });
+          "event_types.json": file === "event_types.json" ? JSON.stringify(words) : reference["event_types.json"] } });
         const table = file.slice(0, -5);
         const child = table === "event_types" ? "events" : "action_requests";
         expect(await applyChain({ root, target: target() })).toMatchObject({

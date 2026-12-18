@@ -9,7 +9,7 @@ export const columns = {
     "written_by:uuid written_at:timestamptz signed_in:xid8",
   ruling_terms: "ruling_id:uuid number:integer phrase:text match:text",
   screenings: "id:uuid number:int8! answer:text ruling_at:int8 job_id:uuid part_id:uuid run_id:uuid " +
-    "about:text? quote:text? screened_by:uuid screened_at:timestamptz",
+    "about:text? quote:text? screened_by:uuid screened_at:timestamptz subject:text artifact:int4? manifest_hash:text? delivery_run:uuid*",
   screening_rulings: "screening_id:uuid ruling_id:uuid answer:text named:bool term:int4?",
   screening_answers: "screening_id:uuid asked:text allowed:bool words:text? decided_by:uuid decided_at:timestamptz",
 };

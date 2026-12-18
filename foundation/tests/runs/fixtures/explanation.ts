@@ -3,7 +3,7 @@ import { expect } from "vitest";
 const protectedWords = new Set([
   "received", "routed", "working", "waiting", "delivered", "closed", "cancelled", "failed", "ready", "done", "blocked",
   "need", "ruling", "choice", "approval", "release",
-  "broken", "lost", "outage", "withdrawn", "job_ended", "answered", "refused",
+  "broken", "lost", "outage", "withdrawn", "job_ended", "paused", "answered", "refused",
 ]);
 
 export function checkExplanation(message: string, prefix: string, supplied: unknown[]) {

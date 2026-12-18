@@ -1,8 +1,8 @@
 import { describe, expect } from "vitest";
 import { instance } from "../runs/fixtures/instance.ts";
-import { call, move, needs, part, ready, scalar, stage, take, type Stage } from "../runs/fixtures/stage.ts";
+import { call, move, needs, one, part, ready, scalar, stage, take, type Stage } from "../runs/fixtures/stage.ts";
 import { birthEntry, brief, start, write, type Entry } from "./fixtures/desk.ts";
-import { asHeadline, cost, lastPage, line, open, page, read, sections, type Reader, type Row } from "./fixtures/slice.ts";
+import { asHeadline, cost, lastPage, line, open, page, read, reviewedRows, sections, type Reader, type Row } from "./fixtures/slice.ts";
 
 const text = (label: string, size: number) => label.padEnd(size, "ç");
 type Target = { part: string; size: number; rows: Row[] };
@@ -264,7 +264,11 @@ describe("piece 22 — a very large desk", () => instance((test) => {
           const startTime = performance.now();
           const { rows } = await w.engine.query(...query);
           times.push(performance.now() - startTime);
-          expect(rows, door).toEqual(expected);
+          if (door === "desk_read") {
+            const { slice_key } = await one(w.reader, `select slice_key from os.desk_reads
+              where run_id=$1 and what='slice' order by id desc limit 1`, [reader.run]);
+            expect(reviewedRows(rows, slice_key)).toEqual(expected);
+          } else expect(rows, door).toEqual(expected);
         }
         const median = times.slice(0, 5).sort((a, b) => a - b)[2];
         const label = door + " milliseconds " + times.join(", ");

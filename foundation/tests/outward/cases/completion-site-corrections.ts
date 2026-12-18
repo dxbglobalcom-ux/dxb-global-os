@@ -1,10 +1,11 @@
 import { expect } from "vitest";
 import { instruct, met } from "../../artifacts/fixtures/decision.ts";
 import { check, end, open, rejected } from "../../artifacts/fixtures/world.ts";
-import { accountant, add, authority, deal, use, type Scene, type Step } from "../../birth/fixtures/scene.ts";
+import { add, authority, deal, use, type Scene, type Step } from "../../birth/fixtures/scene.ts";
 import { plant } from "../../birth/fixtures/work.ts";
 import { status } from "../../halal/fixtures/answers.ts";
 import { call, claim, one, scalar, take } from "../../runs/fixtures/stage.ts";
+import { answerHistory, choice, clientAnswer, releaseAnswer } from "../fixtures/answer-history.ts";
 import { answer, decline, deny, dispatch, unchanged } from "../fixtures/authority.ts";
 import { agreed, atomic, change, closed, corrected, dispose, offer, receive, reviseFor,
   type Incoming, type Offered } from "../fixtures/completion-site.ts";
@@ -23,7 +24,7 @@ async function counts(w: Scene, q: Offered, answers: boolean[], corrections: num
 
 async function substitutions(w: Scene, h: Incoming) {
   const [sql, args] = change(w, h);
-  const contact = await accountant(w, w.party);
+  const contact = await add(w, "contacts", { party_id: w.party, name: "Other recipient", email: w.id() + "@example.test" });
   await add(w, "principals", { kind: "external", contact_id: contact });
   const { sent } = await one(w.reader, "select sent_at::text sent from os.delivery_receipts where request_id=$1",
     [h.q.request]);
@@ -45,7 +46,10 @@ async function substitutions(w: Scene, h: Incoming) {
 export function corrections(test: Step) {
   check(test, "L30 Verified correction and first no are atomic and replay together", async w => {
     const q = await offer(w);
+    const sent = [choice, releaseAnswer(q)];
+    const before = await answerHistory(w, q.job, sent);
     const h = await receive(w, q, q.ask);
+    expect(await answerHistory(w, q.job, sent)).toStrictEqual(before);
     await substitutions(w, h);
     await counts(w, q, [], 0);
     await plant(w, "before insert", "reply_dispositions", `if exists(
@@ -60,17 +64,25 @@ export function corrections(test: Step) {
     });
     await counts(w, q, [], 0);
     await status(w, q.job, "waiting", "approval");
+    expect(await answerHistory(w, q.job, sent)).toStrictEqual(before);
     const id = await corrected(w, h);
     await counts(w, q, [false], 1);
+    const firstNo = [...sent, clientAnswer(q, false)];
+    const refused = await answerHistory(w, q.job, firstNo);
+    expect(JSON.stringify(refused.rows)).not.toContain("Replace the title");
     const [sql, args] = change(w, h);
     await deny(w, [sql, args.with(3, "Changed")], "correction.message_changed", w.owner);
     await counts(w, q, [false], 1);
+    expect(await answerHistory(w, q.job, firstNo)).toStrictEqual(refused);
     const revision = await reviseFor(w, q, [id]);
     const second = await offer(w, revision);
     const more = await corrected(w, await receive(w, second, second.ask));
     await counts(w, q, [false, false], 2);
+    const secondNo = [...firstNo, releaseAnswer(second), clientAnswer(second, false)];
+    await answerHistory(w, q.job, secondNo);
     const third = await offer(w, await reviseFor(w, second, [id, more]));
     await end(w, await agreed(w, third));
+    await answerHistory(w, q.job, [...secondNo, releaseAnswer(third), clientAnswer(third, true)]);
     await sweep(w);
     await counts(w, q, [false, false, true], 2);
     await closed(w, third);
@@ -86,10 +98,14 @@ export function corrections(test: Step) {
     await end(w, owner);
     for (const part of [first, second]) await end(w, await take(w, part));
     const active = await take(w, last);
+    const history = [choice, releaseAnswer(q), clientAnswer(q, true)];
+    const before = await answerHistory(w, q.job, history);
     const h = await receive(w, q, q.ask);
+    expect(await answerHistory(w, q.job, history)).toStrictEqual(before);
     await met(w, q.part, null);
     const id = await corrected(w, h);
     await counts(w, q, [true], 1);
+    expect(await answerHistory(w, q.job, history)).toStrictEqual(before);
     await deny(w, call("artifact_put", active, "stale", 0, "Too late", q.manifest), "run.correction");
     expect(await scalar(w.engine, "run_end", active, "broken")).toBe("ready");
     await sweep(w);
@@ -136,10 +152,14 @@ export function corrections(test: Step) {
     const child = await open(w, q.job, { needs: [q.part] });
     await instruct(w, owner, child, [q.artifact]);
     await end(w, owner);
+    const history = [choice, releaseAnswer(q), clientAnswer(q, true)];
+    const before = await answerHistory(w, q.job, history);
     const h = await receive(w, q, q.ask);
     await met(w, q.part, null);
     expect((await claim(w)).answer).toBe("nothing");
+    expect(await answerHistory(w, q.job, history)).toStrictEqual(before);
     await dispose(w, h, "unrelated");
+    expect(await answerHistory(w, q.job, history)).toStrictEqual(before);
     await met(w, q.part, q.artifact);
     await end(w, await take(w, child));
     await sweep(w);

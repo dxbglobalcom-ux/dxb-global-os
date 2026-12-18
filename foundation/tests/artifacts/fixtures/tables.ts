@@ -10,12 +10,12 @@ export const columns = {
     "part_id:uuid run_id:uuid made_by:uuid made_at:timestamptz",
   artifact_checks: "job_id:uuid artifact:int4 number:int8! part_id:uuid run_id:uuid passed:bool words:text? " +
     "checked_by:uuid checked_at:timestamptz",
-  asks: "id:uuid kind:text number:int8! job_id:uuid part_id:uuid run_id:uuid about:text asked_by:uuid asked_at:timestamptz",
+  asks: "id:uuid kind:text number:int8! job_id:uuid part_id:uuid run_id:uuid about:text asked_by:uuid asked_at:timestamptz sending:uuid?",
   ask_versions: "ask_id:uuid artifact:int4 job_id:uuid place:integer",
   choices: "ask_id:uuid kind:text picked:int4? words:text? decided_by:uuid decided_at:timestamptz",
   approvals: "ask_id:uuid kind:text job_id:uuid artifact:int4 company_id:uuid client_id:uuid deal_id:uuid " +
     "source_id:uuid use_id:uuid channel_id:uuid authority_id:uuid contact_id:uuid party_id:uuid given_by:uuid " +
-    "approved:bool words:text? source_key:text digest:text said_at:timestamptz given_at:timestamptz",
+    "approved:bool words:text? source_key:text digest:text said_at:timestamptz given_at:timestamptz received_at:timestamptz",
   verdicts: "number:int8! request_id:uuid job_id:uuid artifact:int4 level:text? words:text given_by:uuid given_at:timestamptz",
 };
 export const tables = Object.keys(columns);

@@ -3,8 +3,8 @@ import type { Scene, Step } from "../../birth/fixtures/scene.ts";
 import { endings, meet } from "../../desk/fixtures/barrier.ts";
 import { beforeLooks, looks, resumed, status } from "../../halal/fixtures/answers.ts";
 import { call, engine, one, scalar, take } from "../../runs/fixtures/stage.ts";
-import { barred, instruct, kinds, pair, respond, sentBack, spec } from "../fixtures/decision.ts";
-import { ask, check, deny, gate, make, open, rejected, refusal, still, watch } from "../fixtures/world.ts";
+import { barred, instruct, pair, respond, sentBack, spec } from "../fixtures/decision.ts";
+import { ask, check, deny, gate, make, open, rejected, refusal, still, watch, type Kind } from "../fixtures/world.ts";
 
 const q = (run: string, ids = [2, 1]) => call("artifact_ask", run, "choice", "Choose", ids);
 
@@ -161,7 +161,7 @@ export function races(test: Step) {
   handoff(test);
 }
 
-function handoff(test: Step) {
+export function handoff(test: Step, kinds: readonly Kind[] = ["choice"]) {
   for (const kind of kinds) for (const end of endings) for (const editFirst of [true, false]) {
     const order = editFirst ? "edit before finish" : "edit after finish";
     check(test, "R5 The merge must keep the answered version / " + kind + " / " + order + " / " + end, async w => {

@@ -1,7 +1,7 @@
 import { describe } from "vitest";
-import { instance } from "./fixtures/instance.ts";
+import { instance, instanceAt22 } from "./fixtures/instance.ts";
 import { rows } from "./cases/rows.ts";
-import { law } from "./cases/law.ts";
+import { jobAlerts, law } from "./cases/law.ts";
 import { beforeFirstStart, claims } from "./cases/claims.ts";
 import { firstStarts, concurrentEnds } from "./cases/concurrent-ends.ts";
 import { caps } from "./cases/caps.ts";
@@ -27,3 +27,5 @@ describe("piece 21 — runs, attempts and the claim", () => instance((test, sysi
   permissions(test, sysid);
   rows(test);
 }));
+
+describe("piece 21 — quiet release and delivery at 0022", () => instanceAt22(test => jobAlerts(test, true)));

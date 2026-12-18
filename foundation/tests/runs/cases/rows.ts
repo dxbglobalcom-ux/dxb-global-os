@@ -201,7 +201,7 @@ export function rows(test: Step) {
     }), { code: "23503", constraint: "events_run_fkey" });
   }));
 
-  test("R Owner writes runs — seven ends, life, number, look and reversed times", LOOK_MS, () => stage(async (w) => {
+  test("R Owner writes runs — eight ends, life, number, look and reversed times", LOOK_MS, () => stage(async (w) => {
     const j = await job(w);
     const base = runRow(w, j, await part(w, j, { lane: "machine" }));
     const probe = probes(w, "runs", base);
@@ -212,7 +212,7 @@ export function rows(test: Step) {
     await probes(w, "runs", { ...base, ...closed }).times("ended_at");
     await probe.check("runs_outcome_check", { outcome: "done" }, { ended_at: early },
       { ...closed, outcome: "answered" }, { ...closed, outcome: "DONE" }, { ...closed, outcome: "" });
-    const words = ["done", "failed", "broken", "lost", "outage", "withdrawn", "job_ended"];
+    const words = ["done", "failed", "broken", "lost", "outage", "withdrawn", "job_ended", "paused"];
     for (const [i, outcome] of words.entries()) {
       await written(w, "runs", { ...base, id: w.id(), agent_id: null, number: i + 1, ended_at: early, outcome });
     }

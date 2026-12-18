@@ -4,6 +4,7 @@ import { installer, type Scene, type Step, type Row } from "../../birth/fixtures
 import { give, revoke, version } from "../../birth/fixtures/work.ts";
 import { beforeLooks, looks, resumed, status } from "../../halal/fixtures/answers.ts";
 import { anAccountMade, signedIn, theAccountRemoved } from "../../identity/fixtures/the-platform.ts";
+import { offer } from "../../outward/fixtures/completion-site.ts";
 import { call, move, one, scalar, take } from "../../runs/fixtures/stage.ts";
 import {
   ask, check, deny, end, gate, make, open, rejected, risky, rpc, start, still,
@@ -49,8 +50,10 @@ function choices(test: Step) {
 
   check(test, "H2 Only an offered number of this question, no first choice after cancellation", async w => {
     const seat = await question(w);
-    const wrong = await question(await neighbour(w), "approval", true);
-    for (const args of [pick(w.missing), pick(wrong.id), pick(seat.id, null), { ...pick(seat.id), ask: null }])
+    // A real approval on the other job cannot answer this choice.
+    const wrong = await offer(await neighbour(w));
+    expect(wrong.job).not.toBe(seat.job);
+    for (const args of [pick(w.missing), pick(wrong.ask), pick(seat.id, null), { ...pick(seat.id), ask: null }])
       await rejectHis(w, choose, args, "22023");
     for (const words of ["", " ", "\t\u00ad", "a\u{E007F}", "ç".repeat(1001)])
       await rejectHis(w, choose, pick(seat.id, 1, words), "22023");
@@ -162,27 +165,6 @@ function verdicts(test: Step) {
     await status(w, seat.job, "waiting", "choice");
   });
 
-  check(test, "H6 A delivered job takes a verdict without a desk entry, a neighbouring number is absent", async w => {
-    const maker = await start(w);
-    expect(await make(w, maker.run, "blue")).toBe(1);
-    await end(w, maker.run);
-    await move(w, "job", maker.job, "delivered");
-    await question(await neighbour(w), "choice", true);
-    const q = verdict(w, maker.job);
-    await rejectHis(w, write, q, "artifact.no_such");
-    const last = { ...q, artifact: 1, words: "ç".repeat(4000) };
-    const ids = await beforeLooks(w);
-    const reply = await rpc(write, last);
-    expect(reply).toEqual({ status: 200, body: expect.any(Number) });
-    await looks(w, maker.job, ids, 1);
-    expect(await still(w, () => rpc(write, last))).toEqual(reply);
-    expect(await one(w.reader, "select words,artifact from os.verdicts where job_id=$1", [maker.job]))
-      .toEqual({ words: last.words, artifact: 1 });
-    expect((await w.reader.query("select number from os.desk_entries where job_id=$1 and kind='answer'", [maker.job])).rows)
-      .toEqual([]);
-    await status(w, maker.job, "delivered");
-  });
-
   check(test, "H7 Verdict shape, private words and faults at every write", async w => {
     const seat = await question(w);
     const q = verdict(w, seat.job);
@@ -255,6 +237,7 @@ async function isolation(w: Scene, door: His, id: string) {
 export function hisAnswers(test: Step) {
   choices(test);
   verdicts(test);
+  terminalVerdict(test);
   for (const door of [choose, write] as const) {
     check(test, "H8 Strangers, the service and forged claims / " + door, async w => {
       const seat = await question(w);
@@ -265,4 +248,31 @@ export function hisAnswers(test: Step) {
       await isolation(w, door, door === choose ? seat.id : seat.job);
     });
   }
+}
+
+export function terminalVerdict(test: Step, beforeRelease = false) {
+  const state = beforeRelease ? "delivered" : "cancelled";
+  check(test, "H6 A " + state + " job takes a verdict without a desk entry, a neighbouring number is absent", async w => {
+    const maker = await start(w);
+    expect(await make(w, maker.run, "blue")).toBe(1);
+    await end(w, maker.run);
+    if (!beforeRelease) {
+      await deny(w, call("job_transition", maker.job, "delivered", w.actor, null, null), "job.no_completion", w.owner);
+    }
+    await move(w, "job", maker.job, state);
+    await question(await neighbour(w), "choice", true);
+    const q = verdict(w, maker.job);
+    await rejectHis(w, write, q, "artifact.no_such");
+    const last = { ...q, artifact: 1, words: "ç".repeat(4000) };
+    const ids = await beforeLooks(w);
+    const reply = await rpc(write, last);
+    expect(reply).toEqual({ status: 200, body: expect.any(Number) });
+    await looks(w, maker.job, ids, 1);
+    expect(await still(w, () => rpc(write, last))).toEqual(reply);
+    expect(await one(w.reader, "select words,artifact from os.verdicts where job_id=$1", [maker.job]))
+      .toEqual({ words: last.words, artifact: 1 });
+    expect((await w.reader.query("select number from os.desk_entries where job_id=$1 and kind='answer'", [maker.job])).rows)
+      .toEqual([]);
+    await status(w, maker.job, state);
+  });
 }

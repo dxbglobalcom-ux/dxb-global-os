@@ -4,6 +4,7 @@ import { instruct } from "../../artifacts/fixtures/decision.ts";
 import type { Scene, Step } from "../../birth/fixtures/scene.ts";
 import { args, write } from "../../desk/fixtures/desk.ts";
 import { call, move, one, scalar, take } from "../../runs/fixtures/stage.ts";
+import { answerHistory, checkSnapshots, choice, clientAnswer, releaseAnswer } from "../fixtures/answer-history.ts";
 import { deny, dispatch } from "../fixtures/authority.ts";
 import { accept, decide, delivery, passDelivery, question, readDelivery, receipt, request, slice, sweep,
   type Delivery } from "../fixtures/delivery.ts";
@@ -17,10 +18,18 @@ async function linked(w: Scene, mode: "entry" | "result" | "artifact") {
   const input = mode === "artifact" ? await make(w, run, "material")
     : await write(w, run, { kind: mode === "result" ? "result" : "open_item", headline: "Keep" });
   const replaces = await specNumber(w, d.part);
-  if (mode === "artifact") await instruct(w, run, d.part, [input], replaces);
-  else await write(w, run, { kind: "spec", part: d.part, body: "Use it", replaces,
-    inputs: [input], reasons: ["Read"], places: [null] });
-  await end(w, run);
+  if (mode === "artifact") {
+    // The producer must have finished successfully before its output can
+    // become a reviewed input. A separate owner run writes the instructions.
+    await end(w, run);
+    const editor = await take(w, await open(w, d.job));
+    await instruct(w, editor, d.part, [input], replaces);
+    await end(w, editor);
+  } else {
+    await write(w, run, { kind: "spec", part: d.part, body: "Use it", replaces,
+      inputs: [input], reasons: ["Read"], places: [null] });
+    await end(w, run);
+  }
   return { d: await passDelivery(w, d), part, input };
 }
 
@@ -52,7 +61,10 @@ export function desk(test: Step) {
     await w.engine.query(...call("desk_headlines", d.run, "decision", 0));
     await deny(w, submit(d), "action.desk_moved");
     d.slice = await slice(w, d.run);
-    await request(w, d);
+    const q = await request(w, d);
+    await decide(q, false);
+    await decide(q, false);
+    await answerHistory(w, q.job, [choice, releaseAnswer(q, false)]);
   });
 
   for (const mode of ["entry", "result", "artifact"] as const) {
@@ -100,6 +112,7 @@ export function desk(test: Step) {
     const q = await request(w, { ...d, slice: await slice(w, d.run) });
     const words = "A" + "\u0001".repeat(999);
     await decide(q, true, words);
+    await decide(q, true, words);
     const newest = () => one(w.reader, `select number,body::jsonb content from os.desk_entries
       where job_id=$1 and kind='answer' order by number desc limit 1`, [d.job]);
     const release = await newest();
@@ -121,5 +134,37 @@ export function desk(test: Step) {
     }
     expect(await newest()).toEqual(client);
     expect(await scalar(w.owner, "fn_gate_met", q.part)).toBeNull();
+
+    // Two 4,000-character verdicts cannot fit together. The escaped release
+    // fits beside the short client answer, but never beside a verdict.
+    const verdict = { of: "verdict", about: "Trial page", artifact: d.artifact,
+      level: "praised", words: "V" + "a".repeat(3999) };
+    const omitted = [0, 0, 2, 3, 4, 4];
+    const { rows, expected } = await answerHistory(w, q.job,
+      [choice, verdict, verdict, verdict, releaseAnswer(q, true, words), clientAnswer(q, false)], omitted);
+    const sliceHead = await one(w.engine,
+      "select entry,whole,body from os.desk_read($1,24000) where section='answer'", [run]);
+    expect(sliceHead).toMatchObject({ entry: client.number, whole: true });
+    expect(JSON.parse(sliceHead.body)).toStrictEqual(client.content);
+    let entry = sliceHead.entry;
+    for (const [i, row] of rows.entries()) {
+      expect(entry).toBe(row.number);
+      const opened = await one(w.engine, ...call("desk_open", run, entry));
+      expect(opened).toMatchObject({ kind: "answer", headline: row.headline, replaces: row.replaces,
+        replaced_by: rows[i - 1]?.number ?? null, closes: false });
+      expect(JSON.parse(opened.body)).toStrictEqual(row.content);
+      entry = opened.replaces;
+    }
+    expect(entry).toBeNull();
+
+    // Corrupt copies only. A plausible latest snapshot cannot hide a gap or
+    // an inflated count further down the chain.
+    expect(() => checkSnapshots(rows.toSpliced(2, 1), expected, omitted)).toThrow("one snapshot per answer");
+    const doubled = structuredClone(rows);
+    doubled[2].content.more++;
+    expect(() => checkSnapshots(doubled, expected, omitted)).toThrow("answer count including omissions");
+    const skipped = structuredClone(rows);
+    skipped[1].replaces = skipped[3].number;
+    expect(() => checkSnapshots(skipped, expected, omitted)).toThrow("previous answer number");
   });
 }

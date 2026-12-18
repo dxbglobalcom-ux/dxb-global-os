@@ -93,7 +93,10 @@ export function atOnce(test: Step) {
       await reachPart(w, p, "working");
       const { before, inside } = await held(w, "part", move(p, "working", "done"));
       const call = ask("job", id, "delivered", w.giver);
-      if (end === "commit") {
+      if (end === "commit" && w.outward) {
+        checkDenial(await overlap(w, end, true, (c) => rejection(c, call)), "job", call, "job.no_completion");
+        expect(await read(w)).toEqual(inside);
+      } else if (end === "commit") {
         const made = await overlap(w, end, true, (c) => numberOf(c, call));
         checkMove(inside, await read(w), w.giver, made, "job", move(id, "working", "delivered"));
       } else {

@@ -5,6 +5,7 @@ import { screening } from "../../birth/fixtures/screened.ts";
 import { status } from "../../halal/fixtures/answers.ts";
 import { writeRuling } from "../../halal/fixtures/rulings.ts";
 import { call, move, one, scalar, take } from "../../runs/fixtures/stage.ts";
+import { answerHistory, choice, deliveryAnswer } from "../fixtures/answer-history.ts";
 import { deny, unchanged } from "../fixtures/authority.ts";
 import { answer, bind, content, current, doubt, gate, record, report, submit } from "../fixtures/content.ts";
 import { readDelivery, readyDelivery, request, reread, sweep } from "../fixtures/delivery.ts";
@@ -55,6 +56,7 @@ export function matching(test: Step) {
       const at = await bind(w, d, { key: w.slug, hit: true });
       const id = await record(w, d, at, refuse(w.slug, "Zola"), "asked");
       await answer(w, d, id, allow);
+      await answerHistory(w, d.job, [choice, deliveryAnswer(d, allow)]);
       await gate(w, d, allow);
     });
   }
@@ -102,9 +104,12 @@ export function matching(test: Step) {
     expect(next.id).not.toBe(id);
     await sweep(w);
     await status(w, d.job, "waiting", "ruling");
+    const history = [choice, deliveryAnswer(d, false)];
+    await answerHistory(w, d.job, history);
     expect(await rpc("screen_decide", { screening: next.id, allow: true, words: null })).toEqual({ status: 200, body: "allowed" });
     await sweep(w);
     await status(w, d.job, "working");
+    await answerHistory(w, d.job, [...history, { of: "screen", about: doubt.about, words: null, rulings: [] }]);
   });
 
   content(test, "C11 A broken reader leaves its question open. A replacement must report anew", async w => {
@@ -121,6 +126,7 @@ export function matching(test: Step) {
     const next = await record(w, other, await bind(w, other), doubt, "asked");
     expect(next).not.toBe(first);
     await answer(w, other, next, false);
+    await answerHistory(w, d.job, [choice, deliveryAnswer(d, true), deliveryAnswer(other, false)]);
     await gate(w, other, false);
   });
 

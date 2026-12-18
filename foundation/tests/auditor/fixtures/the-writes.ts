@@ -17,7 +17,7 @@
 // the four memory logs have keepers too. Piece 24 keeps book needs, deals, message sources and births.
 // Piece 25 keeps every ruling, term, report, named or marked ruling and answer.
 // Piece 26 keeps the versions, checks, questions, versions offered, choices, approvals and verdicts.
-// The identities of events, desk reads, memory reads, rulings, screenings, artifact checks, questions and verdicts are sequences. Their owner is refused a table's statements by the kind of relation,
+// The identities of events, desk reads, memory reads, rulings, screenings, artifact checks, questions, verdicts, requests and outbox items are sequences. Their owner is refused a table's statements by the kind of relation,
 // and the auditor before that, at its privilege, where the server asks the privilege first.
 import type { Client } from "pg";
 import { DatabaseError } from "pg";
@@ -57,11 +57,13 @@ const aclOfRoutine = (routine: Routine): Acl => ({ catalogue: "pg_proc", column:
 const aclOfSchema = (schema: Schema): Acl => ({ catalogue: "pg_namespace", column: "nspacl", oid: `'${schema.name}'::pg_catalog.regnamespace` });
 
 const IDENTITY_OF: Readonly<Record<string, string>> = {
+  "os.action_requests_number_seq": "column number of table os.action_requests",
   "os.artifact_checks_number_seq": "column number of table os.artifact_checks",
   "os.asks_number_seq": "column number of table os.asks",
   "os.desk_reads_id_seq": "column id of table os.desk_reads",
   "os.events_id_seq": "column id of table os.events",
   "os.memory_reads_id_seq": "column id of table os.memory_reads",
+  "os.outbox_number_seq": "column number of table os.outbox",
   "os.rulings_number_seq": "column number of table os.rulings",
   "os.screenings_number_seq": "column number of table os.screenings",
   "os.verdicts_number_seq": "column number of table os.verdicts",

@@ -37,6 +37,7 @@ const keys = [
   "parts parts_job_fkey (company_id, job_id) REFERENCES os.jobs(company_id, id)",
   "parts - (seat_role_id) REFERENCES os.seat_roles(id)",
   "parts parts_agent_fkey (agent_id, seat_role_id) REFERENCES os.agents(id, seat_role_id)",
+  "parts parts_request_fkey (job_id, id, request_id) REFERENCES os.action_requests(job_id, part_id, id)",
   "parts - (status_event_id) REFERENCES os.events(id)",
   "part_dependencies part_dependencies_part_fkey (job_id, part_id) REFERENCES os.parts(job_id, id)",
   "part_dependencies part_dependencies_needs_fkey (job_id, needs_id) REFERENCES os.parts(job_id, id)",
@@ -66,7 +67,11 @@ async function free(w: Work, table: string, row: Row, changes: Row) {
   for (const id of [String(row.id), w.missing]) await kept(w, table, "DELETE", id);
   await kept(w, table, "TRUNCATE");
   // Every direct reference blocks a plain truncate. The server reports just one.
-  const referencing = table === "jobs" ? ["approvals", "desk_entries", "events", "job_births", "memory_proposals", "parts"] : ["desk_entries", "events", "part_dependencies", "runs"];
+  const referencing = table === "jobs"
+    ? ["approvals", "desk_entries", "events", "job_births", "memory_proposals", "parts",
+       ...(w.outward ? ["action_requests", "job_completion_terms", "job_completions", "reply_holds"] : [])]
+    : ["desk_entries", "events", "part_dependencies", "runs", ...(w.outward ? ["reply_holds"] : [])];
+  referencing.sort();
   const { rows } = await w.reader.query<{ name: string }>(`
     select distinct t.relname::text as name from pg_constraint c join pg_class t on t.oid = c.conrelid
     where c.contype = 'f' and c.confrelid = $1::regclass`, ["os." + table]);
@@ -134,6 +139,8 @@ export function fixedColumns(test: Step) {
       select conname || ' ' || pg_get_constraintdef(oid) from pg_constraint
       where conrelid = any($1::regclass[]) and contype = 'u'`, [tables])).toEqual([
         "jobs_company_id_key UNIQUE (company_id, id)", "jobs_given_key UNIQUE (id, came_through, giver_id, job_type_id)", "jobs_id_client_key UNIQUE (id, client_id)",
+        "jobs_terms_key UNIQUE (id, company_id, job_type_id, book_id, own)",
+        "parts_reader_key UNIQUE (job_id, id, seat_role_id)",
         "jobs_id_own_key UNIQUE (id, own)", "parts_job_id_key UNIQUE (job_id, id)",
       ].sort());
   }));

@@ -5,7 +5,7 @@ import { applyChain, rowsOf, snapshotOf } from "@dxb-foundation/chain";
 import { ledgerToTheInstant, valueOf } from "../../chain/fixtures/looking.ts";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import { EXPECTED_REAL } from "../../snapshot/fixtures/the-chains.ts";
-import { BIRTH, SCREEN, rootAt } from "./before-memory.ts";
+import { ARTIFACTS, BIRTH, SCREEN, rootAt } from "./before-memory.ts";
 import { THE_ROOT } from "./the-root.ts";
 
 // The ledger row and the two new columns were written in the same transaction.
@@ -25,12 +25,12 @@ export async function withBirthColumns(before: string) {
 // Compare the full old ledger, including each row's original transaction.
 export async function expectDelivery(history: string[] | "no ledger", added: string[]) {
   const after = await onTheInstance(ledgerToTheInstant);
-  expect(after).toHaveLength(added.includes(ARTIFACTS) ? 23 : added.includes(SCREEN) ? 22 : 21);
+  expect(after).toHaveLength(added.includes(OUTWARD) ? 24 : added.includes(ARTIFACTS) ? 23 : added.includes(SCREEN) ? 22 : 21);
   if (after === "no ledger") throw new Error("the ledger disappeared during delivery");
   expect(after.filter(entry => !added.some(file => entry.includes(file)))).toEqual(history);
 }
 
-const ARTIFACTS = "0022-what-a-job-makes.sql";
+const OUTWARD = "0023-the-outward-path.sql";
 
 // The older cases must observe their open work through 0020. Only after
 // those assertions may they end the job, since 0021 refuses every open job
@@ -59,6 +59,7 @@ export async function deliverScreen() {
     + "sequence-position os.screenings_number_seq 1 called f ascending t\n";
   expect((await rowsOf(target)) === expected, "complete rows text after 0021").toBe(true);
   await deliverArtifacts();
+  await deliverOutward();
 }
 
 export async function deliverArtifacts() {
@@ -66,7 +67,7 @@ export async function deliverArtifacts() {
   const history = await onTheInstance(ledgerToTheInstant);
   expect(history).toHaveLength(22);
   const before = await rowsOf(target);
-  expect(await applyChain({ target, root: THE_ROOT })).toEqual({
+  expect(await applyChain({ target, root: rootAt(22) })).toEqual({
     state: "applied", applied: [ARTIFACTS], standing: 22, functions: 62, reference: 5,
   });
   await expectDelivery(history, [ARTIFACTS]);
@@ -84,5 +85,37 @@ export async function deliverArtifacts() {
   }
   widened.sort((a, b) => Buffer.compare(Buffer.from(a), Buffer.from(b)));
   expect((await rowsOf(target)) === [header, ...widened, ""].join("\n"), "complete rows text after 0022").toBe(true);
+}
+
+// Earlier cases reach 0023 only after their jobs are terminal. Preserve every
+// earlier value verbatim, inserting fields in JSONB key order (length, bytes).
+export async function deliverOutward() {
+  const target = { connectionString: connectionString() };
+  const history = await onTheInstance(ledgerToTheInstant);
+  expect(history).toHaveLength(23);
+  const [header, ...lines] = (await rowsOf(target)).trimEnd().split("\n");
+  expect(await applyChain({ target, root: THE_ROOT })).toEqual({
+    state: "applied", applied: [OUTWARD], standing: 23, functions: 106, reference: 6,
+  });
+  await expectDelivery(history, [OUTWARD]);
+  const widened = lines.map(line => {
+    if (line.startsWith("row os.contacts ")) return line.slice(0, -1) + ', "route_generation": 0}';
+    if (line.startsWith("row os.channels ")) return line.replace('"holder_company_id":', '"route_generation": 0, "holder_company_id":');
+    if (line.startsWith("row os.parts ")) return line.replace('"seat_role_id":', '"request_id": null, "seat_role_id":');
+    if (line.startsWith("row os.desk_reads ")) return line.replace('"left_out":', '"event_at": null, "left_out":')
+      .replace('"characters":', '"slice_key": null, "characters":');
+    if (line.startsWith("row os.asks ")) return line.replace('"asked_at":', '"sending": null, "asked_at":');
+    if (line.startsWith("row os.screenings ")) return line.replace('"ruling_at":', '"subject": "order", "artifact": null, "ruling_at":')
+      .slice(0, -1) + ', "delivery_run": null, "manifest_hash": null}';
+    return line;
+  });
+  widened.push(
+    'row os.action_rules {"risk": "locked", "class": "gated", "effect": "delivery", "revision": 1}',
+    'row os.action_rules {"risk": "ordinary", "class": "autonomous", "effect": "probe", "revision": 1}',
+    'sequence-position os.action_requests_number_seq 1 called f ascending t',
+    'sequence-position os.outbox_number_seq 1 called f ascending t',
+  );
+  widened.sort((a, b) => Buffer.compare(Buffer.from(a), Buffer.from(b)));
+  expect((await rowsOf(target)) === [header, ...widened, ""].join("\n"), "complete rows text after 0023").toBe(true);
   expect(await snapshotOf(target)).toBe(readFileSync(EXPECTED_REAL, "utf8"));
 }

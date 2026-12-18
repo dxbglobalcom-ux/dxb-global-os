@@ -3,7 +3,9 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { body, extra, insert, lock, ask, net, schema, spellings } from "../birth/fixtures/files-controls.ts";
 import { review as inherited } from "../halal/fixtures/chain-files.ts";
-import { answering, events, inspect, migration, path, required, review, writers } from "./fixtures/tables-files.ts";
+import { removeTheChainRoots } from "../chain/fixtures/chain-on-disk.ts";
+import { previousRoot } from "../outward/fixtures/installation.ts";
+import { answering, callsAnswerWriter, events, inspect, migration, path, required, review, writers } from "./fixtures/tables-files.ts";
 
 const question = "perform 1 from os.asks for no key update;";
 const source = "perform 1 from os.message_sources for no key update;";
@@ -12,8 +14,9 @@ const actor = "select case when os.fn_is_ceo() then os.fn_actor() end into who;"
 const write = "perform os.fn_answers_write(j,who);";
 const desk = "perform os.fn_desk_write(j,null,null,who,r,'answer',null,h,b,n,false,null,null,null);";
 const read = "perform * from os.fn_answers(j);";
+const verify = "perform os.fn_client_reply_verify();";
 const facts = "select * from os.contact_authorities,os.contacts,os.relationships,os.channel_uses," +
-  "os.job_births,os.ask_versions,os.artifacts;";
+  "os.job_births,os.ask_versions,os.artifacts,os.delivery_receipts,os.action_requests,os.asks;";
 const samples = new Map([
   ["artifact_put", net("name") + net("about") + net("files") + lock + ask + insert("artifacts")],
   ["artifact_check", net("words") + lock + ask + insert("artifact_checks")],
@@ -21,7 +24,9 @@ const samples = new Map([
   ["artifact_ask", net("about") + lock + ask + insert("asks") + insert("ask_versions")],
   ["choice_decide", actor + net("words") + question + lock + principal + actor + insert("choices") + write],
   ["verdict_write", actor + net("words") + lock + principal + actor + insert("verdicts") + write],
-  ["fn_approval_give", net("words") + source + question + lock + facts + insert("approvals") + write],
+  ["fn_approval_give", net("words") + source + question + lock + verify + insert("approvals") + write],
+  ["fn_correction_write", net("words") + source + question + lock + verify + insert("job_corrections")],
+  ["fn_client_reply_verify", facts], ["action_decide", net("words") + write],
   ["screen_decide", write], ["fn_answers_write", read + desk],
 ]);
 const words = "reference/event_types.json";
@@ -81,6 +86,19 @@ describe("piece 26 — the chain files", () => {
   }, 30_000);
 
   it("L One answer writer and four callers, direct and delegated writes", () => {
+    // All four original callers must stand on both chains. A release
+    // decision is the sole additional caller on the current chain.
+    const original = ["choice_decide", "fn_approval_give", "screen_decide", "verdict_write"];
+    const callers = (root: string) => readdirSync(join(root, "functions")).filter(name =>
+      callsAnswerWriter(readFileSync(join(root, "functions", name), "utf8"))).sort();
+    try {
+      expect(callers(previousRoot())).toEqual(original.map(name => name + ".sql"));
+      expect(callers(join(import.meta.dirname, "../../../db")))
+        .toEqual(["action_decide", ...original].map(name => name + ".sql"));
+    } finally { removeTheChainRoots(); }
+  });
+
+  it("L One answer writer and five callers, direct and delegated writes", () => {
     for (const door of answering) {
       const bad = samples.get(door)!.replace(write, "");
       expect(inspect(path(door), body(bad))).toContain("answer missing");
@@ -114,7 +132,7 @@ describe("piece 26 — the chain files", () => {
     for (const [door, sample] of samples) {
       const probe = (sql: string) => inspect(path(door), body(sql));
       for (const [arg, n] of [["name", 2], ["about", door === "artifact_put" ? 4 : 3],
-        ["words", door === "artifact_check" ? 4 : door === "choice_decide" ? 3 : 5]] as const) {
+        ["words", ["artifact_check", "fn_correction_write", "action_decide"].includes(door) ? 4 : door === "choice_decide" ? 3 : 5]] as const) {
         if (!sample.includes(net(arg))) continue;
         expect(probe(sample.replace(net(arg), net("other")))).toContain("net " + arg);
         for (const fn of spellings("fn_looks_secret")) for (const value of ["$" + n, door + "." + arg, arg]) {
@@ -147,18 +165,27 @@ describe("piece 26 — the chain files", () => {
         }
       }
     }
-    const give = samples.get("fn_approval_give")!;
-    const probe = (s: string) => inspect(path("fn_approval_give"), body(s));
-    for (const order of [question + source + lock, source + lock + question, question + lock, source + lock, source + question]) {
-      expect(probe(give.replace(source + question + lock, order))).toContain("lock order");
+    for (const door of ["fn_approval_give", "fn_correction_write"]) {
+      const give = samples.get(door)!;
+      const probe = (s: string) => inspect(path(door), body(s));
+      for (const order of [question + source + lock, source + lock + question, question + lock, source + lock, source + question]) {
+        expect(probe(give.replace(source + question + lock, order))).toContain("lock order");
+      }
+      for (const table of ["message_sources", "asks", "jobs", "fn_client_reply_verify"]) for (const t of spellings(table)) {
+        expect(probe(give.replace("os." + table, t))).toEqual([]);
+      }
+      const absent = give.replace(verify, "");
+      for (const bad of [absent, absent + verify, give.replace(lock + verify, verify + lock),
+        give.replace(verify, "perform '" + verify + "';"), give.replace("os.fn_client", "other.fn_client")]) {
+        expect(probe(bad)).toContain("reply verification");
+      }
     }
-    for (const table of ["message_sources", "asks", "jobs"]) for (const t of spellings(table)) {
-      expect(probe(give.replace("os." + table, t))).toEqual([]);
+    const check = (s: string) => inspect(path("fn_client_reply_verify"), body(s));
+    expect(check(facts)).toEqual([]);
+    expect(check(facts.replace(",", "; select * from "))).toContain("one reading");
+    for (const table of facts.match(/os\.\w+/g)!) {
+      expect(check(facts.replace(table, "other" + table.slice(2)))).toContain("one reading");
     }
-    const mutable = "select * from os.contact_authorities,os.contacts,os.relationships,os.channel_uses;";
-    expect(probe(give.replace(facts, mutable))).toEqual([]);
-    expect(probe(give.replace(lock + facts, facts + lock))).toContain("one reading");
-    expect(probe(give.replace(",", "; select * from "))).toContain("one reading");
   });
 
   it("L The real chain has its files, writers, locks and seven words", () => {

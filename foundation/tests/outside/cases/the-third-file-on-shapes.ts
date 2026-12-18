@@ -1,3 +1,4 @@
+import { THE_OUTWARD_DOORS_IDENTIFIED } from "../../snapshot/fixtures/outward.ts";
 import { expect } from "vitest";
 import { chainCommand } from "../../chain/fixtures/command.ts";
 import { columnOf, filesLedgered, ledgerToTheInstant, valueOf } from "../../chain/fixtures/looking.ts";
@@ -144,15 +145,15 @@ export function oneNameTwicePlanted(step: Step, run: TheShapesRun): void {
 }
 
 export function theShapesClosed(step: Step, run: TheShapesRun): void {
-  step("C1 chain up (the real chain) → CHAIN_GREEN, its third to twenty-second files applied, its sixty-two functions made — fifty-seven doors and five guards — and its five vocabularies filled; read again by the test's own query: the two procedures, the open form and the function and the procedure of one name — both of them, each as its own kind — are closed and handed by name to the platform's 16 roles and the quoted role, the function that was lent keeps authenticated's grant option; the restricted form, the invoker function, the function of os_chain and the one in os_owner's schema stand as they stood; the routines of the database that differ — ACL, oid or owner — are those six, the real chain's sixty-two functions, new in os, and the clock's five functions, new in os_clock, and no other, each of the six keeping its oid", 4 * COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up"], COMMAND_MS), "CHAIN_GREEN applied=20 standing=22 functions=62 reference=5", 0);
+  step("C1 chain up (the real chain) → CHAIN_GREEN, its third to twenty-third files applied, its 106 functions made — 98 doors and eight guards — and its six vocabularies filled; read again by the test's own query: the two procedures, the open form and the function and the procedure of one name — both of them, each as its own kind — are closed and handed by name to the platform's 16 roles and the quoted role, the function that was lent keeps authenticated's grant option; the restricted form, the invoker function, the function of os_chain and the one in os_owner's schema stand as they stood; the routines of the database that differ — ACL, oid or owner — are those six, the real chain's 106 functions, new in os, and the clock's five functions, new in os_clock, and no other, each of the six keeping its oid", 4 * COMMAND_MS, async () => {
+    expectChainSaid(await chainCommand(["up"], COMMAND_MS), "CHAIN_GREEN applied=21 standing=23 functions=106 reference=6", 0);
     const closed = await everyRoutine();
     for (const [routine, state] of Object.entries(PLANTED_AFTER_THE_FILE)) expect(saidOf(closed.get(routine)), routine).toEqual(state);
     expect(CHANGED_BY_THE_FILE.length).toBe(6);
     // The functions pass supplies every body. The CEO door and the guards already stand by then.
     const realFunctions = [
       THE_REAL_CHAINS_DOOR, THE_BROADCAST_DOOR_IDENTIFIED, THE_ACTOR_DOOR, THE_CEO_DOOR,
-      THE_WRITER_DOOR_IDENTIFIED, THE_LOOK_DOOR_IDENTIFIED, ...THE_TRANSITIONS_IDENTIFIED, ...THE_DESK_DOORS_IDENTIFIED, ...THE_BIRTH_DOORS_IDENTIFIED, ...THE_ARTIFACT_DOORS_IDENTIFIED, ...THE_SCREEN_DOORS_IDENTIFIED, ...THE_MEMORY_DOORS_IDENTIFIED, ...THE_RUN_DOORS_IDENTIFIED, ...THE_GUARDS,
+      THE_WRITER_DOOR_IDENTIFIED, THE_LOOK_DOOR_IDENTIFIED, ...THE_TRANSITIONS_IDENTIFIED, ...THE_DESK_DOORS_IDENTIFIED, ...THE_BIRTH_DOORS_IDENTIFIED, ...THE_OUTWARD_DOORS_IDENTIFIED, ...THE_ARTIFACT_DOORS_IDENTIFIED, ...THE_SCREEN_DOORS_IDENTIFIED, ...THE_MEMORY_DOORS_IDENTIFIED, ...THE_RUN_DOORS_IDENTIFIED, ...THE_GUARDS,
     ];
     for (const routine of realFunctions) expect(run.planted.has(routine), routine).toBe(false);
     expect(differing(run.planted, closed)).toEqual(sortedByBytes([...CHANGED_BY_THE_FILE, ...realFunctions, ...THE_CLOCKS_FUNCTIONS]));

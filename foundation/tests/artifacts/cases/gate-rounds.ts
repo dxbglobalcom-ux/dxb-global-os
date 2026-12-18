@@ -3,7 +3,7 @@ import type { Scene, Step } from "../../birth/fixtures/scene.ts";
 import { read } from "../../desk/fixtures/slice.ts";
 import { resumed } from "../../halal/fixtures/answers.ts";
 import { call, move, one, scalar, take } from "../../runs/fixtures/stage.ts";
-import { barred, idle, instruct, kinds, met, pair, respond, sentBack, spec } from "../fixtures/decision.ts";
+import { barred, idle, instruct, met, pair, respond, sentBack, spec } from "../fixtures/decision.ts";
 import { ask, check, deny, end, gate, open, rules, type Kind } from "../fixtures/world.ts";
 
 const offered = (kind: Kind) => kind === "choice" ? [2, 1] : [2];
@@ -85,7 +85,7 @@ function earlyAnswer(test: Step, kind: Kind) {
   }
 }
 
-export function rounds(test: Step) {
+export function rounds(test: Step, kinds: readonly Kind[] = ["choice"]) {
   for (const kind of kinds) {
     repair(test, kind);
     earlyAnswer(test, kind);

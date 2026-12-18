@@ -144,6 +144,46 @@ export function records(test: Step) {
     }
   });
 
+  check(test, "T A desk place has one input, a tool's version and job are paired and fixed", async w => {
+    const { job, row } = await submitted(w);
+    const slot = { job_id: job, spec: 5, number: 1, entry: null, artifact: 1, place: null, why: "Ziv" };
+    const input = await probe(w, "desk_inputs", slot);
+    await input("desk_inputs_one_check", { entry: 1 });
+    await input("desk_inputs_one_check", { artifact: null });
+    await input("desk_inputs_older_check", { entry: 5, artifact: null });
+    await input("(job_id, artifact)", { artifact: 3 });
+    await put(w, "desk_inputs", slot);
+    await input("UNIQUE (job_id, spec, artifact)", { number: 2 });
+    await put(w, "desk_inputs", { ...slot, number: 2, artifact: null, entry: 1 });
+    const tool = { id: w.id(), tool_id: w.tool, run_id: row.run_id, started_at: at, job_id: job, artifact: 1 };
+    const measure = await probe(w, "tool_calls", tool);
+    await measure("check", { job_id: null });
+    await measure("check", { artifact: null });
+    await measure("(job_id, artifact)", { artifact: 3 });
+    const another = await ready(w);
+    const run = await take(w, another.part);
+    await measure("(run_id, job_id)", { run_id: run });
+    await put(w, "tool_calls", tool);
+    for (const patch of ["artifact=2", "artifact=null, job_id=null"]) {
+      const error = await denied(w, ["update os.tool_calls set " + patch + " where id=$1", [tool.id]], "23001");
+      expect(error.message).toMatch(/^os.fn_fixed:/);
+    }
+    await put(w, "tool_calls", { ...tool, id: w.id(), job_id: null, artifact: null });
+    expect(await scalar(w.engine, "run_end", run, "done")).toBe("done");
+  });
+
+  check(test, "T The owner cannot update, delete or truncate any of the seven records", async w => {
+    for (const t of tables) {
+      const field = t === "asks" ? "id" : t === "choices" ? "ask_id" : "job_id";
+      for (const sql of ["update os." + t + " set " + field + "=" + field, "delete from os." + t, "truncate os." + t + " cascade"]) {
+        const err = await denied(w, [sql, []], "23001");
+        expect(err.message).toContain("os.fn_keep: os." + t + " ");
+      }
+    }
+  });
+}
+
+export function questionRowsAt22(test: Step) {
   check(test, "T Questions, place, kind and offered version bind each choice", async w => {
     const { row, job, prior } = await submitted(w);
     const question = { job_id: job, part_id: row.part_id, run_id: row.run_id, id: w.id(), kind: "choice",
@@ -253,43 +293,5 @@ export function records(test: Step) {
       approved: false, words: "東".repeat(4000) });
     expect(await scalar(w.engine, "run_end", run, "done")).toBe("done");
     await answer("PRIMARY KEY (ask_id)", { source_key: "second" });
-  });
-
-  check(test, "T A desk place has one input, a tool's version and job are paired and fixed", async w => {
-    const { job, row } = await submitted(w);
-    const slot = { job_id: job, spec: 5, number: 1, entry: null, artifact: 1, place: null, why: "Ziv" };
-    const input = await probe(w, "desk_inputs", slot);
-    await input("desk_inputs_one_check", { entry: 1 });
-    await input("desk_inputs_one_check", { artifact: null });
-    await input("desk_inputs_older_check", { entry: 5, artifact: null });
-    await input("(job_id, artifact)", { artifact: 3 });
-    await put(w, "desk_inputs", slot);
-    await input("UNIQUE (job_id, spec, artifact)", { number: 2 });
-    await put(w, "desk_inputs", { ...slot, number: 2, artifact: null, entry: 1 });
-    const tool = { id: w.id(), tool_id: w.tool, run_id: row.run_id, started_at: at, job_id: job, artifact: 1 };
-    const measure = await probe(w, "tool_calls", tool);
-    await measure("check", { job_id: null });
-    await measure("check", { artifact: null });
-    await measure("(job_id, artifact)", { artifact: 3 });
-    const another = await ready(w);
-    const run = await take(w, another.part);
-    await measure("(run_id, job_id)", { run_id: run });
-    await put(w, "tool_calls", tool);
-    for (const patch of ["artifact=2", "artifact=null, job_id=null"]) {
-      const error = await denied(w, ["update os.tool_calls set " + patch + " where id=$1", [tool.id]], "23001");
-      expect(error.message).toMatch(/^os.fn_fixed:/);
-    }
-    await put(w, "tool_calls", { ...tool, id: w.id(), job_id: null, artifact: null });
-    expect(await scalar(w.engine, "run_end", run, "done")).toBe("done");
-  });
-
-  check(test, "T The owner cannot update, delete or truncate any of the seven records", async w => {
-    for (const t of tables) {
-      const field = t === "asks" ? "id" : t === "choices" ? "ask_id" : "job_id";
-      for (const sql of ["update os." + t + " set " + field + "=" + field, "delete from os." + t, "truncate os." + t + " cascade"]) {
-        const err = await denied(w, [sql, []], "23001");
-        expect(err.message).toContain("os.fn_keep: os." + t + " ");
-      }
-    }
   });
 }

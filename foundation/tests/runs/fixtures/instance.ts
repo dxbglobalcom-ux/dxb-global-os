@@ -2,6 +2,7 @@ import { afterAll, expect, it } from "vitest";
 import { readInstances } from "@dxb-foundation/bench";
 import { orderedSteps } from "../../bench/fixtures/ordered-steps.ts";
 import { PROVED_GONE_MS, command, removeTheInstanceAndProveItGone, tail } from "../../bench/fixtures/real-bench.ts";
+import { instanceAt } from "../../tells/fixtures/before-memory.ts";
 import { chainCommand } from "../../chain/fixtures/command.ts";
 import { guarded, logins, tailOf } from "../../roles/fixtures/bench-command.ts";
 import { COMMAND_MS, DESTROY_MS, MAKE_MS, type Step } from "../../roles/fixtures/the-run.ts";
@@ -33,6 +34,18 @@ export function instance(cases: (test: Step, sysid: () => string) => void) {
       await body();
     });
   }, () => sysid);
+  step("Instance down", DESTROY_MS, async () => {
+    const down = await command("down", DESTROY_MS - 5_000);
+    expect(down.lastLine, tail(down.output)).toBe("INSTANCE_DOWN");
+    expect(down.code).toBe(0);
+  });
+}
+
+// Keep the earlier success paths on the last chain that admitted them.
+// Cases under this fixture must not install any current doors.
+export function instanceAt22(cases: Parameters<typeof instance>[0]) {
+  const step = instanceAt(22);
+  cases(step, () => readInstances()[0].sysid);
   step("Instance down", DESTROY_MS, async () => {
     const down = await command("down", DESTROY_MS - 5_000);
     expect(down.lastLine, tail(down.output)).toBe("INSTANCE_DOWN");

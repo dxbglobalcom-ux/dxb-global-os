@@ -23,15 +23,17 @@ async function countsAsTheSuperuser(): Promise<string[]> {
 }
 
 // In the separate sessions the kept tables and the job type templates must be empty. Inside the owner's uncommitted plant they must
-// have one job, five parts, one dependency, one event, one alert, one engine, five runs, one attempt, one call,
-// two desk entries, two inputs, one desk read and a memory proposal with its decision, entry and read.
+// have one job, five parts, one dependency, one event, one alert, one engine, eight runs, one attempt, one call,
+// two desk entries, two inputs, three desk reads and a memory proposal with its decision, entry and read.
 // The signed second version has one need. The type has two parts and one dependency.
 // A contact's principal gives the job on one deal through one source, all named by the birth.
 // The run reports one question, naming the signed ruling whose term marked the order. He allows it.
 // Of two versions he chooses the second. Its check, tool call, spec input, approval and verdict all name it.
-// The last thirty-eight counts pin the rows and the catalogue word.
+// Two requests, one void, one receipt. The corrections and completion records exercise the remaining keys.
 // Rollback restores both the session identity and the rows.
 const EMPTY_WHILE_APART = [
+  "os.action_requests 0",
+  "os.action_voids 0",
   "os.alerts 0",
   "os.approvals 0",
   "os.artifact_checks 0",
@@ -40,13 +42,24 @@ const EMPTY_WHILE_APART = [
   "os.asks 0",
   "os.book_tools 0",
   "os.choices 0",
+  "os.commission_terms 0",
+  "os.completion_profiles 0",
+  "os.correction_inputs 0",
+  "os.correction_returns 0",
   "os.deals 0",
+  "os.delivery_accounts 0",
+  "os.delivery_faults 0",
+  "os.delivery_reads 0",
+  "os.delivery_receipts 0",
   "os.desk_entries 0",
   "os.desk_inputs 0",
   "os.desk_reads 0",
   "os.engines 0",
   "os.events 0",
   "os.job_births 0",
+  "os.job_completion_terms 0",
+  "os.job_completions 0",
+  "os.job_corrections 0",
   "os.job_type_part_needs 0",
   "os.job_type_parts 0",
   "os.jobs 0",
@@ -55,8 +68,15 @@ const EMPTY_WHILE_APART = [
   "os.memory_proposals 0",
   "os.memory_reads 0",
   "os.message_sources 0",
+  "os.outbox 0",
   "os.part_dependencies 0",
   "os.parts 0",
+  "os.program_cases 0",
+  "os.program_executions 0",
+  "os.program_inputs 0",
+  "os.releases 0",
+  "os.reply_dispositions 0",
+  "os.reply_holds 0",
   "os.ruling_terms 0",
   "os.rulings 0",
   "os.run_attempts 0",
@@ -67,7 +87,7 @@ const EMPTY_WHILE_APART = [
   "os.tool_calls 0",
   "os.verdicts 0",
 ];
-const WITH_THE_PLANT = "1|5|1|1|1|1|5|1|1|2|2|1|1|1|1|1|1|1|1|1|2|1|1|1|1|1|1|2|1|2|3|1|1|1|1|2|1|1|1|1|1|1|1|1|2|1|1|1|1|1|1|1|1|1|1|1|1|2|1|1|1|1|1|1|1|2|1|2|3|1|1|1";
+const WITH_THE_PLANT = "1|5|1|1|1|1|8|1|1|2|2|3|1|1|1|1|1|1|1|1|2|1|1|1|2|1|1|2|1|2|3|1|1|1|1|2|1|1|1|1|1|1|1|1|2|1|1|1|1|1|1|1|1|1|1|1|1|2|1|1|1|1|1|1|1|2|1|2|3|1|1|1|1|1|1|2|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|2|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1";
 
 /** Keep the parents until the readings finish, and remove them even after a partial plant. */
 async function withThePlant(read: () => Promise<void>): Promise<void> {
@@ -78,7 +98,7 @@ async function withThePlant(read: () => Promise<void>): Promise<void> {
       rows: [
         `supabase_admin|supabase_admin|on|${WITH_THE_PLANT}`,
         `${AUDITOR}|${AUDITOR}|off|${WITH_THE_PLANT}`,
-        "supabase_admin|supabase_admin|on|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0",
+        "supabase_admin|supabase_admin|on|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0",
       ],
     });
     await read();
@@ -121,7 +141,7 @@ export function itReads(aCase: Step): void {
     expect(await countAsTheSuperuser(THE_VIEW)).toBe(AT_THE_OWNERS_HALF);
   });
 
-  aCase("§7.4 item 3 every function's definition, the enum's labels, the view's definition, every policy's text and every grant on the three schemas' objects — read by the auditor as the installer reads them: sixty-seven definitions, six labels, the view as its text says, the chain's three policies, an ACL of each schema and relation", LOOK_MS, async () => {
+  aCase("§7.4 item 3 every function's definition, the enum's labels, the view's definition, every policy's text and every grant on the three schemas' objects — read by the auditor as the installer reads them: all definitions, six labels, the view as its text says, the chain's three policies, an ACL of each schema and relation", LOOK_MS, async () => {
     const signatures = FUNCTIONS.map(signatureOf);
     const reading = async (client: Parameters<typeof definitionsOn>[0]) => ({
       definitions: await definitionsOn(client, signatures),

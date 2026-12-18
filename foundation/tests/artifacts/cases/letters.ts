@@ -46,48 +46,6 @@ async function add(w: Scene, job: string, words: string) {
 }
 
 export function letters(test: Step) {
-  check(test, "D6 Four voices in event order despite reversed clocks, client text confined to its row", async w => {
-    const job = await born(w, mail(w));
-    const screening = await doubt(w, job);
-    await stamp(w, "screening_answers", "decided_at", later, async () => {
-      expect(await decide(screening, true, "Proceed")).toEqual({ status: 200, body: "allowed" });
-    });
-    await resumed(w, job);
-    const maker = await master(w, job);
-    const screen = { of: "screen", about: "Ziv torva", words: "Proceed", rulings: [], at: later };
-    await current(w, maker, 6, "Answered by the CEO: 1", [screen]);
-    await stamp(w, "artifacts", "made_at", "2023-01-01T00:00:00Z", async () => {
-      await make(w, maker.run);
-      await make(w, maker.run, "pear", 0, "Pear", pear);
-    });
-    await end(w, maker.run);
-    const g = await gate(w, job, "choice");
-    const id = await ask(w, g.run, "choice", [2, 1], "Select");
-    await stamp(w, "choices", "decided_at", at, () => respond(w, "choice", id, 1, true, "Left"));
-    const choice = { of: "choice", about: "Select", words: "Left", picked: 1, offered: [2, 1], at };
-    await current(w, g, 7, "Answered by the CEO: 2", [choice, screen]);
-    await resumed(w, job);
-    await end(w, g.run);
-    const next = await gate(w, job, "approval");
-    const q = await ask(w, next.run, "approval", [1], "Review");
-    const privateLine = "Yuvona";
-    await stamp(w, "approvals", "given_at", later, async () => {
-      expect(await give(w, { ...message(w, q), artifact: 1, words: privateLine })).toEqual(["approved"]);
-    });
-    const approval = { of: "approval", about: "Review", artifact: 1, words: null, unread: true, approved: true, at: later };
-    await current(w, next, 8, "Answered by the CEO: 2, by the client: 1", [approval, choice, screen]);
-    const v = { request: w.id(), job, artifact: 2, level: null, words: 'Tall "leaf"\n\\' };
-    await stamp(w, "verdicts", "given_at", at, async () => {
-      expect(await rpc("verdict_write", v)).toEqual({ status: 200, body: expect.any(Number) });
-    });
-    const verdict = { of: "verdict", about: "Pear", artifact: 2, words: v.words, level: null, at };
-    await resumed(w, job);
-    await end(w, next.run);
-    const other = await work(w, job, "check", w.otherSeat);
-    await current(w, other, 9, "Answered by the CEO: 3, by the client: 1", [verdict, approval, choice, screen]);
-    expect(await locations(w, privateLine)).toEqual([{ location: "os.approvals.words", n: 1 }]);
-  });
-
   check(test, "D7 Stop at the first overflow, keep an oversized newest verdict whole", async w => {
     const job = await pair(w);
     const reader = await work(w, job);
@@ -158,6 +116,53 @@ export function letters(test: Step) {
     } finally { await writeRuling(w.owner, seat.key, [], { base: 1, withdraws: true }); }
   });
 
+}
+
+export function voicesAt22(test: Step) {
+  check(test, "D6 Four voices in event order despite reversed clocks, client text confined to its row", async w => {
+    const job = await born(w, mail(w));
+    const screening = await doubt(w, job);
+    await stamp(w, "screening_answers", "decided_at", later, async () => {
+      expect(await decide(screening, true, "Proceed")).toEqual({ status: 200, body: "allowed" });
+    });
+    await resumed(w, job);
+    const maker = await master(w, job);
+    const screen = { of: "screen", about: "Ziv torva", words: "Proceed", rulings: [], at: later };
+    await current(w, maker, 6, "Answered by the CEO: 1", [screen]);
+    await stamp(w, "artifacts", "made_at", "2023-01-01T00:00:00Z", async () => {
+      await make(w, maker.run);
+      await make(w, maker.run, "pear", 0, "Pear", pear);
+    });
+    await end(w, maker.run);
+    const g = await gate(w, job, "choice");
+    const id = await ask(w, g.run, "choice", [2, 1], "Select");
+    await stamp(w, "choices", "decided_at", at, () => respond(w, "choice", id, 1, true, "Left"));
+    const choice = { of: "choice", about: "Select", words: "Left", picked: 1, offered: [2, 1], at };
+    await current(w, g, 7, "Answered by the CEO: 2", [choice, screen]);
+    await resumed(w, job);
+    await end(w, g.run);
+    const next = await gate(w, job, "approval");
+    const q = await ask(w, next.run, "approval", [1], "Review");
+    const privateLine = "Yuvona";
+    await stamp(w, "approvals", "given_at", later, async () => {
+      expect(await give(w, { ...message(w, q), artifact: 1, words: privateLine })).toEqual(["approved"]);
+    });
+    const approval = { of: "approval", about: "Review", artifact: 1, words: null, unread: true, approved: true, at: later };
+    await current(w, next, 8, "Answered by the CEO: 2, by the client: 1", [approval, choice, screen]);
+    const v = { request: w.id(), job, artifact: 2, level: null, words: 'Tall "leaf"\n\\' };
+    await stamp(w, "verdicts", "given_at", at, async () => {
+      expect(await rpc("verdict_write", v)).toEqual({ status: 200, body: expect.any(Number) });
+    });
+    const verdict = { of: "verdict", about: "Pear", artifact: 2, words: v.words, level: null, at };
+    await resumed(w, job);
+    await end(w, next.run);
+    const other = await work(w, job, "check", w.otherSeat);
+    await current(w, other, 9, "Answered by the CEO: 3, by the client: 1", [verdict, approval, choice, screen]);
+    expect(await locations(w, privateLine)).toEqual([{ location: "os.approvals.words", n: 1 }]);
+  });
+}
+
+export function refusalAt22(test: Step) {
   check(test, "D8 None and a client refusal still reach both desks without the private reason", async w => {
     const job = await pair(w);
     const choice = await gate(w, job, "choice");

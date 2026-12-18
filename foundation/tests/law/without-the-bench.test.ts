@@ -137,7 +137,7 @@ describe("piece 20 — the law without the bench", () => {
   it("L9 Protected SET targets in functions and schema, including upsert and MERGE", () => {
     for (const table of ["jobs", "parts"] as const) {
       const wrong = table === "jobs" ? doors.parts : doors.jobs;
-      for (const column of table === "jobs" ? ["status", "waits_on", "status_event_id"] : ["status", "status_event_id"]) {
+      for (const column of table === "jobs" ? ["status", "waits_on", "status_event_id"] : ["status", "status_event_id", "request_id"]) {
         for (const target of spellings(table)) {
           for (const sql of [
             `update ${target} set ${column} = null;`,
@@ -268,11 +268,15 @@ describe("piece 20 — the law without the bench", () => {
     expect(firstForms("/* create " + body + " */")).toEqual([]);
   });
 
-  it("L5 The first form in 0016 equals the function file", () => {
+  it("L5 Both the 0016 and 0023 guards equal their own function files", () => {
     const files = readFiles();
     const inFile = firstForms(files.get(guard) ?? "");
     expect(inFile, guard).toHaveLength(1);
-    expect(firstForms(files.get(schema) ?? ""), schema).toEqual(inFile);
+    const latest = "schema/0023-the-outward-path.sql";
+    expect(firstForms(files.get(latest) ?? ""), latest).toEqual(inFile);
+    const original = firstForms(readFileSync(new URL("../tells/fixtures/at-file-22/fn_moved.sql", import.meta.url), "utf8"));
+    expect(original).toHaveLength(1);
+    expect(firstForms(files.get(schema) ?? ""), schema).toEqual(original);
   });
 
   it("L9 Real files present, one door per family and static SQL", () => {
@@ -283,10 +287,11 @@ describe("piece 20 — the law without the bench", () => {
     expect({ missing: absent(files), issues, signatures }).toEqual({ missing: [], issues: [], signatures: lawArguments });
   });
 
-  it("L9 The catalogue has exactly the thirteen move words, three memory words, two opening words, four screening words and seven artifact words", () => {
+  it("L9 The catalogue has exactly the thirteen move words, three memory words, two opening words, four screening words, seven artifact words and five outward words", () => {
     const data = JSON.parse(readFileSync(join(REAL_ROOT, "reference", "event_types.json"), "utf8")) as { slug: string }[];
     expect(data.map((row) => row.slug).sort()).toEqual([...words, "job.opened", "part.opened", "memory.accepted", "memory.proposed", "memory.refused",
       "ruling.written", "screen.answered", "screen.asked", "screen.refused",
-      "approval.answered", "approval.asked", "artifact.added", "artifact.checked", "choice.answered", "choice.asked", "verdict.given"].sort());
+      "approval.answered", "approval.asked", "artifact.added", "artifact.checked", "choice.answered", "choice.asked", "verdict.given",
+      "action.requested", "action.voided", "delivery.unreadable", "outbox.queued", "release.answered"].sort());
   });
 });

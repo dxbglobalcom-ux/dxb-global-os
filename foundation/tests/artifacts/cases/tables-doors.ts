@@ -14,20 +14,26 @@ const signatures = [
   "artifact_open(run uuid,artifact integer) hash text,files text",
   "artifacts_read(run uuid) " + listing,
   "artifact_check(run uuid,artifact integer,passed boolean,words text) text",
-  "artifact_ask(run uuid,kind text,about text,artifacts integer[]) uuid",
+  "artifact_ask(run uuid,kind text,about text,artifacts integer[],sending uuid) uuid",
   "choice_decide(ask uuid,picked integer,words text) text",
   "verdict_write(request uuid,job uuid,artifact integer,level text,words text) bigint",
   "fn_approval_give(ask uuid,artifact integer,deal uuid,approved boolean,words text,source uuid,use uuid," +
-    "authority uuid,source_key text,digest text,said_at timestamp with time zone) text",
+    "authority uuid,source_key text,digest text,said_at timestamp with time zone,sending uuid,received_at timestamp with time zone) text",
+  "action_decide(request uuid,action_hash text,approve boolean,words text) text",
+  "fn_correction_write(ask uuid,artifact integer,deal uuid,words text,source uuid,use uuid,authority uuid," +
+    "source_key text,digest text,said_at timestamp with time zone,sending uuid,received_at timestamp with time zone) uuid",
+  "fn_client_reply_verify(ask uuid,artifact integer,deal uuid,approved boolean,source uuid,use uuid,authority uuid," +
+    "said_at timestamp with time zone,sending uuid,received_at timestamp with time zone,door text) " +
+    "company_id uuid,client_id uuid,book_id uuid,channel_id uuid,contact_id uuid,party_id uuid,giver uuid,given_at timestamp with time zone",
   "fn_artifacts(job uuid) " + listing, "fn_gate_met(part uuid) integer",
   "fn_answers_write(job uuid,actor uuid)",
   "fn_answers(job uuid) headline text,body text",
   "screen_decide(screening uuid,allow boolean,words text) text",
   "job_transition(job uuid,status text,actor uuid,waits_on text,run uuid) bigint",
-  "part_transition(part uuid,status text,actor uuid,run uuid) bigint",
+  "part_transition(part uuid,status text,actor uuid,run uuid,request uuid) bigint",
   "fn_part_open(job uuid,actor uuid,run uuid,kind text,origin text,reason text,rule text,mandatory boolean,lane text," +
     "seat_role uuid,agent uuid,cap integer,needs uuid[],before uuid[]) uuid",
-  "fn_run_over(run uuid,outcome text) ended_as text,became text", "needs_sweep() answer text,job uuid",
+  "fn_run_over(run uuid,outcome text,request uuid) ended_as text,became text", "needs_sweep() answer text,job uuid",
   "call_start(run uuid,tool uuid,artifact integer) uuid",
   "desk_write(run uuid," + spec, "fn_desk_write(job uuid,from_part uuid,run uuid,actor uuid," + spec,
   "desk_open(run uuid,entry integer) kind text,part uuid,from_part uuid,outcome text,stands boolean," +
@@ -35,7 +41,7 @@ const signatures = [
     "inputs integer[],places text[],reasons text[],desk_at integer,artifacts integer[]",
   "desk_read(run uuid,budget integer) section text,ordinal integer,entry integer,kind text,part uuid,headline text," +
     "body text,whole boolean,place text,why text,outcome text,stands boolean,latest integer,ended boolean," +
-    "left_out integer,desk_at integer,artifact integer",
+    "left_out integer,desk_at integer,artifact integer,slice_key uuid",
   "desk_headlines(run uuid,section text,after integer) ordinal integer,entry integer,kind text,part uuid,headline text," +
     "place text,why text,outcome text,stands boolean,latest integer,ended boolean,desk_at integer,artifact integer",
 ];
@@ -44,7 +50,7 @@ const objects = [...tables, ...changed];
 const granted = {
   os_engine: ["artifact_put", "artifact_open", "artifacts_read", "artifact_check", "artifact_ask",
     "call_start", "desk_write", "desk_open", "desk_read", "desk_headlines", "needs_sweep"],
-  authenticated: ["choice_decide", "verdict_write", "screen_decide"],
+  authenticated: ["action_decide", "choice_decide", "verdict_write", "screen_decide"],
 };
 
 // OUT fields or a named composite, in the order actually answered.
@@ -103,8 +109,12 @@ export function doors(test: Step) {
       .toEqual([...signatures].sort());
     for (const row of rows) {
       expect(row.secured, row.proname).toBe(true);
-      if (["fn_artifacts", "fn_gate_met"].includes(row.proname)) expect(row.provolatile).toBe("s");
+      if (["fn_artifacts", "fn_gate_met", "fn_client_reply_verify"].includes(row.proname)) expect(row.provolatile).toBe("s");
       if (["fn_artifacts", "artifacts_read"].includes(row.proname)) expect(row.proretset).toBe(true);
+      if (["artifact_ask", "fn_run_over", "part_transition"].includes(row.proname)) {
+        expect(row.pronargdefaults).toBe(1);
+        expect(row.defaults).toMatch(/^NULL(::uuid)?$/i);
+      }
       if (["call_start", "desk_write", "fn_desk_write"].includes(row.proname)) {
         expect(row.pronargdefaults).toBe(1);
         expect(row.defaults).toMatch(/^NULL(::integer(\[\])?)?$/i);

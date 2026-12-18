@@ -40,12 +40,14 @@ const grids = {
     cross join (values(null::text),('body'),('')) b(body)
     cross join (values(null::int),(1)) r(replaces)` + maybe("part_id from_part_id run_id"),
   desk_reads: `select 1::bigint id,gen_random_uuid() job_id,gen_random_uuid() part_id,gen_random_uuid() run_id,
-    what,1 desk_at,1 entries,1 characters,entry,section,budget,left_out,now() read_at
+    what,1 desk_at,1 entries,1 characters,entry,section,budget,left_out,now() read_at, slice_key, event_at
     from (values('entry'),('slice'),('headlines')) w(what)
     cross join (values(null::int),(1)) e(entry)
     cross join (values(null::text),('terms'),('card'),('answer'),('foreign')) s(section)
     cross join (values(null::int),(20000)) b(budget)
-    cross join (values(null::int),(0)) l(left_out)`,
+    cross join (values(null::int),(0)) l(left_out)
+      cross join (values(null::uuid),(gen_random_uuid())) k(slice_key)
+      cross join (values(null::bigint),(-1),(0),(1)) m(event_at)`,
 };
 
 export function tableChecks(test: Step) {

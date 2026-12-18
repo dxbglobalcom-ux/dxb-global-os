@@ -7,6 +7,7 @@ import { chainCommand } from "../chain/fixtures/command.ts";
 import { guarded, logins, tailOf } from "../roles/fixtures/bench-command.ts";
 import { COMMAND_MS, DESTROY_MS, MAKE_MS, type Step } from "../roles/fixtures/the-run.ts";
 import { atOnce } from "./cases/at-once.ts";
+import { completion } from "./cases/completion.ts";
 import { dependencies } from "./cases/dependencies.ts";
 import { fixedColumns } from "./cases/fixed.ts";
 import { guard } from "./cases/guard.ts";
@@ -52,12 +53,13 @@ describe("piece 20 — jobs, parts and the law", () => {
     ready = true;
   });
 
+  signIn(test, () => sysid);
+  completion(test);
   rows(test);
   fixedColumns(test);
   guard(test);
   pairs(test);
   questions(test);
-  signIn(test, () => sysid);
   delivery(test);
   dependencies(test);
   atOnce(test);
