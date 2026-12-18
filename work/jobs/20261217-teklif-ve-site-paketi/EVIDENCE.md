@@ -1,6 +1,6 @@
 # H7 inbound rehearsal, 18 December 2026
 
-[Entry point](sales-desk/SKILL.md) · [directory and routing](sales-desk/PORTFOLIO.md) · [buyer example](sales-desk/examples/first-reply.md) · [test output](tests/RESULTS.txt). The earlier [handover](DEVIR.md) describes the conversation before the CEO commissioned the rehearsal. The scope was clarified on 18 December to include all existing and future revenue lines. The separate office is a proposal. Nothing here opens a channel, approves terms or revives the deferred Web Studio plan.
+[Entry point](sales-desk/SKILL.md) · [directory and routing](sales-desk/PORTFOLIO.md) · [buyer example](sales-desk/examples/first-reply.md) · [test output](tests/RESULTS.txt). The earlier [handover](DEVIR.md) describes the conversation before the CEO commissioned the rehearsal. The scope was clarified on 18 December to include all existing and future revenue lines. The [office design](office/Office.md) and [multilingual evidence](office/Evidence.md) now follow this rehearsal under the H7 commission. Nothing here opens a channel, approves terms or revives the deferred Web Studio plan.
 
 ## Checks
 

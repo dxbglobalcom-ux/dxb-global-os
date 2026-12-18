@@ -1,0 +1,8 @@
+# H7 map check
+
+On 18 December 2026 both localized H7 proposals were rendered with the same 18 nodes and 19 relationships. The map shows the proposed flow from intake to a signed commission, with the separate price, proof, confirmation, contact and release checks. It is an illustration of the plan.
+
+- [Turkish](../../../../Codex/2026-12-17%20-%20Teklif%20ve%20site%20paketi/H7%20office%20TR.html) and [English](../../../../Codex/2026-12-17%20-%20Teklif%20ve%20site%20paketi/H7%20office%20EN.html) have their source files beside them.
+- From the map directory, run `node ~/.claude/skills/archify/bin/archify.mjs finalize workflow "H7 office TR.json" "H7 office TR.html" --quality showcase --json` on a fresh output copy. Repeat for EN. Both final receipts reported pass for validate, deliver, check and browser-check, with no diagnostics. The final files match the tested bytes.
+- The private headless browser check `node walk.cjs` measured 58 states at 1280×800, 1920×1080 and 390×844, in both languages. It checked the landed URL, main heading, complete labels, visible controls, panels, clipping, horizontal overflow, locale markers and script errors. One English phone title was clipped in presentation mode. The shorter title passed a new run. One capture failed at initial paint and was repeated after two rendering frames. All six final combinations recorded zero reported issues. Actual screenshots were inspected.
+- `node mobile.cjs` simulated touch at 390 pixels. Two swipes brought the rightmost signature into view in each language. The diagram pans within its viewport. The page itself has no horizontal scroll. This verifies simulated devices and local HTML. Use on the CEO’s own phone and his visual judgment remain unverified.

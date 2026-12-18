@@ -4989,5 +4989,12 @@
     "conditions": "Only where this preserves quality. Retain the complete safe evidence, all checks and independent review. Inspect additional detail whenever a reliable verdict or diagnosis requires it. This extends six-working-rules-in-the-door-lean-2026-12-09.",
     "source": "CEO messages on 18 December in the B85 piece 27 lead conversation opened at 23:44 Berlin time on 17 December 2026. Lines 4723 and 4739 contain the question about scripted checks and the explicit instruction to make this a rule. The intervening answer identifies the scope.",
     "where": ".claude/skills/dxb-team3/audit.md §5 and its generated Codex mirror. Applies to test and compatibility runs in both clients."
+  },
+  "h7-isolated-build-after-offer-explanation-2026-12-18": {
+    "date": "2026-12-18",
+    "what": "Proceed with the isolated Customer Reception, Sales and Marketing Office build within the existing H7 sales line after the explanation of the first offer. Preserve the requested work and its essential components. Show useful, independently selectable additions and their separate prices in the same offer. Continue the work carefully and commit the H7 result with its evidence.",
+    "conditions": "The CEO asked what buying the requested work separately meant. The explanation used an illustrative store and an optional film. It distinguished a specifically requested film from a suggestion, and a declined service from both. The amounts are fictional. This authorizes the isolated build. No live release, spending, customer contact, permanent model appointment, price policy, legal seller, changes of authority or acceptance of the built result.",
+    "source": "Astra conversation 01a28683-b76f-70f2-a2cb-0c34a1313eea on 18 December 2026. Design presented for the isolated build, then the clarification at line 1295, the instruction to proceed at line 1319 and the completion and commit instruction at line 1347. Original wording remains at source.",
+    "where": "board/rows/B83.md, H7; work/jobs/20261217-teklif-ve-site-paketi/office/Office.md and trial/SPEC.md"
   }
 }

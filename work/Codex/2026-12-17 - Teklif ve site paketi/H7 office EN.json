@@ -1,0 +1,398 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "H7 · Enquiry to signature · Proposal",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "H7 office EN.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "client",
+      "label": "Conversation"
+    },
+    {
+      "id": "office",
+      "label": "H7 office"
+    },
+    {
+      "id": "check",
+      "label": "Checks"
+    }
+  ],
+  "phases": [
+    {
+      "id": "receive",
+      "label": "Verify the enquiry",
+      "fromCol": 0,
+      "toCol": 1,
+      "variant": "default"
+    },
+    {
+      "id": "choose",
+      "label": "Make one useful offer",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "decide",
+      "label": "Confirm the decision",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "default"
+    }
+  ],
+  "mainPath": [
+    "ask",
+    "intake",
+    "allowed",
+    "match",
+    "offer",
+    "clear",
+    "decision",
+    "deal",
+    "handoff",
+    "measure"
+  ],
+  "nodes": [
+    {
+      "id": "ask",
+      "lane": "client",
+      "col": 0,
+      "type": "external",
+      "icon": "person",
+      "label": "First enquiry",
+      "sublabel": "Text or voice note"
+    },
+    {
+      "id": "intake",
+      "lane": "office",
+      "col": 0,
+      "type": "frontend",
+      "icon": "start",
+      "label": "Reception",
+      "sublabel": "Source and owner"
+    },
+    {
+      "id": "service",
+      "lane": "check",
+      "col": 0,
+      "type": "backend",
+      "icon": "briefcase",
+      "label": "Existing job",
+      "sublabel": "Back to its owner"
+    },
+    {
+      "id": "allowed",
+      "lane": "office",
+      "col": 1,
+      "type": "security",
+      "icon": "decision",
+      "label": "May we proceed?",
+      "sublabel": "Authority and screening"
+    },
+    {
+      "id": "halt",
+      "lane": "check",
+      "col": 1,
+      "type": "security",
+      "icon": "stop",
+      "label": "No sales reply",
+      "sublabel": "Stop or seek a ruling"
+    },
+    {
+      "id": "confirm",
+      "lane": "client",
+      "col": 1,
+      "type": "external",
+      "icon": "person",
+      "label": "Voice check",
+      "sublabel": "Language and meaning"
+    },
+    {
+      "id": "proof",
+      "lane": "client",
+      "col": 2,
+      "type": "frontend",
+      "icon": "briefcase",
+      "label": "Relevant evidence",
+      "sublabel": "Permission checked"
+    },
+    {
+      "id": "follow",
+      "lane": "client",
+      "col": 3,
+      "type": "messagebus",
+      "icon": "clock",
+      "label": "Follow-up",
+      "sublabel": "With permission only"
+    },
+    {
+      "id": "match",
+      "lane": "office",
+      "col": 2,
+      "type": "backend",
+      "icon": "person",
+      "label": "One master",
+      "sublabel": "Whole portfolio"
+    },
+    {
+      "id": "consult",
+      "lane": "check",
+      "col": 2,
+      "type": "messagebus",
+      "icon": "briefcase",
+      "label": "Ask the right office",
+      "sublabel": "Only for a material gap"
+    },
+    {
+      "id": "offer",
+      "lane": "office",
+      "col": 3,
+      "type": "backend",
+      "icon": "briefcase",
+      "label": "One offer",
+      "sublabel": "Core and options"
+    },
+    {
+      "id": "terms",
+      "lane": "check",
+      "col": 3,
+      "type": "database",
+      "icon": "database",
+      "label": "Seller’s terms",
+      "sublabel": "Cost stays private"
+    },
+    {
+      "id": "clear",
+      "lane": "office",
+      "col": 4,
+      "type": "security",
+      "icon": "decision",
+      "label": "Release check",
+      "sublabel": "Price, rights, recipient"
+    },
+    {
+      "id": "wait",
+      "lane": "check",
+      "col": 4,
+      "type": "security",
+      "icon": "waiting",
+      "label": "Hold",
+      "sublabel": "Missing fact or CEO ruling"
+    },
+    {
+      "id": "decision",
+      "lane": "client",
+      "col": 4,
+      "type": "external",
+      "icon": "person",
+      "label": "Buyer’s choice",
+      "sublabel": "Only after a valid send"
+    },
+    {
+      "id": "deal",
+      "lane": "client",
+      "col": 5,
+      "type": "security",
+      "icon": "success",
+      "label": "Verified signature",
+      "sublabel": "Selected work only"
+    },
+    {
+      "id": "handoff",
+      "lane": "office",
+      "col": 5,
+      "type": "backend",
+      "icon": "briefcase",
+      "label": "Account owner",
+      "sublabel": "One client contact"
+    },
+    {
+      "id": "measure",
+      "lane": "check",
+      "col": 5,
+      "type": "database",
+      "icon": "flag",
+      "label": "Outcome",
+      "sublabel": "Reconciled net profit"
+    }
+  ],
+  "edges": [
+    {
+      "id": "ask-intake",
+      "from": "ask",
+      "to": "intake",
+      "role": "main",
+      "variant": "default"
+    },
+    {
+      "id": "intake-allowed",
+      "from": "intake",
+      "to": "allowed",
+      "role": "main",
+      "variant": "default"
+    },
+    {
+      "id": "allowed-match",
+      "from": "allowed",
+      "to": "match",
+      "role": "main",
+      "variant": "default"
+    },
+    {
+      "id": "match-offer",
+      "from": "match",
+      "to": "offer",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "id": "offer-clear",
+      "from": "offer",
+      "to": "clear",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "id": "clear-decision",
+      "from": "clear",
+      "to": "decision",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "id": "decision-deal",
+      "from": "decision",
+      "to": "deal",
+      "role": "main",
+      "variant": "default",
+      "label": "Agrees"
+    },
+    {
+      "id": "deal-handoff",
+      "from": "deal",
+      "to": "handoff",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "id": "handoff-measure",
+      "from": "handoff",
+      "to": "measure",
+      "role": "main",
+      "variant": "default"
+    },
+    {
+      "id": "intake-service",
+      "from": "intake",
+      "to": "service",
+      "role": "branch",
+      "variant": "dashed",
+      "label": "Support"
+    },
+    {
+      "id": "allowed-halt",
+      "from": "allowed",
+      "to": "halt",
+      "role": "error",
+      "variant": "security",
+      "label": "Blocked"
+    },
+    {
+      "id": "allowed-confirm",
+      "from": "allowed",
+      "to": "confirm",
+      "role": "branch",
+      "variant": "dashed",
+      "label": "Voice"
+    },
+    {
+      "id": "match-consult",
+      "from": "match",
+      "to": "consult",
+      "role": "branch",
+      "variant": "dashed",
+      "label": "If needed"
+    },
+    {
+      "id": "terms-offer",
+      "from": "terms",
+      "to": "offer",
+      "role": "branch",
+      "variant": "default",
+      "label": "Verified"
+    },
+    {
+      "id": "clear-wait",
+      "from": "clear",
+      "to": "wait",
+      "role": "error",
+      "variant": "security",
+      "label": "On hold"
+    },
+    {
+      "id": "confirm-ask",
+      "from": "confirm",
+      "to": "ask",
+      "role": "return",
+      "variant": "dashed",
+      "label": "New reply"
+    },
+    {
+      "id": "proof-match",
+      "from": "proof",
+      "to": "match",
+      "role": "branch",
+      "variant": "default",
+      "label": "If useful"
+    },
+    {
+      "id": "decision-follow",
+      "from": "decision",
+      "to": "follow",
+      "role": "branch",
+      "variant": "dashed",
+      "label": "No reply"
+    },
+    {
+      "id": "consult-terms",
+      "from": "consult",
+      "to": "terms",
+      "role": "return",
+      "variant": "default",
+      "label": "Answer"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "What the buyer needs",
+      "items": [
+        "A store includes checkout. Photos supplied by the buyer stay out of the quote.",
+        "An optional film has its own fee. The store can be bought alone."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "When the offer waits",
+      "items": [
+        "A voice note says nine or nineteen readers. Check the number before pricing the licence.",
+        "A stop request ends sales contact across the holding."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Who takes over?",
+      "items": [
+        "A verified signature and agreed scope are needed to start the commissioned job.",
+        "The account owner stays with the buyer. Finance verifies net profit."
+      ]
+    }
+  ]
+}

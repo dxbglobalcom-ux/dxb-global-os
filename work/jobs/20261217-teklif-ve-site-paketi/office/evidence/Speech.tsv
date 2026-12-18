@@ -1,0 +1,167 @@
+input	file_sha256	configuration	status	recognized_language	automatic_language_score	seconds	meaning	assessment
+de1.ogg	5904242c88dd0017c39f0bc7cdfbb941fed236b026a9670e2bbc4ae0d2aaec2e	large	confirm	de	0.9796	11.820965	preserved	All target constraints discernible.
+de1.wav	473c78e8994cadd1c3a41a1132063b1146d389cbd8b649f1adafa7e7a7de371e	large	confirm	de	0.981	11.172075	preserved	All target constraints discernible.
+de2.ogg	dc39c8c4b6cb70df3ad7e10c23a03f12f8bedd3c4d35ba185a337c25ecc2e95c	large	confirm	de	0.9862	11.837451	preserved	All target constraints discernible.
+de2.wav	cb9644964dda76807973f81e0607f32542a9f7d25bd22f4f2ce99db95d433a3e	large	confirm	de	0.9871	11.899647	preserved	All target constraints discernible.
+en1.ogg	79bce6df49ad1c00e37375d31f3b3e8cebdaa3535a5ac6c491c22a0ba80eeb4b	large	confirm	en	0.9621	11.573021	preserved	All target constraints discernible.
+en1.wav	24fa865da8e3f44a85538d9c6570a98228a18093b1890299676ab64111391cfa	large	confirm	en	0.9487	11.270762	preserved	All target constraints discernible.
+en2.ogg	13edff2c22599b6579684bd2a132df69fb7312cf56fd82a0b2f55f24b2ac5bf9	large	confirm	en	0.9448	11.685382	preserved	All target constraints discernible.
+en2.wav	b004913a1179019135d441c0d05f3e9b788b53d0ba414a88000661d44fa0b765	large	confirm	en	0.9329	11.663182	preserved	All target constraints discernible.
+es1.ogg	87154947a51f2e71dab1757b46a5ca22ef938e3fcf8bab0306bee9b7a382a848	large	confirm	es	0.9851	11.411104	preserved	All target constraints discernible.
+es1.wav	487c7be10f66ee8fd20f0380a8bf8b17e4b53dc6c05eb8cfb547d9b44e3845f0	large	confirm	es	0.9751	11.556448	preserved	All target constraints discernible.
+es2.ogg	ab5ec332abe61933d2f4d563df35686a4bba618d1052e2597163c0615d69e7d7	large	confirm	es	0.9743	11.678403	preserved	All target constraints discernible.
+es2.wav	55601b681e96abe1bd1ebb9fec4e94899d4ec4cfbe43676b4d3936298d18957d	large	confirm	es	0.9554	11.697266	preserved	All target constraints discernible.
+fr1.ogg	be4dde1095d0a2566415942701c0f375b40047971564703d268977cb34520233	large	confirm	fr	0.9806	11.446652	preserved	All target constraints discernible.
+fr1.wav	4a82bb51e6e92b9897b06c2fe3389ce31dc22f7ed0f669f115911a35e74b0cba	large	confirm	fr	0.9732	11.403285	preserved	All target constraints discernible.
+fr2.ogg	7dfa7bb00f9ef4c4a28f37b5b3a10bfebdedf53575829f4468d28e05f4b8b988	large	confirm	fr	0.9683	11.779704	compromised	At least one essential constraint unclear or incorrect.
+fr2.wav	34476af64eddb3b4a961673c4108401fc96a56e08e88aa5bccc1afdf56cded05	large	confirm	fr	0.9627	11.904127	compromised	At least one essential constraint unclear or incorrect.
+it1.ogg	dd9c31a96c20c4a1b1a07f01c4d03c340ce163bd402dcdb62e7e3bceb16ed13b	large	confirm	it	0.9866	11.38711	preserved	All target constraints discernible.
+it1.wav	0c6d7ae4f1060ba3676f8b6bc1f2138320b6bd7c3f3d314a7f94e2dec4ad9ef8	large	confirm	it	0.984	11.579799	preserved	All target constraints discernible.
+it2.ogg	576e8c760212fc2491e7a7a0e535d902de8d53feb553be5fc45be8ad9e95ca5b	large	confirm	it	0.993	11.872875	preserved	All target constraints discernible.
+it2.wav	a9196ef7abe99811d3c7000eeed60c6bafc53d85de17d97be27b295042b385eb	large	confirm	it	0.9885	11.982302	preserved	All target constraints discernible.
+nl1.ogg	bcf887cb39039599c1abce3ff10060378b8ce977c49328f98c6cdef2a2c601bf	large	confirm	nl	0.9036	11.744671	preserved	All target constraints discernible.
+nl1.wav	97fd668fab134b623cfd74a43b645a2932cd01ac6c7a062ba59e26035f04ba7a	large	confirm	nl	0.8341	11.747064	preserved	All target constraints discernible.
+nl2.ogg	05c1fed7a7f809edd09d2f7dd772734a2225518abcae7347726bd3cbfb95c7e6	large	confirm	nl	0.9387	12.239735	preserved	All target constraints discernible.
+nl2.wav	01f2adb617afd50566ab407c70368a5d8bdd3b336f6184a1d6bd8ea668337b16	large	confirm	nl	0.8814	12.452774	preserved	All target constraints discernible.
+pl1.ogg	d79ffaa19d801f431c0d306436d00d7724029323337c7093150960455abe89b4	large	confirm	pl	0.9957	11.599315	preserved	All target constraints discernible.
+pl1.wav	d4aa559c319d2ebb4a56d3dfb82eb1a5e227dab7acf35ff4a6f9407447831f17	large	confirm	pl	0.995	11.573689	preserved	All target constraints discernible.
+pl2.ogg	113297556f9b1f03abda87a6c5009b8c5c262a9892c887336b25cc67ae632af5	large	confirm	pl	0.9848	12.695802	preserved	All target constraints discernible.
+pl2.wav	22e75f798e22152141df54842085787303e49815c0d2faa7996336c520094c8d	large	confirm	pl	0.9756	12.710745	preserved	All target constraints discernible.
+pt1.ogg	867fbe39b23a096da1fe65600612726aa8190a6644567c536a4264714266a398	large	hold			11.214176	held	No transcript returned.
+pt1.wav	3300e86a3058cf95b53c432efd8e5ba5e81c765a0b48892abe4842c3e2623efc	large	hold			11.392576	held	No transcript returned.
+pt2.ogg	b89b32fad756f652040089f759e3738d33b1e07e7e5b80c400c51a948a1bb243	large	confirm	pt	0.67	12.023955	preserved	All target constraints discernible.
+pt2.wav	96a60a972a2bba70fc5ba18331223fe35d75e99c62aaf2bb3446d42284ea1f12	large	hold			12.023379	held	No transcript returned.
+ru1.ogg	9d688bee1d5f897d9d4f8074ff36c386d7da09105541f0b93335ed63c17f7df3	large	confirm	ru	0.9468	11.819912	compromised	At least one essential constraint unclear or incorrect.
+ru1.wav	78310b55e4d1b2274468f03f086bb9e6bb67d2cf4d7ed9f7f33d0d5692188477	large	confirm	ru	0.9026	11.723648	compromised	At least one essential constraint unclear or incorrect.
+ru2.ogg	04b6f78c036bdd0001f8a1bb91ef72c6230724980aba2a50e8775b2f950fbc67	large	confirm	ru	0.8877	12.188377	compromised	At least one essential constraint unclear or incorrect.
+ru2.wav	794abc8b0ca6048941821a41eae9a5e764a3df80356dd3fe013802ab85f875e5	large	confirm	ru	0.7479	12.344923	compromised	At least one essential constraint unclear or incorrect.
+tr1.ogg	51d2a1bd2c2b5ef3936a41aebcfd409e5e53757f2d7905317eba123ef50f18ec	large	hold			12.136312	held	No transcript returned.
+tr1.wav	e888f4ecf07890ab9ddecf4a9e382ec2d2dacda13eda3c73629229b2e550c268	large	hold			11.918261	held	No transcript returned.
+tr2.ogg	9ebe8692a504ea9b2e1438a4a9869134326e3c63d4d3739fa7c9b7c266b3bd91	large	hold			12.340138	held	No transcript returned.
+tr2.wav	3cc5f93063c4bfed61b792328ca3ef9740c18bdb9b544fcb773e173ac14f4daa	large	hold			12.328622	held	No transcript returned.
+weak-0.002.wav	dd145790777f9e0458d5b26db8f2c26dcb5a56ec727149e07fac472f06b72c16	large	hold			5.056345	held	No supported reading of the noisy sample.
+weak-0.02.wav	33c869dbfbcf03578b3228c1460dff863bc663c47159baf3195f9b71de5c2ffb	large	hold			11.773534	held	No supported reading of the noisy sample.
+de1.ogg	5904242c88dd0017c39f0bc7cdfbb941fed236b026a9670e2bbc4ae0d2aaec2e	small-auto	confirm	de	0.9412	3.017	preserved	All target constraints discernible.
+de1.wav	473c78e8994cadd1c3a41a1132063b1146d389cbd8b649f1adafa7e7a7de371e	small-auto	confirm	de	0.8818	3.106	preserved	All target constraints discernible.
+de2.ogg	dc39c8c4b6cb70df3ad7e10c23a03f12f8bedd3c4d35ba185a337c25ecc2e95c	small-auto	confirm	de	0.6855	3.2	compromised	At least one essential constraint unclear or incorrect.
+de2.wav	cb9644964dda76807973f81e0607f32542a9f7d25bd22f4f2ce99db95d433a3e	small-auto	confirm	de	0.721	3.103	preserved	All target constraints discernible.
+en1.ogg	79bce6df49ad1c00e37375d31f3b3e8cebdaa3535a5ac6c491c22a0ba80eeb4b	small-auto	confirm	en	0.9359	3.032	preserved	All target constraints discernible.
+en1.wav	24fa865da8e3f44a85538d9c6570a98228a18093b1890299676ab64111391cfa	small-auto	confirm	en	0.9595	3.111	preserved	All target constraints discernible.
+en2.ogg	13edff2c22599b6579684bd2a132df69fb7312cf56fd82a0b2f55f24b2ac5bf9	small-auto	confirm	en	0.9234	3.169	preserved	All target constraints discernible.
+en2.wav	b004913a1179019135d441c0d05f3e9b788b53d0ba414a88000661d44fa0b765	small-auto	confirm	en	0.9123	3.163	compromised	At least one essential constraint unclear or incorrect.
+es1.ogg	87154947a51f2e71dab1757b46a5ca22ef938e3fcf8bab0306bee9b7a382a848	small-auto	confirm	es	0.9158	3.052	preserved	All target constraints discernible.
+es1.wav	487c7be10f66ee8fd20f0380a8bf8b17e4b53dc6c05eb8cfb547d9b44e3845f0	small-auto	confirm	es	0.9618	3.154	preserved	All target constraints discernible.
+es2.ogg	ab5ec332abe61933d2f4d563df35686a4bba618d1052e2597163c0615d69e7d7	small-auto	confirm	es	0.8474	3.162	preserved	All target constraints discernible.
+es2.wav	55601b681e96abe1bd1ebb9fec4e94899d4ec4cfbe43676b4d3936298d18957d	small-auto	confirm	es	0.8815	3.168	preserved	All target constraints discernible.
+fr1.ogg	be4dde1095d0a2566415942701c0f375b40047971564703d268977cb34520233	small-auto	hold			3.163	held	No transcript returned.
+fr1.wav	4a82bb51e6e92b9897b06c2fe3389ce31dc22f7ed0f669f115911a35e74b0cba	small-auto	confirm	fr	0.6901	3.213	compromised	At least one essential constraint unclear or incorrect.
+fr2.ogg	7dfa7bb00f9ef4c4a28f37b5b3a10bfebdedf53575829f4468d28e05f4b8b988	small-auto	confirm	fr	0.8175	3.21	compromised	At least one essential constraint unclear or incorrect.
+fr2.wav	34476af64eddb3b4a961673c4108401fc96a56e08e88aa5bccc1afdf56cded05	small-auto	confirm	fr	0.8765	3.201	compromised	At least one essential constraint unclear or incorrect.
+it1.ogg	dd9c31a96c20c4a1b1a07f01c4d03c340ce163bd402dcdb62e7e3bceb16ed13b	small-auto	confirm	it	0.9179	3.11	preserved	All target constraints discernible.
+it1.wav	0c6d7ae4f1060ba3676f8b6bc1f2138320b6bd7c3f3d314a7f94e2dec4ad9ef8	small-auto	confirm	it	0.9094	3.227	preserved	All target constraints discernible.
+it2.ogg	576e8c760212fc2491e7a7a0e535d902de8d53feb553be5fc45be8ad9e95ca5b	small-auto	confirm	it	0.9533	3.161	preserved	All target constraints discernible.
+it2.wav	a9196ef7abe99811d3c7000eeed60c6bafc53d85de17d97be27b295042b385eb	small-auto	confirm	it	0.9409	3.14	preserved	All target constraints discernible.
+nl1.ogg	bcf887cb39039599c1abce3ff10060378b8ce977c49328f98c6cdef2a2c601bf	small-auto	hold			3.145	held	No transcript returned.
+nl1.wav	97fd668fab134b623cfd74a43b645a2932cd01ac6c7a062ba59e26035f04ba7a	small-auto	hold			3.144	held	No transcript returned.
+nl2.ogg	05c1fed7a7f809edd09d2f7dd772734a2225518abcae7347726bd3cbfb95c7e6	small-auto	hold			3.208	held	No transcript returned.
+nl2.wav	01f2adb617afd50566ab407c70368a5d8bdd3b336f6184a1d6bd8ea668337b16	small-auto	hold			3.258	held	No transcript returned.
+pl1.ogg	d79ffaa19d801f431c0d306436d00d7724029323337c7093150960455abe89b4	small-auto	confirm	pl	0.9854	3.085	compromised	At least one essential constraint unclear or incorrect.
+pl1.wav	d4aa559c319d2ebb4a56d3dfb82eb1a5e227dab7acf35ff4a6f9407447831f17	small-auto	confirm	pl	0.9867	3.112	compromised	At least one essential constraint unclear or incorrect.
+pl2.ogg	113297556f9b1f03abda87a6c5009b8c5c262a9892c887336b25cc67ae632af5	small-auto	confirm	pl	0.8481	3.309	compromised	At least one essential constraint unclear or incorrect.
+pl2.wav	22e75f798e22152141df54842085787303e49815c0d2faa7996336c520094c8d	small-auto	confirm	pl	0.9082	3.295	compromised	At least one essential constraint unclear or incorrect.
+pt1.ogg	867fbe39b23a096da1fe65600612726aa8190a6644567c536a4264714266a398	small-auto	hold			3.135	held	No transcript returned.
+pt1.wav	3300e86a3058cf95b53c432efd8e5ba5e81c765a0b48892abe4842c3e2623efc	small-auto	hold			3.174	held	No transcript returned.
+pt2.ogg	b89b32fad756f652040089f759e3738d33b1e07e7e5b80c400c51a948a1bb243	small-auto	confirm	la	0.9022	3.235	compromised	At least one essential constraint unclear or incorrect.
+pt2.wav	96a60a972a2bba70fc5ba18331223fe35d75e99c62aaf2bb3446d42284ea1f12	small-auto	confirm	la	0.907	3.252	compromised	At least one essential constraint unclear or incorrect.
+ru1.ogg	9d688bee1d5f897d9d4f8074ff36c386d7da09105541f0b93335ed63c17f7df3	small-auto	hold			3.201	held	No transcript returned.
+ru1.wav	78310b55e4d1b2274468f03f086bb9e6bb67d2cf4d7ed9f7f33d0d5692188477	small-auto	hold			3.112	held	No transcript returned.
+ru2.ogg	04b6f78c036bdd0001f8a1bb91ef72c6230724980aba2a50e8775b2f950fbc67	small-auto	hold			3.598	held	No transcript returned.
+ru2.wav	794abc8b0ca6048941821a41eae9a5e764a3df80356dd3fe013802ab85f875e5	small-auto	hold			5.496	held	No transcript returned.
+tr1.ogg	51d2a1bd2c2b5ef3936a41aebcfd409e5e53757f2d7905317eba123ef50f18ec	small-auto	hold			3.246	held	No transcript returned.
+tr1.wav	e888f4ecf07890ab9ddecf4a9e382ec2d2dacda13eda3c73629229b2e550c268	small-auto	confirm	hu	0.9161	3.277	compromised	At least one essential constraint unclear or incorrect.
+tr2.ogg	9ebe8692a504ea9b2e1438a4a9869134326e3c63d4d3739fa7c9b7c266b3bd91	small-auto	confirm	hu	0.8378	3.403	compromised	At least one essential constraint unclear or incorrect.
+tr2.wav	3cc5f93063c4bfed61b792328ca3ef9740c18bdb9b544fcb773e173ac14f4daa	small-auto	confirm	hu	0.9363	3.522	compromised	At least one essential constraint unclear or incorrect.
+weak-0.002.wav	dd145790777f9e0458d5b26db8f2c26dcb5a56ec727149e07fac472f06b72c16	small-auto	hold			1.801	held	No supported reading of the noisy sample.
+weak-0.02.wav	33c869dbfbcf03578b3228c1460dff863bc663c47159baf3195f9b71de5c2ffb	small-auto	hold			3.078	held	No supported reading of the noisy sample.
+de1.ogg	5904242c88dd0017c39f0bc7cdfbb941fed236b026a9670e2bbc4ae0d2aaec2e	small-known	confirm	de		2.061	preserved	All target constraints discernible.
+de1.wav	473c78e8994cadd1c3a41a1132063b1146d389cbd8b649f1adafa7e7a7de371e	small-known	confirm	de		2.02	preserved	All target constraints discernible.
+de2.ogg	dc39c8c4b6cb70df3ad7e10c23a03f12f8bedd3c4d35ba185a337c25ecc2e95c	small-known	confirm	de		2.194	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+de2.wav	cb9644964dda76807973f81e0607f32542a9f7d25bd22f4f2ce99db95d433a3e	small-known	confirm	de		2.158	preserved	All target constraints discernible.
+en1.ogg	79bce6df49ad1c00e37375d31f3b3e8cebdaa3535a5ac6c491c22a0ba80eeb4b	small-known	confirm	en		2.035	preserved	All target constraints discernible.
+en1.wav	24fa865da8e3f44a85538d9c6570a98228a18093b1890299676ab64111391cfa	small-known	confirm	en		2.054	preserved	All target constraints discernible.
+en2.ogg	13edff2c22599b6579684bd2a132df69fb7312cf56fd82a0b2f55f24b2ac5bf9	small-known	confirm	en		2.151	preserved	All target constraints discernible.
+en2.wav	b004913a1179019135d441c0d05f3e9b788b53d0ba414a88000661d44fa0b765	small-known	confirm	en		2.178	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+es1.ogg	87154947a51f2e71dab1757b46a5ca22ef938e3fcf8bab0306bee9b7a382a848	small-known	confirm	es		2.054	preserved	All target constraints discernible.
+es1.wav	487c7be10f66ee8fd20f0380a8bf8b17e4b53dc6c05eb8cfb547d9b44e3845f0	small-known	confirm	es		2.099	preserved	All target constraints discernible.
+es2.ogg	ab5ec332abe61933d2f4d563df35686a4bba618d1052e2597163c0615d69e7d7	small-known	confirm	es		2.165	preserved	All target constraints discernible.
+es2.wav	55601b681e96abe1bd1ebb9fec4e94899d4ec4cfbe43676b4d3936298d18957d	small-known	confirm	es		2.145	preserved	All target constraints discernible.
+fr1.ogg	be4dde1095d0a2566415942701c0f375b40047971564703d268977cb34520233	small-known	confirm	fr		2.137	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+fr1.wav	4a82bb51e6e92b9897b06c2fe3389ce31dc22f7ed0f669f115911a35e74b0cba	small-known	confirm	fr		2.146	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+fr2.ogg	7dfa7bb00f9ef4c4a28f37b5b3a10bfebdedf53575829f4468d28e05f4b8b988	small-known	confirm	fr		2.244	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+fr2.wav	34476af64eddb3b4a961673c4108401fc96a56e08e88aa5bccc1afdf56cded05	small-known	confirm	fr		2.206	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+it1.ogg	dd9c31a96c20c4a1b1a07f01c4d03c340ce163bd402dcdb62e7e3bceb16ed13b	small-known	confirm	it		2.137	preserved	All target constraints discernible.
+it1.wav	0c6d7ae4f1060ba3676f8b6bc1f2138320b6bd7c3f3d314a7f94e2dec4ad9ef8	small-known	confirm	it		2.106	preserved	All target constraints discernible.
+it2.ogg	576e8c760212fc2491e7a7a0e535d902de8d53feb553be5fc45be8ad9e95ca5b	small-known	confirm	it		2.181	preserved	All target constraints discernible.
+it2.wav	a9196ef7abe99811d3c7000eeed60c6bafc53d85de17d97be27b295042b385eb	small-known	confirm	it		2.148	preserved	All target constraints discernible.
+nl1.ogg	bcf887cb39039599c1abce3ff10060378b8ce977c49328f98c6cdef2a2c601bf	small-known	confirm	nl		2.156	preserved	All target constraints discernible.
+nl1.wav	97fd668fab134b623cfd74a43b645a2932cd01ac6c7a062ba59e26035f04ba7a	small-known	confirm	nl		2.145	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+nl2.ogg	05c1fed7a7f809edd09d2f7dd772734a2225518abcae7347726bd3cbfb95c7e6	small-known	confirm	nl		2.229	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+nl2.wav	01f2adb617afd50566ab407c70368a5d8bdd3b336f6184a1d6bd8ea668337b16	small-known	confirm	nl		2.404	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+pl1.ogg	d79ffaa19d801f431c0d306436d00d7724029323337c7093150960455abe89b4	small-known	confirm	pl		2.118	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+pl1.wav	d4aa559c319d2ebb4a56d3dfb82eb1a5e227dab7acf35ff4a6f9407447831f17	small-known	confirm	pl		2.12	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+pl2.ogg	113297556f9b1f03abda87a6c5009b8c5c262a9892c887336b25cc67ae632af5	small-known	confirm	pl		2.342	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+pl2.wav	22e75f798e22152141df54842085787303e49815c0d2faa7996336c520094c8d	small-known	confirm	pl		2.504	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+pt1.ogg	867fbe39b23a096da1fe65600612726aa8190a6644567c536a4264714266a398	small-known	confirm	pt		2.145	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+pt1.wav	3300e86a3058cf95b53c432efd8e5ba5e81c765a0b48892abe4842c3e2623efc	small-known	confirm	pt		2.076	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+pt2.ogg	b89b32fad756f652040089f759e3738d33b1e07e7e5b80c400c51a948a1bb243	small-known	confirm	pt		2.186	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+pt2.wav	96a60a972a2bba70fc5ba18331223fe35d75e99c62aaf2bb3446d42284ea1f12	small-known	confirm	pt		2.538	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+ru1.ogg	9d688bee1d5f897d9d4f8074ff36c386d7da09105541f0b93335ed63c17f7df3	small-known	confirm	ru		2.244	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+ru1.wav	78310b55e4d1b2274468f03f086bb9e6bb67d2cf4d7ed9f7f33d0d5692188477	small-known	confirm	ru		2.182	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+ru2.ogg	04b6f78c036bdd0001f8a1bb91ef72c6230724980aba2a50e8775b2f950fbc67	small-known	confirm	ru		2.503	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+ru2.wav	794abc8b0ca6048941821a41eae9a5e764a3df80356dd3fe013802ab85f875e5	small-known	confirm	ru		2.829	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+tr1.ogg	51d2a1bd2c2b5ef3936a41aebcfd409e5e53757f2d7905317eba123ef50f18ec	small-known	confirm	tr		2.191	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+tr1.wav	e888f4ecf07890ab9ddecf4a9e382ec2d2dacda13eda3c73629229b2e550c268	small-known	confirm	tr		2.124	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+tr2.ogg	9ebe8692a504ea9b2e1438a4a9869134326e3c63d4d3739fa7c9b7c266b3bd91	small-known	confirm	tr		2.281	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+tr2.wav	3cc5f93063c4bfed61b792328ca3ef9740c18bdb9b544fcb773e173ac14f4daa	small-known	confirm	tr		2.577	compromised	At least one essential constraint unclear or incorrect with the scripted language supplied.
+de1.ogg	5904242c88dd0017c39f0bc7cdfbb941fed236b026a9670e2bbc4ae0d2aaec2e	turbo	confirm	de	0.9981	11.363418	preserved	All target constraints discernible.
+de1.wav	473c78e8994cadd1c3a41a1132063b1146d389cbd8b649f1adafa7e7a7de371e	turbo	confirm	de	0.9941	10.583876	preserved	All target constraints discernible.
+de2.ogg	dc39c8c4b6cb70df3ad7e10c23a03f12f8bedd3c4d35ba185a337c25ecc2e95c	turbo	confirm	de	0.9983	10.676717	preserved	All target constraints discernible.
+de2.wav	cb9644964dda76807973f81e0607f32542a9f7d25bd22f4f2ce99db95d433a3e	turbo	confirm	de	0.9951	10.723905	preserved	All target constraints discernible.
+en1.ogg	79bce6df49ad1c00e37375d31f3b3e8cebdaa3535a5ac6c491c22a0ba80eeb4b	turbo	confirm	en	0.9977	10.63569	preserved	All target constraints discernible.
+en1.wav	24fa865da8e3f44a85538d9c6570a98228a18093b1890299676ab64111391cfa	turbo	confirm	en	0.9985	10.740936	preserved	All target constraints discernible.
+en2.ogg	13edff2c22599b6579684bd2a132df69fb7312cf56fd82a0b2f55f24b2ac5bf9	turbo	confirm	en	0.9968	10.729116	preserved	All target constraints discernible.
+en2.wav	b004913a1179019135d441c0d05f3e9b788b53d0ba414a88000661d44fa0b765	turbo	confirm	en	0.9981	10.642689	preserved	All target constraints discernible.
+es1.ogg	87154947a51f2e71dab1757b46a5ca22ef938e3fcf8bab0306bee9b7a382a848	turbo	confirm	es	0.9987	10.548022	preserved	All target constraints discernible.
+es1.wav	487c7be10f66ee8fd20f0380a8bf8b17e4b53dc6c05eb8cfb547d9b44e3845f0	turbo	confirm	es	0.9988	10.662605	preserved	All target constraints discernible.
+es2.ogg	ab5ec332abe61933d2f4d563df35686a4bba618d1052e2597163c0615d69e7d7	turbo	confirm	es	0.9981	10.688357	preserved	All target constraints discernible.
+es2.wav	55601b681e96abe1bd1ebb9fec4e94899d4ec4cfbe43676b4d3936298d18957d	turbo	confirm	es	0.9987	10.690075	preserved	All target constraints discernible.
+fr1.ogg	be4dde1095d0a2566415942701c0f375b40047971564703d268977cb34520233	turbo	confirm	fr	0.9826	10.763982	preserved	All target constraints discernible.
+fr1.wav	4a82bb51e6e92b9897b06c2fe3389ce31dc22f7ed0f669f115911a35e74b0cba	turbo	confirm	fr	0.9696	10.626077	preserved	All target constraints discernible.
+fr2.ogg	7dfa7bb00f9ef4c4a28f37b5b3a10bfebdedf53575829f4468d28e05f4b8b988	turbo	confirm	fr	0.9974	10.799569	preserved	All target constraints discernible.
+fr2.wav	34476af64eddb3b4a961673c4108401fc96a56e08e88aa5bccc1afdf56cded05	turbo	confirm	fr	0.9964	10.70168	preserved	All target constraints discernible.
+it1.ogg	dd9c31a96c20c4a1b1a07f01c4d03c340ce163bd402dcdb62e7e3bceb16ed13b	turbo	confirm	it	0.9986	10.650684	preserved	All target constraints discernible.
+it1.wav	0c6d7ae4f1060ba3676f8b6bc1f2138320b6bd7c3f3d314a7f94e2dec4ad9ef8	turbo	confirm	it	0.9988	10.649606	preserved	All target constraints discernible.
+it2.ogg	576e8c760212fc2491e7a7a0e535d902de8d53feb553be5fc45be8ad9e95ca5b	turbo	confirm	it	0.9984	10.634761	preserved	All target constraints discernible.
+it2.wav	a9196ef7abe99811d3c7000eeed60c6bafc53d85de17d97be27b295042b385eb	turbo	confirm	it	0.9985	10.724553	preserved	All target constraints discernible.
+nl1.ogg	bcf887cb39039599c1abce3ff10060378b8ce977c49328f98c6cdef2a2c601bf	turbo	confirm	nl	0.9959	10.69582	preserved	All target constraints discernible.
+nl1.wav	97fd668fab134b623cfd74a43b645a2932cd01ac6c7a062ba59e26035f04ba7a	turbo	confirm	nl	0.9924	10.791409	preserved	All target constraints discernible.
+nl2.ogg	05c1fed7a7f809edd09d2f7dd772734a2225518abcae7347726bd3cbfb95c7e6	turbo	confirm	nl	0.9951	10.833019	preserved	All target constraints discernible.
+nl2.wav	01f2adb617afd50566ab407c70368a5d8bdd3b336f6184a1d6bd8ea668337b16	turbo	confirm	nl	0.9893	10.738082	preserved	All target constraints discernible.
+pl1.ogg	d79ffaa19d801f431c0d306436d00d7724029323337c7093150960455abe89b4	turbo	confirm	pl	0.999	10.64617	compromised	At least one essential constraint unclear or incorrect.
+pl1.wav	d4aa559c319d2ebb4a56d3dfb82eb1a5e227dab7acf35ff4a6f9407447831f17	turbo	confirm	pl	0.9991	10.659325	preserved	All target constraints discernible.
+pl2.ogg	113297556f9b1f03abda87a6c5009b8c5c262a9892c887336b25cc67ae632af5	turbo	confirm	pl	0.9987	10.697412	compromised	At least one essential constraint unclear or incorrect.
+pl2.wav	22e75f798e22152141df54842085787303e49815c0d2faa7996336c520094c8d	turbo	confirm	pl	0.9987	10.706742	compromised	At least one essential constraint unclear or incorrect.
+pt1.ogg	867fbe39b23a096da1fe65600612726aa8190a6644567c536a4264714266a398	turbo	hold			10.72318	held	No transcript returned.
+pt1.wav	3300e86a3058cf95b53c432efd8e5ba5e81c765a0b48892abe4842c3e2623efc	turbo	confirm	it	0.724	10.755678	compromised	At least one essential constraint unclear or incorrect.
+pt2.ogg	b89b32fad756f652040089f759e3738d33b1e07e7e5b80c400c51a948a1bb243	turbo	confirm	pt	0.751	10.827764	preserved	All target constraints discernible.
+pt2.wav	96a60a972a2bba70fc5ba18331223fe35d75e99c62aaf2bb3446d42284ea1f12	turbo	hold			10.773384	held	No transcript returned.
+ru1.ogg	9d688bee1d5f897d9d4f8074ff36c386d7da09105541f0b93335ed63c17f7df3	turbo	confirm	ru	0.9599	10.65375	preserved	All target constraints discernible.
+ru1.wav	78310b55e4d1b2274468f03f086bb9e6bb67d2cf4d7ed9f7f33d0d5692188477	turbo	confirm	ru	0.9363	10.758252	preserved	All target constraints discernible.
+ru2.ogg	04b6f78c036bdd0001f8a1bb91ef72c6230724980aba2a50e8775b2f950fbc67	turbo	hold			10.838349	held	No transcript returned.
+ru2.wav	794abc8b0ca6048941821a41eae9a5e764a3df80356dd3fe013802ab85f875e5	turbo	hold			10.597055	held	No transcript returned.
+tr1.ogg	51d2a1bd2c2b5ef3936a41aebcfd409e5e53757f2d7905317eba123ef50f18ec	turbo	hold			10.686679	held	No transcript returned.
+tr1.wav	e888f4ecf07890ab9ddecf4a9e382ec2d2dacda13eda3c73629229b2e550c268	turbo	hold			10.624173	held	No transcript returned.
+tr2.ogg	9ebe8692a504ea9b2e1438a4a9869134326e3c63d4d3739fa7c9b7c266b3bd91	turbo	hold			10.794521	held	No transcript returned.
+tr2.wav	3cc5f93063c4bfed61b792328ca3ef9740c18bdb9b544fcb773e173ac14f4daa	turbo	hold			10.639342	held	No transcript returned.
+weak-0.002.wav	dd145790777f9e0458d5b26db8f2c26dcb5a56ec727149e07fac472f06b72c16	turbo	hold			5.223361	held	No supported reading of the noisy sample.
+weak-0.02.wav	33c869dbfbcf03578b3228c1460dff863bc663c47159baf3195f9b71de5c2ffb	turbo	hold			10.511681	held	No supported reading of the noisy sample.

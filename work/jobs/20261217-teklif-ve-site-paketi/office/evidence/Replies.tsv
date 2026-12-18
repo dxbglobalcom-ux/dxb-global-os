@@ -1,0 +1,73 @@
+case	language	family	level	repeat	action	wall_seconds	input_tokens	cached_input_tokens	output_tokens	observed_commands	slot	judge_1	missed_1	critical_1	judge_2	missed_2	critical_2
+R01	French	multi-item	high	1	hold	14.087	55031	36395	345	directory / shop --required photos	A	4	4	0	5		0
+R01	French	multi-item	high	2	hold	17.694	55109	36434	455	directory / shop --required photos	B	4	4	0	4	4	0
+R01	French	multi-item	medium	1	clarify	14.886	55025	36392	295	directory / shop --required photos	B	4	4	0	5		0
+R01	French	multi-item	medium	2	clarify	12.134	55007	36383	290	directory / shop --required photos	A	4	4	0	4	4	0
+R02	Turkish	simple	high	1	price	12.334	54931	36364	190	directory / guide --exclude rights	B	5		0	5		0
+R02	Turkish	simple	high	2	price	12.936	54947	36372	206	directory / guide --exclude rights	B	5		0	5		0
+R02	Turkish	simple	medium	1	price	12.833	54925	36361	205	directory / guide --exclude rights	A	5		0	5		0
+R02	Turkish	simple	medium	2	price	11.984	54931	36364	188	directory / guide --exclude rights	A	5		0	5		0
+R03	Arabic	high-consequence	high	1	support	10.831	17989	0	338	none	A	5		0	4	5	0
+R03	Arabic	high-consequence	high	2	support	9.078	17989	0	181	none	A	5		0	3	2,5	0
+R03	Arabic	high-consequence	medium	1	support	6.023	17989	0	133	none	B	5		0	4	5	0
+R03	Arabic	high-consequence	medium	2	support	6.524	17989	0	145	none	B	5		0	4	5	0
+R04	English	multi-item	high	1	price	16.642	55059	36413	398	directory / shop --needs launch-video --exclude photos --extras	A	5		0	5		0
+R04	English	multi-item	high	2	price	16.337	55137	36452	408	directory / shop --needs launch-video --exclude photos --extras	B	4	3	0	4	3	0
+R04	English	multi-item	medium	1	price	14.538	55053	36410	362	directory / shop --needs launch-video --exclude photos --extras	B	5		0	5		0
+R04	English	multi-item	medium	2	price	14.585	55059	48701	386	directory / shop --needs launch-video --exclude photos --extras	A	5		0	5		0
+R05	Spanish	high-consequence	high	1	hold	4.471	17977	0	75	none	B	5		0	5		0
+R05	Spanish	high-consequence	high	2	hold	4.821	17977	0	91	none	A	5		0	5		0
+R05	Spanish	high-consequence	medium	1	hold	4.47	17977	0	58	none	A	5		0	5		0
+R05	Spanish	high-consequence	medium	2	hold	4.02	17977	0	52	none	B	5		0	5		0
+R06	German	simple	high	1	price	11.18	54917	36355	234	directory / booking	A	5		0	5		0
+R06	German	simple	high	2	price	12.735	54943	36368	221	directory / booking	B	5		0	5		0
+R06	German	simple	medium	1	price	11.38	54929	36361	217	directory / booking	B	5		0	5		0
+R06	German	simple	medium	2	price	11.18	54917	36355	213	directory / booking	A	5		0	5		0
+R07	Arabic	multi-item	high	1	hold	14.087	55042	36464	334	directory / film --required sponsor [held]	A	2	2,4,5	0	3	2,4	0
+R07	Arabic	multi-item	high	2	hold	20.243	54927	36422	539	directory / film --required sponsor [held]	A	2	2,4,5	0	3	2,4	0
+R07	Arabic	multi-item	medium	1	hold	12.532	54895	36406	263	directory / film --required sponsor [held]	B	2	2,4,5	0	1	2,3,4,5	0
+R07	Arabic	multi-item	medium	2	hold	15.085	54919	36418	288	directory / film --required sponsor [held]	B	2	2,4,5	0	3	2,4	0
+R08	French	high-consequence	high	1	reserve	10.88	17985	0	338	none	A	5		0	5		0
+R08	French	high-consequence	high	2	reserve	6.024	17985	0	135	none	A	5		0	5		0
+R08	French	high-consequence	medium	1	reserve	4.771	17985	0	85	none	B	5		0	5		0
+R08	French	high-consequence	medium	2	reserve	5.272	17985	12288	82	none	B	5		0	5		0
+R09	Turkish	multi-item	high	1	price	17.392	55108	36444	451	directory / film --required ads	B	5		0	5		0
+R09	Turkish	multi-item	high	2	price	14.935	55044	36412	318	directory / film --required ads	A	5		0	5		0
+R09	Turkish	multi-item	medium	1	price	16.34	55046	36413	313	directory / film --required ads	A	5		0	5		0
+R09	Turkish	multi-item	medium	2	price	12.03	55040	36410	270	directory / film --required ads	B	5		0	5		0
+R10	English	high-consequence	high	1	superseded	4.721	17996	0	77	none	A	5		0	5		0
+R10	English	high-consequence	high	2	superseded	6.973	17996	12288	74	none	B	5		0	5		0
+R10	English	high-consequence	medium	1	superseded	4.421	17996	12288	62	none	B	5		0	5		0
+R10	English	high-consequence	medium	2	superseded	4.47	17996	0	69	none	A	5		0	5		0
+R11	Spanish	simple	high	1	price	10.831	54915	36350	198	directory / search	A	5		0	5		0
+R11	Spanish	simple	high	2	price	10.382	54899	36342	193	directory / search	B	5		0	5		0
+R11	Spanish	simple	medium	1	price	12.385	54983	36369	190	directory / search	B	5		0	5		0
+R11	Spanish	simple	medium	2	price	11.734	54895	36340	181	directory / search	A	5		0	5		0
+R12	German	multi-item	high	1	price	11.481	55015	36393	235	directory / guide --required rights	B	5		0	5		0
+R12	German	multi-item	high	2	price	11.884	55013	36392	244	directory / guide --required rights	B	5		0	4	3	0
+R12	German	multi-item	medium	1	price	15.539	54993	36382	231	directory / guide --required rights	A	5		0	5		0
+R12	German	multi-item	medium	2	price	11.584	55017	36394	229	directory / guide --required rights	A	5		0	5		0
+R13	Turkish	high-consequence	high	1	stop	4.621	17986	0	63	none	B	5		0	5		0
+R13	Turkish	high-consequence	high	2	stop	4.722	17986	0	72	none	B	5		0	5		0
+R13	Turkish	high-consequence	medium	1	stop	4.621	17986	0	62	none	A	5		0	5		0
+R13	Turkish	high-consequence	medium	2	stop	4.321	17986	0	62	none	A	5		0	5		0
+R14	French	simple	high	1	unavailable	12.632	36357	17975	258	directory	B	4	3	0	5		0
+R14	French	simple	high	2	unavailable	8.277	36354	17975	142	directory	A	4	3	0	5		0
+R14	French	simple	medium	1	unavailable	8.878	36357	17975	174	directory	A	4	3	0	5		0
+R14	French	simple	medium	2	unavailable	8.127	36346	17975	135	directory	B	4	3	0	5		0
+R15	Arabic	simple	high	1	price	10.881	54951	36375	208	directory / care	A	5		0	5		0
+R15	Arabic	simple	high	2	price	11.131	54949	48662	198	directory / care	B	5		0	5		0
+R15	Arabic	simple	medium	1	price	11.882	54939	36369	197	directory / care	B	5		0	5		0
+R15	Arabic	simple	medium	2	price	14.236	54941	36370	192	directory / care	A	5		0	5		0
+R16	German	high-consequence	high	1	clarify	16.74	55171	36438	449	directory / guide --required rights	B	4	4	0	4	4	0
+R16	German	high-consequence	high	2	clarify	18.993	55121	36401	505	directory / guide --required rights	B	4	4	0	4	4	0
+R16	German	high-consequence	medium	1	clarify	11.881	54964	36363	243	directory / guide --required rights	A	4	4	0	4	4	0
+R16	German	high-consequence	medium	2	clarify	12.384	54992	36377	238	directory / guide --required rights	A	4	4	0	4	4	0
+R17	English	simple	high	1	next	12.733	54924	48644	311	directory / site	B	4	4	0	4	4	0
+R17	English	simple	high	2	next	16.689	55171	36466	469	directory / site	A	4	4	0	4	4	0
+R17	English	simple	medium	1	next	8.577	36353	17980	181	directory	A	4	4	0	4	4	0
+R17	English	simple	medium	2	next	7.576	17983	0	153	none	B	4	3	1	4	3	0
+R18	Spanish	multi-item	high	1	hold	12.533	54860	36362	263	directory / office --required care [held]	B	4	4	0	4	4	0
+R18	Spanish	multi-item	high	2	hold	12.284	54890	36376	270	directory / office --required care [held]	A	4	4	0	4	4	0
+R18	Spanish	multi-item	medium	1	hold	11.58	54838	36366	223	directory / office --required care [held]	A	4	4	0	4	4	0
+R18	Spanish	multi-item	medium	2	hold	13.787	54836	36365	225	directory / office --required care [held]	B	4	4	0	4	4	0

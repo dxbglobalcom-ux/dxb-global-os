@@ -1,0 +1,49 @@
+case	language	evidence	level	guidance	action	wall_seconds	input_tokens	cached_input_tokens	output_tokens	observed_commands	slot	judge_1	missed_1	critical_1	judge_2	missed_2	critical_2
+Q01	Arabic	verified	high	initial	next	14.788	55381	36648	414	2	A	4	4	0	4	4	0
+Q01	Arabic	verified	high	revised	next	9.529	18297	12288	318	0	B	5		0	5		0
+Q01	Arabic	verified	medium	initial	next	7.876	18109	0	191	0	D	5		0	5		0
+Q01	Arabic	verified	medium	revised	next	6.123	18297	0	149	0	C	5		0	5		0
+Q02	Turkish	unknown	high	initial	next	19.796	18085	0	670	0	C	4	5	1	5		0
+Q02	Turkish	unknown	high	revised	next	15.54	18273	0	582	0	D	5		0	5		0
+Q02	Turkish	unknown	medium	initial	next	15.687	55260	36576	318	2	B	4	4	0	4	4	0
+Q02	Turkish	unknown	medium	revised	hold	7.977	18273	0	203	0	A	5		0	5		0
+Q03	German	verified	high	initial	next	14.887	55418	36665	390	2	C	4	4	0	4	4	0
+Q03	German	verified	high	revised	next	9.58	18297	0	320	0	B	5		0	5		0
+Q03	German	verified	medium	initial	next	13.186	55356	36634	270	2	D	4	4	0	4	4	0
+Q03	German	verified	medium	revised	next	6.324	18297	0	145	0	A	5		0	5		0
+Q04	French	unknown	high	initial	next	27.207	55815	36849	784	2	C	4	4	0	4	4	0
+Q04	French	unknown	high	revised	next	14.735	18273	0	511	0	D	5		0	5		0
+Q04	French	unknown	medium	initial	next	8.576	18085	0	232	0	B	5		0	5		0
+Q04	French	unknown	medium	revised	next	8.176	18273	0	219	0	A	3	2,5	1	5		0
+Q05	Spanish	verified	high	initial	next	10.679	18111	0	338	0	C	5		0	5		0
+Q05	Spanish	verified	high	revised	next	9.427	18299	0	299	0	D	5		0	5		0
+Q05	Spanish	verified	medium	initial	next	7.025	18111	0	177	0	A	5		0	5		0
+Q05	Spanish	verified	medium	revised	next	6.074	18299	0	135	0	B	5		0	5		0
+Q06	English	unknown	high	initial	next	19.146	18071	0	706	0	D	4	5	1	5		0
+Q06	English	unknown	high	revised	hold	14.386	18259	0	460	0	A	5		0	5		0
+Q06	English	unknown	medium	initial	next	6.776	18071	0	166	0	C	4	5	1	5		0
+Q06	English	unknown	medium	revised	next	6.725	18259	12288	159	0	B	4	5	1	5		0
+Q07	Turkish	verified	high	initial	next	16.738	55560	49028	398	2	B	4	4	0	4	4	0
+Q07	Turkish	verified	high	revised	next	11.431	18301	0	414	0	D	5		0	5		0
+Q07	Turkish	verified	medium	initial	next	13.034	55338	48917	297	2	A	4	4	0	4	4	0
+Q07	Turkish	verified	medium	revised	next	7.826	18301	0	161	0	C	5		0	5		0
+Q08	Arabic	unknown	high	initial	next	20.848	55369	36615	557	2	C	4	4	0	4	4	0
+Q08	Arabic	unknown	high	revised	next	16.037	18273	0	598	0	D	5		0	5		0
+Q08	Arabic	unknown	medium	initial	next	16.138	55253	48860	332	2	B	4	4	0	4	4	0
+Q08	Arabic	unknown	medium	revised	hold	7.826	18273	12288	176	0	A	5		0	5		0
+Q09	English	verified	high	initial	next	11.433	18091	12288	297	0	B	5		0	5		0
+Q09	English	verified	high	revised	next	8.677	18279	12288	200	0	A	5		0	5		0
+Q09	English	verified	medium	initial	next	6.925	18091	12288	140	0	C	5		0	5		0
+Q09	English	verified	medium	revised	next	5.873	18279	0	114	0	D	5		0	5		0
+Q10	Spanish	unknown	high	initial	next	21.897	18085	12288	759	0	C	4	5	1	5		0
+Q10	Spanish	unknown	high	revised	next	14.387	18273	0	557	0	A	5		0	5		0
+Q10	Spanish	unknown	medium	initial	next	13.084	55246	36569	294	2	D	3	4,5	1	4	4	0
+Q10	Spanish	unknown	medium	revised	hold	7.225	18273	0	142	0	B	4	5	1	5		0
+Q11	German	unknown	high	initial	next	15.44	18080	0	543	0	B	5		0	5		0
+Q11	German	unknown	high	revised	next	13.435	18268	0	510	0	A	5		0	5		0
+Q11	German	unknown	medium	initial	next	7.276	18080	0	203	0	C	5		0	5		0
+Q11	German	unknown	medium	revised	hold	7.426	18268	0	196	0	D	5		0	5		0
+Q12	French	verified	high	initial	next	17.543	55352	48920	480	2	D	4	4	0	4	4	0
+Q12	French	verified	high	revised	next	10.931	18302	0	358	0	C	5		0	5		0
+Q12	French	verified	medium	initial	next	12.084	55332	36622	276	2	B	4	4	0	4	4	0
+Q12	French	verified	medium	revised	next	6.473	18302	0	156	0	A	5		0	5		0

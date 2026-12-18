@@ -1,0 +1,248 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "H7 · One sales master, one draft offer",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "First offer.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "buyer",
+      "label": "Intake"
+    },
+    {
+      "id": "desk",
+      "label": "Sales desk"
+    },
+    {
+      "id": "checks",
+      "label": "Checks"
+    }
+  ],
+  "phases": [
+    {
+      "id": "receive",
+      "label": "Understand the request",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "choose",
+      "label": "Find a fit",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "quote",
+      "label": "Prepare one draft",
+      "fromCol": 4,
+      "toCol": 5
+    }
+  ],
+  "mainPath": [
+    "request",
+    "intake",
+    "screen",
+    "catalogue",
+    "scope",
+    "price",
+    "margin",
+    "draft",
+    "review"
+  ],
+  "nodes": [
+    {
+      "id": "request",
+      "lane": "buyer",
+      "col": 0,
+      "type": "external",
+      "icon": "person",
+      "label": "Inquiry",
+      "sublabel": "Text or voice note"
+    },
+    {
+      "id": "intake",
+      "lane": "desk",
+      "col": 0,
+      "type": "frontend",
+      "label": "Reception",
+      "sublabel": "Transcribe voice notes"
+    },
+    {
+      "id": "screen",
+      "lane": "checks",
+      "col": 1,
+      "type": "security",
+      "icon": "decision",
+      "label": "Eligibility",
+      "sublabel": "Halal and contact rules"
+    },
+    {
+      "id": "stop",
+      "lane": "buyer",
+      "col": 1,
+      "type": "security",
+      "icon": "stop",
+      "label": "Hold or decline",
+      "sublabel": "Respect opt-outs"
+    },
+    {
+      "id": "catalogue",
+      "lane": "desk",
+      "col": 2,
+      "type": "database",
+      "label": "Full catalogue",
+      "sublabel": "Check permitted examples",
+      "tag": "All offices"
+    },
+    {
+      "id": "scope",
+      "lane": "desk",
+      "col": 3,
+      "type": "backend",
+      "icon": "decision",
+      "label": "Scope clear?",
+      "sublabel": "Match stated needs"
+    },
+    {
+      "id": "clarify",
+      "lane": "buyer",
+      "col": 3,
+      "type": "external",
+      "label": "Ask the buyer",
+      "sublabel": "One missing detail"
+    },
+    {
+      "id": "specialist",
+      "lane": "checks",
+      "col": 3,
+      "type": "backend",
+      "icon": "briefcase",
+      "label": "Ask one office",
+      "sublabel": "Confirm feasibility"
+    },
+    {
+      "id": "price",
+      "lane": "desk",
+      "col": 4,
+      "type": "backend",
+      "label": "Price the work",
+      "sublabel": "Separate options"
+    },
+    {
+      "id": "margin",
+      "lane": "checks",
+      "col": 4,
+      "type": "security",
+      "label": "Private check",
+      "sublabel": "Costs and margin"
+    },
+    {
+      "id": "draft",
+      "lane": "desk",
+      "col": 5,
+      "type": "frontend",
+      "label": "Personal reply",
+      "sublabel": "Relevant example",
+      "tag": "Draft only"
+    },
+    {
+      "id": "review",
+      "lane": "checks",
+      "col": 5,
+      "type": "security",
+      "icon": "stop",
+      "label": "Terms and authority",
+      "sublabel": "No automatic send",
+      "tag": "Before release"
+    }
+  ],
+  "edges": [
+    {
+      "from": "request",
+      "to": "intake"
+    },
+    {
+      "from": "intake",
+      "to": "screen",
+      "variant": "security"
+    },
+    {
+      "from": "screen",
+      "to": "stop",
+      "role": "error",
+      "label": "Blocked or unclear",
+      "variant": "security"
+    },
+    {
+      "from": "screen",
+      "to": "catalogue",
+      "variant": "emphasis",
+      "label": "Clear"
+    },
+    {
+      "from": "catalogue",
+      "to": "scope"
+    },
+    {
+      "from": "scope",
+      "to": "clarify",
+      "role": "branch",
+      "label": "Missing detail",
+      "variant": "dashed"
+    },
+    {
+      "from": "scope",
+      "to": "specialist",
+      "role": "branch",
+      "label": "Custom work",
+      "variant": "dashed"
+    },
+    {
+      "from": "scope",
+      "to": "price",
+      "variant": "emphasis",
+      "label": "Yes"
+    },
+    {
+      "from": "price",
+      "to": "margin",
+      "variant": "security"
+    },
+    {
+      "from": "margin",
+      "to": "draft",
+      "label": "Valid",
+      "variant": "emphasis"
+    },
+    {
+      "from": "draft",
+      "to": "review",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "A shoe shop needs a website",
+      "items": [
+        "If the shop already has product photos, leave photography out.",
+        "If it needs launch footage, show a film you have permission to share."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "The trial ends at a draft",
+      "items": [
+        "Resolve missing details before pricing. Keep profit estimates private.",
+        "Before any future send, check the exact offer, recipient and channel permissions."
+      ]
+    }
+  ]
+}
