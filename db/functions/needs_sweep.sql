@@ -1,14 +1,16 @@
--- A missing tool holds only unfinished work between runs. A need wait
--- ends when every need is met or no part is open. Resume a ruling wait
--- on the same terms once he has allowed every question of the job. A
--- choice or approval needs an answer to the latest question, even a no.
+-- One transition or a single atomic return/closure per invocation. Every
+-- candidate is checked again after acquiring the job. Never wait for an
+-- ingress source or an ask while holding the job.
 create or replace function os.needs_sweep() returns table (answer pg_catalog.text, job pg_catalog.uuid)
   language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $door$
 declare
-  service   pg_catalog.uuid;
+  service pg_catalog.uuid;
   candidate pg_catalog.uuid;
-  resume    pg_catalog.bool;
+  item pg_catalog.record;
+  decision pg_catalog.text;
+  resume pg_catalog.bool;
+  progressed pg_catalog.bool;
 begin
   if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
     raise exception 'os.needs_sweep: law.read_committed: use a read committed transaction' using errcode = 'OS001';
@@ -17,23 +19,71 @@ begin
   if service is null then
     raise exception 'os.needs_sweep: the session has no principal' using errcode = 'insufficient_privilege';
   end if;
-
   answer := 'nothing';
-  -- Resume an answered wait when no need holds the work. For routed and working jobs we want the opposite.
+
+  -- A busy stale head must not hide a later eligible one. A missing
+  -- receipt in itself is never evidence of a failed or stale sending.
+  for item in select a.job_id, a.request_id from os.fn_action_stale() a loop
+    perform j.id from os.jobs j where j.id = item.job_id for no key update skip locked;
+    if not found then
+      answer := 'again';
+      continue;
+    end if;
+    decision := os.fn_action_recheck(item.request_id, service, true);
+    if decision = 'void' then
+      answer := 'again';
+      job := item.job_id;
+      return next;
+      return;
+    elsif decision = 'busy' then
+      answer := 'again';
+    end if;
+  end loop;
+
+  -- Resolve the matching part independently of the job wait. Reopen
+  -- a rejected final before measuring whether equipment is needed again.
+  for candidate in
+    select distinct j.id from os.jobs j join (
+      select p.job_id from os.parts p where p.status = 'waiting' and p.request_id is not null
+        and os.fn_action_status(p.request_id) in ('rejected', 'void', 'not_sent', 'sent')
+      union all
+      select p.job_id from os.parts p join os.events e on e.id = p.status_event_id
+        join os.action_requests q on q.run_id = e.run_id
+       where p.rule = 'delivery.final' and p.status = 'done' and q.purpose = 'final'
+         and os.fn_action_status(q.id) in ('rejected', 'void', 'not_sent')
+      union all
+      select c.job_id from os.job_corrections c where not exists (
+        select 1 from os.correction_returns k where k.correction_id = c.id
+      )
+    ) m on m.job_id = j.id where j.status in ('working', 'waiting')
+  loop
+    perform j.id from os.jobs j where j.id = candidate for no key update skip locked;
+    if not found then
+      answer := 'again';
+      continue;
+    end if;
+    begin
+      perform p.id from os.parts p where p.job_id = candidate order by p.id for no key update nowait;
+      progressed := os.fn_return_parts(candidate, service);
+    exception when lock_not_available then
+      answer := 'again';
+      continue;
+    end;
+    if progressed then
+      notify os_wake;
+      answer := 'again';
+      job := candidate;
+      return next;
+      return;
+    end if;
+  end loop;
+
+  -- The wide pass computes missing tools once, not once per job.
   for candidate in
     select j.id from os.jobs j
-     where j.status in ('received', 'routed', 'working', 'waiting')
-       and (j.status = 'routed' or (j.status = 'waiting' and
-            (j.waits_on = 'need' or (j.waits_on = 'ruling' and (
-              select pg_catalog.bool_and(a.allowed is true)
-                from os.screenings s left join os.screening_answers a on a.screening_id = s.id
-               where s.job_id = j.id and s.answer = 'asked'
-            )) or (j.waits_on in ('choice', 'approval') and (
-              select exists (select 1 from os.choices c where c.ask_id = q.id)
-                  or exists (select 1 from os.approvals a where a.ask_id = q.id)
-                from os.asks q where q.job_id = j.id and q.kind = j.waits_on
-               order by q.number desc limit 1
-            )))) or
+     where j.status in ('routed', 'working', 'waiting')
+       and (j.status = 'routed' or
+            (j.status = 'waiting' and os.fn_wait_answered(j.id, j.waits_on)) or
             (j.status = 'working' and not exists (
               select 1 from os.runs r where r.job_id = j.id and r.ended_at is null
             )))
@@ -49,33 +99,20 @@ begin
       answer := 'again';
       continue;
     end if;
-
-    -- Recheck the wait, allowances, runs, grants and parts after taking the job.
     select j.status = 'waiting' into resume from os.jobs j
-     where j.id = candidate
-       and (j.status = 'routed' or (j.status = 'waiting' and
-            (j.waits_on = 'need' or (j.waits_on = 'ruling' and (
-              select pg_catalog.bool_and(a.allowed is true)
-                from os.screenings s left join os.screening_answers a on a.screening_id = s.id
-               where s.job_id = j.id and s.answer = 'asked'
-            )) or (j.waits_on in ('choice', 'approval') and (
-              select exists (select 1 from os.choices c where c.ask_id = q.id)
-                  or exists (select 1 from os.approvals a where a.ask_id = q.id)
-                from os.asks q where q.job_id = j.id and q.kind = j.waits_on
-               order by q.number desc limit 1
-            )))) or
-            (j.status = 'working' and not exists (
-              select 1 from os.runs r where r.job_id = j.id and r.ended_at is null
-            )))
+     where j.id = candidate and
+       (j.status = 'routed' or
+        (j.status = 'waiting' and os.fn_wait_answered(j.id, j.waits_on)) or
+        (j.status = 'working' and not exists (
+          select 1 from os.runs r where r.job_id = j.id and r.ended_at is null
+        )))
        and (j.status = 'waiting') = (
          j.book_id is null or j.book_id not in (select n.book from os.fn_needs_unmet(null) n)
          or not exists (
            select 1 from os.parts p where p.job_id = j.id and p.status in ('waiting', 'ready', 'working', 'blocked')
          )
        );
-    if not found then
-      continue;
-    end if;
+    if not found then continue; end if;
     if resume then
       perform os.job_transition(candidate, 'working', service, null, null);
       answer := 'resumed';
@@ -84,11 +121,34 @@ begin
       answer := 'waits';
     end if;
     job := candidate;
-    exit;
+    return next;
+    return;
+  end loop;
+
+  -- Settlement also runs after restart, without requiring a tool change,
+  -- a fresh notification, a waiting job or a live executor.
+  for candidate in
+    select j.id from os.jobs j join os.job_completion_terms t on t.job_id = j.id
+     where j.status = 'working' and t.profile_id is not null
+       and not exists (select 1 from os.parts p where p.job_id = j.id
+                         and (p.status not in ('done', 'failed') or (p.mandatory and p.status <> 'done')))
+       and not exists (select 1 from os.runs r where r.job_id = j.id and r.ended_at is null)
+       and not os.fn_reply_pending(j.id)
+  loop
+    perform j.id from os.jobs j where j.id = candidate for no key update skip locked;
+    if not found then
+      answer := 'again';
+      continue;
+    end if;
+    if os.fn_job_complete(candidate, service) then
+      answer := 'again';
+      job := candidate;
+      exit;
+    end if;
   end loop;
   return next;
 end
 $door$;
 revoke all on function os.needs_sweep() from public;
 grant execute on function os.needs_sweep() to os_engine;
-comment on function os.needs_sweep() is 'door: pause work missing a tool or, when no need holds it, resume a need wait or one resolved by its answer';
+comment on function os.needs_sweep() is 'door: resolve job and delivery waits, return corrections and close only with proof';

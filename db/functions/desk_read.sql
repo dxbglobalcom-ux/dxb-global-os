@@ -7,11 +7,12 @@ create or replace function os.desk_read(run pg_catalog.uuid, budget pg_catalog.i
   part pg_catalog.uuid, headline pg_catalog.text, body pg_catalog.text, whole pg_catalog.bool,
   place pg_catalog.text, why pg_catalog.text, outcome pg_catalog.text, stands pg_catalog.bool,
   latest pg_catalog.int4, ended pg_catalog.bool, left_out pg_catalog.int4, desk_at pg_catalog.int4,
-  artifact pg_catalog.int4)
+  artifact pg_catalog.int4, slice_key pg_catalog.uuid)
   language plpgsql security definer set search_path = pg_catalog, pg_temp
   set plan_cache_mode = force_custom_plan
 as $door$
 declare
+  mark pg_catalog.int8;
   service pg_catalog.uuid;
   opener pg_catalog.uuid;
   parent pg_catalog.uuid;
@@ -63,7 +64,11 @@ begin
     from os.jobs j join os.runs r on r.job_id = j.id
     join os.parts p on p.job_id = j.id and p.id = r.part_id
    where j.id = parent and r.id = desk_read.run;
-  select coalesce(pg_catalog.max(e.number), 0) into desk_read.desk_at from os.desk_entries e where e.job_id = parent;
+  -- Keep the exact slice handed to this run, including its omission notices.
+  slice_key := pg_catalog.gen_random_uuid();
+  select coalesce((select pg_catalog.max(e.number) from os.desk_entries e where e.job_id = parent), 0),
+         coalesce((select pg_catalog.max(e.id) from os.events e where e.job_id = parent), 0)
+    into desk_read.desk_at, mark;
   select e.number into instructions from os.desk_entries e
    where e.job_id = parent and e.part_id = child and e.kind = 'spec' order by e.number desc limit 1;
 
@@ -256,16 +261,16 @@ begin
       return query select item.label, null::pg_catalog.int4, null::pg_catalog.int4, null::pg_catalog.text,
                           null::pg_catalog.uuid, null::pg_catalog.text, null::pg_catalog.text, null::pg_catalog.bool,
                           null::pg_catalog.text, null::pg_catalog.text, null::pg_catalog.text, null::pg_catalog.bool,
-                          null::pg_catalog.int4, null::pg_catalog.bool, omitted_here, desk_read.desk_at, null::pg_catalog.int4;
+                          null::pg_catalog.int4, null::pg_catalog.bool, omitted_here, desk_read.desk_at, null::pg_catalog.int4, desk_read.slice_key;
       omitted := omitted + omitted_here;
       notices := notices + 1;
       omitted_here := 0;
     end if;
   end loop;
 
-  insert into os.desk_reads (job_id, part_id, run_id, what, desk_at, entries, characters, budget, left_out, read_at)
+  insert into os.desk_reads (job_id, part_id, run_id, what, desk_at, entries, characters, budget, left_out, read_at, slice_key, event_at)
   values (parent, child, desk_read.run, 'slice', desk_read.desk_at, handed, used + 80 * notices,
-          desk_read.budget, omitted, pg_catalog.clock_timestamp());
+          desk_read.budget, omitted, pg_catalog.clock_timestamp(), desk_read.slice_key, mark);
 end
 $door$;
 revoke all on function os.desk_read(pg_catalog.uuid, pg_catalog.int4) from public;

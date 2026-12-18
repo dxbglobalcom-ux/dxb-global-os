@@ -11,6 +11,7 @@ declare
   acting  pg_catalog.uuid;
   original pg_catalog.record;
   target   pg_catalog.record;
+  compared pg_catalog.bool;
   answer   pg_catalog.text := case when artifact_check.passed then 'passed' else 'failed' end;
 begin
   if artifact_check.run is null or artifact_check.artifact is null or artifact_check.passed is null or
@@ -60,11 +61,13 @@ begin
     select 1 from os.parts p join os.runs r on r.part_id = p.id
      where p.id = child and r.id = artifact_check.run and r.agent_id is not null
        and p.kind in ('check', 'walk') and p.rule is distinct from 'halal.screen'
+       and p.rule is distinct from 'delivery.screen'
   ) then
     raise exception 'os.artifact_check: check.not_a_checker: an agent must check the work' using errcode = 'OS001';
   end if;
 
-  select v.name, v.in_force into target from os.fn_artifacts(parent) v where v.number = artifact_check.artifact;
+  select v.name, v.in_force, v.hash, v.part into target
+    from os.fn_artifacts(parent) v where v.number = artifact_check.artifact;
   if not found then
     raise exception 'os.artifact_check: artifact.no_such: this job has no such version' using errcode = 'OS001';
   end if;
@@ -75,6 +78,26 @@ begin
     select 1 from os.artifacts v where v.job_id = parent and v.name = target.name and v.made_by = acting
   ) then
     raise exception 'os.artifact_check: check.own_work: another worker must check this work' using errcode = 'OS001';
+  end if;
+
+  -- The checker reports the comparison on its own run and this
+  -- producer's current instructions. A failed comparison is a finding.
+  if exists (
+    select from os.job_completion_terms t join os.completion_profiles p on p.id = t.profile_id
+      join os.parts c on c.job_id = t.job_id and c.id = child and c.rule = any(p.check_rules)
+     where t.job_id = parent and p.trial in ('client_program', 'internal_program')
+  ) then
+    select pg_catalog.bool_and(x.matched) into compared from os.program_executions x
+     where x.job_id = parent and x.part_id = child and x.run_id = artifact_check.run and x.actor_id = acting
+       and x.purpose = 'check' and x.artifact = artifact_check.artifact and x.manifest_hash = target.hash
+       and x.spec = (select pg_catalog.max(e.number) from os.desk_entries e
+                      where e.job_id = parent and e.part_id = target.part and e.kind = 'spec');
+    if compared is null then
+      raise exception 'os.artifact_check: program.no_report: publish this run''s execution first' using errcode = 'OS001';
+    end if;
+    if compared <> artifact_check.passed then
+      raise exception 'os.artifact_check: program.check_disagrees: use the execution result' using errcode = 'OS001';
+    end if;
   end if;
 
   insert into os.artifact_checks (job_id, artifact, part_id, run_id, passed, words, checked_by, checked_at)

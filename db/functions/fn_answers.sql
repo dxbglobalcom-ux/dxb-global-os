@@ -1,4 +1,4 @@
--- Only the event numbers order all four kinds, even if the clock goes
+-- Only the event numbers order the different kinds, even if the clock goes
 -- back. Carry the record keys and fetch only the answers we try to fit.
 create or replace function os.fn_answers(job pg_catalog.uuid)
   returns table (headline pg_catalog.text, body pg_catalog.text)
@@ -13,26 +13,38 @@ begin
   fn_answers.headline := 'Answered by the CEO: 0';
   fn_answers.body := pg_catalog.json_build_object('answers', entries, 'more', 0)::pg_catalog.text;
   for item in
-    select e.type, e.payload ->> 'screening' as screening, e.payload ->> 'ask' as ask,
+    select e.type, e.payload ->> 'request' as request, e.payload ->> 'screening' as screening, e.payload ->> 'ask' as ask,
            e.payload ->> 'verdict' as verdict, pg_catalog.count(*) over () as total,
            pg_catalog.count(*) filter (where e.type = 'approval.answered') over () as clients
       from os.events e
      where e.job_id = fn_answers.job and (
-       e.type in ('choice.answered', 'verdict.given', 'approval.answered') or
-       (e.type = 'screen.answered' and e.payload ->> 'allowed' = 'true'))
+       e.type in ('choice.answered', 'verdict.given', 'approval.answered', 'release.answered') or
+       (e.type = 'screen.answered' and (e.payload ->> 'allowed' = 'true' or exists (
+         select 1 from os.screenings s where s.id = (e.payload ->> 'screening')::pg_catalog.uuid
+           and s.job_id = e.job_id and s.subject = 'delivery'
+       ))))
      order by e.id desc
   loop
     case item.type
+      when 'release.answered' then
+        select pg_catalog.json_build_object('of', 'release', 'request', r.request_id, 'artifact', r.artifact,
+                 'approved', r.approved, 'words', r.words,
+                 'at', pg_catalog.to_char(r.decided_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'))
+          into strict entry from os.releases r
+         where r.job_id = fn_answers.job and r.request_id = item.request::pg_catalog.uuid;
       when 'screen.answered' then
-        select pg_catalog.json_build_object('of', 'screen', 'about', s.about, 'words', a.words,
+        select case when s.subject = 'delivery' then
+            pg_catalog.json_build_object('of', 'delivery.screen', 'artifact', s.artifact, 'allowed', a.allowed,
+              'words', a.words, 'at', pg_catalog.to_char(a.decided_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'))
+          else pg_catalog.json_build_object('of', 'screen', 'about', s.about, 'words', a.words,
                  'at', pg_catalog.to_char(a.decided_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'),
                  'rulings', array(
                    select r.key from os.screening_rulings l join os.rulings r on r.id = l.ruling_id
                     where l.screening_id = s.id order by r.key collate pg_catalog."C"
-                 ))
+                 )) end
           into strict entry
           from os.screening_answers a join os.screenings s on s.id = a.screening_id
-         where s.job_id = fn_answers.job and s.id = item.screening::pg_catalog.uuid and a.allowed;
+         where s.job_id = fn_answers.job and s.id = item.screening::pg_catalog.uuid and (a.allowed or s.subject = 'delivery');
       when 'choice.answered' then
         select pg_catalog.json_build_object('of', 'choice', 'about', q.about, 'words', c.words,
                  'at', pg_catalog.to_char(c.decided_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'),

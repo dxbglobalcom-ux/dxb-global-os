@@ -14,6 +14,10 @@ declare
   pinned   pg_catalog.uuid;
   missing  pg_catalog.record;
   payload  pg_catalog.jsonb;
+  question pg_catalog.uuid;
+  subject  pg_catalog.text;
+  outbound pg_catalog.uuid;
+  internal pg_catalog.bool;
   made     pg_catalog.int8;
 begin
   if job is null or actor is null or job_transition.status is null or
@@ -35,32 +39,48 @@ begin
   if not found then
     raise exception 'os.job_transition: the job has no row' using errcode = 'invalid_parameter_value';
   end if;
-  select j.status, j.job_type_id, j.book_id, j.waits_on into previous, job_type, pinned, waiting_for
+  select j.status, j.job_type_id, j.book_id, j.waits_on, j.own into previous, job_type, pinned, waiting_for, internal
     from os.jobs j where j.id = job;
 
   if not (
     (previous = 'received' and job_transition.status = 'routed') or
     (previous = 'routed' and (job_transition.status = 'working' or
-      (job_transition.status = 'waiting' and job_transition.waits_on not in ('choice', 'approval')))) or
-    (previous = 'working' and job_transition.status in ('waiting', 'delivered')) or
+      (job_transition.status = 'waiting' and job_transition.waits_on not in ('choice', 'approval', 'release')))) or
+    (previous = 'working' and job_transition.status in ('waiting', 'delivered', 'closed')) or
     (previous = 'waiting' and job_transition.status = 'working') or
     (previous = 'delivered' and job_transition.status = 'closed') or
     (previous in ('received', 'routed', 'working', 'waiting') and job_transition.status in ('cancelled', 'failed'))
   ) then
     raise exception 'os.job_transition: job.no_such_move: the law allows no such move' using errcode = 'OS001';
   end if;
-  if job_transition.waits_on = 'ruling' and not exists (
-    select 1 from os.screenings s where s.job_id = job and s.answer = 'asked'
+  if job_transition.waits_on = 'ruling' then
+    select s.id, s.subject into question, subject from os.screenings s
+     where s.job_id = job and s.answer = 'asked' and (run is null or s.run_id = run)
        and not exists (select 1 from os.screening_answers a where a.screening_id = s.id)
-  ) then
-    raise exception 'os.job_transition: job.no_question: no question awaits an answer' using errcode = 'OS001';
-  end if;
-  if waiting_for = 'ruling' and job_transition.status = 'working' and (
-    select pg_catalog.bool_and(a.allowed is true)
-      from os.screenings s left join os.screening_answers a on a.screening_id = s.id
-     where s.job_id = job and s.answer = 'asked'
-  ) is not true then
-    raise exception 'os.job_transition: job.ruling_open: resume only after the CEO allows every question' using errcode = 'OS001';
+     order by s.number desc limit 1;
+    if not found or exists (
+      select 1 from os.screenings s where s.job_id = job and s.answer = 'asked' and s.id <> question
+        and not exists (select 1 from os.screening_answers a where a.screening_id = s.id)
+    ) then
+      raise exception 'os.job_transition: job.no_question: no unique question awaits an answer' using errcode = 'OS001';
+    end if;
+  elsif job_transition.waits_on = 'release' then
+    select q.id into outbound from os.action_requests q
+     where q.job_id = job and q.run_id = run and q.requested_by = actor and q.effect = 'delivery'
+       and q.class = 'gated' and os.fn_current_fact(q.xmin, q.requested_at)
+       and not exists (select 1 from os.action_requests n where n.effect = q.effect and n.line = q.line and n.previous = q.id)
+       and not exists (select 1 from os.releases a where a.request_id = q.id)
+       and not exists (select 1 from os.action_voids v where v.request_id = q.id);
+    if not found or exists (
+      select 1 from os.asks q where q.job_id = job
+       and not exists (select 1 from os.choices c where c.ask_id = q.id)
+       and not exists (select 1 from os.approvals a where a.ask_id = q.id)
+    ) or exists (
+      select 1 from os.screenings s where s.job_id = job and s.answer = 'asked'
+       and not exists (select 1 from os.screening_answers a where a.screening_id = s.id)
+    ) then
+      raise exception 'os.job_transition: job.no_request: no matching request awaits a decision' using errcode = 'OS001';
+    end if;
   end if;
   if job_transition.waits_on in ('choice', 'approval') and not exists (
     select 1 from os.asks q where q.job_id = job_transition.job and q.kind = job_transition.waits_on
@@ -70,16 +90,15 @@ begin
     raise exception 'os.job_transition: job.no_ask: no question awaits an answer' using errcode = 'OS001';
   end if;
   -- A no ends the wait too. Only the gate needs a yes.
-  if waiting_for in ('choice', 'approval') and job_transition.status = 'working' and (
-    select exists (select 1 from os.choices c where c.ask_id = q.id)
-        or exists (select 1 from os.approvals a where a.ask_id = q.id)
-      from os.asks q where q.job_id = job_transition.job and q.kind = waiting_for
-     order by q.number desc limit 1
-  ) is not true then
+  if previous = 'waiting' and job_transition.status = 'working' and not os.fn_wait_answered(job, waiting_for) then
     if waiting_for = 'choice' then
       raise exception 'os.job_transition: job.choice_open: resume only after an answer' using errcode = 'OS001';
+    elsif waiting_for = 'approval' then
+      raise exception 'os.job_transition: job.approval_open: resume only after an answer' using errcode = 'OS001';
+    elsif waiting_for = 'release' then
+      raise exception 'os.job_transition: job.release_open: this release is unresolved' using errcode = 'OS001';
     end if;
-    raise exception 'os.job_transition: job.approval_open: resume only after an answer' using errcode = 'OS001';
+    raise exception 'os.job_transition: job.ruling_open: the screening question is unresolved' using errcode = 'OS001';
   end if;
   -- Returning from a release wait after the last part needs no tools.
   if job_transition.status = 'working' and pinned is not null and exists (
@@ -101,7 +120,21 @@ begin
     end if;
   end if;
 
+  if job_transition.status in ('delivered', 'closed') and not exists (
+    select 1 from os.job_completions c where c.job_id = job and c.actor_id = actor
+       and os.fn_current_fact(c.xmin, c.completed_at)
+       and ((internal and c.kind = 'use' and job_transition.status = 'closed' and previous = 'working')
+         or (not internal and c.kind in ('receipt', 'acceptance') and
+           (job_transition.status = 'delivered' or previous = 'delivered')))
+  ) then
+    raise exception 'os.job_transition: job.no_completion: this move requires a matching completion proof' using errcode = 'OS001';
+  end if;
   payload := pg_catalog.jsonb_build_object('from', previous);
+  if outbound is not null then
+    payload := payload || pg_catalog.jsonb_build_object('request', outbound);
+  elsif question is not null then
+    payload := payload || pg_catalog.jsonb_build_object('screening', question, 'subject', subject);
+  end if;
   if job_transition.waits_on is not null then
     payload := payload || pg_catalog.jsonb_build_object('on', job_transition.waits_on);
   end if;
@@ -119,6 +152,14 @@ begin
   update os.jobs j
      set status = job_transition.status, waits_on = job_transition.waits_on, status_event_id = made
    where j.id = job;
+  if job_transition.status in ('cancelled', 'failed') then
+    for outbound in select q.id from os.action_requests q where q.job_id = job
+        and not exists (select 1 from os.action_requests n where n.effect = q.effect and n.line = q.line and n.previous = q.id)
+        order by q.number
+    loop
+      perform os.fn_action_recheck(outbound, actor, false);
+    end loop;
+  end if;
   -- A part can have been ready all along. Routing or resuming lets the engine take it.
   if job_transition.status = 'routed' or (previous = 'waiting' and job_transition.status = 'working') then
     notify os_wake;

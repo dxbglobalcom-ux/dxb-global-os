@@ -238,6 +238,9 @@ begin
     select job, made, n.idx, inputs[n.idx], places[n.idx], reasons[n.idx], fn_desk_write.artifacts[n.idx]
       from pg_catalog.generate_subscripts(inputs, 1) n(idx);
   end if;
+  if fn_desk_write.kind = 'spec' and not fn_desk_write.closes and part_kind = 'work' then
+    perform os.fn_spec_obligations(job, part, made);
+  end if;
   perform os.fn_look('os:job:' || job::pg_catalog.text);
   return made;
 end

@@ -10,7 +10,14 @@ declare
   opened   pg_catalog.uuid[];
   required pg_catalog.uuid[];
   child    pg_catalog.uuid;
+  recipient pg_catalog.uuid;
 begin
+  -- Only the named recipient performs the trial use. The principal
+  -- and profile are fixed, and the birth has already checked the seat.
+  select r.agent_id into recipient from os.job_completion_terms t
+    join os.completion_profiles p on p.id = t.profile_id
+    join os.principals r on r.id = p.recipient_id
+   where t.job_id = fn_first_parts.job and p.trial = 'internal_program';
   -- Sort the places alone. A type may leave gaps in its numbering.
   for position_in_list in
     select n.idx from pg_catalog.generate_subscripts(fn_first_parts.parts, 1) n(idx) order by (fn_first_parts.parts[n.idx]).place
@@ -19,7 +26,8 @@ begin
     select pg_catalog.array_agg(opened[n.needs_place]) into required
       from pg_catalog.unnest(fn_first_parts.needs) n where n.place = template.place;
     child := os.fn_part_open(fn_first_parts.job, fn_first_parts.actor, fn_first_parts.run, template.kind, template.origin, null,
-      template.rule, template.mandatory, template.lane, template.seat_role_id, null, template.cap, required, null);
+      template.rule, template.mandatory, template.lane, template.seat_role_id,
+      case when template.rule = 'program.use' then recipient end, template.cap, required, null);
     opened[template.place] := child;
     perform os.fn_desk_write(fn_first_parts.job, null, null, fn_first_parts.actor, pg_catalog.gen_random_uuid(), 'spec',
       child, template.headline, template.body, null, false, null, null, null);

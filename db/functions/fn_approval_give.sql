@@ -2,12 +2,14 @@
 -- while the authority and the job decide whose answer can count.
 create or replace function os.fn_approval_give(ask pg_catalog.uuid, artifact pg_catalog.int4, deal pg_catalog.uuid,
   approved pg_catalog.bool, words pg_catalog.text, source pg_catalog.uuid, use pg_catalog.uuid, authority pg_catalog.uuid,
-  source_key pg_catalog.text, digest pg_catalog.text, said_at pg_catalog.timestamptz) returns pg_catalog.text
+  source_key pg_catalog.text, digest pg_catalog.text, said_at pg_catalog.timestamptz,
+  sending pg_catalog.uuid, received_at pg_catalog.timestamptz) returns pg_catalog.text
   language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $door$
 declare
   edges    constant pg_catalog.text := E'[\\u0020\\u00a0\\u00ad\\u061c\\u1680\\u180e\\u2000-\\u200f\\u202a-\\u202f\\u205f-\\u206f\\u3000\\ufeff]';
   parent pg_catalog.uuid;
+  sent pg_catalog.uuid;
   job_status pg_catalog.text;
   original os.approvals;
   facts pg_catalog.record;
@@ -24,7 +26,8 @@ begin
        collate pg_catalog."C" ~ edges or
      fn_approval_give.digest is null or fn_approval_give.digest collate pg_catalog."C" !~ '^[0-9a-f]{64}$' or
      fn_approval_give.said_at is null or not pg_catalog.isfinite(fn_approval_give.said_at) or
-     fn_approval_give.said_at > pg_catalog.clock_timestamp() or
+     fn_approval_give.said_at > pg_catalog.clock_timestamp() or fn_approval_give.sending is null or
+     fn_approval_give.received_at is null or not pg_catalog.isfinite(fn_approval_give.received_at) or
      (not fn_approval_give.approved and fn_approval_give.words is null) or
      (fn_approval_give.words is not null and (pg_catalog.char_length(fn_approval_give.words) not between 1 and 4000 or
        fn_approval_give.words collate pg_catalog."C" ~ E'[\\U000e0000-\\U000e007f]' or
@@ -46,7 +49,7 @@ begin
   end if;
 
   perform s.id from os.message_sources s where s.id = fn_approval_give.source for no key update;
-  select q.job_id into parent from os.asks q where q.id = fn_approval_give.ask and q.kind = 'approval' for no key update;
+  select q.job_id, q.sending into parent, sent from os.asks q where q.id = fn_approval_give.ask and q.kind = 'approval' for no key update;
   if not found then
     raise exception 'os.fn_approval_give: name an approval question' using errcode = 'invalid_parameter_value';
   end if;
@@ -62,7 +65,8 @@ begin
        original.deal_id = fn_approval_give.deal and original.approved = fn_approval_give.approved and
        original.words is not distinct from fn_approval_give.words and original.use_id = fn_approval_give.use and
        original.authority_id = fn_approval_give.authority and original.digest = fn_approval_give.digest and
-       original.said_at = fn_approval_give.said_at then
+       original.said_at = fn_approval_give.said_at and original.received_at = fn_approval_give.received_at and
+       sent = fn_approval_give.sending then
       return result;
     end if;
     raise exception 'os.fn_approval_give: approval.message_changed: the message differs' using errcode = 'OS001';
@@ -74,64 +78,30 @@ begin
     raise exception 'os.fn_approval_give: approval.job_ended: the job has ended' using errcode = 'OS001';
   end if;
 
-  -- Read the four conditions and any conflicting answer together after
-  -- the waits. A message can predate the question but must follow the version.
-  select j.company_id, j.client_id, j.book_id, s.channel_id, a.contact_id, a.party_id, p.id as giver,
-         r.id = j.client_id and r.kind = 'client' and c.erased_at is null and p.id is not null
-           and (s.party_id is null or s.party_id = a.party_id)
-           and a.starts_at <= fn_approval_give.said_at and (a.ends_at is null or fn_approval_give.said_at < a.ends_at)
-           and r.starts_at <= fn_approval_give.said_at and (r.ends_at is null or fn_approval_give.said_at < r.ends_at)
-           as authorised,
-         u.company_id = j.company_id and u.channel_id = s.channel_id and (u.client_id is null or u.client_id = j.client_id)
-           and u.starts_at <= fn_approval_give.said_at and (u.ends_at is null or fn_approval_give.said_at < u.ends_at)
-           as theirs,
-         b.deal_id = fn_approval_give.deal as same_deal,
-         f.made_at < fn_approval_give.said_at as offered,
-         exists (
-           select 1 from os.approvals prior
-            where prior.job_id = j.id and prior.artifact = fn_approval_give.artifact
-              and prior.approved <> fn_approval_give.approved and prior.said_at >= fn_approval_give.said_at
-         ) as overtaken,
-         pg_catalog.clock_timestamp() as given_at
-    into strict facts
-    from os.jobs j cross join os.message_sources s
-    left join os.contact_authorities a on a.id = fn_approval_give.authority
-    left join os.relationships r on r.id = a.relationship_id
-    left join os.contacts c on c.id = a.contact_id
-    left join os.principals p on p.contact_id = c.id
-    left join os.channel_uses u on u.id = fn_approval_give.use
-    left join os.job_births b on b.job_id = j.id
-    left join os.ask_versions v on v.ask_id = fn_approval_give.ask and v.artifact = fn_approval_give.artifact
-    left join os.artifacts f on f.job_id = j.id and f.number = v.artifact
-   where j.id = parent and s.id = fn_approval_give.source;
-  if facts.authorised is not true then
-    raise exception 'os.fn_approval_give: approval.not_authorised: the sender cannot answer' using errcode = 'OS001';
-  end if;
-  if facts.theirs is not true then
-    raise exception 'os.fn_approval_give: approval.channel_not_theirs: this use cannot carry the answer' using errcode = 'OS001';
-  end if;
-  if facts.same_deal is not true then
-    raise exception 'os.fn_approval_give: approval.other_deal: name the commission for this job' using errcode = 'OS001';
-  end if;
-  if facts.offered is not true then
-    raise exception 'os.fn_approval_give: approval.other_version: the message must answer for the offered version'
-      using errcode = 'OS001';
-  end if;
-  if facts.overtaken then
-    raise exception 'os.fn_approval_give: approval.overtaken: a contrary answer was given at the same time or later'
-      using errcode = 'OS001';
-  end if;
-  if fn_approval_give.said_at > facts.given_at then
-    raise exception 'os.fn_approval_give: the clock moved behind the message' using errcode = 'invalid_parameter_value';
+  perform os.fn_action_lock(parent, sent, 'delivery', false);
+  facts := os.fn_client_reply_verify(fn_approval_give.ask, fn_approval_give.artifact, fn_approval_give.deal,
+    fn_approval_give.approved, fn_approval_give.source, fn_approval_give.use, fn_approval_give.authority,
+    fn_approval_give.said_at, fn_approval_give.sending, fn_approval_give.received_at, 'fn_approval_give');
+
+  -- A held message cannot answer another question or acquire another
+  -- timestamp. An early hold can lack a question at intake.
+  if exists (
+    select from os.reply_holds h left join os.reply_dispositions d
+      on d.source_id = h.source_id and d.source_key = h.source_key
+     where h.source_id = fn_approval_give.source and h.source_key = fn_approval_give.source_key
+       and (h.job_id <> parent or h.digest <> fn_approval_give.digest or h.received_at <> fn_approval_give.received_at
+         or h.sending <> sent or h.ask_id <> fn_approval_give.ask or d.kind is not null)
+  ) then
+    raise exception 'os.fn_approval_give: approval.message_changed: the retained message differs' using errcode = 'OS001';
   end if;
 
   insert into os.approvals (ask_id, kind, job_id, artifact, company_id, client_id, deal_id,
     source_id, use_id, channel_id, authority_id, contact_id, party_id, given_by,
-    approved, words, source_key, digest, said_at, given_at)
+    approved, words, source_key, digest, said_at, received_at, given_at)
   values (fn_approval_give.ask, 'approval', parent, fn_approval_give.artifact, facts.company_id, facts.client_id,
     fn_approval_give.deal, fn_approval_give.source, fn_approval_give.use, facts.channel_id, fn_approval_give.authority,
     facts.contact_id, facts.party_id, facts.giver, fn_approval_give.approved, fn_approval_give.words,
-    fn_approval_give.source_key, fn_approval_give.digest, fn_approval_give.said_at, facts.given_at);
+    fn_approval_give.source_key, fn_approval_give.digest, fn_approval_give.said_at, fn_approval_give.received_at, facts.given_at);
   payload := pg_catalog.jsonb_build_object('ask', fn_approval_give.ask, 'approved', fn_approval_give.approved);
   if facts.book_id is not null then
     select pg_catalog.count(*) into lacking from os.fn_needs_unmet(facts.book_id);
@@ -145,5 +115,5 @@ begin
   return result;
 end
 $door$;
-revoke all on function os.fn_approval_give(pg_catalog.uuid, pg_catalog.int4, pg_catalog.uuid, pg_catalog.bool, pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.timestamptz) from public;
-comment on function os.fn_approval_give(pg_catalog.uuid, pg_catalog.int4, pg_catalog.uuid, pg_catalog.bool, pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.timestamptz) is 'door of doors: record one verified client message about the offered version';
+revoke all on function os.fn_approval_give(pg_catalog.uuid, pg_catalog.int4, pg_catalog.uuid, pg_catalog.bool, pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.timestamptz, pg_catalog.uuid, pg_catalog.timestamptz) from public;
+comment on function os.fn_approval_give(pg_catalog.uuid, pg_catalog.int4, pg_catalog.uuid, pg_catalog.bool, pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.timestamptz, pg_catalog.uuid, pg_catalog.timestamptz) is 'door of doors: record one verified client message about the offered version';

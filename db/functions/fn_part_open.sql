@@ -10,7 +10,7 @@ declare
   parent      pg_catalog.record;
   assigned    pg_catalog.uuid := fn_part_open.agent;
   seat        pg_catalog.uuid := fn_part_open.seat_role;
-  gate        pg_catalog.bool := fn_part_open.rule in ('ceo.choice', 'client.approval');
+  gate        pg_catalog.bool := fn_part_open.rule in ('ceo.choice', 'client.approval', 'delivery.final');
   missing     pg_catalog.bool;
   broken      pg_catalog.bool;
   unfinished  pg_catalog.bool;
@@ -23,7 +23,7 @@ begin
      fn_part_open.origin is null or fn_part_open.origin not in ('own', 'class', 'called') or
      fn_part_open.lane is null or fn_part_open.lane not in ('seat', 'studio', 'machine') or
      fn_part_open.cap is null or fn_part_open.cap <= 0 or fn_part_open.mandatory is null or
-     (fn_part_open.rule = 'halal.screen' and
+     (fn_part_open.rule in ('halal.screen', 'delivery.screen') and
        (fn_part_open.kind <> 'check' or fn_part_open.origin <> 'class' or fn_part_open.lane <> 'seat')) or
      (gate and (fn_part_open.kind <> 'work' or fn_part_open.origin <> 'class' or fn_part_open.lane <> 'seat')) or
      (not fn_part_open.mandatory and (fn_part_open.kind = 'check' or fn_part_open.origin = 'class')) then
@@ -63,11 +63,37 @@ begin
   if parent.status in ('delivered', 'closed', 'cancelled', 'failed') then
     raise exception 'os.fn_part_open: part.job_ended: no part may open after the job ends' using errcode = 'OS001';
   end if;
+  if fn_part_open.rule = 'ceo.choice' and exists (
+    select 1 from os.job_completion_terms t join os.completion_profiles c on c.id = t.profile_id
+     where t.job_id = fn_part_open.job and not c.choice
+  ) then
+    raise exception 'os.fn_part_open: part.no_choice: this profile has no design choice' using errcode = 'OS001';
+  end if;
+  if fn_part_open.rule = 'reply.read' then
+    raise exception 'os.fn_part_open: part.reply_reserved: only a held reply may open this reading' using errcode = 'OS001';
+  end if;
+  if fn_part_open.rule = 'delivery.screen' and not exists (
+    select 1 from os.parts p where p.job_id = fn_part_open.job and p.id = any(fn_part_open.needs) and p.kind = 'work'
+  ) then
+    raise exception 'os.fn_part_open: part.no_producer: the reader needs its producing part' using errcode = 'OS001';
+  end if;
+  if exists (
+    select 1 from os.parts p where p.job_id = fn_part_open.job and p.id = any(fn_part_open.needs) and p.rule = 'delivery.final'
+  ) or (fn_part_open.rule = 'delivery.final' and fn_part_open.before is not null) then
+    raise exception 'os.fn_part_open: part.final_only: final delivery is terminal' using errcode = 'OS001';
+  end if;
   if gate then
+    if fn_part_open.rule in ('client.approval', 'delivery.final') and exists (
+       select 1 from os.parts p where p.job_id = fn_part_open.job and p.rule = fn_part_open.rule
+    ) and exists (
+       select 1 from os.job_completion_terms t where t.job_id = fn_part_open.job and t.profile_id is not null
+    ) then
+      raise exception 'os.fn_part_open: part.duplicate_gate: the trial already has this gate' using errcode = 'OS001';
+    end if;
     if seat is distinct from parent.seat_role_id or (assigned is not null and assigned is distinct from parent.agent_id) then
       raise exception 'os.fn_part_open: a gate needs the owner and the owner''s seat' using errcode = 'invalid_parameter_value';
     end if;
-    if fn_part_open.rule = 'client.approval' and parent.client_id is null then
+    if fn_part_open.rule in ('client.approval', 'delivery.final') and parent.client_id is null then
       raise exception 'os.fn_part_open: part.no_client: this gate needs a client' using errcode = 'OS001';
     end if;
   end if;
@@ -108,9 +134,19 @@ begin
     raise exception 'os.fn_part_open: part.dependency_broken: repair the dependency first' using errcode = 'OS001';
   end if;
   if fn_part_open.before is not null then
+    if exists (
+      select 1 from os.parts p where p.job_id = fn_part_open.job and p.id = any(fn_part_open.before)
+        and (p.request_id is not null or (p.rule in ('client.approval', 'delivery.final') and exists (
+          select 1 from os.action_requests q where q.job_id = p.job_id and q.part_id = p.id and q.effect = 'delivery'
+            and not exists (select 1 from os.action_requests n where n.previous = q.id)
+            and os.fn_action_status(q.id) not in ('rejected', 'sent', 'not_sent', 'void')
+        )))
+    ) then
+      raise exception 'os.fn_part_open: part.request_open: do not change a held delivery' using errcode = 'OS001';
+    end if;
     -- Only a gate's own open run can put new work before itself.
     select pg_catalog.bool_or(p.id is null), pg_catalog.bool_or(p.status <> 'waiting' and (
-             p.status = 'working' and p.rule in ('ceo.choice', 'client.approval') and
+             p.status = 'working' and p.rule in ('ceo.choice', 'client.approval', 'delivery.final') and
              exists (select 1 from os.runs r where r.id = fn_part_open.run and r.part_id = p.id and r.ended_at is null)
            ) is not true) into missing, not_waiting
       from pg_catalog.unnest(fn_part_open.before) b(id)
@@ -154,7 +190,7 @@ begin
   perform os.fn_event('part.opened', fn_part_open.actor, null, null, null, made, fn_part_open.run,
                       pg_catalog.jsonb_build_object('kind', fn_part_open.kind, 'origin', fn_part_open.origin), false);
   if unfinished is not true then
-    perform os.part_transition(made, 'ready', fn_part_open.actor, fn_part_open.run);
+    perform os.part_transition(made, 'ready', fn_part_open.actor, fn_part_open.run, null);
   end if;
   return made;
 end

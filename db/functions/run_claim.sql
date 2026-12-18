@@ -45,7 +45,11 @@ begin
        where a.status = 'active'
     )
     select j.id from os.jobs j join os.parts p on p.job_id = j.id
-     where j.status in ('routed', 'working') and p.status = 'ready' and p.lane = run_claim.lane
+     where p.status = 'ready' and p.request_id is null and p.lane = run_claim.lane
+       and case when p.rule = 'reply.read'
+           then (j.status = 'working' or (j.status = 'waiting' and j.waits_on in ('release', 'approval')))
+                and os.fn_reply_bound(p.id)
+           else j.status in ('routed', 'working') and not os.fn_dependent_held(j.id, p.id) end
        and (j.book_id is null or j.book_id not in (select n.book from os.fn_needs_unmet(null) n))
        and case when p.agent_id is not null then p.agent_id in (select w.id from workers w)
                 else p.lane <> 'seat' or p.seat_role_id in (select w.seat_role_id from workers w) end
@@ -94,7 +98,11 @@ begin
       select p.id, p.agent_id, p.lane, p.seat_role_id, j.status, j.book_id
         from os.jobs j join os.parts p on p.job_id = j.id
        where j.id = candidate
-         and j.status in ('routed', 'working') and p.status = 'ready' and p.lane = run_claim.lane
+         and p.status = 'ready' and p.request_id is null and p.lane = run_claim.lane
+         and case when p.rule = 'reply.read'
+             then (j.status = 'working' or (j.status = 'waiting' and j.waits_on in ('release', 'approval')))
+                  and os.fn_reply_bound(p.id)
+             else j.status in ('routed', 'working') and not os.fn_dependent_held(j.id, p.id) end
          and (j.book_id is null or j.book_id not in (select n.book from os.fn_needs_unmet(null) n))
          and case when p.agent_id is not null then p.agent_id in (select w.id from workers w)
                   else p.lane <> 'seat' or p.seat_role_id in (select w.seat_role_id from workers w) end
@@ -133,7 +141,7 @@ begin
       -- A claim on a working job has no job move to catch a loss during the insert.
       raise exception 'os.run_claim: job.need_unmet: equip the seats before starting work' using errcode = 'OS001';
     end if;
-    perform os.part_transition(part, 'working', service, run);
+    perform os.part_transition(part, 'working', service, run, null);
     answer := 'taken';
     exit;
   end loop;

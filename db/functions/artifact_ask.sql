@@ -1,6 +1,7 @@
 -- Keep the offered order with the question. A retry must reproduce
 -- that order, even after the job has resumed or another gate has asked.
-create or replace function os.artifact_ask(run pg_catalog.uuid, kind pg_catalog.text, about pg_catalog.text, artifacts pg_catalog.int4[]) returns pg_catalog.uuid
+create or replace function os.artifact_ask(run pg_catalog.uuid, kind pg_catalog.text, about pg_catalog.text,
+  artifacts pg_catalog.int4[], sending pg_catalog.uuid default null) returns pg_catalog.uuid
   language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $door$
 declare
@@ -15,9 +16,11 @@ declare
   offered  pg_catalog.int4 := pg_catalog.cardinality(artifact_ask.artifacts);
   present  pg_catalog.int8;
   standing pg_catalog.bool;
+  sent pg_catalog.record;
   made     pg_catalog.uuid;
 begin
   if artifact_ask.run is null or artifact_ask.kind is null or artifact_ask.kind not in ('choice', 'approval') or
+     (artifact_ask.kind = 'approval') <> (artifact_ask.sending is not null) or
      pg_catalog.array_ndims(artifact_ask.artifacts) is distinct from 1 or
      pg_catalog.array_lower(artifact_ask.artifacts, 1) is distinct from 1 or
      (artifact_ask.kind = 'choice' and offered not between 2 and 10) or
@@ -55,13 +58,13 @@ begin
   end if;
   perform j.id from os.jobs j where j.id = parent for no key update;
 
-  select q.id, q.kind, q.about, array(
+  select q.id, q.kind, q.about, q.sending, array(
            select v.artifact from os.ask_versions v where v.ask_id = q.id order by v.place
          ) as versions
     into original from os.asks q where q.run_id = artifact_ask.run;
   if found then
     if original.kind = artifact_ask.kind and original.about = artifact_ask.about and
-       original.versions = artifact_ask.artifacts then
+       original.versions = artifact_ask.artifacts and original.sending is not distinct from artifact_ask.sending then
       return original.id;
     end if;
     raise exception 'os.artifact_ask: ask.already_asked: this run already asked another question' using errcode = 'OS001';
@@ -73,23 +76,43 @@ begin
       message = pg_catalog.replace(sqlerrm, 'os.fn_run_may_act:', 'os.artifact_ask:');
   end;
   if not exists (
-    select 1 from os.parts p where p.id = child and p.origin = 'class'
+    select 1 from os.parts p join os.jobs j on j.id = p.job_id
+     where p.id = child and p.origin = 'class' and j.owner_id = acting
        and p.rule = case artifact_ask.kind when 'choice' then 'ceo.choice' else 'client.approval' end
   ) then
     raise exception 'os.artifact_ask: ask.no_gate: only the matching gate can ask' using errcode = 'OS001';
   end if;
-  select pg_catalog.count(*), pg_catalog.bool_and(v.in_force) into present, standing
-    from os.fn_artifacts(parent) v where v.number = any(artifact_ask.artifacts);
-  if present <> offered then
-    raise exception 'os.artifact_ask: artifact.no_such: this job lacks an offered version' using errcode = 'OS001';
-  end if;
-  if not standing then
-    raise exception 'os.artifact_ask: artifact.not_in_force: offer only versions in force' using errcode = 'OS001';
+  if artifact_ask.kind = 'choice' then
+    select pg_catalog.count(*), pg_catalog.bool_and(v.in_force) into present, standing
+      from os.fn_artifacts(parent) v where v.number = any(artifact_ask.artifacts);
+    if present <> offered then
+      raise exception 'os.artifact_ask: artifact.no_such: this job lacks an offered version' using errcode = 'OS001';
+    end if;
+    if not standing then
+      raise exception 'os.artifact_ask: artifact.not_in_force: offer only versions in force' using errcode = 'OS001';
+    end if;
+  else
+    -- Supersession is ordered by confirmed proposals. An unsent
+    -- revision cannot change what the client saw.
+    select a.id, s.artifact into sent from os.action_requests a
+      join os.delivery_receipts s on s.request_id = a.id
+     where a.job_id = parent and a.part_id = child and a.purpose = 'sample'
+     order by a.number desc limit 1;
+    if not found or sent.id <> artifact_ask.sending then
+      raise exception 'os.artifact_ask: ask.no_receipt: name the latest confirmed sample' using errcode = 'OS001';
+    end if;
+    if sent.artifact <> artifact_ask.artifacts[1] then
+      raise exception 'os.artifact_ask: ask.other_version: ask about the version sent' using errcode = 'OS001';
+    end if;
+    if exists (select from os.asks q where q.sending = sent.id) then
+      raise exception 'os.artifact_ask: ask.sending_used: this sending already has a question' using errcode = 'OS001';
+    end if;
   end if;
 
   made := pg_catalog.gen_random_uuid();
-  insert into os.asks (id, kind, job_id, part_id, run_id, about, asked_by, asked_at)
-  values (made, artifact_ask.kind, parent, child, artifact_ask.run, artifact_ask.about, acting, pg_catalog.clock_timestamp());
+  insert into os.asks (id, kind, job_id, part_id, run_id, about, asked_by, asked_at, sending)
+  values (made, artifact_ask.kind, parent, child, artifact_ask.run, artifact_ask.about,
+          acting, pg_catalog.clock_timestamp(), artifact_ask.sending);
   insert into os.ask_versions (ask_id, job_id, artifact, place)
     select made, parent, v.n, v.pos::pg_catalog.int4
       from pg_catalog.unnest(artifact_ask.artifacts) with ordinality v(n, pos);
@@ -104,6 +127,6 @@ begin
   return made;
 end
 $door$;
-revoke all on function os.artifact_ask(pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.int4[]) from public;
-grant execute on function os.artifact_ask(pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.int4[]) to os_engine;
-comment on function os.artifact_ask(pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.int4[]) is 'door: put a question to the CEO or client and enter the corresponding wait';
+revoke all on function os.artifact_ask(pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.int4[], pg_catalog.uuid) from public;
+grant execute on function os.artifact_ask(pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.int4[], pg_catalog.uuid) to os_engine;
+comment on function os.artifact_ask(pg_catalog.uuid, pg_catalog.text, pg_catalog.text, pg_catalog.int4[], pg_catalog.uuid) is 'door: ask the CEO about current choices or the client about the latest confirmed sample';

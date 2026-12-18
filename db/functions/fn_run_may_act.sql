@@ -49,6 +49,12 @@ begin
   if actor is null then
     raise exception 'os.fn_run_may_act: run.agent_not_active: the agent cannot act' using errcode = 'OS001';
   end if;
+  if exists (select 1 from os.parts p where p.id = fn_run_may_act.part and p.rule = 'reply.read') then
+    raise exception 'os.fn_run_may_act: run.reply_only: this run is bound to an incoming reply' using errcode = 'OS001';
+  end if;
+  if os.fn_dependent_held(job, part) then
+    raise exception 'os.fn_run_may_act: run.correction: the client gate is being reviewed' using errcode = 'OS001';
+  end if;
   return next;
 end
 $door$;

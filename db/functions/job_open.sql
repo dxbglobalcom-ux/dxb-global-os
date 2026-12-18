@@ -30,7 +30,9 @@ declare
   payload  pg_catalog.jsonb;
   initial_parts os.job_type_parts[];
   edges_of_type os.job_type_part_needs[];
-  first_is_screen pg_catalog.bool;
+  policy pg_catalog.uuid;
+  account_seat pg_catalog.uuid;
+  account_locked pg_catalog.bool := false;
 begin
   if job_open.actor is null or job_open.came_through is null or
      job_open.came_through not in ('client', 'ceo', 'clock', 'revenue', 'owner') or
@@ -184,7 +186,7 @@ begin
                select 1 from os.screenings sc
                  join os.parts p on p.id = sc.part_id and p.rule = 'halal.screen'
                  left join os.screening_answers ans on ans.screening_id = sc.id
-                where sc.job_id = b.job_id and (sc.answer = 'refused' or ans.allowed is false)
+                where sc.job_id = b.job_id and sc.subject = 'order' and (sc.answer = 'refused' or ans.allowed is false)
                   and not exists (
                     select 1 from os.runs x where x.job_id = b.job_id and x.part_id <> sc.part_id
                   )
@@ -218,39 +220,22 @@ begin
     raise exception 'os.job_open: birth.tier_closed: this tier cannot be served yet' using errcode = 'OS001';
   end if;
 
-  -- Take one snapshot of the type, its book and its checks. Count open
-  -- jobs across all types and break ties by agent id.
-  select (select p.id from os.agents a join os.principals p on p.agent_id = a.id
-           where a.seat_role_id = t.owner_seat_role_id and a.status = 'active'
-           order by (select pg_catalog.count(*) from os.jobs j where j.owner_id = p.id
-                      and j.status in ('received', 'routed', 'working', 'waiting')), a.id limit 1),
-         (select b.id from os.books b where b.job_type_id = t.id order by b.version desc limit 1),
-         (select pg_catalog.array_agg(i) from os.job_type_parts i where i.job_type_id = t.id),
-         array(select n from os.job_type_part_needs n where n.job_type_id = t.id),
-         (select pg_catalog.count(*) = 1 and pg_catalog.bool_and(
-            i.kind = 'check' and i.origin = 'class' and i.lane = 'seat' and i.seat_role_id <> t.owner_seat_role_id
-            and i.place = (select pg_catalog.min(x.place) from os.job_type_parts x where x.job_type_id = t.id))
-          from os.job_type_parts i where i.job_type_id = t.id and i.rule = 'halal.screen')
-    into master, pinned, initial_parts, edges_of_type, first_is_screen
-    from os.job_types t
-   where t.id = job_open.job_type
-     and exists (select 1 from os.companies c where c.id = job_open.company)
-     and exists (select 1 from os.principals p where p.id = job_open.actor and
-                 p.kind = case when outside then 'service' else 'agent' end)
-     and (job_open.run is null or exists (select 1 from os.runs r where r.id = job_open.run));
-  if not found then
-    raise exception 'os.job_open: give a valid company, type, acting principal and run where applicable'
-      using errcode = 'invalid_parameter_value';
+  -- Only a trial delivery needs the extra client lock. Read the chosen
+  -- owner after the wait, together with the actual graph and book.
+  if client is not null and exists (
+    select from os.job_type_parts i where i.job_type_id = job_open.job_type and i.rule = 'delivery.screen'
+  ) then
+    perform from os.clients c where c.company_id = job_open.company and c.id = client for no key update;
+    account_locked := found;
   end if;
-  if master is null then
-    raise exception 'os.job_open: birth.no_master: the type has no active master' using errcode = 'OS001';
-  end if;
-  if initial_parts is null then
-    raise exception 'os.job_open: birth.no_first_part: the type has no starting instructions' using errcode = 'OS001';
-  end if;
-  if first_is_screen is not true then
-    raise exception 'os.job_open: birth.no_screening: begin with one independent screening' using errcode = 'OS001';
-  end if;
+  select p.master, p.book, p.profile, p.new_seat, g.parts, g.needs
+    into strict master, pinned, policy, account_seat, initial_parts, edges_of_type
+    from (
+      select (select pg_catalog.array_agg(i) from os.job_type_parts i where i.job_type_id = job_open.job_type) as parts,
+             array(select n from os.job_type_part_needs n where n.job_type_id = job_open.job_type) as needs
+    ) g
+    cross join lateral os.fn_birth_plan(job_open.company, client, job_open.job_type, job_open.actor, job_open.run,
+      outside, locked_deal, job_open.output, account_locked, g.parts, g.needs) p;
   if not exists (
     select 1 from os.fn_rulings_in_force() r
      where r.reach in ('all', case when client is null then 'own' else 'client' end)
@@ -279,6 +264,13 @@ begin
   values (job_open.job, job_open.company, client, job_open.came_through, giver, job_open.job_type, locked_deal, facts.next_turn,
     job_open.source, job_open.use, facts.channel_id, job_open.authority, facts.contact_id, facts.party_id,
     job_open.source_key, job_open.digest, job_open.said_at, facts.at_birth);
+
+  if account_seat is not null then
+    insert into os.delivery_accounts (company_id, client_id, owner_id, seat_role_id)
+    values (job_open.company, client, master, account_seat);
+  end if;
+  insert into os.job_completion_terms (job_id, profile_id, company_id, job_type_id, book_id, client_id, deal_id)
+  values (job_open.job, policy, job_open.company, job_open.job_type, pinned, client, locked_deal);
 
   failed := os.fn_look('os:company:' || job_open.company::pg_catalog.text);
   payload := pg_catalog.jsonb_build_object('through', job_open.came_through);

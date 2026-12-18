@@ -5,7 +5,8 @@
 -- immediate dependents. Find the affected rows once and lock them in order of id before making any move.
 -- The events have a different order. The part the caller named goes first, so that one test of readiness
 -- sees the result just written as well as every earlier result. Every further event names its cause.
-create or replace function os.part_transition(part pg_catalog.uuid, status pg_catalog.text, actor pg_catalog.uuid, run pg_catalog.uuid) returns pg_catalog.int8
+create or replace function os.part_transition(part pg_catalog.uuid, status pg_catalog.text, actor pg_catalog.uuid, run pg_catalog.uuid,
+  request pg_catalog.uuid default null) returns pg_catalog.int8
   language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $door$
 declare
@@ -13,6 +14,11 @@ declare
   job_status     pg_catalog.text;
   previous       pg_catalog.text;
   screening      pg_catalog.bool;
+  part_rule      pg_catalog.text;
+  job_wait       pg_catalog.text;
+  held_request   pg_catalog.uuid;
+  carried        pg_catalog.uuid;
+  next_request   pg_catalog.uuid;
   gate           pg_catalog.bool;
   chosen_version pg_catalog.int4;
   dependent_move pg_catalog.text;
@@ -40,8 +46,9 @@ begin
   if not found then
     raise exception 'os.part_transition: the part has no job to lock' using errcode = 'invalid_parameter_value';
   end if;
-  select j.status, p.status, p.rule = 'halal.screen', (p.rule in ('ceo.choice', 'client.approval')) is true
-    into job_status, previous, screening, gate
+  select j.status, p.status, p.rule in ('halal.screen', 'delivery.screen'), (p.rule in ('ceo.choice', 'client.approval')) is true,
+         p.rule, j.waits_on, p.request_id
+    into job_status, previous, screening, gate, part_rule, job_wait, held_request
     from os.parts p join os.jobs j on j.id = p.job_id
    where p.id = part and p.job_id = parent;
   if not found then
@@ -63,6 +70,29 @@ begin
   if part_transition.status = 'working' and job_status = 'received' then
     raise exception 'os.part_transition: part.job_not_routed: route the job first' using errcode = 'OS001';
   end if;
+  if request is not null then
+    if previous <> 'working' or part_transition.status not in ('waiting', 'done') or
+       not os.fn_request_witness(request, part, run, actor,
+          case part_transition.status when 'waiting' then 'sample' else 'final' end) then
+      raise exception 'os.part_transition: part.request_mismatch: this end needs its own request' using errcode = 'OS001';
+    end if;
+  elsif part_rule = 'delivery.final' and part_transition.status = 'done' then
+    raise exception 'os.part_transition: part.no_request: finish by requesting release' using errcode = 'OS001';
+  end if;
+  if held_request is not null and part_transition.status = 'ready' and
+     os.fn_action_status(held_request) not in ('sent', 'rejected', 'not_sent', 'void') then
+    raise exception 'os.part_transition: part.request_open: the sending remains unresolved' using errcode = 'OS001';
+  end if;
+  if part_transition.status = 'working' then
+    if part_rule = 'reply.read' then
+      if not os.fn_reply_bound(part) or not (job_status = 'working' or
+          (job_status = 'waiting' and job_wait in ('approval', 'release'))) then
+        raise exception 'os.part_transition: part.reply_reserved: this reading is not bound' using errcode = 'OS001';
+      end if;
+    elsif job_status = 'waiting' or os.fn_dependent_held(parent, part) then
+      raise exception 'os.part_transition: part.job_waiting: the job or its client gate is waiting' using errcode = 'OS001';
+    end if;
+  end if;
   -- A claim writes its run first. An end closes it first, even when the part goes straight back.
   if part_transition.status = 'working' and not exists (
     select 1 from os.runs r where r.part_id = part and r.ended_at is null and r.id = run
@@ -80,13 +110,17 @@ begin
     end if;
     -- The run has just closed. An earlier report cannot finish this taking.
     if part_transition.status = 'done' and not exists (
-      select 1 from os.screenings s where s.run_id = part_transition.run and s.part_id = part_transition.part
-         and s.run_id = (select r.id from os.runs r where r.part_id = part_transition.part order by r.number desc limit 1)
+      select 1 from os.runs r where r.id = part_transition.run and r.part_id = part_transition.part
+         and r.id = (select n.id from os.runs n where n.part_id = part_transition.part order by n.number desc limit 1)
+         and (exists (select 1 from os.screenings s where s.run_id = r.id and s.part_id = r.part_id
+                and s.subject = case part_rule when 'halal.screen' then 'order' else 'delivery' end)
+           or (part_rule = 'delivery.screen' and exists (
+                select 1 from os.delivery_faults f where f.run_id = r.id and f.part_id = r.part_id)))
     ) then
       raise exception 'os.part_transition: part.not_screened: the latest run must report first' using errcode = 'OS001';
     end if;
   end if;
-  if gate and previous = 'working' and part_transition.status = 'failed' then
+  if (gate or part_rule = 'delivery.final') and previous = 'working' and part_transition.status = 'failed' then
     raise exception 'os.part_transition: part.gate_cannot_fail: ask the question or report a broken seat' using errcode = 'OS001';
   end if;
   if previous = 'done' and exists (
@@ -144,12 +178,15 @@ begin
     end if;
   end if;
 
-  for moving, leaving in
-    select p.id, p.status from os.parts p where p.id = any(affected)
+  for moving, leaving, carried in
+    select p.id, p.status, p.request_id from os.parts p where p.id = any(affected)
      order by (p.id = part) desc, p.id
   loop
     arriving := case when moving = part then part_transition.status else dependent_move end;
     if arriving in ('ready', 'working') then
+      if carried is not null and os.fn_action_status(carried) not in ('sent', 'rejected', 'not_sent', 'void') then
+        continue;
+      end if;
       if exists (
         select 1 from os.part_dependencies d join os.parts p on p.id = d.needs_id
          where d.part_id = moving and p.status <> 'done'
@@ -162,6 +199,18 @@ begin
     end if;
 
     payload := pg_catalog.jsonb_build_object('from', leaving);
+    next_request := carried;
+    if carried is not null then
+      payload := payload || pg_catalog.jsonb_build_object('request', carried);
+      if arriving = 'ready' then
+        next_request := null;
+      end if;
+    elsif moving = part and request is not null then
+      payload := payload || pg_catalog.jsonb_build_object('request', request);
+      if arriving = 'waiting' then
+        next_request := request;
+      end if;
+    end if;
     if moving <> part then
       payload := payload || pg_catalog.jsonb_build_object('after', part);
     end if;
@@ -169,9 +218,9 @@ begin
     made := os.fn_event('part.' || arriving, actor, null, null, null, moving, run, payload,
                         moving = part and leaving = 'working' and arriving = 'blocked');
     if leaving in ('failed', 'blocked', 'done') and arriving = 'waiting' then
-      update os.parts p set status = arriving, status_event_id = made, attempts = 0 where p.id = moving;
+      update os.parts p set status = arriving, status_event_id = made, request_id = next_request, attempts = 0 where p.id = moving;
     else
-      update os.parts p set status = arriving, status_event_id = made where p.id = moving;
+      update os.parts p set status = arriving, status_event_id = made, request_id = next_request where p.id = moving;
     end if;
     if arriving = 'ready' then
       notify os_wake;
@@ -183,5 +232,5 @@ begin
   return asked_event;
 end
 $door$;
-revoke all on function os.part_transition(pg_catalog.uuid, pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid) from public;
-comment on function os.part_transition(pg_catalog.uuid, pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid) is 'door of doors: move a part and its dependents and return the event number of the requested move';
+revoke all on function os.part_transition(pg_catalog.uuid, pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid) from public;
+comment on function os.part_transition(pg_catalog.uuid, pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid) is 'door of doors: move a part and its dependents and return the event number of the requested move';

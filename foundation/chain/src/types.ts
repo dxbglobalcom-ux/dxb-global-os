@@ -34,6 +34,10 @@ export async function doorTypes(client: pg.ClientBase): Promise<string> {
     relations.get(c.relation)!.push(c);
   }
 
+  // Render each reachable input row once, in catalogue traversal order.
+  // Reserve its name first so an array or nested row can refer back to it.
+  const inputsByRelation = new Map<string, string>();
+
   function ts(oid: number, output = false): string {
     const t = types.get(oid);
     if (!t) throw new Error("unknown catalogue type");
@@ -47,7 +51,12 @@ export async function doorTypes(client: pg.ClientBase): Promise<string> {
     if (output && t.category === "C") throw new Error("composite answer");
     // A row value passed to a function does not carry its table's constraints.
     if (t.category === "C" && relations.has(t.name)) {
-      return "{ " + relations.get(t.name)!.map(c => `${field(c.name)}: ${ts(c.type)} | null`).join("; ") + " }";
+      if (!inputsByRelation.has(t.name)) {
+        inputsByRelation.set(t.name, "");
+        const columns = relations.get(t.name)!.map(c => `${field(c.name)}: ${ts(c.type)}`);
+        inputsByRelation.set(t.name, columns.join("; "));
+      }
+      return `InputRows[${JSON.stringify(t.name)}]`;
     }
     return scalars.get(t.name) ?? "string";
   }
@@ -74,7 +83,13 @@ export async function doorTypes(client: pg.ClientBase): Promise<string> {
     const signature = `{ args: { ${args} }; returns: ${result} }`;
     signatures.set(d.name, [...(signatures.get(d.name) ?? []), signature]);
   }
-  const lines = ["// Generated from the os catalogue. Do not edit.", "", "export interface Doors {"];
+  const lines = ["// Generated from the os catalogue. Do not edit.", ""];
+  if (inputsByRelation.size) {
+    lines.push("type Row<T> = { [K in keyof T]: T[K] | null };", "", "interface InputRows {");
+    for (const [name, columns] of inputsByRelation) lines.push(`  ${field(name)}: Row<{ ${columns} }>;`);
+    lines.push("}", "");
+  }
+  lines.push("export interface Doors {");
   for (const [name, forms] of signatures) lines.push(`  ${field(name)}: ${forms.join(" | ")};`);
   return [...lines, "}", ""].join("\n");
 }
