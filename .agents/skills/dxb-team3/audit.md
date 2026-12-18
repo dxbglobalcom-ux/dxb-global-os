@@ -43,12 +43,15 @@ alone (STATE, the board) is checked by the rulers on commit instead.
 ## 5. Tests
 
 **Read the summary first in both clients** <!-- CEO-OK: test-output-summary-first-without-lowering-quality-2026-12-18 -->.
-Let scripts run the full test and compatibility checks. Keep complete logs privately, with secrets excluded.
-For long runs, work in the background and wait for completion. Avoid repeated log reads. Start with the
-command's exit status, scope, counts, skips and warnings. Inspect only the relevant failure excerpts.
-If evidence is incomplete, inconsistent or insufficient to diagnose a risk, read as much more as needed.
-Never infer success from silence or a partial run. Keep every required check and give independent reviewers
-access to the full evidence.
+Run all required checks by script. Run long checks in the background and wait for completion without
+repeatedly reading logs. Suppress secrets at source. Keep full output in a private job directory outside
+Git. Scan it for secrets before sharing. Give reviewers the safe log through the read-only review view
+(`<job>/blind/` for the boxed reviewer).
+
+Start with the command and scope, revision and any uncommitted changes, exit status, passed, failed and
+skipped counts, failed files, distinct warnings and the log path. Mark missing facts unknown. Inspect
+the relevant failure excerpts. Read further whenever the evidence is incomplete, contradictory or
+insufficient to judge a risk. Silence or a partial run cannot establish success.
 
 - New behaviour is proven by a test written first — red before the code, green after. A test that can
   never go red — one that recomputes its expected value the way the code does — is a defect.
