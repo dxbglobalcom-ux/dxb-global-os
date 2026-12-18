@@ -1,0 +1,35 @@
+JUDGE extracted lock=f159a9fe27348ad1140259e8a124bb1842547aab
+Scope: all 12 workspace projects
+✓ Lockfile passes supply-chain policies (verified 8h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 557ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-6bdN2H/candidate/foundation/tests
+
+ ✓ assembler/desk.test.ts (12 tests) 96ms
+ ✓ assembler/reader.test.ts (6 tests) 62ms
+ ✓ assembler/turns.test.ts (6 tests) 40ms
+ ✓ assembler/start.test.ts (7 tests) 30ms
+ ✓ assembler/lookups.test.ts (6 tests) 40ms
+ ✓ assembler/delivery.test.ts (4 tests) 31ms
+ ✓ assembler/reports.test.ts (2 tests) 24ms
+ ✓ assembler/evidence.test.ts (3 tests) 20ms
+ ✓ assembler/node.test.ts (5 tests) 347ms
+
+ Test Files  9 passed (9)
+      Tests  51 passed (51)
+   Start at  00:54:00
+   Duration  1.72s (transform 97ms, setup 0ms, collect 114ms, tests 692ms, environment 1ms, prepare 277ms)
+
+NOTE lock-remade 1 Use native strict equality for own constructor data in Vitest 3.2 and preserve the 51 cases with a changed-value control.
+LOCK_GREEN piece=piece-38 lock=f159a9fe27348ad1140259e8a124bb1842547aab candidate=cac4886fd1ac853837622bd204956968ad98e55b cases=51

@@ -1,0 +1,38 @@
+JUDGE extracted lock=77dac81886380ac10fb3dcbd2c567a3b6ad1b6f4
+Scope: all 12 workspace projects
+✓ Lockfile passes supply-chain policies (verified 8h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 571ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-zdaowS/candidate/foundation/tests
+
+ ✓ assembler/desk.test.ts (12 tests) 103ms
+ ✓ assembler/turns.test.ts (6 tests) 45ms
+ ✓ assembler/reader.test.ts (6 tests) 71ms
+ ✓ assembler/start.test.ts (7 tests) 32ms
+ ✓ assembler/lookups.test.ts (6 tests) 44ms
+ ✓ assembler/reading-edges.test.ts (9 tests) 32ms
+ ✓ assembler/delivery.test.ts (4 tests) 32ms
+ ✓ assembler/reports.test.ts (2 tests) 24ms
+ ✓ assembler/reading-contract.test.ts (8 tests) 26ms
+ ✓ assembler/evidence.test.ts (3 tests) 20ms
+ ✓ assembler/node.test.ts (5 tests) 346ms
+ ✓ assembler/review-labels.test.ts (3 tests) 22ms
+
+ Test Files  12 passed (12)
+      Tests  71 passed (71)
+   Start at  01:15:49
+   Duration  2.20s (transform 115ms, setup 0ms, collect 153ms, tests 794ms, environment 1ms, prepare 389ms)
+
+NOTE lock-remade 2 Keep all 51 cases. Strengthen page, memory and desk checks and add 20 review regressions for status, lookups, screening and bounded context.
+LOCK_GREEN piece=piece-38 lock=77dac81886380ac10fb3dcbd2c567a3b6ad1b6f4 candidate=dde276dbca1db7fe19fd162e4fa28b52e17bd8c8 cases=71

@@ -39,3 +39,18 @@ Collection exited 0 with 51 distinct cases across nine files. Execution exited 1
 The separate [transport probe](transport.mjs) was also written before the implementation by an independent test hand. `node --check` passed. `node work/jobs/20261117-temel/stage-1/piece-38/evidence/transport.mjs` exited 1 with `processed=0, failures=1, missingEntry=1`. Its local corpus is deliberately outside Git. It checks transport and isolation only.
 
 The chain lead registered the sole test directory at **86b82d88**. The registration reported `LOCK_WRITTEN piece=piece-38 cases=51 protected=34`. An independent comparison of `git show 86b82d88:foundation/locks/piece-38.json` with `git rev-parse 99d504ec:<path>` for each protected path found 34 identical blobs. Comparing the complete case names, suites, paths and multiplicities with the red run matched 51 of 51. The chain lead retains the common instance, formal lock and nightly run.
+
+## One comparator correction before the product commit
+
+The first product snapshot produced 50 passes and one failure at `start.test.ts:39`. The two authors independently reproduced the mismatch without the assembler. In the copy, Vitest 3.2.6 compared two independently parsed objects with identical own JSON properties named `constructor` and `__proto__`. The former's value was itself an object. The strict matcher failed with `Compared values have no visual difference`. Three controls passed, including Node's strict structural comparison and Vitest's strict matcher on an ordinary nested field.
+
+The separate [test correction](../../../../../../foundation/tests/assembler/start.test.ts) at **30e60692** uses `deepStrictEqual` from `node:assert/strict`. It also checks the actual prototype and both own keys. Changing the nested constructor value must raise `AssertionError`. A separate Node probe accepted reordered keys and rejected all three adversarial changes, namely a different constructor field, a missing own prototype key and a changed object prototype. No product file changed in this commit.
+
+Using the same commands as above, the corrected files collected all 51 original cases. With the product removed from the verification copy, all 51 failed only on the absent entry. Restoring the identical first source snapshot gave 51 passes. Both typechecks exited 0. No assertion depended on changing production behavior to accommodate the test runner.
+
+The chain lead registered the correction in **f159a9fe**. The first manifest linked above remains evidence of the original baseline. The [51-case manifest](registered.sha256) identifies the test files after this repair. Compare the two lock JSON records at their respective revisions. Their case paths, suite names, test names, order and multiplicities are identical. Only `foundation/tests/assembler/start.test.ts` changed among 34 protected inputs. All 34 matched the blobs at `30e60692`. No shared lock was edited by the assembler team.
+
+
+## Fix verification
+
+The final registration is [the 71-case set](final-tests.sha256). The earlier manifests are historical. The test-only commit `667feaf8` retained all 51 case identities, strengthened two test files and introduced 20 cases in three files. The [case-by-case comparison](review-cases.json) records the result against `8a3a077f` and the result against `2e848ecf`. Independent collection found 71 distinct names in 12 suites. The initial result was 53 passed and 18 failed. After the fixes 71 passed. The chain lead made register `77dac818` with 37 protected files. Its entries matched both the test commit and the corrected product revision.

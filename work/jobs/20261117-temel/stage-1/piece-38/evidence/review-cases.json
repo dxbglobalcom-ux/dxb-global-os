@@ -1,0 +1,504 @@
+{
+  "testedBefore": "8a3a077f",
+  "testedAfter": "2e848ecf",
+  "registration": "77dac818",
+  "records": [
+    {
+      "file": "foundation/tests/assembler/delivery.test.ts",
+      "suite": [],
+      "case": "both consumers require the same packet, run and exact delivery subject",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/delivery.test.ts",
+      "suite": [],
+      "case": "different run, same-hash switch, changed hash or revision is never another prepared reading",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/delivery.test.ts",
+      "suite": [],
+      "case": "no path, bytes, foreign action, parameter, trial book or extra tool can accompany the subject",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/delivery.test.ts",
+      "suite": [],
+      "case": "only the verified subject is inspected, prior unknown and observed none are distinct",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/desk.test.ts",
+      "suite": [],
+      "case": "a real empty desk retains both missing headings, and zero is a desk position",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/desk.test.ts",
+      "suite": [],
+      "case": "all 69 protected headings survive at 20000 characters",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/desk.test.ts",
+      "suite": [],
+      "case": "all 69 protected headings survive at 24000 characters",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/desk.test.ts",
+      "suite": [],
+      "case": "all 69 protected headings survive at 400000 characters",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/desk.test.ts",
+      "suite": [],
+      "case": "all sections, notices, missing dependencies and historical outcomes stay distinct",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/desk.test.ts",
+      "suite": [],
+      "case": "escaped bodies cannot displace the first decision or a later headline",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/desk.test.ts",
+      "suite": [],
+      "case": "mixed receipts, invalid headings, duplicate or contradictory entries refuse the reading",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/desk.test.ts",
+      "suite": [],
+      "case": "moved, empty, wrong or malformed mandatory openings cannot yield a session",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/desk.test.ts",
+      "suite": [],
+      "case": "opening the birth card and recalling a later version cannot restore a missing original",
+      "before": "failed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/desk.test.ts",
+      "suite": [],
+      "case": "required bodies are given once and the birth omission is explicit, automatic=false",
+      "before": "failed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/desk.test.ts",
+      "suite": [],
+      "case": "required bodies are given once and the birth omission is explicit, automatic=true",
+      "before": "failed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/desk.test.ts",
+      "suite": [],
+      "case": "required text displaced by JSON expansion survives separately, still subject to the total",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/evidence.test.ts",
+      "suite": [],
+      "case": "all nine shares include every byte of framing, quoting, combining and astral text",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/evidence.test.ts",
+      "suite": [],
+      "case": "each token reading is independent, observed zero survives and failed observations do not advance",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/evidence.test.ts",
+      "suite": [],
+      "case": "exact total including reserve, one less fails and never appends the failed turn",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/lookups.test.ts",
+      "suite": [],
+      "case": "a long brief has exactly one fixed page, automatic=false",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/lookups.test.ts",
+      "suite": [],
+      "case": "a long brief has exactly one fixed page, automatic=true",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/lookups.test.ts",
+      "suite": [],
+      "case": "every optional capability is checked before any I/O, including a combined request",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/lookups.test.ts",
+      "suite": [],
+      "case": "headings require strict progression, matching positions, a real page or one bare sentinel",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/lookups.test.ts",
+      "suite": [],
+      "case": "later entries, changed desk, fifty headings, missing result and end are per-turn data",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/lookups.test.ts",
+      "suite": [],
+      "case": "opening a historical brief also pages it and leaves the original slice intact",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/node.test.ts",
+      "suite": [],
+      "case": "Node dispatch with absent E1 and a verbatim customer imitation",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/node.test.ts",
+      "suite": [],
+      "case": "Node dispatch with altered E1 and a verbatim customer imitation",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/node.test.ts",
+      "suite": [],
+      "case": "Node dispatch with ambiguous E1 and a verbatim customer imitation",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/node.test.ts",
+      "suite": [],
+      "case": "Node dispatch with incomplete E1 and a verbatim customer imitation",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/node.test.ts",
+      "suite": [],
+      "case": "Node dispatch with intact E1 and a verbatim customer imitation",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reader.test.ts",
+      "suite": [],
+      "case": "at most 128 openings, even when older answers still exist",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reader.test.ts",
+      "suite": [],
+      "case": "history needs a complete, matching, strictly earlier chain without skipped positions",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reader.test.ts",
+      "suite": [],
+      "case": "isolated full orders, field boundaries, exact reader, separate word mark and refusal authority",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reader.test.ts",
+      "suite": [],
+      "case": "no work, delivery or alternative reader options on the order seat",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reader.test.ts",
+      "suite": [],
+      "case": "outages stay distinct from adapter failure, bad revisions and broken order rows",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reader.test.ts",
+      "suite": [],
+      "case": "prior allowances count positions, overlap once, equal distinct entries twice and never other material",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reading-contract.test.ts",
+      "suite": [],
+      "case": "a missing mandatory rulings reader refuses screening before reading the order",
+      "before": "failed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reading-contract.test.ts",
+      "suite": [],
+      "case": "an exact recall failure via 'SQL prefix' preserves its code and commits no history",
+      "before": "failed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reading-contract.test.ts",
+      "suite": [],
+      "case": "an exact recall failure via 'adapter code' preserves its code and commits no history",
+      "before": "failed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reading-contract.test.ts",
+      "suite": [],
+      "case": "an exact recall failure via 'outage' preserves its code and commits no history",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reading-contract.test.ts",
+      "suite": [],
+      "case": "headlines input records identify the pin, its newer version and its standing",
+      "before": "failed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reading-contract.test.ts",
+      "suite": [],
+      "case": "initial input records identify the pin, its newer version and its standing",
+      "before": "failed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reading-contract.test.ts",
+      "suite": [],
+      "case": "required and optional read methods run with the service adapter as their receiver",
+      "before": "failed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reading-contract.test.ts",
+      "suite": [],
+      "case": "unused optional tools need no read method to open a work session",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reading-edges.test.ts",
+      "suite": [],
+      "case": "a filtered verdict cannot spend the order budget or hide the prior allowance",
+      "before": "failed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reading-edges.test.ts",
+      "suite": [],
+      "case": "a repeated decision is 'more' when its first heading is 'more'",
+      "before": "failed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reading-edges.test.ts",
+      "suite": [],
+      "case": "a repeated decision is 'same' when its first heading is 'full'",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reading-edges.test.ts",
+      "suite": [],
+      "case": "an excessive batch of valid messages leaves the last successful history and turn count intact",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reading-edges.test.ts",
+      "suite": [],
+      "case": "looking up the initial brief reads its new status while briefPage keeps the local snapshot",
+      "before": "failed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reading-edges.test.ts",
+      "suite": [],
+      "case": "reportFor preserves a visible multilingual line exactly",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reading-edges.test.ts",
+      "suite": [],
+      "case": "reportFor refuses 'leading' U+2065 without echoing the line",
+      "before": "failed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reading-edges.test.ts",
+      "suite": [],
+      "case": "reportFor refuses 'trailing' U+2065 without echoing the line",
+      "before": "failed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reading-edges.test.ts",
+      "suite": [],
+      "case": "the advertised report line pattern excludes U+2065 at either edge",
+      "before": "failed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reports.test.ts",
+      "suite": [],
+      "case": "authority, visibility and Unicode edges are checked against the exact packet",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/reports.test.ts",
+      "suite": [],
+      "case": "the advertised schema and the actual report independently enforce the shape of all alternatives",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/review-labels.test.ts",
+      "suite": [],
+      "case": "a decision lookup accepts explicit page one just like the default and has no page two",
+      "before": "failed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/review-labels.test.ts",
+      "suite": [],
+      "case": "the card names only the specific front version missing at birth",
+      "before": "failed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/review-labels.test.ts",
+      "suite": [],
+      "case": "the order reader locates rulings in [slice] and the order in [opened]",
+      "before": "failed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/start.test.ts",
+      "suite": [],
+      "case": "data cannot execute a getter or serializer, cycles and non-JSON values are refused",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/start.test.ts",
+      "suite": [],
+      "case": "no caller or server text in errors or console output",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/start.test.ts",
+      "suite": [],
+      "case": "only the original packet works, frozen metadata cannot smuggle a prompt",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/start.test.ts",
+      "suite": [],
+      "case": "paired trial removes the short text alone and charges both arms at the same limit",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/start.test.ts",
+      "suite": [],
+      "case": "reject unknown fields, invalid books, malformed values, limits and roles before reading",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/start.test.ts",
+      "suite": [],
+      "case": "stable sections, canonical sets and object keys, changing jobs and clocks",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/start.test.ts",
+      "suite": [],
+      "case": "ungranted, duplicate, reserved and absent definitions fail closed",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/turns.test.ts",
+      "suite": [],
+      "case": "a failed adapter call never becomes history and the successful retry starts at turn one",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/turns.test.ts",
+      "suite": [],
+      "case": "bounded list uses a contiguous prefix and a resumable cursor, including the empty end",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/turns.test.ts",
+      "suite": [],
+      "case": "exact accepted outside material is still data and cannot survive its turn",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/turns.test.ts",
+      "suite": [],
+      "case": "no foreign client, mismatched name, unsolicited body, disorder or bad cursor",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/turns.test.ts",
+      "suite": [],
+      "case": "one pending turn excludes overlap and uses private snapshots while another job completes",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "foundation/tests/assembler/turns.test.ts",
+      "suite": [],
+      "case": "two appends around a bad attempt, page last and temporary, no pre-job read",
+      "before": "passed",
+      "after": "passed"
+    }
+  ]
+}
