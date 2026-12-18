@@ -490,22 +490,25 @@ def reminders(now, then, hand):
                                             f"its plant and the keepers' reach", False))
     for name in sorted(set(now.fn) ^ set(then.fn)):
         f, verb = name + ".sql", ("takes" if name in now.fn else "gives up")
-        remind("tells/without-the-bench.test.ts", f"the list of function files {verb} {f}", [f'"{f}"'] if name in now.fn else [])
-        remind("liveness/cases/every-door-in-the-house-form.ts", f"a line for os.{name} ({verb})", [f"os.{name}"] if name in now.fn else [])
-        remind("auditor/fixtures/the-lists.ts", f"FUNCTIONS {verb} os.{name}", [f'"{name}"'] if name in now.fn else [])
+        remind("tells/fixtures/the-function-files.ts", f"the list of function files {verb} {f}", [f'"{f}"'] if name in now.fn else [])
+        remind("liveness/fixtures/house-form.ts", f"a line for os.{name} ({verb})", [f"os.{name}"] if name in now.fn else [])
+        remind("auditor/fixtures/the-routines.ts", f"FUNCTIONS {verb} os.{name}", [f'"{name}"'] if name in now.fn else [])
         remind("auditor/fixtures/the-writes.ts", f"os.{name}'s answer to a NULL call ({verb})", [name] if name in now.fn else [])
         remind("separation/cases/text-definer.ts", f"the count of definer routines ({verb} os.{name})")
         if name in now.carried:
             remind("snapshot/fixtures/the-chains.ts", f"REAL_FUNCTION_FILES takes {f} (a schema file's object rests on it)", [f'"{f}"'])
         elif name in now.fn:
-            remind("snapshot/fixtures/changes.ts", f"the doors dropped before the fixture chain take os.{name}", [name])
+            remind("snapshot/fixtures/outward.ts" if f"os.{name}(" in tests.get("snapshot/fixtures/outward.ts", "") else
+                   "snapshot/fixtures/the-chains.ts", f"the doors dropped before the fixture chain take os.{name}", [name])
     for name in sorted(set(now.fn) & set(then.fn)):
         a, b = then.fn[name], now.fn[name]
         if a.ok and b.ok and a.signature != b.signature:
             for rel, text in tests.items():
+                # Test once per file. A direct call also entails the word boundary before '('.
+                if not re.search(rf"\b{name}\b", text): continue
                 for i, l in enumerate(text.split("\n")):
-                    if re.search(rf"\b{name}\(", l) or (re.search(rf"\b{name}\b", text) and re.search(r"\barguments?\b", l)
-                                                          and re.search(r"\b(?:writer|door|signature)\b", l)):
+                    if re.search(rf"\b{name}\(", l) or (re.search(r"\barguments?\b", l)
+                                                         and re.search(r"\b(?:writer|door|signature)\b", l)):
                         hand.append(Hand(T + rel, i + 1, f"os.{name}'s signature changed: a spelling of it or of its arguments", False))
     for v in sorted(set(now.vocabularies) ^ set(then.vocabularies)):
         remind("snapshot/fixtures/the-chains.ts", f"REAL_REFERENCE_FILES {'takes' if v in now.vocabularies else 'gives up'} {v}",
