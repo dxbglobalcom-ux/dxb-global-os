@@ -67,6 +67,8 @@ Opus 5.5 at xhigh returned one blind read-only verdict. The server restart inter
 
 The final targeted commands `python3 -B tools/tests/hooks/dxb-project-memory.test.py` and `python3 -B tools/tests/hooks/dxb-continuity.test.py` returned 21/21 and 57/57. The nine-file hooks run returned 200/200. `node --no-warnings tools/tests/hooks/opening-budget.ts` returned 6/6 and `tools/scripts/governance/sync-codex-mirror.sh --check` returned `SYNC_OK`. The global guidance remains outside the repository. No existing decision was inferred from a search result alone.
 
+At `f37219e8` the lead ran the two actual `dxb_session.py` programs with synthetic IDs, no turn ID and temporary homes. Eleven queries per client checked current and earlier staffing decisions with and without a number, board scope, pronoun-only and courtesy follow-ups, the plan review exception, level, language, working style, nightly checks and an earlier topic. All 22 passed. Across this sample the longest run took 168 ms and the largest context was 1,292 bytes.
+
 ## Limits
 
 The two isolated trials cover new clients. They cannot establish behavior in every existing terminal, phone session or future answer. The table gate checks submitted tables and cannot judge every reply or ensure the right table appears. No client trust, permissions, credentials, running sessions or holding implementation changed. The lead verified the returned findings and the corrections. No second audit pass was run.

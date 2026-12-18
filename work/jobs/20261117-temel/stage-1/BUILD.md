@@ -121,11 +121,12 @@ piece of this cut fits a session — measured on pieces 15 and 16, and the cut i
     (`piece-15.json` onward). A test of a package that does not exist yet reaches it through a fixed entry or a
     command's contract, so the lock can collect it. PLAN.md's door names are kept; every other name is its piece's.
     The surface's stack is chosen by the lead with B32, measured, and named in STACK.md before piece 36.
-11. **Who audits a piece.** The GPT auditor on every piece. Fable 5.2 beside it by what an error costs — authority,
-    an outward effect, lost data, what his eye meets — the lead's call per piece, said in its SPEC; the read
-    contract of his screen is such a piece whatever its writer's class. *His word of 2026-12-09, for this build and
-    every successor of it:* the GPT auditor goes on being Sol, and an important piece is audited by Astra too — the
-    GPT side's own quota resets and is there to be used. Piece 16 was the first: Sol, Fable and Astra. <!-- CEO-OK: important-pieces-audited-by-astra-too-2026-12-09 -->
+11. **Who audits a piece.** Use the [current review procedure](../../../../.claude/skills/dxb-team3/audit.md)
+    for the actual writer and the piece's risk. A heavy piece such as 27 has one simultaneous, blind
+    review by Fable 5.2, Opus 5.5 and GPT-6.2 Sol
+    <!-- CEO-OK: auditors-by-who-wrote-and-three-at-once-on-the-very-critical-2026-12-15 -->.
+    Follow the later [effort guidance](../../../../.claude/skills/dxb-team3/hands.md)
+    <!-- CEO-OK: opus-max-only-for-the-very-important-otherwise-high-or-xhigh-2026-12-17 -->.
 12. **When the whole bench command runs.** After pieces 31, 43 and 45, and after every piece that changes the
     bench or its command (16, 31, 42). A piece's own verdict is its tests, the older ones its change reaches, the locks made again and the
     typecheck; `verify --all` runs once a day, at night, and before the stage ends <!-- CEO-OK: whole-foundation-run-once-a-day-at-night-not-after-every-piece-2026-12-17 -->; the working-tree battery beside them runs with the whole bench command, at 31, 43 and 45, and after
@@ -134,17 +135,21 @@ piece of this cut fits a session — measured on pieces 15 and 16, and the cut i
 
 ## 4. How a piece is built
 
-As stage 0 (`stage-0/BUILD.md` §5): the contract (the piece's SPEC, by the lead, from PLAN.md, his wishes, this cut
-and PLAN.md §12 with the rows of `stage-0/piece-14/OPEN-CONDITIONS.md` it names) · what is unmeasured, measured
-first · the tests, from the contract, by a hand that will not write the code, run as the service logins, seen red
-for the right reason, committed with their lock alone · the code, by another hand, of the class §6 names (PLAN.md
-§5: **F-x** Fable 5.2 at high, Fable 5.2 auditing beside the GPT auditor · **F-h** Fable 5.2 at high · **M** Fable 5.2 at medium, or Opus 5.5 at high or xhigh ·
-**o** Opus 5.5 at medium) · the lead's verdict — the lock tool on a clean copy, the diff read, the commit, `verify`
-· one blind audit pass (§3, choice 11), its fixes verified on the finding's own case · the Done note here.
+The lead writes the piece's contract from PLAN.md, the wishes, this cut and the rows of
+`stage-0/piece-14/OPEN-CONDITIONS.md` named by PLAN §12. Measure the assumptions first.
+One writer turns the cases into tests, runs them under the real service logins, and demonstrates the
+intended failures. The tests and lock are committed separately. A different writer builds from that
+contract and the locked tests <!-- CEO-OK: astra-writes-tests-and-code-in-two-sessions-fable-audits-2026-12-15 -->.
+The labels in §6 record the original weight estimates. Use the actual assignments in §8 and the
+[current writing roles](../../../../.claude/skills/dxb-team3/hands.md).
+The lead reads the diff and verifies the clean copy, the affected earlier tests, the lock and the typecheck.
+One blind review follows (§3.11). Reproduce and correct its findings, verify the corrections and record the result here.
 
-A chain file obeys `foundation/contracts/the-chain.md` whole. A test that must see a secret-bearing path refused
-uses a planted canary and never prints what it read. A piece ends inside one session before 45 % of its context and
-is never handed over in its middle; a piece its SPEC shows too large is cut again there.
+A chain file follows [the chain contract](../../../../foundation/contracts/the-chain.md). Use a synthetic
+canary when proving refusal of a sensitive path. Never print it. For continuity use
+[Team3 §7](../../../../.claude/skills/dxb-team3/SKILL.md#7-long-commands-context-and-handover)
+and the [handover procedure](../../../../.claude/skills/dxb-team3/handover.md).
+Keep a running phase with its current owner up to a verified break.
 
 ## 5. At the stage's opening
 
