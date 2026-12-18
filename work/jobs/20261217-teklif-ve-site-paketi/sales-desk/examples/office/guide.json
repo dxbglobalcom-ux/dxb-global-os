@@ -1,0 +1,69 @@
+{
+  "source": "trial",
+  "as_of": "2026-12-18",
+  "binding": "77b34a68f558bfb38c1266bba8ff905f69dad5dc7cba9d6d313126f81275683a",
+  "company": "demo",
+  "client": "sample-guide",
+  "contact": "sample-buyer",
+  "channel": "direct",
+  "market": "DE",
+  "currency": "EUR",
+  "language": "en",
+  "owner": "sales",
+  "authorized": true,
+  "contact_allowed": true,
+  "screen": "clear",
+  "intent": "offer",
+  "voice": null,
+  "scope": {
+    "origin": "text",
+    "source_binding": "77b34a68f558bfb38c1266bba8ff905f69dad5dc7cba9d6d313126f81275683a",
+    "main": "guide",
+    "requested": [],
+    "required": [
+      {
+        "id": "rights",
+        "for": "guide"
+      }
+    ],
+    "conditions": [
+      "team-rights"
+    ],
+    "extras": false,
+    "needs": [],
+    "supplied": [],
+    "declined": [],
+    "reference": "na",
+    "gap": "none",
+    "ask": null
+  },
+  "directory_hash": "fa18bd18e1a5b42669ca0bb7d850c1556f1de990bbe89d930699c3ac6b3540bd",
+  "catalog_hash": "28cea1fffa286309c4baf4106919c044f6a3cac5ab9ff7fc5b810248c50a6af5",
+  "terms": {
+    "seller": "demo",
+    "policy": true,
+    "standard": {
+      "revisions": 0,
+      "acceptance_days": 7,
+      "prerequisites": [
+        "scope-confirmed",
+        "rights-confirmed"
+      ],
+      "exclusions": [
+        "external-fees"
+      ],
+      "buyer_inputs": [
+        "materials"
+      ]
+    },
+    "capacity": true,
+    "until": "2026-12-23",
+    "delivery_days": 1,
+    "payment": "on-delivery",
+    "renewal": "none",
+    "version": 1
+  },
+  "proof": [],
+  "events": [],
+  "follow_up": null
+}

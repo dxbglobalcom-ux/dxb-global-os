@@ -1,0 +1,92 @@
+{
+  "source": "trial",
+  "as_of": "2026-12-18",
+  "binding": "fba2861aed9dae43ad90dc2faf2882029cd6ea46777bc433527dcdec852c9148",
+  "company": "demo",
+  "client": "sample-store",
+  "contact": "sample-buyer",
+  "channel": "direct",
+  "market": "DE",
+  "currency": "EUR",
+  "language": "en",
+  "owner": "sales",
+  "authorized": true,
+  "contact_allowed": true,
+  "screen": "clear",
+  "intent": "offer",
+  "voice": null,
+  "scope": {
+    "origin": "text",
+    "source_binding": "fba2861aed9dae43ad90dc2faf2882029cd6ea46777bc433527dcdec852c9148",
+    "main": "shop",
+    "requested": [],
+    "required": [],
+    "conditions": [],
+    "extras": true,
+    "needs": [
+      "launch-video"
+    ],
+    "supplied": [
+      "photos"
+    ],
+    "declined": [],
+    "reference": "declined",
+    "gap": "none",
+    "ask": null
+  },
+  "directory_hash": "fa18bd18e1a5b42669ca0bb7d850c1556f1de990bbe89d930699c3ac6b3540bd",
+  "catalog_hash": "28cea1fffa286309c4baf4106919c044f6a3cac5ab9ff7fc5b810248c50a6af5",
+  "terms": {
+    "seller": "demo",
+    "policy": true,
+    "standard": {
+      "revisions": 2,
+      "acceptance_days": 7,
+      "prerequisites": [
+        "scope-confirmed"
+      ],
+      "exclusions": [
+        "external-fees",
+        "hosting"
+      ],
+      "buyer_inputs": [
+        "materials"
+      ]
+    },
+    "capacity": true,
+    "until": "2026-12-23",
+    "delivery_days": 10,
+    "payment": "on-delivery",
+    "renewal": "none",
+    "version": 1
+  },
+  "proof": [
+    {
+      "item": "shop",
+      "id": "shoe-demo",
+      "kind": "demo",
+      "company": "demo",
+      "client": "sample-store",
+      "channel": "direct",
+      "until": "2026-12-23",
+      "permitted": true
+    },
+    {
+      "item": "film",
+      "id": "film-demo",
+      "kind": "concept",
+      "company": "demo",
+      "client": "sample-store",
+      "channel": "direct",
+      "until": "2026-12-23",
+      "permitted": true
+    }
+  ],
+  "events": [],
+  "follow_up": {
+    "permitted": true,
+    "due": "2026-12-20",
+    "until": "2026-12-21",
+    "useful": true
+  }
+}

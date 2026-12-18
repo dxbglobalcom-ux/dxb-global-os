@@ -274,8 +274,19 @@ class Offer(CommercialCase):
         self.assertEqual(chosen['totals'], dict(requested=dict(once=390000, month=0),
                                                 with_options=dict(once=390000, month=0)))
         self.assertNotEqual(chosen['draft'], before['draft'])
-        self.assertCountEqual(chosen['lines'], [line for line in before['lines'] if line['id'] != 'ads'])
+        self.assertCountEqual(chosen['lines'], [
+            dict(id='shop', period='once', price=310000, includes=[]),
+            dict(id='film', period='once', price=80000, includes=[])])
         self.assertCountEqual(chosen['proof'], before['proof'])
+        alternative = commercial.select(customer, ['shop', 'search'], 'en')
+        self.assertCountEqual(alternative['lines'], [
+            dict(id='shop', period='once', price=310000, includes=[]),
+            dict(id='search', period='month', price=46000, includes=[])])
+        self.assertEqual(alternative['totals'], dict(requested=dict(once=310000, month=46000),
+                                                     with_options=dict(once=310000, month=46000)))
+        self.assertEqual(alternative['terms']['renewal'], 'monthly-cancel-before-renewal')
+        self.assertEqual(alternative['proof'], [dict(item='shop', id='shoe-demo', kind='demo')])
+        self.assertEqual(customer, before)
         base = commercial.select(customer, ['shop'], 'en')
         self.assertEqual(base['proof'], [dict(item='shop', id='shoe-demo', kind='demo')])
 
