@@ -134,7 +134,7 @@ the source, gathering, trials and test runs are its hands' — a `gatherer` gath
 reads at the source, researches and measures — and the lead's brief has a reading hand say apart what it read whole
 and what it only searched, so that nothing is skipped unseen. The lead itself reads the rulebook it writes by, his words,
 and what it must judge itself — a piece's diff, the sentence a decision rests on; of the tests it looks at the
-suite's verdict (§5). It verifies what comes back, and brings him proposals of its own.
+suite's verdict ([test output rule](audit.md#5-tests)). It verifies what comes back, and brings him proposals of its own.
 
 **The quota is managed with the work** <!-- CEO-OK: quota-managed-with-the-work-2026-11-12 -->. On every
 turn the hook `dxb-effort-warn.py` tells the lead how full the account's window and its week are, and from 80 % a

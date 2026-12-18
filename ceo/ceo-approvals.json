@@ -4982,5 +4982,12 @@
     "conditions": "The CEO asked when to build. The engineering recommendation is to design now and connect each capability when ready. This commissions the work, without accepting a finished design or fixing the production model, prices, commercial terms, spending or launch.",
     "source": "Original CEO messages in Astra conversation 01a28467-912a-7ef1-a267-22a8cd5e96f9 on 18 December, lines 1166, 1357, 1616, 1938, 1961 and 2198, then the explicit decision at 2221 after the H7 recommendation.",
     "where": "board/rows/B83.md, H7; work/jobs/20261217-teklif-ve-site-paketi/"
+  },
+  "test-output-summary-first-without-lowering-quality-2026-12-18": {
+    "date": "2026-12-18",
+    "what": "The CEO explicitly asked for a standing rule to conserve tokens and quota by keeping long test and compatibility logs out of model context. Use the script summary and the relevant failures first.",
+    "conditions": "Only where this preserves quality. Retain the complete safe evidence, all checks and independent review. Inspect additional detail whenever a reliable verdict or diagnosis requires it. This extends six-working-rules-in-the-door-lean-2026-12-09.",
+    "source": "CEO messages on 18 December in the B85 piece 27 lead conversation opened at 23:44 Berlin time on 17 December 2026. Lines 4723 and 4739 contain the question about scripted checks and the explicit instruction to make this a rule. The intervening answer identifies the scope.",
+    "where": ".claude/skills/dxb-team3/audit.md §5 and its generated Codex mirror. Applies to test and compatibility runs in both clients."
   }
 }

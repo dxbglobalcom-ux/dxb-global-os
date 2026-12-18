@@ -42,6 +42,14 @@ alone (STATE, the board) is checked by the rulers on commit instead.
 
 ## 5. Tests
 
+**Read the summary first in both clients** <!-- CEO-OK: test-output-summary-first-without-lowering-quality-2026-12-18 -->.
+Let scripts run the full test and compatibility checks. Keep complete logs privately, with secrets excluded.
+For long runs, work in the background and wait for completion. Avoid repeated log reads. Start with the
+command's exit status, scope, counts, skips and warnings. Inspect only the relevant failure excerpts.
+If evidence is incomplete, inconsistent or insufficient to diagnose a risk, read as much more as needed.
+Never infer success from silence or a partial run. Keep every required check and give independent reviewers
+access to the full evidence.
+
 - New behaviour is proven by a test written first — red before the code, green after. A test that can
   never go red — one that recomputes its expected value the way the code does — is a defect.
 - After each piece, its own tests — run by the hand that wrote it; trials and filtered runs are a hand's. After
