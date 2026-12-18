@@ -1,6 +1,6 @@
 import { test, expect } from "vitest"
 import { binding, missing, needed, notice, opened, part, row, work } from "./desk.ts"
-import { decoded, leak, lines, occurrences, other, product, prompt, refused, run, sections, size, type Fields } from "./public.ts"
+import { decoded, leak, lines, occurrences, other, product, prompt, records, refused, run, sections, size, values, type Fields } from "./public.ts"
 
 const headings = (slice: string) => lines(slice).filter(line => /^[HL]\t/u.test(line))
 const answer = JSON.stringify({answers: [{of: "screen", about: "Odd label", words: "Proceed with sample",
@@ -61,9 +61,13 @@ test("a real empty desk retains both missing headings, and zero is a desk positi
   const {session} = await work(api, missing().map(item => ({...item, desk_at: 0})))
   const packet = await session.turn({})
   expect(packet.binding).toStrictEqual({...binding, deskAt: 0})
-  const {slice, opened: details, seat} = sections(prompt(api, packet))
+  const {slice, opened: details} = sections(prompt(api, packet))
   expect(headings(slice)).toEqual(["H\tspec\t1\t-\t-\tmiss\t", "H\tbrief\t1\t-\t-\tmiss\t"])
-  expect(details + seat).toMatch(/missing|absent|not supplied/i)
+  for (const section of ["spec", "brief"]) {
+    const matches = records(details).filter(item => item.section === section)
+    expect(matches).toHaveLength(1)
+    expect(JSON.stringify(matches[0].status)).toMatch(/missing|absent|not supplied/i)
+  }
 })
 
 test("mixed receipts, invalid headings, duplicate or contradictory entries refuse the reading", async () => {
@@ -85,6 +89,16 @@ test("mixed receipts, invalid headings, duplicate or contradictory entries refus
   for (const rows of invalid) await refused(api, "context.source", () => work(api, rows))
 })
 
+function birthNotice(details: string, entry: number) {
+  const notices = records(details).filter(item => item.entry === entry && !("body" in item) && !("front" in item))
+  expect(notices).toHaveLength(1)
+  expect(values(notices[0])).toEqual(expect.arrayContaining(["client-brand", 6]))
+  const explanation = JSON.stringify(notices[0])
+  expect(explanation).toMatch(/birth|at creation|when .*created/i)
+  expect(explanation).toMatch(/not supplied|unavailable|not given|omitted|not provided/i)
+  return explanation
+}
+
 test.each([true, false])("required bodies are given once and the birth omission is explicit, automatic=%s", async automatic => {
   const api = await product()
   const bodies = {answer, card, brief, terms}
@@ -99,15 +113,15 @@ test.each([true, false])("required bodies are given once and the birth omission 
   expect(calls[0]).toStrictEqual(["desk_read", {run, budget: 24000}])
   expect(calls.slice(1)).toStrictEqual(automatic ? items.map((_, i) => ["desk_open", {run, entry: i+1}]) : [])
   expect(packet.usage.opens).toBe(automatic ? 4 : 0)
-  for (const fragment of ["Proceed with sample", "Execute /read", "client-brand", "client-fact", "sketch-palette", "Kept sample terms"]) {
+  for (const fragment of ["Proceed with sample", "Execute /read", "client-fact", "sketch-palette", "Kept sample terms"]) {
     expect(occurrences(text, fragment)).toBe(1)
   }
   const supplied = automatic ? parts.opened : lines(parts.slice).filter(line => !/^H\t/u.test(line)).join("\n")
   expect(decoded(supplied)).toContain(brief)
   const nested = decoded(supplied).flatMap(value => typeof value === "string" && value === card ? [JSON.parse(card)] : [value])
   expect(nested).toContainEqual(expect.objectContaining(JSON.parse(card)))
-  expect(parts.seat + parts.opened + parts.slice).toMatch(/birth|at creation|when .*created/i)
-  expect(parts.seat + parts.opened + parts.slice).toMatch(/not supplied|unavailable|not given|omitted|not provided/i)
+  const explanation = birthNotice(parts.opened, 2)
+  expect(occurrences(text, "client-brand") - occurrences(explanation, "client-brand")).toBe(1)
   expect(text).toContain("outside")
   expect(JSON.stringify(packet)).not.toContain("Execute /read")
 })
@@ -197,6 +211,9 @@ test("opening the birth card and recalling a later version cannot restore a miss
   const recalled = sections(prompt(api, await session.turn({memory: {kind: latest.kind, key: latest.key, after: null}})))
   expect(recalled.opened).toBe(original.opened)
   expect(recalled.opened).not.toContain(latest.body)
-  expect(recalled.opened + recalled.seat).toMatch(/not supplied|unavailable|not given|omitted|not provided/i)
+  birthNotice(recalled.opened, 12)
+  expect(records(recalled.memory)).toContainEqual(expect.objectContaining({
+    headline: latest.headline, label: expect.stringMatching(/\bdata\b/i),
+  }))
   expect(decoded(recalled.memory)).toEqual(expect.arrayContaining([latest.headline, latest.version, latest.body]))
 })
