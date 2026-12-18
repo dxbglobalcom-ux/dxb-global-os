@@ -4464,7 +4464,7 @@
     "verbatim": "Bana teknik de konuşmayın ya. Teknik konuşmayın benimle. … Vereceğiniz şeyler CEO'ya veriyorsunuz. CEO'ya konuşuyorsunuz. Teknik adama değil, küfür ettirmeyin bana. Nezaketimi korumaya çalışıyorum sizinle lütfen. … İşte bak böyle konuşacaktın. Böyle konuşun. Bunu kural haline getir, tamam mı? Bak bu şekilde konuşun benimle. Ne denedik? Uzatmayın da böyle bir uzun, önce teknik sonra bunun örneklerle benim anlayacağım. Hayır, direkt bu şekilde. … Bak ne güzel anladım şimdi. … Bunun bu şekilde kural haline gelmesi lazım. Böyle konuşsun bütün session'lar benimle.",
     "conditions": "Two messages dictated from his phone, about 15:25 and 15:30, joined with '…'. 'Make it a rule' is his own explicit word, as the core's §2 requires before anything becomes a rule. The three-part shape and the list of engineer's words to avoid are the lead's wording of what he praised, not his words; the example quoted in the rule is the answer he said he understood.",
     "session": "Fable 5.2 session 18af3688 (the B85 lead, after its hand-over) — dictated by him from his phone, 2026-12-07.",
-    "where": "~/.claude/CLAUDE.md ('Talking to the CEO')"
+    "where": "~/.claude/CLAUDE.md (Talking to the CEO) and .claude/CLAUDE.md §3, mirrored to AGENTS.md. The global heading also specifies the form of address."
   },
   "ethics-law-risk-are-his-to-decide-risk-said-once-2026-12-07": {
     "date": "2026-12-07",
@@ -4472,7 +4472,7 @@
     "verbatim": "Onun etik olup olmadığını ben karar vereceğim ya. Senin etik anlayışınla benim etik anlayışım farklı. Karışmayın bir daha lan bunlara. Yasalmış, riskmiş, bilmem neymiş, bu işlere sen karışmayacaksın. Ben birine gidip de tamam mı hacklemek istemiyorsam bunun dışında hiçbir şey karışamazsın sen, tamam mı, bu holding yapılırken. Bunu da kural olarak yaz. … Veya risk meselesini sen söylersin bana. Ama yapmam, etmem, bilmem ne falan filan riski çıkar. Yani riski söyleme demiyorum sana. Sadece söyle, o kadar. Yapmam, etmem ne demek ya? … Sen yapmazsan yapılacak ortamı hazırlarsın, her şeyi kurarsın. Ben başka yaptıracak birini bulurum zaten.",
     "conditions": "Two messages, the second sent right after he interrupted the first; joined with '…'. 'Bunu da kural olarak yaz' is his explicit word. The rule's wording follows his second, refining message (a risk may be said, once). The wording is the lead's; the words are his.",
     "session": "Fable 5.2 session 53ceaff8 (the watch-links successor) — dictated by him in the conversation, 2026-12-07 evening.",
-    "where": "~/.claude/CLAUDE.md ('Talking to the CEO')"
+    "where": "~/.claude/CLAUDE.md (Talking to the CEO) and .claude/CLAUDE.md §1 with the limits in §2, mirrored to AGENTS.md."
   },
   "b89-farm-is-for-ads-and-sales-virtual-phones-boundary-sentence-deleted-2026-12-07": {
     "date": "2026-12-07",
@@ -4496,7 +4496,7 @@
     "verbatim": "Mutlaka %100'e yakın oranla para kazanılacak şekilde yapmamız lazım. Her şeyi. Bak, biz bu holdingi zaman geçirmek için, vakit öldürmek için kurmuyoruz. Para aksın yağmur gibi bize. O yüzden kuruyoruz. … Bunu kurala yaz. Kural bu. Bütün yöntemler gelirlerle ilgili %100'e yakın para getirisine tahmin edilen yöntem oluşturulmalı. Kurulmalı, yapılmalı. Yani bu adam yapmış, para kazanıyorsa, tamam mı? Biz böyle ya daha iyisini yapmalıyız, tamam mı? Ya da aynısı gerçekten tutarlıysa, gerçekten yapılmışsa ve senin bilginde varsa bu veya birazcık teyit edebiliyorsan, o zaman onu yapılmalı.",
     "conditions": "One message, said while the affiliate line (watch-links 2026-12-07, item 3) was told to him. 'Kural bu' and 'Bunu kurala yaz' are his explicit words. The rule's English wording is the lead's.",
     "session": "Fable 5.2 session 53ceaff8 (the watch-links successor) — dictated by him in the conversation, 2026-12-07 evening.",
-    "where": "~/.claude/CLAUDE.md ('The holding earns') — the project core is at its size ceiling"
+    "where": "~/.claude/CLAUDE.md (The holding earns) and the project purpose in .claude/CLAUDE.md, mirrored to AGENTS.md."
   },
   "spoken-order-intake-with-reference-site-and-sample-back-2026-12-07": {
     "date": "2026-12-07",
@@ -4968,5 +4968,12 @@
     "conditions": "For the current foundation build only. This changes the one-lane assignment in astra-leads-the-foundation-until-fables-week-resets-fable-by-the-credit-2026-12-17 after the reset. The earlier parallel request is foundation-two-pieces-at-once-two-leads-2026-12-17. One manager per independent piece. The engineering choice is 27 and 38. Shared resources are serialized. No permission to spend, add more managers or change the approval gate.",
     "source": "Original CEO messages in the B85 piece 27 lead conversation opened on 17 December 2026 at 23:44 Berlin time. Lines 1355 and 1394 on 18 December distinguish the earlier question, the conditional assignment and the existing reset.",
     "where": "work/jobs/20261117-temel/stage-1/BUILD.md §8"
+  },
+  "english-project-work-and-handover-source-2026-12-17": {
+    "date": "2026-12-17",
+    "what": "The CEO explicitly directed both clients to write all internal communications, worker instructions, handovers, filenames and saved project work in English. Only direct conversation with him is in Turkish.",
+    "conditions": "For new work, apply the language directive when carrying forward handover-quotes-conversation-verbatim-2026-10-03. Preserve the originals and attribution. Refer to the source for exact wording and give the request accurately in English in the working note or audit brief. Keep existing source material and client links intact. Product localization and client deliverable languages retain their separate scope.",
+    "source": "Original CEO messages in the B85 lead conversation of 17 December 2026 opened at 23:00 Berlin time, lines 3099, 3151 and 3223. The next lead verified those original lines. The follow-up in the receiving conversation at line 813 concerns applying current decisions.",
+    "where": "ceo/directives/00-CEO-DIRECTIVE-LANGUAGE.md, .claude/CLAUDE.md §3, .claude/skills/dxb-team3/handover.md, .claude/skills/dxb-team3/plan.md and their generated counterparts."
   }
 }

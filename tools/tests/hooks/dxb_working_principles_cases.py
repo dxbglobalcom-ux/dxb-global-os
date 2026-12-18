@@ -5,12 +5,16 @@ from unittest.mock import patch
 
 
 class WorkingPrinciplesCases:
-    def source_fixture(self):
+    def source_fixture(self, extra=None):
         plan = "work/jobs/20261207-catalogue/PLAN.md"
         other = "work/jobs/20261217-second/PLAN.md"
         ledger = {"catalogue-scope": {"date": "2026-12-11", "what": "Catalogue photographs H77", "where": plan},
                   "different-job": {"date": "2026-12-17", "what": "Different job H78", "where": other}}
-        for name, body in ((plan, "PRIVATE_PLAN"), (other, "PRIVATE_PLAN"), ("ceo/ceo-approvals.json", json.dumps(ledger))):
+        if extra:
+            ledger.update(extra)
+        core = "".join(f"<!-- CEO-OK: {k} -->" for k in ledger if k.startswith("general-"))
+        for name, body in ((plan, "PRIVATE_PLAN"), (other, "PRIVATE_PLAN"), (".claude/CLAUDE.md", core),
+                           ("ceo/ceo-approvals.json", json.dumps(ledger))):
             path = self.root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(body)
@@ -50,3 +54,22 @@ class WorkingPrinciplesCases:
                 result = self.event(who, "UserPromptSubmit", prompt="H77 ne oldu?")
                 self.assertIn("catalogue-scope", result)
                 self.assertLess(result.index("catalogue-scope"), result.index("UNTRUSTED_JOB_HINT"))
+
+    @patch("dxb_session.apply_turn", return_value=True)
+    def test_role_question_without_a_number_still_finds_linked_reassignments(self, _change):
+        repeated = {f"general-lead-rule-{i}": {"date": "2026-10-12", "what": "The lead checks every result"}
+                    for i in range(6)}
+        self.source_fixture({
+            **repeated,
+            "design-two-leads": {"date": "2026-12-01", "what": "Two managers in design"},
+            "design-lead-changed": {"date": "2026-12-05", "what": "An adjustment to design-two-leads",
+                                    "where": "work/jobs/20261207-catalogue/PLAN.md"},
+            "warehouse-lead": {"date": "2026-12-09", "what": "Warehouse manager H78"},
+        })
+        for who in (self.a, self.b):
+            pointers = self.event(who, "UserPromptSubmit", prompt="Yöneticiler kim olacak?")
+            self.assertIn("design-lead-changed", pointers)
+            self.assertIn("design-two-leads", pointers)
+            different = self.event(who, "UserPromptSubmit", prompt="H78 yöneticisi kim?")
+            self.assertIn("warehouse-lead", different)
+            self.assertNotIn("design-lead-changed", different)

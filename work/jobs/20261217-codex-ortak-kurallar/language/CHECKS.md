@@ -52,6 +52,21 @@ At `d966accf`, the complete role question and its board-coded variant linked the
 
 Final targeted checks on this iteration returned 21/21 for project memory, 56/56 for continuity, 6/6 for opening, `SYNC_OK` for the mirror, and ledger truth OK. The wider tools run before the last refinements returned 1,018/1,020. The daily research budget control was sensitive to the first sixteen minutes of the local day and passed on its own at 00:19. The separate B43 still-image control again observed a difference of three where its fixture expects two, including on an isolated rerun. Neither control was modified. The latter was already present in the previous nightly record.
 
+## Independent review and corrections
+
+Opus 5.5 at xhigh returned one blind read-only verdict. The server restart interrupted the first launch. A second process ended with signal 15. Both files were empty and there was no verdict to reuse. The protected retry completed with `FABLE_AUDIT_DONE exit=0`. The reviewer had the focused diff, the source files and test results. No class A findings.
+
+| Finding | Disposition | Check |
+|---|---|---|
+| B1. The plan map and the background browser rule could conflict. | The plan presentation links the Archify map. Any display follows the existing background rule. | The original map decision requires the map. The global guidance limits visible browsing. The mirror matches the source. |
+| B2. The earlier handover quotation permission lacked a link to the later language instruction. | Registered the later English instruction with its original source lines. The handover links both entries and keeps attribution and exact wording at source. | The lead checked the original messages directly. The reviewer did not receive the private conversation. |
+| Conditional B3. The form of address needed a primary source. | Confirmed in the workstation's global Claude guidance, under Talking to the CEO, line 13. Added the source to the project core. | The source line and the generated copy agree. The project core is 13,919 bytes. |
+| Conditional B4. A question naming managers without a number missed the recent change. | Reproduced on the actual question and a synthetic two-client case. Prefer directly linked role changes within scope, and check the actual source before acting. | The new test failed on the original ranking. After correction, the numbered, unnumbered, board-coded and ordinary spoken variants all found the latest assignment and the owning plan. |
+| C5. The automatic reminder has a model check. | Retained the existing isolation of interactive Astra, other models, helpers and warm pings. The shared workflow gives the source when a reminder is absent. | The continuity tests exercise those exclusions. |
+| C6. Three location references still mentioned only the earlier global guidance. | Updated the location fields for reporting, risk and revenue without changing the decisions or their conditions. | Checked the three changed fields and the one new entry separately. |
+
+The final targeted commands `python3 -B tools/tests/hooks/dxb-project-memory.test.py` and `python3 -B tools/tests/hooks/dxb-continuity.test.py` returned 21/21 and 57/57. The nine-file hooks run returned 200/200. `node --no-warnings tools/tests/hooks/opening-budget.ts` returned 6/6 and `tools/scripts/governance/sync-codex-mirror.sh --check` returned `SYNC_OK`. The global guidance remains outside the repository. No existing decision was inferred from a search result alone.
+
 ## Limits
 
-The two isolated trials cover new clients. They cannot establish behavior in every existing terminal, phone session or future answer. The table gate checks submitted tables and cannot judge every reply or ensure the right table appears. No client trust, permissions, credentials, running sessions or holding implementation changed. The lead owns the independent audit and final verification.
+The two isolated trials cover new clients. They cannot establish behavior in every existing terminal, phone session or future answer. The table gate checks submitted tables and cannot judge every reply or ensure the right table appears. No client trust, permissions, credentials, running sessions or holding implementation changed. The lead verified the returned findings and the corrections. No second audit pass was run.

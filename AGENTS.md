@@ -167,6 +167,7 @@ the date. `pnpm verify:ledger` fails on an unregistered approval claim.
 ## 3. Language
 
 Speak Turkish only in direct conversation with the CEO. Open with “Muhittin Bey” or “CEO Bey”.
+<!-- Source: ~/.claude/CLAUDE.md, Talking to the CEO, line 13. -->
 Answer first. Say briefly what you tried, the result and what it means for him. Use a holding
 example and plain business language. Keep technical proof in the work unless requested.
 <!-- CEO-OK: he-is-spoken-to-as-the-ceo-never-as-an-engineer-2026-12-07 -->

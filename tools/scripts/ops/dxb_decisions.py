@@ -20,7 +20,7 @@ FOLLOW_UP = re.compile(
     r"(?:en son )?ne (?:oldu|kaldi|demistim|karar verdik)|continue|what next|resume)(?: lutfen)?")
 # Concept stems bridge ordinary Turkish questions and English headings. No decisions live here.
 CONCEPTS = {
-    "lead": ("lead", "manager", "orchestrator", "yonetici", "yonetim", "orkestrator", "lider"),
+    "lead": ("lead", "manager", "orchestrator", "yonetici", "yonetim", "yonet", "orkestrator", "lider"),
     "writer": ("yazar", "writer", "yazici"), "helper": ("yardimci", "helper"),
     "piece": ("piece", "parca"), "team": ("ekip", "team"),
     "one": ("bir", "one", "1"), "two": ("iki", "two", "2"), "three": ("uc", "three", "3"),
@@ -54,7 +54,7 @@ ALIASES = {alias: key for key, names in CONCEPTS.items() for alias in names}
 IGNORE = set(("merhaba benim sizin neler gidiyor yeni bunu bunun buna nasil hangi simdi once sonra halen hala bugun zaman konu "
               "konuda isler tekrar devam devamli daha onceki demistim demistik karar kararimiz karari bizimle yerine hala daha yine ayni edelim icin "
               "gore neydi nedir gibi hakkinda olsun olan neden yapalim peki nerede neyle lutfen ederiz var "
-              "anlamadim dedim nereden cikti soyledim kime kimdir tamam tesekkurler sagol simdilik gunaydin "
+              "anlamadim dedim nereden cikti olacak oluyor soyledim kime kimdir tamam tesekkurler sagol simdilik gunaydin "
               "tekrar merhaba iyi soylemistim buradan yapmistik dusunuyorsun sence tesekkur "
               "this that about what when which have should decision latest there earlier again from with does").split())
 
@@ -170,7 +170,7 @@ def _decisions(entries, terms, codes, markers, assigned, plan_codes):
         # here. The separate historical file boundary applies to work notes.
         if score:
             matches[key] = (score + 2 * (key in markers), key in markers, day, where)
-        if not codes and terms & ROLES:
+        if terms & ROLES:
             labels = _terms(_normalize(key).split())
             if labels & terms & ROLES:
                 related[key] = (labels - COUNTS - ROLES - {"into", "from", "with", "only", "before", "after",
@@ -186,6 +186,17 @@ def _decisions(entries, terms, codes, markers, assigned, plan_codes):
 
 def _select(entries, terms, codes, matches, related, links, scope):
     ranked = sorted(matches, key=lambda k: matches[k][:3], reverse=True)
+    if terms & ROLES and not terms & COUNTS:
+        # Keep a later scoped role change with the decision it amends. A
+        # marker in the general workflow alone cannot displace that pair.
+        subjects = terms - ROLES
+        linked = [k for k in ranked if k in related and links.get(k)
+                  and "work/jobs/" in matches[k][3]
+                  and (not subjects or subjects & related[k][0])]
+        if linked:
+            first = max(linked, key=lambda k: (matches[k][2], matches[k][0]))
+            ranked.remove(first)
+            ranked.insert(0, first)
     if ranked and not codes:
         floor = matches[ranked[0]][0] - 5
         ranked = [k for k in ranked if matches[k][0] >= floor or matches[k][1]]

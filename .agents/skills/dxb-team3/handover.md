@@ -2,7 +2,10 @@
 
 Read at the clean break (`dxb-team3` §7). In both clients, write the note, launch instructions and
 messages to other sessions in English. Identify the original messages and corrections by source and line
-in the private handover. The successor reads those lines. Keep quotations at their source.
+in the private handover. The successor reads those lines. Preserve his exact words at their source.
+The attribution requirement still applies <!-- CEO-OK: handover-quotes-conversation-verbatim-2026-10-03 -->.
+For new English notes, give his meaning and the source lines. Keep the original conversation private
+<!-- CEO-OK: english-project-work-and-handover-source-2026-12-17 -->.
 
 For a transfer between Fable and Astra or a sudden quota stop, use `continuity.md`. The same-model
 terminal and clipboard steps below apply only to an ordinary Claude-to-Claude successor.
