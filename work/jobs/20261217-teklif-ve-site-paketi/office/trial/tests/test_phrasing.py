@@ -67,6 +67,36 @@ class Draft(OfficeCase):
                 self.assertNotEqual(draft, without_proof)
         self.assertEqual(len(drafts), len(LANGUAGES))
 
+    def test_two_and_three_option_totals_use_the_right_quantity(self):
+        import phrasing
+        labels = {
+            'en': ('Total with both additions', 'Total with all additions'),
+            'tr': ('İki ek hizmetle birlikte toplam', 'Tüm ek hizmetlerle toplam'),
+            'de': ('Gesamtpreis mit beiden Zusatzleistungen', 'Gesamtpreis mit allen Zusatzleistungen'),
+            'fr': ('Total avec les deux options', 'Total avec toutes les options'),
+            'es': ('Total con ambas opciones', 'Total con todas las opciones'),
+            'ar': ('الإجمالي مع الإضافتين', 'الإجمالي مع جميع الإضافات'),
+        }
+        three = deepcopy(self.offer)
+        three['options'].append('dub')
+        three['lines'].append(dict(id='dub', period='once', price=24005, includes=[]))
+        three['option_totals']['dub'] = dict(once=334006, month=0)
+        three['totals']['with_options']['once'] = 414009
+        for language in LANGUAGES:
+            both, all_options = labels[language]
+            for kind in ('offer', 'price'):
+                with self.subTest(language=language, kind=kind):
+                    terms = self.offer['terms'] if kind == 'offer' else None
+                    pair = phrasing.render(dict(self.offer, kind=kind, terms=terms), language)
+                    full = phrasing.render(dict(three, kind=kind, terms=terms), language)
+                    for draft, label, once in [(pair, both, 390004), (full, all_options, 414009)]:
+                        self.assertIsInstance(draft, str)
+                        amount = billed_amount(once, 'once', language)
+                        monthly = billed_amount(42002, 'month', language)
+                        self.assertRegex(draft, rf'(?m)^{re.escape(label)} · {amount} \+ {monthly}$')
+                    self.assertNotIn(both, full)
+                    self.check_billed_line(full, language, three['lines'][-1])
+
     def test_revised_dates_and_review_terms_replace_previous_values(self):
         import phrasing
         self.offer['terms'].update(until='2026-12-29', delivery_days=16)

@@ -42,6 +42,23 @@ class Command(OfficeCase):
                          dict(PUBLIC, customer=expected['customer']))
         self.assertEqual(snapshot(), before)
 
+    def test_all_seven_relevant_options_reach_the_buyer(self):
+        self.scope.update(requested=[], supplied=[], declined=[],
+                          needs=['local-voice', 'paid-campaign', 'launch-video', 'ongoing-search',
+                                 'missing-product-images', 'ongoing-care', 'training-guide'])
+        self.paths[1].write_text(json.dumps(self.record))
+        buyer = self.command(*self.paths, '--customer')
+        self.assertEqual(buyer, dict(PUBLIC, customer=self.expect('offer', 'checked_facts')['customer']))
+        customer = buyer['customer']
+        options = ['dub', 'ads', 'film', 'search', 'photos', 'care', 'guide']
+        self.assertEqual(customer['options'], options)
+        self.assertEqual([x['id'] for x in customer['lines']], ['shop', *options])
+        self.assertEqual(customer['totals'], dict(requested=dict(once=310000, month=0),
+                                                  with_options=dict(once=483000, month=104000)))
+        self.assertEqual(set(customer['option_totals']), set(options))
+        for code in options:
+            self.check_billed_line(customer['draft'], 'en', self.item(code))
+
     def test_redacted_outputs(self):
         self.record['intent'] = 'stop'
         self.paths[1].write_text(json.dumps(self.record))

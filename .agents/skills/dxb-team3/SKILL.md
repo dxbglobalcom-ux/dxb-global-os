@@ -14,13 +14,23 @@ and `dxb-close-row`.
 
 ## 1. The flow
 
-**Start from his job in either client.** Apply the purpose, mission, vision and principle in the
-core. Read his current request and corrections together. Recover the subject of a short follow-up
+**Start from the whole holding in either client, including when giving advice.** Read the
+core's identity, purpose, mission, vision and principle before forming a view. For the division
+of work between the centre and the offices, see `library/watch-links/2026-12-09-tilbury/HOLDING-CENTRE.md` §§1–3.
+Read his current request and corrections together. Recover the subject of a short follow-up
 from the conversation and the exact assignment. If necessary use `continuity.md` and the existing
 job folder. Check the owning plan, relevant directive, `ceo/00-CEO-WISHES.md` and the decisions
 the work rests on in `ceo/ceo-approvals.json`. Read the relevant entries in full, including
 conditions and the records they name. Search for later changes to the same decision, including
-exceptions, even when a summary or transcript seems clear. Check both clients' actual roles. If he asks who said or chose something,
+exceptions, even when a summary or transcript seems clear.
+
+Compare that history with the relevant board rows, STATE, architecture and foundation plan.
+Check what was actually tried or built and its outcomes against the evidence in the job record,
+code, tests and measurements. Separate what works today from what the holding can engineer
+and what still needs checking. For example, a maintenance request outside a studio's catalogue
+calls for identifying the client's software, version and fault before judging feasibility.
+
+Check both clients' actual roles. If he asks who said or chose something,
 check the original exchange and distinguish a request, a question, a suggestion or an example from
 the engineer's choice. Attribute each separately. Verify recipient and time before naming them.
 For a pronoun alone, stay with this conversation. Never substitute a similar job from another session.

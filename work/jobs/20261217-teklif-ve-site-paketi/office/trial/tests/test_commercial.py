@@ -85,11 +85,11 @@ class Discovery(CommercialCase):
         self.bind_data()
         self.hold()
 
-    def test_ranking_ties_limits_and_privacy(self):
+    def test_ranking_ties_exclusions_and_privacy(self):
         self.scope.update(needs=['bags', 'ongoing-search', 'launch-video', 'missing-product-images',
                                  'ongoing-care', 'paid-campaign', 'local-voice', 'unknown'])
         result = self.prepare()
-        self.assertEqual(result['customer']['options'], ['search', 'film'])
+        self.assertEqual(result['customer']['options'], ['search', 'film', 'dub'])
         self.assertNotIn('outlet-example', json.dumps(result))
         self.assertNotIn('bags', json.dumps(result['internal']['discovery']))
         self.assertIn('skipped', result['internal'])
@@ -289,6 +289,30 @@ class Offer(CommercialCase):
         self.assertEqual(customer, before)
         base = commercial.select(customer, ['shop'], 'en')
         self.assertEqual(base['proof'], [dict(item='shop', id='shoe-demo', kind='demo')])
+
+    def test_late_options_and_prerequisite_survive_selection(self):
+        import commercial
+        self.scope.update(requested=['ads', 'guide'], conditions=['team-rights'],
+                          required=[{'id': 'rights', 'for': 'guide'}],
+                          needs=['launch-video', 'ongoing-search', 'local-voice',
+                                 'missing-product-images', 'ongoing-care', 'paid-campaign'])
+        customer = self.prepare()['customer']
+        self.assertEqual(customer['options'], ['film', 'search', 'dub'])
+        self.assertEqual(customer['totals'], dict(requested=dict(once=328000, month=42000),
+                                                  with_options=dict(once=432000, month=88000)))
+        self.assertEqual(customer['option_totals'], dict(film=dict(once=408000, month=42000),
+                                                        search=dict(once=328000, month=88000),
+                                                        dub=dict(once=352000, month=42000)))
+        chosen = ['dub', 'shop', 'guide', 'search', 'rights']
+        self.assertIsNone(commercial.select(customer, chosen[:-1], 'en'))
+        selected = commercial.select(customer, chosen, 'en')
+        self.assertEqual(selected['requested'], ['guide', 'search', 'dub'])
+        self.assertEqual(selected['required'], self.scope['required'])
+        self.assertEqual(selected['options'], [])
+        self.assertEqual(selected['option_totals'], {})
+        self.assertEqual(selected['totals'], dict(requested=dict(once=352000, month=46000),
+                                                  with_options=dict(once=352000, month=46000)))
+        self.assertEqual([p['item'] for p in selected['proof']], ['shop'])
 
     def test_reject_invalid_selection(self):
         import commercial

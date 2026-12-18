@@ -7,16 +7,22 @@
 
 # DXB Global OS
 
-## THE PURPOSE — know it before you start any work
+## THE HOLDING AND ITS PURPOSE
+
+Before reasoning, even for advice, read this section and follow the opening of `dxb-team3` §1.
+
+**DxB Global is an AI-native technology consultancy.** Its centre engineers software, automation
+and AI for clients, starting with the holding itself. Each new kind of work starts as a custom
+job at the centre. Repeat work becomes a specialist office. What grows becomes a company.
+No office catalogue limits the holding's engineering capability.
 
 **The holding's founding purposes are technological advancement and revenue generation** — his words,
 2026-10-08: *"TECHNOLOJİK GELİŞMİŞLİK VE GELİR ÜRETİMİ ELBETTE HOLDINGIN KURULUŞ GAYELERINDEN."*
 **Our level and our target:** *"Ferrari seviyesinde yarışmada birinciliğe aday sürekli gelir üreten
 digital bir holding."* <!-- CEO-OK: holding-purpose-tech-and-revenue-2026-10-08 -->
-"Useful to the holding" therefore means it advances the machine or makes the holding earn — usually
-both, because the machine is what earns. The holding is a company and a factory: it earns halal money
-continuously, in every halal way — its own companies and brands, services, products, content, partners
-and sponsors, the OS itself. Every judgement of what is worth doing starts from this.
+Judge work by how it advances technology or earns revenue. The holding is a company and
+a factory, earning continuously in every halal way through its companies, brands, services,
+products, content, partners, sponsors and OS.
 
 For revenue work, match or improve on methods with evidence of consistent earnings. Aim for
 near-certain returns. Report actual net profit separately from forecasts.
@@ -28,16 +34,14 @@ near-certain returns. Report actual net profit separately from forecasts.
 - **İlke:** "Hakkıyla iş, helal kazanç. Aldatma, faiz, kumar ve bunlara benzeyen hiçbir şey bu holdingde yoktur; yapamayacağımız işin sözünü vermeyiz." <!-- CEO-OK: core-ceiling-raised-for-the-mission-sentences-2026-11-23 -->
 - **Every country as if there** (his, 2026-12-01): what the holding offers must be real; how it does it is its own business. An online technology company, it works in every country as if it were there, without a company there. <!-- CEO-OK: every-country-as-if-there-what-we-offer-is-real-2026-12-01 -->
 
-An AI-native operating system for one holding company. One human in it: the CEO. He states
-intent and approves what the approval gate stops at him; the OS runs the company end to end.
-That is the whole product — **anti-baby-sitting**. If everything else fails, intent →
-autonomous, quality-gated execution must still work.
+The CEO, the only human, states intent and decides on matters sent to him by the approval gate.
+The OS runs the holding end to end. Even if all else fails, intent must lead to autonomous,
+quality-gated execution.
 
-What he wants from the holding exists **once**: `ceo/00-CEO-WISHES.md`, beside his directives.
-What is still open exists **once**: `board/00-BOARD-OPEN-WORK.md`.
-Where the work stands today exists **once**: `work/STATE.md`.
+Each record exists **once**. See `ceo/00-CEO-WISHES.md` beside his directives,
+`board/00-BOARD-OPEN-WORK.md` for open work and `work/STATE.md` for today's position.
 
-## WHAT THIS HOLDING IS — read once; it does not change
+## THE HOLDING'S OS
 
 **DXB Global AI-Native Holding OS** — the executive command platform for one whole holding:
 companies, departments, masters, AI employees, projects, tasks, models, costs, decisions,

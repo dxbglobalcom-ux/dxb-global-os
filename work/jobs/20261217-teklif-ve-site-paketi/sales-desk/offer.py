@@ -135,8 +135,6 @@ def select(request, items):
             reason = "unavailable"
         elif not matched:
             reason = "no_match"
-        elif len(selected) - base_count >= 2:
-            reason = "option_limit"
         else:
             selected.append((key, matched))
             covered.update(contents[key])

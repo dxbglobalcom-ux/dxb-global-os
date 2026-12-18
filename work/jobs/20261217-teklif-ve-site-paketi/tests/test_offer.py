@@ -56,13 +56,14 @@ class OfferTests(unittest.TestCase):
     def test_whole_holding_one_offer(self):
         result = self.draft(*fixture())
         self.assertEqual(result['customer'], dict(
-            main='shop', options=['photos', 'ads'], currency='EUR', lines=[
+            main='shop', options=['photos', 'ads', 'film'], currency='EUR', lines=[
                 dict(id='shop', title='Online store', price=10099, period='once'),
                 dict(id='photos', title='Product photos', price=2503, period='once'),
                 dict(id='ads', title='Campaign management', price=4017, period='month'),
+                dict(id='film', title='Product film', price=6001, period='once'),
             ]))
         self.assertEqual(result['internal']['totals']['with_options'], {
-            'once': dict(price=12602, cost=5611, estimated_contribution=6991),
+            'once': dict(price=18603, cost=6594, estimated_contribution=12009),
             'month': dict(price=4017, cost=2012, estimated_contribution=2005),
         })
 
@@ -82,15 +83,32 @@ class OfferTests(unittest.TestCase):
                     'month': dict(price=0, cost=0, estimated_contribution=0),
                 })
 
-    def test_filter_before_cap_and_do_not_repeat(self):
+    def test_filter_ineligible_and_do_not_repeat(self):
         request, catalog = fixture()
         request['needs'] = ['launch', 'checkout', 'photos']
         catalog['items'][2]['triggers'].append('launch')
-        self.assertEqual(self.draft(request, catalog)['customer']['options'], ['photos', 'ads'])
+        self.assertEqual(self.draft(request, catalog)['customer']['options'], ['photos', 'ads', 'film'])
         request['exclude'] = ['photos']
         self.assertEqual(self.draft(request, catalog)['customer']['options'], ['ads', 'film'])
         catalog['items'][3]['available'] = False
         self.assertEqual(self.draft(request, catalog)['customer']['options'], ['film'])
+
+    def test_all_matching_options_even_beyond_ten(self):
+        request, catalog = fixture()
+        codes = [f'extra-{i}' for i in range(17)]
+        request.update(needs=codes, required=['ads'])
+        for i, code in enumerate(codes):
+            catalog['items'].append(item(code, f'Service {i}', 101, 51, 60, 'media', code,
+                                         period='month' if i % 2 else 'once'))
+        result = self.draft(request, catalog)
+        self.assertEqual(result['customer']['options'], codes)
+        self.assertEqual(result['customer']['required'], ['ads'])
+        self.assertEqual(result['internal']['totals']['with_options'], {
+            'once': dict(price=11008, cost=4966, estimated_contribution=6042),
+            'month': dict(price=4825, cost=2420, estimated_contribution=2405),
+        })
+        request['extras'] = False
+        self.assertEqual(self.draft(request, catalog)['customer']['options'], [])
 
     def test_monthly_primary_is_not_hardcoded_to_web(self):
         request, catalog = fixture()
@@ -131,7 +149,7 @@ class OfferTests(unittest.TestCase):
         catalog['items'][3].update(price=3999, cost=3999, floor=3999)
         result = self.draft(request, catalog)
         self.assertEqual(result['internal']['totals']['with_options'], {
-            'once': dict(price=10099, cost=4507, estimated_contribution=5592),
+            'once': dict(price=16100, cost=5490, estimated_contribution=10610),
             'month': dict(price=3999, cost=3999, estimated_contribution=0),
         })
 

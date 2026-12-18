@@ -4,6 +4,14 @@ The [local sales desk](../../sales-desk/SKILL.md) checks an operator’s interpr
 
 This is [step B](../Office.md#8-build-and-prove-in-order) of the existing design. The [contract](SPEC.md) defines the limits. The figures below are fictional, in euros excluding tax. No sale, delivery, actual customer contact or receipt of money took place.
 
+## Sales judgement and option count, 18 December
+
+The first build, audit and 138-test evidence below describe the initial trial through `c435f23f`. The CEO then specified how the holding’s sales master should handle a buyer’s current job and distinct opportunities for their company. <!-- CEO-OK: h7-sales-judgment-and-holding-context-2026-12-18 --> See the [updated sales guidance](../../sales-desk/SALES.md) and [operating design](../Office.md).
+
+The new checks first demonstrated truncation in the worksheet and at the command. The corrected helper returned all 17 justified test items. The four-file office example exercised seven eligible options, their prices, and a selection retaining later items. The six offer and price pairs with exactly two additions kept their previous hashes. Offers with more use an accurate aggregate label in each language. The four commands below returned 80, 56, 3 and 3 passes respectively, with no failures or skips. This proves removal of the ceiling. It does not show that a real buyer wants the largest possible list.
+
+The revised master guidance addresses timing, proof, specialist help and the purpose of an optional overview link. A missing rate leads to private discovery. The initial arithmetic tool still reports the gap. A standalone programme for remote access, an automatic sending channel and a production sales model are not part of this test.
+
 ## Try it locally
 
 Run from the checkout root. The first command shows only the fictional buyer view. Remove `--customer` for the private decision and calculation. Only the exact text at `customer.draft` has passed the wording checks. The output always says `rehearsal=true`, `sendable=false` and `effects=0`.

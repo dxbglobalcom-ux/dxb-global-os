@@ -52,7 +52,7 @@ def _scope(customer, details):
     _check(main in lines and main not in requested and requested <= owner.keys())
     explicit = requested | {main}
     _check(product_scope.valid_details(details, explicit))
-    _check(len(options) <= 2 and options <= lines.keys() and options.isdisjoint(explicit))
+    _check(options <= lines.keys() and options.isdisjoint(explicit))
     _check(customer['kind'] != 'selected' or not options)
     _check(all(owner[code] in explicit for code in requested))
 
@@ -227,7 +227,8 @@ def _draft(words, customer, lines, owner, parents, details):
             yield words['launch']
         yield f"{words['option_total']} · {_amount(words, customer['option_totals'][code])}"
     if len(options) > 1:
-        yield f"{words['both']} · {_amount(words, totals['with_options'])}"
+        label = words['both' if len(options) == 2 else 'all_options']
+        yield f"{label} · {_amount(words, totals['with_options'])}"
     if customer['proof']:
         yield ''
         for proof in customer['proof']:
