@@ -107,7 +107,7 @@
     "foundation/tests/upgrade/real/from.txt": "8e960a8ff70d8ee9a4fab41095a40016e9093acf",
     "foundation/tests/upgrade/real/rows.sql": "1e0979381060632597e10526f66f5f58f08a27c9",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
-    "foundation/tsconfig.json": "bab3eb217545ff0d2b49e82746951158f235547e",
+    "foundation/tsconfig.json": "94cd0fbf4f011265d0c39683e9f4f0e4808627d2",
     "pnpm-lock.yaml": "6ae54126e05852bd73b4b6203c765b89915b2fa0",
     "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
   },

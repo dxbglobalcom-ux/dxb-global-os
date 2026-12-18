@@ -161,7 +161,7 @@
     "foundation/tests/workers/the-rows-that-stand-without-the-bench.test.ts": "d97d49f97ae2b5cef7031b5552b8698d1c566483",
     "foundation/tests/workers/who-works-on-a-fresh-instance.test.ts": "6f7d259650b7a5e5462e1ae25d2b8330ec8be4f2",
     "foundation/tests/workers/without-the-bench.test.ts": "dd7bc8bf465a06e8dad0cd0d7f27e1b267395da9",
-    "foundation/tsconfig.json": "bab3eb217545ff0d2b49e82746951158f235547e",
+    "foundation/tsconfig.json": "94cd0fbf4f011265d0c39683e9f4f0e4808627d2",
     "pnpm-lock.yaml": "6ae54126e05852bd73b4b6203c765b89915b2fa0",
     "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
   },

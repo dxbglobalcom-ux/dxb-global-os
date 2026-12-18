@@ -90,7 +90,7 @@
     "foundation/tests/wall/sdk.test.ts": "bcf3521b887f896f54de1308fc92579bd6d64403",
     "foundation/tests/wall/table.test.ts": "bf64c750e9f0d27e58830609f09dc9ff5b08a4ec",
     "foundation/tests/wall/time.test.ts": "31ba301b5ad791822a4656eb4df5ffc4c89850b3",
-    "foundation/tsconfig.json": "bab3eb217545ff0d2b49e82746951158f235547e",
+    "foundation/tsconfig.json": "94cd0fbf4f011265d0c39683e9f4f0e4808627d2",
     "pnpm-lock.yaml": "6ae54126e05852bd73b4b6203c765b89915b2fa0",
     "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
   },
