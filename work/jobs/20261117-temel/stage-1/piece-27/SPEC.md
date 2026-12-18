@@ -6,7 +6,7 @@ reject that sending. A release puts **one** item in the outbox. The client's ans
 that actually reached the client. A changed sample goes through the checks and the CEO again.
 
 **Heavy** under BUILD §6 and the construction door. This piece controls the approval gate. One blind review of this
-contract before any tests. Three independent reviews after the build. The required Fable build review remains open. The proof of the build will be `pnpm foundation:verify piece-27 --rev <code-commit>`, typecheck, affected
+contract before any tests. Three independent reviews after the build. The three [implementation reviews and corrections](evidence/REVIEW.md) are recorded separately. The proof of the build will be `pnpm foundation:verify piece-27 --rev <code-commit>`, typecheck, affected
 older tests and regenerated locks under BUILD §3.12. This document contains no implementation.
 
 ## 1. Scope and commitments

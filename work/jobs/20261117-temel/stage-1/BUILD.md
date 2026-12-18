@@ -640,7 +640,15 @@ on this job. Bind verified internal use to its version and recipient separately 
 links the independent 0022 baseline, the 0023 catalogue, compatibility controls and clean-copy verdict.
 Test bindings `97d40b61`, product `d8c6025d`, 216 of 216 registered cases. The earlier cases passed
 after the affected fixtures were corrected. The [clean installation and anchor upgrade](piece-27/evidence/chain-proof.out)
-matched. No external delivery. The independent implementation review and its corrections remain due.
+matched. No external delivery.
+
+**27 after review, 2026-12-18.** [The three reports and dispositions](piece-27/evidence/REVIEW.md) cover
+the job lock, staged work held by a correction, the signed answer and its replay, upgrade bindings,
+recipient assignment, sweep history and the indirect 26b controls. Tests `b054f765`, product `1640f48d`.
+The [committed checks](piece-27/evidence/corrected-revision.json) passed 250 release cases and 6,091 earlier
+cases on the same tree. The clean and upgraded catalogues match. The CEO's review remains open.
+Piece 41 supplies the confirmed probe result through the existing private projection. A client delivery
+still requires its own receipt. The deferred public run-end lookup remains in §11.
 
 **28 — what comes in: the reader's login and the inbound record.** [F-h] The reader's login class (a fifth login:
 its chain file, its liveness row, the separation line, the bench's logins step, and the stage-0 locks it moves,
@@ -885,9 +893,10 @@ At the opening, beside each other: `E1`, `E2`, `M1`, `M2`. Then, one at a time:
 combined those assignments under Astra <!-- CEO-OK: astra-leads-the-foundation-until-fables-week-resets-fable-by-the-credit-2026-12-17 -->.
 On 18 December the CEO asked to resume two managers after the weekly reset where the work is independent
 <!-- CEO-OK: foundation-parallel-leads-after-weekly-reset-2026-12-18 -->.
-The reset was verified. One Persistent Astra manager now leads 27 (delivery permission), another leads
-38 (assembling work context). They use separate files and writers. The lead of 27 coordinates the shared
-bench, locks and records. Neither manager changes the other piece. Check the current assignment at transfer.
+The reset was verified. Separate Persistent Astra managers led 27 (delivery permission) and
+38 (assembling work context). The lead of 27 coordinated the shared bench, locks and records.
+38 returned after review. The single lead of 27 then verified its corrections. Check the current
+assignment at transfer.
 The next piece's contract is written while the last one's runs go on, where nothing of the running piece is touched (his word of the same day, where it costs no quality and brings no risk). Piece 36 waits for his yes to E2; 44 for his look at E1. Nothing else waits on him.
 
 ## 9. Risks
