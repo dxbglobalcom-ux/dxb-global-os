@@ -767,6 +767,14 @@ standing text. Per run, recorded: each share; what the runtime does not expose i
 *Tests first:* the order's stability across two runs of one job type; the missing text; the arm without the book
 differing by the book's text alone.
 
+**38 in the independent lane, 2026-12-18.** The [standalone assembler](piece-38/SPEC.md) had 51
+registered tests before implementation. The [review and final proof](piece-38/evidence/RESULT.md)
+cover the 20 added regressions and the corrections at `2e848ecf`. The shared typecheck had missed
+all ten source files. At `b7b209bd` it covers all ten. The 29 locks retained all 6,831 existing cases
+with only the configuration digest updated. `pnpm -s foundation:verify piece-38 --rev b7b209bd`
+returned `LOCK_GREEN` with 71 cases. The [return](piece-38/FOR-THE-CHAIN-LANE.md) identifies
+the pending live runner proof and the historical card limit below.
+
 **39 — the seat runner and the tool door.** [F-h] `foundation/runner`: a seat in its own process inside the wall;
 the session opened through the model door; the tool door served in the runner's process, bound to the run in code
 — the desk's read and write, an artifact's hand-in, a part's result, new parts with their specs, inputs and
@@ -1072,3 +1080,5 @@ verdict:** the author of each SPEC reads the finding at its line in `ASTRA.md` (
 | piece 26, §7 | the sender lays a version out with `store.layOut`, judged against the hash of the database's row, and sends that very copy | 41 |
 | piece 26, §7 | the word for a version a run may not open: today `os.artifact_open` and `os.artifacts_read` close no version of the run's own job | 44 |
 | piece 26, §7 | the store inside the backup; whether every version's files are there, asked regularly; a broom for `incoming/`, for files no version names and for the half-written folder a killed `layOut` leaves beside `into`; the erasure: `os.approvals`' `words`, `os.verdicts`, and the bytes | stage 5 |
+| piece 38, C1 | A client-card body missing at birth cannot be recreated from a newer same-name value. Preserve the omission and the original identity. If the full historical value is required, the birth and memory owners must provide the original value or a permission-checked exact-version read. See [the return](piece-38/FOR-THE-CHAIN-LANE.md). | 23, 24 |
+| piece 38, §7 | Supply actual service reads, the delivered slice key, one included answer per active snapshot, exact inspection bindings and receipts. Check rendering, model and wall transport, retries and outage behavior without inferring the missing customer-card value. | 39 with 29, 30 and 37 |
