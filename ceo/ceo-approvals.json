@@ -4975,5 +4975,12 @@
     "conditions": "For new work, apply the language directive when carrying forward handover-quotes-conversation-verbatim-2026-10-03. Preserve the originals and attribution. Refer to the source for exact wording and give the request accurately in English in the working note or audit brief. Keep existing source material and client links intact. Product localization and client deliverable languages retain their separate scope.",
     "source": "Original CEO messages in the B85 lead conversation of 17 December 2026 opened at 23:00 Berlin time, lines 3099, 3151 and 3223. The next lead verified those original lines. The follow-up in the receiving conversation at line 813 concerns applying current decisions.",
     "where": "ceo/directives/00-CEO-DIRECTIVE-LANGUAGE.md, .claude/CLAUDE.md §3, .claude/skills/dxb-team3/handover.md, .claude/skills/dxb-team3/plan.md and their generated counterparts."
+  },
+  "customer-reception-sales-marketing-office-h7-2026-12-18": {
+    "date": "2026-12-18",
+    "what": "Record the Customer Reception, Sales and Marketing Office as a main office of the holding and a distinct work package under B83/H7. Design its architecture and build it for all current and future revenue lines. Keep one master with a replaceable model and effort. The web and advertising examples do not limit its scope.",
+    "conditions": "The CEO asked when to build. The engineering recommendation is to design now and connect each capability when ready. This commissions the work, without accepting a finished design or fixing the production model, prices, commercial terms, spending or launch.",
+    "source": "Original CEO messages in Astra conversation 01a28467-912a-7ef1-a267-22a8cd5e96f9 on 18 December, lines 1166, 1357, 1616, 1938, 1961 and 2198, then the explicit decision at 2221 after the H7 recommendation.",
+    "where": "board/rows/B83.md, H7; work/jobs/20261217-teklif-ve-site-paketi/"
   }
 }
