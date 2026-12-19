@@ -165,8 +165,6 @@ Each revised competitor file must answer:
 
 The current system must be evaluated critically. Do not conceal defects with architecture language, project size or claims that the foundation is powerful.
 
-The CEO’s current assessment is that the visible product is substantially below the quality demonstrated by the reference systems. The only existing visual element that is pre-approved is the **left navigation bar and its icons**. Everything else remains open to redesign.
-
 The audit must specifically investigate and resolve:
 
 - repeated or meaningless `routing_change` and internal machine events displayed in executive/business views;
@@ -225,12 +223,10 @@ Hamza is the persistent general manager and central operating intelligence of th
 - can navigate and operate the system, not merely answer questions;
 - changes position and presentation intelligently according to context;
 - visibly responds while speaking;
-- may use a premium holographic/volumetric face without literal human eyes, nose or mouth;
-- uses an animated mouth-line/waveform when speaking;
 - communicates fluently in Turkish, English and Arabic;
 - never gives a lazy “cannot be done” response: when blocked, it must state the real constraint and propose the safest workable path.
 
-Voice direction: achieve **JARVIS-class quality**—calm, precise, premium and human-like—using an original or properly licensed voice. Do not clone or imitate a real performer’s protected voice without rights.
+Voice direction: deliver clear, natural, human-quality speech using an original or properly licensed voice. Do not clone or imitate a real performer’s protected voice without rights.
 
 ### Masters and meeting room
 

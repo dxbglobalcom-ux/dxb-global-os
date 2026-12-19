@@ -3050,14 +3050,6 @@
     "session": "Opus 5.5 session 2cc6f122 — heard first-hand, 2026-11-03.",
     "where": "board/00-BOARD-OPEN-WORK.md B84 · board/rows/B84.md · ~/Desktop/DxB Global Web-Studio/7 - D neden güzel çıktı ve Web Studio önerisi 2026-11-03.md"
   },
-  "ceo-liked-features-are-taste-not-rules-2026-11-03": {
-    "date": "2026-11-03",
-    "what": "The features he liked and disliked on the Mavi Kuşak sites (file 6 in his Web-Studio folder) are a taste note, not a rule: no site is required to carry them; they are kept so the studio knows his eye, and may help somewhere. File 6 was corrected from 'the studio's permanent input … liked moves carried to the next job' to this.",
-    "verbatim": "Bu arada benim beğendiğim özellikler de hani genel anlamda bütün sitelerde işte kar olacak, dönecek bilmem ne falan filan yok. Ben hani bu web sitelerdeki tarzları, beğendiğim şeyleri sadece söyledim. Hani belki bir yerde işe yarar, ne bileyim, hani bir taste olarak bir söylemek istedim. Nerelerini beğendim, nerelerini beğenmedim yani gibi bazı şeyleri dile getirmek istedim. Ama bu hani bütün web siteleri bu şeyde DxB Web Studio'yu kuruyoruz, ofisi kuruyoruz, bu ofisi holdingin içerisinde böyle olacak gibi bir şey yok. Yani öyle.",
-    "conditions": "Not a law; how file 6 is read. The described moves (his 'bu tarif çok önemli') stay available for a brief that calls for one.",
-    "session": "Opus 5.5 session 2cc6f122 — heard first-hand, 2026-11-03.",
-    "where": "~/Desktop/DxB Global Web-Studio/6 - CEO'nun beğendiği özellikler 2026-11-03.md"
-  },
   "b84-web-studio-plan-agreed-2026-11-03": {
     "date": "2026-11-03",
     "what": "The DxB Web Studio plan, agreed in the talk (B84): the eleven decisions as recorded in board/rows/B84.md 'The plan': base = the 29 Oct proposal + this talk (his liked features stay a taste note); every job starts from a decided build brief (MERIDIAN and the outletcity teardown are examples in the shared cupboard, never the standard; each job writes its own); the client's reference site is the bar, else the world's best sites; COPYING = taking images, names and content — the design itself may be identical; references are torn down with REA, videos and motion watched frame by frame and verified by measurement; the home page by three independent hands, best chosen, the others' good sides added (Ultra Code logic), the pick his on jobs of 1,000 $ and above; one closing look (beauty + visitor) and Sol at the same time, one round, no refuting; seven short seats, the master owns the whole and calls the rest; ONE shared cupboard for tools, skills, memory, image library and example briefs — an office keeps only its people and its book; what it sells (monthly packages carry revenue); client finding as the front door, built at Y9/Y11's rank, a campaign approved once; runtime = the holding's Claude Agent SDK, Hermes as hands and eyes; when a site's beauty is film, the Media Studio makes it. The four-run measurement and the Mavi Kuşak re-run are dropped. Nothing is built now: the studio is set up when its turn comes in the board's reorder.",
@@ -4758,15 +4750,8 @@
     "date": "2026-12-14",
     "what": "Of the two comparison screens built from one brief and shown to him as A and B without their makers' names, he chose B by eye. B is GPT-6.3 Astra's; A is Opus 5.5's. B becomes the screen on which he follows the month's comparison; round 1 (screen and interface) goes to Astra 6.3.",
     "verbatim": "Bu B'yi kim yaptıysa mükemmel yapmış.",
-    "conditions": "Said before he was told which was whose. A verdict on this screen only, not on the dashboard of the holding.",
+    "conditions": "Said before he was told which was whose. A verdict on this screen only, not on the dashboard of the holding. Compare models on real work as it is done, without separate comparison jobs. Repeat the checks when a new model arrives (same day, session 17d4279e).",
     "where": "work/jobs/20261214-astra-karsilastirma/ekran/"
-  },
-  "his-taste-changes-ask-before-designing-2026-12-14": {
-    "date": "2026-12-14",
-    "what": "His design taste recorded in the screen row is the taste of its date, not for life: it is marked so in capital letters where it is written, and before a screen is designed or briefed from it he is asked whether it still holds or he thinks of something different.",
-    "verbatim": "Ama bak benim zevkim değişebilir yani… Benim ömür boyu bu zevkim olmayacak. Ya bunu koca harflerle büyük harflerle yazın orada… bu benim zevkim bulduğun yerin nereden okuduysam bunu oraya yaz. Ve sorulsun yani bu şey hala geçerli mi? Farklı bir şey düşünüyor musunuz? Bak bu çok önemli ya.",
-    "conditions": "Said after the comparison screens were briefed from his notes of 2026-11-28. The same message: the models are compared on the holding's real work as it is done, not by separate test jobs; the tests are run again when a new model arrives (he named Opus 5.6).",
-    "where": "board/rows/B32.md, leg 2026-11-28"
   },
   "holding-checker-from-a-different-maker-2026-12-14": {
     "date": "2026-12-14",

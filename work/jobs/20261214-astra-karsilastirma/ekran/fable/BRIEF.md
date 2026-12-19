@@ -1,3 +1,4 @@
+<!-- 2026-12-19: Personal styling notes removed at the CEO’s request. -->
 # Brief — the comparison screen (identical for both builders)
 
 THE HOLDING: This holding produces high technology, aims at large revenue and will found large companies; its
@@ -36,14 +37,6 @@ Field meanings: `durum` is one of `planlandi`, `suruyor`, `gozunuzu_bekliyor`, `
   round's detail for both contestants side by side, then closes again.
 - See the team and the one rule ("Yazan ile denetleyen ayrı üreticiden olur.").
 
-## His taste — design to it, and go far above the examples
-- Frosted glass with depth; one focus per view; few elements, large figures, air.
-- The selected thing is shown by LIGHT (a glow, a lamp from above), not by a filled block.
-- Motion that tells something: a figure counting up to its value, content resolving out of blur, the highlight
-  flowing between items. NOTHING moves for decoration; a thing that is waiting may breathe, a finished thing rests.
-- One or two accent colours on a neutral warm, dark base. Each contestant keeps one colour everywhere.
-- A short (1–2 s) entrance of the page's own, advertisement-grade, then the screen.
-- It must not look like an admin panel, a project dashboard, a newspaper page or a picture of a dashboard.
 - His monitor is 34" ultrawide (3440×1440): the screen fills it with no sideways scrolling; it must also read well
   on a phone (390 px wide).
 

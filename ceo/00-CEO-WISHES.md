@@ -92,16 +92,11 @@ He can see, inspect, change and control each of these from one system. — "tek 
 ## 5. Aliveness and design
 
 - While the holding is being built, he sees how a thing will look before it is built: each screen, panel and dashboard is drawn when its part is built — an office's own dashboard when that office is built; the home screen, the emblem, the loading animation and the entrance when the parts stand — and what he has not liked in the drawing is not built. This holds for the construction; in the running holding he looks at the work itself.
-- Every page and panel is alive. The flows between the parts look like light-filled blood moving through vessels, not literal electricity effects.
-- The system is 2D/3D and animated: lively and exciting, never unserious.
+- Every page and panel reflects real activity. State changes must remain understandable without motion.
 - Pages connect to each other perfectly and every detail is one click away. Charts appear only where they are tied to the business.
-- The first impression is the centre of a global AI holding: an ultra-premium executive control room showing power, control, precision and depth, in controlled complexity, dense but clear.
-- It never looks like a startup, SaaS, template, crypto, gaming, cyberpunk, demo or KPI-card screen. No fake metrics, dummy widgets, decorative data, flat black, neon, cheap glass, excessive minimalism or functionless luxury.
-- Quality references: Apple Vision Pro, a Porsche cockpit, MBUX, Palantir, Linear, Stripe, Bloomberg. Visual language: obsidian and graphite surfaces, sparing champagne gold, physical depth, quiet light, at most two fonts, custom thin icons, calm motion, accessibility, empty states that fit their context.
-- Luxury is a quality standard, not a hotel theme. An example he gives once never becomes a permanent goal.
-- Websites and visual work, a client's or the holding's own, are showy and luxurious and make whoever opens them say 'wow'. Words that steer toward plainness are banned in briefs and plans unless he or the client asks for plainness in their own words. Accessibility stays.
+- Each visual brief starts from the audience, the work and the requirements of that specific commission. Retain accessibility and meaningful empty states. <!-- CEO-OK: project-remarks-stay-in-their-project-never-generalised-2026-11-29 -->
 - Work that meets the eye is made with the studio's whole team and the holding's design skills used as one synchronized whole.
-- On his screens there is no '…' truncation, no horizontal scroll, no field without decision information, no decoration-only element, and status chips are of equal width. This is not a wish for plainness.
+- On his screens there is no truncation, horizontal overflow, field without decision information or decoration-only element.
 - Desktop and ultrawide screens come first. On mobile he gets only the summary, alerts, approvals, live status and emergency controls.
 - The left navigation runs Command, Finance, Operations, Organization, Intelligence, Governance, System. The places that make money (portfolio, CRM, opportunities, objectives) sit under Operations, and no Tasks menu is needed.
 
@@ -113,11 +108,10 @@ He can see, inspect, change and control each of these from one system. — "tek 
 - Hamza knows the holding down to its capillaries, develops and updates it with his team, operates the system, and does anything technology-related.
 - Hamza's reach and authority are set by engineering research, measurement and tests, not assumed.
 - Hamza never says 'impossible'. When blocked, he names the real constraint and the safest path.
-- Hamza is a holographic 3D human-face form without visible brows, eyes or nose; a mouth line moves when he speaks, and he moves about the screen like a person standing beside the CEO, always alive.
 - Hamza is natural, warm, calm, analytical and always solution-oriented; he decides in the order truth, safety, efficiency, profitability, cost, and uncertainty never stops him.
 - In final decisions Hamza and every AI executive answer only to the CEO. Hamza does not object to the work asked of him; he reports its risk and benefit.
 - Standards, doctrine, boundaries, his decisions and their reasons stay consistent across voice, text, models and sessions. Hamza's identity and authority do not depend on the model.
-- Hamza and the masters speak Turkish, English and Arabic fluently, at JARVIS-class quality. The voice is the best and most natural human voice, by whatever means sounds best. The masters carry their own voice identities.
+- Hamza and the masters speak Turkish, English and Arabic fluently. Use the most natural human-quality voices available, with a distinct identity for each speaker.
 - The strongest vendor realtime voice is genuinely evaluated. The wake phrase is configurable, with "Selamünaleyküm ya Hamza" as the default.
 - Before anything is dispatched, he can talk and plan with Hamza in a voice-and-text chat that has a plan mode. A greeting never becomes work. The chat carries context, history, actions, status, approvals and evidence.
 - Saying 'connect me to this job's master' puts him in touch with the master of an open job; everything else goes to Hamza.

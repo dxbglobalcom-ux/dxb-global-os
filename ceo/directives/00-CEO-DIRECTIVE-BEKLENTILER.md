@@ -1,5 +1,5 @@
-> ⚠ **OKUMA NOTU (U20, CEO emri 2026-07-25):** bu dosya CEO'nun 2026-07-10 tarihli BEKLENTİLER
-> metninin **birebir sanitize kopyasıdır** — CEO'nun kendi cümleleri değiştirilmez (§35 sıfır-uydurma).
+> U20 · 2026-07-10 · Project expectations
+> Project copy. Personal visual directions removed on 2026-12-19. Remaining source excerpts retain their original wording.
 > Metin içinde geçen **"Fable 5"** ifadelerinin tamamı, 2026-07-25'ten itibaren **"Opus 5"** olarak
 > okunur: inşaat yazarlığı, plan sahipliği, persona yazımı, hook standardı ve kalite tavanı artık
 > Opus 5'e aittir. "Opus 4.8" geçen yerler **"Opus 5"** okunur; yedek model katmanı kaldırılmıştır.
@@ -64,46 +64,7 @@ Tasarım buna uygun olmalıdır.
 
 ---
 
-# 1. TEMEL TASARIM HEDEFİ
-
-Dashboard ilk açıldığı anda şu hissi vermelidir:
-
-* Küresel bir AI holdinginin merkezi
-* Executive control room
-* Ultra-premium kurumsal teknoloji
-* Güç
-* Kontrol
-* Zekâ
-* Güvenlik
-* Hassasiyet
-* Derinlik
-* Kurumsal disiplin
-* Teknolojik üstünlük
-
-Bu ekran hiçbir şekilde şunlara benzememelidir:
-
-* Startup dashboard
-* Generic SaaS admin panel
-* Tailwind dashboard template
-* Bootstrap panel
-* Kripto dashboard’u
-* Gaming UI
-* Cyberpunk ekranı
-* Basit proje yönetim aracı
-* Demo uygulaması
-* Sadece birkaç KPI kartı bulunan mockup
-
-Tasarım dili, fonksiyonel yoğunluk ve görsel kalite açısından sıradan dashboard seviyesinin çok üzerinde olmalıdır.
-
----
-
-# 2. TASARIM FELSEFESİ
-
-Tasarım şu dört prensibe aynı anda uymalıdır:
-
-## 2.1 Executive Luxury
-
-Üst düzey yönetici arayüzü gibi görünmelidir.
+# 2. Operational requirements
 
 ## 2.2 Operational Depth
 
@@ -120,193 +81,6 @@ CEO’nun istediği her şeyi izlemesine, değiştirmesine ve yönetmesine izin 
 Dashboard sadece güzel görünmemelidir.
 
 Dashboard, holdingin gerçek operasyon merkezi gibi çalışmalıdır.
-
----
-
-# 3. GÖRSEL KALİTE REFERANSI
-
-Aşağıdaki markaların doğrudan görünümünü kopyalama.
-
-Yalnızca ürün kalitesi, detay seviyesi ve tasarım disiplini açısından referans al:
-
-* Apple Vision Pro
-* Porsche Digital Cockpit
-* Mercedes MBUX Hyperscreen
-* Palantir
-* Linear
-* Stripe
-* Bloomberg Terminal
-* Premium private banking interfaces
-* Executive aviation cockpit systems
-* Luxury hotel architecture
-* High-end command and control systems
-* Ultra-premium industrial design
-
-Hedef, bu referansların güçlü taraflarını birleştiren ancak tamamen özgün bir DXB Global tasarım dili oluşturmaktır.
-
----
-
-# 4. GENEL GÖRSEL DİL
-
-Arayüz:
-
-* Koyu
-* Derin
-* Katmanlı
-* Mimari
-* Premium
-* Güçlü
-* Rafine
-* Modern
-* Teknolojik
-* Kurumsal
-* Sakin
-* Kontrollü
-
-olmalıdır.
-
-Görünüm aşırı minimal ve boş olmamalıdır.
-
-Aynı şekilde aşırı kalabalık, renkli veya oyuncak gibi de olmamalıdır.
-
-Amaç:
-
-# CONTROLLED COMPLEXITY
-
-Yani sistem çok güçlü ve detaylı görünmeli ancak her şey kusursuz bir görsel hiyerarşiyle düzenlenmelidir.
-
----
-
-# 5. RENK SİSTEMİ
-
-Ana yüzeylerde:
-
-* Deep Obsidian
-* Carbon Black
-* Graphite
-* Volcanic Anthracite
-* Smoked Glass
-* Dark Titanium
-
-kullan.
-
-Accent olarak:
-
-* Champagne Gold
-* Brushed Gold
-* Warm Amber
-* Soft Copper
-* Platinum
-* Soft Ivory
-
-kullanılabilir.
-
-Gold kullanımı kontrollü olmalıdır.
-
-Her şeyi altın yapma.
-
-Altın tonu yalnızca:
-
-* Aktif durumlar
-* Kritik vurgular
-* Seçili alanlar
-* Premium kenar ışıkları
-* Ana CTA
-* CEO yetkileri
-* Önemli metrikler
-
-için kullanılmalıdır.
-
-Parlak sarı kullanma.
-
-Turuncuya kaçan ucuz gold kullanma.
-
-Koyu kahverengi kullanma.
-
-Renk paleti lüks metal, cam ve obsidyen yüzeylerden oluşmalıdır.
-
----
-
-# 6. MALZEME VE DERİNLİK SİSTEMİ
-
-Arayüz flat görünmemelidir.
-
-Aşağıdaki materyal hissi kullanılmalıdır:
-
-* Smoked glass
-* Obsidian stone
-* Brushed titanium
-* Black anodized aluminum
-* Champagne metal
-* Frosted glass
-* Soft reflective surfaces
-* Edge lighting
-* Multi-layer surfaces
-* Inset panels
-* Floating control surfaces
-
-Her panelin:
-
-* Ana yüzey
-* Kenar ışığı
-* İç gölge
-* Dış gölge
-* Hafif reflection
-* Katman farkı
-
-olmalıdır.
-
-Ancak aşırı blur ve aşırı glassmorphism kullanma.
-
-Ucuz cam efekti istemiyorum.
-
-Cam hissi fiziksel, rafine ve kontrollü olmalıdır.
-
----
-
-# 7. IŞIKLANDIRMA
-
-Cinematic ama sessiz bir ışıklandırma dili kullan.
-
-* Soft ambient glow
-* Edge illumination
-* Directional highlights
-* Subtle volumetric light
-* Metallic reflection
-* Soft bloom
-* Deep shadow
-* Layered contrast
-
-Ekranın her tarafında glow kullanma.
-
-Neon kullanma.
-
-Parlak mavi cyberpunk çizgiler kullanma.
-
-Işık, arayüzü süslemek için değil, hiyerarşi ve materyal derinliği oluşturmak için kullanılmalıdır.
-
----
-
-# 8. ARKA PLAN
-
-Arka plan düz siyah olmamalıdır.
-
-Aşağıdaki unsurlar çok hafif biçimde kullanılabilir:
-
-* Mimari ışık çizgileri
-* Çok ince grid
-* Parametrik geometriler
-* Yumuşak spatial depth
-* Çok hafif noise texture
-* Soyut holding network yapısı
-* Global operasyon ağı
-* İnce hareket eden ışık katmanları
-* Hafif perspective lines
-* Kurumsal digital architecture
-
-Arka plan dikkat dağıtmamalıdır.
-
-Sisteme fiziksel bir mekân ve derinlik hissi vermelidir.
 
 ---
 
@@ -1015,88 +789,12 @@ Widget seçenekleri:
 
 # 26. TYPOGRAPHY
 
-Tipografi güçlü ve rafine olmalıdır.
-
-Başlıklar:
-
-* Otoriter
-* Büyük
-* Net
-* Yüksek kaliteli
-* Kontrollü harf aralığına sahip
-
-olmalıdır.
-
 Body text:
 
 * Çok küçük olmamalı
 * Okunaklı olmalı
 * Yoğun dashboard kullanımına uygun olmalı
 * Bilgi hiyerarşisini desteklemeli
-
-Kullanılabilecek tipografi yaklaşımı:
-
-* Modern grotesk
-* Neo-grotesk
-* Geometric sans
-* High-end corporate type
-
-Başlık ve body fontları farklı olabilir.
-
-Ancak çok fazla font kullanma.
-
-En fazla iki ana font ailesi kullan.
-
----
-
-# 27. İKONOGRAFİ
-
-Generic icon paketini olduğu gibi kullanma.
-
-İkonlar:
-
-* İnce
-* Teknik
-* Dengeli
-* Tutarlı
-* Premium
-* Kurumsal
-
-olmalıdır.
-
-Gerekirse özel DXB icon set oluştur.
-
-İkonlar büyük ve oyuncak gibi görünmemelidir.
-
----
-
-# 28. MİKRO ETKİLEŞİMLER
-
-Her etkileşim premium hissettirmelidir.
-
-Kullan:
-
-* Soft hover elevation
-* Edge light response
-* Smooth panel expansion
-* Controlled fade
-* Contextual glow
-* Fast but refined easing
-* Subtle data pulse
-* Progress animation
-* Live status transition
-* Premium button press
-
-Kullanma:
-
-* Bounce
-* Elastic motion
-* Cartoon animation
-* Excessive scale
-* Gaming transitions
-* Flashy effects
-
-Motion sakin, akıllı ve mühendislik ürünü gibi olmalıdır.
 
 ---
 
@@ -1130,7 +828,6 @@ Tam sistem kontrolü desktop’ta kalabilir.
 
 # 30. ACCESSIBILITY
 
-Luxury görünümü korurken:
 
 * Contrast
 * Readability
@@ -1296,31 +993,12 @@ Aşırı spinner kullanma.
 
 Aşağıdakiler kesinlikle yasaktır:
 
-* Düz siyah arka plan
-* Ortada birkaç floating card
-* Çok fazla boş alan
-* Basit sidebar
-* Sadece dört KPI kartı
-* Generic template
-* Ucuz glassmorphism
-* Parlak neon
-* Gaming UI
-* Cyberpunk görünüm
-* Sürekli gold kullanım
-* Büyük yuvarlak kartlar
-* Mobile-first dar görünüm
-* Fazla radius
-* Fazla gradient
 * Yüzeysel chart’lar
 * Süs için data
 * Sahte metrikler
 * Tıklanmayan dummy widget’lar
 * Tasarım varmış gibi görünen ama çalışmayan mockup
-* Her şeyi aynı kart stiline koymak
-* Bütün ekranı küçük kutularla doldurmak
 * Çok küçük okunamaz yazılar
-* Aşırı minimalizm
-* Fonksiyonsuz lüks görünüm
 
 ---
 
@@ -1427,7 +1105,6 @@ Tasarım şu şartları sağlamadan kabul edilmeyecektir:
 * Tasarım premium ve özgün.
 * Desktop ve ultrawide ekranlarda güçlü görünüyor.
 * Renk sistemi ucuz görünmüyor.
-* Gold dengeli kullanılıyor.
 * UI flat görünmüyor.
 * Materyal derinliği var.
 * Tasarım sistemi bütün sayfalarda tutarlı.
@@ -1475,7 +1152,7 @@ olmalıdır.
 
 Tasarım, ilk bakışta şu mesajı vermelidir:
 
-# “Bu bir dashboard değil. Bu, küresel bir AI holdinginin işletim sistemidir.” ŞUANKİ TASARLANAN ANA GİRİŞ EKRANI GÜZEL BU ŞEKİLDE KALABİLİR AMA AŞAĞIDAKİ NOTLAR IŞIĞINDA UPGRADE EDİLMELİ HEPSİNİ DİKKATLİCE OKU!!! İLK EKRANDA 3D HOVER EFFECT'Lİ.
+# “Bu bir dashboard değil. Bu, küresel bir AI holdinginin işletim sistemidir.”
 
 Mevcut tasarımı patch’leme.
 

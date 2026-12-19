@@ -49,11 +49,12 @@ Board row **B03-bis**.
 
 ## His standing rulings about his own screens
 
-- **The only pre-approved visual element is the left navigation bar and its icons.** Everything
-  else is open to redesign, and he has said the current surfaces are far below the systems he
-  admires.
-- **Progressive disclosure.** He likes dropdowns, hovers and sub-tabs: *"her şey babak gibi ortada
-  olmak zorunda değil"*. Long text collapses by default and is beautiful when opened.
+- **Brief the actual job.** Use its audience, purpose, content, interactions, accessibility and
+  current instructions. Keep each project's visual decisions with that project. An earlier example,
+  rejected draft or choice between two variants supplies no personal design profile. Give the
+  designer the content and constraints without importing another project's visual treatment.
+  <!-- CEO-OK: project-remarks-stay-in-their-project-never-generalised-2026-11-29 -->
+- Make the detail behind a summary accessible on demand, including by keyboard.
 - **Business and construction are two different companies.** No build-process file, label, card,
   metric or navigation item appears in the operating interface of the holding. Engineering
   telemetry belongs in a clearly separated machine/admin environment.
@@ -63,22 +64,10 @@ Board row **B03-bis**.
 - **Every timestamp carries its date.**
 - **Charts are required where they explain real business information** — and forbidden where they
   do not. Each chart reads a named view and shows an honest empty state.
-- **Luxury is a quality standard, not a decorative theme.** "Burj Al Arab" was one throwaway
-  example he gave at the start and it must not be treated as the goal. The visual language is the
-  Iron Man / JARVIS cockpit; champagne over obsidian; no coffee tones.
 - **He approves the design before it is built.** *"Önce bana örnek design sunulacak, gerçeğe
   geçmeden önce. Beğenmediğimi asla onaylamam."* A visual package — every major page, every state
   — comes before implementation. This is not bureaucracy: a working visual is the most precise
   specification a builder can be given.
-
-## A model's default looks — a prompting aid, not his ruling
-
-Anthropic's Opus 5.5 migration guide ("Frontend design defaults"; written for that model, not measured on
-Fable 5.2 — whoever writes the surface checks its own draft against the list): left without direction, the
-model falls back on a few default looks. None of them is this holding's unless his approved design
-shows it — a cream or off-white page, italic accent words in headlines, numbered "01 / 02 / 03"
-section labels, pill-shaped buttons. When a draft falls back on another default, add it to this list,
-never to his rulings above.
 
 ## Cleaning up after a design pass
 
