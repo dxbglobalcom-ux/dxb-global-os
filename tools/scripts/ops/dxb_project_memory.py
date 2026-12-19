@@ -1,7 +1,9 @@
-"""Read the fixed prompt reminder and project pointers. Never emit record contents.
+"""Point either client at the committed records that own a prompt's subject. Never emit record contents.
 
-python3 -B tools/scripts/ops/dxb_project_memory.py --proposal reads {"question": ..., "proposal": ...}
-as JSON on stdin and prints the pointers for each apart. It refuses nothing and proves no reading.
+The possible owners (board rows, CEO wishes bullets) come from the owner index; the literal pointers (board
+codes, named topics, ledger decisions, job notes) follow them. python3 -B tools/scripts/ops/dxb_project_memory.py
+--proposal reads {"question": ..., "proposal": ...} as JSON on stdin and prints the pointers for each apart.
+It refuses nothing and proves no reading.
 """
 from datetime import date
 import json
@@ -13,8 +15,7 @@ import sys
 from dxb_recall import _normalize
 from dxb_decisions import (BOARD, CORE, DIRECTIVE, FOUNDATION, LEDGER, MASTER, WISHES, WORKFLOW, follow_up,
                            primary_sources)
-from dxb_subjects import SUBJECTS, subject_cues
-from dxb_subject_search import ROW_FILE, SPEC, _subjects
+from dxb_owner_index import PROMPT, PROPOSAL, find
 
 GENERIC = set("astra fable codex claude proje project bunun sunda bugun nasil simdi devam konusu konuda icin "
               "senin benim bunu bunun daha sonra once neydi nedir sizin nasil onceki neler neden burada "
@@ -26,6 +27,7 @@ ADVICE = re.compile(r"\b(?:sence|ne dersin\w*|ne dusunuyorsun\w*|oner\w*|tavsiye
                     r"what do you think|recommend\w*|suggest\w*|should we|your (?:advice|proposal))\b")
 LOOKUP = ("Before proposing an idea of your own, look it up apart from his question: "
           "python3 -B tools/scripts/ops/dxb_project_memory.py --proposal (JSON question, proposal on stdin).")
+OWNERS = "possible owners to read before proposing: "
 
 
 def _git(root, *args, data=b""):
@@ -35,22 +37,6 @@ def _git(root, *args, data=b""):
         env={"GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_NO_LAZY_FETCH": "1"},
         input=data, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=True, timeout=.35,
     ).stdout
-
-
-def project_reminder(root: Path) -> str:
-    """Read the two literal lines of the committed mirror without running shell code."""
-    try:
-        entry = _git(root, "ls-tree", "-l", "HEAD", "--", ".codex/hooks/no-laziness.sh")
-        mode, kind, oid, size, _ = entry.split()
-        if mode not in (b"100644", b"100755") or kind != b"blob" or int(size) > 4096:
-            return ""
-        script = _git(root, "cat-file", "blob", oid).decode("utf-8")
-        match = re.search(r"^cat <<'EOF2'\n(THE STANDARD [^\n]+\nTHE HOLDING [^\n]+)\nEOF2\n?\Z", script, re.M)
-        if match and len(match[1].encode()) <= 1024 and all(c.isprintable() or c == "\n" for c in match[1]):
-            return match[1]
-    except (OSError, ValueError, subprocess.SubprocessError):
-        pass
-    return ""
 
 
 def _records(root):
@@ -101,14 +87,6 @@ def _read(root, files, names):
     return texts
 
 
-def _owners(root, files, texts):
-    """Add the board's row files and the foundation's piece specifications, same tree, once."""
-    owners = sorted(p for p in files if ROW_FILE.fullmatch(p) or SPEC.fullmatch(p))[:256]
-    missing = [p for p in owners if p not in texts]
-    if missing:
-        texts.update(_read(root, files, missing))
-
-
 def _pairs(words):
     return set(zip(words, words[1:]))
 
@@ -120,22 +98,35 @@ def _mentions(text, topics, distinctive):
     return bool(topics.intersection(words) or distinctive.intersection(_pairs(words)))
 
 
-def project_references(prompt: str, root: Path, assignment=(), *, records=None, advice=True) -> str:
-    """Return bounded, non-authoritative pointers for either interactive client."""
+def _query(prompt):
+    """His words normalized for the literal pointers, or "" when nothing may be looked up."""
     if not isinstance(prompt, str) or not 0 < len(prompt) <= 8192:
         return ""
     query = re.sub(r"\bmy *(?:claw|clav|cloud)\b", "myclaw", _normalize(prompt)).strip()
     query = re.sub(r"\b([bch]) (\d{1,4})\b", r"\1\2", query)
-    words = query.split()
-    if not words or BLOCKED.search(query):
+    return "" if BLOCKED.search(query) else query
+
+
+def project_references(prompt: str, root: Path, assignment=(), *, records=None, advice=True) -> str:
+    """Return bounded, non-authoritative pointers for either interactive client: owners first."""
+    query = _query(prompt)
+    if not query:
         return ""
     hint = LOOKUP if advice and ADVICE.search(query) else ""
     try:
         if not (root / ".git").exists():
             return hint
-        files, titles, texts = records or _records(root)
+        records = records or _records(root)
     except (OSError, ValueError, subprocess.SubprocessError):
         return hint
+    owners = [] if follow_up(query) else find(root, records[0], records[2], [prompt], PROMPT)[0][0]
+    return _references(query, hint, assignment, records, owners)
+
+
+def _references(query, hint, assignment, records, owners, reserve=0):
+    """The literal pointers, with the owners' addresses leading the primary sources."""
+    files, titles, texts = records
+    words = query.split()
     plans = [p for p in titles if p.endswith("/PLAN.md")]
     plans.extend(p for p in FOUNDATION if p in files)
     owned = ()
@@ -186,28 +177,10 @@ def project_references(prompt: str, root: Path, assignment=(), *, records=None, 
                 sibling = path.rsplit("/", 1)[0] + "/" + name
                 if sibling in files:
                     hits.append(sibling)
-    primary = list(dict.fromkeys([*primary, *(h for h in hits if h in (WISHES, BOARD) or h in FOUNDATION
-                                            or h.startswith("board/rows/"))]))
-    # His wording matched to committed owners by nearby cues. These lead; the word matches follow.
-    places, decisions = [], []
-    direct, _ = subject_cues(query)
-    strong = [k for k in direct if SUBJECTS[k][0] != "weak"]
-    if len(strong) >= 2 or strong and SUBJECTS[strong[0]][0] == "solo":
-        try:
-            _owners(root, files, texts)
-            places, decisions = _subjects(query, files, texts)
-        except (OSError, ValueError, subprocess.SubprocessError):
-            pass
-    if decisions:
-        old = next((p for p in primary if p.startswith(LEDGER + " [")), None)
-        earlier = old[len(LEDGER) + 2:-1].split(", ") if old else []
-        ids = decisions + [name for name in earlier if name.split(" (", 1)[0] not in decisions]
-        merged = LEDGER + " [" + ", ".join(ids[:6]) + "]"
-        primary = [p for p in primary if p != old]
-        places.append(merged)
-    primary = list(dict.fromkeys([*places, *primary]))
+    primary = list(dict.fromkeys([*owners, *primary, *(h for h in hits if h in (WISHES, BOARD) or h in FOUNDATION
+                                                       or h.startswith("board/rows/"))]))
     notes = [h for h in dict.fromkeys(hits) if h not in primary]
-    shift = len(hint.encode()) + 1 if hint else 0
+    shift = (len(hint.encode()) + 1 if hint else 0) + reserve
     result = ""
     if primary:
         result = ("Check primary sources for this topic. Current CEO instructions come first. Verify scope, "
@@ -241,11 +214,19 @@ def proposal_references(question, proposal, root: Path) -> str:
         records = _records(root)
     except (OSError, ValueError, subprocess.SubprocessError):
         return ""
-    parts = []
-    for label, text in zip(("Question", "Proposal"), asked):
-        found = project_references(text, root, records=records, advice=False) if text else ""
-        parts.append(f"{label}: " + (found or "no committed pointer found; inconclusive, not an absence."))
-    return "\n".join(parts)
+    queries = [_query(text) for text in asked]
+    sent = [text for text, query in zip(asked, queries) if query and not follow_up(query)]
+    found, reason = find(root, records[0], records[2], sent, PROPOSAL) if sent else ([], "")
+    found = iter(found)
+    parts = [f"Owner lookup {reason}; only the literal pointers below were searched." if reason else ""]
+    for label, text, query in zip(("Question", "Proposal"), asked, queries):
+        owners = next(found) if text in sent else []
+        line = OWNERS + " | ".join(owners) if owners else ""
+        reserve = len(line.encode()) + 1 + len(label) + 2 if line else len(label) + 2
+        literal = _references(query, "", (), records, [], reserve) if query else ""
+        found_any = "\n".join(filter(None, (line, literal)))
+        parts.append(f"{label}: " + (found_any or "no committed pointer found; inconclusive, not an absence."))
+    return "\n".join(filter(None, parts))
 
 
 def main(argv):

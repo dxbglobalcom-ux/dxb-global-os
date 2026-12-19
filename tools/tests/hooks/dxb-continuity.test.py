@@ -94,17 +94,6 @@ class Jobs(HandoverCases, StandbyCases, WorkingPrinciplesCases, unittest.TestCas
             result = self.event(who, "UserPromptSubmit", **{"prompt": "Hello", **overrides})
             self.assertNotIn("THE HOLDING", result)
 
-    @patch("dxb_session.apply_turn", return_value=True)
-    def test_malformed_reminder_is_never_run_or_echoed_and_does_not_hide_job_hints(self, _change):
-        marker = self.root / "executed"
-        self.commit_reminder(f"touch '{marker}'\ncat <<'EOF2'\nTHE STANDARD X\nPRIVATE\nTHE HOLDING X\nEOF2\n")
-        with patch("dxb_session.project_references", return_value="work/Codex/report"):
-            result = self.event(self.a, "UserPromptSubmit", prompt="Hello")
-        self.assertIn("work/Codex/report", result)
-        self.assertNotIn("PRIVATE", result)
-        self.assertNotIn("THE HOLDING", result)
-        self.assertFalse(marker.exists())
-
     def test_round_trip(self):
         self.assertEqual(self.reg.opening(), "")
         self.assertFalse(self.reg.base.exists())

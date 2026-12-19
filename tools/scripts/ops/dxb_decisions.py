@@ -5,7 +5,6 @@ import json
 import re
 
 from dxb_recall import _normalize
-from dxb_subjects import SENSES
 
 LEDGER = "ceo/ceo-approvals.json"
 WISHES = "ceo/00-CEO-WISHES.md"
@@ -255,9 +254,6 @@ def primary_sources(query, texts, plans, assignment=()):
         terms.difference_update(COUNTS)
     if query.startswith("temel olarak "):
         terms.discard("foundation")
-    for pattern, cancels in SENSES:
-        if pattern.search(query):
-            terms.difference_update(cancels)
     assigned = [p for p in plans if any(p == path or p.startswith(path + "/") for path in assignment)]
     if not (terms or codes or assigned):
         return []

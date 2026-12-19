@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/ops"))
+import dxb_owner_index
 from dxb_project_memory import project_references
 
 
@@ -31,6 +32,10 @@ class SharedProjectRecall(unittest.TestCase):
                                      "GIT_CONFIG_NOSYSTEM": "1"}, clear=True)
         env.start()
         self.addCleanup(env.stop)
+        for name in ("embed", "_spawn"):  # no index, no service
+            swap = patch.object(dxb_owner_index, name, lambda *a: None)
+            swap.start()
+            self.addCleanup(swap.stop)
         self.git("init", "--quiet")
 
     def git(self, *args):
