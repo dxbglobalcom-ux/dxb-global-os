@@ -107,20 +107,20 @@ export async function openWall(input: Ask): Promise<Wall> {
   } catch (error) {
     const first = error instanceof WallRefused ? error
       : new WallRefused("not_started", [Buffer.from(diagnosis(error)).subarray(-300).toString()]);
-    // Every step is tried, also after one fails; a failed removal leaves the refusal as it is.
-    // A drain that does not see every box gone keeps the folder's path reserved in this process,
-    // and the refusal becomes wall.still_alive with the first refusal's message after it.
-    let alive = false;
-    const clear = [
-      () => closeRoad?.(),
-      () => group.drain().catch(() => { alive = true; }),
-      () => { if (temp) rmSync(temp, { recursive: true, force: true }); },
-      () => { if (release && folder) rmSync(folder, { recursive: true, force: true }); },
-      () => { if (!alive) release?.(); },
-    ];
-    for (const step of clear) {
-      try { await step(); } catch { /* The next step is still tried. */ }
+    // Every step is tried, also after one fails. A drain that does not see every box gone makes the
+    // refusal wall.still_alive; else a removal that fails makes it wall.not_cleared. Either names what
+    // was left, the folder before the wall's own place, and then the first refusal's message.
+    const alive = await group.drain().then(() => false, () => true);
+    const left: string[] = [];
+    if (release && folder) {
+      try { rmSync(folder, { recursive: true, force: true }); } catch { left.push("folder"); }
     }
-    throw alive ? new WallRefused("still_alive", [first.message]) : first;
+    if (temp) {
+      try { rmSync(temp, { recursive: true, force: true }); } catch { left.push("place"); }
+    }
+    // The folder's path is free again only when every box was seen gone and the folder is gone.
+    if (!alive && !left.includes("folder")) release?.();
+    if (!alive && !left.length) throw first;
+    throw new WallRefused(alive ? "still_alive" : "not_cleared", [...left, first.message]);
   }
 }
