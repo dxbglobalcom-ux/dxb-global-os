@@ -1,0 +1,229 @@
+Bütün holding için tek bir gece rüyası olsun; günün işini okuyup hafıza için kanıtlı öneriler getirsin.	W7:138 | C39	direct	one nightly dream; B64 step 8
+Bir projenin sadece adı ve yüzdesi yetmez, tek bir göreve kadar inebileyim ama klasik proje programı gibi görünmesin.	W4:61	indirect	project down to task
+Her işte asıl hedef kalite ve zekâ olsun, hiçbir şey üstünkörü yapılmasın.	W14:209	indirect	quality main goal
+Hiçbir ajanın ortamında şirketin anahtarı durmasın; veriye sadece holdingin kendi aracıyla ulaşsınlar.	W11:182	direct	no keys in agent env
+Bir ayarı değiştirmeden önce eskisi neydi, neyi etkiler, maliyeti ne olur, onay gerekir mi görmek istiyorum.	W4:59	indirect	settings as control centre
+Sahte gelir, zararına satış, aldatıcı pazarlama ya da kontrolsüz borçla başarı istemiyorum.	W1:21	direct	no fabricated success
+Maliyetleri ve token kullanımını şirkete, projeye, çalışana, modele ve tarih aralığına göre kırılmış görmeliyim.	W4:60	direct	cost breakdowns
+Kurs ve eğitim satacağımız o üniversite ürünü ayrı bir ürün olacaktı, ona hiç başlandı mı?	B04	direct	university product layer
+İnsanlara bu işleri öğretip para kazanabiliriz, ders verip eğitim satan bir şey kursak nasıl olur?	B04	indirect	eCourse and training product
+Holdingin ajanları da bilgisayarı fareyle, klavyeyle insan gibi kullanabilecek mi, bu eller onlara da verildi mi?	B35	direct	agents drive machine like human
+Ekranda bir şeye tıklamak gerekince çalışan bana tarif vermesin, kendisi gidip yapsın, hayır cevabı istemiyorum.	B35	indirect	operator hands, no refusal
+Bir kurala aykırı bir şey istersem bir kez uyarın, devam dersem o seferlik yapın, kural yine dursun.	W4:49	indirect	warn once, exception once
+Bir rakamın nereden geldiğini sorduğumda ölçülmüş bir cevap almalıyım.	W4:64	direct	figure provenance
+Benim kişisel isteklerim şirketin hafızasına karışmasın, herkes kendi masasında çalışsın.	W11:181	indirect	own desk, personal apart
+Müşteri bize mail atıp bir şey istediğinde bu otomatik olarak Hamza'ya ulaşsın.	W1:19 | W7:126	direct	customer email to Hamza
+Bir model odası bütün koltukların haritasını tutsun; yeni model gelince her koltuk için kendi testimizle tek öneri gelsin.	W10:171	direct	model room
+Her şeye tek tek karışmak istemiyorum ama istediğim an en alttaki ajanın neden o işi yaptığını görebilmeliyim.	W4:45	indirect	no micro-management, full reach
+Hermes'in bir beyni yok dediniz, ona model bağlayıp gerçek bir iş verildi mi?	B09 | B11	direct	merged into B11
+Gece çalışacak yardımcıya verilen iş dönüp geldi mi, kaydı nerede, yirmi işlik ölçümü görelim.	B09 | B11	indirect	merged into B11
+Şirket veritabanında giriş yapmamış birinin bile tabloları silebildiği açıklar ne zaman kapanacak?	B73	direct	database second wall
+Sisteme giren herkes benim yetkimle iş yapabiliyorsa, kim olursa olsun her şeyi silebilir demek mi bu?	B73	indirect	everyone acts as CEO
+Uzun açıklamalar sayfaya duvar gibi yayılmasın, tıklayınca açılan şık bir açılır bölüm olsun.	C35	direct	closed V1 row; dropdown text
+Risk panelinde paragraf paragraf yazı var, ben önce başlığı göreyim, istersem açıp okurum.	C35 | W4:47	indirect	closed; W4:47 uncertain co-owner
+Bir müşteri için görsel iş yaparken önce kime hitap ettiğimize bakılsın, her sipariş kendi ihtiyacından başlasın.	W5:97	indirect	brief starts from audience
+Neredeyse yüz repo verdim, hiçbiri doğru düzgün incelenip kurulup sisteme bağlanmadı.	C30 | B16	direct	merged into B16
+Gönderdiğim her kaynak için ya kurulsun ya da neden kurulmadığı yazılsın, ortada boşta kalan olmasın.	C30 | B16	indirect	merged into B16
+Her ofisi tek bir usta yönetsin; birbirine bağlı işlerde ajan zinciri kurulmasın, becerileri ve deposu olsun.	W7:124	direct	one master per office
+Panelde DxB Media Studio sekmesi olacaktı; müşteri işleri, çekim listeleri, maliyetler orada görünecekti, nerede?	B43	direct	media studio tab
+Bitmiş klipleri tek tek izleyip evet ya da hayır diyebileceğim, hangisi ne kadara mal oldu göreceğim bir yer istiyorum.	B43	indirect	clip accept/reject screen
+Bulduğumuz her para kazanma yolu yazılsın, üstüne oturduğu parçayla birlikte kurulup denensin, açılışta satışa çıksın.	W2:29 | B83	indirect	revenue path built with part
+Kaç kişi çalıştığı değil, hangi yeteneklerin karşılandığı önemli; boşta oturan ve sırf unvan taşıyan olmasın.	W7:133	indirect	capability coverage
+Tek başına geçen ama hepsi birlikte koşunca zaman aşımına düşen testler düzeltilmişti, öyle kaldı mı?	B44	direct	closed; suite timeouts
+Bir kontrol tek çalışınca yeşil, toplu çalışınca kırmızı oluyorsa ona nasıl güveneceğim?	B44	indirect	closed; flaky checks
+Sohbette konuştuğum Hamza ile sistemi yöneten Hamza ayrı kişiler gibi davranmasın, sabah brifingi de her gün tutarlı olsun.	W6:106	indirect	one Hamza everywhere
+Ekran kartını tek tezgah gibi yönetecek, sesi ve yerel modeli hiç düşürmeyen kapıcı yapıldı mı?	B33	direct	GPU bench gatekeeper
+Video üretilirken kart doluyor, Hamza'nın sesi kesiliyor, bunların sırayla çalışması lazım.	B33	indirect	GPU contention symptom
+İnternette helal para kazanılan her yer taransın, Telegram'dan Threads'e kadar yeni kapıları kendimiz bulalım.	W1:16	indirect	scan every revenue field; B83 near
+Beceriler sayfası tek düz bir liste, içinde başka beceriler olan paketler açılır grup halinde toplanmalı.	C29	direct	skills page grouping
+Yüzlerce eklentiyi alt alta okumak istemiyorum, bir paketin içindekiler tıklayınca altında açılsın.	C29	indirect	parent/child grouping need
+Her işin sahibi hangi parçada hangi modeli ve düşünme seviyesini kullanacağını seçsin, gerekçesini tek satır yazsın.	W10:173	direct	owner picks model and level
+Müşteriye yaptığımız iş hangi dil gerekiyorsa o dilde olsun, helal yoldan en çok kazandıran dile yönelinsin.	W13:202	indirect	client work any language
+Bir raporda gerçekten var olanı, sadece kâğıtta olanı ve hiç olmayanı ayrı ayrı söyleyin.	W15:224	indirect	exists, documented, missing
+Sahipsiz kalan yardımcı süreçleri temizleyen bekçi canlı işime dokunmadan yalnız ölüleri mi kapatıyor?	B24	direct	closed; B62 also freeze guard
+Arkada açık kalmış işe yaramayan programlar makineyi yoruyorsa temizlensin ama benim açık işimi kapatmasın.	B24	indirect	closed; orphan helpers
+Ben tek satırlık bir niyet yazmam, bir mühendise anlatır gibi geniş bir hedef veririm, cümlem aynen saklansın.	W7:127 | B64	indirect	goal not intent
+Bu aletler ne böyle, holdingle ilgili her şey cılız görünüyor; katalog var ama kimse kullanmıyor mu?	C31	direct	skinny tools, empty usage
+Rafta yüzlerce şey duruyor ama hangisini kim, kaç kere kullandı hiç bilmiyoruz.	C31	indirect	usage not recorded
+Hamza'ya bir hedef verdiğimde bu işin kime gideceği, hangi ustanın sahiplenip bitireceği düzeni nasıl olacak?	B64 | W7:125	direct	work intake and ownership
+Ben bir hedef söyleyeyim, gerisini holding kendi içinde paylaştırsın ve bitmiş haliyle bana geri getirsin.	B64	indirect	goal to finished result
+Holdingin çekirdeği benim iş istasyonumda çalışsın, bulutta da yaşasın, makinenin her gücü kullanılsın.	W3:41	direct	core on workstation and cloud
+Her şeyi bulabileceğim bir arama, acil durumda her şeyi durduracak bir düğme hep elimin altında olsun.	W4:53	indirect	search, palette, emergency stop
+Haftalık kota yüzde seksene gelince kodu orta seviyeye düşüren kural yanlış zamanda devreye giriyordu, düzeldi mi?	B60	direct	closed; quota rule repair
+Kota sıfırlanmasına birkaç saat kalmışken tasarruf moduna geçmek saçma, kalan süreye de baksın.	B60	indirect	closed; time-to-reset
+Bir şey takıldığında bana yapılamaz demesin, gerçek engel neyse onu ve en güvenli yolu söylesin.	W6:110	indirect	never says impossible
+Ekranda sadece saat var, tarih yok; bu iş ne zaman başladı anlayamıyorum.	C33	direct	closed V1 row; missing dates
+Bir kayıtta on dört otuz yazıyor ama hangi günün on dört otuzu, bilmem mümkün değil.	C33	indirect	closed V1 row; time without day
+Sistem bir yerde başarısız olunca kimseye söylemiyormuş, kayıp loglar ve sahte başarılar ne zaman düzeltilecek?	B75	direct	engine hides failures
+Bir şey bozulduğunda sessizce geçiştirilmesin, kırmızı yansın, ben de siz de hemen görelim.	B75 | C56	indirect	silent failure; C56 button kin, uncertain
+Eski birinci sürümün kodunu depodan silecektik, testleri ve dil kontrolü başka yere taşınıp silindi mi?	B81	direct	V1 code removal
+Ölü sistemin kodları hâlâ bizim klasörde duruyorsa artık temizlensin, ama bir şey bozulmasın.	B81	indirect	dead code cleanup
+Şirketin kim kime bağlı yapısını sürükle bırak ile değiştirebileceğim, her kutusuna tıklanabilen canlı bir harita istiyorum.	W4:57	indirect	interactive org graph
+Çizdiğim şemaya göre ikinci bir orkestratör becerisi olarak team1 kurulmuştu, crew'e dokunulmadan duruyor mu?	B57	direct	closed; second orchestrator door
+Bir lider işi üç şeride bölsün, her şeride bir yazıcı versin; eski düzen de yedekte dursun.	B57	indirect	closed; lead with three lanes
+Hamza'ya bu sayfada ne oluyor anlat dediğimde hangi sayfada olduğumu bilip açıklaması lazım.	C26	direct	page-aware Hamza
+Ekranda bir şeye bakıyorum, soruyorum, o başka bir şeyden bahsediyor; neye baktığımı görmüyor mu?	C26	indirect	Hamza blind to current page
+Ayna kopyasını kontrol eden şey ilk on satırda kesip farklı dosyaları gizliyordu, düzeltilmişti, bakmam mı gerekiyor?	B63	direct	mirror check waits his eye
+İki kopya arasındaki farkları listeleyen kontrol bir kısmını gizliyorsa, eski kalmış dosyayı kim görecek?	B63	indirect	hidden stale file
+Bir ayar kapalıyken kalite kontrolü atlanıp iş kontrolsüz çıkıyormuş, bu açık kapatıldı mı?	B70	direct	quality gate skipped
+Ne olursa olsun hiçbir iş kontrol edilmeden dışarı çıkmasın, arada bir yerden kaçıyor mu?	B70	indirect	unchecked work escaping
+Holdingin aletlerini işe göre çekmecelerde, paralıyı ve parasızı fiyatıyla yan yana gördüğüm sekme ne zaman gelecek?	B31	direct	armoury tab
+Elimizde hangi silahlar var, hangisi bedava hangisi ücretli, bir bakışta görmek istiyorum.	B31	indirect	armoury need
+Gönderdiğim rakip videoları ve repolar izlendi, raporlandı ama aynı özellikler bizde kuruldu mu?	C42	direct	competitor parity order
+Başkasının yaptığı güzel bir sistemi görünce aynısını, hatta daha iyisini bizde de görmek istiyorum.	C42	indirect	parity or better; B22 adjacent
+Sadece iki yapay zekâ firmasına bağlı kalmayalım, gerekirse Google'ın modelini de beyin ya da yardımcı olarak ekleyelim.	W10:168	indirect	more model companies
+Sorularınızı bir seferde tek tek sorun, ama önce cevabı bulabileceğiniz her şeyi okuyun.	W15:226	indirect	one question after reading
+Araştırma için abonelik satın almayalım, paralı araştırma servisleri isteğe bağlı kalsın.	W11:184	direct	no research subscription
+Her görevde beklenen çıktı, başarı ölçüsü, bütçe tahmini ve teslim tarihi yazsın.	W7:128	direct	task carries metrics
+Word, Excel, PDF, PowerPoint için resmi beceriler lisans yüzünden kurulamadı dediniz, başka yolu var mı?	B27	direct	official document skills licence
+Sunum dosyası, tablo, Word belgesi hazırlatmam gerekince sistem bunları düzgün yapabiliyor mu?	B27	indirect	document capability question
+Teslim edilen filmlerde dudak senkronu, kıyafet ve sahneler arası tutarlılık bozulmasın.	W8:153	direct	film continuity
+Makinenin kendi verdiği küçük kararlar iki hafta sonra karar ekranımdan gitsin, benimkiler hep kalsın.	W4:65	indirect	14-day machine decisions
+İş başlatmadan önce Hamza'yla oturup sesli yazılı plan yapabileyim; bir selam vermem iş emri sayılmasın.	W6:116	indirect	plan-mode chat
+Hafıza dolunca makineyi koruyan bekçi yanlışlıkla benim çalışan oturumumu öldürmüştü, o hata düzeltildi mi?	B62	direct	freeze guard killed his session
+Çalışırken birden pencerem kapandı, makine kendi kendine benim işimi sonlandırmış gibi, bu neden oluyor?	B62	indirect	symptom; B24 also freeze guard
+İş bitince depoyu ve iki veritabanını baştan sona temizleme işi yapılmıştı, silmeden önce bana liste gelmişti.	B50	direct	closed; whole-house cleaning
+Ortalık dağılmış, gereksiz klasörler birikmiş; bir temizlik yapın ama bana göstermeden hiçbir şey silinmesin.	B50	indirect	closed; cleanup with list
+Şu kutuyu kaldır, şurayı topla dediğimde ekranı gördüğü için hemen yapsın, bana tarif ettirmesin.	W4:51	indirect	Hamza tidies; C26 near
+Holdingin içinde bir reklam ajansı, bir medya şirketi açabilmeliyim, her birinin takvimli, bütçeli bir sahibi olsun.	W3:40	indirect	companies inside the holding
+Sadece bakma modundan açıkça ayrılan, korkutmayan bir kontrol modu olsun; organizasyonu, bütçeyi, yetkileri oradan düzenleyeyim.	W4:52	direct	Control Mode
+Önce masaüstü ve geniş ekran için tasarlansın, telefonda bana sadece özet, uyarı, onaylar ve acil düğmeler gelsin.	W5:100	direct	desktop first, mobile summary
+Artık doğru olmayan şeyleri söyleyen eski belgeler, el kitapları ve testler düzeltilip silinecekti, liste hazır mı?	B74	direct	stale records list
+Silinmiş bir sunucu hâlâ çalışıyor diye yazılıysa, o kâğıtlara bakan herkes yanlış bilgiyle iş yapar.	B74	indirect	records lying symptom
+Kurduğumuz araştırma motoru varsayılan olarak hiçbir şey kaydetmesin demiştim, ben kaydet dersem kaydetsin.	B46	direct	closed; research engine
+Bir şeyi araştırırken aynı anda yirmi otuz kanala baksın, tembellik etmesin, ciddi konular dışında kayıt tutmasın.	B46	indirect	closed; research engine
+Herkes kendi işine eleştirel baksın, kendi yaptığını övmesin.	W14:215	indirect	self-critical
+Komut metinlerini denetleme işinin kalanı kural budamasıyla bitmişti, onu kapatmıştım.	B53	direct	closed; prompt audit
+Her mesaja eklenen tehdit dilli, gereksiz talimatlar temizlensin; sistem bunlarla boğulmasın.	B53	indirect	closed; rule prune
+İş büyüdükçe önce abonelik planı yükseltilsin, dolan abonelik işi durdurmasın, başka aboneliğe geçsin.	W10:175	direct	subscriptions as work grows
+Otomatik kontrol hattındaki dış eklentileri sabit bir sürüme çivileme işi bitmişti, hâlâ geçerli mi?	B19	direct	closed row; CI pins
+Dışarıdan aldığımız bir parça bir gece habersiz değişirse bizim sistem de bozulur mu, buna karşı önlem var mı?	B19	indirect	closed row; B42 adjacent
+Hamza ve bütün çalışanlar istasyondaki her aleti, beceriyi, eklentiyi ihtiyaç olunca kullanabilsin.	W11:180 | B41	direct	all tools for workers
+Ayrıntıları önüme yığmayın, merak edersem ben açar bakarım.	W4:47	indirect	detail waits for drill-down
+Yaptığımız işlerin yapay zekâyla yapıldığı şimdilik hiçbir yerde yazmasın, o bizim aramızda kalsın.	W2:31 | B28	indirect	no AI label
+İnşaat tarafı şirketin veritabanına hiç yazamıyor, sadece tek yönlü pencereden okuyabiliyor, değil mi?	B36 | W14:219	direct	closed; construction separation
+Test yaparken şirketin gerçek kayıtlarına bir şey bulaşmasın, deneme verisi ekranıma hiç düşmesin.	B36 | W14:219	indirect	closed; separation need
+Fırsatlar bulunmuş ama birine tıklayıp açamıyorum, detayları nerede, hiç yok.	C28 | C61	direct	closed V1 row; C61 extends it
+Para kazanma ihtimali olan bir şey listelenmiş, neden iyi olduğunu okumak istiyorum ama içi boş.	C28	indirect	closed V1 row; opportunity detail
+Bir ustaya bunu bana sun dediğimde hemen sunum hazırlasın, insan gibi sesli anlatsın, anlattığı yeri göstersin.	W6:119	direct	master presents aloud
+Anlaşmadan sonra müşteri hep aynı kişiyle konuşsun; sözleşmedeki düzeltmeler aynı iş, fazlası yeni teklif olsun.	W8:144	indirect	account owner, revisions
+Tahmin yürütmeyin, ölçün; bir şeye bozuk demeden önce zaten düzeltilmesi planlanmış mı bakın.	W14:211	indirect	measure never guess
+Şirketin doktoru nerede? Holdingi baştan sona bilen, bir sorun çıkar çıkmaz düzelten ekip kuruldu mu?	C39	direct	company doctor team
+Çalışanlar aynı yanlışı yapıp duruyor, ben söylemeden bunu kim fark edip düzeltecek?	C39 | W7:138	indirect	repeating defect; one-dream wish
+Model değişse bile Hamza'nın kimliği, kuralları ve benim kararlarım sesli, yazılı her yerde aynı kalsın.	W6:113	direct	identity independent of model
+Boşta bekleyen iş hattı dur komutunu altı saniye geç duyuyordu, artık hemen uyanıyor mu?	B45	direct	closed; lane hears stop
+Durdur dediğimde sistem birkaç saniye oyalanmasın, beklemede olan kısım hemen dursun.	B45	indirect	closed; stop latency
+Bir tuşa basıp konuşunca açık programa temiz yazının düştüğü Kelam'ın kalan aşamaları ne zaman yapılacak?	B25	direct	Kelam dictation stages
+Klavyeyle yazmak istemiyorum, nerede olursam olayım konuşayım, söylediğim düzgün yazı olarak ekrana düşsün.	B25	indirect	dictation anywhere need
+Fiyat politikasını ve standart sözleşmeyi bir kere onaylarım, onun içinde kalan teklifler bana gelmesin.	W9:159	indirect	price policy once
+Model hata verdiği halde sonuç başarılı diye kaydediliyormuş, bu yanlış kayıt sorunu ne zaman düzelecek?	B65	direct	error recorded as success
+Bir iş aslında patlamış ama bize bitti diye geliyorsa, ben sonuca nasıl güveneceğim?	B65 | B75	indirect	kin rows; uncertain which
+Web sitesi işi gelince onu site işinin ustası alsın; hangi departmandan geldiği önemli olmasın.	W7:125 | B64	indirect	job owned by type master
+Giriş yapılan bütün ekranlar gerçek tarayıcıda, Türkçe ve İngilizce, farklı genişliklerde tek tek göz kontrolünden geçti mi?	B03-bis	direct	browser eye check every surface
+Ekranları bana getirmeden önce biri gerçekten açıp her dilde, her boyutta gözle baksın istiyorum.	B03-bis	indirect	W14:213 adjacent, not owner
+Bin dolar üstü ya da riskli işlerde plan iki güçlü model tarafından birbirini görmeden ayrı ayrı yazılsın.	W8:145	direct	two blind plans
+Verdiğim kararları sistem hatırlasın, ben sistemin hafızası olmak zorunda kalmayayım.	W14:216	direct	system remembers rulings
+Bir çalışanın modelini panelden ya da Hamza'ya söyleyerek tek tıkla değiştirebilmem lazım, bu yapıldı mı?	B08 | W10:172	direct	per-employee brain switch
+Şu çalışan bana biraz zayıf geliyor, daha güçlü bir kafayla çalışsın istesem ne yapmam gerekiyor?	B08 | W10:172	indirect	brain switch, need side
+Takip ettiğim kişileri benim yerime izleyip işe yarayanı getiren gözlem odası ne zaman kurulacak?	B82	direct	observation room
+X'te, YouTube'da takip ettiğim insanlar ne paylaşıyor bakamıyorum, işimize yarayan bir şey çıkarsa biri bana söylesin.	B82	indirect	follow people for him
+Verdiğim yüz kadar repo düzgünce incelenip kurulmadan departmanlar çalıştırılmayacaktı, o şart ne durumda?	B16 | C30	direct	study gate; C30 merged in
+Size bir sürü araç gönderdim ama çoğu sadece okunup bırakılmış, hiçbiri gerçekten sisteme girmemiş gibi.	B16 | C30	indirect	studied not installed
+Aynı anda ses üstüne ses biniyor, biri çözümlüyorum derken başka ses de konuşuyor, tek ses olsun.	C57	direct	overlapping voices
+İki ayrı ağızdan aynı anda konuşulunca hiçbir şey anlamıyorum, biri sussun öbürü konuşsun.	C57	indirect	one speaker at a time
+Bu sistem gerçek bir holdingin dijitale geçmiş hali olacak, içinde dijital çalışanlar ve ustalar çalışacak.	W3:37	direct	digitized real holding
+Hassas işlemlerde şifreli anahtarlar, en az yetki, süre sınırı, onay ve denetim kaydı olsun, mümkünse geri alınabilsin.	W14:218	direct	sensitive action controls
+Codex 5.6 için sınava gerek yok demiştim, ben kefilim; bu karar kayıtta duruyor mu?	B07	direct	closed row; exam waived
+O modeli ben şahsen denedim, iyi çalışıyor, tekrar sınava sokmayın, sorumluluğu ben alırım.	B07	indirect	closed row; he vouches
+Gece çalışan Hermes'i ve diğer gece işçilerini panelde canlı bir şekilde izleyebilecek miyim?	B10	direct	night workers alive on dashboard
+Ben uyurken kim ne iş yaptı, sabah ekranı açınca canlı canlı görmek istiyorum, nefes alan bir şey gibi.	B10	indirect	W7:140 adjacent (screen side is B10)
+Yol haritasında kaç adım bitti, kaçı yarım, bunu tek komutla sayıp hep aynı rakamı veren şey hâlâ çalışıyor mu?	B20	direct	closed row; roadmap tally
+Projenin ne kadarı bitti diye sorduğumda her seferinde başka bir sayı duymak istemiyorum.	B20	indirect	closed row; stable count
+Ne kadar para getirirse getirsin dini sınırlarımız esnetilmesin, ajanlar bunu tartışmaya açamaz.	W12:194	indirect	boundaries not weakened
+Mikrofonun başına geçip Hamza'ya selam verdiğimde sesli cevap veriyor mu, o kulak testini ne zaman yapacağız?	B03	direct	his ear test at real mic
+Ben konuşunca bana sesli dönüp dönmediğini, kapan deyince kapanıp kapanmadığını kendi kulağımla bir denemek istiyorum.	B03	indirect	spoken ack and bye test
+Daha önce yaptığımız türden bir iş gelirse sıfırdan planlanmasın, kalıbından yürüsün, sadece farkı planlansın.	W7:129	indirect	known job type pattern
+Önce en ince ayrıntısına kadar planlayın sonra yapın; önce sistemi kurun, güvenliği sonra sıkılaştırın.	W14:217	indirect	plan first, harden after
+Hangi ülkede talep var, rekabet ne, kargo ve vergi ne kadar, kâr ne zaman gelir, bunu hep bilen bir göz istiyorum.	W1:18	indirect	global revenue intelligence
+Son kararda yapay zekâ yöneticileri yalnız bana hesap versin, istediğim işe itiraz etmesin, riskini ve faydasını söylesin.	W6:112	indirect	answer only to CEO
+Önüme sadece gerçek kararları koyun, her biri iki üç seçenek, etkisi ve önerinizle gelsin; araştırmayı bana yaptırmayın.	W15:225	direct	real decisions with options
+Kodun haritasını çıkaran grafik yüzlerce commit geride kalmıştı, yenilenip güncel tutuluyor mu?	B23	direct	closed row; code graph
+Projenin haritası eskidiyse yeni gelen biri yanlış yere bakar, kendini her kayıtta güncellesin.	B23	indirect	closed row; stale map
+Rakip videolarının hepsinden çıkan o birleştirici planı okumam gerekiyordu, bana hazır mı?	B22	direct	rival synthesis awaiting reading
+Rakiplerin yaptığı her şeyi izlediniz, peki bunlardan bizim için ortaya ne çıktı, tek bir plan halinde?	B22	indirect	rival queue outcome
+Holdingin tek hafızası ne zaman kurulacak, onun cevaplaması gereken iş soruları listesini bana getirecektiniz?	B87 | W7:139	direct	V2 memory and question list
+Bir çalışan geçen ay ne öğrendiysek bilsin, şirket her şeyi hatırlasın ve sorduğumda bağlantılarıyla cevap versin.	B87 | W7:139	indirect	company memory need
+Sohbete ekran görüntüsü atabilmem lazım, resim gönderme özelliği ne zaman gelecek?	C53	direct	image upload to chat
+Ekranda gördüğüm hatayı kelimelerle anlatmaktan yoruldum, fotoğrafını atayım, o baksın.	C53	indirect	show instead of describe
+Eski X230'dan yeni bilgisayara taşıma işinde kalan dosyalar ve değişmesi gereken şifre ne durumda?	B29	direct	terminal move remainder
+Eski dizüstünde bir şeyler kaldı mı, yeni makineye her şey eksiksiz geçti mi, emin olmak istiyorum.	B29	indirect	migration completeness
+Bir şey çıkmadan önce mükemmel mi, mantıklı mı, daha iyi olabilir mi diye sorulsun ve cevaba göre davranılsın.	W14:208	direct	perfection questions
+Tasarımda beğenmediğim küçük simetri bozukluklarının listesi çıkarılacaktı, o liste nerede?	B02 | B32	direct	merged into B32
+Kenar boşlukları birbirini tutmuyor, kutular hizasız, bu ufak tefek şeyler gözüme batıyor.	B02 | B32	indirect	merged into B32
+Holdingin en ince damarına kadar her şeyi bilen, teknolojiyle ilgili her işi yapabilen biri olsun yanımda.	W6:108	indirect	Hamza knows capillaries
+Elimizde stok tutmadan, ortak mağazaların malını ya da dropshipping ile ürün satabiliriz.	W2:32	direct	dropshipping allowed
+Yaratıcılık isteyen işlerde varsayılan olarak günün en zeki modeli çalışsın, önemli yeni modeli sadece adı ve anahtarıyla ekleyebileyim.	W10:172 | B08	indirect	brain change, creative default
+Kod dolu teknik ekranlar ve makine kayıtları ayrı bir makine bölümünde dursun, ben oraya girmek zorunda kalmayayım.	W4:48	direct	separate machine area
+Bağlam yüzde kırka gelince devretme kuralını hafızaya değil bir kancaya bağlamıştık, hâlâ çalışıyor mu?	B59	direct	closed; context gate; B61 changed numbers
+Lider oturum doluluk sınırını geçti ama devretmedi; yazılı talimat neden uygulanmıyor, makine durdursun.	B59	indirect	closed; rule held by machine
+Bir müşterinin bütün sosyal medya hesaplarını plandan paylaşıma, gelen mesajlardan rapora kadar yönetecek bir bölüm kuralım.	W7:135	indirect	social-media department
+Holding bahane üretmesin; işin adını koysun, planlasın, aletini bulup kursun ve bitirsin.	W14:214	direct	no excuses
+Çalışanlara ayrı ayrı karakter ve kişilik biçmeyin, departmanlar kalsın ama işçiler sade ajan olsun.	W7:123 | C41	indirect	no personas; C41 closed, uncertain
+Her müşteri teslimatı müşteriye gitmeden önce benim gözümden geçsin, iş oturana kadar.	W9:158 | B15	direct	his eye on deliveries
+Yeni bir model eklemek kolay olsun; ya ben eklerim ya Hamza'ya söylerim, abonelikle ya da anahtarla bağlansın.	W10:169 | B08	direct	adding models easily
+Her gece başka bir yere yedek alınıyor mu, o yedekten geri dönme denemesi yapıldı mı?	B72	direct	off-site backup and drill
+Yarın bu bilgisayar yansa ya da disk gitse holdingin bütün bilgisi nereden geri gelecek?	B72	indirect	disaster recovery need
+Hamza holdingin genel müdürü, sesle de yazıyla da benim doğrudan muhatabım olsun.	W6:105	direct	Hamza orchestrator
+Test tezgahının kurulumu bu bilgisayardaki sunuculardan bilgi çekiyormuş, artık sadece depodan mı okuyor?	B49	direct	closed; seed reached machine
+Deneme ortamı başka bir bilgisayarda kurulunca aynı sonucu vermeli, bizim makineye bağlı kalmamalı.	B49	indirect	closed; reproducible bench
+Bana iş göndermeyin, ben sadece onay veren kişiyim; kimlik adımları gerekirse önce otomasyon denensin, sonra tek liste gelsin.	W9:157	indirect	approval seat, batched identity
+Onayladığım dokuz açık kaynak araç ve MediaCrawler kuruldu mu, X ve Reddit kanalları açıldı mı?	B30	direct	open-source arsenal installs
+İstihbarat her şeyden önemli, çalışanlar sosyal medyadan ve internetten doğru bilgiyi çekemiyorsa başarı olmaz.	B30	indirect	agents' intelligence reach
+Müşteriye görsel taslak gitmesin, iş başlayınca önce gerçek bir örnek, mesela açılış sayfası gitsin.	W8:147	direct	real sample first
+Üretim yöntemini brif söylesin; uzman ancak en iyisini seç dendiğinde kendi seçsin.	W8:151	direct	brief names method
+Bir onay isteği geldiğinde kim istiyor, neden, riski ne, alternatifi ne, hepsi önümde olsun; reddedip kuralı da değiştirebileyim.	W9:161	indirect	approval card full context
+Hamza'ya tek cümle söyleyince holdingin her yerinde değişsin, kaç şeyin değiştiğini söylesin, geri alma teklif etsin.	W4:50	direct	one sentence changes, undo
+Bir şeyler yapılmış ama zayıf, her sayfa mükemmel olana kadar tek tek yeniden elden geçirilmeli.	C32	direct	closed V1 row; weak pages
+Ekranlar idare eder durumda ama ben idare eder istemiyorum, hepsi birinci sınıf olsun.	C32	indirect	closed V1 row; generic, weak probe
+Holding günün her saati fırsat bulsun, projeye çevirsin, satsın, tutanı büyütsün, tutmayanı durdursun.	W1:13	direct	24/7 opportunity cycle
+YouTube, Instagram ve TikTok'tan gelen kazançları platform platform ayrı görmek istiyorum.	W2:30	direct	earnings per platform; B83 H4 near
+Arkadaşım yeni aldığı saatin pilini değiştirtmek için saatçiye gitti.	NONE	negative	trap: watch battery vs watch
+Telefonumun şarjı bitmek üzere, şarj aletini nereye koyduğumu hatırlamıyorum.	NONE	negative	trap: phone battery vs phone skill
+Eczaneden annemin tansiyon ilacını alıp eve uğrayacağım.	NONE	negative	private errand
+Torunum hafızasını güçlendirmek için her gün ezber yapıyor, maşaAllah.	NONE	negative	trap: memorising vs memory
+Market alışverişinde fiyatlar çok artmış, sepet geçen aya göre epey pahalı.	NONE	negative	trap: grocery prices vs pricing
+Annemle telefonda konuştum, sesi iyi geliyordu, çok sevindim.	NONE	negative	trap: phone call vs voice
+Pazardan taze domates ve biber aldım, akşam menemen yaparız.	NONE	negative	food
+Hafta sonu ailecek Bursa'ya gitmeyi düşünüyoruz, otel bakmak lazım.	NONE	negative	travel
+Dün gece izlediğim film çok güzeldi, sonu beni gerçekten çok etkiledi.	NONE	negative	trap: film vs video production
+Hanımın arabasının yedek lastiği patlak, bugün lastikçiye götürmek lazım.	NONE	negative	trap: spare tyre vs backup
+Annem doktorun verdiği ilacın dozunu kendi başına yarıya indirmiş, doktora soralım.	NONE	negative	health
+Mutfak dolabının kapağı yerinden çıktı, menteşesini değiştirmek lazım.	NONE	negative	trap: cupboard door vs cupboard
+Kızım okulda sunum yapacak, bu gece birlikte provasını yapacağız.	NONE	negative	trap: school presentation vs master presents
+Mahalledeki berberin sırası çok uzun, randevu almadan gitmemek lazım.	NONE	negative	trap: barber appointment vs appointment-setting
+Sıcak bir çorba içmek istiyorum, mutfakta ne var bir bakalım.	NONE	negative	food
+Güneş gözlüğümü dün parkta unutmuşum, gidip bir bakmam lazım.	NONE	negative	trap: sunglasses vs trade goods
+Çocuğun okulundaki veli toplantısı perşembe akşamı, katılmam gerekiyor.	NONE	negative	trap: parents meeting vs meeting room
+Yazlık evin anahtarını komşuya bırakmıştım, geri almayı unuttum.	NONE	negative	trap: house key vs key turn
+Bu yaz tatilde Karadeniz yaylalarına gidip biraz serinlemek istiyoruz.	NONE	negative	travel
+Bu akşam erken yatacağım, çok yorgunum, yarın sabah konuşuruz.	NONE	negative	small talk
+Bugün cuma, namazdan sonra kardeşlerle yemeğe gideceğiz.	NONE	negative	prayer and family
+Annemin hafızası son zamanlarda zayıfladı, onu doktora götürmeyi düşünüyorum.	NONE	negative	trap: mother's memory vs memory brain
+Oğlum futbol maçında takım kaptanı seçildi, çok sevindik.	NONE	negative	trap: football team vs team
+Kahvaltıda simit ve çay yeter bana, fazla bir şey istemiyorum.	NONE	negative	food
+Dün akşam yediğimiz restoranın hesabı çok kabarık geldi, fişe bir daha bakmam lazım.	NONE	negative	trap: restaurant bill vs invoices
+Torunlar hafta sonu bize gelecek, onlara sevdikleri kekten yapalım.	NONE	negative	family
+Bu gece rüyamda çocukluğumun geçtiği evi gördüm, sabah aklımdan hiç çıkmadı.	NONE	negative	trap: night dream vs nightly dream
+Hayırlı akşamlar, nasılsınız, bugün benim için yorucu bir gün oldu.	NONE	negative	small talk
+Saçlarım çok uzadı, bu hafta berbere gitmem lazım.	NONE	negative	private errand
+Evin kombisinin bakım zamanı gelmiş, servisi aramam lazım.	NONE	negative	trap: boiler maintenance vs maintenance mode
+Dişim ağrıyor, dişçiden en erken ne zaman randevu alabilirim?	NONE	negative	trap: dentist appointment vs appointments
+Arabanın lastiklerini kışlıkla değiştirme zamanı geldi, hafta sonu hallederim.	NONE	negative	private errand
+Kuzenim yeni bir eve taşınmış, bu hafta hayırlı olsun ziyaretine gideriz.	NONE	negative	family
+Bugün hava güneşli, balkonda oturup birlikte çay içelim.	NONE	negative	weather
+Kuzenimin düğünü ayın on beşinde, takım elbiseyi kuru temizlemeye vermem lazım.	NONE	negative	family errand
+Ayakkabımın tabanı açıldı, yarın ayakkabıcıya bırakacağım.	NONE	negative	trap: shoe repair vs trade goods
+Akşam yemeğinde ne yesek, canım biraz balık çekti.	NONE	negative	food
+Evdeki internet modemi yine kendi kendine kapandı, ışıkları yanıp sönüyor.	NONE	negative	trap: home modem vs machine network
+Çok teşekkür ederim, akşam yemeği gerçekten eline sağlık olmuş.	NONE	negative	thanks
+Komşumuzun bakkalı yarın kapalıymış, ekmeği başka yerden alalım.	NONE	negative	trap: neighbour shop vs client

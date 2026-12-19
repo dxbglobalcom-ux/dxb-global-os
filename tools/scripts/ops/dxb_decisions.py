@@ -254,6 +254,8 @@ def primary_sources(query, texts, plans, assignment=()):
         terms.difference_update(COUNTS)
     if query.startswith("temel olarak "):
         terms.discard("foundation")
+    if re.search(r"\b(?:mali|finansal|financial) (?:denet|audit)", query):
+        terms.discard("audit")      # a financial audit is not the engineering auditor's subject
     assigned = [p for p in plans if any(p == path or p.startswith(path + "/") for path in assignment)]
     if not (terms or codes or assigned):
         return []

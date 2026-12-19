@@ -2,9 +2,10 @@
 
 Two local embedding models, served by Ollama on the loopback and kept on the CPU, score every owner's own text;
 the two cosines are summed. The vectors live outside Git under ~/.local/state/dxb/lookup/, keyed by the blob ids
-of the board and the wishes file, the model names and the owner-text recipe. find() is the interface, and
-`python3 -B dxb_owner_index.py --refresh <root>` is the detached rebuild that find() starts. Nothing here decides
-what applies, and finding no owner never proves there is none.
+of the board and the wishes file, the model names and the owner-text recipe, and are believed only while they
+match the present records. find() is the interface, and `python3 -B dxb_owner_index.py --refresh <root>` is the
+detached rebuild that find() starts: one at a time, under a lock the refreshing process holds. Nothing here
+decides what applies, and finding no owner never proves there is none.
 """
 from array import array
 import hashlib
@@ -13,6 +14,7 @@ import math
 import os
 from pathlib import Path
 import re
+import signal
 import subprocess
 import sys
 import threading
@@ -20,17 +22,18 @@ import time
 from typing import NamedTuple
 
 from dxb_decisions import BOARD, WISHES
-from dxb_owner_index_file import Index, read, write
+from dxb_owner_index_file import (Index, NotOurs, OWNER, hold, open_folder, read, stamp, stamped_within,
+                                  take_lock, write)
+from dxb_owner_service import Unavailable, ollama_embed, ollama_revisions
 
 RECIPE = "board row cells after code and date | section title: bullet; 2000 chars; gemma title none; 1"
 # (model, query form, document form), the forms each model's card documents.
 MODELS = (("embeddinggemma", "task: search result | query: {}", "title: none | text: {}"), ("bge-m3", "{}", "{}"))
 NAMES = [m for m, _, _ in MODELS]
-SERVICE = ("127.0.0.1", 11434)
-KEEP = "24h"                            # every request renews it: both models stay loaded while sessions work
-OPTIONS = {"num_gpu": 0, "num_thread": 8}
 PER_OWNER = .2                          # seconds per owner, both models, on this CPU (266 owners in 42 s)
-DEAD_LOCK = 900                         # seconds after which a refresh's lock is a dead refresh's
+REFRESH = 900                           # seconds a refresh may live; at the end its process exits
+BACKOFF = 300                           # seconds after a failed refresh in which no other is started
+ROUNDS = 3                              # rebuilds one refresh makes when HEAD moves while it embeds
 QUERY = 2000                            # characters of a sentence that are embedded
 ROW = re.compile(r"^\| *([A-Z][0-9]+[a-z]?(?:-[a-z]+)?) *\|")
 SECTION = re.compile(r"^## (\d+)\. (.*)")
@@ -48,14 +51,6 @@ class Mode(NamedTuple):
 # the proposal's is the knee below which unrelated sentences gain owners and positives gain almost nothing.
 PROMPT = Mode(.25, 3, .862, .2, False)
 PROPOSAL = Mode(10.0, 5, .80, .3, True)
-
-
-class Unavailable(Exception):
-    """The lookup could not run. `cold` marks a timeout, after which the models are warmed in the background."""
-
-    def __init__(self, why, cold=False):
-        super().__init__(why)
-        self.cold = cold
 
 
 def _clean(text):
@@ -87,7 +82,7 @@ def owner_texts(texts):
                     break
                 body.append(more.strip())
             found[f"W{section}:{number}"] = f"{title}: {_clean(' '.join(body))}"
-    return {owner: text[:2000] for owner, text in found.items() if text}
+    return {owner: text[:2000] for owner, text in found.items() if text and OWNER.fullmatch(owner)}
 
 
 def address(owner, files):
@@ -108,34 +103,8 @@ def _key(files):
     return hashlib.sha1(json.dumps([RECIPE, NAMES, blobs]).encode()).hexdigest()
 
 
-def ollama_embed(model, texts, seconds):
-    """One request to the local service. Returns its raw vectors; every fault is Unavailable, said plainly."""
-    import http.client
-    body = json.dumps({"model": model, "input": texts, "keep_alive": KEEP, "options": OPTIONS})
-    connection = http.client.HTTPConnection(*SERVICE, timeout=max(seconds, .01))
-    try:
-        connection.request("POST", "/api/embed", body, {"Content-Type": "application/json"})
-        answer = connection.getresponse()
-        raw = answer.read(64 << 20)
-    except ConnectionRefusedError:
-        raise Unavailable("the local embedding service is not running (connection refused)") from None
-    except TimeoutError:
-        raise Unavailable(f"{model} did not answer within {seconds:.2f} s", cold=True) from None
-    except (OSError, http.client.HTTPException) as error:
-        raise Unavailable(f"the local embedding service failed ({type(error).__name__})") from None
-    finally:
-        connection.close()
-    if answer.status == 404:
-        raise Unavailable(f"the model {model} is missing from the local service")
-    if answer.status != 200:
-        raise Unavailable(f"the local embedding service answered HTTP {answer.status}")
-    try:
-        return json.loads(raw)["embeddings"]
-    except (ValueError, KeyError, TypeError):
-        raise Unavailable(f"{model} gave a malformed answer") from None
-
-
 embed = ollama_embed    # the seam: (model, texts, seconds) -> vectors; tests put a fake here
+revisions = ollama_revisions    # and beside it: (models, seconds) -> each model's digest as the service lists it
 
 
 def _unit(model, vectors, count):
@@ -181,7 +150,7 @@ def _embed(texts, deadline, form):
     if errors:
         raise errors[0]
     if len(results) < len(MODELS):
-        raise Unavailable("the local embedding service did not answer in time", cold=True)
+        raise Unavailable("the local embedding service did not answer in time", refresh=True)
     return [results[m] for m, _, _ in MODELS]
 
 
@@ -193,7 +162,7 @@ def _rank(index, queries, mode):
     for q in range(len(queries[0])):
         vectors = [per_model[q] for per_model in queries]
         if [len(v) for v in vectors] != index.dims:
-            raise Unavailable("a model changed its vector size; the index must be rebuilt")
+            raise Unavailable("a model changed its vector size; the index must be rebuilt", refresh=True)
         scores = {}
         for i, (owner, _) in enumerate(index.owners):
             at, score = i * stride, 0.0
@@ -208,22 +177,31 @@ def _rank(index, queries, mode):
 
 
 class Store:
-    """One checkout's index file and refresh lock, private to this user, outside the repository."""
+    """One checkout's index file, refresh lock and failure stamp in the state folder, held open while in use."""
 
     def __init__(self, root):
         self.root = Path(root)
-        self.state = Path.home() / ".local/state/dxb/lookup"
-        name = "owners-" + hashlib.sha1(str(self.root.resolve()).encode()).hexdigest()[:16]
-        self.path, self.lock = self.state / f"{name}.idx", self.state / f"{name}.lock"
+        self.name = "owners-" + hashlib.sha1(str(self.root.resolve()).encode()).hexdigest()[:16]
+        self.folder = open_folder()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        os.close(self.folder)
 
     def load(self):
-        return read(self.path, NAMES)
+        return read(self.folder, self.name + ".idx", NAMES)
 
-    def save(self, index):
-        write(self.path, index, NAMES)
+    def lock(self):
+        return take_lock(self.folder, self.name + ".lock")
 
-    def rebuild(self, key, current, old, deadline):
-        """Embed only owners whose text is new, reuse the rest by digest, and save the index atomically."""
+    def failed(self, failed):
+        stamp(self.folder, self.name + ".failed", failed)
+
+    def rebuild(self, key, current, old, now, deadline):
+        """Embed only owners whose text is new and reuse the rest by digest; `now` is the models' digests.
+        The caller holds the lock. The file is replaced only if HEAD's records are still the ones built for."""
         stride = sum(old.dims) if old else 0
         reuse = {digest: i for i, (_, digest) in enumerate(old.owners)} if old else {}
         digests = {owner: _digest(text) for owner, text in current.items()}
@@ -231,7 +209,7 @@ class Store:
         fresh = dict(zip(todo, zip(*_embed(todo, deadline, 1)))) if todo else {}
         dims = [len(v) for v in next(iter(fresh.values()))] if fresh else (old.dims if old else [])
         if old and dims != old.dims:
-            return self.rebuild(key, current, None, deadline)     # a model's vectors changed size: all again
+            return self.rebuild(key, current, None, now, deadline)    # a model's vectors changed size: all again
         data = array("f")
         for owner, text in current.items():
             if text in fresh:
@@ -240,47 +218,75 @@ class Store:
             else:
                 at = reuse[digests[owner]] * stride
                 data.extend(old.data[at:at + stride])
-        index = Index(key, [(o, digests[o]) for o in current], dims, data)
-        self.save(index)
+        index = Index(key, [(o, digests[o]) for o in current], dims, data, now)
+        if _key(_snapshot(self.root)[0]) == key:
+            write(self.folder, self.name + ".idx", index, NAMES)
         return index
 
     def refresh(self):
-        """Start one detached rebuild unless one is already running."""
+        """Start one detached rebuild and say what became of the index. None starts while another runs, and
+        none within BACKOFF seconds of a failed one."""
+        waiting = f"could not be refreshed and is tried again within {BACKOFF // 60} minutes"
+        if stamped_within(self.folder, self.name + ".failed", BACKOFF):
+            return waiting
+        held = self.lock()
+        if held is None:
+            return "is being refreshed by another process"
         try:
-            self.state.mkdir(parents=True, exist_ok=True, mode=0o700)
-            try:
-                os.close(os.open(self.lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
-            except FileExistsError:
-                if time.time() - os.stat(self.lock).st_mtime < DEAD_LOCK:
-                    return
-                os.unlink(self.lock)
-                os.close(os.open(self.lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
-            _spawn(self.root)
+            _spawn(self.root, held)
         except OSError:
-            self.lock.unlink(missing_ok=True)
+            self.failed(True)
+            return waiting
+        finally:
+            os.close(held)
+        return "is being built in the background"
 
 
-def _spawn(root):
-    subprocess.Popen([sys.executable, "-B", str(Path(__file__).resolve()), "--refresh", str(root)], cwd=root,
-                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                     start_new_session=True, close_fds=True)
+def _spawn(root, held):
+    """The detached refresh. It inherits the lock `held` and holds it for as long as it lives."""
+    subprocess.Popen([sys.executable, "-B", str(Path(__file__).resolve()), "--refresh", str(root), str(held)],
+                     cwd=root, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                     start_new_session=True, close_fds=True, pass_fds=(held,))
+
+
+def _snapshot(root):
+    """HEAD's records, read the reader's one way (the reader imports this file, so its import waits until here)."""
+    from dxb_project_memory import _records
+    return _records(root)
+
+
+def _pairs(current):
+    return {(owner, _digest(text)) for owner, text in current.items()}
+
+
+def _reusable(index, deadline):
+    """The models' digests as the service lists them now, and `index` only if these models made it with the
+    vector sizes they give now. It leaves both models loaded."""
+    now = revisions(NAMES, min(10, max(deadline - time.monotonic(), .01)))
+    sizes = [len(vectors[0]) for vectors in _embed(["warm"], deadline, 0)]
+    return now, index if index and index.revisions == now and index.dims == sizes else None
 
 
 def _usable(store, files, texts, mode, deadline):
     """The index to answer from, only for owners whose text is unchanged, and what the answer lacks."""
-    index, key = store.load(), _key(files)
-    if index and index.key == key:
+    index, key, current = store.load(), _key(files), owner_texts(texts)
+    wanted = _pairs(current)
+    if index and index.key == key and set(index.owners) == wanted:
         return index, ""
-    current = owner_texts(texts)
-    wanted = {(owner, _digest(text)) for owner, text in current.items()}
     missing = len(wanted - set(index.owners)) if index else len(wanted)
-    if mode.inline and missing * PER_OWNER < deadline - time.monotonic() - 2:
-        return store.rebuild(key, current, index, deadline), ""
-    store.refresh()
-    building = f"the owner index is being built in the background ({missing} owners to embed)"
+    held = store.lock() if mode.inline and missing * PER_OWNER < deadline - time.monotonic() - 2 else None
+    if held is not None:
+        try:
+            now, old = _reusable(store.load(), deadline)    # read again: a refresh may have ended before the lock
+            missing = len(wanted - set(old.owners)) if old else len(wanted)
+            if missing * PER_OWNER < deadline - time.monotonic() - 2:
+                return store.rebuild(key, current, old, now, deadline), ""
+        finally:
+            os.close(held)
+    state = f"the owner index {store.refresh()} ({missing} owners to embed)"
     if not index:
-        return None, f"unavailable: {building}; ask again in about a minute"
-    return index.keep(wanted), f"incomplete: {building}; owners added or changed since were not searched"
+        return None, f"unavailable: {state}; ask again in about a minute"
+    return index.keep(wanted), f"incomplete: {state}; owners added or changed since were not searched"
 
 
 def find(root, files, texts, queries, mode):
@@ -291,44 +297,77 @@ def find(root, files, texts, queries, mode):
     empty = [[] for _ in queries]
     if not queries or not (BOARD in files or WISHES in files):
         return empty, ""
-    deadline, store = time.monotonic() + mode.seconds, Store(root)
+    deadline, found, cure = time.monotonic() + mode.seconds, None, False
     try:
-        index, reason = _usable(store, files, texts, mode, deadline)
-        if index is None:
-            return empty, reason
-        found = _rank(index, _embed([q[:QUERY] for q in queries], deadline, 0), mode)
-    except Unavailable as error:
-        if error.cold and not mode.inline:
-            store.refresh()     # warms the models in the background; a later prompt finds them loaded
+        with Store(root) as store:
+            try:
+                index, reason = _usable(store, files, texts, mode, deadline)
+                if index is not None:
+                    found = _rank(index, _embed([q[:QUERY] for q in queries], deadline, 0), mode)
+            except Unavailable as error:
+                reason, cure = f"unavailable: {error}", error.refresh
+            if cure:            # outside the handler: it warms the models or rebuilds, for a later prompt
+                store.refresh()
+    except NotOurs as error:
         return empty, f"unavailable: {error}"
     except Exception as error:  # the per-prompt path never breaks the hook
         return empty, f"unavailable: unexpected {type(error).__name__}"
+    if found is None:
+        return empty, reason
     if time.monotonic() > deadline:
         return empty, "unavailable: the lookup ran out of time"
     return [[a for owner in owners for a in address(owner, files)] for owners in found], reason
 
 
+def _refresh(store, deadline):
+    """Bring the index to HEAD's records and the service's present models: "" or why it could not be done."""
+    try:
+        for _round in range(ROUNDS):    # HEAD may move while owners are embedded; a moved round is made again
+            files, _, texts = _snapshot(store.root)
+            key, current = _key(files), owner_texts(texts)
+            now, index = _reusable(store.load(), deadline)
+            if index and index.key == key and set(index.owners) == _pairs(current):
+                return ""
+            store.rebuild(key, current, index, now, deadline)
+        return f"the committed records changed during each of {ROUNDS} rebuilds"
+    except Exception as error:      # whatever it was, the refresh ends as a failed one and leaves its stamp
+        return str(error) or type(error).__name__
+
+
 def main(argv):
-    """--refresh <root>: bring the index to HEAD's records and leave both models loaded."""
-    if len(argv) != 3 or argv[1] != "--refresh":
+    """--refresh <root> [lock descriptor]: bring the index to HEAD's records and leave both models loaded.
+
+    One refresh runs at a time, holding the lock while its process lives. It ends within REFRESH seconds
+    whatever it waits on, and one that failed leaves the stamp that holds the next one off."""
+    if len(argv) not in (3, 4) or argv[1] != "--refresh":
         print("Usage: dxb_owner_index.py --refresh <repository root>", file=sys.stderr)
         return 2
-    store = Store(argv[2])
     try:
-        from dxb_project_memory import _records     # the reader's one way of reading HEAD (it imports this file)
-        files, _, texts = _records(store.root)
-        index, key = store.load(), _key(files)
-        if index and index.key == key:
-            _embed(["warm"], time.monotonic() + 60, 0)
-        else:
-            store.rebuild(key, owner_texts(texts), index, time.monotonic() + 900)
-        return 0
-    except (Unavailable, OSError, ValueError, subprocess.SubprocessError) as error:
+        store = Store(argv[2])
+        held = int(argv[3]) if len(argv) == 4 else store.lock()
+    except (NotOurs, OSError, ValueError) as error:
         print(f"owner index not refreshed: {error}", file=sys.stderr)
         return 1
+    if held is None or not hold(held):
+        print("owner index not refreshed: another refresh is running", file=sys.stderr)
+        return 3
+    outcome = []
+    worker = threading.Thread(target=lambda: outcome.append(_refresh(store, time.monotonic() + REFRESH)), daemon=True)
+    worker.start()
+    worker.join(REFRESH)
+    error = outcome[0] if outcome else f"it did not end within {REFRESH} s"
+    if error:
+        print(f"owner index not refreshed: {error}", file=sys.stderr)
+    try:
+        store.failed(bool(error))
     finally:
-        store.lock.unlink(missing_ok=True)
+        if not outcome:
+            os._exit(1)         # the stalled thread is not waited for
+    os.close(held)
+    os.close(store.folder)
+    return 1 if error else 0
 
 
 if __name__ == "__main__":
+    signal.alarm(REFRESH + 60)  # the kernel's end, should the deadline's own bookkeeping stall
     sys.exit(main(sys.argv))

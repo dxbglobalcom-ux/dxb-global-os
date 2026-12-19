@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import threading
 
 from dxb_recall import _normalize
 from dxb_decisions import (BOARD, CORE, DIRECTIVE, FOUNDATION, LEDGER, MASTER, WISHES, WORKFLOW, follow_up,
@@ -28,6 +29,7 @@ ADVICE = re.compile(r"\b(?:sence|ne dersin\w*|ne dusunuyorsun\w*|oner\w*|tavsiye
 LOOKUP = ("Before proposing an idea of your own, look it up apart from his question: "
           "python3 -B tools/scripts/ops/dxb_project_memory.py --proposal (JSON question, proposal on stdin).")
 OWNERS = "possible owners to read before proposing: "
+UNREAD = "The committed records could not be read ({}). Nothing was searched: this is no answer, not an absence."
 
 
 def _git(root, *args, data=b""):
@@ -107,6 +109,28 @@ def _query(prompt):
     return "" if BLOCKED.search(query) else query
 
 
+def _owners(root, records, sentences, mode):
+    """The owner layer's whole answer for `sentences`, under the one deadline this reader keeps for it.
+
+    The layer runs apart and is waited for mode.seconds at most; what it does later reaches nobody, and no
+    fault of it leaves this function. Returns the addresses per sentence and why they are short ("" if not)."""
+    empty, answer = [[] for _ in sentences], []
+
+    def layer():
+        try:
+            answer.append(find(root, records[0], records[2], sentences, mode))
+        except Exception as error:
+            answer.append((empty, f"unavailable: unexpected {type(error).__name__}"))
+
+    try:
+        worker = threading.Thread(target=layer, daemon=True)
+        worker.start()
+        worker.join(mode.seconds)
+    except RuntimeError:
+        return empty, "unavailable: the lookup could not be started"
+    return answer[0] if answer else (empty, "unavailable: the lookup ran out of time")
+
+
 def project_references(prompt: str, root: Path, assignment=(), *, records=None, advice=True) -> str:
     """Return bounded, non-authoritative pointers for either interactive client: owners first."""
     query = _query(prompt)
@@ -119,7 +143,7 @@ def project_references(prompt: str, root: Path, assignment=(), *, records=None, 
         records = records or _records(root)
     except (OSError, ValueError, subprocess.SubprocessError):
         return hint
-    owners = [] if follow_up(query) else find(root, records[0], records[2], [prompt], PROMPT)[0][0]
+    owners = [] if follow_up(query) else _owners(root, records, [prompt], PROMPT)[0][0]
     return _references(query, hint, assignment, records, owners)
 
 
@@ -210,18 +234,21 @@ def proposal_references(question, proposal, root: Path) -> str:
         return ""
     try:
         if not (root / ".git").exists():
-            return ""
+            return UNREAD.format("not a Git checkout")
         records = _records(root)
-    except (OSError, ValueError, subprocess.SubprocessError):
-        return ""
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        return UNREAD.format(type(error).__name__)
     queries = [_query(text) for text in asked]
     sent = [text for text, query in zip(asked, queries) if query and not follow_up(query)]
-    found, reason = find(root, records[0], records[2], sent, PROPOSAL) if sent else ([], "")
+    found, reason = _owners(root, records, sent, PROPOSAL) if sent else ([], "")
     found = iter(found)
-    parts = [f"Owner lookup {reason}; only the literal pointers below were searched." if reason else ""]
+    alone = "; only the literal pointers below were searched" if reason.startswith("unavailable") else ""
+    parts = [f"Owner lookup {reason[:300]}{alone}." if reason else ""]
     for label, text, query in zip(("Question", "Proposal"), asked, queries):
-        owners = next(found) if text in sent else []
-        line = OWNERS + " | ".join(owners) if owners else ""
+        owners, line = next(found) if text in sent else [], ""
+        for owner in owners:
+            if len((line + owner).encode()) <= 900:     # the owners' share of the part's byte limit
+                line += (" | " if line else OWNERS) + owner
         reserve = len(line.encode()) + 1 + len(label) + 2 if line else len(label) + 2
         literal = _references(query, "", (), records, [], reserve) if query else ""
         found_any = "\n".join(filter(None, (line, literal)))

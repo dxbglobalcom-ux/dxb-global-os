@@ -9,18 +9,17 @@ from pathlib import Path
 import re
 import socket
 import sys
-import tempfile
 import threading
 import time
 import unittest
-from unittest.mock import patch
 
 HOOKS = Path(__file__).resolve().parent
 sys.path[:0] = [str(HOOKS.parents[1] / "scripts/ops"), str(HOOKS)]
 import dxb_owner_index as owners
+import dxb_owner_service as service
 from dxb_project_memory import project_references, proposal_references
-from dxb_owner_fixture import FakeEmbedder, vector
-from dxb_proposal_fixture import BOARD, ROWS, git, holding_fixture, init_repo, write
+from dxb_owner_fixture import FakeEmbedder, LookupCase, vector
+from dxb_proposal_fixture import BOARD, ROWS, git, write
 
 REVIEW = "Kod incelemesini kim yapıyor?"
 WATCH = "Kullandığımız araçların yeni sürümlerini izleyelim"
@@ -43,7 +42,11 @@ class Service(http.server.BaseHTTPRequestHandler):
         elif Service.mode == "short":
             self.answer(200, {"embeddings": []})
         else:
-            self.answer(200, {"embeddings": [vector(t) for t in body["input"]]})
+            self.answer(200, {"embeddings": [vector(t, body["model"]) for t in body["input"]]})
+
+    def do_GET(self):
+        listed = (("embeddinggemma:latest", "85462619ee72"), ("bge-m3:latest", "790764642607"), ("other:7b", "00"))
+        self.answer(200, {"models": [{"name": n, "model": n, "digest": d, "size": 1} for n, d in listed]})
 
     def answer(self, status, data):
         raw = json.dumps(data).encode()
@@ -60,44 +63,7 @@ class Service(http.server.BaseHTTPRequestHandler):
         pass
 
 
-class OwnerLookup(unittest.TestCase):
-    def setUp(self):
-        private = tempfile.TemporaryDirectory()
-        self.addCleanup(private.cleanup)
-        self.home = Path(private.name)
-        self.root = self.home / "holding with spaces"
-        self.root.mkdir()
-        env = patch.dict(os.environ, {"HOME": private.name, "PATH": os.environ["PATH"],
-                                     "GIT_CONFIG_NOSYSTEM": "1"}, clear=True)
-        env.start()
-        self.addCleanup(env.stop)
-        init_repo(self.root)
-        holding_fixture(self.root)
-        self.fake = FakeEmbedder()
-        self.use(self.fake)
-        self.spawned = []
-        spawn = patch.object(owners, "_spawn", side_effect=self.spawned.append)
-        spawn.start()
-        self.addCleanup(spawn.stop)
-        self.state = self.home / ".local/state/dxb/lookup"
-
-    def use(self, embedder):
-        swap = patch.object(owners, "embed", embedder)
-        swap.start()
-        self.addCleanup(swap.stop)
-
-    def build(self):
-        self.assertEqual(owners.main(["dxb_owner_index.py", "--refresh", str(self.root)]), 0)
-
-    def index_file(self):
-        found = [p for p in self.state.iterdir() if p.suffix == ".idx"]
-        self.assertEqual(len(found), 1)
-        return found[0]
-
-    def commit_board(self, old, new):
-        write(self.root, BOARD, ROWS.replace(old, new))
-        git(self.root, "commit", "-qam", "Synthetic board edit")
-
+class OwnerLookup(LookupCase):
     def service(self, mode):
         Service.mode, Service.bodies = mode, []
         server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Service)
@@ -105,9 +71,7 @@ class OwnerLookup(unittest.TestCase):
         self.addCleanup(server.server_close)
         self.addCleanup(server.shutdown)
         self.use(owners.ollama_embed)
-        address = patch.object(owners, "SERVICE", server.server_address)
-        address.start()
-        self.addCleanup(address.stop)
+        self.swap(service, "SERVICE", server.server_address)
 
     def closed_port(self):
         probe = socket.socket()
@@ -115,9 +79,7 @@ class OwnerLookup(unittest.TestCase):
         port = probe.getsockname()[1]
         probe.close()
         self.use(owners.ollama_embed)
-        address = patch.object(owners, "SERVICE", ("127.0.0.1", port))
-        address.start()
-        self.addCleanup(address.stop)
+        self.swap(service, "SERVICE", ("127.0.0.1", port))
 
     def test_the_right_owner_comes_first_in_the_addresses_the_reader_uses(self):
         self.build()
@@ -182,6 +144,13 @@ class OwnerLookup(unittest.TestCase):
             self.assertEqual(body["options"]["num_gpu"], 0)
             self.assertNotIn(str(body["keep_alive"]), ("0", "0s", "", "None"))
 
+    def test_each_models_digest_is_read_from_the_services_own_listing(self):
+        self.service("ok")
+        self.assertEqual(service.ollama_revisions(["embeddinggemma", "bge-m3"], 1), ["85462619ee72", "790764642607"])
+        with self.assertRaises(owners.Unavailable) as absent:
+            service.ollama_revisions(["bge-m3", "nomic-embed-text"], 1)
+        self.assertIn("nomic-embed-text is missing", str(absent.exception))
+
     def test_question_and_proposal_are_looked_up_apart_in_one_call_per_model(self):
         self.build()
         self.fake.calls.clear()
@@ -212,19 +181,8 @@ class OwnerLookup(unittest.TestCase):
         self.assertIn(f"{BOARD} [B30]", project_references(REVIEW, self.root))
         self.assertEqual(len(self.spawned), 1)
         self.build()
-        self.assertFalse([p for p in self.state.iterdir() if p.suffix == ".lock"])
         self.assertIn(f"{BOARD} [B42]", project_references(WATCH, self.root))
         self.assertEqual(len(self.spawned), 1)
-
-    def test_a_lock_left_by_a_dead_refresh_does_not_block_the_next_one_forever(self):
-        self.build()
-        self.commit_board("THE CLIENT CARD.", "THE CLIENT CARD, renamed.")
-        project_references(REVIEW, self.root)
-        self.assertEqual(len(self.spawned), 1)
-        lock = next(p for p in self.state.iterdir() if p.suffix == ".lock")
-        os.utime(lock, (time.time() - 3600,) * 2)
-        project_references(REVIEW, self.root)
-        self.assertEqual(len(self.spawned), 2)
 
     def test_an_edited_row_re_embeds_only_that_owner(self):
         self.build()
@@ -232,7 +190,7 @@ class OwnerLookup(unittest.TestCase):
         self.commit_board("Every client has one card", "Every client has one card, CHANGED WORDING")
         self.build()
         for model in ("embeddinggemma", "bge-m3"):
-            texts = self.fake.embedded(model)
+            texts = [t for t in self.fake.embedded(model) if "warm" not in t]  # the refresh's own warm query apart
             self.assertEqual(len(texts), 1)
             self.assertIn("CHANGED WORDING", texts[0])
 
@@ -248,8 +206,7 @@ class OwnerLookup(unittest.TestCase):
                 self.assertNotIn("[B31]", result)
                 self.assertNotIn("[B30]", result)
                 self.assertEqual(len(self.spawned), 1)
-                for lock in self.state.glob("*.lock"):
-                    lock.unlink()
+                self.finish()
                 self.assertIn("[B30]", proposal_references(REVIEW, "", self.root))
                 self.assertIn(f"{BOARD} [B30]", project_references(REVIEW, self.root))
         path.unlink()
