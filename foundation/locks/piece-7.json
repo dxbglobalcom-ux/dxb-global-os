@@ -9,7 +9,7 @@
     "foundation/lock/package.json": "316e09cba247d64cb1cc67639817acace64873f2",
     "foundation/lock/src/cli.ts": "af930d9805467a66ee2171ab13d54cea64670814",
     "foundation/lock/src/git.ts": "b8978b350d30003160cd20cfe96e8da1444f6e3e",
-    "foundation/lock/src/imports.ts": "64e10b98c57d6be4ceb84ba51faca6ee3b040e47",
+    "foundation/lock/src/imports.ts": "6588a74266db3c59920b6026dd3fbc5516612260",
     "foundation/lock/src/index.ts": "b5179372cae18290678308253f8ab6163fa2abbd",
     "foundation/lock/src/judge.ts": "0d59a528b977f26e61cf6183b9c6e83563e8b5ab",
     "foundation/lock/src/lock.ts": "621c84f16c963889d3b0848be23f7bbc55a731f5",
