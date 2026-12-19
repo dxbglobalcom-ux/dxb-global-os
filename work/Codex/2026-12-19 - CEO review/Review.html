@@ -1,0 +1,1448 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DxB Global</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#efd399;--dim:#a9b5c3;--line:#2c3540;--base:#0a0e14}
+body{margin:0 auto;max-width:1510px;font:16px/1.53 Arial,sans-serif;color:#f5f6fa;background:radial-gradient(ellipse at 75% 0%,#15202d,transparent 58%),var(--base);min-height:100vh;padding:0 clamp(16px,4vw,70px) 40px;overflow-wrap:anywhere}
+header,.row,footer,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--dim)}
+strong{font-size:19px;letter-spacing:1px;color:#fff;margin-right:auto}
+strong svg{vertical-align:middle;margin-right:8px}
+button,input,select{background:#121923;border:1px solid #354050;font:inherit;font-size:14px;color:inherit;padding:10px 12px;border-radius:6px;min-width:0}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--gold);color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+h1,h2,p,figure,h3{margin:0}
+h1,h2{font-weight:500;line-height:1.13;letter-spacing:-.03em}
+h1{font-size:clamp(29px,3vw,44px)}
+h2{font-size:clamp(28px,2.6vw,42px);margin:14px 0}
+#intro{margin:25px 0;justify-content:space-between}
+#intro p{font-size:14px;color:var(--dim)}
+main{display:grid;grid-template-columns: minmax(325px,32%) 1fr;gap:clamp(22px,3vw,48px)}
+aside,article{min-width:0}
+aside{position:sticky;top:15px;align-self:start}
+input{width:100%;font-size:16px;padding:13px 15px}
+input::placeholder{color:var(--dim)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}
+#reset{border:none;background:none;color:var(--gold);padding:7px 0;margin-left:auto}
+#count,nav{font-size:14px;color:var(--dim)}
+#list{max-height:max(230px,calc(100dvh - 364px));overflow:auto;scrollbar-color:#445160 transparent;scrollbar-width:thin}
+#list button{display:grid;width:100%;text-align:left;gap:14px;grid-template-columns:minmax(40px,auto) 1fr;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;align-items:center;font-size:16px;line-height:1.27;padding:15px 11px}
+#list button[aria-current]{background:linear-gradient(108deg,#efd39920,#efd39908);box-shadow:inset 3px 0 var(--gold);color:var(--gold)}
+code{font:14px monospace;color:var(--gold);max-width:75px}
+small{display:block;color:var(--dim);margin-top:5px;font-size:13px}
+article{border:1px solid var(--line);border-radius:12px;background:#101721;padding:clamp(18px,2.5vw,36px);align-self:start}
+nav{justify-content:space-between}
+nav b,h3{font-size:13px;letter-spacing:.065em;color:var(--gold)}
+nav button{font-size:19px;padding:4px 11px}
+#what{font-size:18px}
+p{color:#d7dfe9}
+section{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+h3{margin-bottom:6px;font-size:15px;letter-spacing:.025em}
+footer{justify-content:space-between;margin-top:24px}
+a{color:var(--gold);text-underline-offset:5px;font-size:15px}
+figure{background:radial-gradient(ellipse at 20% 50%,#263549,transparent 52%),#0a111b;border-radius:9px;display:grid;grid-template-columns:38% 1fr;align-items:center;gap:18px;margin:20px 0;padding:16px;border:1px solid #304055}
+figure svg{width:100%;max-height:176px}
+figcaption{font-size:15px}
+figcaption div{display:flex;gap:13px;align-items:center;padding:11px 0}
+figcaption div+div{border-top:1px solid #344250}
+figcaption b{font-size:20px;white-space:nowrap;color:#97ddce}
+s{color:#f3b2a1;text-decoration-thickness:1px}
+figure+section{padding:0;border:0}
+[hidden]{display:none!important}
+#back,#mobile{display:none}
+@media(max-width:850px){
+main{display:block}
+aside{position:static;margin-bottom:20px}
+#list{max-height:220px}
+#back{display:block}#mobile{display:flex;margin-top:24px;justify-content:space-between}
+header{gap:8px}
+header span{order:3;flex-basis:100%}
+#intro{margin:18px 0;gap:7px}
+}
+@media(max-width:550px){
+figure{display:block}
+figure svg{max-height:140px}
+select{padding:9px 4px;font-size:13px}
+}
+
+#demo{background:#0b121b;padding:16px;border:1px solid #334455;border-radius:8px;margin:18px 0}
+#demo h3{margin:0 0 10px}
+#demo .row{gap:7px}
+#demo [aria-pressed=true]{color:#111922;border-color:var(--gold);background:var(--gold)}
+#outcome{margin-top:12px;color:#a6e2d9}
+#evidence{margin-top:15px;color:#abc3d4;font-size:14px}
+#demo button{overflow-wrap:anywhere}
+code{overflow-wrap:anywhere}
+#list{scroll-padding:8px}
+</style>
+<header><strong><svg width="37" height="32" viewBox="0 0 37 32" fill="none" stroke="#efd399" stroke-width="2.4" aria-hidden="true"><path d="M2 4H12L32 28H23ZM2 28L12 16M23 16L33 4H23L18 10"/></svg>DxB Global</strong><span id="date"></span><button id="lang"></button></header>
+<div id="intro" class="row"><h1></h1><p id="note"></p></div>
+<main>
+<aside id="index">
+<input type="search" autocomplete="off">
+<div class="filters"><select id="group"></select><select id="kind"></select></div>
+<div class="row"><span id="count" role="status"></span><button id="reset"></button></div>
+<div id="list"></div>
+</aside>
+<p hidden id="empty"></p>
+<article tabindex="-1">
+<nav><b id="tag"></b><div class="row"><span id="position"></span><button id="prev">←</button><button id="next">→</button></div></nav>
+<h2></h2>
+<p id="what"></p>
+<div id="demo"><h3 id="prompt"></h3><div class="row"><button id="a"></button><button id="b"></button></div><p id="outcome" aria-live="polite"></p></div><figure>
+<svg viewBox="0 0 230 180" aria-hidden="true">
+<defs>
+<linearGradient id="fabric" x2=".4" y2="1"><stop stop-color="#fff3cd"/><stop offset="1" stop-color="#ae9368"/></linearGradient>
+<linearGradient id="shadow" x2=".8" y2=".3"><stop stop-color="#91744a"/><stop offset="1" stop-color="#524535"/></linearGradient>
+<pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="skewX(-40)"><path d="M18 0H0V18" fill="none" stroke="#a3bfd5" opacity=".22"/></pattern>
+</defs>
+<path d="M0 130L111 82L228 130L114 180Z" fill="url(#grid)"/>
+<ellipse cx="113" cy="142" rx="74" ry="15" fill="#000" opacity=".38"/>
+<g stroke="#cdb181" stroke-width="4" fill="none"><path d="M56 107L51 139M129 124L132 160M183 105L187 138M106 100V123"/></g>
+<path fill="url(#shadow)" d="M90 33Q91 9 114 14L168 25Q188 30 187 49L181 108L135 130L67 108Z"/>
+<g fill="url(#fabric)" stroke="#fae4b5"><path d="M92 25Q95 8 113 12L163 23Q181 26 176 50L165 93L94 78Z"/>
+<path d="M94 61L51 81Q40 87 49 111L66 116L111 88L106 67Q105 57 94 61Z"/>
+<path d="M65 98L104 74Q110 71 124 75L166 84L126 120L62 106Z"/>
+<path d="M61 98L127 112V132L61 116Z"/>
+<path d="M118 106Q118 95 129 90L177 69Q195 62 194 83L186 111L137 136Q118 138 118 124Z"/></g>
+<path fill="url(#shadow)" d="M139 108Q139 99 147 96L188 77Q194 75 193 85L186 111L136 136Z"/>
+<path d="M12 52V14H70M168 163H218V123M18 73L56 52H100" fill="none" stroke="#efd399" opacity=".75"/><circle cx="100" cy="52" r="3" fill="#efd399"/>
+</svg>
+<figcaption><h3 id="catalog"></h3><div><b>€900</b><span id="old"></span></div><div><b>€850</b><span id="new"></span></div></figcaption>
+</figure>
+<section><h3 id="example"></h3><p id="story"></p></section>
+<section><h3 id="scope"></h3><p id="limit"></p></section>
+<p id="evidence"></p><footer><a id="marketing" target="_blank" rel="noopener" href="../../../work/Codex/2026-12-16%20-%20MyClaw/Pazarlama.md"></a><a id="source" target="_blank" rel="noopener"></a><a href="#index" id="back"></a></footer><div class="row" id="mobile"><button id="mPrev"></button><button id="mNext"></button></div>
+</article>
+</main>
+<script id="data" type="application/json">[
+ {
+  "id": "19",
+  "group": "foundation",
+  "kind": "review",
+  "tr": [
+   "İşin geçmişi ve uyarılar",
+   "Sistem her durum değişikliğini kaydeder. Dikkat gerektiren olaylara ayrıca uyarı ekler.",
+   "Mobilya kataloğunun fiyat kontrolü durursa bildirim ulaşmasa bile kayıt kalır.",
+   "Önceki olaylar değiştirilemez. Düzeltme ayrı bir kayıt olarak eklenir."
+  ],
+  "en": [
+   "Job history and alerts",
+   "The system records every change in status. It adds an alert when an event needs attention.",
+   "If a price check on a furniture catalogue stalls, the record survives even if the notification fails.",
+   "Previous events cannot be overwritten. A correction adds a new record."
+  ],
+  "path": "work/jobs/20261117-temel/stage-1/piece-19/SPEC.md",
+  "flow": {
+   "tr": [
+    "Geçmişte hangi olay yaşandı?",
+    "Bildirim ulaşmadı",
+    "Fiyat kontrolünün durduğu yine kayıtta. Uyarı geçmişte görünür.",
+    "Eski kayıt düzeltilmek istendi",
+    "Eski kayıt değişmez. Düzeltme yeni kayıt olarak eklenir."
+   ],
+   "en": [
+    "What happened in the history?",
+    "Alert not delivered",
+    "The price-check halt is still recorded. The alert shows in history.",
+    "Someone edits an old entry",
+    "The old entry stays unchanged. The correction is added as a new entry."
+   ]
+  },
+  "passed": 100
+ },
+ {
+  "id": "20",
+  "group": "foundation",
+  "kind": "review",
+  "tr": [
+   "İş ne zaman tamamlanır?",
+   "Sistem işin hangi adımlardan oluştuğunu ve hangi adımın neyi beklediğini izler.",
+   "Katalog tasarımı hazır olsa bile zorunlu fiyat kontrolü bitmeden iş kapanmaz.",
+   "Başarısız bir kontrole bağlı adımlar bekler."
+  ],
+  "en": [
+   "When is a job complete?",
+   "The system tracks the parts of a job and which steps depend on others.",
+   "Even with the catalogue design ready, the job stays open until the required price check succeeds.",
+   "Work that depends on a failed check must wait."
+  ],
+  "path": "work/jobs/20261117-temel/stage-1/piece-20/SPEC.md",
+  "flow": {
+   "tr": [
+    "Fiyat kontrolü ne durumda?",
+    "Kontrol bekliyor",
+    "Tasarım hazır ama iş kapanmaz. Fiyat kontrolünün bitmesi beklenir.",
+    "Kontrol başarısız",
+    "Ona bağlı adım durur. İş tamamlanmış sayılmaz."
+   ],
+   "en": [
+    "What is the price check status?",
+    "Check pending",
+    "The design is ready, but the job stays open until the price check ends.",
+    "Check failed",
+    "The dependent step stops. The job is not marked complete."
+   ]
+  },
+  "passed": 120
+ },
+ {
+  "id": "21",
+  "group": "foundation",
+  "kind": "review",
+  "tr": [
+   "Bir görevi kim üstleniyor?",
+   "Aynı görevi aynı anda tek çalışan üstlenir. Çalışan yanıt vermeyi keserse görev yeniden dağıtılabilir.",
+   "İki çalışan fiyat listesini aynı anda almak isterse yalnızca biri işe başlar. Görevi devredenin geç gelen sonucu işleme alınmaz.",
+   "Çalışandan kaynaklanan üçüncü kesintide görev durur ve size uyarı çıkar. Sistemin kapalı kaldığı süre bu hesaba girmez."
+  ],
+  "en": [
+   "Who owns a task?",
+   "Only one worker can hold a task at a time. If that worker stops responding, the task can be reassigned.",
+   "Two workers request the price list at once. Only one starts, and a late result from a replaced worker is refused.",
+   "The third loss attributable to a worker stops the task and raises an alert for you. System downtime does not count."
+  ],
+  "path": "work/jobs/20261117-temel/stage-1/piece-21/SPEC.md",
+  "flow": {
+   "tr": [
+    "Görevde ne oldu?",
+    "İki çalışan aynı göreve talip",
+    "Yalnızca biri işe başlar. Diğeri görevi üstlenemez.",
+    "Çalışan üçüncü kez kesildi",
+    "Görev durur, size uyarı gelir. Sistemin kapalı kaldığı süre sayılmaz."
+   ],
+   "en": [
+    "What happened to the task?",
+    "Two workers claim it at once",
+    "Only one starts work. The other cannot take the task.",
+    "Worker drops a third time",
+    "The task stops and you get an alert. System downtime is not counted."
+   ]
+  },
+  "passed": 226
+ },
+ {
+  "id": "22",
+  "group": "foundation",
+  "kind": "review",
+  "tr": [
+   "Her işin kendi masası",
+   "Müşterinin talebi, plan, kararlar ve sonuçlar aynı işte saklanır. Her çalışan önce kendi görevi için gereken kayıtları alır.",
+   "Müşteri kapak rengini değiştirirse tasarımcı güncel kararı görür. İlk istek de geçmişte kalır.",
+   "Aynı müşterinin başka işi ayrı tutulur. Bu görev diğer işin kayıtlarına erişim sağlamaz."
+  ],
+  "en": [
+   "A desk for each job",
+   "The job keeps the customer’s request, plan, decisions and results together. Each worker first receives the entries needed for its task.",
+   "If the customer changes the cover colour, the designer sees the current decision. The original request stays in the history.",
+   "Other jobs for this client stay separate. This task grants no access to them."
+  ],
+  "path": "work/jobs/20261117-temel/stage-1/piece-22/SPEC.md",
+  "flow": {
+   "tr": [
+    "Tasarımcı neyi görüyor?",
+    "Kapak rengi değişti",
+    "Tasarımcı güncel kararı görür. İlk istek geçmişte kalır.",
+    "Müşterinin başka bir işi",
+    "O iş ayrı masadadır. Bu işin çalışanı o masaya erişemez."
+   ],
+   "en": [
+    "What does the designer see?",
+    "Cover colour changed",
+    "The designer sees the current decision. The first request stays in history.",
+    "Client's other job",
+    "It sits on a separate desk. This job's worker cannot access it."
+   ]
+  },
+  "passed": 217
+ },
+ {
+  "id": "23",
+  "group": "foundation",
+  "kind": "review",
+  "tr": [
+   "Müşteri hakkında ne hatırlanır?",
+   "Usta bir bilgiyi sonraki işlere taşımayı önerir. Yalnızca sizin uygun bulduğunuz bilgi aynı müşterinin sonraki işinde kullanılabilir.",
+   "Mobilyacının ölçüleri santimetreyle istediği kaydedilirse yeni kataloğunda bu tercih bulunabilir.",
+   "Başka bir müşterinin tercihi taşınamaz. Öneriyi yapan kişi kendi önerisine izin veremez."
+  ],
+  "en": [
+   "What carries over between jobs?",
+   "The lead can propose a fact for future use. Only information you allow can be reused on a later job for that customer.",
+   "A furniture maker’s preference for centimetres can be retrieved for the next catalogue once recorded with your permission.",
+   "Preferences stay with one client. A proposer cannot authorise their own suggestion."
+  ],
+  "path": "work/jobs/20261117-temel/stage-1/piece-23/SPEC.md",
+  "flow": {
+   "tr": [
+    "Hangi bilgi hatırlanır?",
+    "Onayladığınız tercih",
+    "Santimetre tercihi yalnızca bu mobilyacının yeni kataloğunda kullanılabilir.",
+    "Onaylanmamış öneri",
+    "Usta kendi önerisine izin veremez. Bilgi sonraki işe taşınmaz."
+   ],
+   "en": [
+    "What gets remembered?",
+    "Preference you approved",
+    "The cm preference can be used only in this furniture maker's next catalog.",
+    "Unapproved suggestion",
+    "The lead cannot approve its own suggestion. It is not carried forward."
+   ]
+  },
+  "passed": 102
+ },
+ {
+  "id": "24",
+  "group": "foundation",
+  "kind": "review",
+  "tr": [
+   "Tek siparişten tek iş",
+   "Sistem müşterinin imzalı anlaşmasını ve siparişi veren kişinin yetkisini kontrol eder. İlk talebi, teslim koşullarını ve sorumlu ustayı birlikte kaydeder.",
+   "Mobilyacının aynı sipariş mesajı iki kez işlenirse yalnızca bir katalog işi açılır.",
+   "Bu kontrol kayıt üzerinde sınandı. Gerçek kanaldan gelen mesajın alınması 28. parçaya ait."
+  ],
+  "en": [
+   "One job per order",
+   "The system checks the customer’s signed agreement and the sender’s authority. It records the original request, delivery criteria and lead together.",
+   "Processing the furniture maker’s same order message twice opens just one catalogue job.",
+   "This was tested with saved inputs. Receiving messages from a real channel belongs to piece 28."
+  ],
+  "path": "work/jobs/20261117-temel/stage-1/piece-24/SPEC.md",
+  "flow": {
+   "tr": [
+    "Sipariş mesajı kaç kez geldi?",
+    "Bir kez",
+    "Bir katalog işi açılır. Talep, teslim koşulları ve usta birlikte kaydedilir.",
+    "Aynı mesaj iki kez",
+    "Yine tek iş açılır. İkinci mesaj yeni iş oluşturmaz."
+   ],
+   "en": [
+    "How many times did the order arrive?",
+    "Once",
+    "One catalog job opens with the request, delivery terms and lead recorded.",
+    "Same message twice",
+    "Still one job. The duplicate does not create a new one."
+   ]
+  },
+  "passed": 276
+ },
+ {
+  "id": "25",
+  "group": "foundation",
+  "kind": "review",
+  "tr": [
+   "Talebin tamamına göre helal kontrolü",
+   "İş açıldığında önce talebin tamamı incelenir. Ret için hem sizin açık hükmünüz hem de talepte bunu gösteren cümle gerekir.",
+   "Bir restoran menü siparişinde “Domuz eti kullanmıyoruz” dediğinde sırf bu ifade yüzünden geri çevrilmez.",
+   "Şüpheli iş size gelir. Testlerde örnek terimler kullanıldı, E1 listesinin canlı kullanımı incelemenizi bekliyor."
+  ],
+  "en": [
+   "Checking the whole request against your halal rulings",
+   "The first step reads the whole order. Refusal requires both your explicit ruling and a sentence showing that the customer is asking for the excluded work.",
+   "A restaurant ordering a menu is not refused simply for saying “We use no pork.”",
+   "Doubtful cases come to you. Tests used invented terms, and live use of the E1 list awaits your review."
+  ],
+  "path": "work/jobs/20261117-temel/stage-1/piece-25/SPEC.md",
+  "flow": {
+   "tr": [
+    "Restoran talebinde ne yazıyor?",
+    "“Domuz eti kullanmıyoruz”",
+    "Sırf bu ifade yüzünden geri çevrilmez. Talebin tamamı incelenir.",
+    "Şüpheli bir ifade",
+    "İş size gelir. Ret için açık hükmünüz ve ilgili cümle gerekir."
+   ],
+   "en": [
+    "What does the restaurant request say?",
+    "“We don't use pork”",
+    "Not rejected for this phrase alone. The whole request is reviewed.",
+    "A doubtful phrase",
+    "The job comes to you. Rejection needs your explicit ruling and the sentence."
+   ]
+  },
+  "passed": 277
+ },
+ {
+  "id": "26",
+  "group": "foundation",
+  "kind": "review",
+  "tr": [
+   "Karar hangi sürüm için geçerli?",
+   "Sistem dosyaların her sürümünü ayrı saklar. Kontrol sonucunu, seçiminizi, kararınızı ve müşterinin yanıtını ilgili sürüme bağlar.",
+   "İkinci kapağı seçtiniz. Tasarımcı üçüncü bir kapak hazırlarsa yeni sürüm yeniden kontrolden geçer.",
+   "Eski bir müşteri yanıtı daha yeni bir ret kararını geri alamaz. Gönderim izni ayrı alınır."
+  ],
+  "en": [
+   "Which version does the decision cover?",
+   "The system keeps each version separately. The check, your selection, your verdict and the customer’s response each refer to a specific version.",
+   "If you choose the second cover and the designer produces a third, the new version must be checked again.",
+   "An older reply cannot overturn a newer rejection. Permission to send is separate."
+  ],
+  "path": "work/jobs/20261117-temel/stage-1/piece-26/SPEC.md",
+  "flow": {
+   "tr": [
+    "Kapak seçiminden sonra ne oldu?",
+    "Üçüncü kapak hazırlandı",
+    "Yeni sürüm yeniden kontrolden geçer. Seçiminiz ikinci kapağa bağlı kalır.",
+    "Eski müşteri yanıtı geldi",
+    "Daha yeni ret kararını geçersiz kılamaz. Gönderim izni ayrı alınır."
+   ],
+   "en": [
+    "What happened after the cover choice?",
+    "Third cover prepared",
+    "The new version is re-checked. Your choice stays tied to cover two.",
+    "Old client reply arrives",
+    "It cannot override a newer rejection. Send permission is separate."
+   ]
+  },
+  "passed": 514
+ },
+ {
+  "id": "26b",
+  "group": "foundation",
+  "kind": "review",
+  "tr": [
+   "Gündüz testlerinde süre kazancı",
+   "Gündüz testleri hazır bir kopyadan başlayabiliyor. Gece tüm temel sıfırdan kurulup sınanıyor.",
+   "Aynı 143 test sıfırdan 169,25 saniye, hazır kopyayla 68,27 saniye sürdü. İlk hazırlık ayrıca 42,6 saniye aldı.",
+   "Bu süreler tek bir yerel karşılaştırmaya ait. İlk hazırlıkla toplam 110,87 saniyeyi ve dört düzeltmeyi inceleyin."
+  ],
+  "en": [
+   "Faster daytime tests",
+   "Daytime tests can start from a prepared copy. The full nightly run builds the foundation from scratch.",
+   "The same 143 tests took 169.25 seconds from scratch and 68.27 seconds using the copy. Initial preparation took another 42.6 seconds.",
+   "These times come from one local comparison. Review the four fixes and the first run’s total of 110.87 seconds including preparation."
+  ],
+  "path": "work/jobs/20261117-temel/stage-1/piece-26b/SPEC.md",
+  "flow": {
+   "tr": [
+    "Testler nasıl başlıyor?",
+    "Sıfırdan",
+    "Bu denemede 143 test 169,25 saniye sürdü.",
+    "Hazır kopyayla",
+    "143 test 68,27 saniye sürdü. İlk hazırlıkla toplam 110,87 saniye."
+   ],
+   "en": [
+    "How do the tests start?",
+    "From scratch",
+    "The 143 tests took 169.25 seconds in this comparison.",
+    "From a ready copy",
+    "The 143 tests took 68.27 seconds, or 110.87 seconds including initial preparation."
+   ]
+  },
+  "passed": 23
+ },
+ {
+  "id": "27",
+  "group": "foundation",
+  "kind": "review",
+  "tr": [
+   "Müşteriye gönderim izni",
+   "İş baştan başlamaz. Düzeltme aynı işte kalır. İzin yalnızca belirli bir sürüm, alıcı ve gönderim yolu için geçerlidir.",
+   "Teklifin hazırlanması katalog onayına bağlıysa teklif de yeniden ele alınır. Bağımsız işler etkilenmez. Önceki katalog zaten gönderildiyse o gönderimin kaydı korunur.",
+   "Bu parça dosyayı düzenlemez. Yalnızca fiyat satırının değişeceğini garanti etmez. Bu örnekte yeni sürüm kontrol edilir, izinle gönderilir ve müşteri yeniden kabul edince iş kapanabilir. Gerçek gönderim yapılmadı."
+  ],
+  "en": [
+   "Permission to send a delivery",
+   "The job does not restart. A covered correction stays on the same job. Permission applies to one version, recipient and route.",
+   "If preparing the quote depends on catalogue approval, the quote is revisited too. Independent work is unaffected. Any earlier delivery stays on record.",
+   "This component does not edit the file or guarantee a price-only edit. In this example the new version is checked, authorised and sent. Closure requires fresh client acceptance. No real delivery took place."
+  ],
+  "path": "work/jobs/20261117-temel/stage-1/piece-27/evidence/REVIEW.md",
+  "flow": {
+   "tr": [
+    "Müşteri ne yazdı?",
+    "“Fiyatı 850 € yapın”",
+    "Düzeltme önce kayda girerse 900 avroluk katalog gönderilemez. Yeni sürüm kontrol edilir ve yeniden izin alınır.",
+    "“Teşekkürler”",
+    "Mesajın teslimatla ilgisiz olduğu doğrulanırsa önceki izin korunur. Tek başına teşekkür, işi kapatmaz."
+   ],
+   "en": [
+    "What did the client write?",
+    "“Change the price to €850”",
+    "If the correction is recorded first, the €900 catalogue cannot go out. Check the revised version and obtain fresh permission.",
+    "“Thanks”",
+    "If the reply is confirmed unrelated to the delivery, the existing permission stands. A thank-you alone does not close the job."
+   ]
+  },
+  "passed": 250
+ },
+ {
+  "id": "32",
+  "group": "foundation",
+  "kind": "review",
+  "tr": [
+   "Çalışanın erişebildiği dosyalar",
+   "Dosyalarla çalışan araçlar yalnızca verilen görev klasörüne erişir. Modelin bağlantısı ayrı tutulur.",
+   "Canlı denemede yapay zekâ bir fırın sitesi hazırladı ve bozuk dosya adını düzeltti. Müşteri metninde geçen iki sistem dosyasını göremedi.",
+   "Deneme tek çalışanla yapıldı. Uzun oturumlar ve eş zamanlı çalışanlar bu denemede sınanmadı."
+  ],
+  "en": [
+   "Which files can a worker access?",
+   "File tools can access only the assigned task folder. The model connection runs separately.",
+   "In a live trial, the AI built a bakery website and fixed a broken file reference. It could not see two system files named in customer text.",
+   "The trial used one worker. It did not cover long sessions or several workers running at once."
+  ],
+  "path": "work/jobs/20261117-temel/stage-1/piece-32/evidence/LIVE.md",
+  "flow": {
+   "tr": [
+    "Çalışan neye ulaşmaya çalıştı?",
+    "Görev klasöründeki dosya",
+    "Erişir; örneğin bozuk dosya adını düzeltebilir.",
+    "Metinde geçen sistem dosyası",
+    "Göremez. Erişim görev klasörüyle sınırlı kalır."
+   ],
+   "en": [
+    "What did the worker try to reach?",
+    "File in its task folder",
+    "Allowed; for example, it can fix a broken file name.",
+    "System file named in text",
+    "Not visible. Access stays limited to the task folder."
+   ]
+  }
+ },
+ {
+  "id": "33a",
+  "group": "foundation",
+  "kind": "review",
+  "tr": [
+   "Hazır işi otomatik başlatma",
+   "Sistem hazır görevi bulur, çalışanı başlatır ve izler. Çalışan durursa görevi yeniden dağıtır.",
+   "Fiyat listesini kontrol eden çalışan durursa başka bir çalışan görevi devralabilir. Kimsenin başlat düğmesine basması gerekmez.",
+   "İlk 127 testte önceden tanımlı davranışlar kullanıldı. Gerçek çalışanların bağlanması ve zamanı gelen mesajların işlenmesi sonraki parçalarda."
+  ],
+  "en": [
+   "Starting ready work automatically",
+   "The system finds a ready task, starts a worker and monitors it. If the worker stops, the system reassigns the task.",
+   "If the worker checking the price list stops, another can take over without anyone pressing start.",
+   "The initial 127 tests used scripted workers. Connecting real workers and handling scheduled messages come later."
+  ],
+  "path": "work/jobs/20261117-temel/stage-1/piece-33/SPEC.md",
+  "flow": {
+   "tr": [
+    "Görev hazır olunca ne olur?",
+    "Çalışan sorunsuz",
+    "Sistem görevi bulur, çalışanı başlatır. Kimse düğmeye basmaz.",
+    "Çalışan durdu",
+    "Görev yeniden dağıtılır. Başka çalışan fiyat listesini devralır."
+   ],
+   "en": [
+    "What happens when a task is ready?",
+    "Worker runs fine",
+    "The system finds the task and starts a worker. No one presses start.",
+    "Worker stops",
+    "The task is reassigned. Another worker takes over the price list."
+   ]
+  },
+  "passed": 130
+ },
+ {
+  "id": "38",
+  "group": "foundation",
+  "kind": "review",
+  "tr": [
+   "Yeni çalışan işe nasıl başlar?",
+   "Sistem çalışana görevi, güncel kararları ve gerekli kayıtları bir arada verir. Müşteri notu tek başına yetki vermez.",
+   "Kataloğu devralan çalışan son fiyat kararını görür. Müşteri notundaki “Hemen gönder” ifadesi gönderim izni sayılmaz.",
+   "Sistem eski müşteri kartındaki eksikleri işaretler. Bu parça tek başına 71 testten geçti, gerçek çalışana aktarım henüz sınanmadı."
+  ],
+  "en": [
+   "How does a new worker start?",
+   "The system assembles the task, current decisions and relevant records for the worker. A customer note alone grants no authority.",
+   "A worker taking over the catalogue sees the latest price decision. “Send now” in a customer note does not authorise dispatch.",
+   "Missing sections of the original customer record are flagged. The 71 standalone tests passed, and handover to a real worker remains untested."
+  ],
+  "path": "work/jobs/20261117-temel/stage-1/piece-38/SPEC.md",
+  "flow": {
+   "tr": [
+    "Devralan çalışan ne buldu?",
+    "Notta “Hemen gönder”",
+    "Gönderim izni sayılmaz. Çalışan son fiyat kararını görür.",
+    "Eski kartta eksik var",
+    "Sistem eksikleri işaretler. Çalışan görevi güncel kararlarla alır."
+   ],
+   "en": [
+    "What did the new worker find?",
+    "Note says “Send now”",
+    "Not send permission. The worker sees the latest price decision.",
+    "Old client card has gaps",
+    "Gaps are flagged. The worker gets the task with current decisions."
+   ]
+  }
+ },
+ {
+  "id": "E1",
+  "group": "foundation",
+  "kind": "review",
+  "tr": [
+   "Çalışanların ortak metni ve helal sınırları",
+   "Ortak metin ve hükümlerinizin taslağı hazır. Tütün tanıtımı, borsa ve kripto alım satımı ile müstehcen içerik isteyen açık taleplerin doğrudan reddine karar verdiniz.",
+   "Bir tütün firmasının sigara reklamı geri çevrilir. Aynı firma sigaranın zararlarını anlatan bir çalışma isteyebilir.",
+   "Canlı kullanımdan önce ortak metni, hükümlerin kapsamını ve terimleri incelemeniz gerekiyor. Dört temel cümlenin her çalışana verilmesi öneri aşamasında."
+  ],
+  "en": [
+   "Shared instructions and halal boundaries",
+   "The team drafted shared instructions and a list of terms based on your rulings. You specified direct refusal of clear requests involving tobacco promotion, stock or crypto trading, and indecent content.",
+   "A tobacco company cannot commission a cigarette advertisement. The same company may commission work explaining the harms of smoking.",
+   "Before live use, review the shared text, scope of the rulings and terms. Including the four founding statements for every worker remains a proposal."
+  ],
+  "path": "work/jobs/20261117-temel/stage-1/E1/RULINGS.md",
+  "flow": {
+   "tr": [
+    "Ne inceleniyor?",
+    "Açık talep",
+    "Sigara reklamı isteği doğrudan ret kapsamındadır.",
+    "Belirsiz talep",
+    "Talebin kapsamı netleşmeden otomatik ret verilmez."
+   ],
+   "en": [
+    "What is under review?",
+    "Explicit request",
+    "A cigarette advertising request falls under direct refusal.",
+    "Ambiguous request",
+    "No automatic refusal while the scope is unclear."
+   ]
+  }
+ },
+ {
+  "id": "H9",
+  "group": "foundation",
+  "kind": "review",
+  "tr": [
+   "Aboneliğin maliyeti ve müşterinin geri dönüşü",
+   "İnceleme, kendi dijital ofisini yöneten bir müşterinin neden her ay geri geleceğini ve abonelik gelirinin ne kadar gideri karşılayabileceğini ele alıyor.",
+   "Bir mağaza her hafta farklı kanallarda fiyat güncelleyebilir. Aylık 100 dolar gelirde maliyetin üç katı kâr için toplam gider en çok 25 dolar olmalı. Pazarlama önerisi, izinle saklanan işletme bilgileri sayesinde abonenin her ay en baştan bilgi vermeden yeni iş açabilmesi.",
+   "Bu bir hesap örneği. Gerçek maliyet, müşterinin ödeyeceği fiyat ve ikinci ay yenileme isteği ölçülmedi."
+  ],
+  "en": [
+   "Subscription costs and renewals",
+   "The study examines why customers managing their own digital office might return each month and how much the subscription could cost to provide.",
+   "A shop might update prices across channels every week. At $100 monthly revenue, total cost must stay at or below $25 for profit to reach three times cost. The marketing proposal lets returning subscribers start work without repeating business details retained with permission.",
+   "This is a scenario. Actual costs, willingness to pay and second-month renewals remain unmeasured."
+  ],
+  "path": "work/Codex/2026-12-16 - MyClaw/Özet.md",
+  "flow": {
+   "tr": [
+    "Müşteri başına aylık gelir ne?",
+    "Aylık 100 dolar",
+    "Kâr giderin 3 katı olacaksa gider en çok 25 dolar. Örnek hesap.",
+    "Aylık 200 dolar",
+    "Aynı kuralla gider en çok 50 dolar. Örnek hesap, tahmin değil."
+   ],
+   "en": [
+    "Monthly revenue per client?",
+    "$100 a month",
+    "For profit at 3× cost, total cost must be at most $25. Example math.",
+    "$200 a month",
+    "Same rule: total cost at most $50. Example math, not a forecast."
+   ]
+  }
+ },
+ {
+  "id": "H9-D",
+  "group": "foundation",
+  "kind": "later",
+  "tr": [
+   "Abonelik için bekleyen kararlar",
+   "Ürün geliştirme bekliyor. Müşteri verilerinin nerede tutulacağı, hangi işleri kimin gönderebileceği, fiyat ve satışa çıkış kararı açık.",
+   "Bir mobilyacı ofisinde teklif hazırlatabilir. Teklifi alıcıya doğrudan göndermeye kimin izin vereceği ayrıca belirlenmeli.",
+   "Öneri, önce 100 örnek görevle giderleri ve hataları ölçmek. Müşteri verilerinin ayrılığı doğrulanır ve satış kararı verirseniz beş işletmeyle ücretli deneme yapılabilir."
+  ],
+  "en": [
+   "Pending subscription decisions",
+   "Development is on hold. Hosting, authority to send work, pricing and launch remain open.",
+   "A furniture maker could prepare a quote in its office. Who can authorise sending that quote to a buyer still needs a decision.",
+   "The proposal is to measure costs and errors on 100 sample tasks first. A paid trial with five businesses could follow once customer separation is verified and you decide to sell."
+  ],
+  "path": "library/REVENUE-OPPORTUNITIES.md"
+ },
+ {
+  "id": "H7",
+  "group": "office",
+  "kind": "review",
+  "path": "work/Codex/2026-12-17 - Teklif ve site paketi/H7 office TR.html",
+  "tr": [
+   "Müşteriyi karşılama ve teklif",
+   "Ofis müşterinin istediği işi, zorunlu kalemleri ve isteğe bağlı ekleri ayırıyor. Altı dilde yanıt taslağı hazırlıyor.",
+   "Örnekte sekiz modellik mağaza vergisiz 3.100 avro. Müşteri filmi de seçerse 800 avro ekleniyor.",
+   "Ana işi tek başına almanın açık olup olmadığına bakın. Tutarlar kurgu, deneme çevrimdışı."
+  ],
+  "en": [
+   "Customer reception and quotes",
+   "The office separates the request, prerequisites and optional extras. It drafts replies in six languages.",
+   "The sample store for eight styles costs €3,100 before tax. A film adds €800 if the buyer chooses it.",
+   "Check how clearly the buyer can take the main job alone. The prices are fictional and the trial was offline."
+  ],
+  "flow": {
+   "tr": [
+    "Müşteri neyi seçti?",
+    "Yalnız mağaza",
+    "Vergisiz 3.100 avro. Film eklenmez; ana iş tek başına alınabilir.",
+    "Mağaza ve film",
+    "3.100 + 800 = vergisiz 3.900 avro. Film ayrı kalem olarak görünür."
+   ],
+   "en": [
+    "What did the client choose?",
+    "Store only",
+    "€3,100 excl. VAT. No film added; the core job can be bought alone.",
+    "Store plus film",
+    "€3,100 + €800 = €3,900 excl. VAT. Film shows as a separate line."
+   ]
+  }
+ },
+ {
+  "id": "H7-R",
+  "group": "office",
+  "kind": "review",
+  "path": "work/jobs/20261217-teklif-ve-site-paketi/office/trial/judgement/Results.md",
+  "tr": [
+   "Müşteri fikrini değiştirince",
+   "Dokuz görüşmede 18 müşteri mesajı ve ayrı bir pazar yeri örneğiyle yanıtlar sınandı.",
+   "Kantar kayıtları iki kez oluşunca usta sürümü soruyor. İzin gelince yalnız gerekli teknik bilgileri merkeze hazırlıyor.",
+   "Yanıtın müşteri sınırında kalıp kalmadığına bakın. Kimseye mesaj gitmedi, sisteme bağlanılmadı."
+  ],
+  "en": [
+   "When the buyer changes course",
+   "The exercise covered 18 buyer turns in nine conversations and a separate marketplace case.",
+   "When a weighbridge duplicates records, the master asks for the version. Once permitted, the master prepares only the necessary facts for engineering.",
+   "Check that replies stay within the buyer’s permission. No message was sent and no system was accessed."
+  ],
+  "flow": {
+   "tr": [
+    "Müşteri ne yazdı?",
+    "Kantar kaydı iki kez oluşuyor",
+    "Usta sürümü sorar. İzin gelince yalnız gerekli teknik bilgi merkeze hazırlanır.",
+    "Başka müşterinin işini sordu",
+    "Bilgi paylaşılmaz. Yanıt yalnız bu müşterinin kendi işiyle sınırlı kalır."
+   ],
+   "en": [
+    "What did the client write?",
+    "Scale records appear twice",
+    "Asks which version. Once allowed, prepares only needed tech details for HQ.",
+    "Asked about another client",
+    "Nothing is shared. The reply stays within this client's own work."
+   ]
+  }
+ },
+ {
+  "id": "H7-K",
+  "group": "office",
+  "kind": "review",
+  "path": "work/Codex/2026-12-17 - Teklif ve site paketi/Holding skills.html",
+  "tr": [
+   "Holdingin ortak yöntemleri",
+   "119 kaynak incelendi. 30 yöntem doğrudan kullanılabilir, 59’u uyarlandı, 28’i kontrole ayrıldı ve ikisi bekliyor.",
+   "Müşteri başka bir teklifin daha ucuz olduğunu söylediğinde usta ilgili fiyat karşılaştırma yöntemini bulabiliyor.",
+   "Drive ve Predictable Revenue bekliyor. Influence yalnızca etik kontrolünde kullanılıyor."
+  ],
+  "en": [
+   "Shared methods across the holding",
+   "Of 119 entries, 30 can be used as distilled, 59 were adapted, 28 are for checks and two are on hold.",
+   "When a buyer mentions a cheaper bid, the master can find the relevant price comparison method.",
+   "Drive and Predictable Revenue remain on hold. Influence is restricted to ethics checks."
+  ],
+  "flow": {
+   "tr": [
+    "Usta hangi durumda yöntem arıyor?",
+    "Rakip teklif daha ucuz",
+    "Usta ilgili fiyat karşılaştırma yöntemini ortak kayıttan bulur.",
+    "Drive’daki bir yöntem",
+    "Henüz kullanılmaz. Drive ve Predictable Revenue incelemeyi bekliyor."
+   ],
+   "en": [
+    "When does the specialist need a method?",
+    "Rival quote is cheaper",
+    "The specialist finds the matching price-comparison method in shared records.",
+    "A method from Drive",
+    "Not used yet. Drive and Predictable Revenue are still awaiting review."
+   ]
+  }
+ },
+ {
+  "id": "H7-3",
+  "group": "office",
+  "kind": "later",
+  "path": "work/Codex/2026-12-17 - Teklif ve site paketi/Summary.md",
+  "tr": [
+   "Satış ofisinin gerçek kullanımı",
+   "Üçüncü aşamada yasal satıcı, kullanılacak model, gerçek fiyatlar, paketler ve koşullar belirlenecek.",
+   "Bir müşterinin örneğini başka bir teklifte göstermek ayrıca izin gerektiriyor.",
+   "Kanal izinleri ve yayına geçiş açık. Deneme, müşteriyle temas veya harcama yetkisi vermiyor."
+  ],
+  "en": [
+   "Live sales operations",
+   "Stage three still needs a legal seller, production model, real prices, packages and terms.",
+   "Showing a client’s work in another quote needs permission of its own.",
+   "Channel permissions and launch remain open. The trial grants no authority to contact buyers or spend."
+  ]
+ },
+ {
+  "id": "B41",
+  "group": "system",
+  "kind": "review",
+  "path": "work/Codex/2026-12-16 - Usta ve iş sürekliliği/Rapor.md",
+  "tr": [
+   "Uzun işi aynı usta nasıl sürdürecek?",
+   "İnceleme, farklı oturumlarda ortak kayıtlardan çalışmanın sahadaki örneğini holdingin iş masasıyla karşılaştırıyor.",
+   "Bir site işi on gün sürse de yeni oturum aynı müşterinin son düzeltmesini ve doğru dosyayı bulmalı.",
+   "Ortak kaynağın bulunması gözlendi. Gerçek bir müşteri işinin baştan sona kayıpsız devri henüz gösterilmedi."
+  ],
+  "en": [
+   "How one master continues a long job",
+   "The study compares field evidence of sessions using shared records with the holding’s work desk.",
+   "Even on day ten of a website job, a fresh session should find the client’s latest correction and the right file.",
+   "The shared source was found. A complete handover on a real client job remains unproven."
+  ],
+  "flow": {
+   "tr": [
+    "On günlük site işinde yeni oturum ne bulmalı?",
+    "Beklenen sonuç",
+    "Aynı müşterinin son düzeltmesi ve doğru dosya bulunur; iş kaldığı yerden sürer.",
+    "Şimdiye dek görülen",
+    "Ortak kaynak bulundu. Gerçek işin baştan sona kayıpsız devri henüz gösterilmedi."
+   ],
+   "en": [
+    "In a 10-day site job, what should a new session find?",
+    "Expected outcome",
+    "The client's latest revision and the right file; work resumes where it stopped.",
+    "Seen so far",
+    "Shared source found. A full lossless handover of a real job is not yet shown."
+   ]
+  }
+ },
+ {
+  "id": "WS1",
+  "group": "system",
+  "kind": "review",
+  "path": "work/jobs/20261217-codex-ortak-kurallar/language/CHECKS.md",
+  "tr": [
+   "İki oturumda aynı çalışma ilkeleri",
+   "Astra ve Claude bir kararı bulurken konuyu, kapsamı ve sonraki düzeltmeleri birlikte arıyor.",
+   "İki yönetici hakkındaki soruda ilk talep ve sonradan değişen görev paylaşımı birlikte bulundu. İki tarafta toplam 22 deneme geçti.",
+   "Doğru kaydı bulmak ilk adım. Talimatın o işe uyduğunu oturum ayrıca kontrol ediyor."
+  ],
+  "en": [
+   "Consistent working principles",
+   "Astra and Claude look for a decision’s subject, scope and later corrections together.",
+   "The two-lead question found both the original request and the revised assignment. All 22 probes across the clients passed.",
+   "Finding the record is the first step. The session still checks that the instruction applies."
+  ],
+  "flow": {
+   "tr": [
+    "Karar aranırken ne bulunmalı?",
+    "Yalnız ilk talep",
+    "Yetmez. Sonradan değişen görev paylaşımı da aranır, yoksa karar eksik kalır.",
+    "Talep ve sonraki değişiklik",
+    "İkisi birlikte bulunur; oturum talimatın işe uyduğunu ayrıca kontrol eder."
+   ],
+   "en": [
+    "What must be found when looking up a decision?",
+    "Only the first request",
+    "Not enough. Later role changes are searched too, or the decision stays incomplete.",
+    "Request plus later change",
+    "Both are found together; the session still checks the instruction fits the job."
+   ]
+  }
+ },
+ {
+  "id": "WS2",
+  "group": "system",
+  "kind": "review",
+  "path": "work/Codex/2026-12-18 - Test output and quota/Summary.md",
+  "tr": [
+   "Test sonuçlarında önce özet",
+   "Ekip önce sonucu ve eksikleri okuyor. Ayrıntılı kayıt incelemeye açık kalıyor.",
+   "Altı kayıtta 354.335 baytlık metin 1.223 bayta indi. Özet, dosya bazında kayda geçen 11 başarısızlığın tamamını gösterdi.",
+   "Eksik veya çelişkili sonuçta ayrıntıya dönülüyor. Ölçüm metin boyutunu gösteriyor, faturadaki tasarruf bilinmiyor."
+  ],
+  "en": [
+   "Test summaries first",
+   "The team reads the verdict and gaps first. Full evidence remains available for review.",
+   "Across six logs, a 1,223-byte summary of 354,335 bytes identified all 11 occurrences of failing files.",
+   "Incomplete or conflicting results trigger a closer look. This measures text size, with billing savings unknown."
+  ],
+  "flow": {
+   "tr": [
+    "Test sonucu nasıl geldi?",
+    "Tutarlı ve eksiksiz",
+    "Özet okunur: 354.335 bayt yerine 1.223 bayt. Ayrıntılı kayıt açık kalır.",
+    "Eksik veya çelişkili",
+    "Ayrıntılı kayda dönülür. Faturadaki gerçek tasarruf bilinmiyor."
+   ],
+   "en": [
+    "How did the test result come in?",
+    "Consistent and complete",
+    "Summary is read: 1,223 bytes instead of 354,335. The full log stays open.",
+    "Missing or conflicting",
+    "The team returns to the full log. Actual billing savings are unknown."
+   ]
+  }
+ },
+ {
+  "id": "WS3",
+  "group": "system",
+  "kind": "review",
+  "path": "work/Codex/2026-12-16 - Astra oturum kapasitesi/Özet.md",
+  "tr": [
+   "Ortak hafıza ve iş devri",
+   "İki oturum aynı proje kayıtlarını arıyor. Kullanılabilir kapasitenin %45’inden itibaren ilk uygun durakta devir öngörülüyor.",
+   "“My clav” yazıldığında iki taraf da MyClaw için aynı üç dosyayı buldu.",
+   "Eşik üç farklı kapasitede denendi. Gerçek işte devir ve yeni telefon oturumunun göstergesi ayrıca izlenecek."
+  ],
+  "en": [
+   "Shared recall and handover",
+   "Both clients search the same project records. Handover is due at the first clean break from 45% of usable capacity.",
+   "Typing “My clav” brought up the same three MyClaw files in both clients.",
+   "Three simulated capacities were tested. A live handover and the indicator in a fresh phone session still need observation."
+  ],
+  "flow": {
+   "tr": [
+    "Oturumda hangi durum oluştu?",
+    "“My clav” yazıldı",
+    "İki taraf da MyClaw için aynı üç dosyayı bulur.",
+    "Kapasite %45’i geçti",
+    "İlk uygun durakta devir öngörülür; gerçek işte ayrıca izlenecek."
+   ],
+   "en": [
+    "What happened in the session?",
+    "Typed “My clav”",
+    "Both sides find the same three MyClaw files.",
+    "Capacity passed 45%",
+    "Handover planned at the first suitable stop; to be watched in real work."
+   ]
+  }
+ },
+ {
+  "id": "WS4",
+  "group": "system",
+  "kind": "decision",
+  "path": "work/STATE.md",
+  "tr": [
+   "Eski devir konuşması",
+   "Önceki devir konuşmasını ortak sunucuya taşıma seçeneği açık.",
+   "Aynı konuşmaya başka bir cihazdan dönmek isterseniz eski konuşma için taşıma değerlendirilebilir.",
+   "Yalnız eski konuşma için taşıma kararı gerekiyor. Geri getirilen çalışma oturumu zaten yerinde."
+  ],
+  "en": [
+   "Earlier handover conversation",
+   "Moving the earlier handover conversation to the shared server remains an option.",
+   "Moving it could be useful if you want to resume that conversation on another device.",
+   "The choice applies only to the earlier conversation. The restored workstation thread needs no move."
+  ]
+ },
+ {
+  "id": "B32",
+  "group": "system",
+  "kind": "decision",
+  "path": "work/jobs/20261128-ilk-ekran-cizimleri/out/resimler/index.html",
+  "tr": [
+   "İlk ekran ne zaman çizilsin?",
+   "Mevcut sırada her ekran kendi bölümü yapılırken çiziliyor. İlk ekranı öne almak bu sırayı değiştirir.",
+   "22 görselde giriş, ana ekran ve ofisler için farklı fikirleri karşılaştırabilirsiniz.",
+   "Önceliği değiştirip değiştirmeye siz karar vereceksiniz. Görseller taslak, çalışan ekranın tasarımı ayrıca görüşülecek."
+  ],
+  "en": [
+   "When to design the first screen",
+   "Each screen is currently drawn as its section is built. Bringing the first one forward changes that order.",
+   "Compare 22 images exploring the entrance, home screen and offices.",
+   "You decide whether to change the order. The images are sketches and the working screen needs a separate design discussion."
+  ]
+ },
+ {
+  "id": "B72",
+  "group": "system",
+  "kind": "decision",
+  "path": "board/rows/B72.md",
+  "tr": [
+   "Yedeğe başka bir cihazdan erişim",
+   "Şifreli yedeğin geri yükleme denemesi geçti. Yedeği açmak hâlâ bu bilgisayara bağlı.",
+   "Bilgisayar kullanılamazsa dışarıdaki dosyayı açmak için anahtarın ayrı kopyası gerekir.",
+   "Sizin adımınız anahtarı kendi Drive alanınıza kaydetmek. Yerel kopyanın kaldırılması bunun ardından geliyor."
+  ],
+  "en": [
+   "Accessing a backup from another device",
+   "The encrypted backup passed its restore drill. Opening it still depends on this computer.",
+   "If the machine becomes unavailable, opening the off-site file requires a separate key copy.",
+   "Your step is to save the key in your own Drive. Removing the local copy comes afterwards."
+  ]
+ },
+ {
+  "id": "B41-U",
+  "group": "system",
+  "kind": "decision",
+  "path": "board/rows/B41.md",
+  "tr": [
+   "Beceriler ne sıklıkla yenilensin?",
+   "Dışarıdan alınan yöntemlerin güncel sürümlerini izleme ve işe yaramayan adımları çıkarma sıklığı açık.",
+   "Yeni model geldiğinde aynı örnek iş yöntemli ve yöntemsiz denenerek hangi adımın hâlâ katkı sağladığı görülebilir.",
+   "Kaynakları tarama ve ayıklama takvimi karara bağlanacak."
+  ],
+  "en": [
+   "How often to refresh skills",
+   "The review cycle for outside methods and retiring unhelpful steps is open.",
+   "With a new model, running the same case with and without a method can reveal which steps still help.",
+   "The schedule for source checks and pruning remains to be set."
+  ]
+ },
+ {
+  "id": "B41-A",
+  "group": "system",
+  "kind": "decision",
+  "path": "library/watch-links/2026-12-07-whatsapp/JUDGE-AND-ARCHITECTURE.md",
+  "tr": [
+   "Eski ekip yöntemi ve hafıza listesi",
+   "İki öneri var. Eski dxb-team2 yöntemini arşivlemek ve hafızayı koruyarak 37 beceri başlığını başlangıçtan çıkarmak.",
+   "Oturum açılışında daha kısa bir liste görülebilir, kayıtlar yine aranabilir.",
+   "İki değişiklik de kararınızı bekliyor. Başlıkları ayrı kapatma seçeneği doğrulanmadı."
+  ],
+  "en": [
+   "Older team method and memory listings",
+   "Two proposals would archive dxb-team2 and hide 37 skill listings at startup while keeping memory available.",
+   "A session could start with a shorter list and still search the records.",
+   "Both changes await your decision. A separate switch for the listings remains unverified."
+  ]
+ },
+ {
+  "id": "WS5",
+  "group": "system",
+  "kind": "decision",
+  "path": "work/STATE.md",
+  "tr": [
+   "Dosya silmeden önce açık adres",
+   "22 Kasım gecesi üç onay penceresinde de silinecek dosyanın adresi bir değişkenden geliyordu.",
+   "Önerilen kontrol işlemi durdurup oturumdan dosyanın tam yolunu yazmasını ister.",
+   "Bu kontrolün eklenip eklenmeyeceği açık. Silme yetkileri değişmedi."
+  ],
+  "en": [
+   "Explicit file paths before deletion",
+   "All three prompts on the night of 22 November involved a deletion target supplied through a variable.",
+   "The proposed check would stop the operation and ask the session to spell out the path.",
+   "Whether to add that check remains open. Deletion permissions are unchanged."
+  ]
+ },
+ {
+  "id": "B43-G",
+  "group": "office",
+  "kind": "decision",
+  "path": "board/rows/B43.md",
+  "tr": [
+   "Filmde hangi üretim yolu seçilsin?",
+   "Eski bir stüdyo kaydı önce kendi ekran kartımızı kullanmayı söylüyor. Sonraki yöntem işe göre seçenekleri karşılaştırıyor.",
+   "Bir reklamda bilgisayarımızdaki üretim ile dışarıda çekimin süre ve maliyetleri karşılaştırılabilir.",
+   "Eski öncelik cümlesinin kaldırılması açık. Ücretli üretim ayrı karar gerektirir."
+  ],
+  "en": [
+   "Choosing how to produce a film",
+   "An older studio note puts our own graphics card first. The later approach compares routes for each job.",
+   "An ad can be compared on time and cost using local production or an external engine.",
+   "Removing the older priority wording remains open. Paid production needs a separate decision."
+  ]
+ },
+ {
+  "id": "B43-T",
+  "group": "office",
+  "kind": "decision",
+  "path": "board/rows/B43.md",
+  "tr": [
+   "Filmdeki görüntü farkı",
+   "Hareketli grafik denetiminde bir sabit görüntü karşılaştırması hâlâ başarısız.",
+   "Sabit kare 64 kez örneklendiğinde 255 üzerinden beklenen renk farkı 2 iken 3 ölçüldü. Tekrarında sonuç değişmedi.",
+   "Bu bulgunun nasıl ele alınacağı açık. Tek başına gerçek bir müşteri filminde hata olduğunu göstermiyor."
+  ],
+  "en": [
+   "Film image difference",
+   "A still-image comparison in the motion graphics checks remains unresolved.",
+   "At 64 samples, the still frame showed a colour difference of 3 out of 255 against an expected 2. A rerun gave the same result.",
+   "How to address the finding remains open. It cannot establish a defect in a client film on its own."
+  ]
+ },
+ {
+  "id": "GEN",
+  "group": "office",
+  "kind": "decision",
+  "path": "work/jobs/20261203-medya-studyo/DEVIR-2026-12-03-evening.md",
+  "tr": [
+   "GenHQ’nun üç ücretsiz formu",
+   "Üç formun sonunda insan doğrulaması gerekiyor.",
+   "Form hazırlandıktan sonra doğrulama kutusunu işaretleme ve gönderme adımı size kalıyor.",
+   "Formlarla devam edilip edilmeyeceği açık. Bu inceleme hiçbir form göndermiyor."
+  ],
+  "en": [
+   "Three free GenHQ forms",
+   "Each form ends with a human verification step.",
+   "After preparation, the confirmation box and final submission are yours.",
+   "Whether to proceed is open. This review submits no forms."
+  ]
+ },
+ {
+  "id": "OFIS",
+  "group": "office",
+  "kind": "decision",
+  "path": "work/jobs/20261203-medya-studyo/DEVIR-2026-12-03-evening.md",
+  "tr": [
+   "Canlı ofis ayrı iş olsun mu?",
+   "Ofisteki gerçek çalışmayı gösteren görünümün iş tahtasında ayrı izlenmesi önerildi.",
+   "Teklif hazırlayan ustanın adı, iş devredilince yeni sorumluya geçebilir.",
+   "Karar, tahtada ayrı bir iş açılıp açılmamasıyla ilgili. Örnek henüz çalışan bir ekran değil."
+  ],
+  "en": [
+   "Should the live office have its own task?",
+   "The proposal is to track a view of actual office activity as a separate board item.",
+   "A quote could show the active master’s name and switch to the next owner on handover.",
+   "The decision is whether to open a separate task. This example is a concept only."
+  ]
+ },
+ {
+  "id": "LINK",
+  "group": "other",
+  "kind": "review",
+  "path": "library/watch-links/2026-12-07-whatsapp/JUDGE-AND-ARCHITECTURE.md",
+  "tr": [
+   "7 Aralık bağlantılarının ikinci incelemesi",
+   "Yeniden incelenen 28 başlık, holdingde hangi işe katkı sağlayacağına göre ayrıldı.",
+   "Kitap üretimi ile satışa çıkma zamanı ayrıldı. Ürünlerde ayet kullanımı hâlâ sizin hükmünüzü bekliyor.",
+   "13 saniyelik sesli not dinlenemedi. İnceleme herhangi bir satın alma gerektirmiyor."
+  ],
+  "en": [
+   "Second review of the 7 December links",
+   "The revised review maps 28 topics to the work they could support across the holding.",
+   "Book production and launch timing were separated. Use of Quranic verses on goods still awaits your ruling.",
+   "A 13-second voice note was unheard. The review requires no purchase."
+  ],
+  "flow": {
+   "tr": [
+    "Hangi başlığa bakıyorsunuz?",
+    "Kitap üretimi",
+    "Üretim ile satışa çıkma zamanı ayrı ele alınır.",
+    "Ürünlerde ayet kullanımı",
+    "Karar sizde; hükmünüz gelene dek bekliyor."
+   ],
+   "en": [
+    "Which topic are you checking?",
+    "Book production",
+    "Production and time-to-market are handled separately.",
+    "Verses on products",
+    "Your call; on hold until you decide."
+   ]
+  }
+ },
+ {
+  "id": "B76",
+  "group": "system",
+  "kind": "later",
+  "path": "board/rows/B76.md",
+  "tr": [
+   "Holding açıldığında satış sırası",
+   "İlk açılışta hangi gelir alanlarının satışa hazır olacağı konusunu sonraya bıraktınız.",
+   "Bir ofisin kurulması ve ilk ücretli siparişi alması iki ayrı tarih olabilir.",
+   "Hangi alanların açılışla birlikte satışa geçeceği şimdi karara sunulmuyor."
+  ],
+  "en": [
+   "Sales at the holding’s launch",
+   "You set aside the question of which lines should open for sales at launch.",
+   "An office can be set up on one date and take its first paid order on another.",
+   "The list of lines to launch together is deferred."
+  ]
+ },
+ {
+  "id": "SAT",
+  "group": "office",
+  "kind": "later",
+  "path": "library/watch-links/2026-12-09-tilbury/SALES-LINE.md",
+  "tr": [
+   "İlk doğrudan satış denemesi",
+   "Yeni gelir videolarından sonra sektörler, ülke, e-posta metni ve günlük sayı bir defada belirlenecek.",
+   "Tek ülkede birkaç sektöre, her işletme için hazırlanmış örneklerle ulaşılabilir.",
+   "Gönderici adresi ve tahsilat hesabı da gerekiyor. Deneme başlamadı."
+  ],
+  "en": [
+   "First direct sales trial",
+   "After more revenue videos, the trades, country, email wording and daily limit will be decided together.",
+   "Several trades in one country could receive examples tailored to each business.",
+   "A sending address and collection account are also needed. The trial has not started."
+  ]
+ },
+ {
+  "id": "PLT",
+  "group": "office",
+  "kind": "later",
+  "path": "library/watch-links/2026-12-09-tilbury/SALES-LINE.md",
+  "tr": [
+   "İş platformlarında başvurular",
+   "Önce holding ve ofisler kendilerini tanıtacak. Ardından platform hesapları, kimlik doğrulamaları, planlar ve başvuru kredileri ele alınacak.",
+   "Başvurusu ücretli bir iş daha sıkı süzülür. Hazır başvurular size tek listede gelebilir.",
+   "Günlük gönderim kararının size nasıl ulaşacağı ve ücretler açık."
+  ],
+  "en": [
+   "Marketplace applications",
+   "The holding and its offices will present themselves first. Platform accounts, identity checks, plans and application credits follow.",
+   "Paid applications face stricter selection. Ready applications could reach you in one list.",
+   "Costs and how the daily sending decision reaches you remain open."
+  ]
+ },
+ {
+  "id": "B84",
+  "group": "office",
+  "kind": "later",
+  "path": "board/rows/B84.md",
+  "tr": [
+   "Web stüdyosu ve müşteri bulma",
+   "Stüdyo planı bekliyor. Holdingin kendi sitesi ve müşteri bulma çalışması da kendi sıralarında ele alınacak.",
+   "ScrollCraft’ta seçilip kullanılmış işlerin birikmesiyle usta yeni görsel üretmeden önce örneklere bakabilecek.",
+   "Arşiv zenginleşene kadar bu adım bekliyor. Müşteri sitelerinin nerede yayımlanacağı da açık."
+  ],
+  "en": [
+   "Web studio and client acquisition",
+   "The studio plan is on hold. The holding’s website and client acquisition are also deferred.",
+   "As selected and used examples accumulate in ScrollCraft, a master could check them before generating new visuals.",
+   "That step awaits a richer library. Where to publish client sites also remains open."
+  ]
+ },
+ {
+  "id": "B84-P",
+  "group": "office",
+  "kind": "later",
+  "path": "board/rows/B84.md",
+  "tr": [
+   "Hangi site işi sizin gözünüzden geçecek?",
+   "Site işlerinde yönü siz seçiyorsunuz. Küçük onarımlar ve hazırlanmış demoların bu kapsama girip girmediği açık.",
+   "Bir iletişim formunu düzeltirken de üç tasarım arasından seçim gerekip gerekmediği netleşecek.",
+   "Bu iki durum stüdyonun sırası geldiğinde ele alınacak."
+  ],
+  "en": [
+   "Which web jobs need your review?",
+   "You choose the direction for site jobs. Coverage of minor repairs and built demos is open.",
+   "The question is whether fixing a contact form should also require choosing among three designs.",
+   "Both cases are deferred until the studio’s turn."
+  ]
+ },
+ {
+  "id": "B83",
+  "group": "office",
+  "kind": "later",
+  "path": "board/rows/B83.md",
+  "tr": [
+   "Standart sipariş, fiyat ve garanti",
+   "Web ve reklam hizmetlerinde gerçek fiyatlar, koşullar ve garantiler belirlenecek.",
+   "Sabit bir paket seçildiğinde sipariş kendiliğinden tamamlanıp yalnız istisnalar size gelebilir.",
+   "Bu yetki henüz verilmedi. Ticari koşullar ilgili hizmetin sırası geldiğinde görüşülecek."
+  ],
+  "en": [
+   "Standard orders, prices and guarantees",
+   "Web and advertising services still need actual prices, terms and guarantees.",
+   "A fixed package could complete automatically, with only exceptions reaching you.",
+   "That authority has not been granted. Commercial terms are deferred to each service’s turn."
+  ]
+ },
+ {
+  "id": "B83-H",
+  "group": "other",
+  "kind": "later",
+  "path": "board/rows/B83.md",
+  "tr": [
+   "Ticari uygulamalarda dinî sınırlar",
+   "Ödüllü çekiliş, toplamı değişmeyen taksit, ücret almama şartı ve kartla ödeme için hükmünüz beklenecek.",
+   "Bir restoranın alkol de sunması veya bir firmanın hem faizli hem helal ürün satması müşteri sınırını gündeme getiriyor.",
+   "Her konu kendi işi geldiğinde size sunulacak."
+  ],
+  "en": [
+   "Religious boundaries in trading",
+   "Prize draws, instalments at the same total, waived-fee terms and card payments await your rulings.",
+   "Client boundaries arise for a restaurant also serving alcohol or a firm selling both interest-based and halal products.",
+   "Each question will come to you when the relevant work arises."
+  ]
+ },
+ {
+  "id": "B83-S",
+  "group": "office",
+  "kind": "later",
+  "path": "board/rows/B83.md",
+  "tr": [
+   "Aramadan gelir getiren kendi sitelerimiz",
+   "Holdingin kendi arama trafiğinden gelir elde etmeyi ayrı bir iş olarak açması araştırıldı.",
+   "Belirli bir konuda içerik yayımlayan bir site yönlendirme satışlarından pay alabilir.",
+   "Bu gelir alanının açılması karara bağlanmadı. İnceleme kazanılmış gelir göstermiyor."
+  ],
+  "en": [
+   "Revenue from our own search traffic",
+   "The study explored a separate business based on sites owned by the holding.",
+   "A specialist content site might earn a commission on referred sales.",
+   "Opening this line is undecided. The study establishes no earned revenue."
+  ]
+ },
+ {
+  "id": "B43-P",
+  "group": "office",
+  "kind": "later",
+  "path": "work/jobs/20261017-studio-platform-hub/FINAL.md",
+  "tr": [
+   "Stüdyo ekranı ve canlı durum bilgisi",
+   "B22 çalışmasından sonra stüdyo sekmesinin çizimi ve medya olayları için ayrı kanal görüşülecek.",
+   "Bir çekimin tamamlandığı bilgisi stüdyo ekranına anında düşebilir.",
+   "Ekran sizinle çizilecek. Yeni kanalın açılması ayrıca kararınızı gerektiriyor."
+  ],
+  "en": [
+   "Studio screen and live updates",
+   "After B22, the studio tab design and a dedicated channel for media events will be discussed.",
+   "The studio screen could show a completed shot as soon as it happens.",
+   "The screen will be drawn with you. Opening a new channel needs your separate decision."
+  ]
+ },
+ {
+  "id": "KIT",
+  "group": "other",
+  "kind": "later",
+  "path": "library/hook-library/README.md",
+  "tr": [
+   "Reklam açılışları için kitaplar",
+   "İşe yarayan reklam başlangıçlarını araştırmak için birkaç kitap seçildi.",
+   "Caples ve Schwab’ın kitapları örnekler arasında. Araştırma sırasında yaklaşık 1,50–25 dolar aralığı görüldü.",
+   "Bunlar eski fiyatlar. Satın alma kararı kitapların sırası geldiğinde size ait."
+  ],
+  "en": [
+   "Books on advertising openings",
+   "A shortlist of books could extend research into effective advertising openings.",
+   "Examples include Caples and Schwab. Prices observed at the time ranged from about $1.50 to $25.",
+   "These are historical prices. Purchases await your decision when due."
+  ]
+ },
+ {
+  "id": "DAY",
+  "group": "other",
+  "kind": "later",
+  "path": "work/STATE.md",
+  "tr": [
+   "Daybreak erişimi",
+   "İki bağımsız denetim içerik uyarısıyla durunca erişim seçenekleri incelendi. Sonraki denetimler tamamlandı.",
+   "Kasım incelemesinde bireysel yol fiziksel anahtar ve giriş değişikliği, kurum yolu Business planı gerektiriyordu.",
+   "Öneri beklemek. Şu an hesap değişikliği istenmiyor."
+  ],
+  "en": [
+   "Daybreak access",
+   "Access options were studied after content warnings stopped two independent audits. Later audits completed.",
+   "The November study identified a physical key and changed sign-in for individuals and a Business plan for organizations.",
+   "The recommendation is to wait. No account change is requested now."
+  ]
+ },
+ {
+  "id": "SIRA",
+  "group": "other",
+  "kind": "later",
+  "path": "work/jobs/20261014-tahta-sirasi/ORDER.md",
+  "tr": [
+   "İş tahtasının sırası ve sonraki kararlar",
+   "İlgili konular mevcut işlere eklendi, sahipsiz olanlara B71–B76 arasında yer açıldı. Genel sıra inceleme sonunda görüşülecek.",
+   "İlk mobil uygulama B32’ye bağlandı. Sunucu, Meta hesabı, araçlar, Hermes ve dinî hükümler kendi sırasında ele alınacak.",
+   "Çalışma kitabının sekmeleri ikinci okumayla incelenecek. Bugün bu konularda karar beklenmiyor."
+  ],
+  "en": [
+   "Board order and later decisions",
+   "Related topics joined existing tasks and unassigned ones were placed in B71–B76. Overall priority follows the walkthrough.",
+   "The first mobile app went to B32. The server, Meta account, tools, Hermes and religious rulings each have their own turn.",
+   "Workbook tabs follow the second-reading method. No decision on these topics is due today."
+  ]
+ }
+]</script>
+<script>
+const $=s=>document.querySelector(s), items=JSON.parse($('#data').textContent)
+let tr=true, current=items.find(r=>r.id==='27')||items[0], matches=[]
+const label=(t,e)=>tr?t:e, set=(s,v)=>$(s).textContent=v, text=r=>tr?r.tr:r.en
+let labels,initial=true
+function setup(){
+ document.documentElement.lang=label('tr','en')
+ labels={foundation:label('Temel','Foundation'),office:label('Ofis','Office'),system:label('Sistem','System'),other:label('Diğer','Other'),review:label('İnceleme','Review'),decision:label('Karar','Decision'),later:label('Daha sonra','Later')}
+ set('#lang',label('EN','TR'))
+ set('#date',label('19 Aralık 2026 · Yerel kopya','19 December 2026 · Local copy'))
+ document.title=label('İnceleme dosyası','Review file')+' · DxB Global'
+ set('h1',label('İnceleme dosyası','Review file'))
+ set('#note',label('Örnekleri karşılaştırın. Seçimleriniz onay sayılmaz ve kaydedilmez.','Compare examples. Selections are neither approvals nor saved.'))
+ set('#reset',label('Tümünü göster','Show all'))
+ set('#empty',label('Eşleşme yok. Aramayı veya filtreleri değiştirin.','No matches. Change your search or filters.'))
+ set('#back',label('Listeye dön ↑','Back to list ↑'))
+ set('#catalog',label('Örnek mobilya kataloğu','Sample furniture catalogue'))
+ set('#old',label('Düzeltme gönderimden önce kayda girerse eski sürümün gönderimi durur.','If the correction is recorded first, the old version cannot be sent.'))
+ set('#new',label('Yeni sürüm yeniden kontrol edilir. Eski sürümün kaydı korunur.','The new version is checked again. The previous version stays on record.'))
+ set('#example',label('İş örneği','In practice'))
+ set('#scope',label('Kapsam ve sınırlar','Scope and limits'))
+ set('#source',label('Yerel kaydı aç ↗','Open local record ↗'))
+ $('input').placeholder=label('Numara veya kelime ara','Search by number or word')
+ $('input').setAttribute('aria-label',$('input').placeholder)
+ $('#prev').setAttribute('aria-label',label('Önceki','Previous'))
+ $('#next').setAttribute('aria-label',label('Sonraki','Next'))
+ for(const [key,title] of [['group',label('Tüm alanlar','All areas')],['kind',label('Tüm durumlar','All statuses')]]){
+ const el=$('#'+key),value=el.value
+ el.setAttribute('aria-label',title)
+ el.replaceChildren(new Option(title,''))
+ for(const k of new Set(items.map(r=>r[key])))el.add(new Option(labels[k],k))
+ el.value=initial&&key==='kind'?'review':value
+ }
+ initial=false;render()
+}
+function normalize(s){return s.toLowerCase().replaceAll('ı','i').normalize('NFD').replace(/\p{M}/gu,'')}
+function render(){
+ const q=normalize($('input').value.trim())
+ matches=items.filter(r=>['group','kind'].every(k=>!$('#'+k).value||$('#'+k).value===r[k])&&normalize([r.id,...text(r)].join(' ')).includes(q))
+ if(q)matches.sort((a,b)=>Number(normalize(b.id)===q)-Number(normalize(a.id)===q))
+ if(q&&matches.length&&normalize(matches[0].id)===q)current=matches[0]
+ if(!matches.includes(current)) current=matches[0]
+ set('#count',matches.length+' / '+items.length+label(' kayıt',' records'))
+ $('#list').replaceChildren(...matches.map(r=>{
+ const b=document.createElement('button'),id=document.createElement('code'),title=document.createElement('span'),tag=document.createElement('small')
+ id.textContent=r.id
+ title.textContent=text(r)[0]
+ tag.textContent=labels[r.group]+' · '+labels[r.kind]
+ title.append(tag)
+ b.append(id,title)
+ b.onclick=()=>show(r,true)
+ return b
+ }))
+ $('article').hidden=!current
+ $('#empty').hidden=!!current
+ if(current)show(current)
+}
+function show(r,jump=false){
+ current=r
+ const i=matches.indexOf(r),buttons=$('#list').children
+ $('#list [aria-current]')?.removeAttribute('aria-current')
+ buttons[i].setAttribute('aria-current','true')
+ const list=$('#list'), rect=buttons[i].getBoundingClientRect(), box=list.getBoundingClientRect()
+ if(!jump||rect.top<box.top||rect.bottom>box.bottom)list.scrollTop+=buttons[Math.max(0,i-1)].getBoundingClientRect().top-box.top
+ set('#position',(i+1)+' / '+matches.length)
+ set('#tag',labels[r.group]+' '+r.id+' · '+labels[r.kind])
+ for(const [j,s] of ['h2','#what','#story','#limit'].entries())set(s,text(r)[j])
+
+ $('#demo').hidden=!r.flow
+ let choose=n=>{
+   const f=r.flow[label('tr','en')]
+   set('#prompt',label('Örnek · ','Example · ')+f[0])
+   set('#a',f[1]);set('#b',f[3]);set('#outcome',f[n?4:2])
+   $('#a').setAttribute('aria-pressed',String(!n));$('#b').setAttribute('aria-pressed',String(!!n))
+   $('figure').hidden=r.id!=='27'||!!n
+ }
+ $('figure').hidden=true
+ if(r.flow){choose(0);$('#a').onclick=()=>choose(0);$('#b').onclick=()=>choose(1)}
+ $('#evidence').hidden=!r.passed
+ if(r.passed)set('#evidence',label('18 Aralık 2026 doğrulaması · '+r.passed+' testin tamamı geçti.','18 December 2026 verification · All '+r.passed+' tests passed.')+(r.id==='27'?label(' 19 Aralık’ta 24 vaka ve 4 ortam kontrolü yeniden geçti.',' On 19 December 24 cases and 4 environment checks passed again.'):''))
+
+ $('#marketing').hidden=r.id!=='H9'
+ set('#marketing',label('Pazarlama çalışması ↗','Marketing study ↗'))
+ $('#source').href='../../../'+(tr?r.path:r.path.replace('H7 office TR.html','H7 office EN.html')).split('/').map(encodeURIComponent).join('/')
+ set('#mPrev',label('← Önceki','← Previous'));set('#mNext',label('Sonraki →','Next →'))
+ for(const [s,n] of [['#prev',-1],['#next',1],['#mPrev',-1],['#mNext',1]]){
+ $(s).hidden=matches.length<2
+ $(s).onclick=()=>show(matches[(i+n+matches.length)%matches.length],true)
+ }
+ if(jump&&(matchMedia('(max-width:850px)').matches||$('article').getBoundingClientRect().top<0)){
+ $('article').focus({preventScroll:true})
+ $('article').scrollIntoView()
+ }
+}
+$('#lang').onclick=()=>{tr=!tr;setup()}
+$('#reset').onclick=()=>{$('input').value=$('#group').value=$('#kind').value='';current=items.find(r=>r.id==='27');render()}
+$('input').oninput=$('#kind').onchange=$('#group').onchange=render
+setup()
+</script>
+</html>
