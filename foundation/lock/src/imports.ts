@@ -2,25 +2,157 @@
 // what a lock protects beside the files it was pointed at. Pure — a text goes in.
 import { posix } from "node:path";
 
-// `import … from "x"`, `export … from "x"` and `import "x"`, searched two ways.
-// As one run of text: between the keyword and the specifier stands no quote and
-// no semicolon — one statement at most.
+// `import … from "x"`, `export … from "x"` and `import "x"`, found two ways (SPEC §4, 2026-12-19).
+// As one run of text, wherever it stands: between the keyword and the specifier
+// stands no quote and no semicolon — one statement at most.
 const STATIC_IMPORT = /\b(?:import|export)\b(?:[^"'`;]*?\bfrom)?\s*(["'])([^"'`\n]+)\1/g;
-// Reading what a statement may hold that ends the run above: a comment — which may
-// hold a quote, a semicolon or a backtick — in its list or before its specifier, and
-// a name in its list spelled as a string. Each part is matched one way only, so a
-// failed search turns back in steps, never by trying every split. The keyword alone
-// is taken and the rest is looked ahead at: every keyword is read on its own, and no
-// match runs on past the next one.
-const LINE_COMMENT = /\/\/[^\n\r\u2028\u2029]*(?![^\n\r\u2028\u2029])/.source;
-const BLOCK_COMMENT = /\/\*(?:[^*]|\*(?!\/))*\*\//.source;
-const A_STRING = /"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'/.source;
-const IN_A_STATEMENT = `(?:[^"'\`;/]|${LINE_COMMENT}|${BLOCK_COMMENT}|${A_STRING})`;
-const BEFORE_A_SPECIFIER = `(?:\\s|${LINE_COMMENT}|${BLOCK_COMMENT})*`;
-const STATIC_IMPORT_WITH_COMMENTS = new RegExp(
-  `\\b(?:import|export)\\b(?=(?:${IN_A_STATEMENT}*?\\bfrom)?${BEFORE_A_SPECIFIER}(["'])([^"'\`\\n]+)\\1)`,
-  "g",
-);
+// And as a statement read from its keyword, by `statedInCode` below, over what the
+// text spells as code — which is where the run above ends too early: at a comment
+// that holds a quote, a semicolon or a backtick, and at a name spelled as a string.
+
+/** One piece of a text's code: a word, a string with its text as it is spelled, or any other single character. */
+type Token = { kind: "word" | "string" | "other"; text: string };
+
+const SPACE = /\s/;
+const LINE_END = /[\n\r\u2028\u2029]/;
+const IN_A_WORD = /[\w$\u0080-\uffff]/;
+// After one of these words a `/` opens a regular expression; after any other word it divides.
+const BEFORE_AN_EXPRESSION = new Set(["return", "typeof", "instanceof", "in", "of", "new", "delete", "void", "throw", "case", "do", "else", "yield", "await"]);
+
+/**
+ * Pure. The code of a source text in the order it is spelled, read in one pass
+ * from left to right that knows what it stands in: a line comment and a block
+ * comment are passed over; a string is read to its closing quote, an escape and
+ * a line continuation in it read as part of it; a template string is passed
+ * over as text and each `${…}` in it is read as code, to any depth; a regular
+ * expression is passed over. Every character is read once.
+ */
+function tokensOfCode(source: string): Token[] {
+  const tokens: Token[] = [];
+  const end = source.length;
+  // How many `{` stand open, and at which of those counts each `${` of a template string was opened: its `}` goes back to the text.
+  let openBrackets = 0;
+  const openTemplates: number[] = [];
+  // True after what ends a value — a name, a string, a closing bracket: a `/` after it divides, and opens no regular expression.
+  let afterAValue = false;
+
+  /** Where the string opened just before `from` closes, or -1 when its line ends first. */
+  const closingQuote = (from: number, quote: string): number => {
+    for (let at = from; at < end; at += 1) {
+      const char = source[at];
+      if (char === quote) return at;
+      if (char === "\\") at += source[at + 1] === "\r" && source[at + 2] === "\n" ? 2 : 1;
+      else if (char === "\n" || char === "\r") return -1;
+    }
+    return -1;
+  };
+  /** The place after the text of a template string read from `from`: after its closing backtick, or after the `${` that opens code inside it. */
+  const afterTemplateText = (from: number): number => {
+    for (let at = from; at < end; at += 1) {
+      const char = source[at];
+      if (char === "\\") at += 1;
+      else if (char === "`") {
+        afterAValue = true;
+        return at + 1;
+      } else if (char === "$" && source[at + 1] === "{") {
+        openTemplates.push(openBrackets);
+        afterAValue = false;
+        return at + 2;
+      }
+    }
+    return end;
+  };
+  /** The place after the regular expression opened just before `from` — a `/` inside square brackets does not close it — or the end of its line. */
+  const afterRegularExpression = (from: number): number => {
+    let inBrackets = false;
+    for (let at = from; at < end; at += 1) {
+      const char = source[at]!;
+      if (char === "\\") at += 1;
+      else if (LINE_END.test(char)) return at;
+      else if (char === "/" && !inBrackets) return at + 1;
+      else if (char === "[" || char === "]") inBrackets = char === "[";
+    }
+    return end;
+  };
+
+  let at = 0;
+  while (at < end) {
+    const char = source[at]!;
+    if (SPACE.test(char)) at += 1;
+    else if (source.startsWith("//", at)) {
+      while (at < end && !LINE_END.test(source[at]!)) at += 1;
+    } else if (source.startsWith("/*", at)) {
+      const close = source.indexOf("*/", at + 2);
+      at = close < 0 ? end : close + 2;
+    } else if (char === '"' || char === "'") {
+      const close = closingQuote(at + 1, char);
+      tokens.push(close < 0 ? { kind: "other", text: char } : { kind: "string", text: source.slice(at + 1, close) });
+      at = close < 0 ? at + 1 : close + 1;
+      afterAValue = true;
+    } else if (char === "`") {
+      tokens.push({ kind: "other", text: char });
+      at = afterTemplateText(at + 1);
+    } else if (char === "}" && openTemplates[openTemplates.length - 1] === openBrackets) {
+      openTemplates.pop();
+      at = afterTemplateText(at + 1);
+    } else if (char === "/" && !afterAValue) {
+      at = afterRegularExpression(at + 1);
+      afterAValue = true;
+    } else if (IN_A_WORD.test(char)) {
+      let stop = at + 1;
+      while (stop < end && IN_A_WORD.test(source[stop]!)) stop += 1;
+      const text = source.slice(at, stop);
+      tokens.push({ kind: "word", text });
+      at = stop;
+      afterAValue = !BEFORE_AN_EXPRESSION.has(text);
+    } else {
+      if (char === "{") openBrackets += 1;
+      else if (char === "}") openBrackets -= 1;
+      tokens.push({ kind: "other", text: char });
+      at += 1;
+      afterAValue = char === ")" || char === "]" || char === "}";
+    }
+  }
+  return tokens;
+}
+
+/**
+ * The specifier of the static import or export-from whose keyword is
+ * `tokens[keyword]`, or undefined when the keyword starts none. The statement is
+ * read as the grammar spells it — `import "x"`, or an optional `type`, a default
+ * name, a list in brackets or a `*` with its name, then `from "x"` — and ends at
+ * the first token that is none of these.
+ */
+function specifierStatedAt(tokens: readonly Token[], keyword: number): string | undefined {
+  let at = keyword + 1;
+  const is = (place: number, kind: Token["kind"], text?: string): boolean => tokens[place]?.kind === kind && (text === undefined || tokens[place]?.text === text);
+  /** True, and one token on, when the next token is this one. */
+  const reads = (kind: Token["kind"], text?: string): boolean => {
+    if (!is(at, kind, text)) return false;
+    at += 1;
+    return true;
+  };
+  const anImport = tokens[keyword]?.text === "import";
+  if (anImport && is(at, "string")) return tokens[at]?.text;
+  // `type` before what is imported — or itself the default name, where `from` or a comma follows it.
+  if (is(at, "word", "type") && !is(at + 1, "word", "from") && !is(at + 1, "other", ",")) at += 1;
+  const namesADefault = anImport && reads("word");
+  if (!namesADefault || reads("other", ",")) {
+    if (reads("other", "{")) {
+      while (reads("word") || reads("string") || reads("other", ","));
+      if (!reads("other", "}")) return undefined;
+    } else if (reads("other", "*")) {
+      if (reads("word", "as") && !reads("word") && !reads("string")) return undefined;
+    } else return undefined;
+  }
+  return reads("word", "from") && is(at, "string") ? tokens[at]?.text : undefined;
+}
+
+/** Pure. The specifier of every static import and export-from whose keyword stands in the code of `source`. */
+const statedInCode = (source: string): string[] => {
+  const tokens = tokensOfCode(source);
+  return tokens.flatMap((token, at) => (token.kind === "word" && (token.text === "import" || token.text === "export") ? (specifierStatedAt(tokens, at) ?? []) : []));
+};
 // `import("x")`, `vi.mock("x")` and `vi.doMock("x")`: a literal first between the brackets — comments may stand before it.
 const LOADED_BY_A_CALL = /\b(?:import|vi\s*\.\s*(?:mock|doMock))\s*\((?:\s|\/\*[\s\S]*?\*\/|\/\/[^\n]*\n)*(["'`])([^"'`$\n]+)\1/g;
 // `new URL("x", import.meta.url)`: a file named by its place beside the source, and loaded by no import.
@@ -37,20 +169,28 @@ const specifiersOf = (source: string, spelling: RegExp): string[] => [...source.
 
 /**
  * Pure. The relative specifiers of one source text: static import, export-from
- * and import for its effect — whatever a comment in the statement holds, and a
- * name in its list spelled as a string — and a literal given to import(…),
- * vi.mock(…) or vi.doMock(…). What either static search finds is kept. The text
- * is searched, not parsed: an import spelled inside a comment or a string is
- * found too, and its path is protected beside the real ones. A path not spelled
- * as a literal is not found. A bare specifier is the code under test or the
- * platform, and is not here.
+ * and import for its effect, and a literal given to import(…), vi.mock(…) or
+ * vi.doMock(…). A static statement is found two ways, and what either finds is
+ * kept. Read from its keyword where the keyword stands in code: whatever its
+ * comments hold, and a name in its list spelled as a string. And searched as a
+ * run of text with no quote and no semicolon before its specifier, wherever it
+ * stands: such a run spelled inside a comment or a string is found too — its
+ * path is protected beside the real ones when it resolves under the tests, is
+ * a note when it resolves to no file, and refuses the lock when it leaves the
+ * tests. A statement that is no such run, spelled inside a comment or a string,
+ * is not found. The time grows with the length of the text.
+ *
+ * Not found: a path not spelled as a literal; `import x = require("x")`;
+ * `vi.importActual("x")` and `vi.importMock("x")`; `import("x")` with a comment
+ * before its bracket; a relative specifier whose dots or slash are spelled as
+ * escapes; a statement the search of a run cannot find, after a regular
+ * expression that follows `)`, `]` or `}` and holds a backtick, or a quote on
+ * the statement's own line — there the expression is read as a division, and
+ * its backtick or quote as the start of a string. A bare specifier is the code
+ * under test or the platform, and is not here.
  */
 export function relativeImports(source: string): string[] {
-  const specifiers = [
-    ...specifiersOf(source, STATIC_IMPORT),
-    ...specifiersOf(source, STATIC_IMPORT_WITH_COMMENTS),
-    ...specifiersOf(source, LOADED_BY_A_CALL),
-  ];
+  const specifiers = [...specifiersOf(source, STATIC_IMPORT), ...statedInCode(source), ...specifiersOf(source, LOADED_BY_A_CALL)];
   return [...new Set(specifiers.filter(isRelative))];
 }
 

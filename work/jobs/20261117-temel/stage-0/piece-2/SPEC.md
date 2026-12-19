@@ -99,6 +99,19 @@ A bare specifier (`@dxb-foundation/bench`, `vitest`, `node:fs`) is the code unde
 followed. A relative import that leaves `foundation/tests/` is refused at lock time: a test reaches product code
 through its package.
 
+**How a static import is found (2026-12-19, after the reading of the excuse notes; the limits: §10).** Two ways, and
+what either finds is kept. (1) The plain search, as before: the keyword, then no quote and no semicolon up to the
+specifier, wherever in the text it stands — so such a run spelled inside a comment or a string is still found, and is
+protected, noted as unresolved, or refused for leaving the tests like a real one. (2) One pass over the text from left
+to right, by the tool itself and with no package, that knows what it stands in — code, a line comment, a block comment,
+a quoted string with its escapes and line continuations, a template string with the code of each `${…}`, a regular
+expression — and reads a statement only from an `import` or `export` keyword standing in code, as the grammar spells
+it, to its own specifier and no further. The pass finds what the plain search cannot: a statement with a comment that
+holds a quote, a semicolon or a backtick, a comment before its specifier, a name in its list spelled as a string, a
+path that holds a quote of the other kind. It adds nothing from inside a comment or a string. Its time grows with the
+length of the text. It replaces the search of commit `31f78869`, which missed three spellings, reported a path that
+no import named in two, and took time with the square of the text.
+
 ## 5. The commands
 
 Repository root: `git rev-parse --show-toplevel` of the working directory. Work directory of a run: a fresh
@@ -411,6 +424,18 @@ item 2 sees only what stays; a green verdict on the index is bound to the commit
 directory's git and pnpm configuration are trusted; **the tool cannot be judged by its own lock before it is
 committed** — a change to `foundation/lock/` turns every lock red by design, so the lead runs its tests directly,
 sees `foundation/tests/` unchanged since the tests' commit, commits, locks again and then verifies.
+
+**Limits of item 4, as they stand on 2026-12-19** (§4 says how a static import is found now). Not found, and so not
+protected and not noted: `import x = require("…")`; `vi.importActual("…")` and `vi.importMock("…")`; `import("…")`
+with a comment between the word and its bracket; a relative specifier whose dots or slash are spelled as escapes
+(`"\u002e/helper.ts"`); a path not spelled as a literal; a statement that the plain search cannot find and that
+follows a regular expression standing directly after `)`, `]` or `}` and holding a backtick, or holding a quote on
+the statement's own line — the pass reads that expression as a division, and its backtick or quote as the start of a
+string (measured: ``if (ok) /`/.test(s)``, then `import /* e */ "./x.ts"` on the next line, gives nothing). The tests'
+judge (`imports-as-the-parser-reads-them.test.ts`) reads the `require`, the comment before the bracket and the
+escapes, and is red on the first file of the tests that spells one; it does not read `vi.importActual` or
+`vi.importMock`. Still found though it is none: an import spelled plainly — no quote and no semicolon before its
+specifier — inside a comment or a string.
 
 ## 10a. What the tests of the corrections pinned beyond §10 (the test hand's readings, accepted by the lead)
 
