@@ -82,17 +82,13 @@ class Jobs(HandoverCases, StandbyCases, WorkingPrinciplesCases, unittest.TestCas
         return path
 
     @patch("dxb_session.apply_turn", return_value=True)
-    def test_astra_receives_claudes_two_lines_once_per_interactive_prompt(self, _change):
+    def test_astra_prompt_answer_carries_neither_of_the_two_lines_its_opening_does(self, _change):
         repo = Path(__file__).resolve().parents[3]
-        expected = subprocess.check_output(["bash", repo / ".claude/hooks/no-laziness.sh"], text=True).strip()
-        self.assertEqual(2, len(expected.splitlines()))
-        path = self.commit_reminder((repo / ".codex/hooks/no-laziness.sh").read_text())
-        path.write_text("cat <<'EOF2'\nTHE STANDARD PRIVATE\nTHE HOLDING PRIVATE\nEOF2\n")
+        self.commit_reminder((repo / ".codex/hooks/no-laziness.sh").read_text())
         for prompt in ("Hello", "Second question"):
             result = self.event(self.a, "UserPromptSubmit", prompt=prompt)
-            self.assertEqual(1, result.count(expected))
-            self.assertNotIn("PRIVATE", result)
-            self.assertNotIn(prompt, result)
+            self.assertNotIn("THE STANDARD", result)
+            self.assertNotIn("THE HOLDING", result)
         for who, overrides in ((self.a, {"prompt": "WARM_PING (1/5)"}), (self.a, {"agent_id": "worker"}),
                                (self.a, {"model": "other"}), (self.b, {})):
             result = self.event(who, "UserPromptSubmit", **{"prompt": "Hello", **overrides})

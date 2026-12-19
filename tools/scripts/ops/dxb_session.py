@@ -15,7 +15,7 @@ import time
 
 from dxb_continuity import Conflict, Registry, ROOT, identity
 from dxb_context_usage import thread_usage
-from dxb_project_memory import project_references, project_reminder
+from dxb_project_memory import project_references
 from dxb_decisions import follow_up
 from dxb_effort import apply_turn, selection
 from dxb_recall import suggestions
@@ -267,8 +267,6 @@ def handle(client, data, registry):
             return context[0], None
         if offered:
             context.append(FROZEN)
-        if reminder := project_reminder(registry.root):
-            context.append(reminder)
         if refs := _references(registry, owner, prompt):
             context.append(refs)
         if not unavailable:
