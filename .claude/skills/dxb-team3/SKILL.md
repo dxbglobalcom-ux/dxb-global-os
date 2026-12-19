@@ -44,8 +44,8 @@ to repeat himself. When a rule and his request conflict, apply the core's author
 The two clients share this process. Use the actual assignment and tools for the current client.
 Claude-specific seat names and controls describe Claude Code. For Astra see `effort.md` and
 `continuity.md`. A generated copy or an installed hook alone does not establish that it ran.
-If the two-line reminder is missing, read `.claude/hooks/no-laziness.sh` for the standard and
-holding text. Apply the same standard to the work and use the holding text in the brief.
+The opening shows the standard and the holding text once; if it is missing, read
+`.claude/hooks/no-laziness.sh`. Apply the same standard to the work and use the holding text in the brief.
 
 ```
 THE CEO'S JOB, in one sentence he would sign

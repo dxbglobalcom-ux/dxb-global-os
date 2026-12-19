@@ -1000,17 +1000,18 @@ describe("the modes are gone: the hook takes no argument", () => {
 });
 
 describe("settings.json registers the hook", () => {
-  it("as the first command of UserPromptSubmit, before no-laziness.sh", () => {
+  it("as the first command of UserPromptSubmit; the two reminder lines no longer arrive on every prompt", () => {
     const settings = JSON.parse(readFileSync(SETTINGS, "utf8"));
     const group = settings.hooks.UserPromptSubmit[0].hooks;
     expect(group[0]).toEqual({ type: "command", command: 'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/dxb-effort-warn.py"' });
-    expect(group[1].command).toContain("no-laziness.sh");
+    // his word of 2026-12-19: the repeated reminder may go; it is shown once, at the opening (spec-bootstrap.sh)
+    expect(group.some((h: { command: string }) => h.command.includes("no-laziness.sh"))).toBe(false);
   });
 });
 
 // The CEO, 2026-11-16 (the limit sweep's E2): the per-turn reminder keeps its five behaviours as THE STANDARD --
 // without the "TEMBELLİK YASAK" title, and with no long form kept in the file.
-describe("no-laziness.sh, the second command: the standard and the holding, one line each", () => {
+describe("no-laziness.sh, read by the opening and by briefs: the standard and the holding, one line each", () => {
   const NO_LAZINESS = join(ROOT, ".claude", "hooks", "no-laziness.sh");
   it("prints THE STANDARD word for word, then THE HOLDING — no accusation, no long form, no stale pointer", () => {
     const r = spawnSync("bash", [NO_LAZINESS], { encoding: "utf8", timeout: LIMIT_MS });
@@ -1026,7 +1027,7 @@ describe("no-laziness.sh, the second command: the standard and the holding, one 
     for (const gone of ["TEMBELLİK", "STANDING ORDER 13", "LONG FORM", "so13_full_capacity", "dxb-ceo-report"]) {
       expect(source, gone).not.toContain(gone);
     }
-    // his word of 2026-10-04 keeps the reminder on every prompt
+    // his word of 2026-10-04 restored the reminder; since 2026-12-19 the opening shows it once
     expect(source).toContain("<!-- CEO-OK: so13-reminder-restored-2026-10-04 -->");
   });
 });

@@ -117,12 +117,23 @@ if [[ -f "$ROOT/tools/scripts/ops/dxb_continuity.py" ]]; then
   fi
 fi
 
+# THE STANDARD and THE HOLDING, once per session (2026-12-19): until then no-laziness.sh printed them on every
+# prompt; his word that the reminders repeated on every message may go where the engineers judge it fit
+# <!-- CEO-OK: three-guards-yes-two-dropped-excuse-notes-fixed-levels-by-quota-2026-12-19 --> moved them here.
+# The two lines are read from that file, never run, and NEXT gives up their bytes so the block keeps its 8,000.
+reminder=$(grep -m2 -E '^THE (STANDARD|HOLDING) \(' "$ROOT/.codex/hooks/no-laziness.sh" 2>/dev/null || true)
+if [[ -n "$reminder" ]]; then
+  next_budget=$(( next_budget - $(printf '%s\n' "$reminder" | wc -c) ))
+  (( next_budget < 800 )) && next_budget=800
+fi
+
 cat <<EOF
 === DXB — WHERE THE WORK STANDS ===
 Always-on core: AGENTS.md (authority order, the boundaries, the doors).
 Open work: board/00-BOARD-OPEN-WORK.md — the single register.
 Holding orientation guide: dxb-start. A job: dxb-team3.
-${live:+$live}
+${reminder:+$reminder
+}${live:+$live}
 ${stale_line:+$stale_line
 }
 YOUR FIRST REPLY TELLS HIM WHERE THE WORK STANDS, THEN ANSWERS HIM (core §0).

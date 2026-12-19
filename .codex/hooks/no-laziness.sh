@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# UserPromptSubmit hook — prints two lines on every prompt: THE STANDARD, the five working behaviours of the
-# CEO's order of 2026-07-27, and THE HOLDING (2026-11-09). Every prompt, because the defect he named is
-# mid-session drift; short, on his ruling of 2026-09-14 ("uzun şeyler olmasın"). The reminder stands on his
-# word of 2026-10-04: "hatırlatma geri gelsin faydalı sanırım" <!-- CEO-OK: so13-reminder-restored-2026-10-04 -->.
+# The two lines: THE STANDARD, the five working behaviours of the CEO's order of 2026-07-27, and THE HOLDING
+# (2026-11-09); short, on his ruling of 2026-09-14 ("uzun şeyler olmasın"). The reminder stands on his word of
+# 2026-10-04: "hatırlatma geri gelsin faydalı sanırım" <!-- CEO-OK: so13-reminder-restored-2026-10-04 -->.
+# Since 2026-12-19 it is shown once, at the opening: spec-bootstrap.sh reads these lines (it does not run this
+# file), and no prompt hook calls it any more. Briefs take THE HOLDING text from here. The heredoc stays last.
 set -euo pipefail
 
 cat <<'EOF2'

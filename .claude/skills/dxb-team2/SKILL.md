@@ -64,7 +64,7 @@ catalogue `archify-tr.json` beside this door as `meta.translations`) opened in h
 before it goes to him; not a small job. The lead writes it. On an important or complex job a second
 Opus 5.5 writes the same plan from the same brief, so the two complete each other; neither sees the
 other's, by tool, not by promise <!-- CEO-OK: plan-writers-sealed-independent-2026-10-19 -->.
-1. The lead writes the brief once. It opens with the holding reminder — the per-turn line's THE HOLDING text
+1. The lead writes the brief once. It opens with the holding reminder — THE HOLDING text in `.claude/hooks/no-laziness.sh`
    <!-- CEO-OK: holding-reminder-every-turn-and-brief-2026-11-09 --> — and, when the
    job belongs to a business line, that line's mission and vision; then his words verbatim, the scope, the facts measured. On a two-writer job
    it starts the second writer: `tools/scripts/governance/second-plan.sh start <job> <brief> [high|max]` runs

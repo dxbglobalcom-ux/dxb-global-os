@@ -12,7 +12,7 @@ the auditor before it goes to him — the brief and the plan, no model or effort
 auditor runs through `tools/scripts/governance/refuter.sh` with the lead's scratchpad, the transcripts and its memory
 denied (`--deny-read`); it first writes, from the brief alone, the conditions and risks the job carries, then the
 plan's errors and what it lacks. The lead fixes what it found and signs; no second round.
-1. The lead writes the brief once. It opens with the holding reminder — the per-turn line's THE HOLDING text
+1. The lead writes the brief once. It opens with the holding reminder — THE HOLDING text in `.codex/hooks/no-laziness.sh`
    <!-- CEO-OK: holding-reminder-every-turn-and-brief-2026-11-09 --> — and, when the
    job belongs to a business line, that line's mission and vision. In English, give his request including corrections,
    the scope and the measured facts. Identify the exact source by ledger entry or relevant message lines where
