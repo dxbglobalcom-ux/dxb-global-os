@@ -29,6 +29,7 @@
     "foundation/tests/lock/fixtures/fixture-files.ts": "41a0b01345e1e7eb40598ac943cac55ffaa0f80f",
     "foundation/tests/lock/fixtures/fixture-repo.ts": "48081fb165058e1cf9f3442e14bb3d9329bf7aed",
     "foundation/tests/lock/fixtures/one-candidate.ts": "90df462b3a27d1d9787b29da2373192e8be72982",
+    "foundation/tests/lock/imports-as-the-parser-reads-them.test.ts": "0a1ac820c864f9433eb81d1f8eef0137da4c515f",
     "foundation/tests/lock/judge-run.test.ts": "238d7aa5af1e5e394787a5062ce467e50d5a27ad",
     "foundation/tests/lock/judge-structure.test.ts": "bc1f1478ad159bd2bc7cbd4286365a03a88e006a",
     "foundation/tests/lock/lock-anew-refusals.test.ts": "7a53d8d7df6d868662d9d731d79a4088ee00e746",
@@ -36,7 +37,7 @@
     "foundation/tests/lock/lock-baseline.test.ts": "093e4aae23e5c7184bd6c187b9631e35a84c6fbd",
     "foundation/tests/lock/lock-closure.test.ts": "04131e554aa5c8f807b3ed7bd21ebd38dd13c9bb",
     "foundation/tests/lock/lock-command.test.ts": "add1b7f79adf3cf46c06e49b720ec1072fe70f5a",
-    "foundation/tests/lock/pure-texts.test.ts": "f329b6e4fa9cf811acdae9c9870f63924d841ce4",
+    "foundation/tests/lock/pure-texts.test.ts": "90a213a9abb32d9e1a1e5f22a09abd63e5c3100a",
     "foundation/tests/lock/verify-all-whole.test.ts": "eab6d983143c4d7e957f52d56f7165f76a9ec96b",
     "foundation/tests/lock/verify-all.test.ts": "abe0f77eac6e55785d8c0c76547e7e3489454d97",
     "foundation/tests/lock/verify-anew-reading.test.ts": "20d4f22917d611c8fd1bc722ed425f4bb7682ef4",
@@ -64,6 +65,46 @@
     "foundation:verify": "node foundation/lock/src/cli.ts verify"
   },
   "cases": [
+    {
+      "file": "foundation/tests/lock/imports-as-the-parser-reads-them.test.ts",
+      "suite": [
+        "relativeImports finds every relative import TypeScript's parser finds (SPEC §4, §10 item 4)"
+      ],
+      "name": "the judge is seen to read first — a module mocked, one loaded later, one exported, one required",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/imports-as-the-parser-reads-them.test.ts",
+      "suite": [
+        "relativeImports finds every relative import TypeScript's parser finds (SPEC §4, §10 item 4)"
+      ],
+      "name": "the judge is seen to read first — a package and a built-in are not relative",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/imports-as-the-parser-reads-them.test.ts",
+      "suite": [
+        "relativeImports finds every relative import TypeScript's parser finds (SPEC §4, §10 item 4)"
+      ],
+      "name": "the judge is seen to read first — an apostrophe in a comment inside a list over lines",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/imports-as-the-parser-reads-them.test.ts",
+      "suite": [
+        "relativeImports finds every relative import TypeScript's parser finds (SPEC §4, §10 item 4)"
+      ],
+      "name": "the judge is seen to read first — an import in a string and one in a comment are none; the real one is",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/imports-as-the-parser-reads-them.test.ts",
+      "suite": [
+        "relativeImports finds every relative import TypeScript's parser finds (SPEC §4, §10 item 4)"
+      ],
+      "name": "the tree: in every .ts file of foundation/tests/, each relative import the parser finds is found by the search",
+      "count": 1
+    },
     {
       "file": "foundation/tests/lock/judge-run.test.ts",
       "suite": [
@@ -1269,7 +1310,31 @@
       "suite": [
         "relativeImports — the relative specifiers of one source text"
       ],
+      "name": "a backtick in a comment inside a list is reached",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/pure-texts.test.ts",
+      "suite": [
+        "relativeImports — the relative specifiers of one source text"
+      ],
+      "name": "a block comment between from and the path is reached",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/pure-texts.test.ts",
+      "suite": [
+        "relativeImports — the relative specifiers of one source text"
+      ],
       "name": "a built-in is not a relative import",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/pure-texts.test.ts",
+      "suite": [
+        "relativeImports — the relative specifiers of one source text"
+      ],
+      "name": "a comment before the path of an import for its effect is reached",
       "count": 1
     },
     {
@@ -1309,6 +1374,14 @@
       "suite": [
         "relativeImports — the relative specifiers of one source text"
       ],
+      "name": "a line comment between from and the path is reached",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/pure-texts.test.ts",
+      "suite": [
+        "relativeImports — the relative specifiers of one source text"
+      ],
       "name": "a module mocked by its path is reached",
       "count": 1
     },
@@ -1318,6 +1391,14 @@
         "relativeImports — the relative specifiers of one source text"
       ],
       "name": "a module mocked later, in single quotes is reached",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/pure-texts.test.ts",
+      "suite": [
+        "relativeImports — the relative specifiers of one source text"
+      ],
+      "name": "a name spelled as a string is reached",
       "count": 1
     },
     {
@@ -1341,6 +1422,14 @@
       "suite": [
         "relativeImports — the relative specifiers of one source text"
       ],
+      "name": "a semicolon in a comment inside a list is reached",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/pure-texts.test.ts",
+      "suite": [
+        "relativeImports — the relative specifiers of one source text"
+      ],
       "name": "a static import is reached",
       "count": 1
     },
@@ -1357,6 +1446,30 @@
       "suite": [
         "relativeImports — the relative specifiers of one source text"
       ],
+      "name": "an apostrophe in a block comment inside a list is reached",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/pure-texts.test.ts",
+      "suite": [
+        "relativeImports — the relative specifiers of one source text"
+      ],
+      "name": "an apostrophe in a comment inside a list over lines is reached",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/pure-texts.test.ts",
+      "suite": [
+        "relativeImports — the relative specifiers of one source text"
+      ],
+      "name": "an apostrophe in a comment inside an export's list is reached",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/pure-texts.test.ts",
+      "suite": [
+        "relativeImports — the relative specifiers of one source text"
+      ],
       "name": "an export of everything is reached",
       "count": 1
     },
@@ -1366,6 +1479,14 @@
         "relativeImports — the relative specifiers of one source text"
       ],
       "name": "an export of names is reached",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/pure-texts.test.ts",
+      "suite": [
+        "relativeImports — the relative specifiers of one source text"
+      ],
+      "name": "an import after a keyword spelled in a comment on its line is reached",
       "count": 1
     },
     {
@@ -1390,6 +1511,14 @@
         "relativeImports — the relative specifiers of one source text"
       ],
       "name": "every relative specifier of a whole file is found, and nothing else",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/pure-texts.test.ts",
+      "suite": [
+        "relativeImports — the relative specifiers of one source text"
+      ],
+      "name": "imports with no semicolons, after a string is reached",
       "count": 1
     },
     {

@@ -55,6 +55,7 @@
     "foundation/tests/wall/ceilings.test.ts": "ee6ca95eb54130f23dec3a863755b8beb0c8fdf9",
     "foundation/tests/wall/death.test.ts": "5685809335116d7a798b1551110e550f33d61f0c",
     "foundation/tests/wall/end.test.ts": "056d9effb7c46838734d9b0e461e4139d50e3127",
+    "foundation/tests/wall/failed-opening.test.ts": "c8452a33a1ea93d06ed3e0d3f3864effbf8e8c6e",
     "foundation/tests/wall/files.test.ts": "0fa2e009c19534a28e44d24a54f0d672199132c3",
     "foundation/tests/wall/fixtures/allocation.py": "58c4f065adb8c9ecff741bd5f15481f7487ac486",
     "foundation/tests/wall/fixtures/contract.ts": "fff17fd63d46199bdb0899d7bc4d43ea002cf84a",
@@ -314,6 +315,24 @@
       "file": "foundation/tests/wall/end.test.ts",
       "suite": [],
       "name": "E End — two",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/failed-opening.test.ts",
+      "suite": [],
+      "name": "A A box not seen gone by the drain of a refused opening makes it wall.still_alive",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/failed-opening.test.ts",
+      "suite": [],
+      "name": "A A refused opening whose box is gone keeps its first refusal unchanged",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/failed-opening.test.ts",
+      "suite": [],
+      "name": "A After a failed drain and a failed removal the next removal is still done",
       "count": 1
     },
     {

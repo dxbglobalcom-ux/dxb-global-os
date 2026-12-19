@@ -25,6 +25,26 @@ describe("relativeImports — the relative specifiers of one source text", () =>
     expect(reached(source)).toEqual(expected);
   });
 
+  // An import whose own text holds what ends a plain search — a quote, a semicolon or a backtick in a comment inside
+  // its list, a comment between `from` and the path, a name spelled as a string. The first is the one the reading of
+  // the foundation's comments found (2026-12-19): a helper reached only so would not have been protected.
+  it.each([
+    ["an apostrophe in a comment inside a list over lines", 'import {\n a, // the helper\'s own\n b,\n} from "./apos";', ["./apos"]],
+    ["an apostrophe in a block comment inside a list", 'import { a /* it\'s */ } from "./block.ts";', ["./block.ts"]],
+    ["a semicolon in a comment inside a list", 'import {\n  a, // one; two\n} from "./semicolon.ts";', ["./semicolon.ts"]],
+    ["a backtick in a comment inside a list", 'import {\n  a, // `code`\n} from "./backtick.ts";', ["./backtick.ts"]],
+    ["a block comment between from and the path", 'import { a } from /* it\'s */ "./after-from.ts";', ["./after-from.ts"]],
+    ["a line comment between from and the path", 'import { a } from // the next line\n  "./next-line.ts";', ["./next-line.ts"]],
+    ["a comment before the path of an import for its effect", 'import /* for its effect */ "./effect.ts";', ["./effect.ts"]],
+    ["an apostrophe in a comment inside an export's list", 'export {\n  a, // it\'s\n} from "./export-apos.ts";', ["./export-apos.ts"]],
+    ["a name spelled as a string", 'import { "a-b" as ab } from "./string-name.ts";', ["./string-name.ts"]],
+    // Every keyword is looked at on its own: one spelled in a comment does not carry the search past the real import.
+    ["an import after a keyword spelled in a comment on its line", '/* export \'a */ import { b, // c\' from "./in-the-comment.ts"\n} from "./real.ts";', ["./in-the-comment.ts", "./real.ts"]],
+    ["imports with no semicolons, after a string", 'export const x = "a"\nimport "./side.ts"\nimport c from "./c.ts"', ["./c.ts", "./side.ts"]],
+  ])("%s is reached", (_what, source, expected) => {
+    expect(reached(source)).toEqual(expected);
+  });
+
   it.each([
     ["a package", 'import { it } from "vitest";'],
     ["a scoped package — the code under test", 'import { decide } from "@dxb-foundation/bench";'],
