@@ -4995,5 +4995,19 @@
     "conditions": "One master retains judgement. Preserve the earlier quality findings and handle conflicting, overlapping or unsafe advice explicitly. The scope covers the 53 and 66 top-level skills on the two shelves. These are source entries, not a count of distinct books. No activation of live services or campaigns, tracking, outbound communication, customer access, spending, launch or change to foundation ownership. No acceptance of the delivered library.",
     "source": "Astra conversation 01a286be-f9c0-7931-a37b-1c55cda1512f on 18 December 2026. His question about the existing marketing and book-based skills at 2945, the collection explanation at 3008 and his direct assignment at 3017. See also the 9 December library decisions and B41 A18.",
     "where": "board/rows/B41.md, board/rows/B84.md, board/rows/B83.md and library/expert-library/collection/"
+  },
+  "notes-and-rules-pruned-guards-thought-through-proposing-auditor-2026-12-19": {
+    "date": "2026-12-19",
+    "what": "His yes to two proposals drawn from the video RN2HexCx3dk and its author's auditor skill. (1) The sessions' notes and written rules are gone through one by one: a mistake that keeps recurring becomes a guard in code, what is knowledge stays, what is no longer needed is deleted. (2) A standing auditor is set up that only proposes: it reads new findings, compares them with our order and brings what to drop, what to turn into a guard and what is worth trying on our own work.",
+    "verbatim": "kilidini kurduğumuz kuralı çok iyi bir kural olması lazım yani. Yanlış bir kural koyarsak bir sonraki her şeyi böyle mahveder yani. O yüzden kural çok iyi düşünmek lazım. Bunu da x-haylı düşünmen lazım yani. Ve dediğin gibi notlar tekelden geçsin. Tekrar eden hata kilide dönsün. Bilgi olan kalsın, gereği kalmayan silinsin. Evet. … Üçüncü konu denetçi. Tamam, önerini kabul ediyorum. … Notlarım ve kuralların budaması, denetçileri de başlasın.",
+    "conditions": "The rule behind a guard is thought through at xhigh before the guard is built: a wrong rule made into a guard harms everything after it. The list of what is to be deleted comes to him before anything is deleted. The approval gate, the hard boundaries and his decisions are outside the pruning. The auditor changes nothing itself. What the auditor keeps current (his question: the coding tools and whatever else needs it) is settled in its design. Nothing here is accepted work.",
+    "where": "board/rows/B41.md"
+  },
+  "a-master-presents-aloud-on-his-word-2026-12-19": {
+    "date": "2026-12-19",
+    "what": "His wish: every master can talk with him by microphone as Hamza does, at the meeting table when he calls them; and when he says 'present this to me' a master prepares the presentation at once and gives it aloud like a person, pointing at what it explains.",
+    "verbatim": "Bir de ben sunum istiyorum yani. Mesela yani her usta mikrofonla benimle konuşabilmeli, Hamza gibi. Çağırdığımda onlarla toplantı masamız olacak zaten. Toplantı yapabilmeliyim. Ve şu konuda bana sunum yap dediğim zaman sunumu hemen hazırlayıp sunum yapabilmeli yani. Ve böyle bir şey yani nasıl ki hani böyle bir çubukla orayı anlatmalı falan filan böyle. Güzelce. Yani gerçek bir insan gibi sunum hani bana olayı anlatırken. Konuşarak.",
+    "conditions": "A wish written beside the meeting room; nothing is planned or built by this entry.",
+    "where": "ceo/00-CEO-WISHES.md section 6"
   }
 }

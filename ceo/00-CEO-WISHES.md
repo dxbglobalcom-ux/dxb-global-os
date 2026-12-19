@@ -116,6 +116,7 @@ He can see, inspect, change and control each of these from one system. — "tek 
 - Before anything is dispatched, he can talk and plan with Hamza in a voice-and-text chat that has a plan mode. A greeting never becomes work. The chat carries context, history, actions, status, approvals and evidence.
 - Saying 'connect me to this job's master' puts him in touch with the master of an open job; everything else goes to Hamza.
 - There is a meeting room: Hamza in the centre and the masters around him, each an expert in its field. His command overrides Hamza's moderation, only one AI voice speaks at a time, and his interruption stops the speaker.
+- Every master can talk with him by microphone as Hamza does. When he says 'present this to me', a master prepares the presentation at once and gives it aloud like a person, pointing at what it explains. <!-- CEO-OK: a-master-presents-aloud-on-his-word-2026-12-19 -->
 
 ## 7. Employees, masters and offices
 
