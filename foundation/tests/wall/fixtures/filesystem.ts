@@ -32,6 +32,18 @@ export function intercept(methods: string[], change: (path: string, value: unkno
   syncBuiltinESMExports();
 }
 
+// Refuse a synchronous call before the OS is asked: what it was to change still stands.
+export function refuse(method: string, why: (path: string) => Error | undefined) {
+  Reflect.set(fs, method + "Sync", new Proxy(Reflect.get(fs, method + "Sync"), {
+    apply(fn, receiver, args) {
+      const error = why(String(args[0]));
+      if (error) throw error;
+      return Reflect.apply(fn, receiver, args);
+    },
+  }));
+  syncBuiltinESMExports();
+}
+
 export function freeSpace(bytes: number) {
   let measured = false;
   intercept(["statfs"], (_path, result) => {

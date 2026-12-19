@@ -38,11 +38,57 @@ describe("relativeImports — the relative specifiers of one source text", () =>
     ["a comment before the path of an import for its effect", 'import /* for its effect */ "./effect.ts";', ["./effect.ts"]],
     ["an apostrophe in a comment inside an export's list", 'export {\n  a, // it\'s\n} from "./export-apos.ts";', ["./export-apos.ts"]],
     ["a name spelled as a string", 'import { "a-b" as ab } from "./string-name.ts";', ["./string-name.ts"]],
-    // Every keyword is looked at on its own: one spelled in a comment does not carry the search past the real import.
-    ["an import after a keyword spelled in a comment on its line", '/* export \'a */ import { b, // c\' from "./in-the-comment.ts"\n} from "./real.ts";', ["./in-the-comment.ts", "./real.ts"]],
+    // A keyword spelled in a comment starts no statement (2026-12-19): the real import after it is read, and the path
+    // spelled in the line comment inside its list is none.
+    ["an import after a keyword spelled in a comment on its line", '/* export \'a */ import { b, // c\' from "./in-the-comment.ts"\n} from "./real.ts";', ["./real.ts"]],
     ["imports with no semicolons, after a string", 'export const x = "a"\nimport "./side.ts"\nimport c from "./c.ts"', ["./c.ts", "./side.ts"]],
   ])("%s is reached", (_what, source, expected) => {
     expect(reached(source)).toEqual(expected);
+  });
+
+  // What the three blind readings of 2026-12-19 found missed, each as they gave it, and what stands beside them: a
+  // statement is read from its keyword, standing in code, to its own specifier — a string read with its escapes and
+  // its line continuations, whatever its line ends are, and a template string with the code inside it.
+  it.each([
+    ["a name spelled as a string continued over a line", 'import { "fo\\\no" as foo } from "./helper.ts";', ["./helper.ts"]],
+    ["a name spelled as a string that holds an escaped quote", 'import { "a\\"b" as ab } from "./escaped.ts";', ["./escaped.ts"]],
+    ["a comment before a path that holds an apostrophe", 'import /* shared fixture */ "./owner\'s-helper.ts";', ["./owner's-helper.ts"]],
+    ["an import for its effect with a comment and no semicolon, before another import", 'import /* for its effect */ "./effect.ts"\nimport c from "./c.ts"', ["./c.ts", "./effect.ts"]],
+    [
+      "imports whose lines end in CRLF",
+      'import {\r\n  a, // the helper\'s own\r\n} from "./crlf.ts";\r\nimport /* for its effect */ "./crlf-effect.ts"\r\nimport { "x\\\r\ny" as xy } from "./crlf-name.ts";\r\n',
+      ["./crlf-effect.ts", "./crlf-name.ts", "./crlf.ts"],
+    ],
+    [
+      "imports after a template string that holds a quote and code with a template string and a bracket of its own",
+      'const said = `it\'s ${names.map((n) => `${n}"`).join("}")} here`\nimport /* for its effect */ "./after-template.ts"\nimport c from "./c.ts"',
+      ["./after-template.ts", "./c.ts"],
+    ],
+    // SPEC §4, 2026-12-19: the plain search is kept, and it reads no string — what it found in one before, it finds.
+    ["an import spelled plainly inside a template string — found, though it is none", 'const text = `import x from "./in-template.ts";`;', ["./in-template.ts"]],
+  ])("%s is reached", (_what, source, expected) => {
+    expect(reached(source)).toEqual(expected);
+  });
+
+  // Found wrongly until 2026-12-19, so that a lock was refused or a file protected for no reason: a keyword that
+  // stands in a string, a `from` that belongs to no import, a statement with a comment spelled inside a string.
+  it.each([
+    ["an empty export, then a variable named from and a string", 'export {}\nlet from /* note */\n"../../manual.txt";'],
+    ["a keyword spelled inside a string, before a string that holds from and a path", 'it("can export", () => expect(run("copy from \'../../x.ts\'")).toBe(false));'],
+    ["an import with a comment before its path, spelled inside a template string", 'const text = `import /* note */ "./in-template-comment.ts"`;'],
+    ["an import with a quote in a comment in its list, spelled inside a string","const text = 'import { a /* a \"note\" */ } from \"./in-string-comment.ts\"';"],
+  ])("%s reaches nothing", (_what, source) => {
+    expect(reached(source)).toEqual([]);
+  });
+
+  // Each keyword's statement is read once and no further, so the time grows with the text and not with its square. On
+  // 2026-12-19 the search before this one took 13 s for the first text and 54 s for the second, this one 17 ms and
+  // 38 ms; the bound is 2 s.
+  it.each([[20_000], [40_000]])("%i lines of exports without a semicolon are read in under two seconds", (lines) => {
+    const source = Array.from({ length: lines }, (_, n) => `export const item${n} = "value"`).join("\n");
+    const started = performance.now();
+    expect(reached(source)).toEqual([]);
+    expect(performance.now() - started).toBeLessThan(2_000);
   });
 
   it.each([

@@ -28,7 +28,7 @@
     "foundation/tests/wall/barriers.test.ts": "f3795cdf3600907dcc613ec444ca738dc000405c",
     "foundation/tests/wall/cases/allocation.ts": "d9ea0398ca9765fc9e6d5fb87adc87c649b444c4",
     "foundation/tests/wall/cases/ceilings.ts": "5d24a933e368d7681763078c869eca6e91bcf929",
-    "foundation/tests/wall/cases/clearing.ts": "fa02a6900c975c6f543b73f12bfa0f2fdbfcf16f",
+    "foundation/tests/wall/cases/clearing.ts": "b029557a60b7a9770f4f5c1dac883391493d17ca",
     "foundation/tests/wall/cases/closed.ts": "818b5fcf7146fc7bcd5a4ef6b62f56289831990e",
     "foundation/tests/wall/cases/death.ts": "03084157cd2d7110458d3d83281ac8e0082c5d1d",
     "foundation/tests/wall/cases/descriptors.ts": "293b6d002facfca4ac386d80a84eef2184bb2bbf",
@@ -55,12 +55,12 @@
     "foundation/tests/wall/ceilings.test.ts": "ee6ca95eb54130f23dec3a863755b8beb0c8fdf9",
     "foundation/tests/wall/death.test.ts": "5685809335116d7a798b1551110e550f33d61f0c",
     "foundation/tests/wall/end.test.ts": "056d9effb7c46838734d9b0e461e4139d50e3127",
-    "foundation/tests/wall/failed-opening.test.ts": "c8452a33a1ea93d06ed3e0d3f3864effbf8e8c6e",
+    "foundation/tests/wall/failed-opening.test.ts": "6db1a83395e8b89b8c5411da71aea6c5c02c018d",
     "foundation/tests/wall/files.test.ts": "0fa2e009c19534a28e44d24a54f0d672199132c3",
     "foundation/tests/wall/fixtures/allocation.py": "58c4f065adb8c9ecff741bd5f15481f7487ac486",
     "foundation/tests/wall/fixtures/contract.ts": "fff17fd63d46199bdb0899d7bc4d43ea002cf84a",
     "foundation/tests/wall/fixtures/conversation.ts": "810ec334cdccd5402dce030c434b654e68978ec9",
-    "foundation/tests/wall/fixtures/filesystem.ts": "7d11830429a56eafda41ecb02a3dcb8b221f89a4",
+    "foundation/tests/wall/fixtures/filesystem.ts": "0ece0641b2014ceed1ab6ff7ed06495f7cefef4c",
     "foundation/tests/wall/fixtures/hidden.py": "41fb184faaaccfc8c9d64e358f4a748e2a5ff1c0",
     "foundation/tests/wall/fixtures/installed.ts": "9f5fe297e6a9fc4add6d887df1035b11a0295bd1",
     "foundation/tests/wall/fixtures/limits.ts": "f11a4b07f6f66b504a9c917679ee4c3727194a13",
@@ -83,7 +83,7 @@
     "foundation/tests/wall/fixtures/upstream.ts": "06e3667dd9d92108ab70f10d1c817e0a2c84e1ca",
     "foundation/tests/wall/hands.test.ts": "cf57677f61ec5e3a8672c762aa546bba03427fe2",
     "foundation/tests/wall/head.test.ts": "f1ace9336b47fb1da3225483ee521178fc8e0faa",
-    "foundation/tests/wall/opening.test.ts": "18e3394547fee47ca6e8d627b8c183e5e6973fc1",
+    "foundation/tests/wall/opening.test.ts": "fbd7315f91ed743d4388137159b018cd606a7b5d",
     "foundation/tests/wall/options.test.ts": "e16a6ddfb418835936a66153c1c9504b41436194",
     "foundation/tests/wall/replies.test.ts": "43247a7815a461396039fc3b20e7e8d159340fbf",
     "foundation/tests/wall/road.test.ts": "ca7c2ca2f49015cb3382ae25c37ee53044d9d372",
@@ -326,13 +326,43 @@
     {
       "file": "foundation/tests/wall/failed-opening.test.ts",
       "suite": [],
+      "name": "A A box not seen gone outranks a folder left, and wall.still_alive names the folder",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/failed-opening.test.ts",
+      "suite": [],
+      "name": "A A folder and a place both left are named in that order",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/failed-opening.test.ts",
+      "suite": [],
+      "name": "A A folder whose removal fails is left and said by wall.not_cleared, its path stays taken",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/failed-opening.test.ts",
+      "suite": [],
       "name": "A A refused opening whose box is gone keeps its first refusal unchanged",
       "count": 1
     },
     {
       "file": "foundation/tests/wall/failed-opening.test.ts",
       "suite": [],
-      "name": "A After a failed drain and a failed removal the next removal is still done",
+      "name": "A A wall without a folder whose box is not seen gone is refused wall.still_alive",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/failed-opening.test.ts",
+      "suite": [],
+      "name": "A The wall's own place whose removal fails is said by wall.not_cleared, the path opens again",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/wall/failed-opening.test.ts",
+      "suite": [],
+      "name": "A wall.still_alive over wall.not_started holds no part of a sign-in the launch said",
       "count": 1
     },
     {
@@ -458,7 +488,7 @@
     {
       "file": "foundation/tests/wall/opening.test.ts",
       "suite": [],
-      "name": "A One failed clearing step preserves the first refusal and the other removals",
+      "name": "A One failed clearing step is said before the first refusal, and the other removals are still done",
       "count": 1
     },
     {

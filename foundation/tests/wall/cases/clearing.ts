@@ -33,8 +33,9 @@ observe((launch, room) => {
   launch.args = [launch.file, "-c", 'printf %s "$1" >&2; exit 23', "launch", launchText];
 });
 try {
-  const message = await bounded("original launch refusal during clearing", refused("not_started", () => openWall(ask)));
+  const message = await bounded("original launch refusal during clearing", refused("not_cleared", () => openWall(ask)));
   assert(injected, "first directory removal never reported EIO");
+  assert(/^wall\.not_cleared (?:folder|place) wall\.not_started /.test(message), "the failed removal is not said: " + message);
   assert(message.endsWith(launchText.slice(-300)), "lost launch cause: " + message);
   assert(!existsSync(folder), "part folder left after clearing " + injected);
   for (const path of temporary) {

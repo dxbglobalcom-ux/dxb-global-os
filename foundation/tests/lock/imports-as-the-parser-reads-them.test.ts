@@ -7,8 +7,8 @@ import { relativeImports } from "@dxb-foundation/lock";
 
 // SPEC §4 and §10 item 4: what a lock protects is never less than what the tests reach. The lock searches the text
 // (§1: Node's built-ins only, no dependency at run time); TypeScript's parser, here in the tests alone, is the judge
-// of what a source imports. The search may find more — an import spelled in a comment or a string — never less. The
-// judge is seen to read first, on texts spelled here; then every .ts file of the tests' tree is read by both.
+// of what a source imports. The search may find more — an import spelled in a comment or a string — never less. Texts
+// spelled here are read by both first, each with what the judge must read in it; then every .ts file of the tests' tree.
 
 /** `foundation/tests/`, found from this file's place: the tree being run — under the lock's judge, its copy of it. */
 const TESTS = fileURLToPath(new URL("../", import.meta.url));
@@ -57,10 +57,21 @@ describe("relativeImports finds every relative import TypeScript's parser finds 
       'const said = \'import { a } from "./in-a-string.ts";\';\n// import { b } from "./in-a-comment.ts";\nimport { c } from "./c.ts";',
       ["./c.ts"],
     ],
-    ["a module mocked, one loaded later, one exported, one required", 'vi.mock("./m.ts");\nconst d = await import("./d.ts");\nexport * from "./e.ts";\nimport f = require("./f.ts");', ["./d.ts", "./e.ts", "./f.ts", "./m.ts"]],
+    ["a module mocked, one loaded later, one exported", 'vi.mock("./m.ts");\nconst d = await import("./d.ts");\nexport * from "./e.ts";', ["./d.ts", "./e.ts", "./m.ts"]],
     ["a package and a built-in are not relative", 'import { it } from "vitest";\nimport { readFileSync } from "node:fs";', []],
-  ])("the judge is seen to read first — %s", (_what, source, expected) => {
+    // The three the blind readings of 2026-12-19 found missed.
+    ["a name spelled as a string continued over a line", 'import { "fo\\\no" as foo } from "./helper.ts";', ["./helper.ts"]],
+    ["a comment before a path that holds an apostrophe", 'import /* shared fixture */ "./owner\'s-helper.ts";', ["./owner's-helper.ts"]],
+    ["an import for its effect with a comment and no semicolon, before another import", 'import /* for its effect */ "./effect.ts"\nimport c from "./c.ts"', ["./c.ts", "./effect.ts"]],
+  ])("the judge reads what is spelled here, and the search finds each of them — %s", (_what, source, expected) => {
     expect(asTheParserReadsIt(source)).toEqual(expected);
+    expect(relativeImports(source)).toEqual(expect.arrayContaining(expected));
+  });
+
+  // SPEC §10, the limits of 2026-12-19: the search does not find this one. The judge does, so the tree case below is
+  // red on the first file of the tests that spells it.
+  it("the judge reads a module required by an import", () => {
+    expect(asTheParserReadsIt('import f = require("./f.ts");')).toEqual(["./f.ts"]);
   });
 
   it("the tree: in every .ts file of foundation/tests/, each relative import the parser finds is found by the search", () => {
