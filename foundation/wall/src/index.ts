@@ -105,18 +105,22 @@ export async function openWall(input: Ask): Promise<Wall> {
       },
     };
   } catch (error) {
-    // Keep the original refusal even if a cleanup step fails.
+    const first = error instanceof WallRefused ? error
+      : new WallRefused("not_started", [Buffer.from(diagnosis(error)).subarray(-300).toString()]);
+    // Every step is tried, also after one fails; a failed removal leaves the refusal as it is.
+    // A drain that does not see every box gone keeps the folder's path reserved in this process,
+    // and the refusal becomes wall.still_alive with the first refusal's message after it.
+    let alive = false;
     const clear = [
       () => closeRoad?.(),
-      () => group.drain(),
+      () => group.drain().catch(() => { alive = true; }),
       () => { if (temp) rmSync(temp, { recursive: true, force: true }); },
       () => { if (release && folder) rmSync(folder, { recursive: true, force: true }); },
-      () => release?.(),
+      () => { if (!alive) release?.(); },
     ];
     for (const step of clear) {
-      try { await step(); } catch { /* Still try the remaining steps. */ }
+      try { await step(); } catch { /* The next step is still tried. */ }
     }
-    if (error instanceof WallRefused) throw error;
-    throw new WallRefused("not_started", [Buffer.from(diagnosis(error)).subarray(-300).toString()]);
+    throw alive ? new WallRefused("still_alive", [first.message]) : first;
   }
 }
