@@ -2,9 +2,25 @@
 // what a lock protects beside the files it was pointed at. Pure — a text goes in.
 import { posix } from "node:path";
 
-// `import … from "x"`, `export … from "x"` and `import "x"`. Between the keyword
-// and the specifier stands no quote and no semicolon: one statement at most.
+// `import … from "x"`, `export … from "x"` and `import "x"`, searched two ways.
+// As one run of text: between the keyword and the specifier stands no quote and
+// no semicolon — one statement at most.
 const STATIC_IMPORT = /\b(?:import|export)\b(?:[^"'`;]*?\bfrom)?\s*(["'])([^"'`\n]+)\1/g;
+// Reading what a statement may hold that ends the run above: a comment — which may
+// hold a quote, a semicolon or a backtick — in its list or before its specifier, and
+// a name in its list spelled as a string. Each part is matched one way only, so a
+// failed search turns back in steps, never by trying every split. The keyword alone
+// is taken and the rest is looked ahead at: every keyword is read on its own, and no
+// match runs on past the next one.
+const LINE_COMMENT = /\/\/[^\n\r\u2028\u2029]*(?![^\n\r\u2028\u2029])/.source;
+const BLOCK_COMMENT = /\/\*(?:[^*]|\*(?!\/))*\*\//.source;
+const A_STRING = /"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'/.source;
+const IN_A_STATEMENT = `(?:[^"'\`;/]|${LINE_COMMENT}|${BLOCK_COMMENT}|${A_STRING})`;
+const BEFORE_A_SPECIFIER = `(?:\\s|${LINE_COMMENT}|${BLOCK_COMMENT})*`;
+const STATIC_IMPORT_WITH_COMMENTS = new RegExp(
+  `\\b(?:import|export)\\b(?=(?:${IN_A_STATEMENT}*?\\bfrom)?${BEFORE_A_SPECIFIER}(["'])([^"'\`\\n]+)\\1)`,
+  "g",
+);
 // `import("x")`, `vi.mock("x")` and `vi.doMock("x")`: a literal first between the brackets — comments may stand before it.
 const LOADED_BY_A_CALL = /\b(?:import|vi\s*\.\s*(?:mock|doMock))\s*\((?:\s|\/\*[\s\S]*?\*\/|\/\/[^\n]*\n)*(["'`])([^"'`$\n]+)\1/g;
 // `new URL("x", import.meta.url)`: a file named by its place beside the source, and loaded by no import.
@@ -20,14 +36,21 @@ const isRelativeToAUrl = (specifier: string): boolean => !/^(?:\/|[A-Za-z][A-Za-
 const specifiersOf = (source: string, spelling: RegExp): string[] => [...source.matchAll(spelling)].map((match) => match[2] ?? "");
 
 /**
- * Pure. The relative specifiers of one source text (static import, export-from,
- * import("literal"), vi.mock("literal"), vi.doMock("literal")). The text is
- * searched, not parsed: an import spelled inside a comment or a string is found
- * too — a path too many is protected, never one too few. A bare specifier is
- * the code under test or the platform, and is not here.
+ * Pure. The relative specifiers of one source text: static import, export-from
+ * and import for its effect — whatever a comment in the statement holds, and a
+ * name in its list spelled as a string — and a literal given to import(…),
+ * vi.mock(…) or vi.doMock(…). What either static search finds is kept. The text
+ * is searched, not parsed: an import spelled inside a comment or a string is
+ * found too, and its path is protected beside the real ones. A path not spelled
+ * as a literal is not found. A bare specifier is the code under test or the
+ * platform, and is not here.
  */
 export function relativeImports(source: string): string[] {
-  const specifiers = [...specifiersOf(source, STATIC_IMPORT), ...specifiersOf(source, LOADED_BY_A_CALL)];
+  const specifiers = [
+    ...specifiersOf(source, STATIC_IMPORT),
+    ...specifiersOf(source, STATIC_IMPORT_WITH_COMMENTS),
+    ...specifiersOf(source, LOADED_BY_A_CALL),
+  ];
   return [...new Set(specifiers.filter(isRelative))];
 }
 
