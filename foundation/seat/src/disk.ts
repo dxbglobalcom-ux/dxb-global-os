@@ -58,7 +58,8 @@ export function lookAtTheDisk(home: string, names: readonly string[]): DiskLook 
 
 /**
  * `~/.claude.json`, by the walk's rule: a file that does not stand holds no name; one that stands and could not be
- * read — its mode, a directory in its place, the disk — is `unread`, never taken for one that holds none.
+ * read — its mode, a directory in its place, the disk — is `unread`, never taken for one that holds none. A file
+ * gone between its time and its reading does not stand at the reading: it is answered as a file absent from the start.
  */
 function lookAtClaudeJson(path: string, names: readonly string[]): Pick<DiskLook, "claudeJsonModified" | "claudeJsonNamesIt"> {
   let modified: string;
@@ -71,8 +72,7 @@ function lookAtClaudeJson(path: string, names: readonly string[]): Pick<DiskLook
   try {
     text = readFileSync(path, "utf8");
   } catch (error) {
-    // Gone between the two readings, it holds no name; standing, what it holds was not read.
-    return { claudeJsonModified: modified, claudeJsonNamesIt: notStanding(error) ? 0 : "unread" };
+    return notStanding(error) ? { claudeJsonModified: "absent", claudeJsonNamesIt: 0 } : { claudeJsonModified: modified, claudeJsonNamesIt: "unread" };
   }
   return { claudeJsonModified: modified, claudeJsonNamesIt: names.reduce((count, name) => count + text.split(name).length - 1, 0) };
 }

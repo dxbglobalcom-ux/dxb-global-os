@@ -136,6 +136,10 @@ sum over that turn's assistant messages counted once per id; turn 2's `modelUsag
 
 **The disk.** Before and after each session: `~/.claude.json`'s modification time, and the names (never the
 contents) of files under `~/.claude/` whose path holds the trial directory's own name.
+*(the lead, 2026-12-19)* `claude_json_modified` is `absent` when the file does not stand — at the first look, or gone
+before it was read — and its count then 0; a time with a count when it was read; a time with `unread` when it stands
+and its reading failed; `unread` for both when even its time could not be looked at. The look's test stands beside the
+package and is run with `pnpm -s exec vitest run --root foundation/seat tests/disk.test.ts`.
 
 ## 5. The receipt **[choice]**
 

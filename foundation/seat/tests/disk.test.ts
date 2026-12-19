@@ -1,11 +1,27 @@
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it, vi } from "vitest";
 // The seat is tried live and has no package link in the tests (piece 12 holds no locked test): its pure disk look is
 // reached by its path.
 import { diskFinding, lookAtTheDisk } from "../src/disk.ts";
 import type { DiskLook } from "../src/disk.ts";
+
+// The look's second reading, planted: what the next read of `.claude.json` meets in place of the real one. Every
+// other call reaches the real file system.
+const planted = vi.hoisted(() => ({ nextRead: undefined as ((path: string) => void) | undefined }));
+vi.mock("node:fs", async (importOriginal) => {
+  const real = await importOriginal<typeof import("node:fs")>();
+  const readFileSync = ((path: string, ...rest: unknown[]) => {
+    const before = planted.nextRead;
+    if (before !== undefined && path.endsWith(".claude.json")) {
+      planted.nextRead = undefined;
+      before(path);
+    }
+    return (real.readFileSync as (...args: unknown[]) => unknown)(path, ...rest);
+  }) as typeof real.readFileSync;
+  return { ...real, readFileSync };
+});
 
 // Piece 12's SPEC §4, "The disk", and §5: a finding the run could not settle is never guessed. `~/.claude.json` is
 // looked at for its modification time and for how often it holds a session's own names. A file that does not stand
@@ -72,6 +88,23 @@ describe("lookAtTheDisk — ~/.claude.json: absent, read, or unread (piece 12's 
     mkdirSync(place);
     utimesSync(place, WHEN, WHEN);
     expect(lookAtTheDisk(home, NAMES)).toEqual({ claudeJsonModified: WHEN.toISOString(), claudeJsonNamesIt: "unread", underClaude: [], unreadable: 0 });
+  });
+
+  it("a file gone between its time and its reading: absent and no name — never a time beside a count never read", () => {
+    const { home, file } = aHomeWith(HOLDING_TWO);
+    planted.nextRead = () => rmSync(file);
+    expect(lookAtTheDisk(home, NAMES)).toEqual({ claudeJsonModified: "absent", claudeJsonNamesIt: 0, underClaude: [], unreadable: 0 });
+  });
+
+  it("a file that stands and whose reading fails on the disk (EIO): its time, and its names unread — never 0", () => {
+    const { home } = aHomeWith(HOLDING_TWO);
+    planted.nextRead = (path) => {
+      throw Object.assign(new Error(`EIO: i/o error, open '${path}'`), { code: "EIO" });
+    };
+    const look = lookAtTheDisk(home, NAMES);
+    expect(look).toEqual({ claudeJsonModified: WHEN.toISOString(), claudeJsonNamesIt: "unread", underClaude: [], unreadable: 0 });
+    expect(diskFinding([look, aLook(0)]).details).toBe("under=~/.claude/ unreadable=0 claude_json_names_a_trial_session=unread");
+    expect(diskFinding([look, aLook(2)]).details).toBe("under=~/.claude/ unreadable=0 claude_json_names_a_trial_session=2+unread");
   });
 
   it("a home that may not be searched: the file's time and names unread, and ~/.claude/ counted as not listed", () => {
