@@ -1,0 +1,16 @@
+# Independent link review · 19 December 2026
+
+The CEO requested a trial of evidence without preliminary scores, with one independent decision on each link he selects. Claude and Codex can share a batch. The [source instructions](../../../.claude/skills/dxb-watch-links/SKILL.md) and [Codex copy](../../../.agents/skills/dxb-watch-links/SKILL.md) carry the same responsibilities. The [reader](../../../.claude/skills/dxb-watch-links/reader.md) preserves the method, source locations, conflicting observations and gaps. The lead checks both the question and its proposed use against current holding and construction records before giving the decision.
+
+## Trial and checks
+
+- Before c5ad5cb6, running `~/.venvs/xlsx/bin/python -B tools/tests/studio/watch-links-evidence.test.py` against both entry points yielded 62 failing subtests across five test methods. After the change all five passed. The cases include reader ratings, changed facts, missing lead judgements, real zeroes, unread links and appending to a temporary copy.
+- `pnpm -s tools:test studio/watch-links-frames` passed one test. `pnpm -s verify:ledger` and `tools/scripts/governance/sync-codex-mirror.sh --check` passed.
+- A fresh Opus 5.5 reader at high received the [original talk](https://www.youtube.com/watch?v=O_zcc6Xl12g), as a timed transcript and eight selected frames. It returned seven factual fields, detailed notes and a partial-visual-coverage warning, without a score or proposed action. At 15:05 the slide shows ten improved and five worse measures. The lead checked the slide and supplied a separate decision. Both clients' `xlsx.py` exports were reopened with openpyxl. Scores 2, 3, 0 and 2, the decision and the original evidence and coverage text matched.
+- All trial files were temporary. Neither the master workbook nor the CEO's copy was edited. This is a new-job format. Past review folders with reader scores are historical records. The lead had prior knowledge of the talk. This checks separation of outputs, not the size of any effect on judgement, cost or quota.
+
+## Independent review and correction
+
+[Opus review](opus-audit.md) of c5ad5cb6, before corrections. The lead retained Fable by default and Astra when assigned. The CEO clarified that the lead reads the full spoken explanation and can assign additional evidence checks. The reader need not retell it. A lead taking back a source must complete the original evidence first. Standalone questions are answered directly. No separate review system was added.
+
+The appended tab now also carries location, owner, approval, cost/risk and order. The exporter checks notes and decisions, shows partial scores in amber and preserves the 22 existing columns. The additional test failed before correction. The same Python command now reports seven passing tests. Both real-source trial exports passed again. The generated mirror check and ledger check passed. The previous workbook has not been migrated or modified. Rich text loading is enabled, but preservation of every possible workbook feature is unproven. The trial shared local files only. No live WhatsApp collection or real workbook delivery was tested. The first regular batch remains for CEO review.

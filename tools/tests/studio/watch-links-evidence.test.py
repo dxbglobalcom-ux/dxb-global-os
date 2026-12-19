@@ -32,6 +32,9 @@ class EvidenceTest(unittest.TestCase):
         self.job = Path(tmp.name)
         self.out = self.job / "book.xlsx"
         (self.job / "rows").mkdir()
+        (self.job / "notes").mkdir()
+        for key in ("1", "2"):
+            (self.job / "notes" / f"{key}.md").write_text("Source details", encoding="utf-8")
         (self.job / "items.tsv").write_text(
             "id\tdate\tlinks\tceo_note\n1\t12-01\thttps://example.invalid/a\tCheck\n"
             "2\t12-02\thttps://example.invalid/b\t\n", encoding="utf-8")
@@ -65,7 +68,7 @@ class EvidenceTest(unittest.TestCase):
                         self.assertEqual(wb.sheetnames, ["Özet", "Plan", "Öncelikli", "Tüm linkler"])
                         self.assertEqual(wb["Plan"]["D2"].value, LEAD["plan"])
                         self.assertEqual(wb["Öncelikli"].max_row, 2)
-                    header, read, unread = wb.worksheets[-1].values
+                    header, read, unread = (row[:22] for row in wb.worksheets[-1].values)
                     self.assertEqual(header, HEAD)
                     self.assertEqual(read, ("1", "12-01", "Demo", "A chart.", "araç", 1, "Fit", 2,
                                             "Automation", 0, "No sales", 3, "Current job", "No", "B1",
@@ -84,6 +87,37 @@ class EvidenceTest(unittest.TestCase):
                     self.assertEqual(self.out.read_bytes(), self.original)
                 else:
                     self.assertFalse(self.out.exists())
+
+    def test_tab_conflicts_preserve_the_original(self):
+        for script in SCRIPTS:
+            self.render(script)
+            before = self.out.read_bytes()
+            for tab in ("batch", "bad/title"):
+                result = subprocess.run([sys.executable, "-B", script, self.job, self.out, tab],
+                                        capture_output=True, timeout=15)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(self.out.read_bytes(), before)
+
+    def test_partial_and_plan_fields(self):
+        for script in SCRIPTS:
+            details = dict(nerede="Here", kim="Team", onay="Ask", risk="Cost", sira=1)
+            result = self.render(script, dict(READ, okundu="kısmen — slides"), [dict(LEAD, **details)])
+            self.assertEqual(result.returncode, 0, result.stderr)
+            wb = load_workbook(self.out)
+            self.addCleanup(wb.close)
+            self.assertEqual(tuple(wb["Batch"].values)[1][22:], tuple(details.values()))
+            self.assertEqual(wb["Batch"]["F2"].fill.fgColor.rgb[-6:], "FFD966")
+        self.reject("bad recommendation", decisions=[dict(LEAD, oneri="Unknown")])
+        self.reject("missing item", reader=dict(READ, id="3"))
+        self.reject("coverage", reader=dict(READ, okundu="unknown"))
+        self.reject("ordering", decisions=[dict(LEAD, sira="1")])
+        self.reject("risk", decisions=[dict(LEAD, risk=False)])
+        self.reject("reader duplicate", reader=UNREAD)
+        self.reject("unknown", decisions=[LEAD, dict(LEAD, id="3")])
+        (self.job / "notes/1.md").write_text("  ")
+        self.reject("empty notes")
+        (self.job / "notes/1.md").unlink()
+        self.reject("missing notes")
 
     def test_reader_only_supplies_evidence(self):
         for key, value in (("holding_puan", 0), ("oneri", "Dene"), ("verdict", "Maybe")):

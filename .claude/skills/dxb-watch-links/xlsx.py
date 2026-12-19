@@ -5,6 +5,7 @@
 # Fresh jobs only: items.tsv (id, date, links, ceo_note), factual rows/*.jsonl and lead decisions
 # in plan.jsonl. Validate the whole batch before opening the destination. Requires openpyxl.
 import csv, json, glob, sys, os
+from pathlib import Path
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Font, Alignment, PatternFill
 from openpyxl.utils import get_column_letter
@@ -51,7 +52,8 @@ with open(f"{J}/items.tsv", encoding="utf-8", newline="") as file:
 res = unique(jsonl(sorted(glob.glob(f"{glob.escape(J)}/rows/*.jsonl"))), "reader")
 plan = unique(jsonl([f"{J}/plan.jsonl"]), "lead") if os.path.exists(f"{J}/plan.jsonl") else {}
 if not items or res.keys() != items.keys() or not plan.keys() <= items.keys():
-    sys.exit("Match each item to exactly one evidence record and no unknown decisions")
+    sys.exit(f"Check item IDs: missing {sorted(items.keys()-res.keys())}, "
+             f"unknown {sorted((res.keys() | plan.keys())-items.keys())}, total {len(items)}")
 
 # The holding's two purposes, technology and revenue, each scored and explained (his order, 2026-10-19).
 HEAD = ["No", "Tarih", "Başlık", "Ne bu", "Tür", "Holding (0-3)", "Holding için neden", "Teknoloji (0-3)",
@@ -67,6 +69,11 @@ OFILL = {"Kur": "C6EFCE", "Dene": "DDEBF7", "Araştır": "FFF2CC", "İzle": "F2F
 
 def row(i):
     it, facts, decision = items[i], res[i], plan.get(i, {})
+    if i in (".", "..") or "/" in i or "\\" in i:
+        sys.exit("Unsafe item ID")
+    notes = Path(J, "notes", i + ".md")
+    if notes.is_symlink() or not notes.is_file() or not notes.read_text(encoding="utf-8").strip():
+        sys.exit(f"Item {i}: missing evidence notes")
     if facts.keys() != FACTS or not has_text(facts, FACTS):
         sys.exit(f"Item {i}: expected the seven factual fields only")
     coverage = facts["okundu"].strip().split()[0].lower().rstrip(".,:;")
@@ -77,6 +84,9 @@ def row(i):
         if (decision.keys() - RATINGS - REASONS - OPTIONAL - {"id"}
                 or not has_text(decision, REASONS) or decision["oneri"] not in OFILL):
             sys.exit(f"Item {i}: missing lead reasons or unexpected decision fields")
+        if ("sira" in decision and type(decision["sira"]) is not int
+                or not has_text(decision, (OPTIONAL - {"sira"}) & decision.keys())):
+            sys.exit(f"Item {i}: expected integer order and text details")
         if any(type(decision.get(k)) is not int or decision[k] not in FILL for k in RATINGS):
             sys.exit(f"Item {i}: four integer lead scores from 0 to 3 required")
         if decision["oneri"] in ("Kur", "Dene") and not has_text(decision, ["plan"]):
@@ -98,18 +108,23 @@ def head(ws, cols, widths):
     for k, w in enumerate(widths, 1): ws.column_dimensions[get_column_letter(k)].width = w
 
 def sheet(ws, rows):
-    head(ws, HEAD, WIDTH)
-    for r in rows: ws.append(r)
+    extra = ["Nerede", "Kim yapar", "Onay", "Maliyet ve risk", "Sıra"] if TAB else []
+    head(ws, HEAD + extra, WIDTH + ([32, 22, 35, 40, 8] if TAB else []))
+    for r in rows:
+        details = plan.get(r[0], {})
+        ws.append(r + ([details.get(k) for k in ("nerede", "kim", "onay", "risk", "sira")] if TAB else []))
     for r in ws.iter_rows(min_row=2):
         for c in r: c.alignment = Alignment(wrap_text=True, vertical="top")
         for col in SCORES:
-            if isinstance(r[col].value, int): r[col].fill = PatternFill("solid", fgColor=FILL.get(r[col].value, "FFFFFF"))
+            if isinstance(r[col].value, int):
+                partial = r[C["Okundu mu"]].value.strip().lower().startswith("kısmen")
+                r[col].fill = PatternFill("solid", fgColor="FFD966" if partial else FILL[r[col].value])
         if r[ONERI].value in OFILL: r[ONERI].fill = PatternFill("solid", fgColor=OFILL[r[ONERI].value])
     ws.freeze_panes = "D2"; ws.auto_filter.ref = ws.dimensions
 
 allrows = [row(i) for i in items]
 if TAB is not None:
-    wb = load_workbook(OUT)
+    wb = load_workbook(OUT, rich_text=True)
     if TAB.casefold() in [n.casefold() for n in wb.sheetnames]: sys.exit(f"the workbook already has a tab {TAB!r}")
     before = list(wb.sheetnames)
     sheet(wb.create_sheet(TAB), allrows)
@@ -134,7 +149,7 @@ ws0["A1"].font = Font(bold=True, size=13)
 ws0.append([]); ws0.append(["Öneri", "Adet"]); ws0["A3"].font = ws0["B3"].font = Font(bold=True)
 for k in ["Kur", "Dene", "Araştır", "İzle", "Gerek yok", "OKUNMADI"]:
     if counts.get(k): ws0.append([k, counts[k]])
-ws0.append([]); ws0.append(["Plan = işe yarayanların nasıl uygulanacağı · Öncelikli = Kur/Dene ya da toplam puanı 4+ · Tüm linkler = tarih sırasıyla hepsi."])
+ws0.append([]); ws0.append(["Plan = işe yarayanların nasıl uygulanacağı · Öncelikli = Kur/Dene ya da Holding ve Oturum toplamı 4+ · Tüm linkler = tarih sırasıyla hepsi."])
 ws0.column_dimensions["A"].width = 30; ws0.column_dimensions["B"].width = 10
 
 wp = wb.create_sheet("Plan")

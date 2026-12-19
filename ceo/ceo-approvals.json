@@ -2757,7 +2757,7 @@
   },
   "link-tabs-carry-technology-and-revenue-2026-10-19": {
     "date": "2026-10-19",
-    "what": "Every new link tab in his review workbook carries the holding's two purposes apart: Teknoloji (0-3) with Teknolojiye katkısı, and Gelir (0-3) with Gelire katkısı, beside the Holding score — the pair the 2026-10-08 'Tüm linkler' sheet had. The readers write teknoloji_puan/teknoloji_katki/gelir_puan/gelir_katki (reader.md), xlsx.py prints them.",
+    "what": "Every new link tab in his review workbook carries the holding's two purposes apart: Teknoloji (0-3) with Teknolojiye katkısı, and Gelir (0-3) with Gelire katkısı, beside the Holding score — the pair the 2026-10-08 'Tüm linkler' sheet had. xlsx.py prints the scores and reasons.",
     "verbatim": "evet eklensin",
     "conditions": "His answer to the lead's question, shown on the example of the tab 'Ekim 9-15 linkleri' (which has no such columns) and a MoneyPrinterTurbo row. Not a LAW B acceptance.",
     "session": "Opus 5.5 session 9eccd05e — heard first-hand, 2026-10-19.",
@@ -5019,9 +5019,9 @@
   },
   "watch-links-independent-lead-trial-2026-12-19": {
     "date": "2026-12-19",
-    "what": "Try link review with full evidence from the reader and independent judgement by the lead. Claude and Codex can work together. Every link he selects is important.",
-    "verbatim": "Tamam bu senin önerinde ben olsam dediğin şeyi yapalım. Öyle olsun sen değiştir onu. … ben olsam Opus'tan bütün önemli bilgileri ve kanıtları isterim. … Ve bu kendi değerlendirmesini bağımsız yapardı. … Deneyelim. … Biz sen de yani Codex tarafı da berabersiniz yani. … Hepsi zaten ben kendim seçiyorum. Öyle veriyorum, önemli gördüklerime, o yüzden.",
+    "what": "Try link review with full evidence from the reader and independent judgement by the lead. Claude and Codex can work together. Every link he selects is important. The lead reads the full transcript of spoken methods, assigns distinct checks as needed and supplies all scores.",
+    "verbatim": "Tamam bu senin önerinde ben olsam dediğin şeyi yapalım. Öyle olsun sen değiştir onu. … ben olsam Opus'tan bütün önemli bilgileri ve kanıtları isterim. … Ve bu kendi değerlendirmesini bağımsız yapardı. … Deneyelim. … Biz sen de yani Codex tarafı da berabersiniz yani. … Hepsi zaten ben kendim seçiyorum. Öyle veriyorum, önemli gördüklerime, o yüzden. … Anladım, evet. Tamam. Yani metni okudu, kendisi başka ek, bir sürü şey yapacağını... Birilerinin çalıştırılması diyorsun yani, çalıştırılması. Opuslarım. Evet.",
     "conditions": "A change to the link review workflow for trial. No judgement of the trial results. The existing independent implementation audits remain in place. Check prior work for both the holding and construction.",
-    "where": ".claude/skills/dxb-watch-links/SKILL.md, reader.md and xlsx.py"
+    "where": ".claude/skills/dxb-watch-links/SKILL.md, reader.md, context.sh, xlsx.py and tools/tests/studio/watch-links-evidence.test.py"
   }
 }

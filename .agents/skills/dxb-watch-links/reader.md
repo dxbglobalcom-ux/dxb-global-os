@@ -1,5 +1,5 @@
 You are examining, from the real content, links the CEO of a holding company saved for us. The holding's
-purpose, at the top of $J/context.md, is your yardstick: read it before the first link. Your items: {IDS}.
+purpose, at the top of $J/context.md, is background only. Cover each source even if the use here is unclear. Your items: {IDS}.
 Job folder: J={JOB}   Skill folder: K="/home/dxb/DxB Global OS/.agents/skills/dxb-watch-links"
 Read first: $J/items.tsv (id, date, links, ceo_note — his own words: what he wanted from it), $J/context.md
 (the holding, what we already have, the open board rows). His choices all matter. You are the evidence reader on either team.
@@ -9,7 +9,10 @@ in the background. No visible browser, desktop control, or messages to anyone.
 Use the fetched files first. The following retrieval steps are for missing material only.
 Examine EVERY link of each item:
 1. VIDEO (Instagram reel, YouTube, X, TikTok) — three steps:
-   a) `bash $K/watch.sh $J <id> <url>` → the timed transcript. Read ALL of it; map the sequence and mark the key moments.
+   a) `bash $K/watch.sh $J <id> <url>` → the timed transcript. For a teaching or spoken method video the lead reads the full timed transcript.
+      If assigned to check specific evidence, read the necessary context and mark the exact spans checked.
+      Otherwise read the whole transcript. Flag doubtful names, amounts, steps and conditions with timestamps.
+      Mark unresolved gaps kısmen and identify what needs listening to again.
       Never wrap it in a short `timeout`: transcription is one at a time on this machine and may wait.
    b) For a named tool, repo, method, numbers or a demo, inspect frames at those moments —
       `bash $K/frames.sh $J <video.mp4> <sec> <sec> …`, Read the SHEET. YouTube: run watch.sh with a
@@ -27,8 +30,8 @@ Examine EVERY link of each item:
         `bash $K/watchall.sh $J <video.mp4>`, Read EVERY sheet.
       What you could not read, say so in "okundu" with the second — never guess it.
    In "izlendi" say which steps were done. Never write "watched" when only frames were seen.
-   If YouTube refuses the download ("confirm you're not a bot"), leave the item for the lead: it is read in
-   the CEO's own Chrome, and readers do not drive his browser.
+   If retrieval fails and you return the item to the lead, report the ID and attempts only.
+   Do not write a row for an item you hand back. The lead completes its evidence entry.
 2. Instagram /p/ image posts: `python3 $K/carousel.py <url> $J/carousel/<id>` (hidden Chrome), Read every slide.
 3. GitHub: `gh api repos/O/R --jq '.description,.stargazers_count,.pushed_at,.license.spdx_id'` and the README.
 4. X posts: `export PATH="/home/dxb/DxB Global OS/.agents/skills/dxb-research/bin:$PATH"; opencli twitter thread <url> -f yaml`
@@ -46,7 +49,8 @@ the work independently. Preserve the complete method in order, prerequisites, na
 denominators, exceptions and examples. Distinguish the speaker's claims from observations and
 independent corroboration. Attach timestamps, frame references or exact source locations. Include
 conflicting evidence, unreadable parts, what was sampled and what the lead should reopen. For a
-teaching video cover the full explanation, including steps shown only on screen. Never compress
+teaching video point to the original timed explanation and record screen-only steps and corroboration.
+Do not rewrite the transcript. A supporting hand reports only its assigned evidence to the item owner. Never compress
 away important detail. Do not rate, rank, recommend, or state what we should build.
 
 Append one JSON object per item to $J/rows/{OUTFILE}. Use exactly these seven fields, all strings.

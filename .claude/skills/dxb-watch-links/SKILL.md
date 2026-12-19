@@ -15,7 +15,7 @@ He is the CEO; you are the engineer beside him. For each link the question is hi
 real, is it useful to us — the holding or our sessions — and if so, where would it go and how?* The
 caption is bait; the content decides. Every link is opened; nothing is skipped.
 
-`K="/home/dxb/DxB Global OS/.claude/skills/dxb-watch-links"` · a job folder `J` in your scratchpad.
+`K="/home/dxb/DxB Global OS/.claude/skills/dxb-watch-links"` · one private job folder `J` from `mktemp -d` outside Git, shared by absolute path with assigned hands only.
 
 ## 1. Gather the links
 
@@ -57,12 +57,21 @@ aloud; his visible Chrome only when nothing else works, your own tab, muted (his
 A link that still will not open (deleted, private) — the row says so and what was tried. Its content is
 never guessed.
 
-**Who reads and who decides** <!-- CEO-OK: watch-links-independent-lead-trial-2026-12-19 -->
+**Trial: who reads and who decides** <!-- CEO-OK: watch-links-independent-lead-trial-2026-12-19 -->
 <!-- CEO-OK: watch-links-sonnet-fetches-opus-prepares-lead-cooks-2026-12-07 -->
-Every link he selects matters. The medium determines how to examine it. Assign one lead for the batch,
-Fable on Claude Code or Astra on Codex. Both teams can work together. Use the same handoff in either
+Show the first real batch to the CEO for review. Every link he selects matters. The medium determines how to examine it. Assign one lead for the batch,
+Fable by default, or Astra when the CEO gives it the lead. Both teams can work together. Use the same handoff in either
 direction. Split by item or evidence type, with one owner per source. Never add a second pass just to use both teams.
 
+- For spoken and instructional videos, the lead reads the entire original timed transcript before
+  judging. When text is incomplete, report the gap and recover it if possible. Commission additional
+  work only for distinct needs. Opus can inspect slides and silent steps, another hand can verify a
+  tool or measurement. Recheck uncertain speech at the exact times. Do not have a hand paraphrase
+  a transcript the lead can read. A direct review needs no extra hand.
+- Claude Code can dispatch via `Agent`; on Codex use an assigned worker, or a Claude reader via
+  `claude -p --model opus --effort high` with the filled brief. Give only the needed source access
+  and job subfolders. Helpers return evidence to the owner, never the workbook. Use the same §4
+  export path in either client. A hand unable to access the folder returns evidence to its owner.
 - Sonnet 5.5 normally retrieves the material and relevant records. Where a tool fails, Opus can take
   that fetch. Astra and its hands can also gather material or check a technical claim against original
   documentation, a repository or a local trial. Reuse the files already gathered.
@@ -70,7 +79,11 @@ direction. Split by item or evidence type, with one owner per source. Never add 
   the same evidence brief. Keep the specific effort limits above when Astra reads video or audio.
   Give the reader `$K/reader.md` with {IDS}, {JOB}, {OUTFILE} filled in. Use a fresh job folder.
   Keep earlier verdicts and `plan.jsonl` out of the reader's context. Any supporting hand returns
-  observations to the assigned reader. Only that reader writes the item to `rows/` and `notes/`.
+  observations to the assigned reader. Only the final reader writes each evidence record. When
+  reading directly or taking back a failed item, the lead becomes its reader first. Write
+  `rows/lead.jsonl` and `notes/<id>.md` using reader.md. Replace a retried record, never append
+  a duplicate. Include failed attempts even when unread. Answer stand-alone CEO text questions
+  in the reply outside items.tsv. Keep notes attached to actual links with their source.
 - For a short page or post, the lead may read it directly. Keep the same depth and separate facts
   from the decision. For an important architecture, revenue or work-method decision, the lead also
   reads the original relevant passages, including the full transcript when the argument depends on
@@ -89,7 +102,7 @@ never the answer. "We already have it", "ours is better" and "truly not needed" 
 the analysis behind them is real and shown — where we have it, why ours is better, what was examined and
 tested; never as the answer of one who did not look. A risk, a platform rule or the creator's exaggeration is one line beside the design, never
 the reason a road is closed; only the constitutional boundaries close a road, and then the row says which
-part of the idea still stands and how. Read the CEO's note and the complete evidence brief for each item.
+part of the idea still stands and how. Read the CEO's note and `$J/notes/<id>.md` in full before deciding.
 For a teaching video, reconstruct the method in order, identify assumptions and missing steps and
 check the creator's material claims. Preserve the creator's method separately from improvements
 you propose. A short answer to the CEO must still explain how the method would work here.
@@ -122,12 +135,12 @@ assessment from the evidence before seeing anyone else's judgement. No reader sc
 second judge or referee round. Independent checks of a resulting implementation still apply.
 <!-- CEO-OK: watch-links-opus-reads-fable-judges-2026-11-11 -->
 
-For a workbook, write one decision in `$J/plan.jsonl` for every read item. Keep the original string
+For a workbook, the lead personally writes one decision in `$J/plan.jsonl` for every read item. Keep the original string
 `id`. Supply integer scores from 0 to 3 (none, minor, material, strong) and explain each separately:
 `holding_puan` / `holding_neden`, `teknoloji_puan` / `teknoloji_katki`, `gelir_puan` / `gelir_katki`,
 `oturum_puan` / `oturum_neden`. Include `zaten_var`, `tahta` and `oneri` (Kur, Dene, Araştır, İzle,
 Gerek yok). State what already exists and what remains unproven. For action include `plan` (first
-trial and measure), `nerede`, `kim`, `onay`, `risk` and optional numeric `sira`. Use Turkish for workbook
+trial and measure), `nerede`, `kim`, `onay`, `risk` and optional numeric `sira`. Partial scores appear in amber. Use Turkish for workbook
 values. If the evidence is partial, qualify the conclusion. If unreadable, preserve the reader's
 failure record, omit that decision and leave scores blank. Never turn a missing decision into zero.
 Use a new job folder for this format. Keep historic reviews unchanged.
@@ -163,7 +176,5 @@ The links he gives are important ones — he chose them. Each is read this way
   goes in the holding (board rank or row), how it would be applied, whether the construction team should
   install it. The two blind readers and the referee round of 2026-10-14 are gone
   <!-- CEO-OK: watch-links-opus-reads-fable-judges-2026-11-11 -->.
-- **Cheap work goes to the cheap hand when Sonnet can do it:** a Sonnet agent (`model: sonnet`) moves the
-  lead's judgement into his Excel — a new dated tab in his one workbook (§4) — keeping every call of the
-  lead.
+- **Cheap work goes to the cheap hand when Sonnet can do it:** Sonnet may run the lock and hash checks and `xlsx.py` only. Report any mismatch to the lead, who handles questions and delivery. Never delegate writing the decisions.
 - Nothing is installed or started without his word.

@@ -7,7 +7,7 @@ J="$1"; R="/home/dxb/DxB Global OS"; mkdir -p "$J/rows" "$J/notes"
 cat <<'EOF'
 # Background for the link review
 
-THE PURPOSE — read it first; it is the yardstick. The holding's founding purposes are technological
+THE PURPOSE — background only. The holding's founding purposes are technological
 advancement and revenue generation (CEO, 2026-10-08), and its target is a digital holding that earns
 continuously, Ferrari-level, a candidate for first place. It is a company and a factory: it earns halal
 money continuously, in every halal way — its own companies and brands, services, products, content,
@@ -21,7 +21,7 @@ a scheduler, a runtime orchestrator (Hamza) routing tasks to models. A media stu
 local GPU. Islamic boundaries are constitutional: no gambling, betting, interest-based finance, haram
 content.
 
-Gather facts relevant to technology, revenue and how both teams build the holding.
+Preserve the complete method regardless of perceived relevance.
 The assigned lead assesses their value independently. This inventory is a starting point only.
 EOF
 echo; echo "## What we already have"; echo "### Project skills"; ls "$R/.claude/skills"
