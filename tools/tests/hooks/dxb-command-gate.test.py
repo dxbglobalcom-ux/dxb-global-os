@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import time
 import unittest
 
 HOOK = os.path.expanduser("~/.claude/hooks/dxb-command-gate.py")
@@ -108,6 +109,105 @@ PKILL_PASSED = [
     "pkill -SIGTERM chrome",
     "pkill -x -- -f",
 ]
+
+
+# The blind audit of 2026-12-19 (work/jobs/20261219-uc-kilit/SOL.md), each input as the auditor gave it.
+AUDIT_A1_LEGITIMATE = [
+    "cat <<'EOF'\nbody\n EOF\nrm $item\nEOF",  # ` EOF` is data to bash, and so is the rm after it
+    "cat <<'EOF'\nbody\n EOF\nrm $item",  # no terminator at all: bash reads the body to the end
+    "cat <<-EOF\n\tbody\n  EOF\nrm $item\n\tEOF",  # <<- strips tabs only, never spaces
+    'command -v rm "$item"',
+    'command -V rm "$item"',
+    "pkill -Ffile sample",
+    "pkill -F file sample",
+    "pkill -xFf sample",  # -F takes the rest of the bundle, "f", as its file
+    "pkill -u -f sample",  # -u takes "-f" as its user
+    "pkill -prof sample",  # the signal SIGPROF, not -p -r -o -f
+    "pkill -SIGPROF sample",
+    "pkill --fx sample",  # unknown: pkill refuses its options and kills nothing
+    "pkill --full=1 sample",  # --full takes no value: pkill refuses
+    "pkill --pidfile -f sample",
+    "pkill --signal -f sample",  # --signal takes "-f" as its value
+    "ionice -p 123 $x",  # -p: the words are PIDs, no command runs
+    "sudo -l rm $x",  # -l lists the rule, runs nothing
+]
+AUDIT_A2_MISSED = [
+    'env -i rm "$item"',
+    "env -i -u HOME rm $item",
+    "env --ignore-environment rm $item",
+    "bash -c \"rm '$item'\"",
+    "sh -c \"rm -rf '${item}'\"",
+    "bash -c \"rm '`cat /tmp/list`'\"",
+    "bash -o pipefail -c \"rm '$item'\"",
+    'eval "rm -rf $item"',
+    "eval rm '$item'",  # eval expands what the first shell left literal
+    "sudo -u root rm $item",
+    "nice -n 5 rm $item",
+    "time -p rm $item",
+    "timeout -k 5 10 rm $item",
+    "cat <<EOF\n$(rm -rf $item)\nEOF",  # an unquoted heredoc body runs its $(...)
+    "rm $item\necho \"unclosed",  # bash runs the complete first line before it meets the broken second
+]
+AUDIT_A3_PKILL_FULL = ["pkill --ful sample", "pkill --fu sample", "pkill --f sample", "pkill --full sample",
+                       "pkill -9 --ful sample", "pkill --signal KILL --ful sample", "pkill -u dxb -nf sample",
+                       "pkill sample -f", "pkill -c -f sample"]
+AUDIT_B2_BROKEN = ["rm $(", 'rm "$item', "rm '$item", "rm ${item", "rm `x", "echo ok; rm $(", "rm $x; echo \"unclosed"]
+
+
+def timed(command):
+    event = {"tool_name": "Bash", "tool_input": {"command": command}}
+    start = time.monotonic()
+    done = subprocess.run(["python3", HOOK], input=json.dumps(event), capture_output=True, text=True, timeout=20)
+    return done.returncode, time.monotonic() - start
+
+
+class Audit(unittest.TestCase):
+    def test_a1_legitimate_commands_pass(self):
+        for cmd in AUDIT_A1_LEGITIMATE:
+            with self.subTest(cmd=cmd):
+                self.assertIsNone(run(cmd))
+
+    def test_a1_the_real_rm_after_a_true_terminator_is_still_read(self):
+        self.assertIsNotNone(run("cat <<'EOF'\nbody\n EOF\nEOF\nrm $item"))
+        self.assertIsNotNone(run("cat <<-EOF\n\tbody\n\tEOF\nrm $item"))
+        self.assertIsNotNone(run('command rm "$item"'))
+
+    def test_a2_wrapped_and_nested_rm_is_refused(self):
+        for cmd in AUDIT_A2_MISSED:
+            with self.subTest(cmd=cmd):
+                reason = run(cmd)
+                self.assertIsNotNone(reason)
+                self.assertIn("rm", reason)
+
+    def test_a2_the_operand_is_named_as_the_outer_shell_wrote_it(self):
+        self.assertIn("'$item'", run("bash -c \"rm '$item'\""))
+
+    def test_a3_every_abbreviation_pkill_accepts_is_refused(self):
+        for cmd in AUDIT_A3_PKILL_FULL:
+            with self.subTest(cmd=cmd):
+                self.assertIsNotNone(run(cmd))
+
+    def test_a7_a_huge_command_returns_quickly(self):
+        for cmd in ("true" + " >/dev/null" * 250_000, "true" + " >/dev/null" * 50_000,
+                    "echo " + "$(" * 5000 + "x" + ")" * 5000, "rm " + "'a' " * 200_000, "x" * (2 << 20)):
+            with self.subTest(size=len(cmd)):
+                code, took = timed(cmd)
+                self.assertIn(code, (0, 2))
+                self.assertLess(took, 1.0)
+
+    def test_b2_unparsable_shell_passes(self):
+        for cmd in AUDIT_B2_BROKEN:
+            with self.subTest(cmd=cmd):
+                self.assertIsNone(run(cmd))
+
+    def test_b2_a_closed_stderr_lets_the_call_through(self):
+        event = json.dumps({"tool_name": "Bash", "tool_input": {"command": 'rm -rf "$item"'}})
+        done = subprocess.run(["python3", HOOK], input=event, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                              text=True, timeout=20)
+        self.assertEqual(done.returncode, 2)  # control: refused when stderr is open
+        done = subprocess.run(["sh", "-c", 'exec python3 "$0" 2>&-', HOOK], input=event, capture_output=True,
+                              text=True, timeout=20)
+        self.assertEqual(done.returncode, 0)
 
 
 class CommandGate(unittest.TestCase):

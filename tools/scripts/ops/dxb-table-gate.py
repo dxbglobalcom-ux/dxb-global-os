@@ -1,24 +1,23 @@
 #!/usr/bin/env python3
-"""Stop hook: a stage table that does not say who works at which level goes back to its writer.
+"""The stage-table rule: a stage table that does not say who works at which level goes back to its writer.
 
 The CEO's rule of 2026-12-17 (~/.claude/CLAUDE.md, "Every table of a job's stages names the level"):
     | Aşama | Kim | Seviye | Ne yapıyor | Durum |
 Kim names the model. Seviye is low, medium, high, xhigh, max or persistent. The rule was written and still
-slipped the same day. Only the reply that ends a turn is read. A wrong table is sent back at most
-twice in a row, so a session can never be caught in a loop; any error in this file lets the reply through.
+slipped the same day. Only the reply that ends a turn is read. This file holds the rule; the Stop decision — one
+per stop, shared with the address rule, at most two returns per turn, an exhausted limit kept until the turn
+ends — is dxb-reply-gate.py's, and running this file alone applies only this rule through it. Any error lets the
+reply through.
 Test: tools/tests/hooks/dxb-table-gate.test.py in the holding's repository.
 """
-import json
+import importlib.util
 import os
 import re
-import sys
-import tempfile
 
 FORM = "| Aşama | Kim | Seviye | Ne yapıyor | Durum |"
 MODEL = re.compile(r"\b(fable|opus|sonnet|haiku|astra|sol|gpt|gemini|codex)\b", re.I)
 LEVEL = re.compile(r"\b(low|medium|high|xhigh|max|persistent)\b", re.I)
 HIM = re.compile(r"\b(siz|sizin|muhittin|ceo)\b", re.I)
-MAX_RETURNS = 2
 
 
 def cells(line):
@@ -66,33 +65,28 @@ def faults(text):
     return found
 
 
+def what_is_wrong(found):
+    return "the stage table is not in the CEO's form (his rule, 2026-12-17): " + "; ".join(found[:6])
+
+
+def how_to_send(form_only):
+    """The table's rewrite; form_only=False when the whole reply goes again for another rule too."""
+    head = (f"the table whole, as {FORM} — Kim the model by name, Seviye low, medium, high, xhigh, max or persistent "
+            "for each model in the row. Take the levels from what really ran; do not guess.")
+    return head + (" Send only the corrected table under one short line to him, without repeating the rest of the "
+                   "report." if form_only else "")
+
+
 def main():
-    event = json.load(sys.stdin)
-    session = re.sub(r"[^A-Za-z0-9-]", "", str(event.get("session_id", "")))
-    count_file = os.path.join(tempfile.gettempdir(), f"dxb-table-gate-{os.getuid()}-{session}")
-    found = faults(event.get("last_assistant_message") or "")
-    if not found:
-        if os.path.exists(count_file):
-            os.remove(count_file)
-        return
-    count = 0
-    if event.get("stop_hook_active") and os.path.exists(count_file):
-        with open(count_file) as f:
-            count = int(f.read() or 0)
-    if count >= MAX_RETURNS:
-        os.remove(count_file)
-        return
-    with open(count_file, "w") as f:
-        f.write(str(count + 1))
-    print(json.dumps({"decision": "block", "reason": (
-        "The stage table is not in the CEO's form (his rule, 2026-12-17): " + "; ".join(found[:6]) + ". "
-        f"Send the table again, whole, as {FORM} — Kim the model by name, Seviye low, medium, high, xhigh, max or persistent for "
-        "each model in the row. Take the levels from what really ran; do not guess. Send only the corrected table "
-        "under one short line to him, without repeating the rest of the report.")}, ensure_ascii=False))
+    here = os.path.dirname(os.path.realpath(__file__))
+    spec = importlib.util.spec_from_file_location("dxb_reply_gate", os.path.join(here, "dxb-reply-gate.py"))
+    gate = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gate)
+    gate.main(rules=("table",))
 
 
 if __name__ == "__main__":
     try:
         main()
-    except Exception:
+    except Exception:  # noqa: BLE001 — any error lets the reply through
         pass
