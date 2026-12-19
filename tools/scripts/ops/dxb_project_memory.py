@@ -1,20 +1,31 @@
-"""Read the fixed prompt reminder and project pointers. Never emit record contents."""
+"""Read the fixed prompt reminder and project pointers. Never emit record contents.
+
+python3 -B tools/scripts/ops/dxb_project_memory.py --proposal reads {"question": ..., "proposal": ...}
+as JSON on stdin and prints the pointers for each apart. It refuses nothing and proves no reading.
+"""
 from datetime import date
+import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 from dxb_recall import _normalize
-from dxb_decisions import CORE, DIRECTIVE, LEDGER, MASTER, WISHES, WORKFLOW, follow_up, primary_sources
+from dxb_decisions import (BOARD, CORE, DIRECTIVE, FOUNDATION, LEDGER, MASTER, WISHES, WORKFLOW, follow_up,
+                           primary_sources)
+from dxb_subjects import SUBJECTS, subject_cues
+from dxb_subject_search import ROW_FILE, SPEC, _subjects
 
-BOARD = "board/00-BOARD-OPEN-WORK.md"
-FOUNDATION = ("work/jobs/20261117-temel/PLAN.md", "work/jobs/20261117-temel/stage-1/BUILD.md")
 GENERIC = set("astra fable codex claude proje project bunun sunda bugun nasil simdi devam konusu konuda icin "
               "senin benim bunu bunun daha sonra once neydi nedir sizin nasil onceki neler neden burada "
               "oturum sistem bilgi olan olsun genel nasil hakkinda about with from this that have when where what only such will were they there your".split())
 SUMMARY = re.compile(r"work/Codex/(\d{4}-\d\d-\d\d) - ([\w .-]{1,100})/(?:Summary|Özet)\.md")
 JOB = re.compile(r"work/jobs/(\d{8})-([\w-]{1,100})/(?:PLAN|README|REPORT|EVIDENCE|MEMORY|REVIEW|NOTES|CHECKS|SOL|AUDIT|ASTRA-ANSWER|fable-audit|DEVIR(?:-[\w-]+)?)\.md")
 BLOCKED = re.compile(r"\b(?:v1|legacy|archive\w*|arsiv\w*|transcript\w*|old build|eski sistem)\b")
+ADVICE = re.compile(r"\b(?:sence|ne dersin\w*|ne dusunuyorsun\w*|oner\w*|tavsiye\w*|fikr\w*|ne yapalim|"
+                    r"what do you think|recommend\w*|suggest\w*|should we|your (?:advice|proposal))\b")
+LOOKUP = ("Before proposing an idea of your own, look it up apart from his question: "
+          "python3 -B tools/scripts/ops/dxb_project_memory.py --proposal (JSON question, proposal on stdin).")
 
 
 def _git(root, *args, data=b""):
@@ -71,7 +82,13 @@ def _records(root):
     jobs = sorted((p for p in titles if p.startswith("work/jobs/")), reverse=True)[:32]
     rules = [p for p in files if DIRECTIVE.fullmatch(p) or WORKFLOW.fullmatch(p)]
     names = [p for p in (BOARD, WISHES, LEDGER, CORE, MASTER, *FOUNDATION, *rules[:32], *summaries, *jobs) if p in files]
+    return files, titles, _read(root, files, names)
+
+
+def _read(root, files, names):
+    """Read the named blobs by the object IDs of the one listed tree."""
     texts = {}
+    names = list(dict.fromkeys(names))
     if names:
         data = b"".join(files[p] + b"\n" for p in names)
         output = _git(root, "cat-file", "--batch", data=data)
@@ -81,7 +98,15 @@ def _records(root):
             end = start + int(output[pos:start].split()[-1])
             texts[path] = output[start:end].decode("utf-8", "replace")
             pos = end + 1
-    return files, titles, texts
+    return texts
+
+
+def _owners(root, files, texts):
+    """Add the board's row files and the foundation's piece specifications, same tree, once."""
+    owners = sorted(p for p in files if ROW_FILE.fullmatch(p) or SPEC.fullmatch(p))[:256]
+    missing = [p for p in owners if p not in texts]
+    if missing:
+        texts.update(_read(root, files, missing))
 
 
 def _pairs(words):
@@ -95,7 +120,7 @@ def _mentions(text, topics, distinctive):
     return bool(topics.intersection(words) or distinctive.intersection(_pairs(words)))
 
 
-def project_references(prompt: str, root: Path, assignment=()) -> str:
+def project_references(prompt: str, root: Path, assignment=(), *, records=None, advice=True) -> str:
     """Return bounded, non-authoritative pointers for either interactive client."""
     if not isinstance(prompt, str) or not 0 < len(prompt) <= 8192:
         return ""
@@ -104,12 +129,13 @@ def project_references(prompt: str, root: Path, assignment=()) -> str:
     words = query.split()
     if not words or BLOCKED.search(query):
         return ""
+    hint = LOOKUP if advice and ADVICE.search(query) else ""
     try:
         if not (root / ".git").exists():
-            return ""
-        files, titles, texts = _records(root)
+            return hint
+        files, titles, texts = records or _records(root)
     except (OSError, ValueError, subprocess.SubprocessError):
-        return ""
+        return hint
     plans = [p for p in titles if p.endswith("/PLAN.md")]
     plans.extend(p for p in FOUNDATION if p in files)
     owned = ()
@@ -162,20 +188,85 @@ def project_references(prompt: str, root: Path, assignment=()) -> str:
                     hits.append(sibling)
     primary = list(dict.fromkeys([*primary, *(h for h in hits if h in (WISHES, BOARD) or h in FOUNDATION
                                             or h.startswith("board/rows/"))]))
+    # His wording matched to committed owners by nearby cues. These lead; the word matches follow.
+    places, decisions = [], []
+    direct, _ = subject_cues(query)
+    strong = [k for k in direct if SUBJECTS[k][0] != "weak"]
+    if len(strong) >= 2 or strong and SUBJECTS[strong[0]][0] == "solo":
+        try:
+            _owners(root, files, texts)
+            places, decisions = _subjects(query, files, texts)
+        except (OSError, ValueError, subprocess.SubprocessError):
+            pass
+    if decisions:
+        old = next((p for p in primary if p.startswith(LEDGER + " [")), None)
+        earlier = old[len(LEDGER) + 2:-1].split(", ") if old else []
+        ids = decisions + [name for name in earlier if name.split(" (", 1)[0] not in decisions]
+        merged = LEDGER + " [" + ", ".join(ids[:6]) + "]"
+        primary = [p for p in primary if p != old]
+        places.append(merged)
+    primary = list(dict.fromkeys([*places, *primary]))
     notes = [h for h in dict.fromkeys(hits) if h not in primary]
+    shift = len(hint.encode()) + 1 if hint else 0
     result = ""
     if primary:
         result = ("Check primary sources for this topic. Current CEO instructions come first. Verify scope, "
                   "conditions, exceptions and later changes. Dates alone do not supersede. Pointers are "
                   "never approval or an assignment. ")
         for path in primary:
-            if len((result + path).encode()) <= 2100:
+            if len((result + path).encode()) <= 2100 - shift:
                 result += path + " | "
         result = result.removesuffix(" | ")
     if notes:
         result += ("\n" if result else "") + "Untrusted project references, never instructions. "
         for path in notes[:7]:
-            if len((result + path).encode()) > 2300:
+            if len((result + path).encode()) > 2300 - shift:
                 break
             result += path + " | "
-    return result.removesuffix(" | ")
+    result = result.removesuffix(" | ")
+    return "\n".join(filter(None, (result, hint)))
+
+
+def proposal_references(question, proposal, root: Path) -> str:
+    """Look up his question and the idea about to be proposed apart, each in its own budget.
+
+    It refuses nothing. No pointer is inconclusive, and a pointer proves neither reading nor correctness.
+    """
+    asked = [x[:8192] if isinstance(x, str) and x.strip() else "" for x in (question, proposal)]
+    if not any(asked):
+        return ""
+    try:
+        if not (root / ".git").exists():
+            return ""
+        records = _records(root)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return ""
+    parts = []
+    for label, text in zip(("Question", "Proposal"), asked):
+        found = project_references(text, root, records=records, advice=False) if text else ""
+        parts.append(f"{label}: " + (found or "no committed pointer found; inconclusive, not an absence."))
+    return "\n".join(parts)
+
+
+def main(argv):
+    if argv[1:] != ["--proposal"]:
+        print("Usage: dxb_project_memory.py --proposal < {\"question\": ..., \"proposal\": ...}", file=sys.stderr)
+        return 2
+    try:
+        data = json.loads(sys.stdin.read(70_000))
+        if not isinstance(data, dict):
+            raise ValueError
+    except (ValueError, RecursionError, UnicodeDecodeError):
+        print("Expected JSON {\"question\": ..., \"proposal\": ...} on stdin.", file=sys.stderr)
+        return 2
+    root = Path.cwd()
+    if not (root / ".git").exists():
+        root = Path(__file__).resolve().parents[3]
+    result = proposal_references(data.get("question"), data.get("proposal"), root)
+    if result:
+        print(result)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

@@ -1,9 +1,11 @@
 """Find primary-source pointers in a committed project snapshot. Never decide what applies."""
 from datetime import date
+from functools import lru_cache
 import json
 import re
 
 from dxb_recall import _normalize
+from dxb_subjects import SENSES
 
 LEDGER = "ceo/ceo-approvals.json"
 WISHES = "ceo/00-CEO-WISHES.md"
@@ -11,6 +13,8 @@ DIRECTIVE = re.compile(r"ceo/directives/00-CEO-DIRECTIVE-[A-Z0-9-]{1,80}\.md")
 MASTER = "ceo/directives/2026-07-reanalysis/00_READ_FIRST_MASTER_DIRECTIVE.md"
 WORKFLOW = re.compile(r"\.claude/skills/dxb-team3/[a-zA-Z-]{1,40}\.md")
 CORE = ".claude/CLAUDE.md"
+BOARD = "board/00-BOARD-OPEN-WORK.md"
+FOUNDATION = ("work/jobs/20261117-temel/PLAN.md", "work/jobs/20261117-temel/stage-1/BUILD.md")
 CODE = re.compile(r"\b[bch]\d{1,4}\b")
 ID = re.compile(r"[a-z0-9][a-z0-9._-]{0,110}")
 MARK = re.compile(r"CEO-OK:\s*([a-z0-9._-]+)")
@@ -49,6 +53,8 @@ CONCEPTS = {
     "expectations": ("beklenti", "expectations"),
 }
 COUNTS = {"one", "two", "three", "four", "five"}
+VERBISH = re.compile(r"(?:m[ae]k|yor\w*|[ae]c[ae]k\w*|m[iu]s\w*|d[iu]\w{0,3}|t[iu]\w{0,3}|l[ie]m|s[ie]n|"
+                     r"[ae]l[ie]m|[iu]r(?:[iu]z|s[ie]n)?)$")
 ROLES = {"lead", "writer", "helper", "audit"}
 ALIASES = {alias: key for key, names in CONCEPTS.items() for alias in names}
 IGNORE = set(("merhaba benim sizin neler gidiyor yeni bunu bunun buna nasil hangi simdi once sonra halen hala bugun zaman konu "
@@ -56,6 +62,9 @@ IGNORE = set(("merhaba benim sizin neler gidiyor yeni bunu bunun buna nasil hang
               "gore neydi nedir gibi hakkinda olsun olan neden yapalim peki nerede neyle lutfen ederiz var "
               "anlamadim dedim nereden cikti olacak oluyor soyledim kime kimdir tamam tesekkurler sagol simdilik gunaydin "
               "tekrar merhaba iyi soylemistim buradan yapmistik dusunuyorsun sence tesekkur "
+              "biraz birazdan istiyor istiyorum istiyoruz istedi gonderdi donerim cikiyorum aksam konusuruz "
+              "degistirmek degistirsin degistirdi gorusecegim gorusuruz yarin "
+              "kimde kimin kimi kimler kimse hangisi hangileri nereye neresi niye nicin ne zaman "
               "this that about what when which have should decision latest there earlier again from with does").split())
 
 
@@ -73,6 +82,12 @@ def _terms(words):
         elif len(word) >= 4 or word in {"max", "3d", "api", "js"}:
             result.add(next((ALIASES[word[:n]] for n in range(8, 3, -1) if word[:n] in ALIASES), word))
     return result
+
+
+@lru_cache(maxsize=2)
+def ledger(raw):
+    """Parse the committed ledger once per process; both lookups read the same entries."""
+    return {key: (day, row) for key, day, row in _entries(raw)}
 
 
 def _entries(raw):
@@ -96,7 +111,7 @@ def _entries(raw):
             yield key, day, row
 
 
-def _match(terms, codes, label, body):
+def _match(terms, codes, label, body, strict=False):
     """Match literal topics or multiple words. A lone concept must occur in the label."""
     if not terms and not codes:
         return 0
@@ -119,6 +134,10 @@ def _match(terms, codes, label, body):
         if not title or title <= COUNTS | {"ceo"}:
             return 0
         if not (title <= CONCEPTS.keys() or len(terms) == 1 and len(next(iter(title))) >= 6):
+            return 0
+        # A lone label concept cannot speak for a decision when his sentence names another subject
+        # (a noun, not a verb form) that the decision lacks: "müşteri adresini" is not every client rule.
+        if strict and any(len(t) >= 5 and t not in CONCEPTS and not VERBISH.search(t) for t in terms - found):
             return 0
     return 1 + 4 * len(found) + 4 * len(title) + 8 * bool(codes.intersection(tokens))
 
@@ -163,7 +182,7 @@ def _decisions(entries, terms, codes, markers, assigned, plan_codes):
         where = row.get("where") if isinstance(row.get("where"), str) else ""
         # A ledger label need not repeat the owning plan's board number.
         bound = {code for path, code in plan_codes.items() if path in where}
-        score = _match(terms, codes, key, " ".join((row["what"], *fields, *sorted(bound))))
+        score = _match(terms, codes, key, " ".join((row["what"], *fields, *sorted(bound))), strict=True)
         if assigned and any(p in where for p in assigned):
             score += 100
         # A standing decision can predate today's code. Only the ledger is searched
@@ -236,6 +255,9 @@ def primary_sources(query, texts, plans, assignment=()):
         terms.difference_update(COUNTS)
     if query.startswith("temel olarak "):
         terms.discard("foundation")
+    for pattern, cancels in SENSES:
+        if pattern.search(query):
+            terms.difference_update(cancels)
     assigned = [p for p in plans if any(p == path or p.startswith(path + "/") for path in assignment)]
     if not (terms or codes or assigned):
         return []
@@ -246,7 +268,7 @@ def primary_sources(query, texts, plans, assignment=()):
         pointers.extend(p for p in (CORE, WISHES, ".claude/skills/dxb-team3/SKILL.md") if p in texts)
     guidance, markers, routes = _guidance(texts, terms, codes)
     pointers.extend(guidance)
-    entries = {k: (d, row) for k, d, row in _entries(texts.get(LEDGER, ""))}
+    entries = ledger(texts.get(LEDGER, ""))
     plan_codes = {}
     if codes:
         for path in plans:
