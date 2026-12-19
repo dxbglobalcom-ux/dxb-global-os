@@ -1,0 +1,17 @@
+# Finding prior work before making a recommendation
+
+The CEO asked whether the construction team can recognise prior decisions from indirect questions and fresh proposals, across languages and without slowing ordinary conversations. This is a private trial summary, not a deployment. Fable owns the shared reader. The [link review trial](../2026-12-19%20-%20Independent%20link%20review/Summary.md) is a separate change.
+
+## What ran
+
+At e35a0b8b the committed semantic reader had 266 candidate records. A fresh Astra session prepared short Turkish glosses from 227 active records and used the two resident CPU models with lexical and specificity weighting. It left out closed records. A separate writer prepared the questions without either solution. The other approach combined original wording and an English business query, then Sonnet 5.5 selected relevant passages from a shortlist. A malformed first rewrite returned 41 answers to 40 questions. The retry used distinct keys and checked them. Neither author added the test questions to the index.
+
+On 40 new Turkish messages (8 direct, 22 indirect, 10 unrelated), the expected source appeared among the first three automatic suggestions in 23 of 30 cases. The gloss trial found 30 of 30, but gave false pointers on 6 of 10 unrelated messages. The rewrite alone found 27 of 30 within five. Source selection using both formulations put 30 of 30 first and abstained on all ten controls. These are owner matches, not proof the resulting advice is correct.
+
+A second exercise used eight business intents and two unrelated ones in each of Arabic, German, English, Spanish, French and Turkish. The mixed batch returned four invalid lists, counted as failures. With separate language runs, original and rewritten candidates plus the gloss results, and one choice from each question's independently numbered options, the result was 48 of 48 and 12 of 12 clean. The same examples were reused after the format change. A separate synthetic check of 36 short replies to a specific version distinguished present consent, conditional consent, praise, refusal, the wrong version and partial acceptance. No real client, contract, speech recognition or release was tested. See [the delivery contract](../../jobs/20261117-temel/stage-1/piece-27/SPEC.md#71-when-the-job-can-end--1n-2026-12-17) and [the intake obligations](../../jobs/20261117-temel/stage-1/BUILD.md#L1088). Search alone cannot authorise an action.
+
+## Cost and limits
+
+At 11fd5bd0 the existing reader was measured with a fresh Python process per synthetic prompt, resident models, real project records and no live effort change or Fable standby mutation. Across 12 runs per client per condition, median handler time with the owner layer off/on was 197/272 ms for Astra and 197/276 ms for Fable. Six simultaneous pairs gave 279/285 ms. A simulated five-second stall was abandoned at 250 ms, about 448/447 ms overall. These are not end-to-end response times. No extra generative pass is in this automatic path. The six deeper batches of ten took seconds and used additional model quota.
+
+Replaying the private score.py and final_summary.py on the retained results reproduced the counts. The extra helpers remain experimental. The candidates are to keep the fast retrieval and selectively use deeper checks before consequential advice. Whether to adopt either, the accuracy and cost thresholds, and a fresh independent cross-language test remain open. No change to B87 or the build order. The CEO has not authorised resuming construction.
