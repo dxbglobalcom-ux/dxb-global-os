@@ -2,9 +2,8 @@
 # With a tab name: one new sheet of that name (the batch's dates and title, e.g. "Ekim 9-15 linkleri") is
 # added to the existing workbook, every other sheet untouched — the way new batches go into his one workbook.
 # Without it: a new workbook (Özet, Plan, Öncelikli, Tüm linkler).
-# Inputs: items.tsv (id, date, links, ceo_note), rows/*.jsonl (readers; a later file overrides an
-# earlier one by id), plan.jsonl (the lead: may correct holding_puan/oturum_puan/oneri/tahta/ne_bu/izlendi, and carries
-# plan, nerede, tahta, kim, onay, risk, sira). Needs openpyxl (a venv: python3 -m venv v; v/bin/pip install openpyxl).
+# Fresh jobs only: items.tsv (id, date, links, ceo_note), factual rows/*.jsonl and lead decisions
+# in plan.jsonl. Validate the whole batch before opening the destination. Requires openpyxl.
 import csv, json, glob, sys, os
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Font, Alignment, PatternFill
@@ -16,27 +15,43 @@ if TAB is not None:
     if not os.path.exists(OUT): sys.exit(f"no workbook at {OUT} — a tab is added to an existing workbook only")
     if not TAB.strip() or len(TAB) > 31 or any(ch in TAB for ch in '[]:*?/\\'):
         sys.exit(f"bad tab name {TAB!r}: 1-31 characters, none of [ ] : * ? / \\")
-items = {r["id"]: r for r in csv.DictReader(open(f"{J}/items.tsv", encoding="utf-8"), delimiter="\t")}
+FACTS = set("id baslik ne_bu tur izlendi okundu not".split())
+RATINGS = set("holding_puan teknoloji_puan gelir_puan oturum_puan".split())
+REASONS = set("holding_neden teknoloji_katki gelir_katki oturum_neden zaten_var tahta oneri".split())
+OPTIONAL = set("plan nerede kim onay risk sira".split())
 
-def jsonl(path):
-    for line in open(path, encoding="utf-8"):
-        if line.strip():
-            try: yield json.loads(line)
-            except json.JSONDecodeError: print("bad line in", path, line[:80])
 
-res = {}
-for f in sorted(glob.glob(f"{J}/rows/*.jsonl")):
-    for o in jsonl(f): res[o["id"]] = o
-plan = {o["id"]: o for o in jsonl(f"{J}/plan.jsonl")} if os.path.exists(f"{J}/plan.jsonl") else {}
-for i, o in plan.items():
-    for k in ("holding_puan", "teknoloji_puan", "teknoloji_katki", "gelir_puan", "gelir_katki", "oturum_puan",
-              "oneri", "tahta", "ne_bu", "izlendi", "okundu"):
-        if k in o and i in res: res[i][k] = o[k]
-print("items", len(items), "rows", len(res), "plan", len(plan), "missing", [i for i in items if i not in res])
+def unique(rows, source):
+    result = {}
+    for n, row in enumerate(rows, 1):
+        key = row.get("id") if isinstance(row, dict) else None
+        if not isinstance(key, str) or not key.strip() or key in result:
+            sys.exit(f"{source}: missing, invalid or duplicate id at record {n}")
+        result[key] = row
+    return result
 
-def num(v):
-    try: return int(v)
-    except Exception: return 0
+
+def jsonl(paths):
+    for path in paths:
+        with open(path, encoding="utf-8") as file:
+            for n, line in enumerate(file, 1):
+                if line.strip():
+                    try:
+                        yield json.loads(line)
+                    except json.JSONDecodeError:
+                        sys.exit(f"Invalid JSON at {path}:{n}")
+
+
+def has_text(row, fields):
+    return all(isinstance(row.get(k), str) and row[k].strip() for k in fields)
+
+
+with open(f"{J}/items.tsv", encoding="utf-8", newline="") as file:
+    items = unique(csv.DictReader(file, delimiter="\t"), "items.tsv")
+res = unique(jsonl(sorted(glob.glob(f"{glob.escape(J)}/rows/*.jsonl"))), "reader")
+plan = unique(jsonl([f"{J}/plan.jsonl"]), "lead") if os.path.exists(f"{J}/plan.jsonl") else {}
+if not items or res.keys() != items.keys() or not plan.keys() <= items.keys():
+    sys.exit("Match each item to exactly one evidence record and no unknown decisions")
 
 # The holding's two purposes, technology and revenue, each scored and explained (his order, 2026-10-19).
 HEAD = ["No", "Tarih", "Başlık", "Ne bu", "Tür", "Holding (0-3)", "Holding için neden", "Teknoloji (0-3)",
@@ -51,13 +66,29 @@ FILL = {3: "C6EFCE", 2: "E2F0D9", 1: "FFF2CC", 0: "F2F2F2"}
 OFILL = {"Kur": "C6EFCE", "Dene": "DDEBF7", "Araştır": "FFF2CC", "İzle": "F2F2F2", "Gerek yok": "F8CBAD"}
 
 def row(i):
-    it, o = items[i], res.get(i, {})
-    return [i, it.get("date", ""), o.get("baslik", ""), o.get("ne_bu", ""), o.get("tur", ""),
-            num(o.get("holding_puan")), o.get("holding_neden", ""), num(o.get("teknoloji_puan")),
-            o.get("teknoloji_katki", ""), num(o.get("gelir_puan")), o.get("gelir_katki", ""), num(o.get("oturum_puan")),
-            o.get("oturum_neden", ""), o.get("zaten_var", ""), o.get("tahta", ""), o.get("oneri", "OKUNMADI"),
-            o.get("not", ""), plan.get(i, {}).get("plan", ""), it.get("ceo_note", ""), it.get("links", ""),
-            o.get("izlendi", ""), o.get("okundu", "hayır — sonuç yok")]
+    it, facts, decision = items[i], res[i], plan.get(i, {})
+    if facts.keys() != FACTS or not has_text(facts, FACTS):
+        sys.exit(f"Item {i}: expected the seven factual fields only")
+    coverage = facts["okundu"].strip().split()[0].lower().rstrip(".,:;")
+    if coverage == "hayır":
+        if decision:
+            sys.exit(f"Item {i}: unread material cannot be rated")
+    elif coverage in ("evet", "kısmen"):
+        if (decision.keys() - RATINGS - REASONS - OPTIONAL - {"id"}
+                or not has_text(decision, REASONS) or decision["oneri"] not in OFILL):
+            sys.exit(f"Item {i}: missing lead reasons or unexpected decision fields")
+        if any(type(decision.get(k)) is not int or decision[k] not in FILL for k in RATINGS):
+            sys.exit(f"Item {i}: four integer lead scores from 0 to 3 required")
+        if decision["oneri"] in ("Kur", "Dene") and not has_text(decision, ["plan"]):
+            sys.exit(f"Item {i}: missing action plan")
+    else:
+        sys.exit(f"Item {i}: expected evet, kısmen or hayır for coverage")
+    return [i, it.get("date", ""), facts["baslik"], facts["ne_bu"], facts["tur"],
+            decision.get("holding_puan"), decision.get("holding_neden"), decision.get("teknoloji_puan"),
+            decision.get("teknoloji_katki"), decision.get("gelir_puan"), decision.get("gelir_katki"),
+            decision.get("oturum_puan"), decision.get("oturum_neden"), decision.get("zaten_var"),
+            decision.get("tahta"), decision.get("oneri", "OKUNMADI"), facts["not"], decision.get("plan"),
+            it.get("ceo_note", ""), it.get("links", ""), facts["izlendi"], facts["okundu"]]
 
 def head(ws, cols, widths):
     ws.append(cols)
@@ -95,10 +126,10 @@ if TAB is not None:
     sys.exit(0)
 wb = Workbook()
 ws0 = wb.active; ws0.title = "Özet"
-pri = sorted([r for r in allrows if r[ONERI] in ("Kur", "Dene") or r[HOLD] + r[OTUR] >= 4], key=lambda r: (-(r[HOLD] + r[OTUR]), r[0]))
+pri = sorted([r for r in allrows if r[ONERI] in ("Kur", "Dene") or (r[HOLD] is not None and r[HOLD] + r[OTUR] >= 4)], key=lambda r: (-(r[HOLD] + r[OTUR]), r[0]))
 counts = {}
 for r in allrows: counts[r[ONERI]] = counts.get(r[ONERI], 0) + 1
-ws0.append([f"{len(items)} kayıt; {len(res)} tanesi içeriğinden incelendi; {len(plan)} tanesinin uygulama planı var."])
+ws0.append([f"{len(items)} kayıt; {len(plan)} tanesi içeriğinden incelendi; {sum(bool(v.get('plan')) for v in plan.values())} tanesinin uygulama planı var."])
 ws0["A1"].font = Font(bold=True, size=13)
 ws0.append([]); ws0.append(["Öneri", "Adet"]); ws0["A3"].font = ws0["B3"].font = Font(bold=True)
 for k in ["Kur", "Dene", "Araştır", "İzle", "Gerek yok", "OKUNMADI"]:

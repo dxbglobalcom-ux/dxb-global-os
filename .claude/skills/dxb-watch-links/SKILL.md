@@ -30,10 +30,10 @@ caption is bait; the content decides. Every link is opened; nothing is skipped.
 ## 2. Watch each one — three steps for a video
 
 1. **Transcript** — `bash $K/watch.sh $J <id> <url>`. YouTube gives its own subtitles; anything else is
-   downloaded (720p) and transcribed on this machine. Read all of it: it decides whether the video matters.
+   downloaded (720p) and transcribed on this machine. Read all of it. Use the timing to find the evidence on screen.
 2. **Frames at the moments that matter** — `bash $K/frames.sh $J <video.mp4> <sec> …`, read the sheet.
    (YouTube: `watch.sh … <url> video` fetches the picture.)
-3. **The whole video**, only when it is truly valuable or the screen is the point — without waste: from
+3. **The whole video**, when the screen carries the method or the CEO asks for full coverage — without waste: from
    the transcript make a topic map (second → topic → what is on screen), then take one sharp frame of every
    distinct screen and another only when the screen really changes; zoom where the text is small. A screen
    that stands still for two minutes is one frame (`bash $K/watchall.sh $J <video.mp4> cuts` gives the
@@ -57,28 +57,27 @@ aloud; his visible Chrome only when nothing else works, your own tab, muted (his
 A link that still will not open (deleted, private) — the row says so and what was tried. Its content is
 never guessed.
 
-**Who reads** <!-- CEO-OK: watch-links-opus-reads-fable-judges-2026-11-11 -->. The reading is a hand's
-work, never a second judge's: a reader fetches, reads and writes the content down; it does not decide.
-- **Sonnet fetches, Opus High brings what matters, the lead analyses and judges** (his order, 2026-12-07
-  <!-- CEO-OK: watch-links-sonnet-fetches-opus-prepares-lead-cooks-2026-12-07 -->: *"Sonnet sadece indirir, getirir.
-  Malzemeleri getirir. Opus High… Ferrari seviyesinde önemli şeyleri getirir… özet falan çıkarmaz… Hüküm, analiz
-  sende."*).
-  - **The fetcher — Sonnet 5.5** (`Agent`, `general-purpose`, `model: sonnet`): downloads and brings the material
-    only — the video, the transcript, the frames, the pages, the repository, the board's rows on the link's
-    subject — into the job folder. It does not read for meaning, summarise or score.
-  - **The reader — Opus 5.5 · high** (`model: opus`, `effort: high`) with `$K/reader.md` filled ({IDS}, {JOB},
-    {OUTFILE}): reads the material at its source to the Ferrari standard and brings what matters, never a summary —
-    `$J/rows/<n>.jsonl` and a notes file per item (`$J/notes/<id>.md`); the whole transcript read, the frames picked
-    itself: no moment where a name, a repo, code, a number or a table stands on the screen may be missed. Nobody
-    watches the same video twice.
-  - **The analysis and the judgement are the lead's.** The lead reads his notes and the readers' notes whole,
-    opens the source again wherever a reading was partial, and analyses each item against the holding itself: is it
-    real, can it be done here, what would the perfected system be, what else of the same kind could be built.
-  - **Where Sonnet cannot use a tool well, Opus steps in** (the same order): that fetch goes to an Opus 5.5 hand,
-    that link only, and the report names it.
-- A small thing — one post, a short page — you may read yourself, same row keys.
+**Who reads and who decides** <!-- CEO-OK: watch-links-independent-lead-trial-2026-12-19 -->
+<!-- CEO-OK: watch-links-sonnet-fetches-opus-prepares-lead-cooks-2026-12-07 -->
+Every link he selects matters. The medium determines how to examine it. Assign one lead for the batch,
+Fable on Claude Code or Astra on Codex. Both teams can work together. Use the same handoff in either
+direction. Split by item or evidence type, with one owner per source. Never add a second pass just to use both teams.
 
-## 3. Judge them yourself, and say how we would use the good ones
+- Sonnet 5.5 normally retrieves the material and relevant records. Where a tool fails, Opus can take
+  that fetch. Astra and its hands can also gather material or check a technical claim against original
+  documentation, a repository or a local trial. Reuse the files already gathered.
+- Opus 5.5 at high normally reads the source. Astra or a Codex hand can read assigned material under
+  the same evidence brief. Keep the specific effort limits above when Astra reads video or audio.
+  Give the reader `$K/reader.md` with {IDS}, {JOB}, {OUTFILE} filled in. Use a fresh job folder.
+  Keep earlier verdicts and `plan.jsonl` out of the reader's context. Any supporting hand returns
+  observations to the assigned reader. Only that reader writes the item to `rows/` and `notes/`.
+- For a short page or post, the lead may read it directly. Keep the same depth and separate facts
+  from the decision. For an important architecture, revenue or work-method decision, the lead also
+  reads the original relevant passages, including the full transcript when the argument depends on
+  it. Reopen key frames, evidence gaps and disputed points. No need to replay an entire talking-head
+  video solely to see the speaker. If a necessary source is missing, report that limit.
+
+## 3. Judge independently and show how the holding could use each link
 
 **What he is owed for every link is a way to build it, not a verdict** (his order, 2026-12-07: *"Böyle hüküm
 verilmez. Sana getirdiği şeyi nasıl çok güzel bir şekilde yapabiliriz… bu sistemi nasıl kurabiliriz? Önemli
@@ -90,16 +89,10 @@ never the answer. "We already have it", "ours is better" and "truly not needed" 
 the analysis behind them is real and shown — where we have it, why ours is better, what was examined and
 tested; never as the answer of one who did not look. A risk, a platform rule or the creator's exaggeration is one line beside the design, never
 the reason a road is closed; only the constitutional boundaries close a road, and then the row says which
-part of the idea still stands and how. **The reader's brief is how the lead's quota is spared and the depth kept** (his orders, 2026-12-07). Each
-reader's notes open with a **brief for the lead** — written so that a clever person who has not seen
-the source can analyse from it: per item, what it really is (with its evidence), what stands on the screen and in
-the speech that matters — the method step by step, the names, the numbers, the tools — what a master of the trade
-does that the creator does not, the facts and risks in one line each, and the two or three points where the reader
-is unsure and the lead should open the source. It is not a summary: nothing that matters is left out to make it
-short. The lead reads every brief whole, at `high` — strategy, architecture and product questions at `high` or
-`xhigh` — and the analysis is its own: what he saw in the link, the system as the holding would build it, the first
-trial and its measure. It opens the notes or the source at the marked points and for whatever will be built. The
-lead never cuts a reader's text down itself and judges from the cut.
+part of the idea still stands and how. Read the CEO's note and the complete evidence brief for each item.
+For a teaching video, reconstruct the method in order, identify assumptions and missing steps and
+check the creator's material claims. Preserve the creator's method separately from improvements
+you propose. A short answer to the CEO must still explain how the method would work here.
 
 **Before a link is analysed, two things are known — and the lead finds them without being told** (his order,
 2026-12-07 <!-- CEO-OK: link-review-knows-the-holdings-system-and-the-boards-rows-first-2026-12-07 -->: *"bir link
@@ -118,17 +111,26 @@ shows a repository or tool that works well and is free, the design uses it as it
 when it is poor, or wants money (we do not pay; we build the better one), or ours would clearly be better —
 and that is weighed in time, quota and quality, with the weighing written down.
 
-The readers bring the content; **the judgement is yours alone** — the Fable 5.2 lead, at `high`: opening
-`Skill("dxb-effort-high")` is the first action of the turn you judge in (dxb-team3 §2). No second judge, no
-referee round <!-- CEO-OK: watch-links-opus-reads-fable-judges-2026-11-11 -->. A reader's scores are its first
-reading; every row is gone through and the score that stands is yours. Know the holding and the board before you
-judge (`context.md`; the board row itself when one is named). For every row: is it real, is it useful —
-for the holding, for the sessions — do we already have it, which board row it belongs to. For each one
-worth acting on, write the plan in `$J/plan.jsonl`, one line per id:
-`{"id","sira","plan" (what we would do),"nerede" (where in the holding or the construction),"tahta",
-"kim","onay" (what needs his yes — money out, identity, install),"risk"}` — and you may correct the
-reader's `holding_puan`, `teknoloji_puan`, `teknoloji_katki`, `gelir_puan`, `gelir_katki`, `oturum_puan`, `oneri`,
-`ne_bu`, `izlendi`, `okundu` there (your `tahta` replaces theirs).
+Before recommending, check the question and your proposed method separately. In this checkout use
+`python3 -B tools/scripts/ops/dxb_project_memory.py --proposal` with a JSON object on stdin containing
+`question` and `proposal`. Follow relevant pointers to current records for both the holding and its
+construction. A missed match or timeout does not establish absence. Search the relevant subjects
+and related decisions directly when needed.
+
+The lead alone evaluates each item at high (xhigh for complex design, per dxb-team3). Form your own
+assessment from the evidence before seeing anyone else's judgement. No reader score, recommendation,
+second judge or referee round. Independent checks of a resulting implementation still apply.
+<!-- CEO-OK: watch-links-opus-reads-fable-judges-2026-11-11 -->
+
+For a workbook, write one decision in `$J/plan.jsonl` for every read item. Keep the original string
+`id`. Supply integer scores from 0 to 3 (none, minor, material, strong) and explain each separately:
+`holding_puan` / `holding_neden`, `teknoloji_puan` / `teknoloji_katki`, `gelir_puan` / `gelir_katki`,
+`oturum_puan` / `oturum_neden`. Include `zaten_var`, `tahta` and `oneri` (Kur, Dene, Araştır, İzle,
+Gerek yok). State what already exists and what remains unproven. For action include `plan` (first
+trial and measure), `nerede`, `kim`, `onay`, `risk` and optional numeric `sira`. Use Turkish for workbook
+values. If the evidence is partial, qualify the conclusion. If unreadable, preserve the reader's
+failure record, omit that decision and leave scores blank. Never turn a missing decision into zero.
+Use a new job folder for this format. Keep historic reviews unchanged.
 
 ## 4. Give it to him
 

@@ -5016,5 +5016,12 @@
     "verbatim": "960 3 tane olması yani en azından fena değil. Tabii ki o 3 yer düzeltilmeli. Bu iki adımını da kabul ediyorum. Kilit konusunda da tamam. … Şu her işte ekstra dikkatli ol dememek kaldırabilirsiniz yani, uygunsa yani. Siz nasıl düşünüyorsanız. … Çünkü bazen ben istiyorum. O ekran meselesini geç. Bunu da geç. Siz giden cevap dosya adı ve kodsuz, bunu da geç. … bazen kotaya göre mesela max okuyordu Astra'da, mesela kotaya göre … X high okur belki veya high okur. … kod yazımı yine şeyde high'de olur. … Opus X high'de olur denetlerken. Fable high'de olur. GBT X high'de olur. Veya high'de olur. İşin şeyine göre.",
     "conditions": "'Geç' is read by the lead as 'leave it out' for the two guards, from the sentence before it; told to him the same turn. A guard that would check 'was the holding searched before a proposal' is NOT decided: he asked that it be measured and weighed first, searched intelligently and across related places, without making sessions read everything, and talked through with Astra. Trials are not to be left hanging (his remark on the unfinished Astra comparison). Nothing here is accepted work.",
     "where": "board/rows/B41.md"
+  },
+  "watch-links-independent-lead-trial-2026-12-19": {
+    "date": "2026-12-19",
+    "what": "Try link review with full evidence from the reader and independent judgement by the lead. Claude and Codex can work together. Every link he selects is important.",
+    "verbatim": "Tamam bu senin önerinde ben olsam dediğin şeyi yapalım. Öyle olsun sen değiştir onu. … ben olsam Opus'tan bütün önemli bilgileri ve kanıtları isterim. … Ve bu kendi değerlendirmesini bağımsız yapardı. … Deneyelim. … Biz sen de yani Codex tarafı da berabersiniz yani. … Hepsi zaten ben kendim seçiyorum. Öyle veriyorum, önemli gördüklerime, o yüzden.",
+    "conditions": "A change to the link review workflow for trial. No judgement of the trial results. The existing independent implementation audits remain in place. Check prior work for both the holding and construction.",
+    "where": ".claude/skills/dxb-watch-links/SKILL.md, reader.md and xlsx.py"
   }
 }
