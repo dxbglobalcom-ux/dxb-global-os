@@ -1,112 +1,16 @@
 """Test the installed address gate by default. Pass --source to test this checkout.
 
-The transcript lines below copy the shapes Claude Code 2.1.351 writes (read from this project's own session
-records, 2026-12-19): his typed or queued prompt is a `user` line with origin.kind "human"; a message he sends
-mid-turn is a `queued_command` attachment with the same origin; notifications, peers and SDK prompts carry their
-own origin or promptSource; skill bodies and stop-hook feedback are isMeta lines with neither.
+The record builders and the gate runner live in dxb_address_cases.py; the blind audit's cases in
+dxb-address-gate-audit.test.py.
 """
 import json
-import os
-from pathlib import Path
 import subprocess
-import sys
-import tempfile
 import time
 import unittest
-import uuid
 
-HOOK = os.path.expanduser("~/.claude/hooks/dxb-address-gate.py")
-if "--source" in sys.argv:
-    sys.argv.remove("--source")
-    HOOK = str(Path(__file__).resolve().parents[2] / "scripts/ops/dxb-address-gate.py")
-
-
-def typed(text, source="typed"):
-    return {"type": "user", "isSidechain": False, "message": {"role": "user", "content": text},
-            "uuid": str(uuid.uuid4()), "origin": {"kind": "human"}, "promptSource": source, "turnOrigin": "human"}
-
-
-def notification(text="<task-notification>\n<task-id>b1</task-id>\n<status>completed</status>\n</task-notification>"):
-    return {"type": "user", "isSidechain": False, "message": {"role": "user", "content": text}, "uuid": str(uuid.uuid4()),
-            "origin": {"kind": "task-notification", "producer": "session-task"}, "promptSource": "system",
-            "turnOrigin": "task_notification"}
-
-
-def peer():
-    return {"type": "user", "isSidechain": False, "isMeta": True, "uuid": str(uuid.uuid4()),
-            "message": {"role": "user", "content": 'Another Claude session sent a message: <cross-session-message from="uds:/x.sock">hi'},
-            "origin": {"kind": "peer", "from": "uds:/x.sock"}, "promptSource": "system", "turnOrigin": "peer"}
-
-
-def sdk(text="You are a writing hand in the repository."):
-    return {"type": "user", "isSidechain": False, "message": {"role": "user", "content": text}, "uuid": str(uuid.uuid4()),
-            "promptSource": "sdk", "entrypoint": "sdk-cli"}
-
-
-def delivery_notice():
-    return {"type": "user", "isSidechain": False, "isMeta": True, "uuid": str(uuid.uuid4()), "promptSource": "system",
-            "message": {"role": "user", "content": "[Cross-session delivery notice] Your message was held."}}
-
-
-def meta(text):
-    return {"type": "user", "isSidechain": False, "isMeta": True, "uuid": str(uuid.uuid4()),
-            "message": {"role": "user", "content": [{"type": "text", "text": text}]}}
-
-
-def local_command():
-    return {"type": "user", "isSidechain": False, "uuid": str(uuid.uuid4()), "message": {"role": "user", "content":
-            "<command-name>/model</command-name>\n<command-message>model</command-message>\n<command-args></command-args>"}}
-
-
-def queued(text, kind="human"):
-    origin = {"kind": kind} if kind == "human" else {"kind": kind, "producer": "session-task"}
-    return {"type": "attachment", "isSidechain": False, "uuid": str(uuid.uuid4()),
-            "attachment": {"type": "queued_command", "prompt": text, "commandMode": "prompt" if kind == "human" else kind,
-                           "origin": origin}}
-
-
-def tool_round(n=1):
-    lines = []
-    for i in range(n):
-        tid = f"toolu_{uuid.uuid4().hex[:12]}"
-        lines.append({"type": "assistant", "isSidechain": False, "uuid": str(uuid.uuid4()), "message": {
-            "id": f"msg_{i}", "role": "assistant", "stop_reason": "tool_use",
-            "content": [{"type": "tool_use", "id": tid, "name": "Bash", "input": {"command": "ls"}}]}})
-        lines.append({"type": "user", "isSidechain": False, "uuid": str(uuid.uuid4()), "message": {
-            "role": "user", "content": [{"type": "tool_result", "tool_use_id": tid, "content": "x" * 200}]}})
-    return lines
-
-
-def reply(text):
-    return {"type": "assistant", "isSidechain": False, "uuid": str(uuid.uuid4()), "message": {
-        "id": "msg_end", "role": "assistant", "stop_reason": "end_turn", "content": [{"type": "text", "text": text}]}}
-
-
-OLD = [typed("eski soru"), reply("Muhittin Bey, eski cevap.")]
-ADDRESSED = "Muhittin Bey, iş bitti; testlerin hepsi geçti."
-BARE = "İş bitti; testlerin hepsi geçti."
-
-
-class Gate:
-    def __init__(self, test):
-        self.dir = tempfile.mkdtemp(prefix="dxb-address-gate-test-")
-        test.addCleanup(lambda: subprocess.run(["rm", "-rf", self.dir]))
-        self.session = str(uuid.uuid4())
-
-    def run(self, lines, text, active=False, **extra):
-        path = os.path.join(self.dir, f"{self.session}.jsonl")
-        with open(path, "w") as f:
-            for line in lines:
-                f.write(json.dumps(line, ensure_ascii=False) + "\n")
-        event = {"session_id": self.session, "transcript_path": path, "hook_event_name": "Stop",
-                 "stop_hook_active": active, "last_assistant_message": text}
-        event.update(extra)
-        done = subprocess.run(["python3", HOOK], input=json.dumps(event), capture_output=True, text=True, timeout=20)
-        self.assertEqual(done.returncode, 0)
-        return json.loads(done.stdout)["reason"] if done.stdout.strip() else None
-
-    def assertEqual(self, a, b):
-        assert a == b, (a, b)
+from dxb_address_cases import (
+    HOOK, OLD, ADDRESSED, BARE, Gate, delivery_notice, local_command, meta, notification, peer, queued, reply,
+    sdk, tool_round, typed)
 
 
 class AddressGate(unittest.TestCase):
@@ -161,16 +65,27 @@ class AddressGate(unittest.TestCase):
                 self.assertIsNone(g.run(OLD + [typed("önceki soru")] + [reply(ADDRESSED)] + turn + tool_round(2), BARE))
 
     def test_a_pasted_handover_note_is_not_his(self):
+        """The measured shape (79 of 79 in the month): the session's first turn, opening with Skill(" ."""
         g = self.gate()
         for note in ('Open the construction door first — `Skill("dxb-team3")` — before anything else: you carry this job on.',
                      'Önce Skill("dxb-team3") aç: bu işi lideri olarak sürdürüyorsun.',
                      [{"type": "text", "text": 'First, before anything: `Skill("dxb-team3")`. Then `Skill("dxb-warm-wait")`.'}]):
             with self.subTest(note=str(note)[:30]):
-                self.assertIsNone(g.run([typed(note)] + tool_round(2), BARE))
+                self.assertIsNone(g.run([typed(note, position=(1, 1))] + tool_round(2), BARE))
         # he answers in that tab afterwards: his again
-        self.assertIsNotNone(g.run([typed('Önce Skill("dxb-team3") aç'), reply(BARE), typed("durum ne?")], BARE))
+        self.assertIsNotNone(g.run([typed('Önce Skill("dxb-team3") aç', position=(1, 1)), reply(BARE),
+                                    typed("durum ne?", position=(2, 2))], BARE))
         # a door named in words, or a slash command he typed, is still his
         self.assertIsNotNone(g.run([typed("dxb-team3 skill'ini aç, devam et")], BARE))
+        # his own first message of a session, without the door in tool-call form, is his
+        self.assertIsNotNone(g.run([typed("Selam, ben Muhittin Bey. Son durum ne?", position=(1, 1))], BARE))
+
+    def test_a_long_turn_of_his_is_read_in_time(self):
+        g = self.gate()
+        big = [typed("eski"), reply(ADDRESSED), typed("uzun iş")] + tool_round(20000)
+        start = time.monotonic()
+        self.assertIsNotNone(g.run(big, BARE))
+        self.assertLess(time.monotonic() - start, 2.0)
 
     def test_meta_lines_do_not_start_a_turn(self):
         his_skill = [typed("<command-message>dxb-team3</command-message>\n<command-name>/dxb-team3</command-name>"),
@@ -198,8 +113,9 @@ class AddressGate(unittest.TestCase):
         side["isSidechain"] = True
         self.assertIsNone(g.run([side], BARE))
 
-    def test_another_hooks_continuation_is_not_returned(self):
-        self.assertIsNone(self.gate().run([typed("durum?")], BARE, active=True))
+    def test_another_hooks_continuation_is_judged_too(self):
+        """Changed by SOL A5: a reply in a turn another stop hook continues is still the reply he reads."""
+        self.assertIsNotNone(self.gate().run([typed("durum?")], BARE, active=True))
 
     def test_sent_back_twice_then_let_through(self):
         g = self.gate()
@@ -212,8 +128,11 @@ class AddressGate(unittest.TestCase):
     def test_a_count_from_an_earlier_turn_is_not_carried(self):
         g, first = self.gate(), typed("bir")
         self.assertIsNotNone(g.run([first], BARE))  # count 1, then he interrupts: no further Stop in that turn
-        # next turn: another hook continues it; the old count must not make this gate act as if it had returned it
-        self.assertIsNone(g.run([first, reply(BARE), typed("iki")], BARE, active=True))
+        # next turn, whatever the flag says: its own two returns, not the one left from the last turn
+        lines = [first, reply(BARE), typed("iki")]
+        self.assertIsNotNone(g.run(lines, BARE, active=True))
+        self.assertIsNotNone(g.run(lines + [reply(BARE)], BARE, active=True))
+        self.assertIsNone(g.run(lines + [reply(BARE), reply(BARE)], BARE, active=True))
 
     def test_correct_reply_clears_the_count(self):
         g = self.gate()
