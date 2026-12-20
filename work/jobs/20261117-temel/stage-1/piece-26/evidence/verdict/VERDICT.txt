@@ -1,1 +1,1 @@
-rev=cec96c7a typecheck=0 tools=1 (Tests 1 failed | 995 passed (996)) verify=1 (LOCKS_RED pieces=26 red=1 owed=0)
+rev=b41a854e typecheck=0 tools=0 (Tests 1020 passed (1020)) verify=0 (LOCKS_GREEN pieces=29)
