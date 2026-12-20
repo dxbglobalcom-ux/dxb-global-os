@@ -5031,14 +5031,6 @@
     "source": "Astra conversation 01a2909e-72d2-7271-853d-06728960383e, original messages at lines 354 and 395 and his observation and follow-up at line 1328.",
     "where": "tools/scripts/ops/dxb_effort.py and work/Codex/2026-12-20 - Astra effort and live indicator/Summary.md"
   },
-  "three-auditors-only-for-money-gate-or-security-2026-12-20": {
-    "date": "2026-12-20",
-    "what": "In the construction door, three auditors at once are for a job that carries money, the approval gate or security. Any other job, a workstation tool or a search included, gets one auditor of another maker than its writer. He said it after seeing that the construction recall tool of 2026-12-20 had been read by Sol, Opus at xhigh and Fable together.",
-    "verbatim": "Ya böyle küçük işlere gerçekten hani böyle kota har har vurup harman savunmasın ya… Böyle durumlarda sol high yeterli değil mi sence?… Bir tane. Yani tabii farklı bir model olması lazım. · Bu daraltma ile ilgili bir şey daha ekleyebilir miyiz yani? Hani para var, onay kapısı var, güvenlik taşıyan iş.",
-    "conditions": "The lead proposed the one-line narrowing; he took it up and asked whether anything should be added. The lead's two candidate additions (the halal boundary, an irreversible change to data) are NOT his decision and are not written into the rule until he says so. The rule for the pieces of a build (heavy-piece-is-money-gate-or-security-not-every-record-2026-12-14) is unchanged.",
-    "source": "Claude Code session 2e56aef0-1d71-4d3f-89ae-bb25ecdda260, his messages of 2026-12-20 evening.",
-    "where": ".claude/skills/dxb-team3/audit.md §4"
-  },
   "look-before-proposing-to-build-or-change-2026-12-20": {
     "date": "2026-12-20",
     "what": "Before an engineer proposes to build or change something in the holding (a revenue line, infrastructure, an office, a method) or in how the construction works, it searches the records for the proposal itself, reads what the search finds and says in one line where it looked. An opinion, a comment or a small answer needs no search. When the search finds nothing he is told it was not found in the search, never that the holding lacks it.",
