@@ -25,6 +25,9 @@ FIELDS = {*SIDES, "context", "english_question", "english_proposal"}
 DETAIL = re.compile(r"board/rows/([BC]\d{1,4}(?:-[a-z]{1,8})?)\.md")
 SPEC = re.compile(r"work/jobs/20261117-temel/stage-\d+/piece-\d+[a-z]?/SPEC\.md")
 CODE = re.compile(r"foundation/[a-z0-9-]+/src/(?:[a-z0-9_-]+/)*[a-zA-Z0-9_-]+\.ts|tools/scripts/ops/dxb_[a-z0-9_]+\.py")
+REPORT = re.compile(r"work/Codex/[^/]+/(?:Summary|Özet)\.md|work/jobs/[^/]+/REPORT\.md")
+REPORT_MOST = 4  # report pointers added after the canonical sources, never in their place
+FOLDERS = ("board/", "ceo/", "work/", "foundation/", "tools/")
 SUPPLEMENT = PROPOSAL._replace(floor=max(PROMPT.floor, .90), most=5)
 # Additional exclusions before the Latin-only literal reader drops other scripts.
 EXCLUDED = re.compile(
@@ -219,24 +222,29 @@ def _snapshot(root, revision):
         selected.update(_code_files(root, revision))
     except GIT_ERRORS as error:
         warnings.append(_git_warning(error) + " Code search incomplete.")
+    # Job reports are a separate index so that they never change how the canonical records rank.
+    reports = {p: oid for p, oid in files.items()
+               if REPORT.fullmatch(unicodedata.normalize("NFC", p)) and _allowed(p)}
     # Keep the canonical records and other groups usable if one batch times out.
-    extra = {}
-    for folder in ("board/", "ceo/", "work/", "foundation/", "tools/"):
-        names = [p for p in selected if p.startswith(folder) and p not in texts]
+    extra, blobs = {}, selected | reports
+    batches = [(folder, [p for p in selected if p.startswith(folder)]) for folder in FOLDERS]
+    for label, names in (*batches, ("job reports", list(reports))):
+        names = [p for p in names if p not in texts]
         if names:
             try:
-                extra.update(memory._read(root, selected, names))
+                extra.update(memory._read(root, blobs, names))
             except GIT_ERRORS as error:
-                warnings.append(_git_warning(error) + " Search incomplete in " + folder)
-    sources, owners = Passages(), Passages()
+                warnings.append(_git_warning(error) + " Search incomplete in " + label)
+    sources, report_sources, owners = Passages(), Passages(), Passages()
     detail_lines = {}
-    for path in selected:
+    for path in (*selected, *reports):
         text = texts.get(path) or extra.get(path, "")
         if detail := DETAIL.fullmatch(path):
             if text.strip():
                 detail_lines[detail[1]] = path + ":1"
+        index = report_sources if path in reports else sources
         for line, passage in _passages(path, text):
-            sources.add(f"{path}:{line}", passage)
+            index.add(f"{path}:{line}", passage)
     by_address, lines = {}, {}
     for number, line in enumerate(texts.get(BOARD, "").split("\n"), 1):
         if match := ROW.match(line):
@@ -247,11 +255,23 @@ def _snapshot(root, revision):
             lines[owner] = WISHES + ":" + owner.split(":")[1]
         for pointer in address(owner, files):
             by_address[pointer] = owner
-    return records, sources, owners, by_address, lines, detail_lines, warnings
+    return records, sources, report_sources, owners, by_address, lines, detail_lines, warnings
+
+
+def _add_varied(result, ranked, most):
+    """Surface several kinds of evidence before repeating a popular file."""
+    used = Counter()
+    for pointer, _ in ranked.most_common():
+        if len(result) >= most:
+            break
+        path = pointer.rsplit(":", 1)[0]
+        if used[path] < 2 and pointer not in result:
+            result.append(pointer)
+            used[path] += 1
 
 
 def _search(root, snapshot, sentences, deadline):
-    records, sources, owners, by_address, lines, details, missing = snapshot
+    records, sources, report_sources, owners, by_address, lines, details, missing = snapshot
     scores = Counter()
     warnings = missing.copy()
     # Keep the existing proposal threshold for the original. Additional
@@ -301,15 +321,8 @@ def _search(root, snapshot, sentences, deadline):
         result.append(lines[owner])
         if owner in details:
             result.append(details[owner])
-    # Surface several kinds of evidence before repeating a popular file.
-    used = Counter()
-    for pointer, _ in pointers.most_common():
-        path = pointer.rsplit(":", 1)[0]
-        if used[path] < 2 and pointer not in result:
-            result.append(pointer)
-            used[path] += 1
-        if len(result) >= 18:
-            break
+    _add_varied(result, pointers, 18)
+    _add_varied(result, report_sources.rank(sentences), len(result) + REPORT_MOST)
     return {"owners": ranked, "sources": result, "warnings": warnings}
 
 
