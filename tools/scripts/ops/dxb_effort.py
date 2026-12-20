@@ -15,7 +15,7 @@ _QUOTED = re.compile(r'''```.*?```|`[^`]*`|"[^"]*"|“[^”]*”|‘(?:[^’]|�
 _LEVEL = rf"\b({'|'.join(_LEVELS)})\b"
 _REQUEST = re.compile(
     _LEVEL + r"(?: (?:da|de|ta|te|a|e|ile|effort|modunda|seviyesinde|duzeyinde|seviyesine))?"
-    r" (?:dusun|calis|yaz|kullan|gec|devam et|yanitla|cevap ver|ilerle|yap|ayarla|"
+    r" (?:dusun|calis|yaz|kullan|gec(?:elim)?|devam et|yanitla|cevap ver|ilerle|yap|ayarla|"
     r"dusunur musun|yanitlar misin|cevap verir misin|devam eder misin)\b"
     r"|(?:(?:^|\bactually )(?:(?:can|could|would) you )?(?:please )?(?:use|switch to|work at|think at)|"
     r"\bset (?:reasoning )?effort to|"
@@ -165,7 +165,7 @@ def selection(prompt: str, *, leading: bool = False) -> tuple[str, bool]:
         clauses = [re.sub(r"[^a-z0-9]+", " ", item).strip() for item in part.split(",")]
         punctuated = ",".join(filter(None, clauses))
         # Turkish voice input also transcribes X-High as "x hayli" or "X-Hide'e".
-        punctuated = re.sub(r"\b(?:(?:x|extra) high|x hayli|x hider?(?= (?:e )?dusun))\b", "xhigh", punctuated)
+        punctuated = re.sub(r"\b(?:(?:x|extra) high|x hayli|x hider?)\b", "xhigh", punctuated)
         punctuated = re.sub(r"\bmaks\b", "max", punctuated)
         phrase = punctuated.replace(",", " ")
         if not phrase or _HYPOTHETICAL.search(phrase):

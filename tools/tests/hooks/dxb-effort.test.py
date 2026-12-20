@@ -210,8 +210,10 @@ class Routing(unittest.TestCase):
 
     def test_spoken_effort_and_handoff_requests(self):
         examples = {
-            "max": ("Bunu planlarken istersen Hide. Max seviyesinde düşün.", "Max’te düşün", "Use max effort"),
+            "max": ("Bunu planlarken istersen Hide. Max seviyesinde düşün.", "Max’te düşün", "Use max effort",
+                    "Max’e geçelim.", "Maks seviyesinde düşün."),
             "xhigh": ("Extra high", "Bunu x hayli düşün.", "X high seviyesinde düşünür müsün?", "X-Hider düşün.",
+                      "X-Hide kullan.", "X-Hider seviyesinde düşün.",
                       "Could you use extra high effort?", "Fable'ın kotası bitti, devri sen al.",
                       "İşi üstlen.", "İşi devralır mısın?", "Take the reins.",
                       "Bunu bir X-Hide'e düşünür müsün? X-High seviyesinde."),
