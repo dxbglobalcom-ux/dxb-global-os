@@ -208,7 +208,7 @@ def test_counts(data):
     return None
 
 
-def _references(registry, owner, prompt):
+def _project_references(registry, owner, prompt):
     if follow_up(prompt):
         try:
             jobs = list(registry.snapshot(owner=owner).values())
@@ -217,6 +217,18 @@ def _references(registry, owner, prompt):
         except REGISTRY_ERRORS:
             pass
     return project_references(prompt, registry.root)
+
+
+def _references(registry, owner, prompt):
+    """Keep live records first. Both interactive clients see the same local hints."""
+    primary = _project_references(registry, owner, prompt)
+    notes = suggestions(prompt, registry.root)
+    try:
+        from dxb_shared_memory import archive_hint
+        history = archive_hint(prompt, registry.root)
+    except (ImportError, OSError, ValueError, sqlite3.Error):
+        history = ""
+    return "\n".join(filter(None, (primary, notes, history)))
 
 
 def handle(client, data, registry):
@@ -277,8 +289,6 @@ def handle(client, data, registry):
                 unavailable = True
         if unavailable:
             context.append(UNAVAILABLE)
-        if hint := suggestions(prompt, registry.root):
-            context.append(hint)
         return "\n".join(context), sid
     if event == "StopFailure" and client == "fable" and data.get("error") == "rate_limit":
         wake_standby(registry, owner, data.get("prompt_id"))

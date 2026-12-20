@@ -80,17 +80,38 @@ class RecallTests(unittest.TestCase):
         self.assertEqual("", self.hints("VSCode extension YouTube IPv6 Astra comparison"))
         self.assertEqual(1, self.hints("VSCode extension themes YouTube IPv6 Astra comparison").count(".md"))
 
-    def test_only_reviewed_contemporary_topics_even_with_explicit_index(self):
-        for name in ("first-build-gmail-2026-12-01.md", "vscode-2-1-extension.md",
-                     "vscode-2-1-extension-2026-11-30.md", "vscode-2-1-extension-2026-09-10.md",
+    def test_indexed_notes_without_topic_or_age_cutoff(self):
+        for name in ("vscode-2-1-extension.md", "vscode-2-1-extension-2026-11-30.md",
+                     "vscode-2-1-extension-2026-09-10.md", "vscode-unknown-2026-12-01.md"):
+            with self.subTest(name=name), patch.dict(os.environ, HOME=str(self.home)):
+                self.fixture((name, "VS Code Gmail", ""))
+                self.assertIn(name, self.hints("VS Code Gmail"))
+                self.assertIn(name, recall.suggestions("VS Code Gmail", recall.PROJECT))
+
+    def test_distinctive_terms_in_each_index_field_without_opening_notes(self):
+        self.fixture(("client_intake.md", "Appointment reminders", ""),
+                     ("monthly-review-2025-08-31.md", "Accounts", "Invoice reconciliation"),
+                     ("warehouse-restocking.md", "Stock", ""))
+        for query, name in (("Appointment reminders", "client_intake.md"),
+                            ("Invoice reconciliation", "monthly-review-2025-08-31.md"),
+                            ("Warehouse restocking", "warehouse-restocking.md")):
+            with self.subTest(query=query), patch.dict(os.environ, HOME=str(self.home)):
+                with patch.object(recall.os, "open", wraps=os.open) as calls:
+                    result = recall.suggestions(query, recall.PROJECT)
+                self.assertIn(name, result)
+                self.assertEqual(["MEMORY.md"], [c.args[0] for c in calls.call_args_list
+                                                 if not c.args[1] & os.O_DIRECTORY])
+
+    def test_build_references_and_invalid_or_future_dates_even_with_explicit_index(self):
+        for name in ("first-build-gmail-2026-12-01.md", "first-build-gmail.md",
                      "vscode-2-1-extension-2026-11-31.md", "vscode-2-1-extension-2099-12-31.md",
-                     "vscode-2-1-extension-legacy-2026-12-01.md", "vscode-unknown-2026-12-01.md"):
+                     "vscode-2-1-extension-legacy-2026-12-01.md"):
             with self.subTest(name=name), patch.dict(os.environ, HOME=str(self.home)):
                 self.fixture((name, "VS Code Gmail", ""))
                 self.assertEqual("", self.hints("VS Code Gmail"))
                 self.assertEqual("", recall.suggestions("VS Code Gmail", recall.PROJECT))
 
-    def test_excludes_build_even_with_a_reviewed_filename(self):
+    def test_excludes_build_in_index_or_prompt(self):
         for label in ("First build Gmail", "Eski sistem", "older build", "uncertain build", "İlk sürüm"):
             self.fixture((EDITOR, label, "VS Code"))
             self.assertEqual("", self.hints("VS Code"))
