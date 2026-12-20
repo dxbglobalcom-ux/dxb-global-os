@@ -15,6 +15,22 @@ from dxb_effort_persistent_cases import PersistentCases, THREAD, TURN
 
 
 class Routing(unittest.TestCase):
+    def test_planning_in_conversation_and_limits_on_max(self):
+        examples = {
+            "high": ("Bir plan yapalım.", "Plan yapabilir misin?", "Plan hazırlayalım.",
+                     "Bir plan çıkaralım.", "Bir yol haritası oluşturalım.", "Let's plan this."),
+            "xhigh": ("Gerçekten önemli, zor bir karar. Ne önerirsin?",
+                      "Bu kritik iş için ne öneriyorsun?", "Çok zor ve kritik bir mimariyi tasarla. Max kullanma.",
+                      "Kritik mimariyi tasarla. Dün çok zor bir gündü.",
+                      "Örneğin çok zor ve kritik bir karar ver.", "Bu kritik tasarım hiç de çok zor değil."),
+            "max": ("Bu çok zor ve kritik kararı değerlendir.",
+                    "We need to design a critical and extremely difficult migration."),
+        }
+        for expected, cases in examples.items():
+            for prompt in cases:
+                with self.subTest(prompt=prompt):
+                    self.assertEqual((expected, False), effort.selection(prompt))
+
     def test_examples(self):
         examples = {
             "low": ["Selam, Astra!", "HELLO.", "GÜNAYDIN", "Low seviyesinde düşün, kod yaz."],
@@ -50,7 +66,7 @@ class Routing(unittest.TestCase):
                        "Bu kodu oku.", "Read this code.", "Basit bir fonksiyon yaz.",
                        "Write a simple function.", "Kodda değişkenin adını değiştir.",
                        "Rename this function.", "Explain this code.", "Fikrimi anlatayım."),
-            "high": ("Önerin ne?", "Sen ne önerirsin?", "Bana ne tavsiye edersin?",
+            "high": ("Önerin ne?", "Sen ne önerirsin?", "Bana ne tavsiye edersin?", "Bu konuda ne düşünüyorsun?",
                      "What would you recommend?", "Which one should we choose?",
                      "Nasıl yapacağız?", "Bu iş nasıl yapılır?", "Devir nasıl çalışıyor?",
                      "How would you do this?", "How does the handoff work?",
@@ -61,12 +77,19 @@ class Routing(unittest.TestCase):
                      "Tek satırda yanıtla. Bu riskleri nasıl yönetelim?",
                      "Write a simple function for a database migration."),
             "xhigh": ("Karmaşık geçişi planla.", "Design a critical service.",
-                      "Prepare a plan for a complex migration.", "Kritik tasarımı değerlendir."),
+                      "Prepare a plan for a complex migration.", "Kritik tasarımı değerlendir.",
+                      "Bu çok önemli mimariyi değerlendir.", "Zor bir tasarımı değerlendir.",
+                      "Bu kritik seçenekleri karşılaştır.", "Plan a difficult migration.",
+                      "Evaluate these very important options.", "Design an exceptionally difficult architecture."),
+            "max": ("Olağanüstü zor ve kritik bir mimariyi tasarla.",
+                    "Design an exceptionally difficult critical architecture."),
         }
         for expected, cases in examples.items():
             for prompt in cases:
                 with self.subTest(prompt=prompt):
                     self.assertEqual(expected, effort.choose(prompt))
+
+        self.assertNotEqual("max", effort.choose("It was an exceptionally difficult and critical day."))
 
     def test_takeover_management_and_explicit_priority(self):
         for prompt in ("Ekibin kodunu denetle.", "Review the team's code.",
@@ -187,7 +210,8 @@ class Routing(unittest.TestCase):
 
     def test_spoken_effort_and_handoff_requests(self):
         examples = {
-            "xhigh": ("Extra high", "Bunu x hayli düşün.", "X high seviyesinde düşünür müsün?",
+            "max": ("Bunu planlarken istersen Hide. Max seviyesinde düşün.", "Max’te düşün", "Use max effort"),
+            "xhigh": ("Extra high", "Bunu x hayli düşün.", "X high seviyesinde düşünür müsün?", "X-Hider düşün.",
                       "Could you use extra high effort?", "Fable'ın kotası bitti, devri sen al.",
                       "İşi üstlen.", "İşi devralır mısın?", "Take the reins.",
                       "Bunu bir X-Hide'e düşünür müsün? X-High seviyesinde."),
@@ -198,7 +222,9 @@ class Routing(unittest.TestCase):
                        "I don't want you to take over.", "Never ever take the lead.",
                        "Please don't take over.", "Don’t switch to high.", "Do not use extra high effort.",
                        "‘Bunu x hayli düşün’ sözünü tekrarla.", "`extra high`", "Could you use high quality paper?",
-                       "Ultra", "Persistent", "Max", "List the options. Low. Medium. High."),
+                       "Ultra", "Persistent", "Max", "List the options. Low. Medium. High.",
+                       "Max ne demek?", "Use max connections.", "Do not use max.", "Max’e geçmeyelim.",
+                       "“Max’te düşün” ne demek?", "Örneğin Max kullan dersem?", "Use max effort for the worker."),
         }
         for expected, cases in examples.items():
             for prompt in cases:
@@ -210,7 +236,8 @@ class Protocol(PersistentCases, unittest.TestCase):
     @patch.dict(os.environ, {"DXB_ASTRA_INTERACTIVE": "1"})
     def test_private_socket_only(self):
         self.replies()
-        self.assertTrue(effort.apply_turn(THREAD, TURN, "high"))
+        self.assertTrue(effort.apply_turn(THREAD, TURN, "max"))
+        self.assertEqual(["max"], self.updates())
         self.assertEqual((f"/run/user/{os.getuid()}/dxb-astra/interactive.sock",),
                          self.connect.call_args.args)
 
@@ -238,9 +265,19 @@ class Protocol(PersistentCases, unittest.TestCase):
         for bad in (None, 42, "not-a-uuid", THREAD + "\n", TURN.replace("-", ""), "{" + TURN + "}"):
             self.assertFalse(effort.apply_turn(bad, TURN, "high"))
             self.assertFalse(effort.apply_turn(THREAD, bad, "high"))
-        for level in ("auto", "max", "ultra", "persistent"):
+        for level in ("auto", "maximum", "ultra", "persistent"):
             self.assertFalse(effort.apply_turn(THREAD, TURN, level))
         self.connect.assert_not_called()
+
+    def test_only_direct_max_requests_override_persistent(self):
+        self.thread["reasoningEffort"] = "persistent"
+        for prompt, updates in (("Max’te düşün", ["max"]), ("Use max effort", ["max"]),
+                                ("Olağanüstü zor ve kritik bir mimariyi tasarla.", []),
+                                ("Yardımcıya Max kullan dedim.", []), ("Do not use max effort.", [])):
+            with self.subTest(prompt=prompt):
+                self.replies()
+                self.prompt(prompt)
+                self.assertEqual(updates, self.updates())
 
     def test_failure_is_silent(self):
         for reply in ('{"id":2,"result":{"status":"targetUnavailable"}}', '{"id":2,"error":{}}',

@@ -9,10 +9,10 @@ import time
 
 
 _UUID = re.compile(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}")
-_LEVELS = ("low", "medium", "high", "xhigh")
+_LEVELS = ("low", "medium", "high", "xhigh", "max")
 _TIMEOUT = 1.0
-_QUOTED = re.compile(r'''```.*?```|`[^`]*`|"[^"]*"|“[^”]*”|‘[^’]*’|«[^»]*»|(?<!\w)'[^'\n]+'(?!\w)''', re.S)
-_LEVEL = r"\b(low|medium|high|xhigh)\b"
+_QUOTED = re.compile(r'''```.*?```|`[^`]*`|"[^"]*"|“[^”]*”|‘(?:[^’]|’(?=\w))*’(?!\w)|«[^»]*»|(?<!\w)'(?:[^'\n]|'(?=\w))+'(?!\w)''', re.S)
+_LEVEL = rf"\b({'|'.join(_LEVELS)})\b"
 _REQUEST = re.compile(
     _LEVEL + r"(?: (?:da|de|ta|te|a|e|ile|effort|modunda|seviyesinde|duzeyinde|seviyesine))?"
     r" (?:dusun|calis|yaz|kullan|gec|devam et|yanitla|cevap ver|ilerle|yap|ayarla|"
@@ -36,7 +36,7 @@ _MANAGE = re.compile(
 )
 _HYPOTHETICAL = re.compile(
     r"\b(?:if|suppose|hypothetical|what would(?! you (?:recommend|suggest|advise|do))|what does|what happens|"
-    r"eger|varsay\w*|dersem|desem|deseydim|dedigimde|ne demek|ne olur)\b"
+    r"eger|varsay\w*|diyelim|dersem|desem|deseydim|dedigimde|ne demek|ne olur)\b"
 )
 _EXAMPLE = re.compile(r"\b(?:example|ornek|ornegin|mesela)\b")
 _REPORTED = re.compile(
@@ -49,17 +49,30 @@ _ADDRESSEE = re.compile(
     rf"\b(?:{_SEAT}|ekibe|(?:{_SEAT}) ?(?:ya|ye|a|e))"
     r"(?:[, ](?:lutfen|simdi|hemen|sen|bunu|soyle))*$"
 )
-_FOR_SEAT = re.compile(rf"\b(?:for|to) (?:the |an? )?(?:{_SEAT})\b|\b(?:{_SEAT}) icin\b")
+_FOR_SEAT = re.compile(rf"\b(?:for|to) (?:(?:the|an?|my|your) )?(?:{_SEAT})\b|\b(?:{_SEAT}) icin\b")
 _SEAT_OBJECT = re.compile(rf"\b(?:ekib|(?:{_SEAT})[yn]?)in?$")
 _DESIGN = re.compile(
     r"\b(?:mimari\w*|architectur\w*|design\w*|tasarla\w*|tasarim\w*|planla\w*|planning|"
-    r"plan (?:yap|hazirla|cikar|olustur|konus\w*|the|a|an)|"
+    r"(?:plan|yol haritasi) (?:yap|hazirla|cikar|olustur|konus)\w*|plan (?:the|a|an|this|our)|"
     r"(?:make|write|prepare|create|discuss) (?:a |the )?plan)\b"
 )
 _ADVICE = re.compile(
     r"\b(?:oner\w*|tavsiye\w*|ne yapalim|hangisini|hangisi daha|nasil (?!gidiyor|hisset|hissed)\w+|"
     r"recommend\w*|suggest\w*|advise|advice|how (?:to|do(?! you feel)|does|can|would|should|could)|"
-    r"(?:what|which) should|what would you do|degerlendir\w*|karsilastir\w*|evaluate|assess|compare|weigh)\b"
+    r"(?:what|which) should|what would you do)\b"
+)
+_EVALUATION = re.compile(
+    r"\b(?:degerlendir\w*|karsilastir\w*|evaluate|assess|compare|weigh|"
+    r"ne dusunuyorsun|fikrin ne|gorusun ne|sence|what do you think|your opinion|your take)\b"
+)
+_DECISION = re.compile(r"\b(?:karar\w*|decisions?|decide|trade offs?|secim\w*|choose|secelim)\b")
+_EXCEPTIONAL = re.compile(
+    r"\b(?:(?:olaganustu|son derece|cok|asiri) (?:zor|karmasik)|"
+    r"(?:exceptionally|extremely|very) (?:difficult|hard|complex))\b"
+)
+_MAX_EXCLUSIONS = re.compile(
+    rf"\b(?:(?:{_SEAT}|ekib)\w*|not|never|no|don t|isn t|wasn t|degil\w*|sakin|"
+    r"demedim|istemiyorum|tasarlama|degerlendirme|planlama|karsilastirma|diye)\b"
 )
 _REVIEW = re.compile(
     r"\b(?:denetle\w*|dogrula\w*|kontrol et\w*|gorev tanim\w*|yardimci (?:ac|cagir)|"
@@ -89,7 +102,7 @@ def _affirmative(match):
     # Inspect the immediate clause so a denial cannot mask a later correction.
     before = match.string[max(0, match.start() - 96):match.start()]
     after = match.string[match.end():match.end() + 96]
-    return not (re.search(r"\bsakin(?: (?:sen|hemen|simdi|bu|o|isi|gorevi|yonetimi|projeyi|sorumlulugu)){0,4} $"
+    return not (re.search(r"\bsakin(?: (?:sen|hemen|simdi|bu|bunu|o|isi|gorevi|yonetimi|projeyi|sorumlulugu)){0,4} $"
                           r"|\b(?:don t|didn t|not|never(?: ever)?) "
                           r"(?:(?:ask(?:ed)?|tell|told|want(?:ed)?) you to |say |said )?$", before)
                 or re.match(r" (?:diye (?:bir sey )?)?(?:demedim|demiyorum|demek istemedim|"
@@ -112,11 +125,30 @@ def _direct_request(request, punctuated):
     context = subject + " " + target
     if _ADDRESSEE.search(before) or _FOR_SEAT.search(context):
         return False
+    # A product name or parameter can also end in "Max" before a Turkish verb.
+    if (request[1] == "max" and subject
+            and not re.search(r"\b(?:astra|lutfen|simdi|hemen|bunu|bana|sefer|icin|eforu|seviyesini)$", subject)
+            and not re.search(r"\b(?:dusun\w*|seviyesinde|duzeyinde|modunda)\b", request[0])):
+        return False
+    if (request[1] or request[2]) == "max" and _FOR_SEAT.search(following.replace(",", " ")):
+        return False
     if _SEAT_OBJECT.search(subject) and re.search(r"\b(?:yap|ayarla)\b", request[0] + target):
         return False
     if (_FIRST_PERSON.search(context) or _FIRST_PERSON.match(following)) and _EXAMPLE.search(request.string):
         return False
     return _affirmative(request) and not _REPORTED.search(context)
+
+
+def _exceptional_task(phrase, clauses):
+    # Never pool the task, unusual difficulty and critical stakes across clauses.
+    if not _EXCEPTIONAL.search(phrase):
+        return False
+    if (_MAX_EXCLUSIONS.search(phrase) or _REPORTED.search(phrase) or _FIRST_PERSON.search(phrase)
+            or _ROUTINE.search(phrase) or _TRIVIAL.search(phrase)):
+        return False
+    return any(_EXCEPTIONAL.search(clause) and re.search(r"\b(?:critical|kritik)\b", clause)
+               and (_DESIGN.search(clause) or _DECISION.search(clause) or _EVALUATION.search(clause))
+               for clause in clauses)
 
 
 def selection(prompt: str, *, leading: bool = False) -> tuple[str, bool]:
@@ -125,7 +157,7 @@ def selection(prompt: str, *, leading: bool = False) -> tuple[str, bool]:
         return "low", False
     plain = _QUOTED.sub(" ", prompt).lower().translate(str.maketrans("ıçğöşü", "icgosu", "\u0307"))
     sentences = []
-    takeover = manage = writing = continuing = False
+    takeover = manage = writing = continuing = exceptional = False
     requested = None
     parts = re.split(r"[.?!;\n]+", plain.strip(" .!;\n"))
     for part in parts:
@@ -133,12 +165,14 @@ def selection(prompt: str, *, leading: bool = False) -> tuple[str, bool]:
         clauses = [re.sub(r"[^a-z0-9]+", " ", item).strip() for item in part.split(",")]
         punctuated = ",".join(filter(None, clauses))
         # Turkish voice input also transcribes X-High as "x hayli" or "X-Hide'e".
-        punctuated = re.sub(r"\b(?:(?:x|extra) high|x hayli|x hide(?= e dusun))\b", "xhigh", punctuated)
+        punctuated = re.sub(r"\b(?:(?:x|extra) high|x hayli|x hider?(?= (?:e )?dusun))\b", "xhigh", punctuated)
+        punctuated = re.sub(r"\bmaks\b", "max", punctuated)
         phrase = punctuated.replace(",", " ")
         if not phrase or _HYPOTHETICAL.search(phrase):
             continue
         if len(parts) == 1 and (bare := re.fullmatch(_LEVEL + r"(?: please| lutfen)?", phrase)):
-            return bare[1], True
+            if bare[1] != "max":  # A name alone is ambiguous.
+                return bare[1], True
         sentences.extend(filter(None, clauses))
         # A spoken filler can introduce a direct level, never a transfer.
         example = _EXAMPLE.search(phrase)
@@ -148,6 +182,7 @@ def selection(prompt: str, *, leading: bool = False) -> tuple[str, bool]:
                     requested = request[1] or request[2]
         if example:
             continue
+        exceptional |= _exceptional_task(phrase, clauses)
         if any(_affirmative(match) for match in _TAKEOVER.finditer(phrase)):
             takeover = True
         if any(_affirmative(match) for match in _MANAGE.finditer(phrase)):
@@ -159,6 +194,8 @@ def selection(prompt: str, *, leading: bool = False) -> tuple[str, bool]:
         return requested, True
     if takeover:
         return "xhigh", False
+    if exceptional and not re.search(r"\b(?:max|maks)\b", plain):
+        return "max", False
     return _inferred(sentences, leading, manage, continuing, writing), False
 
 
@@ -167,16 +204,20 @@ def _inferred(sentences, leading, manage, continuing, writing):
     if len(text) < 80 and re.fullmatch(r"(?:(?:hi|hey|hello|merhaba|selam|gunaydin|iyi aksamlar|"
                     r"nasilsin|thanks|tesekkurler|sag ol|tamam|tmm|ok|astra|codex) *)+", text):
         return "low"
-    critical = re.search(r"\b(?:kritik|karmasik|cok asamali|complex|critical|irreversible|high risk|stratejik|strategic)\b", text)
-    decision = re.search(r"\b(?:karar\w*|decisions?|decide|trade offs?|secim\w*|choose|secelim)\b", text)
+    critical = re.search(
+        r"\b(?:kritik|karmasik|cok asamali|zor|(?:cok|gercekten) onemli|complex|critical|difficult|hard|"
+        r"(?:very|truly) important|irreversible|high risk|stratejik|strategic)\b", text
+    )
+    decision = _DECISION.search(text)
     design = _DESIGN.search(text)
-    if critical and (decision or design):
+    advice = _EVALUATION.search(text) or _ADVICE.search(text)
+    if critical and (decision or design or advice):
         return "xhigh"
     # A registered takeover raises management effort, including reviews of code.
     # A request to write code still follows the writer's scale.
     if manage or design or decision:
         return "xhigh" if leading else "high"
-    if continuing or _ADVICE.search(text) or _REVIEW.search(text):
+    if continuing or advice or _REVIEW.search(text):
         return "xhigh" if leading and not writing else "high"
     if critical or re.search(
         r"\b(?:onemli (?:bir )?(?:is|gorev)|important (?:work|task)|migration|"
@@ -235,7 +276,7 @@ def _update(session_id, turn_id, effort, deadline, cwd, explicit):
         if (thread["id"] != session_id or thread["status"]["type"] != "active"
                 or thread["model"] != "gpt-6.3-astra" or thread["parentThreadId"] or thread["agentRole"]
                 or not Path(thread["cwd"]).is_absolute() or Path(thread["cwd"]).resolve() != Path(cwd).resolve()
-                or selected not in (*_LEVELS, "max", "ultra", "persistent")):
+                or selected not in (*_LEVELS, "ultra", "persistent")):
             return False
         if selected == "persistent" and not explicit:
             return None
