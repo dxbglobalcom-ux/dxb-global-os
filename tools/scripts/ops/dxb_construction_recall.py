@@ -13,6 +13,7 @@ import re
 import subprocess
 import sys
 import time
+import unicodedata
 
 import dxb_project_memory as memory
 from dxb_decisions import ALIASES, BOARD, DIRECTIVE, FOUNDATION, IGNORE, LEDGER, WISHES, follow_up, ledger
@@ -22,9 +23,15 @@ from dxb_recall import _normalize
 SIDES = ("question", "proposal")
 FIELDS = {*SIDES, "context", "english_question", "english_proposal"}
 DETAIL = re.compile(r"board/rows/([BC]\d{1,4}(?:-[a-z]{1,8})?)\.md")
-SPEC = re.compile(r"work/jobs/20261117-temel/stage-\d+/piece-\d+/SPEC\.md")
-CODE = re.compile(r"foundation/[a-z0-9-]+/src/[a-zA-Z0-9_-]+\.ts|tools/scripts/ops/dxb_[a-z0-9_]+\.py")
-SUPPLEMENT = PROPOSAL._replace(floor=max(PROMPT.floor, .90), most=7)
+SPEC = re.compile(r"work/jobs/20261117-temel/stage-\d+/piece-\d+[a-z]?/SPEC\.md")
+CODE = re.compile(r"foundation/[a-z0-9-]+/src/(?:[a-z0-9_-]+/)*[a-zA-Z0-9_-]+\.ts|tools/scripts/ops/dxb_[a-z0-9_]+\.py")
+SUPPLEMENT = PROPOSAL._replace(floor=max(PROMPT.floor, .90), most=5)
+# Additional exclusions before the Latin-only literal reader drops other scripts.
+EXCLUDED = re.compile(
+    r"\b(?:archiv\w*|arquiv\w*|old (?:system|project|version)|eski (?:sistem|surum|yapi)\w*|"
+    r"alte\w* (?:system|version|build)\w*|(?:sistema|version) (?:antigu\w*|anterior|antig\w*)|"
+    r"ancien\w* (?:systeme|version)|архив\w*|(?:стар|предыдущ)\w* (?:систем|сборк|проект|верси)\w*|"
+    r"[وفبلك]*ا?ل?ارشيف\w*|[وفبلك]*ا?ل?(?:نظام|بناء|اصدار|مشروع|نسخة) (?:ال)?(?:قديم|سابق)ة?)\b")
 STOP = IGNORE | memory.GENERIC | set(
     "every each than then also into after before over make made could would want using used through "
     "their them those these other some more most need first last work holding company global please "
@@ -33,7 +40,6 @@ STOP = IGNORE | memory.GENERIC | set(
     "answer question explain doing know best must then something anything right here find "
     "the and for you how its all are can was has who why but not one any may new use our out "
     "bir birsey bunu ayni bunlar olarak isini varsa bizim bununla ilgili tumu bana nasil".split())
-
 
 
 def _validate(data):
@@ -45,28 +51,41 @@ def _validate(data):
         s.encode("utf-8")  # reject lone surrogate escapes
 
 
+def _fold(text):
+    letters = unicodedata.normalize("NFKD", text.casefold().replace("ı", "i"))
+    return re.sub(r"[\W_]+", " ", "".join(c for c in letters if not unicodedata.combining(c)
+                                        and c != "ـ")).strip()
+
+
 def _allowed(text):
-    # The existing literal normalizer is Latin-only. Non-Latin questions can
-    # still be embedded. Never reinterpret a blocked normalized query as empty.
+    # Keep ordinary non-Latin questions eligible for multilingual embeddings.
+    folded = _fold(text)
+    if EXCLUDED.search(folded) or memory.BLOCKED.search(_normalize(folded)):
+        return False
     return bool(memory._query(text) or
                 (not _normalize(text).strip() and any(c.isalpha() for c in text)))
 
 
-def _variants(data, side):
-    original = data.get(side, "")
-    if not _allowed(original):
+def _variants(data, side, warnings):
+    original = data.get(side, "").strip()
+    if not original:
         return []
-    variants = []
-    if not follow_up(original):
-        variants.append(original)
-    if side == "question" and _allowed(context := data.get("context", "")):
-        variants.append(context)
-    if _allowed(english := data.get("english_" + side, "")):
-        variants.append(english)
+    context = data.get("context", "").strip() if side == "question" else ""
+    english = data.get("english_" + side, "").strip()
+    if any(s and not _allowed(s) for s in (original, context, english)):
+        warnings.append("Not searched.")
+        return []
+    if follow_up(original) or _fold(original) in {"وماذا بعد", "ماذا بعد", "تابع", "что дальше"}:
+        if not context:
+            warnings.append("Not searched. Follow-up context required.")
+            return []
+        variants = [original + " " + context, english]
+    else:
+        variants = [original, context, english]
     # The index embeds only the first QUERY characters. Preserve the final request and
     # isolate substantial clauses, without turning a long input into unlimited lookups.
     sentences = {}
-    for text in variants:
+    for text in filter(None, variants):
         parts = [text[:QUERY]]
         if len(text) > QUERY:
             parts.extend((text[-QUERY:], text[-500:]))
@@ -137,7 +156,8 @@ class Passages:
             pairs = memory._pairs(words)
             weights = Counter()
             count = Counter()
-            for word in sorted(set(words)):
+            terms = set(words)
+            for word in sorted(terms):
                 postings = self.postings.get(word)
                 if not postings:
                     continue
@@ -153,7 +173,7 @@ class Passages:
                     continue
                 pointer, passage = self.items[i]
                 adjacent = len(pairs & memory._pairs(passage))
-                coverage = n / len(set(words))
+                coverage = n / len(terms)
                 specificity = weights[i] / math.log(len(self.items) + 1)
                 if n == 2 and (not adjacent or specificity < 1.05 or coverage < .4):
                     continue
@@ -164,23 +184,50 @@ class Passages:
         return scores
 
 
-@lru_cache(maxsize=1)
-def _snapshot(root, revision):
-    records = memory._records(root)
-    files, _, texts = records
+GIT_ERRORS = (OSError, ValueError, subprocess.SubprocessError)
+
+
+def _git_warning(error):
+    if isinstance(error, (subprocess.TimeoutExpired, TimeoutError)):
+        return "Git read timed out."
+    return "Committed records unavailable."
+
+
+def _code_files(root, revision):
     listing = memory._git(root, "ls-tree", "-rzl", revision.decode(), "--", "foundation/", "tools/scripts/ops/")
-    if memory._git(root, "rev-parse", "HEAD").strip() != revision:
-        raise ValueError("HEAD moved")
-    selected = {p: oid for p, oid in files.items() if DETAIL.fullmatch(p) or DIRECTIVE.fullmatch(p)
-                or SPEC.fullmatch(p) or p == FOUNDATION[0] or p == LEDGER}
+    selected = {}
     for entry in listing.split(b"\0"):
         if entry.startswith((b"100644 blob ", b"100755 blob ")):
             meta, name = entry.split(b"\t", 1)
             path = name.decode("utf-8", "replace")
             oid, size = meta.split()[-2:]
-            if CODE.fullmatch(path) and int(size) <= 512_000 and not memory.BLOCKED.search(_normalize(path)):
+            if CODE.fullmatch(path) and int(size) <= 512_000 and _allowed(path):
                 selected[path] = oid
-    extra = memory._read(root, selected, [p for p in selected if p not in texts])
+    return selected
+
+
+@lru_cache(maxsize=1)
+def _snapshot(root, revision):
+    records = memory._records(root)
+    files, _, texts = records
+    if memory._git(root, "rev-parse", "HEAD").strip() != revision:
+        raise ValueError("HEAD moved")
+    selected = {p: oid for p, oid in files.items() if DETAIL.fullmatch(p) or DIRECTIVE.fullmatch(p)
+                or SPEC.fullmatch(p) or p in FOUNDATION or p == LEDGER}
+    warnings = []
+    try:
+        selected.update(_code_files(root, revision))
+    except GIT_ERRORS as error:
+        warnings.append(_git_warning(error) + " Code search incomplete.")
+    # Keep the canonical records and other groups usable if one batch times out.
+    extra = {}
+    for folder in ("board/", "ceo/", "work/", "foundation/", "tools/"):
+        names = [p for p in selected if p.startswith(folder) and p not in texts]
+        if names:
+            try:
+                extra.update(memory._read(root, selected, names))
+            except GIT_ERRORS as error:
+                warnings.append(_git_warning(error) + " Search incomplete in " + folder)
     sources, owners = Passages(), Passages()
     detail_lines = {}
     for path in selected:
@@ -200,16 +247,15 @@ def _snapshot(root, revision):
             lines[owner] = WISHES + ":" + owner.split(":")[1]
         for pointer in address(owner, files):
             by_address[pointer] = owner
-    return records, sources, owners, by_address, lines, detail_lines
+    return records, sources, owners, by_address, lines, detail_lines, warnings
 
 
-def _search(root, snapshot, sentences):
-    records, sources, owners, by_address, lines, details = snapshot
+def _search(root, snapshot, sentences, deadline):
+    records, sources, owners, by_address, lines, details, missing = snapshot
     scores = Counter()
-    warnings = []
+    warnings = missing.copy()
     # Keep the existing proposal threshold for the original. Additional
     # translations and split clauses get a higher bar and share its deadline.
-    deadline = time.monotonic() + PROPOSAL.seconds
     for group, mode in ((sentences[:1], PROPOSAL), (sentences[1:], SUPPLEMENT)):
         if not group:
             continue
@@ -219,7 +265,7 @@ def _search(root, snapshot, sentences):
         else:
             matches, reason = memory._owners(root, records, group, mode._replace(seconds=remaining))
         if reason:
-            if re.search(r"out of time|timed? out|timeout|in time", reason, re.I):
+            if re.search(r"out of time|timed? out|timeout|in time|did not answer within", reason, re.I):
                 warning = "Local owner search timed out."
             elif reason.startswith("incomplete"):
                 warning = "Local owner search incomplete."
@@ -270,19 +316,22 @@ def _search(root, snapshot, sentences):
 def recall(data, root: Path):
     _validate(data)
     result = {k: {"owners": [], "sources": [], "warnings": []} for k in SIDES}
-    variants = {k: _variants(data, k) for k in SIDES}
+    variants = {k: _variants(data, k, result[k]["warnings"]) for k in SIDES}
     if not any(variants.values()):
         return result
     try:
         snapshot = _snapshot(root, memory._git(root, "rev-parse", "HEAD").strip())
-    except (OSError, ValueError, subprocess.SubprocessError):
+    except GIT_ERRORS as error:
         for side in SIDES:
             if variants[side]:
-                result[side]["warnings"].append("Committed records unavailable. Try again.")
+                result[side]["warnings"].append(_git_warning(error) + " Not searched.")
         return result
+    if snapshot[-1]:
+        _snapshot.cache_clear()  # retry missing groups on the next request
+    deadline = time.monotonic() + PROPOSAL.seconds
     for side in SIDES:
         if variants[side]:
-            result[side] = _search(root, snapshot, variants[side])
+            result[side] = _search(root, snapshot, variants[side], deadline)
     return result
 
 
