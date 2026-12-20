@@ -1,0 +1,306 @@
+"""Optional local search for either client. Pass one JSON object on stdin.
+
+Search question and proposal separately, with optional english_question, english_proposal
+and question follow-up context. Results are reading pointers at HEAD, never authority.
+An empty result is inconclusive. The automatic prompt reader does not use this command.
+"""
+from collections import Counter, defaultdict
+from functools import lru_cache
+import json
+import math
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+
+import dxb_project_memory as memory
+from dxb_decisions import ALIASES, BOARD, DIRECTIVE, FOUNDATION, IGNORE, LEDGER, WISHES, follow_up, ledger
+from dxb_owner_index import PROMPT, PROPOSAL, QUERY, ROW, address, owner_texts
+from dxb_recall import _normalize
+
+SIDES = ("question", "proposal")
+FIELDS = {*SIDES, "context", "english_question", "english_proposal"}
+DETAIL = re.compile(r"board/rows/([BC]\d{1,4}(?:-[a-z]{1,8})?)\.md")
+SPEC = re.compile(r"work/jobs/20261117-temel/stage-\d+/piece-\d+/SPEC\.md")
+CODE = re.compile(r"foundation/[a-z0-9-]+/src/[a-zA-Z0-9_-]+\.ts|tools/scripts/ops/dxb_[a-z0-9_]+\.py")
+SUPPLEMENT = PROPOSAL._replace(floor=max(PROMPT.floor, .90), most=7)
+STOP = IGNORE | memory.GENERIC | set(
+    "every each than then also into after before over make made could would want using used through "
+    "their them those these other some more most need first last work holding company global please "
+    "because doing being were yourself makes tell give wants without whether will gets help "
+    "like about good better much many even also everything each different such possible same during "
+    "answer question explain doing know best must then something anything right here find "
+    "the and for you how its all are can was has who why but not one any may new use our out "
+    "bir birsey bunu ayni bunlar olarak isini varsa bizim bununla ilgili tumu bana nasil".split())
+
+
+
+def _validate(data):
+    if (not isinstance(data, dict) or data.keys() - FIELDS
+            or any(not isinstance(s, str) or len(s) > 8192 for s in data.values())
+            or not any(data.get(k, "").strip() for k in SIDES)):
+        raise ValueError
+    for s in data.values():
+        s.encode("utf-8")  # reject lone surrogate escapes
+
+
+def _allowed(text):
+    # The existing literal normalizer is Latin-only. Non-Latin questions can
+    # still be embedded. Never reinterpret a blocked normalized query as empty.
+    return bool(memory._query(text) or
+                (not _normalize(text).strip() and any(c.isalpha() for c in text)))
+
+
+def _variants(data, side):
+    original = data.get(side, "")
+    if not _allowed(original):
+        return []
+    variants = []
+    if not follow_up(original):
+        variants.append(original)
+    if side == "question" and _allowed(context := data.get("context", "")):
+        variants.append(context)
+    if _allowed(english := data.get("english_" + side, "")):
+        variants.append(english)
+    # The index embeds only the first QUERY characters. Preserve the final request and
+    # isolate substantial clauses, without turning a long input into unlimited lookups.
+    sentences = {}
+    for text in variants:
+        parts = [text[:QUERY]]
+        if len(text) > QUERY:
+            parts.extend((text[-QUERY:], text[-500:]))
+        clauses = [s for s in re.split(r"[?!;\n]+|\.\s+", text) if len(s.split()) >= 4]
+        if len(clauses) > 1:
+            parts.extend((clauses[0][:QUERY], clauses[-1][-QUERY:]))
+        for part in parts:
+            if _allowed(part):
+                sentences.setdefault(part.strip().casefold(), part.strip())
+    return list(sentences.values())
+
+
+def _words(text):
+    return [ALIASES.get(w, w) for w in _normalize(text).split()
+            if w not in STOP and len(w) >= 3 and not w.isnumeric()]
+
+
+def _passages(path, text):
+    """Point to the start of a paragraph, ledger entry or matching code line."""
+    if path == LEDGER:
+        entries = ledger(text)
+        line, offset = 1, 0
+        for match in re.finditer(r'"([a-z0-9._-]{1,110})"\s*:\s*\{', text):
+            line += text.count("\n", offset, match.start())
+            offset = match.start()
+            if match[1] in entries:
+                row = entries[match[1]][1]
+                yield line, match[1] + " " + " ".join(
+                    s for k, s in row.items() if isinstance(s, str) and k not in ("where", "date"))
+        return
+    if CODE.fullmatch(path):
+        for number, line in enumerate(text.split("\n"), 1):
+            if line.strip():
+                yield number, re.sub(r"(?<=[a-z])(?=[A-Z])", " ", line)
+        return
+    paragraph = []
+    for number, line in enumerate(text.split("\n"), 1):
+        if paragraph and (not line.strip() or line.startswith("#") or len(paragraph) >= 10):
+            yield start, " ".join(paragraph)
+            paragraph.clear()
+        if line.strip():
+            if not paragraph:
+                start = number
+            paragraph.append(line)
+    if paragraph:
+        yield start, " ".join(paragraph)
+
+
+class Passages:
+    """An in-process inverted index of the selected committed text only."""
+
+    def __init__(self):
+        self.items = []
+        self.postings = defaultdict(list)
+
+    def add(self, pointer, text):
+        words = _words(text)
+        if not words:
+            return
+        for word in set(words):
+            self.postings[word].append(len(self.items))
+        self.items.append((pointer, words))
+
+    def rank(self, sentences):
+        scores = Counter()
+        for sentence in sentences:
+            words = _words(sentence)
+            pairs = memory._pairs(words)
+            weights = Counter()
+            count = Counter()
+            for word in sorted(set(words)):
+                postings = self.postings.get(word)
+                if not postings:
+                    continue
+                weight = math.log((len(self.items) + 1) / len(postings))
+                for i in postings:
+                    weights[i] += weight
+                    count[i] += 1
+            for i, n in count.items():
+                # Two incidental words in a large collection are common. Require
+                # a phrase or wider agreement, plus evidence that is distinctive
+                # in this corpus. No single-word guessing from a longer request.
+                if n < 2:
+                    continue
+                pointer, passage = self.items[i]
+                adjacent = len(pairs & memory._pairs(passage))
+                coverage = n / len(set(words))
+                specificity = weights[i] / math.log(len(self.items) + 1)
+                if n == 2 and (not adjacent or specificity < 1.05 or coverage < .4):
+                    continue
+                if n >= 3 and (specificity < 1.2 or (coverage < .35 and adjacent < 2)):
+                    continue
+                score = (weights[i] + 4 * adjacent) / (1 + len(passage) / 200)
+                scores[pointer] = max(score, scores[pointer])
+        return scores
+
+
+@lru_cache(maxsize=1)
+def _snapshot(root, revision):
+    records = memory._records(root)
+    files, _, texts = records
+    listing = memory._git(root, "ls-tree", "-rzl", revision.decode(), "--", "foundation/", "tools/scripts/ops/")
+    if memory._git(root, "rev-parse", "HEAD").strip() != revision:
+        raise ValueError("HEAD moved")
+    selected = {p: oid for p, oid in files.items() if DETAIL.fullmatch(p) or DIRECTIVE.fullmatch(p)
+                or SPEC.fullmatch(p) or p == FOUNDATION[0] or p == LEDGER}
+    for entry in listing.split(b"\0"):
+        if entry.startswith((b"100644 blob ", b"100755 blob ")):
+            meta, name = entry.split(b"\t", 1)
+            path = name.decode("utf-8", "replace")
+            oid, size = meta.split()[-2:]
+            if CODE.fullmatch(path) and int(size) <= 512_000 and not memory.BLOCKED.search(_normalize(path)):
+                selected[path] = oid
+    extra = memory._read(root, selected, [p for p in selected if p not in texts])
+    sources, owners = Passages(), Passages()
+    detail_lines = {}
+    for path in selected:
+        text = texts.get(path) or extra.get(path, "")
+        if detail := DETAIL.fullmatch(path):
+            if text.strip():
+                detail_lines[detail[1]] = path + ":1"
+        for line, passage in _passages(path, text):
+            sources.add(f"{path}:{line}", passage)
+    by_address, lines = {}, {}
+    for number, line in enumerate(texts.get(BOARD, "").split("\n"), 1):
+        if match := ROW.match(line):
+            lines.setdefault(match[1], f"{BOARD}:{number}")
+    for owner, text in owner_texts(texts).items():
+        owners.add(owner, text)
+        if ":" in owner:
+            lines[owner] = WISHES + ":" + owner.split(":")[1]
+        for pointer in address(owner, files):
+            by_address[pointer] = owner
+    return records, sources, owners, by_address, lines, detail_lines
+
+
+def _search(root, snapshot, sentences):
+    records, sources, owners, by_address, lines, details = snapshot
+    scores = Counter()
+    warnings = []
+    # Keep the existing proposal threshold for the original. Additional
+    # translations and split clauses get a higher bar and share its deadline.
+    deadline = time.monotonic() + PROPOSAL.seconds
+    for group, mode in ((sentences[:1], PROPOSAL), (sentences[1:], SUPPLEMENT)):
+        if not group:
+            continue
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            matches, reason = [], "timed out"
+        else:
+            matches, reason = memory._owners(root, records, group, mode._replace(seconds=remaining))
+        if reason:
+            if re.search(r"out of time|timed? out|timeout|in time", reason, re.I):
+                warning = "Local owner search timed out."
+            elif reason.startswith("incomplete"):
+                warning = "Local owner search incomplete."
+            else:
+                warning = "Local owner search unavailable."
+            if warning not in warnings:
+                warnings.append(warning)
+        for hits in matches:
+            # A board address and its detail file represent one vote.
+            unique = dict.fromkeys(by_address[p] for p in hits if p in by_address)
+            for rank, owner in enumerate(unique):
+                scores[owner] += 1 / (1 + .6 * rank)
+    literal = owners.rank(sentences)
+    for rank, (owner, weight) in enumerate(literal.most_common(10)):
+        if weight >= 5:
+            scores[owner] += min(1.2, weight / 12) / (1 + .5 * rank)
+    pointers = sources.rank(sentences)
+    known = set(by_address.values())
+    promoted = set()
+    for pointer, weight in pointers.most_common(5):
+        row = DETAIL.fullmatch(pointer.rsplit(":", 1)[0])
+        if row and row[1] in known - promoted and weight >= 14:
+            scores[row[1]] += min(1.1, weight / 25)
+            promoted.add(row[1])
+    for sentence in sentences:
+        for code, suffix in re.findall(r"\b([bc]\d{1,4})\b(?: (bis)\b)?", memory._query(sentence)):
+            owner = code.upper() + ("-" + suffix if suffix else "")
+            if owner in known:
+                scores[owner] += 10
+    ranked = [owner for owner, _ in scores.most_common(10)]
+    result = []
+    for owner in ranked[:3]:
+        result.append(lines[owner])
+        if owner in details:
+            result.append(details[owner])
+    # Surface several kinds of evidence before repeating a popular file.
+    used = Counter()
+    for pointer, _ in pointers.most_common():
+        path = pointer.rsplit(":", 1)[0]
+        if used[path] < 2 and pointer not in result:
+            result.append(pointer)
+            used[path] += 1
+        if len(result) >= 18:
+            break
+    return {"owners": ranked, "sources": result, "warnings": warnings}
+
+
+def recall(data, root: Path):
+    _validate(data)
+    result = {k: {"owners": [], "sources": [], "warnings": []} for k in SIDES}
+    variants = {k: _variants(data, k) for k in SIDES}
+    if not any(variants.values()):
+        return result
+    try:
+        snapshot = _snapshot(root, memory._git(root, "rev-parse", "HEAD").strip())
+    except (OSError, ValueError, subprocess.SubprocessError):
+        for side in SIDES:
+            if variants[side]:
+                result[side]["warnings"].append("Committed records unavailable. Try again.")
+        return result
+    for side in SIDES:
+        if variants[side]:
+            result[side] = _search(root, snapshot, variants[side])
+    return result
+
+
+def main():
+    try:
+        raw = sys.stdin.buffer.read(512_001)
+        if len(sys.argv) != 1 or len(raw) > 512_000:
+            raise ValueError
+        data = json.loads(raw.decode("utf-8"))
+        root = Path.cwd()
+        if not (root / ".git").exists():
+            root = Path(__file__).resolve().parents[3]
+        print(json.dumps(recall(data, root)))
+    except (ValueError, RecursionError):
+        print("Expected a JSON object with a question or proposal.", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
