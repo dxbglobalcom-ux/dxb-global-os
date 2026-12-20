@@ -5023,5 +5023,12 @@
     "verbatim": "Tamam bu senin önerinde ben olsam dediğin şeyi yapalım. Öyle olsun sen değiştir onu. … ben olsam Opus'tan bütün önemli bilgileri ve kanıtları isterim. … Ve bu kendi değerlendirmesini bağımsız yapardı. … Deneyelim. … Biz sen de yani Codex tarafı da berabersiniz yani. … Hepsi zaten ben kendim seçiyorum. Öyle veriyorum, önemli gördüklerime, o yüzden. … Anladım, evet. Tamam. Yani metni okudu, kendisi başka ek, bir sürü şey yapacağını... Birilerinin çalıştırılması diyorsun yani, çalıştırılması. Opuslarım. Evet.",
     "conditions": "A change to the link review workflow for trial. No judgement of the trial results. The existing independent implementation audits remain in place. Check prior work for both the holding and construction.",
     "where": ".claude/skills/dxb-watch-links/SKILL.md, reader.md, context.sh, xlsx.py and tools/tests/studio/watch-links-evidence.test.py"
+  },
+  "astra-visible-effort-every-session-2026-12-20": {
+    "date": "2026-12-20",
+    "what": "The CEO saw the live effort indication in Astra, said it worked well and requested the same experience in every session. Start ordinary project conversations at Medium and choose effort according to the work. Use Max sparingly.",
+    "conditions": "Applies to Astra in this project. The confirmation concerns the behavior he observed. It does not certify every routing decision, change Claude's levels or remove explicit effort choices.",
+    "source": "Astra conversation 01a2909e-72d2-7271-853d-06728960383e, original messages at lines 354 and 395 and his observation and follow-up at line 1328.",
+    "where": "tools/scripts/ops/dxb_effort.py and work/Codex/2026-12-20 - Astra effort and live indicator/Summary.md"
   }
 }

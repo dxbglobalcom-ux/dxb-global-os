@@ -12,9 +12,10 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/ops"))
 import dxb_effort as effort
 from dxb_effort_persistent_cases import PersistentCases, THREAD, TURN
+from dxb_effort_review_cases import ReviewCases
 
 
-class Routing(unittest.TestCase):
+class Routing(ReviewCases, unittest.TestCase):
     def test_planning_in_conversation_and_limits_on_max(self):
         examples = {
             "high": ("Bir plan yapalım.", "Plan yapabilir misin?", "Plan hazırlayalım.",
@@ -22,9 +23,9 @@ class Routing(unittest.TestCase):
             "xhigh": ("Gerçekten önemli, zor bir karar. Ne önerirsin?",
                       "Bu kritik iş için ne öneriyorsun?", "Çok zor ve kritik bir mimariyi tasarla. Max kullanma.",
                       "Kritik mimariyi tasarla. Dün çok zor bir gündü.",
-                      "Örneğin çok zor ve kritik bir karar ver.", "Bu kritik tasarım hiç de çok zor değil."),
-            "max": ("Bu çok zor ve kritik kararı değerlendir.",
-                    "We need to design a critical and extremely difficult migration."),
+                      "Örneğin çok zor ve kritik bir karar ver.", "Bu kritik tasarım hiç de çok zor değil.",
+                      "Bu çok zor ve kritik kararı değerlendir."),
+            "max": ("We need to design a critical and extremely difficult migration.",),
         }
         for expected, cases in examples.items():
             for prompt in cases:

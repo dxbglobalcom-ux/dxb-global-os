@@ -17,17 +17,27 @@ The session sets its own level by the course of the talk and the work; he does n
   architecture of a truly complex, important job — said to him in one line with its reason. Thinking is paid like
   writing: the session and every Fable 5.2 writer write nothing at `xhigh`, and a turn that only manages, reads or
   verifies does not open it.
-- `max` — not used by the session <!-- CEO-OK: effort-high-xhigh-no-max-2026-11-10 -->; an Opus 5.5 hand runs at `high` or
+- `max` in Claude Code — not used by the Fable lead <!-- CEO-OK: effort-high-xhigh-no-max-2026-11-10 -->; an Opus 5.5 hand runs at `high` or
   `xhigh`, and at `max` only for a very important thing, said to him in one line <!-- CEO-OK: opus-max-only-for-the-very-important-otherwise-high-or-xhigh-2026-12-17 -->.
 
 His word on the level overrides: "bunu high'da düşün" is done.
 
-**Codex.** Keep a lead's selected Persistent effort through automatic routing, including its first
+**Codex.** The Astra terminal shows the current step in every project conversation when the
+provider has reported it. It labels the saved setting separately. New conversations normally
+start at Medium. The selector uses High for evaluation, design and planning, XHigh for difficult
+or critical decisions and demanding work, and reserves automatic Max for exceptional cases.
+<!-- CEO-OK: astra-visible-effort-every-session-2026-12-20 -->
+
+Keep a lead's selected Persistent effort through automatic routing, including its first
 message and a reconnect. An explicit level request for the current turn takes precedence. Give
 each worker its own level. On ordinary turns the project hook can request a change for later
-steps of that turn only. A request alone does not establish which level a step used.
-Use judgement before substantial work. If the hook is missing or the task changes, choose a separate
-hand at the required level and verify the result. The takeover roles are in `continuity.md`.
+steps of that turn only. A one-step answer can finish at the starting level. When a higher
+level is requested for advice or a decision, use the first step to check the relevant source
+before giving the assessment. The terminal's `~/.local/bin/dxb-astra ctx` reports `step_effort`
+when observed. A request alone does not establish which level a step used.
+Use judgement before substantial work. If the task changes, the lead can adjust the active
+turn using `dxb_effort.apply_turn` with its exact thread and turn. If unavailable, choose a
+separate hand at the required level when permitted. The takeover roles are in `continuity.md`.
 
 **Claude Code**
 
