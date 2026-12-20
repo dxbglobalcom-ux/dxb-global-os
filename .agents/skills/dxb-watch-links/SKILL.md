@@ -107,10 +107,7 @@ For a teaching video, reconstruct the method in order, identify assumptions and 
 check the creator's material claims. Preserve the creator's method separately from improvements
 you propose. A short answer to the CEO must still explain how the method would work here.
 
-**Before a link is analysed, two things are known — and the lead finds them without being told** (his order,
-2026-12-07 <!-- CEO-OK: link-review-knows-the-holdings-system-and-the-boards-rows-first-2026-12-07 -->: *"bir link
-incelenirken bizim holding sistemi nasıl kurulacak ve ikincisi o konuyla ilgili holdingin satırlarında ne var…
-Bunu benim size söylememem lazım."*). (1) How the holding's system is built: his rulings on how the holding works —
+**Before a link is analysed, two things are known — and the lead finds them without being told** (his order, 2026-12-07 <!-- CEO-OK: link-review-knows-the-holdings-system-and-the-boards-rows-first-2026-12-07 -->). (1) How the holding's system is built: his rulings on how the holding works —
 wishes §7, the approved foundation plan's worker section, the ledger — so that no design is told to him in a shape
 his own rulings have closed (on 2026-12-07 a studio of "five directors" was told to him against one master per
 office). (2) What the board's rows already hold on the link's subject, across the whole board and not only the row
