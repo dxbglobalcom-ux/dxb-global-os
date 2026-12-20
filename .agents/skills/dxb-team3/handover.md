@@ -96,6 +96,20 @@ terminal without `resume`. Use `resume UUID` only to reconnect to the same conte
   dictation on (status bar "Dikte açık"), the Return does not reach the terminal: `operator key ctrl+space`
   (dictation off) → `operator key Return` → `operator key ctrl+space` (on again), each checked on a shot
   <!-- CEO-OK: handover-dictation-off-enter-on-2026-11-09 -->.
+  Before the palette keys: close any window you opened yourself, `operator click` your own VS Code pane, and
+  confirm on `operator shot` that VS Code is **focused** — visible is not focused (a Chrome window holding focus
+  took `ctrl+shift+p` as its Print dialog). A shot goes stale across turns: click inside the new terminal and
+  paste in the **same** command, then shot, read, Return. When the palette keys do not reach VS Code: click the
+  `+` in the editor-area terminal's own toolbar (top right), or `operator move` to "Terminal" in the menu bar,
+  `operator click`, then "New Terminal". Dim gray text at column 0 of a prompt box is Claude Code's own
+  suggestion, not the CEO typing.
+  **Monitor off** (GNOME reports zero monitors; `operator` fails at start with `IndexError`): start the successor
+  in `screen -dmS <name> <script>` whose script runs `exec env -i HOME=… USER=… PATH=… TERM=xterm-256color LANG=…
+  XDG_RUNTIME_DIR=… DBUS_SESSION_BUS_ADDRESS=… systemd-run --user --scope … -- /home/dxb/.local/bin/claude --model
+  <same> "$(cat <note>)"` — without `env -i` it inherits `CLAUDE_CODE_CHILD_SESSION`/`CLAUDE_CODE_SESSION_ID` and
+  does not save its transcript; read it with `screen -S <name> -X hardcopy <file>`. When the screen is back the
+  engineer attaches it into a VS Code editor terminal (`screen -r <name>`); never a detached screen while the
+  monitor is on.
   Proof it is alive: `ListAgents` shows it and it answers.
   **He is away at the handover** → the note's first lines tell the successor to open `dxb-warm-wait`, and once it is
   seen alive with its own clock armed, the session that handed over closes its own away mode (`dxb-warm-wait`, step 4)
