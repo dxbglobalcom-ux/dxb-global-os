@@ -4,7 +4,7 @@ Holds §4 and §5 of the door (`SKILL.md`).
 
 ## 4. The audit — one auditor, three on a very critical piece
 
-Every job that changes code, a rule or a door gets one audit pass after BUILD — the light lane (§1) excepted. An ordinary job has one auditor, of another maker than its writer: Opus 5.5 for what Astra wrote, Sol for what an Anthropic model wrote. A very critical one — the lead's call — has Fable, Opus and Sol at the same moment, each blind to the others, in one pass <!-- CEO-OK: auditors-by-who-wrote-and-three-at-once-on-the-very-critical-2026-12-15 -->; a change to the records
+Every job that changes code, a rule or a door gets one audit pass after BUILD — the light lane (§1) excepted. An ordinary job has one auditor, of another maker than its writer: Opus 5.5 for what Astra wrote, Sol for what an Anthropic model wrote. A very critical one has Fable, Opus and Sol at the same moment, each blind to the others, in one pass <!-- CEO-OK: auditors-by-who-wrote-and-three-at-once-on-the-very-critical-2026-12-15 -->. Very critical means the job carries money, the approval gate or security; a workstation tool, a search, a report or a record does not, and gets its one auditor <!-- CEO-OK: three-auditors-only-for-money-gate-or-security-2026-12-20 -->; a change to the records
 alone (STATE, the board) is checked by the rulers on commit instead.
 
 - **The pieces of a build, by weight** <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->: in a build cut
