@@ -5062,5 +5062,21 @@
     "conditions": "Said in answer to the lead's line 'temelin on iki parçası' waits for his eye. The 23 proposals of his Tam Liste were in the same line; whether 'önerilerini' covers them is not established and they are not counted as accepted.",
     "source": "Claude Code session 6e1a4127-2960-4208-895e-3e421aa7d8b0, 2026-12-21.",
     "where": "work/STATE.md, Waiting on his approval"
+  },
+  "link-review-the-lead-sees-for-itself-and-weighs-the-whole-line-2026-12-21": {
+    "date": "2026-12-21",
+    "what": "The link review is changed by the session's own judgement, on his order: old notes are not trusted without looking again, every link is weighed together with the board's work, our structure, our tools and our purpose, and Sonnet 5.6 may be used on some of it.",
+    "verbatim": "bu linkler değerlendirilirken tahtadaki yapılacak işlerin bütünlüğüne de bakılması lazım … Veya bir şeyi kolaylaştıracak bir alet, tool'la ilgili şeylere de bakılması lazım. || Kalan linkleri de tab'daki işlerle, yapımızla, ne yapıyorsak, hani amacımızla birlikte değerlendirmeni rica ediyorum. … eski notlar sıkıntılı … Sonnet 5.6 da kullanılabilir bazı konularda. Burada şey de değişebilir. Watch link. … Orayı da kendin lütfen özgür iradenle güzelce düzenler misin?",
+    "conditions": "The wording and the split of the reading are the lead's, on 'özgür iradenle'. They widen the 2026-12-07 line that Sonnet only fetches: plain-text sources may now be read by the gatherer. He has not looked at the new page.",
+    "source": "Claude Code session 5cb4abfc-59cc-489f-9774-4ba67970accc (Opus 5.6), 2026-12-21, dictated.",
+    "where": ".claude/skills/dxb-watch-links/SKILL.md §2, §3, §5; reader.md"
+  },
+  "ugc-command-inside-one-studio-line-with-previs-mockup-trial-after-the-links-2026-12-21": {
+    "date": "2026-12-21",
+    "what": "The one-command UGC idea of link 14 is not built as a separate system: it goes into the studio's one production line together with previs. A small trial of the two mock-up ways, three.js and Blender, on one shot of the desk-stand ad is written on the list and done after the links are finished.",
+    "verbatim": "Aynen öyle. … Önerini kabul ediyorum. … Tamam. Önlerini kabul ediyorum. Devam edelim o zaman.",
+    "conditions": "Said in answer to the lead's proposal: links first, the trial written on the list, Opus 5.6 makes the mock-ups. No money is spent. The one-line question of the turn before (link 14 inside the studio design) is read as covered by the same yes.",
+    "source": "Claude Code session 5cb4abfc-59cc-489f-9774-4ba67970accc (Opus 5.6), 2026-12-21, dictated.",
+    "where": "board/rows/B43.md, leg 2026-12-07, A11"
   }
 }

@@ -588,7 +588,8 @@ splitter; the design of our own `dxb-ugc` is below, under his ruling of today on
   stable room geometry under handheld motion and the wide-angle lens distortion of a real phone. Either way the claim
   does not change the design: the quality he shows needs a top engine, and our own Singularity v2 line already passed
   his phone eye on 2026-12-04.
-- **A finding the first reading missed:** in his own showcase the "same character" is visibly not the same — the faces
+- **Does not hold (2026-12-21: the lead looked at the four scenes at full size, 29–35 s; the same man, scene 04 a little
+  fuller, which light and his laugh may explain; the CEO had seen no change either). Kept as the reader's impression:** in his own showcase the "same character" is visibly not the same — the faces
   of scenes 03 and 04 are broader, with a different hairline, than 01 and 02. The identity holds roughly, not exactly.
   His "SAME CHARACTER · LOOK ✓ · ACTING ✓" is a sales label, not a measurement.
 

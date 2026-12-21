@@ -59,23 +59,27 @@ never guessed.
 
 **Trial: who reads and who decides** <!-- CEO-OK: watch-links-independent-lead-trial-2026-12-19 -->
 <!-- CEO-OK: watch-links-sonnet-fetches-opus-prepares-lead-cooks-2026-12-07 -->
-Show the first real batch to the CEO for review. Every link he selects matters. The medium determines how to examine it. Assign one lead for the batch,
-Fable by default, or Astra when the CEO gives it the lead. Both teams can work together. Use the same handoff in either
+Show the first real batch to the CEO for review. Every link he selects matters. The medium determines how to examine it. One lead per batch: the
+session he is talking to, or Astra when he gives it the lead. Which model is the reader and which the gatherer is read from
+`dxb-team3/seats.json`, never from this page. Both teams can work together. Use the same handoff in either
 direction. Split by item or evidence type, with one owner per source. Never add a second pass just to use both teams.
 
 - For spoken and instructional videos, the lead reads the entire original timed transcript before
   judging. When text is incomplete, report the gap and recover it if possible. Commission additional
-  work only for distinct needs. Opus can inspect slides and silent steps, another hand can verify a
+  work only for distinct needs. The reader can inspect slides and silent steps, another hand can verify a
   tool or measurement. Recheck uncertain speech at the exact times. Do not have a hand paraphrase
   a transcript the lead can read. A direct review needs no extra hand.
 - Claude Code can dispatch via `Agent`; on Codex use an assigned worker, or a Claude reader via
   `claude -p --model opus --effort high` with the filled brief. Give only the needed source access
   and job subfolders. Helpers return evidence to the owner, never the workbook. Use the same §4
   export path in either client. A hand unable to access the folder returns evidence to its owner.
-- Sonnet normally retrieves the material and relevant records. Where a tool fails, Opus can take
-  that fetch. Astra and its hands can also gather material or check a technical claim against original
+- The gatherer retrieves the material and the relevant records, and may read whole what carries its
+  content in plain words: an article, a README, a price page, a short talk that shows nothing
+  <!-- CEO-OK: link-review-the-lead-sees-for-itself-and-weighs-the-whole-line-2026-12-21 -->.
+  What the picture carries, a taught method and anything whose quality must be judged go to the reader.
+  Where a tool fails, the reader takes that fetch. Astra and its hands can also gather material or check a technical claim against original
   documentation, a repository or a local trial. Reuse the files already gathered.
-- Opus at high normally reads the source. Astra or a Codex hand can read assigned material under
+- The reader, opened at high, normally reads the source. Astra or a Codex hand can read assigned material under
   the same evidence brief. Keep the specific effort limits above when Astra reads video or audio.
   Give the reader `$K/reader.md` with {IDS}, {JOB}, {OUTFILE} filled in. Use a fresh job folder.
   Keep earlier verdicts and `plan.jsonl` out of the reader's context. Any supporting hand returns
@@ -115,6 +119,23 @@ the link lands in: what is built, what is decided, what two rows own twice, what
 both lists for the whole batch before the telling starts, not link by link while he waits; the lead reads the
 decisive passages at their place, and every item is told with them — each gap with its fix. The turn that analyses
 or tells a link runs at `high`.
+
+**The lead sees it for itself, and weighs the whole line** <!-- CEO-OK: link-review-the-lead-sees-for-itself-and-weighs-the-whole-line-2026-12-21 -->. Before a link is told:
+
+- **The maker's result is opened by the lead**: the finished film, site or page, at full size where it matters.
+  How good it is, whether it looks real, whether a face changes is said only after that look, with the second or
+  the frame. (On 2026-12-21 a reader's "the faces differ" was told to him as fact. He had not seen it, and at full
+  size the lead did not either.)
+- **An old note is a pointer, not a finding.** A review by an earlier model, or one older than the talk, is opened
+  again at the points the judgement rests on. What does not hold is corrected where it stands.
+- **Four places are read on the subject, not one row:** his rulings · every board row that touches it · the skills,
+  tools and engines already on this machine and the shelf · our own trials with their numbers, the failed ones
+  too (`work/jobs/*/` results and recipes, `library/watch-links/*/`).
+- **The link is told as a part of that line:** which step of ours it joins, changes or replaces, which tool of ours
+  makes it easier, what the whole line still lacks. "Ours is better" needs a measurement; without one it is "not compared yet".
+
+**Told one at a time, in this order:** the link and his note · what it is · how good its result really is · what we
+already have · what we take and where it goes · one question with a recommendation. The next on his word.
 
 **A working thing is used; a better one is built only when it pays** (his order, 2026-12-07). When a link
 shows a repository or tool that works well and is free, the design uses it as it is. We build our own only
@@ -173,5 +194,5 @@ The links he gives are important ones — he chose them. Each is read this way
   goes in the holding (board rank or row), how it would be applied, whether the construction team should
   install it. The two blind readers and the referee round of 2026-10-14 are gone
   <!-- CEO-OK: watch-links-opus-reads-fable-judges-2026-11-11 -->.
-- **Cheap work goes to the cheap hand when Sonnet can do it:** Sonnet may run the lock and hash checks and `xlsx.py` only. Report any mismatch to the lead, who handles questions and delivery. Never delegate writing the decisions.
+- **The workbook's mechanical steps go to the gatherer:** the lock and hash checks and `xlsx.py` only. Report any mismatch to the lead, who handles questions and delivery. Never delegate writing the decisions.
 - Nothing is installed or started without his word.
