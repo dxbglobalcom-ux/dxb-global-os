@@ -14,6 +14,7 @@ Base path: `work/jobs/20261103-web-ders/tracks/`.
 | Measurement template, gates before ads | `4-reklam-olcum.md` § 3.1, § 3.2 |
 | Team and process tables | `6-studyolar.md` § 3.2, § 3.4 |
 | Tool list with verdicts | section 5 of each track, `7-aletler.md` whole |
+| Reference sites, opened and tried (looks, camera moves, campaigns, award-level sites) | `library/source-shelf/README.md` |
 | The links he sent, judged | `../links.md` |
 | Community sweep on AEO/GEO | `../sweep.md` |
 

@@ -5110,5 +5110,29 @@
     "conditions": "Gone with it (LAW A): the doors dxb-team2 and dxb-calisma1, two other working orders, kept in the git history; the research team's Opus 5.5 at low (2026-09-26). Which seat got which model is the lead's choice. 'Astra 6.2 de denetimde önemlidir' is read as Sol 6.2, which he names in the next sentences.",
     "source": "Claude Code session 6e1a4127-2960-4208-895e-3e421aa7d8b0, 2026-12-21.",
     "where": ".claude/skills/dxb-team3/seats.json; hands.md; .claude/skills/dxb-research"
+  },
+  "the-studio-is-our-showcase-pragmatic-and-elegant-2026-12-21": {
+    "date": "2026-12-21",
+    "what": "The studio is pragmatic and not confusing, and elegant at the same time, at Ferrari level, because it is also the holding's showcase. The holding is our own first work; people are introduced to it, and through it to our technology.",
+    "verbatim": "pratik ve güzel olacak derken pragmatik, yani böyle kafa karıştırıcı olmayan … Elegant olacak ama aynı zamanda. … bu aynı zamanda bizim vitrinimiz. … Ferrari seviyesinde olsun. … bizim kendi ilk işimiz. İnsanlara bu holdingi tanıtacağız. … bu holding üzerinden teknolojimizi tanıtacağız. Bakın biz bunu yaptık. Sizin için her şeyi yapabiliriz",
+    "conditions": "Said about the studio, and in the same breath about the holding; read as reaching the holding's screens too. A purpose for the designers, not a look.",
+    "source": "Claude Code session 5cb4abfc-59cc-489f-9774-4ba67970accc (Opus 5.6), 2026-12-21, dictated.",
+    "where": "board/rows/B43.md, leg 2026-12-07, A07; board/rows/B32.md, leg 2026-12-21"
+  },
+  "reference-sites-in-the-office-library-2026-12-21": {
+    "date": "2026-12-21",
+    "what": "The reference sites like the one in link 16 belong to the holding: they are kept in the office's library, with what each can be used for.",
+    "verbatim": "Oradaki o siteler çok önemli işte böyle bizim kütüphanemizde yani bulunması gereken şirketin yani ofisin hafızasında artık hafızasında mı kütüphanesinde mi veya orayla ilgili neler kullanılabilir bir öneri bir güzel şey yapılmalı bu konuyla ilgili.",
+    "conditions": "Library or memory was left to the lead: the address in the library, the lesson in the office's skill, a client's taste in that client's job. He has not looked at the shelf.",
+    "source": "Claude Code session 5cb4abfc-59cc-489f-9774-4ba67970accc (Opus 5.6), 2026-12-21, dictated.",
+    "where": "library/source-shelf/README.md; library/web-cupboard/INDEX.md; board/rows/B43.md"
+  },
+  "three-looks-join-the-mockup-trial-2026-12-21": {
+    "date": "2026-12-21",
+    "what": "Link 16: the desk stand is pictured in three film looks, he chooses one, and the trial shot is made in it.",
+    "verbatim": "OAuth ile ilgili ne söyledim uygun.",
+    "conditions": "Dictation; read as 'o da, onunla ilgili ne söylediysen uygun', his answer to 'Uygun mu?' on this proposal. The reading was told to him. After the links, no extra money.",
+    "source": "Claude Code session 5cb4abfc-59cc-489f-9774-4ba67970accc (Opus 5.6), 2026-12-21, dictated.",
+    "where": "board/rows/B43.md, leg 2026-12-07, A04"
   }
 }
