@@ -62,7 +62,7 @@ PLAN      the talk turns to plan, design or architecture → the lead sets its o
           high; a truly complex, important job → xhigh, said to him in one line with its reason (§2);
           his "plan konuşacağız" opens this door at once, the job is asked inside it
           the lead writes the plan
-          → the lead checks it and signs (below); a plan on money, security, the approval gate or the halal boundary gets one blind auditor pass first; every other audit comes after the build (§4)
+          → the lead checks it and signs (below); a plan on money, security or the approval gate gets one blind auditor pass first; every other audit comes after the build (§4)
           the lead presents the plan once in Turkish conversation → his yes
    │
 ARRANGE   the lead cuts the pieces and gives each its master (§3), and says it in one line
@@ -100,9 +100,10 @@ Mark **Şu an** and **Sırada**. Include versions when known. Distinguish assign
 Put future work with no assigned model or level below the table. Never guess a level.
 
 **What reaches him as a question:** starting a job, its plan (once), money out, a contract, an identity
-step, the Islamic boundaries, a discovery that would change the scope he approved, the architecture or
+step, a halal doubt his plain list does not settle, a discovery that would change the scope he approved, the architecture or
 the data's integrity (the work stops at it), and an order of his that truly reads two ways — each with a
-recommendation, answerable in one word. Technical choices inside a job he said yes to are the lead's.
+recommendation, answerable in one word. A halal doubt is brought with what was found and the work around it goes on; no seat
+answers it with "it cannot be done" <!-- CEO-OK: halal-no-weight-of-its-own-doubts-come-to-him-2026-12-21 -->. Technical choices inside a job he said yes to are the lead's.
 The plan's single trip is his word <!-- CEO-OK: plan-comes-to-him-once-2026-10-03 -->.
 His plan words open the door; the hook reminds the lead, it cannot open it
 <!-- CEO-OK: plan-words-open-dxb-team2-2026-10-09 -->.
@@ -139,7 +140,7 @@ seat: change that line of `seats.json`, run `seats.mjs apply`, show him the tabl
 |---|---|---|---|---|
 | **Easy** — narrow glue, a setting, a record, a deletion he ordered | — | the easy maker's own | easy maker | — |
 | **Ordinary** | — | test author, where the piece brings new behaviour | the piece's master | auditor |
-| **Critical** — money, the approval gate, security, the halal boundary, or the lead's call | contract reader | test author | the piece's master, always a session of its own | auditor, second and third at once |
+| **Critical** — money, the approval gate, security, or the lead's call | contract reader | test author | the piece's master, always a session of its own | auditor, second and third at once |
 
 **One piece, one master** <!-- CEO-OK: each-piece-has-one-master-2026-12-21 -->: work whose parts depend on each other is not split between makers. The master — the
 roster's `maker` — writes the piece's contract, makes it and fixes what the auditors find, so that whoever understood
@@ -181,7 +182,7 @@ The lead can still give a separate job to an independent session. Read only the 
 
 ## 4. The audit — one auditor, three on a critical piece
 
-Every job that changes code, a rule or a door gets one audit pass after BUILD — the light lane excepted. Before TEST and before you launch an audit: read `audit.md`. In a build cut into pieces, read it before you write a piece's contract — the piece's weight is said there — and `plan.md` with it: a contract that touches money, security, the approval gate or the halal boundary has its one pass before the build, plan or no plan.
+Every job that changes code, a rule or a door gets one audit pass after BUILD — the light lane excepted. Before TEST and before you launch an audit: read `audit.md`. In a build cut into pieces, read it before you write a piece's contract — the piece's weight is said there — and `plan.md` with it: a contract that touches money, security or the approval gate has its one pass before the build, plan or no plan.
 
 ## 5. Tests
 
