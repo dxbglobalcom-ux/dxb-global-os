@@ -180,8 +180,8 @@ def judge(words, depth, marks, deadline, shell):
     words = [w for w in words if not w.redirect]
     if not words:
         return None
-    elsewhere = shell is None or before_command(words, shell)
-    words = strip_prefixes(words)
+    whole, words = words, strip_prefixes(words)
+    here = shell and before_command(whole, whole[:len(whole) - len(words)], shell)
     if not words:
         return None
     name = os.path.basename(text(words[0]))
@@ -194,8 +194,8 @@ def judge(words, depth, marks, deadline, shell):
         found = pkill_full(args)
         if found:
             return "pkill", found
-    elif name == "git" and not elsewhere:
-        found = git_loss(args, shell)
+    elif name == "git" and here:
+        found = git_loss(args, here)
         if found:
             return "git", (" ".join("".join(w.raw) for w in words), *found)
     elif name in ("cd", "pushd", "popd") and shell:
@@ -230,9 +230,15 @@ def check(command, depth=0, marks=None, deadline=None, shell=None):
     commands = reader.commands
     if reader.broken is not None:  # bash runs the complete lines before the broken one, nothing from it on
         line_start = command.rfind("\n", 0, reader.broken) + 1
-        commands = [(words, end) for words, end in commands if end < line_start]
-    for words, _ in commands:
-        found = judge(words, depth, marks, deadline, shell)
+        commands = [c for c in commands if c[1] < line_start]
+    shells = {0: shell}  # a subshell starts from its parent's directory and variables and gives nothing back
+    for words, _, scope in commands:
+        up = scope
+        while up not in shells:
+            up = reader.parents[up]
+        if up != scope:
+            shells[scope] = shells[up] and shells[up].nested()
+        found = judge(words, depth, marks, deadline, shells[scope])
         if found:
             kind, named = found
             if isinstance(named, str):

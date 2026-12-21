@@ -5,6 +5,7 @@ Any error here lets the call through (the gate's rule).
 """
 import os
 import re
+import shlex
 import subprocess
 import time
 
@@ -45,10 +46,19 @@ class Shell:
 
     def __init__(self, cwd, marks, names=None, git=None):
         self.cwd, self.marks, self.names = cwd, marks, dict(names or {})
-        self.git_time = git or {"spent": 0.0}
+        self.git_time = git or {"spent": 0.0, "start": cwd}
 
     def nested(self):
         return Shell(self.cwd, self.marks, self.names, self.git_time)
+
+    def move(self, to):
+        """`cd to`. A directory that is not there leaves the shell where it is, unless it is a scratch one still to be made."""
+        if to is None or self.cwd is None and not os.path.isabs(to):
+            self.cwd = None
+            return
+        to = os.path.join(self.cwd or "/", to)
+        if os.path.isdir(to) or (os.path.normpath(to) + "/").startswith(SCRATCH):
+            self.cwd = to
 
     def value(self, word):
         """The word as the command will receive it, or None when that cannot be known here."""
@@ -90,7 +100,7 @@ class Shell:
         if left <= 0:
             raise TimeoutError
         env = {k: v for k, v in os.environ.items() if not k.startswith(OTHER_TREE_NAMES)}
-        env.update(GIT_OPTIONAL_LOCKS="0", LC_ALL="C")
+        env.update(GIT_OPTIONAL_LOCKS="0", GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0", LC_ALL="C")
         start = time.monotonic()
         try:
             done = subprocess.run(["git", "-C", directory, "-c", "core.fsmonitor=false", *args], env=env, timeout=left,
@@ -105,10 +115,30 @@ class Shell:
 OTHER_TREE_NAMES = tuple(n.rstrip("=") for n in OTHER_TREE)
 
 
+class Given(set):
+    """The options of one git command by their long names."""
+
+    def __init__(self):
+        super().__init__()
+        self.forces, self.excludes = 0, []
+
+
 def options(sub, args, shell):
-    """(options given, words before `--`, words after it or None); a word is (as written, value or None)."""
+    """(options given, words before `--`, words after it or None); a word is (as written, value or None).
+    `clean` also gets its exclusions and its second -f, as the arguments a dry run takes."""
     longs = {o.rstrip("="): o.endswith("=") for o in LONG[sub].split()}
-    given, before, after, i = set(), [], None, 0
+    given, before, after, i = Given(), [], None, 0
+
+    def give(name, here):
+        """Note the option; `here` is its value in the same word, or None. How many words more it takes."""
+        given.forces += name == "force"
+        given.add(name)
+        if name != "exclude":
+            return 1 if here is None else 0
+        taken = here if here is not None else shell.value(args[i]) if i < len(args) else None
+        given.excludes += [] if taken is None else ["-e", taken]
+        return 1 if here is None else 0
+
     while i < len(args):
         raw, value = "".join(args[i].raw), shell.value(args[i])
         i += 1
@@ -126,14 +156,14 @@ def options(sub, args, shell):
                 given.discard(found[0])
                 given.add("no-" + found[0])
             elif len(found) == 1:
-                given.add(found[0])
-                i += 1 if longs[found[0]] and not eq else 0
+                more = give(found[0], value.partition("=")[2] if eq else None)
+                i += more if longs[found[0]] else 0
         else:
             for j, ch in enumerate(value[1:], 1):
                 name = SHORT[sub].get(ch, "")
-                given.add(name.rstrip("="))
+                more = give(name.rstrip("="), value[j + 1:] or None)
                 if name.endswith("="):
-                    i += 1 if j == len(value) - 1 else 0
+                    i += more
                     break
     return given, before, after
 
@@ -160,22 +190,29 @@ def changed(directory, paths, against_head, shell):
         if unmerged:
             hit = against_head  # `checkout --ours P` settles a conflict; a hard reset throws the settling away
         else:
-            hit = y in ("M", "T", "A") or (against_head and x in ("M", "T", "A") and y != "D")
+            hit = y in ("M", "T", "A") or (against_head and x in ("M", "T", "A"))
         if hit:
             lost.append(name)
     return lost
 
 
 def untracked(directory, paths, given, shell):
-    """Untracked files `git clean` with these options would delete."""
-    which = ["--others", "--directory", "--no-empty-directory"]
-    which += ["--ignored", "--exclude-standard"] if "X" in given else [] if "x" in given else ["--exclude-standard"]
-    found = shell.git(directory, "ls-files", "-z", *which, "--", *paths) or ""
-    return [n for n in found.split("\0") if n and (paths or "d" in given or not n.endswith("/"))]
+    """Untracked files `git clean` with these options would delete, by git's own dry run."""
+    asked = ["-n", *("-" + o for o in "dxX" if o in given), *given.excludes, *(["-ff"] if given.forces > 1 else [])]
+    found = shell.git(directory, "-c", "core.quotePath=false", "clean", *asked, "--", *paths) or ""
+    return [line[len("Would remove "):] for line in found.splitlines() if line.startswith("Would remove ")]
 
 
 def git_loss(args, shell):
-    """The reason to refuse this git command, or None."""
+    """The reason to refuse this git command, or None. A git that fails or hangs switches this shape off, not the others."""
+    try:
+        return loss(args, shell)
+    except Exception:  # noqa: BLE001
+        shell.git_time["spent"] = max(shell.git_time["spent"], GIT_BUDGET)
+        return None
+
+
+def loss(args, shell):
     directory, i = shell.cwd, 0
     while i < len(args):
         t = shell.value(args[i])
@@ -228,7 +265,7 @@ def git_loss(args, shell):
             paths, against_head, tree = after or listed, bool(before), before[0][1] if before else None
         elif before and after is None:
             first = before[0][1]
-            is_tree = first is None or first == "-" or not first.startswith(":") and shell.git(
+            is_tree = first is None and len(before) > 1 or first == "-" or first and not first.startswith(":") and shell.git(
                 directory, "rev-parse", "--verify", "--quiet", "--end-of-options", first + "^{tree}") is not None
             paths, against_head, tree = (before[1:], True, first) if is_tree else (before, False, None)
             if force and not paths or force and not is_tree and not shell.git(directory, "ls-files", "--", *known(before)):
@@ -251,8 +288,11 @@ def git_loss(args, shell):
         return reason(lost, "files", "Rewrite: commit or stash your own files by name (git stash push -m '<why>' -- <paths>), or do "
                       "this in a tree of your own (git worktree add --detach /tmp/<name> HEAD). Leave what is not yours.")
     written = " ".join(raw if value is not None else "<the literal path>" for raw, value in paths)
-    return reason(lost, "files", f"Rewrite: git stash push -m '<why>' -- {written[:300]}  — the same clean files, and the content can be "
-                  "brought back. If the change is not yours, leave it.")
+    at = "" if directory == shell.git_time["start"] else f"-C {shlex.quote(directory)} "
+    unspelled = any(value is None for _, value in paths)
+    return reason(lost, "files", f"Rewrite: git {at}stash push -m '<why>' -- {written[:300]}  — the same clean files, and the content can be "
+                  "brought back. If the change is not yours, leave it." + (" A name the guard cannot read counts as the whole tree: "
+                  "write the path or the branch out." if unspelled else ""))
 
 
 def known(paths):
@@ -268,8 +308,9 @@ def reason(lost, what, rewrite):
     return f"{len(lost)} {what if len(lost) != 1 else ONE[what]} ({names[:400]})", rewrite
 
 
-def before_command(words, shell):
-    """Take in the assignments of one simple command; True when it points git at another tree by its environment."""
+def before_command(words, prefix, shell):
+    """Take in the assignments of one simple command. The shell its command runs in: a wrapper may change the directory
+    (`env -C`, `sudo -D`); None when the words before the command point git at another tree."""
     first = text(words[0])
     if first in ("export", "declare", "local", "readonly", "typeset") or ASSIGN.match(first):
         if all(ASSIGN.match(text(w)) or text(w).startswith("-") for w in words[1:]):
@@ -278,13 +319,21 @@ def before_command(words, shell):
                     shell.assign(w)
     elif first == "for" and len(words) > 1:
         shell.names[text(words[1])] = None  # a different value each round
-    return any(text(w).startswith(OTHER_TREE) for w in words)
+    if any(text(w).startswith(OTHER_TREE) for w in prefix):
+        return None
+    here, flag = shell, None
+    for i, w in enumerate(prefix):
+        t = text(w)
+        flag = {"env": "-C", "sudo": "-D"}.get(os.path.basename(t), flag)
+        if flag and (t.startswith(flag) or t.startswith("--chdir")):
+            value = shell.value(w)
+            joined = value and (value.partition("=")[2] if value.startswith("--") else value[2:])
+            here = shell.nested()
+            here.move(joined or (shell.value(prefix[i + 1]) if i + 1 < len(prefix) else None))
+    return here
 
 
 def directory_change(name, args, shell):
     to = [w for w in args if text(w) == "-" or not text(w).startswith("-")]
     to = os.path.expanduser("~") if name == "cd" and not to else shell.value(to[0]) if to else None
-    if to is None or to == "-" or shell.cwd is None and not os.path.isabs(to):
-        shell.cwd = None
-    else:
-        shell.cwd = os.path.join(shell.cwd or "/", to)
+    shell.move(None if to == "-" else to)

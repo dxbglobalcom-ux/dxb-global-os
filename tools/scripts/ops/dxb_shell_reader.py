@@ -23,7 +23,7 @@ class Word:
 
 
 class Reader:
-    """Splits a command line into simple commands, each (list of Word, end index); nested commands read the same."""
+    """Splits a command line into simple commands, each (list of Word, end index, subshell); nested commands read the same."""
 
     def __init__(self, s, marks, deadline):
         self.s, self.n = s, len(s)
@@ -31,11 +31,19 @@ class Reader:
         self.marks = marks  # text of each expansion made by this shell, indexed by its mark
         self.broken = None  # where the first construct bash cannot close begins
         self.deadline, self.steps = deadline, 0
+        self.parents, self.scope = [None], 0  # subshells: each one's parent, and the one being read
 
     def tick(self):
         self.steps += 1
         if not self.steps & 1023 and time.monotonic() > self.deadline:
             raise Budget()
+
+    def enter(self):
+        self.parents.append(self.scope)
+        self.scope = len(self.parents) - 1
+
+    def leave(self):
+        self.scope = self.parents[self.scope]
 
     def unclosed(self, start):
         self.broken = start if self.broken is None else min(self.broken, start)
@@ -46,7 +54,13 @@ class Reader:
 
     def read(self, i=0, stop=None, opened=0):
         s, n = self.s, self.n
-        words, word, heredocs, redirect_next = [], None, [], None
+        words, word, heredocs, redirect_next, inside = [], None, [], None, 0
+        if stop is not None:
+            self.enter()
+
+        def close():  # the subshells opened here, and this one
+            for _ in range(inside + (stop is not None)):
+                self.leave()
 
         def end_word():
             nonlocal word, redirect_next
@@ -65,7 +79,7 @@ class Reader:
             nonlocal words
             end_word()
             if words:
-                self.commands.append((words, at))
+                self.commands.append((words, at, self.scope))
             words = []
 
         def cur():
@@ -77,8 +91,9 @@ class Reader:
         while i < n:
             self.tick()
             c = s[i]
-            if c == stop:
+            if c == stop and not (c == ")" and inside):
                 end_command(i)
+                close()
                 return i + 1
             if c in " \t":
                 end_word()
@@ -153,6 +168,12 @@ class Reader:
                     redirect_next = "target"
             elif c in ";&|()":
                 end_command(i)
+                if c == "(":
+                    self.enter()
+                    inside += 1
+                elif c == ")" and inside:
+                    self.leave()
+                    inside -= 1
                 i += 1
             else:
                 w = cur()
@@ -160,6 +181,7 @@ class Reader:
                 w.raw.append(c)
                 i += 1
         end_command(n)
+        close()
         if stop is not None:
             self.unclosed(opened)
         return n

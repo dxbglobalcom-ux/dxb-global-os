@@ -285,6 +285,59 @@ class Unsaved(unittest.TestCase):
                     "git restore --staged --pathspec-from-file=paths", "git reset --pathspec-from-file=paths")
         self.refuses("git rm -f --pathspec-from-file=paths", "git restore --pathspec-from-file=paths",
                      "git checkout HEAD --pathspec-from-file=paths")
+    # The blind audit of 2026-12-21 (work/jobs/20261221-dorduncu-kilit/SOL.md), each input as the auditor gave it.
+    def test_audit_the_directory_is_the_one_bash_would_be_in(self):
+        self.draft.write_text("edit")
+        self.refuses("cd /__not_there__; git reset --hard", 'echo "$(cd /)"; git reset --hard',
+                     "(cd / && ls); git reset --hard", "ls `cd /`; git checkout -- .", "(git reset --hard)",
+                     f"env -C '{self.repo}' git reset --hard", "R=sub; (R=/); cd $R; git reset --hard")
+        self.refuses("env -C 'shared tree' git reset --hard", "env --chdir='shared tree' git restore draft", cwd=self.home)
+        self.passes("env -C / git reset --hard", "(cd /; git reset --hard)", "env --chdir=/ git clean -fd",
+                    "git clone x /tmp/__new__; cd /tmp/__new__; git reset --hard")
+
+    def test_audit_clean_is_asked_of_git_itself(self):
+        (self.repo / ".vscode").mkdir()
+        (self.repo / ".vscode/settings.json").write_text("{}")
+        self.passes("git clean -fd -e .vscode/ -- .vscode", "git clean -fd --exclude=.vscode", "git clean -fd -e.vscode")
+        self.refuses("git clean -f -- GIT_DIR=note .vscode/settings.json", "git clean -fd -e other")
+        self.assertTrue((self.repo / ".vscode/settings.json").exists())
+        shutil.rmtree(self.repo / ".vscode")
+        self.init_repo(self.repo / "nested")
+        self.passes("git clean -fd")
+        self.refuses("git clean -ffd")
+        self.assertTrue((self.repo / "nested/draft").exists())
+
+    def test_audit_a_staged_change_outlives_its_working_copy(self):
+        self.draft.write_text("staged")
+        self.git("add", "draft")
+        self.draft.unlink()
+        self.refuses("git reset --hard", "git restore -SW draft", "git rm -f draft", "git checkout HEAD -- draft")
+        self.passes("git restore draft", "git checkout -- draft")
+
+    def test_audit_a_single_unknown_name_may_be_a_path(self):
+        self.passes('git checkout "$P"')
+        self.draft.write_text("edit")
+        self.refuses('git checkout "$P"', 'git checkout -- "$P"')
+
+    def test_audit_a_hanging_git_leaves_the_other_guards_on(self):
+        self.draft.write_text("edit")
+        stub = self.home / "stub"
+        stub.mkdir()
+        (stub / "git").write_text("#!/bin/sh\nexec sleep 20\n")
+        (stub / "git").chmod(0o755)
+        self.env["PATH"] = f"{stub}:{self.env['PATH']}"
+        start = time.monotonic()
+        self.refuses('git reset --hard; rm "$item"')
+        self.passes("git reset --hard; git clean -fd; ls")
+        self.assertLess(time.monotonic() - start, 9)
+
+    def test_audit_the_rewrite_names_the_directory(self):
+        (self.repo / "sub/file name").write_text("edit")
+        said = self.refusal("git -C sub checkout HEAD -- 'file name'")
+        self.assertIn(f"git -C '{self.repo}/sub' stash push", said)
+        self.assertIn("-- 'file name'", said)
+        self.assertNotIn(" -C ", self.refusal("git checkout -- 'sub/file name'").splitlines()[1])
+
 
 if __name__ == "__main__":
     unittest.main()
