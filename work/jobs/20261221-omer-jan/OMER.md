@@ -19,6 +19,8 @@ kept out (what closed his account).
 - The money is real: €3,710.15 "actual earnings" in seven days and €3,732.21 withdrawable, seen on 18 Dec.
 - Teaching: 142 members × $299 = at most $42.5K since 9 Nov, several times what the shop screens add up to ($8.4K in five
   weeks). INFERENCE: discounts, free seats and refunds are unknown.
+- His €1.3–1.4K day (24 Nov) came from a deal with a brand: six boxes of Omega 3 for about the price of one. A special offer
+  from the seller sells more than a clever picture; the factory looks for such offers first.
 - 16 Dec: e-commerce permission terminated for good, "Sexualised Content", appeal refused. TikTok did not name the posts.
 
 ## What the machine did (measured on 1,500 public posts)
