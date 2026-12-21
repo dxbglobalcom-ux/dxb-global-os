@@ -5038,5 +5038,13 @@
     "conditions": "Grew out of 2026-12-19, when both Fable and Astra proposed to him things the board already planned. The lead named four risks of a mandatory check (a false 'we have it', a false 'we do not', an unclear line between a proposal and a remark, small test sets); the rule is therefore to look and to say where one looked, not to rule from the search. No guard in code enforces it; whether one should is not decided.",
     "source": "Claude Code session 2e56aef0-1d71-4d3f-89ae-bb25ecdda260, his messages of 2026-12-20 evening.",
     "where": ".claude/skills/dxb-construction-recall/SKILL.md (its description is listed in every session's opening; the per-message reminder names the check). The core page had 38 bytes left under its ruler, so the rule is not repeated there."
+  },
+  "audit-findings-told-to-him-plainly-in-both-clients-2026-12-21": {
+    "date": "2026-12-21",
+    "what": "After an audit, the lead of either client (Fable or Astra) tells him what the auditor found: how many findings, and each blocking or fixed one in a plain sentence of his language — what it was, what it would have meant, what is being done. He said it after the Fable lead reported Sol's findings on the recall job this way and asked that Astra do the same.",
+    "verbatim": "Bu denetçilerin bulduğu açıkları açıklıyorsunuz ya. Bunu Astra'da yapsın. Astra'da aynı şekilde. Tamam mı? Bunu onun hafızasına yazsana bir yere… Çalışmalarında bir şey denetledikten sonra senin gibi denetçinin bulduğu 2 açık. Mesela ne olduğunu söylüyorsun. Bu çok önemli.",
+    "conditions": "Written into the construction door's closing page, which both clients read. The earlier sentence there, that a defect fixed inside the job is not listed, now covers only what the author found and fixed itself.",
+    "source": "Claude Code session 2e56aef0-1d71-4d3f-89ae-bb25ecdda260, 2026-12-21.",
+    "where": ".claude/skills/dxb-team3/close.md §6"
   }
 }

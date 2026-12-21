@@ -14,7 +14,10 @@ Holds §6 of the door (`SKILL.md`).
 - **Tell him** in his language, in a few lines, under three headings — *Sizi bekleyen · Değişen ·
   Bulunan* <!-- CEO-OK: job-report-three-headings-2026-10-03 -->: what waits on him; what changed;
   what was found outside the job, each with a recommendation. An empty heading is not written; a
-  defect fixed inside the job is not listed; the proof stays in the work until he asks.
+  defect the author found and fixed itself is not listed; the proof stays in the work until he asks.
+- **After an audit he is told what the auditor found** <!-- CEO-OK: audit-findings-told-to-him-plainly-in-both-clients-2026-12-21 -->, in both clients:
+  how many findings, and for each one that blocked or was fixed, one plain sentence in his language saying what
+  it was, what it would have meant for him, and what is being done; what stood is said in a line.
 - **The stage table opens the report**: `SKILL.md` §1.
 - **His words** are written once, in `ceo/ceo-approvals.json`, and only where a record
   must rest on his order or approval (LAW B) — never copied into commits, doors or STATE.
