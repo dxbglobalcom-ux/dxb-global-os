@@ -8,9 +8,10 @@ Evidence: `/home/dxb/.local/share/dxb/wa-export-20261221/job/notes/` (OMER-SYSTE
 measurement in `/home/dxb/.local/share/dxb/omer-20261221/` (scripts, public post lists, picture sheets, three videos).
 
 ## Verdict
-Build it, in a better form than his. The buyer, the button and the commission are real. His form (AI picture posts, 50 a day,
-cheap goods) earns little per view and lost its shop permission. The same machine applied to real goods filmed on a table is
-the form that sells in Germany.
+Build it as a factory that runs itself, the way his does: nobody films, orders or touches a product
+<!-- CEO-OK: omer-line-is-a-self-running-factory-nobody-films-or-orders-goods-2026-12-22 -->. The buyer, the button and the
+commission are real. Two things are done better than his: what is chosen (dearer goods that sell by their look) and what is
+kept out (what closed his account).
 
 ## What he really earns
 - Best account, weekly estimated rewards on screen: $434 · $1,152 · $4,934 (Black Friday) · [one week unseen] · $975 · $906.
@@ -47,22 +48,40 @@ Sales = TokConnect's estimate, 30 days to 18 Dec. Views = public counts of posts
 | *Ömer, NL, his screen* | 90K | ~39 | €7.5K a week | €2.7 | AI picture posts |
 
 - In the picture sheets of the nine none is visibly AI picture posts; by eye from covers, not proven.
-- **honigfinds is the closest model:** 400 posts in 17 days from about 20 brands. One box per brand is filmed and re-cut about
+- **What honigfinds teaches the factory** (its filming is not taken over): 400 posts in 17 days from about 20 brands. One box per brand is filmed and re-cut about
   twenty times with a new first line; eight or nine shots, one spoken text, the real reviews shown. Selling since 2026.
   At a 10–15% commission €134K is €13–20K before returns. ARITHMETIC in the year's highest month, on an estimate.
 - Caveats: the sales are a vendor's model; sellers' ad money may stand behind some videos; January will be lower.
 
-## The form for the holding
-1. **Goods:** 20 products, €30–150, commission 10% or more, good seller score, real reviews. He approves each as halal (İ3)
-   on one sheet. No revealing clothes, no Christmas or New Year goods, no weight-loss or health claims.
-2. **Material:** each product filmed once, really, on a table, about 15 minutes. Sellers send samples; a video fulfils a sample,
-   a picture post does not.
-3. **The machine (Ömer's part):** product data → first lines → cutting → voice → check against the listing → his look at first
-   → posting from a phone → link check → sales read daily → more of what sold.
-4. **Two arms on the same goods:** table videos and Ömer's picture posts. The numbers choose.
-5. **Truth:** the price said is the price shown; no "price error" where there is none, no invented chat, buyer or scarcity.
-6. **One clean account first.** 5–10 different videos a day after the starter month, not 50 near-copies.
-7. **Season:** Ramadan begins about 8 February 2027, Eid about 10 March (calendar arithmetic).
+## The factory
+His word, 2026-12-22: *"Ürünleri biz masada çekemeyiz kesinlikle. … Yani biz her şeyi otomatik Yapmeliyiz bunu. … kendi kendine
+çalışan bir fabrika olması lazım."* The filming form the lead had proposed is deleted.
+
+| Step | What the machine does | Ömer's proof |
+|---|---|---|
+| 1 Goods | every morning reads what sells in the country: units, price, commission, stock, seller score | weekly list, NL: breath strips 12.8K units |
+| 2 What sells it | finds the posts that already sell the same goods and why | neck pillow: one creator's video, ~€4.9K of sales in 28 days |
+| 3 Idea | writes first line and scenes; a second model scores; a low score is not made | "the two discuss and score" |
+| 4 Making | pictures and 6–10 s videos from the seller's own listing photos | prompt read on screen; 17 posts in 11 min 13 s |
+| 5 Check | product against listing, spelling, price younger than 24 h, stock, the halal and modesty screen, likeness to our earlier posts | his checks refused garbled labels |
+| 6 Posting | a phone driven by the computer adds the product link; the link is checked after | his phone runs |
+| 7 Reading | sales per post read daily; what sold gets new posts, what did not is dropped | Haiku reads the numbers |
+
+Stock, parcel, returns and customers are the seller's. Ömer still picks and approves previews himself; ours replaces that with
+step 5, and the CEO looks only as much as he wants.
+
+**Which goods:** never everything. Already selling this week in that country · €20–100 · commission 10% or more · sold by its look
+(home, lamps, bags, modest clothes, toys, organisers). Left out: goods whose result must be shown (cleaning, skin effect, slimming).
+Reason 1: his own screens, dearer goods bring two to four times the sales per view. Reason 2: a seller who uses only AI reports about
+€80K of sales and "around €8k in commission" for October and avoids beauty, supplements and vacuums (Reddit 1x92hlz, a person's word).
+**Halal:** the clear cases are refused by the machine; only a doubt goes to him (his word of 2026-12-21,
+`halal-no-weight-of-its-own-doubts-come-to-him-2026-12-21`; the lead's reading is that this replaces İ3's one-by-one approval here).
+**Truth:** the price said is the price shown; no invented buyer, chat or scarcity.
+**Pace:** 3 product videos a day in the first 30 days (TikTok's limit), then upward while sales per post hold. One account first, then
+accounts with goods of their own, never the same posts twice.
+**Season:** Ramadan begins about 8 February 2027, Eid about 10 March (calendar arithmetic).
+**Not proven:** that AI-only posts sell in Germany as in the Netherlands (none of the nine sellers above visibly does it); that a new
+account gets the picture-post link (fallback: short videos); how fast 500 followers come.
 
 ## Rules that shape it (TikTok's own EU pages)
 - 500 followers in the country; account used from the country where it was registered; 18+; ID (any passport) and proof of
@@ -73,7 +92,7 @@ Sales = TokConnect's estimate, 30 days to 18 Dec. Views = public counts of posts
   door to whoever holds it. This is why one clean account comes before many.
 - The same content over several accounts, near-identical posts and templated text are named as spam.
 - AI pictures and AI voice need TikTok's label. İ5 says no AI label for now and the holding adds it when a job requires it:
-  his decision when the start is talked. A filmed product with a human voice needs none.
+  his decision when the start is talked.
 
 ## What one account can bring
 Not a forecast for ours. Lowest found: £300–400 a month (UK, one person's word). Ömer in normal weeks: about $3.7K.
@@ -86,8 +105,7 @@ One film has 574K likes; "$1.8K" and "$500 a day" have no payout screen. Snapcha
 (B83 H4), which already hold stylised 3D stories.
 
 ## If he says yes
-- **From him:** whose name and German address the account stands on; the halal look at the 20 products; the spending.
-- **Money out, all at his gate:** product data $0–59 a month, one Android phone and a line, goods not sent as samples.
-- **First step without account or money:** the 20-product sheet and two finished videos plus two picture posts of one product
-  he has at home, for his eye.
-- **Pass after 60 selling days:** commission above the account's running costs, sales per 1,000 views at €9 or more, no violation.
+- **From him, once:** whose name and address the account stands on; the spending. Doubtful goods when there are any.
+- **Money out, all at his gate:** product data $0–59 a month, one Android phone and a line.
+- **First step without account or money:** the machine makes its first ten posts from goods selling in Germany now, for his eye.
+- **Pass after 60 selling days:** commission above running costs, sales per 1,000 views above Ömer's €2.7, no violation.
