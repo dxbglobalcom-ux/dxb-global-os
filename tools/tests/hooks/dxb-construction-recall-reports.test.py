@@ -2,6 +2,7 @@
 import importlib.util
 from pathlib import Path
 import subprocess
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -16,6 +17,10 @@ CODEX_SUMMARY = "work/Codex/2026-01-01 - Sample review/Summary.md"
 CODEX_EVIDENCE = "work/Codex/2026-01-01 - Sample review/Evidence.md"
 JOB_REPORT = "work/jobs/20260101-sample-job/REPORT.md"
 OZET = "work/Codex/2026-12-01 - Örnek çalışma özeti/Özet.md"
+TAKI = "work/Codex/2026-12-20 - TakiGPT OS review/Summary.md"
+NEWER_JOB = "work/jobs/20260301-newer-job/REPORT.md"
+NAMED = (("question", "Where is the review of TakiGPT?"), ("question", "TakiGPT incelemesi nerede?"),
+         ("proposal", "Use the review of TakiGPT."), ("proposal", "TakiGPT OS incelemesini kullanalım."))
 
 # The same synthetic holding and helpers as the recall cases, without running those cases a second time.
 Fixture = type("Fixture", (unittest.TestCase,), {
@@ -66,7 +71,7 @@ class JobReports(Fixture):
         read = memory._read
 
         def failing(root, files, names):
-            if names and all(construction.REPORT.fullmatch(n) for n in names):
+            if CODEX_SUMMARY in names:
                 raise subprocess.TimeoutExpired("git", .35)
             return read(root, files, names)
 
@@ -78,6 +83,77 @@ class JobReports(Fixture):
         for part in (question, proposal):
             self.assertRegex(" ".join(part["warnings"]), "timed out.*report")
         self.assertIn(CODEX_SUMMARY + ":3", self.ask(question="obsidian lantern dashboard")["question"]["sources"])
+
+    def test_report_is_found_by_its_distinctive_name(self):
+        self.reason = "unavailable: offline"
+        self.commit_reports({
+            TAKI: "# TakiGPT OS review · 20 December 2026\n\nMeasured walnut PRIVATE_SUMMARY.\n",
+            CODEX_SUMMARY: "# Sample review\n\nNothing PRIVATE_SUMMARY.\n" + "Walnut shelf PRIVATE_SUMMARY.\n\n" * 40,
+            "work/Codex/2026-01-05 - Walnut/Summary.md": "# Notes\n\nMarble PRIVATE_SUMMARY.\n",
+            JOB_REPORT: "# Report\n\nMeasured PRIVATE_REPORT.\n", NEWER_JOB: "# Report\n\nCounted PRIVATE_REPORT.\n"})
+        for side, text in NAMED:
+            with self.subTest(text=text):
+                self.assertIn(TAKI + ":1", self.ask(**{side: text})[side]["sources"])
+        part = self.ask(question="Taki adlı adamın kurduğu operating system ve dashboard videosu, TakiGPT",
+                        english_question="The video and link about Taki's operating system and dashboard, TakiGPT")
+        self.assertIn(TAKI + ":1", part["question"]["sources"])
+        # A word several reports carry, a date, or a name word common in the indexed text names no report.
+        for text in ("Where is the review?", "Where is the astra report of 2026-12-20?", "Where is the walnut?"):
+            with self.subTest(text=text):
+                sources = self.ask(question=text, proposal=text)["question"]["sources"]
+                self.assertFalse(any(p.startswith("work/") for p in sources), sources)
+
+    def test_slow_report_ranking_never_costs_a_canonical_result(self):
+        self.matches = {"zebra": address("B42", self.lines)}
+        self.commit_reports({JOB_REPORT: "# Report\n\nCopper telescope inventory counted PRIVATE_REPORT.\n"})
+        now, rank = [0.0], construction.Passages.rank
+
+        def slow(index, sentences):
+            if any(pointer.startswith(JOB_REPORT) for pointer, _ in index.items):
+                now[0] += 11  # past the deadline the two sides share
+            return rank(index, sentences)
+
+        with patch.object(construction.Passages, "rank", slow), \
+                patch.object(construction, "time", SimpleNamespace(monotonic=lambda: now[0])):
+            result = self.ask(question="copper telescope inventory", proposal="zebra crossing plan")
+        proposal = result["proposal"]
+        self.assertEqual(proposal["owners"], ["B42"])
+        self.assertIn(ROW + ":1", proposal["sources"])
+        self.assertFalse(any(p.startswith(JOB_REPORT) for p in proposal["sources"]))
+        self.assertRegex(" ".join(proposal["warnings"]), "reports not searched")
+        self.assertTrue(any(p.startswith(BOARD + ":") for p in result["question"]["sources"]))
+
+    def test_excluded_report_folders_stay_out_behind_plural_or_invisible_characters(self):
+        self.reason = "unavailable: offline"
+        decomposed = "work/Codex/2026-01-04 - Sample/O\u0308zet.md"
+        hidden = {"work/Codex/2026-01-02 - old-builds/Summary.md": "velvet anchor ledger",
+                  "work/Codex/2026-01-03 - arch\u200bive notes/Summary.md": "crimson harbor signal"}
+        self.commit_reports({decomposed: "# Özet\n\nCobalt meadow forecast PRIVATE_OZET.\n",
+                             **{p: f"# Notes\n\nThe {t} PRIVATE_SUMMARY.\n" for p, t in hidden.items()}})
+        self.assertIn(decomposed + ":3", self.ask(question="cobalt meadow forecast")["question"]["sources"])
+        for path, phrase in hidden.items():
+            with self.subTest(path=path):
+                sources = self.ask(question=f"Where is the {phrase}?")["question"]["sources"]
+                self.assertFalse(any(p.startswith(path) for p in sources), sources)
+
+    def test_report_budget_keeps_the_newest_and_warns(self):
+        self.reason = "unavailable: offline"
+        middle, newest = "work/Codex/2026-02-01 - Middle/Summary.md", "work/Codex/2026-03-01 - Newest/Summary.md"
+        texts = {JOB_REPORT: "# Report\n\nTangerine glacier pipeline PRIVATE_REPORT.\n",
+                 middle: "# Notes\n\nObsidian lantern dashboard PRIVATE_SUMMARY.\n",
+                 newest: "# Notes\n\nCobalt meadow forecast PRIVATE_SUMMARY.\n"}
+        self.commit_reports(texts)
+        phrases = {JOB_REPORT: "tangerine glacier pipeline", middle: "obsidian lantern dashboard",
+                   newest: "cobalt meadow forecast"}
+        for budget, kept in (({"REPORT_FILES": 2}, {middle, newest}),
+                             ({"REPORT_BYTES": len(texts[newest]) + 5}, {newest})):
+            construction._snapshot.cache_clear()
+            with self.subTest(budget=budget), patch.multiple(construction, create=True, **budget):
+                for path, phrase in phrases.items():
+                    part = self.ask(question=phrase)["question"]
+                    self.assertEqual(path + ":3" in part["sources"], path in kept, (path, part))
+                    self.assertRegex(" ".join(part["warnings"]), "incomplete in job reports")
+                self.assertEqual(construction._snapshot.cache_info().currsize, 1)  # a cut is no retry
 
 
 if __name__ == "__main__":

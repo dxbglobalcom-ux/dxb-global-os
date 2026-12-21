@@ -16,17 +16,22 @@ import time
 import unicodedata
 
 import dxb_project_memory as memory
-from dxb_decisions import ALIASES, BOARD, DIRECTIVE, FOUNDATION, IGNORE, LEDGER, WISHES, follow_up, ledger
+from dxb_decisions import BOARD, DIRECTIVE, FOUNDATION, LEDGER, WISHES, follow_up
 from dxb_owner_index import PROMPT, PROPOSAL, QUERY, ROW, address, owner_texts
 from dxb_recall import _normalize
+from dxb_passage_index import CODE, Passages, _passages, _words
 
 SIDES = ("question", "proposal")
 FIELDS = {*SIDES, "context", "english_question", "english_proposal"}
 DETAIL = re.compile(r"board/rows/([BC]\d{1,4}(?:-[a-z]{1,8})?)\.md")
 SPEC = re.compile(r"work/jobs/20261117-temel/stage-\d+/piece-\d+[a-z]?/SPEC\.md")
-CODE = re.compile(r"foundation/[a-z0-9-]+/src/(?:[a-z0-9_-]+/)*[a-zA-Z0-9_-]+\.ts|tools/scripts/ops/dxb_[a-z0-9_]+\.py")
 REPORT = re.compile(r"work/Codex/[^/]+/(?:Summary|Özet)\.md|work/jobs/[^/]+/REPORT\.md")
 REPORT_MOST = 4  # report pointers added after the canonical sources, never in their place
+REPORT_FILES = 64  # newest reports indexed, so that a growing archive cannot grow each call
+REPORT_BYTES = 512_000  # their total text, about 4 times the 23 reports of 2026-12-21 (114 KB)
+REPORT_SECONDS = .25  # ranking reports for both sides, apart from the canonical deadline
+REPORT_RARE = .7  # rarity of a word that names one report: "takigpt" measured .93, "review" .49
+REPORT_NAMED = 100  # a report asked for by its name leads the report pointers
 FOLDERS = ("board/", "ceo/", "work/", "foundation/", "tools/")
 SUPPLEMENT = PROPOSAL._replace(floor=max(PROMPT.floor, .90), most=5)
 # Additional exclusions before the Latin-only literal reader drops other scripts.
@@ -35,14 +40,8 @@ EXCLUDED = re.compile(
     r"alte\w* (?:system|version|build)\w*|(?:sistema|version) (?:antigu\w*|anterior|antig\w*)|"
     r"ancien\w* (?:systeme|version)|архив\w*|(?:стар|предыдущ)\w* (?:систем|сборк|проект|верси)\w*|"
     r"[وفبلك]*ا?ل?ارشيف\w*|[وفبلك]*ا?ل?(?:نظام|بناء|اصدار|مشروع|نسخة) (?:ال)?(?:قديم|سابق)ة?)\b")
-STOP = IGNORE | memory.GENERIC | set(
-    "every each than then also into after before over make made could would want using used through "
-    "their them those these other some more most need first last work holding company global please "
-    "because doing being were yourself makes tell give wants without whether will gets help "
-    "like about good better much many even also everything each different such possible same during "
-    "answer question explain doing know best must then something anything right here find "
-    "the and for you how its all are can was has who why but not one any may new use our out "
-    "bir birsey bunu ayni bunlar olarak isini varsa bizim bununla ilgili tumu bana nasil".split())
+# Plurals the singular-only exclusions miss, for report folders.
+REPORT_EXCLUDED = re.compile(r"\bold (?:system|project|version|build)s\b")
 
 
 def _validate(data):
@@ -67,6 +66,17 @@ def _allowed(text):
         return False
     return bool(memory._query(text) or
                 (not _normalize(text).strip() and any(c.isalpha() for c in text)))
+
+
+def _report_allowed(path):
+    # An invisible format character must not split an excluded name before the test.
+    visible = "".join(c for c in path if unicodedata.category(c) != "Cf")
+    return _allowed(visible) and not REPORT_EXCLUDED.search(_fold(visible))
+
+
+def _report_date(path):
+    dated = re.match(r"(\d{4})-?(\d\d)-?(\d\d)", path.split("/")[2])
+    return "".join(dated.groups()) if dated else ""
 
 
 def _variants(data, side, warnings):
@@ -101,89 +111,39 @@ def _variants(data, side, warnings):
     return list(sentences.values())
 
 
-def _words(text):
-    return [ALIASES.get(w, w) for w in _normalize(text).split()
-            if w not in STOP and len(w) >= 3 and not w.isnumeric()]
+class Reports:
+    """Job reports beside the canonical records: found by a paragraph, or by a name only one report folder carries."""
 
+    def __init__(self, canonical):
+        self.canonical = canonical
+        self.passages = Passages()
+        self.named = defaultdict(set)
+        self.complete = True
 
-def _passages(path, text):
-    """Point to the start of a paragraph, ledger entry or matching code line."""
-    if path == LEDGER:
-        entries = ledger(text)
-        line, offset = 1, 0
-        for match in re.finditer(r'"([a-z0-9._-]{1,110})"\s*:\s*\{', text):
-            line += text.count("\n", offset, match.start())
-            offset = match.start()
-            if match[1] in entries:
-                row = entries[match[1]][1]
-                yield line, match[1] + " " + " ".join(
-                    s for k, s in row.items() if isinstance(s, str) and k not in ("where", "date"))
-        return
-    if CODE.fullmatch(path):
-        for number, line in enumerate(text.split("\n"), 1):
-            if line.strip():
-                yield number, re.sub(r"(?<=[a-z])(?=[A-Z])", " ", line)
-        return
-    paragraph = []
-    for number, line in enumerate(text.split("\n"), 1):
-        if paragraph and (not line.strip() or line.startswith("#") or len(paragraph) >= 10):
-            yield start, " ".join(paragraph)
-            paragraph.clear()
-        if line.strip():
-            if not paragraph:
-                start = number
-            paragraph.append(line)
-    if paragraph:
-        yield start, " ".join(paragraph)
+    def add(self, path, text):
+        number, heading = next(((n, line) for n, line in enumerate(text.split("\n"), 1)
+                                if line.startswith("#")), (1, ""))
+        for word in _words(path.split("/")[2] + " " + heading):
+            self.named[word].add(f"{path}:{number}")
+        for line, passage in _passages(path, text):
+            self.passages.add(f"{path}:{line}", passage)
 
-
-class Passages:
-    """An in-process inverted index of the selected committed text only."""
-
-    def __init__(self):
-        self.items = []
-        self.postings = defaultdict(list)
-
-    def add(self, pointer, text):
-        words = _words(text)
-        if not words:
-            return
-        for word in set(words):
-            self.postings[word].append(len(self.items))
-        self.items.append((pointer, words))
-
-    def rank(self, sentences):
+    def rank(self, sentences, deadline):
+        """Scores by pointer, or None when the reports' own time ran out."""
         scores = Counter()
+        size = len(self.canonical.items) + len(self.passages.items) + 1
         for sentence in sentences:
-            words = _words(sentence)
-            pairs = memory._pairs(words)
-            weights = Counter()
-            count = Counter()
-            terms = set(words)
-            for word in sorted(terms):
-                postings = self.postings.get(word)
-                if not postings:
-                    continue
-                weight = math.log((len(self.items) + 1) / len(postings))
-                for i in postings:
-                    weights[i] += weight
-                    count[i] += 1
-            for i, n in count.items():
-                # Two incidental words in a large collection are common. Require
-                # a phrase or wider agreement, plus evidence that is distinctive
-                # in this corpus. No single-word guessing from a longer request.
-                if n < 2:
-                    continue
-                pointer, passage = self.items[i]
-                adjacent = len(pairs & memory._pairs(passage))
-                coverage = n / len(terms)
-                specificity = weights[i] / math.log(len(self.items) + 1)
-                if n == 2 and (not adjacent or specificity < 1.05 or coverage < .4):
-                    continue
-                if n >= 3 and (specificity < 1.2 or (coverage < .35 and adjacent < 2)):
-                    continue
-                score = (weights[i] + 4 * adjacent) / (1 + len(passage) / 200)
-                scores[pointer] = max(score, scores[pointer])
+            if time.monotonic() >= deadline:
+                return None
+            scores |= self.passages.rank([sentence])
+            for word in set(_words(sentence)):
+                # One word is enough only when it names a single report and is rare in
+                # all the indexed text: "review" or a date must not call a report up.
+                seen = sum(len(index.postings.get(word, ())) for index in (self.canonical, self.passages))
+                pointers = self.named.get(word, ())
+                folders = {pointer.rsplit("/", 1)[0] for pointer in pointers}
+                if len(folders) == 1 and math.log(size / max(seen, 1)) >= REPORT_RARE * math.log(size):
+                    scores |= dict.fromkeys(pointers, REPORT_NAMED)
         return scores
 
 
@@ -223,8 +183,9 @@ def _snapshot(root, revision):
     except GIT_ERRORS as error:
         warnings.append(_git_warning(error) + " Code search incomplete.")
     # Job reports are a separate index so that they never change how the canonical records rank.
-    reports = {p: oid for p, oid in files.items()
-               if REPORT.fullmatch(unicodedata.normalize("NFC", p)) and _allowed(p)}
+    found = sorted((p for p in files if REPORT.fullmatch(unicodedata.normalize("NFC", p))
+                    and _report_allowed(p)), key=lambda p: (_report_date(p), p), reverse=True)
+    reports = {p: files[p] for p in found[:REPORT_FILES]}
     # Keep the canonical records and other groups usable if one batch times out.
     extra, blobs = {}, selected | reports
     batches = [(folder, [p for p in selected if p.startswith(folder)]) for folder in FOLDERS]
@@ -235,16 +196,26 @@ def _snapshot(root, revision):
                 extra.update(memory._read(root, blobs, names))
             except GIT_ERRORS as error:
                 warnings.append(_git_warning(error) + " Search incomplete in " + label)
-    sources, report_sources, owners = Passages(), Passages(), Passages()
+    sources, owners = Passages(), Passages()
     detail_lines = {}
-    for path in (*selected, *reports):
+    for path in selected:
         text = texts.get(path) or extra.get(path, "")
         if detail := DETAIL.fullmatch(path):
             if text.strip():
                 detail_lines[detail[1]] = path + ":1"
-        index = report_sources if path in reports else sources
         for line, passage in _passages(path, text):
-            index.add(f"{path}:{line}", passage)
+            sources.add(f"{path}:{line}", passage)
+    report_sources = Reports(sources)
+    report_sources.complete = len(found) <= REPORT_FILES
+    indexed = 0
+    for path in reports:  # newest first
+        text = texts.get(path) or extra.get(path, "")
+        indexed += len(text.encode())
+        if indexed > REPORT_BYTES:
+            report_sources.complete = False
+            break
+        if text.strip():
+            report_sources.add(path, text)
     by_address, lines = {}, {}
     for number, line in enumerate(texts.get(BOARD, "").split("\n"), 1):
         if match := ROW.match(line):
@@ -271,7 +242,7 @@ def _add_varied(result, ranked, most):
 
 
 def _search(root, snapshot, sentences, deadline):
-    records, sources, report_sources, owners, by_address, lines, details, missing = snapshot
+    records, sources, _, owners, by_address, lines, details, missing = snapshot
     scores = Counter()
     warnings = missing.copy()
     # Keep the existing proposal threshold for the original. Additional
@@ -322,8 +293,18 @@ def _search(root, snapshot, sentences, deadline):
         if owner in details:
             result.append(details[owner])
     _add_varied(result, pointers, 18)
-    _add_varied(result, report_sources.rank(sentences), len(result) + REPORT_MOST)
     return {"owners": ranked, "sources": result, "warnings": warnings}
+
+
+def _add_reports(part, reports, sentences, deadline):
+    """Append report pointers after a side's canonical result, or say why they are missing."""
+    ranked = reports.rank(sentences, deadline)
+    if ranked is None:
+        part["warnings"].append("Job reports not searched: out of time.")
+        return
+    _add_varied(part["sources"], ranked, len(part["sources"]) + REPORT_MOST)
+    if not reports.complete:
+        part["warnings"].append("Search incomplete in job reports: only the newest are indexed.")
 
 
 def recall(data, root: Path):
@@ -345,6 +326,11 @@ def recall(data, root: Path):
     for side in SIDES:
         if variants[side]:
             result[side] = _search(root, snapshot, variants[side], deadline)
+    # Reports wait until both sides have their canonical result, and never spend its deadline.
+    allowance = time.monotonic() + REPORT_SECONDS
+    for side in SIDES:
+        if variants[side]:
+            _add_reports(result[side], snapshot[2], variants[side], allowance)
     return result
 
 
