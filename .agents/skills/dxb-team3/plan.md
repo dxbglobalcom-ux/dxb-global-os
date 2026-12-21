@@ -1,15 +1,15 @@
 # dxb-team3 — the plan's writer
 
-Holds from §1 of the door (`SKILL.md`): "The plan's writer" with its steps 1–5, and "When Fable 5.2's quota runs short".
+Holds from §1 of the door (`SKILL.md`): "The plan's writer" with its steps 1–5.
 
 **The plan's writer** — every plan, design or architecture of a board row, before it goes to
 him; not a small job. The lead writes it: the stronger side plans, and a second planner is not a standing
 step <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 -->. **No plan, design, architecture or piece's contract
 goes to an auditor before it is built** <!-- CEO-OK: plans-and-architecture-are-not-audited-before-the-build-2026-12-10 -->: what is built is tested, and the
-independent auditors read it then (§4). **One exception** <!-- CEO-OK: plan-audit-kept-only-for-money-security-gate-and-halal-2026-12-10 -->: a plan, design,
-architecture or contract that touches money, security, the approval gate or the halal boundary gets one blind pass by
-the auditor before it goes to him — the brief and the plan, no model or effort named, go into `<job>/blind/`; the
-auditor runs through `tools/scripts/governance/refuter.sh` with the lead's scratchpad, the transcripts and its memory
+independent auditors read it then (§4). **One exception** <!-- CEO-OK: plan-audit-kept-only-for-money-security-gate-and-halal-2026-12-10 --> <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 -->: a plan, design,
+architecture or contract that touches money, security, the approval gate or the halal boundary, and the contract of any
+piece the lead calls critical, gets one blind pass by the contract reader before a test or code is written — the brief and the plan, no model or effort named, go into `<job>/blind/`; the
+reader runs through `tools/scripts/governance/refuter.sh --model astra --effort xhigh` with the lead's scratchpad, the transcripts and its memory
 denied (`--deny-read`); it first writes, from the brief alone, the conditions and risks the job carries, then the
 plan's errors and what it lacks. The lead fixes what it found and signs; no second round.
 1. The lead writes the brief once. It opens with the holding reminder — THE HOLDING text in `.codex/hooks/no-laziness.sh`
@@ -37,8 +37,3 @@ piece's contract has the holding write a mechanism of its own, the lead asks whe
 puts on that mechanism, before the contract is written; it is taken or refused on what the trial showed, and the
 reason is written where the plan says which. Taking one changes the plan and goes to him (step 4). No candidate: one
 line in the contract saying where it was looked for. First run: `work/jobs/20261214-pgboss-tezgah/REPORT.md`.
-
-**When Fable 5.2's quota runs short**, Opus 5.5 writes the plan in the lead's place — at `high` or `xhigh`,
-the lead choosing by the job's importance <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 -->:
-the lead opens it as a hand — the `Plan` agent with `model: opus` and `effort: high` or `xhigh` — and gives it
-the same brief. The lead checks its plan like its own.

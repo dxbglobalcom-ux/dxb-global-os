@@ -72,10 +72,10 @@ direction. Split by item or evidence type, with one owner per source. Never add 
   `claude -p --model opus --effort high` with the filled brief. Give only the needed source access
   and job subfolders. Helpers return evidence to the owner, never the workbook. Use the same §4
   export path in either client. A hand unable to access the folder returns evidence to its owner.
-- Sonnet 5.5 normally retrieves the material and relevant records. Where a tool fails, Opus can take
+- Sonnet normally retrieves the material and relevant records. Where a tool fails, Opus can take
   that fetch. Astra and its hands can also gather material or check a technical claim against original
   documentation, a repository or a local trial. Reuse the files already gathered.
-- Opus 5.5 at high normally reads the source. Astra or a Codex hand can read assigned material under
+- Opus at high normally reads the source. Astra or a Codex hand can read assigned material under
   the same evidence brief. Keep the specific effort limits above when Astra reads video or audio.
   Give the reader `$K/reader.md` with {IDS}, {JOB}, {OUTFILE} filled in. Use a fresh job folder.
   Keep earlier verdicts and `plan.jsonl` out of the reader's context. Any supporting hand returns

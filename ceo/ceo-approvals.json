@@ -5046,5 +5046,21 @@
     "conditions": "Written into the construction door's closing page, which both clients read. The earlier sentence there, that a defect fixed inside the job is not listed, now covers only what the author found and fixed itself.",
     "source": "Claude Code session 2e56aef0-1d71-4d3f-89ae-bb25ecdda260, 2026-12-21.",
     "where": ".claude/skills/dxb-team3/close.md §6"
+  },
+  "seats-order-his-yes-changeable-with-every-new-model-2026-12-21": {
+    "date": "2026-12-21",
+    "what": "The one order of dxb-team3, proposed by the new lead and accepted by him: Opus 5.6 leads in Fable's place and writes the contract; Astra reads a critical contract before anything is made and writes the tests; a separate Opus 5.6 session makes the piece; Sol audits, with Fable 5.2 and a fresh Opus 5.6 beside it on a critical piece; Sonnet 5.6 does easy work and gathering. The order is temporary: who sits in which seat must be changeable whenever a new model comes.",
+    "verbatim": "DxB çalışma sistemini bu customized olmalı. Her yeni model yaptığında değiştirilebilir olmalı. Bu düzen geçicidir. Ama düzenini kabul ediyorum.",
+    "conditions": "Gone with it (LAW A): Fable 5.2 as the lead and writer of important code (2026-11-10, 2026-12-08), Astra as the writer of heavy code to 2027-01-13 (2026-12-14, 2026-12-15), Opus 5.5 in every seat of the door. Foundation piece 28 stays on hold on the same word ('28. parça çok uzun sürer … o şimdilik kalsın'), and with it the trial of the maker's seat; the working order is settled first.",
+    "source": "Claude Code session 6e1a4127-2960-4208-895e-3e421aa7d8b0, 2026-12-21.",
+    "where": ".claude/skills/dxb-team3/seats.json; SKILL.md §3; hands.md; audit.md; plan.md"
+  },
+  "foundation-waiting-pieces-looked-at-2026-12-21": {
+    "date": "2026-12-21",
+    "what": "He looked at the foundation pieces that waited for his eye and has no objection: 19 to 27, 32, the first half of 33, and 38.",
+    "verbatim": "bakışımı bekleyen parçalarla ilgili sorun yok. Baktım hepsine. Önerilerini kabul ediyorum.",
+    "conditions": "Said in answer to the lead's line 'temelin on iki parçası' waits for his eye. The 23 proposals of his Tam Liste were in the same line; whether 'önerilerini' covers them is not established and they are not counted as accepted.",
+    "source": "Claude Code session 6e1a4127-2960-4208-895e-3e421aa7d8b0, 2026-12-21.",
+    "where": "work/STATE.md, Waiting on his approval"
   }
 }

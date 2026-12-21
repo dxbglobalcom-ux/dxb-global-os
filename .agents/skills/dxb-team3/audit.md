@@ -4,7 +4,7 @@ Holds §4 and §5 of the door (`SKILL.md`).
 
 ## 4. The audit — one auditor, three on a very critical piece
 
-Every job that changes code, a rule or a door gets one audit pass after BUILD — the light lane (§1) excepted. An ordinary job has one auditor, of another maker than its writer: Opus 5.5 for what Astra wrote, Sol for what an Anthropic model wrote. A very critical one — the lead's call — has Fable, Opus and Sol at the same moment, each blind to the others, in one pass <!-- CEO-OK: auditors-by-who-wrote-and-three-at-once-on-the-very-critical-2026-12-15 -->; a change to the records
+Every job that changes code, a rule or a door gets one audit pass after BUILD — the light lane (§1) excepted. An ordinary job has one auditor, of another company than its writer: the roster's auditor, or the third auditor when an OpenAI model wrote it. A very critical one — the lead's call — has the auditor, the second and the third at the same moment, each blind to the others, in one pass <!-- CEO-OK: auditors-by-who-wrote-and-three-at-once-on-the-very-critical-2026-12-15 -->; a change to the records
 alone (STATE, the board) is checked by the rulers on commit instead.
 
 - **The pieces of a build, by weight** <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->: in a build cut
@@ -28,7 +28,7 @@ alone (STATE, the board) is checked by the rulers on commit instead.
   UNVERIFIED) · Finding (`file:line`, scenario, impact) · Evidence · Correction required.
   **A** blocks · **B** is fixed in this pass · **C** is older than this work and stays in the job's
   report — never the board; a row opens only on his word.
-- **Fix:** a fork or a `helper-writer` fixes each A and B; the lead verifies the finding's own case.
+- **Fix:** the maker's seat or a fork fixes each A and B; the lead verifies the finding's own case.
   There is no second audit round <!-- CEO-OK: sol-single-pass-fixes-by-helper-2026-10-03 -->. A ruler the
   audit shows wrong is corrected by the builder in its own `records(ruler): …` commit, never inside the
   build commit it measures <!-- CEO-OK: audit-law-checker-only-checks-2026-09-15 -->.

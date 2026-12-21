@@ -1,0 +1,26 @@
+{
+  "_doc": "THE ROSTER: the one place that says which model sits in which seat of dxb-team3. The door's pages name seats, never a model version. A new model: change its line under `models`, or a seat's `model`/`effort` below, then run `node tools/scripts/governance/seats.mjs apply` and `show`. The arrangement is temporary by his word and changes with the models. CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21",
+  "since": "2026-12-21",
+  "models": {
+    "opus": { "name": "Opus 5.6", "id": "claude-opus-5-6", "maker": "Anthropic" },
+    "fable": { "name": "Fable 5.2", "id": "claude-fable-5-2", "maker": "Anthropic" },
+    "sonnet": { "name": "Sonnet 5.6", "id": "claude-sonnet-5-6", "maker": "Anthropic" },
+    "astra": { "name": "GPT-6.3 Astra", "id": "gpt-6.3-astra", "maker": "OpenAI" },
+    "sol": { "name": "GPT-6.2 Sol", "id": "gpt-6.2-sol", "maker": "OpenAI" }
+  },
+  "seats": [
+    { "seat": "lead", "tr": "Yönetim ve iş tarifi", "model": "opus", "effort": "high", "note": "xhigh to think a truly hard design through" },
+    { "seat": "contract-reader", "tr": "Tarifin sınanması", "model": "astra", "effort": "xhigh", "note": "a critical piece only, before any test or code; high when the quota is short" },
+    { "seat": "test-author", "tr": "Sınavların yazılması", "model": "astra", "effort": "high", "note": "an important piece; an ordinary piece's tests are its maker's own" },
+    { "seat": "maker", "tr": "Yapım", "model": "opus", "effort": "high", "agent": "helper-writer", "note": "a session of its own, never the lead's; on trial against Astra on foundation piece 28" },
+    { "seat": "step-up-maker", "tr": "Düşen parçanın yazarı", "model": "fable", "effort": "high", "agent": "builder", "note": "a piece that failed at the maker, once more at xhigh included" },
+    { "seat": "easy-maker", "tr": "Kolay iş", "model": "sonnet", "effort": "medium", "agent": "easy-writer" },
+    { "seat": "reader", "tr": "Okuma, ölçüm, araştırma", "model": "opus", "effort": "medium", "agent": "helper", "note": "opened at high or xhigh in the foundation's build" },
+    { "seat": "gatherer", "tr": "Toplama", "model": "sonnet", "effort": "medium", "agent": "gatherer" },
+    { "seat": "diagnostician", "tr": "Zor hata teşhisi", "model": "opus", "effort": "xhigh", "agent": "debugger" },
+    { "seat": "auditor", "tr": "Denetim", "model": "sol", "effort": "high", "note": "xhigh on a critical piece" },
+    { "seat": "second-auditor", "tr": "Denetim (kritik işte)", "model": "fable", "effort": "high", "note": "a critical piece only, beside the auditor" },
+    { "seat": "third-auditor", "tr": "Denetim (kritik işte)", "model": "opus", "effort": "xhigh", "note": "a critical piece only, a fresh session; alone when an OpenAI model wrote the piece" },
+    { "seat": "stand-in-auditor", "tr": "Yedek denetçi", "model": "fable", "effort": "high", "agent": "refuter", "note": "when the auditor cannot be reached" }
+  ]
+}

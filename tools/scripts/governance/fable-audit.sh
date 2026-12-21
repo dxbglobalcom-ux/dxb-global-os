@@ -6,7 +6,8 @@
 # it, never sealed/ with the key and the originals — is bound read-only at its own path.
 # Effort: high for a normal job, xhigh for an important one; max only for a very important one (CEO 2026-12-17).
 # Usage: fable-audit.sh <job-folder-abs> <brief-file> [high|xhigh|max] [fable|opus]
-#   opus: Opus 5.5 in the same box (CEO 2026-12-15), writing opus-audit.* — the rest is the same.
+#   opus: Opus in the same box (CEO 2026-12-15), writing opus-audit.* — the rest is the same.
+#   The model behind each name is the roster's: .claude/skills/dxb-team3/seats.json.
 #   Writes <job>/fable-audit.md (the audit) and <job>/fable-audit.err; its last stdout line is
 #   FABLE_AUDIT_DONE exit=<n>, and it exits <n>. Runs detached: setsid nohup fable-audit.sh … &
 set -euo pipefail
@@ -18,8 +19,8 @@ CLAUDE="${DXB_CLAUDE_BIN:-/home/dxb/.local/bin/claude}"
 die() { echo "fable-audit: $*" >&2; exit 1; }
 
 job="${1:-}"; brief="${2:-}"; effort="${3:-high}"; who="${4:-fable}"
-# Fable 5.2 since 2026-11-10, on the CEO's word: Fable 5.2 takes Fable 5.1's place.
-case "$who" in fable) MODEL=claude-fable-5-2 ;; opus) MODEL=claude-opus-5-5 ;; *) die "the auditor is fable or opus, not: $who" ;; esac
+case "$who" in fable|opus) ;; *) die "the auditor is fable or opus, not: $who" ;; esac
+MODEL="$(jq -er --arg who "$who" '.models[$who].id' "$REPO/.claude/skills/dxb-team3/seats.json")" || die "the roster names no $who"
 [[ "$job" == /* ]] || die "usage: fable-audit.sh <job-folder-abs> <brief-file> [high|xhigh|max] [fable|opus] — the job folder must be absolute"
 [ -f "$brief" ] || die "no brief file: $brief"
 case "$effort" in high|xhigh|max) ;; *) die "the audit effort is high, xhigh or max, not: $effort" ;; esac

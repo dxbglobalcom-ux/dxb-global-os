@@ -1,12 +1,13 @@
 ---
 name: dxb-team3
-description: Use when the CEO hands the construction a job, or says a plan will be talked ("plan konuşacağız", "plan moduna geçelim") — the default construction door. The lead (the session) holds the whole and chooses who writes — itself, a fork, helpers, or a fork with helpers — and verifies every piece; the auditor audits blind, read-only, Fable 5.2 beside it on an important job; their findings are fixed and tested; the session sets its own effort, low to xhigh, never max. Trigger `/dxb-team3 <the job in one sentence>`.
+description: Use when the CEO hands the construction a job, or says a plan will be talked ("plan konuşacağız", "plan moduna geçelim") — the default construction door. The lead (the session) holds the whole and chooses who writes — itself, a fork, helpers, or a fork with helpers — and verifies every piece; the auditor audits blind, read-only, two more beside it on a critical piece; their findings are fixed and tested; the session sets its own effort, low to xhigh, never max. Trigger `/dxb-team3 <the job in one sentence>`.
 ---
 
 # The team — one lead, the hands it chooses, its blind auditors
 
-`dxb-team3` is the construction's default door, for a lead that runs on Fable 5.2 (CEO 2026-11-10 <!-- CEO-OK: dxb-team3-default-door-fable-5-2-2026-11-10 -->),
-and a lean one <!-- CEO-OK: dxb-team2-lean-2026-10-06 -->: no score card, no done-list, no paperwork per job — the work, a blind check, the
+`dxb-team3` is the construction's default door. Which model leads, makes and audits is in one list,
+[`seats.json`](seats.json); the pages name seats. The order is temporary and changes with every new model <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 -->.
+It is a lean door <!-- CEO-OK: dxb-team2-lean-2026-10-06 -->: no score card, no done-list, no paperwork per job — the work, a blind check, the
 fixes, the tests; a very critical piece is audited by three at once (§3, §4) <!-- CEO-OK: auditors-by-who-wrote-and-three-at-once-on-the-very-critical-2026-12-15 -->. Every holding build runs
 through it, so the standard is the Ferrari's: fast because nothing in it is ceremony, right because
 nothing reaches him unchecked. The laws it obeys are in `AGENTS.md`; it opens `dxb-verify`
@@ -52,7 +53,7 @@ THE CEO'S JOB, in one sentence he would sign
    │
    ├── small — a fix, a deletion, a text he already worded: no plan, straight to ARRANGE
    ├── light — a small, low-risk job (narrow glue, a setting, a record, a deletion he ordered): the lead hands
-   │   it to an `easy-writer` (Opus 5.5 · medium), which does it and tests it at once; the lead verifies and
+   │   it to an `easy-writer`, which does it and tests it at once; the lead verifies and
    │   commits it; no audit pass (his word, 2026-11-07 <!-- CEO-OK: light-lane-small-jobs-opus-medium-2026-11-07 -->;
    │   through the lead since 2026-11-11 <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 -->).
    │   Money, the approval gate, security, moving data, parallel or many-place changes keep the full flow.
@@ -129,17 +130,16 @@ Before the first turn of a job whose level you choose: read `effort.md` — the 
 
 ## 3. The seats and the arrangement
 
-- **Lead** — the session — the level the turn needs (§2)
-- **Fork** — `subagent_type: "fork"` — the lead's own copy
-- **Writing helper** — `helper-writer` — Fable 5.2 · `medium` for an important piece; `high` for a very important one
-- **Opus writer** — a `claude` hand with `model: opus` — Opus 5.5 · `high` or `xhigh`; `max` only for a very important thing <!-- CEO-OK: opus-max-only-for-the-very-important-otherwise-high-or-xhigh-2026-12-17 -->
-- **Easy writer** — `easy-writer` — Opus 5.5 · `medium`
-- **Helper** — `helper` — Opus 5.5 · `high` or `xhigh` in the foundation's build; its own `medium`, or Sonnet 5.5 · `high`, for simple reading
-- **Gatherer** — `gatherer` — Sonnet 5.5 · `medium`
-- **Reader** — a one-shot `scout` or `Explore`
-- **Stand-in planner** — the `Plan` agent — Opus 5.5 · `high` or `xhigh`
-- **Auditor** — `tools/scripts/governance/refuter.sh` — GPT-6.2 Sol · `high` or `xhigh`, for what an Anthropic model wrote
-- **Auditor** — `tools/scripts/governance/fable-audit.sh` — Opus 5.5 · `xhigh`, for what Astra wrote; Fable 5.2 · `high`, the third on a very critical piece
+**Who sits where:** `node tools/scripts/governance/seats.mjs show` prints the roster. A new model, or his word on a
+seat: change that line of `seats.json`, run `seats.mjs apply`, show him the table, commit <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 -->.
+
+- **Lead** — the session — holds the whole, writes the contract, verifies every piece (the level: §2)
+- **Contract reader** — `refuter.sh --model astra --effort xhigh` — looks for gaps in a critical piece's contract before any test or code
+- **Test author** — a Codex session of its own — writes an important piece's tests from the contract alone
+- **Maker** — `helper-writer` — writes the piece from the contract and the tests; the lead's **fork** when the piece needs this conversation
+- **Step-up maker** — `builder` — a piece that failed at the maker
+- **Easy maker** — `easy-writer` · **Reader** — `helper` · **Gatherer** — `gatherer` · **Finder** — a one-shot `scout` or `Explore`
+- **Auditor** — `refuter.sh` — every job; on a critical piece `fable-audit.sh` beside it, twice: the second auditor (`fable`) and the third (`opus`)
 
 Before you open the first hand of a job, write a brief, or write the first line of code yourself: read `hands.md` — what each seat does and never does, who writes by weight, the rules of a brief, the principles a writer writes by, a failing piece's step up, the four prompts. Every brief, a hand's and an auditor's alike — in a job with no plan too — is written by step 1 of `plan.md`: read it before the first brief.
 
@@ -155,13 +155,13 @@ suite's verdict ([test output rule](audit.md#5-tests)). It verifies what comes b
 
 **The quota is managed with the work** <!-- CEO-OK: quota-managed-with-the-work-2026-11-12 -->. On every
 turn the hook `dxb-effort-warn.py` tells the lead how full the account's window and its week are, and from 80 % a
-model's own week too (Fable 5.2 has one); `~/.local/bin/dxb-quota` prints the same, with the pace. The lead reads
+model's own week too, where it has one; `~/.local/bin/dxb-quota` prints the same, with the pace. The lead reads
 it before it opens a writing hand and when one returns. A window that cannot carry a
 piece does not get it: the lead divides the work when it divides — a part is finished, verified and committed,
 the rest follows — and waits for the reset when it does not (a film, a tightly bound piece), telling him in one
-line. The quota never lowers the model or the level: an important piece stays Fable 5.2's at `high`, and a
+line. The quota never lowers the model or the level: an important piece stays its seat's, and a
 lighter hand takes a piece only because the piece is light (§2). For an assigned workstation fallback,
-the Fable owner can arm a dedicated managed Astra while capacity is available. See the standby checks
+the Claude Code owner can arm a dedicated managed Astra while capacity is available. See the standby checks
 and the two recovery lanes in `continuity.md`. A limit notice carries no assignment.
 
 **Shared work.** For a job that may change hands, open `continuity.md` before writing. It covers the
@@ -175,7 +175,7 @@ The lead can still give a separate job to an independent session. Read only the 
 |---|---|
 | **Lead** | the lead itself |
 | **Fork** | the fork, while the lead stays free to verify |
-| **Team** | Opus writers and `helper-writer`s, each at the level its piece's weight gives (§2), each its own piece, in parallel — an easy piece an `easy-writer`; `helper`s and `gatherer`s read and research beside them; the lead directs them |
+| **Team** | `helper-writer`s, each its own piece, in parallel — an easy piece an `easy-writer`; `helper`s and `gatherer`s read and research beside them; the lead directs them |
 | **Hybrid** | the fork writes the core; `helper-writer`s and `easy-writer`s the side pieces; `helper`s and `gatherer`s read |
 
 After the plan is talked through and he says yes, the lead looks at the job and chooses
@@ -206,7 +206,7 @@ Before the commit and before you tell him: read `close.md` — the commit, the r
   shortens the job, drops a part of it or ends it early <!-- CEO-OK: handover-is-for-long-jobs-2026-11-10 -->. The
   lead judges the break, helpers included <!-- CEO-OK: handover-at-the-clean-break-2026-10-06 -->; the gate
   (`~/.claude/hooks/dxb-context-gate.py`) says its line once at 45 % and once at 50 % and refuses nothing. That
-  quality falls between 45 % and 60 % is not measured on Fable 5.2; the number is caution, his and the lead's.
+  quality falls between 45 % and 60 % is not measured on the lead's model; the number is caution, his and the lead's.
 - **The records carry the job; the note carries only what they lack** <!-- CEO-OK: careful-build-rhythm-and-handover-every-session-2026-11-22 -->. The plan, the board, STATE,
   the ledger and the tests in the repository are the one truth, and a successor starts from them. A chain of notes
   adds each author's reading to the last one's; a session that starts from the records does not.
@@ -220,6 +220,6 @@ Before the commit and before you tell him: read `close.md` — the commit, the r
   <!-- CEO-OK: handover-at-50-without-asking-2026-10-01 -->, at the break: the note's form, the steps that open the
   successor and what is done when he is away are in `handover.md` beside this door — read it then.
 
-## 8. The prompts for Fable 5.2 — the video's, in Anthropic's own wording
+## 8. The prompts — the video's, in Anthropic's own wording
 
 The four prompts, word for word, are in `hands.md` — read them before you start a job.

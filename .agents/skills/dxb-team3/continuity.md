@@ -1,4 +1,6 @@
-# Moving a job between Fable and Astra
+# Moving a job between Claude Code and Astra
+
+In this page and its tool `fable` names the Claude Code client, whichever model leads there (`seats.json`).
 
 Open for shared work or a change of lead. This covers the engineering workstation, outside the holding's own runtime. The CEO chooses the job. A quota observation by itself starts nothing.
 
@@ -7,9 +9,9 @@ Open for shared work or a change of lead. This covers the engineering workstatio
 These are the operating choices for the 14 December trial. Use them only for the job the CEO assigns. They confer no permanent change of authority or role.
 
 - **An independent job.** Either terminal can work beside the other on separate resources. The current lead keeps its job. A new task may be a discussion, design or a board or revenue item.
-- **Fable's limit or a voluntary handoff.** The interactive Astra session becomes sole lead of that job. Astra manages at `xhigh` and uses separate Astra writers at `high` for important and moderately important work. Existing test and review roles in `hands.md` continue while available. No change to Opus's other assignments. Work that requires Fable's independent review stays pending until that review.
+- **The Claude Code lead's limit or a voluntary handoff.** The interactive Astra session becomes sole lead of that job. Astra manages at `xhigh`. The other seats of `hands.md` continue while available; a piece Astra writes is audited by the third auditor. Work that requires a Claude reviewer stays pending until that review.
 - **All Claude capacity unavailable.** On the CEO's assignment, Astra leads at `xhigh` and chooses the number of independent hands by workload. Astra writers use `high` for substantial work and may use `medium` for ordinary work. Separate the test author, writer and reviewer. A fresh Astra hand reviews read-only at `medium` or `high` according to risk. Sol takes simple work only, including simple checks. Record same-provider checks as such. They do not discharge an explicit different-maker review in a foundation contract or change the holding's checker design. Keep that sign-off open and carry on with work that can proceed. All approval and safety boundaries remain.
-- **Return.** When Fable is available again, hand back the assigned job at a verified break unless the CEO has directed otherwise. Do not start a second lead or restart the task.
+- **Return.** When the Claude Code lead is available again, hand back the assigned job at a verified break unless the CEO has directed otherwise. Do not start a second lead or restart the task.
 
 ## The local job record
 

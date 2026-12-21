@@ -11,17 +11,15 @@
 # to be the one way the refuter is launched. Never call `codex` directly for an
 # audit.
 #
-# The default auditor's model is named in ONE place: the `model = …` line of
-# tools/scripts/governance/codex-refuter.config.toml (today gpt-6.2-sol, CEO 2026-11-23). To switch the
-# default, change that line and run `refuter.sh --install-profile`. `--model astra` runs
-# gpt-6.3-astra instead (6.3 since 2026-12-15; at max it reads a critical contract, on trial at piece 21). The lead chooses its effort
+# The auditor's model is named in the roster, .claude/skills/dxb-team3/seats.json; `seats.mjs apply` writes it into the
+# profile and installs it. `--model astra` runs the roster's Astra instead (it reads a critical contract). The lead chooses its effort
 # (CEO 2026-10-06): high by default, xhigh for money, database, security, approval or governance work, medium for a
 # text-only change — dxb-team2 owns that rule; this door only bounds the level.
 #
 # Usage:
 #   tools/scripts/governance/refuter.sh "<claim + where to measure it>"                  # effort high
 #   tools/scripts/governance/refuter.sh --effort xhigh "<claim + where to measure it>"   # medium, high, xhigh or max
-#   tools/scripts/governance/refuter.sh --model astra "<claim + where to measure it>"    # gpt-6.3-astra
+#   tools/scripts/governance/refuter.sh --model astra "<claim + where to measure it>"    # the roster's Astra
 #   tools/scripts/governance/refuter.sh --deny-read /abs/path [--deny-read …] "<claim>"   # paths the audit may not read
 #   tools/scripts/governance/refuter.sh --proof                                          # prove it cannot write
 #   tools/scripts/governance/refuter.sh --install-profile                                # copy the tracked profile into ~/.codex
@@ -55,7 +53,8 @@ while :; do
       esac ;;
     --model)
       case "${2:-}" in
-        astra) MODEL=(-c 'model="gpt-6.3-astra"'); shift 2 ;;
+        astra) ASTRA="$(jq -er '.models.astra.id' "$ROOT/.claude/skills/dxb-team3/seats.json")" || { echo "REFUTER_FAIL: the roster names no Astra." >&2; exit 1; }
+               MODEL=(-c "model=\"$ASTRA\""); shift 2 ;;
         *) echo "REFUTER_FAIL: --model takes astra (a very critical job); without it the profile's model audits." >&2; exit 1 ;;
       esac ;;
     --deny-read)
@@ -200,7 +199,7 @@ fi
 LOG_DIR="$HOME/.local/state/dxb"; mkdir -p "$LOG_DIR"
 echo "AUDIT effort=$EFFORT" >&2
 # Read from the installed profile, the one place the model is named (identical to the tracked copy, above).
-if [ ${#MODEL[@]} -eq 0 ]; then echo "AUDIT model=$(sed -n 's/^model *= *"\([^"]*\)".*/\1/p' "$INSTALLED")" >&2; else echo "AUDIT model=gpt-6.3-astra" >&2; fi
+if [ ${#MODEL[@]} -eq 0 ]; then echo "AUDIT model=$(sed -n 's/^model *= *"\([^"]*\)".*/\1/p' "$INSTALLED")" >&2; else echo "AUDIT model=$ASTRA" >&2; fi
 
 # OpenAI can answer "Selected model is at capacity" in the middle of an audit (measured 2026-10-01
 # 17:44, one of eight Sol 6.1 runs that day; Codex does not retry it). The CEO: "sol 6.1 normal şekilde

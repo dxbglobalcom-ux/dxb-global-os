@@ -93,12 +93,13 @@ esac
     expect(r.stderr.split("\n")).toContain(`AUDIT model=${named}`);
   });
 
-  it("runs GPT-6.3 Astra when the lead passes --model astra, and refuses any other --model before Codex is asked anything", () => {
+  it("runs the roster's Astra when the lead passes --model astra, and refuses any other --model before Codex is asked anything", () => {
     // CEO 2026-11-23: Sol by default; Astra on a very critical job.
     const astra = run("--model", "astra", "audit this claim");
     expect(astra.status, astra.stderr).toBe(0);
-    expect(astra.stdout).toContain('MODEL_ARG model="gpt-6.3-astra"');
-    expect(astra.stderr).toMatch(/^AUDIT model=gpt-6\.3-astra$/m);
+    const id = JSON.parse(readFileSync(join(REPO, ".claude", "skills", "dxb-team3", "seats.json"), "utf8")).models.astra.id;
+    expect(astra.stdout).toContain(`MODEL_ARG model="${id}"`);
+    expect(astra.stderr.split("\n")).toContain(`AUDIT model=${id}`);
     for (const bad of ["sol", "gpt-6.1-sol", ""]) {
       const r = run("--model", bad, "audit this");
       expect(r.status, bad).toBe(1);

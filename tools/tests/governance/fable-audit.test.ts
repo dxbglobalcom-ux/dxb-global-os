@@ -11,6 +11,7 @@ import { afterAll, describe, expect, it } from "vitest";
 const ROOT = resolve(__dirname, "../../..");
 const TOOL = join(ROOT, "tools/scripts/governance/fable-audit.sh");
 const VERDICT = "A1 the seam leaks.";
+const MODELS = JSON.parse(readFileSync(join(ROOT, ".claude/skills/dxb-team3/seats.json"), "utf8")).models;
 const tmp: string[] = [];
 afterAll(() => { for (const d of tmp) rmSync(d, { recursive: true, force: true }); });
 
@@ -56,13 +57,13 @@ function setup() {
 }
 
 describe("fable-audit.sh", () => {
-  it("runs Fable 5.2 at high on the brief, read-only and walled off, and ends with FABLE_AUDIT_DONE", () => {
+  it("runs the roster's Fable at high on the brief, read-only and walled off, and ends with FABLE_AUDIT_DONE", () => {
     const t = setup();
     const r = t.run([t.job, t.brief]);
     expect(r.status, r.stderr).toBe(0);
     expect(r.stdout.trim().split("\n").pop()).toBe("FABLE_AUDIT_DONE exit=0");
     expect(readFileSync(join(t.job, "fable-audit.md"), "utf8")).toBe(`${VERDICT}\n`);
-    expect(t.after("--model")).toBe("claude-fable-5-2");
+    expect(t.after("--model")).toBe(MODELS.fable.id);
     expect(t.after("--effort")).toBe("high");
     expect(t.after("--tools")).toBe("Read,Grep,Glob");
     expect(t.args()).toContain("-p");
@@ -81,13 +82,13 @@ describe("fable-audit.sh", () => {
     expect(seen).toContain("sealed=absent"); // never the key or the originals
   });
 
-  it("runs Opus 5.5 in the same box when asked, beside Fable's own audit, and nobody else", () => {
+  it("runs the roster's Opus in the same box when asked, beside Fable's own audit, and nobody else", () => {
     const t = setup();
     expect(t.run([t.job, t.brief]).status).toBe(0);
     const r = t.run([t.job, t.brief, "max", "opus"]);
     expect(r.status, r.stderr).toBe(0);
     expect(readFileSync(join(t.job, "opus-audit.md"), "utf8")).toBe(`${VERDICT}\n`);
-    expect(t.after("--model")).toBe("claude-opus-5-5");
+    expect(t.after("--model")).toBe(MODELS.opus.id);
     expect(t.after("--effort")).toBe("max");
     expect(t.after("--tools")).toBe("Read,Grep,Glob");
     expect(t.seen()).toContain("repo-write=refused");
