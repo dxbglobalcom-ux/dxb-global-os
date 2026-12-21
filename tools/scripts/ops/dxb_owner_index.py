@@ -45,6 +45,7 @@ class Mode(NamedTuple):
     floor: float        # least summed cosine of the two models (0..2)
     spread: float       # how far below the best owner another may stand
     inline: bool        # may embed changed owners itself, and is told why the lookup failed
+    owners_only: bool = False   # its rebuild checks HEAD by the board and the wishes file alone, no other record
 
 
 # Tuned on the training probes only (2026-12-19): the prompt's floor stands mid-plateau (.85-.875 score alike);
@@ -199,9 +200,10 @@ class Store:
     def failed(self, failed):
         stamp(self.folder, self.name + ".failed", failed)
 
-    def rebuild(self, key, current, old, now, deadline):
+    def rebuild(self, key, current, old, now, deadline, owners_only=False):
         """Embed only owners whose text is new and reuse the rest by digest; `now` is the models' digests.
-        The caller holds the lock. The file is replaced only if HEAD's records are still the ones built for."""
+        The caller holds the lock. The file is replaced only if HEAD's records are still the ones built for:
+        the reader's whole read says so, or with `owners_only` the two records that decide ownership."""
         stride = sum(old.dims) if old else 0
         reuse = {digest: i for i, (_, digest) in enumerate(old.owners)} if old else {}
         digests = {owner: _digest(text) for owner, text in current.items()}
@@ -209,7 +211,7 @@ class Store:
         fresh = dict(zip(todo, zip(*_embed(todo, deadline, 1)))) if todo else {}
         dims = [len(v) for v in next(iter(fresh.values()))] if fresh else (old.dims if old else [])
         if old and dims != old.dims:
-            return self.rebuild(key, current, None, now, deadline)    # a model's vectors changed size: all again
+            return self.rebuild(key, current, None, now, deadline, owners_only)    # a model's vectors changed size
         data = array("f")
         for owner, text in current.items():
             if text in fresh:
@@ -219,7 +221,7 @@ class Store:
                 at = reuse[digests[owner]] * stride
                 data.extend(old.data[at:at + stride])
         index = Index(key, [(o, digests[o]) for o in current], dims, data, now)
-        if _key(_snapshot(self.root)[0]) == key:
+        if _key(_owner_blobs(self.root) if owners_only else _snapshot(self.root)[0]) == key:
             write(self.folder, self.name + ".idx", index, NAMES)
         return index
 
@@ -255,6 +257,12 @@ def _snapshot(root):
     return _records(root)
 
 
+def _owner_blobs(root):
+    """HEAD's board and wishes file by blob id, listed the reader's way: a fault in any other record is not met."""
+    from dxb_project_memory import RECORD_MOST, _listed
+    return {path: oid for path, oid, size in _listed(root, BOARD, WISHES) if int(size) <= RECORD_MOST}
+
+
 def _pairs(current):
     return {(owner, _digest(text)) for owner, text in current.items()}
 
@@ -280,7 +288,7 @@ def _usable(store, files, texts, mode, deadline):
             now, old = _reusable(store.load(), deadline)    # read again: a refresh may have ended before the lock
             missing = len(wanted - set(old.owners)) if old else len(wanted)
             if missing * PER_OWNER < deadline - time.monotonic() - 2:
-                return store.rebuild(key, current, old, now, deadline), ""
+                return store.rebuild(key, current, old, now, deadline, mode.owners_only), ""
         finally:
             os.close(held)
     state = f"the owner index {store.refresh()} ({missing} owners to embed)"

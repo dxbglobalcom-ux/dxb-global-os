@@ -74,6 +74,11 @@ def _report_allowed(path):
     return _allowed(visible) and not REPORT_EXCLUDED.search(_fold(visible))
 
 
+def _report(path):
+    """Whether the report batch may read `path`."""
+    return bool(REPORT.fullmatch(unicodedata.normalize("NFC", path))) and _report_allowed(path)
+
+
 def _report_date(path):
     dated = re.match(r"(\d{4})-?(\d\d)-?(\d\d)", path.split("/")[2])
     return "".join(dated.groups()) if dated else ""
@@ -172,7 +177,7 @@ def _code_files(root, revision):
 @lru_cache(maxsize=1)
 def _snapshot(root, revision):
     # Only the canonical records may leave nothing searched: the reports are read in their own batch below.
-    records = memory._records(root, notes=False)
+    records = memory._records(root, apart=_report)
     files, _, texts = records
     if memory._git(root, "rev-parse", "HEAD").strip() != revision:
         raise ValueError("HEAD moved")
@@ -184,8 +189,7 @@ def _snapshot(root, revision):
     except GIT_ERRORS as error:
         warnings.append(_git_warning(error) + " Code search incomplete.")
     # Job reports are a separate index so that they never change how the canonical records rank.
-    found = sorted((p for p in files if REPORT.fullmatch(unicodedata.normalize("NFC", p))
-                    and _report_allowed(p)), key=lambda p: (_report_date(p), p), reverse=True)
+    found = sorted(filter(_report, files), key=lambda p: (_report_date(p), p), reverse=True)
     reports = {p: files[p] for p in found[:REPORT_FILES]}
     # Keep the canonical records and other groups usable if one batch times out.
     extra, blobs = {}, selected | reports
@@ -194,7 +198,8 @@ def _snapshot(root, revision):
         names = [p for p in names if p not in texts]
         if names:
             try:
-                extra.update(memory._read(root, blobs, names))
+                # Every blob here was listed under the cap, but for a report listed without a size.
+                extra.update(memory._read(root, blobs, names, most=memory.RECORD_MOST))
             except GIT_ERRORS as error:
                 warnings.append(_git_warning(error) + " Search incomplete in " + label)
     sources, owners = Passages(), Passages()
@@ -255,7 +260,9 @@ def _search(root, snapshot, sentences, deadline):
         if remaining <= 0:
             matches, reason = [], "timed out"
         else:
-            matches, reason = memory._owners(root, records, group, mode._replace(seconds=remaining))
+            # owners_only: a report fault must not reach the owner index when this search rebuilds it.
+            matches, reason = memory._owners(root, records, group,
+                                             mode._replace(seconds=remaining, owners_only=True))
         if reason:
             if re.search(r"out of time|timed? out|timeout|in time|did not answer within", reason, re.I):
                 warning = "Local owner search timed out."

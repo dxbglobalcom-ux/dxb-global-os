@@ -1,6 +1,7 @@
 """Exercise the job reports as a source of construction recall, on the recall tests' synthetic commits."""
 import importlib.util
 from pathlib import Path
+import re
 import subprocess
 from types import SimpleNamespace
 import unittest
@@ -11,7 +12,9 @@ _spec = importlib.util.spec_from_file_location(
 cases = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(cases)
 memory, construction, git, write, address = cases.memory, cases.construction, cases.git, cases.write, cases.address
-BOARD, ROW, CODE = cases.BOARD, cases.ROW, cases.CODE
+BOARD, ROW, CODE, SPEC = cases.BOARD, cases.ROW, cases.CODE, cases.SPEC
+import dxb_owner_index as owners
+from dxb_owner_fixture import FakeEmbedder
 
 CODEX_SUMMARY = "work/Codex/2026-01-01 - Sample review/Summary.md"
 CODEX_EVIDENCE = "work/Codex/2026-01-01 - Sample review/Evidence.md"
@@ -20,6 +23,10 @@ OZET = "work/Codex/2026-12-01 - Örnek çalışma özeti/Özet.md"
 TAKI = "work/Codex/2026-12-20 - TakiGPT OS review/Summary.md"
 NEWER_JOB = "work/jobs/20260301-newer-job/REPORT.md"
 RECENT_JOB = "work/jobs/20261205-recent-job/REPORT.md"  # like TAKI, new enough for the reader's first read
+HUGE = "work/Codex/2026-03-01 - Huge/Summary.md"
+OVER_THE_CAP = ("filler " * 100 + "\n") * 800  # 560,800 bytes: more than one listed record may weigh
+NOTHING = {"owners": [], "sources": [], "warnings": ["Committed records unavailable. Not searched."]}
+WATCHED = "Who watches the quartz lighthouse survey?"
 NAMED = (("question", "Where is the review of TakiGPT?"), ("question", "TakiGPT incelemesi nerede?"),
          ("proposal", "Use the review of TakiGPT."), ("proposal", "TakiGPT OS incelemesini kullanalım."))
 
@@ -33,12 +40,25 @@ def timing_out_on(path):
     """A blob read that times out whenever `path` is among the blobs asked for."""
     read = memory._read
 
-    def failing(root, files, names):
+    def failing(root, files, names, **how):
         if path in names:
             raise subprocess.TimeoutExpired("git", .35)
-        return read(root, files, names)
+        return read(root, files, names, **how)
 
     return patch.object(memory, "_read", failing)
+
+
+def listed_without_size(path):
+    """Git's listing with the size of `path` given as BAD, as for a blob that is lost while the tree is listed."""
+    run = memory._git
+
+    def listing(root, *args, data=b""):
+        output = run(root, *args, data=data)
+        if args[0] == "ls-tree":
+            output = re.sub(rb"\d+(?=\t" + re.escape(path.encode()) + rb"\0)", b"BAD", output)
+        return output
+
+    return patch.object(memory, "_git", listing)
 
 
 class JobReports(Fixture):
@@ -208,6 +228,57 @@ class JobReports(Fixture):
         part = self.ask(question="copper telescope inventory")["question"]
         self.assertEqual(part, {"owners": [], "sources": [],
                                 "warnings": ["Committed records unavailable. Not searched."]})
+
+    def watched_by_the_owner_layer(self):
+        """The owner layer itself instead of the fixture's fixed answer, with no index yet: the lookup builds one.
+
+        Returns the board's own answer to WATCHED, which only row B42 (board line 7) is about."""
+        self.owners.stop()
+        fake = FakeEmbedder()
+        for name, value in (("embed", fake), ("revisions", fake.revisions), ("_spawn", lambda root, lock: None)):
+            swap = patch.object(owners, name, value)
+            swap.start()
+            self.addCleanup(swap.stop)
+        self.commit_reports({TAKI: "# Review\n\nQuartz lighthouse survey reviewed PRIVATE_SUMMARY.\n",
+                             RECENT_JOB: "# Report\n\nQuartz lighthouse survey counted PRIVATE_REPORT.\n"})
+        return {"owners": ["B42"], "sources": [BOARD + ":7", ROW + ":1"]}
+
+    def test_report_timeout_never_reaches_a_rebuild_of_the_owner_index(self):
+        board = self.watched_by_the_owner_layer()
+        with timing_out_on(TAKI):
+            part = self.ask(question=WATCHED)["question"]
+        self.assertEqual(part, {**board, "warnings": ["Git read timed out. Search incomplete in job reports"]})
+        self.assertEqual(self.ask(question=WATCHED)["question"], {
+            "owners": ["B42"], "sources": [*board["sources"], TAKI + ":3", RECENT_JOB + ":3"], "warnings": []})
+
+    def test_missing_report_object_never_reaches_a_rebuild_of_the_owner_index(self):
+        board = self.watched_by_the_owner_layer()
+        self.lost_blob(RECENT_JOB)
+        part = self.ask(question=WATCHED)["question"]
+        self.assertEqual(part, {**board,
+                                "warnings": ["Committed records unavailable. Search incomplete in job reports"]})
+
+    def test_spec_listed_without_a_size_still_searches_nothing(self):
+        self.recent_reports()
+        self.lost_blob(SPEC)
+        self.assertEqual(self.ask(question="copper telescope inventory")["question"], NOTHING)
+
+    def test_oversized_spec_listed_without_a_size_is_not_indexed(self):
+        self.commit_reports({SPEC: "# Piece 27\n\nQuartz lighthouse survey PRIVATE_SPEC.\n\n" + OVER_THE_CAP})
+        sources = self.ask(question="quartz lighthouse survey")["question"]["sources"]
+        self.assertFalse(any(p.startswith(SPEC) for p in sources), sources)
+        construction._snapshot.cache_clear()
+        with listed_without_size(SPEC):
+            self.assertEqual(self.ask(question="quartz lighthouse survey")["question"], NOTHING)
+
+    def test_oversized_report_listed_without_a_size_is_not_indexed_and_costs_no_other(self):
+        self.commit_reports({JOB_REPORT: "# Report\n\nTangerine glacier pipeline PRIVATE_REPORT.\n",
+                             HUGE: "# Notes\n\nCobalt meadow forecast PRIVATE_SUMMARY.\n\n" + OVER_THE_CAP})
+        with listed_without_size(HUGE):
+            for phrase, found in (("cobalt meadow forecast", []), ("tangerine glacier pipeline", [JOB_REPORT + ":3"])):
+                part = self.ask(question=phrase)["question"]
+                self.assertEqual([p for p in part["sources"] if p.startswith("work/")], found)
+                self.assertEqual(part["warnings"], [])
 
 
 if __name__ == "__main__":

@@ -30,6 +30,7 @@ LOOKUP = ("Before proposing an idea of your own, look it up apart from his quest
           "python3 -B tools/scripts/ops/dxb_project_memory.py --proposal (JSON question, proposal on stdin).")
 OWNERS = "possible owners to read before proposing: "
 UNREAD = "The committed records could not be read ({}). Nothing was searched: this is no answer, not an absence."
+RECORD_MOST = 512_000  # bytes of one listed record; the ledger alone may be larger
 
 
 def _git(root, *args, data=b""):
@@ -41,24 +42,28 @@ def _git(root, *args, data=b""):
     ).stdout
 
 
-def _records(root, notes=True):
-    # Use object IDs from a single tree, even if a concurrent commit advances HEAD.
-    # notes=False leaves work/ to a caller that reads it apart: no note is read, no lost blob there raises.
-    listing = _git(root, "ls-tree", "-rzl", "HEAD", "--", BOARD, WISHES, LEDGER, CORE,
-                   "ceo/directives/", ".claude/skills/dxb-team3/", "board/rows/", "work/Codex/", "work/jobs/")
-    files, titles = {}, {}
+def _listed(root, *paths):
+    """HEAD's blobs under `paths` as one tree lists them: (path, object ID, size as Git prints it)."""
+    listing = _git(root, "ls-tree", "-rzl", "HEAD", "--", *paths)
     for entry in listing.split(b"\0"):
-        if not entry.startswith((b"100644 blob ", b"100755 blob ")):
-            continue
-        meta, name = entry.split(b"\t", 1)
-        path = name.decode("utf-8", "surrogateescape")
-        oid, size = meta.split()[-2:]
-        if not notes and path.startswith("work/") and not size.isdigit():
-            size = b"0"  # Git lists a lost blob with the size BAD; its own later read reports it
+        if entry.startswith((b"100644 blob ", b"100755 blob ")):
+            meta, name = entry.split(b"\t", 1)
+            yield (name.decode("utf-8", "surrogateescape"), *meta.split()[-2:])
+
+
+def _records(root, apart=None):
+    # Use object IDs from a single tree, even if a concurrent commit advances HEAD.
+    # apart(path) names the files a caller reads in its own batch. With it no note is read here, and such a
+    # file may be listed without a size (Git prints BAD for a lost blob): that batch reports it. No other may.
+    files, titles = {}, {}
+    for path, oid, size in _listed(root, BOARD, WISHES, LEDGER, CORE, "ceo/directives/", ".claude/skills/dxb-team3/",
+                                   "board/rows/", "work/Codex/", "work/jobs/"):
+        if apart and not size.isdigit() and apart(path):
+            size = b"0"  # unknown until read: _read(most=RECORD_MOST) holds the blob to the cap
         if path == LEDGER and int(size) <= 2_000_000:
             files[path] = oid
             continue
-        if not path.endswith(".md") or int(size) > 512_000:
+        if not path.endswith(".md") or int(size) > RECORD_MOST:
             continue
         files[path] = oid
         match = SUMMARY.fullmatch(path) or JOB.fullmatch(path)
@@ -72,13 +77,13 @@ def _records(root, notes=True):
     summaries = sorted(filter(SUMMARY.fullmatch, titles), reverse=True)[:32]
     jobs = sorted((p for p in titles if p.startswith("work/jobs/")), reverse=True)[:32]
     rules = [p for p in files if DIRECTIVE.fullmatch(p) or WORKFLOW.fullmatch(p)]
-    recent = [*summaries, *jobs] if notes else []
+    recent = [] if apart else [*summaries, *jobs]
     names = [p for p in (BOARD, WISHES, LEDGER, CORE, MASTER, *FOUNDATION, *rules[:32], *recent) if p in files]
     return files, titles, _read(root, files, names)
 
 
-def _read(root, files, names):
-    """Read the named blobs by the object IDs of the one listed tree."""
+def _read(root, files, names, most=None):
+    """Read the named blobs by the object IDs of the one listed tree; one larger than `most` bytes is left out."""
     texts = {}
     names = list(dict.fromkeys(names))
     if names:
@@ -88,7 +93,8 @@ def _read(root, files, names):
         for path in names:
             start = output.index(b"\n", pos) + 1
             end = start + int(output[pos:start].split()[-1])
-            texts[path] = output[start:end].decode("utf-8", "replace")
+            if most is None or end - start <= most:
+                texts[path] = output[start:end].decode("utf-8", "replace")
             pos = end + 1
     return texts
 
