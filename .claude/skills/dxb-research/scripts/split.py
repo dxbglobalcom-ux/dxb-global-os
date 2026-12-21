@@ -73,7 +73,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True     # the skill folder is read-only inside a hunter's jail
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from seats import seat  # noqa: E402  the roster
+from seats import model as roster_model, seat  # noqa: E402  the roster
 
 TIMEOUT = 120
 FEWEST, MOST = 3, 6                # the default: the sub-questions a readable answer usually names (--fewest, --most)
@@ -500,7 +500,7 @@ def selftest() -> int:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="split.py", description="his question, split into the sub-questions it holds")
     ap.add_argument("run", nargs="?")
-    ap.add_argument("--model")               # the roster's research-splitter unless given
+    ap.add_argument("--model", type=roster_model)               # the roster's research-splitter unless given
     ap.add_argument("--effort")
     ap.add_argument("--timeout", type=int, default=TIMEOUT)
     ap.add_argument("--reuse", action="store_true", help="<run>/subquestions.json when it is there (--write-only)")

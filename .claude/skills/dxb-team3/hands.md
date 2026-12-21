@@ -1,17 +1,17 @@
 # dxb-team3 — the hands
 
-Holds from §3 of the door (`SKILL.md`) the seats table, "The same hand or a fresh one" and the rules under the arrangement; §2's "Code." bullet; and §8 whole.
+Holds from §3 of the door (`SKILL.md`) the seats table, "The same hand or a fresh one" and the rules of the hands; §2's "Code." bullet; and §8 whole.
 
 Which model and level sits in a seat is in [`seats.json`](seats.json) alone <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 -->; `seats.mjs show` prints it.
 
 | Seat | Opened by | Does | Never |
 |---|---|---|---|
-| **Lead** | the session, at the level the turn needs (§2) | holds the whole — his intent, the plan, how the pieces fit — and manages: decides who does what, writes the contract with its list of cases and no code, verifies every piece and every fix, puts the pieces together, launches the suite and reads its verdict, commits, tells him; on an ordinary job may write the spine itself | approves its own work; commits a piece it has not verified; asks him a technical question |
+| **Lead** | the session, at the level the turn needs (§2) | holds the whole — his intent, the plan, how the pieces fit — and manages: decides who does what, gives each piece its goal, its seams with the neighbours and its done-checks, checks the contract against the whole, verifies every piece and every fix, puts the pieces together, launches the suite and reads its verdict, commits, tells him | approves its own work; commits a piece it has not verified; asks him a technical question |
 | **Contract reader** | `seats.mjs open contract-reader <job> <brief>` | reads a critical piece's contract blind, before any test or code, for gaps and contradictions | sees the lead's reasoning; writes |
 | **Test author** | a session of its own, on the model and level `seats.mjs value test-author` prints | writes the piece's tests from the contract's list of cases alone, red before the code | writes the piece's code |
-| **Maker** | `helper-writer`, a hand of its own | writes the piece from the contract and the tests; fixes an auditor's finding | commits; widens the piece; weakens a test <!-- CEO-OK: helpers-write-code-under-lead-verification-2026-10-03 --> |
+| **Master** (`maker` in the roster), one per piece <!-- CEO-OK: each-piece-has-one-master-2026-12-21 --> | on a critical piece a session of its own, opened as in `handover.md` on what `seats.mjs value maker` prints: it waits for the reader, the tests and the auditors longer than a hand's cache lives; on an ordinary piece `helper-writer` | writes the piece's contract with its list of cases and no code, makes the piece against the test author's tests, fixes the auditors' findings; when its window fills it hands over at a clean break to the piece's next master | commits; widens the piece; weakens a test <!-- CEO-OK: helpers-write-code-under-lead-verification-2026-10-03 --> |
 | **Fork** | the lead's own copy (`subagent_type: "fork"`), its whole context | writes a piece that needs this conversation <!-- CEO-OK: fork-seat-no-size-2026-10-08 --> | commits |
-| **Step-up maker** | `builder` | writes a piece that failed at the maker | is opened for a routine fix; commits |
+| **Step-up maker** | `builder` | writes a piece that failed at its master | is opened for a routine fix; commits |
 | **Easy maker** | `easy-writer` | writes and tests an easy piece the lead specified — narrow glue, a setting, a merge | commits; widens the piece; is given money, the gate, security, data moved or deleted, parallel or many-place work |
 | **Reader** | `helper`, read-only — opened at `high` or `xhigh` in the build of the holding's foundation <!-- CEO-OK: foundation-helpers-opus-high-or-max-medium-only-simple-reading-2026-12-08 --> | reads code or documents at the source, measures, researches — from a freer brief | changes a file in the repository or under `~/.claude` (a temporary file for a measurement goes into a temporary folder) |
 | **Gatherer** | `gatherer`, read-only | gathers, extracts, lists — from a tight, templated brief | writes; judges; is given a question the template does not settle |
@@ -19,14 +19,14 @@ Which model and level sits in a seat is in [`seats.json`](seats.json) alone <!--
 | **Auditor**, second, third | `seats.mjs open auditor <job> <brief>`; what the auditor's own company wrote goes to `open third-auditor` instead; on a critical piece `open auditor … --critical`, `open second-auditor …` and `open third-auditor …` at once <!-- CEO-OK: auditors-by-who-wrote-and-three-at-once-on-the-very-critical-2026-12-15 --> | one blind pass over the job's commits (§4): the tests against the contract's list of cases first, then the code | writes; audits the same thing twice; sees the lead's reasoning or another auditor's findings |
 
 `design-eye` is not a seat of this door. Reading, gathering and easy work move with the quota, the lead choosing: the roster's
-model, or Astra at `medium` or `high` through Codex <!-- CEO-OK: opus-5-5-out-everywhere-and-one-working-order-2026-12-21 -->.
+model, or Sol at `high` through Codex; Astra is kept for weightier work <!-- CEO-OK: opus-5-5-out-everywhere-and-one-working-order-2026-12-21 -->.
 
 **The code and its judges come from different companies** <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 -->: the tests of
-the maker's code and its audit are another company's, and so is the reader of the lead's contract; `seats.mjs` refuses a roster
+the master's code and its audit are another company's, and so is the reader of its contract; `seats.mjs` refuses a roster
 that breaks this. A maker of another company than Anthropic loses its `agent` line in the roster and is opened on what
 `seats.mjs value maker` prints. The maker's seat is on trial: on foundation
-piece 28 the roster's maker and Astra write the same code from the same contract and tests, the auditors choose blind,
-and the seat goes to the better one.
+piece 28 the master makes the piece from its own contract and Astra makes it apart from the same contract and tests, the
+auditors choose blind, and the way of working goes to the better one.
 
 **The month's comparison, to 2027-01-13** <!-- CEO-OK: astra-6-3-writes-heavy-code-different-maker-audits-2026-12-14 -->, runs in five
 areas, one after another, on real work, the same brief to both; it is kept in `work/jobs/20261214-astra-karsilastirma/`.
@@ -65,7 +65,7 @@ the hand's whole context. How large is too large the lead judges.
   never sends work back on a smell <!-- CEO-OK: ye18-pocock-skills-trimmed-for-both-2026-10-19 -->.
 - The lead verifies each piece before it is committed — it reads the diff and the hand's report of its tests — and
   commits only what it verified. Nobody else commits.
-- A piece that fails at the maker goes to it once more at `xhigh`, then to the step-up maker, then to the lead.
+- A piece that fails at its master goes to it once more at `xhigh`, then to the step-up maker, then to the lead.
 
 - **Code.** The measure of a piece's weight is what an error costs, not the line count. The order each weight runs
   through is the table in `SKILL.md` §3. Code that deletes or moves data, runs in parallel or changes many places at once is

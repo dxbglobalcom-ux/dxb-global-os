@@ -109,7 +109,7 @@ while [ $# -gt 0 ]; do
     --q)       QUERIES+=("$2"); shift 2 ;;
     --dert)    DERT="$2"; shift 2 ;;
     --hunters) N="$2"; shift 2 ;;
-    --model)   MODEL="$2"; shift 2 ;;
+    --model)   MODEL="$(python3 -B "$(dirname "${BASH_SOURCE[0]}")/../scripts/seats.py" --model "$2")" || exit 2; shift 2 ;;
     --timeout) TMO="$2"; shift 2 ;;
     --roles)   ROLES="$2"; shift 2 ;;
     --rounds)        ROUNDS="${2:?--rounds bir sayi ister}"; shift 2 ;;

@@ -5,14 +5,15 @@
     "opus": { "name": "Opus 5.6", "id": "claude-opus-5-6", "maker": "Anthropic" },
     "fable": { "name": "Fable 5.2", "id": "claude-fable-5-2", "maker": "Anthropic" },
     "sonnet": { "name": "Sonnet 5.6", "id": "claude-sonnet-5-6", "maker": "Anthropic" },
+    "haiku": { "name": "Haiku 5.5", "id": "claude-haiku-5-5", "maker": "Anthropic" },
     "astra": { "name": "GPT-6.3 Astra", "id": "gpt-6.3-astra", "maker": "OpenAI" },
     "sol": { "name": "GPT-6.2 Sol", "id": "gpt-6.2-sol", "maker": "OpenAI" }
   },
   "seats": [
-    { "seat": "lead", "tr": "Yönetim ve iş tarifi", "model": "opus", "effort": "high", "note": "xhigh to think a truly hard design through" },
+    { "seat": "lead", "tr": "Baş mühendis", "model": "opus", "effort": "high", "note": "xhigh to think a truly hard design through" },
     { "seat": "contract-reader", "tr": "Tarifin sınanması", "model": "astra", "effort": "xhigh", "audit": true, "note": "a critical piece only, before any test or code" },
     { "seat": "test-author", "tr": "Sınavların yazılması", "model": "astra", "effort": "high", "note": "before the code, from the contract alone; an easy piece's tests are its maker's own" },
-    { "seat": "maker", "tr": "Yapım", "model": "opus", "effort": "high", "agent": "helper-writer", "note": "a session of its own, never the lead's; on trial against Astra on foundation piece 28" },
+    { "seat": "maker", "tr": "Parçanın ustası", "model": "opus", "effort": "high", "agent": "helper-writer", "note": "one per piece: contract, making, fixes; on trial against Astra on foundation piece 28" },
     { "seat": "step-up-maker", "tr": "Düşen parçanın yazarı", "model": "fable", "effort": "high", "agent": "builder", "note": "a piece that failed at the maker twice, the second time at xhigh" },
     { "seat": "easy-maker", "tr": "Kolay iş", "model": "sonnet", "effort": "medium", "agent": "easy-writer" },
     { "seat": "reader", "tr": "Okuma, ölçüm, araştırma", "model": "opus", "effort": "medium", "agent": "helper", "note": "opened at high or xhigh in the foundation's build" },

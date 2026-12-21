@@ -1,9 +1,9 @@
 ---
 name: dxb-team3
-description: Use when the CEO hands the construction a job, or says a plan will be talked ("plan konuşacağız", "plan moduna geçelim") — the default construction door. The lead (the session) holds the whole and chooses who writes — itself, a fork, helpers, or a fork with helpers — and verifies every piece; the auditor audits blind, read-only, two more beside it on a critical piece; their findings are fixed and tested; the session sets its own effort, low to xhigh, never max. Trigger `/dxb-team3 <the job in one sentence>`.
+description: Use when the CEO hands the construction a job, or says a plan will be talked ("plan konuşacağız", "plan moduna geçelim") — the default construction door. The lead (the session) holds the whole and gives each piece to one master, who holds it from contract to fixes, and verifies every piece; the auditor audits blind, read-only, two more beside it on a critical piece; their findings are fixed and tested; the session sets its own effort, low to xhigh, never max. Trigger `/dxb-team3 <the job in one sentence>`.
 ---
 
-# The team — one lead, the hands it chooses, its blind auditors
+# The team — one lead, one master per piece, blind auditors
 
 `dxb-team3` is the construction's default door. Which model leads, makes and audits is in one list,
 [`seats.json`](seats.json); the pages name seats. The order is temporary and changes with every new model <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 -->.
@@ -65,16 +65,16 @@ PLAN      the talk turns to plan, design or architecture → the lead sets its o
           → the lead checks it and signs (below); a plan on money, security, the approval gate or the halal boundary gets one blind auditor pass first; every other audit comes after the build (§4)
           the lead presents the plan once in Turkish conversation → his yes
    │
-ARRANGE   the lead chooses the hands (§3) and says it in one line
+ARRANGE   the lead cuts the pieces and gives each its master (§3), and says it in one line
    │
-BUILD     the hands write and run their own tests; the lead verifies every piece and commits it
+BUILD     each master makes its piece and runs its tests; the lead verifies every piece and commits it
    │
 TEST      code changed → typecheck and the suite, by the piece's weight (§4, §5), ended before the auditor starts
    │
 AUDIT     the auditor — on a critical piece three at once — one blind, read-only pass, over the job's commits, the
           suite's output in hand (§4) — A blocks · B fixed now · C in the report
    │
-FIX       a fork or a writing helper fixes; the lead verifies; no second audit round; the touched tests,
+FIX       the piece's master fixes; the lead verifies; no second audit round; the touched tests,
           typecheck, and the suite again when a fix changed code
    │
 COMMIT the fixes → TELL him in a few lines (§6) → STATE, when nothing is left in hand
@@ -111,7 +111,7 @@ His plan words open the door; the hook reminds the lead, it cannot open it
 and the risks. Write the plan in English. Link its Archify map in the direct plan presentation
 (`~/.claude/skills/archify`, Turkish catalogue `archify-tr.json` beside this door as `meta.translations`)
 <!-- CEO-OK: every-plan-comes-with-an-archify-map-2026-11-09 -->.
-Follow the core's background-work instruction when displaying it. The lead assigns writers after his yes (§3)
+Follow the core's background-work instruction when displaying it. The lead assigns the masters after his yes (§3)
 <!-- CEO-OK: plan-names-no-arrangement-2026-10-08 -->. No file changes before his yes.
 
 Before you write a plan, design or architecture: read `plan.md` beside this door — the brief, the one exception that sends a plan to an auditor first, what is recorded after his yes, the stand-in planner.
@@ -128,20 +128,29 @@ another, while he waits.
 
 Before the first turn of a job whose level you choose: read `effort.md` — the scale, his word on the level, how the four `dxb-effort-*` skills carry it, what he sees. The hook `dxb-effort-warn.py` reminds; it does not decide. Who writes which code, by the piece's weight, is in `hands.md`.
 
-## 3. The seats and the arrangement
+## 3. The seats and the order
 
 **Who sits where:** `node tools/scripts/governance/seats.mjs show` prints the roster. A new model, or his word on a
 seat: change that line of `seats.json`, run `seats.mjs apply`, show him the table, commit <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 -->.
 
 **The order, by the piece's weight** <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 --> — this table is the one statement of it:
 
-| Weight | Contract read first | Tests | Code | Audit |
+| Weight | Contract read first | Tests | Contract, code, fixes | Audit |
 |---|---|---|---|---|
 | **Easy** — narrow glue, a setting, a record, a deletion he ordered | — | the easy maker's own | easy maker | — |
-| **Ordinary** | — | test author, where the piece brings new behaviour | maker | auditor |
-| **Critical** — money, the approval gate, security, the halal boundary, or the lead's call | contract reader | test author | maker, always a session of its own | auditor, second and third at once |
+| **Ordinary** | — | test author, where the piece brings new behaviour | the piece's master | auditor |
+| **Critical** — money, the approval gate, security, the halal boundary, or the lead's call | contract reader | test author | the piece's master, always a session of its own | auditor, second and third at once |
 
-The lead writes the contract, verifies every piece and commits. The level is the seat's own in the roster.
+**One piece, one master** <!-- CEO-OK: each-piece-has-one-master-2026-12-21 -->: work whose parts depend on each other is not split between makers. The master — the
+roster's `maker` — writes the piece's contract, makes it and fixes what the auditors find, so that whoever understood
+the question makes the answer. The lead gives it the goal, the seams with the neighbouring pieces and the done-checks,
+checks its contract against the whole, reads its diff, commits and talks to him. Readers, the test author and the
+auditors judge or gather; they never make a part of it, and a finding goes back to the master.
+**What may run beside it** is settled by one question: *if the other side changes its decision tomorrow, must this be
+made again?* Yes: it is the master's. No: a second piece with its own master, a reading, a measurement, or a design
+drawn apart may run at the same time. No number of hands is a goal. The holding's own rule, applied to its building:
+the plan's §4 rule 2 (`work/jobs/20261117-temel/PLAN.md`), its evidence and the links it came from.
+The level is the seat's own in the roster.
 
 Before you open the first hand of a job, write a brief, or write the first line of code yourself: read `hands.md` — what each seat does and never does, who writes by weight, the rules of a brief, the principles a writer writes by, a failing piece's step up, the four prompts. Every brief, a hand's and an auditor's alike — in a job with no plan too — is written by step 1 of `plan.md`: read it before the first brief.
 
@@ -169,20 +178,6 @@ and the two recovery lanes in `continuity.md`. A limit notice carries no assignm
 **Shared work.** For a job that may change hands, open `continuity.md` before writing. It covers the
 local job record, file and bench ownership, the CEO's choice of lead, both quota cases and the return.
 The lead can still give a separate job to an independent session. Read only the section the task needs.
-
-**The arrangement of an ordinary job — four, all equal**
-<!-- CEO-OK: orchestration-three-arrangements-lead-chooses-2026-10-03 --> <!-- CEO-OK: four-equal-arrangements-lead-chooses-2026-10-08 -->:
-
-| Arrangement | Who writes |
-|---|---|
-| **Lead** | the lead itself |
-| **Fork** | the fork, while the lead stays free to verify |
-| **Team** | `helper-writer`s, each its own piece, in parallel — an easy piece an `easy-writer`; `helper`s and `gatherer`s read and research beside them; the lead directs them |
-| **Hybrid** | the fork writes the core; `helper-writer`s and `easy-writer`s the side pieces; `helper`s and `gatherer`s read |
-
-A critical piece has no such choice: it runs the table above. For the rest, after the plan is talked through and he says yes, the lead looks at the job and chooses
-one of the four by its own judgement, and tells him in one line which and why. Writing itself is one of the
-four, not the default.
 
 ## 4. The audit — one auditor, three on a critical piece
 

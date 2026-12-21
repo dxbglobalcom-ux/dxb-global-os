@@ -5107,7 +5107,7 @@
     "date": "2026-12-21",
     "what": "Opus 5.5 works nowhere any more. What it did goes to Opus 5.6 at medium or Sonnet 5.6 at medium or high, or to Astra 6.3 at medium or high, the lead choosing by the job and the quota. Fable 5.2 is one of the auditors. The auditors as the table has them: Sol, and on critical work Fable 5.2 and a fresh Opus 5.6 beside it. There is one table and one working order. The design of it is the lead's.",
     "verbatim": "Opus 5.5 artık iptal. Bunun yerine Opus 5.6 Medium veya Sonnet 5.5 5.6 Medium veya High yapabilir, tamam. … Bunu Astra 6.3 High da yapabilir. Yani Medium veya High ikisinden biri, sen hangisini istersen duruma göre. … Opus 5.5 artık hiçbir yerde yok. … Fable 5.2 denetçilerden olacak. Yani burada bunun tasarımını sen yap. … işler tek bir tablo olsun lütfen yani. Tek bir düzen olsun.",
-    "conditions": "Gone with it (LAW A): the doors dxb-team2 and dxb-calisma1, two other working orders, kept in the git history; the research team's Opus 5.5 at low (2026-09-26). Which seat got which model is the lead's choice. 'Astra 6.2 de denetimde önemlidir' is read as Sol 6.2, which he names in the next sentences.",
+    "conditions": "Gone with it (LAW A): the doors dxb-team2 and dxb-calisma1, two other working orders, kept in the git history; the research team's Opus 5.5 at low (2026-09-26). Which seat got which model is the lead's choice. 'Astra 6.2 de denetimde önemlidir' is read as Sol 6.2, which he names in the next sentences. Corrected by him the same night: reading, gathering and easy work go to Sonnet 5.6 at medium or Sol 6.2 at high by the quota; Astra (dictated 'Master') is not needed there and is used on weightier work. He was glad the older orders left ('Eski düzenini kaldırman iyi oldu').",
     "source": "Claude Code session 6e1a4127-2960-4208-895e-3e421aa7d8b0, 2026-12-21.",
     "where": ".claude/skills/dxb-team3/seats.json; hands.md; .claude/skills/dxb-research"
   },
@@ -5150,5 +5150,13 @@
     "conditions": "His answer to 'Dördüncü kilidi kurayım mı?'. The rule behind a guard is thought through at xhigh first (his condition of 2026-12-19). Nothing here is accepted work.",
     "source": "Claude Code session 10f23902-8488-4547-b370-01912bece7a9 (Opus 5.6), 2026-12-21, dictated.",
     "where": "work/jobs/20261221-dorduncu-kilit/CONTRACT.md; board/rows/B41.md"
+  },
+  "each-piece-has-one-master-2026-12-21": {
+    "date": "2026-12-21",
+    "what": "In building the holding too, each piece has one master, who writes its contract, makes it and fixes it; the lead gives the goal and the seams, verifies and talks to him; readers, the test author and the auditors stand apart. He asked that it rest not on our two measurements alone but on the work the holding's own rule came from: the report on one master or agents, Anthropic's research, and the videos of İsa Nurdoğdu and Jake Van Clief. None of them says never to use agents: tied work is one master's, separate work may have helpers.",
+    "verbatim": "Biz onun üzerine bu holdingin sistemini kurmuştuk. Ve güzel olmuştu. Tamam. Öyle yapalım o zaman. Önerini kabul ediyorum. Her tek ustası olsun. Tamam. Sadece ona dayanma … hani böyle ajanları hiç kullanmayın değil.",
+    "conditions": "Gone with it (LAW A): the four equal arrangements of 2026-10-08 (lead, fork, team, hybrid) and the lead as the writer of a piece's contract. Piece 28, when he opens it, sets this way beside Astra making the piece from the contract.",
+    "source": "Claude Code session 6e1a4127-2960-4208-895e-3e421aa7d8b0, 2026-12-21, dictated.",
+    "where": ".claude/skills/dxb-team3/SKILL.md §3; hands.md; seats.json; work/jobs/20261117-temel/PLAN.md §5"
   }
 }

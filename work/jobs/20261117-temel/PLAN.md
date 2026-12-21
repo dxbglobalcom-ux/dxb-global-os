@@ -1371,7 +1371,11 @@ decision: the studies show speed and cost in one direction, and no blind compari
 
 ## 5. The parts, and who writes them
 
-Every part is written new, from its contract. Writers by what an error costs (B85.md; his words of 2026-12-07 on who
+Every part is written new, from its contract. **Who sits in a seat since 2026-12-21 is the roster's alone
+(`.claude/skills/dxb-team3/seats.json`)** <!-- CEO-OK: opus-5-5-out-everywhere-and-one-working-order-2026-12-21 -->: the letters
+below keep a part's weight — F-x and F-h run the critical road, M the ordinary, o the easy — and no longer name its model. A part's contract, code
+and fixes are its one master's <!-- CEO-OK: each-piece-has-one-master-2026-12-21 -->; the lead checks the contract against this plan.
+Writers by what an error costs (B85.md; his words of 2026-12-07 on who
 writes; his word of 2026-12-08: the very important parts are written by Fable 5.2 at high only
 <!-- CEO-OK: system-stands-on-the-subscription-and-the-sdk-not-raised-again-2026-12-08 -->): **F-x** Fable 5.2 at
 high, with Fable 5.2 auditing beside the GPT auditor — what cannot be undone: the approval gate, the money path, the

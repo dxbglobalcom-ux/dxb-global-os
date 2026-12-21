@@ -89,7 +89,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True     # the skill folder is read-only inside a hunter's jail
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))      # claims.py and platforms.py, imported where a line is read (_claims, split_paired)
-from seats import seat  # noqa: E402  the roster
+from seats import model as roster_model, seat  # noqa: E402  the roster
 TEMPLATE = HERE.parent / "fleet" / "audit-prompt.md"
 
 TIMEOUT = 600
@@ -700,7 +700,7 @@ def main(argv: list[str] | None = None) -> int:
     rn = sub.add_parser("run")
     rn.add_argument("run")
     rn.add_argument("--ledger", help="default <run>/claims.jsonl")
-    rn.add_argument("--model")               # the roster's research-checker unless given
+    rn.add_argument("--model", type=roster_model)               # the roster's research-checker unless given
     rn.add_argument("--effort")
     rn.add_argument("--timeout", type=int, default=TIMEOUT, help="seconds per call")
     rn.add_argument("--batch", type=int, default=BATCH, help="claims per call")
@@ -723,6 +723,8 @@ def main(argv: list[str] | None = None) -> int:
         if a.timeout < 1 or a.batch < 1 or a.jobs < 1:
             return refuse("denetçi", "--timeout, --batch ve --jobs en az 1")
         model, effort = seat("research-checker")
+        if a.model == seat("research-writer")[0]:
+            ap.error("the checker is never the writer's own model")
         return cmd_run(run, ledger, a.model or model, a.effort or effort, a.timeout, a.batch, a.jobs)
     return cmd_apply(run, ledger) if a.cmd == "apply" else cmd_check(run, ledger)
 

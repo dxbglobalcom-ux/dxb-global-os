@@ -44,7 +44,7 @@ from pathlib import Path
 
 argv = sys.argv[1:]
 Path("cwd.txt").write_text(os.getcwd() + "\n", encoding="utf-8")
-if "writer" in Path.cwd().name:
+if re.search(r"\.writer(\.draft)?\.[^.]{6}$", Path.cwd().name):
     Path("writer-launch.txt").write_text("\n".join(argv) + "\n", encoding="utf-8")
     stdin = sys.stdin.read()
     Path("writer-stdin.txt").write_text(stdin, encoding="utf-8")

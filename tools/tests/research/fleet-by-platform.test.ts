@@ -122,6 +122,18 @@ describe("the roster — seven hunters, every platform with one owner, on his mo
     expect([...seven].sort()).toEqual([...SEVEN].sort());
   });
 
+  it("takes a model by --model only when the roster holds it, and never the writer's own for the checker", () => {
+    const py = (script: string, ...args: string[]) => {
+      try { return { code: 0, out: execFileSync("python3", ["-B", join(b.engine, "scripts", script), ...args], { encoding: "utf8", stdio: "pipe" }) }; }
+      catch (e) { const x = e as { status: number; stderr: string }; return { code: x.status, out: String(x.stderr) }; }
+    };
+    expect(py("seats.py", "--model", "sonnet").out.trim()).toBe(ROSTER.models.sonnet.id);
+    for (const [script, ...args] of [["seats.py"], ["split.py", b.root], ["audit.py", "run", b.root], ["triage.py", b.root]] as [string, ...string[]][])
+      expect(py(script, ...args, "--model", "claude-opus-5-5").code, script).not.toBe(0);
+    expect(py("audit.py", "run", b.root, "--model", seatOf("research-writer")[0]).out).toContain("never the writer's own model");
+    expect(() => execFileSync("bash", [join(b.engine, "fleet", "fleet.sh"), join(b.root, "no"), "--q", "x", "--model", "claude-opus-5-5"], { stdio: "pipe" })).toThrow(/kadro listesinde yok/);
+  });
+
   it("launches on the roster's hunter with a ten-minute clock, and the old rationale is gone", () => {
     const fleetSh = readFileSync(join(FLEET_DIR, "fleet.sh"), "utf8");
     expect(fleetSh).toMatch(/^N=4; TMO=600;/m);
@@ -679,10 +691,10 @@ describe("K3 — the writer's clock is --writer-timeout, a tail that wrote no an
     expect(readFileSync(join(run, "audit", "batch-1.left", "cwd.txt"), "utf8")).toMatch(/\/dxb-hunters\/audit-model\.audit\.\w+\n$/);
     expect(jsonl(join(run, "audit.jsonl")).map((a) => a.reason)).toEqual(Array(4).fill("denetçi taklidi"));
     // low is the default, not a fixed level: the lead sets the auditor's by the question (2026-11-16)
-    const m = on({ FAKE_AUDIT: "" }, "--write-only", run, "--no-split", "--no-claim-hunt", "--audit-effort", "high");
+    const m = on({ FAKE_AUDIT: "" }, "--write-only", run, "--no-split", "--no-claim-hunt", "--audit-effort", "medium");
     expect(m.code, m.stdout.slice(-2500)).toBe(0);
     expect(readFileSync(join(run, "audit", "batch-1.left", "auditor-launch.txt"), "utf8").split("\n").slice(0, 5))
-      .toEqual(["-p", "--model", seatOf("research-checker")[0], "--effort", "high"]);
+      .toEqual(["-p", "--model", seatOf("research-checker")[0], "--effort", "medium"]);
     // skipped: and the audit an earlier tail left goes with it — the page reads the one beside the answer
     const n = on({}, "--write-only", run, "--no-split", "--no-claim-hunt", "--no-audit");
     expect(n.code, n.stdout.slice(-2500)).toBe(0);

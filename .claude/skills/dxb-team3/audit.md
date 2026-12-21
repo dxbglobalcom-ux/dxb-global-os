@@ -28,7 +28,7 @@ alone (STATE, the board) is checked by the rulers on commit instead.
   UNVERIFIED) · Finding (`file:line`, scenario, impact) · Evidence · Correction required.
   **A** blocks · **B** is fixed in this pass · **C** is older than this work and stays in the job's
   report — never the board; a row opens only on his word.
-- **Fix:** the maker's seat or a fork fixes each A and B; the lead verifies the finding's own case.
+- **Fix:** the piece's master fixes each A and B; the lead verifies the finding's own case.
   There is no second audit round <!-- CEO-OK: sol-single-pass-fixes-by-helper-2026-10-03 -->. A ruler the
   audit shows wrong is corrected by the builder in its own `records(ruler): …` commit, never inside the
   build commit it measures <!-- CEO-OK: audit-law-checker-only-checks-2026-09-15 -->.

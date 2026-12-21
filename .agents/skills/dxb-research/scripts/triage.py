@@ -10,7 +10,7 @@ bodies in ONE prompt to Haiku 4.5, effort low, no tools — 130 of 130 judged, r
 irrelevant 23 · duplicate 2, in 96 s, for $0.14. PROMPT below is that prompt, generalised from
 "X posts about Astra 6 and Fable 5.1" to any platform and any question.
 
-  triage.py <run> [--platform P|all] [--model claude-haiku-5-5] [--batch 60] [--dry-run FILE]
+  triage.py <run> [--platform P|all] [--model NAME] [--batch 60] [--dry-run FILE]
 
 WHAT IS SENT. The address rows that have a body and whose triage is `pending` — per platform, in
 ledger order, at most --batch rows and PROMPT_CHARS characters to a prompt, each text whitespace-
@@ -60,8 +60,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import evidence  # noqa: E402  — the ledger, its lock and the one path from a triage JSON to the rows
 import platforms  # noqa: E402  — the platform names
+from seats import model as roster_model  # noqa: E402  the roster
 
-MODEL = "claude-haiku-5-5"   # Haiku 4.5 until 2026-10-12, when he asked for the newer Haiku
+MODEL = "haiku"              # the roster's Haiku; Haiku 4.5 until 2026-10-12, when he asked for the newer one
 BATCH = 60
 TEXT_CHARS = 6000          # a body's first 6,000 characters decide its topic; 129 of the 130 X bodies go whole
 PROMPT_CHARS = 240_000     # ≈ 103k tokens at the X prompt's measured 2.33 bytes a token; an all-CJK
@@ -200,7 +201,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="triage.py", description="every fetched body judged before a hunter reads")
     ap.add_argument("run")
     ap.add_argument("--platform", default="all")
-    ap.add_argument("--model", default=MODEL)
+    ap.add_argument("--model", default=MODEL, type=roster_model)
     ap.add_argument("--batch", type=int, default=BATCH)
     ap.add_argument("--dry-run", dest="dry_run")
     args = ap.parse_args(argv)
