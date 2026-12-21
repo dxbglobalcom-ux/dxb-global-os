@@ -8,7 +8,7 @@ description: Use when the CEO hands the construction a job, or says a plan will 
 `dxb-team3` is the construction's default door. Which model leads, makes and audits is in one list,
 [`seats.json`](seats.json); the pages name seats. The order is temporary and changes with every new model <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 -->.
 It is a lean door <!-- CEO-OK: dxb-team2-lean-2026-10-06 -->: no score card, no done-list, no paperwork per job — the work, a blind check, the
-fixes, the tests; a very critical piece is audited by three at once (§3, §4) <!-- CEO-OK: auditors-by-who-wrote-and-three-at-once-on-the-very-critical-2026-12-15 -->. Every holding build runs
+fixes, the tests; a critical piece is audited by three at once (§3, §4) <!-- CEO-OK: auditors-by-who-wrote-and-three-at-once-on-the-very-critical-2026-12-15 -->. Every holding build runs
 through it, so the standard is the Ferrari's: fast because nothing in it is ceremony, right because
 nothing reaches him unchecked. The laws it obeys are in `AGENTS.md`; it opens `dxb-verify`
 and `dxb-close-row`.
@@ -71,7 +71,7 @@ BUILD     the hands write and run their own tests; the lead verifies every piece
    │
 TEST      code changed → typecheck and the suite, by the piece's weight (§4, §5), ended before the auditor starts
    │
-AUDIT     the auditor — on a very critical piece three at once — one blind, read-only pass, over the job's commits, the
+AUDIT     the auditor — on a critical piece three at once — one blind, read-only pass, over the job's commits, the
           suite's output in hand (§4) — A blocks · B fixed now · C in the report
    │
 FIX       a fork or a writing helper fixes; the lead verifies; no second audit round; the touched tests,
@@ -133,13 +133,15 @@ Before the first turn of a job whose level you choose: read `effort.md` — the 
 **Who sits where:** `node tools/scripts/governance/seats.mjs show` prints the roster. A new model, or his word on a
 seat: change that line of `seats.json`, run `seats.mjs apply`, show him the table, commit <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 -->.
 
-- **Lead** — the session — holds the whole, writes the contract, verifies every piece (the level: §2)
-- **Contract reader** — `refuter.sh --model astra --effort xhigh` — looks for gaps in a critical piece's contract before any test or code
-- **Test author** — a Codex session of its own — writes an important piece's tests from the contract alone
-- **Maker** — `helper-writer` — writes the piece from the contract and the tests; the lead's **fork** when the piece needs this conversation
-- **Step-up maker** — `builder` — a piece that failed at the maker
-- **Easy maker** — `easy-writer` · **Reader** — `helper` · **Gatherer** — `gatherer` · **Finder** — a one-shot `scout` or `Explore`
-- **Auditor** — `refuter.sh` — every job; on a critical piece `fable-audit.sh` beside it, twice: the second auditor (`fable`) and the third (`opus`)
+**The order, by the piece's weight** <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 --> — this table is the one statement of it:
+
+| Weight | Contract read first | Tests | Code | Audit |
+|---|---|---|---|---|
+| **Easy** — narrow glue, a setting, a record, a deletion he ordered | — | the easy maker's own | easy maker | — |
+| **Ordinary** | — | test author, where the piece brings new behaviour | maker | auditor |
+| **Critical** — money, the approval gate, security, the halal boundary, or the lead's call | contract reader | test author | maker, always a session of its own | auditor, second and third at once |
+
+The lead writes the contract, verifies every piece and commits. The level is the seat's own in the roster.
 
 Before you open the first hand of a job, write a brief, or write the first line of code yourself: read `hands.md` — what each seat does and never does, who writes by weight, the rules of a brief, the principles a writer writes by, a failing piece's step up, the four prompts. Every brief, a hand's and an auditor's alike — in a job with no plan too — is written by step 1 of `plan.md`: read it before the first brief.
 
@@ -168,7 +170,7 @@ and the two recovery lanes in `continuity.md`. A limit notice carries no assignm
 local job record, file and bench ownership, the CEO's choice of lead, both quota cases and the return.
 The lead can still give a separate job to an independent session. Read only the section the task needs.
 
-**The arrangement — four, all equal**
+**The arrangement of an ordinary job — four, all equal**
 <!-- CEO-OK: orchestration-three-arrangements-lead-chooses-2026-10-03 --> <!-- CEO-OK: four-equal-arrangements-lead-chooses-2026-10-08 -->:
 
 | Arrangement | Who writes |
@@ -178,11 +180,11 @@ The lead can still give a separate job to an independent session. Read only the 
 | **Team** | `helper-writer`s, each its own piece, in parallel — an easy piece an `easy-writer`; `helper`s and `gatherer`s read and research beside them; the lead directs them |
 | **Hybrid** | the fork writes the core; `helper-writer`s and `easy-writer`s the side pieces; `helper`s and `gatherer`s read |
 
-After the plan is talked through and he says yes, the lead looks at the job and chooses
+A critical piece has no such choice: it runs the table above. For the rest, after the plan is talked through and he says yes, the lead looks at the job and chooses
 one of the four by its own judgement, and tells him in one line which and why. Writing itself is one of the
 four, not the default.
 
-## 4. The audit — one auditor, three on a very critical piece
+## 4. The audit — one auditor, three on a critical piece
 
 Every job that changes code, a rule or a door gets one audit pass after BUILD — the light lane excepted. Before TEST and before you launch an audit: read `audit.md`. In a build cut into pieces, read it before you write a piece's contract — the piece's weight is said there — and `plan.md` with it: a contract that touches money, security, the approval gate or the halal boundary has its one pass before the build, plan or no plan.
 
@@ -199,7 +201,7 @@ Before the commit and before you tell him: read `close.md` — the commit, the r
 - **The 4-minute rules** (held by `~/.claude/hooks/dxb-cost-gate.py`): a command over 4 minutes is the
   lead's; a subagent idle over 4 minutes is never resumed — its cache is the 5-minute one.
 - **A piece is not cut to fit a session; it has three clean breaks** <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->:
-  its contract written — audited where §1's exception holds — and committed · built, the suite green (a piece that is not heavy: its own tests and the
+  its contract written — audited where §1's exception holds — and committed · built, the suite green (a piece that is not critical: its own tests and the
   typecheck) · the audit's findings fixed and the records written (a job with no contract has the last two). Claude Code begins at 45 %. Astra uses the workstation thresholds in `handover.md`. The session hands over at the first clean break in its window —
   the tree committed, nothing running, the report sent — and never between two: a half-finished phase handed over
   is the worst source of defects. The handover is for a sound head — a full context thinks worse — and it never

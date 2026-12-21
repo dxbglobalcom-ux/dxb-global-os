@@ -5,7 +5,7 @@
 # hooks off, no MCP server. A plan audit's A and B are not in HEAD, so the job's blind/ view — and only
 # it, never sealed/ with the key and the originals — is bound read-only at its own path.
 # Effort: high for a normal job, xhigh for an important one; max only for a very important one (CEO 2026-12-17).
-# Usage: fable-audit.sh <job-folder-abs> <brief-file> [high|xhigh|max] [fable|opus]
+# Usage: fable-audit.sh <job-folder-abs> <brief-file> [high|xhigh|max] [an Anthropic model's name in the roster] [output name]
 #   opus: Opus in the same box (CEO 2026-12-15), writing opus-audit.* — the rest is the same.
 #   The model behind each name is the roster's: .claude/skills/dxb-team3/seats.json.
 #   Writes <job>/fable-audit.md (the audit) and <job>/fable-audit.err; its last stdout line is
@@ -19,8 +19,8 @@ CLAUDE="${DXB_CLAUDE_BIN:-/home/dxb/.local/bin/claude}"
 die() { echo "fable-audit: $*" >&2; exit 1; }
 
 job="${1:-}"; brief="${2:-}"; effort="${3:-high}"; who="${4:-fable}"
-case "$who" in fable|opus) ;; *) die "the auditor is fable or opus, not: $who" ;; esac
-MODEL="$(jq -er --arg who "$who" '.models[$who].id' "$REPO/.claude/skills/dxb-team3/seats.json")" || die "the roster names no $who"
+MODEL="$(jq -er --arg who "$who" '.models[$who] | select(.maker == "Anthropic") | .id' "$REPO/.claude/skills/dxb-team3/seats.json")" \
+  || die "the auditor is an Anthropic model of the roster, not: $who"
 [[ "$job" == /* ]] || die "usage: fable-audit.sh <job-folder-abs> <brief-file> [high|xhigh|max] [fable|opus] — the job folder must be absolute"
 [ -f "$brief" ] || die "no brief file: $brief"
 case "$effort" in high|xhigh|max) ;; *) die "the audit effort is high, xhigh or max, not: $effort" ;; esac
@@ -31,7 +31,7 @@ text="$(<"$brief")"
 text="${text//"$job/blind"/}"
 [[ "$text" != *"$REPO"* ]] || die "the brief names the live repository's path, which the box does not have — write repository paths relative (HEAD is the box's working directory); only $job/blind keeps its own path:
 $(grep -nF -- "$REPO" "$brief" | grep -vF -- "$job/blind" | head -5 | sed "s|^|$(basename "$brief"):|")"
-out="$job/$who-audit.md"
+name="${5:-$who-audit}"; out="$job/$name.md"
 [ ! -e "$out" ] || die "already audited: $out exists — one pass only"
 mkdir -p "$job"
 
@@ -43,7 +43,7 @@ view=()
 [ ! -d "$job/blind" ] || { view=(--ro-bind "$job/blind" "$job/blind"); export DXB_BOX_ADD_DIR="$job/blind"; }
 
 set +e
-box_run "$box" "$MODEL" "$effort" "$settings" "${view[@]}" <"$brief" >"$out" 2>"$job/$who-audit.err"
+box_run "$box" "$MODEL" "$effort" "$settings" "${view[@]}" <"$brief" >"$out" 2>"$job/$name.err"
 rc=$?
 set -e
 echo "FABLE_AUDIT_DONE exit=$rc"

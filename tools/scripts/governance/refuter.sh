@@ -12,7 +12,8 @@
 # audit.
 #
 # The auditor's model is named in the roster, .claude/skills/dxb-team3/seats.json; `seats.mjs apply` writes it into the
-# profile and installs it. `--model astra` runs the roster's Astra instead (it reads a critical contract). The lead chooses its effort
+# profile and installs it. `--model astra` runs another OpenAI model of the roster. dxb-team3 opens a seat by its name,
+# `seats.mjs open`, which calls this script with that seat's model and level. The lead chooses its effort
 # (CEO 2026-10-06): high by default, xhigh for money, database, security, approval or governance work, medium for a
 # text-only change — dxb-team2 owns that rule; this door only bounds the level.
 #
@@ -53,10 +54,11 @@ while :; do
       esac ;;
     --model)
       case "${2:-}" in
-        astra) ASTRA="$(jq -er '.models.astra.id' "$ROOT/.claude/skills/dxb-team3/seats.json")" || { echo "REFUTER_FAIL: the roster names no Astra." >&2; exit 1; }
-               MODEL=(-c "model=\"$ASTRA\""); shift 2 ;;
-        *) echo "REFUTER_FAIL: --model takes astra (a very critical job); without it the profile's model audits." >&2; exit 1 ;;
-      esac ;;
+        ""|*[!a-z]*) echo "REFUTER_FAIL: --model takes an OpenAI model's name in the roster (astra, sol); without it the profile's model audits." >&2; exit 1 ;;
+      esac
+      NAMED="$(jq -er --arg m "$2" '.models[$m] | select(.maker == "OpenAI") | .id' "$ROOT/.claude/skills/dxb-team3/seats.json")" \
+        || { echo "REFUTER_FAIL: --model takes an OpenAI model's name in the roster (astra, sol); without it the profile's model audits." >&2; exit 1; }
+      MODEL=(-c "model=\"$NAMED\""); shift 2 ;;
     --deny-read)
       case "${2:-}" in
         /*) case "$2" in *'"'*|*'\\'*) echo "REFUTER_FAIL: --deny-read path may not hold a quote or a backslash: $2" >&2; exit 1 ;; esac
@@ -199,7 +201,7 @@ fi
 LOG_DIR="$HOME/.local/state/dxb"; mkdir -p "$LOG_DIR"
 echo "AUDIT effort=$EFFORT" >&2
 # Read from the installed profile, the one place the model is named (identical to the tracked copy, above).
-if [ ${#MODEL[@]} -eq 0 ]; then echo "AUDIT model=$(sed -n 's/^model *= *"\([^"]*\)".*/\1/p' "$INSTALLED")" >&2; else echo "AUDIT model=$ASTRA" >&2; fi
+if [ ${#MODEL[@]} -eq 0 ]; then echo "AUDIT model=$(sed -n 's/^model *= *"\([^"]*\)".*/\1/p' "$INSTALLED")" >&2; else echo "AUDIT model=$NAMED" >&2; fi
 
 # OpenAI can answer "Selected model is at capacity" in the middle of an audit (measured 2026-10-01
 # 17:44, one of eight Sol 6.1 runs that day; Codex does not retry it). The CEO: "sol 6.1 normal şekilde

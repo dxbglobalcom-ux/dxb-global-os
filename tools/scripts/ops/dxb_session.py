@@ -19,6 +19,7 @@ from dxb_project_memory import project_references
 from dxb_decisions import follow_up
 from dxb_effort import apply_turn, selection
 from dxb_recall import suggestions
+from dxb_roster import model_id
 from dxb_standby import fable_prompt, wake_standby
 
 
@@ -237,7 +238,7 @@ def handle(client, data, registry):
             or not data.get("cwd") or not Path(data["cwd"]).resolve().is_relative_to(registry.root)):
         return
     # Auditors and other models must never inherit the interactive seat's switch.
-    if client == "astra" and data.get("model") != "gpt-6.3-astra":
+    if client == "astra" and (not data.get("model") or data["model"] != model_id("astra")):
         return
     sid = data.get("session_id")
     if not isinstance(sid, str):

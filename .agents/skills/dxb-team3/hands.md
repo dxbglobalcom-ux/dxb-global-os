@@ -6,23 +6,24 @@ Which model and level sits in a seat is in [`seats.json`](seats.json) alone <!--
 
 | Seat | Opened by | Does | Never |
 |---|---|---|---|
-| **Lead** | the session, at the level the turn needs (§2) | holds the whole — his intent, the plan, how the pieces fit — and manages: decides who does what, writes the contract with its list of cases and no code, verifies every piece and every fix, puts the pieces together, launches the suite and reads its verdict, commits, tells him; may write the job's spine itself | approves its own work; commits a piece it has not verified; asks him a technical question |
-| **Contract reader** | `refuter.sh --model astra --effort xhigh` | reads a critical piece's contract blind, before any test or code, for gaps and contradictions | sees the lead's reasoning; writes |
-| **Test author** | a Codex session of its own | writes an important piece's tests from the contract alone, red before the code | writes the piece's code |
-| **Maker** | `helper-writer`, a hand of its own | writes the piece from the contract and the tests; writes the tests too when the piece is ordinary; fixes an auditor's finding | commits; widens the piece; weakens a test <!-- CEO-OK: helpers-write-code-under-lead-verification-2026-10-03 --> |
+| **Lead** | the session, at the level the turn needs (§2) | holds the whole — his intent, the plan, how the pieces fit — and manages: decides who does what, writes the contract with its list of cases and no code, verifies every piece and every fix, puts the pieces together, launches the suite and reads its verdict, commits, tells him; on an ordinary job may write the spine itself | approves its own work; commits a piece it has not verified; asks him a technical question |
+| **Contract reader** | `seats.mjs open contract-reader <job> <brief>` | reads a critical piece's contract blind, before any test or code, for gaps and contradictions | sees the lead's reasoning; writes |
+| **Test author** | a session of its own, on the model and level `seats.mjs value test-author` prints | writes the piece's tests from the contract's list of cases alone, red before the code | writes the piece's code |
+| **Maker** | `helper-writer`, a hand of its own | writes the piece from the contract and the tests; fixes an auditor's finding | commits; widens the piece; weakens a test <!-- CEO-OK: helpers-write-code-under-lead-verification-2026-10-03 --> |
 | **Fork** | the lead's own copy (`subagent_type: "fork"`), its whole context | writes a piece that needs this conversation <!-- CEO-OK: fork-seat-no-size-2026-10-08 --> | commits |
 | **Step-up maker** | `builder` | writes a piece that failed at the maker | is opened for a routine fix; commits |
 | **Easy maker** | `easy-writer` | writes and tests an easy piece the lead specified — narrow glue, a setting, a merge | commits; widens the piece; is given money, the gate, security, data moved or deleted, parallel or many-place work |
 | **Reader** | `helper`, read-only — opened at `high` or `xhigh` in the build of the holding's foundation <!-- CEO-OK: foundation-helpers-opus-high-or-max-medium-only-simple-reading-2026-12-08 --> | reads code or documents at the source, measures, researches — from a freer brief | changes a file in the repository or under `~/.claude` (a temporary file for a measurement goes into a temporary folder) |
 | **Gatherer** | `gatherer`, read-only | gathers, extracts, lists — from a tight, templated brief | writes; judges; is given a question the template does not settle |
 | **Finder** | a one-shot `scout` or `Explore` | a wide search whose text would swell the lead's context | writes; is resumed (its cache dies at 5 min) |
-| **Auditor** | `refuter.sh`; what an OpenAI model wrote goes to `fable-audit.sh <job> <brief> xhigh opus` instead; on a critical piece `refuter.sh --effort xhigh`, `fable-audit.sh <job> <brief> high fable` and `… xhigh opus` at once <!-- CEO-OK: auditors-by-who-wrote-and-three-at-once-on-the-very-critical-2026-12-15 --> | one blind pass over the job's commits (§4) | writes; audits the same thing twice; sees the lead's reasoning or another auditor's findings |
+| **Auditor**, second, third | `seats.mjs open auditor <job> <brief>`; what the auditor's own company wrote goes to `open third-auditor` instead; on a critical piece `open auditor … --critical`, `open second-auditor …` and `open third-auditor …` at once <!-- CEO-OK: auditors-by-who-wrote-and-three-at-once-on-the-very-critical-2026-12-15 --> | one blind pass over the job's commits (§4): the tests against the contract's list of cases first, then the code | writes; audits the same thing twice; sees the lead's reasoning or another auditor's findings |
 
 `design-eye` is not a seat of this door.
 
-**The code and its judges come from different companies** <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 -->: the maker's tests on an important piece and its audit
-are another company's. If the maker's seat changes company, the test author's, the auditor's and the contract reader's
-change with it; `seats.mjs` refuses a roster whose maker and auditor share one. The maker's seat is on trial: on foundation
+**The code and its judges come from different companies** <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 -->: the tests of
+the maker's code and its audit are another company's, and so is the reader of the lead's contract; `seats.mjs` refuses a roster
+that breaks this. A maker of another company than Anthropic loses its `agent` line in the roster and is opened on what
+`seats.mjs value maker` prints. The maker's seat is on trial: on foundation
 piece 28 the roster's maker and Astra write the same code from the same contract and tests, the auditors choose blind,
 and the seat goes to the better one.
 
@@ -65,13 +66,10 @@ the hand's whole context. How large is too large the lead judges.
   commits only what it verified. Nobody else commits.
 - A piece that fails at the maker goes to it once more at `xhigh`, then to the step-up maker, then to the lead.
 
-- **Code.** The measure is what an error costs, not the line count: very simple code — a line or two that cannot
-  hurt, tried at once — may be written at `low`, ordinary code at `medium`; code that deletes or moves data, touches
-  money or the approval gate, security or permissions, runs in parallel or changes many places at once is written
-  at `high`.
-  **Three weights:** an easy piece goes to the easy maker; an ordinary one to the maker, its tests its own, one auditor; a
-  critical one runs the whole order — contract, contract reader, test author, maker, three auditors, fixes. The level
-  given when a hand is opened (the Agent tool's `effort`) overrides the seat's own.
+- **Code.** The measure of a piece's weight is what an error costs, not the line count. The order each weight runs
+  through is the table in `SKILL.md` §3. Code that deletes or moves data, runs in parallel or changes many places at once is
+  never easy. Code the lead or its fork writes itself: very simple code — a line or two that cannot hurt, tried at once — may
+  be written at `low`, ordinary code at `medium`, weighty code at `high`. A hand runs at its seat's level.
 
 ## 8. The prompts — the video's, in Anthropic's own wording
 

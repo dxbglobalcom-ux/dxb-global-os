@@ -10,6 +10,8 @@ import subprocess
 from subprocess import run
 import time
 
+from dxb_roster import model_id
+
 
 def managed_recipient(target, root):
     """A stored thread can also belong to a separate server. Require a live managed seat."""
@@ -40,7 +42,7 @@ def managed_recipient(target, root):
             thread = reply["result"]["thread"]
             return (thread["id"] == sid and thread["cwd"] == str(root)
                     and thread["status"]["type"] in ("idle", "active")
-                    and thread["model"] == "gpt-6.3-astra"
+                    and thread["model"] == model_id("astra")
                     and thread.get("canAcceptDirectInput") is True
                     and not thread.get("parentThreadId"))
     except (OSError, ValueError, KeyError, TypeError, WebSocketException):

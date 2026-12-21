@@ -42,7 +42,7 @@ terminal without `resume`. Use `resume UUID` only to reconnect to the same conte
    same recipient the new digest and repeat the review before proceeding.
 4. Open a fresh VS Code terminal in the same editor group. When the incoming lead is
    assigned Persistent, select it **before the first prompt**. On the managed workstation use
-   `~/.local/bin/codex --remote "unix://$HOME/.codex/app-server-control/app-server-control.sock" -m gpt-6.3-astra -c model_reasoning_effort=persistent` in the checkout.
+   `~/.local/bin/codex --remote "unix://$HOME/.codex/app-server-control/app-server-control.sock" -m ASTRA_ID -c model_reasoning_effort=persistent` in the checkout, with Astra's id from `seats.json`.
    Check the exact thread on the connected server with `thread/read` and compare the model, effort and checkout to the new terminal. A launch with the effort flag alone can start a local session. If the route or choice is wrong, correct it
    before sending the prompt. Give the successor the same instruction for its next handover.
    Send one prompt naming the exact source UUID and seal. Ask the successor to open dxb-team3, run

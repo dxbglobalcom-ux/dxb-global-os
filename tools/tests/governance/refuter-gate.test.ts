@@ -100,10 +100,10 @@ esac
     const id = JSON.parse(readFileSync(join(REPO, ".claude", "skills", "dxb-team3", "seats.json"), "utf8")).models.astra.id;
     expect(astra.stdout).toContain(`MODEL_ARG model="${id}"`);
     expect(astra.stderr.split("\n")).toContain(`AUDIT model=${id}`);
-    for (const bad of ["sol", "gpt-6.1-sol", ""]) {
+    for (const bad of ["fable", "nobody", "gpt-6.1-sol", ""]) {
       const r = run("--model", bad, "audit this");
       expect(r.status, bad).toBe(1);
-      expect(r.stderr).toMatch(/^REFUTER_FAIL: --model takes astra/m);
+      expect(r.stderr).toMatch(/^REFUTER_FAIL: --model takes an OpenAI model/m);
       expect(r.stdout).toBe("");
     }
   });

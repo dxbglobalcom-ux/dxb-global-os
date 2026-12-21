@@ -92,9 +92,9 @@ describe("fable-audit.sh", () => {
     expect(t.after("--effort")).toBe("max");
     expect(t.after("--tools")).toBe("Read,Grep,Glob");
     expect(t.seen()).toContain("repo-write=refused");
-    const other = t.run([t.job, t.brief, "max", "sonnet"]);
+    const other = t.run([t.job, t.brief, "max", "sol"]);
     expect(other.status).toBe(1);
-    expect(other.stderr).toContain("the auditor is fable or opus");
+    expect(other.stderr).toContain("the auditor is an Anthropic model of the roster");
   });
 
   it("cannot write the repository: a brief asking it to create a file leaves none behind", () => {

@@ -2,21 +2,21 @@
 
 Holds §4 and §5 of the door (`SKILL.md`).
 
-## 4. The audit — one auditor, three on a very critical piece
+## 4. The audit — one auditor, three on a critical piece
 
-Every job that changes code, a rule or a door gets one audit pass after BUILD — the light lane (§1) excepted. An ordinary job has one auditor, of another company than its writer: the roster's auditor, or the third auditor when an OpenAI model wrote it. A very critical one — the lead's call — has the auditor, the second and the third at the same moment, each blind to the others, in one pass <!-- CEO-OK: auditors-by-who-wrote-and-three-at-once-on-the-very-critical-2026-12-15 -->; a change to the records
+Every job that changes code, a rule or a door gets one audit pass after BUILD — the light lane (§1) excepted. An ordinary job has one auditor, of another company than its writer: the roster's auditor, or the third auditor when the auditor's own company wrote it. A critical one (`SKILL.md` §3) has the auditor, the second and the third at the same moment, each blind to the others, in one pass <!-- CEO-OK: auditors-by-who-wrote-and-three-at-once-on-the-very-critical-2026-12-15 -->; a change to the records
 alone (STATE, the board) is checked by the rulers on commit instead.
 
 - **The pieces of a build, by weight** <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->: in a build cut
-  into pieces the piece's weight decides, and the lead says it at the piece's contract. **Heavy** — it carries money,
-  the approval gate or security, a record only when it carries one of them <!-- CEO-OK: heavy-piece-is-money-gate-or-security-not-every-record-2026-12-14 -->: all three at once. **Any other piece** — its
+  into pieces the piece's weight decides, and the lead says it at the piece's contract. **Critical** (the table in `SKILL.md` §3;
+  a record only when it carries one of those <!-- CEO-OK: heavy-piece-is-money-gate-or-security-not-every-record-2026-12-14 -->): all three at once. **Any other piece** — its
   one auditor. Both are handed the piece's own tests, the older tests the change reaches and the typecheck;
   the suite runs once a day (§5).
-- **Launch:** Sol: `tools/scripts/governance/refuter.sh [--effort medium|high|xhigh] "<brief>"` — `high` by default; `xhigh` usually for
-  money, a database, security, approval, governance or the agents; `medium` for a text-only change. Opus:
-  `tools/scripts/governance/fable-audit.sh <job> <brief-file> xhigh opus`; Fable: the same script with `high`. One brief for all, the same form and the same A/B/C; the lead makes one list of them. An audit can run long: launch each as the background command itself (a small
-  script, its output to the job folder), so that its own exit wakes the lead — never a loop that waits for
-  a line in a file.
+- **Launch:** `node tools/scripts/governance/seats.mjs open <seat> <job folder> <brief file>`, with `--critical` for the
+  auditor of a critical piece; model and level come from the roster. One brief for all, the same form and the same A/B/C;
+  each report lands in `<job>/audits/<seat>.md`, closed to the other auditors while they read, and the lead makes one list of
+  them. An audit can run long: launch each as the background command itself, so that its own exit wakes the lead — never a
+  loop that waits for a line in a file.
 - **The brief — blind, not in the dark:** it opens like the plan's brief (the holding reminder, the line's
   mission and vision), then his request and source as in `plan.md` step 1, the plan's decisions as facts ("this door
   is closed on purpose"); the range; where the raw test output lies. Never the lead's reasoning, a
@@ -63,7 +63,7 @@ insufficient to judge a risk. Silence or a partial run cannot establish success.
   fixes, once — its locks made again and the typecheck. What follows holds for every other job.
 - **Code changed → `pnpm foundation:typecheck`, then the suite, before the auditor** — the auditor reads its output instead of
   marking it unverified
-  <!-- CEO-OK: dxb-team2-overall-look-fixes-2026-10-06 -->; again after the fixes when a fix changed code. A heavy
+  <!-- CEO-OK: dxb-team2-overall-look-fixes-2026-10-06 -->; again after the fixes when a fix changed code. A critical
   piece gets it at the piece, the others once at the end of their group (§4).
   The suite: `pnpm tools:test` and `pnpm foundation:verify --all --rev HEAD`, which re-proves every locked piece
   against its lock on a clean copy — once a round, in a round where code changed too

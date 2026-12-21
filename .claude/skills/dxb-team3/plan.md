@@ -6,11 +6,11 @@ Holds from §1 of the door (`SKILL.md`): "The plan's writer" with its steps 1–
 him; not a small job. The lead writes it: the stronger side plans, and a second planner is not a standing
 step <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 -->. **No plan, design, architecture or piece's contract
 goes to an auditor before it is built** <!-- CEO-OK: plans-and-architecture-are-not-audited-before-the-build-2026-12-10 -->: what is built is tested, and the
-independent auditors read it then (§4). **One exception** <!-- CEO-OK: plan-audit-kept-only-for-money-security-gate-and-halal-2026-12-10 --> <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 -->: a plan, design,
-architecture or contract that touches money, security, the approval gate or the halal boundary, and the contract of any
-piece the lead calls critical, gets one blind pass by the contract reader before a test or code is written — the brief and the plan, no model or effort named, go into `<job>/blind/`; the
-reader runs through `tools/scripts/governance/refuter.sh --model astra --effort xhigh` with the lead's scratchpad, the transcripts and its memory
-denied (`--deny-read`); it first writes, from the brief alone, the conditions and risks the job carries, then the
+independent auditors read it then (§4). **One exception** <!-- CEO-OK: plan-audit-kept-only-for-money-security-gate-and-halal-2026-12-10 --> <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 -->: a plan, design
+or architecture that touches money, security, the approval gate or the halal boundary gets one blind pass by the contract
+reader **before it goes to him**; a critical piece's contract gets its one before a test or code is written. The brief
+and the plan, no model or effort named, go into one brief file; `seats.mjs open contract-reader <job> <brief>` runs it with
+the scratchpads, the transcripts and the memory denied; it first writes, from the brief alone, the conditions and risks the job carries, then the
 plan's errors and what it lacks. The lead fixes what it found and signs; no second round.
 1. The lead writes the brief once. It opens with the holding reminder — THE HOLDING text in `.claude/hooks/no-laziness.sh`
    <!-- CEO-OK: holding-reminder-every-turn-and-brief-2026-11-09 --> — and, when the

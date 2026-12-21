@@ -7,6 +7,8 @@ import re
 import threading
 import time
 
+from dxb_roster import model_id
+
 
 _UUID = re.compile(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}")
 _LEVELS = ("low", "medium", "high", "xhigh", "max")
@@ -291,7 +293,7 @@ def _update(session_id, turn_id, effort, deadline, cwd, explicit):
         thread = rpc(2, "thread/read", {"threadId": session_id, "includeTurns": False})["thread"]
         selected = thread["reasoningEffort"].lower()
         if (thread["id"] != session_id or thread["status"]["type"] != "active"
-                or thread["model"] != "gpt-6.3-astra" or thread["parentThreadId"] or thread["agentRole"]
+                or thread["model"] != model_id("astra") or thread["parentThreadId"] or thread["agentRole"]
                 or not Path(thread["cwd"]).is_absolute() or Path(thread["cwd"]).resolve() != Path(cwd).resolve()
                 or selected not in (*_LEVELS, "ultra", "persistent")):
             return False
