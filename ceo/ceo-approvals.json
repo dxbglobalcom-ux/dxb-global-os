@@ -5067,7 +5067,7 @@
     "date": "2026-12-21",
     "what": "The link review is changed by the session's own judgement, on his order: old notes are not trusted without looking again, every link is weighed together with the board's work, our structure, our tools and our purpose, and Sonnet 5.6 may be used on some of it.",
     "verbatim": "bu linkler değerlendirilirken tahtadaki yapılacak işlerin bütünlüğüne de bakılması lazım … Veya bir şeyi kolaylaştıracak bir alet, tool'la ilgili şeylere de bakılması lazım. || Kalan linkleri de tab'daki işlerle, yapımızla, ne yapıyorsak, hani amacımızla birlikte değerlendirmeni rica ediyorum. … eski notlar sıkıntılı … Sonnet 5.6 da kullanılabilir bazı konularda. Burada şey de değişebilir. Watch link. … Orayı da kendin lütfen özgür iradenle güzelce düzenler misin?",
-    "conditions": "The wording and the split of the reading are the lead's, on 'özgür iradenle'. They widen the 2026-12-07 line that Sonnet only fetches: plain-text sources may now be read by the gatherer. He has not looked at the new page.",
+    "conditions": "The wording and the split of the reading are the lead's, on 'özgür iradenle'. They widen the 2026-12-07 line that Sonnet only fetches: plain-text sources may now be read by the gatherer. The same evening the flow was shown to him as a drawing in the conversation and he said: \"Evet uygun, önerini kabul ediyorum.\" The page's text itself he has not read.",
     "source": "Claude Code session 5cb4abfc-59cc-489f-9774-4ba67970accc (Opus 5.6), 2026-12-21, dictated.",
     "where": ".claude/skills/dxb-watch-links/SKILL.md §2, §3, §5; reader.md"
   },
@@ -5086,5 +5086,13 @@
     "conditions": "Gone with it (LAW A): Astra as the usual writer of 3D scenes (2026-12-17) and 'the studio's sites are not written by Astra' (2026-11-19). That each draws without seeing the other, and that a small change inside a chosen design is not drawn twice, is the lead's reading, told to him.",
     "source": "Claude Code session 5cb4abfc-59cc-489f-9774-4ba67970accc (Opus 5.6), 2026-12-21, dictated.",
     "where": ".claude/skills/dxb-surface/SKILL.md (Who draws); .claude/skills/dxb-team3/seats.json; tools/threejs/plugin/skills/dxb-3d/SKILL.md; board/rows/B84.md"
+  },
+  "short-shots-join-the-mockup-trial-no-money-for-now-2026-12-21": {
+    "date": "2026-12-21",
+    "what": "Link 15: nothing is paid for now. The short-shot method joins the mock-up trial that follows the links; a paid month of Higgsfield is talked about only if our own engine's result falls short there.",
+    "verbatim": "Evet uygun, önerini kabul ediyorum.",
+    "conditions": "One yes to two things asked together: the link review's flow and the proposal on link 15. Buying stays his. Connecting Higgsfield and TopView, his order of 2026-12-05, is still not done.",
+    "source": "Claude Code session 5cb4abfc-59cc-489f-9774-4ba67970accc (Opus 5.6), 2026-12-21, dictated.",
+    "where": "board/rows/B43.md, leg 2026-12-07, A07"
   }
 }
