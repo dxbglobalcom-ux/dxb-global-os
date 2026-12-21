@@ -69,6 +69,15 @@ Board row **B03-bis**.
   — comes before implementation. This is not bureaucracy: a working visual is the most precise
   specification a builder can be given.
 
+## Who draws: two makers, and he sees both <!-- CEO-OK: designs-drawn-by-opus-and-astra-side-by-side-2026-12-21 -->
+
+A new look (a screen, a page, a family of cards, a site, a 3D scene) is drawn by the roster's `designer` and
+`second-designer`, each alone: the same brief, the same content, and neither sees the other's drawing nor an old
+favourite of his. Both are brought to him on one page, side by side, real pictures at the same size, each with its
+maker's name, and he chooses; he may take a part of one and a part of the other. A small change inside a design he has
+already chosen is not drawn twice. Which model draws is a line in `dxb-team3/seats.json`
+(`node tools/scripts/governance/seats.mjs value designer`), changed there when a new model comes.
+
 ## Cleaning up after a design pass
 
 Any demo mutation made to photograph a state is reverted through the same control function that

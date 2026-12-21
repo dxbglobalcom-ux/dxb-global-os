@@ -21,6 +21,8 @@
     { "seat": "auditor", "tr": "Denetim", "model": "sol", "effort": "high", "critical_effort": "xhigh", "audit": true, "note": "every job but an easy one" },
     { "seat": "second-auditor", "tr": "Denetim (kritik işte)", "model": "fable", "effort": "high", "audit": true, "note": "a critical piece only, beside the auditor" },
     { "seat": "third-auditor", "tr": "Denetim (kritik işte)", "model": "opus", "effort": "xhigh", "audit": true, "note": "a critical piece only, a fresh session; also alone, in the auditor's place, when the auditor's own company wrote the piece" },
-    { "seat": "stand-in-auditor", "tr": "Yedek denetçi", "model": "fable", "effort": "high", "agent": "refuter", "note": "when the auditor cannot be reached" }
+    { "seat": "stand-in-auditor", "tr": "Yedek denetçi", "model": "fable", "effort": "high", "agent": "refuter", "note": "when the auditor cannot be reached" },
+    { "seat": "designer", "tr": "Tasarım, birinci göz", "model": "opus", "effort": "high", "note": "screens, pages, 3D: both draw apart from one brief, he sees both (dxb-surface). CEO-OK: designs-drawn-by-opus-and-astra-side-by-side-2026-12-21" },
+    { "seat": "second-designer", "tr": "Tasarım, ikinci göz", "model": "astra", "effort": "high", "note": "beside the designer, never shown its drawing" }
   ]
 }

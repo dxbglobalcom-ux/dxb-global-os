@@ -5078,5 +5078,13 @@
     "conditions": "Said in answer to the lead's proposal: links first, the trial written on the list, Opus 5.6 makes the mock-ups. No money is spent. The one-line question of the turn before (link 14 inside the studio design) is read as covered by the same yes.",
     "source": "Claude Code session 5cb4abfc-59cc-489f-9774-4ba67970accc (Opus 5.6), 2026-12-21, dictated.",
     "where": "board/rows/B43.md, leg 2026-12-07, A11"
+  },
+  "designs-drawn-by-opus-and-astra-side-by-side-2026-12-21": {
+    "date": "2026-12-21",
+    "what": "Designs, the drawings of screens above all, are made by both Opus 5.6 and GPT-6.3 Astra, not by Astra alone, so that he sees different designs. Who draws stays changeable as the models rise.",
+    "verbatim": "hem Opus hem de Astra yapmalı. Özellikle tasarımları hani farklı tasarımlar görmek amacıyla. Bunun da bir yere güzelce yazılmalı. … Sadece Astra değil. Opus 5.6 ve Astra 6.3. … ikisinin tasarımını da görmemiz lazım. Mesela ekranların çizimleri … Yine bu da customize değişebilir. Modeller yükseldikçe",
+    "conditions": "Gone with it (LAW A): Astra as the usual writer of 3D scenes (2026-12-17) and 'the studio's sites are not written by Astra' (2026-11-19). That each draws without seeing the other, and that a small change inside a chosen design is not drawn twice, is the lead's reading, told to him.",
+    "source": "Claude Code session 5cb4abfc-59cc-489f-9774-4ba67970accc (Opus 5.6), 2026-12-21, dictated.",
+    "where": ".claude/skills/dxb-surface/SKILL.md (Who draws); .claude/skills/dxb-team3/seats.json; tools/threejs/plugin/skills/dxb-3d/SKILL.md; board/rows/B84.md"
   }
 }
