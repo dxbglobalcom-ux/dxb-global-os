@@ -5158,5 +5158,13 @@
     "conditions": "Gone with it (LAW A): the four equal arrangements of 2026-10-08 (lead, fork, team, hybrid) and the lead as the writer of a piece's contract. Piece 28, when he opens it, sets this way beside Astra making the piece from the contract.",
     "source": "Claude Code session 6e1a4127-2960-4208-895e-3e421aa7d8b0, 2026-12-21, dictated.",
     "where": ".claude/skills/dxb-team3/SKILL.md §3; hands.md; seats.json; work/jobs/20261117-temel/PLAN.md §5"
+  },
+  "fourth-guard-in-astras-client-too-2026-12-21": {
+    "date": "2026-12-21",
+    "what": "The fourth guard is attached to Astra's client too.",
+    "verbatim": "Astra'ya da aynı kilidi tak",
+    "conditions": "The same file carries the rm and pkill shapes, so they came with it; told to him. Nothing here is accepted work.",
+    "source": "Claude Code session 10f23902-8488-4547-b370-01912bece7a9 (Opus 5.6), 2026-12-21, dictated.",
+    "where": "board/rows/B41.md; ~/.codex/hooks.json"
   }
 }
