@@ -16,7 +16,7 @@
 // INSIDE THE COPY — never in the repository.
 
 import { execFileSync } from "node:child_process";
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 
@@ -106,6 +106,8 @@ export function makeBench(): Bench {
   // preserve ACLs/xattrs and dies with "preserving permissions … Invalid argument"; -r keeps mode bits
   // and symlinks, which is all the bench needs.
   execFileSync("cp", ["-r", SKILL, engine]);
+  mkdirSync(join(root, "dxb-team3"));   // the roster stands beside the engine, as in the repository (scripts/seats.py)
+  copyFileSync(join(REPO, ".claude/skills/dxb-team3/seats.json"), join(root, "dxb-team3", "seats.json"));
   rmSync(join(engine, "scripts", "__pycache__"), { recursive: true, force: true });
   rmSync(join(engine, "fleet", "__pycache__"), { recursive: true, force: true });
   rmSync(join(engine, "hooks", "__pycache__"), { recursive: true, force: true });

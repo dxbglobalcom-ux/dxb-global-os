@@ -81,7 +81,7 @@ describe("the roster of dxb-team3", () => {
 
   it("every seat follows its own line: the hands' files, value, and what each audit seat is started with", () => {
     for (const s of roster.seats) {
-      const other = Object.keys(roster.models).find((m) => m !== s.model && roster.models[m].maker === roster.models[s.model].maker)!;
+      const other = Object.keys(roster.models).find((m) => m !== s.model && roster.models[m].maker === roster.models[s.model].maker && !(s.research && m !== "fable"))!;
       const level = s.effort === "max" ? "xhigh" : "max";
       const t = bench((r) => { Object.assign(at(r, s.seat), { model: other, effort: level, critical_effort: undefined }); });
       if (s.agent) {
@@ -120,6 +120,8 @@ describe("the roster of dxb-team3", () => {
       ["Anthropic models only", (r) => { at(r, "maker").model = "astra"; }],
       ["same company", (r) => { at(r, "auditor").model = "fable"; }],
       ["same company", (r) => { at(r, "test-author").model = "fable"; }],
+      ["Anthropic models only", (r) => { at(r, "research-hunter").model = "astra"; }],
+      ["the same model", (r) => { at(r, "research-checker").model = at(r, "research-writer").model; }],
     ];
     for (const [why, change] of bad) {
       const t = bench(change);

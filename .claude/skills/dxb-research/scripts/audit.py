@@ -9,13 +9,13 @@ stage-1 run of 2026-09-27 (var/research/runs/20260927-0053-k3-astra-fable): 7 co
 4 claims are named on none of those 4 lines of its final answer, and a blind judge reading 13 claims of each writer
 effort against their rows called 2 and 3 of 13 overstated (EVIDENCE-B56-K3, "The writer's effort"). The CEO took the
 K3 plan on 2026-09-26 23:05 ("Tamam o zaman önerini kabul ediyorum. Devam edin."), its stage 3 this: once the final
-answer's ledger is extracted, a claude-opus-5-5 at low effort that never saw the writer is handed each claim with ONLY
+answer's ledger is extracted, another model than the writer's (the roster's research-checker), which never saw the writer, is handed each claim with ONLY
 the rows it cites printed under it — inline, never through a tool: the X experiment of 2026-09-26 had an Opus at low
 read all 130 posts once they stood in its prompt — and says `ok`, `corrected` (writing the line itself) or `removed`.
 The corrected line is the auditor's own, held inside the claim's own rows: the lead's call at intake, cheaper than a
 third writer pass, deterministic, and every change stands on the page where he sees it.
 
-    audit.py run <run> [--ledger <run>/claims.jsonl] [--model claude-opus-5-5] [--effort low] [--timeout 600]
+    audit.py run <run> [--ledger <run>/claims.jsonl] [--model ID] [--effort LEVEL] [--timeout 600]
                        [--batch 12] [--jobs 4]
     audit.py apply <run> [--ledger <run>/claims.jsonl]
     audit.py check <run> [--ledger <run>/claims.jsonl]
@@ -89,10 +89,9 @@ from pathlib import Path
 sys.dont_write_bytecode = True     # the skill folder is read-only inside a hunter's jail
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))      # claims.py and platforms.py, imported where a line is read (_claims, split_paired)
+from seats import seat  # noqa: E402  the roster
 TEMPLATE = HERE.parent / "fleet" / "audit-prompt.md"
 
-MODEL = "claude-opus-5-5"
-EFFORT = "low"
 TIMEOUT = 600
 BATCH = 12
 JOBS = 4
@@ -701,8 +700,8 @@ def main(argv: list[str] | None = None) -> int:
     rn = sub.add_parser("run")
     rn.add_argument("run")
     rn.add_argument("--ledger", help="default <run>/claims.jsonl")
-    rn.add_argument("--model", default=MODEL)
-    rn.add_argument("--effort", default=EFFORT)
+    rn.add_argument("--model")               # the roster's research-checker unless given
+    rn.add_argument("--effort")
     rn.add_argument("--timeout", type=int, default=TIMEOUT, help="seconds per call")
     rn.add_argument("--batch", type=int, default=BATCH, help="claims per call")
     rn.add_argument("--jobs", type=int, default=JOBS, help="calls at once")
@@ -723,7 +722,8 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "run":
         if a.timeout < 1 or a.batch < 1 or a.jobs < 1:
             return refuse("denetçi", "--timeout, --batch ve --jobs en az 1")
-        return cmd_run(run, ledger, a.model, a.effort, a.timeout, a.batch, a.jobs)
+        model, effort = seat("research-checker")
+        return cmd_run(run, ledger, a.model or model, a.effort or effort, a.timeout, a.batch, a.jobs)
     return cmd_apply(run, ledger) if a.cmd == "apply" else cmd_check(run, ledger)
 
 

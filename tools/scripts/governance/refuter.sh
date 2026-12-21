@@ -15,7 +15,7 @@
 # profile and installs it. `--model astra` runs another OpenAI model of the roster. dxb-team3 opens a seat by its name,
 # `seats.mjs open`, which calls this script with that seat's model and level. The lead chooses its effort
 # (CEO 2026-10-06): high by default, xhigh for money, database, security, approval or governance work, medium for a
-# text-only change — dxb-team2 owns that rule; this door only bounds the level.
+# text-only change — dxb-team3 owns that rule; this door only bounds the level.
 #
 # Usage:
 #   tools/scripts/governance/refuter.sh "<claim + where to measure it>"                  # effort high
@@ -206,7 +206,7 @@ if [ ${#MODEL[@]} -eq 0 ]; then echo "AUDIT model=$(sed -n 's/^model *= *"\([^"]
 # OpenAI can answer "Selected model is at capacity" in the middle of an audit (measured 2026-10-01
 # 17:44, one of eight Sol 6.1 runs that day; Codex does not retry it). The CEO: "sol 6.1 normal şekilde
 # kullanılması lazım bir hata vermemesi lazım". So the audit is run again, whole and blind, after a
-# wait — three times at most — before the door's fallback applies (dxb-team2 §4). Every launch,
+# wait — three times at most — before the door's fallback applies (dxb-team3, audit.md). Every launch,
 # retries included, is one row of audits.log.
 read -r -a WAITS <<< "${DXB_REFUTER_RETRY_WAITS:-60 180 300}"
 WAITS=("${WAITS[@]:0:3}")
@@ -240,7 +240,7 @@ while :; do
     continue
   fi
   if [ "$CAPACITY" -eq 1 ]; then
-    echo "REFUTER_FAIL: the model stayed at capacity after $(( ${#WAITS[@]} + 1 )) tries — apply the door's fallback auditor and record why (dxb-team2 §4)." >&2
+    echo "REFUTER_FAIL: the model stayed at capacity after $(( ${#WAITS[@]} + 1 )) tries — apply the door's fallback auditor and record why (dxb-team3, audit.md)." >&2
     exit 75
   fi
   exit "$rc"

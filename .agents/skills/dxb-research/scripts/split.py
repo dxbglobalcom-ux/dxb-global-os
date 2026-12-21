@@ -4,13 +4,13 @@
 WHY. The K2 answer of 2026-09-26 (kept: library/answers/20260926-2143-astra-6-vs-fable-5-1/) stood in
 nine sections of the writer's own choosing: no line of the page said which part of his question a section
 answered, and a part no row spoke to was simply not there. The CEO took the K3 plan on 2026-09-26 23:05 ("Tamam
-o zaman önerini kabul ediyorum. Devam edin."), its stage 1 this: before the ground opens, one claude-opus-5-5
-call at low effort names the sub-questions his DERT holds; each owns a section of the answer
+o zaman önerini kabul ediyorum. Devam edin."), its stage 1 this: before the ground opens, one call of the
+roster's research-splitter names the sub-questions his DERT holds; each owns a section of the answer
 (fleet/writer-prompt.md rule 11), its counts on the page (render.py) and a row of the coverage ruler's second
 table (kapsama.py); a sub-question no row speaks to stands there as a gap — `Bu alt soruya satır yok.` — and is
 never dropped.
 
-    split.py <run> [--model claude-opus-5-5] [--effort low] [--timeout 120] [--reuse]
+    split.py <run> [--model ID] [--effort LEVEL] [--timeout 120] [--reuse]
              [--fewest 3] [--most 6] [--shape karsilastirma|pazar|profil|karar]
     split.py <run> --shape-only
     split.py --selftest
@@ -23,7 +23,7 @@ ${XDG_RUNTIME_DIR:-/tmp}/dxb-hunters/<run>.split.XXXXXX, fleet.sh's away_dir: a 
 repository loads its CLAUDE.md and its hooks —; what it leaves there comes back into <run>/split/ and the
 folder goes. The answer is read as JSON — bare, in a ``` fence, or the first brace-matched {…} holding "items"
 (triage.py's reading, K2c F1) — and FEWEST to MOST sub-questions are kept, numbered S1… in its order; more than
-MOST: the first MOST, and stderr says so. 3 to 6 and the low effort are the DEFAULTS, what a readable answer
+MOST: the first MOST, and stderr says so. 3 to 6 and the roster's level are the DEFAULTS, what a readable answer
 usually names; the lead sets both by the question — --fewest, --most, --effort (fleet.sh --sub-questions MIN-MAX,
 --split-effort) — the CEO's word of 2026-11-16: a fixed count and a fixed level are not his.
 An answer that yields fewer is asked for once more; still fewer, or the call
@@ -72,8 +72,9 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True     # the skill folder is read-only inside a hunter's jail
 
-MODEL = "claude-opus-5-5"
-EFFORT = "low"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from seats import seat  # noqa: E402  the roster
+
 TIMEOUT = 120
 FEWEST, MOST = 3, 6                # the default: the sub-questions a readable answer usually names (--fewest, --most)
 TITLE_WORDS = 6
@@ -499,8 +500,8 @@ def selftest() -> int:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="split.py", description="his question, split into the sub-questions it holds")
     ap.add_argument("run", nargs="?")
-    ap.add_argument("--model", default=MODEL)
-    ap.add_argument("--effort", default=EFFORT)
+    ap.add_argument("--model")               # the roster's research-splitter unless given
+    ap.add_argument("--effort")
     ap.add_argument("--timeout", type=int, default=TIMEOUT)
     ap.add_argument("--reuse", action="store_true", help="<run>/subquestions.json when it is there (--write-only)")
     ap.add_argument("--shape", choices=tuple(SHAPES), help="his one word on the run, the research type (fleet.sh)")
@@ -532,7 +533,8 @@ def main(argv: list[str] | None = None) -> int:
     if a.timeout < 1:
         print("split: REFUSED --timeout en az 1 saniye", file=sys.stderr)
         return 2
-    return split(Path(a.run), a.model, a.effort, a.timeout, a.reuse, a.shape, a.fewest, a.most)
+    model, effort = seat("research-splitter")
+    return split(Path(a.run), a.model or model, a.effort or effort, a.timeout, a.reuse, a.shape, a.fewest, a.most)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # In an important or complex dxb-team2 plan job two writers write the same plan independently — the lead
-# (the session itself) and a second Opus 5.5 in a SEPARATE process, at max by default or high when the
+# (the session itself) and a second Opus in a SEPARATE process, at max by default or high when the
 # lead says so (CEO 2026-11-09; Fable wrote it until then) — and Sol audits both blind as "A" and "B"
 # (CEO 2026-10-19). "They did not look at each other" is proven by tool and record, not by promise (Sol's
 # A1-A3 and B3 on 5af736bf, fixed 2026-10-19):
@@ -23,7 +23,7 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 CLAUDE="${DXB_CLAUDE_BIN:-/home/dxb/.local/bin/claude}"
 WATCH="$REPO/tools/scripts/governance/second-plan-watch.py"
 REFUTER="${DXB_REFUTER_BIN:-$REPO/tools/scripts/governance/refuter.sh}"
-MODEL=claude-opus-5-5
+MODEL="$(jq -er .models.opus.id "$REPO/.claude/skills/dxb-team3/seats.json")" || { echo "second-plan: the roster names no Opus" >&2; exit 1; }
 # shellcheck source=walled-box.sh
 . "$REPO/tools/scripts/governance/walled-box.sh"
 # the words that would tell Sol who wrote a plan: a model or an effort level, matched as whole words

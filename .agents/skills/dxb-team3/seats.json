@@ -1,5 +1,5 @@
 {
-  "_doc": "THE ROSTER: the one place that says which model sits in which seat of dxb-team3. The door's pages name seats, never a model version. A new model: change its line under `models`; a seat's model or level: change that seat's line. Then `node tools/scripts/governance/seats.mjs apply` and `show`. `agent` = the hand's own file, an Anthropic model's; `audit` = opened by `seats.mjs open`; a seat with neither is opened with what `seats.mjs value <seat>` prints. The arrangement is temporary by his word and changes with the models. CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21",
+  "_doc": "THE ROSTER: the one place that says which model sits in which seat of dxb-team3. The door's pages name seats, never a model version. A new model: change its line under `models`; a seat's model or level: change that seat's line. Then `node tools/scripts/governance/seats.mjs apply` and `show`. `agent` = the hand's own file, an Anthropic model's; `audit` = opened by `seats.mjs open`; `research` = launched by dxb-research, an Anthropic model's; a seat with none of these is opened with what `seats.mjs value <seat>` prints. The arrangement is temporary by his word and changes with the models. CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21",
   "since": "2026-12-21",
   "models": {
     "opus": { "name": "Opus 5.6", "id": "claude-opus-5-6", "maker": "Anthropic" },
@@ -23,6 +23,10 @@
     { "seat": "third-auditor", "tr": "Denetim (kritik işte)", "model": "opus", "effort": "xhigh", "audit": true, "note": "a critical piece only, a fresh session; also alone, in the auditor's place, when the auditor's own company wrote the piece" },
     { "seat": "stand-in-auditor", "tr": "Yedek denetçi", "model": "fable", "effort": "high", "agent": "refuter", "note": "when the auditor cannot be reached" },
     { "seat": "designer", "tr": "Tasarım, birinci göz", "model": "opus", "effort": "high", "note": "screens, pages, 3D: both draw apart from one brief, he sees both (dxb-surface). CEO-OK: designs-drawn-by-opus-and-astra-side-by-side-2026-12-21" },
-    { "seat": "second-designer", "tr": "Tasarım, ikinci göz", "model": "astra", "effort": "high", "note": "beside the designer, never shown its drawing" }
+    { "seat": "second-designer", "tr": "Tasarım, ikinci göz", "model": "astra", "effort": "high", "note": "beside the designer, never shown its drawing" },
+    { "seat": "research-hunter", "tr": "Araştırma: kaynakları okuyan", "model": "sonnet", "effort": "medium", "research": true },
+    { "seat": "research-splitter", "tr": "Araştırma: soruyu bölen", "model": "opus", "effort": "medium", "research": true },
+    { "seat": "research-writer", "tr": "Araştırma: cevabı yazan", "model": "opus", "effort": "medium", "research": true },
+    { "seat": "research-checker", "tr": "Araştırma: cevabı sınayan", "model": "sonnet", "effort": "high", "research": true, "note": "another model than the writer" }
   ]
 }

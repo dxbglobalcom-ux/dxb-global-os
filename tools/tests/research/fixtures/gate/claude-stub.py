@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """THE MODEL'S STAND-IN — no model is called (tools/tests/research/completion-gate.test.ts).
 
-THE HUNTER, when launched as one (`--effort low`), plays what FAKE_HUNTER names and leaves with FAKE_RC:
+THE HUNTER, when launched as one (DXB_HUNTER names it), plays what FAKE_HUNTER names and leaves with FAKE_RC:
   exit     leaves at once, reads nothing, and says it is finished — the hunters of 2026-09-26 did
   batch    reads every relevant row through the `batch` lines of its prompt and gives each a verdict
            (the first row a quote through `add`, the rest `verdict none`)
@@ -23,7 +23,7 @@ on (K2c: the gate reads the transcript). `karsi-blind` / `bosluk-blind` link wit
 first fetch a page no claim stands on (the bench's Reddit thread) and then link without a show.
 FAKE_LATE_FETCH=<address>: a hunter, after its reading, fetches that address — a row whose body came after the
 triage, as the x hunter's L1688 and L1692 did on the K2 run.
-THE WRITER, when launched as one (`--effort medium`, K3), keeps its arguments and its stdin beside it and
+THE WRITER, when launched as one (it stands in the folder fleet.sh makes for it, writer*; levels are the roster's), keeps its arguments and its stdin beside it and
 answers with the text of FAKE_ANSWER_FILE in the `claude -p --output-format json` envelope — on the first
 pass (its prompt says there is no claim ledger yet) with FAKE_DRAFT_FILE when that is set. FAKE_WRITER_SLEEP=<s>:
 it sleeps that long before it answers — a writer slower than its clock (fleet.sh --writer-timeout), stopped by it.
@@ -43,9 +43,8 @@ import time
 from pathlib import Path
 
 argv = sys.argv[1:]
-effort = argv[argv.index("--effort") + 1] if "--effort" in argv else ""
 Path("cwd.txt").write_text(os.getcwd() + "\n", encoding="utf-8")
-if effort == "medium":
+if "writer" in Path.cwd().name:
     Path("writer-launch.txt").write_text("\n".join(argv) + "\n", encoding="utf-8")
     stdin = sys.stdin.read()
     Path("writer-stdin.txt").write_text(stdin, encoding="utf-8")

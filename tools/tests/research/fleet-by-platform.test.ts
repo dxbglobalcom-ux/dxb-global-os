@@ -3,7 +3,7 @@
 // WHAT WAS MEASURED. On the answer he rejected on 2026-09-24 the ground had found 294 X addresses
 // and the answer cited none of them (the lead's count, EVIDENCE-B56). The named cause: the hunters
 // owned TOPICS, so X belonged to no one, and nothing asked a hunter to account for what it left
-// unread. His order of 2026-09-26: the hunters are Opus 5.5 at low effort, and what is gathered is
+// unread. His order of 2026-09-26: the hunters are the roster's, and what is gathered is
 // not thrown away — "100 bilgi gelior konuyla iligli adam 2 sini alıp diğerlerini çöze atıor".
 //
 // WHAT IS GUARDED HERE, BY RUNNING IT. The engine is copied to a temporary folder (engine-copy.ts);
@@ -45,6 +45,9 @@ import { chmodSync, copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, r
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { Bench, makeBench } from "./engine-copy.js";
+const ROSTER = JSON.parse(readFileSync(join(import.meta.dirname, "../../../.claude/skills/dxb-team3/seats.json"), "utf8"));
+const seatOf = (name: string): [string, string] => { const s = ROSTER.seats.find((x: { seat: string }) => x.seat === name); return [ROSTER.models[s.model].id, s.effort]; };
+
 
 const FLEET_DIR = join(process.cwd(), ".claude/skills/dxb-research/fleet");
 const FX = join(import.meta.dirname, "fixtures", "fleet");
@@ -119,10 +122,10 @@ describe("the roster — seven hunters, every platform with one owner, on his mo
     expect([...seven].sort()).toEqual([...SEVEN].sort());
   });
 
-  it("launches on claude-opus-5-5 at low effort with a ten-minute clock, and the old rationale is gone", () => {
+  it("launches on the roster's hunter with a ten-minute clock, and the old rationale is gone", () => {
     const fleetSh = readFileSync(join(FLEET_DIR, "fleet.sh"), "utf8");
-    expect(fleetSh).toMatch(/^N=4; MODEL=claude-opus-5-5; TMO=600;/m);
-    expect(fleetSh).toMatch(/claude -p "\$\(cat "\$OUT\/prompt-\$role\.txt"\)" \\\n\s+--model "\$MODEL" --effort low \\/);
+    expect(fleetSh).toMatch(/^N=4; TMO=600;/m);
+    expect(fleetSh).toMatch(/claude -p "\$\(cat "\$OUT\/prompt-\$role\.txt"\)" \\\n\s+--model "\$MODEL" --effort "\$HUNT_EFFORT" \\/);
     expect(fleetSh).not.toMatch(/Sonnet brings/);
     expect(fleetSh).not.toMatch(/Work only your lane/);
   });
@@ -169,11 +172,11 @@ describe("the fleet, run — what each hunter is handed and how it is launched",
     });
   });
 
-  it("launches every hunter on his model at low effort, with its own name in its environment", () => {
+  it("launches every hunter on the roster's model and level, with its own name in its environment", () => {
     for (const role of SEVEN) {
       const argv = readFileSync(join(run7, `work-${role}`, "launch.txt"), "utf8").split("\n");
-      expect(argv[argv.indexOf("--model") + 1], role).toBe("claude-opus-5-5");
-      expect(argv[argv.indexOf("--effort") + 1], role).toBe("low");
+      expect(argv[argv.indexOf("--model") + 1], role).toBe(seatOf("research-hunter")[0]);
+      expect(argv[argv.indexOf("--effort") + 1], role).toBe(seatOf("research-hunter")[1]);
       expect(argv, role).toContain(`DXB_HUNTER=${role}`);
     }
   });
@@ -435,9 +438,9 @@ describe("K3 — his question is split into sub-questions before the ground open
     expect(after(set.split, "--timeout")).toBe("200");
     // two calls of 200 s (an unreadable answer is asked for once more) and a margin of 60
     expect(set.clock.slice(0, 2)).toEqual(["timeout", "460"]);
-    // the defaults are what they were: low effort, 120 s a call, 300 s around both
+    // the defaults: the roster's level, 120 s a call, 300 s around both
     const byDefault = launchOf(join(b.root, "split-launch-default"));
-    expect(after(byDefault.claude, "--effort")).toBe("low");
+    expect(after(byDefault.claude, "--effort")).toBe(seatOf("research-splitter")[1]);
     expect(after(byDefault.split, "--timeout")).toBe("120");
     expect(byDefault.clock.slice(0, 2)).toEqual(["timeout", "300"]);
     // a whole number of at least 1, or the run does not start; and the usage names it
@@ -552,7 +555,7 @@ describe("K3 — the writer's clock is --writer-timeout, a tail that wrote no an
     const r = on({ FAKE_WRITER_SLEEP: "5" }, run, ...ARGS, "--writer-timeout", "1");
     const s = r.stdout;
     expect(r.code, s.slice(-2500)).toBe(1);
-    expect(s).toMatch(/^writer \(taslak\): \d+ satir · \d+ KB -> claude-opus-5-5 · efor medium · zaman siniri 1s$/m);
+    expect(s).toMatch(new RegExp(`^writer \\(taslak\\): \\d+ satir · \\d+ KB -> ${seatOf("research-writer").join(" · efor ")} · zaman siniri 1s$`, "m"));
     expect(s).toMatch(/^!! writer \(taslak\): zaman asimi \(1 s\) — cost \$\? · \d+ s · answer\.draft\.md yazilmadi: /m);
     expect(s).not.toMatch(/CEVAP HAZIR|ONA SOR/);
     // what the field measured stands: the coverage table and the ledger's sums print after the tail fell
@@ -569,15 +572,15 @@ describe("K3 — the writer's clock is --writer-timeout, a tail that wrote no an
     const r = on({}, run, ...ARGS);
     expect(r.code, r.stdout.slice(-2500)).toBe(0);
     for (const [tag, ans] of [["taslak", "answer\\.draft\\.md"], ["son", "answer\\.md"]]) {
-      expect(r.stdout).toMatch(new RegExp(`^writer \\(${tag}\\): \\d+ satir · \\d+ KB -> claude-opus-5-5 · efor medium · zaman siniri 1500s$`, "m"));
+      expect(r.stdout).toMatch(new RegExp(`^writer \\(${tag}\\): \\d+ satir · \\d+ KB -> ${seatOf("research-writer").join(" · efor ")} · zaman siniri 1500s$`, "m"));
       // the stand-in's envelope says duration_ms 1234 and no usage: its second, and `?` for the tokens it does not say
       expect(r.stdout).toMatch(new RegExp(`^writer \\(${tag}\\): cost \\$0\\.42 · \\d+ s -> .*/${ans} · model 1 s · out \\? · `, "m"));
     }
     expect(r.stdout).toContain("CEVAP HAZIR");
     const w = on({}, "--write-only", run, "--writer-timeout", "42", "--no-split", "--no-claim-hunt");
     expect(w.code, w.stdout).toBe(0);
-    expect(w.stdout).toMatch(/^writer \(taslak\): .* -> claude-opus-5-5 · efor medium · zaman siniri 42s$/m);
-    expect(w.stdout).toMatch(/^writer \(son\): .* -> claude-opus-5-5 · efor medium · zaman siniri 42s$/m);
+    expect(w.stdout).toMatch(new RegExp(`^writer \\(taslak\\): .* -> ${seatOf("research-writer").join(" · efor ")} · zaman siniri 42s$`, "m"));
+    expect(w.stdout).toMatch(new RegExp(`^writer \\(son\\): .* -> ${seatOf("research-writer").join(" · efor ")} · zaman siniri 42s$`, "m"));
   }, 60_000);
 
   // K3 STAGE 2 — THE RESEARCH TYPE: the writer is handed the skeleton of the run's type as {{SHAPE}} (fleet/shapes/).
@@ -672,14 +675,14 @@ describe("K3 — the writer's clock is --writer-timeout, a tail that wrote no an
     // it changed nothing: the ledger step (5) wrote stands — no second extract, no check
     expect(w.stdout).toMatch(/^ {3}apply: 0 satır düzeltildi · 0 satır silindi\ndenetçi: cevap değişmedi — yeniden çıkarım ve check atlandı$/m);
     expect(readFileSync(join(run, "audit", "batch-1.left", "auditor-launch.txt"), "utf8").split("\n"))
-      .toEqual(["-p", "--model", "claude-opus-5-5", "--effort", "low", "--tools", "", "--strict-mcp-config", "--output-format", "json", ""]);
+      .toEqual(["-p", "--model", seatOf("research-checker")[0], "--effort", seatOf("research-checker")[1], "--tools", "", "--strict-mcp-config", "--output-format", "json", ""]);
     expect(readFileSync(join(run, "audit", "batch-1.left", "cwd.txt"), "utf8")).toMatch(/\/dxb-hunters\/audit-model\.audit\.\w+\n$/);
     expect(jsonl(join(run, "audit.jsonl")).map((a) => a.reason)).toEqual(Array(4).fill("denetçi taklidi"));
     // low is the default, not a fixed level: the lead sets the auditor's by the question (2026-11-16)
     const m = on({ FAKE_AUDIT: "" }, "--write-only", run, "--no-split", "--no-claim-hunt", "--audit-effort", "high");
     expect(m.code, m.stdout.slice(-2500)).toBe(0);
     expect(readFileSync(join(run, "audit", "batch-1.left", "auditor-launch.txt"), "utf8").split("\n").slice(0, 5))
-      .toEqual(["-p", "--model", "claude-opus-5-5", "--effort", "high"]);
+      .toEqual(["-p", "--model", seatOf("research-checker")[0], "--effort", "high"]);
     // skipped: and the audit an earlier tail left goes with it — the page reads the one beside the answer
     const n = on({}, "--write-only", run, "--no-split", "--no-claim-hunt", "--no-audit");
     expect(n.code, n.stdout.slice(-2500)).toBe(0);

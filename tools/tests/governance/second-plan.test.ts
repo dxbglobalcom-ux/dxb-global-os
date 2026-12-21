@@ -1,4 +1,4 @@
-// THE SECOND PLAN — in a dxb-team2 plan job the lead and a second Opus 5.5 write the same plan independently
+// THE SECOND PLAN — in a dxb-team2 plan job the lead and a second Opus write the same plan independently
 // (CEO 2026-11-09; Fable until then), and Sol audits both blind as "A" and "B" (CEO 2026-10-19). "They did
 // not look at each other" is proven by the tool and its record (Sol's A1-A3 and B3, fixed 2026-10-19): the
 // second writer runs walled off in bwrap with HEAD and the brief only; a watcher on its output's inode makes any read before `reveal` void the job; every step
@@ -10,6 +10,7 @@ import { chmodSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
+const OPUS = JSON.parse(readFileSync(join(import.meta.dirname, "../../../.claude/skills/dxb-team3/seats.json"), "utf8")).models.opus.id;
 
 const TOOL = resolve(__dirname, "../../../tools/scripts/governance/second-plan.sh");
 const SECOND_PLAN = "# Second plan\nTake maximum care with the seam.";
@@ -100,7 +101,7 @@ describe("second-plan.sh", () => {
     const after = (flag: string) => args[args.indexOf(flag) + 1];
     expect(args).toContain("-p");
     expect(args).toContain("--no-session-persistence");
-    expect(after("--model")).toBe("claude-opus-5-5");
+    expect(after("--model")).toBe(OPUS);
     expect(after("--effort")).toBe("max");
     expect(after("--tools")).toBe("Read,Grep,Glob");
     const settings = JSON.parse(after("--settings"));
@@ -118,7 +119,7 @@ describe("second-plan.sh", () => {
     expect(seen).toMatch(/pwd=.*\/work\n/);
     expect(t.log()[0]).toMatch(/ brief sha256=[0-9a-f]{64}$/);
     expect(t.log()[1]).toMatch(/ box HEAD=[0-9a-f]{40}$/);
-    expect(t.log()[2]).toMatch(/ second started model=claude-opus-5-5 effort=max$/);
+    expect(t.log()[2]).toContain(` second started model=${OPUS} effort=max`);
     expect(t.log()[3]).toMatch(/ second ended exit=0 sha256=[0-9a-f]{64}$/);
     expect(existsSync(readFileSync(t.sealed("box.path"), "utf8").trim())).toBe(false); // the box is removed
     expect(t.read("raw.path")).toMatch(/^\/run\/user\/\d+\/dxb-second-plan\.\w+\/second\.raw\n$/); // out of every scanner's way
@@ -142,7 +143,7 @@ describe("second-plan.sh", () => {
     await t.ended();
     const args = readFileSync(join(t.dir, "args"), "utf8").trim().split("\n");
     expect(args[args.indexOf("--effort") + 1]).toBe("high");
-    expect(t.log()[2]).toMatch(/ second started model=claude-opus-5-5 effort=high$/);
+    expect(t.log()[2]).toContain(` second started model=${OPUS} effort=high`);
   });
 
   it("reveal, status and blind still read a job Fable wrote before 2026-11-09 (fable.* in the sealed folder)", async () => {

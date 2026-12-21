@@ -23,7 +23,8 @@ const LAUNCH = env.DXB_SEATS_LAUNCHERS ?? HERE;
 const LEVELS = ["low", "medium", "high", "xhigh", "max"];
 const AUDIT_LEVELS = ["high", "xhigh", "max"]; // what both launchers take
 const SEATS = ["lead", "contract-reader", "test-author", "maker", "step-up-maker", "easy-maker", "reader", "gatherer",
-  "auditor", "second-auditor", "third-auditor", "stand-in-auditor"]; // the seats the door's pages name
+  "auditor", "second-auditor", "third-auditor", "stand-in-auditor",
+  "research-hunter", "research-splitter", "research-writer", "research-checker"]; // the seats the doors' pages and scripts name
 
 class Refused extends Error {}
 const refuse = (why) => { throw new Refused(why); };
@@ -41,6 +42,7 @@ function read() {
     if (!models[s.model]) refuse(`${s.seat}: no model "${s.model}" in the roster`);
     for (const level of [s.effort, s.critical_effort ?? s.effort])
       if (!(s.audit ? AUDIT_LEVELS : LEVELS).includes(level)) refuse(`${s.seat}: "${level}" is not a level it can run at`);
+    if (s.research && models[s.model].maker !== "Anthropic") refuse(`${s.seat}: the research team runs Anthropic models only`);
     if (!s.agent) continue;
     if (agents.has(s.agent)) refuse(`${s.seat}: ${s.agent} already holds another seat`);
     agents.add(s.agent);
@@ -52,6 +54,7 @@ function read() {
     if (models[by[a].model].maker === models[by[b].model].maker) refuse(`${a} and ${b} come from the same company`);
   };
   apart("maker", "auditor"); apart("maker", "test-author"); apart("lead", "contract-reader"); apart("auditor", "third-auditor");
+  if (by["research-writer"].model === by["research-checker"].model) refuse("research-writer and research-checker are the same model");
   return { models, seats, by };
 }
 

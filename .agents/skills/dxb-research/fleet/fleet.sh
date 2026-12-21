@@ -17,8 +17,9 @@
 # `evidence.py add`; a door you could not open is recorded by `evidence.py fetch`, never skipped
 # in silence.
 #
-# THE HUNTERS ARE claude-opus-5-5, EFFORT: LOW — his order, 2026-09-26, in his words:
-#   "opus 5.5 low olanlar olsun avcılar ve kesinlikle geçmişteki hatalar yapılmasın. neredeyse
+# WHO HUNTS, SPLITS, WRITES AND CHECKS is the roster's: .claude/skills/dxb-team3/seats.json (scripts/seats.py; the
+# CEO, 2026-12-21). His order of 2026-09-26 on how they hunt stands:
+#   "kesinlikle geçmişteki hatalar yapılmasın. neredeyse
 #    tüm sosyal medyaya girebiliyoruz toplanan bilgiler çöpe atılmasın hemen. 100 bilgi gelior
 #    konuyla iligli adam 2 sini alıp diğerlerini çöze atıor"
 #
@@ -41,7 +42,7 @@
 #
 # AND AN AUDITOR THAT NEVER SAW THE WRITER READS EVERY CLAIM OF THE ANSWER AGAIN (B56 K3 stage 3, 2026-09-27). Nothing
 # read a final line against the rows it cites: on the K3 stage-1 run 7 counter rows the claim hunters linked to 4
-# claims are named on none of those 4 lines. So scripts/audit.py hands a claude-opus-5-5 at low effort each claim with
+# claims are named on none of those 4 lines. So scripts/audit.py hands the roster's research-checker each claim with
 # only its own rows, answer.md takes what it corrected and removed, and the ledger is extracted again and checked
 # against its record (THE TAIL, step (6)); the page says what was corrected and what was removed.
 #
@@ -89,12 +90,15 @@ case "${1:-}" in --*|"") ;; *) OUT="$1"; shift ;; esac
 # THE NUMBERS BELOW ARE DEFAULTS, NOT CEILINGS (2026-11-16): a hunter's clock (600 s), its rounds (3), the claims
 # hunted (20), the crowd's threads (40), the writer's clock — each has its flag, and the lead sets it by the question:
 # a market study is not a price check.
-N=4; MODEL=claude-opus-5-5; TMO=600; ROLES=""; DERT=""
+read -r MODEL HUNT_EFFORT < <(python3 -B "$(dirname "${BASH_SOURCE[0]}")/../scripts/seats.py" research-hunter)
+read -r WRITER_MODEL WRITER_EFFORT < <(python3 -B "$(dirname "${BASH_SOURCE[0]}")/../scripts/seats.py" research-writer)
+[ -n "${HUNT_EFFORT:-}" ] && [ -n "${WRITER_EFFORT:-}" ] || { echo "!! DUR: kadro listesi okunamadi (dxb-team3/seats.json)" >&2; exit 2; }
+N=4; TMO=600; ROLES=""; DERT=""
 ROUNDS=3; FETCH_LIMIT=2000; FETCH_WORKERS=6; ALLOW_TMP=0; WRITE=1; WRITE_ONLY=""
 CLAIM_ROUNDS=2; CLAIM_TMO=600; CLAIM_CAP=20; CLAIM_HUNT=1; CROWD_CAP=40; SPLIT=1; WRITER_TMO=1500; AUDIT=1; SHAPE=""; SHAPE_GIVEN=0
 FORCE_MEMORY=0
 # The lead's, by the question (2026-11-16): the splitter's and the auditor's level and how many sub-questions a
-# question holds. Empty = the script's own default (low · low · 3-6) — defaults, not fixed levels or a fixed count.
+# question holds. Empty = the roster's level and 3-6 — defaults, not fixed levels or a fixed count.
 SPLIT_EFFORT=""; AUDIT_EFFORT=""; SUBQ=""
 # The splitter's clock for one call, in seconds (split.py --timeout, whose own default this is): a call at a higher
 # --split-effort is slower, and one that runs out of time leaves ONE sub-question, the DERT itself.
@@ -208,10 +212,10 @@ else
   fi
 fi
 
-# ── THE WRITER — AN OPUS TURNS THE ROWS INTO answer.md ──────────────────────────────────────────────
+# ── THE WRITER TURNS THE ROWS INTO answer.md ──────────────────────────────────────────────
 # Measured on the deep run of 2026-09-26: the hunters kept 128 quotes, the ledger held 554 bodies, and
 # the answer the session wrote from them used 4 X posts of 130. So the fleet's last step is a writer of
-# its own — claude-opus-5-5 at medium effort, with NO tools — handed the question, every hunter's HÜKÜM
+# its own — the roster's research-writer, with NO tools — handed the question, every hunter's HÜKÜM
 # line, the ledger's own status table and the rows the ledger ADMITS, under the recipe's rules
 # (fleet/writer-prompt.md). WHICH ROWS (B56 K2): `evidence.py writer-rows` prints them — a hunter's quote,
 # or an address a hunter judged evidence, never a row judged "kanıt değil" (12 of the K1 answer's 150
@@ -326,9 +330,9 @@ PY
     return 1
   fi
   wd="$(away_dir "writer$sfx")" || { echo "!! $tag: disaridaki klasoru acilamadi — ${ans##*/} yazilmadi."; return 1; }
-  echo "$tag: $size -> claude-opus-5-5 · efor medium · zaman siniri ${WRITER_TMO}s"
+  echo "$tag: $size -> $WRITER_MODEL · efor $WRITER_EFFORT · zaman siniri ${WRITER_TMO}s"
   s=$(date +%s)
-  env -C "$wd" timeout "$WRITER_TMO" claude -p --model claude-opus-5-5 --effort medium --tools "" --strict-mcp-config \
+  env -C "$wd" timeout "$WRITER_TMO" claude -p --model "$WRITER_MODEL" --effort "$WRITER_EFFORT" --tools "" --strict-mcp-config \
       --output-format json < "$filled" > "$OUT/writer$sfx.json" 2> "$OUT/writer$sfx.err"
   wrc=$?
   secs=$(( $(date +%s) - s ))
@@ -377,7 +381,7 @@ PY
 # ── HIS QUESTION, SPLIT BEFORE THE GROUND OPENS (B56 K3 stage 1) ────────────────────────────────────────────
 # The K2 answer stood in sections of the writer's own choosing: nothing on the page said which part of his
 # question a section answered, and a part no row spoke to was simply not there. So scripts/split.py names the
-# sub-questions his DERT holds (3-6 by default; the lead's --sub-questions) — one claude-opus-5-5 call at low effort (the default; --split-effort) on a clock of 120 s (the default; --split-timeout), no tools, standing outside the
+# sub-questions his DERT holds (3-6 by default; the lead's --sub-questions) — one call of the roster's research-splitter (its level the default; --split-effort) on a clock of 120 s (the default; --split-timeout), no tools, standing outside the
 # repository as every role does — writes <run>/subquestions.json and appends the ALT SORULAR block to
 # question.txt, which every role is handed as it stands: the hunters through $QUESTION (read after this step),
 # the writer and the claim hunters through {{QUESTION}}. The writer gives each sub-question its own section, a
@@ -556,7 +560,7 @@ PICK="${p2# }"
 echo "kosu    : $OUT"
 echo "sorgular: ${#QUERIES[@]}  ->  $(printf '%s | ' "${QUERIES[@]}")"
 echo "avcilar : $PICK"
-echo "beyin   : $MODEL · efor: low   zaman asimi ${TMO}s · tamamlama kapisi: en fazla $ROUNDS tur"
+echo "beyin   : $MODEL · efor: $HUNT_EFFORT   zaman asimi ${TMO}s · tamamlama kapisi: en fazla $ROUNDS tur"
 split_question
 # the hunters are handed question.txt as the split left it: the ALT SORULAR block is in it
 QUESTION="$(cat "$QFILE")"
@@ -988,7 +992,7 @@ hunt_round() {
     export CLAUDE_ENV_FILE="$HUNTER_ENV"     # the shim first on every Bash call of the hunter
     export DXB_HUNTER="$role"                # whose row it is: the ledger's `hunter` field
     timeout "$TMO" "${JAIL[@]}" claude -p "$(cat "$OUT/prompt-$role.txt")" \
-        --model "$MODEL" --effort low \
+        --model "$MODEL" --effort "$HUNT_EFFORT" \
         --permission-mode bypassPermissions \
         --allowed-tools $HUNTER_ALLOW \
         --disallowed-tools $HUNTER_DENY \
@@ -1033,7 +1037,7 @@ HUNTER_DENY="Write Edit MultiEdit NotebookEdit Task TaskOutput TaskStop TaskCrea
 #       onto the final answer's claims                                          log `claims: … carried j`
 #       (no draft ledger — its extract failed — and the final one is written without links, said in a line)
 #   (6) THE AUDITOR         -> audit.py run: every claim of answer.md read against its own rows by a
-#       claude-opus-5-5 at low effort that never saw the writer              log `denetçi: …`
+#       the roster's research-checker, which never saw the writer              log `denetçi: …`
 #       · audit.py apply: answer.md takes what it corrected and removed, audit.jsonl the ids after the removals
 #       · step (5) once more · audit.py check: the new ledger stands on the record — both skipped when apply
 #         changed no line; --no-audit skips this step
@@ -1177,7 +1181,7 @@ PY
 # (3) ONE CLAIM ROLE, ROUND BY ROUND: $1 the role (roles.tsv), $2 the kind it works (counter|gap). Its list
 # is `claims.py list --todo <kind> --cap <--claim-cap> --candidates 5`, which records the sending; a list with
 # nothing on it launches nobody. The role is launched by hunt_round — the jail, the allow and deny lists, the
-# model, `--effort low` and the folder outside the repository of a hunter — on a clock of its own
+# model, the level and the folder outside the repository of a hunter — on a clock of its own
 # (--claim-timeout), for at most --claim-rounds rounds. THE GATE asks `claims.py status --format json`:
 # nothing owed on its kind, nothing held back by the cap and exit 0 → accepted; else relaunch with the resume
 # line, or time-up (rounds or 0.8 of the clock); a status that cannot be read is `unmeasured` and never
@@ -1309,7 +1313,7 @@ claim_unread_lines() {
 }
 
 # (6) THE AUDITOR (B56 K3 stage 3) — scripts/audit.py; its files are <run>/audit/: each batch's prompt and answer, and
-# what run, apply and check printed. `run` hands a claude-opus-5-5 at low effort that never saw the writer every claim
+# what run, apply and check printed. `run` hands the roster's research-checker, which never saw the writer, every claim
 # of answer.md with only the rows it cites, 12 to a call, 4 calls at once, and prints its `denetçi:` line — its cost
 # is there, beside the writer's; `apply` rewrites answer.md with the auditor's own line for a claim it corrected and
 # without the line of one it removed (never the verdict), and writes audit.jsonl again with the ids claims.py gives

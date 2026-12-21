@@ -30,6 +30,9 @@ import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSy
 import { dirname, join } from "node:path";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { Bench, makeBench } from "./engine-copy.js";
+const ROSTER = JSON.parse(readFileSync(join(import.meta.dirname, "../../../.claude/skills/dxb-team3/seats.json"), "utf8"));
+const seatOf = (name: string): [string, string] => { const s = ROSTER.seats.find((x: { seat: string }) => x.seat === name); return [ROSTER.models[s.model].id, s.effort]; };
+
 
 const FX = join(import.meta.dirname, "fixtures", "gate");
 const Q = "astra 6 vs fable 5.1";
@@ -44,6 +47,7 @@ beforeAll(() => {
   engine = join(repo, ".claude/skills/dxb-research");
   mkdirSync(dirname(engine), { recursive: true });
   renameSync(b.engine, engine);
+  renameSync(join(b.root, "dxb-team3"), join(dirname(engine), "dxb-team3"));
   for (const [stub, into] of [["evidence-stub.py", "evidence.py"], ["triage-stub.py", "triage.py"], ["render-stub.py", "render.py"],
     ["kapsama-stub.py", "kapsama.py"], ["claims-stub.py", "claims.py"]]) {
     copyFileSync(join(FX, stub), join(engine, "scripts", into));
@@ -193,7 +197,7 @@ describe("what a hunter declares changes no count", () => {
 });
 
 describe("the writer step — an Opus turns the rows into answer.md", () => {
-  it("--write-only hands a tool-less Opus at medium effort the question, the verdicts, the status and the rows", () => {
+  it("--write-only hands the tool-less writer of the roster the question, the verdicts, the status and the rows", () => {
     const done = hunt("gate-write", "batch");
     expect(existsSync(join(done.run, "answer.md")), done.out.slice(-1500)).toBe(false);
     const r = fleet(["--write-only", done.run]);
@@ -205,7 +209,7 @@ describe("the writer step — an Opus turns the rows into answer.md", () => {
     expect(answer).not.toMatch(/https?:/);
     // what the writer left in its own folder comes back under <run>/writer
     expect(readFileSync(join(done.run, "writer", "writer-launch.txt"), "utf8").split("\n")).toEqual(
-      ["-p", "--model", "claude-opus-5-5", "--effort", "medium", "--tools", "", "--strict-mcp-config", "--output-format", "json", ""]);
+      ["-p", "--model", seatOf("research-writer")[0], "--effort", seatOf("research-writer")[1], "--tools", "", "--strict-mcp-config", "--output-format", "json", ""]);
     const prompt = readFileSync(join(done.run, "writer", "writer-stdin.txt"), "utf8");
     expect(prompt).toContain(`SORGULAR (zemin bunlarla acildi):\n  - ${Q}`);
     // K3: the split's block reaches the writer through {{QUESTION}} — here the fallback's one sub-question

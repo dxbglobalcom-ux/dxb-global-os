@@ -21,7 +21,7 @@ S="/home/dxb/DxB Global OS/.claude/skills/dxb-research"; export PATH="$S/bin:$PA
 ## The run
 
 - **The fleet** — seven hunters,
-  one per platform group, Opus 5.5 · low (his word, 2026-09-26), each reading EVERY address of its
+  one per platform group, on the model and level of the roster's `research-hunter` (`dxb-team3/seats.json`), each reading EVERY address of its
   platforms and accounting for the unread:
   `bash "$S/fleet/fleet.sh" <outdir> --q "<3-6 words>" [--q "<another phrasing>"] [--dert <his-words.txt>] [--writer-timeout S] [--no-split] [--shape karsilastirma|pazar|profil|karar] [--no-audit]`.
   Its numbers are defaults you set by the question — a hunter's clock `--timeout` (600 s), `--rounds` (3),
@@ -94,12 +94,12 @@ python3 "$S/scripts/kapsama.py" <outdir> --answer <outdir>/answer.md        # th
 - Is the engine working today? `R="$S/scripts"; bash "$R/probe.sh"` — one line per channel, the closed ones named.
 
 ## The answer — like Perplexity, in the CEO's shape
-On the deep road the fleet's writer step writes `<outdir>/answer.md` — Opus 5.5 · medium (measured ≥ high, 2026-09-27), from the rows the
+On the deep road the fleet's writer step writes `<outdir>/answer.md` — the roster's `research-writer`, from the rows the
 hunters left (on by default; `--no-write` skips it, `--write-only <outdir>` runs it alone). Before the field, `scripts/split.py` cuts his question
 into its sub-questions (`ALT SORULAR` in question.txt; each a `## S1 — ` section with its own counts; `--no-split`) and names the
 research type — karşılaştırma · pazar levhası · profil · karar — whose skeleton (`fleet/shapes/<type>.md`) the writer fills as `## Şekil — …`
 first under the numbers, the page saying `rapor tipi: … · kaynak: model | CEO | kural`; his one word `--shape <type>` overrides it; after the final answer,
-`scripts/audit.py` — an Opus that never saw the writer — reads every claim against its rows, inline, corrects or removes it (the page lists
+`scripts/audit.py` — the roster's `research-checker`, another model that never saw the writer — reads every claim against its rows, inline, corrects or removes it (the page lists
 both; `!! DENETLENMEYEN İDDİA` + exit 1 when a claim went unread; `--no-audit`). The page's shape:
 - The first 1–2 sentences ARE the answer. Then the number that carries it (count, share, denominator).
   Then what would change it and whether that was looked at. Contradictions left standing are named.

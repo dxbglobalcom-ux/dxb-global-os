@@ -18,7 +18,8 @@ Which model and level sits in a seat is in [`seats.json`](seats.json) alone <!--
 | **Finder** | a one-shot `scout` or `Explore` | a wide search whose text would swell the lead's context | writes; is resumed (its cache dies at 5 min) |
 | **Auditor**, second, third | `seats.mjs open auditor <job> <brief>`; what the auditor's own company wrote goes to `open third-auditor` instead; on a critical piece `open auditor … --critical`, `open second-auditor …` and `open third-auditor …` at once <!-- CEO-OK: auditors-by-who-wrote-and-three-at-once-on-the-very-critical-2026-12-15 --> | one blind pass over the job's commits (§4): the tests against the contract's list of cases first, then the code | writes; audits the same thing twice; sees the lead's reasoning or another auditor's findings |
 
-`design-eye` is not a seat of this door.
+`design-eye` is not a seat of this door. Reading, gathering and easy work move with the quota, the lead choosing: the roster's
+model, or Astra at `medium` or `high` through Codex <!-- CEO-OK: opus-5-5-out-everywhere-and-one-working-order-2026-12-21 -->.
 
 **The code and its judges come from different companies** <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 -->: the tests of
 the maker's code and its audit are another company's, and so is the reader of the lead's contract; `seats.mjs` refuses a roster
