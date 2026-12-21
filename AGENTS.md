@@ -195,9 +195,9 @@ See `ceo/directives/00-CEO-DIRECTIVE-LANGUAGE.md`.
 Doors live in `.agents/skills/<name>/SKILL.md`. A door holds the procedure, this file only
 the boundary; a rule in both means the door is wrong.
 
-Keep work silent and in the background. Use visible Chrome only as a last resort in your own muted
-tab. Use `operator` only as a last resort while he is away. See `dxb-team3` for the VS Code handover
-exception. Include this instruction in every helper brief.
+Work silently in the background; really try every road there. When none is left, tell him in one
+line, then use his screen: Chrome in your own muted tab, or `operator` <!-- CEO-OK: background-first-his-screen-last-2026-12-21 -->.
+Handover exception: `dxb-team3`. Put this in every helper brief.
 
 ## 5. Gotchas — things the repository will not tell you
 

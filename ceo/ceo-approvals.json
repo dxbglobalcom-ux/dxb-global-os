@@ -5134,5 +5134,21 @@
     "conditions": "Dictation; read as 'o da, onunla ilgili ne söylediysen uygun', his answer to 'Uygun mu?' on this proposal. The reading was told to him. After the links, no extra money.",
     "source": "Claude Code session 5cb4abfc-59cc-489f-9774-4ba67970accc (Opus 5.6), 2026-12-21, dictated.",
     "where": "board/rows/B43.md, leg 2026-12-07, A04"
+  },
+  "background-first-his-screen-last-2026-12-21": {
+    "date": "2026-12-21",
+    "what": "The rule on his screen is loosened, as a standing rule for every session: work is done in the background and every background road is really tried; when a thing can only be done in front, the session tells him it has to use his screen and does it. It replaces 'nothing comes in front of him while he works' and 'the operator only when he is not at the computer' of 2026-12-07.",
+    "verbatim": "Ya önüme bir şey gelmemesi şöyle, o da yani mümkün olduğunca dedim hani tamam, arkada yapılacak işler arkada yapılsın ama yok illa önde yapılacak bir iş çıkarsa önde yapılsın yani. … Ekranınızı şu an kullanmak durumundayım derseniz arka planda mutlaka kolaya kaçmadan bakın, çok önemli. Yani arka planda yapılsın. || Tamam, evet diyorum.",
+    "conditions": "The second sentence is his answer to two questions put together: whether to build the fourth guard, and whether to write this as a standing rule for all sessions. No video plays aloud; the hand-over's own tab stays as it was.",
+    "source": "Claude Code session 10f23902-8488-4547-b370-01912bece7a9 (Opus 5.6), 2026-12-21, dictated.",
+    "where": "~/.claude/CLAUDE.md; .claude/CLAUDE.md §4"
+  },
+  "fourth-guard-uncommitted-work-is-not-destroyed-2026-12-21": {
+    "date": "2026-12-21",
+    "what": "A fourth guard is built beside the three of 2026-12-19: a command that would destroy work not yet committed, in the tree several sessions share, is stopped before it runs.",
+    "verbatim": "Tamam, evet diyorum.",
+    "conditions": "His answer to 'Dördüncü kilidi kurayım mı?'. The rule behind a guard is thought through at xhigh first (his condition of 2026-12-19). Nothing here is accepted work.",
+    "source": "Claude Code session 10f23902-8488-4547-b370-01912bece7a9 (Opus 5.6), 2026-12-21, dictated.",
+    "where": "work/jobs/20261221-dorduncu-kilit/CONTRACT.md; board/rows/B41.md"
   }
 }
