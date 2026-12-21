@@ -17,7 +17,8 @@ Holds §6 of the door (`SKILL.md`).
   defect the author found and fixed itself is not listed; the proof stays in the work until he asks.
 - **After an audit he is told what the auditor found** <!-- CEO-OK: audit-findings-told-to-him-plainly-in-both-clients-2026-12-21 -->, in both clients:
   how many findings, and for each one that blocked or was fixed, one plain sentence in his language saying what
-  it was, what it would have meant for him, and what is being done; what stood is said in a line.
+  it was, what it would have meant for him, and what is being done; what stood is said in a line. A short summary,
+  never a long account (his word the same evening).
 - **The stage table opens the report**: `SKILL.md` §1.
 - **His words** are written once, in `ceo/ceo-approvals.json`, and only where a record
   must rest on his order or approval (LAW B) — never copied into commits, doors or STATE.
