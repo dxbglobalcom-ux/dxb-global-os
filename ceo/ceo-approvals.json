@@ -5190,5 +5190,13 @@
     "conditions": "Dictation, answering the lead's proposal to film goods on a table. It fixes the form of this income. No account, spending or start date is approved.",
     "source": "Claude Code session 174cef83-bdc7-4a9a-b15e-896747019f44 (Opus 5.6), 2026-12-22, dictated.",
     "where": "work/jobs/20261221-omer-jan/OMER.md"
+  },
+  "own-client-finding-system-in-the-sales-office-2026-12-22": {
+    "date": "2026-12-22",
+    "what": "The holding builds its own system for finding clients and writing to them, clearly better than Sellbird, which he takes as version 1. The parts others charge for (the ready business lists) are studied by reverse engineering and built by the holding. The sales office (B83, H7) carries it: its marketing and selling skills write the letters and speak with the client. Letters go from an address apart from the main ones, perhaps one for each office, so that the holding's main addresses are never harmed.",
+    "verbatim": "sizin daha mükemmel bir sistem oluşturmanızı bekliyorum. Çok daha iyi. Daha upgrade edilmiş. … bu version sizin yapacağınız version 4 olması lazım. … bugün işletme için 37 cent, onu nasıl yapıyorlar, yani o sistemi sizin kendinizin bizim kurmamız lazım … sistemlerini rea ile çözüp yapabiliriz yani. Tersine mühendislikle. … Asıl DxB şeyleri tabii ki zarar görmesin. … her ofis için belki bir tane. … satış ve karşılama ofisini falan, yani burası tamamıyla pazarlama, satış skill'leriyle her şey yazılmalı, müşteriyle konuşmalı.",
+    "conditions": "Dictation, answering the lead's proposal that the sales office find clients, write the first letter and run ten clinics dry. It sets the direction. No letter, account, domain, spending or start date is approved. The plan comes to him.",
+    "session": "Opus 5.6 session c978cb7e, 2026-12-22 about 00:45.",
+    "where": "board/rows/B83.md, H7; board/rows/B84.md, leg 2026-12-07"
   }
 }
