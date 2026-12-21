@@ -19,6 +19,7 @@ JOB_REPORT = "work/jobs/20260101-sample-job/REPORT.md"
 OZET = "work/Codex/2026-12-01 - Örnek çalışma özeti/Özet.md"
 TAKI = "work/Codex/2026-12-20 - TakiGPT OS review/Summary.md"
 NEWER_JOB = "work/jobs/20260301-newer-job/REPORT.md"
+RECENT_JOB = "work/jobs/20261205-recent-job/REPORT.md"  # like TAKI, new enough for the reader's first read
 NAMED = (("question", "Where is the review of TakiGPT?"), ("question", "TakiGPT incelemesi nerede?"),
          ("proposal", "Use the review of TakiGPT."), ("proposal", "TakiGPT OS incelemesini kullanalım."))
 
@@ -26,6 +27,18 @@ NAMED = (("question", "Where is the review of TakiGPT?"), ("question", "TakiGPT 
 Fixture = type("Fixture", (unittest.TestCase,), {
     name: member for name, member in vars(cases.ConstructionRecall).items()
     if not name.startswith(("test_", "__"))})
+
+
+def timing_out_on(path):
+    """A blob read that times out whenever `path` is among the blobs asked for."""
+    read = memory._read
+
+    def failing(root, files, names):
+        if path in names:
+            raise subprocess.TimeoutExpired("git", .35)
+        return read(root, files, names)
+
+    return patch.object(memory, "_read", failing)
 
 
 class JobReports(Fixture):
@@ -68,14 +81,7 @@ class JobReports(Fixture):
     def test_failed_report_read_keeps_other_groups_and_warns(self):
         self.reason = "unavailable: offline"
         self.commit_reports({CODEX_SUMMARY: "# Review\n\nThe Obsidian lantern dashboard PRIVATE_SUMMARY.\n"})
-        read = memory._read
-
-        def failing(root, files, names):
-            if CODEX_SUMMARY in names:
-                raise subprocess.TimeoutExpired("git", .35)
-            return read(root, files, names)
-
-        with patch.object(memory, "_read", failing):
+        with timing_out_on(CODEX_SUMMARY):
             result = self.ask(question="obsidian lantern dashboard", proposal="granite dispatch queue")
         question, proposal = result["question"], result["proposal"]
         self.assertFalse(any(p.startswith(CODEX_SUMMARY) for p in question["sources"]))
@@ -154,6 +160,54 @@ class JobReports(Fixture):
                     self.assertEqual(path + ":3" in part["sources"], path in kept, (path, part))
                     self.assertRegex(" ".join(part["warnings"]), "incomplete in job reports")
                 self.assertEqual(construction._snapshot.cache_info().currsize, 1)  # a cut is no retry
+
+    def recent_reports(self):
+        """Commit two reports the reader's first read takes; the answer the board and they give together."""
+        self.matches = {"copper": address("B42", self.lines)}
+        self.commit_reports({TAKI: "# Review\n\nCopper telescope inventory reviewed PRIVATE_SUMMARY.\n",
+                             RECENT_JOB: "# Report\n\nCopper telescope inventory counted PRIVATE_REPORT.\n"})
+        whole = self.ask(question="copper telescope inventory")["question"]
+        self.assertEqual(whole["owners"], ["B42"])
+        self.assertEqual(whole["sources"][-2:], [TAKI + ":3", RECENT_JOB + ":3"])
+        self.assertIn(ROW + ":1", whole["sources"][:-2])
+        self.assertEqual(whole["warnings"], [])
+        construction._snapshot.cache_clear()
+        return whole
+
+    def lost_blob(self, path):
+        """Take the committed blob of `path` out of the object store until the context ends."""
+        oid = memory._git(self.root, "rev-parse", "HEAD:" + path).strip().decode()
+        stored = self.root / ".git/objects" / oid[:2] / oid[2:]
+        held = stored.rename(stored.with_name("held"))
+        self.addCleanup(lambda: held.exists() and held.rename(stored))
+        return held, stored
+
+    def test_report_failure_in_the_first_read_leaves_the_canonical_answer(self):
+        whole = self.recent_reports()
+        with timing_out_on(TAKI):
+            part = self.ask(question="copper telescope inventory")["question"]
+        self.assertEqual(part, {"owners": ["B42"], "sources": whole["sources"][:-2],
+                                "warnings": ["Git read timed out. Search incomplete in job reports"]})
+        self.assertEqual(self.ask(question="copper telescope inventory")["question"], whole)
+
+    def test_missing_report_object_leaves_the_canonical_answer(self):
+        whole = self.recent_reports()
+        held, stored = self.lost_blob(RECENT_JOB)
+        part = self.ask(question="copper telescope inventory")["question"]
+        self.assertEqual(part, {"owners": ["B42"], "sources": whole["sources"][:-2],
+                                "warnings": ["Committed records unavailable. Search incomplete in job reports"]})
+        held.rename(stored)
+        self.assertEqual(self.ask(question="copper telescope inventory")["question"], whole)
+
+    def test_canonical_read_failure_still_searches_nothing(self):
+        self.recent_reports()
+        with timing_out_on(BOARD):
+            part = self.ask(question="copper telescope inventory")["question"]
+        self.assertEqual(part, {"owners": [], "sources": [], "warnings": ["Git read timed out. Not searched."]})
+        self.lost_blob(BOARD)
+        part = self.ask(question="copper telescope inventory")["question"]
+        self.assertEqual(part, {"owners": [], "sources": [],
+                                "warnings": ["Committed records unavailable. Not searched."]})
 
 
 if __name__ == "__main__":

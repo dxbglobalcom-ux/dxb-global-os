@@ -41,8 +41,9 @@ def _git(root, *args, data=b""):
     ).stdout
 
 
-def _records(root):
+def _records(root, notes=True):
     # Use object IDs from a single tree, even if a concurrent commit advances HEAD.
+    # notes=False leaves work/ to a caller that reads it apart: no note is read, no lost blob there raises.
     listing = _git(root, "ls-tree", "-rzl", "HEAD", "--", BOARD, WISHES, LEDGER, CORE,
                    "ceo/directives/", ".claude/skills/dxb-team3/", "board/rows/", "work/Codex/", "work/jobs/")
     files, titles = {}, {}
@@ -52,6 +53,8 @@ def _records(root):
         meta, name = entry.split(b"\t", 1)
         path = name.decode("utf-8", "surrogateescape")
         oid, size = meta.split()[-2:]
+        if not notes and path.startswith("work/") and not size.isdigit():
+            size = b"0"  # Git lists a lost blob with the size BAD; its own later read reports it
         if path == LEDGER and int(size) <= 2_000_000:
             files[path] = oid
             continue
@@ -69,7 +72,8 @@ def _records(root):
     summaries = sorted(filter(SUMMARY.fullmatch, titles), reverse=True)[:32]
     jobs = sorted((p for p in titles if p.startswith("work/jobs/")), reverse=True)[:32]
     rules = [p for p in files if DIRECTIVE.fullmatch(p) or WORKFLOW.fullmatch(p)]
-    names = [p for p in (BOARD, WISHES, LEDGER, CORE, MASTER, *FOUNDATION, *rules[:32], *summaries, *jobs) if p in files]
+    recent = [*summaries, *jobs] if notes else []
+    names = [p for p in (BOARD, WISHES, LEDGER, CORE, MASTER, *FOUNDATION, *rules[:32], *recent) if p in files]
     return files, titles, _read(root, files, names)
 
 

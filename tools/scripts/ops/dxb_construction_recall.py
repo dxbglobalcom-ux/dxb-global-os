@@ -171,7 +171,8 @@ def _code_files(root, revision):
 
 @lru_cache(maxsize=1)
 def _snapshot(root, revision):
-    records = memory._records(root)
+    # Only the canonical records may leave nothing searched: the reports are read in their own batch below.
+    records = memory._records(root, notes=False)
     files, _, texts = records
     if memory._git(root, "rev-parse", "HEAD").strip() != revision:
         raise ValueError("HEAD moved")
