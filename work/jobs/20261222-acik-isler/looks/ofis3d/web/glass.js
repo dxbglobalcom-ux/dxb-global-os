@@ -23,7 +23,7 @@ const FRAG = `precision highp float;varying vec3 lp,wp,ln;${NOISE}${BOX}${SEEN}
 uniform sampler2D ink,back,depthMap;uniform mat4 modelMatrix;uniform vec2 half_,mouse,res;uniform vec3 deep,light;uniform float t,seed,show,wake,hot,open_,dim,blur,mirrorPass,clear_,k_,gone;
 float zOf(float d){float n=.04,f=1500.;return n*f/(f-d*(f-n));}
 float veil(vec2 q,float ph){ // folds of lit silk: a bright crest, light falling away above it, fine threads along it
- float s=0.;for(int i=0;i<5;i++){float f=float(i)/4.;float y=-1.02+.42*f+(.60+.20*f)*pow(max(q.x*.5+.5,0.),2.1)+(.13+.10*f)*sin(q.x*1.55+t*.17+f*3.7+ph)+.05*sin(q.x*3.3-t*.13+f*6.1+ph*2.),d=q.y-y,w=.30+.70*pow(.5+.5*sin(q.x*1.5-t*.10+f*5.3+ph*1.3),1.5);
+ float s=0.;for(int i=0;i<5;i++){float f=float(i)/4.;float y=-1.02+.42*f+(.60+.20*f)*pow(max(q.x*.5+.5,0.),2.1)+(.13+.10*f)*sin(q.x*1.55+t*.17+f*3.7+ph)+.05*sin(q.x*3.3-t*.13+f*6.1+ph*2.),d=q.y-y,w=.30+.70*pow(max(.5+.5*sin(q.x*1.5-t*.10+f*5.3+ph*1.3),0.),1.5);
   s+=w*(.55*.010/(abs(d)+.010)+(d>0.?.34*exp(-d*(3.4+2.2*f)):.34*exp(d*22.)));}
  for(int i=0;i<12;i++){float f=float(i)/11.;
   float y=-.98+.55*f+.62*pow(max(q.x*.5+.5,0.),2.2)*(1.+.35*f)+(.16+.16*f)*sin(q.x*1.7+t*.16+f*2.1+ph)+.07*sin(q.x*3.7-t*.12+f*4.3+ph*2.);
@@ -52,7 +52,7 @@ void main(){
  c+=light*exp(-(half_.y+p.y)*7./k_)*.13*(1.+.15*sin(t*1.1+seed));
  // the rim: two bright lines with colour between them, brighter above, and the room itself in the bevel
  float up=.5+.5*dot(nn,normalize(vec2(-.35,1.))),l1=exp(-pow((d+.006*k_)/(.0042*k_),2.)),l2=exp(-pow((d+.040*k_)/(.0050*k_),2.));
- vec3 rl=inroom(wp,reflect(-V,B));vec3 E=min(seenAt(rl,mix(1.,3.,1.-lip)),vec3(6.));float F=.04+.96*pow(1.-max(dot(V,B),0.),5.);
+ vec3 rl=inroom(wp,reflect(-V,B));vec3 E=min(seenAt(rl,mix(1.,3.,1.-lip)),vec3(6.));float F=.04+.96*pow(1.-clamp(dot(V,B),0.,1.),5.);
  c+=E*(F+lip*lip*.42);c+=(mix(light,vec3(1.,.97,.92),.45)*(l1*(.34+.95*up)+l2*(.05+.16*up)))*(1.+.8*hot+lamp*3.);c+=light*lip*lip*(.13+.3*hot);
  if(abs(ln.z)<.5){c+=light*.26+mix(light,vec3(1.),.4)*.18;}
  if(face&&ln.z>.5){vec4 tx=texture2D(ink,q0*.5+.5,blur*6.5);float a=tx.a*(1.-blur*.45);c=c*(1.-a)+pow(max(tx.rgb/max(tx.a,.004),0.),vec3(2.2))*a*.95;}

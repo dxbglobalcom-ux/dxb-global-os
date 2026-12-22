@@ -80,7 +80,7 @@ export async function makeRoom(shared) {
     fragmentShader: `precision highp float;varying vec3 w;${CITY}
      float wave(vec2 p){return vn(p*2.6+t*.25)+.5*vn(p*6.1-t*.32)+.25*vn(p*13.+t*.4);}
      void main(){float r=length(w.xz);vec3 V=normalize(cameraPosition-w);float far=length(cameraPosition-w);vec2 e=vec2(.02,0.);float h=wave(w.xz);vec3 n=normalize(vec3((h-wave(w.xz+e.xy))*.55,1.,(h-wave(w.xz+e.yx))*.55));n=normalize(mix(n,vec3(0.,1.,0.),smoothstep(3.,11.,far)*.86));
-      vec3 d=reflect(-V,n);d.y=abs(d.y)+.004;float F=.03+.97*pow(1.-max(dot(V,n),0.),5.);vec3 c=mix(vec3(.004,.012,.020),city(normalize(d)),clamp(F*1.25,0.,1.));
+      vec3 d=reflect(-V,n);d.y=abs(d.y)+.004;float F=.03+.97*pow(1.-clamp(dot(V,n),0.,1.),5.);vec3 c=mix(vec3(.004,.012,.020),city(normalize(d)),clamp(F*1.25,0.,1.));
       c+=vec3(1.,.62,.32)*(exp(-(r-9.1)*9.)*.55+exp(-(11.36-r)*16.)*.30);
       float edge=smoothstep(11.36,11.37,r);c=mix(c,vec3(.10,.075,.055)*(.5+.5*vn(w.xz*30.)),edge);gl_FragColor=vec4(c,1.);}`,
   }));
@@ -88,7 +88,7 @@ export async function makeRoom(shared) {
   /* the panes: what the room throws back on the glass at night */
   const panes = new THREE.Mesh(new THREE.CylinderGeometry(8.985, 8.985, 5.3, 144, 1, true), new THREE.ShaderMaterial({ side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { ...shared, env: shared.env },
     vertexShader: 'varying vec3 w;void main(){vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}',
-    fragmentShader: `precision highp float;varying vec3 w;${SEEN}void main(){vec3 V=normalize(cameraPosition-w),n=normalize(vec3(-w.x,0.,-w.z));float F=.035+.965*pow(1.-max(dot(V,n),0.),5.);vec3 c=seenAt(inroom(w,reflect(-V,n)),0.);gl_FragColor=vec4(min(c,vec3(2.5))*F*.34,1.);}`,
+    fragmentShader: `precision highp float;varying vec3 w;${SEEN}void main(){vec3 V=normalize(cameraPosition-w),n=normalize(vec3(-w.x,0.,-w.z));float F=.035+.965*pow(1.-clamp(dot(V,n),0.,1.),5.);vec3 c=seenAt(inroom(w,reflect(-V,n)),0.);gl_FragColor=vec4(min(c,vec3(2.5))*F*.34,1.);}`,
   }));
   panes.position.y = 2.7;
   return { room, floor, pool, panes };

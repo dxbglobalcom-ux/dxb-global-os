@@ -151,7 +151,8 @@ function size() {
   shared.back.value = back.texture; shared.depthMap.value = main.depthTexture; shared.res.value.set(W, HH); post.size(W, HH); if (started) arrange(); stir();
 }
 addEventListener('resize', size); size();
-copy = pass('uniform sampler2D s;void main(){gl_FragColor=vec4(texture2D(s,q).rgb,1.);}', { s: { value: null } });
+// a point that is not a number is dropped here: in the small blurred copy the cards look through, one such point grows into a black block
+copy = pass('uniform sampler2D s;void main(){vec3 c=texture2D(s,q).rgb;gl_FragColor=vec4(any(isnan(c))||any(isinf(c))?vec3(0.):c,1.);}', { s: { value: null } });
 const flipM = new THREE.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1), look = new THREE.Vector3();
 function draw() {
   // the room upside down, for the floor
