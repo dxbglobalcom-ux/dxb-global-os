@@ -21,7 +21,7 @@ Maker: Opus 5.6, xhigh, one hand from picture to page. Brief: [OFIS-BRIEF.md](..
 
 ## Not yet
 - **Black bars across the cards (he saw them 04:18): mended 2026-12-22, 16:00.** Cause: the glass wall's reflection, `pow(1.-max(dot(V,n),0.),5.)` in `room.js`. Seen square on, the dot product rounds to just over 1, the base falls below zero and the point is not a number; from the middle of the room that is the whole horizon line. The small blurred copy the cards look through spread each such point into a block. Proof: `src/flicker.mjs` drawn as his window draws (`gl-egl`) gave up to 4797 black points in a frame; with that one formula clamped, 0 in 24 frames. The same formula is clamped in the pool and the card, and the blurred copy now drops a bad point. The hidden browser had missed it because it drew through Vulkan. `src/tour.mjs` looks at the whole office in motion: 288 frames, 0 black. Not yet seen in his own window.
-- The jobs are the fixed trial copy, the eight files are invented, "Bu işi konuşalım" only answers with a sentence, a finished job and a moved pane are forgotten when the page closes. The server, the record and the VS Code part are written but not tied to it.
+- This folder is the trial. The living office grew out of it and stands in `tools/scripts/open-jobs/page/office/` ([DUBAI.md](../../DUBAI.md), last section).
 - Not measured on a weaker machine.
 
 ## Sources and licences

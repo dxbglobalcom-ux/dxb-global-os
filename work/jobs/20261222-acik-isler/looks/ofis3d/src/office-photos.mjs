@@ -1,0 +1,10 @@
+// Photographs his own office as it is this moment, moving, at his window's size, drawn as his window draws. It clicks nothing that writes. node office-photos.mjs <folder>
+import { createRequire } from 'node:module';
+const pw = createRequire('/home/dxb/.local/share/dxb/wa-export-20261221/bob-trial/three/')('playwright-core'), out = process.argv[2]; setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 75000);
+const b = await pw.chromium.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--use-angle=gl-egl', '--ignore-gpu-blocklist', '--enable-gpu'] }), p = await b.newPage({ viewport: { width: 3440, height: 1342 } }), bad = []; p.on('pageerror', (e) => bad.push(e.message));
+const cdp = await p.context().newCDPSession(p), q = async (x) => (await cdp.send('Runtime.evaluate', { expression: x, returnByValue: true })).result.value, wait = (ms) => p.waitForTimeout(ms), snap = (n) => p.screenshot({ path: `${out}/${n}.jpg`, type: 'jpeg', quality: 86 });
+await p.goto('http://127.0.0.1:8197/?quick'); for (let i = 0; i < 150 && !(await q('!!window.__o')); i++) await wait(100); await wait(2800); await snap('01-bugun');
+await q("__o.me.toYaw=.35"); await wait(220); await snap('02-donerken'); for (const [i, k] of ['gelir', 'studyo', 'linkler', 'temel', 'duzen', 'bilgisayar'].entries()) { await q(`__o.go('${k}')`); await wait(2300); await snap(`0${i + 3}-${k}`); }
+await q("__o.go('gelir')"); await wait(1500); await q("__o.call('web-studio-earning-plan')"); await wait(500); await snap('09-gelirken'); await wait(1500); await snap('10-geldi'); await q('__o.sendBack()'); await q("__o.go('masa')"); await wait(3000); await snap('11-masaustu');
+await q("__o.call(__o.cards.find(c=>c.station==='masa').job.id)"); await wait(1900); await snap('12-dosya'); await q('__o.sendBack()'); await q('__o.home()'); await q('__o.me.toYaw=0'); await wait(1500); await q('__o.toGlass()'); await wait(900); await snap('13-yururken'); await wait(2200); await snap('14-camda');
+console.log('frames a second', await q('__o.fps()'), 'errors', bad.length, bad.slice(0, 3)); await b.close(); process.exit(0);

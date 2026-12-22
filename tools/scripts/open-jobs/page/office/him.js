@@ -22,7 +22,8 @@ export function toGlass() {
   let az = (Math.round((me.toYaw / rad - 20) / 20) * 20 + 20) * rad; if (Math.abs(turn(az - Math.PI)) < 30 * rad) az = me.toYaw = 128 * rad * Math.sign(turn(az));
   home(); me.toX = Math.sin(az) * 7.3; me.toZ = -Math.cos(az) * 7.3; me.toPitch = -.02; step(0, 0);
 }
-export function sit() { now.seated = true; me.toX = 0; me.toZ = 6.62; me.toY = 1.22; face(0, -.27); }
+export const DESK_LOOK = -.24;
+export function sit() { now.seated = true; me.toX = 0; me.toZ = 6.62; me.toY = 1.22; face(0, DESK_LOOK); }
 
 /** The camera of this moment: his eyes, with a breath in them. */
 export function aim(cam, dt) {

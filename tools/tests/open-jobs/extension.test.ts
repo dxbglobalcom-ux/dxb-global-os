@@ -2,6 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import Module, { createRequire } from "node:module";
 import { chmodSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { take } from "./support/editor";
 import { a, b, load, mode, temp } from "./support/fixtures";
 
 // The extension itself against a made-up VS Code: cases 64, 74, 77 and 78. No window, no terminal, no session.
@@ -96,4 +97,12 @@ it("78. its button opens his office", async () => {
   activate();
   disposables.find((d) => d.act).act();
   await vi.waitFor(() => expect(existsSync(trace)).toBe(true));
+});
+it("84. a window without the asked talk leaves the request to the window that has it", async () => {
+  activate();
+  const pending = ask({ kind: "front", pid: process.pid });
+  await new Promise((done) => setTimeout(done, 500));
+  const other = await take(dirs.state);
+  other.answer({ ok: true, result: "front" });
+  expect(await pending).toEqual({ ok: true, result: "front" });
 });

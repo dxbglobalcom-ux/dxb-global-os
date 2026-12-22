@@ -55,7 +55,8 @@ export const TEXT = {
 
   office: {
     all: "Bütün işler", add: "Yeni iş", toGlass: "Cama yürü", back: "Geri çekil",
-    count: (n) => (n ? `${n} yarım kalan iş` : "Yarım kalan iş yok"),
+    count: (n) => (n ? `${n} yarım\nkalan iş` : "Yarım kalan\niş yok"), // written in the sky, in two lines
+    page: (name, from, to, all) => `${name} · ${from === to ? from : `${from}–${to}`} / ${all}`,
     leftOver: (n) => (n ? `${n} iş kaldı` : "Hepsi bitti"),
     nth: (n) => `Bugünün ${n}. işi`,
     turn: { soz: "Sözünüzü bekliyor", bak: "Gözünüzü bekliyor", biz: "Sıra bizde", sira: "Sırasını bekliyor" },
@@ -69,13 +70,15 @@ export const TEXT = {
     unpicked: (title) => `Bugünün işlerinden çıktı: ${title}`,
     seen: (time) => `Son bakış ${time}`,
     elsewhere: "Ofisiniz yeni bir pencerede açıldı. Bu pencereyi kapatabilirsiniz.",
+    notYet: "Ofisin sunucusu henüz cevap vermiyor. Cevap verince ofis kendiliğinden açılır.",
+    noDesktop: "Masaüstünüz şu anda okunamıyor.",
     noRoom: "Ofis açılamadı, odanın dosyaları yerinde değil. Bir konuşmada \"ofis açılmıyor\" demeniz yeter.",
   },
 
   today: { title: "Bugün" },
   add: { hint: "Aklınıza gelen işi buraya söyleyin", button: "Ekle" },
   tabs: { done: "Bitenler", desktop: "Masaüstüm" },
-  emptyTab: { done: "Henüz biten iş yok. Bir işe \"Bitti\" deyince burada durur." },
+  emptyTab: { done: "Henüz biten iş yok. Bir işe \"Bitti\" deyince burada durur.", desktop: "Masaüstünüz boş." },
 
   job: {
     pickButton: "Bugüne al", unpickButton: "Bugünden çıkar", talk: "Bu işi konuşalım", back: "Açık konuşmaya dön", done: "Bitti", reopen: "Geri getir",
@@ -121,6 +124,7 @@ export const TEXT = {
     "not-trashed": "Bu çöpe atılamadı, yerinde duruyor.",
     "not-restored": "Geri alınamadı. Aynı adla yeni bir şey gelmiş olabilir; çöp kutunuzda duruyor.",
     forbidden: "Bu ekran eskimiş. Sayfayı yenileyin.",
-    unreachable: "Ekranın sunucusu cevap vermiyor. Hiçbir şey değişmedi.",
+    changed: "Bu dosya az önce değişti, çöpe atılmadı. Kart yenilendi; bakıp bir daha deneyin.",
+    unreachable: "Ofisin sunucusu cevap vermedi. İşlemin olup olmadığı bağlantı gelince burada görünür.",
   },
 };

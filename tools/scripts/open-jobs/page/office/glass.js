@@ -40,7 +40,7 @@ void main(){
  vec3 T=normalize(mat3(modelMatrix)*vec3(nn,0.)),B=normalize(N+T*lip*lip*.55);
  vec3 c;float frost=mix(0.,1.,blur);
  if(mirrorPass<.5){vec3 vn_=(viewMatrix*vec4(B-V*dot(B,V)*.0,0.)).xyz;vec2 off=(viewMatrix*vec4(T,0.)).xy*lip*lip*.055+vn_.xy*.004;float lod=mix(mix(2.6,3.4,open_)*(1.-clear_),5.2,frost)*(1.-bevel*.8);
-  c=vec3(textureLod(back,suv-off,lod).r,textureLod(back,suv-off*1.13,lod).g,textureLod(back,suv-off*1.26,lod).b);}
+  c=vec3(textureLod(back,suv-off,lod).r,textureLod(back,suv-off*1.07,lod).g,textureLod(back,suv-off*1.14,lod).b);}
  else c=seenAt(inroom(wp,-V),3.)*.8;
  vec3 lv=vec3(dot(V,normalize(modelMatrix[0].xyz)),dot(V,normalize(modelMatrix[1].xyz)),max(dot(V,normalize(modelMatrix[2].xyz)),.25));
  vec2 q0=p/half_,q1=(p-lv.xy/lv.z*.05)/half_,q2=(p-lv.xy/lv.z*.16)/half_;
@@ -52,8 +52,9 @@ void main(){
  vec2 md=p-mouse;float lamp=exp(-dot(md,md)*3.2/(k_*k_))*hot;c+=(light*.42+vec3(1.,.95,.88)*.10)*lamp*(.4+silk*2.2);
  c+=light*exp(-(half_.y+p.y)*7./k_)*.13*(1.+.15*sin(t*1.1+seed));
  // the rim: two bright lines with colour between them, brighter above, and the room itself in the bevel
- float up=.5+.5*dot(nn,normalize(vec2(-.35,1.))),l1=exp(-pow((d+.006*k_)/(.0042*k_),2.)),l2=exp(-pow((d+.040*k_)/(.0050*k_),2.));
- vec3 rl=inroom(wp,reflect(-V,B));vec3 E=min(seenAt(rl,mix(1.,3.,1.-lip)),vec3(6.));float F=.04+.96*pow(1.-clamp(dot(V,B),0.,1.),5.);
+ float up=.5+.5*dot(nn,normalize(vec2(-.35,1.))),fw=fwidth(d)*.8,w1=max(.0042*k_,fw),w2=max(.0050*k_,fw),l1=exp(-pow((d+.006*k_)/w1,2.))*.0042*k_/w1,l2=exp(-pow((d+.040*k_)/w2,2.))*.0050*k_/w2; // a line thinner than a point of the screen is spread, or it breaks into dashes
+
+ vec3 rl=inroom(wp,reflect(-V,B));vec3 E=min(seenAt(rl,mix(6.5,1.,smoothstep(0.,.5,lip))),vec3(6.));float F=.04+.96*pow(1.-clamp(dot(V,B),0.,1.),5.);
  c+=E*(F+lip*lip*.42);c+=(mix(light,vec3(1.,.97,.92),.45)*(l1*(.34+.95*up)+l2*(.05+.16*up)))*(1.+.8*hot+lamp*3.);c+=light*lip*lip*(.13+.3*hot);
  if(abs(ln.z)<.5){c+=light*.26+mix(light,vec3(1.),.4)*.18;}
  if(face&&ln.z>.5){vec4 tx=texture2D(ink,q0*.5+.5,blur*6.5);float a=tx.a*(1.-blur*.45);c=c*(1.-a)+pow(max(tx.rgb/max(tx.a,.004),0.),vec3(2.2))*a*.95;}
@@ -84,7 +85,7 @@ export class Card {
   /** Writes it anew, as it stands in its place or, with `deeds` (its buttons: [act, words, isFirst]), as it came to him. */
   draw(deeds = null) {
     const { job, canvas, w, h } = this, kind = KIND[job.a], isFile = job.a === 'masa', x = canvas.getContext('2d');
-    const px = deeds ? (isFile ? 1500 : 1080) : isFile ? 1300 : this.big ? 760 : 640; canvas.width = Math.round(w * px); canvas.height = Math.round(h * px);
+    const px = deeds ? (isFile ? 1500 : 1080) : isFile ? 2200 : this.big ? 760 : 640; canvas.width = Math.round(w * px); canvas.height = Math.round(h * px);
     this.buttons = deeds ? writeOpen(x, { job, kind, order: this.order, deeds }) : isFile ? writeFile(x, { job, kind }) : writeResting(x, { job, kind, order: this.order, big: this.big });
     this.ink.dispose(); this.ink.needsUpdate = true; this.fresh = false;
   }

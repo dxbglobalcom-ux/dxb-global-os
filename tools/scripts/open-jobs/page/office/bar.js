@@ -2,23 +2,24 @@
 import { KIND } from './glass.js';
 import { atGlass } from './him.js';
 import { $, now } from './now.js';
-import { STATIONS, facing, finished, listOf, pagesOf } from './places.js';
+import { STATIONS, facing, finished, listOf, pageOf, pagesOf } from './places.js';
 import { TEXT, hour } from './strings.mjs';
 
 const { office } = TEXT; let current = 'bugun', all = false;
 const el = (tag, props = {}, ...inside) => { const e = Object.assign(document.createElement(tag), props); e.append(...inside); return e; };
-const place = (k, name, count) => { const b = el('button', { className: k === current ? 'on' : '' }, name); b.dataset.k = k; if (count != null) b.append(el('b', { textContent: count })); return b; };
+const here = () => !atGlass() && (current !== 'masa' || now.seated); // on the way or at the glass he is at none of them
+const place = (k, name, count) => { const b = el('button', { className: k === current && here() ? 'on' : '' }, name); b.dataset.k = k; if (count != null) b.append(el('b', { textContent: count })); return b; };
 
 export function names(to = current) {
-  current = to; const kind = KIND[current] && current !== 'masa', every = place('hepsi', kind ? KIND[current].name : office.all); every.className = kind ? 'on' : ''; every.ariaExpanded = String(all);
+  current = to; const kind = KIND[current] && current !== 'masa', every = place('hepsi', office.all); every.className = kind && here() ? 'on' : ''; every.ariaExpanded = String(all);
   $('#nav').replaceChildren(place('bugun', TEXT.today.title), every, place('bitti', TEXT.tabs.done), place('masa', TEXT.tabs.desktop), el('i'), place('yuru', atGlass() ? office.back : office.toGlass), place('yeni', office.add));
   const kinds = Object.keys(KIND).filter((k) => k !== 'masa' && (k !== 'diger' || listOf(k).length)); $('#kinds').hidden = !all; $('#kinds').replaceChildren(...kinds.map((k) => place(k, KIND[k].name, listOf(k).length))); pager();
 }
 export const fold = () => { if (all) { all = false; names(); } };
 let shown = '';
 export function pager() {
-  const f = facing(), n = f ? pagesOf(f).length : 0, mark = `${f}${n}${all}${f && STATIONS[f].page}`; if (mark === shown) return; shown = mark;
-  $('#pager').hidden = n < 2 || all; if (n > 1) $('#pager span').textContent = `${STATIONS[f].page + 1} / ${n}`;
+  const f = facing(), n = f ? pagesOf(f).length : 0, p = n > 1 && pageOf(f), words = p ? office.page(KIND[p.kind]?.name ?? { bugun: TEXT.today.title, bitti: TEXT.tabs.done }[p.kind], p.from, p.to, p.all) : '', mark = `${words}${all}`; if (mark === shown) return; shown = mark;
+  $('#pager').hidden = n < 2 || all; $('#pager span').textContent = words;
 }
 /** `go(place)`: he wants to be there; `walk()`; `turnPage(place, step)`; `add(text)` gives whether it was taken. */
 export function listenBar({ go, walk, turnPage, add }) {
@@ -40,4 +41,4 @@ export function say(words, { undo, stay } = {}) {
 const hush = () => { if (stays) return say(stays, { stay: true }); $('#say').className = ''; };
 export function unsay() { if (stays) { stays = ''; hush(); } }
 export const lookedAt = (when) => { $('#seen').textContent = office.seen(hour(when)); };
-export const isEmpty = (name) => name === 'bitti' && !finished().length;
+export const isEmpty = (name) => (name === 'bitti' || name === 'masa') && !(name === 'bitti' ? finished() : pagesOf(name)).length;

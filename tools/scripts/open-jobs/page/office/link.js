@@ -14,9 +14,10 @@ export async function ask(path, body) {
 }
 export const change = (body) => ask('change', body);
 
-/** Calls `take(state)` with every new state, and `lost(since)` once when nothing is heard any more. */
+/** Calls `take(state)` with every new state, and `lost(since)` once when nothing is heard any more, or not yet (null). Gives the way to hang up. */
 export function listen(take, lost) {
   const line = new EventSource(`/api/stream?key=${KEY}`); let heard = null, isLost = false;
   line.onmessage = (e) => { const state = JSON.parse(e.data); heard = state.lookedAt; isLost = false; take(state); };
-  line.onerror = () => { if (heard && !isLost) { isLost = true; lost(heard); } };
+  line.onerror = () => { if (!isLost) { isLost = true; lost(heard); } };
+  return () => line.close();
 }

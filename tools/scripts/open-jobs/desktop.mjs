@@ -120,9 +120,11 @@ export class Desktop {
     return this.#works("systemd-run", [...OUTSIDE, "gio", item.kind === "program" ? "launch" : "open", this.#pathOf(name)]);
   }
 
-  async trash(name) {
+  /** `at`: the time on the thing he saw; another one that took its name meanwhile is not thrown away in its place. */
+  async trash(name, at) {
     const item = this.#here(name);
     if (!item) return null;
+    if (at !== undefined && at !== item.at) return "changed";
     const before = await this.#inTrash(name);
     if (!before || !(await this.#works("gio", ["trash", this.#pathOf(name)]))) return false;
     this.#trashed.set(name, { title: item.title, before });

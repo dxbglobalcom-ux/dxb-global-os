@@ -8,7 +8,8 @@ const SMALLER = .94;
 /** The text in lines no wider than `width`, broken at a space, or after a dash or an underscore of a file's name. */
 function wrap(x, text, width) {
   const out = []; let line = '';
-  for (const piece of String(text).split(/(?<=[\s\-_])/)) { if (line && x.measureText((line + piece).trimEnd()).width > width) { out.push(line.trimEnd()); line = piece; } else line += piece; }
+  const whole = String(text).split(/(?<=[\s\-_])/), pieces = whole.flatMap((p) => (p.length > 24 && x.measureText(p).width > width ? p.match(/.{1,12}/gsu) : [p])); // an endless word is broken too
+  for (const piece of pieces) { if (line && x.measureText((line + piece).trimEnd()).width > width) { out.push(line.trimEnd()); line = piece; } else line += piece; }
   return [...out, line.trimEnd()].filter(Boolean);
 }
 const fits = (x, lines, width) => lines.every((l) => x.measureText(l).width <= width);
@@ -63,7 +64,7 @@ export function writeOpen(x, { job, kind, order, deeds }) {
     parts = [[set(x, job.n, TITLE(px), '#fff', px * 1.03, room, -.018 * px), 0], [set(x, job.left, WORDS(small), '#ffffffeb', small * 1.44, wide), 0]];
     if (job.next) parts.push([set(x, TEXT.job.next, WORDS(small * .81, 500), tint, small * 1.33, wide), 22 * u * k], [set(x, job.next, WORDS(small, 500), '#fff', small * 1.44, wide), 0]);
     const high = m + 124 * u - 26 * u * k + parts.reduce((sum, [p, gap]) => sum + p.high + gap, 0);
-    if ((parts.every(([p]) => p.fit) && parts[0][0].lines.length <= 2 && high < top) || k < .3) break;
+    if ((parts.every(([p]) => p.fit) && (parts[0][0].lines.length <= 2 || k < .7) && high < top) || k < .3) break;
   }
   let y = m + 124 * u; parts.forEach(([p, gap], i) => { y = p.write(m, y + gap); if (!i) y -= 26 * u; });
 

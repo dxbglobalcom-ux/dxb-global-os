@@ -89,7 +89,7 @@ export async function makeRoom(shared) {
   /* the panes: what the room throws back on the glass at night */
   const panes = new THREE.Mesh(new THREE.CylinderGeometry(8.985, 8.985, 5.3, 144, 1, true), new THREE.ShaderMaterial({ side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { ...shared, env: shared.env },
     vertexShader: 'varying vec3 w;void main(){vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}',
-    fragmentShader: `precision highp float;varying vec3 w;${SEEN}void main(){vec3 V=normalize(cameraPosition-w),n=normalize(vec3(-w.x,0.,-w.z));float F=.035+.965*pow(1.-clamp(dot(V,n),0.,1.),5.);vec3 c=seenAt(inroom(w,reflect(-V,n)),0.);gl_FragColor=vec4(min(c,vec3(2.5))*F*.34,1.);}`,
+    fragmentShader: `precision highp float;varying vec3 w;uniform float atPane;${SEEN}void main(){vec3 V=normalize(cameraPosition-w),n=normalize(vec3(-w.x,0.,-w.z));float F=.035+.965*pow(1.-clamp(dot(V,n),0.,1.),5.);vec3 c=seenAt(inroom(w,reflect(-V,n)),0.);gl_FragColor=vec4(min(c,vec3(2.5))*F*.34*(1.-atPane*.9),1.);}`,
   }));
   panes.position.y = 2.7;
   return { room, floor, pool, panes };

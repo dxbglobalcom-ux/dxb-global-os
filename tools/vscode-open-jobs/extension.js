@@ -20,6 +20,7 @@ const LOOK = 1000; // milliseconds between two looks, should the kernel's word a
 const STANDS = 1200; // a terminal that is still there after this has really started
 const SEEN = 7000; // and its session is looked for this long; the server waits 10 seconds for an answer
 const STEP = 250;
+const OWNER_FIRST = 900; // shorter than the server waits for a request to be taken
 const TEXT = {
   name: "Ofisim",
   hint: "Ofisinizi aç",
@@ -68,10 +69,9 @@ const ACTS = {
     return stands() ? { ok: true, result: "starting" } : { ok: false, reason: "failed" };
   },
   async front({ pid }) {
-    const { terminals } = vscode.window;
-    const index = terminalOf(pid, await Promise.all(terminals.map((t) => t.processId)), parentOf);
-    if (index === -1) return { ok: false, reason: "elsewhere" };
-    terminals[index].show();
+    const terminal = await terminalWith(pid);
+    if (!terminal) return { ok: false, reason: "elsewhere" };
+    terminal.show();
     return { ok: true, result: "front" };
   },
   async show({ path: file }) {
@@ -83,7 +83,27 @@ const ACTS = {
   },
 };
 
+const terminalWith = async (pid) => {
+  const { terminals } = vscode.window;
+  return terminals[terminalOf(pid, await Promise.all(terminals.map((t) => t.processId)), parentOf)];
+};
+
+/** Two windows may hold the repository: the one without the asked talk lets the other take the request first. */
+async function letTheOwnerTake(file) {
+  try {
+    const { kind, pid } = JSON.parse(fs.readFileSync(file, "utf8"));
+    if (kind === "front" && !(await terminalWith(pid))) await pause(OWNER_FIRST);
+  } catch {
+    // Taken meanwhile, or not a request: what follows sees it.
+  }
+}
+
+const inHand = new Set();
 async function answer(name, requests, answers) {
+  if (inHand.has(name)) return;
+  inHand.add(name);
+  await letTheOwnerTake(path.join(requests, name));
+  inHand.delete(name);
   const taken = path.join(requests, name.replace(/\.json$/, ".taken"));
   try {
     fs.renameSync(path.join(requests, name), taken);

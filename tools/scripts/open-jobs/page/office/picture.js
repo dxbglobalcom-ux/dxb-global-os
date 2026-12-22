@@ -8,7 +8,7 @@ export const canvas = $('#gl'), gl = new THREE.WebGLRenderer({ canvas, antialias
 gl.outputColorSpace = THREE.LinearSRGBColorSpace; gl.autoClear = false; gl.info.autoReset = false;
 export const cam = new THREE.PerspectiveCamera(50, 1, .04, 1500), world = new THREE.Scene(), glass = new THREE.Scene(); const twin = new THREE.PerspectiveCamera();
 const v = (x) => ({ value: x });
-export const shared = { t: v(0), pano: v(null), mist: v(null), env: v(null), back: v(null), depthMap: v(null), res: v(new THREE.Vector2()), mirrorPass: v(0) };
+export const shared = { t: v(0), pano: v(null), mist: v(null), env: v(null), back: v(null), depthMap: v(null), res: v(new THREE.Vector2()), mirrorPass: v(0), atPane: v(0) }; // atPane: how near he stands to the glass, where the room's image in it gives way to the city
 
 const post = makePost(shared); let place, sky, spill, main, comp, mirror, back;
 export function furnish(room, outside) { place = room; sky = outside; spill = place.floor.material.uniforms; world.add(sky.group, place.room, place.floor, place.pool, place.panes); }

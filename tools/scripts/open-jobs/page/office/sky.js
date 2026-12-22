@@ -15,13 +15,13 @@ const dots = (n, colours) => {
 const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const ease = (x) => x * x * x * (x * (x * 6 - 15) + 10);
 
-// Words turned into evenly spread points, in degrees from their middle.
+// Words turned into evenly spread points, in degrees from their middle; a line break makes a second line.
 function written(text, n, high) {
-  const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }); x.font = '500 120px S'; c.width = Math.ceil(x.measureText(text).width) + 40; c.height = 190; x.font = '500 120px S'; x.fillText(text, 20, 130);
+  const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }); x.font = '500 120px S'; const lines = text.split('\n'); c.width = Math.ceil(Math.max(...lines.map((l) => x.measureText(l).width))) + 40; c.height = 40 + 150 * lines.length; x.font = '500 120px S'; x.textAlign = 'center'; lines.forEach((l, i) => x.fillText(l, c.width / 2, 130 + 150 * i));
   const d = x.getImageData(0, 0, c.width, c.height).data, inside = (u, v) => d[(Math.round(v) * c.width + Math.round(u)) * 4 + 3] > 128;
   let step = 11, pts = [];
-  for (; step > 2.5; step -= .2) { pts = []; for (let r = 0, v = 4; v < 186; v += step * .866, r++) for (let u = (r % 2) * step / 2 + 4; u < c.width - 4; u += step) if (inside(u, v)) pts.push([u, v]); if (pts.length >= n * .92) break; }
-  return Array.from({ length: n }, (_, i) => { const p = pts[i % pts.length], far = i >= pts.length; return far ? null : [(p[0] - c.width / 2) * high / 120, (95 - p[1]) * high / 120]; });
+  for (; step > 2.5; step -= .2) { pts = []; for (let r = 0, v = 4; v < c.height - 4; v += step * .866, r++) for (let u = (r % 2) * step / 2 + 4; u < c.width - 4; u += step) if (inside(u, v)) pts.push([u, v]); if (pts.length >= n * .92) break; }
+  return Array.from({ length: n }, (_, i) => { const p = pts[i % pts.length], far = i >= pts.length; return far ? null : [(p[0] - c.width / 2) * high / 120, (c.height / 2 - p[1]) * high / 120]; });
 }
 function sphere(n, size, lift) { return Array.from({ length: n }, (_, i) => { const y = 1 - 2 * (i + .5) / n, r = Math.sqrt(1 - y * y), a = i * 2.39996; return { ball: [r * Math.cos(a), y, r * Math.sin(a)], size, lift }; }); }
 
@@ -32,7 +32,7 @@ export function makeSky(shared) {
   dome.renderOrder = -10; group.add(dome);
 
   const N = 1300, drones = dots(N, colours), pos = drones.geometry.attributes.position, col = drones.geometry.attributes.c;
-  const A = 7.6, E = 14.4; // where they fly: over the sea, to the right of the Burj
+  const A = 0; let E = 15.4; // where they fly: in the middle pane, right of the Burj; the bars of the glass stand 10 degrees to each side
   const v = new THREE.Vector3();
   // What they draw: a word, a turning globe, a tick. `tell` puts something new in the air at once; the round goes on after it.
   const words = (x, high) => written(x, N, high), tick = () => { const p = []; for (let i = 0; i < N; i++) { const f = i / N, w = (hash(i) - .5) * .62; p.push(f < .32 ? [-2.6 + f / .32 * 1.7 + w * .7, .1 - f / .32 * 1.7 + w * .7] : [-.9 + (f - .32) / .68 * 3.9 + w * .7, -1.6 + (f - .32) / .68 * 4.1 - w * .7]); } return p; };
@@ -42,7 +42,7 @@ export function makeSky(shared) {
     if (p.ball) { const a = t * .35, [x, y, z] = p.ball; return [(x * Math.cos(a) + z * Math.sin(a)) * p.size, y * p.size * .92, .45 + .55 * (z * Math.cos(a) - x * Math.sin(a))]; }
     return [p[0], p[1], 1];
   };
-  const refill = () => { round = [[words(`${TEXT.greeting(new Date().getHours())} ${TEXT.ceo}`, 2.7), 12], [words(TEXT.office.count(count), 2.9), 14], [sphere(N, 3.4, 0), 6], [words('DxB Global', 3.8), 22], [sphere(N, 3.0, 0), 6]]; };
+  const refill = () => { round = [[words(`${TEXT.greeting(new Date().getHours())}\n${TEXT.ceo}`, 2.6), 12], [words(TEXT.office.count(count), 2.8), 14], [sphere(N, 3.4, 0), 6], [words('DxB Global', 3.2), 22], [sphere(N, 3.0, 0), 6]]; };
   const change = (shape, stay, t) => { from = now ?? shape; now = shape; since = t; until = t + stay + move; };
   let done = -99;
   function fly(t, dim) {
@@ -82,5 +82,5 @@ export function makeSky(shared) {
     }
     fp.needsUpdate = fc.needsUpdate = true;
   };
-  return { group, drones, counts(n) { count = n; refill(); }, celebrate(t, az, left) { done = t; burst.az = az; count = left; refill(); round.splice(1, 1); turn_ = 0; change(tick(), 5.5, t); round.unshift([words(TEXT.office.leftOver(left), 3.2), 11]); turn_ = -1; setTimeout(() => { refill(); }, 24000); }, step(t, px, dim = 1) { colours.px.value = px; fly(t, dim); blink(t); burst(t); } };
+  return { group, drones, counts(n) { count = n; refill(); }, celebrate(t, az, left) { done = t; burst.az = az; count = left; refill(); round.splice(1, 1); turn_ = 0; change(tick(), 5.5, t); round.unshift([words(TEXT.office.leftOver(left), 3.2), 11]); turn_ = -1; setTimeout(() => { refill(); }, 24000); }, step(t, px, dim = 1, high = 15.4) { E = high; colours.px.value = px; fly(t, dim); blink(t); burst(t); } };
 }

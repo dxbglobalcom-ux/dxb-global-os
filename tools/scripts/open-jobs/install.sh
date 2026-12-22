@@ -29,7 +29,7 @@ DOOR
 }
 door > "${DOOR}"
 chmod u+x "${DOOR}"
-gio set "${DOOR}" metadata::trusted true
+gio set "${DOOR}" metadata::trusted true || echo "the icon asks once whether it may be started: right click, Allow Launching" >&2
 { door; echo "X-GNOME-Autostart-Delay=6"; } > "${AUTOSTART}"
 
 mkdir -p "${UNIT_DIR}"

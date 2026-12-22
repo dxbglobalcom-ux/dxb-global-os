@@ -203,3 +203,16 @@ it("70. a failing act writes no name into the log or a file of ours, and without
   expect((await http.get()).desktop).toBeNull();
   await http.post("desktop", act("open", "very private.pdf"), 404);
 });
+it("83. another thing that took the name meanwhile is not thrown away in place of the one he saw", async () => {
+  put("page.html");
+  await boot();
+  const seen = (await http.get()).desktop.items[0].at;
+  put("page.html", "another", 90);
+  expect(await http.post("desktop", { ...act("trash", "page.html"), at: seen })).toEqual({ ok: false, reason: "changed" });
+  expect(runs).toEqual([]);
+  const now = (await http.get()).desktop.items[0].at;
+  expect(now).not.toBe(seen);
+  await http.post("desktop", { ...act("trash", "page.html"), at: now });
+  expect(runs.length).toBeGreaterThan(0);
+  await http.post("desktop", { ...act("open", "page.html"), at: now }, 400);
+});

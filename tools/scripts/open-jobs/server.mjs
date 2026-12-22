@@ -174,7 +174,7 @@ export async function startServer(options = {}) {
   const starting = new Map();
 
   async function start(job) {
-    const begun = { session: randomUUID(), at: Date.now(), tied: false };
+    const begun = { session: randomUUID(), at: Date.now(), tied: false, asked: true }; // VS Code may first have to open
     starting.set(job.id, begun);
     let answer = null;
     try {
@@ -182,6 +182,7 @@ export async function startServer(options = {}) {
       const seat = model ?? await leadModel(repository);
       answer = await askAwake({ kind: "start", session: begun.session, name: job.title, ...seat, prompt: firstPrompt({ job: job.id, talkFile }) });
     } finally {
+      Object.assign(begun, { at: Date.now(), asked: false });
       if (!answer?.ok) starting.delete(job.id);
     }
     if (answer.ok && answer.result !== "starting") tie(job.id, begun);
@@ -217,16 +218,16 @@ export async function startServer(options = {}) {
     const talks = job.talks.filter((id) => looking.open.has(id));
     if (talks.length && !body.fresh) return front(lastTalked(talks).id);
     const begun = starting.get(job.id);
-    if (begun && !body.fresh && !looking.open.has(begun.session) && Date.now() - begun.at < START_TAKES) return { ok: false, reason: "starting", session: begun.session };
+    if (begun && !body.fresh && !looking.open.has(begun.session) && (begun.asked || Date.now() - begun.at < START_TAKES)) return { ok: false, reason: "starting", session: begun.session };
     return start(job);
   }
 
   async function desktopAct(body) {
     const no = { open: "not-opened", trash: "not-trashed", restore: "not-restored" };
-    if (!hasOnly(body, ["act", "name"]) || !Object.hasOwn(no, body.act) || typeof body.name !== "string") invalid("say what to do, and with which thing");
-    const done = await desktop?.[body.act](body.name) ?? unknown("this is not on the Desktop");
+    if (!hasOnly(body, ["act", "name"], body.act === "trash" ? ["at"] : []) || !Object.hasOwn(no, body.act) || typeof body.name !== "string") invalid("say what to do, and with which thing");
+    const done = await desktop?.[body.act](body.name, body.at) ?? unknown("this is not on the Desktop");
     tell();
-    return done ? { ok: true } : { ok: false, reason: no[body.act] };
+    return done === true ? { ok: true } : { ok: false, reason: done || no[body.act] };
   }
 
   function showFile(body) {
