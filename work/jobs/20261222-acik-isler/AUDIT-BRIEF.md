@@ -26,3 +26,6 @@ First question: **does this do what he asked?** Then, in this order:
 ## The form
 For each claim: Claim · Verdict (REFUTED | STANDS AFTER ATTEMPTED REFUTATION | UNVERIFIED) · Finding (`file:line`, scenario, impact) · Evidence · Correction required. Sort the findings: **A** blocks its use · **B** to be fixed now · **C** older than this work or a wish.
 Say only what you have measured or read; mark the rest UNVERIFIED. No praise, no list of what you did.
+
+## The range
+`git show 79f3297f` (its parent is 6ca9fe45); the files stand in the tree as committed.

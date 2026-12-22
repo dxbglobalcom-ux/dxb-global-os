@@ -6,19 +6,22 @@ const os = require("node:os");
 const path = require("node:path");
 const { randomUUID } = require("node:crypto");
 const vscode = require("vscode");
-const { readRequest, launch, terminalOf, isOurWindow } = require("./decisions.js");
+const { isAddress, readRequest, launch, terminalOf, isOurWindow } = require("./decisions.js");
 
 const HOME = os.homedir();
 // The variables serve a trial beside his machine's own; without them everything is where it belongs.
 const REPOSITORY = process.env.OPEN_JOBS_REPOSITORY || path.join(HOME, "DxB Global OS");
 const STATE = process.env.OPEN_JOBS_STATE || path.join(HOME, ".local/state/dxb/open-jobs");
 const TALKS = process.env.OPEN_JOBS_TALKS || path.join(HOME, "DxB Konuşmalar");
+const LIVE = process.env.OPEN_JOBS_LIVE || path.join(HOME, ".claude/sessions"); // Claude Code's own file of each open session
 const CLAUDE = process.env.OPEN_JOBS_CLAUDE || path.join(HOME, ".local/bin/claude");
 const SCREEN = `http://127.0.0.1:${process.env.OPEN_JOBS_PORT || 8197}`;
 
 const VIEW = "dxbOpenJobs";
 const LOOK = 1000; // milliseconds between two looks, should the kernel's word about a request be missed
 const STANDS = 1200; // a terminal that is still there after this has really started
+const SEEN = 7000; // and its session is looked for this long; the server waits 10 seconds for an answer
+const STEP = 250;
 const TEXT = {
   name: "İşlerim",
   hint: "İşlerim ekranını aç",
@@ -42,6 +45,15 @@ function parentOf(pid) {
 /** A session started from here is nobody's child, even when VS Code itself was started from inside one. */
 const withoutSession = () => Object.fromEntries(Object.keys(process.env).filter((k) => /^CLAUDE(CODE$|_)/.test(k)).map((k) => [k, null]));
 
+/** Whether Claude Code says of itself that this session is open. */
+const isSeen = (session) => fs.existsSync(LIVE) && fs.readdirSync(LIVE).some((name) => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(LIVE, name), "utf8")).sessionId === session;
+  } catch {
+    return false; // half-written, or gone
+  }
+});
+
 const ACTS = {
   async start(request) {
     const terminal = vscode.window.createTerminal({
@@ -50,7 +62,12 @@ const ACTS = {
     terminal.show();
     const pid = await terminal.processId;
     await pause(STANDS);
-    return pid && terminal.exitStatus === undefined ? { ok: true, result: "opened" } : { ok: false, reason: "failed" };
+    const stands = () => pid && terminal.exitStatus === undefined;
+    for (let waited = STANDS; stands() && waited < SEEN; waited += STEP) {
+      if (isSeen(request.session)) return { ok: true, result: "opened" };
+      await pause(STEP);
+    }
+    return stands() ? { ok: true, result: "starting" } : { ok: false, reason: "failed" };
   },
   async front({ pid }) {
     const { terminals } = vscode.window;
@@ -92,7 +109,10 @@ async function answer(name, requests, answers) {
 
 function takeRequests() {
   const [requests, answers] = ["requests", "answers"].map((n) => path.join(STATE, n));
-  for (const folder of [STATE, requests, answers]) fs.mkdirSync(folder, { recursive: true, mode: 0o700 });
+  for (const folder of [STATE, requests, answers]) {
+    fs.mkdirSync(folder, { recursive: true, mode: 0o700 });
+    fs.chmodSync(folder, 0o700); // also one that stood open before
+  }
   const look = () => {
     for (const name of fs.readdirSync(requests)) if (/^[0-9a-f-]{36}\.json$/.test(name)) answer(name, requests, answers);
   };
@@ -137,7 +157,7 @@ async function fill(shown) {
     if (panel === shown) panel = null;
   });
   shown.webview.onDidReceiveMessage((link) => {
-    if (/^https?:\/\//i.test(link)) vscode.env.openExternal(vscode.Uri.parse(link, true));
+    if (isAddress(link)) vscode.env.openExternal(vscode.Uri.parse(link, true));
   });
   for (let up = await isUp(); !gone; up = await isUp()) {
     shown.webview.html = up ? screenPage() : downPage();

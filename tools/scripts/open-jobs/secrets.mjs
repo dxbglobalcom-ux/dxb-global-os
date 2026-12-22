@@ -1,9 +1,10 @@
-// Secrets in a talk: the shapes every key has, and the passwords he says or types in a sentence. What is shown on the
+// Secrets in a talk: the shapes every key has, and the passwords spoken of in a sentence (spoken.mjs). What is shown on the
 // screen or kept in a file goes through here first.
-import { randomBytes, scryptSync, scrypt } from "node:crypto";
+import { createHmac, randomBytes, scryptSync, scrypt } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { promisify } from "node:util";
 import { writePrivate } from "./private-file.mjs";
+import { coreOf, looksLikeOne, patternOf, spokenSecrets } from "./spoken.mjs";
 
 export const HIDDEN = "[gizli]";
 
@@ -33,45 +34,13 @@ export function maskSecrets(text) {
   return AFTER_A_NAME.reduce((t, shape) => t.replace(shape, `$1${HIDDEN}`), shaped);
 }
 
-// ── Passwords said in a sentence ─────────────────────────────────────────────────────────────────────────────────
-
-const NAMES = /(?:[şsŞS][iıİI]fre|parola|password|passwort)|(?<![\p{L}\p{N}])pin(?![\p{N}])(?=[\p{L}'’]{0,8}(?![\p{L}\p{N}]))/giu;
-const NEAR = 120;
-const OUTER = /^["'`“”‘’«»()[\]{}<>*_,:;?]+|["'`“”‘’«»()[\]{}<>*_,:;?]+$/gu;
-
-const NOT_A_PASSWORD = [
-  /^\d{1,4}[./-]\d{1,2}[./-]\d{1,4}/, // a date
-  /^\d{1,2}[:.]\d{2}/, // an hour
-  /^v?\d+(\.\d+)+/i, // a version
-  /[/\\@]|^www\.|^~/, // a path or an address
-  /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i,
-  /^[0-9a-f]{7,40}$/, // a commit
-  /\.(md|txt|pdf|png|jpe?g|webp|gif|svg|html?|css|m?js|cjs|tsx?|jsonl?|py|sh|sql|csv|tsv|xlsx?|docx?|zip|mp[34]|mov|wav|ya?ml|toml|log|env|service)$/i,
-  /^(gpt|claude|opus|sonnet|haiku|fable|gemini|sol|astra|kling|flux|codex)[-\d]/i,
-  /^\d[\d.,]*[x×]\d+$/i, // a size, 3440x1440
-  /^\d[\d.,]*['’]?(tl|usd|eur|euro|dolar|lira|[kmgt]b|px|fps|ms|sn|dk|saat|dakika|tane|adet)?['’]?\p{Ll}{0,5}$/iu, // an amount: 2026'da, 10.000TL
-];
-
-/** A word without what stands around it, and without the full stop or exclamation mark that may close it. */
-const coreOf = (word) => word.replace(OUTER, "").replace(/[.!]+$/, "");
-const couldBe = (core) => core.length >= 5 && core.length <= 64 && /\p{L}/u.test(core) && /\d/.test(core);
-
-/** The passwords a text speaks of: words with letters and digits standing near the word for a password. */
-export function spokenSecrets(text) {
-  const names = [...text.matchAll(NAMES)].map((m) => [m.index, m.index + m[0].length]);
-  if (!names.length) return [];
-  const found = new Set();
-  for (const match of text.matchAll(/\S+/g)) {
-    const value = match[0].replace(OUTER, "");
-    if (value.length < 6 || value.length > 64 || !couldBe(coreOf(value))) continue;
-    if (/^([şs][iı]fre|parola|password|passwort|pin)/iu.test(value) && /^\p{L}+\d{1,2}[.!]?$/u.test(value)) continue;
-    if (NOT_A_PASSWORD.some((shape) => shape.test(coreOf(value)))) continue;
-    const start = match.index + match[0].indexOf(value);
-    const end = start + value.length;
-    if (names.some(([from, to]) => from - end <= NEAR && start - to <= NEAR)) found.add(value);
-  }
-  return [...found];
+/** A text that is to be written down, without the keys and passwords that show in it by themselves. `isOurs(word)`: never hidden. */
+export function hideSpoken(text, isOurs = () => false) {
+  const cores = spokenSecrets(text).map(coreOf).filter((core) => !isOurs(core));
+  return maskSecrets(cores.length ? text.replace(patternOf(cores), HIDDEN) : text);
 }
+
+// ── Passwords remembered over all talks ──────────────────────────────────────────────────────────────────────────
 
 const COST = { N: 4096, r: 8, p: 1 };
 const LENGTH = 32;
@@ -79,13 +48,15 @@ const hashLater = promisify(scrypt);
 const sameCase = (core) => core.toLowerCase();
 
 /**
- * The passwords he has spoken, over all talks. In memory they are words; on disk only a salt and salted hashes, so that
+ * The passwords spoken of, over all talks. In memory they are words; on disk only a salt and salted hashes, so that
  * a value is known again in another talk after a restart, even when the talk it was said in is long gone.
  */
 export class HiddenWords {
   #path;
   #salt = randomBytes(16);
   #hashes = new Set(); // on disk
+  #prints = new Set(); // on disk: one byte of another hash, for the words that `looksLikeOne` would pass over
+  #isOurs;
   #met = new Set(); // hashes whose word was met in this run
   #tried = new Set(); // words already compared with the hashes
   #words = new Set();
@@ -93,13 +64,16 @@ export class HiddenWords {
   /** Grows by one with each word learned, so that a reader knows when its texts must be hidden anew. */
   version = 0;
 
-  constructor(path) {
+  /** `isOurs(word)`: a word that is never learned, such as the id of a job. */
+  constructor(path, { isOurs = () => false } = {}) {
     this.#path = path;
+    this.#isOurs = isOurs;
     if (!path) return;
     try {
       const kept = JSON.parse(readFileSync(path, "utf8"));
       this.#salt = Buffer.from(kept.salt, "hex");
       this.#hashes = new Set(kept.hashes);
+      this.#prints = new Set(kept.prints);
     } catch (error) {
       if (error.code !== "ENOENT") throw new Error(`the list of hidden words cannot be read: ${error.message}`);
     }
@@ -109,12 +83,22 @@ export class HiddenWords {
     let kept = false;
     for (const value of values) {
       const core = sameCase(coreOf(value));
-      if (this.#words.has(core)) continue;
+      if (this.#words.has(core) || this.#isOurs(core)) continue;
       const hash = scryptSync(core, this.#salt, LENGTH, COST).toString("hex");
       this.#know(core, hash);
-      if (!this.#hashes.has(hash)) kept = Boolean(this.#hashes.add(hash));
+      if (this.#hashes.has(hash)) continue;
+      this.#hashes.add(hash);
+      if (!looksLikeOne(core)) this.#prints.add(this.#printOf(core));
+      kept = true;
     }
-    if (kept && this.#path) writePrivate(this.#path, `${JSON.stringify({ salt: this.#salt.toString("hex"), hashes: [...this.#hashes].sort() })}\n`);
+    if (!kept || !this.#path) return;
+    const lists = { hashes: [...this.#hashes].sort(), prints: [...this.#prints].sort() };
+    writePrivate(this.#path, `${JSON.stringify({ salt: this.#salt.toString("hex"), ...lists })}\n`);
+  }
+
+  // Comparing a word costs some ten milliseconds, on purpose; this tells of nearly every ordinary word that it need not be.
+  #printOf(core) {
+    return createHmac("sha256", this.#salt).update(core).digest("hex").slice(0, 2);
   }
 
   /** Looks for the words behind the kept hashes in new texts; costs nothing while every hash has met its word. */
@@ -123,9 +107,10 @@ export class HiddenWords {
     const cores = new Set();
     for (const text of texts) {
       for (const [word] of text.matchAll(/\S+/g)) {
-        for (const part of [word, ...word.split(/[=:,;|"'`()[\]{}<>]+/)]) {
+        for (const part of [word, ...word.split(/[=:,;|"'’`()[\]{}<>]+/)]) {
           const core = sameCase(coreOf(part));
-          if (couldBe(core) && !this.#tried.has(core) && !NOT_A_PASSWORD.some((shape) => shape.test(core))) cores.add(core);
+          if (core.length < 4 || core.length > 64 || this.#tried.has(core) || this.#words.has(core)) continue;
+          if (looksLikeOne(core) || (this.#prints.size && this.#prints.has(this.#printOf(core)))) cores.add(core);
         }
       }
     }
@@ -140,8 +125,7 @@ export class HiddenWords {
     if (this.#words.has(core)) return;
     this.#words.add(core);
     this.#met.add(hash);
-    const literal = [...this.#words].sort((a, b) => b.length - a.length).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-    this.#pattern = new RegExp(`(?<![\\p{L}\\p{N}])(?:${literal.join("|")})(?![\\p{L}\\p{N}])[.!]?`, "giu");
+    this.#pattern = patternOf(this.#words);
     this.version += 1;
   }
 

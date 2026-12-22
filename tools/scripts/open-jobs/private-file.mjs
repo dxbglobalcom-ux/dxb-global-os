@@ -7,6 +7,11 @@ export function privateFolder(path) {
   return path;
 }
 
+/** Makes a folder his alone even if it stood open before. */
+export function closeFolder(path) {
+  chmodSync(privateFolder(path), 0o700);
+}
+
 export function writePrivate(path, text) {
   const beside = join(privateFolder(dirname(path)), `.${basename(path).slice(0, 40)}.${process.pid}.tmp`);
   writeFileSync(beside, text, { mode: 0o600 });

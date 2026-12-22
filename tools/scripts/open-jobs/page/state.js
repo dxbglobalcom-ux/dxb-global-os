@@ -2,17 +2,21 @@
 import { TEXT } from "./strings.mjs";
 
 export const KEY = document.querySelector("meta[name=open-jobs-key]").content;
-export const TABS = Object.keys(TEXT.tabs);
 
 export let data = null; // the server's last state
-export let lost = false; // the stream is broken; what stands is from the last look
+export let lost = false; // nothing is heard from the server; what stands is from the last look
 export function take(state) {
+  if (lost) texts.clear();
   data = state;
   lost = false;
 }
+/** What was live then is not known to be live now. */
 export function lose() {
   lost = true;
+  if (data) data = { ...data, talks: data.talks.map((t) => ({ ...t, live: null })) };
 }
+/** The lists he can choose from; his Desktop only where the server sees one. */
+export const tabsNow = () => Object.keys(TEXT.tabs).filter((tab) => tab !== "desktop" || data.desktop);
 
 export const view = {
   tab: "his",
@@ -23,14 +27,16 @@ export const view = {
   word: null, // { text, bad, undo }
   born: null, // the job just added, to be shown
 };
-export const texts = new Map(); // talk id → { answered, body }: talks already fetched
+export const texts = new Map(); // talk id → { mark, body }, or { mark, failed: true }: talks already asked for
 
 export const jobById = (id) => data.jobs.find((j) => j.id === id);
 export const talkById = (id) => data.talks.find((t) => t.id === id);
 export const talksOf = (job) => data.talks.filter((t) => job.talks.includes(t.id));
 const LIVELY = ["working", "waiting", "open"];
-/** What the open talks of a job are doing; a finished job has rest. */
-export const liveOf = (job) => (job.state !== "done" && LIVELY.find((status) => talksOf(job).some((t) => t.live === status))) || null;
+/** The liveliest open talk of a job, or null; a finished job has rest. */
+export const liveTalkOf = (job) => (job.state === "done" ? null
+  : LIVELY.map((status) => talksOf(job).find((t) => t.live === status)).find(Boolean) ?? null);
+export const liveOf = (job) => liveTalkOf(job)?.live ?? null;
 /** The record cannot be read and no good reading of it is known: nothing may be said about the jobs. */
 export const jobsUnknown = () => !data.record.ok && !data.jobs.length;
 export const tabOf = (job) => {

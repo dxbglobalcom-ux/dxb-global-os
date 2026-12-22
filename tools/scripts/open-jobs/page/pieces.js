@@ -1,6 +1,6 @@
 // The small pieces the table and the sheet share. A button says what it does in data-do; page.js holds the deeds.
 import { h } from "./dom.js";
-import { data, finishedAt, lastTalked, liveOf, view } from "./state.js";
+import { data, finishedAt, lastTalked, liveOf, liveTalkOf, view } from "./state.js";
 import { TEXT, shortDate } from "./strings.mjs";
 
 const act = (what, args = {}) => ({
@@ -11,8 +11,8 @@ export const button = (what, args, words, more = {}) => h("button", { ...act(wha
 export const sign = (live) => live && h("span", { class: `sign ${live}`, "aria-hidden": "true" });
 
 export function liveLine(job) {
-  const live = liveOf(job);
-  if (live) return h("span", { class: `live ${live}` }, sign(live), TEXT.liveJob[live]);
+  const talk = liveTalkOf(job);
+  if (talk) return h("span", { class: `live ${talk.live}` }, sign(talk.live), talk.jobs.length > 1 ? TEXT.liveShared[talk.live](talk.title) : TEXT.liveJob[talk.live]);
   return h("span", { class: "when" }, job.state === "done" ? TEXT.job.finishedOn(finishedAt(job)) : TEXT.job.talkedOn(lastTalked(job)));
 }
 
@@ -34,15 +34,26 @@ export function pickButton(job, count) {
   }, h("span", {}, String(n)));
 }
 
-export function tick() {
+/** A small line drawing on a field of 24. */
+export function drawing(name, line) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
   svg.setAttribute("viewBox", "0 0 24 24");
-  svg.setAttribute("class", "tick");
-  path.setAttribute("d", "M5 12.5l4.5 4.5L19 7.5");
+  svg.setAttribute("class", name);
+  svg.setAttribute("aria-hidden", "true");
+  path.setAttribute("d", line);
   svg.append(path);
   return svg;
 }
+export const tick = () => drawing("tick", "M5 12.5l4.5 4.5L19 7.5");
+
+/** What he took away in this view, each with its way back. `rows`: [key, title, the deed that brings it back, its words]. */
+export const takenAway = (heading, rows) => rows.length > 0 && h("section", { class: "taken-away", "data-key": "taken-away" }, h("h3", {}, heading),
+  h("ul", {}, rows.map(([key, title, deed, args]) => h("li", { "data-key": key }, h("span", {}, title),
+    button(deed, args, TEXT.say.undo, { class: "quiet", "aria-label": TEXT.say.undoOf(title) })))));
+
+/** A field for what he dictates: it grows with it. Enter sends, Shift and Enter begin a new line. */
+export const spokenField = (id, hint, limit) => h("textarea", { id, name: "text", rows: 1, placeholder: hint, autocomplete: "off", maxlength: limit });
 
 export function tieForm(talk) {
   const areas = Object.keys(TEXT.areas).map((area) => [area, data.jobs.filter((j) => j.area === area && j.state !== "done" && !j.talks.includes(talk.id))]);

@@ -1,8 +1,9 @@
 // The record of open jobs, work/open-jobs.json: the one code that reads and writes it, for the command and for the screen.
 // A change is checked, made under a lock shared by all processes, written whole beside the file and renamed into place.
 import { spawnSync } from "node:child_process";
-import { closeSync, fsyncSync, openSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { closeSync, fsyncSync, openSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
+import { hideSpoken } from "./secrets.mjs";
 
 export const AREAS = ["temel", "linkler", "gelir", "studyo", "duzen", "bilgisayar", "diger"];
 export const TURNS = ["his", "ours", "later"];
@@ -13,16 +14,20 @@ const TITLE_LIMIT = 300;
 const TEXT_LIMIT = 4000;
 const NOTE_LIMIT = 1000;
 const LINE_TITLE_LIMIT = 90;
+const LOCK_WAIT = 20; // seconds
+const HIS_LIST = "only he takes a job off the list, on the screen";
 const HIS_CLICK = "only his click on the screen finishes a job; say \"ready\" when it waits for his eye";
 
 export class RecordError extends Error {
-  constructor(code, message) {
+  /** `reason`: for a wrong value he himself can meet on the screen, a word the page has a sentence for. */
+  constructor(code, message, reason) {
     super(message);
     this.name = "RecordError";
     this.code = code;
+    this.reason = reason;
   }
 }
-const invalid = (message) => { throw new RecordError("invalid", message); };
+const invalid = (message, reason) => { throw new RecordError("invalid", message, reason); };
 const refused = (message) => { throw new RecordError("refused", message); };
 
 // ── What a job is ────────────────────────────────────────────────────────────────────────────────────────────────
@@ -66,7 +71,7 @@ const SETTABLE = ["area", "title", "what", "left", "next", "turn", "started", "l
 
 function check(key, value) {
   const [test, words] = FIELDS[key];
-  if (!test(value)) invalid(`${key} must be ${words}`);
+  if (!test(value)) invalid(`${key} must be ${words}`, TEXTS.includes(key) && value ? "too-long" : undefined);
   return value;
 }
 
@@ -120,8 +125,13 @@ function recordText({ jobs }) {
   return `{\n  "version": 1,\n  "jobs": ${jobs.length ? `[\n${jobs.map(job).join(",\n")}\n  ]` : "[]"}\n}\n`;
 }
 
+// Runs under the lock, so a temporary file found here belongs to a writer that was killed.
 function writeWhole(path, text) {
-  const beside = join(dirname(path), `.${basename(path)}.${process.pid}.tmp`);
+  const [folder, start] = [dirname(path), `.${basename(path)}.`];
+  for (const name of readdirSync(folder)) {
+    if (name.startsWith(start) && /^\d+\.tmp$/.test(name.slice(start.length))) rmSync(join(folder, name), { force: true });
+  }
+  const beside = join(folder, `${start}${process.pid}.tmp`);
   try {
     const file = openSync(beside, "w", 0o664);
     try {
@@ -139,10 +149,10 @@ function writeWhole(path, text) {
 
 // The lock is the kernel's own on the record's folder. The small `flock` program takes it on the file descriptor we
 // share with it, so it stays ours when the program ends, and is gone by itself when this process closes it or dies.
-function underLock(path, work) {
+function underLock(path, wait, work) {
   const folder = openSync(dirname(path), "r");
   try {
-    const got = spawnSync("flock", ["--exclusive", "--timeout", "20", "3"], { stdio: ["ignore", "ignore", "ignore", folder] });
+    const got = spawnSync("flock", ["--exclusive", "--timeout", String(wait), "3"], { stdio: ["ignore", "ignore", "ignore", folder] });
     if (got.status !== 0) throw new RecordError("busy", "another writer holds the record; try again");
     return work();
   } finally {
@@ -193,7 +203,7 @@ function addJob({ jobs, now }, { today, ...given }) {
   const title = tidy("title", given.title);
   check("title", title);
   const taken = new Set(jobs.map((j) => j.id));
-  if (given.id !== undefined && taken.has(given.id)) invalid(`the id "${given.id}" is taken`);
+  if (given.id !== undefined && taken.has(given.id)) invalid(`the id "${given.id}" is taken`, "taken");
   const values = {
     id: newId(title, taken), area: "diger", what: "", left: "", next: "", turn: "later", state: "open",
     started: dayOf(now), last_talked: now.toISOString(), talks: [], sources: [], today: null, log: [], ...given, title,
@@ -206,7 +216,7 @@ function addJob({ jobs, now }, { today, ...given }) {
 
 // His dictated line: a short one is the title; of a long one the first sentence is, and the whole line stands beneath.
 function addLine(context, { text, ...rest }) {
-  if (typeof text !== "string" || !text.trim()) invalid("text must be a line of words");
+  if (typeof text !== "string" || !text.trim()) invalid("text must be a line of words", "empty");
   const line = text.trim().replace(/\s+/g, " ");
   if (line.length <= LINE_TITLE_LIMIT) return addJob(context, { ...rest, title: line });
   const sentence = line.match(/^.*?[.!?](?=\s)/)?.[0];
@@ -253,18 +263,18 @@ const CHANGES = {
   }],
   link: [BOTH, ["job", "talk"], linkTalk],
   unlink: [["ceo"], ["job", "talk"], ({ job }, { talk }) => {
-    if (!job.talks.includes(talk)) invalid("this talk is not tied to this job");
+    if (!job.talks.includes(talk)) invalid("this talk is not tied to this job", "not-tied");
     job.talks = job.talks.filter((t) => t !== talk);
     return { job, entry: { change: "unlinked", talk } };
   }],
   finish: [["ceo"], ["job"], ({ job }) => {
-    if (job.state === "done") invalid(`"${job.id}" is finished already`);
+    if (job.state === "done") invalid(`"${job.id}" is finished already`, "finished-already");
     const from = job.state;
     job.state = "done";
     return { job, entry: { change: "finished", from } };
   }],
   reopen: [["ceo"], ["job"], ({ job }) => {
-    if (job.state !== "done") invalid(`"${job.id}" is not finished`);
+    if (job.state !== "done") invalid(`"${job.id}" is not finished`, "not-finished");
     const { from } = job.log.findLast((e) => e.change === "finished") ?? {};
     job.state = from === "waits_for_his_eye" ? from : "open";
     return { job, entry: { change: "reopened" } };
@@ -280,32 +290,60 @@ const CHANGES = {
   }],
   note: [["ceo"], ["job", "text"], ({ job }, { text }) => {
     const words = typeof text === "string" ? text.trim() : "";
-    if (!isText(NOTE_LIMIT, 1)(words)) invalid(`text must be 1 to ${NOTE_LIMIT} characters`);
+    if (!isText(NOTE_LIMIT, 1)(words)) invalid(`text must be 1 to ${NOTE_LIMIT} characters`, words ? "too-long" : "empty");
     return { job, entry: { change: "note", text: words } };
+  }],
+  // What he drops is written down nowhere, and what he brings back stands as it stood: neither leaves a line in the log.
+  drop: [["ceo"], ["job"], ({ jobs, job }) => {
+    const whole = structuredClone(job);
+    unpick(jobs, job);
+    jobs.splice(jobs.indexOf(job), 1);
+    return { job: whole, unlogged: true };
+  }],
+  return: [["ceo"], ["whole", "place"], ({ jobs }, { whole, place }) => {
+    if (!isObject(whole) || !Number.isInteger(place) || Object.keys(whole).some((key) => !FIELDS[key])) invalid("whole must be a job, and place its number");
+    if (jobs.some((j) => j.id === whole.id)) invalid(`the id "${whole.id}" is taken`, "taken");
+    const job = Object.fromEntries(Object.keys(FIELDS).map((key) => [key, check(key, structuredClone(whole[key]))]));
+    const { today } = job;
+    job.today = null;
+    jobs.splice(place, 0, job);
+    if (today) pick(jobs, job, today.date, today.order);
+    return { job, unlogged: true };
   }],
 };
 
-/** Makes one change and returns the job as it now stands. `who` is "ceo", "session" or a session id. */
-export function changeRecord(path, change, { who, now = new Date() }) {
+/** The change with every free text in it turned by `turn`; what else is in it stays. */
+export function withTexts(change, turn) {
+  const turned = (values, keys) => Object.fromEntries(Object.entries(values)
+    .map(([key, value]) => [key, keys.includes(key) && typeof value === "string" ? turn(value) : value]));
+  const texts = turned(change, [...TEXTS, "text"]);
+  return isObject(change.fields) ? { ...texts, fields: turned(change.fields, TEXTS) } : texts;
+}
+
+/**
+ * Makes one change and returns the job as it now stands. `who` is "ceo", "session" or a session id; `wait`: seconds for
+ * another writer. The record is published, so no text goes in with a key or a password that shows in it.
+ */
+export function changeRecord(path, change, { who, now = new Date(), wait = LOCK_WAIT }) {
   const role = who === "ceo" ? "ceo" : "session";
   if (!isWriter(who)) invalid("who must be \"ceo\", \"session\" or a session id");
   if (!isObject(change) || !Object.hasOwn(CHANGES, change.kind)) invalid(`unknown kind of change "${change?.kind}"`);
   const { kind, ...given } = change;
   const [allowed, keys, apply] = CHANGES[kind];
-  if (!allowed.includes(role)) refused(kind === "finish" ? HIS_CLICK : `"${kind}" is not for ${role === "ceo" ? "the screen" : "a session"}`);
+  if (!allowed.includes(role)) refused({ finish: HIS_CLICK, drop: HIS_LIST }[kind] ?? `"${kind}" is not for ${role === "ceo" ? "the screen" : "a session"}`);
   for (const key of keys) if (!key.endsWith("?") && given[key] === undefined) invalid(`"${kind}" needs "${key}"`);
   for (const key of Object.keys(given)) if (!keys.includes(key) && !keys.includes(`${key}?`)) invalid(`"${kind}" knows no "${key}"`);
   const wanted = Object.fromEntries(Object.entries(given).filter(([, value]) => value !== undefined));
 
-  return underLock(path, () => {
+  return underLock(path, wait, () => {
     const record = readRecord(path);
+    const ids = new Set(record.jobs.map((j) => j.id));
+    const cleaned = withTexts(wanted, (text) => hideSpoken(text, (word) => ids.has(word)));
     const job = keys.includes("job") ? record.jobs.find((j) => j.id === given.job) : undefined;
     if (keys.includes("job") && !job) throw new RecordError("unknown", `no job "${given.job}"`);
-    const result = apply({ jobs: record.jobs, job, role, now }, wanted);
-    if (result.entry) {
-      result.job.log.push({ at: now.toISOString(), who, ...result.entry });
-      writeWhole(path, recordText(record));
-    }
+    const result = apply({ jobs: record.jobs, job, role, now }, cleaned);
+    if (result.entry) result.job.log.push({ at: now.toISOString(), who, ...result.entry });
+    if (result.entry || result.unlogged) writeWhole(path, recordText(record));
     return result.job;
   });
 }

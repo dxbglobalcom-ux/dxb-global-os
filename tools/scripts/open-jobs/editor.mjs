@@ -8,7 +8,7 @@ import { privateFolder, writePrivate } from "./private-file.mjs";
 
 const STEP = 60;
 
-/** The first message of a new session. Only the job's id and a file's path go into it, never the entry's own words. */
+/** The first message of a new session. Only the job's id and a file's path, without a backtick, go into it, never the entry's own words. */
 export function firstPrompt({ job, talkFile }) {
   return [
     "Open `Skill(\"dxb-team3\")` first: you carry this job on as its lead.",

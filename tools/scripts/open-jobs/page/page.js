@@ -2,11 +2,12 @@
 import { h, morphChildren } from "./dom.js";
 import { button } from "./pieces.js";
 import { sheetTree, shownTalk } from "./sheet.js";
-import { KEY, TABS, data, isDark, jobById, lose, picksLeft, setTheme, tabOf, take, talkById, texts, view } from "./state.js";
+import { KEY, data, isDark, jobById, lose, picksLeft, setTheme, tabOf, tabsNow, take, talkById, texts, view } from "./state.js";
 import { TEXT } from "./strings.mjs";
 import { tableTree } from "./table.js";
 
 const SAID_FOR = 9000; // milliseconds a good word stands; a bad one stands until he closes it
+const SILENCE = 40_000; // the server is heard every 15 seconds; after this it is not there, whatever the line says
 const table = document.querySelector("#table");
 const sheet = document.querySelector("#sheet");
 const sheetInside = document.querySelector("#sheet-inside");
@@ -87,13 +88,17 @@ async function call(path, body) {
     throw Object.assign(new Error("unreachable"), { code: "unreachable" });
   }
   const answer = await response.json();
-  if (!response.ok) throw Object.assign(new Error(answer.detail), { code: answer.error });
+  if (!response.ok) throw Object.assign(new Error(answer.detail), { code: answer.reason ?? answer.error });
   return answer;
 }
 
 /** Makes a change in the record; the drawing follows from the stream, and at once from the job in the answer. */
 async function change(body) {
   const { job } = await call("/api/change", body);
+  if (body.kind === "drop") {
+    data.jobs = data.jobs.filter((j) => j.id !== job.id);
+    return job;
+  }
   const at = data.jobs.findIndex((j) => j.id === job.id);
   if (at === -1) data.jobs.push(job);
   else data.jobs[at] = job;
@@ -101,22 +106,21 @@ async function change(body) {
 }
 
 const fetching = new Set();
-async function fetchTalk({ id, answered, last }) {
-  const known = texts.get(id);
-  if (fetching.has(id) || (known && known.answered === answered && known.last === last)) return;
+async function fetchTalk({ id, textMark: mark }) {
+  if (fetching.has(id) || texts.get(id)?.mark === mark) return;
   fetching.add(id);
   try {
-    texts.set(id, { answered, last, body: await call(`/api/talk/${id}`) });
-  } catch (error) {
-    texts.set(id, { answered, last, body: { entries: [], lastAnswer: null } });
-    sayWhyNot(error.code);
+    texts.set(id, { mark, body: await call(`/api/talk/${id}`) });
+  } catch {
+    texts.set(id, { mark, failed: true });
   } finally {
     fetching.delete(id);
   }
   draw();
 }
 
-async function askEditor(place, path, body, good) {
+/** Asks for something that takes a while outside this page; the button says so meanwhile. */
+async function askFor(place, path, body, good) {
   if (view.asking) return;
   view.asking = place;
   draw();
@@ -134,7 +138,8 @@ async function askEditor(place, path, body, good) {
 
 const pick = (job) => change({ kind: "pick", job, date: data.today });
 const titleOf = (job) => jobById(job).title;
-const openedWord = (job) => (result) => (result === "front" ? TEXT.say.front : TEXT.say.opened)(titleOf(job));
+const openedWord = (job) => (result) => TEXT.say[result](titleOf(job)); // opened, starting or front
+const onDesktop = (act, { name, title, place }, good) => askFor(place, "/api/desktop", { act, name }, () => good(title));
 
 function openSheet(what) {
   Object.assign(view, { sheet: what, talk: null, whole: false });
@@ -151,6 +156,7 @@ const ACTS = {
     return draw();
   },
   close: () => sheet.close(),
+  retry: ({ talk }) => { texts.delete(talk); draw(); },
   whole: () => { view.whole = !view.whole; draw(); },
   theme: () => { setTheme(isDark() ? "light" : "dark"); draw(); },
   dismiss: () => { view.word = null; drawWord(); },
@@ -166,6 +172,15 @@ const ACTS = {
     say(TEXT.say.finished(titleOf(job)), { undo: () => change({ kind: "reopen", job }) });
     draw();
   },
+  drop: async ({ job }) => {
+    const { title } = await change({ kind: "drop", job });
+    say(TEXT.say.dropped(title), { undo: () => change({ kind: "return", job }) });
+    draw();
+  },
+  "bring-back": async ({ job }) => {
+    say(TEXT.say.reopened((await change({ kind: "return", job })).title));
+    draw();
+  },
   reopen: async ({ job }) => {
     await change({ kind: "reopen", job });
     say(TEXT.say.reopened(titleOf(job)));
@@ -177,16 +192,20 @@ const ACTS = {
     draw();
   },
 
-  open: ({ job, place }) => askEditor(place, "/api/open", { job }, openedWord(job)),
-  fresh: ({ job, place }) => askEditor(place, "/api/open", { job, fresh: true }, openedWord(job)),
-  front: ({ talk, place }) => askEditor(place, "/api/open", { talk }, () => TEXT.say.front(talkById(talk).title)),
-  show: ({ talk, job, source, place }) => askEditor(place, "/api/show", talk ? { talk } : { job, source: Number(source) }, () => TEXT.say.shown),
+  open: ({ job, place }) => askFor(place, "/api/open", { job }, openedWord(job)),
+  fresh: ({ job, place }) => askFor(place, "/api/open", { job, fresh: true }, openedWord(job)),
+  front: ({ talk, place }) => askFor(place, "/api/open", { talk }, () => TEXT.say.front(talkById(talk).title)),
+  show: ({ talk, job, source, place }) => askFor(place, "/api/show", talk ? { talk } : { job, source: Number(source) }, () => TEXT.say.shown),
+
+  "open-thing": (thing) => onDesktop("open", thing, TEXT.say.thingOpened),
+  "trash-thing": (thing) => onDesktop("trash", thing, TEXT.say.thingTrashed),
+  "restore-thing": (thing) => onDesktop("restore", thing, TEXT.say.reopened),
 };
 
 const FORMS = {
   add: async (form) => {
     const text = form.elements.text.value.trim();
-    if (!text) return say(TEXT.add.empty, { bad: true });
+    if (!text) return sayWhyNot("empty");
     const job = await change({ kind: "line", text, ...(form.elements.today.checked && { today: data.today }) });
     form.reset();
     Object.assign(view, { tab: tabOf(job), born: job.id });
@@ -196,7 +215,7 @@ const FORMS = {
   },
   note: async (form) => {
     const text = form.elements.text.value.trim();
-    if (!text) return say(TEXT.job.noteEmpty, { bad: true });
+    if (!text) return sayWhyNot("empty");
     await change({ kind: "note", job: form.dataset.job, text });
     form.reset();
     say(TEXT.say.noted);
@@ -232,18 +251,28 @@ document.addEventListener("submit", (event) => {
   orSayWhyNot(() => FORMS[event.target.dataset.do](event.target));
 });
 document.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey && !event.isComposing && event.target.matches("textarea")) {
+    event.preventDefault();
+    event.target.form.requestSubmit();
+    return;
+  }
   const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
   if (!step || event.target.getAttribute("role") !== "tab") return;
-  ACTS.tab({ tab: TABS[(TABS.indexOf(view.tab) + step + TABS.length) % TABS.length] });
+  const tabs = tabsNow();
+  ACTS.tab({ tab: tabs[(tabs.indexOf(view.tab) + step + tabs.length) % tabs.length] });
   table.querySelector(`#tab-${view.tab}`).focus();
 });
 sheet.addEventListener("close", () => { view.sheet = null; draw(); });
 
 // ── The stream ────────────────────────────────────────────────────────────────────────────────
 
+let heard = Date.now();
+let stream = null;
 function listen() {
-  const stream = new EventSource(`/api/stream?key=${KEY}`);
+  stream?.close();
+  stream = new EventSource(`/api/stream?key=${KEY}`);
   stream.onmessage = (event) => {
+    heard = Date.now();
     take(JSON.parse(event.data));
     draw();
     // One beat for each real look.
@@ -256,3 +285,11 @@ function listen() {
   };
 }
 listen();
+// A server that hangs, or a machine that slept, breaks no line: only the silence tells.
+setInterval(() => {
+  if (Date.now() - heard < SILENCE) return;
+  heard = Date.now();
+  lose();
+  draw();
+  listen();
+}, 5000);

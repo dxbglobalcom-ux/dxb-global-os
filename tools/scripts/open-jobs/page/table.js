@@ -1,7 +1,8 @@
 // The table: his state in one sentence, today's jobs, the open talks tied to nothing, and the lists.
+import { desktopList } from "./desktop.js";
 import { h } from "./dom.js";
-import { askButton, button, liveLine, pickButton, sign, talkButton, talkRow, tick, tieForm } from "./pieces.js";
-import { TABS, data, finishedAt, isDark, jobsUnknown, liveOf, lost, picksLeft, picksToday, tabOf, view } from "./state.js";
+import { askButton, button, liveLine, pickButton, sign, spokenField, takenAway, talkButton, talkRow, tick, tieForm } from "./pieces.js";
+import { data, finishedAt, isDark, jobsUnknown, liveOf, lost, picksLeft, picksToday, tabOf, tabsNow, view } from "./state.js";
 import { TEXT, dateAndDay } from "./strings.mjs";
 
 function greeting() {
@@ -19,8 +20,8 @@ function greeting() {
     h("h1", {},
       !jobsUnknown() && (waiting || !toLookAt) ? sentence(TEXT.waiting(waiting), "his") : null,
       toLookAt ? sentence(TEXT.toLookAt(toLookAt), "his") : null,
-      sentence(working ? TEXT.working(working) : TEXT.nobodyWorks, "talks")),
-    lost && h("p", { class: "notice bad", role: "alert" }, TEXT.lost),
+      !lost && sentence(working ? TEXT.working(working) : TEXT.nobodyWorks, "talks")),
+    lost && h("p", { class: "notice bad", role: "alert" }, TEXT.lost(data.lookedAt)),
     !data.record.ok && h("div", { class: "notice bad", role: "alert" }, h("p", {}, jobsUnknown() ? TEXT.brokenUnknown : TEXT.brokenRecord),
       h("p", { class: "small" }, TEXT.brokenDetail, " ", h("code", { lang: "en" }, data.record.detail))),
     data.reading.done < data.reading.total && h("p", { class: "notice" }, TEXT.reading(data.reading.done, data.reading.total)));
@@ -60,7 +61,7 @@ function today() {
 function addLine() {
   return h("form", { class: "add", "data-do": "add" },
     h("label", { for: "add-text", class: "unseen" }, TEXT.add.label),
-    h("input", { id: "add-text", name: "text", placeholder: TEXT.add.hint, autocomplete: "off", maxlength: 4000 }),
+    spokenField("add-text", TEXT.add.hint, 4000),
     h("label", { class: "check" }, h("input", { type: "checkbox", name: "today" }), TEXT.add.today),
     h("button", { class: "plain" }, TEXT.add.button));
 }
@@ -78,8 +79,8 @@ function looseTalks() {
 }
 
 function tabs() {
-  const count = (tab) => (tab === "talks" ? data.talks.length : data.jobs.filter((j) => tabOf(j) === tab).length);
-  return h("div", { class: "tabs", role: "tablist", "aria-label": TEXT.tabsLabel }, TABS.map((tab) => button("tab", { tab }, [TEXT.tabs[tab], h("span", {}, String(count(tab)))],
+  const count = (tab) => (tab === "talks" ? data.talks.length : tab === "desktop" ? data.desktop.items.length : data.jobs.filter((j) => tabOf(j) === tab).length);
+  return h("div", { class: "tabs", role: "tablist", "aria-label": TEXT.tabsLabel }, tabsNow().map((tab) => button("tab", { tab }, [TEXT.tabs[tab], h("span", {}, String(count(tab)))],
     { role: "tab", id: `tab-${tab}`, "aria-selected": String(view.tab === tab), "aria-controls": "list", tabindex: view.tab === tab ? 0 : -1 })));
 }
 
@@ -106,10 +107,17 @@ function jobList(tab) {
 
 const talkList = () => (data.talks.length ? h("ul", { class: "talk-list" }, data.talks.map((t) => talkRow(t))) : h("p", { class: "none" }, TEXT.emptyTab.talks));
 
+const dropped = () => takenAway(TEXT.dropped, data.dropped.map(({ id, title }) => [id, title, "bring-back", { job: id }]));
+const LISTS = { talks: talkList, desktop: desktopList };
+
 /** The whole table, as a list of elements. */
 export function tableTree() {
-  if (jobsUnknown()) return [greeting(), h("section", { class: "jobs" }, h("h2", {}, TEXT.tabs.talks), h("div", { id: "list" }, talkList()))];
+  if (view.tab === "desktop" && !data.desktop) view.tab = "his";
+  if (jobsUnknown()) {
+    return [greeting(), h("section", { class: "jobs" }, h("h2", {}, TEXT.tabs.talks), h("div", { id: "list" }, talkList())),
+      data.desktop && h("section", { class: "jobs" }, h("h2", {}, TEXT.tabs.desktop), desktopList())].filter(Boolean);
+  }
   return [greeting(), today(), looseTalks() || h("section", { class: "loose", hidden: true }),
     h("section", { class: "jobs", "aria-label": TEXT.tabsLabel }, h("div", { class: "bar" }, tabs(), addLine()),
-      h("div", { id: "list", role: "tabpanel", "aria-labelledby": `tab-${view.tab}`, "data-key": view.tab }, view.tab === "talks" ? talkList() : jobList(view.tab)))];
+      h("div", { id: "list", role: "tabpanel", "aria-labelledby": `tab-${view.tab}`, "data-key": view.tab }, LISTS[view.tab]?.() ?? [jobList(view.tab), dropped()]))];
 }

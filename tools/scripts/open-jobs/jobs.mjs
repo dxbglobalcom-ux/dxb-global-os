@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 // The sessions' command for the CEO's record of open jobs, work/open-jobs.json.
+import { homedir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { AREAS, RecordError, STATES, TURNS, changeRecord, readRecord } from "./record.mjs";
+import { AREAS, RecordError, STATES, TURNS, changeRecord, readRecord, withTexts } from "./record.mjs";
+import { HiddenWords } from "./secrets.mjs";
 
 const HELP = `The CEO's record of open jobs: work begun and left half-way, shown on his screen "İşlerim".
 
@@ -24,7 +27,8 @@ Flags of add and set:
   --id                          only add; made from the title when missing
   --state                       only set: ${STATES.filter((s) => s !== "done").join(" | ")}
 
-Only his own click on the screen finishes a job or brings one back. He picks the jobs of a day himself.
+Only his own click on the screen finishes a job, brings one back or takes one off the list. He picks the jobs of a day himself.
+The record is published: a password in a text is written as [gizli].
 Exit codes: 0 done · 1 refused, with the reason · 2 wrong usage.`;
 
 class Usage extends Error {}
@@ -38,7 +42,15 @@ const json = { type: "boolean" };
 const RECORD = process.env.OPEN_JOBS_RECORD || fileURLToPath(new URL("../../../work/open-jobs.json", import.meta.url));
 const SESSION = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.exec(process.env.CLAUDE_CODE_SESSION_ID ?? "")?.[0];
 
-const change = (what) => changeRecord(RECORD, what, { who: SESSION ?? "session" });
+const STATE = process.env.OPEN_JOBS_STATE || join(homedir(), ".local/state/dxb/open-jobs");
+
+async function change(what) {
+  const hidden = new HiddenWords(join(STATE, "hidden.json"));
+  const texts = [];
+  withTexts(what, (text) => texts.push(text));
+  await hidden.recall(texts);
+  return changeRecord(RECORD, withTexts(what, (text) => hidden.hide(text)), { who: SESSION ?? "session" });
+}
 const fieldsOf = ({ "last-talked": last_talked, source: sources, ...rest }) => Object.fromEntries(
   Object.entries({ ...rest, last_talked, sources }).filter(([, value]) => value !== undefined),
 );
@@ -71,22 +83,23 @@ const WORDS = {
     return jobs.map((j) => [j.id, j.area, j.state, j.turn, j.title].join("  ")).join("\n") || "No open jobs.";
   }],
   show: [1, 1, { json }, ([id], flags) => (flags.json ? JSON.stringify(jobOf(id), null, 2) : show(jobOf(id)))],
-  add: [1, 1, { ...FIELD_FLAGS, id: text }, ([title], flags) => change({ kind: "add", title, ...fieldsOf(flags) }).id],
-  set: [1, 1, { ...FIELD_FLAGS, title: text, state: text }, ([job], flags) => {
+  add: [1, 1, { ...FIELD_FLAGS, id: text }, async ([title], flags) => (await change({ kind: "add", title, ...fieldsOf(flags) })).id],
+  set: [1, 1, { ...FIELD_FLAGS, title: text, state: text }, async ([job], flags) => {
     if (!Object.keys(flags).length) throw new Usage("set needs at least one flag");
-    change({ kind: "set", job, fields: fieldsOf(flags) });
+    await change({ kind: "set", job, fields: fieldsOf(flags) });
     return `${job}: set`;
   }],
-  link: [1, 2, {}, ([job, talk = SESSION]) => {
+  link: [1, 2, {}, async ([job, talk = SESSION]) => {
     if (!talk) throw new Usage("link needs a session id: CLAUDE_CODE_SESSION_ID is not set here");
-    change({ kind: "link", job, talk });
+    await change({ kind: "link", job, talk });
     return `${job}: tied to ${talk}`;
   }],
-  ready: [1, 1, {}, ([job]) => {
-    change({ kind: "ready", job });
+  ready: [1, 1, {}, async ([job]) => {
+    await change({ kind: "ready", job });
     return `${job}: waits for his eye`;
   }],
   done: [1, 1, {}, ([job]) => change({ kind: "finish", job })],
+  drop: [1, 1, {}, ([job]) => change({ kind: "drop", job })],
 };
 
 function run([word, ...rest]) {
@@ -105,7 +118,7 @@ function run([word, ...rest]) {
 }
 
 try {
-  process.stdout.write(`${run(process.argv.slice(2))}\n`);
+  process.stdout.write(`${await run(process.argv.slice(2))}\n`);
 } catch (error) {
   process.stderr.write(`${error.message.replace(/\s+/g, " ")}${error instanceof Usage ? "; see: jobs.mjs help" : ""}\n`);
   process.exitCode = error instanceof Usage ? 2 : 1;

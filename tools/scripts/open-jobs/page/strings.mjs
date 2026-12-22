@@ -28,6 +28,13 @@ export function shortDate(when, now = new Date()) {
   const day = d.getFullYear() === now.getFullYear() ? `${d.getDate()} ${MONTHS[d.getMonth()]}` : date(when);
   return String(when).includes("T") ? `${day} ${hour(when)}` : day;
 }
+/** "1,4 MB" */
+export function size(bytes) {
+  const step = [["GB", 1e9], ["MB", 1e6], ["KB", 1e3]].find(([, n]) => bytes >= n);
+  if (!step) return `${bytes} bayt`;
+  const n = bytes / step[1];
+  return `${n.toFixed(n < 10 ? 1 : 0).replace(".", ",").replace(",0", "")} ${step[0]}`;
+}
 
 export const TEXT = {
   file: { // the Markdown files of the talks
@@ -38,6 +45,7 @@ export const TEXT = {
     lastAnswer: "Son cevap",
     noAnswer: "Henüz cevap yok.",
     talk: "Konuşma",
+    earlier: "önceki hâli",
     standsAbove: "(Bu cevap yukarıda, en başta duruyor.)",
     picture: "(resim)",
     untitled: "Adsız konuşma",
@@ -47,12 +55,12 @@ export const TEXT = {
   greeting: (h) => (h < 5 ? "İyi geceler" : h < 11 ? "Günaydın" : h < 17 ? "İyi günler" : h < 22 ? "İyi akşamlar" : "İyi geceler"),
   ceo: "Muhittin Bey",
   waiting: (n) => (n ? [`${n} iş`, " sizden söz bekliyor."] : ["Hiçbir iş", " sizden söz beklemiyor."]),
-  toLookAt: (n) => [`${n} iş`, " bitti, bakmanız için hazır."],
+  toLookAt: (n) => [`${n} iş`, " bakmanız için hazır."],
   working: (n) => [`${n} konuşma`, " şu anda çalışıyor."],
   nobodyWorks: ["Hiçbir konuşma", " şu anda çalışmıyor."],
   lastLook: (when) => `Son bakış: ${dateAndHour(when)}`,
   reading: (done, total) => `Eski konuşmalar okunuyor: ${total} konuşmanın ${done} tanesi okundu.`,
-  lost: "Ekran bağlantıyı kaybetti, yeniden bağlanmaya çalışıyor. Gördükleriniz son bakıştaki hâlidir.",
+  lost: (when) => `Bağlantı koptu: bu ekran ${dateAndHour(when)} anından beri yeni bir şey göremiyor. Gördükleriniz o andan kalma. Bağlantı gelince kendiliğinden yenilenir.`,
   brokenRecord: "İş kaydının dosyası okunamıyor. Dosyaya dokunulmadı; gördükleriniz son sağlam hâlidir. Bir konuşmada \"iş kaydı bozuldu\" demeniz yeter.",
   brokenUnknown: "İş kaydının dosyası okunamıyor, bu yüzden işler şu anda gösterilemiyor. Dosyaya dokunulmadı. Bir konuşmada \"iş kaydı bozuldu\" demeniz yeter.",
   brokenDetail: "Mühendise not:",
@@ -79,10 +87,9 @@ export const TEXT = {
     hint: "Aklınıza gelen işi buraya söyleyin",
     button: "Ekle",
     today: "Bugüne de seç",
-    empty: "Önce işi yazın.",
   },
 
-  tabs: { his: "Sizi bekliyor", ours: "Bizde", later: "Sırası gelecek", done: "Bitenler", talks: "Konuşmalar" },
+  tabs: { his: "Sizi bekliyor", ours: "Bizde", later: "Sırası gelecek", done: "Bitenler", talks: "Konuşmalar", desktop: "Masaüstüm" },
   tabsLabel: "İşler ve konuşmalar",
   emptyTab: {
     his: "Sizi bekleyen iş yok.",
@@ -90,6 +97,7 @@ export const TEXT = {
     later: "Sırasını bekleyen iş yok.",
     done: "Henüz biten iş yok. Bir iş bitince \"Bitti\" dersiniz, tarihiyle burada durur.",
     talks: "Henüz okunan bir konuşma yok.",
+    desktop: "Masaüstünüz boş.",
   },
   forHisEye: "Bakmanız için hazır",
   areas: {
@@ -98,6 +106,10 @@ export const TEXT = {
 
   live: { working: "Şu anda çalışıyor", waiting: "Açık, sizi bekliyor", open: "Açık" },
   liveJob: { working: "Konuşması şu anda çalışıyor", waiting: "Konuşması açık, sizi bekliyor", open: "Konuşması açık" },
+  // A talk that belongs to several jobs lights them all, so it is named.
+  liveShared: {
+    working: (title) => `Şu anda çalışan konuşma: ${title}`, waiting: (title) => `Açık, sizi bekleyen konuşma: ${title}`, open: (title) => `Açık konuşma: ${title}`,
+  },
   loose: { title: "Açık, ama hiçbir işe bağlı değil", read: "Oku", front: "Öne getir" },
 
   job: {
@@ -112,6 +124,8 @@ export const TEXT = {
     fresh: "Yeni konuşma başlat",
     done: "Bitti",
     doneOf: (title) => `Bitti: ${title}`,
+    drop: "Listeden çıkar",
+    dropOf: (title) => `Listeden çıkar: ${title}`,
     reopen: "Geri getir",
     finishedOn: (when) => `${shortDate(when)} tarihinde bitti`,
     talkedOn: (when) => `Son konuşma ${shortDate(when)}`,
@@ -123,7 +137,6 @@ export const TEXT = {
     note: "Bu işe bir not",
     noteHint: "Bu iş için bir not söyleyin",
     noteButton: "Not düş",
-    noteEmpty: "Önce notu yazın.",
     talks: "Konuşmaları",
     noTalks: "Bu işe bağlı konuşma yok.",
     untie: "Bu işten ayır",
@@ -141,6 +154,10 @@ export const TEXT = {
     openFile: "Dosyasını VS Code'da aç",
     read: (title) => `Oku: ${title}`,
     loading: "Konuşma getiriliyor",
+    failed: "Bu konuşma şu anda getirilemedi.",
+    again: "Yeniden dene",
+    from: "Okuduğunuz konuşma",
+    alsoOf: "Aynı konuşma şu işlere de bağlı:",
     ofJobs: "Bağlı olduğu işler",
     noJob: "Hiçbir işe bağlı değil.",
     tie: "Bir işe bağla",
@@ -166,14 +183,29 @@ export const TEXT = {
     other: "bir değişiklik oldu",
   },
 
+  dropped: "Listeden çıkardıklarınız",
+  desktop: {
+    kinds: { program: "Programlar", page: "Sayfalar", film: "Filmler", document: "Belgeler", picture: "Resimler", sound: "Sesler", folder: "Klasörler", other: "Diğer dosyalar" },
+    openOf: (title) => `Aç: ${title}`,
+    opening: "Açılıyor",
+    trash: "Çöpe at",
+    trashOf: (title) => `Çöpe at: ${title}`,
+    trashed: "Çöpe attıklarınız",
+  },
+
   say: {
     asking: "VS Code'a soruluyor",
     opened: (title) => `Yeni konuşma VS Code'da açıldı: ${title}`,
+    starting: (title) => `Konuşma VS Code'da açılıyor: ${title}. Birkaç saniye içinde hazır olur.`,
     front: (title) => `Açık konuşma öne geldi: ${title}`,
     shown: "Dosya VS Code'da açıldı.",
     finished: (title) => `Bitti: ${title}`,
     reopened: (title) => `Geri geldi: ${title}`,
     undo: "Geri al",
+    undoOf: (title) => `Geri al: ${title}`,
+    dropped: (title) => `Listeden çıktı: ${title}`,
+    thingOpened: (title) => `Açıldı: ${title}`,
+    thingTrashed: (title) => `Çöpe atıldı: ${title}`,
     added: (title) => `Eklendi: ${title}`,
     noted: "Notunuz işe yazıldı.",
     tied: (title) => `Konuşma bağlandı: ${title}`,
@@ -190,7 +222,16 @@ export const TEXT = {
     unknown: "Bu artık yerinde değil.",
     broken: "İş kaydının dosyası okunamıyor, bu yüzden hiçbir şey yazılmadı.",
     busy: "Kayda şu anda başka biri yazıyor. Bir daha basın.",
-    invalid: "Bu yazılamadı. Çok uzunsa kısaltıp bir daha deneyin.",
+    invalid: "Ekran bu isteği doğru gönderemedi. Hiçbir şey değişmedi; sayfayı yenileyip bir daha deneyin.",
+    "too-long": "Bu çok uzun, yazılamadı. Yazdığınız yerinde duruyor; kısaltıp bir daha deneyin.",
+    empty: "Henüz bir şey yazmadınız.",
+    "finished-already": "Bu işe zaten \"Bitti\" demiştiniz.",
+    "not-finished": "Bu iş zaten listede duruyor.",
+    "not-tied": "Bu konuşma o işe bağlı değil artık.",
+    taken: "Bu iş zaten listede.",
+    "not-opened": "Bu açılamadı. Masaüstünüzden kendiniz açmayı deneyin.",
+    "not-trashed": "Bu çöpe atılamadı, yerinde duruyor.",
+    "not-restored": "Geri alınamadı. Aynı adla yeni bir şey gelmiş olabilir; çöp kutunuzda duruyor.",
     forbidden: "Bu ekran eskimiş. Sayfayı yenileyin.",
     unreachable: "Ekranın sunucusu cevap vermiyor. Hiçbir şey değişmedi.",
   },

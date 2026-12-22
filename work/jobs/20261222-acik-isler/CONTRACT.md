@@ -26,7 +26,7 @@ The file: `{"version": 1, "jobs": [ job, … ]}`. A job has exactly these keys, 
 Exports:
 - `readRecord(path)` → the parsed `{version, jobs}`. No file: `{version: 1, jobs: []}`. Not JSON, an unknown or missing key, a wrong value, an id twice: throws
   `RecordError` with `code: "broken"` and a message that names what is wrong (the job's id and the key, when known).
-- `changeRecord(path, change, {who, now})` → the changed job as it now stands. `who`: `"ceo"`, `"session"` or a session id. `now`: a `Date`, default the clock.
+- `changeRecord(path, change, {who, now, wait})` → the changed job as it now stands (`drop`: as it stood). `wait`: seconds to wait for another writer, default 20, then `busy`. `who`: `"ceo"`, `"session"` or a session id. `now`: a `Date`, default the clock.
   `change` is one of the kinds below. Throws `RecordError` with `code` `"broken"` (file unreadable: it is left byte for byte), `"unknown"` (no such job),
   `"refused"` (this writer may not do this) or `"invalid"` (a wrong value, an unknown kind or key). After any throw the file is unchanged.
 - `RecordError` (`.name`, `.code`, `.message`), `AREAS`, `TURNS`, `STATES` (arrays).
@@ -44,6 +44,8 @@ Exports:
 | `pick` | `job`, `date` (a day), optional `order` | ceo | stands in that day's list: without `order` last, with it at that place; the others of that day keep their order and the numbers stay 1, 2, 3 … without a gap. Picking again moves it. A pick of another day is replaced. | `picked`, with `date` |
 | `unpick` | `job` | ceo | `today` null, the gap closes | `unpicked` |
 | `note` | `job`, `text` (1 to 1000 characters) | ceo | | `note`, with `text` |
+| `drop` | `job` | ceo | the job is no longer in the record; the picks of its day close up | nothing is written |
+| `return` | `whole` (a job as `drop` gave it back), `place` (its index before) | ceo | the job stands again as it was, in its place and in its place of its day | nothing is written |
 
 Cases:
 1. A session's `finish`, `reopen`, `pick`, `unpick`, `note`, `unlink`, `line`, `set` with `state: "done"`: `refused`; the message for `finish` and `state: "done"` says that only his click on the screen finishes a job.
@@ -57,7 +59,7 @@ Cases:
    No temporary or lock file is left beside it.
 8. Two writers at once, in different processes, lose nothing: 20 processes adding one job each give 20 jobs. A writer that was killed blocks nobody.
 9. A change with a missing file creates it (its folder exists). A symbolic link is not a case.
-10. The log only grows: every change that writes appends exactly one entry to the job; renumbering other jobs' `today` writes no entry to them.
+10. The log only grows: every change that writes appends exactly one entry to the job (but `drop` and `return`, case 71); renumbering other jobs' `today` writes no entry to them.
 
 ## 2. The command — `node tools/scripts/open-jobs/jobs.mjs`
 The record's path is `$OPEN_JOBS_RECORD`, else `work/open-jobs.json` of the repository the script lies in (whatever the current folder). `who` is `$CLAUDE_CODE_SESSION_ID` when that is a UUID, else `session`.
@@ -181,8 +183,8 @@ A request: `{id: uuid, at: time, kind, …}`:
 - `isOurWindow(folders, repository)` → true only when one of the window's folder paths is the repository itself.
 
 ## 7. The server's door — `server.mjs`
-`await startServer(options)` → `{port, url, key, close()}`. Options, all with defaults for his machine: `port` (0: any free one), `recordPath`, `sessionsDir`, `liveDir`, `procDir`, `stateDir`, `talksDir`, `repository`, `keepFrom` (a day, default `2026-12-07`), `model` (`{model, effort}`; default asked from `seats.mjs value lead` at each start), `takeWithin`, `answerWithin`.
-Run as a program it reads `OPEN_JOBS_PORT` (8197), `OPEN_JOBS_RECORD`, `OPEN_JOBS_SESSIONS`, `OPEN_JOBS_LIVE`, `OPEN_JOBS_STATE`, `OPEN_JOBS_TALKS`. It listens on 127.0.0.1 only.
+`await startServer(options)` → `{port, url, key, close()}`. Options, all with defaults for his machine: `port` (0: any free one), `recordPath`, `sessionsDir`, `liveDir`, `procDir`, `stateDir`, `talksDir`, `repository`, `keepFrom` (a day, default `2026-11-30`), `model` (`{model, effort}`; default asked from `seats.mjs value lead` at each start), `takeWithin`, `answerWithin`, and `desktopDir` with `runProgram` (§8; without `desktopDir` there is no view of a Desktop).
+Run as a program it reads `OPEN_JOBS_PORT` (8197), `OPEN_JOBS_RECORD`, `OPEN_JOBS_SESSIONS`, `OPEN_JOBS_LIVE`, `OPEN_JOBS_STATE`, `OPEN_JOBS_TALKS`, `OPEN_JOBS_DESKTOP` (default `~/Desktop`). It listens on 127.0.0.1 only.
 The key: 64 hex characters, kept in `<stateDir>/key` (0600), the same after a restart. The page `GET /` holds it in `<meta name="open-jobs-key" content="…">`. Every `/api/` call carries it in the header `X-Open-Jobs-Key`, or `?key=` for the stream and pictures.
 
 | call | answer |
@@ -195,15 +197,16 @@ The key: 64 hex characters, kept in `<stateDir>/key` (0600), the same after a re
 | `POST /api/change` | body: a change of §1, made as the ceo → `{job}` |
 | `POST /api/open` | `{job}`, `{job, fresh: true}` or `{talk}` → `{ok, result, reason, session}` |
 | `POST /api/show` | `{talk}` or `{job, source: <index>}` → the editor's answer for the talk's file or the job's source |
+| `POST /api/desktop` | `{act, name}`, §8 → `{ok, reason}` |
 
-The state: `{lookedAt, today (the day), record: {ok, detail}, jobs, talks, reading: {done, total}}`. `jobs`: as in the record. `talks`: `{id, title, began, last, live (null | working | waiting | open), hisLast, answered (time of lastAnswer or null), jobs (the ids of the jobs it is tied to), file (path or null)}`, the newest `last` first; an open one without a word yet is there too.
+The state: `{lookedAt, today (the day), record: {ok, detail}, jobs, talks, reading: {done, total}, dropped, desktop}`. `jobs`: as in the record. `dropped`, `desktop`: §8 and case 71. `talks`: `{id, title, began, last, live (null | working | waiting | open), hisLast, answered (time of lastAnswer or null), jobs (the ids of the jobs it is tied to), file (path or null), textMark (changes whenever a text shown of the talk changes)}`, the newest `last` first; an open one without a word yet is there too.
 
 Cases:
 40. `Host` other than `127.0.0.1:<port>` or `localhost:<port>`: 403, for every call. 41. An `Origin` that is not `http://` + such a host: 403; `Sec-Fetch-Site: cross-site` on `/api/`: 403. `Origin: null`: 403.
 42. `/api/` without the key or with a wrong one: 403, and nothing happens. A `POST` whose `Content-Type` is not `application/json`: 415. A body over 64 KB: 413; not JSON: 400. A path that is not in the table: 404; another method: 405. No answer carries `Access-Control-Allow-…`.
 43. Errors are `{error: code, detail}`: `unknown` 404, `invalid` 400, `refused` 409, `broken` 409.
 44. `open` with an id that is not in the record: 404 and no request file. A body with other keys: 400 and no request file.
-45. `open {job}` with one of its talks open: a `front` request with that talk's `pid`, `session` its id. With none open, or `fresh`: a `start` request with a new session id; after `ok` the talk is tied to the job in the record; after not-`ok` the record is unchanged. A done job: 409, no request.
+45. `open {job}` with one of its talks open: a `front` request with that talk's `pid`, `session` its id. With none open, or `fresh`: a `start` request with a new session id; after `ok` the talk is tied to the job in the record (`ok` with `starting`: case 74); after not-`ok` the record is unchanged. A done job: 409, no request.
 46. `open {talk}` only for a talk that is open now, else 404.
 47. Editor closed: 200 with `{ok: false, reason: "closed"}`.
 48. A job added by the command is in the stream within two seconds. 49. A session file that gets an answer has it in its Markdown file and `answered` in the stream within five seconds. 50. At the start every talk with an entry on or after `keepFrom`, and every talk tied to a job, gets its file.
@@ -226,8 +229,61 @@ job, and a talk in the state has `jobs` (a list, empty when it is tied to none) 
 
 **C. What was settled while making it (the maker, 2026-12-22).** Nothing above is changed by it.
 - The editor's reasons for a no, besides `closed` and `silent`: `elsewhere` (the talk is open, but in no terminal of this window), `refused` (a request that is not fresh and whole), `failed`, `unknown` (the file is gone).
-  Its good results: `opened`, `front`, `shown`.
+  Its good results: `opened`, `starting` (case 74), `front`, `shown`.
 - `POST /api/open {job}` a second time within 20 seconds, while the session just started is not yet seen as open, answers `{ok: false, reason: "starting"}`: a double click must not start two sessions. `fresh: true` is not held back.
-- The record's `busy` (another writer held the lock for 20 seconds) is answered with 409.
+- The record's `busy` (another writer holds the lock; the server waits as case 63 says) is answered with 409.
 - The state is sent again every 15 seconds with a new `lookedAt`, so that the page can say when it was last looked.
 - A spoken password is hidden whatever its capitals; sizes (`3440x1440`) and amounts (`2026'da`, `10.000TL`) beside the word are not taken for one.
+
+## 8. The second round (2026-12-22, after the two audits; the lead's `FIX-BRIEF.md`)
+### What was found
+57. **Nothing kept is lost.** `Talk` also has `rows`: for each entry the `uuid` of its row, or the row's time without one. `talkMarkdown` writes, when the talk has `rows`, a line `<!-- dxb-held {"entries":n,"print":"…"} -->` under the `dxb-talk` line.
+   `keepTalk` finds in the talk's present file rows that the talk no longer begins with (the session file was cut, replaced or rewound, also while the server was down): the file is first kept beside as `<its name> (önceki hâli).md` (then ` 2`, ` 3` before the bracket closes), all its words in it, its mark
+   `dxb-talk-earlier`, so that `keptTalks` passes it over. A present file without the held line is kept beside when its talk began at another time or ended later than the talk now does. A talk that only grew, or whose title or hidden words changed, leaves no second file. A session file emptied to no entry leaves the talk as it was kept, on the screen too.
+   A session file rewritten in place, at any size, is read from the start: what stood just before the place where the reading stopped is compared first (not counted in `bytesRead`).
+58. **Spoken secrets, wider** (`spokenSecrets`). (a) Digits alone, 4 to 12, at most three words away from the word for a password or pin (an ending with an apostrophe, `4812'yi`, is taken off). Not: 2020 to 2039, the years of every date; a number that counts something (`4000 TL`, `2048 bit`, `port 8197`); beside `şifreleme`, `şifreli`, `şifresiz`.
+   (b) A value given directly: after the word, with any ending and at most one `bu`, `şu`, `is` between, stands `:` or `=` and then the value, or the value in quotes; also when it stands alone on the next line. 4 to 64 characters, letters alone too. Not: an ordinary answer (`yok`, `değişti`, `required`, …), a date, an hour, an address, a file name. `Pinterest` is not a pin.
+   Ordinary talk stays: `şifre ekranı`, `parola istemeyen`, `şifre: yok`.
+59. **A value learned later** is hidden, everywhere it was shown: `textMark` changes, so an open page fetches the text again; and every file in the talks folder is brought to it (text, title and file name), also the file of a talk whose session file is gone and an earlier file of case 57. After a restart the kept hashes do the same (letters alone and digits alone too; `hidden.json` then holds one byte of a second salted hash beside, to find the words worth comparing).
+60. A row with `isMeta` is never an entry: the engineer's and a queued one's too. It still counts as hook feedback in case 18.
+61. **A broken record opens nothing:** `open {job}` is 409 `broken`, with no request, also when one of its talks is open. The tie the server makes by itself after a good start stands in the log with the new session's id as `who`.
+62. A writer that was killed leaves its temporary file only until the next writer: it clears such leftovers beside the record, under the lock. Leftovers in the talks folder are cleared when the server starts.
+63. The server waits at most two seconds for the lock, then 409 `busy`.
+64. The state folder, `requests` and `answers` are set to 0700 at every start of the server and of the extension, also when they stood open before.
+65. Without `keepFrom` a talk last spoken in on 2026-11-30 is kept, one of 2026-11-29 is not.
+66. `decisions.js` also exports `isAddress(link)`: true for `http:`, `https:` and `mailto:` addresses only; those are opened outside VS Code.
+
+Seen, not tested: with the connection lost (or nothing heard for 40 seconds) no sign turns, nothing is said to be working, and the page says since when it could not look. Borders of buttons and fields reach 3:1.
+
+### His Desktop — `desktop.mjs`
+`new Desktop({folder, run})`: `folder` his Desktop; `run(program, args)` → a promise of what the program printed, rejected when it failed (default: the program itself, no shell, 20 seconds).
+- `look()` → `{items, trashed}`, read anew, or null when the folder cannot be read. An item: `{name, title, note, kind, size, at}`, the newest `at` first. `name` as in the folder; `at` its change time; `size` in bytes, null for a folder and a program: a folder is never counted. Top level only; names beginning with `.` or ending in `~` left out.
+- `kind`: `program` (a `.desktop` that he may execute, `Type=Application`), `page`, `film`, `picture`, `sound`, `document`, `folder`, `other`. A program's `title` and `note` are its `Name` and `Comment` (the Turkish ones when it has them); a `.desktop` he may not execute is `other` under its whole file name: a file from elsewhere cannot dress up as a program. Other titles: the file's name without the ending that its kind already tells.
+- `open(name)`, `trash(name)`, `restore(name)` → true, false when it did not work, null when there is no such item (`restore`: when it was not put in the trash here).
+- `trashed`: `{name, title}` of what was put in the trash here and not brought back, in memory only.
+Cases:
+67. The listing as above; a hidden file, a file inside a folder and a file that vanished between are not in it.
+68. `open` runs exactly `systemd-run --user --wait --quiet --collect --description=dxb-open-jobs -p KillMode=process -p StandardOutput=null -p StandardError=null -- gio launch <path>` for a program, the same with `gio open <path>` for the rest: outside the server's own service, so that a restart of the server does not close his program, and without a name in the journal.
+69. `trash` runs `gio trash <path>`, never a deletion; `restore` runs `gio trash --restore <address>` with the address `gio trash --list` tells for that very path and that was not there before. If something else stands at the place by now, nothing is overwritten: false.
+70. `POST /api/desktop` `{act: "open"|"trash"|"restore", name}`: a name that is not in the listing read at that moment (`../x`, `a/b`, an absolute path, a hidden name): 404 and nothing runs; other keys or another `act`: 400. Not done: 200 with `{ok: false, reason: "not-opened"|"not-trashed"|"not-restored"}`. The door of §7 holds for it.
+   The state's `desktop` is what `look()` gives, null without a Desktop; a new file on the Desktop is in the stream within five seconds. No name of an item goes into a log, the record or a file of ours.
+
+### Taking a job off the list
+71. `drop` and `return`: of a session both `refused` (`jobs.mjs drop <id>`: exit 1, one sentence). After `drop` nothing in the file tells of the job; `drop` then `return` gives the file back byte for byte. `return` of an id that stands there again: `invalid`.
+   The page sends `{kind: "return", job}`; the server holds the dropped job in memory, puts `whole` and `place` in itself, and refuses a `whole` from outside (400); an id it does not hold: 404. The state's `dropped`: `{id, title}` of those held, so that "Geri al" stays while the page is open. After a restart of the server it is gone.
+
+### From the second auditor (`audits/second.md`, what the lead took)
+72. **Right beside the word** (the next word before or after it, or given directly as in 58b) a value with a letter and a digit is taken from 4 characters on, also with `@`, `/`, `\` in it, with its digits first (`1907fener`), as a hex-like word (`cafe2024`), and with the word itself in it (`Password1!`, `Parola12`; there the word must stand once more beside it:
+   `şifre12` by itself is the word with an ending). Farther off, up to 120 characters, the narrower rule of change A stands. Still not: what case 55 and change C name, a mail address, an address on the web, a path (beginning with `/`, `~`, `.` or with two slashes), a size or amount with its unit.
+   **The engineer's words teach too**, but only a value given directly with a digit in it (`Yeni şifreniz: Kq7mzP2x`): he writes about passwords all day. An ending after an apostrophe is not part of a value.
+73. **The record is published, so it passes the same hiding.** `title`, `what`, `left`, `next` (also in `fields`) and `text` of every change are cleaned by `changeRecord` itself: key shapes and the spoken secrets of that very text, for every writer. Before that the server and the command also hide in them the words behind the kept hashes (`<state folder>/hidden.json`; the command: `$OPEN_JOBS_STATE`, else his own).
+   What he says in his line or note is learned by the server like his words in a talk. An `id` made from a title is made from the cleaned one. `return` puts back what stood, unchanged.
+74. **A started talk is tied when its session is seen open.** The extension answers `opened` when Claude Code's own file of that session stands in `~/.claude/sessions`, looked for during 7 seconds; when only the terminal stands by then, `starting`. After `starting` the server ties nothing; it ties the talk at the first look that sees it open, and forgets it when it has not come in 5 minutes.
+   A start that fails for any reason, also when the model cannot be asked, leaves nothing behind: the next click starts anew and does not hear `starting`.
+75. A talk's file name holds no backtick and no line break of any kind. `readRequest` gives null for a `prompt` beginning with `-`.
+76. **Words of our own work are never learned**, nor hidden in the record: `dxb-…`, `localhost:…` and any word with a port, graphics cards, models, protocols and the like (`RTX4090`, `WPA2`, `base64`, `1Password`), short row names (`B85`, `LV001`), and the ids of the jobs.
+77. Case 23 once more, able to go red: a file whose size, inode and change time stayed the same is not opened, even if it cannot be opened. Case 55's `şifre12`. Change C: `starting` and `fresh`, `busy`, the state again every 15 seconds, sizes and amounts, `elsewhere`. Case 50: an old talk tied to nothing gets no file.
+78. **A row of an unexpected shape costs that row alone**: wrong types anywhere in it, no time, a title that is no text. The rows before and after it stand, and so do the other talks.
+79. A refusal says why: besides `{error, detail}` an answer to a refused change may hold `reason`: `too-long`, `empty`, `finished-already`, `not-finished`, `not-tied`, `taken`. The page has a sentence of its own for each.
+
+Seen, not tested: above an answer in a job's sheet stand the name of its talk and its date, and that the talk belongs to other jobs too, when it does; a job lit by a talk of several jobs names that talk; a failed fetch says so and offers to try again; his line and his note grow with what he says.
