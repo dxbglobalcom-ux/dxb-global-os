@@ -1,0 +1,157 @@
+{
+ "foundation": {
+  "name": "Holdingin temeli",
+  "happened": "Müşteri kaydı ve iş masası kuruldu",
+  "next": "Müşteriden gelen mesajı saklayan bölüm yapılacak"
+ },
+ "halal-rulings": {
+  "name": "Helal süzgeci",
+  "happened": "Kurallar yazıldı ve denendi",
+  "next": "Listeye bakıp düzelteceksiniz"
+ },
+ "command-screen-look": {
+  "name": "Komuta ekranı",
+  "happened": "Eski çizimleri beğenmediniz",
+  "next": "Farklı çizimler yan yana gelecek, siz seçeceksiniz"
+ },
+ "links-december-7": {
+  "name": "5-7 Aralık linkleri",
+  "happened": "28 linkten 18'i anlatıldı",
+  "next": "19. linkten devam edilecek"
+ },
+ "links-full-list": {
+  "name": "Tam Liste",
+  "happened": "451 link tek listede toplandı",
+  "next": "57 yeni link ve 23 öneri konuşulacak"
+ },
+ "links-november-24-questions": {
+  "name": "24 Kasım linkleri",
+  "happened": "İki soruya cevap verdiniz",
+  "next": "Kalan yedi soru sorulacak"
+ },
+ "expert-library-telling": {
+  "name": "Uzmanların anlatımı",
+  "happened": "İki uzman anlatıldı",
+  "next": "Mei Man ve Alex Hormozi anlatılacak"
+ },
+ "omer-sastim-income": {
+  "name": "Ömer Sastim'in geliri",
+  "happened": "Yöntemi incelendi, size anlatıldı",
+  "next": "\"Evet\" derseniz ilk on paylaşım yapılacak"
+ },
+ "jan-edelmuller-income": {
+  "name": "Jan Edelmüller'in geliri",
+  "happened": "Yöntemi ve kazancı anlatıldı",
+  "next": "İsteyip istemediğinize karar vereceksiniz"
+ },
+ "sellbird-finding-clients": {
+  "name": "Sellbird, müşteri bulma",
+  "happened": "İlk örnek mektubu beğenmediniz",
+  "next": "Yeni mektubun üslubunu seçeceksiniz"
+ },
+ "web-studio-earning-plan": {
+  "name": "Web stüdyosunun kazancı",
+  "happened": "Plan yazıldı, sonra kenara konuldu",
+  "next": "Plan okunup size anlatılacak"
+ },
+ "client-welcome-office": {
+  "name": "Müşteri karşılama ofisi",
+  "happened": "Uydurma müşterilerle provası yapıldı",
+  "next": "Örnek konuşmalara bakacaksınız"
+ },
+ "own-media-channels": {
+  "name": "Medya kanallarımız",
+  "happened": "Tarih videosunun denemesi hazır",
+  "next": "Denemeye bakıp kanalları seçeceksiniz"
+ },
+ "trade-office-outlet-euro": {
+  "name": "Ticaret Ofisi",
+  "happened": "Araştırması yapıldı",
+  "next": "Ofisin planını birlikte konuşacağız"
+ },
+ "outlet-euro-site": {
+  "name": "Outlet Euro sitesi",
+  "happened": "240 dolarlık Cloudflare ödemesi kapatıldı",
+  "next": "Site neden yavaş, ona bakılacak"
+ },
+ "platform-sales-line": {
+  "name": "İş sitelerinden müşteri",
+  "happened": "61 site araştırıldı, düzeni yazıldı",
+  "next": "Önce holdingin tanıtım sayfası hazırlanacak"
+ },
+ "marketing-library-day": {
+  "name": "Pazarlama kütüphanesi",
+  "happened": "119 hazır kaynak incelendi",
+  "next": "Bu iş için bir gün seçeceksiniz"
+ },
+ "own-goods-on-tiktok": {
+  "name": "TikTok mağazamız",
+  "happened": "Araştırması yapıldı",
+  "next": "Ömer'in yöntemiyle birlikte konuşulacak"
+ },
+ "book-line": {
+  "name": "Amazon kitapları",
+  "happened": "En çok satanlar incelendi",
+  "next": "Düzeni size anlatılacak, sonra ilk seri"
+ },
+ "digital-office-subscription": {
+  "name": "Dijital ofis aboneliği",
+  "happened": "Maliyet incelemesi yazıldı",
+  "next": "İsterseniz incelemelere bakacaksınız"
+ },
+ "animation-stories": {
+  "name": "Animasyon hikâyeleri",
+  "happened": "Gönderdiğiniz örnek incelendi",
+  "next": "Birkaç hikâye fikri hazırlanacak"
+ },
+ "media-studio-design": {
+  "name": "Medya stüdyosu",
+  "happened": "İlk taslağı beğenmediniz",
+  "next": "Yeni tasarım yazılacak"
+ },
+ "desk-stand-mockup-trial": {
+  "name": "Telefon standı reklamı",
+  "happened": "İlk çekimde ürün iyi tanıtılmadı",
+  "next": "Üç ayrı görünüş hazırlanacak"
+ },
+ "burger-and-coffee-ads": {
+  "name": "Burger ve kahve reklamları",
+  "happened": "Burgeri telefonda beğendiniz",
+  "next": "Büyük ekranda bakacaksınız"
+ },
+ "hooks-study": {
+  "name": "Reklamın ilk saniyesi",
+  "happened": "1.536 örnek toplandı",
+  "next": "Eksik reklam türleri çalışılacak"
+ },
+ "mosque-site": {
+  "name": "Tevhid Mescidi sitesi",
+  "happened": "Dört dilde site hazır",
+  "next": "Mescitten gerçek yazılar istenecek"
+ },
+ "astra-memory": {
+  "name": "Astra'nın hafızası",
+  "happened": "İlk notlarını yazdı",
+  "next": "Notlar okunup size söylenecek"
+ },
+ "outside-watcher": {
+  "name": "Yenilikleri izleyen göz",
+  "happened": "Kurulmasına evet dediniz",
+  "next": "Kısa tasarımı yazılacak"
+ },
+ "old-history-removal": {
+  "name": "Eski sistemin geçmişi",
+  "happened": "Eski sistem silindi",
+  "next": "Geçmişi de silinecek, önce size sorulacak"
+ },
+ "sign-in-without-password": {
+  "name": "Şifresiz açılış",
+  "happened": "Kendiliğinden giriş hâlâ kapalı",
+  "next": "\"Aç\" derseniz ayar yapılacak"
+ },
+ "more-memory": {
+  "name": "Ek bellek",
+  "happened": "64 GB'lık takım önerildi",
+  "next": "\"Bul\" derseniz fiyatı bulunacak"
+ }
+}

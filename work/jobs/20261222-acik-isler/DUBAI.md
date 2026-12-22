@@ -1,0 +1,22 @@
+# The CEO's screen of open jobs: the night Dubai in 3D (2026-12-22)
+
+He refused the list page of 9edba594, the four card designs (`looks/h`), the seven of `looks/secim` and six real ones from Dribbble. What he had liked before was in his own reels (28 Nov: code.xr's glassy dashboard, windows bent from both sides; the Taki video's order; cards moved by hand), and he wants better than those. He took the night Dubai look and asked for 3D and animation.
+
+## The trial he has seen and played with
+`looks/dubai/` — `src/` (main.js, style.css, the pictures), `build.py` (one HTML file), `look.mjs` (short photo and click checks: open, wall, done, view), `ac.sh` (opens it). The jobs in it are a fixed copy; its "Bitti" is not saved.
+- His everyday Chrome has hardware acceleration off, so WebGL is black there. `ac.sh` opens a window with its own profile. His setting was not touched.
+- Seen on his screen 02:43: glass that stays glass when moved. Clicks proven by `look.mjs`: all jobs, open a job, finish, undo, area, view, drag.
+
+## The real one, begun: `tools/scripts/open-jobs/page/dubai/`
+`main.js` is written against the server's API (state stream, change, open) and passed only `node --check`. **It has never run.** `three.js` is a built part of three (MIT); fonts are Newsreader and Instrument Sans (OFL). Pictures: scene by Astra's picture tool, sharpened and split into room, city and mask.
+
+**Not committed:** `main.js` (41 KB) and `three.js` (540 KB) stand on disk only; the size gate stopped them, rightly. `main.js` is split by responsibility first (scene and lights, drones and fireworks, glass, the record, the windows, hand and mouse); `three.js` is made from the package at install and not kept in git (how: esbuild 0.28.1 over a list of the names `main.js` uses, plus `CSS3DRenderer`).
+
+Missing:
+1. `index.html` (key in the meta tag; `#gl`, `#css`, `#toast`, `dialog#yeni` with form, textarea, checkbox, `[data-x]`) and `style.css` (start from `looks/dubai/src/style.css`; add `s` live dot, `.pk`, `.q0`, `--k` on cards, four counts in `.A`, the dialog; fonts as files).
+2. `server.mjs`: the files, `font-src 'self'`, pictures sent as bytes (`sendFile` reads utf8 now), `/` = this page. The policy forbids `style=""` inside HTML; `main.js` sets styles from script.
+3. Opening VS Code when it is closed, and bringing it to the front, after "Bu işi konuşalım" (not from inside the service's own memory cage: `systemd-run`).
+4. The record: load `seed.json` with the short names of `short.json` as titles (`load.mjs` beside this page shows the way through `record.mjs`), into `work/open-jobs.json`.
+5. Install: `tools/scripts/open-jobs/install.sh` (service, port 8197) and `tools/vscode-open-jobs/install.sh`. Neither has been run.
+6. A fine icon on his Desktop (and opening by itself at sign-in), launching the window with its own profile.
+7. Checks: the open-jobs tests, `look.mjs` against a server with a trial record and state, then his screen.
