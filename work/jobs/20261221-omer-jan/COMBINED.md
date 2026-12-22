@@ -34,7 +34,8 @@ The median shop's ad return is 1.86 (Triple Whale 2025, through 27Five); one pie
 money at the median.** Profit is in the second piece, the engraving and buyers who come unpaid. So the unpaid proof comes first.
 
 ## The factory
-1. Reads daily what sells and which ads have run for months. 2. Writes ideas; a second model scores them. 3. Makes pictures and short films.
+1. Reads daily what sells and which ads have run for months. 2. Writes ideas; a second model scores them. 3. Makes carousels (the main form), a presenter
+beside the open basket, and short films (`OMER-LIST.md`).
 4. Checks product, wording, price, modesty, likeness to earlier posts. 5. Posts to the right counter. 6. Reads the money, repeats what sold.
 - **Counter A, commission:** as in `OMER.md`. **Counter B, our own dropshipping shop:** own site on our server, Instagram, Facebook, TikTok posts unpaid first;
   ads only behind a post that sold unpaid. **Counter C, later:** Outlet Euro (B88) and clients' ads (B28) use the same machine.
