@@ -2,7 +2,11 @@
 
 > **Being rewritten (session d79c1ae1, 2026-12-23). His words of tonight win over everything below:** the floor is a net profit of at least €5,000–10,000 a month, and every part is sized
 > back from it · we sell to the whole world, from China to every country, from the first day, not Germany first (transcript 93d19d52, 23:37–23:41 UTC). Void below: Line 1 with its "90 days, 10 orders" stop,
-> the gates on twins and crowds, every "Germany first". The goods come from `places/L` and `M`, the way of selling from `places/N`.
+> the gates on twins and crowds, every "Germany first". The goods come from `places/L` and `M`, the way of selling from `places/N`, every other selling place in the world from `places/O`.
+> No single platform is a condition, TikTok neither: every good is prepared once and pressed to every place (23:41 UTC). Jev is part of the build, not a later trial; the key of October answers 401 and all
+> versions are marked "Free Credit: No", so it needs a new key and paid credit, both his click. The system as shown to him: `fikirler/fabrika-sistemi.png` (six stations, three steps of growth); a proposal, not accepted.
+> First sum for the floor, a target and not a forecast: own shop 5 orders a day at €25 · market places 3 at €18 · commission 10 at €3.50 = €6,420 a month before tax and fixed costs. Five shop orders need 62,500–100,000
+> views a day at 0.08–0.05 orders per 1,000; honigfinds sells about 1 per 1,000 where the buy button stands in the film (TokConnect's units over our count of views; an estimate).
 
 Lead: session 93d19d52 (Opus 5.6), 2026-12-22, night. It replaces the text of the same day. A proposal: the CEO has accepted none of it.
 Nothing is built, opened, bought, posted or signed up for. Every point of the two men with its verdict: `OMER-LIST.md`, `JAN-LIST.md`. Evidence of this evening: `places/A` to `K`.
