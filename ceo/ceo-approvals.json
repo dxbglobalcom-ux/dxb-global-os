@@ -3884,7 +3884,7 @@
   },
   "shoe-ad-film-01-okayed-not-liked-same-method-for-the-rest-2026-11-20": {
     "date": "2026-11-20",
-    "what": "Shoe-ad film 01 ORVO Tokyo Kiraz (the natural-take method: every storyboard scene, real movement instead of poses, each take starting inside the motion, the storyboard's transitions) is OKAYED, not liked: it could have been better. The remaining films are made by the same method; an 'Okeylenenler' folder on the Desktop holds the okayed work and its method.",
+    "what": "(Not accepted since 2026-12-22: many faults, plastic skin, not realistic.) Shoe-ad film 01 ORVO Tokyo Kiraz (the natural-take method: every storyboard scene, real movement instead of poses, each take starting inside the motion, the storyboard's transitions) is OKAYED, not liked: it could have been better. The remaining films are made by the same method; an 'Okeylenenler' folder on the Desktop holds the okayed work and its method.",
     "verbatim": "Tamam, aynı yöntemle üretilsin o zaman. Tamam mı? Okeylenenler, bak beğenilenler değil, daha güzel olabilirdi. Ama okeylenenler diye bir dosya aç masa üstüne. Bu yaptığın çalışmaları, yöntemi falan filan. […] Bir sonrakileri böyle hadi vallahi o kadar çok sevinirim ki daha güzel yaparsan. […] Bu okey yani.",
     "conditions": "Okay, not liked; the next films should be better. Sound is still to come.",
     "session": "Opus 5.5 session dba7aa24, heard first-hand, 2026-11-20 afternoon.",
@@ -3892,7 +3892,7 @@
   },
   "shoe-ad-film-02-okayed-not-liked-small-first-second-fault-let-go-2026-11-20": {
     "date": "2026-11-20",
-    "what": "Shoe-ad film 02 ORVO Minyatür Dünya (the cut sent to him, seed 3003, the first cut's transitions) is OKAYED, not liked: 'fena değil'. A small fault in the first second (the climb up the stairs) he let go.",
+    "what": "(Not accepted since 2026-12-22: many faults, plastic skin, not realistic.) Shoe-ad film 02 ORVO Minyatür Dünya (the cut sent to him, seed 3003, the first cut's transitions) is OKAYED, not liked: 'fena değil'. A small fault in the first second (the climb up the stairs) he let go.",
     "verbatim": "Minyatürde de ilk saniyede ufak bir hata var. O çıkıyor merdiveni ama sonra neyse boş ver onu. Fena değil. Bir tek o küçük hatadan dışında her şey hepsi güzel. Yani hepsi güzel demiyorum. Okey. Güzel çok ayrı bir şey yani. Beni etkileyecek. Ha, fena değil yani.",
     "conditions": "Okay, not liked — 'güzel' is a different thing, one that moves him. Sound is still to come.",
     "session": "Opus 5.5 session (successor of dba7aa24), heard first-hand, 2026-11-20 17:4x.",
@@ -5206,5 +5206,13 @@
     "conditions": "Answer to the lead's proposal with the folder's size and what stays. Before it, the same night: 'orada bir saçma bir şey, bir tarz var. Ben sevmiyorum onu. renklerini falan filan … sil onu ya, eski kötü ya'. The files stay in the git history.",
     "source": "Claude Code session 45bfcf4e-b501-420c-b9fa-4f282aed8224 (Opus 5.6), 2026-12-22, dictated.",
     "where": "ceo/directives/00-CEO-DIRECTIVE-DESIGN-VERIFICATION.md"
+  },
+  "orvo-shoe-films-rejected-plastic-skin-2026-12-22": {
+    "date": "2026-12-22",
+    "what": "The two shoe films that stood as okayed since 2026-11-20 (ORVO Tokyo Kiraz, ORVO Minyatür Dünya) are not accepted any more, and none of those advertisement films is. Whoever meets their record reads beside it: many faults, plastic skin, not realistic. The folder 'Okeylenenler' leaves his Desktop.",
+    "verbatim": "Şu okeylenenleri de sil. Çok berbat. Onların kayıtları varsa o videoların hiçbiri kabul edilmiyor. Kötü reklam videoları. Hep hatalar çıkmış yani. Parantez içerisinde not düşürsün. Hep hatalar var. Plastik cilt. Gerçekçi değil.",
+    "conditions": "Takes the place of shoe-ad-film-01-okayed-not-liked-same-method-for-the-rest-2026-11-20 and shoe-ad-film-02-okayed-not-liked-small-first-second-fault-let-go-2026-11-20 as far as they call the films okayed. The storyboards' own verdict is not touched. The folder is in the trash, not destroyed.",
+    "source": "Claude Code session 45bfcf4e-b501-420c-b9fa-4f282aed8224 (Opus 5.6), 2026-12-22, dictated.",
+    "where": "work/STATE.md, Next 000b; work/jobs/20261120-reklam-storyboardlari/NE-YAPILDI.md"
   }
 }
