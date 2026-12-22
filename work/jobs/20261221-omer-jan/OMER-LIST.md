@@ -34,3 +34,8 @@ Take = in our factory. Not = left out, with the reason. Open = not known yet. Th
 | 26 | One headquarters chat reads every project's file | T-1125, T-1130 | The holding has this in its own design |
 | 27 | "20–30K a month", "doing nothing", "$200 from one carousel" | C05, C10 | Not taken as fact: screens show about $3.7K in normal months; that carousel sold €280 |
 | 28 | His paid course and academy | profile | Not joined, not seen |
+| 29 | "Look at this AI page": an AI clothing page at 700K revenue a month; single videos at 200–500K | C03 | Not taken as fact: the page's newest posts show 60–7,542 views and no sales figure; its name is unreadable. If it can be found it is the closest example for clothes: open |
+| 30 | About $700 a month in AI subscriptions for 100 posts and 10 films a day | C08 | Take as the scale only; his sales-data tools, voice and phones are not in it |
+| 31 | Three models watch a finished film: shot changes, as a viewer, for faults the eye sees | C04 | Take for our films |
+
+Rows 29–31 were added by the successor (2026-12-22) when the list was held against the ten transcripts once more.
