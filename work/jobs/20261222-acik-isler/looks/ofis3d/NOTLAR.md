@@ -20,7 +20,7 @@ Maker: Opus 5.6, xhigh, one hand from picture to page. Brief: [OFIS-BRIEF.md](..
 1. Lamp strips and sofa cloth wrong, letters sunk in the curved wall. 2. Ceiling missing, foil-like pool, dark leaves, flat pane colour. 3. Silk light inside the panes drawn anew, pane on the desk cut by the desk. 4. Dust came in square blocks, now a sweep of grains; two panes overlapped after a finish. 5. Black planters became travertine, light turned from salmon to gold. 6. An outside eye (GPT-6.2 Sol, high) named nine faults; mended: called pane now hangs in the room and follows slowly, quieter rims, the bar cut from nine items to five, greeting fades when he turns, files on the desk of even size and dark backs, floor lamp removed. Not taken: less orange on the horizon (he likes this view), a frame in the close view of the city. 7. No reflections at all: the picture they come from was taken while the graphics context was lost; it is now taken on the first good frame and again after any loss.
 
 ## Not yet
-- ⚠ UNVERIFIED: his own screen and his own eye. No frame was shown on his monitor.
+- **Fault he saw on his own screen (04:18):** trembling black bars across the cards. Not seen in the hidden browser, cause not proven; the leads are in [DUBAI.md](../../DUBAI.md), last section.
 - The jobs are the fixed trial copy, the eight files are invented, "Bu işi konuşalım" only answers with a sentence, a finished job and a moved pane are forgotten when the page closes. The server, the record and the VS Code part are written but not tied to it.
 - Not measured on a weaker machine.
 

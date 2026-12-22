@@ -42,3 +42,21 @@ Everyone makes a dashboard; he wants the dashboard inside an office, and himself
 - Both came from one brief, [OFIS-BRIEF.md](OFIS-BRIEF.md). He may take a part of one and a part of the other.
 - After his choice: tie the chosen office to the server and the record (points 2 to 7 of the list above; its page parts are replaced by the office), keep moved panes and finished jobs in the record, let "Bu işi konuşalım" open VS Code, show his real Desktop files, then the icon and the opening by itself.
 - `looks/ofis/` (the trial of 03:30) is superseded by `looks/ofis3d/`.
+
+## 04:30: he has walked through both; the work goes on tomorrow, on his word (session 8a8db0d6); this leads now
+His words: `~/.claude/projects/-home-dxb-DxB-Global-OS/8a8db0d6-8665-4c3f-b894-1923cf6357df.jsonl`, line 1403, with two screenshots, kept in `looks/ofis3d/kusurlar/`.
+
+What he found:
+1. **Round office:** black bars that tremble, come and go across the cards ([picture](looks/ofis3d/kusurlar/1-yuvarlak-kartlarda-siyahlik.jpg)).
+2. **Walnut study:** the same kind of fault on the left and right columns, like a broken television channel ([picture](looks/ofis3d/kusurlar/2-ceviz-sutunlar.jpg)).
+3. **Walnut study:** the view is far too artificial and looks blurred.
+4. The first, the round office, "can be". Read as: go on with the round one. Not an acceptance of it.
+5. The faults could have been checked by Fable 5.2, or the round office by GPT-6.3 Astra. That check is for tomorrow.
+
+Tomorrow, in this order:
+1. **See the black bars first, in his own window.** They do not appear in the hidden browser: `looks/ofis3d/src/flicker.mjs`, three runs of 24 moving frames at 3440×1342 from six standing places, 0 black runs. The hidden browser draws through Vulkan (`--use-angle=vulkan`), his window (`ac.sh`) does not: try the hidden one the way his window draws.
+   A lead, not proven: his picture has a line of white dots exactly on the horizon, and the bars stand on the same line. One bad point there would spread into blocks in the small blurred copy of the picture that the cards look through (`back` in `main.js`). Places to look: `city()` in `glsl.js` (`smoothstep` with its two edges in falling order has no defined answer) and `pow(1.-max(dot(V,n),0.),5.)` in `room.js` (below zero when the look is square to the glass).
+2. The columns of the walnut study, only if he wants that office kept: two surfaces in the same place is the first thing to rule out. Not looked into.
+3. Mend, then watch it MOVING in his window, turning and walking. Stills missed this fault.
+4. The check by another maker: GPT-6.3 Astra or Fable 5.2 on the round office, from moving frames and with the brief only.
+5. Then show him, and after his choice the workings (list above).
