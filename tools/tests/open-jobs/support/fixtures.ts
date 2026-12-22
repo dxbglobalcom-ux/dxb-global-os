@@ -38,6 +38,7 @@ export const job = {
   what: "",
   left: "",
   next: "",
+  brief: "",
   turn: "later",
   state: "open",
   started: day,

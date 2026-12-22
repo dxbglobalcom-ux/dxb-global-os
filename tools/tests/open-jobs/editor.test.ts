@@ -174,3 +174,28 @@ it("39. the editor window must contain the repository itself", async () => {
   expect(isOurWindow([], repo)).toBe(false);
   expect(isOurWindow([root, repo], repo)).toBe(true);
 });
+it("79. a closed VS Code is opened once, asked again until it is there, and the request is done once", async () => {
+  const { askWaking } = await load("editor");
+  const dir = temp(), woken: number[] = [];
+  let taken: ReturnType<typeof take> | undefined;
+  const wake = async () => { woken.push(1); setTimeout(() => { taken = take(dir); taken.then((t) => t.answer({ ok: true, result: "opened" })); }, 250); return true; };
+  expect(await askWaking(dir, { kind: "front", pid: 123 }, { takeWithin: 100, answerWithin: 2000, wake, wakeWithin: 3000 })).toEqual({ ok: true, result: "opened" });
+  expect(woken).toHaveLength(1);
+  expect((await taken)!.request).toMatchObject({ kind: "front", pid: 123 });
+  expect(requests(dir)).toEqual([]);
+});
+it("79. an open VS Code is brought forward after it did what was asked; one that does not come is given up", async () => {
+  const { askWaking } = await load("editor");
+  const dir = temp(), order: string[] = [];
+  const pending = askWaking(dir, { kind: "front", pid: 123 }, { ...limits, wake: async () => order.push("forward") });
+  const received = await take(dir);
+  order.push("asked");
+  received.answer({ ok: true, result: "front" });
+  expect(await pending).toEqual({ ok: true, result: "front" });
+  expect(order).toEqual(["asked", "forward"]);
+  const closed = { ok: false, reason: "closed" }, within = { takeWithin: 60, answerWithin: 500, wakeWithin: 300 };
+  expect(await askWaking(dir, { kind: "front", pid: 123 }, { ...within, wake: async () => true })).toEqual(closed);
+  expect(await askWaking(dir, { kind: "front", pid: 123 }, { ...within, wake: async () => false })).toEqual(closed);
+  expect(await askWaking(dir, { kind: "front", pid: 123 }, within)).toEqual(closed);
+  expect(requests(dir)).toEqual([]);
+});

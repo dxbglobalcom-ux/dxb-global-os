@@ -170,13 +170,6 @@ it("64. folders that stood open are private after a start", async () => {
   await boot();
   expect(folders.map(mode)).toEqual([0o700, 0o700, 0o700]);
 });
-it("66. web and mail addresses are opened outside VS Code, nothing else is", async () => {
-  const { isAddress } = await load("decisions");
-  for (const link of ["https://example.invalid/a", "HTTP://example.invalid", "mailto:someone@example.invalid"])
-    expect(isAddress(link)).toBe(true);
-  for (const link of ["file:///etc/hosts", "command:quit", "javascript:alert(1)", "vscode://x", "", null, { a: 1 }])
-    expect(isAddress(link)).toBe(false);
-});
 
 const note = { at: first, who: "ceo", change: "note", text: "Private note" };
 const three = () => [

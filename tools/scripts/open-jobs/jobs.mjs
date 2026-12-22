@@ -7,7 +7,7 @@ import { parseArgs } from "node:util";
 import { AREAS, RecordError, STATES, TURNS, changeRecord, readRecord, withTexts } from "./record.mjs";
 import { HiddenWords } from "./secrets.mjs";
 
-const HELP = `The CEO's record of open jobs: work begun and left half-way, shown on his screen "İşlerim".
+const HELP = `The CEO's record of open jobs: work begun and left half-way, shown in his office, the screen of open jobs.
 
   node tools/scripts/open-jobs/jobs.mjs <word> …
 
@@ -20,6 +20,7 @@ const HELP = `The CEO's record of open jobs: work begun and left half-way, shown
 
 Flags of add and set:
   --what --left --next          what it is · where it stopped · the next step (Turkish, whole plain sentences: he reads them)
+  --brief                       the next step in a few words, for the card in his office (at most 90 characters)
   --area                        ${AREAS.join(" | ")}
   --turn                        ${TURNS.join(" | ")}
   --started --last-talked       YYYY-MM-DD, or a full time
@@ -35,7 +36,7 @@ class Usage extends Error {}
 
 const text = { type: "string" };
 const FIELD_FLAGS = {
-  area: text, what: text, left: text, next: text, turn: text, started: text, "last-talked": text, source: { type: "string", multiple: true },
+  area: text, what: text, left: text, next: text, brief: text, turn: text, started: text, "last-talked": text, source: { type: "string", multiple: true },
 };
 const json = { type: "boolean" };
 
@@ -61,7 +62,7 @@ function show(job) {
     `${job.id} — ${job.title}`,
     line("area", job.area), line("state", job.state), line("turn", job.turn), line("started", job.started), line("last talked", job.last_talked),
     line("picked for", job.today && `${job.today.date}, number ${job.today.order}`),
-    line("what", job.what), line("left", job.left), line("next", job.next),
+    line("what", job.what), line("left", job.left), line("next", job.next), line("brief", job.brief),
     ...job.sources.map((s) => line("source", s)),
     ...job.talks.map((t) => line("talk", t)),
     "log:",

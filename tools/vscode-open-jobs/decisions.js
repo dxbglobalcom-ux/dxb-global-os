@@ -65,7 +65,4 @@ function terminalOf(pid, shells, parentOf) {
 
 const isOurWindow = (folders, repository) => (folders ?? []).some((folder) => path.resolve(folder) === path.resolve(repository));
 
-/** An address that is opened outside VS Code. */
-const isAddress = (link) => typeof link === "string" && /^(?:https?:\/\/|mailto:)/i.test(link);
-
-module.exports = { isAddress, readRequest, launch, terminalOf, isOurWindow };
+module.exports = { readRequest, launch, terminalOf, isOurWindow };

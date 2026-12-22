@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The server of his screen "İşlerim", on 127.0.0.1 only: it shows the record of open jobs with what is live around it,
+// The server of his office, the screen of his open jobs, on 127.0.0.1 only: it shows the record of open jobs with what is live around it,
 // takes his clicks, keeps each talk's file, and asks VS Code to open a job. A page of another origin gets nothing here.
 import { execFile } from "node:child_process";
 import { randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
@@ -10,9 +10,10 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { Desktop } from "./desktop.mjs";
-import { askEditor, firstPrompt } from "./editor.mjs";
+import { askEditor, askWaking, firstPrompt, openWindow } from "./editor.mjs";
 import { Looking } from "./looking.mjs";
 import { parseMarkdown, picturePaths } from "./markdown.mjs";
+import { officeBytes, officeFile } from "./office.mjs";
 import { closeFolder, writePrivate } from "./private-file.mjs";
 import { RecordError, changeRecord, withTexts } from "./record.mjs";
 import { spokenSecrets } from "./spoken.mjs";
@@ -26,18 +27,8 @@ const LOCK_WAIT = 2; // seconds: nobody is answered while the server waits for a
 const BODY_LIMIT = 64 * 1024;
 const PICTURE_LIMIT = 32 * 1024 * 1024;
 
-const SCRIPTS = ["page.js", "state.js", "table.js", "sheet.js", "pieces.js", "reading.js", "desktop.js", "dom.js", "strings.mjs"];
-const FILES = {
-  "/": ["page/index.html", "text/html"],
-  "/page.css": ["page/page.css", "text/css"],
-  "/desktop.css": ["page/desktop.css", "text/css"],
-  "/icon.svg": ["page/icon.svg", "image/svg+xml"],
-  "/markdown.mjs": ["markdown.mjs", "text/javascript"],
-  ...Object.fromEntries(SCRIPTS.map((name) => [`/${name}`, [`page/${name}`, "text/javascript"]])),
-};
-// VS Code shows the page in a frame of its own; no web page may.
-const POLICY = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; "
-  + "form-action 'none'; frame-ancestors 'self' vscode-webview: vscode-file:";
+const POLICY = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; "
+  + "base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 const ERROR_STATUS = { unknown: 404, invalid: 400, refused: 409, broken: 409, busy: 409 };
 
 class Answer extends Error {
@@ -83,6 +74,7 @@ export async function startServer(options = {}) {
     stateDir = join(homedir(), ".local/state/dxb/open-jobs"), talksDir = join(homedir(), "DxB Konuşmalar"),
     keepFrom = "2026-11-30", model, takeWithin, answerWithin,
     desktopDir, runProgram, // his Desktop is looked at only where it is named: a trial never meets it by chance
+    wake, wakeWithin, roomDir, // `wake` opens VS Code when it is closed and brings it forward; a trial has none
   } = options;
 
   for (const folder of [stateDir, join(stateDir, "requests"), join(stateDir, "answers")]) closeFolder(folder);
@@ -173,7 +165,8 @@ export async function startServer(options = {}) {
   }
 
   const ask = (request) => askEditor(stateDir, request, { takeWithin, answerWithin });
-  const front = async (id) => ({ ...await ask({ kind: "front", pid: looking.open.get(id).pid }), session: id });
+  const askAwake = (request) => askWaking(stateDir, request, { takeWithin, answerWithin, wake, wakeWithin });
+  const front = async (id) => ({ ...await askAwake({ kind: "front", pid: looking.open.get(id).pid }), session: id });
 
   const lastTalked = (ids) => ids.map((id) => looking.summary(id)).sort((a, b) => String(b.last).localeCompare(String(a.last)))[0];
   // job → { session, at, tied }: the second click of a double click must not start a second session, and a talk is tied
@@ -187,7 +180,7 @@ export async function startServer(options = {}) {
     try {
       const talkFile = lastTalked(job.talks.filter((id) => looking.summary(id).file))?.file;
       const seat = model ?? await leadModel(repository);
-      answer = await ask({ kind: "start", session: begun.session, name: job.title, ...seat, prompt: firstPrompt({ job: job.id, talkFile }) });
+      answer = await askAwake({ kind: "start", session: begun.session, name: job.title, ...seat, prompt: firstPrompt({ job: job.id, talkFile }) });
     } finally {
       if (!answer?.ok) starting.delete(job.id);
     }
@@ -296,15 +289,14 @@ export async function startServer(options = {}) {
     ["POST", /^\/api\/desktop$/, async (request, response) => sendJson(response, 200, await desktopAct(await bodyOf(request)))],
   ];
 
-  function sendFile(response, [name, type]) {
-    const text = readFileSync(join(HERE, name), "utf8");
-    send(response, 200, type, name.endsWith(".html") ? text.replace("{{key}}", key) : text);
+  async function sendFile(response, file) {
+    send(response, 200, file.type, await officeBytes(file, key) ?? unknown("this file is not on this machine"));
   }
 
   async function answer(request, response) {
     const url = new URL(request.url, "http://127.0.0.1");
     checkDoor(request, url);
-    const file = Object.hasOwn(FILES, url.pathname) && FILES[url.pathname];
+    const file = officeFile(url.pathname, roomDir);
     const routes = ROUTES.filter(([, path]) => path.test(url.pathname));
     if (!file && !routes.length) unknown("nothing is here");
     const route = routes.find(([method]) => method === request.method);
@@ -356,6 +348,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const { url, close } = await startServer({
     port: Number(OPEN_JOBS_PORT || 8197), recordPath: OPEN_JOBS_RECORD, sessionsDir: OPEN_JOBS_SESSIONS, liveDir: OPEN_JOBS_LIVE,
     stateDir: OPEN_JOBS_STATE, talksDir: OPEN_JOBS_TALKS, desktopDir: OPEN_JOBS_DESKTOP || join(homedir(), "Desktop"),
+    wake: OPEN_JOBS_STATE ? undefined : () => openWindow(REPOSITORY),
   });
   console.log(`open jobs: ${url}`);
   for (const signal of ["SIGINT", "SIGTERM"]) process.once(signal, () => close().then(() => process.exit(0)));

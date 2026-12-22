@@ -4,31 +4,25 @@ import { chmodSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { a, b, load, mode, temp } from "./support/fixtures";
 
-// The extension itself against a made-up VS Code: cases 64, 66, 74 and 77. No window, no terminal, no session.
-let dirs: { state: string; live: string; repository: string }, terminals: any[], opened: string[], disposables: any[], onMessage: (m: unknown) => void;
+// The extension itself against a made-up VS Code: cases 64, 74, 77 and 78. No window, no terminal, no session.
+let dirs: { state: string; live: string; repository: string }, terminals: any[], disposables: any[];
 const env = { ...process.env };
 beforeEach(() => {
   dirs = { state: temp(), live: temp(), repository: temp() };
-  [terminals, opened, disposables] = [[], [], []];
+  [terminals, disposables] = [[], []];
   Object.assign(process.env, {
-    OPEN_JOBS_REPOSITORY: dirs.repository, OPEN_JOBS_STATE: dirs.state, OPEN_JOBS_LIVE: dirs.live, OPEN_JOBS_TALKS: temp(), OPEN_JOBS_PORT: "9",
+    OPEN_JOBS_REPOSITORY: dirs.repository, OPEN_JOBS_STATE: dirs.state, OPEN_JOBS_LIVE: dirs.live, OPEN_JOBS_TALKS: temp(),
   });
 });
 afterEach(() => {
   disposables.forEach((d) => d.dispose?.());
   process.env = { ...env };
 });
-const panel = () => ({
-  webview: { html: "", onDidReceiveMessage: (f: typeof onMessage) => (onMessage = f) },
-  onDidDispose: (f: () => void) => disposables.push({ dispose: f }),
-});
 function activate(terminal: object = {}) {
   const vscode = {
     TerminalLocation: { Editor: 2 },
     StatusBarAlignment: { Left: 1 },
-    ViewColumn: { Active: -1 },
-    Uri: { parse: (link: string) => link, file: (path: string) => path },
-    env: { openExternal: (link: string) => opened.push(link) },
+    Uri: { file: (path: string) => path },
     workspace: { workspaceFolders: [{ uri: { fsPath: dirs.repository } }] },
     commands: { registerCommand: (_: string, act: () => void) => ({ act }) },
     window: {
@@ -39,8 +33,6 @@ function activate(terminal: object = {}) {
         return made;
       },
       createStatusBarItem: () => ({ show() {} }),
-      createWebviewPanel: panel,
-      registerWebviewPanelSerializer: () => ({}),
     },
   };
   const inside = Module as any;
@@ -97,11 +89,11 @@ it("64. the folders of the requests are private after the extension's start", ()
   activate();
   expect(folders.map(mode)).toEqual([0o700, 0o700, 0o700]);
 });
-it("66. the tab hands web and mail addresses on, and no other message", async () => {
+it("78. its button opens his office", async () => {
+  const script = join(dirs.repository, "tools/scripts/open-jobs/open.sh"), trace = join(dirs.state, "opened");
+  mkdirSync(join(script, ".."), { recursive: true });
+  writeFileSync(script, `#!/bin/sh\necho yes > "${trace}"\n`, { mode: 0o755 });
   activate();
   disposables.find((d) => d.act).act();
-  await vi.waitFor(() => expect(onMessage).toBeTypeOf("function"));
-  for (const link of ["mailto:someone@example.invalid", "https://example.invalid/", "file:///etc/hosts", "command:quit", 5]) onMessage(link);
-  expect(opened).toEqual(["mailto:someone@example.invalid", "https://example.invalid/"]);
-  expect(existsSync(join(dirs.state, "requests"))).toBe(true);
+  await vi.waitFor(() => expect(existsSync(trace)).toBe(true));
 });

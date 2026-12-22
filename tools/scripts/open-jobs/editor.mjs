@@ -1,9 +1,11 @@
 // Asking VS Code to do something, through a private folder: the server leaves a request, our extension takes it by
 // renaming it and leaves an answer. Whoever renames first has it, so a request is done once or withdrawn, never both.
+import { execFile } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { setTimeout as pause } from "node:timers/promises";
+import { promisify } from "node:util";
 import { privateFolder, writePrivate } from "./private-file.mjs";
 
 const STEP = 60;
@@ -69,4 +71,27 @@ export async function askEditor(stateDir, request, { takeWithin = 3000, answerWi
     withdraw(answer);
     withdraw(taken);
   }
+}
+
+/** Opens the holding's window in VS Code, or brings it forward, outside the server's own service and its memory limit. */
+export async function openWindow(repository) {
+  try {
+    await promisify(execFile)("systemd-run", ["--user", "--quiet", "--collect", "--description=dxb-open-jobs-vscode", "-p", "KillMode=process", "--", "code", repository], { timeout: 10_000 });
+    return true;
+  } catch (error) {
+    console.error(`VS Code was not opened: ${error.code ?? "it failed"}`);
+    return false;
+  }
+}
+
+/** Asks like `askEditor`; when VS Code is closed it is opened by `wake` and asked again until it is there. What it did is brought before him. */
+export async function askWaking(stateDir, request, { wake, wakeWithin = 45_000, ...within }) {
+  let answer = await askEditor(stateDir, request, within);
+  if (!wake) return answer;
+  if (answer.reason === "closed" && await wake()) {
+    for (const until = Date.now() + wakeWithin; answer.reason === "closed" && Date.now() < until;) answer = await askEditor(stateDir, request, within);
+    return answer;
+  }
+  if (answer.ok) await wake();
+  return answer;
 }

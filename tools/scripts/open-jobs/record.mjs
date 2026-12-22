@@ -13,6 +13,7 @@ const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const TITLE_LIMIT = 300;
 const TEXT_LIMIT = 4000;
 const NOTE_LIMIT = 1000;
+const BRIEF_LIMIT = 90;
 const LINE_TITLE_LIMIT = 90;
 const LOCK_WAIT = 20; // seconds
 const HIS_LIST = "only he takes a job off the list, on the screen";
@@ -55,6 +56,7 @@ const FIELDS = {
   what: [isText(TEXT_LIMIT), `text of at most ${TEXT_LIMIT} characters`],
   left: [isText(TEXT_LIMIT), `text of at most ${TEXT_LIMIT} characters`],
   next: [isText(TEXT_LIMIT), `text of at most ${TEXT_LIMIT} characters`],
+  brief: [isText(BRIEF_LIMIT), `text of at most ${BRIEF_LIMIT} characters`], // "next" in a few words, for the card
   turn: [(v) => TURNS.includes(v), `one of ${TURNS.join(", ")}`],
   state: [(v) => STATES.includes(v), `one of ${STATES.join(", ")}`],
   started: [(v) => isDay(v) || isTime(v), "a day (YYYY-MM-DD) or a time"],
@@ -66,8 +68,8 @@ const FIELDS = {
   log: [(v) => Array.isArray(v) && v.every((e) => isObject(e) && isTime(e.at) && isWriter(e.who) && typeof e.change === "string"),
     "a list of entries with at, who and change"],
 };
-const TEXTS = ["title", "what", "left", "next"];
-const SETTABLE = ["area", "title", "what", "left", "next", "turn", "started", "last_talked", "sources", "state"];
+const TEXTS = ["title", "what", "left", "next", "brief"];
+const SETTABLE = ["area", "title", "what", "left", "next", "brief", "turn", "started", "last_talked", "sources", "state"];
 
 function check(key, value) {
   const [test, words] = FIELDS[key];
@@ -205,7 +207,7 @@ function addJob({ jobs, now }, { today, ...given }) {
   const taken = new Set(jobs.map((j) => j.id));
   if (given.id !== undefined && taken.has(given.id)) invalid(`the id "${given.id}" is taken`, "taken");
   const values = {
-    id: newId(title, taken), area: "diger", what: "", left: "", next: "", turn: "later", state: "open",
+    id: newId(title, taken), area: "diger", what: "", left: "", next: "", brief: "", turn: "later", state: "open",
     started: dayOf(now), last_talked: now.toISOString(), talks: [], sources: [], today: null, log: [], ...given, title,
   };
   const job = Object.fromEntries(Object.keys(FIELDS).map((key) => [key, check(key, tidy(key, values[key]))]));
@@ -249,7 +251,7 @@ function linkTalk({ job }, { talk }) {
 const BOTH = ["ceo", "session"];
 // kind → who may do it, its keys (a "?" marks one that may be missing), and what it does.
 const CHANGES = {
-  add: [BOTH, ["title", "id?", "area?", "what?", "left?", "next?", "turn?", "started?", "last_talked?", "sources?", "today?"], (context, change) => {
+  add: [BOTH, ["title", "id?", "area?", "what?", "left?", "next?", "brief?", "turn?", "started?", "last_talked?", "sources?", "today?"], (context, change) => {
     if (change.today !== undefined && context.role !== "ceo") refused("only he picks a job for a day");
     return addJob(context, change);
   }],
