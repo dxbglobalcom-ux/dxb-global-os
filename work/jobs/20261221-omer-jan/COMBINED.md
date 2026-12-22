@@ -15,6 +15,10 @@ Not yet read by another model: Astra at max reads it next.
   <!-- CEO-OK: outlet-goods-are-new-goods-and-sold-as-new-in-the-factory-2026-12-22 -->; what the study found for it lies in `places/`.
 - Clear halal cases are refused by the machine, doubts go to him. No music, no invented discount, review or customer. Money out, contracts and identity stop at him. No Shopify.
 
+## The goal, in his words of 2026-12-23: big sales and profit, at least €5,000–10,000 a month, then hundreds of thousands
+**Goods are chosen for mass sales.** The first choice (prints, golf, certificates) is refused and gone. What ordinary people buy by the thousand every month, on both lines; that others sell it closes no door. Being hunted anew now: `places/L` (own
+shop, with China's delivered price, never measured before) and `places/M` (commission). Line 1 below and the gates on twins and crowds are void until those come in and this text is rewritten on them.
+
 ## What the evidence says, in seven sentences
 1. An order from our own shop leaves about €23–27 on a €60 piece without ads and about nothing with ads (`D`); commission leaves about €9 on the same price.
 2. Ordinary goods with a twin on Amazon leave €1–8 (`D`), and of 204 goods judged only 8 passed (`J`): crowd and price kill, not the lack of ideas.
@@ -40,7 +44,7 @@ promise of best sellers and feed the finder with real sales.
    best-seller pages of Amazon.ae, Amazon.sa, noon; Keepa for Amazon's past (€49 a month, his word); Merchant Center's most-bought goods once our shop is verified. A failed read is
    written as failed, never as zero. The paid finders see no sale either: they subtract counters, count ads or guess (`I`); FastMoss or EchoTik for one month when line 2 needs TikTok numbers.
    *First proof:* choose by our rules on Keepa's January 2026 and see what became of the goods by December.
-2. **Gates, cheapest first.** Halal (doubt to him) · health, food, children, brand or copied design: out · a twin on Amazon at the price, or three shops with the same: out · goods and delivery at most half the price ·
+2. **Gates, cheapest first.** Halal (doubt to him) · health, food, children, brand or copied design: out · sells in thousands a month now · goods and delivery at most half the price ·
    leaves €15 unpaid (line 1: €10) · who takes a return, in writing · papers and picture rights · then the price check by a model.
 3. **Content, mixed.** Of ten posts about seven follow examples that sold, three are our own ideas (start value, not measured). Two or three pictures, a short film, a presenter. The product always from its real picture; our
    text laid on by script. For line 1 the machine shows the real drawing appearing line by line. Forms compete; the sale decides, not our eye: model eyes knew viral films
