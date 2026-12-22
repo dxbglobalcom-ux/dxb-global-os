@@ -334,7 +334,7 @@ export function r6RowsKeepUpWithWork(root: string): Verdict {
  * Answers the ids that are not.
  */
 /** under library/ but never records: they came from references/ and docs/, not from .planning/ (8fcc70a3) */
-const NOT_RECORDS = ["library/design-direction/", "library/engineering-craft/", "library/kelam/"];
+const NOT_RECORDS = ["library/engineering-craft/", "library/kelam/"];
 const isRecord = (f: string) =>
   ((f.startsWith("work/") || f.startsWith("board/") || f.startsWith("library/")) && !NOT_RECORDS.some((p) => f.startsWith(p))) ||
   f === C.board || f === C.ledger;

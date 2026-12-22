@@ -27,7 +27,7 @@ describe('file-size ratchet — what it judges', () => {
       'work/jobs/20261022-job/evidence/pre-fix/studio.mjs', 'work/jobs/x/playwright-report/assets/a.js']) expect(judged(p), p).toBe(false);
   });
   it('judges code under the library folders that never were records, as before the ten-headings move (8fcc70a3)', () => {
-    for (const p of ['library/design-direction/new.ts', 'library/engineering-craft/x.py', 'library/kelam/y.mjs']) expect(judged(p), p).toBe(true);
+    for (const p of ['library/engineering-craft/x.py', 'library/kelam/y.mjs']) expect(judged(p), p).toBe(true);
     for (const p of ['library/rival-intel/x.ts', 'library/study-cards/x.mjs', 'work/jobs/a/b.ts', 'board/rows/x.ts']) expect(judged(p), p).toBe(false);
   });
 });

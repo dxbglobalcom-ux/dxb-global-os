@@ -5198,5 +5198,13 @@
     "conditions": "Dictation, answering the lead's proposal that the sales office find clients, write the first letter and run ten clinics dry. It sets the direction. No letter, account, domain, spending or start date is approved. The plan comes to him.",
     "session": "Opus 5.6 session c978cb7e, 2026-12-22 about 00:45.",
     "where": "board/rows/B83.md, H7; board/rows/B84.md, leg 2026-12-07"
+  },
+  "old-design-style-deleted-new-looks-are-free-2026-12-22": {
+    "date": "2026-12-22",
+    "what": "The old fixed look is deleted: the folder library/design-direction (24 files, 3 MB, July 2026: a black and champagne style marked as binding) and the clause of the design-verification directive that compared new screens with old accepted pictures and a named hotel's style. The checks for overflow, cut text and a living screen stay.",
+    "verbatim": "Tamamıyla sil o maddeleri. kabul ediyorum.",
+    "conditions": "Answer to the lead's proposal with the folder's size and what stays. Before it, the same night: 'orada bir saçma bir şey, bir tarz var. Ben sevmiyorum onu. renklerini falan filan … sil onu ya, eski kötü ya'. The files stay in the git history.",
+    "source": "Claude Code session 45bfcf4e-b501-420c-b9fa-4f282aed8224 (Opus 5.6), 2026-12-22, dictated.",
+    "where": "ceo/directives/00-CEO-DIRECTIVE-DESIGN-VERIFICATION.md"
   }
 }

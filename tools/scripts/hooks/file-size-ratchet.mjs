@@ -17,7 +17,7 @@
 // It needs no dependency, and judges hand-written code only: records, data, migrations, seeds,
 // fixtures, snapshots, minified files, the `.agents` mirror and everything under `work/`, `board/`, `library/`
 // (the records and each job's evidence, which is filed as it was — all of it once `.planning/`) are
-// outside it, except `library/design-direction/`, `library/engineering-craft/` and `library/kelam/`,
+// outside it, except `library/engineering-craft/` and `library/kelam/`,
 // which came from `references/` and `docs/` and are judged as they were before the move (a migration
 // is never split). A script without an extension is not seen.
 //
@@ -54,7 +54,7 @@ const OUTSIDE = [
   /^db\/migrations\//, /^db\/seed\//, /^\.agents\//, /^work\//, /^board\//,
   // foundation/chain/src/disk.ts names each migration. run.ts applies it and its ledger row in one transaction.
   /^db\/schema\/[0-9]{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.sql$/,
-  /^library\/(?!(design-direction|engineering-craft|kelam)\/)/, /(^|\/)node_modules\//,
+  /^library\/(?!(engineering-craft|kelam)\/)/, /(^|\/)node_modules\//,
   /(^|\/)fixtures?\//, /(^|\/)__snapshots__\//, /\.min\.(js|css)$/i,
 ];
 const REGULAR = new Set(['100644', '100755']);

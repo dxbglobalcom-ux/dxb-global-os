@@ -44,6 +44,6 @@ of the opening read; open them when the job needs them.
 | `foundation/` | the new foundation (row **B85**) — `bench` · `chain` · `clock` · `lock` · `locks` · `tests`; `pnpm foundation:test` |
 | `db/` | the new foundation's SQL — `schema/` · `functions/` · `reference/` |
 | `offices/` | one folder per office, under its own name — empty until the first office is tied to the foundation |
-| `library/` | the reference shelf — `STACK.md` (what we build with) · `REVENUE-OPPORTUNITIES.md` · `study-cards/` · `watch-links/` (his links, reviewed) · `hook-library/` · [expert methods by task and stage](../../../library/expert-library/collection/README.md) · `rival-intel/` · `design-direction/` · `engineering-craft/` |
+| `library/` | the reference shelf — `STACK.md` (what we build with) · `REVENUE-OPPORTUNITIES.md` · `study-cards/` · `watch-links/` (his links, reviewed) · `hook-library/` · [expert methods by task and stage](../../../library/expert-library/collection/README.md) · `rival-intel/` · `engineering-craft/` |
 | `tools/` | the construction's own tools — `motion-graphics` · `scrollcraft` · `studio-prompts` · `video-use` · `tests/` (`pnpm tools:test`) |
 | `.claude/` | `CLAUDE.md` (the always-on core) · `CUPBOARD.md` (the tools, printed at the opening) · the doors (`skills/`) · the hooks |
