@@ -1,7 +1,7 @@
 # The sales factory: the whole system
 
 Lead: session 93d19d52 (Opus 5.6), 2026-12-22, night. It replaces the text of the same day. A proposal: the CEO has accepted none of it.
-Nothing is built, opened, bought, posted or signed up for. Every point of the two men with its verdict: `OMER-LIST.md`, `JAN-LIST.md`. Evidence of this evening: `places/A` to `J`, `K` under way.
+Nothing is built, opened, bought, posted or signed up for. Every point of the two men with its verdict: `OMER-LIST.md`, `JAN-LIST.md`. Evidence of this evening: `places/A` to `K`.
 Not yet read by another model: Astra at max reads it next.
 
 ## His words that bind it
@@ -18,7 +18,8 @@ Not yet read by another model: Astra at max reads it next.
 ## What the evidence says, in seven sentences
 1. An order from our own shop leaves about €23–27 on a €60 piece without ads and about nothing with ads (`D`); commission leaves about €9 on the same price.
 2. Ordinary goods with a twin on Amazon leave €1–8 (`D`), and of 204 goods judged only 8 passed (`J`): crowd and price kill, not the lack of ideas.
-3. Goods made to the buyer's own data have no twin, no price war and in the EU no 14-day withdrawal; three of the four that pass every gate come from one drawing machine and one printer (`J`).
+3. Goods made to the buyer's own data carry in the EU no 14-day withdrawal and leave more, but the idea has a crowd even when the piece has none: race routes 139 shops on Etsy's first page, two homes 34 at €13, golf 72 with room at €45–53
+   (one shop opened in 2026 shows 380 sales, one of 2025 1,378) (`K`). So `J`'s first choice, the race route, falls; hardly anybody searches these phrases on Google in our countries.
 4. Views alone sell little: 0 to 0.08 orders per 1,000 views to an own shop in the cases that give both numbers (`G`). Buyers who search bring the first orders.
 5. The commonest killer of such shops is ads above the margin (14 of 34); in our set-up it is returns the supplier refuses, and no sales at all (`E`).
 6. What lasts is what a small own-name shop has advertised for two weeks and more while few others sell it: 62 % still on sale against 31 % (`F`); persistence, not profit.
@@ -27,23 +28,25 @@ Not yet read by another model: Astra at max reads it next.
 ## Three lines on one engine
 | Line | What we sell | Who sends it | Where | An unpaid order leaves | Starts |
 |---|---|---|---|---|---|
-| **1. Made for the buyer** | a thing our own machine draws from the buyer's data: the race that was run, the home golf course, two homes joined by a line; later engraving, metal | a printer in the EU, unmarked, order by order through its interface | own shop, Etsy, eBay, Google, Pinterest; Instagram and TikTok bring people | €10–21 Germany, €15–39 elsewhere (`J`, at our proposed prices) | first |
+| **1. Made for the buyer** | a thing our own machine makes from the buyer's data. First as a capped test: the golf course print with hole-in-one as second form. Next looked at: the nikah certificate (three makers with 257–334 reviews on one piece at €28–39; fits the Gulf and Muslims in Europe; needs a card supplier and a competent reader of the text), the house portrait (up to 1,932 reviews on one piece; a leader advertises "Not AI!") | Gelato or Printful, unmarked, order by order through its interface, printed near the buyer | Etsy first, own shop, Pinterest; content brings people | golf framed, own shop / Etsy: Germany €21 / 16, Switzerland 33 / 20, Australia 44 / 28, UAE 29 / 22; USA about 40 / 35 before US taxes, UNVERIFIED (`K`) | first, one test |
 | **2. Commission** | others' goods that already sell | their seller | TikTok first; Amazon and OTTO links from our pages | about 15 % of the price on TikTok, 3–12 % elsewhere | day the account may sell: 500 followers |
 | **3. Found goods** | what the finder passes, from China or the EU, own packaging | supplier who takes returns | own shop first; a proven one goes in a lot of 50–100 to a fulfilment house, which opens TikTok Shop and Kaufland and takes the returns | at least €15, else it does not enter | as the finder finds them |
-Line 1 is where our strength lies: anyone can resell a lamp, few can make a new product for each buyer by script. Lines 2 and 3 keep the promise of best sellers and feed the finder with real sales.
+Line 1 uses what we do better than a reseller, a new product for each buyer by script, but it is a test, not a proven strength. Its stop: 90 days, 40 films, 25 listings, fewer than 10 paid orders (`K`'s number). Lines 2 and 3 keep the
+promise of best sellers and feed the finder with real sales.
 
 ## The engine, station by station
 1. **Finder, every night, by script.** Small own-name shops whose ads for a product ran 14 days or more and still run (Meta, slowly: it hides ads after about 16 fast minutes); Google's ad file (free, 684 GB,
-   weekly); about 300 watched shops; best-seller pages of Amazon.ae, Amazon.sa, noon; Keepa for Amazon's past (€49 a month, his word); Merchant Center's most-bought goods once our shop is verified. A failed read is
+   weekly); about 300 watched shops; **Etsy's public shop sales and review counts, the only real sales figures open to all** (slowly: it refused 21 pages);
+   best-seller pages of Amazon.ae, Amazon.sa, noon; Keepa for Amazon's past (€49 a month, his word); Merchant Center's most-bought goods once our shop is verified. A failed read is
    written as failed, never as zero. The paid finders see no sale either: they subtract counters, count ads or guess (`I`); FastMoss or EchoTik for one month when line 2 needs TikTok numbers.
    *First proof:* choose by our rules on Keepa's January 2026 and see what became of the goods by December.
 2. **Gates, cheapest first.** Halal (doubt to him) · health, food, children, brand or copied design: out · a twin on Amazon at the price, or three shops with the same: out · goods and delivery at most half the price ·
    leaves €15 unpaid (line 1: €10) · who takes a return, in writing · papers and picture rights · then the price check by a model.
 3. **Content, mixed.** Of ten posts about seven follow examples that sold, three are our own ideas (start value, not measured). Two or three pictures, a short film, a presenter. The product always from its real picture; our
-   text laid on by script. For line 1 the machine shows the real drawing: a famous route appearing line by line is itself content worth following. Forms compete; the sale decides, not our eye: model eyes knew viral films
+   text laid on by script. For line 1 the machine shows the real drawing appearing line by line. Forms compete; the sale decides, not our eye: model eyes knew viral films
    15 times of 21, ads paid for years 2 of 21 (`library/hook-library/README.md`).
 4. **A short check:** product right, words and price right, nothing indecent or untrue. One look per sheet of six; the faulty picture alone is redone.
-5. **Spread by script.** One making, all accounts. Each account is one language and one passion (runners, golfers, people far from home); the script gives each its own first picture, opening line and form of address, because
+5. **Spread by script.** One making, all accounts. Each account is one language and one passion (golfers, new homes, weddings); the script gives each its own first picture, opening line and form of address, because
    TikTok gives no reach to material reused "without anything new". Accounts: 12 in month 1, 24 in month 3, 45 in month 6, then on; each step after 30 days without a warning and one order per 200 posts (`G` §8). One
    alarm stops that piece everywhere. Risk, said once: one grave fault can close all accounts of one owner.
 6. **Reach in this order.** Where people already search to buy: Etsy, eBay, Google's pages and Shopping tab, Pinterest · TikTok for the fastest proof of interest · Instagram reels, comment word and message · AI answers
@@ -63,7 +66,7 @@ into buying question, complaint and noise. A strong model sees only what Jev is 
 ## Order in time
 | Step | What | Needs from him |
 |---|---|---|
-| 0, now | Line 1 tested for crowd and rights (`K`) · the drawing machine for one good · shop pages and 20 posts ready to look at · the finder's nightly run and its proof on the past | — |
+| 0, now | The drawing machine for the golf print (OpenStreetMap: sale allowed with its credit line; about half of Germany's mapped courses are drawn well enough; no club logo, the buyer types the name) · Jev's trial · shop pages and 20 posts ready to look at · the finder's nightly run and its proof on the past | — |
 | 1 | Shop, Etsy, eBay, 12 accounts | which company sells, whose name the accounts carry |
 | 2, 30 days | Lines 1 and 2 unpaid; weekly table: what was shown, visited, ordered, left | — |
 | 3 | What sold goes to Switzerland, Australia, the UAE; Saudi Arabia is prepared in Arabic and waits for its flights; Ramadan begins about 8 February 2027 | — |
@@ -79,7 +82,7 @@ Company and name · AI label: since 2 December Instagram stops recommending unla
 Lead's advice: label · whether Quran verses are sold · Keepa · later local stock and ads.
 
 ## Not known
-Etsy's crowd for line 1 (it refused our reader) · any unpaid order rate for a new shop · the lower price in China (1688, CJ and Alibaba closed to our reader) · race and club names on a print · whether views thin out as our accounts multiply ·
+any unpaid order rate for a new shop · the lower price in China (1688, CJ and Alibaba closed to our reader) · club names on a print (tolerated by custom, not permitted) · whether views thin out as our accounts multiply ·
 the UAE's licence for foreign shops · freight to Saudi Arabia while the war lasts.
 
 ## Left out, with the reason
