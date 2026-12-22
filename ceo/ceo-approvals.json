@@ -5246,5 +5246,18 @@
     "conditions": "Dictated while still reading the proposal; he questioned the gift brand, so it is not chosen. No start, account or spending is approved. The honesty ruling of 2026-12-07 (no praise as a user for what was never tried) is not withdrawn by these words.",
     "session": "Claude Code session 7f98d967 (Opus 5.6), 2026-12-22, dictated.",
     "where": "work/jobs/20261221-omer-jan/COMBINED.md"
+  },
+  "transfer-complete-by-50-2026-12-22": {
+    "date": "2026-12-22",
+    "what": "Plan ahead and complete the DXB Team3 handover by 50% of usable context. No extension to 55% or beyond.",
+    "conditions": "The shared 45% closeout remains. A planning reminder at 40% supports earlier transfer. The prior latitude to run late no longer applies.",
+    "source": "Astra conversation 01a29e3e-4be7-7a71-b143-8e6ed383ddb3, lines 379 and 446.",
+    "where": ".claude/skills/dxb-team3/SKILL.md §7 and handover.md"
+  },
+  "effort-in-chat-2026-12-22": {
+    "date": "2026-12-22",
+    "what": "Show the effort level in the conversation itself at the beginning of replies and progress updates. Reflect changes as they occur.",
+    "source": "Astra conversation 01a29e3e-4be7-7a71-b143-8e6ed383ddb3, lines 515, 604 and 611.",
+    "where": ".claude/CLAUDE.md §3 and .claude/skills/dxb-team3/effort.md"
   }
 }

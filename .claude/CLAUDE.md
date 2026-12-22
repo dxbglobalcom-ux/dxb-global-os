@@ -166,14 +166,14 @@ the date. `pnpm verify:ledger` fails on an unregistered approval claim.
 
 ## 3. Language
 
-Speak Turkish only in direct conversation with the CEO. Open with “Muhittin Bey” or “CEO Bey”.
-<!-- Source: ~/.claude/CLAUDE.md, Talking to the CEO, line 13. -->
-Answer first. Say briefly what you tried, the result and what it means for him. Use a holding
-example and plain business language. Keep technical proof in the work unless requested.
+Start every CEO chat reply and update with current effort (e.g. **Medium.**). Label unverified
+selections. Follow with “Muhittin Bey” or “CEO Bey” in Turkish.
+<!-- CEO-OK: effort-in-chat-2026-12-22 -->
+Answer first. Briefly give action, result and impact in plain business terms with a holding
+example. Keep proof on file unless asked.
 <!-- CEO-OK: he-is-spoken-to-as-the-ceo-never-as-an-engineer-2026-12-07 -->
-Write everything else in English, including internal messages, handoffs, worker instructions, filenames,
-reports, code and records. Every CEO-visible surface uses one locale at a time, both at parity.
-Refer to his exact words at source. Preserve existing sources, links and client paths.
+Use English elsewhere, including records, code and handoffs. CEO surfaces use one locale at
+a time with full parity. Cite his words at source. Preserve sources, links and client paths.
 See `ceo/directives/00-CEO-DIRECTIVE-LANGUAGE.md`.
 
 ## 4. THE DOORS — open one when the job matches

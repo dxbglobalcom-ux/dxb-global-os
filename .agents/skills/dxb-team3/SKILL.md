@@ -200,13 +200,17 @@ Before the commit and before you tell him: read `close.md` — the commit, the r
   lead's; a subagent idle over 4 minutes is never resumed — its cache is the 5-minute one.
 - **A piece is not cut to fit a session; it has three clean breaks** <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->:
   its contract written — audited where §1's exception holds — and committed · built, the suite green (a piece that is not critical: its own tests and the
-  typecheck) · the audit's findings fixed and the records written (a job with no contract has the last two). Claude Code begins at 45 %. Astra uses the workstation thresholds in `handover.md`. The session hands over at the first clean break in its window —
-  the tree committed, nothing running, the report sent — and never between two: a half-finished phase handed over
-  is the worst source of defects. The handover is for a sound head — a full context thinks worse — and it never
-  shortens the job, drops a part of it or ends it early <!-- CEO-OK: handover-is-for-long-jobs-2026-11-10 -->. The
-  lead judges the break, helpers included <!-- CEO-OK: handover-at-the-clean-break-2026-10-06 -->; the gate
-  (`~/.claude/hooks/dxb-context-gate.py`) says its line once at 45 % and once at 50 % and refuses nothing. That
-  quality falls between 45 % and 60 % is not measured on the lead's model; the number is caution, his and the lead's.
+  typecheck) · the audit's findings fixed and the records written (a job with no contract has the last two).
+- **Complete transfer by 50% of usable context in both clients** <!-- CEO-OK: transfer-complete-by-50-2026-12-22 -->.
+  Before starting a phase, budget its work, checks, records, helper results and transfer. Check
+  usage during long turns, cap output and recheck before large operations. At 40% reassess.
+  If the phase cannot safely finish before 45% with time for successor confirmation by 50%,
+  transfer at the earlier clean break. Commit the work, finish running checks and send the report.
+  From 45% start no new phase. Close the current step and verify the transfer via `handover.md`.
+  At 50% there is no extension. If usage jumps past the deadline, stop project work, safeguard
+  pending work, report the missed deadline and complete only the transfer or report its blocker.
+  Never claim an incomplete phase is done. Reminders cannot enforce the limit or transfer ownership.
+  Keep all scope and quality checks in the successor <!-- CEO-OK: handover-is-for-long-jobs-2026-11-10 -->.
 - **The records carry the job; the note carries only what they lack** <!-- CEO-OK: careful-build-rhythm-and-handover-every-session-2026-11-22 -->. The plan, the board, STATE,
   the ledger and the tests in the repository are the one truth, and a successor starts from them. A chain of notes
   adds each author's reading to the last one's; a session that starts from the records does not.

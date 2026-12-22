@@ -1,10 +1,5 @@
 // THE CONTEXT GATE under vitest — the real hook and the real status line, run where they stand.
-// The CEO's numbers of 2026-09-26 ("tmm önerini yapalım"; 40 / 45 from 2026-09-21 until then): from
-// 50 % of its context a session hands over at the first clean break; on his word of 2026-09-26
-// ("tmm önerini uygula.") a hook holds them. Since 2026-11-16 the hook only informs (his word of
-// 2026-11-10: the meter shows, it does not stop): it says its line once, not on every prompt, and refuses no
-// tool -- until then it refused the Agent tool from 60 %. Its lines were at 50 % and 60 % until 2026-11-22, and
-// are at 45 % and 50 % since (his numbers of 2026-11-22). A threshold the context
+// The hook advises at 40%, 45% and 50%, once per climb. A threshold the context
 // has fallen back below (a compaction) is forgotten, so each climb says its line once; two prompts of one
 // session decide one after the other, under the session's lock; the state is read only as a regular file,
 // never through a link and never blocking (the blind audit of 90a0f96e, 2026-11-16). The hook lives
@@ -134,16 +129,20 @@ function said(out: string): string {
   return a.additionalContext;
 }
 
-/** the line said once from 45 %, word for word */
-const redLine = (pct: number) =>
-  `🔴 CONTEXT ${pct}% — past 45 %: hand over at the first clean break (dxb-team3 §7): no battery running, tree `
-  + "committed, report sent; then the handover note and the successor session through operator. The job continues "
-  + "in the successor; nothing is cut. Said once; `dxb-ctx --pct` prints the number.";
+const planLine = (pct: number) =>
+  `CONTEXT ${pct}% (dxb-team3 §7). Check \`dxb-ctx --pct\` before each step and during long turns. `
+  + "Allow for tests, records and successor confirmation. If the next phase cannot finish before "
+  + "45%, hand over early. Complete transfer by 50%.";
 
-/** the line said once from 50 %, word for word */
+const redLine = (pct: number) =>
+  `CONTEXT ${pct}% (dxb-team3 §7). Start no new phase. Close the current step safely at the `
+  + "first clean break. Check `dxb-ctx --pct` and complete handover including successor confirmation "
+  + "by 50%. Leave remaining work to the successor.";
+
 const finishLine = (pct: number) =>
-  `🔴 CONTEXT ${pct}% — past 50 %: start no new phase and hand over at the next of the piece's three clean breaks (dxb-team3 §7). `
-  + "The clean break and the quality decide, not the number; you judge it. Said once.";
+  `CONTEXT ${pct}% (dxb-team3 §7). Handover deadline reached. No further project work. `
+  + "If transfer is outstanding, only safe recovery and immediate handover are allowed. "
+  + "Preserve unfinished work and verify successor confirmation. Report any blocker.";
 
 /** takes the session's lock as a prompt of it still deciding would, and holds it until the returned function is
  *  called; the holder ends by itself after the limit, so a failing case leaves no process behind */
@@ -162,7 +161,7 @@ async function holdLock(dir: string, sid: string): Promise<() => Promise<void>> 
   return async () => { holder.stdin.end(); await gone; };
 }
 
-describe("under 45 % the gate is silent; its line is said once at 45 % and once at 50 %, not on every prompt", () => {
+describe("planning at 40%, closure at 45%, transfer complete by 50%", () => {
   it("says nothing and logs nothing when the session has no record", () => {
     const dir = box();
     expect(gate(dir, prompt(SID))).toBe("");
@@ -170,15 +169,32 @@ describe("under 45 % the gate is silent; its line is said once at 45 % and once 
     expect(existsSync(LOG(dir))).toBe(false);
     expect(existsSync(ERR(dir))).toBe(false);
   });
-  it("at 44: nothing on a prompt, nothing on Agent, nothing remembered", () => {
+  it("at 39: nothing on a prompt, nothing on Agent, nothing remembered", () => {
     const dir = box();
-    record(dir, SID, 44);
+    record(dir, SID, 39);
     expect(gate(dir, prompt(SID))).toBe("");
     expect(gate(dir, pre(SID, "Agent", SPAWN))).toBe("");
     expect(existsSync(LOG(dir))).toBe(false);
     expect(existsSync(saidPath(dir, SID))).toBe(false);
     // a session that never reached a threshold leaves nothing beside its record, a lock neither
     expect(readdirSync(join(dir, "claude-ctx"))).toEqual([`${SID}.json`]);
+  });
+  it("budgets at 40, skips lower notices on a jump, and rearms after compaction", () => {
+    const dir = box();
+    for (const pct of [40, 44, 50, 39, 41, 45, 50]) {
+      record(dir, SID, pct);
+      const out = gate(dir, prompt(SID));
+      if (pct === 39 || pct === 44) expect(out).toBe("");
+      else expect(said(out)).toBe(pct >= 50 ? finishLine(pct) : pct >= 45 ? redLine(pct) : planLine(pct));
+    }
+    expect(logged(dir).map((l) => l.used_pct)).toEqual([40, 50, 41, 45, 50]);
+  });
+  it("replaces a pre-deadline warning with the new instructions once", () => {
+    const dir = box();
+    record(dir, SID, 50);
+    writeFileSync(saidPath(dir, SID), "[45, 50]");
+    expect(said(gate(dir, prompt(SID)))).toBe(finishLine(50));
+    expect(gate(dir, prompt(SID))).toBe("");
   });
   it("at 45: the line once — the next prompt, and one at 47, carry nothing — and exactly one line logged", () => {
     const dir = box();
@@ -229,29 +245,29 @@ describe("under 45 % the gate is silent; its line is said once at 45 % and once 
     record(dir, SID, 45);
     gate(dir, prompt(SID));
     expect(readdirSync(join(dir, "claude-ctx")).sort()).toEqual([`${SID}.gate-lock`, `${SID}.gate-said`, `${SID}.json`]);
-    expect(readFileSync(saidPath(dir, SID), "utf8")).toBe("[45]");
+    expect(readFileSync(saidPath(dir, SID), "utf8")).toBe("[40, 45]");
   });
 });
 
 // The second auditor's finding, 2026-11-16: the state was never cleared, so after /compact or an automatic
 // compaction the number fell, climbed again, and nothing was said the second time.
 describe("a threshold the context has fallen back below is forgotten: each climb says its line once", () => {
-  it("told at 72, down to 47: nothing is said and only 45 is remembered; up to 51 again: the 50 line again", () => {
+  it("told at 72, down to 47: nothing is said and 40 and 45 are remembered; up to 51 again: the 50 line again", () => {
     const dir = box();
     record(dir, SID, 72);
     expect(said(gate(dir, prompt(SID)))).toBe(finishLine(72));
-    expect(remembered(dir, SID)).toEqual([45, 50]);
+    expect(remembered(dir, SID)).toEqual([40, 45, 50]);
     record(dir, SID, 47);
     expect(gate(dir, prompt(SID))).toBe("");
-    expect(remembered(dir, SID)).toEqual([45]);
+    expect(remembered(dir, SID)).toEqual([40, 45]);
     record(dir, SID, 51);
     expect(said(gate(dir, prompt(SID)))).toBe(finishLine(51));
     expect(gate(dir, prompt(SID))).toBe("");
   });
-  it("told both, down to 40: the state is empty again; the next climb says the 45 line, then the 50 line", () => {
+  it("told all three, down to 39: the state is empty again; the next climb says the 45 line, then the 50 line", () => {
     const dir = box();
-    record(dir, SID, 40);
-    writeFileSync(saidPath(dir, SID), "[45, 50]");
+    record(dir, SID, 39);
+    writeFileSync(saidPath(dir, SID), "[40, 45, 50]");
     expect(gate(dir, prompt(SID))).toBe("");
     expect(remembered(dir, SID)).toEqual([]);
     record(dir, SID, 47);
@@ -266,7 +282,7 @@ describe("a threshold the context has fallen back below is forgotten: each climb
 // Sol's finding B, 2026-11-16: read, say and write were not ordered between two prompts of one session — a
 // prompt at 55 and one at 61 overlapping could leave [50], and the 60 line was said again (the lines of then).
 describe("two prompts of one session decide one after the other", () => {
-  it("while a prompt at 47 still holds the session's lock, one at 51 says nothing, returns in time and loses nothing; after it both thresholds are recorded", async () => {
+  it("while a prompt at 47 still holds the session's lock, one at 51 says nothing, returns in time and loses nothing; after it all thresholds are recorded", async () => {
     const dir = box();
     record(dir, SID, 47);
     expect(said(gate(dir, prompt(SID)))).toBe(redLine(47));
@@ -277,14 +293,14 @@ describe("two prompts of one session decide one after the other", () => {
       const started = Date.now();
       expect(gate(dir, prompt(SID))).toBe("");
       waitedMs = Date.now() - started;
-      expect(remembered(dir, SID)).toEqual([45]);
+      expect(remembered(dir, SID)).toEqual([40, 45]);
     } finally {
       await release();
     }
     // a short, bounded wait for the lock — far from the limit that would fail the spawn
     expect(waitedMs).toBeLessThan(3000);
     expect(said(gate(dir, prompt(SID)))).toBe(finishLine(51));
-    expect(remembered(dir, SID)).toEqual([45, 50]);
+    expect(remembered(dir, SID)).toEqual([40, 45, 50]);
     expect(gate(dir, prompt(SID))).toBe("");
     expect(logged(dir).map((l) => l.used_pct)).toEqual([47, 51]);
   });
@@ -421,10 +437,10 @@ describe("the gate never breaks a session: what it cannot read is silent, not a 
     const dir = box();
     record(dir, SID, 47);
     const elsewhere = join(dir, "elsewhere.json");
-    writeFileSync(elsewhere, "[45, 50]");
+    writeFileSync(elsewhere, "[40, 45, 50]");
     expect(spawnSync("ln", ["-s", elsewhere, saidPath(dir, SID)], { timeout: LIMIT_MS }).status).toBe(0);
     expect(said(gate(dir, prompt(SID)))).toBe(redLine(47));
-    expect(readFileSync(elsewhere, "utf8")).toBe("[45, 50]");
+    expect(readFileSync(elsewhere, "utf8")).toBe("[40, 45, 50]");
   });
   it("a FIFO planted under the state file's name does not block the prompt: the line is said in the gate's normal time, and the state takes its place (Sol's A)", () => {
     const dir = box();
@@ -469,8 +485,9 @@ describe("his numbers stand in one place, and the gate is wired", () => {
   type Entry = { matcher?: string; hooks: { type: string; command: string }[] };
   const runsGate = (e: Entry) => e.hooks.some((h) => h.command.endsWith("dxb-context-gate.py"));
 
-  it("holds 45 and 50 as RED_LINE_PCT and FINISH_LINE_PCT, and no number or answer that refuses a tool", () => {
+  it("holds 40, 45 and 50, and no number or answer that refuses a tool", () => {
     const source = readFileSync(GATE, "utf8");
+    expect(source).toMatch(/^PLAN_LINE_PCT = 40$/m);
     expect(source).toMatch(/^RED_LINE_PCT = 45$/m);
     expect(source).toMatch(/^FINISH_LINE_PCT = 50$/m);
     expect(source).not.toContain("AGENT_DENY_PCT");

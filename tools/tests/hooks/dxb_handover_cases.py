@@ -30,16 +30,20 @@ class HandoverCases:
             self.assertIn("unavailable", result)
 
     def test_live_footer_uses_percentage_when_thread_meter_is_missing(self):
-        for pct, expected in ((44.99, False), (45, True), (49.99, False), (50, True), (1, False)):
+        for pct, expected in ((44.99, 40), (45, 45), (49.99, None), (50, 50), (1, None)):
             self.footer.write_text(json.dumps({"used_pct": pct, "tokens": 500000}))
             msg = self.event(self.a, "PostToolUse")
-            self.assertEqual("threshold 45%" in msg, expected)
+            if expected is None:
+                self.assertEqual("", msg)
+            else:
+                self.assertIn(f"threshold {expected}%", msg)
         self.assertFalse(self.footer.with_suffix(".handover-50").exists())
 
     def test_first_whole_token_at_45_percent_for_each_usable_window(self):
         for window, first in ((828400, 372780), (258400, 116280), (1000001, 450001)):
             with self.subTest(window=window), patch("dxb_session.thread_usage") as meter:
                 meter.return_value = (first - 1, window)
+                self.assertIn("Plan the handover", self.event(self.a, "PostToolUse"))
                 self.assertEqual("", self.event(self.a, "PostToolUse"))
                 meter.return_value = (first, window)
                 hint = self.event(self.a, "PostToolUse")
@@ -72,7 +76,7 @@ class HandoverCases:
         with patch("dxb_context_usage.SESSIONS", base), patch("dxb_context_usage.ROOT", self.root):
             record(372779)
             self.footer.write_text('{"used_pct":54,"tokens":372779}')
-            self.assertEqual("", self.event(self.a, "PostToolUse"))
+            self.assertIn("Plan the handover", self.event(self.a, "PostToolUse"))
             self.footer.unlink()
             record(372780)
             with path.open("ab") as out:
@@ -84,7 +88,7 @@ class HandoverCases:
             record(414199)
             self.assertEqual("", self.event(self.a, "PostToolUse"))
             record(414200)
-            self.assertIn("threshold 45%", self.event(self.a, "PostToolUse"))
+            self.assertIn("threshold 50%", self.event(self.a, "PostToolUse"))
             record(12000)
             self.assertEqual("", self.event(self.a, "Stop", stop_hook_active=False))
             record(372781)
@@ -140,11 +144,27 @@ class HandoverCases:
             list(pool.map(lambda _: main(), range(16)))
         self.assertIn("threshold 45%", json.loads(output.getvalue())["hookSpecificOutput"]["additionalContext"])
 
+    def test_plan_is_not_a_stop_and_deadline_survives_meter_loss(self):
+        self.run_job("claim", self.a, paths=["tools"])
+        with patch("dxb_session.thread_usage") as meter:
+            def at(tokens):
+                meter.return_value = (tokens, 828400)
+                return self.event(self.a, "PostToolUse")
+            self.assertEqual("", at(331359))
+            self.assertIn("Transfer early", at(331360))
+            self.assertEqual("", self.event(self.a, "Stop", stop_hook_active=False))
+            self.assertIn("acceptance by 50%", at(372780))
+            self.assertEqual("", at(414199))
+            self.assertIn("No further project work", at(414200))
+            self.assertIn("Deadline reached", at(455620))
+            meter.return_value = None
+            self.assertIn("Deadline reached", self.event(self.a, "Stop", stop_hook_active=False))
+
     def test_long_turn_rechecks_each_new_five_point_band_even_without_a_registration(self):
         def tool(pct):
             self.footer.write_text(json.dumps({"used_pct": pct}))
             return self.event(self.a, "PostToolUse")
-        self.assertIn("threshold 45%", tool(51))
+        self.assertIn("threshold 50%", tool(51))
         self.assertIn("No new phase", tool(55))
         self.run_job("claim", self.a, paths=["tools"], notes={"done": "evidence"})
         self.assertEqual("", tool(56))
@@ -165,7 +185,7 @@ class HandoverCases:
             return self.event(self.a, "PostToolUse", tool_name="Bash")
         with patch("dxb_session.RUNTIME", runtime):
             self.assertEqual(event(), "")
-            for pct in [True, -1, 0, 44.99, 101, "45"]:
+            for pct in [True, -1, 0, 39.99, 101, "45"]:
                 target.write_text(json.dumps({"used_pct": pct}))
                 self.assertEqual(event(), "")
             target.write_text('{"used_pct":45}')

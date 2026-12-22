@@ -1,29 +1,11 @@
 #!/usr/bin/env python3
 """DXB context gate (UserPromptSubmit): a session is told, once, when to hand over; it is refused nothing.
 
-The CEO's numbers, 2026-09-26 ("tmm önerini yapalım"): at 50 % of its context a
-session hands over at the first clean break, and at 55 % it opened no more
-subagents. His word of 2026-10-06 (handover-at-the-clean-break-2026-10-06): the clean break
-and the quality decide, not the number -- a piece is finished well, subagents included, even
-when that takes the session to about 60 %; the refusal moved to 60 %. His word of 2026-11-22: a piece
-is cut to end before 45 %, and the lines are said at 45 % and 50 %. The rule was text only,
-and on 2026-09-26 he caught the chief
-engineer at 48 % with no handover, past the line of then; his word on the fix
-the same night ("tmm önerini uygula.") made it this hook. Until 2026-11-16 it put a red line
-on every prompt from 50 % and denied the Agent / Task tool from 60 %; his word of 2026-11-10
-(handover-is-for-long-jobs-2026-11-10) is that the meter shows the context and does not stop
-the work, so the hook now informs and nothing more:
-
-  * UserPromptSubmit: the prompt on which the used context is first seen at or
-    above RED_LINE_PCT carries the handover line into the session's context --
-    the number and what a clean break is; the one on which it is first seen at or
-    above FINISH_LINE_PCT carries the line that says to start no new phase
-    and hand over. Each is said once per climb: a session first seen past
-    FINISH_LINE_PCT gets that line only, and a threshold the used context has
-    fallen back below -- after /compact or an automatic compaction -- is
-    forgotten, so the next climb says its line again. The session cannot see
-    the status line; it reads the number with `dxb-ctx --pct`.
-  * No tool is denied at any percentage, and no other event is answered.
+On 2026-12-22 the CEO set a deadline for completing transfers. Budget the
+remaining work before each phase, recheck at 40%, close at 45% and complete
+the transfer by 50%. The meter informs and never denies a tool. On each
+UserPromptSubmit only the highest reached notice is due. Falling below a
+threshold rearms it. Check `dxb-ctx --pct` during long turns too.
 
 What was said is kept per session beside the status line's record, in
 <session_id>.gate-said: a JSON list of the thresholds already said. It is read
@@ -39,7 +21,7 @@ failure is in the .err log.
 Two prompts of one session decide one after the other: reading the state,
 saying the line and writing the state happen under an exclusive lock on
 <session_id>.gate-lock, so a prompt at 47 % and one at 51 % that overlap leave
-both thresholds recorded and each line said once. A prompt that finds the lock
+all reached thresholds recorded. A prompt that finds the lock
 still held after LOCK_WAIT_S says nothing -- the one holding it says what is
 due -- and never waits longer. A lock that cannot be taken at all (its file
 cannot be opened, or is not a regular file) costs the order, never the line,
@@ -79,11 +61,8 @@ import sys
 import time
 import traceback
 
-# His numbers (CEO, 2026-11-22; 50 / 60 from 2026-09-26 until then, 40 / 45 before).
-# Change them here; nothing else holds them.
-# Used context, in percent, at which the handover line is said, once:
+PLAN_LINE_PCT = 40
 RED_LINE_PCT = 45
-# Used context, in percent, at which the session is told, once, to start no new phase and hand over at the next clean break:
 FINISH_LINE_PCT = 50
 
 # The session ids dxb-statusline.js writes a record for (its /^[0-9a-f-]{8,}$/i); no other id is read.
@@ -97,28 +76,33 @@ ERROR_LOG = os.path.join(LOG_DIR, "dxb-context-gate.err")
 CTX_DIR = os.path.join(os.environ.get("XDG_RUNTIME_DIR") or "/tmp", "claude-ctx")
 # never through a link, never waiting on a FIFO's other end
 NO_LINK_NO_WAIT = os.O_NOFOLLOW | os.O_NONBLOCK
-STATE_BYTES = 64  # the state is a list of two numbers; a longer file is not one the gate wrote
+STATE_BYTES = 64  # the state is a short list of numbers; a longer file is not one the gate wrote
 LOCK_WAIT_S = 0.5  # how long a prompt waits for another prompt of its session before it says nothing
 LOCK_POLL_S = 0.02
 
 
+def plan_line(used_pct):
+    return (
+        f"CONTEXT {used_pct}% (dxb-team3 §7). Check `dxb-ctx --pct` before each step and during long turns. "
+        f"Allow for tests, records and successor confirmation. If the next phase cannot finish before "
+        f"{RED_LINE_PCT}%, hand over early. Complete transfer by {FINISH_LINE_PCT}%.")
+
+
 def red_line(used_pct):
     return (
-        f"🔴 CONTEXT {used_pct}% — past {RED_LINE_PCT} %: hand over at the first clean break (dxb-team3 §7): "
-        "no battery running, tree committed, report sent; then the handover note and the successor "
-        "session through operator. The job continues in the successor; nothing is cut. "
-        "Said once; `dxb-ctx --pct` prints the number.")
+        f"CONTEXT {used_pct}% (dxb-team3 §7). Start no new phase. Close the current step safely at the "
+        f"first clean break. Check `dxb-ctx --pct` and complete handover including successor confirmation "
+        f"by {FINISH_LINE_PCT}%. Leave remaining work to the successor.")
 
 
 def finish_line(used_pct):
     return (
-        f"🔴 CONTEXT {used_pct}% — past {FINISH_LINE_PCT} %: start no new phase and hand over at the next of the "
-        "piece's three clean breaks (dxb-team3 §7). The clean break and the quality decide, not the number; you judge it. "
-        "Said once.")
+        f"CONTEXT {used_pct}% (dxb-team3 §7). Handover deadline reached. No further project work. "
+        "If transfer is outstanding, only safe recovery and immediate handover are allowed. "
+        "Preserve unfinished work and verify successor confirmation. Report any blocker.")
 
 
-# Each threshold and the line said when the used context is first seen at or above it.
-LINES = {RED_LINE_PCT: red_line, FINISH_LINE_PCT: finish_line}
+LINES = {PLAN_LINE_PCT: plan_line, RED_LINE_PCT: red_line, FINISH_LINE_PCT: finish_line}
 
 
 def now_iso():
@@ -200,7 +184,8 @@ def read_said(session_id):
     # the whole list or none of it: a known threshold beside anything else is not a record the gate wrote
     if not isinstance(said, list) or any(type(pct) is not int or pct not in LINES for pct in said):
         return set()
-    return set(said)
+    # Old notices permitted work beyond the deadline. Deliver the updated notice once.
+    return set(said) if PLAN_LINE_PCT in said else set()
 
 
 def write_said(session_id, said):

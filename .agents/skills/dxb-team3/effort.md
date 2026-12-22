@@ -34,7 +34,9 @@ each worker its own level. On ordinary turns the project hook can request a chan
 steps of that turn only. A one-step answer can finish at the starting level. When a higher
 level is requested for advice or a decision, use the first step to check the relevant source
 before giving the assessment. The terminal's `~/.local/bin/dxb-astra ctx` reports `step_effort`
-when observed. A request alone does not establish which level a step used.
+when observed. Use the latest observed level for the chat prefix, including after a change. When only the
+selection is known, label it as selected. If neither is known, say the level is unknown.
+A request alone does not establish which level a step used.
 Use judgement before substantial work. If the task changes, the lead can adjust the active
 turn using `dxb_effort.apply_turn` with its exact thread and turn. If unavailable, choose a
 separate hand at the required level when permitted. The takeover roles are in `continuity.md`.

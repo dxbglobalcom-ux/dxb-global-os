@@ -74,12 +74,20 @@ def active_goal(sid):
         return False
 
 
+PLAN_PERCENT = 40
 HANDOVER_PERCENT = 45
+DEADLINE_PERCENT = 50
 
 
-def check_break():
+def check_break(band):
+    if band < HANDOVER_PERCENT:
+        return ("Plan the handover now. Check remaining context before each operation and bound outputs. "
+                "Transfer early if work, checks and records cannot finish by 45% with receipt and acceptance by 50%.")
+    action = ("Deadline reached. No further project work. Preserve state at the last clean break. "
+              "Only safe recovery and immediate transfer remain. " if band >= DEADLINE_PERCENT else
+              "Close at the first clean break and complete transfer including acceptance by 50%. ")
     return ("Handover pending. For assigned work only, check ownership and dxb-team3 §7. "
-            "No new phase. Finish the current operation to the first clean break. "
+            "No new phase. " + action +
             "If assigned and unregistered, claim the job before handover. "
             "For unfinished work, follow handover.md on the phone-connected server. "
             "Verify receipt and acceptance by the exact successor. "
@@ -107,9 +115,9 @@ def check_stop(data, registry, owner, sid):
     if data.get("stop_hook_active") is not False or not turn:
         return
     with ExitStack() as stack:
-        hint, marker = handover_hint(sid, stack)
+        hint, marker = handover_hint(sid, stack, planning=False)
         band = prior_band(sid)
-        if not hint and not band:
+        if not hint and band < HANDOVER_PERCENT:
             return
         # A duplicate Stop for the same turn must not enqueue another review.
         last = stack.enter_context((RUNTIME / f"{sid}.handover-stop").open("a+"))
@@ -123,7 +131,7 @@ def check_stop(data, registry, owner, sid):
             phases = {"unknown"}
         if "active" not in phases and ("offered" in phases or not active_goal(sid)):
             return
-        reason = hint or check_break()
+        reason = hint or check_break(band)
         if "offered" in phases:
             reason = FROZEN + " For other active assignments: " + reason
         if "unknown" in phases:
@@ -135,7 +143,7 @@ def check_stop(data, registry, owner, sid):
             marker()
 
 
-def handover_hint(sid, stack):
+def handover_hint(sid, stack, *, planning=True):
     """Reserve this session's reminder only for the duration of output."""
     try:
         path = RUNTIME / (sid + ".json")
@@ -159,11 +167,16 @@ def handover_hint(sid, stack):
             if type(pct) not in (int, float) or not 0 <= pct <= 100:
                 return "", None
             reading = f"{pct:g}%"
-        if pct < HANDOVER_PERCENT:
+        if pct < PLAN_PERCENT:
             marker.unlink(missing_ok=True)
             return "", None
+        if not planning and pct < HANDOVER_PERCENT:
+            if prior_band(sid) >= HANDOVER_PERCENT:
+                marker.unlink(missing_ok=True)
+            return "", None
         band = int(pct // 5) * 5
-        reading += f" (threshold {HANDOVER_PERCENT}%)"
+        threshold = min(band, DEADLINE_PERCENT)
+        reading += f" (threshold {threshold}%)"
 
         def delivered():
             fd = os.open(marker, os.O_CREAT | os.O_WRONLY | os.O_TRUNC | os.O_NOFOLLOW, 0o600)
@@ -173,10 +186,10 @@ def handover_hint(sid, stack):
         if marker.exists():
             if band == prior_band(sid):
                 return "", None
-            return f"Context {reading}. {check_break()}", delivered
+            return f"Context {reading}. {check_break(band)}", delivered
     except (OSError, ValueError):
         return "", None
-    return f"Astra context {reading}. {check_break()}", delivered
+    return f"Astra context {reading}. {check_break(band)}", delivered
 
 
 EVENTS = {"Bash": "command", "exec_command": "command", "Edit": "edit", "Write": "edit",
@@ -334,8 +347,8 @@ def main():
             if sid and data["hook_event_name"] == "UserPromptSubmit":
                 if FROZEN in text:
                     hint, marker = "", None
-                elif not hint and prior_band(sid):
-                    hint = check_break()
+                elif not hint and (band := prior_band(sid)) >= HANDOVER_PERCENT:
+                    hint = check_break(band)
             elif hint:
                 try:
                     jobs = registry.snapshot(owner=identity("astra", sid))

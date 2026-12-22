@@ -1,6 +1,6 @@
 # The handover — the note's form and the steps that open the successor
 
-Read at the clean break (`dxb-team3` §7). In both clients, write the note, launch instructions and
+Read before budgeting the next phase (`dxb-team3` §7). In both clients, write the note, launch instructions and
 messages to other sessions in English. Identify the original messages and corrections by source and line
 in the private handover. The successor reads those lines. Preserve his exact words at their source.
 The attribution requirement still applies <!-- CEO-OK: handover-quotes-conversation-verbatim-2026-10-03 -->.
@@ -18,11 +18,10 @@ use `~/.local/bin/dxb-astra-cli --isolated` for a new local-only thread. The cur
 A shared server restart need not interrupt that separate server. A new context needs a new
 terminal without `resume`. Use `resume UUID` only to reconnect to the same context.
 
-1. Check `~/.local/bin/dxb-astra ctx` between phases and during long turns. Apply the same
-   threshold and first clean break as Claude Code in §7. Use the exact thread's latest
+1. Check `~/.local/bin/dxb-astra ctx` between phases and during long turns. Use the shared
+   planning, closeout and transfer deadlines in §7. Use the exact thread's latest
    context token count divided by its usable window. Never use cumulative usage.
-   When the thread meter is unavailable, use the fresh terminal percentage. At the
-   threshold start no new phase. Missing reminders do not replace the lead's checks.
+   When the thread meter is unavailable, use the fresh terminal percentage. Missing reminders do not replace the lead's checks.
    A threshold marker or draft is not a receipt.
    Check the source goal and its remaining scope at the break. Include pending work in the note.
    A new thread does not inherit a chat goal automatically. Keep the goal paused on the sender
