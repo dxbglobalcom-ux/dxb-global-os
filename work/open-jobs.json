@@ -680,6 +680,26 @@
         {"at":"2026-12-22T15:09:36.812Z","who":"session","change":"linked","talk":"dd62f4dc-91bd-435e-9246-452a9b8b83b8"},
         {"at":"2026-12-22T15:09:36.820Z","who":"session","change":"linked","talk":"53ceaff8-611d-4af4-a760-aeb678d559a6"}
       ]
+    },
+    {
+      "id": "ofis-duzeltmeleri",
+      "area": "duzen",
+      "title": "Ofisimin düzeltmeleri",
+      "what": "Yarım kalan işlerinizi gösteren Dubai ofisinin geliştirilmesi.",
+      "left": "Ofis kuruldu ve ekranınızda açıldı: 31 iş, masaüstünüz ve VS Code bağlı. Siyah çizgiler giderildi.",
+      "next": "Ufak eklemeler, çıkarmalar ve tarz değişikliği istediniz. Hangileri olduğunu söyleyeceksiniz, birlikte yapacağız.",
+      "brief": "Ne eklenip çıkarılacağını söyleyeceksiniz",
+      "turn": "his",
+      "state": "open",
+      "started": "2026-12-22",
+      "last_talked": "2026-12-22T15:54:04.928Z",
+      "talks": ["012dd700-e757-4484-8b6d-6c425977c153"],
+      "sources": ["work/jobs/20261222-acik-isler/DUBAI.md"],
+      "today": null,
+      "log": [
+        {"at":"2026-12-22T15:54:04.928Z","who":"012dd700-e757-4484-8b6d-6c425977c153","change":"added"},
+        {"at":"2026-12-22T15:54:04.965Z","who":"012dd700-e757-4484-8b6d-6c425977c153","change":"linked","talk":"012dd700-e757-4484-8b6d-6c425977c153"}
+      ]
     }
   ]
 }
