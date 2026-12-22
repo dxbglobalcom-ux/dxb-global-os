@@ -14,6 +14,9 @@ Held against the first joining plan (session 7f7a2548, `~/.local/share/dxb/set-a
 - Money out, contracts and identity stop at him. No Shopify.
 - **Not TikTok alone: the same goods are shown and sold wherever they can be** (his correction, 2026-12-22, evening) <!-- CEO-OK: factory-goods-sold-on-every-platform-not-tiktok-alone-2026-12-22 -->. The ground is the Outlet Euro paper, version 2 of 1 Dec, §4–§6
   (`work/jobs/20261130-outlet-euro/KAGIT-TR.md`): places, what ranks a listing in each, one stock record feeding all. One publishing system serves this work and Outlet Euro.
+- **Outlet Euro is a matter apart** <!-- CEO-OK: outlet-is-the-trade-offices-world-market-apart-from-the-sales-factory-2026-12-22 -->: the Trade Office's own market, open to the whole world (site, social accounts, eBay-like and reselling places). Its goods count as new
+  <!-- CEO-OK: outlet-goods-are-new-goods-and-sold-as-new-in-the-factory-2026-12-22 --> and are not this factory's. What the places study found on them is in `places/` for that office.
+- The finder of goods, their margin and the best supplier come first; returns are weighed in choosing the supplier (the same word).
 
 ## What decides the income: what one order leaves
 ARITHMETIC, before fixed costs and income tax. Own shop: the example supplier of the table below. Commission: 15 % of a €60 sale.
@@ -29,16 +32,23 @@ So commission is the scout and the first cash; the large income is our own sale 
 the base and the second a gain. **Ads pay only for goods that leave clearly more than the ad costs:** a gate in choosing goods. €10,000 from commission at Ömer's rates needs 0.7–0.8M views a
 day; his best account had 0.53M. Nobody has shown us 13 unpaid orders a day for a new shop: this is what the trial measures.
 
-### Own shop, per order (VAT 19 %, fee 3 %, returns 5 %, card €0.35; a made-to-order supplier in Rotterdam read on its own pages, 22 Dec; before-VAT prices UNVERIFIED;
-the table is reproduced only by €15.00 a piece and €3.95 delivery, which are not the prices noted from the page (€11–12, engraving +€3.50, delivery €6.95 and +€3): recompute from the page before use)
+### Own shop, per order (VAT 19 %, fee 3 %, returns 5 %, thank-you card €0.35; Ownprint, Rotterdam, read again on its own pages 22 Dec, net prices for an EU firm with a VAT number: plated piece €12,
+delivery €6.95, +€3 a further piece; script `places/calc.py`). Steel €11: 27.28 / 36.05. With back engraving (€15.50): 22.78 / 27.05, and −1.22 / 3.05 after ads. €59.95 is UNPROVEN: the supplier's showcase seller averages €34 an order
 | Basket | Before advertising | If the order costs €24 of ads (Jan's €63 / 2.6) |
 |---|---|---|
 | one piece €59.95 | €26.28 | €2.28 |
 | two pieces €89.90 | €34.05 | €10.05 (assumes the ad cost does not rise) |
 From China add €3 duty (since 1 Jul 2026) and €2 handling (since 1 Nov) a parcel.
 
+### Ordinary goods against goods without a price twin (`places/D-money.md`, `places/E-winners-losers.md`)
+Ordinary home goods from EU suppliers (dropXL, SONGMICS) leave €1–8 an order, because Amazon.de sells the same at the same price; BigBuy's loses by inference. So a good enters our own shop only if the buyer cannot
+hold it against a twin: made to the buyer's words, or an own-name offer few others have. Goods made to the buyer's text also carry no 14-day withdrawal (BGB § 312g). Largest ordinary loss in 100 orders: returns the
+supplier refuses (€122–366, estimate). Ads above margin killed 14 of 34 shops read; cold ads at market price lose money at a €60 basket.
+
 ## The factory, station by station
-1. **Goods.** Every morning: best sellers of Germany and America by country, day and week; posts pushed in the feed; ads running for months in Meta's free library; TikTok's
+1. **Goods.** Our own measurement (`places/F-signal-test.md`, 324 German shop-and-product pairs, 8–11 months later): still on sale where the shop's ads for it ran 14 days or more 62 %, else 31 %; own-name niche shop
+   52 % against 27 %; same item at two or more shops 28 % against 49 %; Amazon.de first page at 5,000+ a month 34 % against 54 %. Three together 31 of 40, chosen after seeing the data: a hypothesis to test on a new
+   sample. It shows persistence, not profit. So a crowd is a reason to stay out; TikTok's product list and Amazon's movers list gave nothing today. This corrects "three independent sellers of it at least" below for our own shop. Every morning: best sellers of Germany and America by country, day and week; posts pushed in the feed; ads running for months in Meta's free library; TikTok's
    campaign weeks. Kept when it already sells this week · three independent sellers of it at least · in stock · the script passes it as halal, doubts to him ·
    the brand allows AI content and its use by partners (SharkNinja reportedly does not; two brand slideshows cost one seller the account). Two shelves:
    - *Commission:* €20–100, 10 % or more, the seller advertises (his money pushes our post), the carousel's own commission
@@ -64,8 +74,14 @@ From China add €3 duty (since 1 Jul 2026) and €2 handling (since 1 Nov) a pa
 7. **Selling everywhere at once.** A product is prepared once and goes out to every place that fits it; each place's sales are counted apart and the weight moves to where it sells:
    - *Our shop* on our own server, where all roads end; one niche; a second piece offered; price tried up and down after the first hundred orders.
    - *Social:* Instagram, Facebook, Pinterest, YouTube, TikTok, Snapchat. *Message:* WhatsApp catalogue, Telegram. *Search:* Google's free product listings.
-   - *Marketplaces:* candidates eBay, Kaufland, Allegro, eMAG, Cdiscount, OnBuy, Fruugo. **Not checked:** each one's rule on dropshipping and the papers it asks; he wants no place heavy with
-     papers. Vinted, Depop, Grailed, StockX suit Outlet Euro, not these goods.
+   - *Marketplaces,* read on their own pages 22 Dec (`places/A-marketplaces.md`, `places/B-marketplaces.md`): **eBay** allows a wholesaler to ship; register data, VAT, LUCID; 14 % home + €0.45. **Etsy** for goods made to
+     the buyer's words, partner named, one unedited photo of the real piece; about 11 %. **Allegro** open with papers (PL also from China, CZ/SK/HU not). **Kaufland** with EU stock only: goods from outside the EU at or
+     below €150 net are banned. **OTTO** refuses Lithuanian firms, dispatch in the EU, €99.90 a month. **Fruugo** ships from the country of registration, 20 %. **OnBuy** after 50 good reviews. **Cdiscount, bol** closed.
+     **eMAG** rule unseen.
+   - *TikTok Shop as seller:* stock, dispatch and returns inside the shop's country, with proof of the warehouse (`places/C-social.md`). Open once a proven product stands in a German fulfilment house.
+   - *Open on day one:* Google's free listings (ship-from place shown), Pinterest, YouTube, Instagram and Facebook posts.
+   - *From China:* own packaging and a local last mile are possible; the ship-from place is told truly where a place asks; duty €3 an item, €2 handling. Jan's own road: test from China, then a German warehouse; his
+     partner's returns go to a fulfilment house in Celle.
    - *Commission* on more than TikTok: YouTube Shopping (open in Germany since 3 Sep 2026), OTTO through Awin (12–15 % on living and fashion).
    Orders pass to the supplier by themselves, stock and price change everywhere together; the customer desk is B83 H7's.
 8. **Reading.** Sales per post and per 1,000 views, each day. Forms are compared by the middle post and by the share of posts that sold, never by the average (5 % of Ömer's
