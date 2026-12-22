@@ -64,6 +64,9 @@ Board row **B03-bis**.
 - **Every timestamp carries its date.**
 - **Charts are required where they explain real business information** — and forbidden where they
   do not. Each chart reads a named view and shows an honest empty state.
+- **The design comes first, in every job that is seen, the holding's own and a client's** <!-- CEO-OK: design-first-then-the-workings-in-all-the-holdings-work-2026-12-22 -->:
+  a picture of the look, his choice, then the workings. The lead looks at it with his eyes first; a picture that is not
+  beautiful is not shown to him.
 - **He approves the design before it is built.** *"Önce bana örnek design sunulacak, gerçeğe
   geçmeden önce. Beğenmediğimi asla onaylamam."* A visual package — every major page, every state
   — comes before implementation. This is not bureaucracy: a working visual is the most precise

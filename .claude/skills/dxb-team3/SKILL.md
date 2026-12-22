@@ -65,6 +65,8 @@ PLAN      the talk turns to plan, design or architecture → the lead sets its o
           → the lead checks it and signs (below); a plan on money, security or the approval gate gets one blind auditor pass first; every other audit comes after the build (§4)
           the lead presents the plan once in Turkish conversation → his yes
    │
+DESIGN    the job has something to see → its picture first, his choice, then the code (`dxb-surface`) <!-- CEO-OK: design-first-then-the-workings-in-all-the-holdings-work-2026-12-22 -->
+   │
 ARRANGE   the lead cuts the pieces and gives each its master (§3), and says it in one line
    │
 BUILD     each master makes its piece and runs its tests; the lead verifies every piece and commits it

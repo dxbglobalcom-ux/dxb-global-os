@@ -91,6 +91,7 @@ He can see, inspect, change and control each of these from one system. — "tek 
 
 ## 5. Aliveness and design
 
+- **What is seen is designed first, in all of the holding's work; its workings come after.** People judge by what they see, so the finest, most elegant and most striking look is the first priority: a picture of it, the choice, then the making. <!-- CEO-OK: design-first-then-the-workings-in-all-the-holdings-work-2026-12-22 -->
 - While the holding is being built, he sees how a thing will look before it is built: each screen, panel and dashboard is drawn when its part is built — an office's own dashboard when that office is built; the home screen, the emblem, the loading animation and the entrance when the parts stand — and what he has not liked in the drawing is not built. This holds for the construction; in the running holding he looks at the work itself.
 - Every page and panel reflects real activity. State changes must remain understandable without motion.
 - Pages connect to each other perfectly and every detail is one click away. Charts appear only where they are tied to the business.

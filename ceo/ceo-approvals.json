@@ -5230,5 +5230,13 @@
     "conditions": "A direction to work on, not an acceptance of the finished screen: he has not yet seen the real one.",
     "session": "Opus 5.6 session 85701d99, 2026-12-22 night.",
     "where": "work/jobs/20261222-acik-isler/DUBAI.md"
+  },
+  "design-first-then-the-workings-in-all-the-holdings-work-2026-12-22": {
+    "date": "2026-12-22",
+    "what": "In all of the holding's work and in its building, whatever a person will see is designed first and its workings are made after. Its beauty is the first priority: the best quality, the most elegant, the most striking. A picture of the design comes first, the choice is made on it, then the code.",
+    "verbatim": "Her işte önce dizaynı yapmamız lazım. Dizayn çok önemli. Millet arkadaki şeye bakmıyor yani. … Bütün holding'in işlerimizde böyle olacak. … Millet her zaman görselliğe önem verir. Her zaman en kaliteli, en elegan, en güzel, en çarpıcı görsellik bir numaralı. Şeyimiz bizim, önceliğimiz. Önce onu tasarlarız, ondan sonra arkasındaki işleyişi şey yaparız.",
+    "conditions": "Said after three hours of refused dashboards, the second half in answer to the question whether it should become a standing rule for every session ('a picture of the design comes first, no code before he picks'). It is about work that is seen; a piece nobody sees has nothing to draw. No earlier look he liked or refused becomes a taste rule by it.",
+    "session": "Opus 5.6 session 527124f2, 2026-12-22, about 03:25.",
+    "where": "ceo/00-CEO-WISHES.md §5; .claude/skills/dxb-surface/SKILL.md; .claude/skills/dxb-team3/SKILL.md §1"
   }
 }

@@ -20,3 +20,10 @@ Missing:
 5. Install: `tools/scripts/open-jobs/install.sh` (service, port 8197) and `tools/vscode-open-jobs/install.sh`. Neither has been run.
 6. A fine icon on his Desktop (and opening by itself at sign-in), launching the window with its own profile.
 7. Checks: the open-jobs tests, `look.mjs` against a server with a trial record and state, then his screen.
+
+## 03:00–03:25: the card system is drawn anew before any more code (session 527124f2)
+- He finds the trial's flat cards too plain ("basit bir kart sistemi olmuş", "daha muhteşem olmalıydı") and wants a picture first ("önce resim olarak göster ki boşuna emek harcama"). Code of the real page stands still until he picks.
+- Six pictures wait for his number: `looks/kartlar/index.html` (1 crystal slabs, recommended · 2 vitrines · 3 glass fan · 4 glass ring · 5 glass necklace · 6 mother-of-pearl boxes; prompts in `prompts.sh`).
+- Effects he misses, from his own reel (DfKPFDwz2aA): the glass comes empty and frosted, the cards appear in it one by one and sharpen from blur · a light slides under the mouse · numbers count, bars grow, a line is drawn with a lit end.
+- `looks/h` is the example of what must never be made again (his word, 03:22): flat boxes with text.
+- Missing from the seven points: his Desktop's things on the screen, to open and to throw away (his order in session 45bfcf4e, line 1789; the server has it, the Dubai page does not).
