@@ -19,6 +19,15 @@ Not yet read by another model: Astra at max reads it next.
 **Goods are chosen for mass sales.** The first choice (prints, golf, certificates) is refused and gone. What ordinary people buy by the thousand every month, on both lines; that others sell it closes no door. Being hunted anew now: `places/L` (own
 shop, with China's delivered price, never measured before) and `places/M` (commission). Line 1 below and the gates on twins and crowds are void until those come in and this text is rewritten on them.
 
+### The shortest way to €5,000–10,000 a month (the lead's reading, 23 Dec, xhigh; it turns the order of the lines round)
+It lay in the holding's own market file and was not weighed (`~/.local/share/dxb/wa-export-20261221/job/notes/MARKET-TIKTOK-SHOP.md` §3.3–3.4): among Germany's 30 best TikTok commission sellers in the 30 days to 18 Dec are **small accounts**:
+honigfinds, 4,000 followers, €134,000 of sales; ajlasfinds, 4,900, €140,000; houseofriera, 21,000, €744,000 (TokConnect, an estimate). Half of the 30 sell household appliances. At 10 % commission €134,000 is about €13,000. One
+seller says AI content alone brings about €80,000 of sales and €8,000 of commission a month, everything labelled (a person's word). Ömer sells €17 pieces at €2.7 per 1,000 views; US posts that win without ads bring about $35.
+So the difference is not the number of accounts but **the price of the goods and the kind of post**: €10,000 is €100,000 of sales at 10 %, about 33 sales a day of a €100 appliance, against about 110 a day of Ömer's basket.
+**Order now:** (1) commission on TikTok Shop Germany with everyday appliances and helpers of €50–150 that sell in mass; no stock, no returns, no customer desk; (2) our own shop beside it with mass goods from China (`L`); what
+sells in one is tried in the other; (3) ads on winners later. **First proof:** take these small accounts apart: what they sell, how the films are made, how many a day, which film brought the sales, whether AI made any of it,
+how old the account is. Then make the same kind of thing better. Clocks that stay: 500 followers first, 3 product films a day for 30 days, money about day 45–60 (`OMER.md`).
+
 ## What the evidence says, in seven sentences
 1. An order from our own shop leaves about €23–27 on a €60 piece without ads and about nothing with ads (`D`); commission leaves about €9 on the same price.
 2. Ordinary goods with a twin on Amazon leave €1–8 (`D`), and of 204 goods judged only 8 passed (`J`): crowd and price kill, not the lack of ideas.
