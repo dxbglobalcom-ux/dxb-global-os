@@ -35,6 +35,27 @@ deleted posts are not in the list.
 Money per view follows the price of the goods: jumpsuit €19 an item → €2.5 of sales per 1,000 views; perfume with his face
 €24 → €4.0; protein €8 → €0.9; creatine €7 → €1.2.
 
+## His strategy, read again word for word (session 7f98d967, 2026-12-22)
+The CEO found the telling thin and the carousels missing. The lead then read all ten saved reels and his other videos whole, and looked at the covers
+of the 40 most-viewed machine-period posts beside 20 drawn at random from those with 200–900 views (15–29 Nov).
+- **Carousels are the main form:** 60 of 80 sampled posts. Two or three pictures: a feeling, the product, the price. Pillow: "my boyfriend said you
+  already have a pillow" → "ok but where does my arm go" → "it's €21.39 on my screen btw". About 30 seconds each (his word).
+- **The cover hides the product** in 19 of the 24 most-viewed carousels and AI posts, against 10 of 20 weak ones (by eye). Weak covers look like
+  clean product advertising. The same line wears out: "bestel vandaag echt een…" brought 208K and 172K, then 323.
+- **Not said by him:** his own face is on 11 of the top 20 and 15 of the top 40 posts, 48 % of the top 40's views: a man beside the open
+  basket, "this employee is getting fired". The hits are not all automatic.
+- **Where ideas come from:** best-seller lists by country; every shop post in one's own feed is being pushed in that country; a successful page is given to
+  the model, which ranks its posts by views, says why they worked and makes them for our goods, a little different; thedailyvirals.com; Gemini watches films.
+- **Old posts keep selling:** a July video sold €1.3K in November.
+- **Phone, not PC.** Until 2 Dec a script-driven browser posted for him, with good reach for weeks; then posts stood at 4–7 views (seen). Medians: 1 Dec 418,
+  2 Dec 296, by phone 4–5 Dec 1,042 and 1,686; never back to November's 3,000. One forum user reports the same (0 against 87). Against it: 2.7M posts
+  through the official interface lost 8 % on videos and nothing on photos (a vendor's measurement). Reading: the robot-driven browser and 50 like posts a day are
+  the likely cause, not the PC as such; unproven. The product link on photo posts is an app feature in the EU, so the phone is needed anyway.
+- **For ours:** one real phone and account first; few posts, each different; carousels, an AI presenter beside the real basket, 8-second problem–solution
+  films; posting stops by itself when views fall to the floor. TikTok's spam text names near-identical posts and the same content over several accounts.
+- **His wish, 2026-12-22:** a library of what caught on and what earned, as a tab, cleverly sorted, for all of the holding's revenue. B28's hook library
+  (1,536 openings) and weekly winner are its ground; the screen is B32's. Lead's sorting: goods, feeling, form, opening line, country, season, money earned.
+
 ## What sells in Germany (new, measured by the lead)
 Sales = TokConnect's estimate, 30 days to 18 Dec. Views = public counts of posts from 18 Nov, scaled to 31 days.
 | Account | Followers | Posts a day | Sales | Sales per 1,000 views | Form |
