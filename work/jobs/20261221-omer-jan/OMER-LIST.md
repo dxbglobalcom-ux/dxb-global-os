@@ -32,10 +32,26 @@ Take = in our factory. Not = left out, with the reason. Open = not known yet. Th
 | 24 | Sexual lines, revealing pictures | covers | Not: modesty, and the reason TikTok gave for closing him |
 | 25 | 3D block films on Islam, Snapchat and Facebook | C06, C08, C12 | Channels (B83 H4); Snapchat stopped recommending such films |
 | 26 | One headquarters chat reads every project's file | T-1125, T-1130 | The holding has this in its own design |
-| 27 | "20–30K a month", "doing nothing", "$200 from one carousel" | C05, C10 | Not taken as fact: screens show about $3.7K in normal months; that carousel sold €280 |
+| 27 | "20–30K a month", "doing nothing", "$200 from one carousel" | C05, C10 | Not taken as fact: four weekly screens of one account make about $3.7K in a normal month (arithmetic); that carousel sold €280 |
 | 28 | His paid course and academy | profile | Not joined, not seen |
 | 29 | "Look at this AI page": an AI clothing page at 700K revenue a month; single videos at 200–500K | C03 | Not taken as fact: the page's newest posts show 60–7,542 views and no sales figure; its name is unreadable. If it can be found it is the closest example for clothes: open |
 | 30 | About $700 a month in AI subscriptions for 100 posts and 10 films a day | C08 | Take as the scale only; his sales-data tools, voice and phones are not in it |
 | 31 | Three models watch a finished film: shot changes, as a viewer, for faults the eye sees | C04 | Take for our films |
+| 32 | Sellers pay to push his posts: a chat named "Reacher app spark code…", €90.07 of "ads" commission beside €3,592 standard | screens C03, 18 Dec | Take, further than he does: goods whose sellers advertise are chosen first and our posts are released to them, so the seller's money buys the views. In the US 86.8 % of selling videos ran that way (Hubfluence); TikTok's German help page describes it; Germany's share is not known |
+| 33 | TikTok's own campaign weeks: up to 80 % for new customers, free delivery, no minimum | Dutch film, 24 Nov | Take: the calendar is read like the best-seller list; no Christmas or Valentine's |
+| 34 | Spoken film "three signs of the real one", twice for the same gummies, two days after the ban | T-1218 (2) | The form is taken (three signs, then the product); "I got scammed the first time" is not. His own had 513 and 627 views after three days |
+| 35 | 40-second films with an AI person, "a couple cents" each | T-1217 | Take, on our own card; the cost is measured, not believed |
+| 36 | "I made 20K before AI; now an hour a day and the same commission" | T-1217 | Not as a figure. It agrees with our count: the machine saved his labour, it did not raise his income |
+| 37 | Eight carousel forms | screens | Take five: do not look at the price · "the problem:" and its answer · three-picture little story · a question among strangers, written as ours and not as a real chat · a place, then the price. Not: invented bank balance and chat, mocking lines about a partner, a prayer to Santa |
+| 38 | The picture order: listing photo attached, parts counted one by one, text kept inside a safe area, "same picture, change only this" | C11, C08 | Take; the text itself is laid on by script, which removes his most frequent fault |
+| 39 | Captions of about six words, none to two hashtags | 80 posts counted | Take |
+| 40 | A page that teaches what he builds: 1.6M views in a week | T-1130 | Not this factory; the holding's own channels (B83 H4) |
+| 42 | Followers from shop films: 2.4M views → 353; 9M → 204; the teaching page 0.5M → 6,200 | C09, C05, T-1130 | Take: the first 500 come from content worth following |
+| 43 | His student: €622 and €627 a day in Black Friday week; "competition is low especially in Europe" | T-1128 | Take as the only sign that the method passed to a second person; a chat picture, not proof |
+| 44 | Saving must not lower quality or speed; decisions still need a model; one designs, a second objects, a third writes | C08, C05, C04 | Take |
+| 45 | The phone took "a couple of weeks", many failures; he still approves previews ("people feel dead") | C03, T-1212 | Take: time is planned for it; our check replaces his eye, the first posts are seen by the CEO |
+| 46 | "Claude is sabotaging you" | C06 | Not: a claim he repeats from others, no evidence shown |
+| 41 | He never says that he did not begin at zero: the shop account had 90,600 followers | C10 screen | Known when his figures are read: ours begins at zero |
 
-Rows 29–31 were added by the successor (2026-12-22) when the list was held against the ten transcripts once more.
+Rows 29–31 came when the list was held against the ten transcripts once more, rows 32–41 from his eleven other films (all words read whole by the lead) and
+the hand's note on his screens (`OMER-SYSTEM.md`, read whole). The film on his ban (18 Dec, Dutch) has no transcript; its screens are in that note.

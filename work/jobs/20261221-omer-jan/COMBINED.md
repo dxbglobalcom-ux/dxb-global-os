@@ -1,56 +1,121 @@
-# One factory, two incomes: the combination he asked for
+# One factory, two incomes: the whole system
 
-Lead: session 7f98d967 (Opus 5.6, xhigh), 2026-12-22. Asked by him the same day: find what the first session had said about joining the two
-men, and think through how it becomes a self-running factory. A proposal, not accepted by him. Nothing is opened, bought, posted or signed up for.
+Lead: the successor of session 7f98d967 (Opus 5.6, xhigh), 2026-12-22. It replaces the text of the same day. A proposal: the CEO has accepted none of it.
+Nothing is built, opened, bought, posted or signed up for. His assignment, 18:32: everything the two men said is dealt with, professionally, for real money.
+One blind check of both lists and this plan against the sources was made the same evening; its findings are worked in.
+Every point with its verdict: `OMER-LIST.md`, `JAN-LIST.md`. Figures behind them: `OMER.md`, `JAN.md`.
+Held against the first joining plan (session 7f7a2548, `~/.local/share/dxb/set-aside-20261221/plan/`), read whole; what came from it is in the last table.
 
-## His word on it, 2026-12-22 <!-- CEO-OK: one-factory-dropshipping-and-commission-no-sample-needed-2026-12-22 -->
-Goods: what sells best, America's best sellers among them, sold in Europe by dropshipping. **The same videos serve both** commission and our own
-sales, with ads or without. **No sample comes to us;** the goods' photographs exist. Videos must be of very high quality, strategic and catching;
-Ömer's strategy is to be studied very closely. The gift brand below is one example of such goods, not chosen.
-The lead's way of keeping his honesty ruling of 7 Dec without a sample: the film speaks of what the product does and of real buyers' ratings;
-"I used it" is said only where it is true. TikTok bars the same content across accounts, so our own sales run the film on Instagram, Facebook and our site.
+## His words that bind it
+- Runs by itself; nobody films, orders or touches goods <!-- CEO-OK: omer-line-is-a-self-running-factory-nobody-films-or-orders-goods-2026-12-22 -->.
+- Best sellers, America's among them, sold in Europe; the same content for commission and for our own shop, with ads or without; no sample
+  <!-- CEO-OK: one-factory-dropshipping-and-commission-no-sample-needed-2026-12-22 -->.
+- Clear halal cases are refused by the machine, doubts go to him. No music, no invented discount, review or customer. "I used it" only where it is true.
+- Money out, contracts and identity stop at him. No Shopify.
+- **Not TikTok alone: the same goods are shown and sold wherever they can be** (his correction, 2026-12-22, evening) <!-- CEO-OK: factory-goods-sold-on-every-platform-not-tiktok-alone-2026-12-22 -->. The ground is the Outlet Euro paper, version 2 of 1 Dec, §4–§6
+  (`work/jobs/20261130-outlet-euro/KAGIT-TR.md`): places, what ranks a listing in each, one stock record feeding all. One publishing system serves this work and Outlet Euro.
 
-## What the first session had proposed (7f7a2548, 2026-12-21; kept in `~/.local/share/dxb/set-aside-20261221/`)
-"One machine, three doors": Ömer makes videos almost free, Jan's constant need is new videos; one video machine sells through commission,
-a brand of our own, and later the Trade Office's goods. The closed folder was opened on his word of today.
-**Kept:** one machine, separate ledgers, own brand as the place of the larger margin, a trial capped at €1,500.
-**Dropped, against his later word** (`omer-line-is-a-self-running-factory-nobody-films-or-orders-goods-2026-12-22`): a sample of every product, a
-person filming it, a weekly card of twenty products for him.
+## What decides the income: what one order leaves
+ARITHMETIC, before fixed costs and income tax. Own shop: the example supplier of the table below. Commission: 15 % of a €60 sale.
+| The same viewer buys through | One order leaves | Orders a day for €10,000 a month |
+|---|---|---|
+| TikTok commission, Ömer's average basket (€17 an item) | about €3 | about 110 |
+| TikTok commission, goods of €60 | about €9 | about 37 |
+| Our shop, brought by an ad, one piece | about €2 | about 146 |
+| **Our shop, brought by an unpaid post, one piece** | **about €26** | **about 13** |
+| Our shop, unpaid, two pieces | about €34 | about 10 |
 
-## One example of goods: made to order
-Jan's screens point to personalised gift jewellery with a message card (INFERENCE, `JAN.md`). Ownprint (Rotterdam) engraves such pieces per order,
-packs them with the card under the shop's name and ships them itself. Read on its own pages, 2026-12-22: €11 steel, €12 plated, back engraving
-+€3.50, message card free, shipping €6.95 (+€3 each further piece); 2–5 working days to make, 1–10 to deliver in Europe; connects to WooCommerce;
-no subscription, no stock. So no China parcel, no duty, no stock, nobody touches goods. Weak side: 12 Trustpilot reviews, 3.9; some complain of delay
-and support. Its seller stories (Germany: €121,907 from 3,548 orders) are its own publicity. A second supplier is looked for before scaling.
+So commission is the scout and the first cash; the large income is our own sale to buyers who come unpaid, wherever they come from. Jan's own basket is €54–63, about one piece, so one piece is
+the base and the second a gain. **Ads pay only for goods that leave clearly more than the ad costs:** a gate in choosing goods. €10,000 from commission at Ömer's rates needs 0.7–0.8M views a
+day; his best account had 0.53M. Nobody has shown us 13 unpaid orders a day for a new shop: this is what the trial measures.
 
-## Per order (ARITHMETIC; VAT 19 %, fee 3 %, returns 5 %, card €0.35; supplier prices taken as before VAT, UNVERIFIED)
-| Basket | Left before advertising | Left if the order costs €24 of ads, as Jan's €63 / 2.6 |
+### Own shop, per order (VAT 19 %, fee 3 %, returns 5 %, card €0.35; a made-to-order supplier in Rotterdam read on its own pages, 22 Dec; before-VAT prices UNVERIFIED;
+the table is reproduced only by €15.00 a piece and €3.95 delivery, which are not the prices noted from the page (€11–12, engraving +€3.50, delivery €6.95 and +€3): recompute from the page before use)
+| Basket | Before advertising | If the order costs €24 of ads (Jan's €63 / 2.6) |
 |---|---|---|
 | one piece €59.95 | €26.28 | €2.28 |
-| one piece + back engraving €67.95 | €28.86 | €4.86 |
 | two pieces €89.90 | €34.05 | €10.05 (assumes the ad cost does not rise) |
-The median shop's ad return is 1.86 (Triple Whale 2025, through 27Five); one piece needs 2.28 to break even. **Cold paid ads on one piece lose
-money at the median.** Profit is in the second piece, the engraving and buyers who come unpaid. So the unpaid proof comes first.
+From China add €3 duty (since 1 Jul 2026) and €2 handling (since 1 Nov) a parcel.
 
-## The factory
-1. Reads daily what sells and which ads have run for months. 2. Writes ideas; a second model scores them. 3. Makes carousels (the main form), a presenter
-beside the open basket, and short films (`OMER-LIST.md`).
-4. Checks product, wording, price, modesty, likeness to earlier posts. 5. Posts to the right counter. 6. Reads the money, repeats what sold.
-- **Counter A, commission:** as in `OMER.md`. **Counter B, our own dropshipping shop:** own site on our server, Instagram, Facebook, TikTok posts unpaid first;
-  ads only behind a post that sold unpaid. **Counter C, later:** Outlet Euro (B88) and clients' ads (B28) use the same machine.
-- **What passes from A to B:** the film, the opening line, the audience and the price; the product too where a supplier sells it to us
-  (a brand's own goods stay with the brand).
-- **His part:** once the name on the account and shop, once the spending ceiling, and doubtful goods.
-- No invented discount, countdown, review or customer photo. No Christmas or Valentine's campaign.
-- Occasion: Eid about 10 March 2027, Ramadan from about 8 February. Arabic names can be engraved (supplier's page). Demand UNVERIFIED.
+## The factory, station by station
+1. **Goods.** Every morning: best sellers of Germany and America by country, day and week; posts pushed in the feed; ads running for months in Meta's free library; TikTok's
+   campaign weeks. Kept when it already sells this week · three independent sellers of it at least · in stock · the script passes it as halal, doubts to him ·
+   the brand allows AI content and its use by partners (SharkNinja reportedly does not; two brand slideshows cost one seller the account). Two shelves:
+   - *Commission:* €20–100, 10 % or more, the seller advertises (his money pushes our post), the carousel's own commission
+     rate is read apart (0–100 % of the film's). A very cheap brand offer is a separate, dated class: Ömer's best day was €4–8 supplements. First shelves by evidence:
+     household appliances (Germany's largest, €29.8M in 90 days, 90.7 % through affiliates), phone and electronics accessories. Home sells about average or below in carousels. Not at first: health, food, beauty
+     with claims, goods whose effect must be shown.
+   - *Own shop:* one niche to a shop (Jan: "many products but one niche"); sells in America with at least 5 ads older than 90 days and several sellers; weak in Germany (few German ads, poor page, not cheap on Amazon);
+     no sizes, light, no trademark; a basket of €60 and more; a supplier who ships singly, Europe before China; its photographs and clips with the right to use them.
+2. **Why it sells.** The best posts for that product, other countries too: opening, feeling, form, comments. Gemini watches the films.
+3. **Ideas.** Twenty-five rough ones, eight kept, simplified; a second model scores blind; a weak one is not made. Our 1,536 winning openings are the sieve.
+   Four sources agree on the opening: the feeling, question or problem first, the product later (Ömer's covers; Jan's ads; MediaLabs: product in the first second
+   lowers the odds; MomentIQ: 11 of 100 top films showed it in the first three seconds). Our own 341 film pairs add: begin with something already happening, not with a
+   face talking to the lens.
+4. **Making,** the product always from its real photograph:
+   - **Carousel, the main form:** two to five pictures: a feeling, the turn, the product. Five forms (`OMER-LIST.md` 37). Text laid on by script.
+   - **Presenter,** begun in the middle of a movement, beside the open basket, or "three signs of the real one", 20–40 s; the same character on an account, modest, speaking as the shop, never as a buyer.
+   - **Short film,** 8–15 s, problem and answer in two shots made apart, never another product shown as the worse one (TikTok bars comparisons, AI ones by name); where the seller or supplier gives real clips, they carry it: filmed work holds
+     89.4 % of US sales.
+   - **For ads:** one body, five openings; ten films to a folder, two bodies.
+5. **Check.** Product against photograph, spelling, price and stock under 24 h old, claims against the listing, modesty, likeness to our earlier posts; one look by the
+   strongest model; only the faulty picture or shot is redone, twice at most. The number of the price stands only in dated price posts, which the guard takes down when it changes; lasting posts carry none.
+6. **Posting.** One real phone driven by the computer, the app's own way, uneven hours; captions of about six words. The link is checked at 10 minutes and at 24 hours.
+7. **Selling everywhere at once.** A product is prepared once and goes out to every place that fits it; each place's sales are counted apart and the weight moves to where it sells:
+   - *Our shop* on our own server, where all roads end; one niche; a second piece offered; price tried up and down after the first hundred orders.
+   - *Social:* Instagram, Facebook, Pinterest, YouTube, TikTok, Snapchat. *Message:* WhatsApp catalogue, Telegram. *Search:* Google's free product listings.
+   - *Marketplaces:* candidates eBay, Kaufland, Allegro, eMAG, Cdiscount, OnBuy, Fruugo. **Not checked:** each one's rule on dropshipping and the papers it asks; he wants no place heavy with
+     papers. Vinted, Depop, Grailed, StockX suit Outlet Euro, not these goods.
+   - *Commission* on more than TikTok: YouTube Shopping (open in Germany since 3 Sep 2026), OTTO through Awin (12–15 % on living and fashion).
+   Orders pass to the supplier by themselves, stock and price change everywhere together; the customer desk is B83 H7's.
+8. **Reading.** Sales per post and per 1,000 views, each day. Forms are compared by the middle post and by the share of posts that sold, never by the average (5 % of Ömer's
+   posts held 70 % of views). Four columns never added together: expected · reported · confirmed · in the bank.
+9. **Winners.** What sold gets new openings, forms, countries. The winners' library: goods, feeling, form, opening, country, season, money earned (his wish). Old winners are
+   watched for stock and price and renewed.
+10. **Ads,** our shop only, for goods whose order leaves enough. Two entrances: a post that sold unpaid, and a small part of the €1,500 for goods proven by America's long-running ads, because in Jan's
+    method the number of films finds the winner. A folder of ten at €60 a day. With L = what an order leaves: at €120 stop when an order costs more than 2 L; at €180 stop above L, stay
+    between L and 0.7 L, grow by 20 % every second day below 0.7 L. A running ad is not edited. Jan's 5 % winners come from a five-year-old ad account at about €50,000 a day; ours begins new.
+11. **Guards.** Views on the floor for ten posts, a warning, a missing link, a wrong price: the queue stops by itself. A lost TikTok permission is final for the person, so one
+    clean account first; the shop and the other platforms stand without TikTok.
+12. **Cheaper by the week.** A step passes from a model to a script after 50 clean real runs, 300 where a mistake costs the account; his ten runs still allow one failure in four.
 
-## Order and gates
-1. No account, no money: ten commission posts and ten ads for our own shop's goods from the machine, for his eye.
-2. On his yes: account and shop open; unpaid posts in both.
-3. A film that sells unpaid gets ads; the whole trial risks at most €1,500, stops by rule.
-4. What passes grows; what does not is closed.
+## Why video first and carousel as the main form are both right
+TikTok's EU pages: the product link on carousels is granted to some accounts and cannot be applied for; the first 30 selling days allow 3 product videos a day; 500 followers
+in the country come first. So: the first 500 followers come from content worth following (tips and stories of the niche), not from product posts: Ömer's shop films brought
+0.02–0.15 followers per 1,000 views, his teaching page 12 · short films and the presenter sell from the first
+permitted day · the weight passes to carousels the day the link appears. On Instagram, Facebook and Pinterest carousels are the main form from the start.
 
-## Not proven
-That AI-only video sells in Germany: in a US sample of top videos filmed work carried 89.4 % of sales, fully AI 1 % (but 1.6 times the sales per view, 103
-videos). That an honest shop reaches Jan's 5.8 % of visitors buying. Our cost per order. Whether TikTok's commission permission comes quickly.
+## Order in time
+| Step | What | Gate |
+|---|---|---|
+| 0 | One best seller in the three forms, then ten goods | his word; no account, no money |
+| 1 | All places are prepared side by side: account gathers 500 followers (looked at on days 10, 20, 30); shop with its first goods and unpaid posts | his name or company, one phone, legal texts |
+| 2 | TikTok: 30 days at 3 films a day, renewable by TikTok until health is above 176 and a quiz is passed. Shop: 30 days unpaid. Weekly reading | — |
+| 3 | Ads behind shop winners, €1,500 at risk in all, stops by rule | his ceiling |
+| 4 | What passes grows: posts while sales per post hold, Austria, a second account with other goods | his word on spending |
+| 5 | Weighed with him before step 1, perhaps earlier than "later": our shop as a seller on TikTok, where other creators sell for us and TikTok itself supplies automatic carousels; the machine as a service to brands (B28) | his word |
+The two counters start together because the shop needs neither 500 followers nor TikTok's trial month; the first bank money from commission is not expected before day 45–60.
+
+**Pass, commission (60 selling days):** share of posts that sold and the middle post are read, not the total; orders over three goods or more, still a profit without the best post, confirmed money above
+the running costs written down in step 0, no violation. **Shop:** unpaid
+orders in the last two weeks, 90 % delivered in the promised days, the per-order table true on real costs. **Repair** once, 10 days. **Stop** otherwise.
+
+## His part, all once
+Whose name the account carries (German address, 18+, tax) · which company sells · the ceilings · doubtful goods · the app's own AI switch: TikTok removes the product from an
+undeclared AI post and Meta stops recommending it; İ5 says no AI label for now, so it is his to decide before the first post. With it the commercial-content switch
+and Germany's advertising mark (§ 5a UWG; AI Act Art. 50): settled in B88's legal study.
+**Risk, once:** no TikTok page permits a phone driven by a computer.
+
+## Not known
+Whether AI-only posts sell in Germany (US: 1 % of sales, 1.6 times the sales per view) · whether an AI presenter does what Ömer's face does (11 of his top 20) · how fast
+500 followers come · when a new account gets the carousel link · unpaid orders for a new shop · making time on our card · whether sellers give their clips.
+
+## What came from the first joining plan, and what did not
+| Taken now, missing before | Left out, with the reason |
+|---|---|
+| films first in time, carousel first in yield, and why | a sample of every product, a person filming: closed by his word of 22 Dec |
+| the 500-follower clock; the 30-day trial | a weekly card of 20 goods for him: only doubts go to him (21 Dec) |
+| no price burnt into lasting posts; text by script; product never invented | three accounts at once: one permission is lost for all of a person's accounts |
+| comparing by the middle post; four money columns; 50 / 300 runs | €497 a month of handling: it was mostly the person filming |
+| choosing goods in America and testing Germany's weakness by count; ad folders with stop, stay and grow lines | 3D Islamic films: the channels' work (B83 H4) |
+| duty and handling on Chinese parcels; other platforms as a second leg | no automated posting: against his "runs by itself"; the risk is named above |
