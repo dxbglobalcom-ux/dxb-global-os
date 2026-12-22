@@ -1,0 +1,27 @@
+{
+  "name": "open-jobs",
+  "publisher": "dxb",
+  "version": "1.0.0",
+  "displayName": "DxB İşlerim",
+  "description": "İşlerim ekranını sekme olarak gösterir; ekranda basılan işin konuşmasını burada açar.",
+  "private": true,
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onWebviewPanel:dxbOpenJobs"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "dxb.openJobs.show",
+        "title": "DxB: İşlerim"
+      }
+    ]
+  }
+}

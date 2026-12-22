@@ -1,0 +1,119 @@
+command: pnpm tools:test · tree of the commit under audit · whole suite
+ Test Files  68 passed (68)
+      Tests  1136 passed (1136)
+   Start at  01:15:26
+   Duration  509.47s (transform 651ms, setup 0ms, collect 1.21s, tests 501.40s, environment 6ms, prepare 2.10s)
+
+
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS
+
+ ✓ tools/tests/open-jobs/server.test.ts > 40. loopback URL and a persistent private key 44ms
+ ✓ tools/tests/open-jobs/server.test.ts > 40. the page exposes its own key and applies restrictive headers to local assets 9ms
+ ✓ tools/tests/open-jobs/server.test.ts > 40. Host is checked for page, data, stream and writes with the exact port 10ms
+ ✓ tools/tests/open-jobs/server.test.ts > 41. invalid or null Origin and cross-site API requests fail even with a key 6ms
+ ✓ tools/tests/open-jobs/server.test.ts > 42. missing and wrong keys cannot read data, write the record or ask the editor 8ms
+ ✓ tools/tests/open-jobs/server.test.ts > 42. media type, byte limit, syntax, route and method failures never change jobs 5ms
+ ✓ tools/tests/open-jobs/server.test.ts > 43. record errors keep their codes and details, a valid finish records the CEO 10ms
+ ✓ tools/tests/open-jobs/server.test.ts > 44. unknown jobs and extra open keys create no requests 3ms
+ ✓ tools/tests/open-jobs/server.test.ts > 45. live talk goes to the front, fresh opens a new linked talk with the configured model 128ms
+ ✓ tools/tests/open-jobs/server.test.ts > 45. without a live talk only a successful start links the session, never before reply 126ms
+ ✓ tools/tests/open-jobs/server.test.ts > 45. completed jobs never create a request, even with fresh 5ms
+ ✓ tools/tests/open-jobs/server.test.ts > 46. only an open talk can be brought forward, including one with no entries yet 88ms
+ ✓ tools/tests/open-jobs/server.test.ts > 47. closed editor returns a normal response without tying a session 122ms
+ ✓ tools/tests/open-jobs/server.test.ts > 48. the first state arrives on connection and a separate CLI write reaches the stream within two seconds 502ms
+ ✓ tools/tests/open-jobs/server.test.ts > 49. appended answer is published in the stream and on disk within five seconds 206ms
+ ✓ tools/tests/open-jobs/server.test.ts > 50. startup keeps talks spanning the cutoff and old shared talks, sorted by last entry 34ms
+ ✓ tools/tests/open-jobs/server.test.ts > 50. show sends only the selected source or archived talk path to the fake editor 150ms
+ ✓ tools/tests/open-jobs/server.test.ts > 50. picture replies require a reference in that talk and recognized file bytes 32ms
+ ✓ tools/tests/open-jobs/server.test.ts > 51. broken at startup gives empty jobs and a reason, failed changes leave the bytes untouched 4ms
+ ✓ tools/tests/open-jobs/server.test.ts > 51. the stream retains good jobs through corruption and announces recovery without a request 1002ms
+ ✓ tools/tests/open-jobs/server.test.ts > 52. close resolves and ends all still-connected streams 2ms
+ ✓ tools/tests/open-jobs/server.test.ts > 54. spoken values are absent from server state, talk and archived files 43ms
+ ✓ tools/tests/open-jobs/command.test.ts > 11. all help forms succeed and describe the commands 65ms
+ ✓ tools/tests/open-jobs/command.test.ts > 11. incorrect usage exits 2, rule failures exit 1 with a one-line explanation 209ms
+ ✓ tools/tests/open-jobs/command.test.ts > 11. listing separates completed jobs, show includes history in both formats 173ms
+ ✓ tools/tests/open-jobs/command.test.ts > 12. link needs an explicit talk when there is no session variable 43ms
+ ✓ tools/tests/open-jobs/command.test.ts > 13. every record command fails on broken bytes without rewriting them 157ms
+ ✓ tools/tests/open-jobs/command.test.ts > 14. changes are visible on return, flags and writer attribution survive across calls 93ms
+ ✓ tools/tests/open-jobs/editor.test.ts > 37. a closed editor leaves no outstanding request after the take deadline 123ms
+ ✓ tools/tests/open-jobs/editor.test.ts > 38. a taken request without a reply reports a silent editor 181ms
+ ✓ tools/tests/open-jobs/editor.test.ts > 39. private request and answer round trip and cleanup (ok=true) 62ms
+ ✓ tools/tests/open-jobs/editor.test.ts > 39. private request and answer round trip and cleanup (ok=false) 61ms
+ ✓ tools/tests/open-jobs/editor.test.ts > 39. first prompt references the job and optional archive and asks for a short Turkish handover 1ms
+ ✓ tools/tests/open-jobs/editor.test.ts > 39. decisions accept timely, complete requests and reject malformed or stale ones 3ms
+ ✓ tools/tests/open-jobs/editor.test.ts > 39. show checks absolute resolved paths against all roots with directory boundaries 0ms
+ ✓ tools/tests/open-jobs/editor.test.ts > 39. launch produces exactly the separate scope, model, name and prompt arguments 0ms
+ ✓ tools/tests/open-jobs/editor.test.ts > 39. terminal lookup follows parents and ends on loops, zero and missing parents 0ms
+ ✓ tools/tests/open-jobs/editor.test.ts > 39. the editor window must contain the repository itself 0ms
+ ✓ tools/tests/open-jobs/record.test.ts > 1. session cannot perform any CEO-only action, even via set 14ms
+ ✓ tools/tests/open-jobs/record.test.ts > 1. aaaaaaaa-1234-4abc-8000-111111111111 cannot perform any CEO-only action, even via set 11ms
+ ✓ tools/tests/open-jobs/record.test.ts > 2. session changes stop at completion except links, CEO cannot set or ready 11ms
+ ✓ tools/tests/open-jobs/record.test.ts > 3. invalid completion transitions and unknown jobs preserve the file 10ms
+ ✓ tools/tests/open-jobs/record.test.ts > 4. reopening restores the latest pre-finish state without disturbing the queue 13ms
+ ✓ tools/tests/open-jobs/record.test.ts > 5. Turkish ids, collisions, empty slug and whole-word limit 11ms
+ ✓ tools/tests/open-jobs/record.test.ts > 6. title is one line, other text retains internal whitespace, symbols and emoji 6ms
+ ✓ tools/tests/open-jobs/record.test.ts > 6. dictated line keeps every word, including after the title cutoff 6ms
+ ✓ tools/tests/open-jobs/record.test.ts > 7. deterministic full replacement, two-space JSON and a minimal line diff 6ms
+ ✓ tools/tests/open-jobs/record.test.ts > 8. twenty different Node writers preserve every addition exactly once 67ms
+ ✓ tools/tests/open-jobs/record.test.ts > 8. a writer killed just before publication leaves the previous record usable 25ms
+ ✓ tools/tests/open-jobs/record.test.ts > 9. missing file reads empty, first change creates it with the contract defaults 2ms
+ ✓ tools/tests/open-jobs/record.test.ts > 9. broken records are diagnosed without partial recovery or overwrite 39ms
+ ✓ tools/tests/open-jobs/record.test.ts > 9. malformed changes, extra fields and out-of-range values never write 30ms
+ ✓ tools/tests/open-jobs/record.test.ts > 10. links coexist, history stays intact, repeated links and identical sets do not write 11ms
+ ✓ tools/tests/open-jobs/record.test.ts > 10. moving, replacing and removing picks close gaps without logging bystanders 10ms
+ ✓ tools/tests/open-jobs/record.test.ts > 9. local midnight sets the start day while the log and last talk retain the instant 2ms
+ ✓ tools/tests/open-jobs/record.test.ts > 10. changes record only differing fields and preserve every earlier log entry 6ms
+ ✓ tools/tests/open-jobs/talks.test.ts > 15. only genuine user and prompt rows count, images follow the words 11ms
+ ✓ tools/tests/open-jobs/talks.test.ts > 16. reminders disappear without losing adjacent words or exposing an empty entry 1ms
+ ✓ tools/tests/open-jobs/talks.test.ts > 17. partial UTF-8 lines wait, duplicate UUIDs and malformed JSON do not count twice 2ms
+ ✓ tools/tests/open-jobs/talks.test.ts > 17. truncation and inode replacement reset all derived fields and seen UUIDs 1ms
+ ✓ tools/tests/open-jobs/talks.test.ts > 18. answer blocks, shared message IDs and stop feedback retain the full answer 1ms
+ ✓ tools/tests/open-jobs/talks.test.ts > 18. a user, other origin or working note separates answers (0) 0ms
+ ✓ tools/tests/open-jobs/talks.test.ts > 18. a user, other origin or working note separates answers (1) 0ms
+ ✓ tools/tests/open-jobs/talks.test.ts > 18. a user, other origin or working note separates answers (2) 0ms
+ ✓ tools/tests/open-jobs/talks.test.ts > 19. a handover has no CEO byline and a short last sentence retains its predecessor 1ms
+ ✓ tools/tests/open-jobs/talks.test.ts > 19. a late Skill reference is human text, and 25 characters stand alone 1ms
+ ✓ tools/tests/open-jobs/talks.test.ts > 20. last title at the highest priority wins, with a whole-word fallback 1ms
+ ✓ tools/tests/open-jobs/talks.test.ts > 21. a shelf excludes SDK helpers and non-session filenames and honors selected ids 1ms
+ ✓ tools/tests/open-jobs/talks.test.ts > 22. token families, private blocks and bearer values disappear, ordinary identifiers remain 0ms
+ ✓ tools/tests/open-jobs/talks.test.ts > 22. assignment values and URL passwords alone are masked, including in titles and answers 1ms
+ ✓ tools/tests/open-jobs/talks.test.ts > 23. unchanged files stay unopened and only appended bytes are consumed on change 2ms
+ ✓ tools/tests/open-jobs/talks.test.ts > 23. equal-size inode replacements show up in the shelf 1ms
+ ✓ tools/tests/open-jobs/talks.test.ts > 53. dictated examples preserve punctuation around the masked word and the rest of the sentence 16ms
+ ✓ tools/tests/open-jobs/talks.test.ts > 53. keyword variants, order, deduplication, distance and word length 0ms
+ ✓ tools/tests/open-jobs/talks.test.ts > 54. both reading orders redact all views and survive a restart (secret first true) 14ms
+ ✓ tools/tests/open-jobs/talks.test.ts > 54. both reading orders redact all views and survive a restart (secret first false) 12ms
+ ✓ tools/tests/open-jobs/talks.test.ts > 54. memory-only shelf updates a previously unrelated talk 6ms
+ ✓ tools/tests/open-jobs/talks.test.ts > 55. ordinary references near the keyword survive unchanged 1ms
+ ✓ tools/tests/open-jobs/talks.test.ts > 56. private storage changes with salt, never records a word, recognizable fragment or length 18ms
+ ✓ tools/tests/open-jobs/markdown.test.ts > 32. literal HTML is only text, including attributes, quotes and entities 3ms
+ ✓ tools/tests/open-jobs/markdown.test.ts > 33. permitted explicit schemes and bare web addresses give links 1ms
+ ✓ tools/tests/open-jobs/markdown.test.ts > 33. unsupported schemes yield only the words, local file descriptions keep the path once 1ms
+ ✓ tools/tests/open-jobs/markdown.test.ts > 34. local image syntax, path links and code words yield pictures, remote images are links 1ms
+ ✓ tools/tests/open-jobs/markdown.test.ts > 34. picture paths are unique in document order, including nested blocks and table cells 1ms
+ ✓ tools/tests/open-jobs/markdown.test.ts > 35. unclosed fence runs through the final line, arithmetic and identifiers remain literal 1ms
+ ✓ tools/tests/open-jobs/markdown.test.ts > 35. aligned tables pad and truncate rows to the header width 0ms
+ ✓ tools/tests/open-jobs/markdown.test.ts > 35. headings, nested formatting, lists, quotes and rules retain their structure 0ms
+ ✓ tools/tests/open-jobs/markdown.test.ts > 36. 200 KiB of * is parsed within two seconds 6ms
+ ✓ tools/tests/open-jobs/markdown.test.ts > 36. 200 KiB of [ is parsed within two seconds 41ms
+ ✓ tools/tests/open-jobs/markdown.test.ts > 36. 200 KiB of ` is parsed within two seconds 0ms
+ ✓ tools/tests/open-jobs/markdown.test.ts > 36. 200 KiB of | is parsed within two seconds 0ms
+ ✓ tools/tests/open-jobs/markdown.test.ts > 36. 200 KiB of > is parsed within two seconds 0ms
+ ✓ tools/tests/open-jobs/markdown.test.ts > 36. incomplete markup and unusual strings never throw 0ms
+ ✓ tools/tests/open-jobs/talk-file.test.ts > 26. the full last answer leads and both speakers retain local timestamps 4ms
+ ✓ tools/tests/open-jobs/talk-file.test.ts > 26. a combined answer has one pointer per part, earlier answers stay in place 0ms
+ ✓ tools/tests/open-jobs/talk-file.test.ts > 26. unanswered talk includes the opening placeholder and every word 0ms
+ ✓ tools/tests/open-jobs/talk-file.test.ts > 27. local day, time, forbidden characters, empty and long titles 1ms
+ ✓ tools/tests/open-jobs/talk-file.test.ts > 28. collisions receive stable suffixes and a title change moves only that talk 2ms
+ ✓ tools/tests/open-jobs/talk-file.test.ts > 29. private modes, unchanged bytes are untouched and changed bytes replace the inode 1ms
+ ✓ tools/tests/open-jobs/talk-file.test.ts > 30. no entries produce no file 0ms
+ ✓ tools/tests/open-jobs/talk-file.test.ts > 31. archive metadata stands on its own even with a comment terminator in the title 1ms
+ ✓ tools/tests/open-jobs/live.test.ts > 24. matches field 22 after a complex process name, cwd and entrypoint 3ms
+ ✓ tools/tests/open-jobs/live.test.ts > 25. missing and half-written files are harmless and later updates win over directory order 2ms
+
+ Test Files  8 passed (8)
+      Tests  103 passed (103)
+   Start at  01:24:10
+   Duration  5.11s (transform 101ms, setup 0ms, collect 127ms, tests 4.16s, environment 1ms, prepare 244ms)
+

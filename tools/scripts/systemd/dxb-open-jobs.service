@@ -1,0 +1,20 @@
+# THE CEO'S SCREEN OF OPEN JOBS ("İşlerim"), http://127.0.0.1:8197 — for this machine only.
+# His words, 2026-12-22: "I am not speaking of the board. Things begun and left half-way." It shows
+# work/open-jobs.json with what is live around it, takes his clicks, and keeps every talk of this project as a dated
+# Markdown file in ~/DxB Konuşmalar. No database, no outside call.
+[Unit]
+Description=DXB — the CEO's screen of open jobs, and the files of his talks
+After=default.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/DxB Global OS
+ExecStart=/usr/bin/node "%h/DxB Global OS/tools/scripts/open-jobs/server.mjs"
+Restart=always
+RestartSec=3
+OOMPolicy=stop
+MemoryMax=2G
+UMask=0077
+
+[Install]
+WantedBy=default.target
