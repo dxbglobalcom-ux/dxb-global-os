@@ -1,0 +1,28 @@
+# The round office, office 1 of two (2026-12-22, 03:40–04:15)
+
+Maker: Opus 5.6, xhigh, one hand from picture to page. Brief: [OFIS-BRIEF.md](../../OFIS-BRIEF.md). Office 2, the walnut study, is GPT-6.3 Astra's (high), drawn apart, in `~/.local/share/dxb/ofis-astra` with its own `NOTLAR.md`; neither maker saw the other's while drawing.
+
+**To show him both:** `~/.local/share/dxb/ofis-secim/ac.sh` (local server on port 8461, then his own 3D window). Copies of the page and the starter are in `secim/`.
+
+## How it is made
+- **The view:** six pictures of sixty degrees each (Astra's picture tool, `src/city-prompts.sh`), sharpened four times (RealESRGAN), levelled and joined into one circle of 16384 points (`src/pano.py`). Over it: shimmer, drifting mist, stars, tower lights, a plane, 1300 drones that write.
+- **The room:** true 3D, modelled in `src/room.py` (Blender 5.2), nine metres from the middle to the glass. Its light is computed once (`src/bake.sh`, about four minutes in all) and packed (`src/pack.py`); the leaves' light is worked out in `src/leaves.py`, because Blender gave no light to 94 % of the leaf points.
+- **The page:** three.js 0.187, no build step. `web/room.js` materials, floor mirror, pool, panes · `sky.js` outside · `glass.js` the job panes · `post.js` lens · `main.js` walking, calling, finishing.
+- **A new job** gets its pane from its kind: `KIND` in `glass.js`. Nothing is drawn for one job.
+- Large files stay outside git: `~/.local/share/dxb/ofis/` (page 188 MB in `web/`, sources in `assets/`, `city/`, `pic/`).
+
+## What a command showed
+- `src/hand.mjs`, a real mouse at 1720×642 and at 1366×768: 15 of 15 each (turn, walk to the glass and back, call, talk button, send back, next three, pull a pane down, finish, bring back, move a pane aside, throw a file away, walk from the desk, no sideways overflow).
+- 60 frames a second at 3440×1285 in a hidden Chrome on the RTX 5060 Ti; about 65 W and 52 °C with the page open. At rest it draws every second frame.
+- The choosing page opens both offices and comes back, no failed request.
+
+## Rounds of looking
+1. Lamp strips and sofa cloth wrong, letters sunk in the curved wall. 2. Ceiling missing, foil-like pool, dark leaves, flat pane colour. 3. Silk light inside the panes drawn anew, pane on the desk cut by the desk. 4. Dust came in square blocks, now a sweep of grains; two panes overlapped after a finish. 5. Black planters became travertine, light turned from salmon to gold. 6. An outside eye (GPT-6.2 Sol, high) named nine faults; mended: called pane now hangs in the room and follows slowly, quieter rims, the bar cut from nine items to five, greeting fades when he turns, files on the desk of even size and dark backs, floor lamp removed. Not taken: less orange on the horizon (he likes this view), a frame in the close view of the city. 7. No reflections at all: the picture they come from was taken while the graphics context was lost; it is now taken on the first good frame and again after any loss.
+
+## Not yet
+- ⚠ UNVERIFIED: his own screen and his own eye. No frame was shown on his monitor.
+- The jobs are the fixed trial copy, the eight files are invented, "Bu işi konuşalım" only answers with a sentence, a finished job and a moved pane are forgotten when the page closes. The server, the record and the VS Code part are written but not tied to it.
+- Not measured on a weaker machine.
+
+## Sources and licences
+Poly Haven, CC0: island_tree_01, mid_century_lounge_chair, black_walnut_veneer_01, curly_teddy_natural, rough_linen, brown_leather. ambientCG, CC0: Travertine009, Carpet016. three.js, MIT. Newsreader and Instrument Sans, OFL. City, marble and mist: drawn for us.

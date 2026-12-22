@@ -34,3 +34,11 @@ Everyone makes a dashboard; he wants the dashboard inside an office, and himself
 - `looks/kartlar2/1–4.jpg`: four calmer card looks on our own screen, a colour and slow light for each kind of job. He has not seen them.
 - `looks/ofis/`: the first trial of the office. `1–3.jpg` three full-circle offices (Astra's picture tool; marble and bronze · pale stone with arches · glass dome), `index.html`, `main.js`, `card.js`, `look.mjs` (photographs), `three.min.js` built from `three-entry.js`. Measured headless at 3440×1285: 60 frames a second; turning, walking to the glass, calling a job and sending it back work. He has not seen it, and it is not fit to be shown: the light inside the cards is broken into shards, resting cards show no text, two of three buttons are blank, the view is soft (1774 pixels for the whole circle).
 - A card is designed by the KIND of job, never by hand for one job: a new job gets its kind's glass by itself, a finished one goes to "Bitenler" and its neighbours close the gap. He asked how this would work and was told so.
+
+## 04:15: two offices stand, he chooses (session 8a8db0d6, xhigh); this leads now
+- **Open both for him:** `~/.local/share/dxb/ofis-secim/ac.sh`. One page, two pictures, a click walks him into either. He has seen neither.
+- **1, the round office** (Opus 5.6, xhigh): glass all round, a different Dubai every way, the jobs as panes of lit glass, his desk under the name "DxB Global", his Desktop's files on that desk. Source, tests and the list of what is missing: [looks/ofis3d/NOTLAR.md](looks/ofis3d/NOTLAR.md).
+- **2, the walnut study** (GPT-6.3 Astra, high): library, leather chairs, one window wall on the city, the jobs as bound folders on the desk. `~/.local/share/dxb/ofis-astra/NOTLAR.md`. The view is on one side only; the other walls are books and wood.
+- Both came from one brief, [OFIS-BRIEF.md](OFIS-BRIEF.md). He may take a part of one and a part of the other.
+- After his choice: tie the chosen office to the server and the record (points 2 to 7 of the list above; its page parts are replaced by the office), keep moved panes and finished jobs in the record, let "Bu işi konuşalım" open VS Code, show his real Desktop files, then the icon and the opening by itself.
+- `looks/ofis/` (the trial of 03:30) is superseded by `looks/ofis3d/`.
