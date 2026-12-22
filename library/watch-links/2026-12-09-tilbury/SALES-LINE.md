@@ -229,6 +229,8 @@ The table below is the strict filter of the first kind, and on the direct door t
 
 **The letter is T11–T13 on a platform and D5–D6 on the direct door.** Same skeleton behind both: *the first line is about their product, never about us · their own work shown to them before they answer · nothing to pay before they have seen and approved · one small thing that is easy to answer.*
 
+**The master writes freely** (his word, 2026-12-22 <!-- CEO-OK: sales-letters-written-freely-no-sample-letters-2026-12-22 -->): the tactics below are knowledge it may use or leave. No letter that was liked becomes the pattern for the next.
+
 **One row per kind of work** — his word: each application fitted "to its category and its job". A kind of work the holding sells is one row; the first two rows are the makers' own:
 
 | Kind of work | Where it is looked for | First line | Their work, mapped | Their own preview | The closing question |
