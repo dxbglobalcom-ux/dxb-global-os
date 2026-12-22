@@ -1,5 +1,9 @@
 # The sales factory: the whole system
 
+> **Being rewritten (session d79c1ae1, 2026-12-23). His words of tonight win over everything below:** the floor is a net profit of at least €5,000–10,000 a month, and every part is sized
+> back from it · we sell to the whole world, from China to every country, from the first day, not Germany first (transcript 93d19d52, 23:37–23:41 UTC). Void below: Line 1 with its "90 days, 10 orders" stop,
+> the gates on twins and crowds, every "Germany first". The goods come from `places/L` and `M`, the way of selling from `places/N`.
+
 Lead: session 93d19d52 (Opus 5.6), 2026-12-22, night. It replaces the text of the same day. A proposal: the CEO has accepted none of it.
 Nothing is built, opened, bought, posted or signed up for. Every point of the two men with its verdict: `OMER-LIST.md`, `JAN-LIST.md`. Evidence of this evening: `places/A` to `K`.
 Not yet read by another model: Astra at max reads it next.
