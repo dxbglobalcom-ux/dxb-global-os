@@ -54,6 +54,10 @@ Line 1 is where our strength lies: anyone can resell a lamp, few can make a new 
    new openings, next country, next language. The winners' library keeps goods, feeling, form, opening, country, season and money.
 10. **Ads** only for a winner with 20 unpaid orders past their return days, whose order leaves clearly more than an ad order costs. "80 % sure" cannot be promised by any system found; the rule is the nearest honest form
     of it. His ceiling, a stop by rule.
+**Jev, the fast judge** (his thought, 2026-12-22; `typesafe-ai/jev-1.16.0`: text and pictures in, only a choice, a score or yes/no with its probability out, $0.021 a million tokens read, answers free; Vercel's public
+model list, read that night). It cannot write or draw. Its places: the first sieve of the finder (halal, category, health or child risk, same goods as this Amazon listing?), the short check of a finished sheet, sorting comments
+into buying question, complaint and noise. A strong model sees only what Jev is unsure of, as already decided for incoming mail (B64, decision 7). 10,000 goods a night at about 1,000 tokens is about $6 a month (arithmetic).
+*Trial:* the 204 goods judged tonight are the answer key; it enters if it wrongly drops at most 1 in 20 of the goods kept or in reserve and passes no halal case. Not installed yet; it reads public goods only, since it runs in the USA.
 **Tokens:** for 12 accounts in 3 languages one carousel takes about 7 language and vision calls and 12 pictures from our own card, against 48 and 24 made singly (design, not yet run).
 
 ## Order in time
