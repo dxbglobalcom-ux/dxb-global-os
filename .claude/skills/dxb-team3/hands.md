@@ -7,24 +7,37 @@ Which model and level sits in a seat is in [`seats.json`](seats.json) alone <!--
 | Seat | Opened by | Does | Never |
 |---|---|---|---|
 | **Lead** | the session, at the level the turn needs (§2) | holds the whole — his intent, the plan, how the pieces fit — and manages: decides who does what, gives each piece its goal, its seams with the neighbours and its done-checks, checks the contract against the whole, verifies every piece and every fix, puts the pieces together, launches the suite and reads its verdict, commits, tells him | approves its own work; commits a piece it has not verified; asks him a technical question |
-| **Contract reader** | `seats.mjs open contract-reader <job> <brief>` | reads a critical piece's contract blind, before any test or code, for gaps and contradictions | sees the lead's reasoning; writes |
-| **Test author** | a session of its own, on the model and level `seats.mjs value test-author` prints | writes the piece's tests from the contract's list of cases alone, red before the code | writes the piece's code |
-| **Master** (`maker` in the roster), one per piece <!-- CEO-OK: each-piece-has-one-master-2026-12-21 --> | on a critical piece a session of its own, opened as in `handover.md` on what `seats.mjs value maker` prints: it waits for the reader, the tests and the auditors longer than a hand's cache lives; on an ordinary piece `helper-writer` | writes the piece's contract with its list of cases and no code, makes the piece against the test author's tests, fixes the auditors' findings; when its window fills it hands over at a clean break to the piece's next master | commits; widens the piece; weakens a test <!-- CEO-OK: helpers-write-code-under-lead-verification-2026-10-03 --> |
+| **Contract reader** | `seats.mjs open contract-reader <folder> <brief> --job ID --critical` | the other lead model reads the technical contract blind before tests or code | sees the lead's reasoning; writes |
+| **Test author** | fresh session using `seats.mjs value test-author --job ID` with the quota choice below | writes tests from the contract's cases alone, red before code | writes the piece's code |
+| **Master** (`maker` in the roster), one per piece <!-- CEO-OK: each-piece-has-one-master-2026-12-21 --> | on a critical piece a session of its own, opened as in `handover.md` on what `seats.mjs value maker --job ID --critical` prints: it waits for the reader, the tests and the auditors longer than a hand's cache lives; on an ordinary piece `helper-writer` | writes the piece's contract with its list of cases and no code, makes the piece against the test author's tests, fixes the auditors' findings; when its window fills it hands over at a clean break to the piece's next master | commits; widens the piece; weakens a test <!-- CEO-OK: helpers-write-code-under-lead-verification-2026-10-03 --> |
 | **Fork** | the lead's own copy (`subagent_type: "fork"`), its whole context | writes a piece that needs this conversation <!-- CEO-OK: fork-seat-no-size-2026-10-08 --> | commits |
 | **Step-up maker** | `builder` | writes a piece that failed at its master | is opened for a routine fix; commits |
 | **Easy maker** | `easy-writer` | writes and tests an easy piece the lead specified — narrow glue, a setting, a merge | commits; widens the piece; is given money, the gate, security, data moved or deleted, parallel or many-place work |
 | **Reader** | `helper`, read-only — opened at `high` or `xhigh` in the build of the holding's foundation <!-- CEO-OK: foundation-helpers-opus-high-or-max-medium-only-simple-reading-2026-12-08 --> | reads code or documents at the source, measures, researches — from a freer brief | changes a file in the repository or under `~/.claude` (a temporary file for a measurement goes into a temporary folder) |
 | **Gatherer** | `gatherer`, read-only | gathers, extracts, lists — from a tight, templated brief | writes; judges; is given a question the template does not settle |
 | **Finder** | a one-shot `scout` or `Explore` | a wide search whose text would swell the lead's context | writes; is resumed (its cache dies at 5 min) |
-| **Auditor**, second, third | `seats.mjs open auditor <job> <brief>`; what the auditor's own company wrote goes to `open third-auditor` instead; on a critical piece `open auditor … --critical`, `open second-auditor …` and `open third-auditor …` at once <!-- CEO-OK: auditors-by-who-wrote-and-three-at-once-on-the-very-critical-2026-12-15 --> | one blind pass over the job's commits (§4): the tests against the contract's list of cases first, then the code | writes; audits the same thing twice; sees the lead's reasoning or another auditor's findings |
+| **Auditor**, second, third | use the launch commands and levels in `audit.md` <!-- CEO-OK: auditors-by-who-wrote-and-three-at-once-on-the-very-critical-2026-12-15 --> | one blind pass over the job's commits (§4): tests against the contract's cases first, then code | writes; audits the same thing twice; sees the lead's reasoning or another auditor's findings |
 
 `design-eye` is not a seat of this door. Reading, gathering and easy work move with the quota, the lead choosing: the roster's
 model, or Sol at `high` through Codex; Astra is kept for weightier work <!-- CEO-OK: opus-5-5-out-everywhere-and-one-working-order-2026-12-21 -->.
 
-**The code and its judges come from different companies** <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 -->: the tests of
-the master's code and its audit are another company's, and so is the reader of its contract; `seats.mjs` refuses a roster
-that breaks this. A maker of another company than Anthropic loses its `agent` line in the roster and is opened on what
-`seats.mjs value maker` prints. The maker's seat is on trial: on foundation
+**Independence** <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 -->.
+Use fresh sessions for contract review, test writing and each audit, including when a model also leads.
+No session judges its own work. The primary auditor and default test author come from a different
+company than the master. The contract reader and the lead come from different companies.
+Check available quota when assigning tests. Use Astra first. When its quota is low and Fable is
+available, add `--astra-low` to the job's selection. This permits Fable to test Opus's code at High
+without changing any other assignment. Record the observed reason. If neither can run, keep the test
+step pending. Never infer low quota from a missing reading or reduce effort to save quota.
+
+**Master's brief.** Give Opus its piece's goal, interfaces, constraints, tools, relevant examples,
+known failures, untouched areas, expected result and concrete acceptance checks. For a critical piece
+use `seats.mjs value maker --job ID --critical` in its own session. Verify the model and level actually
+used before relying on the result. The master controls technical choices inside the brief, including
+creative freedom in frontend, visual design, 3D and animation. It cannot change the overall architecture,
+plan or evaluate the whole job, assign staff, expand scope or accept its own work.
+
+The maker's seat is on trial: on foundation
 piece 28 the master makes the piece from its own contract and Astra makes it apart from the same contract and tests, the
 auditors choose blind, and the way of working goes to the better one.
 

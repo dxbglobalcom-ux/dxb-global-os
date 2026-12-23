@@ -9,7 +9,7 @@ goes to an auditor before it is built** <!-- CEO-OK: plans-and-architecture-are-
 independent auditors read it then (§4). **One exception** <!-- CEO-OK: plan-audit-kept-only-for-money-security-gate-and-halal-2026-12-10 --> <!-- CEO-OK: halal-no-weight-of-its-own-doubts-come-to-him-2026-12-21 --> <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 -->: a plan, design
 or architecture that touches money, security or the approval gate gets one blind pass by the contract
 reader **before it goes to him**; a critical piece's contract gets its one before a test or code is written. The brief
-and the plan, no model or effort named, go into one brief file; `seats.mjs open contract-reader <job> <brief>` runs it with
+and the plan, no model or effort named, go into one brief file; `seats.mjs open contract-reader <folder> <brief> --job ID` runs it with
 the scratchpads, the transcripts and the memory denied; it first writes, from the brief alone, the conditions and risks the job carries, then the
 plan's errors and what it lacks. The lead fixes what it found and signs; no second round.
 1. The lead writes the brief once. It opens with the holding reminder — THE HOLDING text in `.codex/hooks/no-laziness.sh`

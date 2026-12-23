@@ -12,8 +12,12 @@ alone (STATE, the board) is checked by the rulers on commit instead.
   a record only when it carries one of those <!-- CEO-OK: heavy-piece-is-money-gate-or-security-not-every-record-2026-12-14 -->): all three at once. **Any other piece** — its
   one auditor. Both are handed the piece's own tests, the older tests the change reaches and the typecheck;
   the suite runs once a day (§5).
-- **Launch:** `node tools/scripts/governance/seats.mjs open <seat> <job folder> <brief file>`, with `--critical` for the
-  auditor of a critical piece; model and level come from the roster. One brief for all, the same form and the same A/B/C;
+- **Launch:** `node tools/scripts/governance/seats.mjs open <seat> <absolute folder> <brief file> --job ID`
+  (unregistered choice in §3). For ordinary production use `auditor`. For critical work start
+  `auditor`, `second-auditor` and `third-auditor` together, each with `--critical`.
+  Sol, Astra and Fable independently review the entire piece at High. For a very hard critical piece
+  add `--very-hard` to all three calls for XHigh. Each uses a fresh session even if its model led,
+  reviewed the specification or wrote tests. One brief for all, the same form and the same A/B/C;
   each report lands in `<job>/audits/<seat>.md`, closed to the other auditors while they read, and the lead makes one list of
   them. An audit can run long: launch each as the background command itself, so that its own exit wakes the lead — never a
   loop that waits for a line in a file.
@@ -34,7 +38,9 @@ alone (STATE, the board) is checked by the rulers on commit instead.
   build commit it measures <!-- CEO-OK: audit-law-checker-only-checks-2026-09-15 -->.
 - **Dispute:** a hand runs the evidence the auditor gave — it fails → real, fixed; it holds → the finding drops
   and the report says why. A question no test can settle is the lead's, with its reason in the report.
-- **The auditor unavailable** (quota, error, timeout): the same brief goes to another of the three, and the
+- **The auditor unavailable** (quota, error, timeout): keep each missing critical review open.
+  A second report from the same model cannot discharge it. For ordinary work the same brief
+  goes to a different-company stand-in, and the
   report names it; on money, a database or security the lead waits
   for the auditor's window and works on
   something else. No job closes unaudited; the auditor is never swapped silently

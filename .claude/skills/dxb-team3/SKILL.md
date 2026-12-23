@@ -3,7 +3,7 @@ name: dxb-team3
 description: Use when the CEO hands the construction a job, or says a plan will be talked ("plan konuşacağız", "plan moduna geçelim") — the default construction door. The lead (the session) holds the whole and gives each piece to one master, who holds it from contract to fixes, and verifies every piece; the auditor audits blind, read-only, two more beside it on a critical piece; their findings are fixed and tested; the session sets its own effort, low to xhigh, never max. Trigger `/dxb-team3 <the job in one sentence>`.
 ---
 
-# The team — one lead, one master per piece, blind auditors
+# DxB 3 — one lead, one master per piece, blind auditors
 
 `dxb-team3` is the construction's default door. Which model leads, makes and audits is in one list,
 [`seats.json`](seats.json); the pages name seats. The order is temporary and changes with every new model <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 -->.
@@ -130,21 +130,28 @@ Before the first turn of a job whose level you choose: read `effort.md` — the 
 
 ## 3. The seats and the order
 
-**Who sits where:** `node tools/scripts/governance/seats.mjs show` prints the roster. A new model, or his word on a
-seat: change that line of `seats.json`, run `seats.mjs apply`, show him the table, commit <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 -->.
+**Who sits where:** the CEO chooses Astra or Fable for each job. That one lead owns architecture,
+planning, evaluation, assignments and final verification. For a registered job run
+`node tools/scripts/governance/seats.mjs show --job ID` as its current owner. Pass the same
+`--job ID` on every `value` and `open` call. See `hands.md` for weight and quota and
+`continuity.md` for a transfer. For an unregistered assignment use `--lead astra` or `--lead fable`.
+The flagless roster is the Claude launch default. A version upgrade changes the model in
+`seats.json` once, followed by `seats.mjs apply`, the table and a commit <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 -->.
 
 **The order, by the piece's weight** <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 --> — this table is the one statement of it:
 
 | Weight | Contract read first | Tests | Contract, code, fixes | Audit |
 |---|---|---|---|---|
 | **Easy** — narrow glue, a setting, a record, a deletion he ordered | — | the easy maker's own | easy maker | — |
-| **Ordinary** | — | test author, where the piece brings new behaviour | the piece's master | auditor |
+| **Ordinary** | — | separate test author | the piece's master | auditor |
 | **Critical** — money, the approval gate, security, or the lead's call | contract reader | test author | the piece's master, always a session of its own | auditor, second and third at once |
 
 **One piece, one master** <!-- CEO-OK: each-piece-has-one-master-2026-12-21 -->: work whose parts depend on each other is not split between makers. The master — the
 roster's `maker` — writes the piece's contract, makes it and fixes what the auditors find, so that whoever understood
 the question makes the answer. The lead gives it the goal, the seams with the neighbouring pieces and the done-checks,
-checks its contract against the whole, reads its diff, commits and talks to him. Readers, the test author and the
+checks its contract against the whole, reads its diff, commits and talks to him. Run independent pieces in parallel
+where possible. If context fills, transfer the whole coupled piece with its decisions and original sources (§7).
+Readers, the test author and the
 auditors judge or gather; they never make a part of it, and a finding goes back to the master.
 **What may run beside it** is settled by one question: *if the other side changes its decision tomorrow, must this be
 made again?* Yes: it is the master's. No: a second piece with its own master, a reading, a measurement, or a design

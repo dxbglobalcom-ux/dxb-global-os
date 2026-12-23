@@ -1,17 +1,23 @@
 # Moving a job between Claude Code and Astra
 
-In this page and its tool `fable` names the Claude Code client, whichever model leads there (`seats.json`).
-
-Open for shared work or a change of lead. This covers the engineering workstation, outside the holding's own runtime. The CEO chooses the job. A quota observation by itself starts nothing.
+This is the engineering workstation. The CEO chooses one lead per job, Astra in Codex or
+Fable in Claude Code. The registry identifies the session and client. Check the actual model
+separately. A quota observation or an available terminal never assigns a job.
 
 ## Workstation options for a CEO-assigned job
 
-These are the operating choices for the 14 December trial. Use them only for the job the CEO assigns. They confer no permanent change of authority or role.
-
-- **An independent job.** Either terminal can work beside the other on separate resources. The current lead keeps its job. A new task may be a discussion, design or a board or revenue item.
-- **The Claude Code lead's limit or a voluntary handoff.** The interactive Astra session becomes sole lead of that job. Astra manages at `xhigh`. The other seats of `hands.md` continue while available; a piece Astra writes is audited by the third auditor. Work that requires a Claude reviewer stays pending until that review.
-- **All Claude capacity unavailable.** On the CEO's assignment, Astra leads at `xhigh` and chooses the number of independent hands by workload. Astra writers use `high` for substantial work and may use `medium` for ordinary work. Separate the test author, writer and reviewer. A fresh Astra hand reviews read-only at `medium` or `high` according to risk. Sol takes simple work only, including simple checks. Record same-provider checks as such. They do not discharge an explicit different-maker review in a foundation contract or change the holding's checker design. Keep that sign-off open and carry on with work that can proceed. All approval and safety boundaries remain.
-- **Return.** When the Claude Code lead is available again, hand back the assigned job at a verified break unless the CEO has directed otherwise. Do not start a second lead or restart the task.
+- **Independent work.** Different leads may own different jobs with disjoint resources at the
+  same time. Keep coupled production with its master through the handover.
+- **Changing lead.** Follow the checked procedure below in either direction. A change of lead
+  takes effect at acceptance or verified recovery. At that point read the current job roster with
+  `node tools/scripts/governance/seats.mjs show --job ID` and check the new contract reader.
+  Use the job selection on subsequent calls. Do not edit the shared roster to switch sessions.
+- **Capacity limits.** On an assigned quota takeover Astra manages at XHigh. Preserve the existing
+  maker, test and audit requirements. Continue independent work while required seats are unavailable.
+  Keep any explicit different-provider foundation sign-off pending until it runs. The test-author
+  choice in `hands.md` does not transfer the job.
+- **Return.** After temporary cover, return at a verified break as assigned, using the same transfer
+  procedure. An independently assigned Astra lead retains its job.
 
 ## The local job record
 
