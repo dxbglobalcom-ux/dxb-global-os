@@ -57,7 +57,8 @@ the hand's whole context. How large is too large the lead judges.
 - A step with exactly one right answer — a mechanical merge, a sort, a count, a comparison against fixed
   criteria — is done by code, never handed to a model or a hand <!-- CEO-OK: team3-one-answer-steps-are-code-handover-done-apart-from-said-2026-11-17 -->; what needs reading or
   judgement goes to the seat the table gives it.
-- **On a serious job the lead writes each prompt at `xhigh`, the best it can make** <!-- CEO-OK: lead-writes-the-best-prompts-at-xhigh-on-serious-jobs-2026-12-23 -->: complete,
+- **On a serious job the lead writes each prompt at `xhigh`, the best it can make** <!-- CEO-OK: lead-writes-the-best-prompts-at-xhigh-on-serious-jobs-2026-12-23 -->
+  (about nine tenths of the holding's work is serious; only a simple thing is not): complete,
   detailed and of the highest quality — why the work matters and what is decided on it, what an excellent result looks
   like, the questions, where to begin, the traps, how evidence is weighed, the form of the return and the check before it.
 - Each writer gets a spec it can work from alone: the files, the
