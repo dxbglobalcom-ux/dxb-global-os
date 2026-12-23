@@ -111,10 +111,7 @@ His plan words open the door; the hook reminds the lead, it cannot open it
 <!-- CEO-OK: plan-words-open-dxb-team2-2026-10-09 -->.
 
 **The plan**, when there is one, names the scope, what it touches, the ordered steps, how it is verified,
-and the risks. Write the plan in English. Link its Archify map in the direct plan presentation
-(`~/.claude/skills/archify`, Turkish catalogue `archify-tr.json` beside this door as `meta.translations`)
-<!-- CEO-OK: every-plan-comes-with-an-archify-map-2026-11-09 -->.
-Follow the core's background-work instruction when displaying it. The lead assigns the masters after his yes (§3)
+and the risks. Write the plan in English. The lead assigns the masters after his yes (§3)
 <!-- CEO-OK: plan-names-no-arrangement-2026-10-08 -->. No file changes before his yes.
 
 Before you write a plan, design or architecture: read `plan.md` beside this door — the brief, the one exception that sends a plan to an auditor first, what is recorded after his yes, the stand-in planner.
