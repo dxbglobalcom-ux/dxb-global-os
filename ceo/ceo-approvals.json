@@ -5323,5 +5323,13 @@
     "conditions": "The session's first wording had six points; three of them came from that evening's talk alone (the word 'video', who pays, the number last, rereading before sending). He read the six and kept the first three, as a general rule for any subject; the other three were deleted the same hour. Written for the Claude sessions and for Astra, since both speak to him: that Astra is covered is the session's reading.",
     "session": "Claude Code session ff653bbd (Fable 5.2), 2026-12-23, dictated.",
     "where": "~/.claude/CLAUDE.md (Talking to the CEO), ~/.codex/AGENTS.md"
+  },
+  "preview-before-every-message-2026-12-23": {
+    "date": "2026-12-23",
+    "what": "Permanent rule for all sessions. Preview every outgoing email or message on every platform, including routine correspondence. Show the final text with a Turkish translation for foreign languages, ask for a yes or no, and send only the unchanged message after explicit approval.",
+    "verbatim": "Mail'ler göndermeden önce sorulmalı. Evet mi, hayır mı? · Evet, ya. Bunu dememe gerek yok ki. Aslında bana tekrar tabii ki sorulmadı. Neyse. Kural olarak yazıyor. Kural olarak yazdım. Evet. Ya bu niye bozuldu ya?",
+    "conditions": "The second answer directly followed the proposal to make the preview, yes/no and unchanged-text requirements permanent across platforms. Replaces the routine messaging exemption in H18. Other gates stay in place.",
+    "source": "CEO conversation on the Kleinanzeigen RAM reply, 2026-12-23, immediately after the 13:31 message.",
+    "where": "~/.codex/AGENTS.md, ~/.claude/CLAUDE.md, .claude/CLAUDE.md §2 and its generated mirror"
   }
 }

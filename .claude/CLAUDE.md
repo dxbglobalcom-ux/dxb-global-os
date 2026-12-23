@@ -1,5 +1,4 @@
-<!-- DXB ALWAYS-ON CORE. Keep the 2026-07-30 opening budget. Put procedures behind §4.
-     One rule, one owner. See tools/scripts/governance/rules.json and pnpm verify:ledger. -->
+<!-- Procedures in §4. One rule, one owner. -->
 
 # DXB Global OS
 
@@ -79,8 +78,7 @@ Long form: `ceo/00-CEO-WISHES.md` §§3-4 (his 19 control areas) ·
 
 ## 0. YOUR FIRST REPLY IN A SESSION STATES THE POSITION
 
-Whatever he opens with — a greeting, a question, an order — **your first reply tells him where the
-work stands before anything else**, in four short lines in his language:
+Always open with the position in four short lines in his language:
 
 1. what is finished and **waiting for his eye** (nothing is accepted until he looks — LAW B);
 2. what is **next**, and whether it waits on him or on you;
@@ -90,9 +88,8 @@ work stands before anything else**, in four short lines in his language:
 **Skip empty lines 1 and 3.** This applies only to the opening. Zero remains real on system surfaces.
 (CEO, 2026-09-22, *"gözünüzü bekleyen bir şey yok diye açılışta önüme gelmesin"*.)
 
-Use the session-start position for the assigned work. If missing, check the relevant sections of
-`work/STATE.md` and the job record. Measure gaps and live facts. Never reread what the opening
-already supplied. For job reports and takeovers, follow `dxb-team3` §1 and §7.
+Use the assigned job’s opening once. Fill gaps from `work/STATE.md` and its job record.
+Measure live facts. Reports and takeovers: `dxb-team3` §1 and §7.
 
 ## 1. AUTHORITY — when two sources disagree
 
@@ -129,7 +126,11 @@ the date. `pnpm verify:ledger` fails on an unregistered approval claim.
 ## 2. The boundaries that never bend
 
 - **The approval gate.** Money OUT, contracts, ad spend, identity steps and the subjects he
-  marks stop at the CEO. Money IN and routine outward communication do not.
+  marks stop at the CEO. Money IN does not.
+- Before **every external email or message**, even routine replies on any platform, show
+  the CEO the recipient and exact final text, with Turkish for any foreign text. Ask
+  “Gönderilsin mi? Evet / Hayır”. Wait for his explicit yes to that preview. Send it once,
+  unchanged. Any change requires a fresh preview and yes. <!-- CEO-OK: preview-before-every-message-2026-12-23 -->
 - **New work starts on his word.** Steps inside work he started are not asked again; the approval gate
   and the job's door say what still stops at him (CEO 2026-11-16).
 - **Do not state as fact what you did not check; the board before "broken".** Owner: `00-CEO-DIRECTIVE-MEASURE-NEVER-GUESS.md`.
@@ -196,7 +197,7 @@ Work silently in the background; really try every road there. When none is left,
 line, then use his screen: Chrome in your own muted tab, or `operator` <!-- CEO-OK: background-first-his-screen-last-2026-12-21 -->.
 Handover exception: `dxb-team3`. Put this in every helper brief.
 
-## 5. Gotchas — things the repository will not tell you
+## 5. Gotchas
 
 - **Tools before packages:** `library/STACK.md` is read before installing,
   upgrading or replacing anything. No Redis, no second job runtime, no second agent
