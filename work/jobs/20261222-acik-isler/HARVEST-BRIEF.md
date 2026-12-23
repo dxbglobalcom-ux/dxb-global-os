@@ -39,7 +39,7 @@ A JSON array and nothing else of length, one object per entry:
  "evidence": "English: the line or record that shows it is still open, and where you looked for its end",
  "sure": "yes | no, and why"}
 The Turkish is for a CEO: whole sentences, correct Turkish letters, no engineer's words, no file names, no piece number without
-what the piece is, no coined labels, no likeness from outside the holding.
+what the piece is, no coined labels.
 
 After the array, in English, at most ten lines: what you read whole, what you only searched, what you left out and why.
 

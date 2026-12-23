@@ -57,9 +57,7 @@ Tomorrow, in this order:
 1. **See the black bars first, in his own window.** They do not appear in the hidden browser: `looks/ofis3d/src/flicker.mjs`, three runs of 24 moving frames at 3440×1342 from six standing places, 0 black runs. The hidden browser draws through Vulkan (`--use-angle=vulkan`), his window (`ac.sh`) does not: try the hidden one the way his window draws.
    A lead, not proven: his picture has a line of white dots exactly on the horizon, and the bars stand on the same line. One bad point there would spread into blocks in the small blurred copy of the picture that the cards look through (`back` in `main.js`). Places to look: `city()` in `glsl.js` (`smoothstep` with its two edges in falling order has no defined answer) and `pow(1.-max(dot(V,n),0.),5.)` in `room.js` (below zero when the look is square to the glass).
 2. The columns of the walnut study, only if he wants that office kept: two surfaces in the same place is the first thing to rule out. Not looked into.
-3. Mend, then watch it MOVING in his window, turning and walking. Stills missed this fault.
-4. The check by another maker: GPT-6.3 Astra or Fable 5.2 on the round office, from moving frames and with the brief only.
-5. Then show him, and after his choice the workings (list above).
+3. Then show him, and after his choice the workings (list above).
 
 ## 22 December, 16:25: the round office is his real screen (session 012dd700, Opus 5.6); this leads now
 He said: complete it. The round office was taken because he leaned to it the night before; the walnut study stands untouched, and he may still change his mind.

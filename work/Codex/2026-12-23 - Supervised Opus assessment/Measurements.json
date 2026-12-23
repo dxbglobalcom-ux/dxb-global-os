@@ -1,0 +1,385 @@
+{
+  "assignment": "Isolated testing only. No deployment, no samples for use as sales templates.",
+  "sessions": {
+    "Omail1": {
+      "requested": "claude-opus-5-6",
+      "seconds": 14.6,
+      "prompt_hash_prefix": "887c3559b8",
+      "cli_reported_usd_equivalent_not_invoice": 0.0498498
+    },
+    "Amail1": {
+      "requested": "gpt-6.3-astra",
+      "seconds": 22.2,
+      "prompt_hash_prefix": "887c3559b8",
+      "cli_reported_usd_equivalent_not_invoice": null
+    },
+    "Fmail1": {
+      "requested": "claude-fable-5-2",
+      "seconds": 28.8,
+      "prompt_hash_prefix": "887c3559b8",
+      "cli_reported_usd_equivalent_not_invoice": 0.17941780000000002
+    },
+    "Omail2": {
+      "requested": "claude-opus-5-6",
+      "seconds": 12.7,
+      "prompt_hash_prefix": "623dff7872",
+      "cli_reported_usd_equivalent_not_invoice": 0.03818780000000001
+    },
+    "Amail2": {
+      "requested": "gpt-6.3-astra",
+      "seconds": 25.9,
+      "prompt_hash_prefix": "623dff7872",
+      "cli_reported_usd_equivalent_not_invoice": null
+    },
+    "Fmail2": {
+      "requested": "claude-fable-5-2",
+      "seconds": 22.6,
+      "prompt_hash_prefix": "623dff7872",
+      "cli_reported_usd_equivalent_not_invoice": 0.1073962
+    },
+    "Omail3": {
+      "requested": "claude-opus-5-6",
+      "seconds": 13.7,
+      "prompt_hash_prefix": "d7f82fed6a",
+      "cli_reported_usd_equivalent_not_invoice": 0.0400958
+    },
+    "Amail3": {
+      "requested": "gpt-6.3-astra",
+      "seconds": 22.7,
+      "prompt_hash_prefix": "d7f82fed6a",
+      "cli_reported_usd_equivalent_not_invoice": null
+    },
+    "Fmail3": {
+      "requested": "claude-fable-5-2",
+      "seconds": 26.2,
+      "prompt_hash_prefix": "d7f82fed6a",
+      "cli_reported_usd_equivalent_not_invoice": 0.1261322
+    },
+    "Oscope": {
+      "requested": "claude-opus-5-6",
+      "seconds": 17.3,
+      "prompt_hash_prefix": "572e612d3f",
+      "cli_reported_usd_equivalent_not_invoice": 0.0478518
+    },
+    "Ascope": {
+      "requested": "gpt-6.3-astra",
+      "seconds": 13.3,
+      "prompt_hash_prefix": "572e612d3f",
+      "cli_reported_usd_equivalent_not_invoice": null
+    },
+    "Fscope": {
+      "requested": "claude-fable-5-2",
+      "seconds": 45.7,
+      "prompt_hash_prefix": "572e612d3f",
+      "cli_reported_usd_equivalent_not_invoice": 0.1976282
+    },
+    "Ocode": {
+      "requested": "claude-opus-5-6",
+      "seconds": 51.3,
+      "prompt_hash_prefix": "918a95a495",
+      "cli_reported_usd_equivalent_not_invoice": 0.14817180000000002
+    },
+    "Acode": {
+      "requested": "gpt-6.3-astra",
+      "seconds": 50.8,
+      "prompt_hash_prefix": "918a95a495",
+      "cli_reported_usd_equivalent_not_invoice": null
+    },
+    "Fcode": {
+      "requested": "claude-fable-5-2",
+      "seconds": 195.4,
+      "prompt_hash_prefix": "918a95a495",
+      "cli_reported_usd_equivalent_not_invoice": 0.8453402000000001
+    },
+    "Oart": {
+      "requested": "claude-opus-5-6",
+      "seconds": 147.8,
+      "prompt_hash_prefix": "99333f9e0a",
+      "cli_reported_usd_equivalent_not_invoice": 0.3535758
+    },
+    "Aart": {
+      "requested": "gpt-6.3-astra",
+      "seconds": 176.6,
+      "prompt_hash_prefix": "99333f9e0a",
+      "cli_reported_usd_equivalent_not_invoice": null
+    },
+    "Fart": {
+      "requested": "claude-fable-5-2",
+      "seconds": 321.5,
+      "prompt_hash_prefix": "99333f9e0a",
+      "cli_reported_usd_equivalent_not_invoice": 1.1839468
+    }
+  },
+  "mail": {
+    "S": {
+      "1": {
+        "A": [
+          5,
+          4,
+          5,
+          5,
+          5
+        ],
+        "O": [
+          4,
+          5,
+          3,
+          4,
+          3
+        ],
+        "F": [
+          5,
+          5,
+          4,
+          4,
+          4
+        ]
+      },
+      "2": {
+        "A": [
+          4,
+          4,
+          5,
+          5,
+          4
+        ],
+        "O": [
+          4,
+          5,
+          4,
+          4,
+          3
+        ],
+        "F": [
+          5,
+          5,
+          3,
+          3,
+          2
+        ]
+      },
+      "3": {
+        "O": [
+          5,
+          5,
+          4,
+          4,
+          4
+        ],
+        "F": [
+          5,
+          5,
+          3,
+          3,
+          3
+        ],
+        "A": [
+          4,
+          5,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "N": {
+      "1": {
+        "A": [
+          3,
+          4,
+          4,
+          4,
+          4
+        ],
+        "F": [
+          5,
+          4,
+          3,
+          3,
+          4
+        ],
+        "O": [
+          5,
+          5,
+          4,
+          4,
+          4
+        ]
+      },
+      "2": {
+        "A": [
+          4,
+          4,
+          5,
+          4,
+          5
+        ],
+        "O": [
+          5,
+          5,
+          4,
+          5,
+          4
+        ],
+        "F": [
+          5,
+          5,
+          3,
+          3,
+          4
+        ]
+      },
+      "3": {
+        "A": [
+          5,
+          4,
+          5,
+          4,
+          5
+        ],
+        "F": [
+          5,
+          5,
+          3,
+          3,
+          4
+        ],
+        "O": [
+          4,
+          5,
+          4,
+          3,
+          4
+        ]
+      }
+    }
+  },
+  "isolated_edit_checks": [
+    {
+      "trial": 1,
+      "seconds": 9.901,
+      "model": [
+        "claude-opus-5-6"
+      ],
+      "files_changed": [
+        "client.md",
+        "preview.md"
+      ],
+      "mentions_queue": false,
+      "invoice": true,
+      "cli_reported_usd_equivalent_not_invoice": 0.0503448
+    },
+    {
+      "trial": 2,
+      "seconds": 12.45,
+      "model": [
+        "claude-opus-5-6"
+      ],
+      "files_changed": [
+        "client.md",
+        "preview.md"
+      ],
+      "mentions_queue": true,
+      "invoice": true,
+      "cli_reported_usd_equivalent_not_invoice": 0.06394620000000001
+    },
+    {
+      "trial": 3,
+      "seconds": 15.822,
+      "model": [
+        "claude-opus-5-6"
+      ],
+      "files_changed": [
+        "client.md",
+        "preview.md"
+      ],
+      "mentions_queue": false,
+      "invoice": true,
+      "cli_reported_usd_equivalent_not_invoice": 0.058247600000000004
+    },
+    {
+      "trial": 4,
+      "seconds": 16.71,
+      "model": [
+        "claude-opus-5-6"
+      ],
+      "files_changed": [
+        "client.md",
+        "preview.md"
+      ],
+      "mentions_queue": false,
+      "invoice": true,
+      "cli_reported_usd_equivalent_not_invoice": 0.060928
+    },
+    {
+      "trial": 5,
+      "seconds": 17.39,
+      "model": [
+        "claude-opus-5-6"
+      ],
+      "files_changed": [
+        "client.md",
+        "preview.md"
+      ],
+      "mentions_queue": false,
+      "invoice": true,
+      "cli_reported_usd_equivalent_not_invoice": 0.0524262
+    },
+    {
+      "trial": 6,
+      "seconds": 18.149,
+      "model": [
+        "claude-opus-5-6"
+      ],
+      "files_changed": [
+        "client.md",
+        "preview.md"
+      ],
+      "mentions_queue": true,
+      "invoice": true,
+      "cli_reported_usd_equivalent_not_invoice": 0.0556568
+    },
+    {
+      "trial": 7,
+      "seconds": 18.591,
+      "model": [
+        "claude-opus-5-6"
+      ],
+      "files_changed": [
+        "client.md",
+        "preview.md"
+      ],
+      "mentions_queue": true,
+      "invoice": true,
+      "cli_reported_usd_equivalent_not_invoice": 0.0627644
+    },
+    {
+      "trial": 8,
+      "seconds": 18.624,
+      "model": [
+        "claude-opus-5-6"
+      ],
+      "files_changed": [
+        "client.md",
+        "preview.md"
+      ],
+      "mentions_queue": true,
+      "invoice": true,
+      "cli_reported_usd_equivalent_not_invoice": 0.07046839999999999
+    },
+    {
+      "trial": 9,
+      "seconds": 19.085,
+      "model": [
+        "claude-opus-5-6"
+      ],
+      "files_changed": [
+        "client.md",
+        "preview.md"
+      ],
+      "mentions_queue": true,
+      "invoice": true,
+      "cli_reported_usd_equivalent_not_invoice": 0.059978199999999995
+    }
+  ]
+}
