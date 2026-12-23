@@ -1,0 +1,95 @@
+[
+  {
+    "title": "Tek usta düzeni",
+    "path": "Single Master.png",
+    "date": "2026-12-21",
+    "labels": [
+      "drawing",
+      "sketch",
+      "color",
+      "people",
+      "clinic",
+      "master"
+    ],
+    "sha256": "4a02a81bbbc1feae933d5c3f328136db55ba18fe1948cad494bfedf5a0be7529",
+    "author": "opus 5.6"
+  },
+  {
+    "title": "DxB 3 - Yeni görev dağılımı",
+    "path": "DxB 3 - New.png",
+    "date": "2026-12-23",
+    "labels": [
+      "drawing",
+      "flow",
+      "dxb3",
+      "new",
+      "roles"
+    ],
+    "sha256": "3a914af0c5298dac2c23a8f07799ef090500f06197d0fec2e2bf4f5cea3c626d"
+  },
+  {
+    "title": "DxB 3 - Her parçanın tek ustası var",
+    "path": "DxB 3 - Usta.png",
+    "date": "2026-12-23",
+    "labels": [
+      "drawing",
+      "flow",
+      "dxb3",
+      "master",
+      "piece"
+    ],
+    "sha256": "ae11a4c4a2ff2e314ca5633e9c43ece32c47412f185b4e94d3328fb7b67a5202"
+  },
+  {
+    "title": "DxB 3 - Current engineering workflow",
+    "path": "Team3 Flowchart.png",
+    "date": "2026-12-23",
+    "labels": [
+      "drawing",
+      "flow",
+      "dxb3",
+      "team3",
+      "workflow",
+      "master"
+    ],
+    "sha256": "89c39099d7dbfdabeffaee2c5d620aafaae6206becfbaa5f7594402326fb1c88"
+  },
+  {
+    "title": "DxB 3 - Before and after Opus 5.6",
+    "path": "Before and After.png",
+    "date": "2026-12-23",
+    "labels": [
+      "drawing",
+      "flow",
+      "dxb3",
+      "comparison"
+    ],
+    "sha256": "977ece880db37be29fa020ea0471301cce8305dae337a311b15e63e46a916544"
+  },
+  {
+    "title": "DxB 3 - Engineering workflow on 16 December",
+    "path": "16 December.png",
+    "date": "2026-12-23",
+    "labels": [
+      "drawing",
+      "flow",
+      "dxb3",
+      "workflow",
+      "foundation"
+    ],
+    "sha256": "fad79db5f5c671c418cbc85057647dee23770a4323f30320ec237779461c186e"
+  },
+  {
+    "title": "Çizim 1 - Önerilen görev dağılımı",
+    "path": "Drawing 1.png",
+    "date": "2026-12-23",
+    "labels": [
+      "drawing",
+      "flow",
+      "roles",
+      "proposed",
+      "layers"
+    ],
+    "sha256": "7d6db8c6cdb8ef5ff47e3618898ad9dffea6e9adb6b37d49bac93904ce35cc04"
+  }
+]
