@@ -4,6 +4,23 @@ Lead: session 918601fc (Opus 5.6), 2026-12-23. Written whole anew; the text of 2
 **Nothing of it runs today.** Tonight's goods were found once, by hand-started scripts. Evidence: `places/` (letters below name the files). The same system drawn as a house of fifteen rooms: `~/.local/share/dxb/cizim/fabrika/`.
 Numbers of the finder and their trial: `~/.local/share/dxb/factory-evidence-20261222/rules/derive.py` (run 2026-12-23).
 
+## 0. What is built now (23 Dec, about 04:00; everything below it waits)
+His words: he had wanted the TikTok Shop man's system (Ömer's) all along; a realistic plan that earns. How the 500 followers come is his decision and closed: not raised again. The engineer does not buy followers himself.
+
+**One thing: commission films and picture posts on TikTok Germany, made by our machine.** No shop, no goods, no supplier.
+**Why it is the realistic one:** 20 German accounts of 25 to 12,500 followers do just this with AI films for many sellers. Such an account posts about 69 films a month and gets 1.46M views; at 0.48 pieces per 1,000 views and €2-4 a sale that is **€1,400-2,800 a month an account** (C section 0; arithmetic, and the better half of such accounts, since they were found by a good film). The seller's ads bring much of the reach.
+
+| Step | What | Goes on when |
+|---|---|---|
+| 1 | One account, five goods of C, 5-6 pieces a day at the most, 3 a day at first; films and picture posts in equal number | the account may link goods |
+| 2 | After 30 days only the goods and the form that sold stay; each winner gets new openings on the same account | one good has sold repeatedly |
+| 3 | Second account with another subject and other goods, then a third. Never the same film twice: copies got 0.16 % of the winner's views (Q3) | the first account earns |
+| 4 | A good that sold by our films goes on the platforms as our own (section 2, road B) | a supplier's written price passes the rules |
+
+**What it may bring:** month 1 nothing to little · first account with five goods and 100 pieces a month: €236 low, €1,180 likely (C) · an account that works: €1,400-2,800 · €5,000 needs two to four such accounts.
+**It has failed when** 60 days and 300 posts have not brought €200 (M's stop rule).
+Money out: none for goods; the posting service €0-9 a month (S).
+
 ## 1. What he asked for
 1. Build the system; goods are only examples (23 Dec, 03:26). It runs by itself, nobody films, orders or touches goods <!-- CEO-OK: omer-line-is-a-self-running-factory-nobody-films-or-orders-goods-2026-12-22 -->.
 2. At least €5,000–10,000 net a month, then far more. Only goods with a big margin.
