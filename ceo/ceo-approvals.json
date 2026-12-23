@@ -5362,5 +5362,13 @@
     "conditions": "His answer to the lead's question: 'Bu yöntemi de skill yapalım mı? Önerim evet. O zaman \"şu skill'i hızlandır\" demeniz yeter, aynı adımlar kendiliğinden yürür. Sırayla araştırma, reklam filmi ve iş yürütme skill'lerine uygulanır.' The yes covers this one method as a skill; the order of the skills it is applied to was told to him as coming from a measurement not yet made. Whether the first run is entered under board row C40 was asked and is not answered. The trailing 'taze' is his dictation, of the fresh session the lead had named.",
     "session": "Said in Fable 5.2 session 6c385860 (conversation line 1948, 2026-12-23T23:38Z); registered by the successor session, read at the source, 2026-12-24.",
     "where": "work/jobs/20261223-skill-loop/REPORT.md"
+  },
+  "signins-with-the-holdings-email-by-the-session-on-his-word-2026-12-24": {
+    "date": "2026-12-24",
+    "what": "A sign-in or sign-up with the holding's e-mail (the DxB Global account) is done by the session itself once he has said yes to it; the click is no longer brought to him. A session does not open an account he has not said yes to.",
+    "verbatim": "Ya bu arada bu tıklamaları bizim yani DxB Global e-mail ile girişleri siz zaten yapıyordunuz eskiden ya. Şimdi ne soruyorsunuz bana? Yapın yine. Zaten o yetkiyi veriyorum size. Böyle kayıtlı şeylere girin, kaydolun. — and, asked whether to write it as a rule for every session: Yani yap deyince yap. Giriş yetkisini yap. Sormadan yapma ama yap dersem yap.",
+    "conditions": "Said while a free trial account was being opened for the voice job. It covers signing in and signing up with the holding's own account. It does not cover typing a password, a card or a payment, and money out stays at his gate. An account is still opened only on his yes.",
+    "session": "Fable 5.2 session 7da68450, first-hand, 2026-12-24.",
+    "where": "~/.claude/CLAUDE.md, the paragraph on sign-ins · the memory note he-only-clicks-approvals-2026-10-17"
   }
 }
