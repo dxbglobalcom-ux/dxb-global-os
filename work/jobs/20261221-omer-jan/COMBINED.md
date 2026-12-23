@@ -7,7 +7,7 @@ Numbers of the finder and their trial: `~/.local/share/dxb/factory-evidence-2026
 ## 1. What he asked for
 1. Build the system; goods are only examples (23 Dec, 03:26). It runs by itself, nobody films, orders or touches goods <!-- CEO-OK: omer-line-is-a-self-running-factory-nobody-films-or-orders-goods-2026-12-22 -->.
 2. At least €5,000–10,000 net a month, then far more. Only goods with a big margin.
-3. First what sells in mass in America, has proven ads and is missing in the target country; America to Europe first. The same between any two countries: what has taken off in Japan and is missing in England or Spain is found by the same machine.
+3. Goods are found by **several methods side by side**, none of them the whole: goods whose ads have proven themselves · goods that sell in mass, others selling them closes no door · what is very popular in one country and has no hype yet in another, every country with every other, not by America, matched systematically with Jev · commission goods. The machine has room for more methods.
 4. Suppliers deliver to the buyer's door in every country, customs paid by them; only solid ones, at least ten in all.
 5. One content for our own sale and for commission <!-- CEO-OK: one-factory-dropshipping-and-commission-no-sample-needed-2026-12-22 -->, film and picture post in equal weight, on every place that sells <!-- CEO-OK: factory-goods-sold-on-every-platform-not-tiktok-alone-2026-12-22 -->. Pictures and films of a good are taken ready, from the seller in China or in America; whichever comes first starts the work.
 6. Unpaid reach first; ads only on what has already sold. Returns: the buyer pays the postage when he changes his mind <!-- CEO-OK: sales-factory-his-words-of-the-evening-2026-12-22 -->.
@@ -26,35 +26,45 @@ Three goods x 4 orders a day x 30.4 days = 370 orders a month. €5,000 then nee
 
 **Then growth, in this order:** the winner gets new openings, languages and countries · our own name, box and sets · two sister goods · stock at the agent in China (two shops of over $4M a year work so, Q1) · ads.
 
-## 3. The finder's rules: every number with its source
-A rule whose number has no source is not loaded. All live in one file; our own sales replace them as they come in.
+## 3. The finder: several methods, one list
+Each method is a part of its own: where it reads, what counts as a find, how its finds later sold. All write into one list; a good found by two methods stands once and shows both. A new method is added without touching the others. All start with the same share of the goods we try; after that, **sales decide**: a method gets more places the more its goods have left per good tried.
+
+### 3a. The methods
+| Method | A find is | Reads | Where the measure comes from |
+|---|---|---|---|
+| **1. Proven ads** (his) | a small own-name shop has advertised the good 14 days and more and still does, in any country | Meta's ad library, TikTok's ad files, country by country | F, our test on 324 goods in Germany: 62 % of such goods still on sale 8–11 months later, 31 % of the others. A mark, not a bar: pushed by two or more shops, 28 % against 49 % |
+| **2. Mass sellers** (his) | sells in mass today; that others sell it is no bar | best-seller lists of Amazon by country, Rakuten, Qoo10, noon, TikTok's shop lists | "mass" = 6,000 pieces a month in a market the size of America, less by the size of the country: UK 1,450 · Germany 760 · Canada 690 · Japan 420 · Italy 320 · France 260 · Spain 250. 6,000 is the smallest of 19 goods that small shops kept advertising 60 days and more (P, R; all picked for volume, so the true line may lie lower) |
+| **3. Popular there, no hype here** (his) | in mass in one country; in another it sells less than a market of that size should buy, by at least 123 pieces a month. A few offers with few sales still count as open | the same lists, every country against every other | what a market should buy: R's count of 18 everyday goods in each country. 123 a month = the 4 orders a day of section 2 |
+| **4. Commission** (his) | the seller advertises it: 7 of its 10 most seen films carry the ad mark, rate 10 % and more | TikTok's public pages, 150 searches a country a day | C section 4: tried on 1,653 goods, 31 pass |
+| **5. Fast risers** (ours) | climbs from week to week in rank, pieces or number of advertisers | our own record of the nights before | none yet: works from the second week on |
+| **6. Feasts and seasons** (ours) | its season begins in 6 to 10 weeks somewhere (Ramadan about 8 February; summer in Australia now) | a calendar by country, Google's five-year curves | C, R: demand curves of single goods |
+| **7. Our own version of a proven good** (ours) | set, colour, print or name of ours on a good that has sold | the list itself | Q1: BURGA 14 % net, the nail shop 49 %; bare goods at €30–35 failed |
+
+**Method 3, how the matching runs.** Every night: (a) lists collected in each country in its own words; (b) a language model on our own machine picks for each good its nearest neighbours in the other countries; (c) Jev says for each pair "the same article?" with a probability; (d) only the unsure go to a strong model; (e) for each good and each pair of countries: how much there, how much here, how many advertisers, and both against last week, so the machine sees it while it climbs and warns when the window closes; (f) long on offer and hardly sold: marked "habit?".
+*Tried tonight* on 994 pairs from America to six countries, 16 seconds, one cent. 89 pairs judged by reading: Jev right in **81 of 89** from titles alone. Where it is sure (below 0.2 or above 0.8) 60 of 63 are right; the other 26 are the ones for the strong model. Pictures were not used yet.
+*How long the window stays:* the bread bag's ads went from America to Germany in 6 months, to the UK in almost 8, to Italy and France in 10; Spain has none yet (R section 4).
+*His example, found by hand:* a washing bag for wall air conditioners sells 2,000 a month in Japan and none in Spain. Method 3 finds it; the money rules drop it at €6.88–8.12 left.
+
+**Countries, as they can be read today.** In tonight's pool of 9,883 goods: America, Mexico, Poland, UK, Brazil, Spain, Germany, France, Malaysia, Indonesia (740–1,673 each); Italy, Netherlands, Ireland, Philippines, Vietnam, Thailand, Japan (61–139). Readable beside it: Amazon with pieces sold in America, UK, Germany, France, Italy, Spain, Canada, Japan, Emirates; Saudi Arabia and noon by rank only. To be opened: Rakuten and Qoo10 rankings for Japan, Mercado Libre for Latin America, a road into Korea (Coupang, Naver, Gmarket refused our reader). A country that cannot be read stands in the morning list as "not read", never as "nothing there". The size of the markets not yet counted is measured in the first run.
+
+### 3b. What every good must pass, whichever method found it
 | # | Rule | Number | Where it comes from |
 |---|---|---|---|
 | 1 | Allowed and clean: halal; no health claim, copied brand or design; toys, plugs, food contact only with papers | list; a doubt goes to him | his word |
-| 2 | A small own-name shop has advertised it in the home country without a break | 14 days or more | F, our test on 324 goods: 62 % of such goods still on sale 8–11 months later, 31 % of the others |
-| 3 | It sells in mass in the home country | 6,000 pieces a month in America; elsewhere the same measure times the market's size: UK 1,450 · Germany 760 · Canada 690 · Japan 420 · Italy 320 · France 260 · Spain 250 | the smallest of the 19 goods that small shops kept advertising 60 days and more (P, R); the middle one sells 22,000. All 19 had been picked for volume, so the true line may lie lower. Size of a market: middle value of 18 everyday goods counted in each country (R) |
-| 4 | It is missing in the target country | the home country's sales times the market's size, less what is sold there already, must leave at least 123 pieces a month | R's count of what a market of that size should buy; 123 a month is the 4 orders a day of section 2 |
-| 4b | It is not crowded there | Germany: under 5,000 a month on Amazon's first page, elsewhere the same times the market's size; at most one other shop advertising | F: above that 34 % lasted against 54 %; pushed by two shops 28 % against 49 %. Measured for Germany; for the others carried over by size, not measured |
-| 4c | Offered there for long and hardly sold | marked "habit?", not dropped | R: 47 pickleball sets on offer in Germany, one sells |
-| 5 | Goods, freight and duty | at most 30 % of the price without tax | Q1: five of five shops that pay for ads and keep money lie at 15–29 %; at 39.5 % the listed giant keeps 2 % |
-| 6 | Left an order after goods, freight, tax, card and 5 % for returns | €27 first choice · €13.50–27 reserve · below: out | the sum in section 2 |
-| 7 | Door to door, customs paid, in writing, for that country | yes or no | his word |
-| 8 | Order of the list | pieces still missing there (rule 4) x what an order leaves | R section 8, without its assumed 10 % share |
-| 9 | Ads allowed | from €45 left; stop at 35 % of sales | Q1: a buyer by ads costs $33–50; Haven keeps 47 % at 22 % ads, 10 % at 55 % |
+| 2 | Goods, freight and duty | at most 30 % of the price without tax | Q1: five of five shops that pay for ads and keep money lie at 15–29 %; at 39.5 % the listed giant keeps 2 % |
+| 3 | Left an order after goods, freight, tax, card and 5 % for returns | €27 first choice · €13.50–27 reserve · below: out | the sum in section 2 |
+| 4 | Door to door, customs paid, in writing, for that country | yes or no | his word |
+| 5 | Ads allowed | from €45 left; stop at 35 % of sales | Q1: a buyer by ads costs $33–50; Haven keeps 47 % at 22 % ads, 10 % at 55 % |
+Rules 2 to 5 are for goods we sell ourselves; commission goods have C's own sum (net per film). A rule whose number has no source is not loaded; our own sales replace the numbers as they come in. **Withdrawn:** "€25 left" and "10,000 a month in America" were guesses.
 
-**Every country takes its turn as home.** Each night the rules run once per home country against all the others. America, Japan, Germany and the UK start as homes: their counts can be read today. Tonight's pool is American (Japan has 61 lines in it), so Japan gets its own collecting: best-seller lists of Amazon Japan and Rakuten, Qoo10's ranking.
-His example has already shown itself by hand: a washing bag for wall air conditioners sells 2,000 a month in Japan and nothing in Spain (R). It passes rules 3 and 4 and falls at the money rules: €6.88–8.12 left.
+**The money rules tried on the goods we have.** The offer is reckoned, not the piece: one, a set of two to four, each country at its own price.
+- 24 goods from P and L, one piece: 7 pass the lower line, **2 pass €27** (travel vacuum set, shower head).
+- Sold as two, or at the price the ad shops really take: **7 of 24 pass €27** (also the small camera at €73.90, two speaker stands from a 50-piece lot, two dog toys, two phone mounts, two toiletry bags), nearly all in Australia, Japan and the Emirates.
+- R's twelve country gaps, sold on Amazon: **none passes.** America as a target: none passes, duty eats it.
+- No good has gone through everything yet. That is the finder's first run.
 
-**Withdrawn:** "€25 left" and "10,000 a month in America" were guesses.
-
-**Tried on the goods we have (rules 5 and 6 only).** The offer is reckoned, not the piece: one, a set of two to four, each country at its own price.
-- 24 goods from P and L, one piece: 7 pass the lower line, **2 pass the €27 line** (travel vacuum set, shower head).
-- Sold as two or at the price the ad shops really take: **7 of 24 pass €27** (also the small camera at €73.90, two speaker stands from a 50-piece lot, two dog toys, two phone mounts, two toiletry bags), nearly all in Australia, Japan and the Emirates.
-- R's twelve country gaps on Amazon: **none passes.** America itself as a target: none passes, duty eats it.
-- No good is proven through all nine rules yet. That is the finder's first run.
-
-**What this says about the countries.** Lowest price that carries a €5 good of 300 g: Japan €39, Australia 40, Switzerland 43, Emirates 44, UK 49, Canada 49, **Germany 62**, Saudi Arabia 72. So Europe is served with offers from about €50 (UK) and €62 (EU), dearer goods or sets; cheap single pieces go elsewhere.
-Australia, Switzerland and Japan need no tax number of ours for the first orders (H, S); the UK needs one from the first order, the EU our own import number, or the tax is owed twice (S). Hence the opening order: Australia and Switzerland, Japan and the Emirates once a supplier writes yes, UK and EU as soon as the numbers are there.
+**What this says about the countries we sell to.** Lowest price that carries a €5 good of 300 g: Japan €39, Australia 40, Switzerland 43, Emirates 44, UK 49, Canada 49, **Germany 62**, Saudi Arabia 72. Europe is served with offers from about €50 (UK) and €62 (EU), dearer goods or sets.
+Australia, Switzerland and Japan need no tax number of ours for the first orders (H, S); the UK needs one from the first order, the EU our own import number, or the tax is owed twice (S). Hence the opening order: Australia and Switzerland; Japan and the Emirates once a supplier writes yes; UK and EU as soon as the numbers are there.
 
 ## 4. The machine
 One product file is the only truth: each line is **good x offer x country** with its state (found, reckoned, has pictures, has films, on sale, winner, dropped). Every station reads a state, does its work, writes the next. A station that fails says so; a failed read is never a zero.
@@ -62,7 +72,7 @@ TypeScript on Node, one Postgres database of its own, started by the machine's t
 
 | Piece (room) | What it does | By what | It is finished when | It stops when |
 |---|---|---|---|---|
-| **1. Finder** (1) | every night: collects best sellers and ads per country, joins the same good across countries, sieves, proves the gap, writes the morning list | the scripts of tonight (`R/bin`, `sieve/`), the small judge model Jev (98 of 100 right on kind, $0.14 for 9,883 goods), Amazon pages of each home country, Rakuten and Qoo10 for Japan, Meta's ad library; later TikTok's ad files, Keepa, TokConnect | the same night run twice gives the same list within 25 % (R's own spread); a source switched off on purpose is reported; the 43 goods of R fall where R put them; Japan as home brings out the air-conditioner bag for Spain and Italy | a source brings under half its usual lines, or one of three known goods is not found |
+| **1. Finder** (1) | every night: collects country by country, runs each method on it, joins the same good across countries, writes one morning list with the method, the proof and the countries of each good | the scripts of tonight (`R/bin`, `sieve/`, `match/`), Jev (kind right 98 of 100, same article 81 of 89), our own machine's language model, the sources of 3a; bought data later | each method runs alone and can be switched off; a new one is added without touching the rest; Japan as home brings out the air-conditioner bag for Spain; the same night run twice gives the same list within 25 % (R's own spread); a source switched off on purpose is reported | a source brings under half its usual lines, or one of three known goods is not found: that source is written "not read" |
 | **2. Reckoner** (2) | for each good, offer and country: what is left, and which rule it fails | freight table of 21 Dec, tax table H; a supplier's written quote replaces the table | gives H's four checked sums and P's table to the cent | a price or freight moves 10 %: the line is reckoned again before the next sale |
 | **3. Pictures** (3) | fetches the ready pictures and films of the good, asks the supplier for his and for leave to use them | seller's pages, a letter per supplier | same good, size readable, source noted | none good: the Shenzhen studio, €146 a good, on his click |
 | **4. Films and picture posts** (4) | 24 films and 12 picture posts a good from parts made once | our own card and studio, script for the joining | 36 pieces, first three seconds all different (Q3 section 4) | — |
@@ -75,13 +85,13 @@ TypeScript on Node, one Postgres database of its own, started by the machine's t
 
 **How a good is judged (piece 10).** 36 pieces in about two weeks give one good a 60–84 % chance of one film above 100,000 views (Q3). 227 visits without an order: out (at 1.3 buyers in 100 that is chance only once in 20, Q1). Returns are not judged by a number of ours: the true share replaces the 5 % in the reckoner and the same rules decide.
 
-**Commission (road B)** uses pieces 3 to 6 and 10 and has its own finder, already written as eight gates and tried on 1,653 goods: 31 pass (C section 4). Not ours to make: AI people applying make-up, invented owners, "only today".
+**Commission (road B)** uses pieces 3 to 6 and 10; its goods come from method 4. Not ours to make: AI people applying make-up, invented owners, "only today".
 
 ## 5. Order of building
 The pieces that stand on nothing else come first; each is tried on real data before the next leans on it.
 | Step | What | Waits for |
 |---|---|---|
-| 1 | **Finder and reckoner**, first real night; the list of goods comes from it, not from us | his yes to this plan |
+| 1 | **Finder and reckoner** with methods 1 to 4, first real night; the list of goods comes from it, not from us. Methods 5 to 7 follow as their records grow | his yes to this plan |
 | 2 | Beside it: the letters to ten suppliers; the question of the tax numbers | his yes to the letters |
 | 3 | Pictures, films and check for the first three goods the machine names | step 1 |
 | 4 | Shop, payment, orders, all in trial; then one real parcel to a buyer's address in the first country | his company, his click at the payment house; a supplier's yes |
@@ -104,7 +114,7 @@ First 60 days with €1,000 (Q1's judgement, no newcomer's books exist): 45 % a 
 Running cost from S: about €150 a month at the start with every tool, €290 at ten orders a day, €820 at fifty; the rented server is not in it.
 
 ## 8. What waits for him: one list
-1. **Yes to this plan.** Steps 1 and 3 need nothing else.
+1. **Yes to this plan.** The finder, the reckoner and the films need nothing else.
 2. **Yes to the letters** to ten suppliers (texts in S 2c). Advice: yes, at once; the answers take days.
 3. **Which company sells**, and whose name the first account carries. Advice: the German one; the line he chose, "you buy from a German company", is true only then, and TikTok's German shop asks for it.
 4. Later, each at its time: payment house · first filling of the wallet (about €320: five days at four orders of €16) · tools · first ad money, €150 a winner.
@@ -112,4 +122,4 @@ Running cost from S: about €150 a month at the start with every tool, €290 a
 6. Perfume with alcohol on commission: his word (C section 3).
 
 ## 9. Not known
-Whether Meta's library shows Japan's running ads as it shows America's (to be tried first when Japan is built) · Whether HyperSKU's wallet pays without a click · a door-to-door supplier for Japan, Korea and the Emirates, a second one for Switzerland · orders per 1,000 views for a new shop (seen: 0 to 0.17, G and Q1) · whether goods chosen by these rules sell better than others: only our own first goods will tell · U, the big gadget advertisers, still being read; it feeds rules 2, 3 and 6.
+Whether Meta's library shows Japan's running ads as it shows America's (to be tried first when Japan is built) · Whether HyperSKU's wallet pays without a click · a door-to-door supplier for Japan, Korea and the Emirates, a second one for Switzerland · orders per 1,000 views for a new shop (seen: 0 to 0.17, G and Q1) · whether goods chosen by these rules sell better than others: only our own first goods will tell · U, the big gadget advertisers, still being read; it feeds methods 1 and 2 and the €27 line.
