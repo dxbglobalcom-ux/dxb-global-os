@@ -21,8 +21,8 @@ What 370 orders need: about 28,000 visits a month (1.31 orders per 100, Q1), or 
 **Three roads, one engine.**
 | Road | What brings the buyer | What it leaves | Opens |
 |---|---|---|---|
-| A. Own shop, single parcels from China | our films and picture posts; free Google, Bing, Pinterest listings | €27.80 and more an order by the rules below | first |
-| B. Commission on others' goods (TikTok; OTTO's own programme beside it) | the same films; the seller's own ad money pushes them (70 % of the sales of the top shop films came with ads, Q3) | €1–4 a sale; five goods, 100 pieces a month: €236 / 1,180 / 3,740, low / likely / high, on estimated counts; up to half less if the seller pays a lower rate on sales from his ads (C) | when the TikTok account has 500 followers |
+| A. Own shop, single parcels from China | our films and picture posts; free Google, Bing, Pinterest listings | €27.80 and more an order by the rules below | when shop, payment and a supplier stand |
+| B. Commission on others' goods (TikTok; OTTO's own programme beside it) | the same films; the seller's own ad money pushes them (70 % of the sales of the top shop films came with ads, Q3) | €1–4 a sale; five goods, 100 pieces a month: €236 / 1,180 / 3,740, low / likely / high, on estimated counts; up to half less if the seller pays a lower rate on sales from his ads (C) | first to be prepared; sells from 500 followers on |
 | C. Market places (Amazon, eBay, Coupang, Qoo10) and the German TikTok shop; to be tried beside them: Ricardo in Switzerland, Kogan in Australia | people who already search to buy, no views needed | R's twelve small goods left €1.57–9.92 there: only goods that pass the rules go in | with the first goods that pass, beside A |
 
 **Then growth, in this order:** the winner gets new openings, languages and countries · our own name, box and sets · two sister goods · stock at the agent in China (two shops of over $4M a year work so, Q1) · ads.
@@ -101,13 +101,14 @@ TypeScript on Node, one Postgres database of its own, started by the machine's t
 The pieces that stand on nothing else come first; each is tried on real data before the next leans on it.
 | Step | What | Waits for |
 |---|---|---|
-| 1 | **Finder and reckoner** with methods 1 to 4, first real night; the list of goods comes from it, not from us. Methods 5 to 7 follow as their records grow | his yes to this plan |
-| 2 | Beside it: the letters to ten suppliers; the question of the tax numbers | his yes to the letters |
-| 3 | Pictures, films and check for the first three goods the machine names | step 1 |
-| 4 | Shop, payment, orders, all in trial; then one real parcel to a buyer's address in the first country | his company, his click at the payment house; a supplier's yes |
-| 5 | Posting of goods. The German account's series for the first 500 followers (above) starts earlier, as soon as the account is open | accounts: he only clicks |
-| 6 | Answers, morning screen, the first market place; first real sales; every good judged after two weeks | papers of the market place |
-| 7 | Commission; further market places; second country for each winner | 500 followers; a good that sold |
+| 1a | **Commission first** (Ömer's half): the German account opens, its series for the first 500 followers runs; the commission goods are kept fresh by method 4; films and check are built on them | the account in the name he says: he only clicks |
+| 1b | Beside it **the finder and the reckoner** with methods 1 to 4, first real night; the list of goods comes from it, not from us. Methods 5 to 7 follow as their records grow | his yes to this plan |
+| 1c | Beside both: the letters to ten suppliers; the question of the tax numbers | his yes to the letters |
+| 2 | Commission goes on sale: the account gets its goods links | 500 followers |
+| 3 | **The shop** (Jan's half): films for the first three goods the machine names; shop, payment, orders in trial; one real parcel to a buyer's address in the first country | his company, his click at the payment house; a supplier's yes |
+| 4 | Answers, morning screen, the first market place; first real sales; every good judged after two weeks | papers of the market place |
+| 5 | What sells in one half is tried in the other; second country for each winner; further market places | a good that sold |
+Commission goes first because it needs neither shop, supplier, payment house nor tax number, and because the seller's own ad money brings the views, the hardest part of section 2. It alone does not carry the goal: €236 / 1,180 / 3,740 a month (section 2).
 The long waits are other people's: suppliers, payment house, TikTok, tax adviser.
 Pieces 7, 8 and the refunds of 9 move money: contract read blind before the code, three auditors after it. The others are ordinary pieces.
 
