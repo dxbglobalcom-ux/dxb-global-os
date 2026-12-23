@@ -10,8 +10,7 @@ alone (STATE, the board) is checked by the rulers on commit instead.
 - **The pieces of a build, by weight** <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->: in a build cut
   into pieces the piece's weight decides, and the lead says it at the piece's contract. **Critical** (the table in `SKILL.md` §3;
   a record only when it carries one of those <!-- CEO-OK: heavy-piece-is-money-gate-or-security-not-every-record-2026-12-14 -->): all three at once. **Any other piece** — its
-  one auditor. Both are handed the piece's own tests, the older tests the change reaches and the typecheck;
-  the suite runs once a day (§5).
+  one auditor. Both are handed the raw output of the piece's scope (§5).
 - **Launch:** `node tools/scripts/governance/seats.mjs open <seat> <absolute folder> <brief file> --job ID`
   (unregistered choice in §3). For a registered job use a review folder under
   `~/.local/share/dxb/ID/` with the brief inside that folder and the safe logs in its `blind/`
@@ -66,26 +65,40 @@ insufficient to judge a risk. Silence or a partial run cannot establish success.
 
 - New behaviour is proven by a test written first — red before the code, green after. A test that can
   never go red — one that recomputes its expected value the way the code does — is a defect.
-- After each piece, its own tests — run by the hand that wrote it; trials and filtered runs are a hand's. After
-  the auditor's fixes, the touched tests again.
-- **In a build cut into pieces the suite runs once a day, at night** <!-- CEO-OK: whole-foundation-run-once-a-day-at-night-not-after-every-piece-2026-12-17 -->, at a commit
-  where no piece stands half-way, and once more before the stage ends; the next day's first act is its verdict, and a red
-  one is mended before anything new. A piece closes on its own tests, the older ones its change reaches — after the audit's
-  fixes, once — its locks made again and the typecheck. What follows holds for every other job.
-- **Code changed → `pnpm foundation:typecheck`, then the suite, before the auditor** — the auditor reads its output instead of
-  marking it unverified
-  <!-- CEO-OK: dxb-team2-overall-look-fixes-2026-10-06 -->; again after the fixes when a fix changed code. A critical
-  piece gets it at the piece, the others once at the end of their group (§4).
-  The suite: `pnpm tools:test` and `pnpm foundation:verify --all --rev HEAD`, which re-proves every locked piece
-  against its lock on a clean copy — once a round, in a round where code changed too
-  <!-- CEO-OK: build-weight-cut-where-quality-is-kept-2026-12-15 -->. The working-tree battery, `pnpm
-  foundation:test`, repeats the same test files (every one stands under a lock) and runs at a stage's milestones
-  and after a change to the runner or the lock tool. It is the lead's: the background command itself, from a script
-  that sets its own `oom_score_adj` to 100 and names its revision — its exit wakes the lead, who reads its verdict;
-  the cause of a red one is found by a hand. It answers the one question no single test can: did this break
-  anything else.
-- **Text only** → no suite. A door, the core or a record: the commit hook's rulers read those on
-  every commit.
+- **The lead selects scope before running tests.** Use the actual job diff since its base, including
+  staged, unstaged, new, renamed and deleted files. Exclude unrelated work. Trace both old and new names
+  through callers and tests, including hooks, scripts, generated files and runtime settings. Record the
+  affected areas, the evidence for the boundary and the checks selected. Give the auditor that scope to challenge.
+- **Bounded impact.** Easy runs the relevant checks with its maker. Ordinary tests the changed behaviour,
+  affected consumers and dependencies. Critical also exercises integrations and failure cases across the
+  boundaries it reaches. At every weight include applicable typechecks, security checks and the rulers in
+  `dxb-verify` §2. Use `pnpm foundation:typecheck` for foundation code and the relevant package check elsewhere.
+  Keep the independent review required by §4 in both bounded and uncertain cases.
+- **Uncertain impact.** Broaden immediately to all potentially affected areas. If a safe boundary cannot be
+  established, run the full suite now. Check shared fixtures, schemas, runners and configuration especially.
+  Missing tests, an empty filter, unexpected skips, timeouts or missing evidence cannot count as a pass.
+- **Before review** finish the selected checks and provide the output
+  <!-- CEO-OK: dxb-team2-overall-look-fixes-2026-10-06 -->. Reproduce unexplained failures against the base.
+  Distinguish existing faults from regressions and report any unverified coverage. **After fixes** reassess the
+  actual diff, test each finding, repeat affected checks and widen immediately if the impact is unclear.
+  Retain earlier evidence only for unaffected behaviour. No second audit round.
+- **Example.** For a dispatcher change run `pnpm tools:test tools/tests/governance/seats.test.ts`
+  plus affected launchers, continuity, callers and mirror checks. Confirm the selected files and counts in the
+  output. Do not select film tests solely because they share the repository.
+- **Nightly full run during active construction** <!-- CEO-OK: whole-foundation-run-once-a-day-at-night-not-after-every-piece-2026-12-17 -->.
+  At a stable commit with no half-built piece, the lead runs the full checks in the background once at night,
+  and again before stage close. Check the verdict before the next day's build. Resolve failures and incomplete
+  evidence. A bounded job need not wait for the nightly run. A pause in construction does not start a recurring
+  task or repeat a completed check on unchanged work.
+- **Full coverage** includes `pnpm tools:test` for tools, `pnpm foundation:typecheck` and
+  `pnpm foundation:verify --all --rev <commit>` for all locked pieces on a clean copy. Name and test the same
+  revision. Keep the bench reservation and the lead's background script with `oom_score_adj` set to 100.
+  A blocked part stays explicit. Neither suite substitutes for the other.
+- **Foundation.** Keep each piece's affected tests, typecheck and lock renewal. The working-tree battery,
+  `pnpm foundation:test`, still runs at the stage milestones and after changes to the runner or lock tool
+  <!-- CEO-OK: build-weight-cut-where-quality-is-kept-2026-12-15 -->.
+- **Text only.** Check the affected instructions, examples and applicable rulers. Records alone keep §4's
+  exception. Shared rule changes still receive independent review.
 - The commit hook runs by itself on every commit: the secret scan (gitleaks); the records ruler when
   STATE, the board or the ledger change; the opening ruler when the core, a skill or the opening hook
   change; the research ruler and `tools/tests/research` when the research engine changes.

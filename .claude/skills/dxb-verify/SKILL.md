@@ -23,18 +23,13 @@ decisive output line, or the claim is not made. This is the CEO's oldest and har
 ## 2. Did it break anything around it? — by the size of the change
 
 At every size, each row of the table below that the change touches is run — the hook's rows run by
-themselves, the author runs the rest by hand. The size changes only how far the tests reach:
-
-- **Small** (the light lane, `dxb-team3` §1): the touched test, §1 above, the traps in §4.
-- **Larger, or code changed:** `pnpm foundation:typecheck` then the suite — when and how: `dxb-team3` §5,
-  their one owner.
-
-The tests a change needs follow its risk: a targeted test for a local change, an integration test
-at a boundary, a security check wherever authorisation, secrets or isolation move.
+themselves, the author runs the rest by hand — with §1 above and the traps in §4. How far the tests
+reach follows what the change can affect, not its line count. Which tests run, and when, has one
+owner: `dxb-team3/audit.md` §5.
 
 | What changed | Its ruler | Who runs it |
 |---|---|---|
-| Code | `pnpm foundation:typecheck` · `pnpm foundation:test` · `pnpm tools:test` · `pnpm foundation:verify --all --rev HEAD` | the author, per job (`dxb-team3` §5) |
+| Code | the typecheck and the tests in scope, with the commands in `dxb-team3/audit.md` §5 | the author, per job; the full runs, the lead |
 | Records — STATE, the board, the ledger | `node --no-warnings tools/tests/records/records-truth.ts` · `pnpm verify:ledger` (markers, registered approvals, rule owners and closures agree) · parity (`dxb-close-row`) | the commit hook runs records-truth; `verify:ledger` by the author |
 | A door, the core, the opening hook | `node --no-warnings tools/tests/hooks/opening-budget.ts` · `bash tools/scripts/governance/sync-codex-mirror.sh` (regenerates the auditor's copy; `--check` must pass) | the hook runs the budget; the mirror by the author |
 | Research engine | `bash tools/scripts/research-ruler.sh` · `tools/tests/research/` · `.claude/skills/dxb-research/scripts/accept.sh` (the live run, before claiming the engine works) | the hook runs the first two |

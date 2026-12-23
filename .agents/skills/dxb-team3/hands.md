@@ -6,7 +6,7 @@ Which model and level sits in a seat is in [`seats.json`](seats.json) alone <!--
 
 | Seat | Opened by | Does | Never |
 |---|---|---|---|
-| **Lead** | the session, at the level the turn needs (§2) | holds the whole — his intent, the plan, how the pieces fit — and manages: decides who does what, gives each piece its goal, its seams with the neighbours and its done-checks, checks the contract against the whole, verifies every piece and every fix, puts the pieces together, launches the suite and reads its verdict, commits, tells him | approves its own work; commits a piece it has not verified; asks him a technical question |
+| **Lead** | the session, at the level the turn needs (§2) | holds the whole — his intent, the plan, how the pieces fit — and manages: decides who does what, gives each piece its goal, its seams with the neighbours and its done-checks, checks the contract against the whole, verifies every piece and every fix, puts the pieces together, launches the full runs and reads the verdicts ([`audit.md` §5](audit.md#5-tests)), commits, tells him | approves its own work; commits a piece it has not verified; asks him a technical question |
 | **Contract reader** | `seats.mjs open contract-reader <folder> <brief> --job ID --critical` | the other lead model reads the technical contract blind before tests or code | sees the lead's reasoning; writes |
 | **Test author** | fresh session using `seats.mjs value test-author --job ID` with the quota choice below | writes tests from the contract's cases alone, red before code | writes the piece's code |
 | **Master** (`maker` in the roster), one per piece <!-- CEO-OK: each-piece-has-one-master-2026-12-21 --> | the lead opens a separate session for critical work as described below, or `helper-writer` for ordinary work | writes the piece's contract with its list of cases and no code, makes the piece against the test author's tests, fixes the auditors' findings; when its window fills it hands over at a clean break to the piece's next master | commits; widens the piece; weakens a test <!-- CEO-OK: helpers-write-code-under-lead-verification-2026-10-03 --> |
@@ -78,7 +78,8 @@ the hand's whole context. How large is too large the lead judges.
   detailed and of the highest quality — why the work matters and what is decided on it, what an excellent result looks
   like, the questions, where to begin, the traps, how evidence is weighed, the form of the return and the check before it.
 - Each writer gets a spec it can work from alone: the files, the
-  behaviour, the measured facts it must not re-litigate, the test it writes first, what it reports.
+  behaviour, the measured facts it must not re-litigate, the test it writes first, the expected test scope
+  ([`audit.md` §5](audit.md#5-tests)), what it reports.
 - Whoever writes — lead, fork or hand — writes by the principles in
   `library/engineering-craft/codebase-design.md` and, before hand-over, checks only its own lines once
   against its 12 smells: fixed there, or named with a reason. No extra agent, no extra round; the lead

@@ -71,13 +71,13 @@ ARRANGE   the lead cuts the pieces and gives each its master (§3), and says it 
    │
 BUILD     each master makes its piece and runs its tests; the lead verifies every piece and commits it
    │
-TEST      code changed → typecheck and the suite, by the piece's weight (§4, §5), ended before the auditor starts
+TEST      the checks in the change's scope (§5), ended before the auditor starts
    │
 AUDIT     the auditor — on a critical piece three at once — one blind, read-only pass, over the job's commits, the
-          suite's output in hand (§4) — A blocks · B fixed now · C in the report
+          test output in hand (§4) — A blocks · B fixed now · C in the report
    │
-FIX       the piece's master fixes; the lead verifies; no second audit round; the touched tests,
-          typecheck, and the suite again when a fix changed code
+FIX       the piece's master fixes; the lead verifies; no second audit round; the scope is taken again
+          from the fixes and run (§5)
    │
 COMMIT the fixes → TELL him in a few lines (§6) → STATE, when nothing is left in hand
 ```
@@ -170,7 +170,7 @@ the source, gathering, trials and test runs are its hands' — a `gatherer` gath
 reads at the source, researches and measures — and the lead's brief has a reading hand say apart what it read whole
 and what it only searched, so that nothing is skipped unseen. The lead itself reads the rulebook it writes by, his words,
 and what it must judge itself — a piece's diff, the sentence a decision rests on; of the tests it looks at the
-suite's verdict ([test output rule](audit.md#5-tests)). It verifies what comes back, and brings him proposals of its own.
+scope and the verdict ([test rules](audit.md#5-tests)). It verifies what comes back, and brings him proposals of its own.
 
 **The quota is managed with the work** <!-- CEO-OK: quota-managed-with-the-work-2026-11-12 -->. On every
 turn the hook `dxb-effort-warn.py` tells the lead how full the account's window and its week are, and from 80 % a
@@ -193,7 +193,7 @@ Every job that changes code, a rule or a door gets one audit pass after BUILD �
 
 ## 5. Tests
 
-Before the first code change of a job: read §5 in `audit.md` — the test comes first.
+Before the first code change of a job: read §5 in `audit.md` — the test comes first, and that section alone sets which tests run and when.
 
 ## 6. Commit, tell, record
 
@@ -204,8 +204,8 @@ Before the commit and before you tell him: read `close.md` — the commit, the r
 - **The 4-minute rules** (held by `~/.claude/hooks/dxb-cost-gate.py`): a command over 4 minutes is the
   lead's; a subagent idle over 4 minutes is never resumed — its cache is the 5-minute one.
 - **A piece is not cut to fit a session; it has three clean breaks** <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->:
-  its contract written — audited where §1's exception holds — and committed · built, the suite green (a piece that is not critical: its own tests and the
-  typecheck) · the audit's findings fixed and the records written (a job with no contract has the last two).
+  its contract written — audited where §1's exception holds — and committed · built, its scope green (§5) ·
+  the audit's findings fixed, the scope of the fixes green and the records written (a job with no contract has the last two).
 - **Complete transfer by 50% of usable context in both clients** <!-- CEO-OK: transfer-complete-by-50-2026-12-22 -->.
   Before starting a phase, budget its work, checks, records, helper results and transfer. Check
   usage during long turns, cap output and recheck before large operations. At 40% reassess.
