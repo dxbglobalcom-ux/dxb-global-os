@@ -158,9 +158,10 @@ the date. `pnpm verify:ledger` fails on an unregistered approval claim.
   pages, and he should never have to be the one who catches it.
 - **Nothing becomes a law unless he says "make it a law".** His order, 2026-08-13: *"ben bir şey kanun olsun demeden onu asla kanun yapma bunu yasaklıyorum… ben bir
   kuralı sadece belirli bir session için söylüorm."* **A rule he states is for THAT session only**
-  — obey it fully while it runs, and let it die with the session. Writing it into a law file, a
-  banner, a skill or a standing order needs his explicit word. He
-  authorised this one sentence, and only this one, to be written as a rule. To propose making another remark permanent,
+  — obey it fully while it runs, and let it die with the session. **No rule is written anywhere
+  without asking him first**: law file, banner, door, skill, hook, memory note (*"Bana sormadan hiçbir kural
+  yazılmayacak. Kural bu."*) <!-- CEO-OK: no-rule-written-without-asking-him-2026-12-23 -->. He
+  authorised only these two sentences as rules. To propose making another remark permanent,
   ask him in one line. His answer decides.
 - **Secrets** never enter the repo, a prompt, or any printed output.
 

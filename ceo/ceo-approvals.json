@@ -5291,5 +5291,13 @@
     "what": "Show the effort level in the conversation itself at the beginning of replies and progress updates. Reflect changes as they occur.",
     "source": "Astra conversation 01a29e3e-4be7-7a71-b143-8e6ed383ddb3, lines 515, 604 and 611.",
     "where": ".claude/CLAUDE.md §3 and .claude/skills/dxb-team3/effort.md"
+  },
+  "no-rule-written-without-asking-him-2026-12-23": {
+    "date": "2026-12-23",
+    "what": "No rule is written anywhere (a law file, a door, a skill, a hook, a memory note) without asking him first. He ordered it written as a rule, everywhere.",
+    "verbatim": "bir de kural yazmayacaksınız … bana sormadan hiçbir şey. · Kural bu … Bana sormadan hiçbir kural yazılmayacak. Kural bu. Bunu her yere yazacaksınız.",
+    "conditions": "Said after the session had written a memory note on drawings unasked; that note was taken back the same minute. That a memory note counts is the session's reading of that moment. It adds to the rule of 2026-08-13 (nothing becomes a law unless he says so) and changes nothing in it.",
+    "session": "Claude Code session d79c1ae1 (Opus 5.6), 2026-12-23, about 01:40, dictated from his phone.",
+    "where": ".claude/CLAUDE.md §2, ~/.claude/CLAUDE.md, AGENTS.md"
   }
 }
