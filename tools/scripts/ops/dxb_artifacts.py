@@ -8,6 +8,8 @@ understood or belong to the entry, so an unknown subject finds nothing instead o
 from contextlib import contextmanager
 from datetime import date, timedelta
 import hashlib
+import io
+from itertools import islice
 import json
 import os
 import re
@@ -57,7 +59,7 @@ TERMS = {label: re.compile(rf"\b(?:{words})\b") for label, words in {
 FIRST = re.compile(r"\b(?:ilk|first)\b(?! (?:show|find|open|bana|goster|bul|ac)\b)")
 FILLER = re.compile(
     rf"\b(?:{DRAWING}|ilk|first|"
-    r"ile|ve|bir|o|su|bu|olan|gibi|(?:yap|ciz)(?:[td]ig\w*|il[ae]n|[td]ik?|mist\w*)|duzeni|bana|bul|ac|goster|"
+    r"ile|ve|bir|o|su|bu|olan|gibi|ilgili|tarafindan|(?:yap|ciz)(?:[td]ig\w*|il[ae]n|[td]ik?|mist\w*)|duzeni|bana|bul|ac|goster|"
     r"gosterir|bulur|acar|misin|lutfen|nerede|neredeydi|hani|sitesi|sitesini|icin|orijinal|getir|ornekli|ornegi|nasildi|tekrar|daha|dan|den|"
     r"nin|nun|un|in|te|ta|de|da|deki|daki|la|le|yla|yle|"
     r"a|s|the|of|that|this|with|by|we|made|drew|drawn|created|find|show|me|our|my|for|please|open|can|could|you|"
@@ -78,7 +80,7 @@ AGO = r"(?:gun once(?:ki)?|days? ago)\b"
 def _words(text):
     text = unicodedata.normalize("NFKD", text.casefold().replace("ı", "i"))
     text = "".join(c for c in text if not unicodedata.combining(c))
-    return " ".join(re.findall(r"[a-z0-9]+(?:\.\d+)?", text))
+    return " ".join(re.findall(r"[^\W_]+(?:\.\d+)?", text))
 
 
 def _subjects(text):
@@ -147,7 +149,7 @@ def _read(folder, name, most):
     """The bytes of one regular file in `folder`, or None when it is empty, too large or something else."""
     with _open(name, folder) as handle:
         info = os.fstat(handle)
-        if not stat.S_ISREG(info.st_mode) or not 0 < info.st_size <= most:
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or not 0 < info.st_size <= most:
             return None
         with open(handle, "rb", closefd=False) as file:
             data = file.read(most + 1)
@@ -170,14 +172,15 @@ def _entry(job, raw, today):
         return None
     known = [_words(x) for x in (title, author, *labels)] + [stem]
     drawn_by = AUTHOR.search(_words(author))
-    return {"at": (job, name), "sha": sha, "day": day, "labels": set(labels),
+    return {"at": (job, name), "sha": sha, "day": day, "depicted": _day(raw.get("depicted"), today), "labels": set(labels),
             "exact": {_words(title), stem, _words(name)} - {""},
             "author": drawn_by.groups("") if drawn_by else ("", ""),
             "words": set().union(*map(_subjects, known))}
 
 
 def _entries(codex, today):
-    jobs = os.listdir(codex)
+    with os.scandir(codex) as entries:
+        jobs = [e.name for e in islice(entries, FOLDERS_MOST + 1)]
     if len(jobs) > FOLDERS_MOST:
         raise ValueError("too many folders")
     total = 0
@@ -205,6 +208,8 @@ def _find(prompt, root, today):
     if not VISUAL.search(query):
         return ""
     rest, when = _dates(query, today)
+    # A named historical workflow may have been drawn on a different day.
+    subject_date = TERMS["workflow"].search(query) and re.search(r"\b" + MONTH + r"\b", query)
     # In a before/after comparison the named model is the subject, not the illustrator.
     if TERMS["comparison"].search(rest):
         authors = []
@@ -224,7 +229,7 @@ def _find(prompt, root, today):
         entries = list(_entries(codex, today))
         found = [e for e in entries if query in e["exact"]] or [
             e for e in entries
-            if labels <= e["labels"] and words <= e["words"] and all(e["day"] in days for days in when)
+            if labels <= e["labels"] and words <= e["words"] and all(e["day"] in days or (subject_date and e["depicted"] in days) for days in when)
             and all(name == e["author"][0] and version in ("", e["author"][1]) for name, version in authors)]
         if found and FIRST.search(query):
             earliest = min(e["day"] for e in found)
@@ -236,6 +241,20 @@ def _find(prompt, root, today):
         with _open(job, codex, os.O_DIRECTORY) as folder:
             data = _read(folder, name, IMAGE_MOST)
     if data is None or hashlib.sha256(data).hexdigest() != chosen["sha"]:
+        return ""
+    # Decode only a unique, hash-matched local candidate. Missing decoder means no pointer.
+    formats = {"png":"PNG", "jpg":"JPEG", "jpeg":"JPEG", "webp":"WEBP", "gif":"GIF"}
+    try:
+        from PIL import Image
+    except ImportError:
+        return ""
+    try:
+        fmt = formats[name.rsplit(".", 1)[-1].lower()]
+        with Image.open(io.BytesIO(data), formats=[fmt]) as im:
+            if im.width * im.height > 16_000_000:
+                return ""
+            im.verify()
+    except (ImportError, OSError, SyntaxError, ValueError, Image.DecompressionBombError):
         return ""
     return f"work/Codex/{job}/{name}"
 

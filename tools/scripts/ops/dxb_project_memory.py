@@ -162,15 +162,14 @@ def project_references(prompt: str, root: Path, assignment=(), *, records=None, 
     if not query:
         return ""
     hint = LOOKUP if advice and ADVICE.search(query) else ""
-    drawing = ""
     try:
         if not (root / ".git").exists():
             return hint
-        drawing = _drawing(prompt, root)
         records = records or _records(root)
     except (OSError, ValueError, subprocess.SubprocessError):
-        return "\n".join(filter(None, (drawing, hint)))
+        return hint
     owners = [] if follow_up(query) else _owners(root, records, [prompt], PROMPT)[0][0]
+    drawing = _drawing(prompt, root)
     return _references(query, hint, assignment, records, owners, drawing=drawing)
 
 

@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { linkSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, expect, it } from "vitest";
@@ -114,4 +114,30 @@ it("includes the drawing in shared project references only with both the catalog
   catalog(drawing);
   rmSync(join(job, drawing.path));
   expect(references()).not.toContain(drawing.path);
+});
+
+it("recognizes indirect Turkish requests with a named illustrator", () => {
+  for (const q of ["Opus 5.6 ile ilgili bir çizim", "İki gün önce Opus 5.6 tarafından çizilen renkli resmi aç"]) {
+    expect(lookup(q)).toContain(join(folder, drawing.path));
+  }
+});
+
+it("does not discard an unfamiliar subject or accept a digest for a fake image", () => {
+  expect(lookup("Opus 5.6 renkli çizim 東京")).toBe("");
+  const fake = "A text preview only";
+  writeFileSync(join(job, drawing.path), fake);
+  catalog({ ...drawing, sha256: createHash("sha256").update(fake).digest("hex") });
+  expect(lookup()).toBe("");
+});
+
+it("rejects a hard link outside the catalog", () => {
+  linkSync(join(job, drawing.path), join(root, "Elsewhere.png"));
+  expect(lookup()).toBe("");
+});
+
+it("distinguishes the depicted workflow date from its illustration date", () => {
+  catalog({ ...drawing, labels: ["drawing", "workflow"], date: "2026-12-23", depicted: "2026-12-16" });
+  expect(lookup("The 16 December engineering workflow drawing")).toContain(drawing.path);
+  expect(lookup("The 15 December engineering workflow drawing")).toBe("");
+  expect(lookup("yesterday's engineering workflow drawing")).toBe("");
 });
