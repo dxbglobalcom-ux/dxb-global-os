@@ -5354,5 +5354,13 @@
     "verbatim": "Tabii geçsin yani. 12 dakikadan 8'e inmiş. Kalite değişmemiş.",
     "conditions": "His answer to the lead's one question after the run's result was told to him; nothing attached.",
     "where": "work/jobs/20261223-skill-loop/REPORT.md"
+  },
+  "skill-loop-method-made-a-skill-2026-12-24": {
+    "date": "2026-12-24",
+    "what": "The skill-loop method (run a skill on a fixed job and measure it, find the waste, fix a copy, run again, blind judges, the copy replaces the live skill only on his yes) is made a skill of the holding, so that 'şu skill'i hızlandır' runs the same steps by themselves.",
+    "verbatim": "Evet, bunu da skill yapalım.taze",
+    "conditions": "His answer to the lead's question: 'Bu yöntemi de skill yapalım mı? Önerim evet. O zaman \"şu skill'i hızlandır\" demeniz yeter, aynı adımlar kendiliğinden yürür. Sırayla araştırma, reklam filmi ve iş yürütme skill'lerine uygulanır.' The yes covers this one method as a skill; the order of the skills it is applied to was told to him as coming from a measurement not yet made. Whether the first run is entered under board row C40 was asked and is not answered. The trailing 'taze' is his dictation, of the fresh session the lead had named.",
+    "session": "Said in Fable 5.2 session 6c385860 (conversation line 1948, 2026-12-23T23:38Z); registered by the successor session, read at the source, 2026-12-24.",
+    "where": "work/jobs/20261223-skill-loop/REPORT.md"
   }
 }
