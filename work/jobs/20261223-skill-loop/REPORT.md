@@ -34,7 +34,7 @@ Judges: both chose the same winner in every pair. New won pairs 1 and 3, old won
 
 ## Open
 
-- His decision: install `new/` over the live recipe. To install: copy `new/SKILL.md`, `readers.md`, `whatsapp.md`, `workbook.md`, `repo.sh`, `records.sh`, `frames.sh`, `watch.sh` into `.claude/skills/dxb-watch-links/`, set the scripts executable, run `tools/scripts/governance/sync-codex-mirror.sh --check`, commit by explicit paths.
+- Installed on 2026-12-24 on his yes (ledger `link-review-skill-corrected-copy-installed-2026-12-24`). What was done: copy `new/SKILL.md`, `readers.md`, `whatsapp.md`, `workbook.md`, `repo.sh`, `records.sh`, `frames.sh`, `watch.sh` into `.claude/skills/dxb-watch-links/`, set the scripts executable, run `tools/scripts/governance/sync-codex-mirror.sh --check`, commit by explicit paths.
 - Next round, from the judges' reasons: (a) what a tool of ours can do is read on the tool's own page before it is told (the pair-2 loss); (b) the telling itself: the decision first, shorter, and an example from a real, measured job of ours. (b) holds for the old recipe as much as the new.
 - Limits of this run: one job (two links), three runs a side, judges of one model. The recipe was not tried on a batch for the workbook or on a reel.
 - Not decided: whether this run is entered under board row C40 (the loop system); the row was not touched.

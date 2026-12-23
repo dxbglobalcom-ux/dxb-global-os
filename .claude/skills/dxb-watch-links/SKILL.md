@@ -17,15 +17,30 @@ caption is bait; the content decides. Every link is opened; nothing is skipped.
 
 `K="/home/dxb/DxB Global OS/.claude/skills/dxb-watch-links"` · one private job folder `J` from `mktemp -d` outside Git, shared by absolute path with assigned hands only.
 
+## 0. The tools — what each takes and gives, so nobody has to read their code
+
+| Need | One command | It gives |
+|---|---|---|
+| A video's words and facts | `bash $K/watch.sh $J <id> <url> [video]` | `TRANSCRIPT <file>`, `META <file>` (title, channel, date, length, views, then the description with the creator's own links and chapters) and, with `video`, `VIDEO <mp4>`; or `RUNNING` — then call the same command again |
+| Frames at chosen seconds | `bash $K/frames.sh $J <mp4> <sec> <sec> …`, every second in one call | sheets of six frames, each 1280 px wide with its time in the corner: one Read per sheet |
+| The whole picture | `bash $K/watchall.sh $J <mp4> cuts` (only where the screen changes) · without `cuts`, a frame a second (a short reel) | 4×3 overview sheets in time order; small text is then read with `frames.sh` |
+| A GitHub repository | `bash $K/repo.sh $J <id> <owner/repo>` · then `bash $K/repo.sh $J <id> <owner/repo> <path> <path> …` for the documents and code a claim rests on | a digest (what it is, stars, age, last push, licence, commits, contributors, releases, its documents, the newest open issues) and the files on disk |
+| What the holding already holds | `bash $K/records.sh $J <id> '<pattern>'` (example under the table) | his rulings, the board's rows, our tools, our own trials and earlier link reviews that match, each with its place |
+| A page | `python3 "/home/dxb/DxB Global OS/.claude/skills/dxb-research/scripts/fetch.py" <url>` · behind a wall, `hidden.py read <url>` in the same folder | the page's text |
+| An Instagram image post | `python3 $K/carousel.py <url> $J/carousel/<id>` | every slide |
+| An X post | `export PATH="/home/dxb/DxB Global OS/.claude/skills/dxb-research/bin:$PATH"; opencli twitter thread <url> -f yaml` | the thread |
+
+The pattern of `records.sh` is the subject's own names and three to six words a record about it would use, joined by a bar, case ignored: `bash $K/records.sh $J v1 'skill.?loop|autoresearch|blind judge|keep-if-better'`.
+
+**The order that keeps a review short.** In the first message, start everything that fetches, together: `watch.sh` for each video, `repo.sh` for each repository, each page. While they run, `records.sh` once per link. Then read: the transcript whole, the README whole, the frames from one `frames.sh` call, and the decisive passages of the records at their place — several `sed -n` ranges in one command, not one command per passage.
+Two traps of this machine: a shell call given more than 230 seconds is refused (give `watch.sh` a 230 s timeout — its work runs detached and it is simply called again), and a command line with `cd` in it is refused (absolute paths, always).
+
 ## 1. Gather the links
 
 - **One or a few links in the conversation** → write them to `$J/items.tsv` yourself.
-- **His WhatsApp group** → his Chrome's WhatsApp Web (claude-in-chrome), the chat opened by click.
-  Paste `$K/collect.js` (set `SINCE`) into `javascript_tool`; poll `window.__st`; read `window.__m` out in
-  ~850-character slices (the tool cuts longer output). Never type keys into WhatsApp — a key lands in his
-  message box; scroll only with the script or the wheel. Image-only messages: ask him whether they matter.
+- **His WhatsApp group** → `whatsapp.md` beside this page: open it before touching WhatsApp.
 - `$J/items.tsv` columns: `id date links ceo_note` (tab-separated; `ceo_note` = his own words with the link).
-- `bash $K/context.sh $J` → `$J/context.md`: the holding, what we already have, the open board rows.
+- `bash $K/context.sh $J` → `$J/context.md`: the holding, what we already have, the open board rows. It is the background a hand's brief points to (`readers.md`, `reader.md`); a lead that tells a few links itself does not need it — `records.sh` brings what the subject touches.
 
 ## 2. Watch each one — three steps for a video
 
@@ -40,15 +55,9 @@ caption is bait; the content decides. Every link is opened; nothing is skipped.
    frames where the screen changes). For a short reel, `bash $K/watchall.sh $J <video.mp4>`
    (one frame a second plus every scene cut) is cheaper than choosing; read every sheet.
 
-**A reader that hears** <!-- CEO-OK: astra-6-3-video-reader-medium-never-high-2026-12-14 -->: GPT-6.3 Astra, through Codex, takes a
-video's sound itself — voice, tone, music — and its picture as sampled frames (measured 2026-12-14 on an 18.6 s reel at
-`medium`: 156 s, 44K tokens, the speech right where the small local transcriber was wrong). It reads at `medium` or `low`,
-never `high`, and only where the sound carries what a transcript loses; Gemini stays the cheap lane, and Astra's
-allowance is kept for code (his order, 2026-12-14).
+**A reader that hears** (Astra through Codex, where the sound carries what a transcript loses): `readers.md` beside this page.
 
-Other links: Instagram image posts → `python3 $K/carousel.py <url> $J/carousel/<id>` and read every
-slide · GitHub → `gh api repos/O/R` and the README · X → `opencli twitter thread` · pages → the
-dxb-research `fetch.py`. A tool a video names is looked up for real; the creator's hype is not repeated.
+Other links: the table in §0. Every slide of an Instagram image post is read; a repository's README is read whole and the documents a claim rests on are fetched; an X thread; a page. A tool a video names is looked up for real; the creator's hype is not repeated.
 **When YouTube refuses the downloader** ("confirm you're not a bot"): measured 2026-12-07, the machine's IPv6
 address was the flagged one — `--force-ipv4` passes and stands in `~/.config/yt-dlp/config`; if the wall returns,
 test `--force-ipv4` / `--force-ipv6` first. A 429 on subtitles is answered by the audio download and the local
@@ -69,25 +78,7 @@ direction. Split by item or evidence type, with one owner per source. Never add 
   work only for distinct needs. The reader can inspect slides and silent steps, another hand can verify a
   tool or measurement. Recheck uncertain speech at the exact times. Do not have a hand paraphrase
   a transcript the lead can read. A direct review needs no extra hand.
-- Claude Code can dispatch via `Agent`; on Codex use an assigned worker, or a Claude reader via
-  `claude -p --model opus --effort high` with the filled brief. Give only the needed source access
-  and job subfolders. Helpers return evidence to the owner, never the workbook. Use the same §4
-  export path in either client. A hand unable to access the folder returns evidence to its owner.
-- The gatherer retrieves the material and the relevant records, and may read whole what carries its
-  content in plain words: an article, a README, a price page, a short talk that shows nothing
-  <!-- CEO-OK: link-review-the-lead-sees-for-itself-and-weighs-the-whole-line-2026-12-21 -->.
-  What the picture carries, a taught method and anything whose quality must be judged go to the reader.
-  Where a tool fails, the reader takes that fetch. Astra and its hands can also gather material or check a technical claim against original
-  documentation, a repository or a local trial. Reuse the files already gathered.
-- The reader, opened at high, normally reads the source. Astra or a Codex hand can read assigned material under
-  the same evidence brief. Keep the specific effort limits above when Astra reads video or audio.
-  Give the reader `$K/reader.md` with {IDS}, {JOB}, {OUTFILE} filled in. Use a fresh job folder.
-  Keep earlier verdicts and `plan.jsonl` out of the reader's context. Any supporting hand returns
-  observations to the assigned reader. Only the final reader writes each evidence record. When
-  reading directly or taking back a failed item, the lead becomes its reader first. Write
-  `rows/lead.jsonl` and `notes/<id>.md` using reader.md. Replace a retried record, never append
-  a duplicate. Include failed attempts even when unread. Answer stand-alone CEO text questions
-  in the reply outside items.tsv. Keep notes attached to actual links with their source.
+- Dispatching a hand, the gatherer's and the reader's parts and the evidence files a hand returns: `readers.md` beside this page — open it before the first hand of a batch is opened.
 - For a short page or post, the lead may read it directly. Keep the same depth and separate facts
   from the decision. For an important architecture, revenue or work-method decision, the lead also
   reads the original relevant passages, including the full transcript when the argument depends on
@@ -133,6 +124,7 @@ or tells a link runs at `high`.
   too (`work/jobs/*/` results and recipes, `library/watch-links/*/`).
 - **The link is told as a part of that line:** which step of ours it joins, changes or replaces, which tool of ours
   makes it easier, what the whole line still lacks. "Ours is better" needs a measurement; without one it is "not compared yet".
+`bash $K/records.sh` (§0) brings the four places in one call; what the telling rests on is then read at its place.
 
 **Told one at a time, in this order:** the link and his note · what it is · how good its result really is · what we
 already have · what we take and where it goes · one question with a recommendation. The next on his word.
@@ -143,7 +135,7 @@ when it is poor, or wants money (we do not pay; we build the better one), or our
 and that is weighed in time, quota and quality, with the weighing written down.
 
 Before recommending, check the question and your proposed method separately. In this checkout use
-`python3 -B tools/scripts/ops/dxb_project_memory.py --proposal` with a JSON object on stdin containing
+`python3 -B "/home/dxb/DxB Global OS/tools/scripts/ops/dxb_project_memory.py" --proposal` (the absolute path, no `cd`) with a JSON object on stdin containing
 `question` and `proposal`. Follow relevant pointers to current records for both the holding and its
 construction. A missed match or timeout does not establish absence. Search the relevant subjects
 and related decisions directly when needed.
@@ -153,30 +145,12 @@ assessment from the evidence before seeing anyone else's judgement. No reader sc
 second judge or referee round. Independent checks of a resulting implementation still apply.
 <!-- CEO-OK: watch-links-opus-reads-fable-judges-2026-11-11 -->
 
-For a workbook, the lead personally writes one decision in `$J/plan.jsonl` for every read item. Keep the original string
-`id`. Supply integer scores from 0 to 3 (none, minor, material, strong) and explain each separately:
-`holding_puan` / `holding_neden`, `teknoloji_puan` / `teknoloji_katki`, `gelir_puan` / `gelir_katki`,
-`oturum_puan` / `oturum_neden`. Include `zaten_var`, `tahta` and `oneri` (Kur, Dene, Araştır, İzle,
-Gerek yok). State what already exists and what remains unproven. For action include `plan` (first
-trial and measure), `nerede`, `kim`, `onay`, `risk` and optional numeric `sira`. Partial scores appear in amber. Use Turkish for workbook
-values. If the evidence is partial, qualify the conclusion. If unreadable, preserve the reader's
-failure record, omit that decision and leave scores blank. Never turn a missing decision into zero.
-Use a new job folder for this format. Keep historic reviews unchanged.
+For a workbook batch, every read item also gets its decision row in `$J/plan.jsonl`: `workbook.md` beside this page.
 
 ## 4. Give it to him
 
-Many links → a new tab in his ONE workbook, never a new file <!-- CEO-OK: new-links-a-dated-tab-in-his-one-workbook-2026-10-19 -->,
-every link scored and explained for technology and for revenue <!-- CEO-OK: link-tabs-carry-technology-and-revenue-2026-10-19 -->:
-the master is `library/watch-links/2026-10-08-whatsapp/turbo/Excel-turbo.xlsx` (committed), his
-copy `~/Desktop/İNCELEMELER/Excel-turbo.xlsx`. In this order — his unsaved edits are never overwritten:
-(1) while `~/Desktop/İNCELEMELER/.~lock.Excel-turbo.xlsx#` exists his LibreOffice holds the file — ask him to save
-and close it, and wait; (2) compare the two (`sha256sum`): if his copy differs it holds his edits — stop and ask
-him; (3) note his copy's hash, then `<venv>/bin/python -I "$K/xlsx.py" "$J" <master> "<dates> <title>"` (the tab
-named like "Ekim 9-15 linkleri", ≤ 31 characters) and commit; (4) right before copying the master over his copy,
-check again that no lock file exists and his copy's hash is the one noted — if not, stop and ask him; then copy,
-`SendUserFile`, and a short word in Turkish: how many, which few are worth acting on, what waits on his
-yes. A new file (`xlsx.py "$J" <file.xlsx>`, no tab name) only when he asks for one.
-A few links → answer in the conversation, plainly. Nothing is installed or started without his word.
+Many links → a new tab in his one workbook: `workbook.md` beside this page, opened before the first row is written.
+A few links → answer in the conversation, plainly. Nothing is installed or started without his word. The telling is the record of a few links: `rows/lead.jsonl`, `notes/<id>.md` and `plan.jsonl` feed the workbook and are not written for them.
 
 ## 5. How closely a link is watched
 
