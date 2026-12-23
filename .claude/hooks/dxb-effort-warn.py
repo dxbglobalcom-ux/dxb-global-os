@@ -131,7 +131,7 @@ def sync(level):
         "reading, ordinary code -- run at medium: "
         "`Skill(\"dxb-effort-medium\")`. A design decision of a truly complex, important job -- its plan, design or "
         "architecture -- is thought through at xhigh: `Skill(\"dxb-effort-xhigh\")` -- opened first, before you think "
-        "about the substance; nothing is written at xhigh. Everything else -- a "
+        "about the substance; the prompts of a serious job are written at xhigh too, nothing else is. Everything else -- a "
         "plan, a design, an architecture, an evaluation that carries weight, an important decision, a question of how "
         "something is done or what you recommend, code that touches money, the approval gate, security or permissions, "
         "deletes or moves data, runs in parallel or changes many places, managing a dxb-team3 job -- is high. max is "

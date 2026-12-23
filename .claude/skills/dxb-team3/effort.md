@@ -13,10 +13,10 @@ The session sets its own level by the course of the talk and the work; he does n
   session recommends; an evaluation that carries weight (an easy one is the session's call by what an error costs);
   managing — the lead opens a hand, writes a brief or verifies a piece that came back
   <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 -->, the holding's build included; weighty code (Code, below).
-- `xhigh` in Claude Code — only for a design decision <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->: the plan, design or
-  architecture of a truly complex, important job — said to him in one line with its reason. Thinking is paid like
-  writing: the session writes nothing at `xhigh`, and a turn that only manages, reads or
-  verifies does not open it.
+- `xhigh` in Claude Code — for a design decision <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->: the plan, design or
+  architecture of a truly complex, important job — said to him in one line with its reason — and for the prompts of a
+  serious job <!-- CEO-OK: lead-writes-the-best-prompts-at-xhigh-on-serious-jobs-2026-12-23 -->: the lead thinks them through and writes them at `xhigh`
+  (`hands.md`). Nothing else is written at `xhigh`, and a turn that only manages, reads or verifies does not open it.
 - `max` in Claude Code — not used by the lead <!-- CEO-OK: effort-high-xhigh-no-max-2026-11-10 -->; a hand runs at its
   seat's level, and at `max` only for a very important thing, said to him in one line <!-- CEO-OK: opus-max-only-for-the-very-important-otherwise-high-or-xhigh-2026-12-17 -->.
 

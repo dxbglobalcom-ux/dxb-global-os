@@ -4,7 +4,7 @@
 > back from it · we sell to the whole world, from China to every country, from the first day, not Germany first (transcript 93d19d52, 23:37–23:41 UTC). Void below: Line 1 with its "90 days, 10 orders" stop,
 > the gates on twins and crowds, every "Germany first". The goods come from `places/L` and `M`, the way of selling from `places/N`, every other selling place in the world from `places/O`.
 > No single platform is a condition, TikTok neither: every good is prepared once and pressed to every place (23:41 UTC). Jev is part of the build, not a later trial.
-> The first drawing of the system was refused (23 Dec, 00:23 UTC): everything he sees is professional, real goods and real numbers, no cartoon.
+> The first drawing of the system was refused as childish (23 Dec, 00:23 UTC); this job's pages use real goods and real numbers.
 > Film and carousel are made together for every good from the first day, in equal weight; the sale decides which gets more (23 Dec, 00:20 UTC). Films are built from pieces once made and joined by script.
 > Jev runs since 23 Dec: 9,883 goods in 3.5 minutes for $0.14; product kind right 98 times in 100 against a known key; weak at judging whether a picture sells. 783 goods stand after it.
 > First sum for the floor, a target and not a forecast: own shop 5 orders a day at €25 · market places 3 at €18 · commission 10 at €3.50 = €6,420 a month before tax and fixed costs. Five shop orders need 62,500–100,000

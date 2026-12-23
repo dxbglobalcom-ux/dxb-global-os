@@ -5299,5 +5299,13 @@
     "conditions": "Said after the session had written a memory note on drawings unasked; that note was taken back the same minute. That a memory note counts is the session's reading of that moment. It adds to the rule of 2026-08-13 (nothing becomes a law unless he says so) and changes nothing in it.",
     "session": "Claude Code session d79c1ae1 (Opus 5.6), 2026-12-23, about 01:40, dictated from his phone.",
     "where": ".claude/CLAUDE.md §2, ~/.claude/CLAUDE.md, AGENTS.md"
+  },
+  "lead-writes-the-best-prompts-at-xhigh-on-serious-jobs-2026-12-23": {
+    "date": "2026-12-23",
+    "what": "On serious jobs the lead writes the prompts it hands out at xhigh, always the greatest, most detailed and best in quality.",
+    "verbatim": "X hayda büyük en mükemmel … Promptları vereceksiniz, tamam mı? Bu bir kural. … Yönetici her zaman en büyük, en güzel, en detaylı, en kaliteli promptları yazar. Bu bir kural. Bak bunu kural olarak söylüyorum. · Ciddi işleri yaptığımız zaman evet.",
+    "conditions": "The session asked in one line whether to write it as a standing rule for every session; the second sentence is read as his yes, with its scope: serious jobs. \"X hayda\" is read as dictation for xhigh. It lifts, for prompts alone, the earlier wording that nothing is written at xhigh (six-working-rules-in-the-door-lean-2026-12-09).",
+    "session": "Claude Code session 267d60ab (Opus 5.6), 2026-12-23, about 01:40, dictated from his phone.",
+    "where": ".claude/skills/dxb-team3/effort.md and hands.md, .claude/hooks/dxb-effort-warn.py"
   }
 }
