@@ -1,5 +1,6 @@
 """Managed and ordinary Astra prompts against an isolated app server fixture."""
 import json
+from tempfile import TemporaryDirectory
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -12,6 +13,11 @@ TURN = "abcdefab-1234-1234-1234-123456789abc"
 
 class PersistentCases:
     def setUp(self):
+        self.runtime = TemporaryDirectory()
+        self.addCleanup(self.runtime.cleanup)
+        runtime = patch.object(session, "RUNTIME", Path(self.runtime.name))
+        runtime.start()
+        self.addCleanup(runtime.stop)
         mocked = patch("websockets.sync.client.unix_connect")
         self.addCleanup(mocked.stop)
         self.connect = mocked.start()
@@ -34,7 +40,7 @@ class PersistentCases:
         registry = Mock(root=Path.cwd())
         registry.snapshot.return_value = jobs or {}
         registry.related.return_value = ""
-        event = dict(session_id=THREAD, turn_id=TURN, cwd=str(Path.cwd()), model="gpt-6.3-astra",
+        event = dict(session_id=extra.pop("session_id", THREAD), turn_id=TURN, cwd=str(Path.cwd()), model="gpt-6.3-astra",
                      hook_event_name="UserPromptSubmit", prompt=text, **extra)
         with patch("dxb_session.project_references", return_value=""), patch("dxb_session.suggestions", return_value=""):
             return session.handle("astra", event, registry)
@@ -42,6 +48,51 @@ class PersistentCases:
     def updates(self):
         sent = [json.loads(c.args[0]) for c in self.ws.send.call_args_list]
         return [m["params"]["effort"] for m in sent if m["method"] == "turn/settings/update"]
+
+    def test_context_is_local_and_resets(self):
+        def ask(text, expected, **kwargs):
+            self.replies()
+            self.prompt(text, **kwargs)
+            self.assertEqual(self.updates(), [expected], text)
+
+        ask("Bu iş bize para kazandırır mı?", "high")
+        ask("WARM_PING (1/5)", "low")
+        ask("Peki Amerika’da?", "high")
+        ask("Almanya’da?", "high")
+        ask("Peki ya Almanya?", "high")
+        ask("Ya ikisini aynı anda yapsak?", "high")
+        ask("Tamam, teşekkür ederim.", "low")
+        ask("Peki Amerika’da?", "medium")
+        ask("Bu sistemi geliştirelim mi?", "high")
+        ask("Bu ürünün fiyatı nedir?", "medium")
+        ask("Peki Amerika’da?", "medium")
+        ask("Bu işe girmeye değer mi?", "high")
+        ask("Medium'da çalış.", "medium")
+        ask("Peki Amerika’da?", "medium")
+
+    def test_context_retains_no_text_and_expires(self):
+        self.replies()
+        self.prompt("Bu işten zarar eder miyiz?")
+        marker = session.RUNTIME / f"{THREAD}.effort-topic"
+        self.assertEqual(marker.read_bytes(), b"")
+        session.os.utime(marker, (1, 1))
+        self.replies()
+        self.prompt("Almanya’da?")
+        self.assertEqual(self.updates(), ["medium"])
+
+    def test_new_thread_and_missing_runtime(self):
+        self.replies()
+        self.prompt("Bu iş bize para kazandırır mı?")
+        other = "99999999-1234-1234-1234-123456789abc"
+        self.thread["id"] = other
+        self.replies()
+        self.prompt("Peki Amerika’da?", session_id=other)
+        self.assertEqual(self.updates(), ["medium"])
+        self.runtime.cleanup()
+        with patch.object(session, "RUNTIME", Path(self.runtime.name) / "missing"):
+            self.replies()
+            self.prompt("Gelir modelini tasarlayalım.", session_id=other)
+            self.assertEqual(self.updates(), ["high"])
 
     def test_persistent_before_and_after_handover(self):
         self.thread["reasoningEffort"] = "persistent"

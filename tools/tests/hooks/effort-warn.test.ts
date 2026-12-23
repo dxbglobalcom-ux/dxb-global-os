@@ -2,7 +2,7 @@
 // The CEO's order of 2026-11-10: the session sets its own level by the course of the talk; he does not
 // switch it and is never asked to. Since 2026-11-17 the session's level is medium -- its saved default -- and
 // talk and work follow one scale: a very simple thing, very simple code included, may run at low; normal talk
-// and normal work at medium; a plan, a design, an architecture, an evaluation that carries weight, an important
+// and normal work at medium; a plan, a design, an architecture, an evaluation, an important
 // decision, "how do we do this" and "what do you recommend", heavy code and managing at high; a truly complex,
 // important job at xhigh; max is not used.
 // The level is carried by four small skills
@@ -133,7 +133,7 @@ describe("each of his messages tells the lead the session's level and where it g
     expect(told(text)).toBe("high");
     expect(text.startsWith("EFFORT -- the session's level is medium (the CEO, 2026-11-17) and it sets its own level by the "
       + "course of the talk and the work; he does not switch it and is never asked to (the CEO, 2026-11-10). This session "
-      + "runs at high. A very simple thing -- ")).toBe(true);
+      + "runs at high. Judge intent, uncertainty and cost of error in context.")).toBe(true);
     // the rule of 2026-11-16 is gone with his word of 2026-11-17, not kept beside it
     expect(text).not.toContain("works at high");
     expect(text).not.toContain("may run at medium");
@@ -186,43 +186,33 @@ describe("each of his messages tells the lead the session's level and where it g
       const dir = box();
       record(dir, SID, level, 2);
       const text = context(hook(dir, prompt(SID, transcript(dir, []))));
-      expect(text, level).toContain(`\`${skillCall("xhigh")}\` -- opened first, before you think about the substance; the prompts of a serious job are written at xhigh too, nothing else is.`);
+      expect(text, level).toContain(`\`${skillCall("xhigh")}\` -- opened first, before you think about the substance.`);
     }
   });
-  it("names where the level goes: a very simple thing at low, normal talk and work at medium, a truly complex job at xhigh, everything else at high, never max", () => {
+  it("distinguishes plain facts and arithmetic from judgment and high-stakes work", () => {
     const dir = box();
     record(dir, SID, "medium", 2);
     const text = context(hook(dir, prompt(SID, transcript(dir, []))));
-    expect(text).toContain(`A very simple thing -- a one-line answer, a simple record, very simple code -- may run at low: \`${skillCall("low")}\`.`);
-    expect(text).toContain("Normal talk and normal work -- a question, an exchange of ideas, a fact, a reading, ordinary code -- run at "
-      + `medium: \`${skillCall("medium")}\`.`);
-    // xhigh is for a design decision, and for the prompts of a serious job (the CEO, 2026-12-23); nothing else is written there (2026-12-09)
-    expect(text).toContain("A design decision of a truly complex, important job -- its plan, design or architecture -- is thought "
-      + `through at xhigh: \`${skillCall("xhigh")}\` -- opened first, before you think about the substance; the prompts of a serious job are written at xhigh too, nothing else is.`);
-    expect(text).not.toContain("plan or work runs at xhigh");
-    // an evaluation that carries weight is part of planning and design (his word, 2026-11-16), and managing a
-    // dxb-team3 job is named with its door (the CEO, 2026-11-11): neither is read as plain talk
-    // code names the door's own exception (dxb-team3 section 2: short narrow glue), so the two texts do not disagree
-    expect(text).toContain("Everything else -- a plan, a design, an architecture, an evaluation that carries weight, an "
-      + "important decision, a question of how something is done or what you recommend, code that touches money, the "
-      + "approval gate, security or permissions, deletes or moves data, runs in parallel or changes many places, managing "
-      + "a dxb-team3 job -- is high.");
-    // the level follows the job, never a kind of work (his word, 2026-11-10): no blanket "eye-facing code at xhigh".
-    // No kind of work is named at xhigh: the fine-design point of 2026-11-11 was withdrawn the same day
-    expect(text).not.toContain("look of a page");
-    expect(text).not.toContain("fine design piece");
-    // his word of 2026-11-17: very simple code may be written at low — the ban of 2026-10-29 is gone
-    expect(text).not.toContain("No code at low");
+    expect(text).toContain(`A very simple thing (greetings, arithmetic, trivial code) may run at low: \`${skillCall("low")}\`.`);
+    expect(text).toContain(`Normal talk, facts, translation and ordinary code run at medium: \`${skillCall("medium")}\`.`);
+    expect(text).toContain("At least high for evaluation, important questions and decisions, advice, how-to, planning, design, architecture");
+    expect(text).toContain("managing a dxb-team3 job and code touching money, approvals, security, permissions, deletion, data moves, parallel work or many places");
+    expect(text).toContain("For strategic or critical decisions, complex design or architecture and serious job prompts use xhigh");
     expect(text).toContain("max is not used.");
     expect(text).not.toContain("dxb-effort-max");
   });
-  it("he sees it: the level is named in a few words only in the reply where it changes", () => {
-    const dir = box();
-    record(dir, SID, "medium", 2);
-    const text = context(hook(dir, prompt(SID, transcript(dir, []))));
-    expect(text).toContain("differs from the reply before");
-    expect(text).toContain("otherwise say nothing about effort");
-  });
+  it.each(["Bu iş bize para kazandırır mı?", "Peki Amerika’da?", "Ya ikisini aynı anda yapsak?", "Bu sistemi geliştirelim mi?"])(
+    "delivers the high floor and contextual guidance without needing plan keywords: %s", (message) => {
+      const dir = box();
+      record(dir, SID, "medium", 2);
+      const text = context(hook(dir, prompt(SID, transcript(dir, []), message)));
+      expect(text).toContain("system development discussions, money and revenue reasoning (including profitability)");
+      expect(text).toContain("Keep the level for short follow-ups on the same decision. Reset for a new subject or thanks.");
+      expect(text).toContain(skillCall("high"));
+      expect(text).toContain("Start every reply and update with the current effort. Label unverified selections.");
+      expect(Buffer.byteLength(text)).toBeLessThan(1400);
+    },
+  );
   it("a level not known yet: the lead opens the skill of the level the reply needs, whichever it is", () => {
     const dir = box();
     const text = context(hook(dir, prompt(SID, join(dir, "missing.jsonl"))));

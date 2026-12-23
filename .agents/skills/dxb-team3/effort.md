@@ -6,17 +6,22 @@ The session sets its own level by the course of the talk and the work; he does n
 <!-- CEO-OK: session-sets-its-own-effort-2026-11-10 -->. One scale for talk and work
 <!-- CEO-OK: effort-scale-low-medium-high-for-talk-and-work-2026-11-17 -->:
 
-- `low` — a very simple thing: a one-line answer, a simple record, very simple code.
-- `medium` — the session's saved default <!-- CEO-OK: effort-default-medium-high-for-design-and-decisions-2026-11-17 -->: normal talk and
-  normal work — a question, an exchange of ideas, a fact, a reading, ordinary code.
-- `high` — a plan, a design, an architecture; an important decision; a question of how something is done or what the
-  session recommends; an evaluation that carries weight (an easy one is the session's call by what an error costs);
-  managing — the lead opens a hand, writes a brief or verifies a piece that came back
-  <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 -->, the holding's build included; weighty code (Code, below).
-- `xhigh` in Claude Code — for a design decision <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->: the plan, design or
-  architecture of a truly complex, important job — said to him in one line with its reason — and for the prompts of a
-  serious job <!-- CEO-OK: lead-writes-the-best-prompts-at-xhigh-on-serious-jobs-2026-12-23 -->: the lead thinks them through and writes them at `xhigh`
-  (`hands.md`). Nothing else is written at `xhigh`, and a turn that only manages, reads or verifies does not open it.
+Judge the task in context by uncertainty and the cost of a wrong answer. Keep at least High
+for a short follow-up to a substantive decision. Reassess on a new topic or thanks.
+<!-- CEO-OK: effort-business-judgment-and-followups-2026-12-23 -->
+
+- `low` — greetings, simple arithmetic, trivial changes. A short answer can still require deep thought.
+- `medium` — saved default for ordinary conversation, facts, translation and routine work
+  <!-- CEO-OK: effort-default-medium-high-for-design-and-decisions-2026-11-17 -->.
+- At least `high` from the first discussion of evaluation, advice, planning, design, architecture,
+  system development, important questions, how to do something, money or revenue decisions.
+  This includes business viability, management and weighty code (see hands.md).
+  <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 -->
+- `xhigh` — strategic or critical decisions, founding a company, major investments and complex
+  design or architecture. Give the reason in one line. In Claude Code also use it to write
+  serious job prompts, not for management or verification alone.
+  <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->
+  <!-- CEO-OK: lead-writes-the-best-prompts-at-xhigh-on-serious-jobs-2026-12-23 -->
 - `max` in Claude Code — not used by the lead <!-- CEO-OK: effort-high-xhigh-no-max-2026-11-10 -->; a hand runs at its
   seat's level, and at `max` only for a very important thing, said to him in one line <!-- CEO-OK: opus-max-only-for-the-very-important-otherwise-high-or-xhigh-2026-12-17 -->.
 
@@ -37,7 +42,7 @@ before giving the assessment. The terminal's `~/.local/bin/dxb-astra ctx` report
 when observed. Use the latest observed level for the chat prefix, including after a change. When only the
 selection is known, label it as selected. If neither is known, say the level is unknown.
 A request alone does not establish which level a step used.
-Use judgement before substantial work. If the task changes, the lead can adjust the active
+Check for missed intent before answering, especially on brief follow-ups. If the selected level is too low, the lead can adjust the active
 turn using `dxb_effort.apply_turn` with its exact thread and turn. If unavailable, choose a
 separate hand at the required level when permitted. The takeover roles are in `continuity.md`.
 
@@ -52,5 +57,4 @@ separate hand at the required level when permitted. The takeover roles are in `c
   and where the level goes down or up. In a session below `high`, or whose level is not known, opening the skill of
   the level the reply needs is the lead's first action, before it thinks about the substance — verifying a report
   is managing; a design decision of a truly complex, important job opens `dxb-effort-xhigh` first.
-- **He sees it.** In the reply where the level changes from the reply before, the lead opens with a few words
-  naming it and why ("high: plan"; for `xhigh` one line with the reason); otherwise it says nothing about effort.
+- **He sees it.** Follow the core §3 for every reply and update.

@@ -72,6 +72,43 @@ _EVALUATION = re.compile(
     r"ne dusunuyorsun|fikrin ne|gorusun ne|sence|what do you think|your opinion|your take)\b"
 )
 _DECISION = re.compile(r"\b(?:karar\w*|decisions?|decide|trade offs?|secim\w*|choose|secelim)\b")
+# Look for a judgment or discussion, not a currency amount or an isolated price.
+_JUDGMENT = re.compile(
+    r"\b(?:(?:para|ne|ne kadar) kazan\w*|amorti eder\w*|ise gir\w* tutar mi|"
+    r"(?:para|gelir|kar|kazanc) (?:getir|uret|sagla|eder|birak)\w*|"
+    r"karli\w*|deger mi|mantikli mi|girelim mi|riskleri\w*|yatirim yap\w*|"
+    r"(?:make|earn|bring in|generate) (?:us )?(?:money|revenue|income|a profit)|turn a profit|profitable|profitability|"
+    r"worth (?:it|doing|pursuing)|viab(?:le|ility)|should we|"
+    r"sistem\w* (?:gelistir|kur)\w*|system development|(?:build|develop)(?:ing)? (?:a |the |this )?system)\b"
+)
+_FINANCE = re.compile(r"\b(?:gelir\w*|para|kar(?:i\w*)?|kazanc\w*|zarar\w*|sermaye\w*|maliyet\w*|yatirim\w*|butce\w*|finans\w*|"
+                      r"revenues?|income|profit|money|investments?|budget|financial)\b")
+_DISCUSS = re.compile(r"\b(?:konus\w*|tartis\w*|dusun\w*|fikir\w*|model\w*|artir\w*|"
+                      r"ne olur|kar\w* kalir\w*|eder\w*|sokar\w*|ayiralim|kendini|geri donus\w*|"
+                      r"discuss\w*|ideas?|talk|increase|grow|strategy|strateji\w*)\b")
+_MAJOR = re.compile(r"\b(?:sirket\w* (?:kur|ac|satin al)(?:mak|ma|ali|sa|ar|may|uyor)\w*|buyuk (?:bir )?yatirim\w*|"
+                    r"(?:start|launch|found)(?:ing)? (?:a |the )?company|(?:major|large) investment)\b")
+
+
+def _substantive(text):
+    return _JUDGMENT.search(text) or (_FINANCE.search(text) and _DISCUSS.search(text))
+
+
+def _plain(prompt):
+    return _QUOTED.sub(" ", prompt).lower().translate(str.maketrans("ıçğöşüâîû", "icgosuaiu", "\u0307"))
+
+
+def continuation(prompt: str) -> bool:
+    """Only short references whose meaning depends on the preceding subject."""
+    text = re.sub(r"[^a-z0-9]+", " ", _plain(prompt)).strip()
+    return bool(re.fullmatch(
+        r"(?:(?:peki|ya) (?:[a-z]+ ){0,2}[a-z]*(?:da|de|ta|te)|"
+        r"(?:peki ya|peki|ya) [a-z]+|[a-z]+ (?:da|de|ta|te)(?: da| de)?|"
+        r"(?:peki |ya )?(?:ikisi\w*|ikincisi\w*|digeri\w*|bunu|bunun|onu|ayni\w*)"
+        r"(?: (?:ayni anda|birlikte|de|da|ols\w*|yap\w*|denersek|icin|ne olur)){0,4}|"
+        r"(?:what about|how about|and) (?:in |for )?(?:both(?: at once)?|the other one|[a-z]+))", text))
+
+
 _DIFFICULT = re.compile(r"\b(?:karmasik|cok asamali|zor|complex|difficult|hard)\b")
 _CRITICAL = re.compile(
     r"\b(?:kritik|(?:cok|gercekten) onemli|critical|(?:very|truly) important|"
@@ -154,7 +191,7 @@ def _demanding_task(phrase):
     difficult = _DIFFICULT.search(phrase)
     if not (difficult or _CRITICAL.search(phrase)):
         return False
-    if any(pattern.search(phrase) for pattern in (_DECISION, _DESIGN, _EVALUATION, _ADVICE)):
+    if _substantive(phrase) or any(pattern.search(phrase) for pattern in (_DECISION, _DESIGN, _EVALUATION, _ADVICE)):
         return True
     return bool(difficult and re.search(r"\b(?:onemli|kritik|important|critical)\b", phrase)
                 and re.search(r"\b(?:is|gorev|yap|uygula|tamamla|work|task|execute|implement|migrate)\b", phrase))
@@ -176,7 +213,7 @@ def selection(prompt: str, *, leading: bool = False) -> tuple[str, bool]:
     """Classify a task, ignoring quoted examples and incidental names of levels."""
     if re.match(r"^\s*warm_ping\b", prompt, re.I):
         return "low", False
-    plain = _QUOTED.sub(" ", prompt).lower().translate(str.maketrans("ıçğöşü", "icgosu", "\u0307"))
+    plain = _plain(prompt)
     sentences = []
     takeover = manage = writing = continuing = demanding = exceptional = False
     requested = None
@@ -190,7 +227,13 @@ def selection(prompt: str, *, leading: bool = False) -> tuple[str, bool]:
         punctuated = re.sub(r"\bmaks\b", "max", punctuated)
         punctuated = _THINK_AT.sub(lambda match: _TURKISH_LEVELS[match[1]], punctuated)
         phrase = punctuated.replace(",", " ")
-        if not phrase or _HYPOTHETICAL.search(phrase):
+        if _HYPOTHETICAL.search(phrase):
+            # A conditional business case can require analysis, never an effort override.
+            if _substantive(phrase) or _MAJOR.search(phrase):
+                sentences.append(phrase)
+                demanding |= _demanding_task(phrase)
+            continue
+        if not phrase:
             continue
         if len(parts) == 1 and (bare := re.fullmatch(_LEVEL + r"(?: please| lutfen)?", phrase)):
             if bare[1] != "max":  # A name alone is ambiguous.
@@ -226,9 +269,11 @@ def selection(prompt: str, *, leading: bool = False) -> tuple[str, bool]:
 
 def _inferred(sentences, leading, manage, continuing, writing):
     text = " ".join(sentences)
-    if len(text) < 80 and re.fullmatch(r"(?:(?:hi|hey|hello|merhaba|selam|gunaydin|iyi aksamlar|"
-                    r"nasilsin|thanks|tesekkurler|sag ol|tamam|tmm|ok|astra|codex) *)+", text):
+    if len(text) < 80 and re.fullmatch(r"(?:(?:hi|hey|hello|merhaba|selam|gunaydin|iyi aksamlar|peki|"
+                    r"nasilsin|thanks|thank you|tesekkurler|tesekkur (?:ederim|ediyorum)|sag ol|tamam|tmm|ok|astra|codex) *)+", text):
         return "low"
+    if _MAJOR.search(text):
+        return "xhigh"
     decision = _DECISION.search(text)
     design = _DESIGN.search(text)
     advice = _EVALUATION.search(text) or _ADVICE.search(text)
@@ -236,10 +281,10 @@ def _inferred(sentences, leading, manage, continuing, writing):
     # A request to write code still follows the writer's scale.
     if manage or design or decision:
         return "xhigh" if leading else "high"
-    if continuing or advice or _REVIEW.search(text):
+    if continuing or advice or _REVIEW.search(text) or _substantive(text):
         return "xhigh" if leading and not writing else "high"
     if _CRITICAL.search(text) or _DIFFICULT.search(text) or re.search(
-        r"\b(?:onemli (?:bir )?(?:is|gorev)|important (?:work|task)|migration|"
+        r"\b(?:onemli (?:bir )?(?:is|gorev|soru|konu)\w*|important (?:work|task|question|topic)|migration|"
         r"security|guvenlik|refactor\w*|debug\w*)\b", text
     ):
         return "high"

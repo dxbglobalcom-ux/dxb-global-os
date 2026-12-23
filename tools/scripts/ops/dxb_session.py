@@ -17,7 +17,7 @@ from dxb_continuity import Conflict, Registry, ROOT, identity
 from dxb_context_usage import thread_usage
 from dxb_project_memory import project_references
 from dxb_decisions import follow_up
-from dxb_effort import apply_turn, selection
+from dxb_effort import apply_turn, continuation, selection
 from dxb_recall import suggestions
 from dxb_roster import model_id
 from dxb_standby import fable_prompt, wake_standby
@@ -245,6 +245,27 @@ def _references(registry, owner, prompt):
     return "\n".join(filter(None, (primary, notes, history)))
 
 
+def _conversation_level(sid, prompt, leading):
+    """Carry a reasoning floor for a short follow-up. Store no prompt or decision."""
+    level, explicit = selection(prompt, leading=leading)
+    if prompt.lstrip().lower().startswith("warm_ping"):
+        return level, explicit
+    # identity() has checked the session UUID. An empty marker lasts only in the user runtime.
+    marker = RUNTIME / f"{sid}.effort-topic"
+    try:
+        if not explicit and level == "medium" and continuation(prompt):
+            if marker.exists() and 0 <= time.time() - marker.stat().st_mtime < 1800:
+                level = "high"
+        if not explicit and level in ("high", "xhigh", "max"):
+            RUNTIME.mkdir(mode=0o700, exist_ok=True)
+            marker.touch(mode=0o600)
+        else:
+            marker.unlink(missing_ok=True)
+    except OSError:
+        pass  # The current message still has its own independent selection.
+    return level, explicit
+
+
 def handle(client, data, registry):
     """Prepare context and the session eligible for a reminder, if any."""
     if (not isinstance(data, dict) or data.get("agent_id") or data.get("agent_type")
@@ -279,7 +300,7 @@ def handle(client, data, registry):
             offered = any(v["phase"] == "offered" for v in jobs)
         except REGISTRY_ERRORS:
             active, offered, unavailable = [], False, True
-        level, explicit = selection(prompt, leading=any(v["lane"] != "regular" for v in active))
+        level, explicit = _conversation_level(sid, prompt, any(v["lane"] != "regular" for v in active))
         applied = apply_turn(sid, data.get("turn_id"), level, cwd=data["cwd"], explicit=explicit)
         if applied is None:
             context = ["Selected effort persistent. No automatic change requested."]
@@ -291,6 +312,8 @@ def handle(client, data, registry):
             if (turn := turn_key(data)) and RUNTIME.is_dir():
                 (RUNTIME / f"{sid}.handover-stop").write_text(turn)
             return context[0], None
+        if not explicit and level in ("high", "xhigh", "max") and applied is not None:
+            context.append("Before advising, check the relevant source first. A level request is not proof of use.")
         if offered:
             context.append(FROZEN)
         if refs := _references(registry, owner, prompt):

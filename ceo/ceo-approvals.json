@@ -5331,5 +5331,13 @@
     "conditions": "The second answer directly followed the proposal to make the preview, yes/no and unchanged-text requirements permanent across platforms. Replaces the routine messaging exemption in H18. Other gates stay in place.",
     "source": "CEO conversation on the Kleinanzeigen RAM reply, 2026-12-23, immediately after the 13:31 message.",
     "where": "~/.codex/AGENTS.md, ~/.claude/CLAUDE.md, .claude/CLAUDE.md §2 and its generated mirror"
+  },
+  "effort-business-judgment-and-followups-2026-12-23": {
+    "date": "2026-12-23",
+    "what": "Use at least High from initial discussion for evaluation, advice, planning, architecture, design, system development, important questions and financial or revenue judgment. Consider uncertainty, consequences and prior context. Use XHigh for strategic or critical decisions and complex design. Preserve lighter effort for simple facts, arithmetic and ordinary chat.",
+    "verbatim": "Uygundur. Teşekkür ediyorum.",
+    "conditions": "The answer followed the proposed Astra selector and Claude guidance changes, including short follow-ups, no additional model and verification of actual effort. The explicit per-turn choice and Persistent handling remain intact.",
+    "source": "CEO conversation on effort for business decisions and short follow-ups, 2026-12-23. The proposal immediately preceding his reply sets the scope.",
+    "where": ".claude/skills/dxb-team3/effort.md, .claude/hooks/dxb-effort-warn.py, tools/scripts/ops/dxb_effort.py and dxb_session.py"
   }
 }

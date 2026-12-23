@@ -4,6 +4,33 @@ import dxb_effort as effort
 
 
 class ReviewCases:
+    def test_business_judgment_and_simple_facts(self):
+        for expected, cases in {
+            "high": ("Bu iş bize para kazandırır mı?", "Bu işe girmeye değer mi?",
+                     "Gelir ve para hakkında konuşalım.", "Sistem geliştirme hakkında konuşalım.",
+                     "Bu sistemi geliştirelim mi?", "Bu önemli bir soru.", "Bu iş kârlı mı?",
+                     "Ürün başına ne kadar kâr kalır?", "Bu işten zarar eder miyiz?",
+                     "Bu işi yaparsak ne kazanırız?", "Bu işin maliyeti ne olur?",
+                     "Aylık gelirimiz ne olur?", "Bu fırsat için sermaye ayıralım mı?",
+                     "Bu işe girsek tutar mı?", "Yatırımın geri dönüşü ne olur?",
+                     "Ne kadar sürede kendini amorti eder?", "Bu bizi zarara sokar mı?",
+                     "Bu işe girersek kârımız ne olur?", "Bu yatırım kendini kaç ayda çıkarır?",
+                     "Would this make us money?", "Will this be profitable?"),
+            "xhigh": ("Yeni bir şirket kuralım mı?", "Bu büyük yatırımı yapalım mı?",
+                      "Eğer bu sistemi geliştirirsek kritik kararımız ne olur?",
+                      "Bu şirketi satın alalım mı?", "Kritik gelir modelini değerlendir."),
+            "medium": ("Bu ürünün fiyatı nedir?", "Gelir tablosunu oku.",
+                       "Şirketin kurucusu kim?", "Şirket kuruldu mu?",
+                       "100 lira gelir, 60 lira gider, kaç lira kalır?",
+                       "Bu şirketin kuruluş tarihi nedir?", "Peki Amerika’da?", "How much does this cost?",
+                       "“Bu iş para kazandırır mı?” cümlesini çevir."),
+            "low": ("Tamam, teşekkür ederim.", "Teşekkür ediyorum."),
+        }.items():
+            for prompt in cases:
+                with self.subTest(prompt=prompt):
+                    self.assertEqual(expected, effort.choose(prompt))
+        self.assertIn(effort.choose("100 € eksi 60 € kaç eder?"), ("low", "medium"))
+
     def test_difficulty_belongs_to_the_requested_work(self):
         examples = {
             "high": ("Bu hafta zor geçti. Raporu nasıl hazırlayalım?",
