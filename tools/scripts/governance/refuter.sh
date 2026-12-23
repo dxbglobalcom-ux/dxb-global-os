@@ -212,7 +212,20 @@ read -r -a WAITS <<< "${DXB_REFUTER_RETRY_WAITS:-60 180 300}"
 WAITS=("${WAITS[@]:0:3}")
 ERRF=""; OUTF=""
 trap 'rm -f ${ERRF:+"$ERRF"} ${OUTF:+"$OUTF"}' EXIT
-ERRF="$(mktemp)"; OUTF="$(mktemp)"
+# Both captures hold the audit's words while it runs, and the sandbox can read /tmp. seats.mjs names a folder for them;
+# it is taken only when it is itself a --deny-read path, so no auditor of the same job reads another's capture.
+if [ -z "${DXB_REFUTER_CAPTURE_DIR+set}" ]; then
+  ERRF="$(mktemp)"; OUTF="$(mktemp)"
+else
+  DENIED=0
+  for d in "${DENY[@]}"; do if [ "$d" = "$DXB_REFUTER_CAPTURE_DIR" ]; then DENIED=1; fi; done
+  if [ "$DENIED" -ne 1 ]; then
+    echo "REFUTER_FAIL: DXB_REFUTER_CAPTURE_DIR must be exactly one of the --deny-read paths: '$DXB_REFUTER_CAPTURE_DIR'" >&2
+    exit 1
+  fi
+  ERRF="$(mktemp "$DXB_REFUTER_CAPTURE_DIR/refuter-err.XXXXXXXXXX")"
+  OUTF="$(mktemp "$DXB_REFUTER_CAPTURE_DIR/refuter-out.XXXXXXXXXX")"
+fi
 attempt=0
 while :; do
   printf '%s\t%s\ttry=%s\n' "$(date -Iseconds)" "$EFFORT" "$((attempt + 1))" >> "$LOG_DIR/audits.log"

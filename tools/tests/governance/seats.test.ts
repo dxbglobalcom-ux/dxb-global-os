@@ -1,65 +1,13 @@
 // THE ROSTER — one list says which model sits in which seat of dxb-team3, so that a new model is one changed
 // line (CEO 2026-12-21). Held here: the list is sound, writer and auditor come from different makers, the
 // door's pages name no model version of their own, the launchers read the list, and `apply` sets the hands.
-import { spawnSync } from "node:child_process";
+import { execFile } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
-import { afterAll, describe, expect, it } from "vitest";
-
-const ROOT = resolve(__dirname, "../../..");
-const DOOR = join(ROOT, ".claude/skills/dxb-team3");
-const TOOL = join(ROOT, "tools/scripts/governance/seats.mjs");
-const GOV = join(ROOT, "tools/scripts/governance");
-const CONTINUITY = join(ROOT, "tools/scripts/ops/dxb_continuity.py");
-const astra = { CODEX_THREAD_ID: randomUUID() };
-const fable = { CLAUDE_CODE_SESSION_ID: randomUUID() };
-const roster = JSON.parse(readFileSync(join(DOOR, "seats.json"), "utf8"));
-const seat = (name: string) => roster.seats.find((s: { seat: string }) => s.seat === name);
-const maker = (name: string) => roster.models[seat(name).model].maker;
-const tmp: string[] = [];
-afterAll(() => { for (const d of tmp) rmSync(d, { recursive: true, force: true }); });
-
-function bench(change?: (r: typeof roster) => void) {
-  const dir = mkdtempSync(join(tmpdir(), "seats"));
-  tmp.push(dir);
-  mkdirSync(join(dir, "agents"));
-  for (const s of roster.seats) if (s.agent)
-    writeFileSync(join(dir, "agents", `${s.agent}.md`), `---\nname: ${s.agent}\nmodel: old-model\neffort: low\ncolor: red\n---\n\nmodel: this line is prose\n`);
-  cpSync(join(GOV, "codex-refuter.config.toml"), join(dir, "refuter.toml"));
-  const own = structuredClone(roster);
-  change?.(own);
-  writeFileSync(join(dir, "seats.json"), JSON.stringify(own));
-  mkdirSync(join(dir, "codex"));
-  // stand-ins for the two launchers: they print what they were started with, no model is called
-  mkdirSync(join(dir, "launch"));
-  for (const f of ["refuter.sh", "fable-audit.sh"]) writeFileSync(join(dir, "launch", f), `echo ${f}\nprintf '%s\\n' "$@"\nexit "\${STUB_EXIT:-0}"\n`);
-  mkdirSync(join(dir, "job"));
-  writeFileSync(join(dir, "brief.md"), "Audit HEAD.");
-  // Keep the entire ownership lifecycle inside this bench, even from a signed-in terminal.
-  const env = { ...process.env, HOME: dir, PYTHONDONTWRITEBYTECODE: "1",
-    CODEX_THREAD_ID: undefined, CLAUDE_CODE_SESSION_ID: undefined,
-    DXB_SEATS_FILE: join(dir, "seats.json"), DXB_SEATS_AGENTS: join(dir, "agents"), DXB_SEATS_PROFILE: join(dir, "refuter.toml"),
-    DXB_SEATS_LAUNCHERS: join(dir, "launch"), CODEX_HOME: join(dir, "codex") };
-  const run = (cmd: string, args: string[] = [], more: Record<string, string> = {}) => spawnSync("node", [TOOL, cmd, ...args],
-    { encoding: "utf8", env: { ...env, ...more } });
-  const continuity = (who: Record<string, string>, ...args: string[]) => {
-    const p = spawnSync("python3", ["-B", CONTINUITY, ...args], { encoding: "utf8", env: { ...env, ...who } });
-    expect(p.status, p.stderr).toBe(0);
-    return p.stdout;
-  };
-  const audit = (name: string) => [name, join(dir, "job"), join(dir, "brief.md")];
-  /** What the seat's launcher was really started with. */
-  const opened = (name: string, ...flags: string[]) => {
-    const p = run("open", [...audit(name), ...flags]);
-    expect(p.status, p.stderr).toBe(0);
-    const report = join(dir, "job", "audits", `${name}.md`);
-    return (existsSync(report) ? readFileSync(report, "utf8") : p.stdout).trim().split("\n");
-  };
-  const agent = (n: string) => readFileSync(join(dir, "agents", `${n}.md`), "utf8");
-  return { dir, run, agent, opened, continuity, audit };
-}
+import { chmodSync, existsSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { promisify } from "node:util";
+import { describe, expect, it } from "vitest";
+import { DOOR, TOOL, astra, bench, fable, jobFolder, maker, roster, seat } from "./seats-fixture.js";
 
 describe("the roster of dxb-team3", () => {
   it("writer and auditor come from different makers, and so do the piece's code and its tests", () => {
@@ -107,14 +55,21 @@ describe("the roster of dxb-team3", () => {
     for (const s of roster.seats) {
       const other = Object.keys(roster.models).find((m) => m !== s.model && roster.models[m].maker === roster.models[s.model].maker && !(s.research && m !== "fable"))!;
       const level = s.effort === "max" ? "xhigh" : "max";
-      const t = bench((r) => { Object.assign(at(r, s.seat), { model: other, effort: level, critical_effort: undefined }); });
       if (["lead", "contract-reader", "test-author", "maker", "easy-maker", "auditor", "second-auditor", "third-auditor"].includes(s.seat)) {
-        expect(t.run("value", [s.seat]).status, s.seat).toBe(1);
-      } else if (s.agent) {
+        for (const [field, value] of [["model", other], ["effort", level]]) {
+          const t = bench((r) => { at(r, s.seat)[field] = value; });
+          const result = t.run("value", [s.seat]);
+          expect(result.status, s.seat).toBe(1);
+          expect(result.stderr).toContain(`${s.seat}: ${field} is ordered ${s[field]}`);
+        }
+        continue;
+      }
+      const t = bench((r) => { Object.assign(at(r, s.seat), { model: other, effort: level, critical_effort: undefined }); });
+      if (s.agent) {
         expect(t.run("apply").status, s.seat).toBe(0);
         expect(t.agent(s.agent)).toContain(`model: ${roster.models[other].id}\neffort: ${level}\n`);
       } else if (s.audit) {
-        const got = t.opened(s.seat);
+        const got = t.opened(s.seat, "--lead", "fable");
         expect(got, s.seat).toEqual(expect.arrayContaining([other, level]));
         expect(got[0]).toBe(roster.models[other].maker === "OpenAI" ? "refuter.sh" : "fable-audit.sh");
       } else expect(t.run("value", [s.seat]).stdout).toBe(`${roster.models[other].id} ${level}\n`);
@@ -123,15 +78,15 @@ describe("the roster of dxb-team3", () => {
 
   it("an auditor runs once and cannot read the others' reports", () => {
     const t = bench();
-    expect(t.opened("auditor", "--critical")).toContain("high");
-    const again = t.run("open", ["auditor", join(t.dir, "job"), join(t.dir, "brief.md")]);
+    expect(t.opened("auditor", "--lead", "fable", "--critical")).toContain("high");
+    const again = t.run("open", [...t.audit("auditor"), "--lead", "fable"]);
     expect(again.stderr).toContain("one pass only");
     const got = bench();
-    const args = got.opened("auditor");
+    const args = got.opened("auditor", "--lead", "fable");
     expect(args).toContain(at(roster, "auditor").effort);
     expect(args[args.indexOf("--deny-read") + 1]).toBe(join(got.dir, "job", "audits"));
     const failed = bench();
-    expect(failed.run("open", ["auditor", join(failed.dir, "job"), join(failed.dir, "brief.md")], { STUB_EXIT: "3" }).status).toBe(3);
+    expect(failed.run("open", [...failed.audit("auditor"), "--lead", "fable"], { STUB_EXIT: "3" }).status).toBe(3);
     expect(existsSync(join(failed.dir, "job/audits/auditor.md"))).toBe(false); // a failed run is no audit
   });
 
@@ -211,7 +166,7 @@ describe("DxB 3 assignments", () => {
 
   it.each(["high", "xhigh"])("opens all three blind auditors at %s", (level) => {
     const t = bench();
-    const flags = ["--critical", ...(level === "xhigh" ? ["--very-hard"] : [])];
+    const flags = ["--lead", "fable", "--critical", ...(level === "xhigh" ? ["--very-hard"] : [])];
     for (const [name, model] of [["auditor", "sol"], ["second-auditor", "astra"], ["third-auditor", "fable"]]) {
       const args = t.opened(name, ...flags);
       if (model === "fable") expect(args).toEqual(["fable-audit.sh", ...t.audit(name).slice(1), level, model, `audits/${name}`]);
@@ -220,13 +175,36 @@ describe("DxB 3 assignments", () => {
     }
   });
 
+  it("requires a selection to open even when the active owner is calling", () => {
+    const t = bench();
+    t.continuity(astra, "claim", "example", "--path", "fixture", "--next", "test seats");
+    const [job, brief] = jobFolder(t.dir, "example");
+    const result = t.run("open", ["auditor", job, brief], astra);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toMatch(/--lead|--job/);
+    expect(existsSync(join(job, "audits"))).toBe(false);
+  });
+
+  it("opens Astra high as the ordinary Opus fallback when Sol is unavailable", () => {
+    const args = bench().opened("second-auditor", "--lead", "fable");
+    expect(args.slice(0, 5)).toEqual(["refuter.sh", "--model", "astra", "--effort", "high"]);
+  });
+
+  it.each(["fable-limit", "claude-limit"])("raises the registered Astra lead to xhigh on %s", (lane) => {
+    const t = bench();
+    t.continuity(astra, "claim", "example", "--path", "fixture", "--lane", lane, "--next", "test seats");
+    expect(t.run("value", ["lead", "--job", "example"], astra).stdout).toBe(`${roster.models.astra.id} xhigh\n`);
+  });
+
   it("reads only the named job and requires one exact active session", () => {
     const t = bench();
     const flags = ["--job", "example"];
     t.continuity(astra, "claim", "example", "--path", "fixture", "--next", "test seats");
     const lead = (who: Record<string, string>, ...extra: string[]) => t.run("value", ["lead", ...flags, ...extra], who);
     expect(lead(astra).stdout).toBe(`${roster.models.astra.id} high\n`);
-    expect(lead(astra, "--lead", "astra").status).toBe(0);
+    const makerArgs = ["maker", "--critical", ...flags];
+    expect(t.run("value", makerArgs, astra).stdout).toBe(`${roster.models.opus.id} xhigh\n`);
+    expect(t.run("value", makerArgs, { CODEX_THREAD_ID: randomUUID() }).status).toBe(1);
     expect(lead(astra, "--lead", "fable").status).toBe(1);
     const wrong: Record<string, string>[] = [{}, fable, { CODEX_THREAD_ID: randomUUID() }, { ...astra, ...fable }];
     for (const who of wrong) expect(lead(who).status).toBe(1);
@@ -239,15 +217,16 @@ describe("DxB 3 assignments", () => {
     const flags = ["--job", "example"];
     t.continuity(astra, "claim", "example", "--path", "fixture", "--next", "test seats");
     t.continuity(fable, "ready", "example");
+    const [job, brief] = jobFolder(t.dir, "example");
     t.continuity(astra, "offer", "example", "--to", `fable/${fable.CLAUDE_CODE_SESSION_ID}`, "--checked");
     const offer = JSON.parse(t.continuity(astra, "status", "example"));
-    for (const who of [astra, fable]) expect(t.run("open", [...t.audit("auditor"), ...flags], who).status).toBe(1);
-    expect(existsSync(join(t.dir, "job/audits"))).toBe(false);
+    for (const who of [astra, fable]) expect(t.run("open", ["auditor", job, brief, ...flags], who).status).toBe(1);
+    expect(existsSync(join(job, "audits"))).toBe(false);
     t.continuity(fable, "accept", "example", "--checked", "--previous", offer.owner, "--revision", String(offer.revision), "--lane", "regular");
     expect(t.run("value", ["lead", ...flags], astra).status).toBe(1);
     expect(t.run("value", ["lead", ...flags], fable).stdout).toBe(`${roster.models.fable.id} high\n`);
-    expect(t.run("open", [...t.audit("contract-reader"), ...flags, "--critical"], fable).status).toBe(0);
-    expect(readFileSync(join(t.dir, "job/audits/contract-reader.md"), "utf8")).toContain("--model\nastra\n--effort\nxhigh");
+    expect(t.run("open", ["contract-reader", job, brief, ...flags, "--critical"], fable).status).toBe(0);
+    expect(readFileSync(join(job, "audits/contract-reader.md"), "utf8")).toContain("--model\nastra\n--effort\nxhigh");
     t.continuity(fable, "note", "example", "--done", "test evidence");
     t.continuity(fable, "close", "example", "--checked");
     expect(t.run("value", ["lead", ...flags], fable).status).toBe(1);
@@ -258,7 +237,7 @@ describe("DxB 3 assignments", () => {
       if (kind === "id") r.models.astra.id = r.models.sol.id;
       else r.seats.find((s: { seat: string }) => s.seat === "second-auditor").model = "sol";
     });
-    expect(t.run("open", [...t.audit("auditor"), "--critical"]).status).toBe(1);
+    expect(t.run("open", [...t.audit("auditor"), "--lead", "fable", "--critical"]).status).toBe(1);
     expect(existsSync(join(t.dir, "job/audits"))).toBe(false);
   });
 
@@ -272,4 +251,81 @@ describe("DxB 3 assignments", () => {
     expect(t.agent("helper-writer")).toContain("model: old-model");
     expect(existsSync(join(t.dir, "codex/refuter.config.toml"))).toBe(false);
   });
+});
+
+describe("job-bound audit isolation and recovery", () => {
+  it("rejects a job ID folder that links to a different job", () => {
+    const t = bench();
+    t.continuity(astra, "claim", "example", "--path", "fixture", "--next", "test seats");
+    const [other] = jobFolder(t.dir, "example-other");
+    const alias = join(t.dir, ".local/share/dxb/example");
+    symlinkSync(other, alias);
+    expect(t.run("open", ["auditor", alias, join(alias, "brief.md"), "--job", "example"], astra).status).toBe(1);
+    expect(existsSync(join(other, "audits"))).toBe(false);
+  });
+
+  it.each(["other folder", "other brief", "linked folder", "linked brief", "linked audits", "sibling brief", "nested job"])(
+    "checks the job's actual folder and brief before opening an audit: %s", (kind) => {
+      const t = bench();
+      t.continuity(astra, "claim", "example", "--path", "fixture", "--next", "test seats");
+      const [job, brief] = jobFolder(t.dir, "example", "review");
+      const [other, outside] = jobFolder(t.dir, "example-other");
+      const [, sibling] = jobFolder(t.dir, "example", "sibling");
+      const link = join(job, "link");
+      let args = [job, brief];
+      if (kind === "other folder") args = [other, outside];
+      if (kind === "other brief") args = [job, outside];
+      if (kind === "sibling brief") args = [job, sibling];
+      if (kind === "linked folder") {
+        symlinkSync(other, link);
+        args = [link, join(link, "brief.md")];
+      }
+      if (kind === "linked brief") {
+        symlinkSync(outside, link);
+        args = [job, link];
+      }
+      if (kind === "linked audits") symlinkSync(other, join(job, "audits"));
+      const result = t.run("open", ["auditor", ...args, "--job", "example"], astra);
+      expect(result.status, result.stderr).toBe(kind === "nested job" ? 0 : 1);
+      expect(existsSync(join(job, "audits/auditor.md"))).toBe(kind === "nested job");
+      expect(existsSync(join(other, "audits/auditor.md")) || existsSync(join(other, "auditor.md"))).toBe(false);
+    });
+
+  it.each(["contract-reader", "third-auditor"])("allows a failed Fable %s to retry exactly once successfully", (name) => {
+    const t = bench();
+    writeFileSync(join(t.dir, "launch/fable-audit.sh"), `
+      if [[ -n "$STUB_EXIT" ]]; then echo partial > "$1/$5.md"; exit "$STUB_EXIT"; fi
+      echo complete > "$1/$5.md"
+    `);
+    const args = [...t.audit(name), "--lead", "astra", "--critical"];
+    const report = join(t.dir, "job/audits", `${name}.md`);
+    expect(t.run("open", args, { STUB_EXIT: "3" }).status).toBe(3);
+    expect(existsSync(report)).toBe(false);
+    expect(readFileSync(`${report}.failed`, "utf8")).toBe("partial\n");
+    expect(t.run("open", args).status).toBe(0);
+    expect(t.run("open", args, { STUB_EXIT: "3" }).status).toBe(1);
+    expect(readFileSync(report, "utf8")).toBe("complete\n");
+  });
+
+  it("keeps simultaneous Sol and Astra captures inside the denied folder with separate outputs", async () => {
+    const t = bench();
+    const audits = join(t.dir, "job/audits");
+    writeFileSync(join(t.dir, "launch/refuter.sh"), `
+      echo "$2"
+      echo "$DXB_REFUTER_CAPTURE_DIR"
+      printf '%s\\n' "$@"
+      for i in {1..200}; do
+        [[ -s "$HOME/job/audits/auditor.md" && -s "$HOME/job/audits/second-auditor.md" ]] && exit 0
+        sleep 0.01
+      done
+      exit 4
+    `);
+    const seats = [["auditor", "sol"], ["second-auditor", "astra"]];
+    await Promise.all(seats.map(([name]) => promisify(execFile)("node", [TOOL, "open", ...t.audit(name), "--lead", "fable", "--critical"], { env: t.env })));
+    for (const [name, model] of seats) {
+      const lines = readFileSync(join(audits, `${name}.md`), "utf8").split("\n");
+      expect(lines.slice(0, 2)).toEqual([model, audits]);
+      expect(lines[lines.indexOf("--deny-read") + 1]).toBe(audits);
+    }
+  }, 10000);
 });

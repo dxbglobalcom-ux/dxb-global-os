@@ -7,16 +7,20 @@
 //   seats.mjs apply                                  set them, all or none
 //   seats.mjs value <seat> [options]                 "<model id> <level>", for a seat opened by hand
 //   seats.mjs open <seat> <job> <brief> [options]    run an audit seat; its report is <job>/audits/<seat>.md
-// The options hold for that one call and write nothing; without them the roster stands as written:
+// The options hold for that one call and write nothing; without them the roster stands as written. `open` needs --lead
+// (an unregistered job) or --job (a registered one):
 //   --lead astra|fable   the job's lead; the other one reads the contract
-//   --job <id>           the lead is the registered job's live owner, which must be this very session
+//   --job <id>           the lead is the registered job's live owner, which must be this very session; Astra leading on
+//                        a limit lane, in cover for another's spent quota, leads at xhigh; `open` then
+//                        takes only that job's own folder (~/.local/share/dxb/<id> or one under it) and a brief inside it
 //   --critical           a critical piece: the maker at xhigh
 //   --very-hard          with --critical: the three auditors at xhigh
 //   --astra-low          Astra's quota is low: Fable writes the tests
 import { spawnSync } from "node:child_process";
-import { closeSync, existsSync, mkdirSync, openSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { closeSync, existsSync, lstatSync, mkdirSync, openSync, readdirSync, readFileSync, realpathSync,
+  renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, isAbsolute, join } from "node:path";
+import { dirname, isAbsolute, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const env = process.env;
@@ -46,7 +50,9 @@ const ORDERED = {
 };
 const FAMILIES = { opus: "Anthropic", fable: "Anthropic", sonnet: "Anthropic", haiku: "Anthropic", astra: "OpenAI", sol: "OpenAI" }; // decides the launcher
 const LEADS = { astra: "CODEX_THREAD_ID", fable: "CLAUDE_CODE_SESSION_ID" }; // who may lead, and what names its session
+const LIMIT_LANES = ["fable-limit", "claude-limit"]; // a registered job's lane while Astra covers a spent quota
 const CONTINUITY = join(HERE, "../ops/dxb_continuity.py");
+const JOBS = join(homedir(), ".local/share/dxb"); // a registered job's folder is the one named by its id here
 const SWITCHES = ["--critical", "--very-hard", "--astra-low"], VALUED = ["--lead", "--job"];
 const OPTIONS = "[--lead astra|fable] [--job <id>] [--critical [--very-hard]] [--astra-low]";
 
@@ -78,6 +84,7 @@ function read() {
     if (models[by[a].model].maker === models[by[b].model].maker) refuse(`${a} and ${b} come from the same company`);
   };
   apart("maker", "auditor"); apart("maker", "test-author"); apart("lead", "contract-reader"); apart("auditor", "third-auditor");
+  apart("maker", "second-auditor"); // it audits the maker's work alone when the auditor cannot be reached
   if (by["research-writer"].model === by["research-checker"].model) refuse("research-writer and research-checker are the same model");
   const ids = Object.values(models).map((m) => m.id);
   if (new Set(ids).size !== ids.length) refuse("two models share one id"); // one could then audit its own work
@@ -103,7 +110,8 @@ function parse(args) {
   return { words, flags };
 }
 
-/** The lead who owns a registered job, asked live at every call; only the owning session itself gets an answer. */
+/** The lead who owns a registered job, and whether it covers a spent quota; asked live at every call, and only the
+ *  owning session itself gets an answer. */
 function ownerOf(id) {
   if (!/^[a-z0-9][a-z0-9.-]{0,47}$/.test(id)) refuse(`${JSON.stringify(id)} is not a job id`);
   const run = spawnSync("python3", ["-B", CONTINUITY, "status", id], { encoding: "utf8", timeout: 15_000 });
@@ -115,22 +123,24 @@ function ownerOf(id) {
   if (here.length !== 1) refuse(`job ${id}: exactly one of ${Object.values(LEADS).join(" and ")} must name this session`);
   const [client] = here;
   if (job.owner !== `${client}/${env[LEADS[client]]}`) refuse(`job ${id} is not owned by this session`);
-  return client;
+  return { client, covers: client === "astra" && LIMIT_LANES.includes(job.lane) };
 }
 
 function leadOf(flags, standing) {
   const asked = flags["--lead"], id = flags["--job"];
   if (asked !== undefined && !Object.hasOwn(LEADS, asked)) refuse(`--lead takes ${Object.keys(LEADS).join(" or ")}`);
-  if (id === undefined) return asked ?? standing;
+  if (id === undefined) return { client: asked ?? standing, covers: false };
   const owner = ownerOf(id);
-  if (asked && asked !== owner) refuse(`job ${id} is led by ${owner}, not ${asked}`);
+  if (asked && asked !== owner.client) refuse(`job ${id} is led by ${owner.client}, not ${asked}`);
   return owner;
 }
 
 /** The roster as one call's options make it; `show`, `value` and `open` all see this. */
 function resolve(flags) {
   const roster = read(), { lead, "contract-reader": reader, "test-author": tester } = roster.by;
-  if (leadOf(flags, lead.model) !== lead.model) [lead.model, reader.model] = [reader.model, lead.model];
+  const { client, covers } = leadOf(flags, lead.model);
+  if (client !== lead.model) [lead.model, reader.model] = [reader.model, lead.model];
+  if (covers) lead.effort = "xhigh";
   if (flags["--astra-low"]) tester.model = "fable"; // the one same-company exception, beside the Opus maker alone
   for (const [flag, field] of [["--critical", "critical_effort"], ["--very-hard", "very_hard_effort"]])
     if (flags[flag]) for (const s of roster.seats) {
@@ -181,23 +191,68 @@ function apply() {
   console.log("SEATS_OK — hands opened in a new session use it");
 }
 
+const real = (path) => { try { return realpathSync(path); } catch { return null; } };
+const entry = (path) => lstatSync(path, { throwIfNoEntry: false }); // the entry itself, a dangling link included
+const within = (path, root) => { // equal to it or under it
+  const way = relative(root, path);
+  return way !== ".." && !way.startsWith("../");
+};
+
+/** The real folder and brief of a --job call: both the job's own, with no link in its audits or blind. */
+function jobPaths(id, job, brief) {
+  const own = join(real(JOBS) ?? refuse(`job ${id}: ${JOBS} is missing`), id);
+  const folder = real(job), file = real(brief);
+  if (!folder || !within(folder, own) || !statSync(folder).isDirectory()) // an id that is itself a link fails here too
+    refuse(`job ${id}: ${job} is neither its folder ${own} nor one under it`);
+  if (!file || !within(file, folder) || !statSync(file).isFile()) refuse(`job ${id}: ${brief} is not a file inside ${folder}`);
+  for (const root of [join(folder, "audits"), join(folder, "blind")]) {
+    const at = entry(root);
+    if (!at) continue;
+    if (!at.isDirectory()) refuse(`job ${id}: ${root} is a link or a file, not a folder`);
+    const link = readdirSync(root, { recursive: true, withFileTypes: true }).find((e) => e.isSymbolicLink());
+    if (link) refuse(`job ${id}: ${root} holds a link, ${link.name}`);
+  }
+  return [folder, file];
+}
+
+/** One call at a time per seat and folder. The kernel holds the lock on our open file until this process ends, however it
+ *  ends; the empty file stays, since removing it would let two calls lock two different files. */
+function lock(path) {
+  const run = spawnSync("flock", ["-n", "3"], { stdio: ["ignore", "ignore", "inherit", openSync(path, "a")] });
+  if (run.status === 1) refuse(`another call is running this audit now: ${path} is locked`);
+  if (run.status !== 0) refuse(`${path} could not be locked: ${run.error?.message ?? `flock ended with ${run.status}`}`);
+}
+
 function open([name, job, brief, ...rest], flags) {
+  if (flags["--lead"] === undefined && flags["--job"] === undefined)
+    refuse("open needs the job's lead: --lead astra|fable for an unregistered job, --job <id> for a registered one");
   const { models, by } = resolve(flags), s = by[name];
   if (!s?.audit) refuse(`${name} is not opened here; the audit seats are ${Object.values(by).filter((x) => x.audit).map((x) => x.seat).join(", ")}`);
   if (!job || !isAbsolute(job) || !brief || !existsSync(brief) || rest.length)
     refuse(`usage: seats.mjs open <seat> <job folder, absolute> <brief file> ${OPTIONS}`);
+  if (flags["--job"] !== undefined) [job, brief] = jobPaths(flags["--job"], job, brief);
   const audits = join(job, "audits"), report = join(audits, `${name}.md`);
-  if (existsSync(report)) refuse(`already audited: ${report} exists — one pass only`);
+  const onePass = () => { if (entry(report)) refuse(`already audited: ${report} exists — one pass only`); };
+  onePass();
   mkdirSync(audits, { recursive: true });
+  lock(join(audits, `${name}.lock`));
+  onePass(); // a call that held the lock until now may have delivered; from here on the report is this call's own
   console.error(`SEAT ${name} model=${models[s.model].id} effort=${s.effort}`);
-  if (models[s.model].maker === "Anthropic") // its box holds HEAD and the job's blind view alone
-    return spawnSync("bash", [join(LAUNCH, "fable-audit.sh"), job, brief, s.effort, s.model, `audits/${name}`], { stdio: "inherit" }).status ?? 1;
+  if (models[s.model].maker === "Anthropic") { // its box holds HEAD and the job's blind view alone
+    const r = spawnSync("bash", [join(LAUNCH, "fable-audit.sh"), job, brief, s.effort, s.model, `audits/${name}`], { stdio: "inherit" });
+    if (r.status !== 0) {
+      if (entry(report)) renameSync(report, `${report}.failed`); // it may fail before it writes anything
+      console.error(`SEATS_FAIL: ${name} ended with ${r.status}`);
+    }
+    return r.status ?? 1;
+  }
   // blind: not the other auditors' reports, nor the sessions' transcripts, memory and scratchpads
   const deny = [audits, join(homedir(), ".claude/projects"), `/tmp/claude-${process.getuid()}`,
     join(CODEX, "sessions"), join(CODEX, "archived_sessions")].filter(existsSync);
   const out = openSync(report, "wx"), err = openSync(join(audits, `${name}.err`), "w");
   const r = spawnSync("bash", [join(LAUNCH, "refuter.sh"), "--model", s.model, "--effort", s.effort,
-    ...deny.flatMap((d) => ["--deny-read", d]), readFileSync(brief, "utf8")], { stdio: ["ignore", out, err] });
+    ...deny.flatMap((d) => ["--deny-read", d]), readFileSync(brief, "utf8")],
+  { stdio: ["ignore", out, err], env: { ...env, DXB_REFUTER_CAPTURE_DIR: audits } }); // its captures lie where no auditor reads
   closeSync(out); closeSync(err);
   if (r.status !== 0) { renameSync(report, `${report}.failed`); console.error(`SEATS_FAIL: ${name} ended with ${r.status} — see ${name}.err`); }
   return r.status ?? 1;
@@ -221,7 +276,7 @@ try {
     if (stale.length) process.exitCode = 1; else console.log("SEATS_OK");
   } else if (command === "apply") apply();
   else if (command === "value") {
-    if (words.length > 1) refuse(`usage: seats.mjs value <seat> ${OPTIONS}`);
+    if (words.length !== 1) refuse(`usage: seats.mjs value <seat> ${OPTIONS}`);
     const { models, by } = resolve(flags), s = by[words[0]] ?? refuse(`no seat "${words[0]}"`);
     console.log(`${models[s.model].id} ${s.effort}`);
   } else if (command === "open") process.exitCode = open(words, flags);

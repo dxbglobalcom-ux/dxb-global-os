@@ -12,7 +12,8 @@ separately. A quota observation or an available terminal never assigns a job.
   takes effect at acceptance or verified recovery. At that point read the current job roster with
   `node tools/scripts/governance/seats.mjs show --job ID` and check the new contract reader.
   Use the job selection on subsequent calls. Do not edit the shared roster to switch sessions.
-- **Capacity limits.** On an assigned quota takeover Astra manages at XHigh. Preserve the existing
+- **Capacity limits.** On an assigned quota takeover use the level returned by
+  `seats.mjs value lead --job ID` for the accepted lane. Preserve the existing
   maker, test and audit requirements. Continue independent work while required seats are unavailable.
   Keep any explicit different-provider foundation sign-off pending until it runs. The test-author
   choice in `hands.md` does not transfer the job.

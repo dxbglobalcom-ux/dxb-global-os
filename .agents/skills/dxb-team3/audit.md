@@ -13,7 +13,11 @@ alone (STATE, the board) is checked by the rulers on commit instead.
   one auditor. Both are handed the piece's own tests, the older tests the change reaches and the typecheck;
   the suite runs once a day (§5).
 - **Launch:** `node tools/scripts/governance/seats.mjs open <seat> <absolute folder> <brief file> --job ID`
-  (unregistered choice in §3). For ordinary production use `auditor`. For critical work start
+  (unregistered choice in §3). For a registered job use a review folder under
+  `~/.local/share/dxb/ID/` with the brief inside that folder and the safe logs in its `blind/`
+  subdirectory. Use a separate folder per plan, contract or implementation review. Keep real files
+  in those directories. The lead resolves the seats and launches all reviews. For ordinary production use
+  `auditor`. For critical work start
   `auditor`, `second-auditor` and `third-auditor` together, each with `--critical`.
   Sol, Astra and Fable independently review the entire piece at High. For a very hard critical piece
   add `--very-hard` to all three calls for XHigh. Each uses a fresh session even if its model led,
@@ -39,9 +43,10 @@ alone (STATE, the board) is checked by the rulers on commit instead.
 - **Dispute:** a hand runs the evidence the auditor gave — it fails → real, fixed; it holds → the finding drops
   and the report says why. A question no test can settle is the lead's, with its reason in the report.
 - **The auditor unavailable** (quota, error, timeout): keep each missing critical review open.
-  A second report from the same model cannot discharge it. For ordinary work the same brief
-  goes to a different-company stand-in, and the
-  report names it; on money, a database or security the lead waits
+  A second report from the same model cannot discharge it. For ordinary Opus work when Sol is
+  unavailable, use `open second-auditor` at High for a fresh Astra review. The Fable stand-in
+  is only for work written by an OpenAI model. Name any substitution in the report.
+  On money, a database or security the lead waits
   for the auditor's window and works on
   something else. No job closes unaudited; the auditor is never swapped silently
   <!-- CEO-OK: fallback-auditor-named-and-refuter-second-round-gone-2026-10-04 -->.

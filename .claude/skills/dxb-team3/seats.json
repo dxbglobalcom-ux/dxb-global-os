@@ -10,7 +10,7 @@
     "sol": { "name": "GPT-6.2 Sol", "id": "gpt-6.2-sol", "maker": "OpenAI" }
   },
   "seats": [
-    { "seat": "lead", "tr": "Baş mühendis", "model": "fable", "effort": "high", "note": "one per job, chosen with --lead or --job: architecture, plan, evaluation; its serious briefs and architecture at xhigh" },
+    { "seat": "lead", "tr": "Baş mühendis", "model": "fable", "effort": "high", "note": "one per job, chosen with --lead or --job: architecture, plan, evaluation; its serious briefs and architecture at xhigh; all of it at xhigh when Astra leads a registered job in cover for a spent Fable or Claude quota" },
     { "seat": "contract-reader", "tr": "Tarifin sınanması", "model": "astra", "effort": "xhigh", "audit": true, "note": "the lead who does not lead this job: the lead's plans, and a critical piece's contract before any test or code" },
     { "seat": "test-author", "tr": "Sınavların yazılması", "model": "astra", "effort": "high", "note": "before the code, from the contract alone; --astra-low changes the model for one call; an easy piece's tests are its maker's own" },
     { "seat": "maker", "tr": "Parçanın ustası", "model": "opus", "effort": "high", "critical_effort": "xhigh", "agent": "helper-writer", "note": "one per coupled piece: contract, making, fixes, with a free hand inside the scope on screens, 3D, animation and design; its file holds the ordinary level, a critical piece is opened at what `value maker --critical` prints; on trial against Astra on foundation piece 28" },
@@ -20,9 +20,9 @@
     { "seat": "gatherer", "tr": "Toplama", "model": "sonnet", "effort": "medium", "agent": "gatherer" },
     { "seat": "diagnostician", "tr": "Zor hata teşhisi", "model": "opus", "effort": "xhigh", "agent": "debugger" },
     { "seat": "auditor", "tr": "Denetim", "model": "sol", "effort": "high", "very_hard_effort": "xhigh", "audit": true, "note": "every job but an easy one; on a critical piece the three audit in parallel, each fresh and blind to the others" },
-    { "seat": "second-auditor", "tr": "Denetim (kritik işte)", "model": "astra", "effort": "high", "very_hard_effort": "xhigh", "audit": true, "note": "a critical piece only, beside the auditor" },
+    { "seat": "second-auditor", "tr": "Denetim (kritik işte)", "model": "astra", "effort": "high", "very_hard_effort": "xhigh", "audit": true, "note": "a critical piece, beside the auditor; also alone, at its ordinary level, on an Anthropic maker's piece when the auditor cannot be reached" },
     { "seat": "third-auditor", "tr": "Denetim (kritik işte)", "model": "fable", "effort": "high", "very_hard_effort": "xhigh", "audit": true, "note": "a critical piece only, a fresh session; also alone, in the auditor's place, when the auditor's own company wrote the piece" },
-    { "seat": "stand-in-auditor", "tr": "Yedek denetçi", "model": "fable", "effort": "high", "agent": "refuter", "note": "when the auditor cannot be reached" },
+    { "seat": "stand-in-auditor", "tr": "Yedek denetçi", "model": "fable", "effort": "high", "agent": "refuter", "note": "only for a piece an OpenAI model wrote, when its auditor cannot be reached; never for an Anthropic maker's piece, which goes to the second-auditor" },
     { "seat": "designer", "tr": "Tasarım, birinci göz", "model": "opus", "effort": "high", "note": "screens, pages, 3D: both draw apart from one brief, he sees both (dxb-surface). CEO-OK: designs-drawn-by-opus-and-astra-side-by-side-2026-12-21" },
     { "seat": "second-designer", "tr": "Tasarım, ikinci göz", "model": "astra", "effort": "high", "note": "beside the designer, never shown its drawing" },
     { "seat": "research-hunter", "tr": "Araştırma: kaynakları okuyan", "model": "sonnet", "effort": "medium", "research": true },

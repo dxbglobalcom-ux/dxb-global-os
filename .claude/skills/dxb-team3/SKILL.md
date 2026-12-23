@@ -135,7 +135,8 @@ planning, evaluation, assignments and final verification. For a registered job r
 `node tools/scripts/governance/seats.mjs show --job ID` as its current owner. Pass the same
 `--job ID` on every `value` and `open` call. See `hands.md` for weight and quota and
 `continuity.md` for a transfer. For an unregistered assignment use `--lead astra` or `--lead fable`.
-The flagless roster is the Claude launch default. A version upgrade changes the model in
+The flagless roster is the Claude launch default for lookup only. Opening a review requires
+an explicit selection. A version upgrade changes the model in
 `seats.json` once, followed by `seats.mjs apply`, the table and a commit <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 -->.
 
 **The order, by the piece's weight** <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 --> — this table is the one statement of it:

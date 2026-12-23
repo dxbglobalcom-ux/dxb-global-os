@@ -6,7 +6,7 @@
 // with a stand-in `codex` on PATH (it answers the inventory and echoes the prompt), so no model is
 // called and no quota is spent.
 import { spawnSync } from "node:child_process";
-import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -47,6 +47,12 @@ case " $* " in
                 n=$(cat "$CAPACITY_FAILS" 2>/dev/null || echo 0)
                 if [ "$n" -gt 0 ]; then echo $((n - 1)) > "$CAPACITY_FAILS"; printf 'ERROR: Selected model is at capacity. Please try a different model.\\ntokens used\\n87,812\\n' >&2; exit 1; fi
               fi
+              if [ -n "\${CHECK_STREAMS:-}" ]; then
+                files=("$DXB_REFUTER_CAPTURE_DIR"/*)
+                [ "\${#files[@]}" -eq 2 ] || exit 12
+                [ "$(dirname "$(readlink /proc/$$/fd/2)")" = "$DXB_REFUTER_CAPTURE_DIR" ] || exit 13
+                echo "BOTH_STREAMS_ISOLATED"
+              fi
               for a in "$@"; do case "$a" in model_reasoning_effort=*) echo "EFFORT_ARG $a";; model=*) echo "MODEL_ARG $a";; --json) echo "--json";; esac; echo "ARG $a" | head -1; done
               echo "PROMPT_BEGIN"; printf '%s\\n' "\${@: -1}"; echo "PROMPT_END" ;;
 esac
@@ -60,6 +66,16 @@ esac
       env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, CODEX_HOME: codexHome, HOME: home,
              DXB_REFUTER_RETRY_WAITS: "0 0 0", ...extra },
     });
+
+  it("keeps both temporary streams inside the denied review directory and cleans them up", () => {
+    const captures = join(box, "blind captures");
+    mkdirSync(captures);
+    const r = runWith({ DXB_REFUTER_CAPTURE_DIR: captures, CHECK_STREAMS: "1" },
+      "--deny-read", captures, "audit output isolation");
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.stdout).toContain("BOTH_STREAMS_ISOLATED");
+    expect(readdirSync(captures)).toEqual([]);
+  });
 
   it("launches at high when no --effort is given, sends the brief alone, and logs the launch", () => {
     const r = run("audit this claim");
