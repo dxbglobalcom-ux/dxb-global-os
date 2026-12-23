@@ -9,8 +9,8 @@ alone (STATE, the board) is checked by the rulers on commit instead.
 
 - **The pieces of a build, by weight** <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->: in a build cut
   into pieces the piece's weight decides, and the lead says it at the piece's contract. **Critical** (the table in `SKILL.md` §3;
-  a record only when it carries one of those <!-- CEO-OK: heavy-piece-is-money-gate-or-security-not-every-record-2026-12-14 -->): all three at once. **Any other piece** — its
-  one auditor. Both are handed the raw output of the piece's scope (§5).
+  a record only when it carries one of those <!-- CEO-OK: heavy-piece-is-money-gate-or-security-not-every-record-2026-12-14 -->): all three at once. **Ordinary** — one auditor.
+  **Easy** — the maker checks its own work. Give each independent reviewer the actual scope and its test output (§5).
 - **Launch:** `node tools/scripts/governance/seats.mjs open <seat> <absolute folder> <brief file> --job ID`
   (unregistered choice in §3). For a registered job use a review folder under
   `~/.local/share/dxb/ID/` with the brief inside that folder and the safe logs in its `blind/`
@@ -79,17 +79,22 @@ insufficient to judge a risk. Silence or a partial run cannot establish success.
   Missing tests, an empty filter, unexpected skips, timeouts or missing evidence cannot count as a pass.
 - **Before review** finish the selected checks and provide the output
   <!-- CEO-OK: dxb-team2-overall-look-fixes-2026-10-06 -->. Reproduce unexplained failures against the base.
-  Distinguish existing faults from regressions and report any unverified coverage. **After fixes** reassess the
-  actual diff, test each finding, repeat affected checks and widen immediately if the impact is unclear.
-  Retain earlier evidence only for unaffected behaviour. No second audit round.
+  Distinguish existing faults from regressions and report any unverified coverage. **Before a fix** the lead reassesses
+  the category and its reach. If the fix would cross into a higher category, stop at that boundary. Route
+  the new scope through §3 before implementation, including the Critical contract review before tests and
+  code, independent tests and three parallel blind reviews when it becomes Critical. Any expansion beyond
+  the assigned work still needs the CEO's decision. Keep one review pass for the original scope.
+  **After fixes** check the actual diff, test each finding, repeat affected checks and widen immediately if
+  the impact is unclear. Retain earlier evidence only for unaffected behaviour.
 - **Example.** For a dispatcher change run `pnpm tools:test tools/tests/governance/seats.test.ts`
   plus affected launchers, continuity, callers and mirror checks. Confirm the selected files and counts in the
   output. Do not select film tests solely because they share the repository.
-- **Nightly full run during active construction** <!-- CEO-OK: whole-foundation-run-once-a-day-at-night-not-after-every-piece-2026-12-17 -->.
-  At a stable commit with no half-built piece, the lead runs the full checks in the background once at night,
-  and again before stage close. Check the verdict before the next day's build. Resolve failures and incomplete
-  evidence. A bounded job need not wait for the nightly run. A pause in construction does not start a recurring
-  task or repeat a completed check on unchanged work.
+- **Full checks for new construction work** <!-- CEO-OK: whole-foundation-run-once-a-day-at-night-not-after-every-piece-2026-12-17 -->.
+  When a holding piece is complete or a substantial change affects the system, the lead groups work
+  since the last full check at a stable commit with no half-built piece. Run that batch once at night
+  during active construction. No new work, no nightly run. A paused build stays paused. There is no
+  standalone daily task. Keep the full check before stage close and the immediate escalation above.
+  Check the verdict before the next day's build. Resolve failures and incomplete evidence.
 - **Full coverage** includes `pnpm tools:test` for tools, `pnpm foundation:typecheck` and
   `pnpm foundation:verify --all --rev <commit>` for all locked pieces on a clean copy. Name and test the same
   revision. Keep the bench reservation and the lead's background script with `oom_score_adj` set to 100.

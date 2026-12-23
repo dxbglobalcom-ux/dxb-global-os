@@ -27,3 +27,7 @@ The final focused run passed 68/68 tests. A follow-up TypeScript command used th
 The first tools run was serial. For the post-fix run at 0b6340731, four independent pnpm tools:test invocations used explicit file lists (batch0.txt through batch3.txt), each still serial internally. after-all.log verifies exact coverage of all 74 test files once in 159.45 seconds. The groups reported 208/209, 62/62, 265/265 and 693/693. The sole mismatch was the same pre-existing B43 assertion. The earlier run took 552.87 seconds. The second run included 16 additional cases, a changed revision and potentially warm caches. The difference is an observation, not an isolated benchmark or a speed guarantee. No persistent setting changed.
 
 The existing distinction between per-piece checks and the nightly foundation run is in [BUILD §3 choice 12](../../jobs/20261117-temel/stage-1/BUILD.md) and [audit §5](../../../.claude/skills/dxb-team3/audit.md). No change to that schedule or to ordinary job test policy was commissioned.
+
+## Follow-up on test selection
+
+The later request changed the shared selection procedure in both clients. [Review and evidence](../../jobs/20261223-dxb3/Test-scope.md). No foundation piece was started. The standalone schedule is paused.
