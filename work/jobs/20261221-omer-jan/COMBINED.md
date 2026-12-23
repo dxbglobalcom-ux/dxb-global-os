@@ -6,6 +6,9 @@
 > No single platform is a condition, TikTok neither: every good is prepared once and pressed to every place (23:41 UTC). Jev is part of the build, not a later trial.
 > The first drawing of the system was refused as childish (23 Dec, 00:23 UTC); this job's pages use real goods and real numbers.
 > Film and carousel are made together for every good from the first day, in equal weight; the sale decides which gets more (23 Dec, 00:20 UTC). Films are built from pieces once made and joined by script.
+> **His word, 23 Dec, about 00:57 UTC (transcript 267d60ab), first in the finding of goods:** goods whose ads have already proven themselves · above all what is hyped in America and in Europe not yet on sale, sold little or without hype: that is brought to
+> Europe · the same matching between every two countries (`places/R`) · supply is not China alone: America to Europe and European stock are weighed too. "EUR 12 left per order" was the lead's figure and is no gate: goods are ranked by what they can leave in a month.
+> From Q2 and Q3 (million earners): few goods in many own variants · landed cost at most a fifth of the price · single parcels test, stock near the buyer carries · 36 different pieces per good · on commission only goods whose seller advertises.
 > Jev runs since 23 Dec: 9,883 goods in 3.5 minutes for $0.14; product kind right 98 times in 100 against a known key; weak at judging whether a picture sells. 783 goods stand after it.
 > First sum for the floor, a target and not a forecast: own shop 5 orders a day at €25 · market places 3 at €18 · commission 10 at €3.50 = €6,420 a month before tax and fixed costs. Five shop orders need 62,500–100,000
 > views a day at 0.08–0.05 orders per 1,000; honigfinds sells about 1 per 1,000 where the buy button stands in the film (TokConnect's units over our count of views; an estimate).
