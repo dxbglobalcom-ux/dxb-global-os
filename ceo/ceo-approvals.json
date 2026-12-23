@@ -5339,5 +5339,13 @@
     "conditions": "The answer followed the proposed Astra selector and Claude guidance changes, including short follow-ups, no additional model and verification of actual effort. The explicit per-turn choice and Persistent handling remain intact.",
     "source": "CEO conversation on effort for business decisions and short follow-ups, 2026-12-23. The proposal immediately preceding his reply sets the scope.",
     "where": ".claude/skills/dxb-team3/effort.md, .claude/hooks/dxb-effort-warn.py, tools/scripts/ops/dxb_effort.py and dxb_session.py"
+  },
+  "interruptible-voice-plan-and-fish-trial-account-2026-12-24": {
+    "date": "2026-12-24",
+    "what": "The plan for the holding's own interruptible voice conversation, built on Fish Audio Live 3's design as read with REA, starts: its first step is the measurement of the pieces on the workstation's card. A Fish Audio account on its free trial is opened for the side-by-side measurement and the signed-in capture.",
+    "verbatim": "Önerilerini kabul ediyorum.",
+    "conditions": "His answer to the two recommendations put to him the same night, each asked for his yes: start the plan, whose first step is measurement only with no money out; open a free trial account, which asks for no card. The account is an identity step: it is brought to his click. A second card, a rented card, a paid plan or a paid service stays at his gate. In the same message he said the video he had seen was another one, a Nate Herk video about Fish Audio; it was found (the short of 2026-12-21) and shows the same product.",
+    "session": "Fable 5.2 session 7da68450, first-hand, 2026-12-24.",
+    "where": "work/jobs/20261223-sesli-konusma/PLAN.md · board/00-BOARD-OPEN-WORK.md B12"
   }
 }
