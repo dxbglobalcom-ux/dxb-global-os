@@ -2,12 +2,12 @@
 import * as THREE from './lib/three.module.js';
 import { clamp, mix, now, rad, soft, turn } from './now.js';
 
-export const TREES = [[-49, 7.5, 20, .63], [97.5, 7.45, 140, .7], [-81.5, 7.45, 255, .7]]; // where it is, how far, its turn, its size
+export const TREES = [[-50.5, 7.4, 20, .63], [97.5, 7.45, 140, .7], [-81.5, 7.45, 255, .7]]; // where it is, how far, its turn, its size
 export const me = { x: 0, z: 0, y: 1.65, toX: 0, toZ: 0, toY: 1.65, yaw: 0, toYaw: 0, pitch: .035, toPitch: .035, spin: 0, scripted: null };
 export const ahead = new THREE.Vector3(), near = () => clamp((Math.hypot(me.x, me.z) - 4) / 3.2);
 export const atGlass = () => Math.hypot(me.toX, me.toZ) > 4.5 && !now.seated;
 // What he cannot walk through: the desk, the sofa, the trees, the two chairs.
-const BLOCKS = [[0, 6.6, 2.15], [5.0, 2.9, 2.75], ...TREES.map(([az, r]) => [Math.sin(az * rad) * r, -Math.cos(az * rad) * r, 1.15]), [-5.9, 3.3, 1.75]];
+const BLOCKS = [[0, 6.6, 2.15], [4.84, 3.1, 2.75], ...TREES.map(([az, r]) => [Math.sin(az * rad) * r, -Math.cos(az * rad) * r, 1.15]), [-5.9, 3.3, 1.75]];
 
 let onWalk = () => {}; export const whenWalking = (f) => { onWalk = f; };
 function step(dx, dz) {
@@ -18,11 +18,12 @@ function step(dx, dz) {
 export const walk = (m) => step(Math.sin(me.toYaw) * m, -Math.cos(me.toYaw) * m);
 export const rise = () => { now.seated = false; me.toY = 1.65; }, home = () => { rise(); me.toX = me.toZ = 0; onWalk(); };
 export const face = (az, pitch = .035) => { me.spin = 0; me.toYaw += turn(az * rad - me.toYaw); me.toPitch = pitch; };
+const PANES = [0, 26.8, 49.6, 67.6, 85.6, 104.6, 122.6, 140.6].flatMap((a) => [a, -a]); // the middle of every pane: at the glass no bar and no column stands before him
 export function toGlass() {
-  let az = (Math.round((me.toYaw / rad - 20) / 20) * 20 + 20) * rad; if (Math.abs(turn(az - Math.PI)) < 30 * rad) az = me.toYaw = 128 * rad * Math.sign(turn(az));
+  const [az] = PANES.map((a) => a * rad).sort((a, b) => Math.abs(turn(me.toYaw - a)) - Math.abs(turn(me.toYaw - b))); me.toYaw += turn(az - me.toYaw);
   home(); me.toX = Math.sin(az) * 7.3; me.toZ = -Math.cos(az) * 7.3; me.toPitch = -.02; step(0, 0);
 }
-export const DESK_LOOK = -.24;
+export const DESK_LOOK = -.205;
 export function sit() { now.seated = true; me.toX = 0; me.toZ = 6.62; me.toY = 1.22; face(0, DESK_LOOK); }
 
 /** The camera of this moment: his eyes, with a breath in them. */
@@ -36,12 +37,12 @@ export function aim(cam, dt) {
   ahead.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch)); cam.up.set(0, 1, 0); cam.lookAt(cam.position.clone().add(ahead)); cam.updateMatrixWorld();
 }
 
-/** He gets up from his desk and walks into the middle of his office; any touch of his hand ends it. */
+/** He comes in: already walking when the picture opens, slower and slower until he stands in the middle; any touch of his hand ends it. */
 export function comeIn() {
-  const from = { z: 6.55, y: 1.2 }; let s0 = null;
+  const from = 3.9; let s0 = null; me.z = me.toZ = from;
   me.scripted = () => {
-    s0 ??= now.T; const x = clamp((now.T - s0 - .9) / 5.2), e = soft(x); me.x = 0; me.z = from.z * (1 - e); me.y = mix(from.y, 1.65, soft(clamp(x * 1.9)));
-    me.yaw = me.toYaw = Math.sin(e * Math.PI) * -.05; me.pitch = me.toPitch = mix(-.06, .035, e); if (x > .55) now.started = true; if (x >= 1) me.scripted = null;
+    s0 ??= now.T; const x = clamp((now.T - s0) / 5.4), e = 1 - (1 - x) ** 2.7; me.x = me.toX = Math.sin(e * Math.PI) * -.16; me.z = me.toZ = from * (1 - e); me.y = 1.65;
+    me.yaw = me.toYaw = (1 - e) * -.085; me.pitch = me.toPitch = mix(.052, .035, e); if (now.T - s0 > 1.9) now.started = true; if (x >= 1) me.scripted = null;
   };
-  for (const n of ['pointerdown', 'wheel', 'keydown']) addEventListener(n, () => { now.started = true; me.scripted = null; }, { once: true });
+  for (const n of ['pointerdown', 'wheel', 'keydown']) addEventListener(n, () => { now.started = true; if (me.scripted) { me.scripted = null; me.toX = me.toZ = 0; } }, { once: true });
 }

@@ -5,13 +5,13 @@ import { clamp, now, rad, turn } from './now.js';
 import { TEXT, shortDate, size } from './strings.mjs';
 
 export const cards = [];
-/** The directions of the room, in degrees (nearer than 66, the first two would run into the day's own cards), and the kinds of job that hang there; `page`: which three are shown. */
+/** The directions of the room, in degrees, each in the middle of its bay between two columns (`COLUMNS` in looks/ofis3d/src/room.py), and the kinds of job that hang there; `page`: which three are shown. */
 export const STATIONS = {
-  bugun: { az: 0 }, bitti: { az: 0 }, gelir: { az: 66, kinds: ['gelir'] }, studyo: { az: 120, kinds: ['studyo'] }, linkler: { az: -66, kinds: ['linkler'] },
-  temel: { az: -120, kinds: ['temel', 'duzen', 'bilgisayar', 'diger'] }, masa: { az: 180 },
+  bugun: { az: 0 }, bitti: { az: 0 }, gelir: { az: 67.6, kinds: ['gelir'] }, studyo: { az: 122.6, kinds: ['studyo'] }, linkler: { az: -67.6, kinds: ['linkler'] },
+  temel: { az: -122.6, kinds: ['temel', 'duzen', 'bilgisayar', 'diger'] }, masa: { az: 180 },
 };
 Object.values(STATIONS).forEach((s) => { s.page = 0; });
-const SPREAD = [[0], [-9.7, 9.7], [-18.5, 0, 18.5]], FRONT = [[0], [0, 28.3], [0, -28.3, 28.3]], ON_DESK = 8;
+const SPREAD = [[0], [-9.5, 9.5], [-17.8, 0, 17.8]], FRONT = [[0], [0, 28.3], [0, -28.3, 28.3]], ON_DESK = 8;
 const FILE_ICON = {
   program: 'M4 5h16v14H4zM4 9h16M10.5 11.5v5l4-2.5z', page: 'M4 5h16v14H4zM4 9h16M7 12.5h6M7 15.5h10', film: 'M3.5 6h17v12h-17zM10 9.2v5.6l4.8-2.8z',
   document: 'M6 3.5h8l4 4v13H6zM14 3.5v4h4M9 12h6M9 15.5h6', picture: 'M4 5h16v14H4zM4 16l4.5-4.5 4 4 2.5-2.5 5 5M15.5 9h.01',

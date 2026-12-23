@@ -1,7 +1,7 @@
 # Bakes the light on one group of the room and writes its shape for the page.  bake.py -- <group> <texture side> <samples>
-import sys, json, time; sys.path.insert(0, '/home/dxb/.local/share/dxb/ofis/src')
+import os, sys, json, time; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy, room, kit, numpy as np
-group, side, samples = (sys.argv[sys.argv.index('--') + 1:] + ['0', '0'])[:3]; side, samples = int(side), int(samples); OUT = room.C + 'out/'
+group, side, samples = (sys.argv[sys.argv.index('--') + 1:] + ['0', '0'])[:3]; side, samples = int(side), int(samples); OUT = room.OUT; os.makedirs(OUT, exist_ok=True)
 T0 = time.time(); room.build(); kit.setup_render(64, 64, 30, samples=samples or 1); s = bpy.context.scene; s.cycles.max_bounces = 8; s.cycles.use_denoising = False; s.cycles.sample_clamp_indirect = 4
 obs = room.GROUPS[group]
 if group == 'tree': o = obs[0]

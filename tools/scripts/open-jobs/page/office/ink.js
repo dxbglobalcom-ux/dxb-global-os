@@ -5,18 +5,23 @@ import { TEXT } from './strings.mjs';
 const TITLE = (px) => `400 ${px}px N`, WORDS = (px, weight = 400) => `${weight} ${px}px S`;
 const SMALLER = .94;
 
-/** The text in lines no wider than `width`, broken at a space, or after a dash or an underscore of a file's name. */
+/** The text in lines no wider than `width`, broken at a space, or after a dash or an underscore of a file's name; a number stays with its word, and no line begins with a dash. */
 function wrap(x, text, width) {
   const out = []; let line = '';
-  const whole = String(text).split(/(?<=[\s\-_])/), pieces = whole.flatMap((p) => (p.length > 24 && x.measureText(p).width > width ? p.match(/.{1,12}/gsu) : [p])); // an endless word is broken too
+  const whole = String(text).replace(/(\d) (?=\p{L})/gu, '$1\u00a0').replace(/ ([-–—·]) /g, '\u00a0$1 ').split(/(?<=[ \n\t\-_])/), pieces = whole.flatMap((p) => (p.length > 24 && x.measureText(p).width > width ? p.match(/.{1,12}/gsu) : [p])); // an endless word is broken too
   for (const piece of pieces) { if (line && x.measureText((line + piece).trimEnd()).width > width) { out.push(line.trimEnd()); line = piece; } else line += piece; }
   return [...out, line.trimEnd()].filter(Boolean);
+}
+/** Two or three lines are made of nearly the same length, so that no single word is left alone below; a name is broken late, so that its first words stay together. */
+function even(x, text, width, isName) {
+  const lines = wrap(x, text, width), long = (l) => x.measureText(l).width; if (lines.length < 2 || lines.length > 3 || (isName && long(lines.at(-1)) > .3 * Math.max(...lines.map(long)))) return lines; let best = lines;
+  for (let w = width * .96; w > width * .5; w *= .96) { const l = wrap(x, text, w); if (l.length > lines.length || !fits(x, l, w)) break; best = l; } return best;
 }
 const fits = (x, lines, width) => lines.every((l) => x.measureText(l).width <= width);
 
 /** The words set in a font, in lines; `space` is the room between letters, in parts of the size. */
 function set(x, words, font, colour, step, width, space = 0) {
-  x.font = font; x.letterSpacing = `${space}px`; const lines = words ? wrap(x, words, width) : [];
+  x.font = font; x.letterSpacing = `${space}px`; const lines = words ? even(x, words, width, font.endsWith('N')) : [];
   return { lines, step, fit: fits(x, lines, width), high: lines.length * step, write(left, y) { x.font = font; x.letterSpacing = `${space}px`; x.fillStyle = colour; for (const l of lines) { x.fillText(l, left, y); y += step; } x.letterSpacing = '0px'; return y; } };
 }
 function sign(x, kind, left, top, size, colour = '#ffffffe6', icon = kind.icon) {
@@ -31,12 +36,12 @@ export function writeResting(x, { job, kind, order, big }) {
   const { width: W, height: H } = x.canvas, u = W / (big ? 900 : 620), m = 56 * u, room = W - 2 * m, s = (big ? 28 : 25) * u; shadow(x, u);
   sign(x, kind, m, m - 2 * u, s * 1.35);
   head(x, job.live === 'working' ? TEXT.office.working : order ? TEXT.office.nth(order) : kind.name, m + s * 1.95, m + s, s, room - s * 1.95);
-  let name, under; const lift = (big ? 26 : 18) * u;
+  let name, under; const lift = (big ? 34 : 27) * u;
   for (let k = 1; ; k *= SMALLER) {
     const px = (big ? 84 : 66) * u * k, small = (big ? 35 : 31) * u * Math.max(k, .74);
     name = set(x, job.n, TITLE(px), '#fff', px * 1.08, room, -.02 * px); under = set(x, job.x, WORDS(small), '#fffffff2', small * 1.3, room - 20 * u); name.size = px;
     const top = H - m - under.high - lift - (name.lines.length - 1) * name.step - px * .8;
-    if ((name.fit && under.fit && name.lines.length <= 2 && under.lines.length <= 3 && top > m + s + 16 * u) || k < .4) break;
+    if ((name.fit && under.fit && name.lines.length <= (k < .88 ? 3 : 2) && under.lines.length <= 3 && top > m + s + 16 * u) || k < .4) break;
   }
   name.write(m - 3 * u, H - m - under.high - lift - (name.lines.length - 1) * name.step + 8 * u);
   under.write(m, H - m - (under.lines.length - 1) * under.step);

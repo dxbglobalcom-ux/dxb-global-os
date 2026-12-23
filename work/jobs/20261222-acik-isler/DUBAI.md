@@ -79,3 +79,6 @@ He opened it on his own screen, thanked for it, and said the next session goes o
 - **A change of style is drawn first** and he chooses (`dxb-surface`); a small addition or removal is simply made and shown. A code file stays under 20 KB (the commit gate).
 - Left from the second eye, small: wavy lines on the desk's ribbed front, the flat lamp, dark flat cushions, today's side cards before the columns.
 - `kare/` holds photographs with the names on his Desktop: never committed, the repository is public.
+
+## 23 December, night: lifted in the same style
+Arrival with the lamps coming on, open glass before him, cards no longer before columns, files in brass rails on the desk, new cloth and stone, a living city. "Left from the second eye" above is done. Where cards hang has three places that follow each other ([NOTLAR.md](looks/ofis3d/NOTLAR.md), 23 December). Six pairs before and after: `~/.local/share/dxb/ofis-iyi/once-sonra/`; yesterday's page: `~/.local/share/dxb/ofis-iyi/onceki/`. ⚠ UNVERIFIED, his own eye: the look in his own window. Two proposals wait for his word: the real hour outside; a thread of light from a job being worked on to his desk.

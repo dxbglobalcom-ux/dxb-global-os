@@ -19,8 +19,8 @@ const pane = (() => {
   const s = new THREE.Shape(), [w, h] = H0; s.moveTo(-w + R, -h); s.lineTo(w - R, -h); s.absarc(w - R, -h + R, R, -Math.PI / 2, 0); s.lineTo(w, h - R); s.absarc(w - R, h - R, R, 0, Math.PI / 2); s.lineTo(-w + R, h); s.absarc(-w + R, h - R, R, Math.PI / 2, Math.PI); s.lineTo(-w, -h + R); s.absarc(-w + R, -h + R, R, Math.PI, Math.PI * 1.5);
   const g = new THREE.ExtrudeGeometry(s, { depth: .034, bevelEnabled: true, bevelThickness: .020, bevelSize: .024, bevelOffset: -.024, bevelSegments: 6, curveSegments: 14 }); g.translate(0, 0, -.017); g.computeBoundingSphere(); g.boundingSphere.radius = 3; return g;
 })();
-const VERT = `varying vec3 lp,wp,ln;uniform vec2 half_;uniform float k_;void main(){vec3 p=position;p.xy=sign(p.xy)*(max(abs(p.xy)-vec2(1.,.6),-vec2(9.))+half_/k_);p*=k_;lp=p;ln=normal;vec4 w=modelMatrix*vec4(p,1.);wp=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
-const FRAG = `precision highp float;varying vec3 lp,wp,ln;${NOISE}${BOX}${SEEN}
+const VERT = `varying vec3 lp,wp;uniform vec2 half_;uniform float k_;void main(){vec3 p=position;p.xy=sign(p.xy)*(max(abs(p.xy)-vec2(1.,.6),-vec2(9.))+half_/k_);p*=k_;lp=p;vec4 w=modelMatrix*vec4(p,1.);wp=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
+const FRAG = `precision highp float;varying vec3 lp,wp;${NOISE}${BOX}${SEEN}
 uniform sampler2D ink,back,depthMap;uniform mat4 modelMatrix;uniform vec2 half_,mouse,res;uniform vec3 deep,light;uniform float t,seed,show,wake,hot,open_,dim,blur,mirrorPass,clear_,k_,gone;
 float zOf(float d){float n=.04,f=1500.;return n*f/(f-d*(f-n));}
 float veil(vec2 q,float ph){ // folds of lit silk: a bright crest, light falling away above it, fine threads along it
@@ -33,15 +33,15 @@ float veil(vec2 q,float ph){ // folds of lit silk: a bright crest, light falling
 void main(){
  float sc=gl_FragCoord.z;vec2 suv=gl_FragCoord.xy/res;float mine=zOf(sc);
  if(mirrorPass<.5){float wall=zOf(texture2D(depthMap,suv).r);if(wall<mine-.01&&open_<.35)discard;}
- vec3 V=normalize(cameraPosition-wp),N=normalize(mat3(modelMatrix)*ln);if(dot(N,V)<0.)N=-N;
- vec2 p=lp.xy;float r=${R}*k_,d=box(p,half_,r);bool face=ln.z>.5;
+ vec2 p=lp.xy;float r=${R}*k_,d=box(p,half_,r);vec2 e=vec2(.004,0.),nn=normalize(vec2(box(p+e.xy,half_,r)-box(p-e.xy,half_,r),box(p+e.yx,half_,r)-box(p-e.yx,half_,r))+1e-6);
+ float o=clamp(d/(.024*k_)+1.,0.,1.),nz=sqrt(max(1.-o*o,0.)),side_=lp.z<0.?-1.:1.;bool face=side_*nz>.5; // the edge is a quarter of a circle, read from how near the rim is
+ vec3 V=normalize(cameraPosition-wp),N=normalize(mat3(modelMatrix)*vec3(nn*o,side_*nz));if(dot(N,V)<0.)N=-N;
  float bevel=smoothstep(-.030*k_,-.004*k_,d),lip=smoothstep(-.10*k_,-.02*k_,d);
- vec2 e=vec2(.004,0.);vec2 nn=normalize(vec2(box(p+e.xy,half_,r)-box(p-e.xy,half_,r),box(p+e.yx,half_,r)-box(p-e.yx,half_,r))+1e-6);
  vec3 T=normalize(mat3(modelMatrix)*vec3(nn,0.)),B=normalize(N+T*lip*lip*.55);
  vec3 c;float frost=mix(0.,1.,blur);
  if(mirrorPass<.5){vec3 vn_=(viewMatrix*vec4(B-V*dot(B,V)*.0,0.)).xyz;vec2 off=(viewMatrix*vec4(T,0.)).xy*lip*lip*.055+vn_.xy*.004;float lod=mix(mix(2.6,3.4,open_)*(1.-clear_),5.2,frost)*(1.-bevel*.8);
   c=vec3(textureLod(back,suv-off,lod).r,textureLod(back,suv-off*1.07,lod).g,textureLod(back,suv-off*1.14,lod).b);}
- else c=seenAt(inroom(wp,-V),3.)*.8;
+ else c=seenAt(wp,-V,3.)*.8;
  vec3 lv=vec3(dot(V,normalize(modelMatrix[0].xyz)),dot(V,normalize(modelMatrix[1].xyz)),max(dot(V,normalize(modelMatrix[2].xyz)),.25));
  vec2 q0=p/half_,q1=(p-lv.xy/lv.z*.05)/half_,q2=(p-lv.xy/lv.z*.16)/half_;
  float read=smoothstep(1.25,-.35,q0.x*.75-q0.y*.55+.1),a1=veil(q1,seed),a2=veil(q2*vec2(.9,.86)+vec2(.1,.06),seed*1.7+2.);
@@ -54,10 +54,10 @@ void main(){
  // the rim: two bright lines with colour between them, brighter above, and the room itself in the bevel
  float up=.5+.5*dot(nn,normalize(vec2(-.35,1.))),fw=fwidth(d)*.8,w1=max(.0042*k_,fw),w2=max(.0050*k_,fw),l1=exp(-pow((d+.006*k_)/w1,2.))*.0042*k_/w1,l2=exp(-pow((d+.040*k_)/w2,2.))*.0050*k_/w2; // a line thinner than a point of the screen is spread, or it breaks into dashes
 
- vec3 rl=inroom(wp,reflect(-V,B));vec3 E=min(seenAt(rl,mix(6.5,1.,smoothstep(0.,.5,lip))),vec3(6.));float F=.04+.96*pow(1.-clamp(dot(V,B),0.,1.),5.);
+ vec3 rv=reflect(-V,B);vec3 E=min(seenAt(wp,rv,max(mix(6.5,1.6,smoothstep(0.,.5,lip)),log2(length(fwidth(rv))*326.+1.))),vec3(6.));float F=.04+.96*pow(1.-clamp(dot(V,B),0.,1.),5.);
  c+=E*(F+lip*lip*.42);c+=(mix(light,vec3(1.,.97,.92),.45)*(l1*(.34+.95*up)+l2*(.05+.16*up)))*(1.+.8*hot+lamp*3.);c+=light*lip*lip*(.13+.3*hot);
- if(abs(ln.z)<.5){c+=light*.26+mix(light,vec3(1.),.4)*.18;}
- if(face&&ln.z>.5){vec4 tx=texture2D(ink,q0*.5+.5,blur*6.5);float a=tx.a*(1.-blur*.45);c=c*(1.-a)+pow(max(tx.rgb/max(tx.a,.004),0.),vec3(2.2))*a*.95;}
+ c+=(light*.26+mix(light,vec3(1.),.4)*.18)*smoothstep(.62,.30,nz);
+ if(face){vec4 tx=texture2D(ink,q0*.5+.5,blur*6.5);float a=tx.a*(1.-blur*.45);c=c*(1.-a)+pow(max(tx.rgb/max(tx.a,.004),0.),vec3(2.2))*a*.95;}
  float melt=1.;if(gone>0.){vec2 z=mat2(.8,.6,-.6,.8)*p/k_;float n=0.,g=.5;for(int i=0;i<5;i++){n+=g*vn(z*7.+float(i)*9.);z=mat2(1.62,1.18,-1.18,1.62)*z;g*=.5;}n=q0.x*.5+.5+(n-.5)*.75;float edge=gone*1.62-.32;if(n<edge)discard;c+=vec3(3.4,1.8,.62)*(pow(smoothstep(.10,0.,n-edge),2.)+.16*smoothstep(.34,0.,n-edge));}
  gl_FragColor=vec4(c*dim,show*wake);}`;
 const haloGeo = new THREE.PlaneGeometry(1, 1), touchGeo = new THREE.PlaneGeometry(1, 1);

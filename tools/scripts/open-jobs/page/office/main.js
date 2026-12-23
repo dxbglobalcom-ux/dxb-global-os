@@ -21,8 +21,8 @@ const hangUp = listen((s) => { state = s; heard(); tell(); }, (since) => trouble
 const fonts = ['N 300', 'N 400', 'S 400', 'S 500', 'S 600'].map((f) => document.fonts.load(`${f.slice(2)} 40px ${f[0]}`, 'Işğü'));
 let place, sky;
 try {
-  [place] = await Promise.all([makeRoom(shared), first, ...fonts, picture('pano.jpg').then((x) => { shared.pano.value = x; }), picture('mist.jpg').then((x) => { x.wrapS = x.wrapT = THREE.MirroredRepeatWrapping; shared.mist.value = x; })]);
-  sky = makeSky(shared);
+  [place] = await Promise.all([makeRoom(shared), first, ...fonts, picture('pano.jpg').then((x) => { x.wrapT = THREE.ClampToEdgeWrapping; shared.pano.value = x; }), picture('mist.jpg').then((x) => { x.wrapS = x.wrapT = THREE.MirroredRepeatWrapping; shared.mist.value = x; })]);
+  sky = makeSky(shared, QUICK);
 } catch (error) { $('#veil').className = 'off'; say(office.noRoom, { stay: true }); throw error; }
 furnish(place, sky); glass.add(specks);
 
@@ -119,9 +119,9 @@ function set(c, dt) {
   c.alive = clamp(c.alive + (want ? dt / pace : -dt / pace), -(c.turnOf ?? 0) * .22 - .02, 1); const a = clamp(c.alive); u.wake.value = c.melting ? 1 : soft(clamp(a * 1.5)); if (c !== chosen && u.open_.value === 0 && !c.melting) u.blur.value = Math.max(1 - ease(clamp(a * 1.35 - .35)), isFile ? 1 - now.seat : 0);
   c.group.visible = u.wake.value > .003 && !!(c.at || c === chosen); if (!c.group.visible && !want) { if (c.to && c.station) c.at = { ...c.to }; return; } if (!c.at) return;
   if (c.to && now.grip?.card !== c) { const k = 1 - Math.exp(-dt * 3.2); for (const key of ['az', 'y', 'r']) c.at[key] += (c.to[key] - c.at[key]) * k; }
-  if (isFile) { const r = c.row === 1 ? 1.62 : 1.16, x = Math.sin(c.lay ?? 0) * r, z = 6.45 - Math.cos(c.lay ?? 0) * r; spot.set(x, .885 + (c.row === 1 ? .175 : 0) + u.hot.value * .03, z); probe.position.copy(spot); probe.lookAt(0, 1.75, 6.62); }
+  if (isFile) { const far = c.row === 1, lean = (far ? 12 : 22) * rad, r = (far ? 1.578 : 1.173) + .1075 * Math.sin(lean), y = (far ? .932 : .781) + .1075 * Math.cos(lean) + u.hot.value * .024; spot.set(Math.sin(c.lay ?? 0) * r, y, 6.45 - Math.cos(c.lay ?? 0) * r); probe.position.copy(spot); probe.lookAt(0, y + r * Math.tan(lean), 6.45); } // it stands in the brass rail of the desk
   else { const lift = c.hover * .32 + (1 - soft(a)) * -.5; spot.set(Math.sin(c.at.az) * (c.at.r - lift), c.at.y + Math.sin(T * .55 + u.seed.value) * .014, -Math.cos(c.at.az) * (c.at.r - lift)); probe.position.copy(spot); probe.lookAt(me.x * .8, spot.y * .75 + me.y * .25, me.z * .8); }
-  qa.copy(probe.quaternion); const o = u.open_.value;
+  qa.copy(probe.quaternion); const o = u.open_.value; if (isFile) u.clear_.value = mix(.8, .42, o); // clear in its rail, frosted behind its words when it comes
   if (o > 0) {
     const d = (isFile ? 1.22 : 2.52) * Math.tan(25 * rad) / Math.tan(Math.min(cam.fov, 50) * rad / 2), dy = turn(me.yaw - c.holdYaw), slack = .16, over = Math.abs(dy) > slack ? dy - Math.sign(dy) * slack : 0; if (c === chosen) { c.holdYaw += over * (1 - Math.exp(-dt * 3.2)); c.holdPitch += (clamp(me.pitch, -.22, .22) - c.holdPitch) * (1 - Math.exp(-dt * 1.1)); }
     before.set(Math.sin(c.holdYaw) * Math.cos(c.holdPitch), Math.sin(c.holdPitch), -Math.cos(c.holdYaw) * Math.cos(c.holdPitch)).multiplyScalar(d).add(cam.position); before.y -= seated ? 0 : .035; probe.position.copy(before); probe.lookAt(cam.position); qb.copy(probe.quaternion); spot.lerp(before, o); spot.y += Math.sin(o * Math.PI) * .16; qa.slerp(qb, o);
@@ -138,17 +138,19 @@ function shine() {
 /** Whether the card that came to him stands before this one: half a word beside its edge is worse than none. */
 const bearing = (c) => Math.atan2(c.group.position.x - cam.position.x, cam.position.z - c.group.position.z);
 const behind = (c) => now.chosen && c !== now.chosen && !c.melting && Math.abs(turn(bearing(c) - now.chosen.holdYaw)) < 37 * rad;
-let last = performance.now(), times = [], beat = 0, isOver = false; left.then(() => { isOver = true; hangUp(); say(office.elsewhere, { stay: true }); gl.dispose(); gl.forceContextLoss(); });
+let last = performance.now(), times = [], beat = 0, isOver = false, calm = 1, drawn = 0; left.then(() => { isOver = true; hangUp(); say(office.elsewhere, { stay: true }); gl.dispose(); gl.forceContextLoss(); });
 function frame(t) {
-  if (isOver) return; requestAnimationFrame(frame); beat++; if (restsFor(t) > 25000 && !isMoving() && beat % 2) return; // at rest it breathes at half pace, and the machine rests with it
-  times.push(t - last); if (times.length > 120) times.shift(); const dt = Math.min(.05, (t - last) / 1000); last = t; now.T += dt; shared.t.value = now.T; runMoves(); aim(cam, dt); shared.atPane.value = now.seated ? 0 : soft(near()); now.seat += ((now.seated ? 1 : 0) - now.seat) * (1 - Math.exp(-dt * 3));
+  if (isOver) return; requestAnimationFrame(frame); beat++; const rests = restsFor(t) > 25000 && !isMoving(); if (rests && beat % 2) return; // at rest it breathes at half pace, and the machine rests with it
+  times.push(t - last); if (times.length > 120) times.shift(); const dt = Math.min(.05, (t - last) / 1000); last = t; now.T += dt; shared.t.value = now.T; shared.lamps.value = QUICK ? 1 : clamp((now.T - .35) / 2.3); runMoves(); aim(cam, dt); shared.atPane.value = now.seated ? 0 : soft(near()); now.seat += ((now.seated ? 1 : 0) - now.seat) * (1 - Math.exp(-dt * 3));
   const { grip, chosen } = now, h = grip?.card || grip?.moved ? null : hitAt(); now.hovered = grip?.card ?? h?.object.card ?? null;
   if (h) { const m = now.hovered.u.mouse.value; m.lerp(mouse.set((h.uv.x - .5) * now.hovered.w, (h.uv.y - .5) * now.hovered.h), m.x > 5 ? 1 : 1 - Math.exp(-dt * 14)); } canvas.classList.toggle('hit', !!h && (!chosen || !!chosen.buttonAt(h.uv)));
   for (const c of cards) {
     const { u } = c, k = 1 - Math.exp(-dt * 7), breath = c.job.live === 'working' && c !== chosen ? .5 + .4 * Math.sin(now.T * 1.7) : 0; // a job someone works on now breathes with light
-    c.hover += ((c === now.hovered ? 1 : 0) - c.hover) * k; u.hot.value += (Math.max(c === now.hovered ? 1 : 0, breath) - u.hot.value) * k; u.dim.value += ((chosen && c !== chosen ? .16 : 1) - u.dim.value) * (1 - Math.exp(-dt * 4)); u.show.value += ((behind(c) ? 0 : 1) - u.show.value) * (1 - Math.exp(-dt * 5)); set(c, dt);
+    c.hover += ((c === now.hovered ? 1 : 0) - c.hover) * k; u.hot.value += (Math.max(c === now.hovered ? 1 : 0, breath) - u.hot.value) * k; u.dim.value += ((chosen && c !== chosen ? .16 : 1) - u.dim.value) * (1 - Math.exp(-dt * 4)); u.show.value += ((behind(c) ? 0 : c.job.a === 'masa' && c !== chosen ? mix(.34, 1, now.seat) : 1) - u.show.value) * (1 - Math.exp(-dt * 5)); set(c, dt);
   }
-  shine(); const px = innerHeight / 1285 * gl.getPixelRatio(); specks.material.uniforms.px.value = px * 9; sky.step(now.T, Math.max(.82, px) * 50 / cam.fov, 1 - soft(clamp((Math.abs(turn(me.yaw)) - .52) / .3)), mix(15.4, 12.6, shared.atPane.value)); if (beat % 12 === 0) pager(); draw();
+  shine(); const px = innerHeight / 1285 * gl.getPixelRatio(); specks.material.uniforms.px.value = px * 9; calm += ((chosen || now.seated || cards.some((c) => c.melting) ? 0 : 1) - calm) * (1 - Math.exp(-dt * 3.5)); // no half word looks out from behind the card that came to him
+  sky.sparks.position.copy(cam.position); sky.step(now.T, Math.max(.82, px) * 50 / cam.fov, calm * (1 - soft(clamp((Math.abs(turn(me.yaw)) - .52) / .3))), Math.min(mix(15.4, 12.6, shared.atPane.value), Math.atan((5.2 - cam.position.y) / (8.9 + cam.position.z)) / rad - 3.6)); // never higher than the edge of the ceiling lets him see
+  if (drawn < 3 && ++drawn === 3) $('#veil').className = 'off'; if (beat % 12 === 0) pager(); draw(rests && beat % 4 === 0);
 }
 
 /* ---------- what is true now ---------- */
@@ -159,6 +161,6 @@ tell = () => {
 };
 const fit = () => { size(); arrange(); stir(); }; addEventListener('resize', fit);
 begin(shared, glass, (c) => { if (c.keep) c.draw(deedsOf(c)); }); size(); tell(); recallPlaces(); names();
-if (QUICK) { now.started = true; $('#veil').className = 'off'; } else { comeIn(); setTimeout(() => { $('#veil').className = 'off'; }, 250); }
+if (QUICK) now.started = true; else comeIn();
 gl.compile(world, cam); requestAnimationFrame(frame);
 window.__o = { me, cam, now, cards, act, go, sit, rise, home, toGlass, facing, call: (id) => call(byId(id)), sendBack, turnTo: (a) => { me.toYaw = a; }, walk: (x) => { if (x > .5) toGlass(); else home(); }, fps: () => Math.round(1000 / [...times].sort((a, b) => a - b)[times.length >> 1]), chosen: () => now.chosen?.job.id, state: () => state };
