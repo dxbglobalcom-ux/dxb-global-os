@@ -125,3 +125,22 @@ specification:
   ChatGPT plan's allowance, a smaller model than Terra.
 
 This is new work and starts on his word.
+
+## Addendum, 2026-12-24 00:50: the browser road measured, and what it does to the recommendation
+
+He asked how this differs from what already happens when he says "write this to the seller", and
+doubted my spoken "one or two minutes" for such a reply. That figure was a guess. Measured:
+
+- **Astra, the real Kleinanzeigen reply of 2026-12-23** (Codex record
+  `~/.codex/sessions/2026/12/23/rollout-2026-12-23T13-27-20-01a2a2de-…jsonl`, lines 71 to 109): his
+  order at 12:31:06.6 UTC, the conversation tab opened at 12:31:12.1, the message set into the box at
+  12:31:24.2 (that step alone 0.39 s), sent at 12:31:29.6. **18 s from order to text in the box.**
+- **This session, the same kind of step in his Chrome through the browser tool**, on the local test
+  page, a 177-character German message, nothing sent: start 0 s, page loaded 9.0 s, text in the box
+  **15.1 s** (`events.jsonl`: `field 15.1`, length 177; `grep -c '"submit"'` gave `0`).
+
+Both go through the browser's own tool, which writes into the page directly, with no mouse hand.
+So for work inside a web page (Kleinanzeigen, a form, a message) the fast hand brings no gain: about
+15 to 18 s today against an estimated 10 to 15 s. Its gain is only where there is no browser road:
+desktop programs, and pages that refuse the browser tool. The earlier recommendation to build our
+own client now is withdrawn; it is worth building when a real job of that kind comes up.
