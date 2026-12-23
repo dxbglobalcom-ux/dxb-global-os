@@ -38,3 +38,15 @@ Judges: both chose the same winner in every pair. New won pairs 1 and 3, old won
 - Next round, from the judges' reasons: (a) what a tool of ours can do is read on the tool's own page before it is told (the pair-2 loss); (b) the telling itself: the decision first, shorter, and an example from a real, measured job of ours. (b) holds for the old recipe as much as the new.
 - Limits of this run: one job (two links), three runs a side, judges of one model. The recipe was not tried on a batch for the workbook or on a reel.
 - Not decided: whether this run is entered under board row C40 (the loop system); the row was not touched.
+
+## Correction, 2026-12-24
+
+Measured again on the same eleven transcripts by a reader of the successor session (its scripts: `/tmp/skill-loop-read/`), before the method was made a skill. The result above stands; three of its figures do not say what they seemed to.
+
+- **The gatherer belongs to old run 3 and is part of that run.** With it old run 3 is 104 actions (59 + 45) and 4 hook refusals, and its spend index is 1498.6 (949.0 + 549.6; the sum mixes a Sonnet child with a Fable run: a direction, not a price). The table's 59 and 949 are the run without its child.
+- **The spend index overstates the gain.** It weights a cache read at 0.1 of an input token; Fable 5.2's list price is 0.20 against 8 per million (0.025). In dollars at list price (platform.claude.com pricing page, read 2026-12-24): old 5.78, 4.81, 4.79 (5.72 with the child) · new 3.27, 3.04, 3.20. Median 4.81 → 3.20, −34 %, without the child; 5.72 → 3.20, −44 %, with it. Priced as if no run had read a prefix a sibling run had cached: −32 % and −39 %. He was told "close to half"; the corrected range was told to him on 2026-12-24.
+- **Nothing shows the judges' measure was fixed first.** `judge/CRITERIA.md` was last saved after new runs 1 and 2 had ended (the reader's reading of the file times).
+- **What stands, recomputed:** the action counts 72, 68, 59 / 36, 38, 41; minutes; refusals 2, 3, 2 / 0, 0, 0; the judges' means 7.50 / 7.58 through the key; and the dearest new run is cheaper than the cheapest old run by every measure above.
+- **The loop's own cost:** about $26.6 at list price for six runs, the child and two judges ($0.74); the lead's own work is not in it.
+
+The skill made from this method (`dxb-skill-loop`, contract in `CONTRACT.md` beside this file) measures in dollars at dated list prices with children counted, and does not carry the index.
