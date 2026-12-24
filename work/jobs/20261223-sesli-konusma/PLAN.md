@@ -42,6 +42,15 @@ our own engines follows: precision, the English manner, more free-talking refere
 (`bench/listening2/results/round3/`). The callers are left as they are, his word: "O ilklerle uğraşmayın… cevap veren
 önemli."
 
+**Refused, the same night**, after the one-minute Turkish talk (`round3/one-minute/`, round two's recipe): "Özellikle
+bütün Türkçelerde karşı tarafın verdiği cevaplar hiç benim seviyemde değil. O Live seviyesinde de değil. Çıta o…
+Almanca ve Arapçada neredeyse tutturulmuş… Türkçe'de tutturulmamış", the English "aynı, yapaylık"; "Bu ses motorundan
+ötürü mü? Mutlaka vardır bunun bir çaresi. Bulun şunu. Opus'a söyle bulsun… Kesinlikle kabul etmiyorum bunları." On
+that word Opus 5.6 diagnoses the cause and the remedy on the processor, while round three keeps the card:
+`~/.local/share/dxb/fish-audio-20261223/notes/opus-diagnosis-20261224/REPORT.md` (causes ranked, the experiments for
+the card in order, the remedy in four shelves). No Turkish or English clip goes to him again before that diagnosis
+has been weighed and its first experiments run.
+
 ## What is built
 
 The holding's own conversation line, with the holding's model as the brain. Its languages, his order of
