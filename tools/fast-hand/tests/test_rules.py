@@ -45,8 +45,9 @@ class Rules(Isolated):
                     self.check(line, 2, approve=flags, overview=overview)
 
     def test_R2_backspace(self):
-        for line in ["press delete", "press backspace"]:
+        for line in ["press backspace", "press bksp"]:
             self.check(line, None)
+        self.check("press delete", 2)  # decision T1 of the trial: the forward Delete key
 
     def test_R3_either_source(self):
         for target in [Named("Sil", None), Named(None, "Gonder"), Named("Tamam", "Sil")]:

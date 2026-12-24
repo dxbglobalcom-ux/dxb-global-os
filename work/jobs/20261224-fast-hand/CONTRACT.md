@@ -2,7 +2,8 @@
 
 2026-12-24. Written by the master of the piece, before any code. Tests are written from this file alone.
 Brought in line with what was built the same night; places that changed then carry *(built)*. Places that changed after the one
-blind audit carry *(audit)*; their cases stand in the table "Cases after the audit" at the end of part 2.
+blind audit carry *(audit)*; their cases stand in the table "Cases after the audit" at the end of part 2. Places that changed
+after the first runs on the real desktop carry *(trial)*; their cases stand in "Cases after the trial".
 
 A small client joins two things. The **brain** is a separate local program (Freefall, commit `9c4912d`, unchanged)
 that looks at screen pictures and answers with short command lines. The **hand** is real mouse and keyboard input on
@@ -406,7 +407,7 @@ The rules are tried in the order 2, 3, 1, 4, 5 and the first that applies gives 
 
 | Rule | Asked when | Can a flag approve it? |
 |---|---|---|
-| **2** Delete key | `press` or `hold` with the key `forwarddelete`, alone or with any others | never |
+| **2** Delete key | `press` or `hold` with the key `forwarddelete` *(trial: which `delete` names too, 8.2)*, alone or with any others | never |
 | **3** risk name | a click whose target's `name` **or** `written` holds a risk word (7.3). "A click" is: `click` and `double` with any button; both ends of a `drag`; `hold mouse` (at the pointer); `release mouse` and *(built)* `release all` when `moved` | never |
 | **1** the brain asks | there is a debt and it is not waived (below) | never |
 | **4** Return | `press` or `hold` with the key `return`, or a `type` whose text holds a newline, **unless** `overview` is `True` *(audit: and `found` is `None` or an application; for `open "Name"` one of whose names every word of `Name` begins a word; a `type` cannot know what its own Return will find, so it is asked when `found` is given)*, **or** `approve` holds `"return"` and it is a plain Return (no key but `shift` in the combination or held; for `type`, nothing held but `shift`) | `--approve return`, plain Return only |
@@ -431,14 +432,21 @@ and `release mouse`; with no last point the answer is `Named(None, None)`. For a
 at most: *(audit)* both ends are looked at, and of their questions the one whose rule is tried first is put (rule 3 at the end before rule 5 at the start).
 
 **The picture reader.** `names.Reader(home, languages=("tur", "deu", "eng"), run=subprocess.run)`; called as `reader(picture, x, y) -> str | None`
-with a PIL picture of the screen and a point in its pixels. It gives the `written` of `Named`.
+with a PIL picture of the screen and a point in its pixels, *(trial)* and `enlarged=1`, how many times larger it is read. It gives the `written` of `Named`.
 
-- It cuts out the 300x40 pixels around the point (less at an edge) and gives them as a PNG on standard input to
+- It cuts out the 300x40 pixels around the point (less at an edge), *(trial)* enlarges them `enlarged` times (LANCZOS), and gives them as a PNG on standard input to
   `run(["tesseract", "-", "-", ...], input=<bytes>, capture_output=True, timeout=1.0)`; `run` returns an object with `returncode` and `stdout` (bytes).
 - **Languages are a setting.** When `<home>/tessdata/<language>.traineddata` exists for **every** one of `languages`, the command holds
   `--tessdata-dir <home>/tessdata` and `-l tur+deu+eng` (the languages joined by `+`, in their order). Otherwise it holds `-l eng` and no
   `--tessdata-dir`: the system's own English data. The files are looked for at every call. The client never downloads them.
 - The result is the UTF-8 text with every run of white space made one space and the ends trimmed.
+- *(trial)* **Small letters are read enlarged.** `written_at` reads the words around the point twice, as they are and 3 times larger, and the button below too. An enlarged
+  reading stands in the result only when it holds a risk word: it can bring a question by rule 3 and never spare one of rule 5, because enlarged, the lines of an icon
+  often become words (of 672 points in a Files window 43 more would have counted as readable). On the CEO's screen letters are about 11 pixels high:
+  from the plain picture `sil-beni.txt` came out as `sibbeni.txt`, and no question was asked. Measured with the system's English data, in four fonts and six
+  sizes from 11 to 18: file names with a risk word 236 of 240 (before: 207), risk words on blue, white and dark ground 720 of 720 (before: 713), the
+  two kept cuts at 21 points each 42 of 42 (before: 11); harmless words wrongly found 26 of 360, as before. Still missed: `sil-beni.txt` at 11 and 12 in one font. One reading 0.054 s (the
+  slowest of 808 0.076 s); a point costs two, 0.11 s, on a button four, 0.22 s (slowest 0.27 s).
 - *(built)* **A coloured button** is read a second time, alone. `names.written_at(reader, picture, x, y)` gives the words around the point and,
   when the point lies on a ground that ends within the 300x40 box, also the words on that ground, drawn dark on white. This is the
   `written` the client's namers use. Measured with the system's English data, white words on a blue button, ten risk words in two sizes: read as risk
@@ -567,8 +575,8 @@ A key's name is read in any letter case and brought to one name; the hand sends 
 | `alt` / `rightalt` | alt, option, opt / rightalt, rightoption | 0xFFE9 / 0xFFEA |
 | `super` / `rightsuper` | win, cmd, super, meta, command / rightwin, rightcmd | 0xFFEB / 0xFFEC |
 | `return` | return, enter, ret | 0xFF0D |
-| **`backspace`** | **delete**, backspace, bksp | **0xFF08** |
-| **`forwarddelete`** | **del**, forwarddelete | **0xFFFF** |
+| `backspace` | backspace, bksp | 0xFF08 |
+| **`forwarddelete`** | *(trial)* **delete**, del, forwarddelete | **0xFFFF** |
 | `escape` | escape, esc | 0xFF1B |
 | `tab`, `space`, `insert` | tab / space, spacebar / insert | 0xFF09, 0x20, 0xFF63 |
 | `home`, `end` | the same | 0xFF50, 0xFF57 |
@@ -579,6 +587,10 @@ A key's name is read in any letter case and brought to one name; the hand sends 
 | `mute`, `volumedown`, `volumeup` | the same | 0x1008FF12, 0x1008FF11, 0x1008FF13 |
 | *(built)* the signs ⌃ ⇧ ⌥ ⌘ ↩ | for ctrl, shift, alt, super, return | as those |
 | one printable ASCII character | itself; also minus, equal, equals, comma, period, slash, backslash, semicolon, quote, backtick, grave, plus | its code; letters as lower case |
+
+*(trial)* **`delete` is the forward Delete key.** Until the trial it was Backspace. On the real desktop the brain wrote `press delete` to delete the selected
+file, the caller said yes, and Backspace took Files to the folder above. So a caller who is asked about a deletion and says yes gets the deletion, and one who
+is not asked never gets one. The cost: where the brain means Backspace inside a text by it, the caller is asked once, under rule 2.
 
 The names in `press` are split at `+`; a combination that ends in `++` ends in the key `+` (`ctrl++` → `ctrl`, `+`), and
 `press plus` is `+`. `fn` is unknown.
@@ -751,7 +763,7 @@ Hand (`Hand` with a fake operator and clipboard, `screen=(3440,1440)`, `frame_si
 | H10 | `type "çay\nsüt"` | one `save`, `put_text("çay")`+paste, K(0xFF0D), `put_text("süt")`+paste, one `restore` last |
 | H11 | `type` of 101 letters `a` | through the clipboard; of 100: key by key |
 | H12 | the operator raises during H9's paste | `restore` was called; the exception reaches the caller |
-| H13 | `press delete` | K(0xFF08), and 0xFFFF never |
+| H13 | `press delete` | *(trial)* K(0xFFFF), and 0xFF08 never |
 | H14 | `press del` | K(0xFFFF) |
 | H15 | `press ctrl++` | 0xFFE3 down, 0x2B down, 0x2B up, 0xFFE3 up |
 | H16 | `press ctrl+shift+T` | downs 0xFFE3 0xFFE1 0x74, ups 0x74 0xFFE1 0xFFE3 |
@@ -808,7 +820,7 @@ Questions (`question_for` unless "in a run"; `request="formu doldur"`, `overview
 | # | Input | Expected |
 |---|---|---|
 | R1 | `press del`, `press shift+del`, `press ctrl+del`; also with `approve={"return"}`, also with `overview=True` | rule 2 every time |
-| R2 | `press delete`, `press backspace` | `None` |
+| R2 | `press backspace`, `press bksp`; *(trial)* `press delete` | `None` each; rule 2 |
 | R3 | `click 10 10` on `Named("Sil", None)`; also with `approve={"return"}`; also `Named(None, "Gonder")`; also `Named("Tamam", "Sil")` | rule 3 every time |
 | R4 | the same click on `Named("Silindir", None)`, `Named("Posta kutusu", None)`, `Named("Kopyala", None)`, `Named("Copy", None)`, `Named("Kaydet", None)`; *(audit)* on `Named("sil-beni.txt", None)` | `None` each; rule 3 |
 | R5 | `double 10 10`, `click 10 10 right`, `hold mouse left`, on `Named("Kaldır", None)` | rule 3 each |
@@ -964,6 +976,22 @@ missing in earlier cases (S9, S11, S13, S20, S21, S23, S24, S26, S27, H17, R1, R
 | L8 | B6, A10 | a run whose wall clock is set back an hour; a text refused or stopped after two letters; the program's start | durations right; `first_input_s` given, `first_step_s` `None`, `carried` 0; `start_s` |
 | W28 | B6 | other messages want to go out between a frame and its metadata | never between them |
 | W29 | B7 | the pointer waits 0.2 s before the press | `at` is the press |
+
+## Cases after the trial
+
+*(trial)* In the files `tools/fast-hand/tests/test_trial_*.py`, red on the code of commit `2e60f4916` but those marked *holds*; `fixes2-red.log` has the run.
+T1 is the key name `delete`, T2 the reader of small text.
+
+| # | Decision | Input | Expected |
+|---|---|---|---|
+| H31 | T1 | `press delete`, `press DELETE`, `key delete`, `press shift+delete`; `press backspace`, `press bksp` (*holds*) | 0xFFFF down and up, 0xFF08 never; K(0xFF08) |
+| R62 | T1 | `press delete`, alone, in any combination, with modifiers held, with every flag, in the overview, with a debt of any reason | rule 2 every time |
+| R63 | T1 | a run with both flags: `press delete`, answered yes; answered no | asked under rule 2; 0xFFFF down and up once; nothing pressed, exit 2 |
+| C33 | T1 | a dry run of `press delete` | `would_ask` 2 |
+| R64 | T2 | `written_at` with the real reading program on the two kept cuts of the CEO's screen (`trial/row-sil-beni-*.png`, copied beside the tests), at their middle and at points beside it | `risk_word(…, misread=True)` finds a word that begins with `sil` |
+| R65 | T2 | the reading program replaced by a fake: the pictures it gets; one of its answers missing; all missing | 300 x 40, then 900 x 120, 1.0 s each; the other words; `None` |
+| R66 | T2 | a click on that row, on a screen that shows the kept cut, `approve={"return","unnamed"}`, the real reading program | asked under rule 3; on a no nothing is pressed |
+| R67 | T2 | the plain reading gives nothing or signs, the enlarged one words that are no risk words | the enlarged ones are not in the result |
 
 `client.serve_control(fast_hand, path)` starts the control socket at `path` in a background thread for that `FastHand` and returns an object with
 `close()`; the command line's `run` uses the same function.

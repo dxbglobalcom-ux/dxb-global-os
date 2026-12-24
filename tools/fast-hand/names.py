@@ -5,24 +5,28 @@ import subprocess
 
 from PIL import Image, ImageChops
 
+from asking import risk_word
+
 BOX = (300, 40)      # pixels around the point
 LIMIT_S = 1.0
+LARGER = 3           # small letters are misread at their own size (`sil-beni.txt` as `sibbeni.txt`)
 GROUND = 24          # a pixel this close to the button's colour is still the button
 ROUND_CORNER = 3     # pixels cut off at a button's edges
 
 
 class Reader:
-    """Called with a picture and a point; gives the words there, or `None`."""
+    """Called with a picture and a point; gives the words there, or `None`. `enlarged`: how
+    many times larger the reading program gets them."""
 
     def __init__(self, home, languages=("tur", "deu", "eng"), run=subprocess.run):
         self._data = Path(home) / "tessdata"
         self._languages = languages
         self._run = run
 
-    def __call__(self, picture, x, y):
+    def __call__(self, picture, x, y, enlarged=1):
         try:
-            done = self._run(["tesseract", "-", "-", "--psm", "6", *self._language()], input=_around(picture, x, y),
-                             capture_output=True, timeout=LIMIT_S)
+            done = self._run(["tesseract", "-", "-", "--psm", "6", *self._language()],
+                             input=_around(picture, x, y, enlarged), capture_output=True, timeout=LIMIT_S)
             words = " ".join(done.stdout.decode("utf-8", "replace").split())
         except Exception:
             return None  # an unread name is an ordinary answer: the rules for asking stand without it
@@ -38,9 +42,15 @@ class Reader:
 def written_at(reader, picture, x, y):
     """The words at a point: around it, and on the coloured button it lies on. A small
     button on a page of another colour is hardly read from the plain picture (measured
-    with nine risk words on blue: 1 against 8), so it is also read alone, dark on white."""
-    button = _button(picture, x, y)
-    found = [reader(picture, x, y), button and reader(button, BOX[0] // 2, BOX[1] // 2)]
+    with nine risk words on blue: 1 against 8), so it is also read alone, dark on white.
+
+    Both are read enlarged too, for small letters. Enlarged, the lines of an icon often become
+    words, so that reading counts only with a risk word in it: it may bring a question, not spare one."""
+    places = [(picture, x, y)]
+    if button := _button(picture, x, y):
+        places.append((button, BOX[0] // 2, BOX[1] // 2))
+    found = [reader(*place) for place in places]
+    found += [words for place in places if risk_word(words := reader(*place, LARGER) or "", misread=True)]
     return " ".join(filter(None, found)) or None
 
 
@@ -82,7 +92,7 @@ def _cut(picture, x, y):
     return (picture.crop((left, top, min(right, picture.width), min(bottom, picture.height))), x - left, y - top)
 
 
-def _around(picture, x, y):
-    out = BytesIO()
-    _cut(picture, x, y)[0].save(out, "PNG")
+def _around(picture, x, y, enlarged):
+    out, around = BytesIO(), _cut(picture, x, y)[0]
+    around.resize((around.width * enlarged, around.height * enlarged), Image.Resampling.LANCZOS).save(out, "PNG")
     return out.getvalue()

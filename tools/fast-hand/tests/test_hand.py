@@ -22,8 +22,8 @@ KEYS = [
     ("shift", 0xFFE1, "shift"), ("rightshift", 0xFFE2, "rightshift"),
     ("alt", 0xFFE9, "alt option opt"), ("rightalt", 0xFFEA, "rightalt rightoption"),
     ("super", 0xFFEB, "win cmd super meta command"), ("rightsuper", 0xFFEC, "rightwin rightcmd"),
-    ("return", 0xFF0D, "return enter ret"), ("backspace", 0xFF08, "delete backspace bksp"),
-    ("forwarddelete", 0xFFFF, "del forwarddelete"), ("escape", 0xFF1B, "escape esc"),
+    ("return", 0xFF0D, "return enter ret"), ("backspace", 0xFF08, "backspace bksp"),
+    ("forwarddelete", 0xFFFF, "delete del forwarddelete"), ("escape", 0xFF1B, "escape esc"),
     ("tab", 0xFF09, "tab"), ("space", 0x20, "space spacebar"), ("insert", 0xFF63, "insert"),
     ("home", 0xFF50, "home"), ("end", 0xFF57, "end"), ("pageup", 0xFF55, "pageup pgup page_up"),
     ("pagedown", 0xFF56, "pagedown pgdn page_down"), ("left", 0xFF51, "left arrowleft"),
@@ -142,9 +142,9 @@ class HandTests(Isolated):
                                           ("_ks", 0xFFE3, True), ("_ks", 0x76, True)])
         self.assertEqual([c for c in self.calls if c[0] == "restore"], [("restore", self.clip.saved)])
 
-    def test_H13_delete_is_backspace(self):
+    def test_H13_delete_is_forward(self):  # decision T1 of the trial; it was Backspace before
         self.carry("press delete")
-        self.assertEqual(self.calls, K(0xFF08))
+        self.assertEqual(self.calls, K(0xFFFF))
 
     def test_H14_del_is_forward(self):
         self.carry("press del")

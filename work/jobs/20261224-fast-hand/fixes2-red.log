@@ -1,0 +1,353 @@
+The trial's cases on the code as it stood (2e60f4916, code of tools/fast-hand unchanged), 2026-12-24 06:58:36. Tests named 'holds' only hold a fix back.
+test_H31_delete_is_the_forward_delete_key (test_trial_keys.Keys.test_H31_delete_is_the_forward_delete_key) ... 
+  test_H31_delete_is_the_forward_delete_key (test_trial_keys.Keys.test_H31_delete_is_the_forward_delete_key) (line='press delete') ... FAIL
+  test_H31_delete_is_the_forward_delete_key (test_trial_keys.Keys.test_H31_delete_is_the_forward_delete_key) (line='press DELETE') ... FAIL
+  test_H31_delete_is_the_forward_delete_key (test_trial_keys.Keys.test_H31_delete_is_the_forward_delete_key) (line='key delete') ... FAIL
+  test_H31_delete_is_the_forward_delete_key (test_trial_keys.Keys.test_H31_delete_is_the_forward_delete_key) (line='press shift+delete') ... FAIL
+test_H31_holds_backspace_keeps_its_own_names (test_trial_keys.Keys.test_H31_holds_backspace_keeps_its_own_names) ... ok
+test_R62_delete_is_asked_about_whatever_stands_around_it (test_trial_keys.Keys.test_R62_delete_is_asked_about_whatever_stands_around_it) ... FAIL
+test_C33_a_dry_run_says_what_would_be_asked (test_trial_keys.Runs.test_C33_a_dry_run_says_what_would_be_asked) ... FAIL
+test_R63_a_no_presses_nothing (test_trial_keys.Runs.test_R63_a_no_presses_nothing) ... FAIL
+test_R63_a_yes_to_delete_deletes (test_trial_keys.Runs.test_R63_a_yes_to_delete_deletes) ... FAIL
+test_R64_the_file_name_the_trial_misread (test_trial_reader.SmallLetters.test_R64_the_file_name_the_trial_misread) ... 
+  test_R64_the_file_name_the_trial_misread (test_trial_reader.SmallLetters.test_R64_the_file_name_the_trial_misread) (row='plain', beside=0, below=0) ... FAIL
+  test_R64_the_file_name_the_trial_misread (test_trial_reader.SmallLetters.test_R64_the_file_name_the_trial_misread) (row='plain', beside=-60, below=0) ... FAIL
+  test_R64_the_file_name_the_trial_misread (test_trial_reader.SmallLetters.test_R64_the_file_name_the_trial_misread) (row='plain', beside=60, below=0) ... FAIL
+  test_R64_the_file_name_the_trial_misread (test_trial_reader.SmallLetters.test_R64_the_file_name_the_trial_misread) (row='plain', beside=0, below=-9) ... FAIL
+  test_R64_the_file_name_the_trial_misread (test_trial_reader.SmallLetters.test_R64_the_file_name_the_trial_misread) (row='plain', beside=0, below=9) ... FAIL
+  test_R64_the_file_name_the_trial_misread (test_trial_reader.SmallLetters.test_R64_the_file_name_the_trial_misread) (row='selected', beside=0, below=0) ... FAIL
+  test_R64_the_file_name_the_trial_misread (test_trial_reader.SmallLetters.test_R64_the_file_name_the_trial_misread) (row='selected', beside=-60, below=0) ... FAIL
+  test_R64_the_file_name_the_trial_misread (test_trial_reader.SmallLetters.test_R64_the_file_name_the_trial_misread) (row='selected', beside=60, below=0) ... FAIL
+  test_R64_the_file_name_the_trial_misread (test_trial_reader.SmallLetters.test_R64_the_file_name_the_trial_misread) (row='selected', beside=0, below=-9) ... FAIL
+test_R65_as_it_is_and_three_times_larger (test_trial_reader.SmallLetters.test_R65_as_it_is_and_three_times_larger) ... FAIL
+test_R65_one_reading_that_fails_leaves_the_other (test_trial_reader.SmallLetters.test_R65_one_reading_that_fails_leaves_the_other) ... FAIL
+test_R66_a_click_on_that_row_is_asked_whatever_the_flags (test_trial_reader.SmallLettersInARun.test_R66_a_click_on_that_row_is_asked_whatever_the_flags) ... 
+  test_R66_a_click_on_that_row_is_asked_whatever_the_flags (test_trial_reader.SmallLettersInARun.test_R66_a_click_on_that_row_is_asked_whatever_the_flags) (row='plain') ... FAIL
+  test_R66_a_click_on_that_row_is_asked_whatever_the_flags (test_trial_reader.SmallLettersInARun.test_R66_a_click_on_that_row_is_asked_whatever_the_flags) (row='selected') ... FAIL
+
+======================================================================
+FAIL: test_H31_delete_is_the_forward_delete_key (test_trial_keys.Keys.test_H31_delete_is_the_forward_delete_key) (line='press delete')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_trial_keys.py", line 29, in test_H31_delete_is_the_forward_delete_key
+    self.assertEqual(self.pressed(line), calls)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('_ks', 65288, True), ('_ks', 65288, False)] != [('_ks', 65535, True), ('_ks', 65535, False)]
+
+First differing element 0:
+('_ks', 65288, True)
+('_ks', 65535, True)
+
+- [('_ks', 65288, True), ('_ks', 65288, False)]
+?            ^^^                   ^^^
+
++ [('_ks', 65535, True), ('_ks', 65535, False)]
+?            ^^^                   ^^^
+
+
+======================================================================
+FAIL: test_H31_delete_is_the_forward_delete_key (test_trial_keys.Keys.test_H31_delete_is_the_forward_delete_key) (line='press DELETE')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_trial_keys.py", line 29, in test_H31_delete_is_the_forward_delete_key
+    self.assertEqual(self.pressed(line), calls)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('_ks', 65288, True), ('_ks', 65288, False)] != [('_ks', 65535, True), ('_ks', 65535, False)]
+
+First differing element 0:
+('_ks', 65288, True)
+('_ks', 65535, True)
+
+- [('_ks', 65288, True), ('_ks', 65288, False)]
+?            ^^^                   ^^^
+
++ [('_ks', 65535, True), ('_ks', 65535, False)]
+?            ^^^                   ^^^
+
+
+======================================================================
+FAIL: test_H31_delete_is_the_forward_delete_key (test_trial_keys.Keys.test_H31_delete_is_the_forward_delete_key) (line='key delete')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_trial_keys.py", line 29, in test_H31_delete_is_the_forward_delete_key
+    self.assertEqual(self.pressed(line), calls)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('_ks', 65288, True), ('_ks', 65288, False)] != [('_ks', 65535, True), ('_ks', 65535, False)]
+
+First differing element 0:
+('_ks', 65288, True)
+('_ks', 65535, True)
+
+- [('_ks', 65288, True), ('_ks', 65288, False)]
+?            ^^^                   ^^^
+
++ [('_ks', 65535, True), ('_ks', 65535, False)]
+?            ^^^                   ^^^
+
+
+======================================================================
+FAIL: test_H31_delete_is_the_forward_delete_key (test_trial_keys.Keys.test_H31_delete_is_the_forward_delete_key) (line='press shift+delete')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_trial_keys.py", line 29, in test_H31_delete_is_the_forward_delete_key
+    self.assertEqual(self.pressed(line), calls)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('_k[22 chars]s', 65288, True), ('_ks', 65288, False), ('_ks', 65505, False)] != [('_k[22 chars]s', 65535, True), ('_ks', 65535, False), ('_ks', 65505, False)]
+
+First differing element 1:
+('_ks', 65288, True)
+('_ks', 65535, True)
+
+  [('_ks', 65505, True),
+-  ('_ks', 65288, True),
+?            ^^^
+
++  ('_ks', 65535, True),
+?            ^^^
+
+-  ('_ks', 65288, False),
+?            ^^^
+
++  ('_ks', 65535, False),
+?            ^^^
+
+   ('_ks', 65505, False)]
+
+======================================================================
+FAIL: test_R62_delete_is_asked_about_whatever_stands_around_it (test_trial_keys.Keys.test_R62_delete_is_asked_about_whatever_stands_around_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_trial_keys.py", line 46, in test_R62_delete_is_asked_about_whatever_stands_around_it
+    self.assertEqual(unasked, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Lists differ: [('press delete', [], False, (), None), ('[16333 chars].6')] != []
+
+First list contains 216 additional elements.
+First extra element 0:
+('press delete', [], False, (), None)
+
+Diff is 18345 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_C33_a_dry_run_says_what_would_be_asked (test_trial_keys.Runs.test_C33_a_dry_run_says_what_would_be_asked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_trial_keys.py", line 70, in test_C33_a_dry_run_says_what_would_be_asked
+    self.assertEqual([(step["line"], step["outcome"], step.get("would_ask")) for step in self.events("step")],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [("press delete", "acknowledged", 2)])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('press delete', 'acknowledged', None)] != [('press delete', 'acknowledged', 2)]
+
+First differing element 0:
+('press delete', 'acknowledged', None)
+('press delete', 'acknowledged', 2)
+
+- [('press delete', 'acknowledged', None)]
+?                                   ^^^^
+
++ [('press delete', 'acknowledged', 2)]
+?                                   ^
+
+
+======================================================================
+FAIL: test_R63_a_no_presses_nothing (test_trial_keys.Runs.test_R63_a_no_presses_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_trial_keys.py", line 62, in test_R63_a_no_presses_nothing
+    self.question(2, "press delete")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/harness.py", line 222, in question
+    self.until(lambda: self.client.question is not None and
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               len([e for e in self.out if e["ev"] == "question"]) >= n,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               label=f"question {n}")
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='')
+
+======================================================================
+FAIL: test_R63_a_yes_to_delete_deletes (test_trial_keys.Runs.test_R63_a_yes_to_delete_deletes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_trial_keys.py", line 52, in test_R63_a_yes_to_delete_deletes
+    self.question(2, "press delete")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/harness.py", line 222, in question
+    self.until(lambda: self.client.question is not None and
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               len([e for e in self.out if e["ev"] == "question"]) >= n,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               label=f"question {n}")
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='')
+
+======================================================================
+FAIL: test_R64_the_file_name_the_trial_misread (test_trial_reader.SmallLetters.test_R64_the_file_name_the_trial_misread) (row='plain', beside=0, below=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_trial_reader.py", line 36, in test_R64_the_file_name_the_trial_misread
+    self.assertRegex(risk_word(written or "", misread=True) or written or "nothing read", "^sil")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '^sil' not found in 'sibbeni.txt Le sibbeni.txt es'
+
+======================================================================
+FAIL: test_R64_the_file_name_the_trial_misread (test_trial_reader.SmallLetters.test_R64_the_file_name_the_trial_misread) (row='plain', beside=-60, below=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_trial_reader.py", line 36, in test_R64_the_file_name_the_trial_misread
+    self.assertRegex(risk_word(written or "", misread=True) or written or "nothing read", "^sil")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '^sil' not found in 'sibbeni.txt ee sibbeni.txt P|'
+
+======================================================================
+FAIL: test_R64_the_file_name_the_trial_misread (test_trial_reader.SmallLetters.test_R64_the_file_name_the_trial_misread) (row='plain', beside=60, below=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_trial_reader.py", line 36, in test_R64_the_file_name_the_trial_misread
+    self.assertRegex(risk_word(written or "", misread=True) or written or "nothing read", "^sil")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '^sil' not found in 'sibbeni.txt |'
+
+======================================================================
+FAIL: test_R64_the_file_name_the_trial_misread (test_trial_reader.SmallLetters.test_R64_the_file_name_the_trial_misread) (row='plain', beside=0, below=-9)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_trial_reader.py", line 36, in test_R64_the_file_name_the_trial_misread
+    self.assertRegex(risk_word(written or "", misread=True) or written or "nothing read", "^sil")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '^sil' not found in '|=] sitbeni.txt'
+
+======================================================================
+FAIL: test_R64_the_file_name_the_trial_misread (test_trial_reader.SmallLetters.test_R64_the_file_name_the_trial_misread) (row='plain', beside=0, below=9)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_trial_reader.py", line 36, in test_R64_the_file_name_the_trial_misread
+    self.assertRegex(risk_word(written or "", misread=True) or written or "nothing read", "^sil")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '^sil' not found in ') sit-beni.txt = I'
+
+======================================================================
+FAIL: test_R64_the_file_name_the_trial_misread (test_trial_reader.SmallLetters.test_R64_the_file_name_the_trial_misread) (row='selected', beside=0, below=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_trial_reader.py", line 36, in test_R64_the_file_name_the_trial_misread
+    self.assertRegex(risk_word(written or "", misread=True) or written or "nothing read", "^sil")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '^sil' not found in '[_ } sibbeniext |_| sikbeni.txt'
+
+======================================================================
+FAIL: test_R64_the_file_name_the_trial_misread (test_trial_reader.SmallLetters.test_R64_the_file_name_the_trial_misread) (row='selected', beside=-60, below=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_trial_reader.py", line 36, in test_R64_the_file_name_the_trial_misread
+    self.assertRegex(risk_word(written or "", misread=True) or written or "nothing read", "^sil")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '^sil' not found in '[_ } sibbeniext |_| sikbeni.txt'
+
+======================================================================
+FAIL: test_R64_the_file_name_the_trial_misread (test_trial_reader.SmallLetters.test_R64_the_file_name_the_trial_misread) (row='selected', beside=60, below=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_trial_reader.py", line 36, in test_R64_the_file_name_the_trial_misread
+    self.assertRegex(risk_word(written or "", misread=True) or written or "nothing read", "^sil")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '^sil' not found in '[_ } sibbeniext |_| sikbeni.txt'
+
+======================================================================
+FAIL: test_R64_the_file_name_the_trial_misread (test_trial_reader.SmallLetters.test_R64_the_file_name_the_trial_misread) (row='selected', beside=0, below=-9)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_trial_reader.py", line 36, in test_R64_the_file_name_the_trial_misread
+    self.assertRegex(risk_word(written or "", misread=True) or written or "nothing read", "^sil")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '^sil' not found in '{= eee |_| sitbeni.txt'
+
+======================================================================
+FAIL: test_R65_as_it_is_and_three_times_larger (test_trial_reader.SmallLetters.test_R65_as_it_is_and_three_times_larger)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_trial_reader.py", line 52, in test_R65_as_it_is_and_three_times_larger
+    self.assertEqual(written, "sibbeni.txt sil-beni.txt")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'sibbeni.txt' != 'sibbeni.txt sil-beni.txt'
+- sibbeni.txt
++ sibbeni.txt sil-beni.txt
+
+
+======================================================================
+FAIL: test_R65_one_reading_that_fails_leaves_the_other (test_trial_reader.SmallLetters.test_R65_one_reading_that_fails_leaves_the_other)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_trial_reader.py", line 58, in test_R65_one_reading_that_fails_leaves_the_other
+    self.assertEqual(self.read(b"", b"sil-beni.txt")[0], "sil-beni.txt")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'sil-beni.txt'
+
+======================================================================
+FAIL: test_R66_a_click_on_that_row_is_asked_whatever_the_flags (test_trial_reader.SmallLettersInARun.test_R66_a_click_on_that_row_is_asked_whatever_the_flags) (row='plain')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_trial_reader.py", line 74, in test_R66_a_click_on_that_row_is_asked_whatever_the_flags
+    run.question(3, "click 665 212")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/harness.py", line 222, in question
+    self.until(lambda: self.client.question is not None and
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               len([e for e in self.out if e["ev"] == "question"]) >= n,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               label=f"question {n}")
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='')
+
+======================================================================
+FAIL: test_R66_a_click_on_that_row_is_asked_whatever_the_flags (test_trial_reader.SmallLettersInARun.test_R66_a_click_on_that_row_is_asked_whatever_the_flags) (row='selected')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_trial_reader.py", line 74, in test_R66_a_click_on_that_row_is_asked_whatever_the_flags
+    run.question(3, "click 665 212")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/harness.py", line 222, in question
+    self.until(lambda: self.client.question is not None and
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               len([e for e in self.out if e["ev"] == "question"]) >= n,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               label=f"question {n}")
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='')
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.736s
+
+FAILED (failures=21)
+
+R67, written after the first real runs showed that enlarged readings make words of an icon's lines; red on the first form of T2's change, 2026-12-24 07:09:31.
+test_R67_an_enlarged_reading_brings_a_question_and_never_spares_one (test_trial_reader.SmallLetters.test_R67_an_enlarged_reading_brings_a_question_and_never_spares_one)
+Enlarged, the lines of a file's icon become words (these are real ones); rule 5 must still ask there. ... FAIL
+
+======================================================================
+FAIL: test_R67_an_enlarged_reading_brings_a_question_and_never_spares_one (test_trial_reader.SmallLetters.test_R67_an_enlarged_reading_brings_a_question_and_never_spares_one)
+Enlarged, the lines of a file's icon become words (these are real ones); rule 5 must still ask there.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_trial_reader.py", line 65, in test_R67_an_enlarged_reading_brings_a_question_and_never_spares_one
+    self.assertIsNone(self.read(b"", "ane = Al ee ‘ime ctece mess os".encode())[0])
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ane = Al ee ‘ime ctece mess os' is not None
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+FAILED (failures=1)

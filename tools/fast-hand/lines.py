@@ -2,8 +2,8 @@
 
 The line is the model's own writing, so other spellings of a verb or a key are read
 too. The key table lives here because reading a key's name and knowing its keysym are
-the same fact. `delete` is Backspace and `del` is the forward Delete key: the brain
-means it that way, while other tools of this machine do not.
+the same fact. `delete` and `del` are both the forward Delete key: the brain wrote
+either one to delete the selected file.
 """
 from dataclasses import dataclass
 import re
@@ -28,7 +28,7 @@ KEYSYMS = {
 _KEY_ALIASES = {
     "ctrl": "control ctl ⌃", "rightctrl": "rightcontrol", "shift": "⇧", "alt": "option opt ⌥",
     "rightalt": "rightoption", "super": "win cmd meta command ⌘", "rightsuper": "rightwin rightcmd",
-    "return": "enter ret ↩", "backspace": "delete bksp", "forwarddelete": "del", "escape": "esc",
+    "return": "enter ret ↩", "backspace": "bksp", "forwarddelete": "delete del", "escape": "esc",
     "space": "spacebar", "pageup": "pgup page_up", "pagedown": "pgdn page_down",
     "left": "arrowleft", "up": "arrowup", "right": "arrowright", "down": "arrowdown",
     "-": "minus", "=": "equal equals", ",": "comma", ".": "period", "/": "slash", "\\": "backslash",
