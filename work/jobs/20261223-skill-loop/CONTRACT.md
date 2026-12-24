@@ -267,13 +267,13 @@ The list a reader finds waste in. One line for each call, tab-separated, in orde
 
 Then an empty line and the totals, children included: `TOTAL	<tool>	<calls>	<n> ch	<k> img` by falling characters, equal ones by name; then `ACTIONS	<own>	<with children>` and `REFUSALS	<own>	<with children>`.
 
-`--whole <no>` prints that call alone: its input as indented JSON, a line `---`, and the answer's text whole.
+`--whole <no>` prints that call alone: its input as JSON indented by two spaces, a line `---`, and the answer's text whole.
 
 Refuses with `E_UNSEEN` when the agent, or the topmost agent above it by `parentAgentId`, was given a brief ending in `-2.md` of a workspace whose `loop.json` is not closed: what is seen there would be tuned for.
 
 ### 5.5 `result (--agent <id> [--session <id>] | --transcript <path>) [--part result|notes|reply]`
 
-Prints that part of the final message, whole, followed by one newline; `result` is the default. Refuses: `E_UNFINISHED`; `E_MARKER`, naming the first marker that is missing, stands twice, is out of order or has nothing after it.
+Prints that part of the final message, whole, followed by one newline; `result` is the default. Refuses: `E_UNFINISHED`; `E_MARKER`, naming the first marker that is missing, stands twice, is out of order or has nothing after it (of the two in reverse order: `=== RUN NOTES ===`, the first met out of place).
 
 ### 5.6 `round --loop <dir>`, `lock --loop <dir>`, `pairs --loop <dir>`
 
@@ -285,7 +285,7 @@ Prints that part of the final message, whole, followed by one newline; `result` 
 
 The runs of a side are its first valid ones by start. The old side's are fixed by the first `pairs` of the loop and used again in later rounds. p1, p2, p3 are the seen job's pairs, p4 and p5 the unseen job's; pair *i* of a job is its old run *i* against its new run *i*. For each pair the side that is A for judge 1 is drawn at random; judge 2 has the reverse. All is recorded in the key.
 
-A packet, `judges/<round>/<judge>/p<k>.md`, is exactly this, each text trimmed at its ends:
+A packet, `judges/<round>/<judge>/p<k>.md`, is exactly this, each text trimmed at its ends, the file ending with one newline after `=== END ===`:
 
 ```
 === JOB ===
