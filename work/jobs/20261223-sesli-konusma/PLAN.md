@@ -43,7 +43,10 @@ feeling full naturalness, as in the Live 3 recording he heard — nothing clearl
 only then measured for speed; the speed figures of step 1 choose nothing until then. The licence is no filter for
 the listening trial, his word the same day ("Ticari kullanım olmayan. Biz bir deniyoruz, bir bakalım hangileri
 mükemmel"): the most natural candidates are heard whatever their licence or size; what the winner's commercial use
-takes is told with it. On his word Opus 5.6 is asked
+takes is told with it. **The order, his word the same afternoon:** our own engine on our own machine comes first,
+free and used to its very best ("önce kendi imkanlarımızı tamamıyla en mükemmel şekilde kullanalım da daha sonra
+onlara bakarız"); the paid services (ElevenLabs, Rime, Fish's paid products) are the second line and are tried
+after it. Their accounts are open and connected on his word and wait unused. On his word Opus 5.6 is asked
 how this is done: `~/.local/share/dxb/fish-audio-20261223/notes/opus-voice-20261224/REPORT.md`. A change of
 engine, a paid service, a card or a recorded person's voice goes to him before it is taken.
 
