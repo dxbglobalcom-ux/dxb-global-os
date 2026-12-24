@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Uçak Bileti Formu (deneme)</title>
+<style>
+  html,body{margin:0;background:#10151c;color:#e8edf3;font-family:system-ui,sans-serif}
+  h1{margin:0;padding:18px 0 2px;text-align:center;font-size:30px}
+  #durum{text-align:center;font-size:22px;height:30px;color:#9fb3c8}
+  form{width:1500px;margin:14px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px 36px}
+  label{display:block;font-size:20px;color:#c9d6e2}
+  input,select{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px 14px;font-size:24px;border-radius:10px;
+        border:2px solid #f3c44f;background:#1d2733;color:#fff}
+  input.dolu,select.dolu{border-color:#1f9d55}
+  #gonder{grid-column:3;padding:14px;font-size:22px;border-radius:10px;border:0;background:#394656;color:#fff}
+</style></head>
+<body>
+<h1>Uçak Bileti Formu (deneme, hiçbir yere gönderilmez)</h1>
+<div id="durum">Dolu alan: 0 / 12</div>
+<form id="f" onsubmit="return false" autocomplete="off">
+  <label>Ad <input name="ad" aria-label="Ad"></label>
+  <label>Soyad <input name="soyad" aria-label="Soyad"></label>
+  <label>Doğum tarihi <input name="dogum" aria-label="Doğum tarihi" placeholder="GG.AA.YYYY"></label>
+  <label>Pasaport numarası <input name="pasaport" aria-label="Pasaport numarası"></label>
+  <label>Uyruk <input name="uyruk" aria-label="Uyruk"></label>
+  <label>E-posta <input name="eposta" aria-label="E-posta"></label>
+  <label>Telefon <input name="telefon" aria-label="Telefon"></label>
+  <label>Nereden <input name="nereden" aria-label="Nereden"></label>
+  <label>Nereye <input name="nereye" aria-label="Nereye"></label>
+  <label>Gidiş tarihi <input name="gidis" aria-label="Gidiş tarihi" placeholder="GG.AA.YYYY"></label>
+  <label>Dönüş tarihi <input name="donus" aria-label="Dönüş tarihi" placeholder="GG.AA.YYYY"></label>
+  <label>Yolcu sayısı <input name="yolcu" aria-label="Yolcu sayısı"></label>
+  <button id="gonder" type="button" aria-label="Gönder">Gönder</button>
+</form>
+<script>
+  const alanlar=[...document.querySelectorAll('input')], durum=document.getElementById('durum');
+  let basla=null;
+  function say(){
+    const n=alanlar.filter(a=>a.value.trim()!=='').length;
+    alanlar.forEach(a=>a.className=a.value.trim()!==''?'dolu':'');
+    if(n>0 && basla===null) basla=performance.now();
+    durum.textContent = n<12 ? 'Dolu alan: '+n+' / 12' : 'Bitti: 12 alan '+((performance.now()-basla)/1000).toFixed(1)+' saniyede';
+  }
+  alanlar.forEach(a=>a.addEventListener('change',say));
+  document.getElementById('gonder').onclick=()=>{durum.textContent='Gönder düğmesine basıldı (deneme: hiçbir şey gönderilmedi)';};
+</script>
+</body></html>

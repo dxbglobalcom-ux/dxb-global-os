@@ -1,0 +1,13 @@
+<!doctype html><title>Zor form</title><meta charset=utf-8><style>body{font:16px sans-serif;margin:40px;background:#fff;color:#111}.r{height:34px}label{display:inline-block;width:130px}input,textarea{font:16px sans-serif;border:1px solid #bbb;padding:3px 6px;width:260px}.bare input{outline:none;border:none;border-bottom:1px solid #eee}#e{color:#b00;height:20px}.cols{column-count:2;width:900px}#log{margin-top:20px;color:#555}</style>
+<div id=f></div><div id=e></div><div id=log>-</div>
+<script>
+// hash: plain | bare | stays | late | button | cols | ownkey(tab writes a tab in a textarea) | skip
+const q=location.hash.slice(1),L=['Ad','Soyad','Kent','Sokak','Kod','Not'];f.className=q=='bare'?'bare':q=='cols'?'cols':'';
+L.forEach((n,i)=>{let d=document.createElement('div');d.className='r';d.innerHTML=q=='ownkey'&&i==0?`<textarea id=i0 rows=3></textarea>`:`<label>${n}</label><input id=i${i}>`;f.append(d);
+ if(q=='button'&&i==0){let b=document.createElement('button');b.textContent='Gönder';b.onclick=()=>{log.textContent='GÖNDERİLDİ '+(++k)};d.append(b)}});
+let k=0;const I=[...document.querySelectorAll('input,textarea')];
+if(q=='skip')i1.disabled=true;
+if(q=='stays'){i0.addEventListener('blur',()=>{if(i0.value.length<9){e.textContent='Ad en az 9 harf olmalı';i0.focus()}})}
+if(q=='late'||q=='ownkey')I.forEach((x,i)=>x.addEventListener('keydown',ev=>{if(ev.key!='Tab')return;ev.preventDefault();if(q=='late')setTimeout(()=>I[(i+1)%I.length].focus(),400);else if(i==0)x.setRangeText('\t',x.selectionStart,x.selectionEnd,'end');else I[(i+1)%I.length].focus()}));
+let T;document.addEventListener('input',()=>{clearTimeout(T);T=setTimeout(()=>document.title='V '+JSON.stringify(I.map(x=>x.value)),700)});
+</script>

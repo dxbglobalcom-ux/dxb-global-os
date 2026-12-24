@@ -1,0 +1,54 @@
+--- "/home/dxb/DxB Global OS/tools/fast-hand/watch.py"	2026-12-24 15:45:09.050056165 +0100
++++ /tmp/fh4w/t1/watch.py	2026-12-24 22:08:05.440493857 +0100
+@@ -48,7 +48,7 @@
+             await self._run.nap(self._settings.min_gap_s)
+             await self.frame()
+ 
+-    async def frame(self, always=False):
++    async def frame(self, always=False, anew=False):
+         """Send the newest look if it is due; `always`: whatever was sent before."""
+         async with self._sending:
+             look = self.look()
+@@ -60,7 +60,8 @@
+             due = waited >= (self._settings.min_gap_s if rect else self._settings.heartbeat_s)
+             if not (always or due):
+                 return
+-            if rect:
++            if rect or anew:
++                import eye; eye.JPEG_QUALITY = 169 - eye.JPEG_QUALITY if anew else eye.JPEG_QUALITY
+                 jpeg, *size = encode(look, self._scale)
+                 self._sent = look.picture, jpeg, size
+             self._seq += 1
+--- "/home/dxb/DxB Global OS/tools/fast-hand/work.py"	2026-12-24 17:56:44.706429358 +0100
++++ /tmp/fh4w/t1/work.py	2026-12-24 22:09:27.015847687 +0100
+@@ -45,6 +45,7 @@
+         self._hand = hand
+         self._dry_run = dry_run
+         self._acted_at = None
++        self.forced = 0
+         self._story = Story()
+         self._allowed = None                 # the rule under which the caller has just allowed the step
+         self._refusals = 0
+@@ -104,6 +105,11 @@
+         if outcome == "carried":
+             await self._let_it_show(step, before)
+         await self._wire.send_result(item, error, self._acted_at)
++        import os
++        if error == "stale_target" and os.environ.get("FH_ANEW"):
++            await self._watch.frame(always=True, anew=True)
++            await self._run.nap(0.15)
++            await self._watch.frame(always=True, anew=True)
+         self._wire.current = None
+         if self._run.result is not None:
+             self._run.finish()
+@@ -176,6 +182,10 @@
+             await self._do_quietly(step, item)
+             return "acknowledged"
+ 
++        import os
++        if step.verb in ACTING and self.forced < int(os.environ.get("FH_FORCE", "0")):
++            self.forced += 1
++            raise _Stale("picture")
+         self._allowed = None
+         seq, keys_only = item["frame_seq"], _keys_only(step)
+         places = self._places.of(step, seq)

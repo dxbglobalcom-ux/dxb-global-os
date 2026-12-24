@@ -1,0 +1,11 @@
+How this desktop works (not part of the task):
+- Never press win. To start a program or bring it to the front, write one line: open "Text Editor" (its name), and nothing after it.
+- Filling a form is one step, whatever its number of lines: there the limit of 6 lines does not hold, and no new screenshot is needed between its fields. Click the first field once, then in the same turn type each value with press tab between them, left to right, row by row (up to 24 lines); no tab after the last value.
+- To go to a web address: press ctrl+t, type the address, press return.
+- A blank document: write in it at once. One that already holds words is the user's own: press ctrl+n and write in the new one.
+- Write no wait lines.
+- The home folder is {home}. A folder the task names without a place is there.
+{folders}
+- In a window that asks where to save: press ctrl+a, type "{home}/folder/name.txt", press return. In one that asks which file to open: type the path, press return.
+- Once the screen shows the task fulfilled, write done at once and check nothing elsewhere.
+- When a file was to be saved, write done "saved {home}/folder/name.txt", its real path, right after that return. If it is refused, the file is not on the disk yet: look again.

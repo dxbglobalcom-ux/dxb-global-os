@@ -1,0 +1,150 @@
+--- "/home/dxb/DxB Global OS/tools/fast-hand/work.py"	2026-12-24 17:56:44.706429358 +0100
++++ /tmp/fh4w/t2/work.py	2026-12-24 22:12:42.260651479 +0100
+@@ -45,6 +45,9 @@
+         self._hand = hand
+         self._dry_run = dry_run
+         self._acted_at = None
++        self.forced = 0
++        from typist import Typist
++        self.typist = Typist(watch._eye, hand)
+         self._story = Story()
+         self._allowed = None                 # the rule under which the caller has just allowed the step
+         self._refusals = 0
+@@ -104,6 +107,11 @@
+         if outcome == "carried":
+             await self._let_it_show(step, before)
+         await self._wire.send_result(item, error, self._acted_at)
++        import os
++        if error == "stale_target" and os.environ.get("FH_ANEW"):
++            await self._watch.frame(always=True, anew=True)
++            await self._run.nap(0.15)
++            await self._watch.frame(always=True, anew=True)
+         self._wire.current = None
+         if self._run.result is not None:
+             self._run.finish()
+@@ -176,6 +184,10 @@
+             await self._do_quietly(step, item)
+             return "acknowledged"
+ 
++        import os
++        if step.verb in ACTING and self.forced < int(os.environ.get("FH_FORCE", "0")):
++            self.forced += 1
++            raise _Stale("picture")
+         self._allowed = None
+         seq, keys_only = item["frame_seq"], _keys_only(step)
+         places = self._places.of(step, seq)
+@@ -198,7 +210,7 @@
+         """Give the screen the time to show what the step did; `before`: the look before it."""
+         if step.verb == "open":
+             await self._watch.window_after(before.front)
+-        if step.verb in SHOWING:
++        if step.verb in SHOWING and step.keys != ("tab",):
+             await self._watch.answered_by(before, slow=step.verb == "open" or bool(OPENING & set(step.keys)))
+         still = self._watch.guard.still(before, self._watch.look())
+         file = self._questions.written_now()
+@@ -248,7 +260,11 @@
+         """The look the step may be carried out on; `_Stale` when the scene has changed."""
+         if step.verb not in ACTING:
+             return self._watch.look()
+-        look, why = await self._watch.judge(scene)
++        if step.verb == "press" and step.keys == ("tab",) or step.verb == "type" and self.typist.moved:
++            look = self._watch.look()
++            why = scene(look)
++        else:
++            look, why = await self._watch.judge(scene)
+         self._places.standing(look)
+         if why := why or place(look):
+             raise _Stale(why)
+@@ -317,7 +333,21 @@
+                 await self._way.go(*led, item, scene)
+             except filewindow.Lost as exc:
+                 raise _Stale(str(exc)) from None
++        elif step.verb == "press" and step.keys == ("tab",) or step.verb == "type" and not set(step.text) & set("\n\t"):
++            t = self.typist
++            ok = await asyncio.to_thread(t.tab if step.verb == "press" else lambda: t.type(step.text))
++            self._watch.stepped()
++            self._acted_at = self._hand.first_input - self._run.began
++            self._run.log.write("input", cmd_id=self._wire.current, at=round(self._acted_at, 4))
++            if not ok:
++                raise _Stale("no_ink")
++            guard = self._watch.guard
++            plan, now = guard._plans[item["frame_seq"]], guard._seen(t.shown.picture)[0]
++            for x0, y0, x1, y1 in t.own:       # only what our own line has changed goes into the planned picture
++                box = x0 // 5, y0 // 5, (x1 + 4) // 5, (y1 + 4) // 5
++                plan.cells.paste(now.crop(box), box[:2])
+         else:
++            self.typist.mark = self.typist.N = None
+             await self._move_hand(step, scene, place, self._watch.sizes(item["frame_seq"]))
+         if step.verb in ACTING:
+             if step.verb not in ("type", "press") or "return" in step.keys:
+--- /dev/null	2026-12-21 10:56:23.085692729 +0100
++++ /tmp/fh4w/t2/typist.py	2026-12-24 22:28:10.760451649 +0100
+@@ -0,0 +1,53 @@
++"""PROTOTYPE of the way through a form (DIRECT.md 2.4): evidence after a Tab, the first letter's ink, a paste that ends when it is seen."""
++import sys,time
++sys.path.append("/tmp/fh4w")
++from evidence import news,patches,near
++from hand import _pieces
++def g(l): return l.picture.convert("L").reduce(4)
++class Typist:
++    def __init__(s,eye,hand): s.eye,s.h=eye,hand; s.N=s.mark=None; s.last=0; s.moved=False; s.texts=[]; s.log=[]; s.bands=[]; s.pre=None
++    def after(s,t,limit,test):
++        last=None
++        while time.monotonic()-t<limit:
++            l=s.eye.look()
++            if l.t>t and l.picture is not last:
++                last=l.picture
++                if r:=test(l): return r,l,round(time.monotonic()-t,3)
++            time.sleep(.005)
++        return None,s.eye.look(),None
++    def mine(s,ps,bands):
++        """only what lies in the rows of the two fields, 30 px above and below the writing"""
++        return [p for p in ps if any(b and b[0]<=p[1] and p[3]<=b[1] or near(p,(0,b[0],860,b[1]),0) and p[3]-p[1]<=20 for b in bands if b)]
++    def inks(s,D):
++        return patches(D)
++    def type(s,text):
++        s.h.first_input=time.monotonic(); a=g(s.eye.look()); b1=None; first=True; ink=None
++        for piece,way in _pieces(text):
++            if way=="letters":
++                for i,ch in enumerate(piece):
++                    if i==len(piece)-1 and not first: b1=g(s.eye.look())
++                    t=time.monotonic(); s.h._letter(ord(ch))
++                    if first:
++                        first=False; ink,l,w=s.after(t,.6,lambda l:s.inks(news(a,g(l))))
++                        if not ink: return False
++            elif way=="paste":
++                b0=g(s.eye.look()); c=s.h.clipboard; kept=c.save(); c.put_text(piece); t=time.monotonic(); s.h._press(("ctrl","v"),lambda:True)
++                got,l,w=s.after(t,1.0,lambda l:s.inks(news(b0,g(l)))); c.restore(kept)
++                if first: first=False; ink=got
++                if not got: return False
++        s.last=time.monotonic(); l=s.after(s.last-.02,.2,lambda l:True)[1]; b=g(l)
++        ps=[p for p in patches(news(a,b)) if any(near(p,i) for i in ink)]; K=max(ps,key=lambda p:p[2]-p[0]) if ps else None
++        s.mark=K and (K[2],K[1],K[3])
++        if K and b1 is not None and (z:=[p for p in patches(news(b1,b)) if near(p,K)]): s.mark=max(p[2] for p in z),K[1],K[3]
++        s.texts.append((text,K)); s.moved=False; s.band=K and (K[1]-8,K[3]+8); s.own=s.mine(patches(news(s.pre or a,b)),s.bands[-1:]+[s.band]); s.bands.append(s.band); s.shown=l; return True
++    def tab(s):
++        s.h.first_input=time.monotonic(); a=g(s.eye.look()); s.moved=False; m,s.mark=s.mark,None
++        t=time.monotonic(); s.h._press(("tab",),lambda:True)
++        if not m: return True
++        x,y0,y1=m; C=(x-3,y0-2,x+2,y1+2)
++        def moved(l):
++            if l.t-s.last>.45: return None
++            D=news(a,g(l))
++            if not D.crop(C).histogram()[255]: return None
++            D.paste(0,(C[0]-2,C[1]-2,C[2]+2,C[3]+2)); return D.histogram()[255]>=3 and patches(D)
++        s.N,l,w=s.after(t,.45,moved); s.moved=bool(s.N); s.log.append(w); s.own=s.mine(s.N or [],s.bands[-1:]); s.pre=a; s.shown=l; return True
+--- "/home/dxb/DxB Global OS/tools/fast-hand/ways.txt"	2026-12-24 17:55:26.880666300 +0100
++++ /tmp/fh4w/t2/ways.txt	2026-12-24 22:11:10.359759696 +0100
+@@ -4,10 +4,11 @@
+ # (its list is Freefall's `decide/local.py`: `reply` in here made it ask at every line).
+ How this desktop works (not part of the task):
+ - Never press win. To start a program or bring it to the front, write one line: open "Text Editor" (the program's name), and nothing after it.
+-- A document that comes up blank: write in it at once. One that already holds text the task does not speak of is the user's own: leave it as it is, press ctrl+n and write in the new one.
++- A document that comes up blank: write in it at once. One that already holds words the task does not speak of is the user's own: leave it as it is, press ctrl+n and write in the new one.
+ - Write no wait lines: every line waits by itself until the screen stands still.
+ - The home folder is {home}. A folder the task names without a place is there.
+ {folders}
+ - In a window that asks where to save, give the whole path: press ctrl+a, type "{home}/folder/name.txt", press return. In one that asks which file to open: type "{home}/folder/name.txt", press return, and nothing before it. The window finds the folder by itself.
+ - You remember a click by its numbers only: once the screen shows the task fulfilled (the file has gone, the folder is there), write done at once and check nothing elsewhere.
+ - When the task was to save a file, write done "saved {home}/folder/name.txt", with its real path, right after that return, without waiting for a new screenshot. If this done is refused, the file is not on the disk yet: look at the screen again.
++- Filling a form is one step, whatever its number of lines: there the limit of 6 lines does not hold, and no new screenshot is needed between its fields. Click the first field once, then in the same turn type each value with press tab between them, left to right, row by row, up to the last field (up to 24 lines).

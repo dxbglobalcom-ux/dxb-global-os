@@ -5403,6 +5403,22 @@
     "session": "Fable 5.2 session a54f48c2 (its record, line 2037) and Fable 5.2 session dbc277dd, first-hand, 2026-12-24.",
     "where": "work/jobs/20261224-fast-hand/REPORT.md · board/rows/B35.md"
   },
+  "fast-hand-box-astras-drawing-2026-12-24": {
+    "date": "2026-12-24",
+    "what": "The box of the fast hand (tools/fast-hand, board row B35) is built from Astra's drawing of the second round, the glass knot.",
+    "verbatim": "eeet astranın ki yapılsın",
+    "conditions": "His answer to the lead's one-word question 'Astra'nın çizimi (cam düğüm) mi yapılsın?'. It is the choice between the two drawings of the second round (~/.local/share/dxb/fast-hand/design-direct/round2/). It is a choice of what is built, not an acceptance of the built box: he has not seen it on his screen.",
+    "session": "Fable 5.2 session aeba0af1, first-hand, 2026-12-24.",
+    "where": "work/jobs/20261224-fast-hand/REPORT.md · board/rows/B35.md"
+  },
+  "fast-hand-direct-three-steps-one-auditor-2026-12-24": {
+    "date": "2026-12-24",
+    "what": "For this job (the fast hand's direct use, B35): no separate test-writing stage; three steps only: everything is built, one auditor reads it, the audit's findings are fixed. The lead (Fable) neither audits nor runs a trial on his screen; it tells him when it is finished, and works at medium.",
+    "verbatim": "Fable sen deneme. Sen çok yavaşsın, beni deli ettin sen. Tamam mı? Bittiği zaman söyle, sadece bir deneme yapma. Senden işe alıyorum. Medium'da şey yap. Çok yavaşsın ya. Medium'da yap. Sınav yazmayın ya. Üç şey olsun. Her şey bitsin. Birisi denetlesin. Denetimden çıkan sonucu düzeltilsin. O kadar. — and, a moment later: Bu iş için böyle. Çok uzatmayın ya şunu.",
+    "conditions": "For this job only, by his own second sentence; no rule of the construction is changed by it. 'deneme' is his dictation and reads two ways (a trial, an audit); the lead applies both: it does not audit and does not run a trial on his screen. 'Medium' is applied to the lead; the masters already running stayed at their level, which he was told. He was told once, before this order, why the door asks three auditors on such a piece.",
+    "session": "Fable 5.2 session aeba0af1, first-hand, 2026-12-24.",
+    "where": "work/jobs/20261224-fast-hand/REPORT.md"
+  },
   "skill-loop-first-uses-link-review-then-research-2026-12-24": {
     "date": "2026-12-24",
     "what": "The first real uses of the skill loop (dxb-skill-loop), once the skill is built: the link-review skill (dxb-watch-links) first, then a second skill he named. The jobs' links are kept small. In the same conversation he had the OpenSky trial deleted: its folder and the separate ChatGPT sign-in opened for it, as the earlier session had proposed.",

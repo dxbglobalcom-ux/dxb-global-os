@@ -125,7 +125,22 @@ His word (ledger `fast-hand-used-by-him-directly-like-skydive-2026-12-24`): the 
 - **The look.** He refused the first two drawings and gave a rule for all design (ledger `every-design-classy-glass-and-the-best-2026-12-24`, written into `dxb-surface`). The second round (`brief-design-direct-box-2.txt`; Opus 5.6 high and GPT-6.3 Astra high) stands in `~/.local/share/dxb/fast-hand/design-direct/round2/`, both live pages side by side in `yan-yana.html`.
 - **Weight of what follows:** the changes to the standing tool (guard, the window that has the keyboard, the waits, the habit) are critical: they decide what is typed and sent in his name. The box itself is ordinary and follows his choice of the look.
 
+## The direct piece, the night of 24 Dec: the contract read blind and rewritten, his order of the steps, his choice of the look (lead: session aeba0af1)
+
+| Step | Who | Result |
+|---|---|---|
+| The contract of pass 1 read blind, before any test or code | GPT-6.3 Astra, xhigh | `audits/contract-reader-direct.md`: 22 findings that block (21 refuted, 1 unverified), 12 to settle; not fit to build from |
+| The contract rewritten under the lead's eleven rulings (`brief-master-direct-pass2.txt`) | Opus 5.6, xhigh, a session of its own | `DIRECT.md` pass 2 (42 cases: 31 for the tool, 11 for the box), `master-direct-pass2-return.md`: 25 findings closed, 9 limited with their rest in §8, none refused as a whole. The lead read its return, its seam (§6), its limits (§8) and §9; it did not check the 34 findings line by line against the new text |
+| Whether a moving glass face can be built as the windows the tool needs | Opus 5.6, medium | `face-measure-return.md`: both drawings can, in a web view inside click-through X11 windows, on the card at 60 frames a second; his Chrome showed Opus's page empty because its graphics acceleration is off |
+| The brains, dry, the plain form sentence on a saved picture, nothing reaching the hand (`~/.local/share/dxb/fast-hand-3/brain-trial/`) | the lead | `gpt-6.1-terra` 20.5 and 19.2 s, `gpt-6.3-astra` 24.7 and 25.0 s, `gpt-6.2-sol` 20.4 s; five turns each, no question; the level is `low`, others untried |
+
+- **Measured by the contract's master with a prototype on the hidden desktop, real brain:** the twelve-field form from the plain sentence in 15.3 to 17.8 s, five of five, every value in its field, no question (85 s on his screen that evening). Not yet the tool as built, and not his screen.
+- **His order for this job** (ledger `fast-hand-direct-three-steps-one-auditor-2026-12-24`): no separate test-writing stage; everything is built, one auditor reads it, its findings are fixed; the lead neither audits nor runs a trial on his screen and tells him when it is finished.
+- **His choice of the look** (ledger `fast-hand-box-astras-drawing-2026-12-24`): Astra's drawing, the glass knot. The box's face is being built from it (`brief-master-box-face.txt`, Opus 5.6, high); the tool's side from `DIRECT.md` [A] (`brief-master-direct-build-a.txt`, Opus 5.6, xhigh, a session of its own).
+- **Not planned:** the face measurement's web-view probe crashed and Ubuntu's crash window opened on his real desktop; the lead ended that one process by its number and removed the two crash files the probes had left.
+- **The limits that remain, as they stand in `DIRECT.md` §8**, the first three: a button whose words say nothing ("Devam") is clicked unasked; who gets a message the tool cannot read out, it shows the window; it sees that each typed value stands on the screen, not that it stands in the right field. And: in a web page, a chat and a code editor it asks at every Return.
+
 ## Waiting on him
 
-- His choice between the two drawings of the box's second round.
 - Two short answers asked on 24 Dec: whether "Web 5.6" in his design rule means Opus 5.6; whether the core's sentence that nothing moves for decoration is reworded to fit that rule (the lead's proposal: motion is rich and never shows a state that is not true).
+- When the build is audited and fixed: his own trial on his screen.

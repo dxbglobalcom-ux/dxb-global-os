@@ -12,3 +12,17 @@ on it (sorted out in DIRECT.md §2.4), and it is not to be copied as it is.
 | `windows-of-ours.py`, `question.py`, `keys.py` | our box, sign and question; stop and start by a GNOME key |
 | `real-brain.py` | the 2048 page and a form with the real brain |
 | `voice-bench.py`, `voice-language.py` | the speech engines; languages, silence |
+
+**Pass 2** (24 Dec, late evening; paths in these say `/tmp/fh4w`, their desktop was `/tmp/fh4`, started by a copy of `../walled.sh` whose `hidden.sh` leaves out `--no-x11`). They load `moving.py` and `rehearse.py` of pass 1.
+
+| File | Shows |
+|---|---|
+| `evidence.py`, `tabs.py`, `pages/zor.html`, `pages/bilet.html` | whether a picture shows that a Tab has moved the keyboard, on nine kinds of pages; the first letter's ink. Clicks at fixed places of a 3440 x 1440 screen |
+| `native.py`, `gtkform.py`, `selected.py` | the same on a native form; what accessibility says has the keyboard in it, in the text editor and in Files; the selected files; a terminal (its shell did not start) |
+| `chrome-inside.py` | that Chrome tells nothing of its inside, and the one start flag with which it does |
+| `new-tab.py` | what a browser's title says after ctrl+t and ctrl+l, over a page that swallows every ctrl key, and in an app window |
+| `read-back.py` | the twelve values read back from the last picture (needs `tabs.py bilet` first); how long a whole window takes |
+| `form12.py`, `prototype-form.diff` | the plain sentence, the real brain, the twelve fields: seconds, lines, refusals, questions, on a copy of the tool with the diff laid on. A sketch, not to be copied: no question, seat or check of DIRECT.md is in it |
+| `refused.py`, `prototype-refused.diff` | how old the picture is that the real brain plans on after a refused line, with and without a picture in other bytes (`FH_ANEW=1`) |
+| `lock.py` | that a lock goes along with an inherited descriptor |
+| `ways-draft.txt` | the habits with the two new lines, 1,499 letters, neither of the two word lists in it |
