@@ -22,6 +22,7 @@ class Settings:
     settle_min_s: float = 0.3      # after a step, before the next acting line is judged
     settle_max_s: float = 1.5      # the longest wait for the picture to stand still
     look_age_s: float = 2.0        # an older look is not trusted
+    window_s: float = 2.5          # after `open`, until the program's window is in front
     stale_limit: int = 6           # refusals in a row before the run gives up
     silence_s: float = 100         # no word from the brain for this long ends the run
     answer_within_s: float = 30    # the brain gives a line up after this long
@@ -106,6 +107,7 @@ class Run:
     def begin(self, request):
         self.loop = asyncio.get_running_loop()
         self.began = time.monotonic()
+        self.began_at = time.time()     # on the clock of the disk
         self.request = request
         with self.lock:
             self._running = True

@@ -24,6 +24,7 @@ import sys  # noqa: E402
 
 import brain  # noqa: E402
 import guard  # noqa: E402
+import ways  # noqa: E402
 from asking import Named  # noqa: E402
 from client import FastHand, Settings, serve_control  # noqa: E402
 from control import call_control  # noqa: E402
@@ -88,7 +89,7 @@ def run(args, home):
     ending = _Ending()
     path = home / "logs" / f"{time.strftime('%Y%m%d-%H%M%S')}-{os.getpid()}.jsonl"
     with (_alone(home), _whole_desktop(args), guard.at_work(home, path),
-          _desktop(args, home, path) as (eye, hand, namer, search)):
+          _desktop(args, home, path) as (eye, hand, namer, search, front)):
         if frame_size(eye.screen, args.scale)[0] < LEAST_WIDTH:
             raise Refused(f"--scale {args.scale:g} gives a picture too small to read: at least {LEAST_WIDTH} pixels wide")
         awake = _awake(home, args.model)
@@ -96,7 +97,8 @@ def run(args, home):
         fast_hand = FastHand(
             url=awake.url, token=awake.token, eye=eye, hand=hand, namer=namer, log=log,
             settings=Settings(ask_timeout_s=args.ask_timeout), dry_run=args.dry_run,
-            approve=frozenset(args.approve), scale=args.scale, out=_print_event, search=search, called=CALLED)
+            approve=frozenset(args.approve), scale=args.scale, out=_print_event, search=search, called=CALLED,
+            front=front, ways=ways.told())
         ending.fast_hand = fast_hand
         door = serve_control(fast_hand, home / "control.sock")
         try:
@@ -167,19 +169,19 @@ def _whole_desktop(args):
 
 @contextmanager
 def _desktop(args, home, log):
-    """`(eye, hand, namer, search)`: a picture, or the real screen, with a guard over its hand."""
+    """`(eye, hand, namer, search, front)`: a picture, or the real screen, with a guard over its hand."""
     reader = Reader(home)
     if args.picture:
         try:
             eye = PictureEye(args.picture)
         except OSError as exc:
             raise Refused(f"the picture cannot be read: {exc}") from exc
-        yield eye, None, lambda x, y: Named(None, written_at(reader, eye.look().picture, x, y)), None
+        yield eye, None, lambda x, y: Named(None, written_at(reader, eye.look().picture, x, y)), None, None
         return
     sign = None if args.dry_run else guard.start(log)
     from desktop import Desktop  # only a real run touches the desktop's own modules
     with Desktop(reader, sign) as desktop:
-        yield desktop.eye, None if args.dry_run else desktop.hand, desktop.namer, desktop.search
+        yield desktop.eye, None if args.dry_run else desktop.hand, desktop.namer, desktop.search, desktop.front
 
 
 def _awake(home, model):

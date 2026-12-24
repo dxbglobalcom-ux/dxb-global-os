@@ -1,0 +1,11 @@
+# How this desktop behaves, told to the brain with every task. When a run shows a habit that is missing, its line is added
+# here, with a case in the contract and a measured run. {home} and {folders} are filled in by ways.py. Short: the brain
+# reads all of it at every turn. No risk word (asking.py): the brain's own check takes this text for part of the task
+# (its list is Freefall's `decide/local.py`: `reply` in here made it ask at every line).
+How this desktop works (not part of the task):
+- Never press win. To start a program or bring it to the front, write one line: open "Text Editor" (the program's name), and nothing after it.
+- A document that comes up blank: write in it at once. One that already holds text the task does not speak of is the user's own: leave it as it is, press ctrl+n and write in the new one.
+- Write no wait lines: every line waits by itself until the screen stands still.
+- The home folder is {home}. A folder the task names without a place is there. {folders}
+- In a window that asks where to save, give the whole path: press ctrl+a, type "{home}/folder/name.txt", press return. In one that asks which file to open: type "{home}/folder/name.txt", press return, and nothing before it. The window finds the folder by itself.
+- When the task was to save a file, write done "saved {home}/folder/name.txt", with its real path, right after that return, without waiting for a new screenshot. If this done is refused, the file is not on the disk yet: look at the screen again.

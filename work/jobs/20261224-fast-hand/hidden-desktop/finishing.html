@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>Deneme sayfası</title>
+<style>body{font:24px sans-serif;margin:60px}input{font:24px sans-serif;width:600px;margin:8px 0 24px;display:block}button{font:24px sans-serif;padding:12px 40px}
+#long{height:9000px;background:linear-gradient(#fff,#cde)}</style>
+<!-- What was done to the page stands in its title, which accessibility tells: no picture has to be read. -->
+<h1>Deneme sayfası</h1>
+<button id="count">Say</button>
+<form><label>Ad<input id="ad"></label><label>Soyad<input id="soyad"></label><label>Şehir<input id="sehir"></label>
+<button>Gönder</button></form>
+<div id="long"></div><p>Sayfanın sonu.</p>
+<script>
+let count = 0, sent = 0, end = 0
+const value = id => document.getElementById(id).value
+const show = () => document.title = `say=${count} form=${value('ad')},${value('soyad')},${value('sehir')} sent=${sent} end=${end}`
+document.getElementById('count').onclick = () => { count++; show() }
+document.querySelector('form').onsubmit = event => { event.preventDefault(); sent++; show() }
+document.oninput = show
+onscroll = () => { if (innerHeight + scrollY >= document.body.scrollHeight - 80) { end = 1; show() } }
+</script>

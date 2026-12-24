@@ -24,9 +24,12 @@ __all__ = ["FastHand", "Result", "Settings", "serve_control"]
 
 class FastHand:
     def __init__(self, *, url, token, eye, hand, namer, log, settings=Settings(), dry_run=False,
-                 approve=frozenset(), scale=0.5, out=None, search=None, called=None):
+                 approve=frozenset(), scale=0.5, out=None, search=None, called=None, front=None,
+                 ways=""):
         """`search()`: the `asking.Found` of the overview's search; `None`: this desktop cannot
-        tell. `called`: time.monotonic() of the program's start, for the log."""
+        tell. `called`: time.monotonic() of the program's start, for the log. `front`: what
+        the desktop knows of the front window (`desktop.Windows`), `None`: nothing. `ways`: what
+        the brain is told about this desktop, after each request."""
         self._url = url
         self._log = log
         self._dry_run = dry_run
@@ -35,10 +38,12 @@ class FastHand:
         self._called = called
         size = frame_size(eye.screen, scale)
         self._run = Run(settings, log, out, hand)
-        self._wire = Wire(self._run, token=token, eye=eye, hand=hand, scale=scale, frame_size=size, dry_run=dry_run)
+        self._wire = Wire(self._run, token=token, eye=eye, hand=hand, scale=scale, frame_size=size, dry_run=dry_run,
+                          ways=ways)
         self._watch = Watch(eye, self._run, scale, self._wire.post_frame)
-        questions = Questions(self._run, self._wire, hand=hand, namer=namer, search=search, approve=self._approve)
-        self._work = Work(self._run, self._wire, self._watch, questions, hand=hand, dry_run=dry_run)
+        questions = Questions(self._run, self._wire, hand=hand, namer=namer, search=search, front=front,
+                              approve=self._approve)
+        self._work = Work(self._run, self._wire, self._watch, questions, hand=hand, front=front, dry_run=dry_run)
 
     # --- for the caller, from any thread --------------------------------------
     def run(self, request):

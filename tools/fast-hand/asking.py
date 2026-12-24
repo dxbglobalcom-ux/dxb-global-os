@@ -1,6 +1,6 @@
 """When a person must be asked before a line is carried out. Pure.
 
-The rules, in the order they are tried: 2 the forward Delete key, 3 a click on something
+The rules, in the order they are tried: 2 a key that deletes or can press a button that destroys, 3 a click on something
 whose name is a risk word, 1 what the brain itself asks, 4 Return, 5 a click on something
 without a name in a run whose request holds a risk word.
 """
@@ -10,7 +10,8 @@ import unicodedata
 
 # --- risk words -------------------------------------------------------------
 # Turkish adds endings, so a Turkish word counts by its beginning; the others count whole.
-_TURKISH_STEMS = ("sil", "kaldir", "gonder", "ode", "yayinla", "yayimla", "paylas", "satinal", "onayla")
+_TURKISH_STEMS = ("sil", "kaldir", "gonder", "ode", "yayinla", "yayimla", "paylas", "satinal", "onayla",
+                  "kaydetmeden")
 _HARMLESS_STARTS = (
     "silah", "silent", "silenc", "silver", "silber", "silic", "silik", "silk", "silo", "silly", "silhou",
     "siluet", "silves", "silgi", "silindir", "odev", "odessa", "odeon")
@@ -25,7 +26,13 @@ _WHOLE_WORDS = frozenset("""
     senden sende sendet gesendet absenden versenden bezahlen bezahle bezahlt bezahlung
     kaufen kaufe kauft gekauft
     veroffentlichen veroffentliche veroffentlicht veroeffentlichen papierkorb
-    confirm confirms confirmed bestatigen bestatige bestatigt""".split())
+    confirm confirms confirmed bestatigen bestatige bestatigt
+    replace replaces replaced replacing overwrite overwrites overwriting overwritten
+    discard discards discarded discarding ersetzen ersetze ersetzt
+    uberschreiben uberschreibe uberschreibt verwerfen verwerfe verworfen""".split())
+_ROWS = ("don t save", "dont save", "without saving", "nicht speichern", "ohne speichern")   # words that count together
+# On a button of a window that asks (`Dialog`) these say it too; anywhere else they are ordinary words.
+_ON_A_BUTTON = re.compile(r"(degistir|uzerine|gozden|kaydetme).*|at")
 LONG_WORD = 5       # letters: from here on a word may be misread by one of them
 
 
@@ -33,8 +40,14 @@ def risk_word(text, misread=False):
     """The first risk word of the text, folded, or `None`. When in doubt it finds one.
     `misread`: the text was read from the picture, where one letter may be wrong."""
     words = _words(text)
-    return next((word for word, after in zip(words, words[1:] + [""])
-                 if _risky(word, after) or misread and _nearly_risky(word)), None)
+    row = next((row for row in _ROWS if f" {row} " in f" {' '.join(words)} "), None)
+    return row or next((word for word, after in zip(words, words[1:] + [""])
+                        if _risky(word, after) or misread and _nearly_risky(word)), None)
+
+
+def _destroys(name, misread=False):
+    """Pressing the button with this name replaces a file or throws work away."""
+    return risk_word(name, misread) is not None or any(map(_ON_A_BUTTON.fullmatch, _words(name)))
 
 
 def _words(text):
@@ -66,6 +79,8 @@ UNKNOWN_FOCUS = "the focused element is unknown"
 MULTILINE = "multiline text presses Return"
 RULES = (2, 3, 1, 4, 5)     # in the order they are tried
 SHIFTS = frozenset({"shift", "rightshift"})
+GOING_ABOUT = SHIFTS | {"tab", "escape", "left", "right", "up", "down"}     # these press no button
+PRESSING = ({"return"}, {"space"})      # these press the button that has the focus
 
 
 @dataclass(frozen=True)
@@ -90,6 +105,19 @@ NOTHING_FOUND = Found((), False)
 
 
 @dataclass(frozen=True)
+class Dialog:
+    """A window in front that asks something: its buttons, and which one has the focus (`None`: not known)."""
+    title: str
+    buttons: tuple[str, ...]
+    focused: str | None
+
+    @property
+    def destroying(self):
+        """The first button that replaces a file or throws work away, or `None`."""
+        return next(filter(_destroys, self.buttons), None)
+
+
+@dataclass(frozen=True)
 class Question:
     rule: int
     line: str
@@ -97,9 +125,9 @@ class Question:
 
 
 def question_for(step, *, request, overview, named, approve=frozenset(), held=(), moved=False,
-                 brain_reason=None, brain_asks=False, found=None):
+                 brain_reason=None, brain_asks=False, found=None, dialog=None):
     """The question this line needs first, or `None`. `found`: what the overview's search has
-    found, `None` when the desktop cannot tell."""
+    found, `None` when the desktop cannot tell. `dialog`: the window in front asks something."""
     named = named or NOTHING_KNOWN
     drops = step.verb == "release" and moved and (step.button is not None or step.keys == ("all",))
     clicks = step.verb in ("click", "drag") or step.verb == "hold" and step.button is not None
@@ -109,6 +137,11 @@ def question_for(step, *, request, overview, named, approve=frozenset(), held=()
 
     if step.verb in ("press", "hold") and "forwarddelete" in step.keys:
         return ask(2, "The Delete key deletes what is selected.")
+    danger = dialog and dialog.destroying
+    if danger and _may_press(step, dialog):
+        return ask(2, f"The window in front asks {dialog.title!r}, and this key can press {danger!r}.")
+    if danger and clicks and (named.written is None or _destroys(named.written, misread=True)):
+        return ask(3, f"The window in front asks {dialog.title!r}, and the click lands on {named.written!r}.")
     if clicks or drops:
         for words, misread in ((named.name, False), (named.written, True)):
             if words and (risk := risk_word(words, misread)):
@@ -124,6 +157,15 @@ def question_for(step, *, request, overview, named, approve=frozenset(), held=()
         if not ("unnamed" in approve and re.search(r"[^\W\d_]{2,}", named.written or "")):
             return ask(5, f"The request says {risk!r}, and what is under the click has no name.")
     return None
+
+
+def _may_press(step, dialog):
+    """A key of this step can press a button that destroys."""
+    if step.verb == "type":
+        return True
+    if step.verb not in ("press", "hold") or step.button is not None or set(step.keys) <= GOING_ABOUT:
+        return False
+    return set(step.keys) not in PRESSING or dialog.focused is None or _destroys(dialog.focused)
 
 
 def _sends_return(step, found):

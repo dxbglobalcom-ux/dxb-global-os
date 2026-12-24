@@ -132,6 +132,38 @@ class Watch:
         oldest = min(look.t, look.t if look.front_t is None else look.front_t)
         return time.monotonic() - oldest <= self._settings.look_age_s
 
+    async def answered_by(self, seen, slow):
+        """After a step: until the screen stands still again, and has been sent, so that the brain plans on the
+        result and not on its beginning. `seen`: the look before the step; `slow`: what it opens may take a
+        while to show anything."""
+        settings = self._settings
+        until = time.monotonic() + settings.settle_max_s
+        earliest = self._stepped_at + settings.settle_min_s
+        before = self.look()
+        while time.monotonic() < until:
+            await self._run.nap(settings.min_gap_s)
+            now = self.look()
+            if (time.monotonic() >= earliest and self.guard.still(before, now)
+                    and not (slow and self._same_picture(seen, now))):
+                break
+            before = now
+        self.guard.stands_still()
+        await self.frame(always=True)
+
+    async def window_after(self, front):
+        """After an `open`: until a window other than `front` is in front, `window_s` at most."""
+        until = time.monotonic() + self._settings.window_s
+        while time.monotonic() < until:
+            look = self.look()
+            if look.overview is not True and look.front and look.front != front:
+                return
+            await self._run.nap(self._settings.min_gap_s)
+
+    @staticmethod
+    def _same_picture(a, b):
+        return a.picture is b.picture or (
+            a.picture.size == b.picture.size and ImageChops.difference(a.picture, b.picture).getbbox() is None)
+
     async def _standing(self):
         """The look after which nothing moved any more, or the last one when it never stands.
         One picture read twice shows nothing: when the stream is silent it is asked for a

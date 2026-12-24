@@ -23,7 +23,9 @@ class RunLog:
         """The last line: how it ended, with the times of the whole run."""
         event = {"t": time.time(), "m": time.monotonic(), "ev": "end", "outcome": outcome, "exit_code": exit_code,
                  "message": message}
-        return self._append(event | _times([*events(self.path), event]))
+        rows = [*events(self.path), event]
+        event["saved"] = [row["path"] for row in rows if row["ev"] == "saved"]
+        return self._append(event | _times(rows))
 
     def close(self):
         self._file.close()

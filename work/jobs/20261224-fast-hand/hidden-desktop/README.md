@@ -10,7 +10,14 @@ and the base folder `/tmp/fh` (new, and removed at the end):
     mkdir -p "/tmp/fh/home/DxB Global OS"
     setsid bwrap --dev-bind / / --bind /tmp/fh/home /home/dxb --ro-bind "$R" "$R" "$D/hidden.sh" /tmp/fh "$D/stay.sh" >/tmp/fh/out.log 2>&1 &
 
-The programs the brain is to use are then started by the hidden desktop itself (its overview, `gapplication launch ...` as in `guard-checks.py`):
+`walled.sh` does all of this, with a crowded home, and lets the tool itself run behind the wall, so that it sees the same disk as the programs:
+
+    python3 tools/fast-hand/fasthand.py up                                  # the brain, outside
+    "$D/walled.sh" up /tmp/fh                                               # /tmp/fh must be new
+    "$D/walled.sh" run /tmp/fh python3 -B "$D/finishing.py" save 2          # saving, opening, replacing and the earlier tasks; see its head
+    "$D/walled.sh" down /tmp/fh
+
+Without it, the programs the brain is to use are then started by the hidden desktop itself (its overview, `gapplication launch ...` as in `guard-checks.py`):
 what `inside.sh` starts stands outside that wall. Without the wall, for lines we write ourselves (the tests' fake brain):
 
     D="work/jobs/20261224-fast-hand/hidden-desktop"     # absolute in practice; the base folder must be new and its path short

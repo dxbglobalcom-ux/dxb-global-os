@@ -22,7 +22,7 @@ def _message(kind, data):
 
 
 class Wire:
-    def __init__(self, run, *, token, eye, hand, scale, frame_size, dry_run):
+    def __init__(self, run, *, token, eye, hand, scale, frame_size, dry_run, ways):
         self._run = run
         self._token = token
         self._eye = eye
@@ -30,6 +30,7 @@ class Wire:
         self._scale = scale
         self._sizes = eye.screen, frame_size    # of the screen and of a frame, as last sent
         self._dry_run = dry_run
+        self._ways = ways
 
         self._sending = asyncio.Lock()       # a frame's bytes and its metadata stay together
         self.greeted = False
@@ -84,7 +85,7 @@ class Wire:
     async def start_task(self, text):
         self.task, self._task_expected = None, True
         self.done_text = self._said = self.last_error = None
-        await self._send("input.text.append", text=text)
+        await self._send("input.text.append", text="\n\n".join(filter(None, (text, self._ways))))
         self._heard = time.monotonic()
 
     async def send_result(self, item, error, acted_at):

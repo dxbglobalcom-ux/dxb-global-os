@@ -65,7 +65,7 @@ class Desktop:
         op = Recorded()
         self.eye = Eye(Look(picture=picture(), front="files", overview=False, t=time.monotonic()))
         self.hand = hand.Hand(op, Clipboard(op), self.eye.screen, **({"sign": sign} if sign else {}))
-        self.namer, self.search = Namer(Named), None
+        self.namer, self.search, self.front = Namer(Named), None, None
 
     def __enter__(self):
         return self

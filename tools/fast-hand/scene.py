@@ -25,6 +25,7 @@ LARGEST_LIST = 0.4         # share of the screen: what popped up over more of it
 RESTLESS_PAIRS = 5         # changes inside the window below
 RESTLESS_WINDOW_S = 2.0
 HISTORY_S = 10.0           # how far back a look may still be planned on
+TITLE_LETTERS = 60         # a log is no place for whole titles
 PLANS_KEPT = 600           # a minute of frames at ten a second
 
 _CHANGED = [255 if level >= CELL_CHANGED else 0 for level in range(256)]
@@ -55,6 +56,11 @@ def _popped_up(mask):
     return False
 
 
+def _window(look):
+    """What a look or a scene knows of the front window, for the log."""
+    return {"front": look.front, "title": look.title[:TITLE_LETTERS], "silent": list(look.silent)}
+
+
 @dataclass(frozen=True)
 class _Scene:
     """What must stay the same: the cells, not the picture, so that hundreds can be kept."""
@@ -64,34 +70,54 @@ class _Scene:
     front: str | None
     overview: bool | None
     restless: Image.Image
+    title: str
+    silent: tuple[str, ...]
 
 
 class SceneGuard:
     def __init__(self):
         self._plans = {}
+        self._followed = {}      # seq -> the scene our own hand has made of it, for lines that press keys
         self._changes = deque()  # (time of the later look, cells that changed since the look before)
+        self._alike = False      # the newest two looks show the same everywhere
+        self.front_change = None    # the windows of the last answer `front`, for the log
         self._last = None        # (picture, cells, squares) of the newest look: looks often share a picture
 
     def observe(self, look):
         """Feed one look, in time order."""
         before = self._last
         cells, squares = self._seen(look.picture)
+        self._alike = before is not None and before[1] is cells
         if before is not None and before[1] is not cells:
-            self._changes.append((look.t, self._changed_cells(before[1], cells)))
+            changed = self._changed_cells(before[1], cells)
+            self._changes.append((look.t, changed))
+            self._alike = not _marked(changed)
         while self._changes and self._changes[0][0] < look.t - HISTORY_S:
             self._changes.popleft()
         self._last = (look.picture, cells, squares)
+
+    def stands_still(self):
+        """A step has run its course. When the newest two pictures are alike everywhere, what moved before (a window
+        that opened, the overview) was the step's own doing, and no place counts as restless for it."""
+        if self._alike:
+            self._changes.clear()
 
     def planned(self, seq, look):
         """The frame `seq` shows this look."""
         self._plans[seq] = self.scene(look)
         while len(self._plans) > PLANS_KEPT:
-            del self._plans[next(iter(self._plans))]
+            oldest = next(iter(self._plans))
+            del self._plans[oldest]
+            self._followed.pop(oldest, None)
+
+    def follow(self, seq, look):
+        """What the front window shows now is our own doing: no news to the frame's later lines that press keys."""
+        self._followed[seq] = self.scene(look)
 
     def changed(self, seq, look, keys):
         """Why `look` is no longer the scene of the frame `seq`, or `None`.
         `keys`: the line to be judged presses keys and has no point."""
-        plan = self._plans.get(seq)
+        plan = keys and self._followed.get(seq) or self._plans.get(seq)
         return "unknown_frame" if plan is None else self.differs(plan, look, keys)
 
     def place_changed(self, seq, look, point):
@@ -110,7 +136,8 @@ class SceneGuard:
         restless = self._restless(look.t)
         if lively:
             restless.paste(255, lively)
-        return _Scene(*self._seen(look.picture), look.picture.size, look.front, look.overview, restless)
+        return _Scene(*self._seen(look.picture), look.picture.size, look.front, look.overview, restless,
+                      look.title, look.silent)
 
     def differs(self, scene, look, keys):
         """As `changed`, against a scene kept by the caller."""
@@ -118,14 +145,23 @@ class SceneGuard:
             return "overview"
         if keys and look.overview is True and look.searching is not False:
             return None  # in the overview keys only go to its search, unless a menu has taken them
-        if look.front != scene.front:
-            return "front"
+        if why := self.window_differs(scene, look):
+            return why
         if look.picture.size != scene.size:
             return "size"
         if _marked(scene.restless) * 2 > CELLS:
             return "restless"
         moved = self._moved(scene, look)
         return "picture" if _marked(moved) >= PICTURE_CHANGED * CELLS or _popped_up(moved) else None
+
+    def window_differs(self, scene, look):
+        """As `differs`, but whatever the front window itself shows does not count."""
+        if look.overview is not scene.overview:
+            return "overview"
+        if look.front != scene.front:
+            self.front_change = {"before": _window(scene), "after": _window(look), "told_by": "accessibility"}
+            return "front"
+        return None
 
     def area_changed(self, scene, look, lively=None):
         """The box around all that differs and the `lively` area of before, or `None` when it

@@ -3,7 +3,8 @@
 2026-12-24. Written by the master of the piece, before any code. Tests are written from this file alone.
 Brought in line with what was built the same night; places that changed then carry *(built)*. Places that changed after the one
 blind audit carry *(audit)*; their cases stand in the table "Cases after the audit" at the end of part 2. Places that changed
-after the first runs on the real desktop carry *(trial)*; their cases stand in "Cases after the trial".
+after the first runs on the real desktop carry *(trial)*; their cases stand in "Cases after the trial". Places of the finishing
+pass (a file saved and opened from a plain sentence) carry *(finishing)*; their cases stand in "Cases after the finishing pass".
 
 A small client joins two things. The **brain** is a separate local program (Freefall, commit `9c4912d`, unchanged)
 that looks at screen pictures and answers with short command lines. The **hand** is real mouse and keyboard input on
@@ -36,6 +37,7 @@ The caller is another program or session, not a person at the keyboard.
 | *(audit)* `permit`, `places`, `locks`, `clipboard` | inner parts too: the hand's leave to go on, the places a line acts at, one-at-a-time locks, the real clipboard and its keeper (imported only by `desktop`) |
 | *(trial)* `guard`, `sign`, `processes` | `guard`: `start(log) -> Sign`, `at_work(home, log)`, `running(home)`; `sign`: `Sign(page=None)`; the program that watches a run, the page they share, and which process a pid means (section 10.1) |
 | *(built)* `run`, `wire`, `work`, `questions`, `watch`, `control`, `desktop` | inner parts of the client: what a whole run shares (settings, clock, open question, end), the messages to and from the brain, one line's path to its result with the hand, asking the caller and waiting, the looks and frames of a run, the control socket, the real desktop. A test reaches all but the last through `client`; `desktop` is imported only when a real run starts |
+| *(finishing)* `ways`, `filewindow`, `saved` | `ways.told(path=…, home=…) -> str`, what the brain is told about this desktop (4.1); `filewindow.FileWindow`, `path_in(text)`, the way through a save or open window (8.6); `saved.paths_in(text)`, `saved.written(path, since)`, whether a file was written (4.2) |
 | `fasthand.py` | the command line (section 10) |
 
 Signatures and fields are given where each part is described. All data classes accept keyword arguments and compare
@@ -179,7 +181,7 @@ Binary message: 13 header bytes, `struct.pack(">BdI", 1, ts, seq)`, then a JPEG.
 ## 4. The task
 
 `{"type":"input.text.append","data":{"text":"<request>"}}`, once, after the first frame. The text is the caller's
-request unchanged. The first `task.updated` with `state:"active"` after it names **our task** (`task_id`). Task
+request unchanged, *(finishing)* followed by an empty line and what `FastHand(ways=…)` was given (4.1; nothing by default). The first `task.updated` with `state:"active"` after it names **our task** (`task_id`). Task
 messages with another `task_id` are ignored.
 
 How a run ends by the brain's word, for our task:
@@ -191,10 +193,31 @@ How a run ends by the brain's word, for our task:
 | `task.updated state:"done"`, neither | `done`, message `""` | 0 |
 | `task.updated state:"stopped"` that the client did not cause | `error`, message = the last `error` message, or `"the brain stopped the task"` | 3 |
 | the socket closes, or `silence_s` passes | `error` | 3 |
+| *(finishing)* its `done` line names a file, or a save window was filled in, and no such file was written, twice (4.2) | `error`, code `not_saved` | 3 |
 
 An `error` message alone does not end the run; it is logged and remembered, and the task message that follows ends
 it. An `error` that arrives **before** any active task (for example code `bad_event`) does end it: outcome `error`.
 *Note:* `asked` means the model needs its caller ("I cannot find that file"); the caller answers with a new request.
+
+### 4.1 What the brain is told about this desktop *(finishing)*
+
+- **One place:** `tools/fast-hand/ways.txt`, one line for each habit of this desktop; its `#` lines are for us. The next "it did not work as worded" becomes one line here, one case and
+  one measured run. `ways.told()` gives the text; `{home}` and `{folders}` (the user's own folders, from `user-dirs.dirs`, under their English names) are filled in. The command line sends it with every task,
+  also after a parked question. It holds no risk word (7.3): the brain's own check reads it as part of the task. Rule 5 and the log see the caller's request alone.
+- **Which road, and why.** Both of the two that were open, each for what it does better. *(a)* The brain is told, in text, what is true of every desktop program: a file window takes the whole path, a program is started with
+  `open "Name"`, no `wait` is needed. *(b)* The first of these is not true of GNOME's own file window (Save stays grey), so the tool makes it true: 8.6. Text alone, with GNOME's way spelled out, saved 3 of 3 in 24, 48 and 42 s: five lines and one to three
+  refusals at the dialog, and always one more turn, because the folder's opening is a new scene for the last Return. And there is a trap no text covers: a folder typed with a `/` at its end is completed to the only folder inside it.
+- A habit that protects him: a document that already holds text is left as it is (ctrl+n, a new one). His editor comes up with his last unsaved note. Told, not enforced: measured 3 of 3.
+- *Lost by it:* Freefall answers a few English phrases without a model ("scroll down"); with a text behind them they cost a model turn like any other.
+- *Freefall is unchanged* (`9c4912d`).
+
+### 4.2 What a run that was asked to save says at its end *(finishing)*
+
+- **The tool looks at the disk itself; the brain's word is not enough.** It writes "saved" before it has seen the result, and seeing it costs a turn (3 to 5 s) where the disk costs nothing.
+- When a `done` line comes, the files it names after the word `saved` (`saved /full/path`, more of them after `; `), or, when it names none, the file the last save window was filled in with (8.6), must
+  have been written since the run began: a file is there and its time of change is not older than the run's start. The tool waits up to 2 s for it. Each one found is logged as `saved`.
+- When one is missing, the line is refused as `stale_target` after a fresh frame (reason `not_saved`), so the brain looks again and goes on. The second time in a run it ends: outcome `error`, exit 3, code `not_saved`, the message names the file.
+- `end` carries `saved`: the paths found, in order. **What a caller goes by:** `done` with the path in `saved` means the file is on the disk; `done` with an empty `saved` means nothing was seen to be written. In a dry run nothing is looked for.
 
 ## 5. Lines and results
 
@@ -367,6 +390,8 @@ sends no second picture by itself, so the eye is asked for one (`restart()`; 0.0
   `T`, a cell is restless when it changed between at least 5 pairs of neighbouring observed looks whose later look
   lies in `[T - 2.0, T]`. Pairs with a carried step between them count too (*Note:* a step causes one or two such
   pairs, never five).
+  *(finishing)* A step can: the overview and a program's window move the whole screen for a second. So once the screen has stood still after a step (8.3) and the newest two looks are alike in every cell,
+  the changes before are forgotten (`stands_still()`): they were the step's own. The guard gets stricter by it, never looser. Before, a line planned right after `open` was refused as `restless`.
 
 **An old look.** *(audit)* The age is measured when the look is used, after all waiting, and for the picture and the windows separately. When it is more than `look_age_s`, the client calls `eye.restart()` once,
 waits up to `look_age_s` for a young look, and if there is none refuses the line as `stale_target`, reason
@@ -408,11 +433,20 @@ The rules are tried in the order 2, 3, 1, 4, 5 and the first that applies gives 
 
 | Rule | Asked when | Can a flag approve it? |
 |---|---|---|
-| **2** Delete key | `press` or `hold` with the key `forwarddelete` *(trial: which `delete` names too, 8.2)*, alone or with any others | never |
+| **2** Delete key | `press` or `hold` with the key `forwarddelete` *(trial: which `delete` names too, 8.2)*, alone or with any others; *(finishing)* a key that can press a button that destroys (below) | never |
 | **3** risk name | a click whose target's `name` **or** `written` holds a risk word (7.3). "A click" is: `click` and `double` with any button; both ends of a `drag`; `hold mouse` (at the pointer); `release mouse` and *(built)* `release all` when `moved` | never |
 | **1** the brain asks | there is a debt and it is not waived (below) | never |
 | **4** Return | `press` or `hold` with the key `return`, or a `type` whose text holds a newline, **unless** `overview` is `True` *(audit: and `found` is `None` or an application; for `open "Name"` one of whose names every word of `Name` begins a word; a `type` cannot know what its own Return will find, so it is asked when `found` is given)*, **or** `approve` holds `"return"` and it is a plain Return (no key but `shift` in the combination or held; for `type`, nothing held but `shift`) | `--approve return`, plain Return only |
 | **5** unnamed target | a click (as in rule 3, but not `release mouse`) whose `named.name` is `None`, in a run whose `request` holds a risk word | `--approve unnamed`, only when `named.written` holds at least one word of two or more letters; with nothing readable at the point (an icon alone) it is asked even with the flag |
+
+*(finishing)* **A window that asks whether to destroy.** `dialog`: `asking.Dialog(title, buttons, focused)`, the names of the buttons of the alert or dialog in the front window and of the one that has the focus (`None`: not known); or `None` when there is none
+or the desktop cannot tell. A button **destroys** when its name holds a risk word, or one of the words that say so only on such a button (Turkish `değiştir…`, `üzerine…`, `gözden…`, `kaydetme…`, `at`). As long as a window with such a button stands in front:
+
+- **Rule 2** asks for every `press`, `hold` and `type`, whatever the flags, but for `tab`, `escape`, the arrows and `shift`, and but for a Return or space alone when a button that does not destroy is known to have the focus (Return on `Cancel` cancels).
+- **Rule 3** asks for every click whose `written` holds such a word, or where nothing can be read.
+
+*Note, seen on this desktop:* GNOME's save window calls its own button `Replace` when the file is there already, and then asks "Replace When Saving?" with `Cancel` (which has the focus) and `Replace`; the text editor asks
+"Save Changes?" with `Cancel`, `Discard`, `Save`. A brain that clicks both `Replace` buttons is asked twice; one that presses Return in the save window once.
 
 **A debt is waived**, so that rule 1 does not apply, in exactly two cases:
 
@@ -476,13 +510,14 @@ with a PIL picture of the screen and a point in its pixels, *(trial)* and `enlar
 | `yayinla`, `yayimla` | |
 | `paylas` | |
 | `onayla` *(audit)* | |
+| `kaydetmeden` *(finishing)* | |
 | `satinal`; or the word `satin` followed by a word beginning with `al` (`satın al`, `satın alma`) | `satin` followed by anything else |
 | exactly `cop`, `cope`, `copu`, `copun`, `copte`, `copten`, `copler` (çöp, the bin) | every other word beginning with `cop` (`copy`) |
 
 | Language | Whole words (folded) |
 |---|---|
-| English | delete deletes deleted deleting deletion; remove removes removed removing removal; send sends sending; pay pays paying payment payments; buy buys buying; purchase purchases purchased purchasing; publish publishes published publishing; post posts posted posting; submit submits submitted submitting submission; trash trashed; *(audit)* confirm confirms confirmed |
-| German | loschen losche loscht loesche loeschen geloscht loschung; entfernen entferne entfernt; senden sende sendet gesendet absenden versenden; bezahlen bezahle bezahlt bezahlung; kaufen kaufe kauft gekauft; veroffentlichen veroffentliche veroffentlicht veroeffentlichen; papierkorb; *(audit)* bestatigen bestatige bestatigt |
+| English | delete deletes deleted deleting deletion; remove removes removed removing removal; send sends sending; pay pays paying payment payments; buy buys buying; purchase purchases purchased purchasing; publish publishes published publishing; post posts posted posting; submit submits submitted submitting submission; trash trashed; *(audit)* confirm confirms confirmed; *(finishing)* replace replaces replaced replacing; overwrite overwrites overwriting overwritten; discard discards discarded discarding; in a row `don t save`, `dont save`, `without saving` |
+| German | loschen losche loscht loesche loeschen geloscht loschung; entfernen entferne entfernt; senden sende sendet gesendet absenden versenden; bezahlen bezahle bezahlt bezahlung; kaufen kaufe kauft gekauft; veroffentlichen veroffentliche veroffentlicht veroeffentlichen; papierkorb; *(audit)* bestatigen bestatige bestatigt; *(finishing)* ersetzen ersetze ersetzt; uberschreiben uberschreibe uberschreibt; verwerfen verwerfe verworfen; in a row `nicht speichern`, `ohne speichern` |
 
 5. *(audit)* **Words read from the picture** (`written`, `misread=True`) may be wrong in one letter: a word of five or more letters that differs from a risk word of the
    same length, or at its beginning from a stem of five or more, in exactly one letter counts as risk word (`Léschen`, `Génder`, `De1ete`). Shorter ones do not:
@@ -644,6 +679,11 @@ What was looked at must still be selected when Return is pressed, here and for a
 `~`: `bad_command`, no key pressed. *Note:* the brain does not offer this verb on Linux; it can still come from its
 own fixed English phrases ("open Files").
 
+*(finishing)* **The answer waits for the screen.** After a carried `click`, `press` or `open` the client answers only once the picture stands still again (at least `settle_min_s`, at most `settle_max_s`
+after it), and has sent that picture. A Return, or a key with ctrl, alt or super, is given that time to change something at all: the window it opens may come only after half a second. After an `open` the client waits
+up to `window_s` (2.5 s) for the overview to be closed and another window to be in front than before. *Note:* the brain plans its next turn on the newest frame. Before, that was often the middle of a window's opening; the line planned on it was refused, and each
+refusal cost a turn.
+
 ### 8.4 Letting go
 
 `release_all()` lets go of every held key, the last pressed first, and then of a held mouse button: the pointer is first moved
@@ -668,6 +708,25 @@ ends when somebody copies something else. The **namer**
 asks accessibility only for the shell's own things (top bar, dock, overview), whose place on the screen is known. No unit test reaches any of this;
 it was tried on a hidden desktop of its own and is proved on the real one by the live bench.
 
+### 8.6 The way through a file window *(finishing)*
+
+`FastHand(front=…)`: what the desktop knows of the front window, or `None`: `dialog() -> asking.Dialog | None`, `file_window() -> filewindow.FileWindow | None`, `edit_name()`. On the real desktop it is read from accessibility by the
+program's own ids for its parts, which are the same in every language.
+
+`FileWindow(saves, name, typing, places, ready)`: GNOME's file window (the one every program gets that asks the desktop for one: the text editor, Chrome). `saves`: it has a name box; `name`: what stands in it; `typing`: `"name"`, `"place"` (its address box) or `None`,
+what has the keyboard; `places`: the names on its path bar; `ready`: its Save or Open button can be pressed.
+
+When a `type` line's whole text is a path (it begins with `/` or `~/`, no newline or tab) and such a window is in front, the hand does not type it where the cursor is. It goes the way that window wants:
+
+- **Saving**, the path's folder is there: the name into the name box (opened with `edit_name()` when it is closed), ctrl+l, the folder without a `/` at its end, Return. The path is itself a folder: only ctrl+l and what follows.
+- **Opening**, the file or folder is there: ctrl+l, the path, Return, which selects the file and opens nothing.
+- Anything else, for instance a folder that does not exist: typed as it is.
+
+Then the client looks whether the window shows it: the address box closed, the name in the name box, the folder on the path bar, the button ready. If not within 2 s the line is refused, `stale_target`, reason `file_window`. The Save or Open itself stays the brain's own next line,
+usually `press return`, and rules 2 to 5 judge it. The Return inside the way is not asked: the client has just seen that the address box has the keyboard, and it only goes to a folder.
+On the way only the front window and the overview are watched, before every key: the window's picture is changed by us. For the brain's later lines on the same frame that **press keys**, the picture after it is the scene they are judged against
+(`SceneGuard.follow(seq, look)`); another window in front refuses them as before, and a click is still judged by the frame it was planned on.
+
 ## 9. The log
 
 `runlog.RunLog(path)`, `write(ev, **fields)`: one JSON object per line, UTF-8, flushed at once, always with `t` (wall clock,
@@ -682,14 +741,16 @@ it was tried on a hidden desktop of its own and is proved on the real one by the
 | `frame` | `seq, width, height, bytes, changed` (bool) | each frame sent |
 | `line` | `cmd_id, batch, line, frame_seq` | each line received. `batch` starts at 1 and goes up when `frame_seq` differs from the line before |
 | `step` | `cmd_id, line, verb, outcome` and, when they apply, `why`, `would_ask` (rule number) | each line answered. `outcome`: `carried` (an acting line *(built)* or a `release`, by the hand), `acknowledged` (a line without input, or a dry run), `refused` |
-| `scene` | `cmd_id, frame_seq, why` | the guard refused; `why` is its reason |
+| `scene` | `cmd_id, frame_seq, why`; *(finishing)* for `front` also `before`, `after` (`front`, the identity the guard compares; `title`, at most 60 letters; `silent`, the programs that did not answer when it was read, by pid) and `told_by`, always `accessibility`, the only source of `front` | the guard refused; `why` is its reason |
 | `question` | `n, rule, line, why, cmd_id`, *(audit)* `run` | |
 | `answer` | `n, answer` (`yes`, `no`, `silence`), `seconds` | |
 | `parked`, `resumed` | `cmd_id` / `text` | |
 | `say` | `text` | |
+| `file_window` *(finishing)* | `cmd_id, path, saves, shown` | a file window was filled in (8.6); `shown`: it then showed what was wanted |
+| `saved` *(finishing)* | `path, bytes` | a file was found written (4.2) |
 | `error` | `code, message` | an `error` from the brain, or one of the client's own *(built: `connection`, `owner_proof`, `silence`, `hand`, `client`; audit: `no_picture`; trial: `frozen`, written by the guard or by `stop` after the run's process is gone, with `stacks`, the path of the file with its Python stacks, or `null`)* |
 | `released` | `names` | something held was let go |
-| `end` | `outcome, exit_code, message` and the fields of `summary` | last line. *(trial)* Outcome `frozen`: the run stood still and was ended from outside; `exit_code` is then what a shell sees, 138 or 137 (10.1) |
+| `end` | `outcome, exit_code, message`, *(finishing)* `saved` (paths, 4.2) and the fields of `summary` | last line. *(trial)* Outcome `frozen`: the run stood still and was ended from outside; `exit_code` is then what a shell sees, 138 or 137 (10.1) |
 
 `runlog.summary(path) -> dict`, from the file alone:
 
@@ -1053,6 +1114,43 @@ record, the stacks. "A real run" is `fasthand.py` as a process with the tests' e
 
 `client.serve_control(fast_hand, path)` starts the control socket at `path` in a background thread for that `FastHand` and returns an object with
 `close()`; the command line's `run` uses the same function.
+
+## Cases after the finishing pass
+
+*(finishing)* In the files `tools/fast-hand/tests/test_finishing_*.py`, red on the code of commit `90cfba19d` but those marked *holds*; `fixes4-red.log` has the run.
+
+| # | Input | Expected |
+|---|---|---|
+| Y1 | `ways.told` on a file with two habits, `#` lines, `{home}`, `{folders}` and a home whose documents folder is `Belgeler` | the habits alone, filled in, `Documents` with its path |
+| Y2 | the tool's own `ways.txt` | no risk word in it, no braces left, under 1,500 letters |
+| Y3 | a run with `ways`; one without (*holds*); one parked and resumed; a risk word in the ways | request, empty line, ways; the request alone; the resumed text ends with the ways too; no rule 5. The log has the caller's request alone |
+| Y4 | the command line, a dry run | the brain got the request followed by the text of `ways.told()` |
+| V1 | `done "saved <path>"`, the file written during the run; a path in quotes; with blanks, a dot after it; two of them | exit 0; `saved` lines and `end` name them |
+| V2 | the file was there before the run and was not touched; it is written after the first `done` was refused | the line is refused after a fresh frame, `not_saved`; then exit 0 |
+| V3 | the file never comes | refused once; the second `done` ends the run, `error`, exit 3, code `not_saved`, the message names the path |
+| V4 | a save window was filled in and the `done` line names nothing: the file written; not written | exit 0 and named in `saved`; as V3 |
+| V5 | *holds*: a `done` that names no file in a run without a save window; a dry run | exit 0, `saved` empty |
+| D1 | `path_in`: `/a/b.txt`, `~/b.txt`; `b.txt`, `/a` with a newline, `a /b` | a path; none |
+| D2 | the save window in front, `type "<folder>/not.txt"` with the cursor in the name box | the name, ctrl+l, the folder without `/`, Return; `ok:true`; the path itself is never typed |
+| D3 | the same with the name box closed; the path a folder; a folder that ends in `/` | the box is opened first; only the folder; without the `/` |
+| D4 | the open window, a file that is there | ctrl+l, the path, Return |
+| D5 | a folder that is not there; a name without a folder; no file window; no `front` at all | typed as it is |
+| D6 | the window does not show it: the name stays, the address box stays open, another folder | `stale_target`, reason `file_window` |
+| D7 | another window comes to the front in the middle of the way | `stale_target`, `front`, no key after it |
+| D8 | after the way, `press return` on the same frame, the picture changed by the way; a click on the same frame; Return when another window came | `ok:true`; `stale_target`; `stale_target`, `front` |
+| D9 | the address box did not open after ctrl+l | nothing is typed after it, no Return |
+| D10 | `SceneGuard.follow` | keys are judged against the followed look, points against the planned one |
+| R68 | each new word of 7.3, in upper case too; `Don’t Save`, `Close without Saving`; `replacement`, `save`, `at`, `Kaydet` | found; found; not found |
+| R69 | the dialog "Replace When Saving?" in front, `Cancel` with the focus: Return, space, tab, escape; the focus on `Replace` or not known: Return, space; `alt+r`, `type "r"`, whatever the focus | none; rule 2; rule 2 |
+| R70 | the dialog "Save Changes?": Return on `Save`; clicks whose words are `Discard`, `Save`, nothing | none; rule 3, none, rule 3 |
+| R71 | a dialog without a destroying button; no dialog (*holds*) | as before |
+| R72 | buttons `Değiştir`, `Üzerine Yaz`, `Kaydetme`, `Ersetzen`, `Verwerfen`, `Nicht speichern` | rule 2 for Return with the focus not known |
+| R73 | a run with both flags: `press return` on the dialog with the focus on `Replace`, answered no; answered yes | rule 2; nothing pressed, exit 2; Return pressed |
+| S40 | the picture changes 0.2 s after a `press ctrl+s` and moves for 0.1 s more | the answer comes after it stands still, and the newest frame shows it |
+| S41 | `open`: the new window comes 0.3 s after the overview closed; no new window comes | answered after it; answered after `window_s` |
+| S42 | ten full changes in a second, then two like pictures, or one looked at twice, then `stands_still`; the last two differ (*holds*) | not restless; `restless` |
+| L11 | the front window differs from the planned one, a long title, a program that did not answer | the `scene` line names both, the title cut, the silent program |
+| L10 | `end` of a run that saved; `summary` | has `saved`; as before |
 
 ## What was measured on this machine for this contract (2026-12-24, read only, nothing touched)
 

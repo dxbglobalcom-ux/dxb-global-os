@@ -1,0 +1,1183 @@
+# Red run of the finishing pass's tests on the code of commit 90cfba19d, before any code of this pass.
+# First as it is (the new modules are missing), then with empty stand-ins for the new names only, so that every test runs.
+test_finishing_answer (unittest.loader._FailedTest.test_finishing_answer) ... ERROR
+test_finishing_questions (unittest.loader._FailedTest.test_finishing_questions) ... ERROR
+test_finishing_saved (unittest.loader._FailedTest.test_finishing_saved) ... ERROR
+test_finishing_ways (unittest.loader._FailedTest.test_finishing_ways) ... ERROR
+test_finishing_window (unittest.loader._FailedTest.test_finishing_window) ... ERROR
+
+======================================================================
+ERROR: test_finishing_answer (unittest.loader._FailedTest.test_finishing_answer)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_finishing_answer
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/unittest/loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.14/unittest/loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_finishing_answer.py", line 9, in <module>
+    from finishing_bench import FinishingRun
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/finishing_bench.py", line 9, in <module>
+    from filewindow import FileWindow
+ModuleNotFoundError: No module named 'filewindow'
+
+
+======================================================================
+ERROR: test_finishing_questions (unittest.loader._FailedTest.test_finishing_questions)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_finishing_questions
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/unittest/loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.14/unittest/loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_finishing_questions.py", line 8, in <module>
+    from asking import Dialog, Named, question_for, risk_word
+ImportError: cannot import name 'Dialog' from 'asking' (/home/dxb/DxB Global OS/tools/fast-hand/asking.py)
+
+
+======================================================================
+ERROR: test_finishing_saved (unittest.loader._FailedTest.test_finishing_saved)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_finishing_saved
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/unittest/loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.14/unittest/loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_finishing_saved.py", line 10, in <module>
+    import saved
+ModuleNotFoundError: No module named 'saved'
+
+
+======================================================================
+ERROR: test_finishing_ways (unittest.loader._FailedTest.test_finishing_ways)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_finishing_ways
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/unittest/loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.14/unittest/loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_finishing_ways.py", line 10, in <module>
+    import ways
+ModuleNotFoundError: No module named 'ways'
+
+
+======================================================================
+ERROR: test_finishing_window (unittest.loader._FailedTest.test_finishing_window)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_finishing_window
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/unittest/loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.14/unittest/loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_finishing_window.py", line 11, in <module>
+    import filewindow
+ModuleNotFoundError: No module named 'filewindow'
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+FAILED (errors=5)
+
+# ---- with empty stand-ins
+test_S40_a_window_that_opens_late (test_finishing_answer.Answer.test_S40_a_window_that_opens_late)
+0.2 s of nothing, then five pictures 0.03 s apart, then it stands. ... ERROR
+test_S41_and_not_for_ever (test_finishing_answer.Answer.test_S41_and_not_for_ever) ... FAIL
+test_S41_open_waits_for_the_new_window (test_finishing_answer.Answer.test_S41_open_waits_for_the_new_window) ... FAIL
+test_R73_answered_no (test_finishing_questions.Asked.test_R73_answered_no) ... FAIL
+test_R73_answered_yes (test_finishing_questions.Asked.test_R73_answered_yes) ... FAIL
+test_R69_cancel_has_the_focus (test_finishing_questions.Rules.test_R69_cancel_has_the_focus) ... 
+  test_R69_cancel_has_the_focus (test_finishing_questions.Rules.test_R69_cancel_has_the_focus) (line='press alt+r') ... FAIL
+  test_R69_cancel_has_the_focus (test_finishing_questions.Rules.test_R69_cancel_has_the_focus) (line='type "r"') ... FAIL
+  test_R69_cancel_has_the_focus (test_finishing_questions.Rules.test_R69_cancel_has_the_focus) (line='type " "') ... FAIL
+  test_R69_cancel_has_the_focus (test_finishing_questions.Rules.test_R69_cancel_has_the_focus) (line='press ctrl+return') ... FAIL
+  test_R69_cancel_has_the_focus (test_finishing_questions.Rules.test_R69_cancel_has_the_focus) (line='press r') ... FAIL
+test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows (test_finishing_questions.Rules.test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows) ... 
+  test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows (test_finishing_questions.Rules.test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows) (line='press return', focused='Replace') ... FAIL
+  test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows (test_finishing_questions.Rules.test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows) (line='press space', focused='Replace') ... FAIL
+  test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows (test_finishing_questions.Rules.test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows) (line='press enter', focused='Replace') ... FAIL
+  test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows (test_finishing_questions.Rules.test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows) (line='type "\\n"', focused='Replace') ... FAIL
+  test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows (test_finishing_questions.Rules.test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows) (line='press return', focused=None) ... FAIL
+  test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows (test_finishing_questions.Rules.test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows) (line='press space', focused=None) ... FAIL
+  test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows (test_finishing_questions.Rules.test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows) (line='press enter', focused=None) ... FAIL
+  test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows (test_finishing_questions.Rules.test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows) (line='type "\\n"', focused=None) ... FAIL
+test_R70_unsaved_work (test_finishing_questions.Rules.test_R70_unsaved_work) ... FAIL
+test_R71_holds_other_dialogs (test_finishing_questions.Rules.test_R71_holds_other_dialogs) ... ok
+test_R72_other_languages (test_finishing_questions.Rules.test_R72_other_languages) ... 
+  test_R72_other_languages (test_finishing_questions.Rules.test_R72_other_languages) (name='Değiştir') ... FAIL
+  test_R72_other_languages (test_finishing_questions.Rules.test_R72_other_languages) (name='Üzerine Yaz') ... FAIL
+  test_R72_other_languages (test_finishing_questions.Rules.test_R72_other_languages) (name='Kaydetme') ... FAIL
+  test_R72_other_languages (test_finishing_questions.Rules.test_R72_other_languages) (name='Ersetzen') ... FAIL
+  test_R72_other_languages (test_finishing_questions.Rules.test_R72_other_languages) (name='Verwerfen') ... FAIL
+  test_R72_other_languages (test_finishing_questions.Rules.test_R72_other_languages) (name='Nicht speichern') ... FAIL
+  test_R72_other_languages (test_finishing_questions.Rules.test_R72_other_languages) (name='Gözden Çıkar') ... FAIL
+  test_R72_other_languages (test_finishing_questions.Rules.test_R72_other_languages) (name='At') ... FAIL
+test_R68_holds_words_beside_them (test_finishing_questions.Words.test_R68_holds_words_beside_them) ... ok
+test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) ... 
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='replace') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='replaces') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='replaced') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='replacing') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='overwrite') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='overwrites') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='overwriting') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='overwritten') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='discard') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='discards') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='discarded') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='discarding') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='ersetzen') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='ersetze') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='ersetzt') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='überschreiben') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='überschreibe') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='überschreibt') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='verwerfen') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='verwerfe') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='verworfen') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='kaydetmeden') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='Don’t Save') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text="Don't Save") ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='Dont save') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='Close without Saving') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='Nicht speichern') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='Schließen ohne Speichern') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='Discard All') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='Replace') ... FAIL
+  test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='Kaydetmeden Kapat') ... FAIL
+test_L10_end_has_it_and_summary_has_not (test_finishing_saved.Saved.test_L10_end_has_it_and_summary_has_not) ... ERROR
+test_V1_a_file_written_during_the_run (test_finishing_saved.Saved.test_V1_a_file_written_during_the_run) ... 
+  test_V1_a_file_written_during_the_run (test_finishing_saved.Saved.test_V1_a_file_written_during_the_run) (form='saved {}') ... FAIL
+  test_V1_a_file_written_during_the_run (test_finishing_saved.Saved.test_V1_a_file_written_during_the_run) (form='saved: {}') ... FAIL
+  test_V1_a_file_written_during_the_run (test_finishing_saved.Saved.test_V1_a_file_written_during_the_run) (form='saved "{}"') ... FAIL
+  test_V1_a_file_written_during_the_run (test_finishing_saved.Saved.test_V1_a_file_written_during_the_run) (form='Kaydedildi, saved {}.') ... FAIL
+test_V1_a_file_written_during_the_run (test_finishing_saved.Saved.test_V1_a_file_written_during_the_run) ... FAIL
+test_V2_a_file_nobody_touched_is_not_saved (test_finishing_saved.Saved.test_V2_a_file_nobody_touched_is_not_saved) ... FAIL
+test_V3_a_file_that_never_comes_ends_the_run (test_finishing_saved.Saved.test_V3_a_file_that_never_comes_ends_the_run) ... FAIL
+test_V4_and_is_missed_when_it_was_not_written (test_finishing_saved.Saved.test_V4_and_is_missed_when_it_was_not_written) ... FAIL
+test_V4_the_save_windows_file_counts_though_nobody_names_it (test_finishing_saved.Saved.test_V4_the_save_windows_file_counts_though_nobody_names_it) ... ERROR
+test_V5_holds_a_done_without_a_file (test_finishing_saved.Saved.test_V5_holds_a_done_without_a_file) ... ok
+test_V5_holds_in_a_dry_run_nothing_is_looked_for (test_finishing_saved.Saved.test_V5_holds_in_a_dry_run_nothing_is_looked_for) ... ok
+test_Y4_the_command_line_tells_them (test_finishing_ways.CommandLine.test_Y4_the_command_line_tells_them) ... FAIL
+test_Y3_a_risk_word_in_the_ways_is_not_the_callers (test_finishing_ways.Told.test_Y3_a_risk_word_in_the_ways_is_not_the_callers) ... ok
+test_Y3_also_after_parking (test_finishing_ways.Told.test_Y3_also_after_parking) ... FAIL
+test_Y3_holds_without_ways_the_request_goes_out_alone (test_finishing_ways.Told.test_Y3_holds_without_ways_the_request_goes_out_alone) ... ok
+test_Y3_the_ways_follow_the_request (test_finishing_ways.Told.test_Y3_the_ways_follow_the_request) ... FAIL
+test_Y1_the_habits_are_filled_in (test_finishing_ways.Ways.test_Y1_the_habits_are_filled_in) ... FAIL
+test_Y2_our_own_text (test_finishing_ways.Ways.test_Y2_our_own_text) ... FAIL
+test_D10_keys_follow_and_points_do_not (test_finishing_window.Follow.test_D10_keys_follow_and_points_do_not) ... FAIL
+test_D1_what_is_a_path (test_finishing_window.Paths.test_D1_what_is_a_path) ... FAIL
+test_D2_saving (test_finishing_window.Way.test_D2_saving) ... FAIL
+test_D3_a_folder_alone (test_finishing_window.Way.test_D3_a_folder_alone) ... FAIL
+test_D3_the_name_box_is_opened_when_it_is_closed (test_finishing_window.Way.test_D3_the_name_box_is_opened_when_it_is_closed) ... FAIL
+test_D4_opening (test_finishing_window.Way.test_D4_opening) ... FAIL
+test_D5_holds_no_front (test_finishing_window.Way.test_D5_holds_no_front) ... ok
+test_D5_no_file_window_or_a_desktop_that_cannot_tell (test_finishing_window.Way.test_D5_no_file_window_or_a_desktop_that_cannot_tell) ... ok
+test_D5_typed_as_it_is (test_finishing_window.Way.test_D5_typed_as_it_is) ... ok
+test_D6_another_folder (test_finishing_window.Way.test_D6_another_folder) ... FAIL
+test_D6_the_address_box_stays_open (test_finishing_window.Way.test_D6_the_address_box_stays_open) ... FAIL
+test_D6_the_name_stays (test_finishing_window.Way.test_D6_the_name_stays) ... FAIL
+test_D7_another_window_comes (test_finishing_window.Way.test_D7_another_window_comes) ... FAIL
+test_D8_a_click_after_the_way (test_finishing_window.Way.test_D8_a_click_after_the_way) ... FAIL
+test_D8_return_after_the_way (test_finishing_window.Way.test_D8_return_after_the_way) ... FAIL
+test_D8_return_when_another_window_came (test_finishing_window.Way.test_D8_return_when_another_window_came) ... ok
+test_D9_the_address_box_does_not_open (test_finishing_window.Way.test_D9_the_address_box_does_not_open) ... FAIL
+
+======================================================================
+ERROR: test_S40_a_window_that_opens_late (test_finishing_answer.Answer.test_S40_a_window_that_opens_late)
+0.2 s of nothing, then five pictures 0.03 s apart, then it stands.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_answer.py", line 39, in test_S40_a_window_that_opens_late
+    self.assertGreater(self.answered_at(), self.stood_at)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1307, in assertGreater
+    if not a > b:
+           ^^^^^
+TypeError: '>' not supported between instances of 'float' and 'NoneType'
+
+======================================================================
+ERROR: test_L10_end_has_it_and_summary_has_not (test_finishing_saved.Saved.test_L10_end_has_it_and_summary_has_not)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_saved.py", line 100, in test_L10_end_has_it_and_summary_has_not
+    self.assertEqual(records(self.path)[-1]["saved"], [str(self.file)])
+                     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+KeyError: 'saved'
+
+======================================================================
+ERROR: test_V4_the_save_windows_file_counts_though_nobody_names_it (test_finishing_saved.Saved.test_V4_the_save_windows_file_counts_though_nobody_names_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_saved.py", line 79, in test_V4_the_save_windows_file_counts_though_nobody_names_it
+    self.assertEqual(self.end()["saved"], [str(self.file)])
+                     ~~~~~~~~~~^^^^^^^^^
+KeyError: 'saved'
+
+======================================================================
+FAIL: test_S41_and_not_for_ever (test_finishing_answer.Answer.test_S41_and_not_for_ever)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_answer.py", line 67, in test_S41_and_not_for_ever
+    self.assertGreater(took, 0.75)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0.00045322897494770586 not greater than 0.75
+
+======================================================================
+FAIL: test_S41_open_waits_for_the_new_window (test_finishing_answer.Answer.test_S41_open_waits_for_the_new_window)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_answer.py", line 62, in test_S41_open_waits_for_the_new_window
+    self.assertGreater(took, 0.3)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 0.000844087015138939 not greater than 0.3
+
+======================================================================
+FAIL: test_R73_answered_no (test_finishing_questions.Asked.test_R73_answered_no)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 87, in test_R73_answered_no
+    why = self.question(2, "press return").why
+          ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh-red/fast-hand/tests/harness.py", line 222, in question
+    self.until(lambda: self.client.question is not None and
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               len([e for e in self.out if e["ev"] == "question"]) >= n,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               label=f"question {n}")
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh-red/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='')
+
+======================================================================
+FAIL: test_R73_answered_yes (test_finishing_questions.Asked.test_R73_answered_yes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 95, in test_R73_answered_yes
+    self.question(2, "press return")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh-red/fast-hand/tests/harness.py", line 222, in question
+    self.until(lambda: self.client.question is not None and
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               len([e for e in self.out if e["ev"] == "question"]) >= n,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               label=f"question {n}")
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh-red/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='')
+
+======================================================================
+FAIL: test_R69_cancel_has_the_focus (test_finishing_questions.Rules.test_R69_cancel_has_the_focus) (line='press alt+r')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 47, in test_R69_cancel_has_the_focus
+    self.assertEqual(self.rule(line, REPLACE, "Cancel"), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_R69_cancel_has_the_focus (test_finishing_questions.Rules.test_R69_cancel_has_the_focus) (line='type "r"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 47, in test_R69_cancel_has_the_focus
+    self.assertEqual(self.rule(line, REPLACE, "Cancel"), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_R69_cancel_has_the_focus (test_finishing_questions.Rules.test_R69_cancel_has_the_focus) (line='type " "')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 47, in test_R69_cancel_has_the_focus
+    self.assertEqual(self.rule(line, REPLACE, "Cancel"), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_R69_cancel_has_the_focus (test_finishing_questions.Rules.test_R69_cancel_has_the_focus) (line='press ctrl+return')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 47, in test_R69_cancel_has_the_focus
+    self.assertEqual(self.rule(line, REPLACE, "Cancel"), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 4 != 2
+
+======================================================================
+FAIL: test_R69_cancel_has_the_focus (test_finishing_questions.Rules.test_R69_cancel_has_the_focus) (line='press r')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 47, in test_R69_cancel_has_the_focus
+    self.assertEqual(self.rule(line, REPLACE, "Cancel"), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows (test_finishing_questions.Rules.test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows) (line='press return', focused='Replace')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 53, in test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows
+    self.assertEqual(self.rule(line, REPLACE, focused), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows (test_finishing_questions.Rules.test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows) (line='press space', focused='Replace')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 53, in test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows
+    self.assertEqual(self.rule(line, REPLACE, focused), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows (test_finishing_questions.Rules.test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows) (line='press enter', focused='Replace')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 53, in test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows
+    self.assertEqual(self.rule(line, REPLACE, focused), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows (test_finishing_questions.Rules.test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows) (line='type "\\n"', focused='Replace')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 53, in test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows
+    self.assertEqual(self.rule(line, REPLACE, focused), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows (test_finishing_questions.Rules.test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows) (line='press return', focused=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 53, in test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows
+    self.assertEqual(self.rule(line, REPLACE, focused), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows (test_finishing_questions.Rules.test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows) (line='press space', focused=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 53, in test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows
+    self.assertEqual(self.rule(line, REPLACE, focused), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows (test_finishing_questions.Rules.test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows) (line='press enter', focused=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 53, in test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows
+    self.assertEqual(self.rule(line, REPLACE, focused), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows (test_finishing_questions.Rules.test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows) (line='type "\\n"', focused=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 53, in test_R69_the_focus_is_on_the_destroying_button_or_nobody_knows
+    self.assertEqual(self.rule(line, REPLACE, focused), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_R70_unsaved_work (test_finishing_questions.Rules.test_R70_unsaved_work)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 60, in test_R70_unsaved_work
+    self.assertEqual(self.rule("click 5 5", CHANGES, "Cancel", "Discard"), 3)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 3
+
+======================================================================
+FAIL: test_R72_other_languages (test_finishing_questions.Rules.test_R72_other_languages) (name='Değiştir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 73, in test_R72_other_languages
+    self.assertEqual(self.rule("press return", ("İptal", name)), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_R72_other_languages (test_finishing_questions.Rules.test_R72_other_languages) (name='Üzerine Yaz')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 73, in test_R72_other_languages
+    self.assertEqual(self.rule("press return", ("İptal", name)), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_R72_other_languages (test_finishing_questions.Rules.test_R72_other_languages) (name='Kaydetme')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 73, in test_R72_other_languages
+    self.assertEqual(self.rule("press return", ("İptal", name)), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_R72_other_languages (test_finishing_questions.Rules.test_R72_other_languages) (name='Ersetzen')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 73, in test_R72_other_languages
+    self.assertEqual(self.rule("press return", ("İptal", name)), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_R72_other_languages (test_finishing_questions.Rules.test_R72_other_languages) (name='Verwerfen')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 73, in test_R72_other_languages
+    self.assertEqual(self.rule("press return", ("İptal", name)), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_R72_other_languages (test_finishing_questions.Rules.test_R72_other_languages) (name='Nicht speichern')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 73, in test_R72_other_languages
+    self.assertEqual(self.rule("press return", ("İptal", name)), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_R72_other_languages (test_finishing_questions.Rules.test_R72_other_languages) (name='Gözden Çıkar')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 73, in test_R72_other_languages
+    self.assertEqual(self.rule("press return", ("İptal", name)), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_R72_other_languages (test_finishing_questions.Rules.test_R72_other_languages) (name='At')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 73, in test_R72_other_languages
+    self.assertEqual(self.rule("press return", ("İptal", name)), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='replace')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 22, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='replaces')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 22, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='replaced')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 22, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='replacing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 22, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='overwrite')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 22, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='overwrites')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 22, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='overwriting')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 22, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='overwritten')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 22, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='discard')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 22, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='discards')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 22, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='discarded')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 22, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='discarding')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 22, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='ersetzen')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 22, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='ersetze')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 22, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='ersetzt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 22, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='überschreiben')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 22, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='überschreibe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 22, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='überschreibt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 22, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='verwerfen')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 22, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='verwerfe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 22, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='verworfen')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 22, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='kaydetmeden')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 22, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='Don’t Save')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 27, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text="Don't Save")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 27, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='Dont save')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 27, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='Close without Saving')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 27, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='Nicht speichern')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 27, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='Schließen ohne Speichern')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 27, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='Discard All')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 27, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='Replace')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 27, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_R68_the_words_of_these_dialogs (test_finishing_questions.Words.test_R68_the_words_of_these_dialogs) (text='Kaydetmeden Kapat')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_questions.py", line 27, in test_R68_the_words_of_these_dialogs
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_V1_a_file_written_during_the_run (test_finishing_saved.Saved.test_V1_a_file_written_during_the_run) (form='saved {}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_saved.py", line 38, in test_V1_a_file_written_during_the_run
+    self.assertEqual(saved.paths_in(form.format("/a b/not.txt")), [Path("/a b/not.txt")])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [PosixPath('/a b/not.txt')]
+
+Second list contains 1 additional elements.
+First extra element 0:
+PosixPath('/a b/not.txt')
+
+- []
++ [PosixPath('/a b/not.txt')]
+
+======================================================================
+FAIL: test_V1_a_file_written_during_the_run (test_finishing_saved.Saved.test_V1_a_file_written_during_the_run) (form='saved: {}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_saved.py", line 38, in test_V1_a_file_written_during_the_run
+    self.assertEqual(saved.paths_in(form.format("/a b/not.txt")), [Path("/a b/not.txt")])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [PosixPath('/a b/not.txt')]
+
+Second list contains 1 additional elements.
+First extra element 0:
+PosixPath('/a b/not.txt')
+
+- []
++ [PosixPath('/a b/not.txt')]
+
+======================================================================
+FAIL: test_V1_a_file_written_during_the_run (test_finishing_saved.Saved.test_V1_a_file_written_during_the_run) (form='saved "{}"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_saved.py", line 38, in test_V1_a_file_written_during_the_run
+    self.assertEqual(saved.paths_in(form.format("/a b/not.txt")), [Path("/a b/not.txt")])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [PosixPath('/a b/not.txt')]
+
+Second list contains 1 additional elements.
+First extra element 0:
+PosixPath('/a b/not.txt')
+
+- []
++ [PosixPath('/a b/not.txt')]
+
+======================================================================
+FAIL: test_V1_a_file_written_during_the_run (test_finishing_saved.Saved.test_V1_a_file_written_during_the_run) (form='Kaydedildi, saved {}.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_saved.py", line 38, in test_V1_a_file_written_during_the_run
+    self.assertEqual(saved.paths_in(form.format("/a b/not.txt")), [Path("/a b/not.txt")])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [PosixPath('/a b/not.txt')]
+
+Second list contains 1 additional elements.
+First extra element 0:
+PosixPath('/a b/not.txt')
+
+- []
++ [PosixPath('/a b/not.txt')]
+
+======================================================================
+FAIL: test_V1_a_file_written_during_the_run (test_finishing_saved.Saved.test_V1_a_file_written_during_the_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_saved.py", line 39, in test_V1_a_file_written_during_the_run
+    self.assertEqual(saved.paths_in("saved /a/b.txt; /c d/e.txt"), [Path("/a/b.txt"), Path("/c d/e.txt")])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [PosixPath('/a/b.txt'), PosixPath('/c d/e.txt')]
+
+Second list contains 2 additional elements.
+First extra element 0:
+PosixPath('/a/b.txt')
+
+- []
++ [PosixPath('/a/b.txt'), PosixPath('/c d/e.txt')]
+
+======================================================================
+FAIL: test_V2_a_file_nobody_touched_is_not_saved (test_finishing_saved.Saved.test_V2_a_file_nobody_touched_is_not_saved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_saved.py", line 56, in test_V2_a_file_nobody_touched_is_not_saved
+    self.results(AWAY, True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/tmp/fh-red/fast-hand/tests/harness.py", line 211, in results
+    self.assertIs(item["ok"], want is True)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not False
+
+======================================================================
+FAIL: test_V3_a_file_that_never_comes_ends_the_run (test_finishing_saved.Saved.test_V3_a_file_that_never_comes_ends_the_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_saved.py", line 63, in test_V3_a_file_that_never_comes_ends_the_run
+    result = self.error(None)
+  File "/tmp/fh-red/fast-hand/tests/harness.py", line 184, in error
+    return self.finish("error", 3, message)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh-red/fast-hand/tests/harness.py", line 169, in finish
+    self.assertEqual((result.outcome, result.exit_code), (outcome, code), result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('done', 0) != ('error', 3)
+
+First differing element 0:
+'done'
+'error'
+
+- ('done', 0)
++ ('error', 3) : Result(outcome='done', exit_code=0, message='saved /tmp/fh-red/fast-hand/tests/fv99lsds/not.txt')
+
+======================================================================
+FAIL: test_V4_and_is_missed_when_it_was_not_written (test_finishing_saved.Saved.test_V4_and_is_missed_when_it_was_not_written)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_saved.py", line 83, in test_V4_and_is_missed_when_it_was_not_written
+    self.assertIn(str(self.file), self.error(None).message)
+                                  ~~~~~~~~~~^^^^^^
+  File "/tmp/fh-red/fast-hand/tests/harness.py", line 184, in error
+    return self.finish("error", 3, message)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh-red/fast-hand/tests/harness.py", line 169, in finish
+    self.assertEqual((result.outcome, result.exit_code), (outcome, code), result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('done', 0) != ('error', 3)
+
+First differing element 0:
+'done'
+'error'
+
+- ('done', 0)
++ ('error', 3) : Result(outcome='done', exit_code=0, message='Bitti')
+
+======================================================================
+FAIL: test_Y4_the_command_line_tells_them (test_finishing_ways.CommandLine.test_Y4_the_command_line_tells_them)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_ways.py", line 77, in test_Y4_the_command_line_tells_them
+    self.assertEqual(sent["data"]["text"], "x\n\n" + ways.told(home=self.home))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'x' != 'x\n\n'
+  x
++ 
++ 
+
+
+======================================================================
+FAIL: test_Y3_also_after_parking (test_finishing_ways.Told.test_Y3_also_after_parking)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_ways.py", line 60, in test_Y3_also_after_parking
+    self.assertRegex(self.texts()[1], r"(?s)^formu doldur\n\nAlready done.*\n\nHabit one\.$")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '(?s)^formu doldur\\n\\nAlready done.*\\n\\nHabit one\\.$' not found in 'formu doldur\n\nAlready done in this task, do not repeat: press delete. Go on from the screen as it is now; if the request is already fulfilled, write done.'
+
+======================================================================
+FAIL: test_Y3_the_ways_follow_the_request (test_finishing_ways.Told.test_Y3_the_ways_follow_the_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_ways.py", line 45, in test_Y3_the_ways_follow_the_request
+    self.assertEqual(self.texts(), [f"{REQUEST}\n\nHabit one.\nHabit two."])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['formu doldur'] != ['formu doldur\n\nHabit one.\nHabit two.']
+
+First differing element 0:
+'formu doldur'
+'formu doldur\n\nHabit one.\nHabit two.'
+
+- ['formu doldur']
++ ['formu doldur\n\nHabit one.\nHabit two.']
+
+======================================================================
+FAIL: test_Y1_the_habits_are_filled_in (test_finishing_ways.Ways.test_Y1_the_habits_are_filled_in)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_ways.py", line 24, in test_Y1_the_habits_are_filled_in
+    self.assertIn(f"The home folder is {self.home}. ", told)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'The home folder is /tmp/fh-red/fast-hand/tests/hhgf7y_m. ' not found in ''
+
+======================================================================
+FAIL: test_Y2_our_own_text (test_finishing_ways.Ways.test_Y2_our_own_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_ways.py", line 34, in test_Y2_our_own_text
+    self.assertIn(str(Path.home()), told)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '/home/dxb' not found in ''
+
+======================================================================
+FAIL: test_D10_keys_follow_and_points_do_not (test_finishing_window.Follow.test_D10_keys_follow_and_points_do_not)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_window.py", line 36, in test_D10_keys_follow_and_points_do_not
+    self.assertIsNone(guard.changed(1, walked, keys=True))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'picture' is not None
+
+======================================================================
+FAIL: test_D1_what_is_a_path (test_finishing_window.Paths.test_D1_what_is_a_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_window.py", line 19, in test_D1_what_is_a_path
+    self.assertEqual(filewindow.path_in("/a/b.txt"), Path("/a/b.txt"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != PosixPath('/a/b.txt')
+
+======================================================================
+FAIL: test_D2_saving (test_finishing_window.Way.test_D2_saving)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_window.py", line 59, in test_D2_saving
+    self.assertEqual(self.typed(), f"<ctrl+a>not.txt<ctrl+l>{self.folder}<Return>")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '/tmp/fh-red/fast-hand/tests/vesdow0l/dxb-bench/not.txt' != '<ctrl+a>not.txt<ctrl+l>/tmp/fh-red/fast-hand/tests/vesdow0l/dxb-bench<Return>'
+- /tmp/fh-red/fast-hand/tests/vesdow0l/dxb-bench/not.txt
++ <ctrl+a>not.txt<ctrl+l>/tmp/fh-red/fast-hand/tests/vesdow0l/dxb-bench<Return>
+
+
+======================================================================
+FAIL: test_D3_a_folder_alone (test_finishing_window.Way.test_D3_a_folder_alone)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_window.py", line 72, in test_D3_a_folder_alone
+    self.assertEqual(self.typed(), f"<ctrl+l>{self.folder}<Return>")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '/tmp/fh-red/fast-hand/tests/4c7v3c3t/dxb-bench/' != '<ctrl+l>/tmp/fh-red/fast-hand/tests/4c7v3c3t/dxb-bench<Return>'
+- /tmp/fh-red/fast-hand/tests/4c7v3c3t/dxb-bench/
+?                                               ^
++ <ctrl+l>/tmp/fh-red/fast-hand/tests/4c7v3c3t/dxb-bench<Return>
+? ++++++++                                              ^^^^^^^^
+
+
+======================================================================
+FAIL: test_D3_the_name_box_is_opened_when_it_is_closed (test_finishing_window.Way.test_D3_the_name_box_is_opened_when_it_is_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_window.py", line 66, in test_D3_the_name_box_is_opened_when_it_is_closed
+    self.assertEqual(self.front.opened, 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_D4_opening (test_finishing_window.Way.test_D4_opening)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_window.py", line 79, in test_D4_opening
+    self.assertEqual(self.typed(), f"<ctrl+l>{self.file}<Return>")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '/tmp/fh-red/fast-hand/tests/hh_cn4yz/dxb-bench/not.txt' != '<ctrl+l>/tmp/fh-red/fast-hand/tests/hh_cn4yz/dxb-bench/not.txt<Return>'
+- /tmp/fh-red/fast-hand/tests/hh_cn4yz/dxb-bench/not.txt
++ <ctrl+l>/tmp/fh-red/fast-hand/tests/hh_cn4yz/dxb-bench/not.txt<Return>
+? ++++++++                                                      ++++++++
+
+
+======================================================================
+FAIL: test_D6_another_folder (test_finishing_window.Way.test_D6_another_folder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_window.py", line 121, in test_D6_another_folder
+    self.refused(Front(stuck="elsewhere"))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_window.py", line 111, in refused
+    self.results("stale_target")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/tmp/fh-red/fast-hand/tests/harness.py", line 211, in results
+    self.assertIs(item["ok"], want is True)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not False
+
+======================================================================
+FAIL: test_D6_the_address_box_stays_open (test_finishing_window.Way.test_D6_the_address_box_stays_open)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_window.py", line 118, in test_D6_the_address_box_stays_open
+    self.refused(Front(stuck="return"))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_window.py", line 111, in refused
+    self.results("stale_target")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/tmp/fh-red/fast-hand/tests/harness.py", line 211, in results
+    self.assertIs(item["ok"], want is True)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not False
+
+======================================================================
+FAIL: test_D6_the_name_stays (test_finishing_window.Way.test_D6_the_name_stays)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_window.py", line 115, in test_D6_the_name_stays
+    self.refused(Front(stuck="letters"))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_window.py", line 111, in refused
+    self.results("stale_target")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/tmp/fh-red/fast-hand/tests/harness.py", line 211, in results
+    self.assertIs(item["ok"], want is True)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not False
+
+======================================================================
+FAIL: test_D7_another_window_comes (test_finishing_window.Way.test_D7_another_window_comes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_window.py", line 136, in test_D7_another_window_comes
+    self.refusal("front")
+    ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/fh-red/fast-hand/tests/harness.py", line 258, in refusal
+    self.assertEqual([e["why"] for e in matches], [why])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['front']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'front'
+
+- []
++ ['front']
+
+======================================================================
+FAIL: test_D8_a_click_after_the_way (test_finishing_window.Way.test_D8_a_click_after_the_way)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_window.py", line 166, in test_D8_a_click_after_the_way
+    self.results(True, "stale_target")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh-red/fast-hand/tests/harness.py", line 211, in results
+    self.assertIs(item["ok"], want is True)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not False
+
+======================================================================
+FAIL: test_D8_return_after_the_way (test_finishing_window.Way.test_D8_return_after_the_way)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_window.py", line 158, in test_D8_return_after_the_way
+    self.assertTrue(self.typed().endswith("<Return><Return>"))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_D9_the_address_box_does_not_open (test_finishing_window.Way.test_D9_the_address_box_does_not_open)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_window.py", line 140, in test_D9_the_address_box_does_not_open
+    self.refused(Front(stuck="ctrl+l"))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_window.py", line 111, in refused
+    self.results("stale_target")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/tmp/fh-red/fast-hand/tests/harness.py", line 211, in results
+    self.assertIs(item["ok"], want is True)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not False
+
+----------------------------------------------------------------------
+Ran 44 tests in 3.386s
+
+FAILED (failures=83, errors=3)
+
+# ---- two cases added later in the pass (S42, L11), on the same stand-ins
+test_L11_a_refusal_names_both_windows (test_finishing_refusal.Refusal.test_L11_a_refusal_names_both_windows) ... ERROR
+test_S42_a_screen_that_stands_still_is_not_restless (test_finishing_window.Settled.test_S42_a_screen_that_stands_still_is_not_restless) ... ERROR
+test_S42_holds_one_that_goes_on_moving_is (test_finishing_window.Settled.test_S42_holds_one_that_goes_on_moving_is) ... ERROR
+test_S42_nor_when_the_stream_is_silent_and_one_picture_is_looked_at_twice (test_finishing_window.Settled.test_S42_nor_when_the_stream_is_silent_and_one_picture_is_looked_at_twice) ... ERROR
+
+======================================================================
+ERROR: test_L11_a_refusal_names_both_windows (test_finishing_refusal.Refusal.test_L11_a_refusal_names_both_windows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_refusal.py", line 11, in test_L11_a_refusal_names_both_windows
+    self.eye.set(front="files :1.5/a/1", title="dxb-bench", silent=())
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh-red/fast-hand/tests/fakes.py", line 58, in set
+    self.current = dataclasses.replace(self.current, **fields)
+                   ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/dataclasses.py", line 1770, in replace
+    return _replace(obj, **changes)
+  File "/usr/lib/python3.14/dataclasses.py", line 1804, in _replace
+    return self.__class__(**changes)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^
+TypeError: Look.__init__() got an unexpected keyword argument 'title'
+
+======================================================================
+ERROR: test_S42_a_screen_that_stands_still_is_not_restless (test_finishing_window.Settled.test_S42_a_screen_that_stands_still_is_not_restless)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_window.py", line 58, in test_S42_a_screen_that_stands_still_is_not_restless
+    self.assertIsNone(self.judged(160, 160))
+                      ~~~~~~~~~~~^^^^^^^^^^
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_window.py", line 53, in judged
+    guard.stands_still()
+    ^^^^^^^^^^^^^^^^^^
+AttributeError: 'SceneGuard' object has no attribute 'stands_still'
+
+======================================================================
+ERROR: test_S42_holds_one_that_goes_on_moving_is (test_finishing_window.Settled.test_S42_holds_one_that_goes_on_moving_is)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_window.py", line 64, in test_S42_holds_one_that_goes_on_moving_is
+    self.assertEqual(self.judged(160, 250), "restless")
+                     ~~~~~~~~~~~^^^^^^^^^^
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_window.py", line 53, in judged
+    guard.stands_still()
+    ^^^^^^^^^^^^^^^^^^
+AttributeError: 'SceneGuard' object has no attribute 'stands_still'
+
+======================================================================
+ERROR: test_S42_nor_when_the_stream_is_silent_and_one_picture_is_looked_at_twice (test_finishing_window.Settled.test_S42_nor_when_the_stream_is_silent_and_one_picture_is_looked_at_twice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_window.py", line 61, in test_S42_nor_when_the_stream_is_silent_and_one_picture_is_looked_at_twice
+    self.assertIsNone(self.judged(160, again=1))
+                      ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/tmp/fh-red/fast-hand/tests/test_finishing_window.py", line 53, in judged
+    guard.stands_still()
+    ^^^^^^^^^^^^^^^^^^
+AttributeError: 'SceneGuard' object has no attribute 'stands_still'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.117s
+
+FAILED (errors=4)

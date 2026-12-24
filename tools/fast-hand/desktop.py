@@ -18,9 +18,10 @@ for name, version in (("Atspi", "2.0"), ("Gst", "1.0"), ("GstApp", "1.0")):
 from gi.repository import Atspi, Gio, GLib, Gst, GstApp  # noqa: E402, F401 (GstApp gives the sink its methods)
 from PIL import Image  # noqa: E402
 
-from asking import NOTHING_FOUND, Found, Named  # noqa: E402
+from asking import NOTHING_FOUND, Dialog, Found, Named  # noqa: E402
 from clipboard import Clipboard  # noqa: E402
 from eye import Look  # noqa: E402
+from filewindow import FileWindow  # noqa: E402
 from hand import Hand  # noqa: E402
 from names import written_at  # noqa: E402
 
@@ -30,10 +31,11 @@ QUIET_S = 5              # a still screen sends no picture; after this long the 
 PULL_S = 0.02            # how soon the stream is opened again when somebody asks for a fresh picture
 SEARCH_S = 1             # results arrive one after another: the wait until something is selected
 CALL_MS = 500            # a program that does not answer this fast is passed over
+READING_S = 0.5          # a window is read for so long at most: a large one is not worth the wait
 
 
 class Desktop:
-    """`eye`, `hand`, `namer` and `search` for one run; a context manager."""
+    """`eye`, `hand`, `namer`, `search` and `front` for one run; a context manager."""
 
     def __init__(self, reader, sign=None):
         """`sign`: a `sign.Sign`, for the run's guard."""
@@ -43,6 +45,10 @@ class Desktop:
         self.eye = ScreenEye(self._op, self._windows)
         self._clipboard = Clipboard(self._op)
         self.hand = Hand(self._op, self._clipboard, self.eye.screen, sign=sign)
+
+    @property
+    def front(self):
+        return self._windows
 
     def namer(self, x, y):
         return Named(self._windows.name_at(x, y), written_at(self._reader, self.eye.look().picture, x, y))
@@ -89,8 +95,9 @@ class ScreenEye:
         """The newest picture with the time it was taken, however long ago: a still screen and
         a dead stream look alike. `restart` tells them apart: it brings a fresh picture."""
         picture, t = self._newest
-        front, overview, searching, front_t = self._windows.now
-        return Look(picture=picture, t=t, front=front, overview=overview, searching=searching, front_t=front_t)
+        (front, title, silent), overview, searching, front_t = self._windows.now
+        return Look(picture=picture, t=t, front=front, overview=overview, searching=searching, front_t=front_t,
+                    title=title, silent=silent)
 
     def restart(self):
         """Open the stream again: its first picture is the screen of that moment (0.06 s, measured)."""
@@ -156,7 +163,7 @@ class Windows:
 
     def __init__(self, bus):
         self._bus = bus
-        self.now = (None, None, None, 0.0)      # front, overview, its search holds the keyboard, when this was true
+        self.now = ((None, "", ()), None, None, 0.0)    # front (as `_active`), overview, its search holds the keyboard, when this was true
         self.known = threading.Event()
         self._closed = threading.Event()
         self._asker = ThreadPoolExecutor(1, "fast-hand-a11y", initializer=lambda: Atspi.set_timeout(CALL_MS, CALL_MS))
@@ -170,8 +177,11 @@ class Windows:
 
     def name_at(self, x, y):
         """The name of the shell's own thing at a screen point (top bar, dock, overview), or `None`."""
+        return self._told(self._shell_name_at, x, y)
+
+    def _told(self, question, *about):
         try:
-            return self._asker.submit(self._shell_name_at, x, y).result()
+            return self._asker.submit(question, *about).result()
         except GLib.Error:
             return None
 
@@ -180,7 +190,7 @@ class Windows:
             began = time.monotonic()
             overview = self._overview()
             front = self._asker.submit(self._active).result()
-            if not front and not overview:
+            if not front[0] and not overview:
                 # The front changes hands through an instant in which nobody has it.
                 self._closed.wait(LOOKS_APART_S)
                 front = self._asker.submit(self._active).result()
@@ -199,16 +209,21 @@ class Windows:
 
     @staticmethod
     def _active():
-        """The windows that say they are active, by identity: a title changes while one types."""
-        active = []
+        """The windows that say they are active, by identity: a title changes while one types. With their
+        titles, and the programs that did not answer: such a one is passed over, active or not."""
+        active, silent = [], []
         for program in _children(Atspi.get_desktop(0)):
+            if not _answers(program):
+                silent.append(_pid(program))
+                continue
             for window in _children(program):
                 try:
                     if window.get_state_set().contains(Atspi.StateType.ACTIVE):
-                        active.append(f"{program.get_name()} {window.app.bus_name}{window.path}")
+                        active.append((f"{program.get_name()} {window.app.bus_name}{window.path}", window.get_name() or ""))
                 except GLib.Error:
-                    continue
-        return " | ".join(sorted(active))
+                    silent.append(_pid(program))
+        active.sort()
+        return " | ".join(front for front, _ in active), " | ".join(title for _, title in active), tuple(silent)
 
     def _shell_name_at(self, x, y):
         found = []
@@ -219,6 +234,92 @@ class Windows:
                 if box.x <= x < box.x + box.width and box.y <= y < box.y + box.height:
                     found.append((box.width * box.height, name))
         return min(found)[1] if found else None
+
+    # --- the front window ---------------------------------------------------------------
+    # What a program's window holds is known by the program's own ids and roles, never by a
+    # place on the screen.
+    _WITHOUT_BUTTONS = {"table", "tree table", "tree", "list", "document web", "document frame", "document text",
+                        "document spreadsheet", "terminal", "text", "menu bar"}
+
+    def dialog(self):
+        """The `asking.Dialog` in the front window, or `None`."""
+        return self._told(self._asking_window)
+
+    def file_window(self):
+        """The front window when it is GNOME's file window (`filewindow.FileWindow`), or `None`."""
+        return self._told(self._read_file_window)
+
+    def edit_name(self):
+        """Open the file window's name box, which it closes when the keyboard has gone elsewhere."""
+        self._told(self._open_name_box)
+
+    @staticmethod
+    def _front_window():
+        for program in _children(Atspi.get_desktop(0)):
+            for window in _children(program):
+                try:
+                    if window.get_state_set().contains(Atspi.StateType.ACTIVE):
+                        return window
+                except GLib.Error:
+                    continue
+        return None
+
+    def _shown_in(self, top):
+        """`(thing, its states)` of the thing and all that shows in it, but for the insides of lists and texts."""
+        deadline, waiting = time.monotonic() + READING_S, [top]
+        while waiting and time.monotonic() < deadline:
+            thing = waiting.pop()
+            states = thing.get_state_set()
+            if states.contains(Atspi.StateType.SHOWING):
+                yield thing, states
+                if thing.get_role_name() not in self._WITHOUT_BUTTONS:
+                    waiting.extend(_children(thing))
+
+    def _asking_window(self):
+        window = self._front_window()
+        asking = window and next((thing for thing, _ in self._shown_in(window)
+                                  if thing.get_role_name() in ("alert", "dialog")), None)
+        if asking is None:
+            return None
+        buttons = [(thing.get_name(), states.contains(Atspi.StateType.FOCUSED))
+                   for thing, states in self._shown_in(asking) if thing.get_role_name() in ("button", "push button")]
+        return Dialog(asking.get_name() or window.get_name(), tuple(name for name, _ in buttons if name),
+                      next((name for name, focused in buttons if focused and name), None))
+
+    def _file_window_parts(self):
+        """Its parts by their ids, `(thing, states)` each; empty when the front window is another."""
+        window = self._front_window()
+        if window is None or window.get_accessible_id() != "NautilusFileChooser":
+            return {}
+        return {thing.get_accessible_id(): (thing, states) for thing, states in self._shown_in(window)}
+
+    def _read_file_window(self):
+        parts = self._file_window_parts()
+        if "accept_button" not in parts:
+            return None
+
+        def has_the_keys(part):
+            return part in parts and parts[part][1].contains(Atspi.StateType.FOCUSED)
+
+        name = None
+        if "filename_entry" in parts:
+            name = Atspi.Text.get_text(parts["filename_entry"][0], 0, -1)
+        elif "filename_label" in parts:
+            name = parts["filename_label"][0].get_name()
+        path_bar = parts["path_bar"][0] if "path_bar" in parts else None
+        return FileWindow(
+            saves="filename_widget" in parts, name=name,
+            typing="name" if has_the_keys("filename_entry") else "place" if has_the_keys("location_entry") else None,
+            places=tuple(thing.get_name() for thing in _below(path_bar) if thing.get_role_name() == "button")
+            if path_bar else (),
+            ready=parts["accept_button"][1].contains(Atspi.StateType.SENSITIVE))
+
+    def _open_name_box(self):
+        part = self._file_window_parts().get("filename_label", (None,))[0]
+        while part is not None and part.get_role_name() != "button":
+            part = part.get_parent()
+        if part is not None:
+            part.do_action(0)
 
     # --- the overview's search --------------------------------------------------------
     def search(self):
@@ -281,6 +382,21 @@ class Windows:
                 if thing.get_name() not in self._WINDOWS_OF_PROGRAMS and states.contains(state):
                     waiting.append(thing)
                     yield thing, states
+
+
+def _answers(program):
+    """A program that stands still gives -1, mostly without an error (measured)."""
+    try:
+        return program.get_child_count() >= 0
+    except GLib.Error:
+        return False
+
+
+def _pid(program):
+    try:
+        return f"pid {program.get_process_id()}"
+    except GLib.Error:
+        return "pid ?"
 
 
 def _children(thing):

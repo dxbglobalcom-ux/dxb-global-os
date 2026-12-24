@@ -20,6 +20,8 @@ class Look:
     t: float                # time.monotonic() of when the picture was taken
     front_t: float | None = None    # of when the other fields were read; None: at `t`
     searching: bool | None = None   # the overview's search holds the keyboard; None: unknown
+    title: str = ""                 # of the windows in `front`, for the log alone: it changes as one types
+    silent: tuple[str, ...] = ()    # the programs that did not answer when `front` was read
 
 
 def frame_size(screen, scale):
