@@ -1,4 +1,6 @@
-# Why it matters to this holding
+# Opus and office expertise
+
+## Initial analysis · 24 December
 
 The CEO asked how [the Opus video](https://www.youtube.com/watch?v=GtFSTIWYxQE) compares with [DxB 3](../2026-12-23%20-%20DxB%203/Summary.md) and how expertise fits a coupled job. The workstation assigns models. The [foundation](../../jobs/20261117-temel/PLAN.md) defines responsibility. The proposed office list in DXB-Uzmanlik-Haritasi.pdf v2, pp. 21–30, remains a draft. No implementation or change of assignments.
 
@@ -23,4 +25,10 @@ The change affects the written brief, plan and generated skill. Checks covered t
 - `seats.mjs open third-auditor` selected Fable 5.2 High and exited 0. Review of the skill diff found no A, four B and two C. Restored the “Who draws” heading, removed the redundant privacy wording, distinguished designer and implementing master, and left critical effort and model versions with the roster. Kept the roster labels for compatibility. The lead checked the quoted five paragraphs against the original. The 25 December ledger entry now identifies the rule and B85 adaptation. The reviewer saw the diff against read-only HEAD, not a live implementation.
 - Offline exercise, separate fresh helper without target cards or prior turns. Fictional case: zero reported orders against 14 packages. The worker searched “purchase event tracking” and “page conversion”, used w/domain-driven-design, m/analytics, m/conversion-tracking and m/cro, and requested reconciliation of distinct paid orders, dates, channel and split shipments before any redesign. One relevant diagnosis, no measured effect on sales or model ranking.
 
-The CEO deferred Tam Liste on 25 December. The stopped session was recovered for reservation maintenance. Its six other paths and previous progress remain intact. The ledger and STATE now reflect the decision. Implementation commit b4afd1819. Remaining verification includes the actual rendered comparison, the Web book trial and B87 recall in their owning stages.
+## Final records and resumption · 25 December
+
+Commit b4afd1819 added the visual direction and the foundation adaptation. Commit 96c0529d0 registered the [decision](../../../ceo/ceo-approvals.json) under `visual-production-and-office-expertise-2026-12-25` and reconciled STATE. The final registration run passed all 77 checks in four files (registration.log). The private draft is archived as superseded-draft-96c0529d0.json. The English brief, both seat assignments and plan coverage are recorded. The next actual visual comparison, Web Studio book and paired trial (stage 1 pieces 30 and 44), and B87 recall (stage 3) remain future work. The proposed office boundaries are open. The ordinary-work Medium versus High comparison has no measured result here.
+
+The CEO deferred the WhatsApp review. Following his direction to release the remaining reservations, `dxb_continuity.py status tam-liste-1221` showed closed revision 152. Two shared records were released first and the six remaining paths on closure. The separate expertise job closed at revision 50. The past path list is historical. Closing the reservations leaves the review open.
+
+Resume only on his word from [links-full-list](../../open-jobs.json) and the existing desktop workbook `~/Desktop/Tam Liste - 21 Aralık/Tam Liste.xlsx`. Its ten group rows total 451 links, including 57 reviewed in that round and 23 proposals for discussion. These counts describe the saved inventory. The sales factory has its own separate pause. The comparison against the pre-release checksums (`sha256sum --check ~/.local/share/dxb/expertise-1225/list-check`) returned OK for the workbook, both HTML files and the list generator.
