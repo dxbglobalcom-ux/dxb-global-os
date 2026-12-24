@@ -5378,5 +5378,13 @@
     "conditions": "He asked the lead's view in the same message. He expects it to fit one session and named Opus 5.6 for writing the code. It covers the build and its trial; it does not cover a new sign-in, money out, or daily use on his real accounts, which stay at his gate.",
     "session": "Fable 5.2 session a8c8412b, first-hand, 2026-12-24.",
     "where": "work/STATE.md, Next · work/jobs/20261224-fast-hand/"
+  },
+  "skill-loop-first-uses-link-review-then-research-2026-12-24": {
+    "date": "2026-12-24",
+    "what": "The first real uses of the skill loop (dxb-skill-loop), once the skill is built: the link-review skill (dxb-watch-links) first, then a second skill he named. The jobs' links are kept small. In the same conversation he had the OpenSky trial deleted: its folder and the separate ChatGPT sign-in opened for it, as the earlier session had proposed.",
+    "verbatim": "Düzgün çalışan mükemmel bir skill yapalım da. Linki dene, evet belki tamam. yerleştirsinler. Koşsun bakalım. Bir de başka hangisi ise Resource seeker var demiştim. O da önemli. Onun da üzerinde onu da yapabilirsiniz. Tamam, bu ikisini. Okey. Linkleri de küçük linkler tutun. — and, earlier in the same conversation, on OpenSky: Şu Opus ile ilgili şeyi sil. Bütün çalışmalara gerek yok. Bir girişi falan filan. Onu sormuştu senden önceki session. Evet diyorum önerisine.",
+    "conditions": "'Resource seeker' is his dictation; nothing of that name stands in the records. The lead read it as the research skill (dxb-research), which it had named to him as the next after link review, and asked him back; he confirmed in the same conversation: 'Senin önerdiğin research skill'ini diyorum.' 'Opus' in the second quotation is his dictation of OpenSky: the question he answers is the earlier session's 'Geride OpenSky'ın deneme klasörü ve onun için açtığım ayrı ChatGPT girişi duruyor. Sileyim mi? Önerim evet.' He was told before his go that one pass of a skill is about ten runs and two judges and pays back only on a skill used often; his word on the quota that evening ('kotayı da şişirmeyelim. Şimdilik.') stands: the runs start after the 5-hour window has reset.",
+    "session": "Fable 5.2 session 240176ce, first-hand, 2026-12-24.",
+    "where": "work/jobs/20261223-skill-loop/REPORT.md"
   }
 }
