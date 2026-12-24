@@ -1,111 +1,67 @@
 import { execFileSync } from "node:child_process";
-import { rmSync } from "node:fs";
+import { appendFileSync, chmodSync, existsSync, linkSync, statSync } from "node:fs";
 import { expect, test } from "vitest";
-import { Fixture, base, better, demo, entry, executable, iso, json, micro, newTool, read, save, seen, shortRound, write, yes } from "./fixtures";
+import { Fixture, write } from "./fixtures";
+import { approve, ID, NOW, prepared, repo } from "./install-fixtures";
+import { back, before, installs, kill, refused, restored, under } from "./install-checks";
 
-function refuse(t: Fixture, code: string, id = yes, ...details: string[]) {
-  t.command(["install", "--loop", t.loop, "--ledger-id", id], code, details);
+function runFile(path: string) {
+  return execFileSync(path, [], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
 }
-function install(t: Fixture, id = yes) {
-  const out = t.run("install", "--ledger-id", id);
-  expect(out.trimEnd().split("\n").at(-1)).toBe("INSTALLED");
-  expect(read(t.live + "/tool.sh")).toBe(newTool);
-  expect(executable(t.live + "/tool.sh")).toBe(true);
-  expect(t.info.closed).toEqual({ at: iso(t.time), why: "installed", ledgerId: id });
-  return out;
-}
-function ledger(t: Fixture, id: string, value: object) {
-  const path = t.t + "/ledger.json";
-  save(path, { ...json(path), [id]: value });
-}
-test("I1 only changed paths written, executable works and HEAD stays put", () => {
+test("I1 only the two measured paths change, no mirror, no commit, exact closure", () => {
+  const { t, git, root } = repo();
+  const gitFacts = () => [git("rev-parse", "HEAD"), git("rev-list", "--count", "--all"), git("ls-files", "-s")];
+  const initial = gitFacts(), info = t.info, offer = t.verdict.offer;
+  expect(initial[1]).toBe("1");
+  const protectedPaths = () => {
+    const tree = before(t), loop = under(tree, t.loop);
+    delete loop[t.loop].time;
+    delete loop[t.path("loop.json")];
+    return { loop, mirror: under(tree, root + "/.agents"), transcripts: under(tree, t.t + "/projects"),
+      ledger: tree[t.t + "/ledger.json"], skill: tree[t.live + "/SKILL.md"] };
+  };
+  const expected = protectedPaths();
+  installs(t, ["more.md", "tool.sh"]);
+  expect(runFile(t.live + "/tool.sh")).toBe("new\n");
+  expect(t.info).toEqual({ ...info, closed: { at: NOW, why: "installed", ledgerId: ID, offer } });
+  expect(protectedPaths()).toEqual(expected);
+  expect(gitFacts()).toEqual(initial);
+  expect(git("status", "--porcelain").split("\n")).toEqual(["M .claude/skills/demo/tool.sh", "?? .claude/skills/demo/more.md"]);
+  expect(existsSync(root + "/mirror-ran")).toBe(false);
+  refused(t, "E_CLOSED");
+});
+
+test.each(["install", "recover"])("I24 preserve, set and clear executable bits on %s", state => {
   const t = new Fixture();
-  const head = t.repository();
-  t.base(7, { copy: f => write(f.copyPath + "/more.md", "More.\n") });
-  const rows = install(t).trimEnd().split("\n");
-  expect(rows.slice(0, -1).sort()).toEqual(["WROTE " + t.live + "/more.md", "WROTE " + t.live + "/tool.sh"]);
-  expect(execFileSync(
-    t.live + "/tool.sh",
-    [],
-    { cwd: t.t, env: t.env, stdio: ["ignore", "pipe", "pipe"], encoding: "utf8" }
-  )).toBe("new\n");
-  expect(read(t.live + "/more.md")).toBe("More.\n");
-  expect(t.git("status", "--porcelain").split("\n").map(row => row.trim())).toEqual(["M demo/tool.sh", "?? demo/more.md"]);
-  expect(t.git("rev-parse", "HEAD")).toBe(head);
-});
-
-test("I3 unknown, reserved and inherited ledger keys", () => {
-  const t = base(7);
-  for (const id of ["nothing-2027", "_doc", "toString"]) refuse(t, "E_LEDGER", id, id);
-});
-
-test("I4 changed, added, missing live files and ignored caches", () => {
-  for (const [name, value] of [["SKILL.md", demo + "Changed."], ["new.txt", "Added."], ["tool.sh", null]] as const) {
-    const t = base(7);
-    const file = t.live + "/" + name;
-    if (value === null) rmSync(file);
-    else write(file, value);
-    refuse(t, "E_LIVE_CHANGED", yes, name);
+  chmodSync(t.live + "/SKILL.md", 0o640);
+  chmodSync(t.live + "/tool.sh", 0o744);
+  write(t.live + "/run.sh", "#!/bin/sh\necho run\n");
+  chmodSync(t.live + "/run.sh", 0o755);
+  t.base(7, { copy(f) {
+    appendFileSync(f.copyPath + "/SKILL.md", "Extra line.\n");
+    chmodSync(f.copyPath + "/run.sh", 0o644);
+    write(f.copyPath + "/pages/deep/x.md", "New page.\n");
+    write(f.copyPath + "/new.sh", "#!/bin/sh\necho new\n");
+    chmodSync(f.copyPath + "/new.sh", 0o755);
+  } });
+  approve(t);
+  const modes = (...names: string[]) => names.map(name => statSync(t.live + "/" + name).mode & 0o7777);
+  const paths = ["SKILL.md", "new.sh", "pages/deep/x.md", "run.sh", "tool.sh"];
+  if (state === "install") {
+    installs(t, paths);
+    expect(modes(...paths)).toEqual([0o640, 0o755, 0o644, 0o644, 0o744]);
+  } else {
+    const start = before(t);
+    kill(t, "after-5");
+    back(t);
+    restored(t, start, paths);
+    expect(modes("SKILL.md", "tool.sh", "run.sh")).toEqual([0o640, 0o744, 0o755]);
+    expect(existsSync(t.live + "/pages")).toBe(false);
   }
-  const t = base(7);
-  write(t.live + "/__pycache__/z.pyc", "z");
-  install(t);
-}, 15000);
-test("I5 only a current offer may install, including better at the same cost", () => {
-  refuse(base(7, { runs: seen({ child: micro }) }), "E_NO_OFFER", yes, "no gain");
-  refuse(base(7, { plain: 6.9 }), "E_NO_OFFER", yes, "lost");
-  const lost = shortRound();
-  lost.decide();
-  refuse(lost, "E_NO_OFFER", yes, "lost");
-  const stale = base(7);
-  expect(stale.verdict.outcome).toBe("offer");
-  stale.startRound("13:05");
-  refuse(stale, "E_NO_OFFER", yes, "none");
-  const t = base(7, { ...better, runs: seen({ output: 100000 }) });
-  expect(t.verdict.title).toBe("better, same cost");
-  install(t);
-}, 15000);
-test("I6 tampering after verdict", () => {
-  const t = base(7);
-  write(t.copyPath + "/tool.sh", newTool + "echo tampered\n");
-  refuse(t, "E_SIDE_CHANGED");
 });
-
-test("I7 ledger id required", () => {
-  const t = base(7);
-  t.command(["install", "--loop", t.loop], "usage");
-});
-
-test("I8 skill name must occur in a string value at any depth", () => {
-  const t = base(7);
-  const bare = { date: "2027-01-01", what: "It is installed.", verbatim: "evet" };
-  for (const id of ["bare-yes", "demo-bare"]) {
-    ledger(t, id, bare);
-    refuse(t, "E_LEDGER", id, id, "demo");
-  }
-  ledger(t, "bare-yes", { ...bare, verbatim: { tr: "demo kurulsun" } });
-  install(t, "bare-yes");
-});
-
-test("I9 missing, malformed, old, equal and later dates", () => {
-  const t = base(7), id = "demo-evet";
-  for (const date of ["2026-12-31", undefined, "1 January 2027"]) {
-    ledger(t, id, { ...entry, date });
-    refuse(t, "E_LEDGER", id, id, "2027-01-01");
-  }
-  ledger(t, id, entry);
-  install(t, id);
-  const later = base(7);
-  ledger(later, id, { ...entry, date: "2027-01-02" });
-  install(later, id);
-});
-
-test("I10 verdict date is local in Istanbul", () => {
-  const t = base(6), id = "demo-evet";
-  t.env.TZ = "Europe/Istanbul";
-  expect(t.decide("22:30").at).toBe("2027-01-01T22:30:00.000Z");
-  ledger(t, id, entry);
-  refuse(t, "E_LEDGER", id, id, "2027-01-02");
-  ledger(t, id, { ...entry, date: "2027-01-02" });
-  install(t, id);
+test("I25 hard link continues to print old", () => {
+  const t = prepared(), alias = t.t + "/elsewhere.sh";
+  linkSync(t.live + "/tool.sh", alias);
+  installs(t);
+  expect(runFile(alias)).toBe("old\n");
 });
