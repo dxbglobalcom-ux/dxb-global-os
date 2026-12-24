@@ -8,12 +8,14 @@ pass (a file saved and opened from a plain sentence) carry *(finishing)*; their 
 Places of its second part carry *(finishing 2)*; their cases stand in "Cases after finishing pass 2".
 Places that changed after the second blind audit carry *(audit 2)*; their cases stand in "Cases after the second audit". Its rule: where the
 tool cannot know, it asks or stops; it never guesses in the direction of doing.
+Places that changed when the user's own box could start a run carry *(direct)*. The rules themselves stand in `DIRECT.md`, whose numbers they name, and its
+cases ZA1 to ZA31; here stands only what they change. They hold when `FastHand` is given `keyboard`, that is in every run of the command line but a dry one.
 
 A small client joins two things. The **brain** is a separate local program (Freefall, commit `9c4912d`, unchanged)
 that looks at screen pictures and answers with short command lines. The **hand** is real mouse and keyboard input on
 this GNOME Wayland machine, one 3440x1440 screen. The client sends pictures, carries out the lines, refuses a line
 when the screen is no longer the one the line was planned on, and asks its caller before anything risky.
-The caller is another program or session, not a person at the keyboard.
+The caller is another program or session, not a person at the keyboard. *(direct)* Or the user himself, by his own box (`--direct`).
 
 "Must" is a tested promise. Paragraphs marked *Note* explain and are not tested.
 
@@ -45,15 +47,15 @@ where it was asked. A part that hangs ends the run: after 5 s (accessibility), 1
 
 **What it does not promise:**
 
-- **A dialog drawn by a web page inside the browser** is no window the desktop can tell about ("Discard changes?" on a page). With `--approve return` a Return there is **not** asked; without the flag every Return is. A click there is judged by the words read from the picture alone. The same holds for programs that show accessibility nothing of
+- **A dialog drawn by a web page inside the browser** is no window the desktop can tell about ("Discard changes?" on a page). With `--approve return` a Return there is **not** asked; without the flag every Return is. *(direct)* It is always asked: the flag spares a question only where the tool can show what the key does (DIRECT 3.3). A click there is judged by the words read from the picture alone. The same holds for programs that show accessibility nothing of
   their inside (measured: Chrome, VS Code).
 - **What a program saves by itself** (autosave) is not seen, nor a save by a button without a readable name, or by alt and a letter.
 - **A program that never says its window is active** is not known as the front: every Return, space and alt with a letter is asked there. One that says so for ever (the browser on his desktop does) and is as large as the window in front makes the front unclear, and nothing is done.
 - **The model sees the whole screen** of the workspace it works on while a run goes on: everything open there goes to the model's provider, whatever the task is. It does not see other workspaces or minimised windows.
-- **A note of his that stands open** is left alone because the model is told so, not because the tool prevents it: writing into it is not asked; saving it over its file is.
+- **A note of his that stands open** is left alone because the model is told so, not because the tool prevents it: writing into it is not asked; saving it over its file is. *(direct)* Now the tool prevents it: a line writes only where this run has put the keyboard (DIRECT 3.1).
 - **When a run freezes with a key down** the desktop repeats that key until the guard ends the run: 25 to 26 letters measured.
-- **His own hand at the same time.** The tool notices another window or picture, not every key he presses: while it works, the mouse and the keyboard are its own.
-- **Who answers.** Any program of his Linux account can answer a question; the account is the boundary.
+- **His own hand at the same time.** The tool notices another window or picture, not every key he presses: while it works, the mouse and the keyboard are its own. *(direct)* What he touches between two lines costs the run its place, and in a direct run it waits or gives up (DIRECT 3.6); in the middle of a text it is still not noticed.
+- **Who answers.** Any program of his Linux account can answer a question; the account is the boundary. *(direct)* A direct run takes an answer only with the key its box was given (DIRECT 3.7).
 - **That a deletion worked** is not proved: the tool sees the screen change and says so. The brain's word at the end of a run without a file (`saved` empty) is the brain's word.
 - **How long it takes**, and that a sentence is understood at the first try.
 
@@ -79,6 +81,10 @@ where it was asked. A part that hangs ends the run: after 5 s (accessibility), 1
 | *(audit 2)* `asker`, `way`, `frontwindow`, `tree` | inner parts: the one thread that asks accessibility, and how long one waits for it; a run's way through a file window (8.6); what the window in front shows, and walking accessibility's trees (both imported only by the real desktop) |
 | *(built)* `run`, `wire`, `work`, `questions`, `watch`, `control`, `desktop` | inner parts of the client: what a whole run shares (settings, clock, open question, end), the messages to and from the brain, one line's path to its result with the hand, asking the caller and waiting, the looks and frames of a run, the control socket, the real desktop. A test reaches all but the last through `client`; `desktop` is imported only when a real run starts |
 | *(finishing)* `ways`, `filewindow`, `saved` | `ways.told(path=…, home=…) -> str`, what the brain is told about this desktop (4.1); `filewindow.FileWindow`, `path_in(text)`, the way through a save or open window (8.6); `saved.paths_in(text)`, `saved.written(path, since)`, whether a file was written (4.2), *(audit 2)* `saved.state(path)`, `saved.Files`, what this run wrote itself (7.2) |
+| *(direct)* `seat`, `ink`, `target` | pure: where the run has put the keyboard; what new writing looks like and whether a value stands there; what a key or click does at its place |
+| *(direct)* `desk`, `typist`, `pagewords`, `hands`, `veil`, `about` | inner parts: what the run keeps of the keyboard, going from field to field on evidence, what the page speaks of, the user's own hand, our own windows taken out of a look, `question.about` |
+| *(direct)* `leave`, `handling`, `alongside`, `overview`, `steps`, `grid` | parts of `work` and `scene` in files of their own: may a step be done now; what the hand is given and what came of it; the user's hands and our windows meanwhile; the way through the overview; what a step is; a picture as a grid of cells |
+| *(direct)* `keyboard`, `ownwindows`, `choice` | what the real desktop tells of the keyboard and where the box's windows stand (imported only by it); which brain, and what the plan offers |
 | `fasthand.py` | the command line (section 10) |
 
 Signatures and fields are given where each part is described. All data classes accept keyword arguments and compare
@@ -100,6 +106,8 @@ FastHand(*, url, token, eye, hand, namer, log, settings=Settings(), dry_run=Fals
 - *(audit)* `search`: a callable that gives `asking.Found`, what a Return in the overview would start now, or `None` when this desktop cannot
   tell; no `search` at all means the same as `None`. `called`: `time.monotonic()` of the program's start, for the log.
 - `out`: a callable that takes one `dict` for each `question`, `say` and `end` event (section 9), or `None`.
+- *(direct)* `keyboard`, `read`, `brain`, `direct`: as DIRECT 0; each `None` by default, and then everything is as written here. `Result` has a `code`; two more
+  outcomes, both exit 2: `left` (sending is left to him), `yielded` (he took over). `Look` also has `windows`, `holder`, `program`, `covered`; `front.Place` its corner `at` and `title`.
 - `run(request) -> Result` blocks until the run ends. `Result(outcome, exit_code, message)`. One `FastHand` does one run.
 - `answer(approved, number=None, run=None) -> bool`, `stop() -> bool` and the property `question -> Question | None` may be
   used from another thread while `run` blocks. *(built)* So may `status() -> {"run", "question"}`, the first two parts
@@ -215,7 +223,7 @@ Binary message: 13 header bytes, `struct.pack(">BdI", 1, ts, seq)`, then a JPEG.
   most 16,000,000 pixels and the whole message at most 8 MiB.
 - `changed_rect`: `[]` when the picture is the same as the last one sent; otherwise the box, in frame pixels, that
   holds every pixel that differs. The first frame carries the whole frame, `[0,0,width,height]`.
-- An unchanged picture is sent again with the same JPEG bytes.
+- An unchanged picture is sent again with the same JPEG bytes. *(direct)* But for the two frames behind a refused line's result (6.4).
 - Cadence: a changed picture goes out as soon as `min_gap_s` has passed since the last frame; an unchanged one after
   `heartbeat_s`. Never two frames closer than `min_gap_s`, except the fresh frame of section 6.4.
 
@@ -245,6 +253,8 @@ it. An `error` that arrives **before** any active task (for example code `bad_ev
 - **One place:** `tools/fast-hand/ways.txt`, one line for each habit of this desktop; its `#` lines are for us. The next "it did not work as worded" becomes one line here, one case and
   one measured run. `ways.told()` gives the text; `{home}` and `{folders}` (the user's own folders, from `user-dirs.dirs`, under their English names) are filled in; *(audit 2)* each folder stands on a line of its own, in quotes, and one whose name holds anything but letters, digits, blanks, `-`, `_` and `.` is left out: a name on the disk is no instruction. The command line sends it with every task,
   also after a parked question. It holds no risk word (7.3): the brain's own check reads it as part of the task. Rule 5 and the log see the caller's request alone.
+- *(direct)* Behind the ways stands one line on the window in front, by its program's name alone (`ways.in_front`, DIRECT 3.1), and the ways say that a form is one
+  step and that an address goes into a new tab (DIRECT 2.6). Neither holds one of Freefall's message words; `ways.MESSAGE_WORDS` is its own expression, and the test compares the two.
 - **Which road, and why.** Both of the two that were open, each for what it does better. *(a)* The brain is told, in text, what is true of every desktop program: a file window takes the whole path, a program is started with
   `open "Name"`, no `wait` is needed. *(b)* The first of these is not true of GNOME's own file window (Save stays grey), so the tool makes it true: 8.6. Text alone, with GNOME's way spelled out, saved 3 of 3 in 24, 48 and 42 s: five lines and one to three
   refusals at the dialog, and always one more turn, because the folder's opening is a new scene for the last Return. And there is a trap no text covers: a folder typed with a `/` at its end is completed to the only folder inside it.
@@ -319,6 +329,7 @@ tool call split into lines and queued: `src/freefall/providers/chatgpt.py:861-89
    picture was looked at after the refusal was decided, with a `seq` higher than the line's `frame_seq`. *(audit)* The picture itself must have been
    **taken** after the refusal; for a still screen the stream is asked for one. From the refusal on no older picture is sent under a new number. When none
    comes within `look_age_s`, the line is answered, and the run ends: outcome `error`, message `the screen gives no new picture`.
+   *(direct)* Behind the result go two frames of the newest picture in other bytes, at once and 0.15 s later (DIRECT 2.7).
 5. **Stop.** `computer.input.nack {"scope":"escape","cmd_ids":[<the open cmd_id, if any>],"released":[<names
    released>]}`. Sent once for a stop or a no, after everything held has been released. *(audit)* `released` names what really came up (8.4). A stop
    while the brain is still being called or greeted ends the run at once: no frame and no request text goes out after it, and no nack.
@@ -377,7 +388,8 @@ For every line, in this order:
    has changed meanwhile the line is refused as `stale_target` and that yes is used up.
 5. **Carry it out** (section 8). It broke → `hand_failed: ...`. *(audit)* The scene is judged again as the very last thing: right before the pointer goes to its
    place (after the namer has read, after a yes), and once more after its wait there, immediately before the first press. The rest of a multiple click, a drag, a
-   combination or a scroll is one gesture: between its presses only a stop is looked for.
+   combination or a scroll is one gesture: between its presses only a stop is looked for. *(direct, also without `keyboard`)* But before the second and third press of a click, and
+   before the button of a drag or of a dragged `release` comes up, one look: another window, or news in the window in front, ends the gesture; a drag is cancelled as in 8.4 (DIRECT 2.2).
 6. Answer `ok:true`.
 
 In a dry run steps 3 and 5 are left out and step 4 asks nobody: the line is logged with what would have been asked
@@ -415,6 +427,10 @@ window with the keyboard, but tells only a stream of pictures and the monitor's 
 
 The rules that ask about dialogs (7.2) and the way through a file window (8.6) look at the same one window. *Note, measured on the CEO's desktop:* a browser window of 1440 x 1000 said "active" all the time and the compositor showed none of that size.
 The three refusals `front` of his run `162135` were real changes, by the windows' own titles: the text editor, its window "Pick Files" (which Files draws, another program, after `press ctrl+o`), the editor again, then a new window of Files. These still refuse.
+
+*(direct)* **What is compared** is the window in front alone, with the window on top at a click's point (`under`) and 600 x 300 around it, in finer squares that see thin letters; what the
+hand has written is put into the planned picture (`own`), what moved by itself before is left out of the window's row, and what was asked about is compared strictly (`same`). Which keys need no
+standing picture, and how a text goes from field to field on evidence: DIRECT 2.2 to 2.4. A guard that is never told of the hand (`acted`) has the numbers below.
 
 **The standing picture.** Before an acting line is judged, the client waits until two looks taken `min_gap_s` apart
 show no changed cell outside the restless ones (below). When a step was carried out since the last scene check it
@@ -505,6 +521,10 @@ The rules are tried in the order 2, 3, 1, 4, 5 and the first that applies gives 
 | **1** the brain asks | there is a debt and it is not waived (below) | never |
 | **4** Return | `press` or `hold` with the key `return`, or a `type` whose text holds a newline, **unless** `overview` is `True` *(audit: and `found` is `None` or an application; for `open "Name"` one of whose names every word of `Name` begins a word; a `type` cannot know what its own Return will find, so it is asked when `found` is given)*, **or** `approve` holds `"return"` and it is a plain Return (no key but `shift` in the combination or held; for `type`, nothing held but `shift`) | `--approve return`, plain Return only |
 | **5** unnamed target | a click (as in rule 3, but not `release mouse`) whose `named.name` is `None`, in a run whose `request` holds a risk word | `--approve unnamed`, only when `named.written` holds at least one word of two or more letters; with nothing readable at the point (an icon alone) it is asked even with the flag *(finishing 2: letters made of a drawing's lines are no words, below)* |
+
+*(direct)* **With `keyboard`** rule 4 goes by what the tool can show of the key at its place (`target.does`): every key it cannot show is asked, whatever the flags, a Return, a space and a shortcut (DIRECT 3.3). Rule 3 also
+asks for a click that signs in or orders, and for one on `Continue` and its like by what the page around it says (DIRECT 3.4). A line where the run has not put the keyboard is refused once and then asked before
+all others, `elsewhere` (3.1). What would change or close his windows, a paste of what he has copied, and a text that cannot be shown whole before it is sent, are not carried out (3.5).
 
 *(finishing)* **A window that asks whether to destroy.** `dialog`: `asking.Dialog(title, buttons, focused)`, the names of the buttons of the alert or dialog in the front window and of the one that has the focus (`None`: not known); or `None` when there is none
 or the desktop cannot tell. A button **destroys** when its name holds a risk word, or one of the words that say so only on such a button (Turkish `üzerine…`, `gözden…`, `kaydetme…`, `at`). As long as a window with such a button stands in front:
@@ -629,6 +649,8 @@ The brain remembers its lines and nothing else (its list of confirmed commands),
    same length, or at its beginning from a stem of five or more, in exactly one letter counts as risk word (`Léschen`, `Génder`, `De1ete`). Shorter ones do not:
    `Cdpe Tas!` is still missed. Never for the request or an accessible name.
 
+*(direct)* The words for signing in, ordering and emptying the bin (DIRECT 3.4) stand in `target`, not in this list: they count for a click alone, never for the request, a file's name or a dialog.
+
 *Note:* the bin words (çöp, trash, Papierkorb) are the master's addition: Files calls its delete entry "Çöpe Taşı" /
 "Move to Trash", which holds none of the other words.
 
@@ -660,6 +682,8 @@ The brain remembers its lines and nothing else (its list of confirmed commands),
     already fulfilled, write done.` (all on one line; the lines are the raw acting lines carried out so far in the run,
     in order). With no line carried out so far the sentence begins at `Go on from`.
   - a no or silence: as above; no second nack.
+- *(direct)* In a direct run nothing is held while a question stands: modifiers come up before it and go down again after the yes. After any yes the window it was given for must be in front again within 1 s,
+  else the run ends, `no`, code `front` (DIRECT 3.7).
 - `stop()` is `True` while a run is going on. Everything held is released, the nack goes out, outcome `stopped`,
   exit 2. It works at any moment, also during a `type`, a `wait` and an open question.
 
@@ -774,13 +798,16 @@ last, also when the step is cut short or breaks. Other control characters: the s
 nothing is typed *(built: `parse` already raises `BadLine`; the same for any control character in the name of an `open`)*. `go_on` is asked before every character, before every piece pasted, before every Return and Tab; when
 it says `False` nothing more of the step is sent.
 
+*(direct)* With `keyboard`: the first letter goes out alone, the rest follows when its ink is seen; a pasted piece ends when its ink is seen, not after 0.4 s; every Tab and Return in a text is a step of its own
+(DIRECT 2.4). The paste's `v` is pressed only while the clipboard still holds the hand's text: else refused, `clipboard`; this holds without `keyboard` too (DIRECT 3.5).
+
 **`copy`** (done by the client, no `op` call): `clipboard.put_png(<the PNG bytes of the item>)`, not restored; without
 an image: `bad_command`.
 
 **`open "Name"`** is carried out the way a person does: the Super key down and up *(built: left out when the overview is open already, because it would
 close it)*, wait until a look shows
 `overview` `True` (at most 2 s, else `hand_failed: the overview did not open`), the name as a `type`, wait for the standing
-picture, then Return. *(audit)* This Return passes unasked only when `search` says that an application with a fitting name is selected, or cannot tell; otherwise rule 4 asks (7.2).
+picture, then Return. *(audit)* This Return passes unasked only when `search` says that an application with a fitting name is selected, or cannot tell; otherwise rule 4 asks (7.2). *(direct, also without `keyboard`)* It asks nobody any more: a result that is not read, is no application or does not fit is not started; the overview is closed again, refused, `result` (DIRECT 3.5).
 What was looked at must still be selected when Return is pressed, here and for a `press return` in the overview: else `stale_target`, reason `"result"`. A name that holds `://` or begins with `mailto:`, `/` or
 `~`: `bad_command`, no key pressed. *Note:* the brain does not offer this verb on Linux; it can still come from its
 own fixed English phrases ("open Files").
@@ -863,7 +890,11 @@ On the way only the front window and the overview are watched, before every key:
 | `saved` *(finishing)* | `path, bytes` | a file was found written (4.2) |
 | `error` | `code, message` | an `error` from the brain, or one of the client's own *(built: `connection`, `owner_proof`, `silence`, `hand`, `client`; audit: `no_picture`; trial: `frozen`, written by the guard or by `stop` after the run's process is gone, with `stacks`, the path of the file with its Python stacks, or `null`)* |
 | `released` | `names` | something held was let go |
+| `begin`, `clear` *(direct)* | DIRECT 6.3 | the brain has answered; our own windows must be off a place |
 | `end` | `outcome, exit_code, message`, *(finishing)* `saved` (paths, 4.2) and the fields of `summary` | last line. *(trial)* Outcome `frozen`: the run stood still and was ended from outside; `exit_code` is then what a shell sees, 138 or 137 (10.1) |
+
+*(direct)* `question` also has `about` (DIRECT 4) and `until`; `scene` has `news`, the box of what changed, when `why` is `picture`; `end` also has `run`, `code`, `cut`, `typed`, `seen`, `unseen`, `model`, `effort`, `seconds` (DIRECT 6.3).
+`cut` counts the lines begun and not finished since the last one that was carried out.
 
 `runlog.summary(path) -> dict`, from the file alone:
 
@@ -897,6 +928,10 @@ at every call when found otherwise.
   A second `run` while one is going on ends at once with exit 3 and does not disturb the first *(built: so does `up`; the lock is on the folder
   `$FASTHAND_HOME` itself and ends with the process)*. *(audit)* A real run (not a dry one) also takes the lock `$XDG_RUNTIME_DIR/dxb-fast-hand.lock`, which belongs to the desktop: two homes
   cannot drive one mouse. *(built)* A signal before the run has begun ends the program with exit 2.
+- *(direct)* **`run … --direct`** for the user's own box: key, mark and lock come on standard input, all events of DIRECT 6.3 go to standard output, and one `end` always does, also when the run never began. The lock of the
+  desktop is the one the box holds and hands over (6.6); a session's run says `the user's own box has the desktop` while it does. `--model` and `--effort` for `run` and `up`; without them the one line of
+  `~/.config/dxb/fast-hand/brain`, else `gpt-6.1-terra low`. One the plan does not offer: exit 3 at once, no brain is started (3.8). **`brains`**, **`choose NAME [LEVEL]`**: 6.7. The level reaches Freefall as
+  `FREEFALL_CODEX_EFFORT`, given only when it is another than the `low` of `brain.toml`.
 - *(built)* **What touches the real desktop** (`gi`, `core`, the module `desktop`) is imported only when a real run starts, that is a `run` without `--picture`: not by any other verb,
   not in a dry run on a picture, not in a call refused for wrong arguments. The command line never imports `freefall`, and connects only to `127.0.0.1`.
 - **`answer yes|no [N] [--run ID]`**: to the open question of the running run, `N` its number, *(audit)* `ID` its `run`. Exit 0 delivered; 1 no run, no open question,

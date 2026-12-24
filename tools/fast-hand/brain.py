@@ -27,6 +27,7 @@ STOP_S = 5
 LEFT_OVER_S = 2     # what the brain has started may end by itself for this long after it
 IDLE_S = 15 * 60
 BUSY_S = 5          # while a run is going on the idle watch looks again this often
+LEVEL_IN_ITS_SETTINGS = "low"   # `brain.toml`; another one is given to the process
 # What the brain and the Codex it starts need of the caller's environment, and nothing else:
 # no key, no other program's settings, no way to the desktop.
 NEEDED = frozenset("""
@@ -53,15 +54,15 @@ def owner_proof(token, role, nonce):
     return hmac.new(token.encode(), f"freefall owner {role}\n{nonce}".encode("ascii"), hashlib.sha256).hexdigest()
 
 
-def ensure(home, model):
-    """A running brain with this model, started when there is none."""
+def ensure(home, model, effort=LEVEL_IN_ITS_SETTINGS):
+    """A running brain with this model that thinks at this level, started when there is none."""
     home, began = Path(home), time.monotonic()
     state = running(home)
-    if state and state["model"] == model:
+    if state and (state["model"], state.get("effort", LEVEL_IN_ITS_SETTINGS)) == (model, effort):
         used(home)
         return _brain(state, cold=False, began=began)
     down(home)
-    state = _start(home, model)
+    state = _start(home, model, effort)
     _state_file(home).unlink(missing_ok=True)   # made anew: only its owner may ever read it
     with os.fdopen(os.open(_state_file(home), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as out:
         json.dump(state, out)
@@ -71,7 +72,7 @@ def ensure(home, model):
 
 
 def running(home):
-    """`{pid, born, port, token, model}` of the running brain, or `None`."""
+    """`{pid, born, port, token, model, effort}` of the running brain, or `None`."""
     try:
         state = json.loads(_state_file(home).read_text())
     except (FileNotFoundError, ValueError):
@@ -103,7 +104,7 @@ def _brain(state, *, cold, began):
                  pid=state["pid"], cold=cold, seconds=time.monotonic() - began)
 
 
-def _start(home, model):
+def _start(home, model, effort):
     work, logs = home / "work", home / "logs"
     for folder in (work, logs):
         folder.mkdir(parents=True, exist_ok=True)
@@ -112,7 +113,7 @@ def _start(home, model):
     command += ["serve", "--config", str(home / "brain.toml"), "--provider", f"chatgpt:{model}", "--port", str(port)]
     with os.fdopen(os.open(logs / "brain.log", os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600), "ab") as log:
         try:
-            process = subprocess.Popen(command, cwd=work, env=_environment(home, token), start_new_session=True,
+            process = subprocess.Popen(command, cwd=work, env=_environment(home, token, effort), start_new_session=True,
                                        stdin=subprocess.DEVNULL, stdout=log, stderr=log)
         except OSError as exc:
             raise BrainError(f"the brain cannot be started: {exc}") from exc
@@ -124,13 +125,15 @@ def _start(home, model):
         process.wait()
         _end(started)
         raise
-    return {"pid": process.pid, "born": _born(process.pid), "port": port, "token": token, "model": model}
+    return {"pid": process.pid, "born": _born(process.pid), "port": port, "token": token, "model": model,
+            "effort": effort}
 
 
-def _environment(home, token):
+def _environment(home, token, effort):
     """Of the caller's only what is needed: the brain has its own sign-in."""
     kept = {name: value for name, value in os.environ.items() if name in NEEDED or name.startswith("LC_")}
-    return kept | {"CODEX_HOME": str(home / "codex-home"), "FREEFALL_OWNER_TOKEN": token}
+    return kept | {"CODEX_HOME": str(home / "codex-home"), "FREEFALL_OWNER_TOKEN": token} | (
+        {} if effort == LEVEL_IN_ITS_SETTINGS else {"FREEFALL_CODEX_EFFORT": effort})
 
 
 def _free_port():

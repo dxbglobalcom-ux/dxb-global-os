@@ -99,12 +99,14 @@ class Target(AuditRun):
         self.finish()
         self.results(True, True)
 
-    def test_A1_between_the_presses_of_one_gesture_only_a_stop_counts(self):
+    def test_A1_another_window_ends_the_rest_of_a_gesture(self):
+        """DIRECT.md 2.2: one look before each later press."""
         self.on_click(lambda: self.eye.set(front="Other"))
         self.launch([["click 860 360 x3"]])
         self.finish()
-        self.results(True)
-        self.assertEqual(self.calls, CLICK[:1] + UP * 3)
+        self.results("stale_target")
+        self.refusal("front")
+        self.assertEqual(self.calls, CLICK[:1] + UP)
 
     def test_A1_a_place_changed_before_the_pointer_came_stays_changed(self):
         self.before_line("move 860 360", lambda: self.eye.set(picture=self.with_box(1690, 690, 1749, 749)))

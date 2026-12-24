@@ -64,6 +64,8 @@ class Hand:
         self._sign = sign or Sign()
         self._down = {}         # name -> the pointer's place when it went down, oldest first
         self.first_input = None     # time.monotonic() of the present step's first input
+        self.last_input = None      # and of the newest one of all
+        self.why = None             # why the last step was cut short, when it was the hand's own doing
 
     @property
     def held(self):
@@ -75,20 +77,21 @@ class Hand:
         """A button is down and the pointer has moved since."""
         return any(self._down[name] != self.pointer for name in self._buttons())
 
-    def carry(self, step, frame_size, go_on=lambda: True, screen=None):
+    def carry(self, step, frame_size, go_on=lambda: True, screen=None, pasted=None):
         """Do the whole step: `True`. `False`: `go_on` cut it short. It is asked before the
         pointer goes to its place, before every single press (a letter, a key of a
         combination, a click of several, a notch of the wheel), before the clipboard is
         changed, and on the way of a drag, whose button is then still down, for `release_all`.
-        `screen`: its size when the frame was taken."""
-        self.first_input = None
+        `screen`: its size when the frame was taken. `pasted()`: waits until a program has taken a pasted text, `False` when it
+        shows none; without it that has a fixed time."""
+        self.first_input = self.why = None
         self._sign.busy(f"the hand's {step.verb}", seconds(step) + STEP_S)
         try:
-            return self._carry(step, frame_size, go_on, screen or self._screen)
+            return self._carry(step, frame_size, go_on, screen or self._screen, pasted or self._leave_time_to_paste)
         finally:
             self._sign.idle()
 
-    def _carry(self, step, frame_size, go_on, screen):
+    def _carry(self, step, frame_size, go_on, screen, pasted):
         match step.verb:
             case "move" | "click" | "drag" | "scroll":
                 if not go_on():
@@ -113,7 +116,7 @@ class Hand:
                 self._release(step)
                 return True
             case "type":
-                return self._type(step.text, go_on)
+                return self._type(step.text, go_on, pasted)
         raise ValueError(f"{step.verb} is not for the hand")
 
     def release_all(self):
@@ -154,12 +157,17 @@ class Hand:
         if self.first_input is None:
             self.first_input = time.monotonic()
 
+    def _done(self):
+        """An input has gone out, down or up."""
+        self.last_input = time.monotonic()
+
     # --- mouse --------------------------------------------------------------
     def _buttons(self):
         return [name for name in reversed(self._down) if name in BUTTONS.values()]
 
     def _move(self, point):
         self._op.move(*point)
+        self._done()
         self.pointer = point
 
     def _button_down(self, button, within):
@@ -167,9 +175,11 @@ class Hand:
         self._down[BUTTONS[button]] = self.pointer
         self._sign.down(BUTTONS[button], within)
         self._op.button(button, True)
+        self._done()
 
     def _button_up(self, name):
         self._op.button(name.removeprefix("mouse_"), False)
+        self._done()
         del self._down[name]
         self._sign.up(name)
 
@@ -210,6 +220,7 @@ class Hand:
                     return False
                 self._input()
                 self._op.scroll(forward if amount > 0 else back, 1)
+                self._done()
         return True
 
     # --- keys ---------------------------------------------------------------
@@ -218,9 +229,11 @@ class Hand:
         self._down[name] = None
         self._sign.down(name, within)
         self._op._ks(KEYSYMS[name], True)
+        self._done()
 
     def _key_up(self, name):
         self._op._ks(KEYSYMS[name], False)
+        self._done()
         del self._down[name]
         self._sign.up(name)
 
@@ -270,7 +283,7 @@ class Hand:
                 self._key_up(name)
 
     # --- text ---------------------------------------------------------------
-    def _type(self, text, go_on):
+    def _type(self, text, go_on, pasted):
         before = []             # what was on the clipboard, once we have changed it
         try:
             for piece, way in _pieces(text):
@@ -284,9 +297,8 @@ class Hand:
                         return False
                     before = kept
                     self.clipboard.put_text(piece)
-                    if not self._press(("ctrl", "v"), go_on):
+                    if not self._press(("ctrl", "v"), lambda: go_on() and self._still_offers_ours()) or not pasted():
                         return False
-                    self._sleep(PASTE_S)
                 else:
                     for letter in piece:
                         if not go_on():
@@ -296,6 +308,16 @@ class Hand:
         finally:
             if before and self.clipboard.is_ours:
                 self.clipboard.restore(*before)
+
+    def _leave_time_to_paste(self):
+        self._sleep(PASTE_S)
+        return True
+
+    def _still_offers_ours(self):
+        """Somebody may have copied something since: that is not what was to be pasted."""
+        if not self.clipboard.is_ours:
+            self.why = "clipboard"
+        return self.why is None
 
     def _letter(self, keysym):
         """One typed letter. Not kept in `held`: it is down for an instant."""
@@ -307,6 +329,7 @@ class Hand:
             self._sleep(LETTER_S)
         finally:
             self._op._ks(keysym, False)
+        self._done()
         self._sign.up(name)
         self._sleep(LETTER_S)
 

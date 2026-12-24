@@ -15,6 +15,9 @@ from run import Over
 FRAME_HEADER = struct.Struct(">BdI")
 PICTURE = 1
 GREETING_S = 10
+# As Freefall words them (`providers/chatgpt.py`).
+NO_SUCH_MODEL = ("model_not_found", "model is not supported", "freefall asked codex for")
+SIGNED_OUT = ("not signed in", "codex login", "unauthorized")
 
 
 def _message(kind, data):
@@ -22,7 +25,8 @@ def _message(kind, data):
 
 
 class Wire:
-    def __init__(self, run, *, token, eye, hand, scale, frame_size, dry_run, ways):
+    def __init__(self, run, *, token, eye, hand, scale, frame_size, dry_run, ways, in_front=None):
+        """`in_front(new)`: a line on the window in front, for the end of every task's text; `new`: it is the run's first."""
         self._run = run
         self._token = token
         self._eye = eye
@@ -31,6 +35,8 @@ class Wire:
         self._sizes = eye.screen, frame_size    # of the screen and of a frame, as last sent
         self._dry_run = dry_run
         self._ways = ways
+        self._in_front = in_front or (lambda new: "")
+        self._tasks = 0
 
         self._sending = asyncio.Lock()       # a frame's bytes and its metadata stay together
         self.greeted = False
@@ -61,7 +67,7 @@ class Wire:
         proof = created["data"].get("owner_proof")
         if created["type"] != "session.created" or not hmac.compare_digest(
                 str(proof).encode(), owner_proof(self._token, "brain", nonce).encode()):
-            self._run.fail("owner_proof", "the program at the brain's port is not our brain")
+            self._run.fail("owner_proof", "the program at the brain's port is not our brain", told="brain")
             raise Over
         self._run.log.write("session", id=created.get("session"), seconds=round(self._run.clock(), 3))
         self.greeted = True
@@ -85,7 +91,9 @@ class Wire:
     async def start_task(self, text):
         self.task, self._task_expected = None, True
         self.done_text = self._said = self.last_error = None
-        await self._send("input.text.append", text="\n\n".join(filter(None, (text, self._ways))))
+        self._tasks += 1
+        told = "\n".join(filter(None, (self._ways, await asyncio.to_thread(self._in_front, self._tasks == 1))))
+        await self._send("input.text.append", text="\n\n".join(filter(None, (text, told))))
         self._heard = time.monotonic()
 
     async def send_result(self, item, error, acted_at):
@@ -134,7 +142,7 @@ class Wire:
             message = json.loads(raw)
             if handler := heard.get(message["type"]):
                 await handler(message["data"])
-        self._run.end("error", self.last_error or "the brain closed the connection")
+        self._run.end("error", self.last_error or "the brain closed the connection", self.trouble)
 
     async def mind_silence(self):
         while True:
@@ -177,7 +185,7 @@ class Wire:
         elif self.task is None or data["task_id"] != self.task:
             return
         elif state == "stopped":
-            self._run.end("error", self.last_error or "the brain stopped the task")
+            self._run.end("error", self.last_error or "the brain stopped the task", self.trouble)
         elif state == "done":
             if self.done_text is None and self._said is not None:
                 self._run.end("asked", self._said)
@@ -186,10 +194,20 @@ class Wire:
 
     async def _on_say(self, data):
         self._said = data["text"]
-        self._run.out(self._run.log.write("say", text=self._said))
+        self._run.tell("say", text=self._said)
 
     async def _on_error(self, data):
         code, self.last_error = data.get("code"), data.get("message") or data.get("code")
         self._run.log.write("error", code=code, message=self.last_error)
         if self._task_expected:
-            self._run.end("error", self.last_error)
+            self._run.end("error", self.last_error, self.trouble)
+
+    @property
+    def trouble(self):
+        """What the last error says, in one word: the brain does not know its model, or is not signed in."""
+        said = (self.last_error or "").lower()
+        if said.startswith("hand_failed"):
+            return "hand"       # our own word, which the brain gives back
+        if any(words in said for words in NO_SUCH_MODEL):
+            return "model"
+        return "signed_out" if any(words in said for words in SIGNED_OUT) else "brain"

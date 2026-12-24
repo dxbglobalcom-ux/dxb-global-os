@@ -150,7 +150,7 @@ class RunProcess:
         log = RunLog(self.log)
         log.write("error", code="frozen", message=message,
                   stacks=str(_stacks_of(self.log)) if _stacks_written(self.log) else None)
-        end = log.end("frozen", exit_code, message)
+        end = log.end("frozen", exit_code, message, "frozen")
         log.close()
         return end
 

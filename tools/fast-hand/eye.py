@@ -9,6 +9,7 @@ import time
 from PIL import Image
 
 JPEG_QUALITY = 85
+OTHER_QUALITY = 84      # the same picture in other bytes
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -23,17 +24,30 @@ class Look:
     place: str | None = None        # which of the compositor's windows it is
     title: str = ""                 # of the windows in `front`, for the log alone: it changes as one types
     silent: tuple[str, ...] = ()    # the programs that did not answer when `front` was read
+    windows: tuple = ()             # a `front.Place` for each window shown, the lowest first; empty: not known
+    holder: str | None = None       # which window has the keyboard, a dialog too; None: not known
+    program: str = ""               # the program of the window in front, by the name the desktop knows it by
+    covered: tuple = ()             # the boxes our own windows cover: what is under them was not seen
+
+    @property
+    def area(self):
+        """The box of the window in front, with its dialog; the whole screen when nobody knows it."""
+        found = [window.box for window in self.windows if window.id in (self.place, self.holder)]
+        if self.overview is True or not found:
+            return 0, 0, *self.picture.size
+        lefts, tops, rights, bottoms = zip(*found)
+        return max(min(lefts), 0), max(min(tops), 0), min(max(rights), self.picture.width), min(max(bottoms), self.picture.height)
 
 
 def frame_size(screen, scale):
     return round(screen[0] * scale), round(screen[1] * scale)
 
 
-def encode(look, scale):
+def encode(look, scale, quality=JPEG_QUALITY):
     """`(jpeg, width, height)` of the picture, shrunk by `scale`."""
     width, height = frame_size(look.picture.size, scale)
     out = BytesIO()
-    look.picture.resize((width, height), Image.Resampling.BOX).save(out, "JPEG", quality=JPEG_QUALITY)
+    look.picture.resize((width, height), Image.Resampling.BOX).save(out, "JPEG", quality=quality)
     return out.getvalue(), width, height
 
 

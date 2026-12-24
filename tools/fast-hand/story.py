@@ -23,8 +23,8 @@ class Story:
         pressed = max(n for n, step in enumerate(self._carried) if step.verb == "hold" and step.button)
         self._carried[pressed:] = [step for step in self._carried[pressed + 1:] if step.verb != "move"]
 
-    def told(self, request):
-        """The request with all of it, for a new task."""
+    def told(self, request, more=""):
+        """The request with all of it, for a new task; `more`: a sentence of its own."""
         self.untold = False
         done = f"Already done in this task, do not repeat: {_lines(self._carried)}. " if self._carried else ""
         wrote = "".join(f"The caller allowed {step.raw}, and {file} was written. " for step, file in self._deeds if file)
@@ -32,7 +32,7 @@ class Story:
         deeds = (f"The caller allowed {unsure}. It was done; whether it worked, see the screen: a thing the task wanted gone that is not on it "
                  "now is gone, do not look for it elsewhere; when it is still there, or the screen asks or reports something about it, go by "
                  "that. ") if unsure else ""
-        return f"{request}\n\n{done}{wrote}{deeds}Go on from the screen as it is now; if the request is already fulfilled, write done."
+        return f"{request}\n\n{done}{wrote}{deeds}{more}Go on from the screen as it is now; if the request is already fulfilled, write done."
 
 
 def _lines(steps):

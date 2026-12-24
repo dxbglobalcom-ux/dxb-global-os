@@ -19,11 +19,16 @@ class RunLog:
         for the reader; `m` never goes back or jumps: durations come from it."""
         return self._append({"t": time.time(), "m": time.monotonic(), "ev": ev, **fields})
 
-    def end(self, outcome, exit_code, message):
-        """The last line: how it ended, with the times of the whole run."""
-        event = {"t": time.time(), "m": time.monotonic(), "ev": "end", "outcome": outcome, "exit_code": exit_code,
-                 "message": message}
+    def end(self, outcome, exit_code, message, code=None, **more):
+        """The last line: how it ended, with the times of the whole run. `code`: why, in one word; `more`: what the caller wants
+        in it beside the counts."""
+        event = {"t": time.time(), "m": time.monotonic(), "ev": "end", "run": self.path.stem, "outcome": outcome, "code": code,
+                 "exit_code": exit_code, "message": message, "typed": 0, "seen": 0, "unseen": [], "model": None, "effort": None, **more}
         rows = [*events(self.path), event]
+        begun = next((row for row in rows if row["ev"] == "begin"), {})
+        event |= {name: event[name] or begun.get(name) for name in ("model", "effort")}
+        event["seconds"] = round(event["m"] - rows[0]["m"], 3) if "m" in rows[0] else None
+        event["cut"] = _cut(rows)
         event["saved"] = [row["path"] for row in rows if row["ev"] == "saved"]
         return self._append(event | _times(rows))
 
@@ -68,3 +73,14 @@ def _times(rows):
         "questions": sum(row["ev"] == "question" for row in rows),
         "asked_s": round(sum(row["seconds"] for row in rows if row["ev"] == "answer"), 6),
     }
+
+
+def _cut(rows):
+    """How many lines the hand has begun and not finished since the last one it carried out."""
+    begun = set()
+    for row in rows:
+        if row["ev"] == "input":
+            begun.add(row["cmd_id"])
+        elif row["ev"] == "step" and row["outcome"] == "carried":
+            begun.clear()
+    return len(begun)

@@ -4,7 +4,7 @@ The rules, in the order they are tried: 2 a key that deletes or can press a butt
 that was there, 3 a click on something whose name is a risk word, or a key that presses it, 1 what the brain itself asks, 4 Return, 5 a click on something
 without a name in a run whose request holds a risk word.
 """
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 import re
 import unicodedata
 
@@ -137,59 +137,82 @@ NOT_READ = Dialog("", (), None, read=False)
 
 
 @dataclass(frozen=True)
+class Field:
+    """What has the keyboard in the window in front, as its program tells it."""
+    id: str
+    role: str
+    name: str
+    text: str | None
+
+
+@dataclass(frozen=True)
 class Question:
     rule: int
     line: str
     why: str
+    kind: str = field(default="", compare=False)    # what the user is told it is about
+
+
+AS_TODAY = object()     # nobody looked at what a key does here: rule 4 goes by the key alone
 
 
 def question_for(step, *, request, overview, named, approve=frozenset(), held=(), moved=False,
-                 brain_reason=None, brain_asks=False, found=None, dialog=None, focused=None, overwrites=None):
+                 brain_reason=None, brain_asks=False, found=None, dialog=None, focused=None, overwrites=None, effect=AS_TODAY,
+                 lands=None):
     """The question this line needs first, or `None`. `found`: what the overview's search has
     found, `None` when the desktop cannot tell. `dialog`: the window in front asks something, or
     `NOT_READ`. `focused`: the name of the button or menu entry that has the keyboard, `""` when it has none.
-    `overwrites`: the line saves, over this file."""
+    `overwrites`: the line saves, over this file. `effect`: what the key does where it goes (`target.does`), `None` when nobody can
+    show it. `lands`: the kind of question the page around a click calls for."""
     named = named or NOTHING_KNOWN
     drops = step.verb == "release" and moved and (step.button is not None or step.keys == ("all",))
     clicks = step.verb in ("click", "drag") or step.verb == "hold" and step.button is not None
 
-    def ask(rule, why):
-        return Question(rule, step.raw, why)
+    def ask(rule, why, kind):
+        return Question(rule, step.raw, why, kind)
 
     if step.verb in ("press", "hold") and "forwarddelete" in step.keys:
-        return ask(2, "The Delete key deletes what is selected.")
+        return ask(2, "The Delete key deletes what is selected.", "delete")
     if overwrites:
-        return ask(2, f"It saves the document in front over {overwrites}, which this run did not write.")
+        return ask(2, f"It saves the document in front over {overwrites}, which this run did not write.", "save_over")
     if dialog and not dialog.read and _may_press_unseen(step, held):
-        return ask(2, "What the window in front shows could not be read, and this key can press a button of it.")
+        return ask(2, "What the window in front shows could not be read, and this key can press a button of it.", "window_unread")
     danger = dialog and dialog.destroying
     if danger and _may_press(step, dialog):
-        return ask(2, f"The window in front asks {dialog.title!r}, and this key can press {danger!r}.")
+        return ask(2, f"The window in front asks {dialog.title!r}, and this key can press {danger!r}.", "window_asks")
     if danger and clicks:
         if not dialog.harmless(named.alone):
-            return ask(3, f"The window in front asks {dialog.title!r}, and the click lands on {named.alone or named.written!r}.")
+            return ask(3, f"The window in front asks {dialog.title!r}, and the click lands on {named.alone or named.written!r}.",
+                       "window_asks" if named.alone or is_a_name(named.written) else "no_name")
         named = replace(named, written=named.alone)     # what its neighbours say does not count then
     if focused is not None and presses_a_button(step):
         if not focused:
-            return ask(3, "This key presses a button or a menu entry that has no name.")
+            return ask(3, "This key presses a button or a menu entry that has no name.", "no_name")
         if risk := risk_word(focused):
-            return ask(3, f"This key presses {focused!r} ({risk}).")
+            return ask(3, f"This key presses {focused!r} ({risk}).", "risk_name")
     if (clicks or drops) and not named.read:
-        return ask(3, "What stands at the place it acts on could not be read.")
+        return ask(3, "What stands at the place it acts on could not be read.", "place_unread")
     if clicks or drops:
         for words, misread in ((named.name, False), (named.written, True)):
             if words and (risk := risk_word(words, misread)):
-                return ask(3, f"The place it acts on says {words!r} ({risk}).")
+                return ask(3, f"The place it acts on says {words!r} ({risk}).", "risk_name")
+    if lands:
+        return ask(3, f"What stands around the place it acts on calls for a question ({lands}).", lands)
     if brain_asks and not _waived(step, held, brain_reason):
-        return ask(1, f"The brain asks: {brain_reason or 'no reason given'}.")
-    if _sends_return(step, found) and not ("return" in approve and _plain(step, held)):
-        if overview is not True:
-            return ask(4, "Return can send or confirm what is on the screen.")
-        if found is not None and not _starts_program(step, found):
-            return ask(4, f"Return would open {found.names[0]!r}." if found.names else "Nobody knows what Return opens.")
+        return ask(1, f"The brain asks: {brain_reason or 'no reason given'}.", "brain")
+    if effect is AS_TODAY or overview is True:
+        if _sends_return(step, found) and not ("return" in approve and overview is not True and _plain(step, held)):
+            if overview is not True:
+                return ask(4, "Return can send or confirm what is on the screen.", "send")
+            if found is not None and not starts(step, found):
+                return ask(4, f"Return would open {found.names[0]!r}." if found.names else "Nobody knows what Return opens.", "opens")
+    elif effect is None:
+        return ask(4, "Nobody can show what this key does here.", "send" if "return" in step.keys else "key_unseen")
+    elif "return" in step.keys and not ("return" in approve and _plain(step, held)):
+        return ask(4, f"Return does this here: {effect}.", "key_unseen")
     if clicks and named.name is None and (risk := risk_word(request)):
         if not ("unnamed" in approve and is_a_name(named.written)):
-            return ask(5, f"The request says {risk!r}, and what is under the click has no name.")
+            return ask(5, f"The request says {risk!r}, and what is under the click has no name.", "unnamed")
     return None
 
 
@@ -240,7 +263,7 @@ def _sends_return(step, found):
     return step.verb in ("press", "hold") and "return" in step.keys
 
 
-def _starts_program(step, found):
+def starts(step, found):
     """The selected result is an application; for `open "Name"`, one with a name that fits."""
     if not found.program or step.verb != "open":
         return found.program

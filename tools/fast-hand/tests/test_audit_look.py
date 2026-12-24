@@ -239,10 +239,13 @@ class Looks(AuditRun):
                 finally:
                     run.doCleanups()
 
-    def test_A3_the_flag_for_return_covers_it(self):
+    def test_A3_the_flag_for_return_does_not_cover_it(self):
+        """DIRECT.md 3.3: the flag spares a question only for what the tool can show, here an application."""
         self.in_the_overview(Found(("Wi-Fi", "Control"), False), approve={"return"})
-        self.finish()
-        self.results(True)
+        self.question(4, "press return")
+        self.client.answer(False)
+        self.no()
+        self.assertEqual(self.calls, [])
 
     def test_A3_a_result_that_changes_at_the_last_moment_is_not_started(self):
         results = iter([Found(("Calculator",), True), Found(("Power Off",), False)])
@@ -265,28 +268,30 @@ class Looks(AuditRun):
         self.answers()
         self.assertEqual(self.calls, K(0xFFEB) + FILES + K(0xFF0D))
 
-    def test_A3_open_asks_before_it_starts_something_else(self):
+    def test_A3_open_does_not_start_something_else(self):
+        """DIRECT.md 3.5: nothing is started and nobody asked, and the overview is closed again."""
         for found in (Found(("Calculator",), True), Found(("Dosyalar.txt", "~/x"), False)):
             with self.subTest(found=found):
                 run = Looks()
                 try:
                     run.setUp()
                     run.open_program("Dosyalar", found, patience_s=3, ask_timeout_s=5)
-                    run.question(4, 'open "Dosyalar"')
-                    self.assertEqual(run.calls, K(0xFFEB) + FILES)
-                    run.client.answer(False)
-                    run.no()
-                    self.assertNotIn(("_ks", 0xFF0D, True), run.calls)
+                    run.finish()
+                    run.results("stale_target")
+                    run.refusal("result")
+                    run.answers()
+                    self.assertEqual(run.calls, K(0xFFEB) + FILES + K(0xFFEB))
                 finally:
                     run.doCleanups()
 
-    def test_A3_open_goes_on_after_a_yes(self):
-        self.open_program("Dosyalar", Found(("Calculator",), True), patience_s=3, ask_timeout_s=5)
-        self.question(4, 'open "Dosyalar"')
-        self.client.answer(True)
+    def test_A3_a_wrong_result_of_open_is_refused_whatever_the_flags(self):
+        """DIRECT.md 3.5: the flag has no say in it, and there is no yes to give."""
+        self.open_program("Dosyalar", Found(("Calculator",), True), approve={"return", "unnamed"})
         self.finish()
-        self.results(True)
-        self.assertEqual(self.calls, K(0xFFEB) + FILES + K(0xFF0D))
+        self.results("stale_target")
+        self.refusal("result")
+        self.answers()
+        self.assertNotIn(("_ks", 0xFF0D, True), self.calls)
 
     # --- B7
     def test_B7_at_is_the_moment_of_the_first_press(self):

@@ -2,6 +2,7 @@
 front window shows is `frontwindow.py`'s. Imported only when a real run starts; no unit test reaches it.
 """
 from contextlib import suppress
+from dataclasses import replace
 import threading
 import time
 
@@ -14,10 +15,12 @@ from asker import Asker, Hangs  # noqa: E402
 from asking import NOTHING_FOUND, Found  # noqa: E402
 from front import Claim, Front, Place  # noqa: E402
 from frontwindow import FrontWindow  # noqa: E402
-from tree import all_children, around, below, children, size  # noqa: E402
+from keyboard import Keyboard  # noqa: E402
+from tree import all_children, around, below, children, corner, size  # noqa: E402
 
 LOOKS_APART_S = 0.05     # the eye and the window watch refresh at most this often
 SEARCH_S = 1             # results arrive one after another: the wait until something is selected
+UNKNOWN = {"front": None, "place": None, "title": "", "silent": (), "windows": (), "holder": None, "program": ""}
 CALL_MS = 500            # a program that does not answer this fast is passed over
 
 
@@ -32,15 +35,19 @@ class Windows:
     _NAMED_ROLES = {"button", "push button", "toggle button", "menu", "menu item", "check menu item",
                     "radio menu item", "label", "icon", "list item", "text", "entry"}
 
-    def __init__(self, bus):
+    def __init__(self, bus, own=None):
+        """`own`: `ownwindows.OwnWindows`, the windows of the box that has started this run."""
         self._bus = bus
+        self._own = own
         self._front = Front()
         self._stages = ()           # where the shell keeps the windows of programs
-        self.now = ((None, None, "", ()), None, None, 0.0)  # front (as `_active`), overview, its search holds the keyboard, when this was true
+        # What `eye.Look` holds of the windows: front (as `_active`), overview, its search holds the keyboard, when this was true.
+        self.now = (UNKNOWN, None, None, 0.0)
         self.known = threading.Event()
         self._closed = threading.Event()
         self._asker = Asker(lambda: Atspi.set_timeout(CALL_MS, CALL_MS))
         self.front = FrontWindow(self._asker.ask, self._front_window)
+        self.keyboard = Keyboard(bus, self._asker.ask, self._front_window)
         self._thread = threading.Thread(target=self._watch, name="fast-hand-windows", daemon=True)
         self._thread.start()
 
@@ -68,7 +75,8 @@ class Windows:
                     front = self._asker.ask(self._active)
                 searching = self._asker.ask(self._search_has_the_keys) if overview else None
                 if overview:
-                    front = "", None, "", front[-1]     # the shell has the keyboard, whatever a program says
+                    # The shell has the keyboard, whatever a program says.
+                    front = front | {"front": "", "place": None, "title": "", "holder": "", "program": ""}
                 self.now = (front, overview, searching, began)
                 self.known.set()
 
@@ -82,8 +90,9 @@ class Windows:
             return None
 
     def _active(self):
-        """The window in front, by identity, and which of the compositor's windows it is, both `None` when that is not clear; its
-        title; the programs that did not answer: such a one is passed over."""
+        """The fields of `eye.Look` on the windows: the one in front, by identity, and which of the compositor's windows it and the
+        one with the keyboard are, all `None` when that is not clear; its title and program; the programs that did not answer: such
+        a one is passed over; all windows shown."""
         claims, silent = [], []
         for program in children(Atspi.get_desktop(0)):
             if not _answers(program):
@@ -99,11 +108,22 @@ class Windows:
                             dialog=window.get_role_name() in ("dialog", "alert"), window=window))
                 except GLib.Error:
                     silent.append(_pid(program))
-        front = self._front.of(claims, silent, self._stack())
+        stack = self._stack()
+        theirs = stack and [window for window in stack if not window.title or any(_is(claim, window) for claim in claims)]
+        front = self._front.of(claims, silent, theirs if stack else stack)
+        windows = self._framed(stack or (), claims)
         if front is None:
-            return None, None, "", tuple(silent)
+            return UNKNOWN | {"silent": tuple(silent), "windows": windows}
         title = next((claim.title for claim in claims if claim.name == front.name), "")
-        return front.name, self._front.place, title, tuple(silent)
+        return {"front": front.name, "place": self._front.place, "title": title, "silent": tuple(silent), "windows": windows,
+                "holder": self._front.holder, "program": front.name.partition(" :")[0]}
+
+    def _framed(self, stack, claims):
+        """The windows without the shadow the compositor counts to them: it is as wide on one side as on the other (measured)."""
+        frames = {self._front.holder: next((claim.size for claim in claims if claim.window == self._front.window), None)}
+        return tuple(replace(window, size=frame, at=tuple(at + (outer - inner) // 2 for at, outer, inner
+                                                          in zip(window.at, window.size, frame)))
+                     if (frame := frames.get(window.id)) else window for window in stack)
 
     def _stack(self):
         """The windows the compositor shows on this workspace, from the lowest to the highest, or `None` when it does not say."""
@@ -113,14 +133,17 @@ class Windows:
             windows = [window for stage in self._stages for window in all_children(stage)]
             for window in windows:
                 window.clear_cache_single()
-            shown = [Place(window.path, size(window)) for window in windows
+            shown = [Place(window.path, size(window), corner(window)) for window in windows
                      if window.get_name() and window.get_state_set().contains(Atspi.StateType.SHOWING)]
         except GLib.Error:
             windows = []
         if not windows:     # the wallpaper is always there: the shell did not answer
             self._stages = ()
             return None
-        return shown
+        if self._own is None:
+            return shown
+        ours = self._own.boxes()
+        return [replace(window, title=self._own.title) if (window.at, window.size) in ours else window for window in shown]
 
     def _shell_name_at(self, x, y):
         found = []
@@ -197,6 +220,10 @@ class Windows:
                 if thing.get_name() not in self._WINDOWS_OF_PROGRAMS and states.contains(state):
                     waiting.append(thing)
                     yield thing, states
+
+
+def _is(claim, window):
+    return claim.title == window.title
 
 
 def _answers(program):

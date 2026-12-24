@@ -6,50 +6,59 @@
   stop              stop the running run and let go of everything
   status            the running run, its question, the brain, the last end
   up, down          start or stop the brain (a run starts it by itself)
+  brains            what the user's plan offers, and which one he has chosen
+  choose NAME [LEVEL]   the brain for the runs to come
 
 Exit codes of `run`: 0 done, 2 stopped by a no or by `stop`, 3 anything else; 137 or 138 (killed): it
 stood still and was ended from outside, the log's last lines say why.
 """
 import time
-CALLED = time.monotonic()   # first of all: the log shows how long the start took
+CALLED, STARTED = time.monotonic(), time.time()     # first of all: the log shows how long the start took
 
 import argparse  # noqa: E402
 from contextlib import contextmanager, nullcontext, suppress  # noqa: E402
+from functools import partial  # noqa: E402
 import json  # noqa: E402
 import math  # noqa: E402
 import os  # noqa: E402
 from pathlib import Path  # noqa: E402
+import select  # noqa: E402
 import signal  # noqa: E402
 import sys  # noqa: E402
 
 import brain  # noqa: E402
+import choice  # noqa: E402
 import guard  # noqa: E402
 import ways  # noqa: E402
-from client import FastHand, Settings, serve_control  # noqa: E402
+from client import Direct, FastHand, Settings, serve_control  # noqa: E402
 from control import call_control  # noqa: E402
 from eye import PictureEye, frame_size  # noqa: E402
-from locks import Taken, alone  # noqa: E402
+from locks import NotThisLock, Taken, alone, handed_over, holder  # noqa: E402
 from names import Reader, named_at  # noqa: E402
 from runlog import RunLog, events  # noqa: E402
 from sign import Sign  # noqa: E402
 
-MODEL = "gpt-6.1-terra"
 LANGUAGES = ("tur", "eng")      # what the picture reader reads; the data of each lies in <home>/tessdata
 STOP_ANSWER_S = 2       # a living run answers a `stop` at once
 OPENING_S = 30          # the desktop is open by then,
 CLOSING_S = 20          # and after its closing the whole program is gone by then: past them the guard ends the run
 LEAST_WIDTH = 800       # pixels of a frame: a smaller picture of a whole screen cannot be read
-FAILED = 3
+HANDED_OVER_S = 2       # the user's box hands over what is for nobody else's eyes, on standard input
+FAILED, STOPPED = 3, 2
 
 
 class Refused(Exception):
-    """The command cannot be done; the text says why."""
+    """The command cannot be done; the text says why, `code` in one word."""
+
+    def __init__(self, why, code="arguments"):
+        super().__init__(why)
+        self.code = code
 
 
 class Arguments(argparse.ArgumentParser):
     def error(self, message):
         self.print_usage(sys.stderr)
-        self.exit(FAILED, f"{self.prog}: {message}\n")
+        raise Refused(message)
 
 
 def arguments(argv):
@@ -62,7 +71,8 @@ def arguments(argv):
     run.add_argument("--picture", metavar="FILE", help="show the brain this picture instead of the screen")
     run.add_argument("--approve", action="append", choices=("return", "unnamed"), default=[],
                      help="do not ask for a plain Return / for a click on something only read from the picture")
-    run.add_argument("--model", default=MODEL)
+    run.add_argument("--direct", action="store_true", help="for the user's own box: its key, mark and lock come on standard input")
+    _brain_options(run)
     run.add_argument("--scale", type=float, default=0.5, help="size of the frames, above 0, at most 1")
     run.add_argument("--ask-timeout", type=float, default=Settings.ask_timeout_s, metavar="S",
                      help="seconds a question waits; silence is a no")
@@ -72,14 +82,20 @@ def arguments(argv):
     answer.add_argument("--run", metavar="ID", help="only if the question is this run's")
     verbs.add_parser("stop", help="stop the running run")
     verbs.add_parser("status", help="show how things stand")
-    verbs.add_parser("up", help="start the brain").add_argument("--model", default=MODEL)
+    _brain_options(verbs.add_parser("up", help="start the brain"))
     verbs.add_parser("down", help="stop the brain")
+    verbs.add_parser("brains", help="show the brains to choose from")
+    choose = verbs.add_parser("choose", help="choose the brain for the runs to come")
+    choose.add_argument("model")
+    choose.add_argument("effort", nargs="?")
     args = parser.parse_args(argv)
     if args.verb == "run":
         if not args.request.strip():
             parser.error("the request is empty")
         if args.picture and not args.dry_run:
             parser.error("--picture is for --dry-run only")
+        if args.direct and (args.dry_run or args.picture):
+            parser.error("--direct is a real run")
         if not 0 < args.scale <= 1:
             parser.error("--scale must be above 0 and at most 1")
         if not 0 < args.ask_timeout < math.inf:
@@ -87,23 +103,31 @@ def arguments(argv):
     return args
 
 
+def _brain_options(parser):
+    parser.add_argument("--model", metavar="NAME", help="the brain; without it the one the user has chosen")
+    parser.add_argument("--effort", metavar="LEVEL", help="how hard it thinks")
+
+
 # --- the verbs: each gives the exit code ----------------------------------------
 def run(args, home):
     ending = _Ending()
-    path = home / "logs" / f"{time.strftime('%Y%m%d-%H%M%S')}-{os.getpid()}.jsonl"
-    with (_alone(home), _whole_desktop(args), guard.at_work(home, path),
-          _desktop(args, home, path) as (eye, hand, namer, search, front)):
+    args.model, args.effort = _offered(args)
+    path = _log_of_this_run(home)
+    handed_over = _handed_over() if args.direct else None
+    with (_whole_desktop(args, home, handed_over), _alone(home), guard.at_work(home, path),
+          _desktop(args, home, path, handed_over) as (eye, hand, namer, search, front, keyboard, read)):
         if frame_size(eye.screen, args.scale)[0] < LEAST_WIDTH:
             raise Refused(f"--scale {args.scale:g} gives a picture too small to read: at least {LEAST_WIDTH} pixels wide")
-        awake = _awake(home, args.model)
-        log = RunLog(path)
+        awake = _awake(home, args.model, args.effort)
+        log, door_at = RunLog(path), home / "control.sock"
         fast_hand = FastHand(
             url=awake.url, token=awake.token, eye=eye, hand=hand, namer=namer, log=log,
             settings=Settings(ask_timeout_s=args.ask_timeout), dry_run=args.dry_run,
             approve=frozenset(args.approve), scale=args.scale, out=_print_event, search=search, called=CALLED,
-            front=front, ways=ways.told())
+            front=front, ways=ways.told(), keyboard=keyboard, read=read, brain=(args.model, args.effort),
+            direct=handed_over and Direct(handed_over["key"], handed_over["mark"], str(door_at)))
         ending.fast_hand = fast_hand
-        door = serve_control(fast_hand, home / "control.sock")
+        door = serve_control(fast_hand, door_at)
         try:
             return fast_hand.run(args.request).exit_code
         finally:
@@ -136,8 +160,9 @@ def status(args, home):
 
 
 def up(args, home):
+    model, effort = _offered(args)
     with _alone(home):
-        _awake(home, args.model)
+        _awake(home, model, effort)
     return 0
 
 
@@ -147,7 +172,59 @@ def down(args, home):
     return 0
 
 
+def brains(args, home):
+    print(json.dumps(choice.shown(), ensure_ascii=False))
+    return 0
+
+
+def choose(args, home):
+    with _known_brain():
+        choice.choose(args.model, args.effort)
+    return 0
+
+
 # --- what they need ---------------------------------------------------------------
+@contextmanager
+def _known_brain():
+    try:
+        yield
+    except choice.NotOffered as exc:
+        raise Refused(str(exc), "model") from None
+
+
+def _offered(args):
+    """The model and level this call is to work with, and the user's plan offers."""
+    model, effort = choice.chosen(args.model, args.effort)
+    with _known_brain():
+        choice.check(model, effort)
+    return model, effort
+
+
+def _log_of_this_run(home):
+    return home / "logs" / f"{time.strftime('%Y%m%d-%H%M%S', time.localtime(STARTED))}-{os.getpid()}.jsonl"
+
+
+def _handed_over():
+    """`{"key", "mark", "lock"}`: the one line the user's box writes on our standard input. It is on no command line and in no log."""
+    line, until = b"", time.monotonic() + HANDED_OVER_S
+    while not line.endswith(b"\n"):
+        if not select.select([0], [], [], max(until - time.monotonic(), 0))[0] or not (more := os.read(0, 4096)):
+            break
+        line += more
+    try:
+        given = json.loads(line)
+        key, mark, lock = given["key"], given["mark"], given["lock"]
+        if not (_is_hex(key, 64) and _is_hex(mark, 8) and type(lock) is int):
+            raise ValueError
+    except (ValueError, KeyError, TypeError):
+        raise Refused("--direct needs the box's key, mark and lock on standard input") from None
+    return given
+
+
+def _is_hex(text, length):
+    return isinstance(text, str) and len(text) == length and set(text) <= set("0123456789abcdef")
+
+
 @contextmanager
 def _alone(home):
     """One run at a time: the lock is on the folder itself. Whoever stops the brain takes it too."""
@@ -155,45 +232,53 @@ def _alone(home):
         with alone(home):
             yield
     except Taken:
-        raise Refused("another run is going on") from None
+        raise Refused("another run is going on", "busy") from None
 
 
 @contextmanager
-def _whole_desktop(args):
+def _whole_desktop(args, home, given):
     """One hand on one mouse, whatever home it was started with: the lock lies with the login
-    session, where the desktop itself lives. A dry run moves nothing and needs none."""
-    session = Path(os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}")
+    session, where the desktop itself lives. A dry run moves nothing and needs none. The user's box holds it already and has handed
+    it over (`given`)."""
+    lock = Path(os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}") / "dxb-fast-hand.lock"
     try:
-        with nullcontext() if args.dry_run else alone(session / "dxb-fast-hand.lock"):
+        with (nullcontext() if args.dry_run else handed_over(lock, given["lock"]) if given
+              else alone(lock, {"who": "run", "pid": os.getpid(), "home": str(home)})):
             yield
+    except NotThisLock as exc:
+        raise Refused(str(exc)) from None
     except Taken:
-        raise Refused("another fast hand is at work on this desktop") from None
+        his = holder(lock).get("who") == "box"
+        raise Refused("the user's own box has the desktop" if his else "another fast hand is at work on this desktop", "busy") from None
 
 
 @contextmanager
-def _desktop(args, home, log):
-    """`(eye, hand, namer, search, front)`: a picture, or the real screen, with a guard over its hand."""
+def _desktop(args, home, log, given):
+    """`(eye, hand, namer, search, front, keyboard, read)`: a picture, or the real screen, with a guard over its hand."""
     reader = Reader(home, LANGUAGES)
     if args.picture:
         try:
             eye = PictureEye(args.picture)
         except OSError as exc:
             raise Refused(f"the picture cannot be read: {exc}") from exc
-        yield eye, None, lambda x, y: named_at(reader, eye.look().picture, x, y), None, None
+        yield eye, None, lambda x, y: named_at(reader, eye.look().picture, x, y), None, None, None, None
         return
     sign = Sign() if args.dry_run else guard.start(log)
     sign.busy("opening the desktop", OPENING_S)
     from desktop import Desktop  # only a real run touches the desktop's own modules
-    with Desktop(reader, sign) as desktop:
+    with Desktop(reader, sign, **({"mark": given["mark"]} if given else {})) as desktop:
         sign.idle()
+        # What the desktop tells of the keyboard, for a hand that uses it.
+        hand, keyboard, read = (None, None, None) if args.dry_run else (
+            desktop.hand, getattr(desktop, "keyboard", None), reader.words_in)
         try:
-            yield desktop.eye, None if args.dry_run else desktop.hand, desktop.namer, desktop.search, desktop.front
+            yield desktop.eye, hand, desktop.namer, desktop.search, desktop.front, keyboard, read
         finally:
             sign.busy("closing the desktop", CLOSING_S)
 
 
-def _awake(home, model):
-    awake = brain.ensure(home, model)
+def _awake(home, model, effort):
+    awake = brain.ensure(home, model, effort)
     print(f"brain: {'started' if awake.cold else 'running'}, {awake.model}, {awake.seconds:.2f} s", file=sys.stderr)
     return awake
 
@@ -208,7 +293,7 @@ class _Ending:
 
     def _called(self, *_):
         if self.fast_hand is None:
-            raise SystemExit(2)
+            raise SystemExit(STOPPED)
         self.fast_hand.stop()
 
 
@@ -236,16 +321,38 @@ def _private(home):
             log.chmod(0o600)
 
 
+def _never_began(home, args, outcome, code, exit_code, message):
+    """The user's box reads one `end` of every run, also of one that never began."""
+    log = RunLog(_log_of_this_run(home))
+    end = log.end(outcome, exit_code, message, code, model=getattr(args, "model", None), effort=getattr(args, "effort", None))
+    log.close()
+    _print_event(end)
+
+
 def main(argv=None):
-    args = arguments(argv)
+    argv = sys.argv[1:] if argv is None else argv
     home = Path(os.environ.get("FASTHAND_HOME") or Path.home() / ".local/share/dxb/fast-hand")
-    _private(home)
-    verbs = {"run": run, "answer": answer, "stop": stop, "status": status, "up": up, "down": down}
+    verbs = {"run": run, "answer": answer, "stop": stop, "status": status, "up": up, "down": down, "brains": brains, "choose": choose}
+    args, direct = None, argv[:1] == ["run"] and "--direct" in argv
+    if direct:
+        _private(home)
+    never_began = partial(_never_began, home) if direct else lambda *_: None
     try:
+        args = arguments(argv)
+        _private(home)
         return verbs[args.verb](args, home)
     except (Refused, brain.BrainError, guard.NoGuard) as exc:
-        print(f"fasthand: {exc}", file=sys.stderr)
+        code = {brain.BrainError: "brain", guard.NoGuard: "desktop"}.get(type(exc)) or exc.code
+        print(f"fasthand.py: {exc}" if args is None else f"fasthand: {exc}", file=sys.stderr)
+        never_began(args, "error", code, FAILED, str(exc))
         return FAILED
+    except SystemExit as exc:
+        if exc.code == STOPPED and args is not None:      # SIGTERM before there was a run
+            never_began(args, "stopped", None, STOPPED, "stopped by the caller")
+        raise
+    except Exception as exc:
+        never_began(args, "error", "desktop", FAILED, repr(exc))
+        raise
 
 
 if __name__ == "__main__":

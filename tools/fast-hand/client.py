@@ -13,38 +13,50 @@ from websockets.exceptions import ConnectionClosed, WebSocketException
 
 from asker import Hangs
 from control import serve_control
+from desk import Desk
 from eye import frame_size
+import ink
 from questions import Questions
-from run import Over, Result, Run, Settings
+from run import Direct, Over, Result, Run, Settings
+from veil import Veil
 from watch import Watch
+import ways as habits
 from wire import GREETING_S, Wire
 from work import Work
 
-__all__ = ["FastHand", "Result", "Settings", "serve_control"]
+__all__ = ["Direct", "FastHand", "Result", "Settings", "serve_control"]
 
 
 class FastHand:
     def __init__(self, *, url, token, eye, hand, namer, log, settings=Settings(), dry_run=False,
                  approve=frozenset(), scale=0.5, out=None, search=None, called=None, front=None,
-                 ways=""):
+                 ways="", keyboard=None, read=None, brain=None, direct=None):
         """`search()`: the `asking.Found` of the overview's search; `None`: this desktop cannot
         tell. `called`: time.monotonic() of the program's start, for the log. `front`: what
         the desktop knows of the front window (`frontwindow.FrontWindow`), `None`: nothing. `ways`: what
-        the brain is told about this desktop, after each request."""
+        the brain is told about this desktop, after each request. `keyboard`: what the desktop tells of the keyboard
+        (`keyboard.Keyboard`), `read(picture, box, page=False)`: the words in a box of the screen; `None`: neither can be had, and
+        the run goes by the picture alone. `brain`: its `(model, level)`, for the events. `direct`: the user's own box has
+        started the run (`run.Direct`)."""
         self._url = url
         self._log = log
         self._dry_run = dry_run
         self._approve = frozenset(approve)
         self._scale = scale
         self._called = called
+        self._brain = brain or (None, None)
+        if direct:
+            eye = Veil(eye, direct.mark)
         size = frame_size(eye.screen, scale)
-        self._run = Run(settings, log, out, hand)
+        self._run = Run(settings, log, out, hand, direct)
         self._wire = Wire(self._run, token=token, eye=eye, hand=hand, scale=scale, frame_size=size, dry_run=dry_run,
-                          ways=ways)
-        self._watch = Watch(eye, self._run, scale, self._wire.post_frame)
-        questions = Questions(self._run, self._wire, hand=hand, namer=namer, search=search, front=front,
-                              approve=self._approve)
-        self._work = Work(self._run, self._wire, self._watch, questions, hand=hand, front=front, dry_run=dry_run)
+                          ways=ways, in_front=keyboard and self._in_front)
+        self._watch = Watch(eye, self._run, scale, self._wire.post_frame, knows_the_keyboard=keyboard is not None)
+        self._desk = keyboard and Desk(keyboard, read, run=self._run, watch=self._watch, hand=hand, front=front)
+        self._questions = Questions(self._run, self._wire, hand=hand, namer=namer, search=search, front=front,
+                                    approve=self._approve, desk=self._desk)
+        self._work = Work(self._run, self._wire, self._watch, self._questions, hand=hand, front=front, dry_run=dry_run,
+                          desk=self._desk)
 
     # --- for the caller, from any thread --------------------------------------
     def run(self, request):
@@ -56,10 +68,11 @@ class FastHand:
         """The question that waits for an answer now, or `None`."""
         return self._run.question
 
-    def answer(self, approved, number=None, run=None):
+    def answer(self, approved, number=None, run=None, key=None):
         """Answer the open question; `False` when there is none, its time is over, or it is not
-        this `number` of this `run` (the name of the run's log, without its ending)."""
-        return self._run.answer(approved, number, run)
+        this `number` of this `run` (the name of the run's log, without its ending). A direct run takes an answer only with
+        both, and with its `key`."""
+        return self._run.answer(approved, number, run, key)
 
     def stop(self):
         """End the run and let go of everything; `False` when none is going on."""
@@ -79,6 +92,7 @@ class FastHand:
             async with connect(self._url, open_timeout=GREETING_S, close_timeout=2, max_size=8 << 20,
                                compression=None, proxy=None) as link:
                 await self._wire.greet(link)
+                self._begun()
                 await self._converse(request)
         except Over:
             pass
@@ -87,15 +101,26 @@ class FastHand:
                 raise
             asyncio.current_task().uncancel()
         except (OSError, WebSocketException) as exc:
-            self._run.fail("connection", f"the brain cannot be reached: {exc}")
+            self._run.fail("connection", f"the brain cannot be reached: {exc}", told="brain")
         except Exception as exc:
             self._run.fail("client", f"the fast hand itself failed: {exc!r}")
         finally:
             door.cancel()
             self._run.close()
-        result = self._run.result
-        self._run.out(self._log.end(result.outcome, result.exit_code, result.message))
+            self._questions.clear_away()
+        result, (model, effort) = self._run.result, self._brain
+        self._run.out(self._log.end(result.outcome, result.exit_code, result.message, result.code, **self._run.values, model=model,
+                                    effort=effort))
         return result
+
+    def _begun(self):
+        model, effort = self._brain
+        direct = self._run.direct
+        self._run.tell("begin", model=model, effort=effort, socket=direct and direct.socket, log=str(self._log.path))
+
+    def _in_front(self, new):
+        look = self._watch.peek()
+        return habits.in_front(self._desk.keyboard.program(), new, sign=any(ink.touches(box, look.area, 0) for box in look.covered))
 
     async def _leave_the_door(self, run):
         """A stop while the brain is still being called or greeted does not wait for it."""
@@ -109,12 +134,14 @@ class FastHand:
         self._run.check()
         await self._wire.start_task(request)
         listening = asyncio.create_task(self._minded(self._wire.listen()))
-        await asyncio.gather(*map(self._minded, (
-            self._watch.show(), self._work.work_off(), self._wire.mind_silence())))
-        # All three end by themselves when the run is over: no frame and no step is cut in half.
+        going_on = [self._watch.show(), self._work.work_off(), self._wire.mind_silence()]
+        if self._desk:
+            going_on.append(self._desk.pages.keep_reading())
+        await asyncio.gather(*map(self._minded, going_on))
+        # All of them end by themselves when the run is over: no frame and no step is cut in half.
         released = self._run.let_go()
         await self._wire.send_state(released)
-        if self._run.result.outcome in ("no", "stopped") and not self._wire.parked:
+        if self._run.result.outcome in ("no", "left", "stopped", "yielded") and not self._wire.parked:
             await self._wire.send_nack(released)
         listening.cancel()
 
@@ -125,7 +152,7 @@ class FastHand:
         except Over:
             pass
         except ConnectionClosed:
-            self._run.end("error", self._wire.last_error or "the brain closed the connection")
+            self._run.end("error", self._wire.last_error or "the brain closed the connection", self._wire.trouble)
         except Hangs as exc:
             self._run.fail("accessibility", str(exc))
         except Exception as exc:

@@ -1,0 +1,10 @@
+#!/usr/bin/python3
+"""In the place of the recorder on the hidden desktop: gives a recording from a file ($SAID) as a microphone would, until it is told to end."""
+import os, signal, sys, time, wave
+signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+with wave.open(os.environ["SAID"]) as sound:
+    assert (sound.getframerate(), sound.getnchannels(), sound.getsampwidth()) == (16000, 1, 2)
+    while piece := sound.readframes(2048):
+        os.write(1, piece)
+        time.sleep(0.128)
+time.sleep(60)

@@ -1,6 +1,7 @@
 """Reads the words around a point from the picture, with the tesseract program."""
 from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
+import os
 from pathlib import Path
 import subprocess
 
@@ -10,6 +11,8 @@ from asking import Named, destroys
 
 BOX = (300, 40)      # pixels around the point
 LIMIT_S = 1.0
+PAGE_S, VALUE_S = 8, 3
+ONE_ROW = 60         # pixels: a box as high as this holds one row of letters
 LARGER = 3           # small letters are misread at their own size (`sil-beni.txt` as `sibbeni.txt`)
 GROUND = 24          # a pixel this close to the button's colour is still the button
 ROUND_CORNER = 3     # pixels cut off at a button's edges
@@ -38,6 +41,21 @@ class Reader:
         if done.returncode:
             raise Unread
         return words or None
+
+    def words_in(self, picture, box, page=False):
+        """The words in a box of the picture, as they are, `""` for none; `page`: it is a whole page, with its words anywhere. A page
+        full of text takes 5 s."""
+        out = BytesIO()
+        picture.crop(box).save(out, "PNG", compress_level=1)
+        layout = "11" if page else "7" if box[3] - box[1] <= ONE_ROW else "6"
+        try:
+            done = self._run(["tesseract", "-", "-", "--psm", layout, *self._language()], input=out.getvalue(), capture_output=True,
+                             timeout=PAGE_S if page else VALUE_S, env=os.environ | {"OMP_THREAD_LIMIT": "1"})
+        except Exception as exc:
+            raise Unread from exc
+        if done.returncode:
+            raise Unread
+        return " ".join(done.stdout.decode("utf-8", "replace").split())
 
     def _language(self):
         """Our own reading data when it is all there, else the system's English. `--oem 1`: ours holds an older reading

@@ -21,6 +21,7 @@ from clipboard import Clipboard  # noqa: E402
 from eye import Look  # noqa: E402
 from hand import Hand  # noqa: E402
 from names import named_at  # noqa: E402
+from ownwindows import OwnWindows  # noqa: E402
 from sign import Sign  # noqa: E402
 from windows import LOOKS_APART_S, Windows  # noqa: E402
 
@@ -30,13 +31,14 @@ PULL_S = 0.02            # how soon the stream is opened again when somebody ask
 
 
 class Desktop:
-    """`eye`, `hand`, `namer`, `search` and `front` (`frontwindow.FrontWindow`) for one run; a context manager."""
+    """`eye`, `hand`, `namer`, `search`, `front` (`frontwindow.FrontWindow`) and `keyboard` (`keyboard.Keyboard`) for one run; a
+    context manager."""
 
-    def __init__(self, reader, sign=None):
-        """`sign`: a `sign.Sign`, for the run's guard."""
+    def __init__(self, reader, sign=None, mark=None):
+        """`sign`: a `sign.Sign`, for the run's guard. `mark`: in the titles of the windows of the box that has started the run."""
         self._reader = reader
         self._op = core.Operator()
-        self._windows = Windows(self._op.bus)
+        self._windows = Windows(self._op.bus, OwnWindows(mark) if mark else None)
         self.eye = ScreenEye(self._op, self._windows, sign or Sign())
         self._clipboard = Clipboard(self._op)
         self.hand = Hand(self._op, self._clipboard, self.eye.screen, sign=sign)
@@ -44,6 +46,10 @@ class Desktop:
     @property
     def front(self):
         return self._windows.front
+
+    @property
+    def keyboard(self):
+        return self._windows.keyboard
 
     def namer(self, x, y):
         return named_at(self._reader, self.eye.look().picture, x, y, self._windows.name_at(x, y))
@@ -92,9 +98,8 @@ class ScreenEye:
         """The newest picture with the time it was taken, however long ago: a still screen and
         a dead stream look alike. `restart` tells them apart: it brings a fresh picture."""
         picture, t = self._newest
-        (front, place, title, silent), overview, searching, front_t = self._windows.now
-        return Look(picture=picture, t=t, front=front, overview=overview, searching=searching, front_t=front_t,
-                    place=place, title=title, silent=silent)
+        windows, overview, searching, front_t = self._windows.now
+        return Look(picture=picture, t=t, overview=overview, searching=searching, front_t=front_t, **windows)
 
     def restart(self):
         """Open the stream again: its first picture is the screen of that moment (0.06 s, measured)."""

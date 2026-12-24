@@ -26,6 +26,19 @@ class Place:
     """A window as the compositor shows it."""
     id: str             # stays when the windows change their order
     size: tuple[int, int]
+    at: tuple[int, int] = (0, 0)    # its upper left corner on the screen
+    title: str = ""     # as the shell has it: our own windows are known by theirs
+
+    @property
+    def box(self):
+        return *self.at, self.at[0] + self.size[0], self.at[1] + self.size[1]
+
+
+def top_at(windows, point):
+    """The id of the window that stands on top at a screen pixel, or `None`. `windows`: the lowest first."""
+    x, y = point
+    return next((window.id for window in reversed(windows)
+                 if window.box[0] <= x < window.box[2] and window.box[1] <= y < window.box[3]), None)
 
 
 NOBODY = Claim(name="", program="", title="", size=(0, 0), dialog=False)
@@ -35,13 +48,14 @@ class Front:
     def __init__(self):
         self.window = None      # the front window itself, a dialog too; `None`: nobody knows it, or no program says it is there
         self.place = None       # which of the compositor's windows the front is
+        self.holder = None      # which one has the keyboard, a dialog too; one that nobody says is active has a `?` before its name
         self._claim = NOBODY    # the window whose name stands for the front
 
     def of(self, claims, silent, stack):
         """The `Claim` that stands for the front window now, or `None` when it is not clear which one it is. `silent`: the programs
         that did not answer. `stack`: a `Place` for each window on this workspace, from the lowest to the highest, `None` when
         nobody can tell."""
-        self.window = None
+        self.window = self.holder = None
         if stack is None:
             return None
         there = [(level, claim) for claim in claims if (level := _level(claim.size, stack)) is not None]
@@ -53,7 +67,7 @@ class Front:
         # A menu stands above its window too, and is smaller. What a silent program has there nobody knows.
         if others or above and silent or not all(_smaller(place, stack[level]) for place in above):
             return None
-        self.window = claim.window
+        self.window, self.holder = claim.window, stack[level].id
         if not (claim.dialog and claim.program == self._claim.program):
             self._claim, self.place = claim, stack[level].id
         return self._claim
@@ -63,8 +77,9 @@ class Front:
         that is busy, and it still stands on top."""
         top = stack[-1].id if stack else None
         if self._claim.program in silent and top == self.place:
+            self.holder = None if claims else top
             return None if claims else self._claim
-        self._claim, self.place = NOBODY, top
+        self._claim, self.place, self.holder = NOBODY, top, f"?{top}"
         return self._claim
 
 

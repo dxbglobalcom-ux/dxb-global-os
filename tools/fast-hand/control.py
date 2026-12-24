@@ -33,7 +33,7 @@ class _Door:
         self._verbs = {
             "status": lambda request: fast_hand.status(),
             "answer": lambda request: fast_hand.answer(request["approved"] is True, request.get("number"),
-                                                       request.get("run")),
+                                                       request.get("run"), request.get("key")),
             "stop": lambda request: fast_hand.stop(),
         }
         self._socket = socket.socket(socket.AF_UNIX)

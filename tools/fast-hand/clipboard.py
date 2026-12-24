@@ -38,6 +38,7 @@ class Clipboard:
         self._confirmed = False  # the compositor has said so
         self._keeper = None      # waits with what was there before us
         self.lost = threading.Event()   # somebody else has copied something after us
+        self.copies = 0         # how often another program has put something there
         self._loop = GLib.MainLoop.new(GLib.MainContext.new(), False)
         listening = threading.Event()
         self._thread = threading.Thread(target=self._serve, args=(listening,), name="fast-hand-clipboard",
@@ -103,7 +104,9 @@ class Clipboard:
         self._types = options.get("mime-types", ((),))[0]
         if options.get("session-is-owner", False):
             self.is_ours = self._confirmed = True
-        elif self._confirmed:       # not the owner before us, whose news may still be on its way
+            return
+        self.copies += 1
+        if self._confirmed:       # not the owner before us, whose news may still be on its way
             self.is_ours = self._confirmed = False
             self._wait_with(None)   # what was there before us is not wanted back any more
             self.lost.set()

@@ -33,14 +33,19 @@ class Places:
     def changed(self, places, seq, look):
         """Whether one of them looks different from the frame `seq`. A button may look
         different under the pointer: what its own arrival there has changed does not count."""
-        return any(self._guard.place_changed(seq, look, point) and not self._is_the_pointers_doing(point, seq, look)
-                   for point in places)
+        return any(self._guard.place_changed(seq, look, point)
+                   and not self._is_the_pointers_doing(point, seq, look, self._guard.place_differs) for point in places)
 
-    def _is_the_pointers_doing(self, point, seq, look):
+    def have_other_neighbours(self, places, seq, look):
+        """Whether something has changed near one of them; what the pointer's arrival has changed does not count here either."""
+        return any(self._guard.near_changed(seq, look, point)
+                   and not self._is_the_pointers_doing(point, seq, look, self._guard.near_differs) for point in places)
+
+    def _is_the_pointers_doing(self, point, seq, look, differs):
         rest = self._rest
         if not (rest and rest.scene and rest.frame_seq == seq and rest.point == self._hand.pointer == point):
             return False
-        return not self._guard.place_differs(rest.scene, look, point)
+        return not differs(rest.scene, look, point)
 
     def before_move(self, step, seq):
         """A `move` is about to go out: gives what to call once the pointer has arrived."""

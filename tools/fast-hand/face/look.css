@@ -1,0 +1,238 @@
+/* Astra's drawing "Cam düğüm" (box.html), its cascade settled to one rule for each thing, without the demonstration around it.
+   Every movement is hers; what looped for the demonstration now runs once, when the moment comes and when it goes. */
+*{box-sizing:border-box}
+html{overflow:hidden}
+body{position:fixed;inset:0;overflow:clip;margin:0;background:transparent;user-select:none}    /* nothing in it, a closed menu say, can make it scroll */
+body{color:white;font:16px "Ubuntu Sans",sans-serif;-webkit-font-smoothing:antialiased}
+.holder{position:absolute;width:max-content}
+
+/* --- the glass --- */
+.glass{
+ --ink:#fdfcff;--muted:#ebe9fc;--groove:#120d2c52;--line:#fcfaff40;--key:#dedfff1f;--select:#e9e3ff35;--voice:#e2ccff;
+ --round:37px;--tone:linear-gradient(167deg,#4d487432,#15102e6b);
+ position:relative;isolation:isolate;color:var(--ink);border-radius:var(--round);will-change:transform;
+ box-shadow:0 24px 40px -9px #08031c7d,0 7px 14px -5px #07021d8a,0 3px 4px #0f052859,0 0 0 1px #1611353b;
+}
+.glass.light{
+ --ink:#211b38;--muted:#423b5d;--groove:#58447e14;--line:#5d439226;--key:#ffffff61;--select:#ffffffaa;--voice:#5a339d;
+ --tone:linear-gradient(142deg,#f9f8ff66,#e2dbf950 61%,#e6dfff7a);
+ box-shadow:0 22px 39px -13px #32215645,0 7px 17px -5px #23193e38,0 2px 4px #594e7338,0 0 0 1px #8881a433,inset 0 1px 0 #fff,inset 0 -3px 5px #8278bf38,inset 0 0 9px 3px #fff8;
+}
+.glass:before,.glass:after{
+ content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;padding:1.5px;
+ background:linear-gradient(131deg,white,#efeaff42 17%,#fff8 26%,#fff2 39%,#c6b3ff4a 62%,#f9e3ff 88%,#fff3);
+ mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+}
+.glass:after{inset:3px;z-index:auto;padding:1px;border-radius:calc(var(--round) - 3px);background:linear-gradient(172deg,#ffffffd1,#fff0 24%,#fff0 71%,#e8e5ffbd)}
+
+/* over a bright picture the pane is dyed a little more, or white letters would stand on grey */
+.glass.colour{--tone:linear-gradient(167deg,#4a2f9a4d,#1c0b5285);text-shadow:0 1px 3px #1a0b3d59}
+.colour button.send,.colour .answer.yes{text-shadow:none}
+
+/* The ground beneath, frosted and a little larger than it is, as a thick pane shows it. `--dim`: see `frost` in moments.js. */
+.lens,.bevel,.inner{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.lens{z-index:-3;background:#2b2548}
+.light .lens{background:white}
+.lens canvas{position:absolute;filter:blur(5px) saturate(1.9) brightness(calc(1.3*var(--dim,1)))}
+.colour .lens canvas{filter:blur(11px) saturate(calc(1.26 + 3*(1 - var(--dim,1)))) brightness(calc(.84*var(--dim,1)))}
+.light .lens canvas{filter:blur(5.5px) saturate(1.65)}
+.working .lens canvas{filter:blur(5px) saturate(1.5) brightness(var(--dim,1))}
+.lens:after{content:"";position:absolute;inset:0;border-radius:inherit;background:
+ radial-gradient(ellipse 29% 92% at 0% 6%,#efd9ff6b,transparent),
+ radial-gradient(ellipse 39% 170% at 100% 125%,#997bff6b,transparent 77%),
+ radial-gradient(ellipse 33% 79% at 47% -28%,#cbecff38,transparent),
+ linear-gradient(113deg,#baafff2b 4%,#e3dbff0f 31%,#34254413 63%,#ecbaff1f),var(--tone)}
+.question .lens:after{background:linear-gradient(155deg,#20083920,#1a073959),linear-gradient(172deg,rgba(60,55,89,.3),rgba(22,17,50,.46))}
+.question .colour .lens:after{background:linear-gradient(155deg,#2a0b5e40,#24096a66),linear-gradient(172deg,#45309038,#1a0b4d70)}
+.light .lens:after{background:
+ radial-gradient(ellipse 28% 148% at 0 0,#bb9bff66,transparent),
+ radial-gradient(ellipse 37% 117% at 98% 118%,#bd9bff78,transparent),
+ linear-gradient(133deg,#fff7,#ffffff05 54%,#fff5),var(--tone)}
+.bevel{z-index:-1;
+ box-shadow:inset 0 2px 2px #ffffff87,inset 2px 0 3px #cdd8ff7a,inset -2px 0 2px #ffdedb59,inset 0 -3px 4px #bda2ff6e,inset 0 0 0 5px #31225b38,inset 0 0 17px #e2d9ff4f;
+ background:radial-gradient(ellipse 57% 19% at 33% 0,#ffffff2b,transparent),radial-gradient(ellipse 53% 14% at 71% 100%,#cccaff27,transparent)}
+.light .bevel{box-shadow:inset 0 3px 3px white,inset 2px 0 2px #fffb,inset -2px 0 2px #fffd,inset 0 -3px 4px #957fc373,inset 0 0 0 5px #fff5,inset 0 0 17px #e2d9ff4f}
+.bevel:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(99deg,#dbdfff59 0%,transparent 1.7% 97%,#d1a1ff47 100%)}
+.inner{inset:5px;z-index:-1;border-radius:calc(var(--round) - 5px);box-shadow:inset 1px 1px 2px #ffffff5e,0 1px 1px #fff5,inset 0 -2px 2px #26115129}
+.askBox .inner{box-shadow:0 1px 1px #fff5,inset 0 1px 3px #fff4,inset 0 -2px 2px #19103824,inset -2px -1px 5px #f7ddff16}
+
+/* the light that travels across it */
+.ray{position:absolute;inset:0;border-radius:inherit;pointer-events:none;overflow:hidden}
+.ray:before,.ray:after{content:"";position:absolute;inset:0 auto 0 0;width:38%;will-change:transform;animation:sheen 9s infinite cubic-bezier(.39,.12,.19,.95)}
+.ray:before{background:linear-gradient(112deg,transparent 11%,#f8eaff09 29%,#fff2 47%,#fff0 55%,#fff1 59%,transparent 84%);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.ray:after{bottom:auto;height:2px;background:linear-gradient(90deg,transparent,#fff8 36%,white,#fff8 64%,transparent)}
+@keyframes sheen{0%,9%{transform:translateX(-104%)}70%,100%{transform:translateX(282%)}}
+
+/* --- the knot --- */
+.sculpt{position:relative;flex:none;width:100px;height:100px;margin-left:-7px;isolation:isolate;display:grid;place-items:center}
+.sculpt:before,.sculpt:after{content:"";position:absolute;z-index:-1}
+.sculpt:before{inset:-6% -12%;background:radial-gradient(ellipse 35% 41% at 38% 44%,#ff58fc84,transparent),radial-gradient(ellipse 36% 39% at 63% 55%,#665bffbf,transparent)}
+.sculpt:after{inset:78% 6% 3%;border-radius:100%;background:radial-gradient(ellipse,#170c458c,transparent 70%)}
+.turn,.roll,.window{width:100%;height:100%}
+.turn{position:absolute;inset:0;animation:float 4.2s ease-in-out infinite}
+.roll{animation:roll 14s linear infinite}
+.window{position:relative;overflow:hidden;transform:scale(calc(1 + .09*var(--loud,0)))}
+.strip{position:absolute;left:0;top:0;width:1200%;height:1600%;will-change:transform;animation:rows 3.2s steps(16) infinite}
+.strip canvas{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform;animation:columns .2s steps(12) infinite}
+@keyframes float{0%,100%{transform:translateY(1.5px)}50%{transform:translateY(-2px)}}
+@keyframes roll{to{transform:rotate(360deg)}}
+@keyframes rows{to{transform:translateY(-100%)}}
+@keyframes columns{to{transform:translateX(-100%)}}
+
+/* --- keys, buttons, icons --- */
+button,kbd{font:inherit;color:inherit;border:0;background:transparent;padding:0;white-space:nowrap}
+button{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:filter .25s,background .25s,box-shadow .25s}
+button:hover{filter:brightness(1.15)}
+button:focus-visible,.answer.stands{outline:2px solid #c193ff;outline-offset:3px}
+.answer:not(.stands){outline:none}
+kbd{font-size:14px;padding:3px 6px;border-radius:7px;font-weight:700;background:var(--key);box-shadow:inset 0 0 0 1px var(--line),0 1px 2px #18072d21}
+.icon{display:inline-block;flex:none;overflow:visible;filter:drop-shadow(0 2px 2px #25104445)}
+.send,.answer{height:44px;padding:0 20px;gap:11px;color:#24153e;border-radius:25px;font-size:17px;font-weight:700;
+ box-shadow:0 4px 9px -2px #19084069,inset 0 2px 3px #fffb,inset 0 -3px 3px #7349ba50,inset 0 0 0 1px #ffffffb8}
+.send{background:radial-gradient(ellipse at 25% 0,#fffc,transparent 61%),linear-gradient(158deg,#fff7ff,#e3d1ff 49%,#bda4ff)}
+.answer{min-width:109px;background:radial-gradient(ellipse at 20% 0,#fff9,transparent 58%),linear-gradient(145deg,#f6edff,#d6c6ff 50%,#b4a1f8)}
+.light .send,.light .answer.yes{color:#fff;background:linear-gradient(160deg,#b79dfc,#7654e7 56%,#5737b8)}
+.answer .enter{font-size:17px;line-height:14px}
+.answer kbd{font-size:13px;box-shadow:inset 0 0 0 1px #31225236;background:#f2ecff47}
+.answer.no{background:#19133454;color:#fff;box-shadow:0 2px 5px #110c2830,inset 0 0 0 1px #fff5,inset 0 2px 4px #fff2}
+.answer.no kbd{box-shadow:inset 0 0 0 1px #ffffff4d;background:#ffffff18}
+.light .answer.no{background:#ffffff8a;color:var(--ink);box-shadow:0 2px 5px #110c2824,inset 0 0 0 1px #5d439247,inset 0 2px 4px #fff}
+.light .answer.no kbd{box-shadow:inset 0 0 0 1px #5d439247;background:#ffffff8f}
+.light .answer.yes kbd{box-shadow:inset 0 0 0 1px #ffffff66;background:#ffffff26}
+.model:active,.send:active,.answer:active,.answer.pressed,.switch button:active{transform:translateY(1px)}
+.enter{font-size:24px;font-family:"DejaVu Sans";line-height:1}
+
+/* --- the box: asking and listening --- */
+.askBox{width:722px;padding:10px 24px 21px}
+.line,.controls,.switch,.message,.confirm,.countdown,.lower{display:flex;align-items:center}
+.controls,.line,.lower,.confirm,.message{position:relative}
+.line{min-height:109px;gap:16px}
+.dictation{display:flex;flex-direction:column;gap:7px;flex:1;min-width:0}
+.field{position:relative}
+.sentence{font-size:25px;font-weight:600;letter-spacing:-.55px;line-height:1.32;outline:none;overflow-wrap:anywhere;white-space:pre-wrap;caret-color:transparent;user-select:text;
+ max-height:264px;overflow-y:auto;scrollbar-width:none}
+.sentence.long{font-size:21px;letter-spacing:-.3px}
+.line:has(.long){padding:16px 0 14px}
+.sentence:empty:before{content:attr(data-empty);color:var(--muted)}
+.sentence::selection{background:#a57bff80}
+.sentence.arriving{mask:linear-gradient(90deg,#000 50%,transparent 60%) 100% 0/250% 100% no-repeat;animation:words .55s cubic-bezier(.3,.6,.3,1) both}
+@keyframes words{from{mask-position:100% 0}to{mask-position:0 0}}
+.caret{position:absolute;width:2px;border-radius:3px;background:#d3afff;box-shadow:0 0 8px #cc8cff;pointer-events:none;animation:caret 1.65s ease infinite}
+.colour .caret{background:#f1e4ff}
+.light .caret{background:#7d40eb}
+@keyframes caret{0%,28%,100%{opacity:1}59%,77%{opacity:.2}}
+.voice{font-size:16px;font-weight:700;color:var(--voice);display:flex;gap:12px;align-items:center;min-height:29px}
+.level{display:flex;align-items:center;gap:3px;height:29px}
+.level i{display:block;width:4px;height:100%;border-radius:5px;background:linear-gradient(180deg,#ef70cf,#a943f2 51%,#533de0);will-change:transform;transform:scaleY(.12)}
+.colour .level i{background:linear-gradient(180deg,#ffb3ec,#d9a0ff 51%,#b3b0ff)}
+.trigger{position:relative;flex-direction:column;gap:2px;width:70px;border-radius:21px;padding:6px 4px;font-size:12px;font-weight:800;letter-spacing:.1px}
+.trigger span{padding:2px 7px;border-radius:6px;background:var(--key);box-shadow:inset 0 0 0 1px var(--line),0 1px 2px #16133130}
+.trigger small{font-size:13px;letter-spacing:.12px;margin-top:1px;font-weight:600;color:var(--muted)}
+.held .trigger:before{content:"";position:absolute;inset:-1px 5px 35px;border-radius:50%;background:radial-gradient(#fa8cdc73,transparent 71%);animation:pulse 1.65s ease infinite}
+@keyframes pulse{0%,100%{transform:scale(.85)}50%{transform:scale(1.36)}}
+.controls{gap:16px;font-size:16px;font-weight:600;color:var(--muted)}
+.switch{background:var(--groove);padding:4px 5px;border-radius:27px;box-shadow:inset 0 1px 3px #1006293d,0 1px 1px #fff3}
+.switch button{border-radius:24px;padding:0 14px;height:37px}
+.switch [aria-pressed=true]{color:var(--ink);background:linear-gradient(#fff2,#fff0),var(--select);box-shadow:0 2px 4px #0b032031,inset 0 1px 0 #fff6,inset 0 0 0 1px #fff2}
+.switch button:not([aria-pressed=true]) .icon{opacity:.85}
+.brains{position:relative}
+.model{border-radius:24px;padding:0 6px;height:37px;gap:8px;color:var(--ink)}
+.model[aria-expanded=true]{background:#ffffff1a}
+.chev{width:8px;height:8px;border-bottom:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin:-4px 3px 0;opacity:.85;transition:transform .39s cubic-bezier(.27,.62,.22,1)}
+.model[aria-expanded=true] .chev{transform:translate(3px,3px) rotate(225deg)}
+.menu{position:absolute;left:0;top:calc(100% + 13px);padding:8px;border-radius:30px;color:white;z-index:5;width:max-content;
+ background:linear-gradient(140deg,#514367f7,#292740fb);box-shadow:0 6px 12px #08032085,inset 0 1px 1px #fffd,inset 0 0 0 1px #ffffff57,inset 0 0 7px #c296ff4d;
+ transition:transform .39s cubic-bezier(.27,.62,.22,1),opacity .39s cubic-bezier(.27,.62,.22,1)}
+.switch+.brains .menu{left:-77px}
+.brains .model{animation:appear .3s ease both}
+@keyframes appear{from{opacity:0}}
+.how{color:var(--muted);font-weight:500;padding-left:9px;border-left:1px solid var(--line)}
+.model small,.menu small{font-size:13px;font-weight:600;opacity:.72;letter-spacing:.1px;margin-left:-2px}
+.menu.shut{opacity:0;visibility:hidden;transition-property:transform,opacity,visibility;transition-duration:.39s;transform:translateY(-9px) scale(.93)}
+.models{display:grid;grid-template-columns:repeat(4,auto);gap:4px}
+.models button{justify-content:flex-start}
+.levels{display:flex;gap:2px;margin-top:8px;background:#12092e66;padding:4px;border-radius:24px;box-shadow:inset 0 1px 3px #10062966,0 1px 1px #fff3}
+.levels button{flex:1;font-size:14px;padding:5px 11px}
+.levels:empty{display:none}
+.menu button{padding:7px 15px;border-radius:22px}
+.menu button:hover{background:#ffffff1a}
+.menu [aria-pressed=true]{background:#ffffff29}
+.closeKey{margin-left:auto;font-size:15px;font-weight:500;gap:6px;border-radius:10px}
+
+/* --- the lines: working, done, could not --- */
+.message{--round:36px;font-size:21px;font-weight:600;gap:13px;padding:10px 26px 10px 14px;letter-spacing:-.2px;max-width:860px;min-height:66px}
+.message .icon{margin-right:1px}
+.message span{text-wrap:balance}
+.message .inner{inset:3px;border-radius:34px}
+.working .message{height:37px;min-height:0;gap:8px;padding:2px 12px 2px 5px;font-size:15px;white-space:nowrap}
+.working .bevel{box-shadow:inset 0 0 3px #ded4ff66}
+.working .inner,.working .sculpt:before,.working .sculpt:after{display:none}
+.working .glass:before{padding:1px}
+.working .glass:after{inset:2px}
+.working .sculpt{width:34px;height:34px;margin:0;animation:work 5.5s linear infinite}
+@keyframes work{50%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}
+.time{min-width:42px;font-weight:500;opacity:.94;font-variant-numeric:tabular-nums}
+.stop{display:flex;align-items:center;gap:6px;border-left:1px solid var(--line);padding-left:9px;font-size:14px}
+.working kbd{padding:1px 5px;font-size:13px}
+
+/* --- the question --- */
+.prompt{--round:34px;width:534px;padding:26px 28px 23px}
+.confirm{gap:22px}
+.subject{font-size:21px;line-height:1.37;font-weight:500;flex:1;min-width:0;overflow-wrap:anywhere}
+.subject b{font-weight:800}
+.subject strong{display:block;text-wrap:balance;font-size:26px;margin-top:3px;letter-spacing:-.45px}
+.subject strong:first-child{margin-top:0}
+.subject strong+span{display:block;margin-top:7px;font-size:18px}
+.long .prompt{width:max-content;min-width:640px}
+.long .confirm{max-width:780px}
+/* What he is asked about, whole: the text as it would leave, and the window it is in. */
+.reading{position:relative;margin:20px -6px 0;padding:6px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cbb4ffb0 transparent;user-select:text}
+.unread .reading:not(:has(.lost)){mask:linear-gradient(#000 calc(100% - 64px),#0004)}
+.text{background:var(--groove);border-radius:20px;padding:15px 20px;font-size:19px;line-height:1.45;font-weight:500;white-space:pre-wrap;overflow-wrap:anywhere;
+ max-width:900px;box-shadow:inset 0 1px 4px #1006294d,0 1px 1px #fff3}
+.light .text{box-shadow:inset 0 1px 4px #5d439233,0 1px 1px #fff}
+.text:not(:only-child){max-width:none;width:0;min-width:100%}
+.shown{display:flex;margin-top:14px}
+.shown:first-child{margin-top:0}
+.shown img{display:block;margin:auto;border-radius:16px;box-shadow:0 8px 20px -6px #08031c94,0 0 0 1px #ffffff59,0 0 0 5px #ffffff14}
+.shown img.smaller{cursor:zoom-in}
+.shown img.whole{width:auto!important;cursor:zoom-out;margin:0}
+.unread .answer.yes{opacity:.55;filter:saturate(.6)}
+.lower{gap:12px;margin-top:24px}
+.countdown{margin-right:auto;gap:9px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.dial{width:26px;height:26px;position:relative;box-shadow:inset 0 0 0 3px #ffffff42;border-radius:50%}
+.light .dial{box-shadow:inset 0 0 0 3px #5d439233}
+/* Each half of the dial rotates behind a fixed clip. */
+.dial i{position:absolute;inset:0 50% 0 0;overflow:hidden}
+.dial i+i{inset:0 0 0 50%}
+.dial i:before{content:"";position:absolute;left:0;top:0;width:26px;height:26px;box-sizing:border-box;border:3px solid transparent;border-top-color:white;border-right-color:white;border-radius:50%;animation:leftArc var(--left) linear both}
+.light .dial i:before{border-top-color:#7654e7;border-right-color:#7654e7}
+.dial i+i:before{left:-13px;animation-name:rightArc}
+@keyframes rightArc{0%{transform:rotate(45deg)}50%,100%{transform:rotate(225deg)}}
+@keyframes leftArc{0%,50%{transform:rotate(225deg)}100%{transform:rotate(405deg)}}
+
+/* --- how each moment comes and goes --- */
+.holder{visibility:hidden}
+.here,.going{visibility:visible}
+.here .askBox{animation:reveal .78s cubic-bezier(.21,.7,.25,1) both}
+.here .prompt{animation:weigh .8s cubic-bezier(.2,.72,.24,1) both}
+.here .message{animation:notice .6s ease both}
+.working.here .message{animation:wake .66s ease both}
+.here .prompt .icon{animation:fold 1.12s cubic-bezier(.25,.68,.29,1) both}
+.here .icon.done{animation:check .84s cubic-bezier(.18,.61,.27,1) both}
+.here .icon.fail{animation:caution 1.26s ease both}
+.going .glass{animation:rise .18s ease-in both}
+.question.going .glass{animation-name:sink}
+.success.going .glass,.failure.going .glass{animation:leave .6s ease both}
+.working.going .glass{animation:hide .3s ease-in both}
+@keyframes reveal{from{opacity:0;transform:perspective(850px) rotateX(-15deg) translateY(28px) scale(.93)}}
+@keyframes weigh{from{opacity:0;transform:translateY(-38px) scale(.96)}}
+@keyframes notice{from{opacity:0;transform:translateY(20px) scale(.91)}}
+@keyframes wake{from{opacity:0;transform:translateY(-21px)}}
+@keyframes fold{from{transform:perspective(200px) rotateY(-46deg) translateY(-12px)}}
+@keyframes check{from{transform:perspective(130px) rotateY(-100deg) scale(.56)}}
+@keyframes caution{0%,100%{transform:rotate(0)}33%{transform:rotate(-17deg)}67%{transform:rotate(6deg)}}
+@keyframes rise{to{opacity:0;transform:translateY(-14px) scale(.96)}}
+@keyframes sink{to{opacity:0;transform:translateY(13px) scale(.98)}}
+@keyframes leave{to{opacity:0;transform:translateY(-9px) scale(.95)}}
+@keyframes hide{to{opacity:0;transform:translateY(-21px)}}

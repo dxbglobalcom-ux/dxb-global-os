@@ -4,58 +4,58 @@ line is judged against the screen, asked about when it must be, and done by the 
 import asyncio
 import base64
 from contextlib import suppress
-import time
 
 from websockets.exceptions import ConnectionClosed
 
+from alongside import Alongside
 from asker import Hangs
 from asking import SHIFTS
 import filewindow
-from hand import seconds
-from lines import ACTING, KEYBOARD, MODIFIERS, BadLine, Step, parse
-from permit import Permit
+from hand import screen_point, seconds
+from handling import Handling
+from leave import MARGIN_S, Leave
+from lines import ACTING, MODIFIERS, BadLine, parse
+from overview import OVERVIEW_S, Overview, overview_closed
 from places import Places, ends
-from run import Over
+from run import Over, Parked, Stale
 import saved
+from steps import key, only_keys, parts
 from story import Story
 from way import Way
 
-OVERVIEW_S = 2
-MARGIN_S = 1        # of the time the brain gives a line, for what nobody has counted
 SAME_ANSWER_S = 0.5     # the lines of one answer follow each other's results in a few hundredths
 SHOWING = {"click", "press", "open"}    # after these the screen gets time to show their result
 OPENING = {"return", "ctrl", "rightctrl", "alt", "rightalt", "super", "rightsuper"}     # keys that may open a window
 BY_HAND = ACTING | {"release"}      # the lines the hand carries out; `release` needs no scene check
 
 
-class _Parked(Exception):
-    """The line belongs to a task that was parked: it gets no answer."""
-
-
-class _Stale(Exception):
-    """The screen is not the one the line was planned on; the text says why."""
-
-
 class Work:
-    def __init__(self, run, wire, watch, questions, *, hand, front, dry_run):
+    def __init__(self, run, wire, watch, questions, *, hand, front, dry_run, desk=None):
         self._run = run
         self._wire = wire
         self._watch = watch
         self._questions = questions
         self._hand = hand
         self._dry_run = dry_run
-        self._acted_at = None
         self._story = Story()
-        self._allowed = None                 # the rule under which the caller has just allowed the step
         self._refusals = 0
         self._places = Places(watch, hand)
         self._promised = saved.Promised(run)
-        self._way = Way(run, watch, front, self._move_hand)
-        self._suggestions = None             # the area of what popped up while a text was typed
+        self._desk = desk
+        self._alongside = Alongside(run, watch, hand, desk)
+        self._handling = Handling(run, wire, watch, hand, desk, self._story, self._alongside)
+        self._leave = Leave(run, wire, watch, questions, hand=hand, desk=desk, places=self._places, story=self._story,
+                            handling=self._handling, give_back=self._give_back)
+        self._overview = Overview(run, watch, questions, desk, self._handling, self._leave)
+        self._way = Way(run, watch, front, self._handling.move_hand)
+        self._seq = None                     # the frame the present line was planned on
+        self._unseen = False                 # a `done` was refused once because a value could not be seen
 
     # --- the lines, one by one ------------------------------------------------------
     async def work_off(self):
         """Work off the brain's lines until the run is over."""
+        if self._desk:
+            self._desk.settled(self._watch.look())
         while (message := await self._next()) is not None:
             task, heard_at, items = message
             if task != self._wire.task:
@@ -64,7 +64,7 @@ class Work:
             for item in items:
                 try:
                     error = await self._line(item, error, heard_at)
-                except _Parked:
+                except Parked:
                     break
 
     async def _next(self):
@@ -80,7 +80,7 @@ class Work:
 
     async def _line(self, item, error_before, heard_at):
         """One line, from its arrival to its result; the error that was answered, or `None`."""
-        self._wire.current, self._acted_at = item["cmd_id"], None
+        self._wire.current, self._handling.acted_at = item["cmd_id"], None
         step, outcome, error, extra = None, "refused", error_before, {"why": error_before}
         before = self._watch.look()
         if error_before is None:
@@ -92,18 +92,22 @@ class Work:
                     outcome, extra = await self._carry_out(step, item, heard_at), {}
             except BadLine as exc:
                 error, extra = f"bad_command: {exc}", {"why": str(exc)}
-            except _Stale as exc:
+            except Stale as exc:
                 error, extra = "stale_target", {"why": str(exc)}
+                if self._desk and self._handling.acted_at is not None:
+                    await self._watch.answered_by(before, slow=False)   # what it had begun is still on its way
                 await self._refuse(item, str(exc))
-            except (Over, _Parked, ConnectionClosed, Hangs):
+            except (Over, Parked, ConnectionClosed, Hangs):
                 raise
             except Exception as exc:
                 error = f"hand_failed: {exc or type(exc).__name__}"
                 extra = {"why": error}
         self._log_step(item, step, outcome, **extra)
         if outcome == "carried":
-            await self._let_it_show(step, before)
-        await self._wire.send_result(item, error, self._acted_at)
+            await self._let_it_show(self._last_part or step, self._before_part or before)
+        await self._wire.send_result(item, error, self._handling.acted_at)
+        if self._desk and error == "stale_target" and self._run.result is None:
+            await self._watch.twice_anew()
         self._wire.current = None
         if self._run.result is not None:
             self._run.finish()
@@ -115,8 +119,10 @@ class Work:
         self._run.log.write("step", cmd_id=item["cmd_id"], line=item["line"], verb=verb, outcome=outcome, **extra)
 
     def _log_refusal(self, item, why):
-        windows = self._watch.guard.front_change if why == "front" else {}
-        self._run.log.write("scene", cmd_id=item["cmd_id"], frame_seq=item["frame_seq"], why=why, **windows)
+        guard = self._watch.guard
+        more = guard.front_change if why == "front" else (
+            {"news": guard.news(item["frame_seq"], self._watch.look())} if self._desk and why == "picture" else {})
+        self._run.log.write("scene", cmd_id=item["cmd_id"], frame_seq=item["frame_seq"], why=why, **more)
 
     async def _refuse(self, item, why):
         """The scene guard says no: the brain gets a fresh frame to plan again on."""
@@ -124,10 +130,12 @@ class Work:
         if not await self._watch.fresh_frame(ask=why != "no_picture"):
             message = "the screen gives no new picture"
             self._run.log.write("error", code="no_picture", message=message)
-            self._run.decide("error", message)
+            self._run.decide("error", message, "no_picture")
+        if self._desk:
+            self._desk.refused(why, self._watch.look())
         self._refusals += 1
         if self._refusals >= self._run.settings.stale_limit:
-            self._run.decide("error", "the screen does not hold still")
+            self._run.decide("error", "the screen does not hold still", "restless")
 
     # --- before anything is done ------------------------------------------------------
     def _read(self, item):
@@ -172,87 +180,108 @@ class Work:
     async def _carry_out(self, step, item, heard_at):
         """Do what the line says, once the scene and the rules for asking allow it.
         Gives the step's outcome for the log."""
+        self._last_part = self._before_part = None
         if step.verb not in BY_HAND and item["cmd_id"] not in self._wire.debts:
             await self._do_quietly(step, item)
             return "acknowledged"
 
-        self._allowed = None
-        seq, keys_only = item["frame_seq"], _keys_only(step)
-        places = self._places.of(step, seq)
+        self._leave.new_line(by=heard_at + self._run.settings.answer_within_s)
         park_at = heard_at + min(self._run.settings.patience_s, self._time_for_an_answer(step))
+        try:
+            outcome = await self._part_by_part(step, item, park_at)
+        except (Over, ConnectionClosed, Hangs, Parked):
+            raise
+        except Stale as exc:
+            if not self._wire.parked:
+                raise
+            self._log_refusal(item, str(exc))
+            self._log_step(item, step, "refused", why=str(exc))
+        except Exception as exc:
+            if not self._wire.parked:
+                raise
+            self._run.fail("hand", f"hand_failed: {exc or type(exc).__name__}")
+            raise Over from exc
+        else:
+            if not self._wire.parked:
+                return outcome
+            self._log_step(item, step, "carried")
+            await self._let_it_show(self._last_part, self._before_part)
+        await self._begin_anew()
+
+    async def _begin_anew(self, more=""):
+        """The rest goes to the brain as a new task."""
+        await self._wire.resume(self._story.told(self._run.request, more))
+        raise Parked
+
+    async def _part_by_part(self, step, item, park_at):
+        """Where the keyboard is known, a Tab or Return inside a text is a step of its own, and so is the text behind it."""
+        pieces = parts(step) if self._desk else [step]
+        for n, part in enumerate(pieces):
+            if n:
+                await self._let_it_show(self._last_part, self._before_part)
+            self._last_part, self._before_part = part, self._watch.look()
+            try:
+                outcome = await self._one_part(part, item, park_at)
+            finally:
+                for name in reversed(self._leave.put_back):
+                    await asyncio.to_thread(self._hand.carry, key("release", name), None)
+                self._leave.put_back = []
+        return outcome
+
+    async def _one_part(self, step, item, park_at):
+        self._seq = seq = item["frame_seq"]
+        places = self._places.of(step, seq)
+        scene, place = self._compared(step, seq, places)
+        if self._desk:
+            await self._alongside.heed_the_user()
+            await self._alongside.keep_off_our_windows(step, seq)
+        scene, place = await self._leave.ask_first(step, item, scene, place, places, park_at)
+        if step.verb == "open":
+            await self._overview.search_for(step, scene)
+        return await self._carry(step, item, scene, place)
+
+    def _compared(self, step, seq, places):
+        """`(scene, place)` as in `Permit`: what has to be as it was planned."""
+        guard, keys_only = self._watch.guard, only_keys(step)
+        only_the_window = self._desk and self._desk.compares_the_window_only(step, self._hand.held)
+        points = [screen_point(x, y, *self._watch.sizes(seq)) for x, y in ends(step)] or places
 
         def scene(look):
-            return self._watch.guard.changed(seq, look, keys_only)
+            if why := guard.window_changed(seq, look, points) if only_the_window else (
+                    guard.changed(seq, look, keys_only) or guard.under_changed(seq, look, points)):
+                return why
+            if self._desk and not only_the_window and self._places.have_other_neighbours(places, seq, look):
+                return "picture"
+            return None
 
         def place(look):
             return "place" if self._places.changed(places, seq, look) else None
-
-        await self._ask_first(step, item, scene, place, places, park_at, searched=step.verb != "open")
-        if step.verb == "open":
-            await self._search_for(step.text, scene)
-            # The Return is a line of its own: what it starts is known only now.
-            await self._ask_first(step, item, _overview_closed, _nowhere, [], park_at, searched=True)
-        return await self._carry(step, item, scene, place)
+        return scene, place
 
     async def _let_it_show(self, step, before):
         """Give the screen the time to show what the step did; `before`: the look before it."""
+        known = self._desk and self._desk.shows_at_once(step)
         if step.verb == "open":
             await self._watch.window_after(before.front)
-        if step.verb in SHOWING:
+        if step.verb in SHOWING and not known:
             await self._watch.answered_by(before, slow=step.verb == "open" or bool(OPENING & set(step.keys)))
-        still = self._watch.guard.still(before, self._watch.look())
+        look = self._watch.look()
+        still = self._watch.guard.still(before, look)
         file = self._questions.written_now()
-        if self._allowed and (file or await self._questions.has_worked(step, self._allowed, changed=not still)):
+        if self._leave.allowed and (file or await self._questions.has_worked(step, self._leave.allowed, changed=not still)):
             self._story.deed(step, file)
+        if self._desk:
+            rows = await asyncio.to_thread(self._desk.did, step, before, look, self._questions.found_names)
+            self._watch.guard.own(self._seq, look, rows)
+            self._alongside.let_the_sign_back(step)
 
-    async def _ask_first(self, step, item, scene, place, places, park_at, searched):
-        """Come back when the step may be done now: the scene is the right one, and the
-        caller has said yes where a yes is needed. `scene` and `place` as in `Permit`,
-        `searched` as in `Questions`."""
-        look = await self._judge(step, scene, place)
-        question = await self._questions.needed(step, item, look, places, searched)
-        if question is None:
-            return
-        asked_on, keys_only, dropping = self._watch.guard.scene(look), _keys_only(step), self._drops(step)
-        held = [name for name in self._hand.held if name in MODIFIERS]
-        button_down = held != self._hand.held
-
-        def scene_asked_on(look):
-            return self._watch.guard.differs(asked_on, look, keys_only)
-
-        def place_asked_on(look):
-            moved = any(self._watch.guard.place_differs(asked_on, look, point) for point in places)
-            return "place" if moved else None
-
-        parked = await self._questions.ask(question, park_at)
-        self._allowed = question.rule
-        if parked:
-            if button_down:
-                self._story.forget_drag()
-            await self._carry_after_parking(step, item, held, scene_asked_on, place_asked_on, dropping)
-            raise _Parked
-        if dropping:
-            _, why = await self._watch.judge(lambda look: scene_asked_on(look) or place_asked_on(look))
-            if why:
-                self._story.forget_drag()
-                await self._wire.send_state(self._run.let_go())
-                raise _Stale(why)
-        await self._as_allowed(step, scene, place)
-
-    async def _as_allowed(self, step, scene, place):
-        """The step may still be carried out, and on the very thing the caller said yes to."""
-        if not await self._questions.still_so(await self._judge(step, scene, place)):
-            raise _Stale("question")
-
-    async def _judge(self, step, scene, place):
-        """The look the step may be carried out on; `_Stale` when the scene has changed."""
-        if step.verb not in ACTING:
-            return self._watch.look()
-        look, why = await self._watch.judge(scene)
-        self._places.standing(look)
-        if why := why or place(look):
-            raise _Stale(why)
-        return look
+    async def _give_back(self, why, more, step, item):
+        """The line is not carried out, and the brain gets the rest as a new task, with a sentence more."""
+        self._log_refusal(item, why)
+        self._log_step(item, step, "refused", why=why)
+        if not self._wire.parked:
+            await self._wire.park()
+        await self._begin_anew(more)
 
     async def _do_quietly(self, step, item):
         """The lines that touch nothing on the screen."""
@@ -260,126 +289,73 @@ class Work:
             await self._run.nap(step.ms / 1000)
         elif step.verb == "done":
             if not await self._promised.kept(step.text):
-                raise _Stale("not_saved")
+                raise Stale("not_saved")
+            if self._desk and not await self._values_stand_there():
+                raise Stale("not_seen")
             self._wire.done_text = step.text
         elif step.verb == "copy":
             png = _png(item)
             self._run.check()
             await asyncio.to_thread(self._hand.clipboard.put_png, png)
+            if self._desk:
+                self._desk.copied_a_picture()
 
-    async def _carry_after_parking(self, step, item, held, scene, place, dropping):
-        """The yes came late: do the line ourselves if the screen is still the one the
-        question was about, and give the brain the rest as a new task."""
-        before = self._watch.look()
-        try:
-            if dropping:
-                raise _Stale("the drag was cancelled while the question waited")
-            await self._as_allowed(step, scene, place)
-            await self._carry_with(held, step, item, scene, place)
-        except _Stale as exc:
-            self._log_refusal(item, str(exc))
-            self._log_step(item, step, "refused", why=str(exc))
-        except (Over, ConnectionClosed, Hangs):
-            raise
-        except Exception as exc:
-            self._run.fail("hand", f"hand_failed: {exc or type(exc).__name__}")
-            raise Over from exc
-        else:
-            self._log_step(item, step, "carried")
-            await self._let_it_show(step, before)
-        await self._wire.resume(self._story.told(self._run.request))
-
-    async def _carry_with(self, held, step, item, scene, place):
-        """The step with these modifiers down, which come up again whatever happens."""
-        try:
-            for name in held:
-                await self._move_hand(_key("hold", name), scene)
-            await self._carry(step, item, scene, place)
-        finally:
-            for name in reversed(held):
-                await asyncio.to_thread(self._hand.carry, _key("release", name), None)
+    async def _values_stand_there(self):
+        """Look for every text this run has written. One that is not there is told to the brain once; then the end names it."""
+        values = self._desk.typist.values
+        if not values:
+            self._run.values = {"typed": 0, "seen": 0, "unseen": []}
+            return True
+        await self._watch.judge(lambda look: None)
+        found = await asyncio.to_thread(self._desk.typist.read_back, self._watch.look())
+        unseen = [value.text for value, how in found if how != "whole"]
+        self._run.values = {"typed": len(found), "seen": len(found) - len(unseen), "unseen": unseen}
+        wrong = any(how == "else" for _, how in found) and not self._unseen
+        self._unseen = self._unseen or wrong
+        return not wrong
 
     # --- the hand ---------------------------------------------------------------------
     async def _carry(self, step, item, scene, place):
         if step.verb not in BY_HAND:
             await self._do_quietly(step, item)
             return "acknowledged"
+        if self._desk:
+            self._desk.about_to_press()
         if step.verb == "open":
-            await self._move_hand(_key("press", "return"), self._questions.same_result(_overview_closed))
+            await self._handling.move_hand(key("press", "return"), self._questions.same_result(overview_closed))
         elif step.verb == "press" and "return" in step.keys:
-            await self._move_hand(step, self._questions.same_result(scene))
+            await self._handling.move_hand(step, self._questions.same_result(scene))
         elif step.verb == "move":
             arrived = self._places.before_move(step, item["frame_seq"])
-            await self._move_hand(step, scene, sizes=self._watch.sizes(item["frame_seq"]))
+            await self._handling.move_hand(step, scene, sizes=self._watch.sizes(item["frame_seq"]))
             arrived()
         elif step.verb == "type" and (led := await self._way.through(step)):
             try:
                 await self._way.go(*led, item, scene)
             except filewindow.Lost as exc:
-                raise _Stale(str(exc)) from None
+                raise Stale(str(exc)) from None
+            if self._desk:
+                self._desk.seat.given(self._watch.look())
+        elif self._desk and step.verb == "type" and self._watch.look().overview is not True:
+            await self._handling.write(step, scene, item["frame_seq"])
+        elif self._desk and step.verb == "press" and set(step.keys) - SHIFTS == {"tab"}:
+            permit = await self._handling.move_hand(step, scene)
+            look, rows = await asyncio.to_thread(self._desk.pressed_a_tab, permit)
+            self._watch.guard.own(item["frame_seq"], look, rows)
+        elif self._handling.drops(step) and not self._wire.parked and (
+                why := self._watch.guard.gesture_changed(item["frame_seq"], self._watch.look(), self._hand.pointer)):
+            await self._handling.cancel_the_drag()
+            raise Stale(why)
         else:
-            await self._move_hand(step, scene, place, self._watch.sizes(item["frame_seq"]))
+            await self._handling.move_hand(step, scene, place, self._watch.sizes(item["frame_seq"]))
         if step.verb in ACTING:
             if step.verb not in ("type", "press") or "return" in step.keys:
-                self._suggestions = None    # another place, or another page
+                self._handling.suggestions = None    # another place, or another page
             self._story.add(step)
             self._refusals = 0
         if step.verb in ("hold", "release"):
             await self._wire.send_state()
         return "carried"
-
-    async def _move_hand(self, step, scene, place=None, sizes=(None, None), own_window=False):
-        """The hand does the step in its own thread, and asks a `Permit` before every press."""
-        if self._run.halted.is_set():
-            raise Over
-        permit = Permit(self._watch, self._run.halted, step, scene, place or _nowhere, self._suggestions,
-                        own_window)
-        try:
-            whole = await asyncio.to_thread(self._hand.carry, step, sizes[0], permit, sizes[1])
-        finally:
-            self._watch.stepped()
-            if self._hand.first_input is not None and self._acted_at is None:
-                self._acted_at = self._hand.first_input - self._run.began
-                self._run.log.write("input", cmd_id=self._wire.current, at=round(self._acted_at, 4))
-        if permit.popped_up:
-            # The brain is about to see it. If it types on, a list of suggestions goes on
-            # changing with every letter, and that is no news any more.
-            self._suggestions = permit.popped_up
-        if not whole:
-            raise _Stale(permit.why) if permit.why else Over
-
-    def _drops(self, step):
-        """The step lets a button go on a new place."""
-        return step.verb == "release" and self._hand.dragging and (step.button is not None or step.keys == ("all",))
-
-    async def _search_for(self, name, scene):
-        """The first half of `open`: the overview, and the name in its search."""
-        if self._watch.look().overview is not True:
-            await self._move_hand(_key("press", "super"), scene)
-            deadline = time.monotonic() + OVERVIEW_S
-            while self._watch.look().overview is not True:
-                if time.monotonic() >= deadline:
-                    raise RuntimeError("the overview did not open")
-                await self._run.nap(self._run.settings.min_gap_s)
-        await self._move_hand(Step(verb="type", raw=name, text=name), _overview_closed)
-
-
-def _keys_only(step):
-    """The step presses keys and has no point on the screen."""
-    return step.verb in KEYBOARD and step.button is None
-
-
-def _overview_closed(look):
-    return None if look.overview is True else "overview"
-
-
-def _nowhere(look):
-    """The place of a step that has none."""
-    return None
-
-
-def _key(verb, name):
-    return Step(verb=verb, raw=f"{verb} {name}", keys=(name,))
 
 
 def _png(item):

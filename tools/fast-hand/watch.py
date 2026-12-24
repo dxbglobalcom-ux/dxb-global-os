@@ -8,14 +8,20 @@ import time
 
 from PIL import ImageChops
 
-from eye import encode, frame_size
+from eye import JPEG_QUALITY, OTHER_QUALITY, encode, frame_size
 from scene import SceneGuard
 
 
+ANEW_APART_S = 0.15     # between the two frames in other bytes
+
+
 class Watch:
-    def __init__(self, eye, run, scale, post):
-        """`post(seq, look, jpeg, size, changed_rect)` puts a frame on the wire."""
-        self.guard = SceneGuard()
+    def __init__(self, eye, run, scale, post, knows_the_keyboard=False):
+        """`post(seq, look, jpeg, size, changed_rect)` puts a frame on the wire; `knows_the_keyboard`: as `SceneGuard`."""
+        self.guard = SceneGuard(knows_the_keyboard)
+        self._tells_the_guard = knows_the_keyboard
+        if knows_the_keyboard:
+            self.guard.acted(-math.inf)     # nothing yet
         self._eye = eye
         self._run = run
         self._settings = run.settings
@@ -24,6 +30,7 @@ class Watch:
         self._sending = asyncio.Lock()
         self._seq = 0
         self._sent = None       # the picture of the last frame, its JPEG and size
+        self._quality = JPEG_QUALITY
         self._sent_at = 0.0
         self._stepped_at = None
         self._not_before = 0.0  # an older picture is not sent any more: a line was refused since
@@ -33,6 +40,10 @@ class Watch:
         self.guard.observe(look)
         return look
 
+    def peek(self):
+        """The newest look, for whoever looks often: it does not feed the guard, as in `glance`."""
+        return self._eye.look()
+
     def sizes(self, seq):
         """Of the frame `seq` and of the screen it shows."""
         screen = self.guard.size(seq) or self._eye.screen
@@ -41,6 +52,8 @@ class Watch:
     def stepped(self):
         """The hand has just done something: the screen gets time to react."""
         self._stepped_at = time.monotonic()
+        if self._tells_the_guard:
+            self.guard.acted(self._stepped_at)
 
     async def show(self):
         """Send frames until the run is over: a changed picture at once, a still one now and then."""
@@ -48,8 +61,9 @@ class Watch:
             await self._run.nap(self._settings.min_gap_s)
             await self.frame()
 
-    async def frame(self, always=False):
-        """Send the newest look if it is due; `always`: whatever was sent before."""
+    async def frame(self, always=False, anew=False):
+        """Send the newest look if it is due; `always`: whatever was sent before; `anew`: a picture that was sent goes out in
+        other bytes."""
         async with self._sending:
             look = self.look()
             if look.t < self._not_before:
@@ -60,13 +74,21 @@ class Watch:
             due = waited >= (self._settings.min_gap_s if rect else self._settings.heartbeat_s)
             if not (always or due):
                 return
-            if rect:
-                jpeg, *size = encode(look, self._scale)
+            if rect or anew:
+                self._quality = OTHER_QUALITY if anew and self._quality == JPEG_QUALITY else JPEG_QUALITY
+                jpeg, *size = encode(look, self._scale, self._quality)
                 self._sent = look.picture, jpeg, size
             self._seq += 1
             self._sent_at = now
             self.guard.planned(self._seq, look)
             await self._post(self._seq, look, *self._sent[1:], rect)
+
+    async def twice_anew(self):
+        """After a refused line's result. The brain waits for a picture that differs from the one before, 1.5 s on a still screen,
+        and goes by the bytes."""
+        await self.frame(always=True, anew=True)
+        await self._run.nap(ANEW_APART_S)
+        await self.frame(always=True, anew=True)
 
     async def fresh_frame(self, ask=True):
         """After a refusal: send a frame whose picture was taken after this moment. `False`:
