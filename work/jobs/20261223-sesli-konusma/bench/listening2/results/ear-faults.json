@@ -1,0 +1,1032 @@
+[
+ {
+  "candidate": "voxcpm2-cfg20-10",
+  "script": "en",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "missing",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Native-sounding North American English, slightly Canadian.",
+  "misread_words": [],
+  "faults": [
+   "Line 2: The pitch rises rather sharply on 'price' and 'launch date.'",
+   "Line 3: There is a faint click and a gap where the laugh should be.",
+   "Line 3: The delivery becomes noticeably flatter and quicker.",
+   "Line 4: The ending sounds slightly rushed and fades away."
+  ],
+  "first_noticed": "He sounds quite natural, but his delivery becomes noticeably flatter halfway through the exchange.",
+  "session": "57c06dbc2a"
+ },
+ {
+  "candidate": "higgs",
+  "script": "en",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "performed",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Native North American English, with a slightly Canadian sound to 'about' and 'out'.",
+  "misread_words": [],
+  "faults": [
+   "Line 1: The acknowledgement sounds unusually low and muffled.",
+   "Line 2: The pauses around 'is, um, the launch date' feel overly deliberate.",
+   "Line 3: The laugh sounds slightly forced, with a conspicuous intake of breath.",
+   "Line 4: The delivery becomes rather flat and the ending feels abrupt."
+  ],
+  "first_noticed": "He sounds like a native English speaker, but his pacing feels slightly rehearsed.",
+  "session": "9df153aed9"
+ },
+ {
+  "candidate": "firered-base",
+  "script": "en",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "read",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Native-sounding North American English.",
+  "misread_words": [],
+  "faults": [
+   "Line 1: The mm-hmm sounds slightly muffled and abruptly cut off.",
+   "Line 2: His volume and tone jump noticeably at Okay.",
+   "Line 3: The laugh sounds like two deliberately pronounced ha syllables.",
+   "Line 3: The pause before or nothing feels mechanical.",
+   "Line 4: The delivery is slightly rushed and flat."
+  ],
+  "first_noticed": "His laugh sounds like he is reading ha-ha aloud.",
+  "session": "8c0fca3d06"
+ },
+ {
+  "candidate": "voxcpm2-cfg20-10",
+  "script": "de",
+  "heard": false,
+  "small_sounds": {
+   "listening": null,
+   "hesitation": null,
+   "laugh": null,
+   "close": null
+  },
+  "same_man_throughout": null,
+  "accent": "Unable to assess",
+  "misread_words": [],
+  "faults": [],
+  "first_noticed": "The audio was unavailable to my hearing, so I cannot judge the man's voice.",
+  "session": "418e88f9fc"
+ },
+ {
+  "candidate": "higgs",
+  "script": "de",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "odd",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Native German, standard colloquial pronunciation.",
+  "misread_words": [
+   "denen: sounded like den"
+  ],
+  "faults": [
+   "Line 2: The opening hum is unusually long and uniform.",
+   "Line 2: The pauses around ähm sound deliberately spaced.",
+   "Line 3: A convincing little chuckle is followed by a conspicuous sniff and a separately pronounced ha-ha.",
+   "Line 3: The breathing sounds exaggerated between phrases.",
+   "Line 4: The delivery suddenly becomes faster and more compressed."
+  ],
+  "first_noticed": "The laugh sounds doubled, as though he chuckles naturally and then says ha-ha out loud.",
+  "session": "a9341f6011"
+ },
+ {
+  "candidate": "firered-base",
+  "script": "de",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "read",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Native standard German.",
+  "misread_words": [],
+  "faults": [
+   "Line 1: A second, much louder and lower humming sound overlaps the woman.",
+   "Line 2: 'Moment, ich schau mal' is unusually quiet and muffled, followed by an abrupt increase in volume.",
+   "Line 2: The breaths are conspicuously loud.",
+   "Line 2: 'fertig sein' rises like a question.",
+   "Line 3: The laugh sounds like two distinctly spoken 'ha' syllables followed by a prolonged breath.",
+   "Line 3: An unnatural pause separates 'da sind' from 'dann kriegen wir das hin'.",
+   "Line 4: The delivery becomes rushed and the transition into 'zeig's Ihnen' sounds clipped."
+  ],
+  "first_noticed": "The man's voice changes volume and texture abruptly, especially between the opening hum, the whispered words and his normal speaking voice.",
+  "session": "af2ffa7174"
+ },
+ {
+  "candidate": "voxcpm2-cfg20-10",
+  "script": "tr",
+  "heard": true,
+  "small_sounds": {
+   "listening": "odd",
+   "hesitation": "performed",
+   "laugh": "read",
+   "close": "performed"
+  },
+  "same_man_throughout": false,
+  "accent": "Genel olarak ana dili Türkçe gibi. Bazı vurgular yapay.",
+  "misread_words": [
+   "Hı hı: İnce, kadın sesine benzeyen bir hı hı.",
+   "{laugh}: Ha fa ha ha ha ha a."
+  ],
+  "faults": [
+   "1. satırda hı hı sesi erkeğin geri kalan sesinden belirgin biçimde farklı.",
+   "2. satırda hmm ile bir bakayım arasında sesin tonu ve kayıt kalitesi değişiyor.",
+   "2. satırda şey öncesindeki nefes ve duraklama fazla belirgin.",
+   "3. satırda kahkaha doğal gelmiyor. Heceleri tek tek okuyor ve sonunu uzatıyor.",
+   "4. satırda peki, yazayım ve önce size göstereyim birbirinden kopuk duyuluyor."
+  ],
+  "first_noticed": "En çok kahkaha yerine ha ha hecelerini tek tek okuması dikkat çekiyor.",
+  "session": "8451286786"
+ },
+ {
+  "candidate": "higgs",
+  "script": "tr",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "read",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Ana dili Türkçe gibi. Belirgin bir yabancı aksan duymadım.",
+  "misread_words": [],
+  "faults": [
+   "2. satırda kelime grupları arasında fazla düzenli duruyor. Nefes sesleri belirgin.",
+   "2. satırda 'şey' fazla vurgulu ve tek başına kalıyor.",
+   "3. satırda kahkaha yerine iki ayrı 'ha ha' hecesi okuyor.",
+   "4. satırda 'Peki' ile 'Yazayım' arasındaki duraklama ve nefes sesi yapay geliyor."
+  ],
+  "first_noticed": "Adamın konuşması fazla kesik kesik, sanki önündeki metni parça parça okuyor.",
+  "session": "ee7ef5d6db"
+ },
+ {
+  "candidate": "firered-base",
+  "script": "tr",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "read",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Native Turkish, with slightly artificial intonation.",
+  "misread_words": [],
+  "faults": [
+   "Line 1: The two acknowledgment sounds are unusually clipped and evenly spaced.",
+   "Line 2: The hesitation sounds more like an affirmative hı hı than a thoughtful hmm.",
+   "Line 2: The breaths are conspicuous and the pauses feel mechanical.",
+   "Line 3: The laugh sounds like two distinctly spoken he he syllables.",
+   "Line 3: There is an unusually long, breathy pause after the laugh.",
+   "Line 4: The delivery is rather stiff and syllabically even."
+  ],
+  "first_noticed": "The man sounds like he is carefully reading a script, especially when he says he he instead of genuinely laughing.",
+  "session": "35f07712c7"
+ },
+ {
+  "candidate": "voxcpm2-cfg20-10",
+  "script": "ar",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "read",
+   "laugh": "missing",
+   "close": "read"
+  },
+  "same_man_throughout": true,
+  "accent": "Native-sounding formal Arabic, but with unusually stiff, carefully articulated phrasing.",
+  "misread_words": [
+   "اممم: sounded like a short أَمْ rather than a sustained hesitation",
+   "الوقت: sounded like الوقتِ",
+   "عليك: sounded like عَلَيْكَ although he is addressing a woman"
+  ],
+  "faults": [
+   "Line 1: أها is very short and flat.",
+   "Line 2: The hesitation sounds pronounced as a word. The pauses between لحظة, نعم and the following sentence are unnaturally regular.",
+   "Line 2: لكن and يعني sound like separately recorded words.",
+   "Line 3: No audible laugh after الوقت ضيق.",
+   "Line 3: والله and الوقت ضيق sound disconnected, with an abrupt change in delivery.",
+   "Line 4: طيب sounds isolated and overly deliberate. The closing sentence has a formal reading cadence."
+  ],
+  "first_noticed": "He sounds like he is reading a script in short, separately delivered phrases rather than speaking naturally on the telephone.",
+  "session": "e5c0087b82"
+ },
+ {
+  "candidate": "higgs",
+  "script": "ar",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "performed",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Native-sounding formal Arabic, with unusually deliberate, somewhat synthetic intonation.",
+  "misread_words": [],
+  "faults": [
+   "Line 1: The acknowledgment sounds unusually low and abrupt.",
+   "Line 2: The hesitation is short and stiff, with conspicuous pauses between phrases.",
+   "Line 2: The repeated downward pitch makes the delivery sound rehearsed.",
+   "Line 3: The laugh sounds isolated from the surrounding speech, with an audible breath and a long pause.",
+   "Line 3: The voice becomes noticeably brighter and more forceful after the laugh.",
+   "Line 4: The delivery returns to a particularly measured, announcer-like rhythm."
+  ],
+  "first_noticed": "He sounds like he is carefully reading a prepared script rather than spontaneously talking on the telephone.",
+  "session": "bcba547dfa"
+ },
+ {
+  "candidate": "firered-base",
+  "script": "ar",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "read",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Mostly native-sounding formal Arabic, with unusually rigid pronunciation and slightly unnatural vowel lengths.",
+  "misread_words": [
+   "السعر: sounded like السَّعْرَ rather than السِّعْر",
+   "الصور: sounded like الصُّوَرِ rather than الصُّوَرَ",
+   "سأكتب: sounded like سَأُكْتُبُ rather than سَأَكْتُبُ"
+  ],
+  "faults": [
+   "Line 1: The acknowledgment sounds abrupt and detached.",
+   "Line 2: The hesitation, لحظة and نعم are separated by conspicuously regular pauses.",
+   "Line 2: The delivery becomes overly formal and measured, especially around لكن and يعني.",
+   "Line 3: The laugh sounds like three deliberately pronounced ha syllables.",
+   "Line 3: The voice resumes its serious tone immediately after the laugh, without a natural transition.",
+   "Line 4: طيب sounds clipped and isolated.",
+   "Line 4: The final sentence has a stiff, recited cadence."
+  ],
+  "first_noticed": "He sounds like he is reading formal Arabic in separately recorded phrases rather than speaking spontaneously on the telephone.",
+  "session": "7623190115"
+ },
+ {
+  "candidate": "drama-3",
+  "script": "en",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "performed",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Native-sounding North American English.",
+  "misread_words": [],
+  "faults": [
+   "Line 2: The intake of breath after 'price' is conspicuous.",
+   "Line 3: The laugh sounds slightly forced, with a pronounced breath immediately afterward.",
+   "Line 4: 'Right' sounds a little abrupt and detached from the following sentence."
+  ],
+  "first_noticed": "He has a very clear, measured delivery that sounds slightly rehearsed for a casual phone call.",
+  "session": "14f7ca68d1"
+ },
+ {
+  "candidate": "s2-pro-voice2",
+  "script": "en",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "performed",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Native American English.",
+  "misread_words": [],
+  "faults": [
+   "Line 2: Slightly mechanical pacing, with conspicuous pauses around 'is, um, the launch date.'",
+   "Line 3: The laugh sounds like a sharp, breathy snort.",
+   "Line 4: The delivery becomes slightly sing-song, especially on 'write it up.'"
+  ],
+  "first_noticed": "He has a very measured, slightly breathy delivery that sounds a little too deliberate for a spontaneous telephone conversation.",
+  "session": "fe59af125b"
+ },
+ {
+  "candidate": "voxcpm2-cfg20-16",
+  "script": "en",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "odd",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Native North American English.",
+  "misread_words": [],
+  "faults": [
+   "Line 3: A little click before 'Well.'",
+   "Line 3: The intended laugh sounds like a brief mouth noise and an intake of breath, with no clear chuckle.",
+   "Line 3: 'Or nothing' sounds slightly abrupt and detached."
+  ],
+  "first_noticed": "He sounds quite natural, but the conspicuous breath where he should laugh stands out.",
+  "session": "2449e43e83"
+ },
+ {
+  "candidate": "voxcpm2-style",
+  "script": "en",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "performed",
+   "close": "performed"
+  },
+  "same_man_throughout": false,
+  "accent": "Native American English.",
+  "misread_words": [
+   "Mm-hmm: sounded more like mm-mm",
+   "nothing: sounded like nothin'"
+  ],
+  "faults": [
+   "Line 1: The acknowledgment sounds unusually deep and drawn out.",
+   "Line 2: The delivery becomes rather flat and evenly paced.",
+   "Line 3: The voice changes noticeably, becoming rougher and breathier.",
+   "Line 3: The laugh sounds forced and overly rhythmic, with a conspicuous intake of breath afterward.",
+   "Line 4: The voice shifts again to a brighter, more clipped delivery."
+  ],
+  "first_noticed": "The man's voice changes so noticeably between turns that it sounds like different men are answering.",
+  "session": "65e48d0b59"
+ },
+ {
+  "candidate": "drama-3",
+  "script": "de",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "performed",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Native German, colloquial standard pronunciation.",
+  "misread_words": [
+   "kurz: sounds swallowed, almost absent between schreib's and zusammen"
+  ],
+  "faults": [
+   "Line 2: conspicuous breaths and slightly disjointed pauses between phrases.",
+   "Line 3: the laugh ends in a rather sharp intake of breath.",
+   "Line 4: audible sniff before Ich schreib's, followed by a rushed, muddled schreib's kurz zusammen."
+  ],
+  "first_noticed": "He sounds remarkably conversational, with quite pronounced breathing and little pauses.",
+  "session": "c06f1b0ccd"
+ },
+ {
+  "candidate": "s2-pro-voice2",
+  "script": "de",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "odd",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Native-sounding standard German.",
+  "misread_words": [],
+  "faults": [
+   "Line 2: Unnaturally slow, segmented delivery with conspicuous pauses between short phrases.",
+   "Line 2: The voice sounds unusually breathy and subdued, almost whispered.",
+   "Line 3: The intended laugh sounds like a long, noisy breath or sigh.",
+   "Line 3: Another conspicuous breath before 'Aber'.",
+   "Line 4: The voice becomes noticeably clearer and firmer, with a slightly different vocal texture."
+  ],
+  "first_noticed": "He sounds unusually slow and breathy, as though he is carefully reading each phrase aloud.",
+  "session": "45c644bb67"
+ },
+ {
+  "candidate": "voxcpm2-cfg20-16",
+  "script": "de",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "performed",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Native German, with no obvious foreign accent.",
+  "misread_words": [],
+  "faults": [
+   "Line 2: A faint extra 'ah' and a conspicuous nasal intake of breath after 'ich schau mal'.",
+   "Line 2: The voice becomes noticeably brighter and louder at 'Ja, heute früh'.",
+   "Line 3: The laugh sounds slightly strained and breathy, with a false start on 'Schön'.",
+   "Line 4: The delivery speeds up and becomes slightly compressed toward 'bevor es rausgeht'."
+  ],
+  "first_noticed": "His breathing is unusually prominent, especially in the pauses before he answers.",
+  "session": "efeedfb2a3"
+ },
+ {
+  "candidate": "voxcpm2-style",
+  "script": "de",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "performed",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Native-sounding standard German.",
+  "misread_words": [
+   "Na ja: preceded by the laugh instead of followed by it",
+   "Schön: an extra äh before it",
+   "bevor es: sounded like bevor's"
+  ],
+  "faults": [
+   "Line 2: conspicuous intake of breath after schau mal.",
+   "Line 3: the laugh comes early and ends in a rather sharp inhalation.",
+   "Line 3: an extra hesitation after Na ja.",
+   "Line 4: the delivery becomes noticeably faster and the last few words sound compressed."
+  ],
+  "first_noticed": "The man's breaths are unusually prominent, especially around the little laugh.",
+  "session": "f05a759b7d"
+ },
+ {
+  "candidate": "drama-3",
+  "script": "tr",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "performed",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Anadili Türkçe gibi. Belirgin bir yabancı aksan duymadım.",
+  "misread_words": [],
+  "faults": [
+   "2. satırda cümlelerin arasında nefes sesleri fazla belirgin.",
+   "2. satırda özellikle ‘şey, teslim tarihini soruyor’ kısmında konuşma kesik kesik ilerliyor.",
+   "3. satırda gülüş biraz zorlama geliyor.",
+   "4. satırda ‘Peki’ ile ‘Yazayım’ arasındaki duraklama fazla uzun."
+  ],
+  "first_noticed": "Adamın konuşurken sık sık durup sesli nefes alması dikkat çekiyor.",
+  "session": "7467c16665"
+ },
+ {
+  "candidate": "s2-pro-voice2",
+  "script": "tr",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "odd",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Ana dili Türkçe gibi geliyor. Belirgin bir yabancı aksan duymadım.",
+  "misread_words": [],
+  "faults": [
+   "2. satırda «Hmm» ve «bir bakayım» sonrasında kısa tık sesleri duyuluyor.",
+   "2. satırda kelime grupları arasındaki duraklamalar fazla düzenli. Konuşma kesik kesik geliyor.",
+   "3. satırda gülüş, burundan sertçe hava verme ve ardından nefes alma gibi duyuluyor.",
+   "4. satırda «Peki» ile «Yazayım» arasındaki duraklama biraz mekanik geliyor."
+  ],
+  "first_noticed": "Adamın konuşmasında ilk dikkatimi çeken şey, cümleleri küçük parçalara bölerek fazla düzenli aralıklarla söylemesi oldu.",
+  "session": "2f2327ddba"
+ },
+ {
+  "candidate": "voxcpm2-cfg20-16",
+  "script": "tr",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "missing",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Ana dili Türkçe gibi duyuluyor.",
+  "misread_words": [],
+  "faults": [
+   "1. replikte Hı hı, hafif bir gülüş gibi duyuluyor.",
+   "2. replikte kelime grupları arasında yapay duraklamalar var. Şey kelimesi fazla belirgin.",
+   "2. replikte yazmış sözünden sonra küçük bir tık sesi duyuluyor.",
+   "3. replikte yetişir sözünden sonra beklenen kahkaha yok. Hafif bir hava sesi geliyor.",
+   "4. replikte Peki ve Yazayım birbirinden fazla kopuk duyuluyor."
+  ],
+  "first_noticed": "Adamın sesi doğal ama cümleleri parça parça, sanki önündeki metni okuyormuş gibi söylüyor.",
+  "session": "900e3e8137"
+ },
+ {
+  "candidate": "voxcpm2-style",
+  "script": "tr",
+  "heard": true,
+  "small_sounds": {
+   "listening": "odd",
+   "hesitation": "performed",
+   "laugh": "odd",
+   "close": "performed"
+  },
+  "same_man_throughout": false,
+  "accent": "Türkçe ana dili gibi, belirgin bir yabancı aksan yok.",
+  "misread_words": [
+   "Hı hı: He he diye gülüyor."
+  ],
+  "faults": [
+   "1. satır: Dinlediğini belli eden hı hı yerine kahkaha duyuluyor.",
+   "2. satır: Bir bakayım ile evet arasında belirgin bir nefes sesi ve ses tonu değişimi var.",
+   "3. satır: Ses birden daha ince ve sert geliyor.",
+   "3. satır: Gülmesi gereken yerde yarım kalmış bir haya sesi çıkıyor.",
+   "4. satır: Peki ile yazayım arasında belirgin bir nefes sesi var."
+  ],
+  "first_noticed": "Adam daha ilk cevapta karşısındakini dinlediğini belli etmek yerine gülüyor.",
+  "session": "a43c4053c6"
+ },
+ {
+  "candidate": "drama-3",
+  "script": "ar",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "performed",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Native-sounding Modern Standard Arabic, with a formal, carefully articulated delivery.",
+  "misread_words": [
+   "عليكِ: sounded like عليكَ, addressing a man instead of a woman"
+  ],
+  "faults": [
+   "Line 1: The acknowledgment sounds slightly detached and flat.",
+   "Line 2: The pauses and audible breaths break the sentence into overly distinct phrases.",
+   "Line 3: The laugh sounds somewhat forced, followed by a conspicuous intake of breath.",
+   "Line 4: The voice becomes more measured and recitative, with a noticeable pause after طيب."
+  ],
+  "first_noticed": "His delivery sounds unusually deliberate and segmented for a spontaneous telephone conversation.",
+  "session": "539b5f97fa"
+ },
+ {
+  "candidate": "s2-pro-voice2",
+  "script": "ar",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "performed",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Mostly native-sounding formal Arabic, but with unusually stiff, carefully articulated vowels and uneven conversational intonation.",
+  "misread_words": [
+   "كتبوا: sounded like كُتَبوا rather than كَتَبوا",
+   "والله: sounded like واللهُ rather than واللهِ"
+  ],
+  "faults": [
+   "Line 1: The acknowledgment sounds slightly hollow and detached.",
+   "Line 2: Excessively separated phrases, particularly لحظة and نعم, with abrupt changes in vocal tone.",
+   "Line 2: لكن and يعني sound individually inserted rather than flowing naturally into the sentence.",
+   "Line 3: The laugh is breathy and conspicuously separated from the surrounding speech.",
+   "Line 4: طيب sounds muffled and unusually detached from the following sentence.",
+   "Line 4: The delivery becomes more mechanical and evenly paced."
+  ],
+  "first_noticed": "The man sounds as though he is delivering separately recorded fragments rather than speaking continuously in a telephone conversation.",
+  "session": "b4959d8eda"
+ },
+ {
+  "candidate": "voxcpm2-cfg20-16",
+  "script": "ar",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "read",
+   "laugh": "missing",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Mostly native-sounding Modern Standard Arabic, with unusually rigid, artificial intonation.",
+  "misread_words": [
+   "اممم: sounded like أَمَم rather than a sustained humming hesitation",
+   "عليك: sounded like عَلَيْكَ, addressing a man instead of the woman"
+  ],
+  "faults": [
+   "Line 1: The acknowledgment sounds flat and abruptly cut off.",
+   "Line 2: The hesitation sounds like a pronounced word.",
+   "Line 2: Excessive pauses separate individual words and phrases, particularly لحظة، نعم، لكن، يعني.",
+   "Line 3: No recognizable laugh after الوقت ضيق.",
+   "Line 3: The delivery becomes noticeably faster and more mechanical during فقط نحتاج الصور منهم قبل يوم الخميس.",
+   "Line 4: The masculine pronunciation of عليك is inappropriate for the female interlocutor."
+  ],
+  "first_noticed": "He sounds like he is reading isolated pieces of a script, with unnatural silences between them.",
+  "session": "2370cacb27"
+ },
+ {
+  "candidate": "voxcpm2-style",
+  "script": "ar",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "missing",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Mostly native-sounding Arabic, with rather formal, stiff Modern Standard Arabic delivery.",
+  "misread_words": [
+   "طيب: sounded like طَيّ, with the final ب cut off"
+  ],
+  "faults": [
+   "Line 1: أها is repeated, with the second occurrence overlapping the woman.",
+   "Line 2: The hesitation sounds unusually muffled and the voice changes clarity abruptly afterward.",
+   "Line 2: Noticeable breaths and mechanically separated phrases.",
+   "Line 3: An audible intake of breath replaces the intended laugh.",
+   "Line 3: The delivery sounds strained and excessively articulated.",
+   "Line 4: طيب sounds clipped, followed by an unnaturally long pause.",
+   "Line 4: The voice changes tone and recording quality between phrases."
+  ],
+  "first_noticed": "The man sounds like he is delivering separately recorded phrases rather than speaking continuously in a natural telephone conversation.",
+  "session": "0cc95d79c9"
+ },
+ {
+  "candidate": "drama-3",
+  "script": "en-bank",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "performed",
+   "close": "performed"
+  },
+  "same_man_throughout": false,
+  "accent": "Native North American English, with a slightly Canadian-sounding 'about'.",
+  "misread_words": [],
+  "faults": [
+   "Mm-hmm: noticeably muffled and different in tone from the main speaking voice.",
+   "Hmm: unusually deep and gravelly, with another apparent voice change.",
+   "Breath: very loud, harsh, prolonged sucking sound.",
+   "Let me check: abrupt change to a clearer, lighter voice.",
+   "Laugh: slightly mechanical, repetitive chuckling followed by a conspicuous intake of breath.",
+   "Right: sounds lower and more detached than the preceding sentence."
+  ],
+  "first_noticed": "The man's voice seems to change several times, particularly between the opening acknowledgments and his first full sentence.",
+  "session": "3a4723b8da"
+ },
+ {
+  "candidate": "drama-3",
+  "script": "de-bank",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "performed",
+   "close": "performed"
+  },
+  "same_man_throughout": false,
+  "accent": "Native German, no obvious foreign accent.",
+  "misread_words": [],
+  "faults": [
+   "Mhm. and Hm.: noticeably different vocal colour from the longer replies.",
+   "Breath: unusually loud, sharp inhalation.",
+   "Moment, ich schau mal.: slightly stiff delivery with conspicuous pauses between phrases.",
+   "Na ja. and laugh: the chuckle sounds slightly forced and is followed by a conspicuous intake of breath.",
+   "Alles klar.: the voice becomes thinner and quieter.",
+   "Ich schreib's kurz zusammen und zeig's Ihnen, bevor es rausgeht.: abrupt change to a fuller, closer, rougher voice."
+  ],
+  "first_noticed": "The man's voice changes noticeably between replies, particularly when he starts the final sentence.",
+  "session": "4b37753cd4"
+ },
+ {
+  "candidate": "drama-3",
+  "script": "tr-bank",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "performed",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Ana dili Türkçe gibi. Belirgin bir yabancı aksan duymadım.",
+  "misread_words": [
+   "size: Son hecesi kesilmiş gibi, 'siz' duyuluyor."
+  ],
+  "faults": [
+   "Hmm sonrasındaki nefes fazla belirgin ve uzun.",
+   "Bir bakayım. Evet, dün akşam yazmış. Cümleler arasındaki duraklamalar fazla keskin.",
+   "Fiyatı değil de, şey… Kelimeleri fazla tane tane söylüyor. Tereddüt biraz yapay geliyor.",
+   "Valla sıkışık, ama yetişir. İki bölüm arasında konuşmanın akışı kopuyor.",
+   "Kahkaha fazla düzenli ve uzun. Sonundaki nefes de abartılı geliyor.",
+   "Peki. Ses birden daha sert ve yüksek çıkıyor.",
+   "Yazayım, önce size göstereyim. Size kelimesinin sonunda ses kesiliyor gibi."
+  ],
+  "first_noticed": "Adamın konuşması fazla tane tane, sanki her cümleyi ayrı ayrı okuyup aralarda bekliyor.",
+  "session": "1050c23382"
+ },
+ {
+  "candidate": "drama-3",
+  "script": "ar-bank",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "performed",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Native-sounding formal Arabic, with a slightly stiff announcer-like delivery.",
+  "misread_words": [
+   "عليك: sounded like عَلَيْكَ (masculine) although he is addressing a woman"
+  ],
+  "faults": [
+   "أها: slightly detached and flat.",
+   "اممم / breath: the breath is conspicuously loud and theatrical.",
+   "لحظة. نعم، كتبوا لنا صباح اليوم: unusually separated phrases with audible little intakes of breath.",
+   "السعر مناسب لهم، لكن، يعني: the pauses sound deliberately staged.",
+   "والله، الوقت ضيق: slightly exaggerated emphasis.",
+   "{laugh}: short, evenly spaced chuckles that sound somewhat forced.",
+   "سأكتب الرسالة الآن، وأعرضها عليك قبل أن نرسلها: overly formal reading cadence and masculine address."
+  ],
+  "first_noticed": "He sounds like a man carefully reading formal Arabic aloud rather than having a spontaneous telephone conversation.",
+  "session": "0e1cd60af0"
+ },
+ {
+  "candidate": "drama-3-written",
+  "script": "en",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "performed",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Native North American English, with a slightly Canadian sound to 'about' and 'out'.",
+  "misread_words": [],
+  "faults": [
+   "Line 1: The mm-hmm sounds slightly muffled and more distant than the rest.",
+   "Line 2: The breaths around 'let me check' are quite conspicuous.",
+   "Line 3: The laugh sounds a little forced, with a sharp intake of breath afterward.",
+   "Line 4: The delivery speeds up noticeably after 'write it up'."
+  ],
+  "first_noticed": "He has a low, slightly breathy voice with very pronounced pauses and audible breaths.",
+  "session": "e610db5444"
+ },
+ {
+  "candidate": "drama-3-written",
+  "script": "de",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "performed",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Native German, colloquial standard German.",
+  "misread_words": [
+   "kurz: barely audible, sounds swallowed between schreib's and zusammen"
+  ],
+  "faults": [
+   "Line 1: The Mhm sounds slightly higher and cleaner than the following speech.",
+   "Line 2: Noticeable breaths and a small mouth click before Also.",
+   "Line 3: The laugh ends in a conspicuous intake of breath.",
+   "Line 4: A distinct sniff after Alles klar, followed by a rushed, slightly clipped schreib's kurz zusammen."
+  ],
+  "first_noticed": "The man's breathing and mouth noises are unusually prominent and close to the microphone.",
+  "session": "549648cb6a"
+ },
+ {
+  "candidate": "drama-3-free",
+  "script": "tr",
+  "heard": true,
+  "small_sounds": {
+   "listening": "odd",
+   "hesitation": "performed",
+   "laugh": "performed",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Ana dili Türkçe gibi. Belirgin bir yabancı aksanı yok.",
+  "misread_words": [
+   "Hı hı: Onay sesi yerine hafif bir kıkırdama gibi duyuluyor."
+  ],
+  "faults": [
+   "1. satırda dinlediğini belli eden Hı hı sesi gülmeye benziyor.",
+   "2. satırda cümle parçaları arasında fazla belirgin duraklamalar ve nefes sesleri var.",
+   "3. satırda gülüşün ardından nefes alış sesi fazla öne çıkıyor.",
+   "4. satırda Peki ve Yazayım birbirinden biraz kopuk duyuluyor."
+  ],
+  "first_noticed": "Adamın sık sık durup duyulur biçimde nefes alması ilk dikkat çeken şey.",
+  "session": "d5d72f3525"
+ },
+ {
+  "candidate": "drama-3-written",
+  "script": "tr",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "performed",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Native Turkish",
+  "misread_words": [],
+  "faults": [
+   "Line 2: The voice changes slightly in tone after 'bir bakayım'.",
+   "Line 2: Repeated audible breaths and overly regular pauses make the delivery sound rehearsed.",
+   "Line 3: The laugh sounds slightly forced and detached from the sentence.",
+   "Line 4: The pauses between phrases feel unnaturally deliberate."
+  ],
+  "first_noticed": "The man's speech sounds unusually measured, with very distinct pauses and audible breaths between phrases.",
+  "session": "42734bf4f8"
+ },
+ {
+  "candidate": "higgs-free",
+  "script": "tr",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "performed",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Ana dili Türkçe gibi. Belirgin bir yabancı aksan duymadım.",
+  "misread_words": [
+   "Valla: Başındaki v çok silik, alla gibi duyuluyor.",
+   "Peki: Başındaki p kesilmiş gibi, eki duyuluyor."
+  ],
+  "faults": [
+   "2. satırda şey kelimesinin iki yanındaki nefesler ve duraklamalar fazla belirgin.",
+   "3. satırda Valla gereğinden fazla uzuyor.",
+   "3. satırda ama ve yetişir birbirinden fazla kopuk söyleniyor.",
+   "3. satırda kahkaha biraz zorlama geliyor. Ardından belirgin bir nefes alıyor.",
+   "4. satırda Peki kelimesinin başı kesik geliyor."
+  ],
+  "first_noticed": "Adamın özellikle üçüncü satırda kelimeleri tek tek, aralarına fazla boşluk koyarak söylemesi dikkat çekiyor.",
+  "session": "2cc00beb77"
+ },
+ {
+  "candidate": "s2-pro-free",
+  "script": "tr",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "odd",
+   "close": "read"
+  },
+  "same_man_throughout": false,
+  "accent": "Foreign-sounding Turkish, particularly the English-like vowels, final consonants and misplaced stress in the third and fourth lines.",
+  "misread_words": [
+   "bakayım: bakiyim",
+   "bitmeli: bitmeliy",
+   "Peki: pekiy",
+   "yazayım: yazeyim",
+   "göstereyim: gösteriyim"
+  ],
+  "faults": [
+   "Line 1: Hı hı sounds like a little chuckle rather than an acknowledgement.",
+   "Line 2: The delivery is stiff, with disconnected pauses and unusually even stress.",
+   "Line 3: The voice changes noticeably in tone and accent.",
+   "Line 3: The laugh sounds like a sharp intake of breath.",
+   "Line 3: The ending of bitmeli sounds foreign.",
+   "Line 4: Peki is unnaturally emphatic and isolated.",
+   "Line 4: The vowels and sentence melody sound foreign."
+  ],
+  "first_noticed": "The man's voice changes noticeably halfway through the conversation, and his Turkish suddenly sounds much more foreign.",
+  "session": "443089dc23"
+ },
+ {
+  "candidate": "drama-3-free",
+  "script": "ar",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "performed",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Native-sounding Arabic, with a Levantine colouring to the formal Arabic.",
+  "misread_words": [
+   "سأكتب: sounded like أكتب, with the initial س missing"
+  ],
+  "faults": [
+   "Line 1: أها sounds slightly detached and deeper than the following speech.",
+   "Line 2: conspicuous breaths and overly separated phrases make the delivery sound rehearsed.",
+   "Line 3: the chuckle is slightly forced, followed by a prominent intake of breath.",
+   "Line 4: the beginning of سأكتب sounds clipped, and the delivery becomes noticeably faster."
+  ],
+  "first_noticed": "The man's unusually deliberate pauses and audible breaths make him sound as though he is reading a script.",
+  "session": "eb800096a2"
+ },
+ {
+  "candidate": "drama-3-written",
+  "script": "ar",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "performed",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Native-sounding formal Arabic, with an unusually deliberate, recited delivery. No clear foreign accent.",
+  "misread_words": [
+   "عليك: sounded like عَلَيْكَ, addressing a man rather than the woman"
+  ],
+  "faults": [
+   "Line 1: أها sounds slightly detached and flat.",
+   "Line 2: The pauses between نعم, كتبوا لنا and السعر مناسب لهم are conspicuously regular, with audible breaths.",
+   "Line 2: لكن and يعني sound individually staged rather than spontaneous.",
+   "Line 3: The laugh sounds forced and ends with a conspicuous intake of breath.",
+   "Line 3: لكن نستطيع has an abrupt, emphatic ending.",
+   "Line 4: The delivery is overly formal and measured for a telephone conversation.",
+   "Line 4: He uses the masculine form عليك when speaking to a woman."
+  ],
+  "first_noticed": "He sounds like a man carefully reading formal Arabic aloud rather than having a spontaneous telephone conversation.",
+  "session": "b627e81ca5"
+ },
+ {
+  "candidate": "higgs-free",
+  "script": "ar",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "performed",
+   "close": "performed"
+  },
+  "same_man_throughout": false,
+  "accent": "Mostly convincing Arabic at first, but increasingly foreign-sounding, especially in the third and fourth lines. The vowels, consonants and stress sometimes sound English-influenced.",
+  "misread_words": [
+   "أها: آه",
+   "نستطيع: نِكْدِر",
+   "فقط: بَثِت",
+   "سأكتب: سَأَكْتُبُ with unnatural stress"
+  ],
+  "faults": [
+   "Line 1: The acknowledgment sounds unusually deep and drawn out.",
+   "Line 2: Loud, conspicuous breaths and overly separated phrases.",
+   "Line 3: Noticeable change in vocal identity and accent.",
+   "Line 3: The laugh sounds slightly staged and detached from the sentence.",
+   "Line 3: نستطيع is replaced by a different expression, and فقط is badly garbled.",
+   "Line 4: Stiff, foreign-sounding pronunciation and uneven pacing.",
+   "Line 4: An unnatural break after الآن."
+  ],
+  "first_noticed": "The man's voice changes noticeably halfway through the conversation, and his Arabic suddenly sounds less natural.",
+  "session": "8814530795"
+ },
+ {
+  "candidate": "s2-pro-free",
+  "script": "ar",
+  "heard": true,
+  "small_sounds": {
+   "listening": "performed",
+   "hesitation": "performed",
+   "laugh": "odd",
+   "close": "performed"
+  },
+  "same_man_throughout": true,
+  "accent": "Noticeably foreign, English-sounding. Weak Arabic throat consonants, unusual vowels and stress, especially in the third and fourth lines.",
+  "misread_words": [
+   "نعم: sounded like نام",
+   "ضيق: sounded like ذَيِّگ",
+   "نستطيع: sounded like نستطير",
+   "الصور: sounded like السور",
+   "وأعرضها: sounded like وَأَرِضها"
+  ],
+  "faults": [
+   "Line 1: Very flat, slightly breathy acknowledgment.",
+   "Line 2: Long gap after the hum, followed by abrupt, separately delivered words.",
+   "Line 2: Uneven stress and mechanical pauses around لكن and يعني.",
+   "Line 3: The laugh sounds like a sharp inward sniff or gasp.",
+   "Line 3: Particularly foreign pronunciation of ضيق and نستطيع.",
+   "Line 3: The final phrase speeds up and becomes less distinct.",
+   "Line 4: Awkward pause after طيب, followed by rushed and blurred consonants."
+  ],
+  "first_noticed": "The man sounds like a foreign speaker carefully reading Arabic in disconnected chunks.",
+  "session": "65db0dc912"
+ }
+]

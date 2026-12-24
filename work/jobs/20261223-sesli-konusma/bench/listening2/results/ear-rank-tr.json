@@ -1,0 +1,1480 @@
+[
+ {
+  "table": {
+   "drama-3": {
+    "won": 10,
+    "of": 10
+   },
+   "voxcpm2-cfg20-16": {
+    "won": 5,
+    "of": 10
+   },
+   "s2-pro-voice2": {
+    "won": 5,
+    "of": 10
+   },
+   "higgs": {
+    "won": 4,
+    "of": 10
+   },
+   "s2-pro-written": {
+    "won": 4,
+    "of": 10
+   },
+   "firered-base": {
+    "won": 2,
+    "of": 10
+   }
+  },
+  "answers": [
+   {
+    "pair": [
+     "voxcpm2-cfg20-16",
+     "higgs"
+    ],
+    "order": [
+     "higgs",
+     "voxcpm2-cfg20-16"
+    ],
+    "chosen": "voxcpm2-cfg20-16",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "İkinci kayıtta adamın duraksamaları, vurguları ve konuşma temposu daha doğal, ilkinde ise kelimeleri biraz fazla ölçülü söylüyor.",
+    "session": "3f27aed1bd",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "voxcpm2-cfg20-16",
+     "higgs"
+    ],
+    "order": [
+     "higgs",
+     "voxcpm2-cfg20-16"
+    ],
+    "chosen": "voxcpm2-cfg20-16",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "İkinci kayıtta adamın kelimeleri birbirine bağlayışı, duraksamaları ve sesindeki iniş çıkışlar daha doğal geliyor.",
+    "session": "7efa9c4247",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "voxcpm2-cfg20-16",
+     "s2-pro-voice2"
+    ],
+    "order": [
+     "voxcpm2-cfg20-16",
+     "s2-pro-voice2"
+    ],
+    "chosen": "s2-pro-voice2",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın kelimeleri birbirine bağlayışı, duraksamaları ve vurguları günlük konuşmaya daha yakın, ilkinde ise kelimeleri tek tek okuyor gibi.",
+    "session": "69f4f2d2f6",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "voxcpm2-cfg20-16",
+     "s2-pro-voice2"
+    ],
+    "order": [
+     "s2-pro-voice2",
+     "voxcpm2-cfg20-16"
+    ],
+    "chosen": "voxcpm2-cfg20-16",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "The second man's voice has more natural pitch variation, hesitation and conversational rhythm, while the first sounds noticeably mechanical and clipped.",
+    "session": "96d0b8342a",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "voxcpm2-cfg20-16",
+     "s2-pro-written"
+    ],
+    "order": [
+     "s2-pro-written",
+     "voxcpm2-cfg20-16"
+    ],
+    "chosen": "voxcpm2-cfg20-16",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "İkinci kayıtta adamın duraksamaları, vurguları ve karşısındakine verdiği tepkiler daha doğal geliyor.",
+    "session": "891d8bf420",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "voxcpm2-cfg20-16",
+     "s2-pro-written"
+    ],
+    "order": [
+     "voxcpm2-cfg20-16",
+     "s2-pro-written"
+    ],
+    "chosen": "s2-pro-written",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın nefes alışları, tereddütleri ve kelimeleri birbirine bağlayışı daha doğal, ilkinde ise konuşması kesik kesik ve mekanik geliyor.",
+    "session": "ea5d9cde82",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "voxcpm2-cfg20-16",
+     "firered-base"
+    ],
+    "order": [
+     "firered-base",
+     "voxcpm2-cfg20-16"
+    ],
+    "chosen": "voxcpm2-cfg20-16",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "İkinci kayıtta adamın duraksamaları, ses tonundaki değişimler ve karşısındakine verdiği tepkiler daha doğal geliyor.",
+    "session": "13137443d7",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "voxcpm2-cfg20-16",
+     "firered-base"
+    ],
+    "order": [
+     "voxcpm2-cfg20-16",
+     "firered-base"
+    ],
+    "chosen": "firered-base",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "İkinci kayıtta adamın konuşması daha akıcı, nefesleri ve duraksamaları daha doğal geliyor.",
+    "session": "2f9d961ff2",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "voxcpm2-cfg20-16",
+     "drama-3"
+    ],
+    "order": [
+     "voxcpm2-cfg20-16",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın duraksamaları, nefes alışları, hafif gülüşü ve ses tonundaki değişimler daha doğal geliyor.",
+    "session": "ee53bda3e5",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "voxcpm2-cfg20-16",
+     "drama-3"
+    ],
+    "order": [
+     "drama-3",
+     "voxcpm2-cfg20-16"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 3,
+    "why": "İlk kayıtta adamın düşünürken duraksaması, nefes alışları ve hafifçe gülmesi konuşmayı daha doğal ve samimi kılıyor.",
+    "session": "4bbc2ca979",
+    "tries": 4
+   },
+   {
+    "pair": [
+     "higgs",
+     "s2-pro-voice2"
+    ],
+    "order": [
+     "higgs",
+     "s2-pro-voice2"
+    ],
+    "chosen": "s2-pro-voice2",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın konuşma temposu, kelimeleri birbirine bağlayışı ve duraksamaları daha doğal, ilkinde ise metin okuyor gibi konuşuyor.",
+    "session": "97d2b44c1d",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "higgs",
+     "s2-pro-voice2"
+    ],
+    "order": [
+     "higgs",
+     "s2-pro-voice2"
+    ],
+    "chosen": "s2-pro-voice2",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın kelimeleri birbirine bağlayışı, duraksamaları ve vurguları günlük konuşmaya daha yakın, ilkinde ise metin okuyor gibi.",
+    "session": "99030321ed",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "higgs",
+     "s2-pro-written"
+    ],
+    "order": [
+     "s2-pro-written",
+     "higgs"
+    ],
+    "chosen": "higgs",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "İkinci kayıtta adamın düşünürken duraksaması, ses tonundaki değişimler ve gülüşü daha doğal geliyor.",
+    "session": "d641e07d20",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "higgs",
+     "s2-pro-written"
+    ],
+    "order": [
+     "s2-pro-written",
+     "higgs"
+    ],
+    "chosen": "higgs",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın duraksamaları, sesindeki iniş çıkışlar ve gülüşü daha doğal, sanki o anda düşünüp cevap veriyor.",
+    "session": "90c47e0bbe",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "higgs",
+     "firered-base"
+    ],
+    "order": [
+     "firered-base",
+     "higgs"
+    ],
+    "chosen": "higgs",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "İkinci kayıtta adamın düşünürken duraksaması, ses tonundaki değişimler ve gülüşü daha doğal geliyor.",
+    "session": "462f904d24",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "higgs",
+     "firered-base"
+    ],
+    "order": [
+     "higgs",
+     "firered-base"
+    ],
+    "chosen": "higgs",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 3,
+    "why": "İlk kayıtta adamın düşünürken duraksaması, ses tonundaki değişimler ve gülüşü daha doğal geliyor.",
+    "session": "b6b2422df0",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "higgs",
+     "drama-3"
+    ],
+    "order": [
+     "drama-3",
+     "higgs"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "İlk kayıtta adamın duraksamaları, sesindeki iniş çıkışlar ve özellikle hafif gülüşü daha doğal geliyor.",
+    "session": "22c726fbd8",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "higgs",
+     "drama-3"
+    ],
+    "order": [
+     "drama-3",
+     "higgs"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "Birincide adamın duraksamaları, ses tonundaki değişimler ve hafif gülüşü daha doğal, ikincide özellikle kahkaha yapay geliyor.",
+    "session": "136625bd59",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "s2-pro-voice2",
+     "s2-pro-written"
+    ],
+    "order": [
+     "s2-pro-written",
+     "s2-pro-voice2"
+    ],
+    "chosen": "s2-pro-voice2",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın konuşma ritmi, vurguları ve kısa tereddütleri daha doğal, ilkinde ise kelimeleri fazla tane tane söylüyor.",
+    "session": "61eb793272",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "s2-pro-voice2",
+     "s2-pro-written"
+    ],
+    "order": [
+     "s2-pro-voice2",
+     "s2-pro-written"
+    ],
+    "chosen": "s2-pro-written",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın nefes alışları, duraksamaları ve ses tonundaki değişimler daha doğal, ilkinde kelimeler kesik kesik ve mekanik geliyor.",
+    "session": "a29fec6419",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "s2-pro-voice2",
+     "firered-base"
+    ],
+    "order": [
+     "s2-pro-voice2",
+     "firered-base"
+    ],
+    "chosen": "firered-base",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın nefes alışları, tereddütleri ve ses tonundaki değişimler günlük konuşmaya daha yakın, ilkinde kelimeler daha mekanik ve kesik kesik geliyor.",
+    "session": "f0dd34886d",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "s2-pro-voice2",
+     "firered-base"
+    ],
+    "order": [
+     "firered-base",
+     "s2-pro-voice2"
+    ],
+    "chosen": "s2-pro-voice2",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın kelimeleri kısaltması, duraksamaları ve sesindeki iniş çıkışlar günlük konuşmaya daha yakın geliyor.",
+    "session": "71e1a5bfca",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "s2-pro-voice2",
+     "drama-3"
+    ],
+    "order": [
+     "s2-pro-voice2",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın ses tonu, duraksamaları ve hafif gülüşü daha doğal, ilkinde kelimeler daha mekanik ve kesik kesik geliyor.",
+    "session": "7036cf0e09",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "s2-pro-voice2",
+     "drama-3"
+    ],
+    "order": [
+     "s2-pro-voice2",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın nefes alışları, tereddütleri, sesindeki iniş çıkışlar ve hafif gülüşü daha doğal geliyor.",
+    "session": "b5fc869766",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "s2-pro-written",
+     "firered-base"
+    ],
+    "order": [
+     "firered-base",
+     "s2-pro-written"
+    ],
+    "chosen": "s2-pro-written",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın ses tonu, duraksamaları ve kelimeleri birbirine bağlayışı daha doğal, ilkinde ise metin okuyor gibi konuşuyor.",
+    "session": "100e9af89c",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "s2-pro-written",
+     "firered-base"
+    ],
+    "order": [
+     "firered-base",
+     "s2-pro-written"
+    ],
+    "chosen": "s2-pro-written",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın ses tonu, duraksamaları ve kelimeleri birbirine bağlayışı daha doğal, ilkinde ise konuşma daha tekdüze ve mekanik geliyor.",
+    "session": "7f03e2d481",
+    "tries": 3
+   },
+   {
+    "pair": [
+     "s2-pro-written",
+     "drama-3"
+    ],
+    "order": [
+     "drama-3",
+     "s2-pro-written"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 3,
+    "why": "İlk kayıtta adamın duraksamaları, nefes alışları ve hafif gülüşü daha doğal, ikinci kayıtta ise özellikle gülüşü yapay geliyor.",
+    "session": "1afc91b30c",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "s2-pro-written",
+     "drama-3"
+    ],
+    "order": [
+     "s2-pro-written",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın duraksamaları, ses tonundaki değişimler ve özellikle gülüşü daha doğal geliyor.",
+    "session": "3d634c130b",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "firered-base",
+     "drama-3"
+    ],
+    "order": [
+     "firered-base",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın duraksamaları, ses tonundaki değişimler ve özellikle gülüşü daha doğal geliyor.",
+    "session": "b5ffa9c873",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "firered-base",
+     "drama-3"
+    ],
+    "order": [
+     "firered-base",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın düşünürken duraksaması, ses tonundaki değişimler ve hafif gülüşü daha doğal geliyor.",
+    "session": "601880b65a",
+    "tries": 1
+   }
+  ]
+ },
+ {
+  "table": {
+   "drama-3": {
+    "won": 6,
+    "of": 6
+   },
+   "tr-bank/drama-3": {
+    "won": 4,
+    "of": 6
+   },
+   "tr-bank/s2-pro": {
+    "won": 2,
+    "of": 6
+   },
+   "tr-bank/higgs": {
+    "won": 0,
+    "of": 6
+   }
+  },
+  "answers": [
+   {
+    "pair": [
+     "drama-3",
+     "tr-bank/drama-3"
+    ],
+    "order": [
+     "tr-bank/drama-3",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkincisinde adamın duraksamaları, ses tonu ve kısa gülüşü konuşmanın akışına daha doğal oturuyor.",
+    "session": "3b72bfedf7",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3",
+     "tr-bank/drama-3"
+    ],
+    "order": [
+     "tr-bank/drama-3",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın düşünürken duraksaması, ses tonundaki değişimler ve kısa gülüşü konuşmanın akışına daha doğal oturuyor.",
+    "session": "59b0b6a64e",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3",
+     "tr-bank/higgs"
+    ],
+    "order": [
+     "tr-bank/higgs",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkincisinde adamın nefes alışları, tereddütleri, sesindeki iniş çıkışlar ve özellikle gülüşü daha doğal geliyor.",
+    "session": "1c7997effe",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3",
+     "tr-bank/higgs"
+    ],
+    "order": [
+     "drama-3",
+     "tr-bank/higgs"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "İlkinde adamın tereddütleri, nefes alışları ve hafif gülüşü daha doğal, ikincisinde ise özellikle kahkahası yapay geliyor.",
+    "session": "d94e890890",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3",
+     "tr-bank/s2-pro"
+    ],
+    "order": [
+     "tr-bank/s2-pro",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın düşünürken duraksaması, ses tonundaki değişimler ve hafif gülüşü daha doğal geliyor.",
+    "session": "abfebfaf4d",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "drama-3",
+     "tr-bank/s2-pro"
+    ],
+    "order": [
+     "tr-bank/s2-pro",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın düşünürken duraksaması, ses tonunun değişmesi ve hafifçe gülmesi daha doğal geldi.",
+    "session": "cfe8d1e0c8",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "tr-bank/drama-3",
+     "tr-bank/higgs"
+    ],
+    "order": [
+     "tr-bank/higgs",
+     "tr-bank/drama-3"
+    ],
+    "chosen": "tr-bank/drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın nefes alışları, tereddütleri, vurguları ve özellikle gülüşü daha doğal ve samimi geliyor.",
+    "session": "8531c20192",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "tr-bank/drama-3",
+     "tr-bank/higgs"
+    ],
+    "order": [
+     "tr-bank/higgs",
+     "tr-bank/drama-3"
+    ],
+    "chosen": "tr-bank/drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın nefes alışları, tereddütleri, ses tonundaki değişimler ve özellikle gülüşü daha doğal geliyor.",
+    "session": "10f6063e84",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "tr-bank/drama-3",
+     "tr-bank/s2-pro"
+    ],
+    "order": [
+     "tr-bank/s2-pro",
+     "tr-bank/drama-3"
+    ],
+    "chosen": "tr-bank/drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "İkinci kayıtta adamın duraksamaları, ses tonundaki değişimler ve nefes alışları daha doğal geliyor.",
+    "session": "18f453525d",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "tr-bank/drama-3",
+     "tr-bank/s2-pro"
+    ],
+    "order": [
+     "tr-bank/drama-3",
+     "tr-bank/s2-pro"
+    ],
+    "chosen": "tr-bank/drama-3",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "İlk kayıtta adamın duraksamaları, nefes alışları, vurguları ve gülüşü daha doğal, ikinci kayıtta ise konuşması daha tekdüze ve mekanik geliyor.",
+    "session": "fe637590b1",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "tr-bank/higgs",
+     "tr-bank/s2-pro"
+    ],
+    "order": [
+     "tr-bank/s2-pro",
+     "tr-bank/higgs"
+    ],
+    "chosen": "tr-bank/s2-pro",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "İlk kayıtta adamın nefes alışları, duraksamaları ve konuşma ritmi daha doğal, ikinci kayıtta ise özellikle gülüşü ve kelimeleri tek tek vurgulaması yapay geliyor.",
+    "session": "f137738ba0",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "tr-bank/higgs",
+     "tr-bank/s2-pro"
+    ],
+    "order": [
+     "tr-bank/s2-pro",
+     "tr-bank/higgs"
+    ],
+    "chosen": "tr-bank/s2-pro",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 3,
+    "why": "İlk kayıtta adamın nefes alışları, duraksamaları ve ses tonu daha doğal, ikinci kayıttaki gülüşü ve kelimeler arasındaki duraklamalar ise yapay geliyor.",
+    "session": "9e34b9f9d8",
+    "tries": 1
+   }
+  ]
+ },
+ {
+  "table": {
+   "drama-3": {
+    "won": 3,
+    "of": 4
+   },
+   "drama-3-remembering": {
+    "won": 2,
+    "of": 4
+   },
+   "drama-3-soft": {
+    "won": 1,
+    "of": 4
+   }
+  },
+  "answers": [
+   {
+    "pair": [
+     "drama-3",
+     "drama-3-soft"
+    ],
+    "order": [
+     "drama-3-soft",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "İkinci kayıtta adamın özellikle “Valla sıkışık ama yetişir” derken sesindeki iniş çıkışlar ve ardından gelen hafif gülüş daha doğal.",
+    "session": "d9ce677d83",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3",
+     "drama-3-soft"
+    ],
+    "order": [
+     "drama-3",
+     "drama-3-soft"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 2,
+    "why": "The man's slight chuckle and the way his tone shifts around “ama yetişir” sound more spontaneous and conversational in the first clip.",
+    "session": "c3343d25bc",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3",
+     "drama-3-remembering"
+    ],
+    "order": [
+     "drama-3-remembering",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "İkinci kayıtta adamın nefes alışları, tereddütleri ve kelimeler arasındaki geçişleri daha doğal geliyor.",
+    "session": "6e4a611d6f",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3",
+     "drama-3-remembering"
+    ],
+    "order": [
+     "drama-3",
+     "drama-3-remembering"
+    ],
+    "chosen": "drama-3-remembering",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "İkinci kayıtta adamın duraksamaları, vurguları ve hafif gülüşü günlük konuşmaya daha yakın geliyor.",
+    "session": "106856b5b4",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3-soft",
+     "drama-3-remembering"
+    ],
+    "order": [
+     "drama-3-remembering",
+     "drama-3-soft"
+    ],
+    "chosen": "drama-3-remembering",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 2,
+    "why": "İlk kayıtta adamın duraksamaları, kelimeleri yutması ve hafif gülüşü daha doğal geliyor.",
+    "session": "52321ff342",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3-soft",
+     "drama-3-remembering"
+    ],
+    "order": [
+     "drama-3-remembering",
+     "drama-3-soft"
+    ],
+    "chosen": "drama-3-soft",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "İkinci kayıtta adamın nefes alışları, duraksamaları ve ses tonundaki değişimler daha doğal geliyor.",
+    "session": "269554b079",
+    "tries": 1
+   }
+  ]
+ },
+ {
+  "table": {
+   "drama-3-free": {
+    "won": 6,
+    "of": 6
+   },
+   "drama-3": {
+    "won": 3,
+    "of": 6
+   },
+   "drama-3-written": {
+    "won": 3,
+    "of": 6
+   },
+   "drama-3-voice2": {
+    "won": 0,
+    "of": 6
+   }
+  },
+  "answers": [
+   {
+    "pair": [
+     "drama-3",
+     "drama-3-voice2"
+    ],
+    "order": [
+     "drama-3-voice2",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın nefes alışları, duraksamaları ve sesindeki iniş çıkışlar daha doğal, ilkinde kelimeler biraz kesik ve mekanik geliyor.",
+    "session": "cbec40156b",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3",
+     "drama-3-voice2"
+    ],
+    "order": [
+     "drama-3",
+     "drama-3-voice2"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 3,
+    "why": "İlk kayıtta adamın nefes alışları, tereddütleri ve ses tonundaki değişimler daha doğal geliyor.",
+    "session": "bf1b9f416a",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3",
+     "drama-3-written"
+    ],
+    "order": [
+     "drama-3-written",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 2,
+    "why": "İkinci kayıtta adamın özellikle «Valla sıkışık ama yetişir» derken sesindeki iniş çıkışlar ve ardından gelen hafif gülüşü daha doğal geldi.",
+    "session": "b1bb483e02",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3",
+     "drama-3-written"
+    ],
+    "order": [
+     "drama-3",
+     "drama-3-written"
+    ],
+    "chosen": "drama-3-written",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 2,
+    "why": "İkinci kayıtta adamın özellikle «Valla sıkışık ama yetişir» derken sesindeki iniş çıkışlar ve ardından gelen gülüşü daha doğal geldi.",
+    "session": "898b1f7393",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3",
+     "drama-3-free"
+    ],
+    "order": [
+     "drama-3-free",
+     "drama-3"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 3,
+    "why": "İlk kayıtta adamın duraksamaları, nefesleri ve sesindeki iniş çıkışlar daha doğal, ikinci kayıtta ise kelimeleri biraz fazla tane tane söylüyor.",
+    "session": "77b8da8e01",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "drama-3",
+     "drama-3-free"
+    ],
+    "order": [
+     "drama-3",
+     "drama-3-free"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın duraksamaları, vurguları ve kelimeleri birbirine bağlayışı günlük konuşmaya daha yakın geliyor.",
+    "session": "577fd1c095",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3-voice2",
+     "drama-3-written"
+    ],
+    "order": [
+     "drama-3-voice2",
+     "drama-3-written"
+    ],
+    "chosen": "drama-3-written",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın nefes alışları, düşünürken duraksaması ve kelimeleri birbirine bağlayışı daha doğal geliyor.",
+    "session": "6dd87b4ef9",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3-voice2",
+     "drama-3-written"
+    ],
+    "order": [
+     "drama-3-voice2",
+     "drama-3-written"
+    ],
+    "chosen": "drama-3-written",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın nefes alışları, tereddütleri ve ses tonundaki değişimler günlük konuşmaya daha yakın geliyor.",
+    "session": "256fe4684b",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3-voice2",
+     "drama-3-free"
+    ],
+    "order": [
+     "drama-3-free",
+     "drama-3-voice2"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "İlk kayıtta adamın nefes alışları, duraksamaları ve ses tonundaki değişimler daha doğal, ikinci kayıtta ise kelimeleri biraz kesik ve mekanik söylüyor.",
+    "session": "620d82b8a3",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "drama-3-voice2",
+     "drama-3-free"
+    ],
+    "order": [
+     "drama-3-free",
+     "drama-3-voice2"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "İlk kayıtta adamın nefes alışları, duraksamaları ve ses tonundaki değişimler daha doğal, ikinci kayıtta kelimeler daha mekanik ve kesik kesik geliyor.",
+    "session": "80a0454827",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "drama-3-written",
+     "drama-3-free"
+    ],
+    "order": [
+     "drama-3-free",
+     "drama-3-written"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "İlk kayıtta adamın duraksamaları, ses tonundaki değişimler ve hafif gülüşü daha doğal, ikinci kayıtta ise kelimeleri fazla tane tane söylüyor.",
+    "session": "18eaccf691",
+    "tries": 3
+   },
+   {
+    "pair": [
+     "drama-3-written",
+     "drama-3-free"
+    ],
+    "order": [
+     "drama-3-free",
+     "drama-3-written"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "İlk kayıtta erkeğin duraksamaları, gülüşü ve ses tonundaki değişimler daha doğal, ikinci kayıtta ise kelimeleri fazla tane tane söylüyor.",
+    "session": "c1b0c2bc3d",
+    "tries": 3
+   }
+  ]
+ },
+ {
+  "table": {
+   "drama-3-free": {
+    "won": 8,
+    "of": 8
+   },
+   "higgs-free": {
+    "won": 6,
+    "of": 8
+   },
+   "voxcpm2-cfg20-16": {
+    "won": 4,
+    "of": 8
+   },
+   "s2-pro-free": {
+    "won": 2,
+    "of": 8
+   },
+   "firered-base-free": {
+    "won": 0,
+    "of": 8
+   }
+  },
+  "answers": [
+   {
+    "pair": [
+     "drama-3-free",
+     "higgs-free"
+    ],
+    "order": [
+     "drama-3-free",
+     "higgs-free"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "İlk kayıtta adamın duraksamaları, nefes alışları ve hafif gülüşü konuşmanın akışına daha doğal oturuyor.",
+    "session": "0e57882203",
+    "tries": 3
+   },
+   {
+    "pair": [
+     "drama-3-free",
+     "higgs-free"
+    ],
+    "order": [
+     "drama-3-free",
+     "higgs-free"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "İlk kayıtta adamın duraksamaları, nefesleri ve hafif gülüşü daha doğal, ikinci kayıtta ise vurguları fazla hesaplı geliyor.",
+    "session": "0c325c9fe7",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3-free",
+     "s2-pro-free"
+    ],
+    "order": [
+     "s2-pro-free",
+     "drama-3-free"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 5,
+    "why": "İkinci kayıtta adamın nefes alışları, tereddütleri, hafif gülüşü ve sesindeki iniş çıkışlar çok daha doğal geliyor.",
+    "session": "09853917e2",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "drama-3-free",
+     "s2-pro-free"
+    ],
+    "order": [
+     "s2-pro-free",
+     "drama-3-free"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın nefes alışları, tereddütleri, hafif gülüşü ve cümle içindeki vurgu değişimleri çok daha doğal geliyor.",
+    "session": "f1b5d3a963",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3-free",
+     "firered-base-free"
+    ],
+    "order": [
+     "drama-3-free",
+     "firered-base-free"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 5,
+    "why": "İlk kayıtta adamın nefes alışları, duraksamaları, gülüşü ve kelimelere verdiği vurgu çok daha doğal geliyor.",
+    "session": "1dea66b523",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3-free",
+     "firered-base-free"
+    ],
+    "order": [
+     "firered-base-free",
+     "drama-3-free"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 5,
+    "why": "İkinci kayıtta adamın Türkçe vurguları, duraksamaları, nefes alışları ve hafif gülüşü çok daha doğal geliyor.",
+    "session": "9bd57a26ae",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3-free",
+     "voxcpm2-cfg20-16"
+    ],
+    "order": [
+     "voxcpm2-cfg20-16",
+     "drama-3-free"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta erkeğin nefes alışları, tereddütleri, hafif gülüşü ve tonlaması günlük konuşmaya çok daha yakın geliyor.",
+    "session": "5fc65a758b",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3-free",
+     "voxcpm2-cfg20-16"
+    ],
+    "order": [
+     "drama-3-free",
+     "voxcpm2-cfg20-16"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "İlk kayıtta adamın nefes alışları, tereddütleri, hafif gülüşü ve ses tonundaki değişimler günlük konuşmaya daha yakın geliyor.",
+    "session": "0c21648cdb",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "higgs-free",
+     "s2-pro-free"
+    ],
+    "order": [
+     "s2-pro-free",
+     "higgs-free"
+    ],
+    "chosen": "higgs-free",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın duraksamaları, nefes alışları ve ses tonundaki değişimler günlük konuşmaya daha yakın geliyor.",
+    "session": "7c1529cb01",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "higgs-free",
+     "s2-pro-free"
+    ],
+    "order": [
+     "s2-pro-free",
+     "higgs-free"
+    ],
+    "chosen": "higgs-free",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkincisinde adamın duraksamaları, nefes alışları ve ses tonundaki değişimler günlük konuşmaya daha yakın geliyor.",
+    "session": "643979c9c5",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "higgs-free",
+     "firered-base-free"
+    ],
+    "order": [
+     "firered-base-free",
+     "higgs-free"
+    ],
+    "chosen": "higgs-free",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "The second man's pronunciation, hesitations, breathing and changes in pitch sound much more like spontaneous Turkish conversation.",
+    "session": "850b15f35d",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "higgs-free",
+     "firered-base-free"
+    ],
+    "order": [
+     "higgs-free",
+     "firered-base-free"
+    ],
+    "chosen": "higgs-free",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 5,
+    "why": "İlk kayıtta adamın duraksamaları, nefes alışları ve vurguları daha doğal, ikinci kayıtta ise telaffuzu ve konuşma ritmi belirgin biçimde yapay geliyor.",
+    "session": "5d59dcfa6a",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "higgs-free",
+     "voxcpm2-cfg20-16"
+    ],
+    "order": [
+     "voxcpm2-cfg20-16",
+     "higgs-free"
+    ],
+    "chosen": "higgs-free",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın duraksamaları, nefes alışları ve sesindeki iniş çıkışlar daha doğal, ilkinde ise kelimeleri tek tek okuyor gibi.",
+    "session": "acd6f77c73",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "higgs-free",
+     "voxcpm2-cfg20-16"
+    ],
+    "order": [
+     "voxcpm2-cfg20-16",
+     "higgs-free"
+    ],
+    "chosen": "higgs-free",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın duraksamaları, vurguları ve konuşma hızındaki değişimler daha doğal geliyor.",
+    "session": "194d988540",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "s2-pro-free",
+     "firered-base-free"
+    ],
+    "order": [
+     "firered-base-free",
+     "s2-pro-free"
+    ],
+    "chosen": "s2-pro-free",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın telaffuzu, düşünürken duraksaması ve sesindeki iniş çıkışlar daha doğal geliyor.",
+    "session": "21488405a3",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "s2-pro-free",
+     "firered-base-free"
+    ],
+    "order": [
+     "firered-base-free",
+     "s2-pro-free"
+    ],
+    "chosen": "s2-pro-free",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın telaffuzu, düşünürken duraksaması ve cümle sonlarındaki ses tonu daha doğal geliyor.",
+    "session": "2f38eaf731",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "s2-pro-free",
+     "voxcpm2-cfg20-16"
+    ],
+    "order": [
+     "s2-pro-free",
+     "voxcpm2-cfg20-16"
+    ],
+    "chosen": "voxcpm2-cfg20-16",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 5,
+    "why": "İkinci kayıtta adamın vurguları, duraksamaları ve kelimeleri birbirine bağlayışı günlük Türkçe konuşmaya çok daha yakın.",
+    "session": "6e8ba821da",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "s2-pro-free",
+     "voxcpm2-cfg20-16"
+    ],
+    "order": [
+     "s2-pro-free",
+     "voxcpm2-cfg20-16"
+    ],
+    "chosen": "voxcpm2-cfg20-16",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın vurguları, duraksamaları ve karşısındakine verdiği tepkiler daha doğal, ilkinde ise kelimeleri biraz mekanik ve yabancı aksanıyla söylüyor.",
+    "session": "765cb51dc7",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "firered-base-free",
+     "voxcpm2-cfg20-16"
+    ],
+    "order": [
+     "voxcpm2-cfg20-16",
+     "firered-base-free"
+    ],
+    "chosen": "voxcpm2-cfg20-16",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "İlk kayıtta adamın duraksamaları ve vurguları daha doğal, ikinci kayıtta ise kelimeleri aceleyle birbirine bağlaması ve telaffuzu yapay geliyor.",
+    "session": "7e38b2a657",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "firered-base-free",
+     "voxcpm2-cfg20-16"
+    ],
+    "order": [
+     "firered-base-free",
+     "voxcpm2-cfg20-16"
+    ],
+    "chosen": "voxcpm2-cfg20-16",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 5,
+    "why": "İkinci kayıtta adamın telaffuzu, duraksamaları ve vurguları çok daha doğal, ilkinde ise kelimeleri söyleyişinde belirgin bir yapaylık var.",
+    "session": "09acc47c1b",
+    "tries": 1
+   }
+  ]
+ }
+]

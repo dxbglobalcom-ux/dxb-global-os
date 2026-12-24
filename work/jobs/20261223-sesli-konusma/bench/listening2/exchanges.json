@@ -1,0 +1,87 @@
+{
+ "en": {
+  "language": "English",
+  "code": "en",
+  "caller_voice": "en-US-AvaMultilingualNeural",
+  "turns": [
+   {"id": "c1", "who": "caller", "text": "Hey, quick one. The dental clinic in Austin, the one that wanted the booking site..."},
+   {"id": "a1", "who": "agent", "after": "c1", "gap": 0.2, "text": "Mm-hmm.", "sound": "listening"},
+   {"id": "c2", "who": "caller", "after": "c1", "gap": 1.2, "text": "did they sign off on the price?"},
+   {"id": "a2", "who": "agent", "after": "c2", "gap": 0.45, "text": "Hmm, let me check. Okay, so they're fine with the price. What they're not happy about is, um, the launch date.", "sound": "hesitation",
+    "pieces": ["Hmm.", "{breath}", "Let me check. Okay, so they're fine with the price. What they're not happy about is, um, the launch date."]},
+   {"id": "c3", "who": "caller", "after": "a2", "gap": 0.35, "text": "Why, what's wrong with it?"},
+   {"id": "a3", "who": "agent", "after": "c3", "gap": 0.4, "text": "Well, they've already printed the flyers. {laugh} Yeah, with the date on them. So it's the ninth of March, or nothing.", "sound": "laugh",
+    "pieces": ["Well, they've already printed the flyers.", "{laugh}", "Yeah, with the date on them. So it's the ninth of March, or nothing."]},
+   {"id": "c4", "who": "caller", "after": "a3", "gap": 0.35, "text": "Okay. Then tell them the ninth."},
+   {"id": "a4", "who": "agent", "after": "c4", "gap": 0.4, "text": "Right. I'll write it up, and you can have a look before it goes out.", "sound": "close",
+    "pieces": ["Right.", "I'll write it up, and you can have a look before it goes out."]}
+  ]
+ },
+ "de": {
+  "language": "German",
+  "code": "de",
+  "caller_voice": "de-DE-SeraphinaMultilingualNeural",
+  "turns": [
+   {"id": "c1", "who": "caller", "text": "Sagen Sie mal, das Hotel in Salzburg, die mit der neuen Webseite..."},
+   {"id": "a1", "who": "agent", "after": "c1", "gap": 0.2, "text": "Mhm.", "sound": "listening"},
+   {"id": "c2", "who": "caller", "after": "c1", "gap": 1.2, "text": "haben die sich schon gemeldet?"},
+   {"id": "a2", "who": "agent", "after": "c2", "gap": 0.45, "text": "Hm, Moment, ich schau mal. Ja, heute früh. Also, der Preis passt denen. Die wollen nur, ähm, zwei Wochen früher fertig sein.", "sound": "hesitation",
+    "pieces": ["Hm.", "{breath}", "Moment, ich schau mal. Ja, heute früh. Also, der Preis passt denen. Die wollen nur, ähm, zwei Wochen früher fertig sein."]},
+   {"id": "c3", "who": "caller", "after": "a2", "gap": 0.35, "text": "Zwei Wochen? Geht das denn?"},
+   {"id": "a3", "who": "agent", "after": "c3", "gap": 0.4, "text": "Na ja. {laugh} Schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.", "sound": "laugh",
+    "pieces": ["Na ja.", "{laugh}", "Schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin."]},
+   {"id": "c4", "who": "caller", "after": "a3", "gap": 0.35, "text": "Gut, dann sagen Sie denen zu."},
+   {"id": "a4", "who": "agent", "after": "c4", "gap": 0.4, "text": "Alles klar. Ich schreib's kurz zusammen und zeig's Ihnen, bevor es rausgeht.", "sound": "close",
+    "pieces": ["Alles klar.", "Ich schreib's kurz zusammen und zeig's Ihnen, bevor es rausgeht."]}
+  ]
+ },
+ "tr": {
+  "language": "Turkish",
+  "code": "tr",
+  "caller_voice": "tr-TR-EmelNeural",
+  "turns": [
+   {"id": "c1", "who": "caller", "text": "Ya şu Berlin'deki müşteri vardı..."},
+   {"id": "a1", "who": "agent", "after": "c1", "gap": 0.2, "text": "Hı hı.", "sound": "listening"},
+   {"id": "c2", "who": "caller", "after": "c1", "gap": 1.2, "text": "ondan ses çıktı mı?"},
+   {"id": "a2", "who": "agent", "after": "c2", "gap": 0.45, "text": "Hmm, bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de, şey, teslim tarihini soruyor, ayın on beşine yetişir mi diye.", "sound": "hesitation",
+    "pieces": ["Hmm.", "{breath}", "Bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de, şey, teslim tarihini soruyor, ayın on beşine yetişir mi diye."]},
+   {"id": "c3", "who": "caller", "after": "a2", "gap": 0.35, "text": "E, yetişir mi?"},
+   {"id": "a3", "who": "agent", "after": "c3", "gap": 0.4, "text": "Valla sıkışık, ama yetişir. {laugh} Yalnız tasarım bu hafta bitmeli.", "sound": "laugh",
+    "pieces": ["Valla sıkışık, ama yetişir.", "{laugh}", "Yalnız tasarım bu hafta bitmeli."]},
+   {"id": "c4", "who": "caller", "after": "a3", "gap": 0.35, "text": "Tamam, öyle yaz."},
+   {"id": "a4", "who": "agent", "after": "c4", "gap": 0.4, "text": "Peki. Yazayım, önce size göstereyim.", "sound": "close",
+    "pieces": ["Peki.", "Yazayım, önce size göstereyim."]}
+  ]
+ },
+ "ar": {
+  "language": "Arabic",
+  "code": "ar",
+  "caller_voice": "ar-SA-ZariyahNeural",
+  "turns": [
+   {"id": "c1", "who": "caller", "text": "بخصوص شركة العطور في دبي..."},
+   {"id": "a1", "who": "agent", "after": "c1", "gap": 0.2, "text": "أها.", "sound": "listening"},
+   {"id": "c2", "who": "caller", "after": "c1", "gap": 1.2, "text": "هل وصلنا منهم رد؟"},
+   {"id": "a2", "who": "agent", "after": "c2", "gap": 0.45, "text": "اممم، لحظة. نعم، كتبوا لنا صباح اليوم. السعر مناسب لهم، لكن، يعني، يسألون عن موعد التسليم.", "sound": "hesitation",
+    "pieces": ["اممم.", "{breath}", "لحظة. نعم، كتبوا لنا صباح اليوم. السعر مناسب لهم، لكن، يعني، يسألون عن موعد التسليم."]},
+   {"id": "c3", "who": "caller", "after": "a2", "gap": 0.35, "text": "وهل نستطيع التسليم قبل نهاية الشهر؟"},
+   {"id": "a3", "who": "agent", "after": "c3", "gap": 0.4, "text": "والله، الوقت ضيق. {laugh} لكن نستطيع. فقط نحتاج الصور منهم قبل يوم الخميس.", "sound": "laugh",
+    "pieces": ["والله، الوقت ضيق.", "{laugh}", "لكن نستطيع. فقط نحتاج الصور منهم قبل يوم الخميس."]},
+   {"id": "c4", "who": "caller", "after": "a3", "gap": 0.35, "text": "حسنًا، أخبرهم بذلك."},
+   {"id": "a4", "who": "agent", "after": "c4", "gap": 0.4, "text": "طيب. سأكتب الرسالة الآن، وأعرضها عليك قبل أن نرسلها.", "sound": "close",
+    "pieces": ["طيب.", "سأكتب الرسالة الآن، وأعرضها عليك قبل أن نرسلها."]}
+  ]
+ },
+ "swap": {
+  "language": "English",
+  "code": "en",
+  "caller_audio": "live3-en1-30s-dialogue.wav",
+  "turns": [
+   {"id": "a1", "who": "agent", "at": 5.66, "lasts": 0.56, "text": "Okay.", "sound": "listening"},
+   {"id": "a2", "who": "agent", "at": 6.98, "lasts": 3.54, "text": "That's a cheeseburger meal with a large cola and six-piece nuggets."},
+   {"id": "a3", "who": "agent", "at": 11.24, "lasts": 1.18, "text": "What dipping sauce would you like?"},
+   {"id": "a4", "who": "agent", "at": 16.29, "lasts": 0.51, "text": "Okay.", "sound": "listening"},
+   {"id": "a5", "who": "agent", "at": 21.15, "lasts": 0.38, "text": "Okay.", "sound": "listening"},
+   {"id": "a6", "who": "agent", "at": 22.94, "lasts": 3.88, "text": "We've got a cheeseburger for three forty-nine, with one beef patty."}
+  ]
+ }
+}

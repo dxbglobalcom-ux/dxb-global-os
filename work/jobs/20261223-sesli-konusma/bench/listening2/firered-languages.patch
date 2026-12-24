@@ -1,0 +1,13 @@
+diff --git a/sglang_omni/models/firered_tts3/config.py b/sglang_omni/models/firered_tts3/config.py
+index 2ebd3b0..7431980 100644
+--- a/sglang_omni/models/firered_tts3/config.py
++++ b/sglang_omni/models/firered_tts3/config.py
+@@ -127,6 +127,8 @@ class FireRedTTS3VocoderStageConfig(StageConfig):
+ class FireRedTTS3PipelineConfig(PipelineConfig):
+     """Build checkpoint-specific stages and derive their shared limits."""
+ 
++    additional_speech_languages: ClassVar[frozenset[str]] = frozenset({"Arabic", "Turkish"})
++
+     architecture: ClassVar[str] = "FireRedTTS3ForConditionalGeneration"
+     requires_model_capabilities: ClassVar[bool] = True
+     max_speech_input_chars: ClassVar[int] = MAX_TEXT_CHARS

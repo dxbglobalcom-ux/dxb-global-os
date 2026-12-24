@@ -1,0 +1,1446 @@
+[
+ {
+  "table": {
+   "voxcpm2-style": {
+    "won": 10,
+    "of": 10
+   },
+   "drama-3": {
+    "won": 8,
+    "of": 10
+   },
+   "s2-pro-voice2": {
+    "won": 5,
+    "of": 10
+   },
+   "s2-pro-written": {
+    "won": 4,
+    "of": 10
+   },
+   "higgs": {
+    "won": 3,
+    "of": 10
+   },
+   "firered-base": {
+    "won": 0,
+    "of": 10
+   }
+  },
+  "answers": [
+   {
+    "pair": [
+     "voxcpm2-style",
+     "higgs"
+    ],
+    "order": [
+     "higgs",
+     "voxcpm2-style"
+    ],
+    "chosen": "voxcpm2-style",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "The second man's breathing, hesitations, and changes in pitch and pace sound more spontaneous and conversational.",
+    "session": "44a660ac41",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "voxcpm2-style",
+     "higgs"
+    ],
+    "order": [
+     "voxcpm2-style",
+     "higgs"
+    ],
+    "chosen": "voxcpm2-style",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "The first man's breathing, hesitations and shifting intonation sound more spontaneous, while the second man's delivery feels measured and scripted.",
+    "session": "e6f45f87c6",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "voxcpm2-style",
+     "s2-pro-voice2"
+    ],
+    "order": [
+     "voxcpm2-style",
+     "s2-pro-voice2"
+    ],
+    "chosen": "voxcpm2-style",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "The first man has more natural hesitation, breathing and changes in emphasis, while the second sounds overly measured and monotonous.",
+    "session": "5a19256959",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "voxcpm2-style",
+     "s2-pro-voice2"
+    ],
+    "order": [
+     "voxcpm2-style",
+     "s2-pro-voice2"
+    ],
+    "chosen": "voxcpm2-style",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "The first man has more natural hesitations, varied emphasis and conversational rhythm, while the second sounds overly measured and segmented.",
+    "session": "9944606eab",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "voxcpm2-style",
+     "s2-pro-written"
+    ],
+    "order": [
+     "voxcpm2-style",
+     "s2-pro-written"
+    ],
+    "chosen": "voxcpm2-style",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "The first man's hesitations, breathing and changes in emphasis feel spontaneous, while the second sounds more like he is reading a script.",
+    "session": "b07f10ec9a",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "voxcpm2-style",
+     "s2-pro-written"
+    ],
+    "order": [
+     "voxcpm2-style",
+     "s2-pro-written"
+    ],
+    "chosen": "voxcpm2-style",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "İlk kayıtta adamın duraksamaları, nefes alışları ve ses tonundaki değişimler daha doğal, ikinci kayıtta ise konuşması fazla düzenli ve mekanik geliyor.",
+    "session": "34e9077077",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "voxcpm2-style",
+     "firered-base"
+    ],
+    "order": [
+     "voxcpm2-style",
+     "firered-base"
+    ],
+    "chosen": "voxcpm2-style",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "The first man's breathing, hesitations and changes in emphasis sound spontaneous, while the second man's delivery feels stiff and his laugh sounds forced.",
+    "session": "136e3370db",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "voxcpm2-style",
+     "firered-base"
+    ],
+    "order": [
+     "firered-base",
+     "voxcpm2-style"
+    ],
+    "chosen": "voxcpm2-style",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 5,
+    "why": "The second man's breathing, hesitations, changing intonation and conversational rhythm sound much more natural, while the first sounds stiff and mechanically paced.",
+    "session": "a468507c2e",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "voxcpm2-style",
+     "drama-3"
+    ],
+    "order": [
+     "voxcpm2-style",
+     "drama-3"
+    ],
+    "chosen": "voxcpm2-style",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 3,
+    "why": "The man's hesitations, shifting pace and intonation sound more spontaneous in one, while two sounds more like a carefully rehearsed reading.",
+    "session": "d50916a9bc",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "voxcpm2-style",
+     "drama-3"
+    ],
+    "order": [
+     "drama-3",
+     "voxcpm2-style"
+    ],
+    "chosen": "voxcpm2-style",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın duraksamaları, ses tonundaki değişimler ve kelimeleri birbirine bağlayışı daha doğal geliyor.",
+    "session": "55789d2704",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "higgs",
+     "s2-pro-voice2"
+    ],
+    "order": [
+     "s2-pro-voice2",
+     "higgs"
+    ],
+    "chosen": "s2-pro-voice2",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "The man's softer delivery, natural hesitations and breathy chuckle sound more spontaneous, while the second voice feels more rigid and rehearsed.",
+    "session": "bb4593608d",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "higgs",
+     "s2-pro-voice2"
+    ],
+    "order": [
+     "s2-pro-voice2",
+     "higgs"
+    ],
+    "chosen": "s2-pro-voice2",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 3,
+    "why": "The first man's hesitations, breathing and little laugh flow more naturally into his speech, while the second sounds more rigid and rehearsed.",
+    "session": "283eca08c8",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "higgs",
+     "s2-pro-written"
+    ],
+    "order": [
+     "s2-pro-written",
+     "higgs"
+    ],
+    "chosen": "higgs",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "The man's more varied intonation, quicker hesitations and natural shifts in emphasis make his replies sound more spontaneous and conversational.",
+    "session": "e1d1320a9b",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "higgs",
+     "s2-pro-written"
+    ],
+    "order": [
+     "higgs",
+     "s2-pro-written"
+    ],
+    "chosen": "s2-pro-written",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "İkinci kayıtta adamın duraksamaları, gülüşü ve nefes alışları daha doğal, konuşması daha akıcı geliyor.",
+    "session": "8db1c7f003",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "higgs",
+     "firered-base"
+    ],
+    "order": [
+     "higgs",
+     "firered-base"
+    ],
+    "chosen": "higgs",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 3,
+    "why": "The man's pauses, breathing and brief chuckle sound more spontaneous in one, while his delivery in two feels more mechanical and rehearsed.",
+    "session": "574eae7795",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "higgs",
+     "firered-base"
+    ],
+    "order": [
+     "higgs",
+     "firered-base"
+    ],
+    "chosen": "higgs",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 3,
+    "why": "The man's pauses, breathing and especially his little chuckle sound more spontaneous, while the second voice feels more mechanically paced.",
+    "session": "fca62ab53f",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "higgs",
+     "drama-3"
+    ],
+    "order": [
+     "drama-3",
+     "higgs"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "The man's breathing, hesitations, subtle chuckle and changing intonation sound more spontaneous and conversational in the first recording.",
+    "session": "90af31ab47",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "higgs",
+     "drama-3"
+    ],
+    "order": [
+     "higgs",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "The man's breathing, hesitations, changing intonation and brief chuckle flow more naturally into his speech in two.",
+    "session": "62131fa3ff",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "s2-pro-voice2",
+     "s2-pro-written"
+    ],
+    "order": [
+     "s2-pro-written",
+     "s2-pro-voice2"
+    ],
+    "chosen": "s2-pro-voice2",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "The man's softer delivery, subtle changes in pitch, and more natural transitions between hesitation, laughter and speech make him sound more conversational.",
+    "session": "03c8053908",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "s2-pro-voice2",
+     "s2-pro-written"
+    ],
+    "order": [
+     "s2-pro-voice2",
+     "s2-pro-written"
+    ],
+    "chosen": "s2-pro-written",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "The second man's voice has more natural shifts in pitch, more conversational pacing and a more spontaneous-sounding laugh.",
+    "session": "3b193e4b5c",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "s2-pro-voice2",
+     "firered-base"
+    ],
+    "order": [
+     "firered-base",
+     "s2-pro-voice2"
+    ],
+    "chosen": "s2-pro-voice2",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "The second man's breathing, hesitations, and soft chuckle sound more spontaneous, and his speech flows more naturally.",
+    "session": "c807cc03b7",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "s2-pro-voice2",
+     "firered-base"
+    ],
+    "order": [
+     "firered-base",
+     "s2-pro-voice2"
+    ],
+    "chosen": "s2-pro-voice2",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "The second man's breathing, hesitations and especially his little laugh sound more spontaneous, while the first man's delivery feels stiff and rehearsed.",
+    "session": "3c1ad0a5c3",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "s2-pro-voice2",
+     "drama-3"
+    ],
+    "order": [
+     "s2-pro-voice2",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "The second man's voice has more natural inflection, breathing and conversational rhythm, while the first sounds flatter and more segmented.",
+    "session": "68c1376bd5",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "s2-pro-voice2",
+     "drama-3"
+    ],
+    "order": [
+     "s2-pro-voice2",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "The second man's voice has more natural pitch variation, breathing, and conversational rhythm, while the first sounds flatter and more segmented.",
+    "session": "bf2a7bdfd7",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "s2-pro-written",
+     "firered-base"
+    ],
+    "order": [
+     "s2-pro-written",
+     "firered-base"
+    ],
+    "chosen": "s2-pro-written",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "The man's chuckle, audible breathing, and flowing delivery sound more spontaneous, while the second voice feels clipped and its laughter sounds artificial.",
+    "session": "355ebecddd",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "s2-pro-written",
+     "firered-base"
+    ],
+    "order": [
+     "firered-base",
+     "s2-pro-written"
+    ],
+    "chosen": "s2-pro-written",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "The second man's hesitation, breathing, chuckle and changing intonation sound more spontaneous and conversational, while the first sounds noticeably mechanical.",
+    "session": "e7db862824",
+    "tries": 3
+   },
+   {
+    "pair": [
+     "s2-pro-written",
+     "drama-3"
+    ],
+    "order": [
+     "drama-3",
+     "s2-pro-written"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 3,
+    "why": "The first man's breathing, hesitations and changes in emphasis feel more spontaneous, while the second sounds more like he is reading a script.",
+    "session": "84826a47ce",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "s2-pro-written",
+     "drama-3"
+    ],
+    "order": [
+     "s2-pro-written",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "The second man's breathing, changes in emphasis, and little chuckle flow more naturally into his speech, while the first sounds more rigid and rehearsed.",
+    "session": "7b7c1060b5",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "firered-base",
+     "drama-3"
+    ],
+    "order": [
+     "firered-base",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "His breathing, hesitations, subtle changes in pitch and brief chuckle sound more spontaneous and conversational.",
+    "session": "832a91b8a4",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "firered-base",
+     "drama-3"
+    ],
+    "order": [
+     "drama-3",
+     "firered-base"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "The first man's breathing, hesitations and soft chuckle sound more spontaneous, while the second man's delivery feels clipped and his laughter sounds forced.",
+    "session": "731452c48d",
+    "tries": 1
+   }
+  ]
+ },
+ {
+  "table": {
+   "drama-3": {
+    "won": 6,
+    "of": 6
+   },
+   "ar-bank/drama-3": {
+    "won": 4,
+    "of": 6
+   },
+   "ar-bank/higgs": {
+    "won": 1,
+    "of": 6
+   },
+   "ar-bank/s2-pro": {
+    "won": 1,
+    "of": 6
+   }
+  },
+  "answers": [
+   {
+    "pair": [
+     "drama-3",
+     "ar-bank/drama-3"
+    ],
+    "order": [
+     "ar-bank/drama-3",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "His pauses, breathing and little laugh flow more naturally into the conversation, while the first voice sounds more deliberately staged.",
+    "session": "550912eafa",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3",
+     "ar-bank/drama-3"
+    ],
+    "order": [
+     "ar-bank/drama-3",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "His hesitations, breathing and little laugh flow more naturally into his speech, while the first voice sounds more deliberately segmented.",
+    "session": "b92ad728f0",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3",
+     "ar-bank/higgs"
+    ],
+    "order": [
+     "drama-3",
+     "ar-bank/higgs"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "The man's breathing, hesitations and soft chuckle sound more spontaneous, while the second voice feels more clipped and rehearsed.",
+    "session": "aaee808dd9",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3",
+     "ar-bank/higgs"
+    ],
+    "order": [
+     "ar-bank/higgs",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "The man's breathing, hesitations, subtle chuckle and changing intonation sound more spontaneous and conversational in the second recording.",
+    "session": "67f075a4ba",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3",
+     "ar-bank/s2-pro"
+    ],
+    "order": [
+     "ar-bank/s2-pro",
+     "drama-3"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "The second man has more natural shifts in pitch and rhythm, and his hesitations, breaths and little chuckle sound spontaneous.",
+    "session": "e34b340286",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "drama-3",
+     "ar-bank/s2-pro"
+    ],
+    "order": [
+     "drama-3",
+     "ar-bank/s2-pro"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "The first man's varied intonation, natural hesitation and little chuckle sound more spontaneous and conversational.",
+    "session": "af10197590",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "ar-bank/drama-3",
+     "ar-bank/higgs"
+    ],
+    "order": [
+     "ar-bank/drama-3",
+     "ar-bank/higgs"
+    ],
+    "chosen": "ar-bank/drama-3",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "The man's breathing, hesitations, subtle changes in pitch and softer chuckle sound more spontaneous and conversational in the first recording.",
+    "session": "d00516c09b",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "ar-bank/drama-3",
+     "ar-bank/higgs"
+    ],
+    "order": [
+     "ar-bank/higgs",
+     "ar-bank/drama-3"
+    ],
+    "chosen": "ar-bank/drama-3",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "His breathing, hesitations, chuckle and changes in emphasis sound more spontaneous, while the first man's delivery feels clipped and mechanical.",
+    "session": "8e97c3d855",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "ar-bank/drama-3",
+     "ar-bank/s2-pro"
+    ],
+    "order": [
+     "ar-bank/drama-3",
+     "ar-bank/s2-pro"
+    ],
+    "chosen": "ar-bank/drama-3",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "The man's breathing, hesitation, soft chuckle and changing intonation sound more spontaneous and conversational in the first recording.",
+    "session": "380993ca9a",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "ar-bank/drama-3",
+     "ar-bank/s2-pro"
+    ],
+    "order": [
+     "ar-bank/drama-3",
+     "ar-bank/s2-pro"
+    ],
+    "chosen": "ar-bank/drama-3",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "The man's varied intonation, thoughtful pauses and spontaneous-sounding chuckle make the first recording feel more conversational.",
+    "session": "196ce2d064",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "ar-bank/higgs",
+     "ar-bank/s2-pro"
+    ],
+    "order": [
+     "ar-bank/s2-pro",
+     "ar-bank/higgs"
+    ],
+    "chosen": "ar-bank/higgs",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "The second man's pitch varies more naturally, and his hesitations and slight chuckle make his replies sound more spontaneous.",
+    "session": "d11d0960bf",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "ar-bank/higgs",
+     "ar-bank/s2-pro"
+    ],
+    "order": [
+     "ar-bank/higgs",
+     "ar-bank/s2-pro"
+    ],
+    "chosen": "ar-bank/s2-pro",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "The second man's breathing, hesitations and smoother phrasing sound more spontaneous, while the first man's pauses and chuckle feel staged.",
+    "session": "033100e09d",
+    "tries": 1
+   }
+  ]
+ },
+ {
+  "table": {
+   "voxcpm2-style": {
+    "won": 6,
+    "of": 6
+   },
+   "drama-3-soft": {
+    "won": 4,
+    "of": 6
+   },
+   "drama-3": {
+    "won": 2,
+    "of": 6
+   },
+   "drama-3-remembering": {
+    "won": 0,
+    "of": 6
+   }
+  },
+  "answers": [
+   {
+    "pair": [
+     "drama-3",
+     "drama-3-soft"
+    ],
+    "order": [
+     "drama-3",
+     "drama-3-soft"
+    ],
+    "chosen": "drama-3-soft",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 2,
+    "why": "The man's chuckle, breathing and subtle changes in pace sound more spontaneous and conversational in the second recording.",
+    "session": "1a2f8ea159",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3",
+     "drama-3-soft"
+    ],
+    "order": [
+     "drama-3",
+     "drama-3-soft"
+    ],
+    "chosen": "drama-3-soft",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 2,
+    "why": "The man's chuckle, breathing and slight hesitations sound more spontaneous and conversational in the second recording.",
+    "session": "a30e0c73a0",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3",
+     "drama-3-remembering"
+    ],
+    "order": [
+     "drama-3",
+     "drama-3-remembering"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 2,
+    "why": "İlk kayıtta adamın duraksamaları, ses tonundaki değişimler ve hafif gülüşü daha doğal geliyor.",
+    "session": "1ca118e1ef",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3",
+     "drama-3-remembering"
+    ],
+    "order": [
+     "drama-3",
+     "drama-3-remembering"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 2,
+    "why": "The man's hesitations, shifts in emphasis and little laugh sound more spontaneous and conversational in the first recording.",
+    "session": "078c9684e0",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3",
+     "voxcpm2-style"
+    ],
+    "order": [
+     "drama-3",
+     "voxcpm2-style"
+    ],
+    "chosen": "voxcpm2-style",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "The second man’s spontaneous hesitations, shifting intonation and less uniform rhythm make him sound more like someone responding naturally in conversation.",
+    "session": "cae8da6d42",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "drama-3",
+     "voxcpm2-style"
+    ],
+    "order": [
+     "voxcpm2-style",
+     "drama-3"
+    ],
+    "chosen": "voxcpm2-style",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "The first man's hesitations, breathing and uneven conversational rhythm sound more spontaneous, while the second sounds overly deliberate and rehearsed.",
+    "session": "4ff0538cf8",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "drama-3-soft",
+     "drama-3-remembering"
+    ],
+    "order": [
+     "drama-3-remembering",
+     "drama-3-soft"
+    ],
+    "chosen": "drama-3-soft",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "The man's pauses, changes in emphasis and little chuckle sound more spontaneous and conversational in the second recording.",
+    "session": "9ebd313483",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3-soft",
+     "drama-3-remembering"
+    ],
+    "order": [
+     "drama-3-remembering",
+     "drama-3-soft"
+    ],
+    "chosen": "drama-3-soft",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "The man's hesitations, changing emphasis and little laugh flow more naturally into his speech in the second recording.",
+    "session": "cff881bacf",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3-soft",
+     "voxcpm2-style"
+    ],
+    "order": [
+     "drama-3-soft",
+     "voxcpm2-style"
+    ],
+    "chosen": "voxcpm2-style",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "The second man has a more spontaneous conversational rhythm, with natural hesitations, quicker phrasing and less exaggerated enunciation.",
+    "session": "7da1cfe44a",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "drama-3-soft",
+     "voxcpm2-style"
+    ],
+    "order": [
+     "drama-3-soft",
+     "voxcpm2-style"
+    ],
+    "chosen": "voxcpm2-style",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "The second man has more natural hesitations, varied intonation and conversational pacing, while the first sounds more like he is reading a script.",
+    "session": "ad92405297",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3-remembering",
+     "voxcpm2-style"
+    ],
+    "order": [
+     "drama-3-remembering",
+     "voxcpm2-style"
+    ],
+    "chosen": "voxcpm2-style",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın tereddütleri, sesindeki iniş çıkışlar ve konuşma temposu daha doğal, ilkinde ise metin okuyormuş gibi geliyor.",
+    "session": "595783a358",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "drama-3-remembering",
+     "voxcpm2-style"
+    ],
+    "order": [
+     "voxcpm2-style",
+     "drama-3-remembering"
+    ],
+    "chosen": "voxcpm2-style",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "The man's hesitations, breathing and changes in emphasis sound spontaneous in one, while two sounds more like a carefully paced reading.",
+    "session": "db63ac75be",
+    "tries": 1
+   }
+  ]
+ },
+ {
+  "table": {
+   "drama-3-free": {
+    "won": 6,
+    "of": 6
+   },
+   "drama-3-voice2": {
+    "won": 4,
+    "of": 6
+   },
+   "drama-3": {
+    "won": 2,
+    "of": 6
+   },
+   "drama-3-written": {
+    "won": 0,
+    "of": 6
+   }
+  },
+  "answers": [
+   {
+    "pair": [
+     "drama-3",
+     "drama-3-voice2"
+    ],
+    "order": [
+     "drama-3",
+     "drama-3-voice2"
+    ],
+    "chosen": "drama-3-voice2",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "The second man's hesitations, breathing, chuckle and shifting intonation sound more spontaneous and conversational.",
+    "session": "870a6e24f5",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3",
+     "drama-3-voice2"
+    ],
+    "order": [
+     "drama-3",
+     "drama-3-voice2"
+    ],
+    "chosen": "drama-3-voice2",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "The second man's hesitations, breathing, chuckle and changes in emphasis feel more spontaneous and conversational, while the first sounds more rehearsed and evenly paced.",
+    "session": "6716927144",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3",
+     "drama-3-written"
+    ],
+    "order": [
+     "drama-3",
+     "drama-3-written"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 2,
+    "why": "His brief chuckle and the way he varies his pace sound more spontaneous and conversational.",
+    "session": "6c6f6d005c",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3",
+     "drama-3-written"
+    ],
+    "order": [
+     "drama-3",
+     "drama-3-written"
+    ],
+    "chosen": "drama-3",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 2,
+    "why": "The man's pauses, shifts in emphasis and brief chuckle sound more spontaneous and conversational in the first recording.",
+    "session": "1138f48355",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3",
+     "drama-3-free"
+    ],
+    "order": [
+     "drama-3",
+     "drama-3-free"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "The second man's breathing, hesitations, subtle changes in pace and little laugh sound more spontaneous and conversational, while the first sounds more like a scripted reading.",
+    "session": "679d5d4b05",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "drama-3",
+     "drama-3-free"
+    ],
+    "order": [
+     "drama-3",
+     "drama-3-free"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "İkinci kayıtta adamın duraksamaları, nefes alışları, hafif gülüşü ve ses tonundaki değişimler daha doğal geliyor.",
+    "session": "f97d61f97a",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "drama-3-voice2",
+     "drama-3-written"
+    ],
+    "order": [
+     "drama-3-voice2",
+     "drama-3-written"
+    ],
+    "chosen": "drama-3-voice2",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "The first man's uneven pacing, spontaneous hesitations and subtle changes in tone sound more conversational, while the second sounds overly controlled and rehearsed.",
+    "session": "5b4cdca437",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3-voice2",
+     "drama-3-written"
+    ],
+    "order": [
+     "drama-3-written",
+     "drama-3-voice2"
+    ],
+    "chosen": "drama-3-voice2",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "The second man's hesitations, breathing, chuckle and shifting pace sound more spontaneous and conversational, while the first sounds more deliberately recited.",
+    "session": "e681e3352e",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3-voice2",
+     "drama-3-free"
+    ],
+    "order": [
+     "drama-3-free",
+     "drama-3-voice2"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 3,
+    "why": "The first man's hesitations, breathing, and changes in emphasis feel more spontaneous, while the second sounds more uniform and rehearsed.",
+    "session": "8bdf3e0873",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "drama-3-voice2",
+     "drama-3-free"
+    ],
+    "order": [
+     "drama-3-voice2",
+     "drama-3-free"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "The second man's hesitations, changing pace, and little laugh sound more spontaneous, while the first man's delivery feels more like reading aloud.",
+    "session": "0cf07dde7a",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3-written",
+     "drama-3-free"
+    ],
+    "order": [
+     "drama-3-written",
+     "drama-3-free"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "The second man's hesitations, breathing, chuckle and changes in pace sound more spontaneous and conversational, while the first sounds more rehearsed.",
+    "session": "66f9f5b60a",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3-written",
+     "drama-3-free"
+    ],
+    "order": [
+     "drama-3-free",
+     "drama-3-written"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "İlk kayıtta adamın duraksamaları, nefes alışları ve ses tonundaki değişimler daha doğal, ikinci kayıtta ise konuşması fazla düzenli ve mekanik geliyor.",
+    "session": "74c6e26991",
+    "tries": 2
+   }
+  ]
+ },
+ {
+  "table": {
+   "drama-3-free": {
+    "won": 6,
+    "of": 6
+   },
+   "higgs-free": {
+    "won": 4,
+    "of": 6
+   },
+   "voxcpm2-style": {
+    "won": 2,
+    "of": 6
+   },
+   "s2-pro-free": {
+    "won": 0,
+    "of": 6
+   }
+  },
+  "answers": [
+   {
+    "pair": [
+     "drama-3-free",
+     "higgs-free"
+    ],
+    "order": [
+     "higgs-free",
+     "drama-3-free"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "İkinci kayıtta adamın duraksamaları, nefes alışları ve hafif gülüşü konuşmanın akışına daha doğal oturuyor.",
+    "session": "93658d42c9",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3-free",
+     "higgs-free"
+    ],
+    "order": [
+     "drama-3-free",
+     "higgs-free"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 3,
+    "why": "The man's hesitations, breathing and little laugh sound more spontaneous in one, while his delivery in two feels more rehearsed and occasionally mechanical.",
+    "session": "8d2bc94811",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "drama-3-free",
+     "s2-pro-free"
+    ],
+    "order": [
+     "drama-3-free",
+     "s2-pro-free"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "The man's natural breathing, slight chuckle, and spontaneous changes in tone make him sound more conversational than the noticeably stiff, segmented delivery in two.",
+    "session": "5aec20194c",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3-free",
+     "s2-pro-free"
+    ],
+    "order": [
+     "s2-pro-free",
+     "drama-3-free"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 4,
+    "why": "The man's breathing, slight chuckle, hesitations and changing cadence sound more spontaneous and conversational in the second recording.",
+    "session": "2ccfc59aa7",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "drama-3-free",
+     "voxcpm2-style"
+    ],
+    "order": [
+     "drama-3-free",
+     "voxcpm2-style"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "The man's hesitations, breathing, slight chuckle and changes in emphasis sound spontaneous, while the second voice has a more mechanical, rehearsed rhythm.",
+    "session": "1fea0e36fa",
+    "tries": 2
+   },
+   {
+    "pair": [
+     "drama-3-free",
+     "voxcpm2-style"
+    ],
+    "order": [
+     "drama-3-free",
+     "voxcpm2-style"
+    ],
+    "chosen": "drama-3-free",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "The man's hesitations, breathing, slight chuckle and changes in pace sound more spontaneous and conversational in the first recording.",
+    "session": "ac9f481649",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "higgs-free",
+     "s2-pro-free"
+    ],
+    "order": [
+     "higgs-free",
+     "s2-pro-free"
+    ],
+    "chosen": "higgs-free",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "The man's breathing, hesitations, little chuckle and changes in pitch sound more spontaneous, while the second voice feels stiff and evenly segmented.",
+    "session": "d6ce21f1b4",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "higgs-free",
+     "s2-pro-free"
+    ],
+    "order": [
+     "higgs-free",
+     "s2-pro-free"
+    ],
+    "chosen": "higgs-free",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "The first man's breathing, slight chuckle, and changes in emphasis sound spontaneous, while the second man's delivery feels stiff and segmented.",
+    "session": "5e6b0aec81",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "higgs-free",
+     "voxcpm2-style"
+    ],
+    "order": [
+     "higgs-free",
+     "voxcpm2-style"
+    ],
+    "chosen": "higgs-free",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 3,
+    "why": "The man's hesitations, breathing, little laugh and variations in pacing sound more spontaneous and conversational.",
+    "session": "d3bced68f8",
+    "tries": 3
+   },
+   {
+    "pair": [
+     "higgs-free",
+     "voxcpm2-style"
+    ],
+    "order": [
+     "voxcpm2-style",
+     "higgs-free"
+    ],
+    "chosen": "higgs-free",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 3,
+    "why": "The man's hesitations, breathing, slight chuckle and changes in emphasis sound more spontaneous and conversational in the second recording.",
+    "session": "0936af22fa",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "s2-pro-free",
+     "voxcpm2-style"
+    ],
+    "order": [
+     "voxcpm2-style",
+     "s2-pro-free"
+    ],
+    "chosen": "voxcpm2-style",
+    "heard_both": true,
+    "more_human": "one",
+    "by_how_much": 4,
+    "why": "The first man has more natural hesitation, breathing, and vocal inflection, while the second sounds stiff and speaks in disconnected chunks.",
+    "session": "1f7b1674d5",
+    "tries": 1
+   },
+   {
+    "pair": [
+     "s2-pro-free",
+     "voxcpm2-style"
+    ],
+    "order": [
+     "s2-pro-free",
+     "voxcpm2-style"
+    ],
+    "chosen": "voxcpm2-style",
+    "heard_both": true,
+    "more_human": "two",
+    "by_how_much": 5,
+    "why": "The second man's breathing, hesitations, changing pitch and connected phrasing sound much more spontaneous, while the first sounds stiff and mechanically segmented.",
+    "session": "94490704bf",
+    "tries": 1
+   }
+  ]
+ }
+]

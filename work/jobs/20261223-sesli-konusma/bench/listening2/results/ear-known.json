@@ -1,0 +1,377 @@
+{
+ "right_of_6": {
+  "BA": 6,
+  "BC": 6,
+  "DA": 4,
+  "DC": 4
+ },
+ "unheard": 0,
+ "passes": true,
+ "answers": [
+  {
+   "pair": "BA",
+   "sentence": 1,
+   "right": "B",
+   "order": [
+    "A",
+    "B"
+   ],
+   "chosen": "B",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "İkinci sesin vurguları, duraklamaları ve tonundaki iniş çıkışlar günlük konuşmaya daha yakın.",
+   "session": "55ed0cdc9f"
+  },
+  {
+   "pair": "BA",
+   "sentence": 2,
+   "right": "B",
+   "order": [
+    "B",
+    "A"
+   ],
+   "chosen": "B",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 3,
+   "why": "İlk sesteki vurgu geçişleri ve soruyu sorarken sesin yükselişi daha doğal, ikinci ses biraz fazla düzenli ve mekanik geliyor.",
+   "session": "c2ee9d22ac"
+  },
+  {
+   "pair": "BA",
+   "sentence": 3,
+   "right": "B",
+   "order": [
+    "B",
+    "A"
+   ],
+   "chosen": "B",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 3,
+   "why": "İlk sesteki duraksamalar ve soru vurguları daha doğal, ikinci ses biraz fazla düzenli ve mekanik geliyor.",
+   "session": "c1ecbc7b5b"
+  },
+  {
+   "pair": "BA",
+   "sentence": 4,
+   "right": "B",
+   "order": [
+    "B",
+    "A"
+   ],
+   "chosen": "B",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 3,
+   "why": "İlk sesin vurguları ve konuşma ritmi daha doğal, ikinci ses ise kelimeleri fazla düzenli ve mekanik söylüyor.",
+   "session": "0aa84aad51"
+  },
+  {
+   "pair": "BA",
+   "sentence": 5,
+   "right": "B",
+   "order": [
+    "B",
+    "A"
+   ],
+   "chosen": "B",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 3,
+   "why": "İlk sesin vurguları ve konuşma temposu daha doğal, ikinci ses ise fazla düzenli ve metin okuyor gibi geliyor.",
+   "session": "11816aa90d",
+   "tries": 1
+  },
+  {
+   "pair": "BA",
+   "sentence": 6,
+   "right": "B",
+   "order": [
+    "B",
+    "A"
+   ],
+   "chosen": "B",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 2,
+   "why": "İlk sesteki vurgu ve ton değişimleri günlük konuşmaya daha yakın, ikinci ses biraz daha tekdüze geliyor.",
+   "session": "b9efb8e935",
+   "tries": 1
+  },
+  {
+   "pair": "BC",
+   "sentence": 1,
+   "right": "B",
+   "order": [
+    "B",
+    "C"
+   ],
+   "chosen": "B",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "İlk sesteki küçük duraksamalar ve doğal ton değişimleri, ikinci sesin fazla düzenli ve mekanik konuşmasına göre daha insani geliyor.",
+   "session": "3932a6e60c",
+   "tries": 1
+  },
+  {
+   "pair": "BC",
+   "sentence": 2,
+   "right": "B",
+   "order": [
+    "B",
+    "C"
+   ],
+   "chosen": "B",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 3,
+   "why": "İlk sesin vurguları ve soruya geçerken tonunu değiştirmesi daha doğal, ikinci ses ise fazla düzenli ve mekanik geliyor.",
+   "session": "2ee2f7b687"
+  },
+  {
+   "pair": "BC",
+   "sentence": 3,
+   "right": "B",
+   "order": [
+    "C",
+    "B"
+   ],
+   "chosen": "B",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 3,
+   "why": "İkinci seste duraklamalar ve soru sorarken sesin iniş çıkışları daha doğal geliyor.",
+   "session": "bb13bb1f3d",
+   "tries": 1
+  },
+  {
+   "pair": "BC",
+   "sentence": 4,
+   "right": "B",
+   "order": [
+    "C",
+    "B"
+   ],
+   "chosen": "B",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 3,
+   "why": "İkinci sesin vurguları ve cümle içindeki hız değişimleri günlük konuşmaya daha yakın geliyor.",
+   "session": "186434f966"
+  },
+  {
+   "pair": "BC",
+   "sentence": 5,
+   "right": "B",
+   "order": [
+    "B",
+    "C"
+   ],
+   "chosen": "B",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 3,
+   "why": "İlk seste vurgu ve ton değişimleri daha doğal, ikinci ses ise daha tekdüze ve mekanik geliyor.",
+   "session": "bfc7c57081"
+  },
+  {
+   "pair": "BC",
+   "sentence": 6,
+   "right": "B",
+   "order": [
+    "B",
+    "C"
+   ],
+   "chosen": "B",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "İlk seste vurgular ve duraklamalar daha doğal, ikinci ses ise kelimeleri biraz mekanik ve tekdüze söylüyor.",
+   "session": "c2cac79e04"
+  },
+  {
+   "pair": "DA",
+   "sentence": 1,
+   "right": "D",
+   "order": [
+    "A",
+    "D"
+   ],
+   "chosen": "D",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 3,
+   "why": "İkinci sesin vurguları ve kelimeler arasındaki geçişleri günlük konuşmaya daha yakın geliyor.",
+   "session": "cc2d90c9e9"
+  },
+  {
+   "pair": "DA",
+   "sentence": 2,
+   "right": "D",
+   "order": [
+    "A",
+    "D"
+   ],
+   "chosen": "D",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "İkinci sesin vurguları, konuşma ritmi ve özellikle soru sorarken değişen tonu daha doğal geliyor.",
+   "session": "9b2022ea95",
+   "tries": 1
+  },
+  {
+   "pair": "DA",
+   "sentence": 3,
+   "right": "D",
+   "order": [
+    "D",
+    "A"
+   ],
+   "chosen": "A",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 3,
+   "why": "İkinci seste duraklamalar ve soru vurguları daha doğal, ilk seste ise kelimeler biraz mekanik akıyor.",
+   "session": "bb12e20433"
+  },
+  {
+   "pair": "DA",
+   "sentence": 4,
+   "right": "D",
+   "order": [
+    "A",
+    "D"
+   ],
+   "chosen": "D",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 3,
+   "why": "İkinci sesin vurguları ve kelimeler arasındaki geçişleri daha doğal, ilk ses biraz mekanik ve tekdüze geliyor.",
+   "session": "0fc4dbfd15"
+  },
+  {
+   "pair": "DA",
+   "sentence": 5,
+   "right": "D",
+   "order": [
+    "D",
+    "A"
+   ],
+   "chosen": "A",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 3,
+   "why": "İkinci sesin vurguları ve cümle arasındaki nefes alışları daha doğal geliyor.",
+   "session": "e8e789625a"
+  },
+  {
+   "pair": "DA",
+   "sentence": 6,
+   "right": "D",
+   "order": [
+    "D",
+    "A"
+   ],
+   "chosen": "D",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 3,
+   "why": "İlk sesin vurguları ve konuşma ritmi daha doğal, ikinci ses biraz fazla düzenli ve mekanik geliyor.",
+   "session": "e115c3a8f7"
+  },
+  {
+   "pair": "DC",
+   "sentence": 1,
+   "right": "D",
+   "order": [
+    "D",
+    "C"
+   ],
+   "chosen": "D",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 3,
+   "why": "İlk seste vurgular ve konuşma temposu daha doğal, ikinci ses ise kelimeleri biraz fazla düzenli ve mekanik söylüyor.",
+   "session": "e2b253eb79"
+  },
+  {
+   "pair": "DC",
+   "sentence": 2,
+   "right": "D",
+   "order": [
+    "C",
+    "D"
+   ],
+   "chosen": "D",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 3,
+   "why": "İkinci sesteki vurgu değişimleri ve soru sorarken sesin aldığı ton daha doğal geliyor.",
+   "session": "b4e1d0a172"
+  },
+  {
+   "pair": "DC",
+   "sentence": 3,
+   "right": "D",
+   "order": [
+    "D",
+    "C"
+   ],
+   "chosen": "C",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 2,
+   "why": "İkinci seste duraklamalar ve soru vurguları daha doğal, ilk ses biraz aceleci ve mekanik geliyor.",
+   "session": "584e51b2ab"
+  },
+  {
+   "pair": "DC",
+   "sentence": 4,
+   "right": "D",
+   "order": [
+    "C",
+    "D"
+   ],
+   "chosen": "D",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 3,
+   "why": "İkinci seste vurgular ve kelimeler arasındaki geçişler daha doğal, ilk ses biraz metin okuyor gibi.",
+   "session": "3b2f28859c"
+  },
+  {
+   "pair": "DC",
+   "sentence": 5,
+   "right": "D",
+   "order": [
+    "C",
+    "D"
+   ],
+   "chosen": "C",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 3,
+   "why": "İlk sesin vurguları ve cümle sonlarındaki ton düşüşleri daha doğal, ikinci ses biraz ezberden okuyor gibi.",
+   "session": "91f6f1644e"
+  },
+  {
+   "pair": "DC",
+   "sentence": 6,
+   "right": "D",
+   "order": [
+    "C",
+    "D"
+   ],
+   "chosen": "D",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "İkinci sesin vurguları ve cümle sonlarındaki ton değişimleri daha doğal, ilki biraz mekanik ve tekdüze geliyor.",
+   "session": "bd68f9f225"
+  }
+ ]
+}

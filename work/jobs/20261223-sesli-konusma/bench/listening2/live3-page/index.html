@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>call</title><body>
+<script>
+const id = new URLSearchParams(location.search).get("agent");
+const el = document.createElement("fish-agent"); el.setAttribute("agent-id", id); document.body.append(el);
+const voice = new URLSearchParams(location.search).get("voice"); // a public session may choose the voice and nothing else
+document.addEventListener("fish-agent:call", (e) => { e.detail.options.overrides = { ...e.detail.options.overrides, voice: { voice_id: voice } }; });
+for (const n of ["connect", "disconnect", "error"]) document.addEventListener("fish-agent:" + n, (e) => window.__t && __t.log.push({ t: performance.now(), k: "widget " + n, d: JSON.stringify(e.detail) }));
+const btns = () => [...(el.shadowRoot?.querySelectorAll("button") || [])];
+const name = (b) => (b.getAttribute("aria-label") || "") + "|" + b.innerText.trim();
+window.__start = async () => {
+  const seen = []; for (let i = 0; i < 3; i++) {
+    const l = btns(); seen.push(l.map(name).join(" ; "));
+    const s = l.find((b) => /start|voice call|call now|^\|call/i.test(name(b)) && !/end/i.test(name(b))); if (s) { s.click(); seen.push("clicked " + name(s)); break; }
+    (l.find((b) => /open/i.test(name(b))) || l[0])?.click(); await new Promise((r) => setTimeout(r, 700));
+  } return seen.join(" >> ");
+};
+window.__end = () => { const b = btns().find((b) => /end/i.test(name(b)) && !/send/i.test(name(b))); b?.click(); return b ? name(b) : "no end button: " + btns().map(name).join(" ; "); };
+</script>
+<script src="https://unpkg.com/@fishaudio/agent-widget-embed" async onload="window.__widget=performance.getEntriesByType('resource').map(e=>e.name).filter(n=>/unpkg/.test(n)).join(' ')"></script>

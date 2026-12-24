@@ -1,0 +1,476 @@
+{
+ "table": {
+  "voxcpm2-cfg20-10": {
+   "chosen_over_live3": 0,
+   "heard": 4
+  },
+  "voxcpm2-style": {
+   "chosen_over_live3": 0,
+   "heard": 4
+  },
+  "higgs": {
+   "chosen_over_live3": 0,
+   "heard": 4
+  },
+  "firered-base": {
+   "chosen_over_live3": 0,
+   "heard": 4
+  },
+  "s2-pro": {
+   "chosen_over_live3": 0,
+   "heard": 3
+  },
+  "s2-pro-voice2": {
+   "chosen_over_live3": 0,
+   "heard": 3
+  },
+  "drama-3": {
+   "chosen_over_live3": 0,
+   "heard": 3
+  },
+  "higgs-voice2": {
+   "chosen_over_live3": 0,
+   "heard": 3
+  },
+  "drama-3-written": {
+   "chosen_over_live3": 0,
+   "heard": 3
+  }
+ },
+ "answers": [
+  {
+   "candidate": "voxcpm2-cfg20-10",
+   "order": [
+    "voxcpm2-cfg20-10",
+    "live3-female"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second voice has more natural breathing, varied intonation and conversational rhythm, while the first sounds flatter and more mechanical.",
+   "session": "1245952c30",
+   "tries": 1
+  },
+  {
+   "candidate": "voxcpm2-cfg20-10",
+   "order": [
+    "live3-female",
+    "voxcpm2-cfg20-10"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first voice has more natural pitch variation, audible breaths and conversational phrasing, while the second sounds flatter and more mechanical.",
+   "session": "a0ae5e5138",
+   "tries": 1
+  },
+  {
+   "candidate": "voxcpm2-cfg20-10",
+   "order": [
+    "voxcpm2-cfg20-10",
+    "live3-female"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second voice has more natural pitch variation, audible breaths, and a conversational rhythm that makes the first sound comparatively stiff and mechanical.",
+   "session": "4818e21bf2",
+   "tries": 1
+  },
+  {
+   "candidate": "voxcpm2-cfg20-10",
+   "order": [
+    "voxcpm2-cfg20-10",
+    "live3-female"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second voice has more natural pitch variation, audible breaths and conversational phrasing, while the first sounds flatter and more mechanical.",
+   "session": "e6fd8f9e88",
+   "tries": 1
+  },
+  {
+   "candidate": "voxcpm2-style",
+   "order": [
+    "live3-female",
+    "voxcpm2-style"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first voice has more natural breathing, conversational pitch changes and fluid phrasing, while the second sounds more rigid and rehearsed.",
+   "session": "b652bddae8",
+   "tries": 1
+  },
+  {
+   "candidate": "voxcpm2-style",
+   "order": [
+    "live3-female",
+    "voxcpm2-style"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first voice has more natural breathing, conversational pitch changes and smoother phrasing, while the second sounds stiff and exaggerated.",
+   "session": "3600fa1b5d",
+   "tries": 2
+  },
+  {
+   "candidate": "voxcpm2-style",
+   "order": [
+    "live3-female",
+    "voxcpm2-style"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first voice has more natural breathing, conversational rhythm and subtle changes in pitch, while the second sounds stiff and overly deliberate.",
+   "session": "02563eece9",
+   "tries": 1
+  },
+  {
+   "candidate": "voxcpm2-style",
+   "order": [
+    "voxcpm2-style",
+    "live3-female"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second voice has more natural inflection, subtle breaths, and a relaxed conversational rhythm, while the first sounds stiff and segmented.",
+   "session": "0accc93d4f",
+   "tries": 1
+  },
+  {
+   "candidate": "higgs",
+   "order": [
+    "live3-female",
+    "higgs"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first voice has more natural pitch changes, breathing and conversational rhythm, while the second sounds flatter and more scripted.",
+   "session": "f63720d282",
+   "tries": 1
+  },
+  {
+   "candidate": "higgs",
+   "order": [
+    "higgs",
+    "live3-female"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second voice has more natural pitch variation, breathing, and conversational rhythm, while the first sounds stiff and rehearsed.",
+   "session": "a5f5e43fbb",
+   "tries": 1
+  },
+  {
+   "candidate": "higgs",
+   "order": [
+    "higgs",
+    "live3-female"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second voice has more natural pitch variation, breathing, and conversational rhythm, while the first sounds flatter and more mechanical.",
+   "session": "8748131794",
+   "tries": 2
+  },
+  {
+   "candidate": "higgs",
+   "order": [
+    "live3-female",
+    "higgs"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first voice has more natural pitch variation, audible breaths and conversational phrasing, while the second sounds flatter and more mechanically paced.",
+   "session": "bca1a188e8",
+   "tries": 1
+  },
+  {
+   "candidate": "firered-base",
+   "order": [
+    "live3-female",
+    "firered-base"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first voice has more natural pitch variation, breathing and conversational rhythm, while the second sounds flatter and more mechanically paced.",
+   "session": "907ab71d57",
+   "tries": 2
+  },
+  {
+   "candidate": "firered-base",
+   "order": [
+    "firered-base",
+    "live3-female"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second voice has more natural pitch variation, breathing, and conversational rhythm, while the first sounds flatter and more mechanical.",
+   "session": "af917c0417",
+   "tries": 1
+  },
+  {
+   "candidate": "firered-base",
+   "order": [
+    "live3-female",
+    "firered-base"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first voice has more natural pitch variation, breathing, and conversational rhythm, while the second sounds flatter and more scripted.",
+   "session": "5da7d8d3e2",
+   "tries": 2
+  },
+  {
+   "candidate": "firered-base",
+   "order": [
+    "firered-base",
+    "live3-female"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second voice has more natural pitch variation, audible breaths, and a conversational rhythm, while the first sounds flatter and more mechanical.",
+   "session": "34074179ad",
+   "tries": 2
+  },
+  {
+   "candidate": "s2-pro",
+   "order": [
+    "live3-female",
+    "s2-pro"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first voice has more natural pitch variation, breathing, and conversational rhythm, while the second sounds flatter and more mechanical.",
+   "session": "6177364f20",
+   "tries": 1
+  },
+  {
+   "candidate": "s2-pro",
+   "order": [
+    "live3-female",
+    "s2-pro"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first voice has more natural pitch variation, breathing and conversational rhythm, while the second sounds flat and mechanically paced.",
+   "session": "6604d998fc",
+   "tries": 1
+  },
+  {
+   "candidate": "s2-pro",
+   "order": [
+    "s2-pro",
+    "live3-female"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second voice has more natural pitch variation, breathing, and conversational rhythm, while the first sounds flat and mechanically paced.",
+   "session": "7e78f30fae",
+   "tries": 1
+  },
+  {
+   "candidate": "s2-pro-voice2",
+   "order": [
+    "live3-female",
+    "s2-pro-voice2"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first voice has more natural pitch variation, breathing and conversational rhythm, while the second sounds overly measured and scripted.",
+   "session": "4047cce8be",
+   "tries": 1
+  },
+  {
+   "candidate": "s2-pro-voice2",
+   "order": [
+    "live3-female",
+    "s2-pro-voice2"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first voice has more natural pitch variation, breathing and conversational emphasis, while the second sounds flatter and more mechanically paced.",
+   "session": "091d12ab80",
+   "tries": 3
+  },
+  {
+   "candidate": "s2-pro-voice2",
+   "order": [
+    "live3-female",
+    "s2-pro-voice2"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first voice has more natural pitch variation, breathing and conversational rhythm, while the second sounds overly measured and monotonous.",
+   "session": "3846ea765f",
+   "tries": 1
+  },
+  {
+   "candidate": "higgs-voice2",
+   "order": [
+    "higgs-voice2",
+    "live3-female"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second voice has more natural pitch changes, breathing and conversational rhythm, while the first sounds slower and more mechanically paced.",
+   "session": "ee93e190c4",
+   "tries": 1
+  },
+  {
+   "candidate": "higgs-voice2",
+   "order": [
+    "live3-female",
+    "higgs-voice2"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first voice has more natural pitch variation, audible breaths and conversational phrasing, while the second sounds flatter and more mechanically paced.",
+   "session": "936fd45a54",
+   "tries": 1
+  },
+  {
+   "candidate": "higgs-voice2",
+   "order": [
+    "live3-female",
+    "higgs-voice2"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first voice has more natural pitch variation, audible breaths, and conversational pacing, while the second sounds more evenly paced and scripted.",
+   "session": "a7b8a00a6b",
+   "tries": 1
+  },
+  {
+   "candidate": "drama-3-written",
+   "order": [
+    "live3-female",
+    "drama-3-written"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first voice has more natural pitch variation, audible breaths and conversational phrasing, while the second sounds flatter and more mechanically paced.",
+   "session": "a535addb50",
+   "tries": 1
+  },
+  {
+   "candidate": "drama-3-written",
+   "order": [
+    "drama-3-written",
+    "live3-female"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second voice has more natural pitch variation, audible breaths and conversational phrasing, while the first sounds stiff and mechanically paced.",
+   "session": "15931bb82c",
+   "tries": 1
+  },
+  {
+   "candidate": "drama-3-written",
+   "order": [
+    "drama-3-written",
+    "live3-female"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second voice has more natural pitch variation, audible breaths, and a conversational rhythm, while the first sounds flatter and more mechanically paced.",
+   "session": "e053f34e7f",
+   "tries": 1
+  },
+  {
+   "candidate": "drama-3",
+   "order": [
+    "drama-3",
+    "live3-female"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second voice has more natural pitch variation, audible breaths, and a conversational rhythm that makes the responses feel spontaneous.",
+   "session": "a1513dddbf",
+   "tries": 1
+  },
+  {
+   "candidate": "drama-3",
+   "order": [
+    "drama-3",
+    "live3-female"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second voice has more natural pitch variation, audible breaths, and a conversational rhythm, while the first sounds stiff and evenly paced.",
+   "session": "c3928ef079",
+   "tries": 2
+  },
+  {
+   "candidate": "drama-3",
+   "order": [
+    "live3-female",
+    "drama-3"
+   ],
+   "chosen": "live3-female",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 3,
+   "why": "The first voice has more natural pitch variation, audible breaths, and a conversational rhythm, while the second sounds more evenly paced and rehearsed.",
+   "session": "713a12bfd8",
+   "tries": 1
+  }
+ ]
+}

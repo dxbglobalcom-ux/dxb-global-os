@@ -1,0 +1,3015 @@
+{
+ "clips/en/drama-3.wav": {
+  "seconds": 30.7,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Hmm. Let me check. Okay. So they're fine with the price. What they're not happy about is, um, the launch date.",
+   "laugh": "Well, they've already printed the flyers. Yeah, with the date on them. So it's the 9th of March or nothing.",
+   "close": "Right. I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en-line/drama-3.wav": {
+  "seconds": 30.7,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Hmm. Let me check. Okay. So they're fine with the price. What they're not happy about is, um, the launch date.",
+   "laugh": "Well, they've already printed the flyers. Yeah, with the date on them. So it's the 9th of March or nothing.",
+   "close": "Right. I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en/drama-3-remembering.wav": {
+  "seconds": 33.7,
+  "lufs": -20.0,
+  "peak_db": -2.2,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "let me check. Okay. So they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "well they've already printed the flyers yeah with the date on them so it's the 9th of march or nothing",
+   "close": "Right. I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en-line/drama-3-remembering.wav": {
+  "seconds": 33.7,
+  "lufs": -20.0,
+  "peak_db": -1.9,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "let me check. Okay. So they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "well they've already printed the flyers yeah with the date on them so it's the 9th of march or nothing",
+   "close": "Right. I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en/drama-3-soft.wav": {
+  "seconds": 32.1,
+  "lufs": -20.0,
+  "peak_db": -1.8,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Hmm, let me check. Okay, so they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "Well, they've already printed the flyers. Yeah, with the date on them. So it's the 9th of March or nothing.",
+   "close": "Right. I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en-line/drama-3-soft.wav": {
+  "seconds": 32.1,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Hmm, let me check. Okay, so they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "Well, they've already printed the flyers. Yeah, with the date on them. So it's the 9th of March or nothing.",
+   "close": "Right. I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en/drama-3-voice2.wav": {
+  "seconds": 33.9,
+  "lufs": -20.0,
+  "peak_db": -1.9,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Let me check. Okay, so they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "Well, they've already printed the flyers. Yeah, with the date on them. So it's the 9th of March or nothing.",
+   "close": "Right. I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en-line/drama-3-voice2.wav": {
+  "seconds": 33.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Let me check. Okay, so they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "Well, they've already printed the flyers. Yeah, with the date on them. So it's the 9th of March or nothing.",
+   "close": "Right. I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en/drama-3-written.wav": {
+  "seconds": 32.0,
+  "lufs": -20.0,
+  "peak_db": -2.1,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Hmm, let me check. Okay, so they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "Well, they've already printed the flyers. Yeah, with the date on them. So it's the 9th of March or nothing.",
+   "close": "Right. I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en-line/drama-3-written.wav": {
+  "seconds": 32.0,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Hmm, let me check. Okay, so they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "Well, they've already printed the flyers. Yeah, with the date on them. So it's the 9th of March or nothing.",
+   "close": "Right. I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en/firered-base.wav": {
+  "seconds": 25.8,
+  "lufs": -20.0,
+  "peak_db": -1.8,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Let me check. Okay. So they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "Well, they've already printed the flyers. Haha. Yeah, with the date on them. So it's the 9th of March or nothing.",
+   "close": "Right. I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en-line/firered-base.wav": {
+  "seconds": 25.8,
+  "lufs": -20.0,
+  "peak_db": -2.1,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Let me check. Okay. So they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "Well, they've already printed the flyers. Haha. Yeah, with the date on them. So it's the 9th of March or nothing.",
+   "close": "Right. I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en/firered-base-voice2.wav": {
+  "seconds": 26.7,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "let me check okay so they're fine with the price what they're not happy about is um the launch date",
+   "laugh": "Well, they've already printed the flyers. Haha. Yeah, with the date on them. So it's the 9th of March, or nothing.",
+   "close": "Right, I'll write it up and you can have a look before it goes out"
+  }
+ },
+ "clips/en-line/firered-base-voice2.wav": {
+  "seconds": 26.7,
+  "lufs": -20.0,
+  "peak_db": -1.4,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "let me check okay so they're fine with the price what they're not happy about is um the launch date",
+   "laugh": "Well, they've already printed the flyers. Haha. Yeah, with the date on them. So it's the 9th of March, or nothing.",
+   "close": "Right, I'll write it up and you can have a look before it goes out"
+  }
+ },
+ "clips/en/firered-instruct.wav": {
+  "seconds": 28.4,
+  "lufs": -20.0,
+  "peak_db": -3.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Nam-hyam.",
+   "hesitation": "Let me check. Okay, so they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "well they've already printed the flyers haha yeah with the date on them so it's the 9th of march or nothing",
+   "close": "right? I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en-line/firered-instruct.wav": {
+  "seconds": 28.4,
+  "lufs": -20.0,
+  "peak_db": -3.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Nam-hyam.",
+   "hesitation": "Let me check. Okay, so they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "well they've already printed the flyers haha yeah with the date on them so it's the 9th of march or nothing",
+   "close": "right? I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en/higgs.wav": {
+  "seconds": 29.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Let me check. Okay, so they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "Well, they've already printed the flyers, yeah, with the date on them, so it's the 9th of March or nothing.",
+   "close": "Right. I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en-line/higgs.wav": {
+  "seconds": 29.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Let me check. Okay, so they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "Well, they've already printed the flyers, yeah, with the date on them, so it's the 9th of March or nothing.",
+   "close": "Right. I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en/higgs-voice2.wav": {
+  "seconds": 30.3,
+  "lufs": -20.0,
+  "peak_db": -1.8,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Hmm, let me check. Okay, so they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "Well, they've already printed the flyers. Ha ha ha. Yeah, with the date on them. So it's the 9th of March, or nothing.",
+   "close": "Right. I'll write it up, and you can have a look before it goes out."
+  }
+ },
+ "clips/en-line/higgs-voice2.wav": {
+  "seconds": 30.3,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Hmm, let me check. Okay, so they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "Well, they've already printed the flyers. Ha ha ha. Yeah, with the date on them. So it's the 9th of March, or nothing.",
+   "close": "Right. I'll write it up, and you can have a look before it goes out."
+  }
+ },
+ "clips/en/higgs-written.wav": {
+  "seconds": 32.1,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Let me check. Okay, so they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "Well, uh, they've already printed the flyers. Haha. Uh, yeah, with the date on them. So it's the 9th of March or nothing.",
+   "close": "Right. I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en-line/higgs-written.wav": {
+  "seconds": 32.1,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Let me check. Okay, so they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "Well, uh, they've already printed the flyers. Haha. Uh, yeah, with the date on them. So it's the 9th of March or nothing.",
+   "close": "Right. I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en/s2-pro.wav": {
+  "seconds": 29.1,
+  "lufs": -20.0,
+  "peak_db": -2.2,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Let me check. Okay, so they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "Well, they've already printed the flyers. Yeah, with the date on them. So it's the 9th of March, or nothing.",
+   "close": "right? I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en-line/s2-pro.wav": {
+  "seconds": 29.1,
+  "lufs": -20.0,
+  "peak_db": -2.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Let me check. Okay, so they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "Well, they've already printed the flyers. Yeah, with the date on them. So it's the 9th of March, or nothing.",
+   "close": "right? I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en/s2-pro-voice2.wav": {
+  "seconds": 31.1,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Let me check okay, so they're fine with the price what they're not happy about is the launch date",
+   "laugh": "Well, they've already printed the flyers, yeah, with the date on them, so it's the 9th of March, or nothing.",
+   "close": "right. I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en-line/s2-pro-voice2.wav": {
+  "seconds": 31.1,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Let me check okay, so they're fine with the price what they're not happy about is the launch date",
+   "laugh": "Well, they've already printed the flyers, yeah, with the date on them, so it's the 9th of March, or nothing.",
+   "close": "right. I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en/s2-pro-written.wav": {
+  "seconds": 30.5,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Let me check. Okay, so they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "Well, they've already printed the flyers. Haha, yeah, with the date on them. So it's the 9th of March or nothing.",
+   "close": "right? I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en-line/s2-pro-written.wav": {
+  "seconds": 30.5,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Let me check. Okay, so they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "Well, they've already printed the flyers. Haha, yeah, with the date on them. So it's the 9th of March or nothing.",
+   "close": "right? I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en/voxcpm2-cfg15-10.wav": {
+  "seconds": 29.4,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Let me check. Okay. So they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "well they've already printed the flyers yeah with the date on them so it's the 9th of March or nothing",
+   "close": "right? I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en-line/voxcpm2-cfg15-10.wav": {
+  "seconds": 29.4,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Let me check. Okay. So they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "well they've already printed the flyers yeah with the date on them so it's the 9th of March or nothing",
+   "close": "right? I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en/voxcpm2-cfg15-16.wav": {
+  "seconds": 28.8,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Let me check. Okay. So they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "well they've already printed the flyers yeah with the date on them so it's the 9th of March or nothing",
+   "close": "right? I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en-line/voxcpm2-cfg15-16.wav": {
+  "seconds": 28.8,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Let me check. Okay. So they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "well they've already printed the flyers yeah with the date on them so it's the 9th of March or nothing",
+   "close": "right? I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en/voxcpm2-cfg20-10.wav": {
+  "seconds": 26.7,
+  "lufs": -20.0,
+  "peak_db": -2.2,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Hmm. Let me check. Okay. So they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "well they've already printed the flyers yeah with the date on them so it's the 9th of March or nothing",
+   "close": "Right, I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en-line/voxcpm2-cfg20-10.wav": {
+  "seconds": 26.7,
+  "lufs": -20.0,
+  "peak_db": -2.0,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Hmm. Let me check. Okay. So they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "well they've already printed the flyers yeah with the date on them so it's the 9th of March or nothing",
+   "close": "Right, I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en/voxcpm2-cfg20-16.wav": {
+  "seconds": 28.2,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Let me check. Okay. So they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "well they've already printed the flyers yeah with the date on them so it's the 9th of march or nothing",
+   "close": "right? I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en-line/voxcpm2-cfg20-16.wav": {
+  "seconds": 28.2,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Let me check. Okay. So they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "well they've already printed the flyers yeah with the date on them so it's the 9th of march or nothing",
+   "close": "right? I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en/voxcpm2-cfg20-16-voice2.wav": {
+  "seconds": 30.4,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "hmm let me check okay so they're fine with the price what they're not happy about is the launch date",
+   "laugh": "Well, they've already printed the flyers, yeah, with the date on them, so it's the 9th of March, or nothing.",
+   "close": "Right, I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en-line/voxcpm2-cfg20-16-voice2.wav": {
+  "seconds": 30.4,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "hmm let me check okay so they're fine with the price what they're not happy about is the launch date",
+   "laugh": "Well, they've already printed the flyers, yeah, with the date on them, so it's the 9th of March, or nothing.",
+   "close": "Right, I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en/voxcpm2-cfg20-16-written.wav": {
+  "seconds": 28.9,
+  "lufs": -20.0,
+  "peak_db": -1.7,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Let me check. Okay. So they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "Well, they've already printed the flyers. Ha ha. Yeah, with the date on them. So it's the 9th of March or nothing.",
+   "close": "right? I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en-line/voxcpm2-cfg20-16-written.wav": {
+  "seconds": 28.9,
+  "lufs": -20.0,
+  "peak_db": -1.8,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm.",
+   "hesitation": "Let me check. Okay. So they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "Well, they've already printed the flyers. Ha ha. Yeah, with the date on them. So it's the 9th of March or nothing.",
+   "close": "right? I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en/voxcpm2-style.wav": {
+  "seconds": 28.7,
+  "lufs": -20.0,
+  "peak_db": -1.9,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-mm.",
+   "hesitation": "Hmm. Let me check. Okay. So they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "Well, they've already printed the flyers, yeah, with the date on them, so it's the 9th of March or nothing.",
+   "close": "Right, I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/en-line/voxcpm2-style.wav": {
+  "seconds": 28.7,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-mm.",
+   "hesitation": "Hmm. Let me check. Okay. So they're fine with the price. What they're not happy about is the launch date.",
+   "laugh": "Well, they've already printed the flyers, yeah, with the date on them, so it's the 9th of March or nothing.",
+   "close": "Right, I'll write it up and you can have a look before it goes out."
+  }
+ },
+ "clips/de/drama-3.wav": {
+  "seconds": 32.6,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also der Preis passt denen. Die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar. Ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de-line/drama-3.wav": {
+  "seconds": 32.6,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also der Preis passt denen. Die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar. Ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de/drama-3-remembering.wav": {
+  "seconds": 33.7,
+  "lufs": -20.0,
+  "peak_db": -1.4,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also der Preis passt denen. Die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar. Ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de-line/drama-3-remembering.wav": {
+  "seconds": 33.7,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also der Preis passt denen. Die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar. Ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de/drama-3-soft.wav": {
+  "seconds": 33.1,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also der Preis passt denen. Die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar. Ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de-line/drama-3-soft.wav": {
+  "seconds": 33.1,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also der Preis passt denen. Die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar. Ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de/drama-3-voice2.wav": {
+  "seconds": 37.7,
+  "lufs": -20.0,
+  "peak_db": -3.1,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schaue mal. Ja, heute früh. Also der Preis passt denen. Die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar. Ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de-line/drama-3-voice2.wav": {
+  "seconds": 37.7,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schaue mal. Ja, heute früh. Also der Preis passt denen. Die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar. Ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de/drama-3-written.wav": {
+  "seconds": 32.7,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also der Preis passt denen. Die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar. Ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de-line/drama-3-written.wav": {
+  "seconds": 32.7,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also der Preis passt denen. Die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar. Ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de/firered-base.wav": {
+  "seconds": 31.5,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [
+   "a1: 1.26 s of sound after the last word"
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also der Preis passt denen, die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, haha, schön wird's nicht, aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar, ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de-line/firered-base.wav": {
+  "seconds": 31.5,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [
+   "a1: 1.26 s of sound after the last word"
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also der Preis passt denen, die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, haha, schön wird's nicht, aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar, ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de/firered-base-voice2.wav": {
+  "seconds": 42.1,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [
+   "a1: 0.75 s of sound after the last word",
+   "a2: hole of 0.81 s",
+   "a3: hole of 0.82 s"
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "sagen.",
+   "hesitation": "sagen, Moment, ich schaue mal, ja, heute früh. Also der Preis passt denen. Die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "sagen, naja, haha, schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "sagen. Alles klar. Ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de-line/firered-base-voice2.wav": {
+  "seconds": 42.1,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [
+   "a1: 0.75 s of sound after the last word",
+   "a2: hole of 0.81 s",
+   "a3: hole of 0.82 s"
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "sagen.",
+   "hesitation": "sagen, Moment, ich schaue mal, ja, heute früh. Also der Preis passt denen. Die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "sagen, naja, haha, schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "sagen. Alles klar. Ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de/firered-instruct.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [
+   "a2: words 0.653: Schau mal, da runden früh tausende Bricks passen hin, die wollen nur M254 fertig sein.",
+   "a3: words 0.839: Aber wenn die Texte bis Mittwochs da sind, dann kriegen wir das hin.",
+   "a4: words 0.861: Alles klar? Ich schreibe es kurz zusammen und zeige es Ihnen, bevor ich es bemerke."
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "Untertitelung des ZDF, 2020",
+   "hesitation": "Schau mal, da runden früh tausende Bricks passen hin, die wollen nur M254 fertig sein.",
+   "laugh": "Aber wenn die Texte bis Mittwochs da sind, dann kriegen wir das hin.",
+   "close": "Alles klar? Ich schreibe es kurz zusammen und zeige es Ihnen, bevor ich es bemerke."
+  }
+ },
+ "clips/de-line/firered-instruct.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [
+   "a2: words 0.653: Schau mal, da runden früh tausende Bricks passen hin, die wollen nur M254 fertig sein.",
+   "a3: words 0.839: Aber wenn die Texte bis Mittwochs da sind, dann kriegen wir das hin.",
+   "a4: words 0.861: Alles klar? Ich schreibe es kurz zusammen und zeige es Ihnen, bevor ich es bemerke."
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "Untertitelung des ZDF, 2020",
+   "hesitation": "Schau mal, da runden früh tausende Bricks passen hin, die wollen nur M254 fertig sein.",
+   "laugh": "Aber wenn die Texte bis Mittwochs da sind, dann kriegen wir das hin.",
+   "close": "Alles klar? Ich schreibe es kurz zusammen und zeige es Ihnen, bevor ich es bemerke."
+  }
+ },
+ "clips/de/higgs.wav": {
+  "seconds": 33.8,
+  "lufs": -20.0,
+  "peak_db": -1.1,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal, ja, heute früh, also der Preis passt denen, die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja. Haha, schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar. Ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de-line/higgs.wav": {
+  "seconds": 33.8,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal, ja, heute früh, also der Preis passt denen, die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja. Haha, schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar. Ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de/higgs-voice2.wav": {
+  "seconds": 36.3,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also, der Preis passt denen. Die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird's nicht, aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar, ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de-line/higgs-voice2.wav": {
+  "seconds": 36.3,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also, der Preis passt denen. Die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird's nicht, aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar, ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de/higgs-written.wav": {
+  "seconds": 32.6,
+  "lufs": -20.0,
+  "peak_db": -1.1,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal, ja, heute früh, also der Preis passt denen, die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar. Ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de-line/higgs-written.wav": {
+  "seconds": 32.6,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal, ja, heute früh, also der Preis passt denen, die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar. Ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de/s2-pro.wav": {
+  "seconds": 33.3,
+  "lufs": -20.0,
+  "peak_db": -1.2,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Hm, Moment, ich schau mal. Ja, heute früh. Also, der Preis passt denen. Die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar. Ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de-line/s2-pro.wav": {
+  "seconds": 33.3,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Hm, Moment, ich schau mal. Ja, heute früh. Also, der Preis passt denen. Die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar. Ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de/s2-pro-voice2.wav": {
+  "seconds": 38.1,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [
+   "a3: hole of 1.01 s"
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also, der Preis passt denen. Die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird's nicht, aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar, ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de-line/s2-pro-voice2.wav": {
+  "seconds": 38.1,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [
+   "a3: hole of 1.01 s"
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also, der Preis passt denen. Die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird's nicht, aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar, ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de/s2-pro-written.wav": {
+  "seconds": 34.7,
+  "lufs": -20.0,
+  "peak_db": -1.2,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Hm, Moment, ich schau mal. Ja, heute früh. Also, der Preis passt denen. Die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar. Ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de-line/s2-pro-written.wav": {
+  "seconds": 34.7,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Hm, Moment, ich schau mal. Ja, heute früh. Also, der Preis passt denen. Die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar. Ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de/voxcpm2-cfg15-10.wav": {
+  "seconds": 31.1,
+  "lufs": -20.0,
+  "peak_db": -1.3,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also, der Preis passt denen, die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird es nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar. Ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de-line/voxcpm2-cfg15-10.wav": {
+  "seconds": 31.1,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also, der Preis passt denen, die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird es nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar. Ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de/voxcpm2-cfg15-16.wav": {
+  "seconds": 31.0,
+  "lufs": -20.0,
+  "peak_db": -1.1,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also der Preis passt denen, die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar, ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de-line/voxcpm2-cfg15-16.wav": {
+  "seconds": 31.0,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also der Preis passt denen, die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird's nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar, ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de/voxcpm2-cfg20-10.wav": {
+  "seconds": 32.0,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also der Preis passt denen, die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Na ja, schön wird es nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar, ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de-line/voxcpm2-cfg20-10.wav": {
+  "seconds": 32.0,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also der Preis passt denen, die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Na ja, schön wird es nicht. Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar, ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de/voxcpm2-cfg20-16.wav": {
+  "seconds": 30.6,
+  "lufs": -20.0,
+  "peak_db": -1.4,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also der Preis passt denen, die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Na ja, schön wird es nicht, aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar, ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de-line/voxcpm2-cfg20-16.wav": {
+  "seconds": 30.6,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also der Preis passt denen, die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Na ja, schön wird es nicht, aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar, ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de/voxcpm2-cfg20-16-voice2.wav": {
+  "seconds": 36.3,
+  "lufs": -20.0,
+  "peak_db": -2.1,
+  "problems": [
+   "a1: 1.16 s of sound after the last word"
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "sagen.",
+   "hesitation": "sagen, Moment, ich schaue mal, ja, heute früh. Also der Preis passt denen, die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "sagen, naja, schön wird's nicht, aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "sagen, alles klar, ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de-line/voxcpm2-cfg20-16-voice2.wav": {
+  "seconds": 36.3,
+  "lufs": -20.0,
+  "peak_db": -1.7,
+  "problems": [
+   "a1: 1.16 s of sound after the last word"
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "sagen.",
+   "hesitation": "sagen, Moment, ich schaue mal, ja, heute früh. Also der Preis passt denen, die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "sagen, naja, schön wird's nicht, aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "sagen, alles klar, ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de/voxcpm2-cfg20-16-written.wav": {
+  "seconds": 30.7,
+  "lufs": -20.0,
+  "peak_db": -1.4,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also der Preis passt denen, die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, haha, schön wird's nicht, aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar, ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de-line/voxcpm2-cfg20-16-written.wav": {
+  "seconds": 30.7,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also der Preis passt denen, die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, haha, schön wird's nicht, aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar, ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de/voxcpm2-style.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.4,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also, der Preis passt denen. Die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird es nicht, aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar, ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/de-line/voxcpm2-style.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm.",
+   "hesitation": "Moment, ich schau mal. Ja, heute früh. Also, der Preis passt denen. Die wollen nur zwei Wochen früher fertig sein.",
+   "laugh": "Naja, schön wird es nicht, aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin.",
+   "close": "Alles klar, ich schreibe es kurz zusammen und zeige es Ihnen, bevor es rausgeht."
+  }
+ },
+ "clips/tr/drama-3.wav": {
+  "seconds": 28.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hmm, bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de şey, teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım. Önce size göstereyim."
+  }
+ },
+ "clips/tr-line/drama-3.wav": {
+  "seconds": 28.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hmm, bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de şey, teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım. Önce size göstereyim."
+  }
+ },
+ "clips/tr/drama-3-free.wav": {
+  "seconds": 26.0,
+  "lufs": -20.0,
+  "peak_db": -2.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "hı hı",
+   "hesitation": "Bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de, şey, teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki, yazayım. Önce size göstereyim."
+  }
+ },
+ "clips/tr-line/drama-3-free.wav": {
+  "seconds": 26.0,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "hı hı",
+   "hesitation": "Bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de, şey, teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki, yazayım. Önce size göstereyim."
+  }
+ },
+ "clips/tr/drama-3-remembering.wav": {
+  "seconds": 28.8,
+  "lufs": -20.0,
+  "peak_db": -2.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hmm bir bakayım. Evet dün akşam yazmış. Fiyatı değil de şey teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr-line/drama-3-remembering.wav": {
+  "seconds": 28.8,
+  "lufs": -20.0,
+  "peak_db": -2.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hmm bir bakayım. Evet dün akşam yazmış. Fiyatı değil de şey teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr/drama-3-soft.wav": {
+  "seconds": 29.4,
+  "lufs": -20.0,
+  "peak_db": -1.7,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hmm, bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de şey, teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım. Önce size göstereyim."
+  }
+ },
+ "clips/tr-line/drama-3-soft.wav": {
+  "seconds": 29.4,
+  "lufs": -20.0,
+  "peak_db": -2.4,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hmm, bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de şey, teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım. Önce size göstereyim."
+  }
+ },
+ "clips/tr/drama-3-voice2.wav": {
+  "seconds": 25.9,
+  "lufs": -20.0,
+  "peak_db": -1.9,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hmm, bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de, şey, teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki, yazayım. Önce size göstereyim."
+  }
+ },
+ "clips/tr-line/drama-3-voice2.wav": {
+  "seconds": 25.9,
+  "lufs": -20.0,
+  "peak_db": -2.1,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hmm, bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de, şey, teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki, yazayım. Önce size göstereyim."
+  }
+ },
+ "clips/tr/drama-3-written.wav": {
+  "seconds": 29.1,
+  "lufs": -20.0,
+  "peak_db": -1.9,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hmm, bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de şey, teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım. Önce size göstereyim."
+  }
+ },
+ "clips/tr-line/drama-3-written.wav": {
+  "seconds": 29.1,
+  "lufs": -20.0,
+  "peak_db": -2.4,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hmm, bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de şey, teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım. Önce size göstereyim."
+  }
+ },
+ "clips/tr/firered-base.wav": {
+  "seconds": 26.3,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hı hı bir bakayım. Evet dün akşam yazmış fiyatı değil de şey teslim tarihini soruyor ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım. Önce size göstereyim."
+  }
+ },
+ "clips/tr-line/firered-base.wav": {
+  "seconds": 26.3,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hı hı bir bakayım. Evet dün akşam yazmış fiyatı değil de şey teslim tarihini soruyor ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım. Önce size göstereyim."
+  }
+ },
+ "clips/tr/firered-base-free.wav": {
+  "seconds": 21.5,
+  "lufs": -20.0,
+  "peak_db": -2.2,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Ho ho.",
+   "hesitation": "Hmm bir bakayım. Evet dün akşam yazmış. Fiyatı değil de şey teslim tarihini soruyor ayın 15'ini yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yansızlar bu hafta bitmeli.",
+   "close": "Peki, yazayım. Önce size gösterim."
+  }
+ },
+ "clips/tr-line/firered-base-free.wav": {
+  "seconds": 21.5,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Ho ho.",
+   "hesitation": "Hmm bir bakayım. Evet dün akşam yazmış. Fiyatı değil de şey teslim tarihini soruyor ayın 15'ini yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yansızlar bu hafta bitmeli.",
+   "close": "Peki, yazayım. Önce size gösterim."
+  }
+ },
+ "clips/tr/firered-base-voice2.wav": {
+  "seconds": 23.9,
+  "lufs": -20.0,
+  "peak_db": -1.4,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hmm bir bakayım. Evet dün akşam yazmış. Fiyatı değil de şey teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr-line/firered-base-voice2.wav": {
+  "seconds": 23.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hmm bir bakayım. Evet dün akşam yazmış. Fiyatı değil de şey teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr/firered-instruct.wav": {
+  "seconds": 24.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [
+   "a2: words 0.697: KM1 bakalım. Evet, dün o yasın FETS Debuff'in teslim tarihi ne soruyor? Ayın 1'in yeterli mi midir?",
+   "a3: words 0.637: Balar bitmiyor ama yeter ki yalasını bu hafta bitmeyelim.",
+   "a4: words 0.644: Peki, yazı etmemizi istedim."
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "KM1 bakalım. Evet, dün o yasın FETS Debuff'in teslim tarihi ne soruyor? Ayın 1'in yeterli mi midir?",
+   "laugh": "Balar bitmiyor ama yeter ki yalasını bu hafta bitmeyelim.",
+   "close": "Peki, yazı etmemizi istedim."
+  }
+ },
+ "clips/tr-line/firered-instruct.wav": {
+  "seconds": 24.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [
+   "a2: words 0.697: KM1 bakalım. Evet, dün o yasın FETS Debuff'in teslim tarihi ne soruyor? Ayın 1'in yeterli mi midir?",
+   "a3: words 0.637: Balar bitmiyor ama yeter ki yalasını bu hafta bitmeyelim.",
+   "a4: words 0.644: Peki, yazı etmemizi istedim."
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "KM1 bakalım. Evet, dün o yasın FETS Debuff'in teslim tarihi ne soruyor? Ayın 1'in yeterli mi midir?",
+   "laugh": "Balar bitmiyor ama yeter ki yalasını bu hafta bitmeyelim.",
+   "close": "Peki, yazı etmemizi istedim."
+  }
+ },
+ "clips/tr/higgs.wav": {
+  "seconds": 28.1,
+  "lufs": -20.0,
+  "peak_db": -2.8,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de, şey, teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr-line/higgs.wav": {
+  "seconds": 28.1,
+  "lufs": -20.0,
+  "peak_db": -3.0,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de, şey, teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr/higgs-free.wav": {
+  "seconds": 25.5,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Bir bakayım. Evet dün akşam yazmış. Fiyatı değil de şey teslim tarihini soruyor ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr-line/higgs-free.wav": {
+  "seconds": 25.5,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Bir bakayım. Evet dün akşam yazmış. Fiyatı değil de şey teslim tarihini soruyor ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr/higgs-voice2.wav": {
+  "seconds": 25.9,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hmm, bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de, şey, teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Haha, yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr-line/higgs-voice2.wav": {
+  "seconds": 25.9,
+  "lufs": -20.0,
+  "peak_db": -1.8,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hmm, bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de, şey, teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Haha, yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr/higgs-written.wav": {
+  "seconds": 27.6,
+  "lufs": -20.0,
+  "peak_db": -1.4,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de, şey, teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Hehe. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr-line/higgs-written.wav": {
+  "seconds": 27.6,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de, şey, teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Hehe. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr/s2-pro.wav": {
+  "seconds": 27.9,
+  "lufs": -20.0,
+  "peak_db": -1.4,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Bir bakayım. Evet dün akşam yazmış. Fiyatı değil de şey teslim tarihini soruyor ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr-line/s2-pro.wav": {
+  "seconds": 27.9,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Bir bakayım. Evet dün akşam yazmış. Fiyatı değil de şey teslim tarihini soruyor ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr/s2-pro-free.wav": {
+  "seconds": 26.0,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hmm, bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de, şey, teslim tarihini soruyor, ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki, yazayım, önce size göstereyim."
+  }
+ },
+ "clips/tr-line/s2-pro-free.wav": {
+  "seconds": 26.0,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hmm, bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de, şey, teslim tarihini soruyor, ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki, yazayım, önce size göstereyim."
+  }
+ },
+ "clips/tr/s2-pro-voice2.wav": {
+  "seconds": 23.7,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hmm bir bakayım. Evet dün akşam yazmış. Fiyatı değil de şey teslim tarihini soruyor ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr-line/s2-pro-voice2.wav": {
+  "seconds": 23.7,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hmm bir bakayım. Evet dün akşam yazmış. Fiyatı değil de şey teslim tarihini soruyor ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr/s2-pro-written.wav": {
+  "seconds": 27.4,
+  "lufs": -20.0,
+  "peak_db": -2.3,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Bir bakayım. Evet dün akşam yazmış. Fiyatı değil de şey teslim tarihini soruyor ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Hehe. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr-line/s2-pro-written.wav": {
+  "seconds": 27.4,
+  "lufs": -20.0,
+  "peak_db": -2.4,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Bir bakayım. Evet dün akşam yazmış. Fiyatı değil de şey teslim tarihini soruyor ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Hehe. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr/voxcpm2-cfg15-10.wav": {
+  "seconds": 28.1,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Bir bakayım. Evet dün akşam yazmış. Fiyatı değil de şeyh teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr-line/voxcpm2-cfg15-10.wav": {
+  "seconds": 28.1,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Bir bakayım. Evet dün akşam yazmış. Fiyatı değil de şeyh teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr/voxcpm2-cfg15-16.wav": {
+  "seconds": 29.9,
+  "lufs": -20.0,
+  "peak_db": -1.4,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hmm, bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de, şey, teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım, önce size göstereyim."
+  }
+ },
+ "clips/tr-line/voxcpm2-cfg15-16.wav": {
+  "seconds": 29.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hmm, bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de, şey, teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım, önce size göstereyim."
+  }
+ },
+ "clips/tr/voxcpm2-cfg20-10.wav": {
+  "seconds": 28.7,
+  "lufs": -20.0,
+  "peak_db": -1.4,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Bir bakayım. Evet dün akşam yazmış. Fiyatı değil de şey teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Ha ha ha ha ha ha ha. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım. Önce size göstereyim."
+  }
+ },
+ "clips/tr-line/voxcpm2-cfg20-10.wav": {
+  "seconds": 28.7,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Bir bakayım. Evet dün akşam yazmış. Fiyatı değil de şey teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Ha ha ha ha ha ha ha. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım. Önce size göstereyim."
+  }
+ },
+ "clips/tr/voxcpm2-cfg20-16.wav": {
+  "seconds": 27.4,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Bir bakayım. Evet dün akşam yazmış. Fiyatı değil de şey teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr-line/voxcpm2-cfg20-16.wav": {
+  "seconds": 27.4,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Bir bakayım. Evet dün akşam yazmış. Fiyatı değil de şey teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr/voxcpm2-cfg20-16-voice2.wav": {
+  "seconds": 24.1,
+  "lufs": -20.0,
+  "peak_db": -1.4,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hmm bir bakayım. Evet dün akşam yazmış. Fiyatı değil de. Şey teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Heh yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki. Yazayım. Önce size göstereyim."
+  }
+ },
+ "clips/tr-line/voxcpm2-cfg20-16-voice2.wav": {
+  "seconds": 24.1,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Hmm bir bakayım. Evet dün akşam yazmış. Fiyatı değil de. Şey teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Heh yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki. Yazayım. Önce size göstereyim."
+  }
+ },
+ "clips/tr/voxcpm2-cfg20-16-written.wav": {
+  "seconds": 27.5,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Bir bakayım. Evet dün akşam yazmış. Fiyatı değil de şey teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Hehe. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr-line/voxcpm2-cfg20-16-written.wav": {
+  "seconds": 27.5,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı.",
+   "hesitation": "Bir bakayım. Evet dün akşam yazmış. Fiyatı değil de şey teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Hehe. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr/voxcpm2-style.wav": {
+  "seconds": 24.0,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "He he he he he.",
+   "hesitation": "Bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/tr-line/voxcpm2-style.wav": {
+  "seconds": 24.0,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "He he he he he.",
+   "hesitation": "Bir bakayım. Evet, dün akşam yazmış. Fiyatı değil de teslim tarihini soruyor. Ayın 15'ine yetişir mi diye.",
+   "laugh": "Valla sıkışık ama yetişir. Yalnız tasarım bu hafta bitmeli.",
+   "close": "Peki yazayım önce size göstereyim."
+  }
+ },
+ "clips/ar/drama-3.wav": {
+  "seconds": 35.4,
+  "lufs": -20.0,
+  "peak_db": -2.9,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه ها",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar-line/drama-3.wav": {
+  "seconds": 35.4,
+  "lufs": -20.0,
+  "peak_db": -2.9,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه ها",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar/drama-3-free.wav": {
+  "seconds": 33.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "أها",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar-line/drama-3-free.wav": {
+  "seconds": 33.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "أها",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar/drama-3-remembering.wav": {
+  "seconds": 36.5,
+  "lufs": -20.0,
+  "peak_db": -1.9,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه ها",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar-line/drama-3-remembering.wav": {
+  "seconds": 36.5,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه ها",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar/drama-3-soft.wav": {
+  "seconds": 36.7,
+  "lufs": -20.0,
+  "peak_db": -3.1,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه ها",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar-line/drama-3-soft.wav": {
+  "seconds": 36.7,
+  "lufs": -20.0,
+  "peak_db": -3.0,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه ها",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar/drama-3-voice2.wav": {
+  "seconds": 34.0,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "آه",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب، سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها."
+  }
+ },
+ "clips/ar-line/drama-3-voice2.wav": {
+  "seconds": 34.0,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "آه",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب، سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها."
+  }
+ },
+ "clips/ar/drama-3-written.wav": {
+  "seconds": 36.1,
+  "lufs": -20.0,
+  "peak_db": -2.4,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه ها",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar-line/drama-3-written.wav": {
+  "seconds": 36.1,
+  "lufs": -20.0,
+  "peak_db": -2.4,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه ها",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar/firered-base.wav": {
+  "seconds": 35.8,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "أه",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar-line/firered-base.wav": {
+  "seconds": 35.8,
+  "lufs": -20.0,
+  "peak_db": -1.7,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "أه",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar/firered-base-free.wav": {
+  "seconds": 28.4,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [
+   "a2: words 0.456: لح كن واسم بيرت سيبزين فورمنا أ فوروار مينتس فوات ياني تانو ردتو ماتزلين",
+   "a3: words 0.391: والله أن وقستيك وانت وانا ذاكري مسجد أفرمير منيرو ذات لكتور فرنكتي",
+   "a4: words 0.404: إكتب أكتب رسول ديناو وإجراء بقراءة ردينة"
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه ها",
+   "hesitation": "لح كن واسم بيرت سيبزين فورمنا أ فوروار مينتس فوات ياني تانو ردتو ماتزلين",
+   "laugh": "والله أن وقستيك وانت وانا ذاكري مسجد أفرمير منيرو ذات لكتور فرنكتي",
+   "close": "إكتب أكتب رسول ديناو وإجراء بقراءة ردينة"
+  }
+ },
+ "clips/ar-line/firered-base-free.wav": {
+  "seconds": 28.4,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [
+   "a2: words 0.456: لح كن واسم بيرت سيبزين فورمنا أ فوروار مينتس فوات ياني تانو ردتو ماتزلين",
+   "a3: words 0.391: والله أن وقستيك وانت وانا ذاكري مسجد أفرمير منيرو ذات لكتور فرنكتي",
+   "a4: words 0.404: إكتب أكتب رسول ديناو وإجراء بقراءة ردينة"
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه ها",
+   "hesitation": "لح كن واسم بيرت سيبزين فورمنا أ فوروار مينتس فوات ياني تانو ردتو ماتزلين",
+   "laugh": "والله أن وقستيك وانت وانا ذاكري مسجد أفرمير منيرو ذات لكتور فرنكتي",
+   "close": "إكتب أكتب رسول ديناو وإجراء بقراءة ردينة"
+  }
+ },
+ "clips/ar/firered-base-voice2.wav": {
+  "seconds": 31.6,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه",
+   "hesitation": "محظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar-line/firered-base-voice2.wav": {
+  "seconds": 31.6,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه",
+   "hesitation": "محظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar/firered-instruct.wav": {
+  "seconds": 66.3,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [
+   "a2: words 0.188: جاري وعيسى اللي قدر",
+   "a3: words 0.137: دردت الطريق",
+   "a4: words 0.174: أنت ينتهي كنت تتتقني"
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "أنت لبتك زارك الإنسان نريد تتكتة أنا رأيت تتتتتتتتت أنا رأيت تتتتتتتتت أنا رأيت تتتتتتتتت اشتركوا في القناة اشتركوا في القناة",
+   "hesitation": "جاري وعيسى اللي قدر",
+   "laugh": "دردت الطريق",
+   "close": "أنت ينتهي كنت تتتقني"
+  }
+ },
+ "clips/ar-line/firered-instruct.wav": {
+  "seconds": 66.3,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [
+   "a2: words 0.188: جاري وعيسى اللي قدر",
+   "a3: words 0.137: دردت الطريق",
+   "a4: words 0.174: أنت ينتهي كنت تتتقني"
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "أنت لبتك زارك الإنسان نريد تتكتة أنا رأيت تتتتتتتتت أنا رأيت تتتتتتتتت أنا رأيت تتتتتتتتت اشتركوا في القناة اشتركوا في القناة",
+   "hesitation": "جاري وعيسى اللي قدر",
+   "laugh": "دردت الطريق",
+   "close": "أنت ينتهي كنت تتتقني"
+  }
+ },
+ "clips/ar/higgs.wav": {
+  "seconds": 35.6,
+  "lufs": -20.0,
+  "peak_db": -2.2,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar-line/higgs.wav": {
+  "seconds": 35.6,
+  "lufs": -20.0,
+  "peak_db": -2.1,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar/higgs-free.wav": {
+  "seconds": 32.5,
+  "lufs": -20.0,
+  "peak_db": -1.7,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "آه",
+   "hesitation": "ممم لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نكتر بسط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar-line/higgs-free.wav": {
+  "seconds": 32.5,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "آه",
+   "hesitation": "ممم لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نكتر بسط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar/higgs-voice2.wav": {
+  "seconds": 33.8,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "آه",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar-line/higgs-voice2.wav": {
+  "seconds": 33.8,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "آه",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar/higgs-written.wav": {
+  "seconds": 35.0,
+  "lufs": -20.0,
+  "peak_db": -2.3,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق ههه لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar-line/higgs-written.wav": {
+  "seconds": 35.0,
+  "lufs": -20.0,
+  "peak_db": -2.1,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق ههه لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar/s2-pro.wav": {
+  "seconds": 35.6,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "آه",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar-line/s2-pro.wav": {
+  "seconds": 35.6,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "آه",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar/s2-pro-free.wav": {
+  "seconds": 33.1,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "آه",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar-line/s2-pro-free.wav": {
+  "seconds": 33.1,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "آه",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar/s2-pro-voice2.wav": {
+  "seconds": 35.3,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar-line/s2-pro-voice2.wav": {
+  "seconds": 35.3,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar/s2-pro-written.wav": {
+  "seconds": 35.2,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "آه",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar-line/s2-pro-written.wav": {
+  "seconds": 35.2,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "آه",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar/voxcpm2-cfg15-10.wav": {
+  "seconds": 36.0,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه",
+   "hesitation": "ام لحظة نعم كتبوا لنا صباح اليوم السعر المناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar-line/voxcpm2-cfg15-10.wav": {
+  "seconds": 36.0,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه",
+   "hesitation": "ام لحظة نعم كتبوا لنا صباح اليوم السعر المناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar/voxcpm2-cfg15-16.wav": {
+  "seconds": 36.2,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه",
+   "hesitation": "أمام لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar-line/voxcpm2-cfg15-16.wav": {
+  "seconds": 36.2,
+  "lufs": -20.0,
+  "peak_db": -1.8,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه",
+   "hesitation": "أمام لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar/voxcpm2-cfg20-10.wav": {
+  "seconds": 35.1,
+  "lufs": -20.0,
+  "peak_db": -2.2,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه",
+   "hesitation": "أم لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar-line/voxcpm2-cfg20-10.wav": {
+  "seconds": 35.1,
+  "lufs": -20.0,
+  "peak_db": -1.8,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه",
+   "hesitation": "أم لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar/voxcpm2-cfg20-16.wav": {
+  "seconds": 35.0,
+  "lufs": -20.0,
+  "peak_db": -2.4,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه",
+   "hesitation": "أمام لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar-line/voxcpm2-cfg20-16.wav": {
+  "seconds": 35.0,
+  "lufs": -20.0,
+  "peak_db": -2.2,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه",
+   "hesitation": "أمام لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar/voxcpm2-cfg20-16-voice2.wav": {
+  "seconds": 31.2,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "آه",
+   "hesitation": "أممم لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "الله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar-line/voxcpm2-cfg20-16-voice2.wav": {
+  "seconds": 31.2,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "آه",
+   "hesitation": "أممم لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "الله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar/voxcpm2-cfg20-16-written.wav": {
+  "seconds": 36.1,
+  "lufs": -20.0,
+  "peak_db": -3.2,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه",
+   "hesitation": "أمام لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar-line/voxcpm2-cfg20-16-written.wav": {
+  "seconds": 36.1,
+  "lufs": -20.0,
+  "peak_db": -3.1,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه",
+   "hesitation": "أمام لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar/voxcpm2-style.wav": {
+  "seconds": 31.2,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/ar-line/voxcpm2-style.wav": {
+  "seconds": 31.2,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه",
+   "hesitation": "لحظة نعم كتبوا لنا صباح اليوم السعر مناسب لهم لكن يعني يسألون عن موعد التسليم",
+   "laugh": "والله الوقت ضيق لكن نستطيع فقط نحتاج الصور منهم قبل يوم الخميس",
+   "close": "طيب سأكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها"
+  }
+ },
+ "clips/swap-line/live3-female.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {}
+ },
+ "clips/swap/drama-3.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap-line/drama-3.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap/drama-3-soft.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap-line/drama-3-soft.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap/drama-3-voice2.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap-line/drama-3-voice2.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap/drama-3-written.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap-line/drama-3-written.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap/firered-base.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [
+   "a4: 0.71 s of sound after the last word"
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap-line/firered-base.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -2.0,
+  "problems": [
+   "a4: 0.71 s of sound after the last word"
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap/firered-base-voice2.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap-line/firered-base-voice2.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap/firered-instruct.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap-line/firered-instruct.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -2.1,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap/higgs.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap-line/higgs.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.7,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap/higgs-voice2.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap-line/higgs-voice2.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap/higgs-written.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap-line/higgs-written.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.7,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap/s2-pro.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap-line/s2-pro.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap/s2-pro-voice2.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap-line/s2-pro-voice2.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap/s2-pro-written.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap-line/s2-pro-written.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap/voxcpm2-cfg15-10.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap-line/voxcpm2-cfg15-10.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap/voxcpm2-cfg15-16.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap-line/voxcpm2-cfg15-16.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap/voxcpm2-cfg20-10.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.9,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap-line/voxcpm2-cfg20-10.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.9,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap/voxcpm2-cfg20-16.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap-line/voxcpm2-cfg20-16.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap/voxcpm2-cfg20-16-voice2.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -2.0,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap-line/voxcpm2-cfg20-16-voice2.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap/voxcpm2-cfg20-16-written.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap-line/voxcpm2-cfg20-16-written.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap/voxcpm2-style.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/swap-line/voxcpm2-style.wav": {
+  "seconds": 30.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Okay."
+  }
+ },
+ "clips/en-bank/drama-3.wav": {
+  "seconds": 34.0,
+  "lufs": -20.0,
+  "peak_db": -1.4,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm."
+  }
+ },
+ "clips/en-bank-line/drama-3.wav": {
+  "seconds": 34.0,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm."
+  }
+ },
+ "clips/en-bank/firered-base.wav": {
+  "seconds": 29.6,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm."
+  }
+ },
+ "clips/en-bank-line/firered-base.wav": {
+  "seconds": 29.6,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm."
+  }
+ },
+ "clips/en-bank/higgs.wav": {
+  "seconds": 28.8,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm."
+  }
+ },
+ "clips/en-bank-line/higgs.wav": {
+  "seconds": 28.8,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm."
+  }
+ },
+ "clips/en-bank/s2-pro.wav": {
+  "seconds": 31.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm."
+  }
+ },
+ "clips/en-bank-line/s2-pro.wav": {
+  "seconds": 31.9,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm."
+  }
+ },
+ "clips/en-bank/voxcpm2-cfg20-16.wav": {
+  "seconds": 28.3,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm."
+  }
+ },
+ "clips/en-bank-line/voxcpm2-cfg20-16.wav": {
+  "seconds": 28.3,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mm-hmm."
+  }
+ },
+ "clips/de-bank/drama-3.wav": {
+  "seconds": 34.7,
+  "lufs": -20.0,
+  "peak_db": -1.4,
+  "problems": [
+   "a3.1: words 0.889: Naja."
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm."
+  }
+ },
+ "clips/de-bank-line/drama-3.wav": {
+  "seconds": 34.7,
+  "lufs": -20.0,
+  "peak_db": -1.4,
+  "problems": [
+   "a3.1: words 0.889: Naja."
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm."
+  }
+ },
+ "clips/de-bank/firered-base.wav": {
+  "seconds": 33.4,
+  "lufs": -20.0,
+  "peak_db": -1.4,
+  "problems": [
+   "a1: 1.26 s of sound after the last word",
+   "a3.1: words 0.889: Naja..."
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm."
+  }
+ },
+ "clips/de-bank-line/firered-base.wav": {
+  "seconds": 33.4,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [
+   "a1: 1.26 s of sound after the last word",
+   "a3.1: words 0.889: Naja..."
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm."
+  }
+ },
+ "clips/de-bank/higgs.wav": {
+  "seconds": 34.3,
+  "lufs": -20.0,
+  "peak_db": -1.9,
+  "problems": [
+   "a3.1: words 0.889: Naja."
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm."
+  }
+ },
+ "clips/de-bank-line/higgs.wav": {
+  "seconds": 34.3,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [
+   "a3.1: words 0.889: Naja."
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm."
+  }
+ },
+ "clips/de-bank/s2-pro.wav": {
+  "seconds": 33.7,
+  "lufs": -20.0,
+  "peak_db": -0.9,
+  "problems": [
+   "a3.1: words 0.889: Naja."
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm."
+  }
+ },
+ "clips/de-bank-line/s2-pro.wav": {
+  "seconds": 33.7,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [
+   "a3.1: words 0.889: Naja."
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm."
+  }
+ },
+ "clips/de-bank/voxcpm2-cfg20-16.wav": {
+  "seconds": 31.1,
+  "lufs": -20.0,
+  "peak_db": -1.3,
+  "problems": [
+   "a3.1: words 0.889: Naja."
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm."
+  }
+ },
+ "clips/de-bank-line/voxcpm2-cfg20-16.wav": {
+  "seconds": 31.1,
+  "lufs": -20.0,
+  "peak_db": -1.4,
+  "problems": [
+   "a3.1: words 0.889: Naja."
+  ],
+  "written_where_a_sound_is_meant": {
+   "listening": "Mhm."
+  }
+ },
+ "clips/tr-bank/drama-3.wav": {
+  "seconds": 31.0,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı."
+  }
+ },
+ "clips/tr-bank-line/drama-3.wav": {
+  "seconds": 31.0,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı."
+  }
+ },
+ "clips/tr-bank/firered-base.wav": {
+  "seconds": 29.2,
+  "lufs": -20.0,
+  "peak_db": -3.4,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı."
+  }
+ },
+ "clips/tr-bank-line/firered-base.wav": {
+  "seconds": 29.2,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı."
+  }
+ },
+ "clips/tr-bank/higgs.wav": {
+  "seconds": 27.2,
+  "lufs": -20.0,
+  "peak_db": -2.1,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı."
+  }
+ },
+ "clips/tr-bank-line/higgs.wav": {
+  "seconds": 27.2,
+  "lufs": -20.0,
+  "peak_db": -1.8,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı."
+  }
+ },
+ "clips/tr-bank/s2-pro.wav": {
+  "seconds": 26.3,
+  "lufs": -20.0,
+  "peak_db": -1.6,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı."
+  }
+ },
+ "clips/tr-bank-line/s2-pro.wav": {
+  "seconds": 26.3,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı."
+  }
+ },
+ "clips/tr-bank/voxcpm2-cfg20-16.wav": {
+  "seconds": 27.6,
+  "lufs": -20.0,
+  "peak_db": -1.4,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı."
+  }
+ },
+ "clips/tr-bank-line/voxcpm2-cfg20-16.wav": {
+  "seconds": 27.6,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "Hı hı."
+  }
+ },
+ "clips/ar-bank/drama-3.wav": {
+  "seconds": 37.0,
+  "lufs": -20.0,
+  "peak_db": -2.9,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه ها"
+  }
+ },
+ "clips/ar-bank-line/drama-3.wav": {
+  "seconds": 37.0,
+  "lufs": -20.0,
+  "peak_db": -2.8,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه ها"
+  }
+ },
+ "clips/ar-bank/firered-base.wav": {
+  "seconds": 37.6,
+  "lufs": -20.0,
+  "peak_db": -2.3,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "أه"
+  }
+ },
+ "clips/ar-bank-line/firered-base.wav": {
+  "seconds": 37.6,
+  "lufs": -20.0,
+  "peak_db": -2.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "أه"
+  }
+ },
+ "clips/ar-bank/higgs.wav": {
+  "seconds": 36.0,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه"
+  }
+ },
+ "clips/ar-bank-line/higgs.wav": {
+  "seconds": 36.0,
+  "lufs": -20.0,
+  "peak_db": -2.3,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه"
+  }
+ },
+ "clips/ar-bank/s2-pro.wav": {
+  "seconds": 34.3,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "آه"
+  }
+ },
+ "clips/ar-bank-line/s2-pro.wav": {
+  "seconds": 34.3,
+  "lufs": -20.0,
+  "peak_db": -1.5,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "آه"
+  }
+ },
+ "clips/ar-bank/voxcpm2-cfg20-16.wav": {
+  "seconds": 35.7,
+  "lufs": -20.0,
+  "peak_db": -1.9,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه"
+  }
+ },
+ "clips/ar-bank-line/voxcpm2-cfg20-16.wav": {
+  "seconds": 35.7,
+  "lufs": -20.0,
+  "peak_db": -1.8,
+  "problems": [],
+  "written_where_a_sound_is_meant": {
+   "listening": "اه"
+  }
+ }
+}
