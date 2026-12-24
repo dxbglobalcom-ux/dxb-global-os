@@ -245,7 +245,9 @@ Refuses, in this order: `E_NO_SKILL` (no `SKILL.md` there), `E_INSTALLING` (an i
 
 Stdout: `LOOP <loop>`, `OLD <loop>/sides/<token>`, `FILES <n>`, `COMMIT <sha>` or `COMMIT none`, `CAP $<2 decimals>` or `CAP none`, one a line.
 
-All commands below that take `--loop` refuse with `E_NO_LOOP` when the folder has no `loop.json`; `round`, `brief`, `lock`, `pairs`, `verdict`, `marks`, `install` and `close` refuse with `E_CLOSED`, before any other check, when the loop is closed. One check comes before that one, directly after `E_NO_LOOP`: while an install of the loop stands unfinished, `brief`, `measure --loop`, `round`, `lock`, `pairs`, `verdict` (not `verdict --check`), `marks`, `install` and `close` refuse with `E_INSTALLING` ([CONTRACT-INSTALL.md](CONTRACT-INSTALL.md), C2).
+All commands below that take `--loop` refuse with `E_NO_LOOP` when the folder has no `loop.json`, or when its `loop.json` or its `key.json` is not a JSON object or cannot be read (one that is missing cannot); the detail then names that file and holds the word `unreadable`. So do `actions` and `result` when the loop they have to look into for `E_UNSEEN` (§5.4) is there and cannot be read. `round`, `brief`, `lock`, `pairs`, `verdict`, `marks`, `install --ledger-id` and `close` refuse with `E_CLOSED`, before any other check, when the loop is closed.
+
+One check comes before that one, directly after `E_NO_LOOP`: `E_INSTALLING`, while an install stands unfinished ([CONTRACT-INSTALL.md](CONTRACT-INSTALL.md), C2). It refuses `install --ledger-id`, as it does `init`, whichever loop of the skill that install is of; and `brief`, `measure --loop`, `round`, `lock`, `pairs`, `verdict` (not `verdict --check`), `marks` and `close` when it is of their loop or its claim is unreadable. `install --restore` has refusals of its own (there, F).
 
 ### 5.2 `brief --loop <dir>`
 
