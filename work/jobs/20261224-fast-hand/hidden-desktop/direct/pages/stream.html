@@ -1,0 +1,7 @@
+<title>Akan</title><meta charset=utf-8><style>body{font:15px monospace;margin:20px;background:#1e1e1e;color:#ddd}</style><div id=d></div>
+<script>let n=0;const W='ekran yazi model dosya satir okudu yazdi olcum kosu test sonuc hedef pencere'.split(' ');
+let q=s=>{s=Math.sin(s)*1e4;return s-Math.floor(s)};
+for(let k=0;k<80;k++){let p=document.createElement('p');p.textContent=Array.from({length:8+Math.floor(q(k)*14)},(_,i)=>W[Math.floor(q(k*31+i)*W.length)]).join(' ');document.getElementById('d').append(p)}
+setInterval(()=>{ // text comes in bursts, as an answer that is being written: a line grows, now and then the page scrolls
+ let d=document.getElementById('d'); if(n%7==0){let p=document.createElement('p');d.append(p)}
+ d.lastChild.append(Array.from({length:3},(_,i)=>W[Math.floor(q(n*3+i)*W.length)]).join(' ')+' ');n++;scrollTo(0,1e9)},260)</script>

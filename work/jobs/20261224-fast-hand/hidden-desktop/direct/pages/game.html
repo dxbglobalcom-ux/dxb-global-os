@@ -1,0 +1,11 @@
+<title>2048 gibi</title><meta charset=utf-8><style>body{background:#faf8ef;font:bold 48px sans-serif;margin:60px}#b{position:relative;width:500px;height:500px;background:#bbada0;border-radius:6px}
+.t{position:absolute;width:107px;height:107px;line-height:107px;text-align:center;border-radius:3px;background:#edc22e;color:#fff;transition:left .1s,top .1s}
+.n{animation:p .2s}@keyframes p{0%{transform:scale(0)}100%{transform:scale(1)}}</style><h6 id=m style="margin:10px">0</h6><div id=b></div>
+<script>
+let g=Array(16).fill(0),els={},seed=7,moves=0;const C={2:'#eee4da',4:'#ede0c8',8:'#f2b179',16:'#f59563',32:'#f67c5f',64:'#f65e3b',128:'#edcf72',256:'#edcc61'};
+const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function add(){let e=g.map((v,i)=>v?-1:i).filter(i=>i>=0);if(e.length)g[e[Math.floor(r()*e.length)]]=r()<.9?2:4}
+function draw(){b.innerHTML='';g.forEach((v,i)=>{if(!v)return;let t=document.createElement('div');t.className='t n';t.textContent=v;t.style.cssText=`left:${15+121*(i%4)}px;top:${15+121*(i>>2)}px;background:${C[v]||'#edc22e'};color:${v<8?'#776e65':'#fff'}`;b.append(t)})}
+function line(i,k){return [0,1,2,3].map(j=>k=='ArrowLeft'?i*4+j:k=='ArrowRight'?i*4+3-j:k=='ArrowUp'?j*4+i:(3-j)*4+i)}
+onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();let o=g.join();for(let i=0;i<4;i++){let L=line(i,e.key),a=L.map(x=>g[x]).filter(x=>x),z=[];while(a.length){let v=a.shift();if(a[0]==v){v*=2;a.shift()}z.push(v)}L.forEach((x,j)=>g[x]=z[j]||0)}
+ if(g.join()!=o)add();m.textContent=++moves;draw()};add();add();draw()</script>

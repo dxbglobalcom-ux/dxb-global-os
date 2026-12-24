@@ -118,6 +118,14 @@ His word (ledger `fast-hand-used-by-him-directly-like-skydive-2026-12-24`): the 
 - **What stands open from it, worst first:** (1) text and Return go into whatever has the keyboard, a chat box included, and the first send is not asked under `--approve return`; (2) the guard against a changed picture refuses lines when anything else on the screen moves or the page animates after the hand's own key: on his screen, where a chat is always moving, this alone ends a run; (3) between batches the hand stands still for 5 to 14 s, and a plain sentence gives batches of six lines; (4) no way in for him without a session. A master is diagnosing (1) and (2) and writing the contract of his direct use, `DIRECT.md`; a reader is measuring (3) (`brief-helper-speed.txt`); no code has changed.
 - He was told on the evening of 24 Dec that no further show is put before him until (2) is closed.
 
+## The direct piece: what the first pass found (24 Dec, late evening)
+
+- **The master's pass 1** (Opus 5.6, high; no code): `master-direct-return.md`, the contract `DIRECT.md` (30 cases; 2.5 and Z31 to Z34 added by the lead), its probes and a prototype diff in `hidden-desktop/direct/`. Measured there: today's guard compares the whole screen and is at the same time blind close to the target (four made-up cases landed on what the model had not seen; the prototype refused all four and carried 9 of 10, 12 of 12 and 4 of 5 lines where today's guard carried none); the brain is never told which window is in front (untold, 3 of 10 first answers typed into a chat box; told, none); 29 of the 524 standing tests fail on the prototype. Speech: `bitig-large` on the card, 0.25 s after speech ends.
+- **The reader's seconds** (Opus 5.6, medium; `brief-helper-speed.txt`, its return in the lead's session record `2c696664`): Freefall's prompt asks for at most 6 lines a turn; one habit line gives 24; a Tab costs 0.9 s of which 0.11 s is the key; the "sends again" question came from the word "text" in our `ways.txt`; GPT-6.3 Astra is in the brain's model list, untried.
+- **The look.** He refused the first two drawings and gave a rule for all design (ledger `every-design-classy-glass-and-the-best-2026-12-24`, written into `dxb-surface`). The second round (`brief-design-direct-box-2.txt`; Opus 5.6 high and GPT-6.3 Astra high) stands in `~/.local/share/dxb/fast-hand/design-direct/round2/`, both live pages side by side in `yan-yana.html`.
+- **Weight of what follows:** the changes to the standing tool (guard, the window that has the keyboard, the waits, the habit) are critical: they decide what is typed and sent in his name. The box itself is ordinary and follows his choice of the look.
+
 ## Waiting on him
 
-- His choice between the two drawings of the box, when they are shown to him.
+- His choice between the two drawings of the box's second round.
+- Two short answers asked on 24 Dec: whether "Web 5.6" in his design rule means Opus 5.6; whether the core's sentence that nothing moves for decoration is reworded to fit that rule (the lead's proposal: motion is rich and never shows a state that is not true).

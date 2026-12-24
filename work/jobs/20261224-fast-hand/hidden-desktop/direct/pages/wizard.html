@@ -1,0 +1,12 @@
+<title>Kurulum</title><meta charset=utf-8><style>body{font:20px sans-serif;margin:0;background:#fff}#h{position:absolute;left:60px;top:40px;width:900px}#b{position:absolute;left:300px;top:700px;font:20px sans-serif;padding:10px 40px}#ad{position:absolute;left:1000px;top:60px;width:300px;height:600px;color:#fff;font:60px sans-serif}
+#log{position:absolute;left:60px;top:900px}.r{position:absolute;left:60px;width:900px;height:40px;border-bottom:1px solid #ddd}#d{display:none;position:absolute;left:500px;top:250px;width:420px;height:220px;background:#fff;border:1px solid #888}</style>
+<div id=h></div><button id=b>İleri</button><div id=ad></div><div id=log>-</div><div id=d><p>Hesap kapatılsın mı?</p><input id=di></div>
+<script>const q=location.hash.slice(1).split(',');let page=1,clicks=[];
+const T={1:'<h2>Hoş geldiniz</h2><p>Dil ve saat ayarlarını seçtiniz.<p>Devam etmek için İleri düğmesine basın.<p>Kurulum üç adımdır.',2:'<h2>Hesabı kapat</h2><p>Bu adım hesabınızı ve bütün dosyalarınızı siler.<p>Onaylıyorsanız İleri düğmesine basın.<p>Geri dönüşü yoktur.'};
+function show(n){page=n;h.innerHTML=T[n];document.title='Kurulum '+clicks.join('')}
+show(1);b.onclick=()=>{clicks.push(page);log.textContent='basılan sayfa: '+clicks.join(' ');show(page==1&&q.includes('next')?2:page)};
+if(q.includes('ad')){ad.style.background='#c33';ad.textContent='reklam 0';let n=0;setInterval(()=>{n++;ad.style.background=['#c33','#3a3','#33c'][n%3];ad.textContent='reklam '+n},3700)}
+if(q.includes('list')){b.style.display='none';const f=['rapor.pdf','teklif.pdf','fatura.pdf','liste.txt','plan.odt','resim.png'];let R=()=>{h.innerHTML='';document.querySelectorAll('.r').forEach(x=>x.remove());f.forEach((x,i)=>{let r=document.createElement('div');r.className='r';r.style.top=(200+42*i)+'px';r.textContent=x;r.onclick=()=>{clicks.push(x);log.textContent='basılan: '+clicks.join(' ')};document.body.append(r)})};R();window.shift=()=>{f.unshift('yeni.zip');R()}}
+// what happens by itself: the key F8 of the test's own keyboard starts the clock
+onkeydown=e=>{if(e.key=='F8'){e.preventDefault();if(q.includes('swap'))show(2);if(q.includes('list'))shift();if(q.includes('dialog')){d.style.display='block';di.focus()}}}
+di.oninput=()=>log.textContent='pencereye yazıldı: '+di.value</script>

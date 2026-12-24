@@ -1,0 +1,457 @@
+diff -ru -x __pycache__ -x tests "a/desktop.py" b/desktop.py
+--- "a/desktop.py"	2026-12-24 17:56:25.137858116 +0100
++++ b/desktop.py	2026-12-24 20:23:42.209040338 +0100
+@@ -94,7 +94,7 @@
+         picture, t = self._newest
+         (front, place, title, silent), overview, searching, front_t = self._windows.now
+         return Look(picture=picture, t=t, front=front, overview=overview, searching=searching, front_t=front_t,
+-                    place=place, title=title, silent=silent)
++                    place=place, title=title, silent=silent, windows=tuple(self._windows.stack or ()))
+ 
+     def restart(self):
+         """Open the stream again: its first picture is the screen of that moment (0.06 s, measured)."""
+diff -ru -x __pycache__ -x tests "a/eye.py" b/eye.py
+--- "a/eye.py"	2026-12-24 17:54:46.270460253 +0100
++++ b/eye.py	2026-12-24 20:23:42.209016168 +0100
+@@ -22,6 +22,7 @@
+     searching: bool | None = None   # the overview's search holds the keyboard; None: unknown
+     place: str | None = None        # which of the compositor's windows it is
+     title: str = ""                 # of the windows in `front`, for the log alone: it changes as one types
++    windows: tuple = ()             # `front.Place` of each window shown, from the lowest to the highest
+     silent: tuple[str, ...] = ()    # the programs that did not answer when `front` was read
+ 
+ 
+diff -ru -x __pycache__ -x tests "a/fasthand.py" b/fasthand.py
+--- "a/fasthand.py"	2026-12-24 17:55:20.438002415 +0100
++++ b/fasthand.py	2026-12-24 20:23:22.585605622 +0100
+@@ -101,7 +101,7 @@
+             url=awake.url, token=awake.token, eye=eye, hand=hand, namer=namer, log=log,
+             settings=Settings(ask_timeout_s=args.ask_timeout), dry_run=args.dry_run,
+             approve=frozenset(args.approve), scale=args.scale, out=_print_event, search=search, called=CALLED,
+-            front=front, ways=ways.told())
++            front=front, ways=ways.told()+in_front(eye))
+         ending.fast_hand = fast_hand
+         door = serve_control(fast_hand, home / "control.sock")
+         try:
+@@ -147,6 +147,12 @@
+     return 0
+ 
+ 
++def in_front(eye):
++    program = os.environ.get("FH_FRONT") or (eye.look().front or "").split(" :")[0]
++    return (f"\n- When this task began, the window in front was one of {program}; it holds the keyboard, and what you type goes there. "
++            "It was there before the task and is the user's own. When the task is about another program, open that one first.") if program else ""
++
++
+ # --- what they need ---------------------------------------------------------------
+ @contextmanager
+ def _alone(home):
+diff -ru -x __pycache__ -x tests "a/front.py" b/front.py
+--- "a/front.py"	2026-12-24 17:54:46.206638785 +0100
++++ b/front.py	2026-12-24 20:23:42.208903109 +0100
+@@ -26,6 +26,7 @@
+     """A window as the compositor shows it."""
+     id: str             # stays when the windows change their order
+     size: tuple[int, int]
++    at: tuple[int, int] = (0, 0)
+ 
+ 
+ NOBODY = Claim(name="", program="", title="", size=(0, 0), dialog=False)
+diff -ru -x __pycache__ -x tests "a/permit.py" b/permit.py
+--- "a/permit.py"	2026-12-24 15:37:01.820234470 +0100
++++ b/permit.py	2026-12-24 20:29:37.790845759 +0100
+@@ -35,7 +35,7 @@
+                 self._begun = self._watch.guard.scene(look, self._lively)
+         elif self._typing:
+             guard = self._watch.guard
+-            look, self.why = self._watch.glance(lambda look: guard.differs(self._begun, look, keys=True))
++            look, self.why = self._watch.glance(lambda look: guard.differs(self._begun, look, keys=True, typing=True))
+             if self.why == "picture":
+                 self.popped_up = guard.area_changed(self._begun, look, self._lively)
+         return self.why is None and not self._halted.is_set()
+diff -ru -x __pycache__ -x tests "a/scene.py" b/scene.py
+--- "a/scene.py"	2026-12-24 18:08:52.173353141 +0100
++++ b/scene.py	2026-12-24 20:51:15.713794499 +0100
+@@ -9,7 +9,7 @@
+ from collections import deque
+ from dataclasses import dataclass
+ 
+-from PIL import Image, ImageChops
++from PIL import Image, ImageChops, ImageFilter
+ 
+ GRID = (172, 72)
+ CELLS = GRID[0] * GRID[1]
+@@ -26,6 +26,10 @@
+ RESTLESS_WINDOW_S = 2.0
+ HISTORY_S = 10.0           # how far back a look may still be planned on
+ TITLE_LETTERS = 60         # a log is no place for whole titles
++SELF_S = 3.0
++NEAR = (600, 300)
++NEWS = 10        # fine cells: so many are news while the hand has done nothing
++DEED = (5, 7)    # fine cells: a patch this wide and high is news after the hand's own step
+ PLANS_KEPT = 600           # a minute of frames at ten a second
+ 
+ _CHANGED = [255 if level >= CELL_CHANGED else 0 for level in range(256)]
+@@ -38,7 +42,7 @@
+     return mask.histogram()[255]
+ 
+ 
+-def _popped_up(mask):
++def _popped_up(mask, shape=POPUP):
+     """Whether a changed patch has the shape of a menu. A white menu on a white window
+     changes few cells (measured in Files: 0.4 to 2 %), only its letters show, but it is
+     high, where a typed line, a focus ring or a selected row is flat."""
+@@ -51,11 +55,39 @@
+             neighbours = {(x + dx, y + dy) for dx in near for dy in near} & left
+             left -= neighbours
+             patch.extend(neighbours)
+-        if all(max(side) - min(side) + 1 >= least for side, least in zip(zip(*patch), POPUP)):
++        if all(max(side) - min(side) + 1 >= least for side, least in zip(zip(*patch), shape)):
+             return True
+     return False
+ 
+ 
++def _area(look):
++    """The front window's box on the screen; the whole screen when nobody knows it."""
++    whole = (0, 0, *look.picture.size)
++    if look.overview is not False:
++        return whole
++    return next(((*w.at, *w.size) for w in look.windows if w.id == look.place), whole)
++
++
++def _box(area, screen=(3440, 1440)):
++    x, y, w, h = area
++    mask = Image.new("L", GRID)
++    left, top = (max(0, at * n // side) for at, n, side in zip((x, y), GRID, screen))
++    right, bottom = (min(n, -(-(at + long) * n // side)) for at, long, n, side in zip((x, y), (w, h), GRID, screen))
++    if right > left and bottom > top:
++        mask.paste(255, (left, top, right, bottom))
++    return mask
++
++
++def _top(windows, point):
++    return next((w.id for w in reversed(windows) if all(a <= p < a + s for a, p, s in zip(w.at, point, w.size))), None)
++
++
++def _ink(a, b):
++    """Cells in which the finer squares have changed: letters on a wide ground leave a cell's own grey as it was."""
++    changed = ImageChops.difference(a, b).point(_SQUARE_CHANGED)
++    return changed.resize(GRID, Image.Resampling.BOX).point([255 if n >= 20 else 0 for n in range(256)])
++
++
+ def _window(look):
+     """What a look or a scene knows of the front window, for the log."""
+     return {"front": look.front, "place": look.place, "title": look.title[:TITLE_LETTERS], "silent": list(look.silent)}
+@@ -73,6 +105,9 @@
+     restless: Image.Image
+     title: str
+     silent: tuple[str, ...]
++    windows: tuple = ()
++    lively: object = None
++    t: float = 0
+ 
+ 
+ class SceneGuard:
+@@ -82,6 +117,8 @@
+         self._changes = deque()  # (time of the later look, cells that changed since the look before)
+         self._alike = False      # the newest two looks show the same everywhere
+         self.front_change = None    # the windows of the last answer `front`, for the log
++        self._acted = 0.0
++        self._lively = Image.new('L', GRID)
+         self._last = None        # (picture, cells, squares) of the newest look: looks often share a picture
+ 
+     def observe(self, look):
+@@ -92,6 +129,8 @@
+         if before is not None and before[1] is not cells:
+             changed = self._changed_cells(before[1], cells)
+             self._changes.append((look.t, changed))
++            if look.t > self._acted + SELF_S:
++                self._lively = ImageChops.lighter(self._lively, ImageChops.lighter(changed, _ink(before[2], squares)).filter(ImageFilter.MaxFilter(3)))
+             self._alike = not _marked(changed)
+         while self._changes and self._changes[0][0] < look.t - HISTORY_S:
+             self._changes.popleft()
+@@ -115,17 +154,32 @@
+         """What the front window shows now is our own doing: no news to the frame's later lines that press keys."""
+         self._followed[seq] = self.scene(look)
+ 
+-    def changed(self, seq, look, keys):
++    def acted(self, t):
++        self._acted = t
++
++    def another_page(self, before, look):
++        moved = self._moved(self.scene(before), look)
++        if _marked(moved) >= PICTURE_CHANGED * CELLS:
++            self._lively = Image.new('L', GRID)
++
++    def changed(self, seq, look, keys, about=False, points=()):
+         """Why `look` is no longer the scene of the frame `seq`, or `None`.
+         `keys`: the line to be judged presses keys and has no point."""
+-        plan = keys and self._followed.get(seq) or self._plans.get(seq)
+-        return "unknown_frame" if plan is None else self.differs(plan, look, keys)
++        plan = self._followed.get(seq) or self._plans.get(seq)
++        return "unknown_frame" if plan is None else self.differs(plan, look, keys, about, points)
+ 
+     def place_changed(self, seq, look, point):
+         """Whether the place around a screen pixel looks different from the frame `seq`."""
+         plan = self._plans.get(seq)
+         return plan is None or self.place_differs(plan, look, point)
+ 
++    def news_since(self, seq, look):
++        """The box, in screen pixels, around what differs from the frame `seq`."""
++        plan = self._plans.get(seq)
++        box = plan and plan.size == look.picture.size and ImageChops.difference(
++            plan.squares, self._seen(look.picture)[1]).point(_CHANGED).getbbox()
++        return box and [at * SQUARE for at in box]
++
+     def size(self, seq):
+         """The screen's size when the frame `seq` was taken, or `None`."""
+         plan = self._plans.get(seq)
+@@ -138,9 +192,9 @@
+         if lively:
+             restless.paste(255, lively)
+         return _Scene(*self._seen(look.picture), look.picture.size, look.front, look.place, look.overview, restless,
+-                      look.title, look.silent)
++                      look.title, look.silent, look.windows, self._lively, look.t)
+ 
+-    def differs(self, scene, look, keys):
++    def differs(self, scene, look, keys, about=False, points=(), typing=False):
+         """As `changed`, against a scene kept by the caller."""
+         if look.overview is not scene.overview:
+             return "overview"
+@@ -151,9 +205,23 @@
+             return why
+         if look.picture.size != scene.size:
+             return "size"
+-        if _marked(scene.restless) * 2 > CELLS:
++        if about:
++            return None
++        if any(_top(scene.windows, p) != _top(look.windows, p) for p in points):
++            return "under"
++        area = _area(look)
++        inside = ImageChops.darker(scene.restless, _box(area))
++        if _marked(inside) * 2 > _marked(_box(area)):
+             return "restless"
+         moved = self._moved(scene, look)
++        ink = ImageChops.darker(ImageChops.subtract(_ink(scene.squares, self._seen(look.picture)[1]), scene.restless), _box(area))
++        for x, y in points:
++            if _marked(ImageChops.darker(ink, _box((x - NEAR[0] // 2, y - NEAR[1] // 2, *NEAR)))) >= NEWS:
++                return "near"
++        moved, ink = (ImageChops.subtract(m, scene.lively) for m in (moved, ink))
++        if not typing and (_marked(ink) >= NEWS if self._acted <= scene.t else _popped_up(ink, DEED)):
++            self.why = _marked(ink), self._acted <= scene.t
++            return "ink"
+         return "picture" if _marked(moved) >= PICTURE_CHANGED * CELLS or _popped_up(moved) else None
+ 
+     def window_differs(self, scene, look):
+@@ -175,7 +243,7 @@
+         return (left, top, right, bottom) if (right - left) * (bottom - top) <= LARGEST_LIST * CELLS else None
+ 
+     def _moved(self, scene, look):
+-        return ImageChops.subtract(self._changed_cells(scene.cells, self._seen(look.picture)[0]), scene.restless)
++        return ImageChops.darker(ImageChops.subtract(self._changed_cells(scene.cells, self._seen(look.picture)[0]), scene.restless), _box(_area(look)))
+ 
+     def place_differs(self, scene, look, point):
+         """As `place_changed`, against a scene kept by the caller."""
+@@ -196,7 +264,8 @@
+         a, b = self._seen(before.picture)[0], self._seen(now.picture)[0]
+         if a is b:
+             return True
+-        return not _marked(ImageChops.subtract(self._changed_cells(a, b), self._restless(now.t)))
++        moved = ImageChops.subtract(self._changed_cells(a, b), self._restless(now.t))
++        return not _marked(ImageChops.darker(moved, _box(_area(now))) if (before.front, before.place) == (now.front, now.place) else moved)
+ 
+     def _seen(self, picture):
+         """`(cells, squares)` of a picture."""
+diff -ru -x __pycache__ -x tests "a/tree.py" b/tree.py
+--- "a/tree.py"	2026-12-24 17:56:25.123442913 +0100
++++ b/tree.py	2026-12-24 20:23:42.208933369 +0100
+@@ -32,6 +32,11 @@
+     return (other for other in below(above) if other != thing)
+ 
+ 
++def corner(window):
++    box = window.get_extents(Atspi.CoordType.SCREEN)
++    return box.x, box.y
++
++
+ def size(window):
+     box = window.get_extents(Atspi.CoordType.WINDOW)
+     return box.width, box.height
+diff -ru -x __pycache__ -x tests "a/watch.py" b/watch.py
+--- "a/watch.py"	2026-12-24 15:45:09.050056165 +0100
++++ b/watch.py	2026-12-24 20:51:15.713863079 +0100
+@@ -41,6 +41,7 @@
+     def stepped(self):
+         """The hand has just done something: the screen gets time to react."""
+         self._stepped_at = time.monotonic()
++        self.guard.acted(self._stepped_at)
+ 
+     async def show(self):
+         """Send frames until the run is over: a changed picture at once, a still one now and then."""
+@@ -48,7 +49,7 @@
+             await self._run.nap(self._settings.min_gap_s)
+             await self.frame()
+ 
+-    async def frame(self, always=False):
++    async def frame(self, always=False, since=None):
+         """Send the newest look if it is due; `always`: whatever was sent before."""
+         async with self._sending:
+             look = self.look()
+@@ -56,11 +57,14 @@
+                 return
+             now = time.monotonic()
+             rect = self._changed_rect(look.picture)
++            if since is not None and (box := self.guard.news_since(since, look)):
++                left, top, right, bottom = (round(at * self._scale) for at in box)
++                rect = rect or [left, top, right - left, bottom - top]
+             waited = now - self._sent_at
+             due = waited >= (self._settings.min_gap_s if rect else self._settings.heartbeat_s)
+             if not (always or due):
+                 return
+-            if rect:
++            if self._sent is None or self._sent[0] is not look.picture:
+                 jpeg, *size = encode(look, self._scale)
+                 self._sent = look.picture, jpeg, size
+             self._seq += 1
+@@ -68,13 +72,13 @@
+             self.guard.planned(self._seq, look)
+             await self._post(self._seq, look, *self._sent[1:], rect)
+ 
+-    async def fresh_frame(self, ask=True):
++    async def fresh_frame(self, ask=True, since=None):
+         """After a refusal: send a frame whose picture was taken after this moment. `False`:
+         none can be had; until one comes, no frame goes out at all."""
+         self._not_before = time.monotonic()
+         if not await self._newer_than(self._not_before, ask):
+             return False
+-        await self.frame(always=True)
++        await self.frame(always=True, since=since)
+         return True
+ 
+     async def _newer_than(self, moment, ask=True):
+diff -ru -x __pycache__ -x tests "a/windows.py" b/windows.py
+--- "a/windows.py"	2026-12-24 17:56:44.706792477 +0100
++++ b/windows.py	2026-12-24 20:23:42.208990708 +0100
+@@ -14,7 +14,7 @@
+ from asking import NOTHING_FOUND, Found  # noqa: E402
+ from front import Claim, Front, Place  # noqa: E402
+ from frontwindow import FrontWindow  # noqa: E402
+-from tree import all_children, around, below, children, size  # noqa: E402
++from tree import all_children, around, below, children, corner, size  # noqa: E402
+ 
+ LOOKS_APART_S = 0.05     # the eye and the window watch refresh at most this often
+ SEARCH_S = 1             # results arrive one after another: the wait until something is selected
+@@ -35,6 +35,7 @@
+     def __init__(self, bus):
+         self._bus = bus
+         self._front = Front()
++        self.stack = None
+         self._stages = ()           # where the shell keeps the windows of programs
+         self.now = ((None, None, "", ()), None, None, 0.0)  # front (as `_active`), overview, its search holds the keyboard, when this was true
+         self.known = threading.Event()
+@@ -99,7 +100,8 @@
+                             dialog=window.get_role_name() in ("dialog", "alert"), window=window))
+                 except GLib.Error:
+                     silent.append(_pid(program))
+-        front = self._front.of(claims, silent, self._stack())
++        self.stack = self._stack()
++        front = self._front.of(claims, silent, self.stack)
+         if front is None:
+             return None, None, "", tuple(silent)
+         title = next((claim.title for claim in claims if claim.name == front.name), "")
+@@ -113,7 +115,7 @@
+             windows = [window for stage in self._stages for window in all_children(stage)]
+             for window in windows:
+                 window.clear_cache_single()
+-            shown = [Place(window.path, size(window)) for window in windows
++            shown = [Place(window.path, size(window), corner(window)) for window in windows
+                      if window.get_name() and window.get_state_set().contains(Atspi.StateType.SHOWING)]
+         except GLib.Error:
+             windows = []
+diff -ru -x __pycache__ -x tests "a/work.py" b/work.py
+--- "a/work.py"	2026-12-24 17:56:44.706429358 +0100
++++ b/work.py	2026-12-24 20:51:15.713939239 +0100
+@@ -46,6 +46,7 @@
+         self._dry_run = dry_run
+         self._acted_at = None
+         self._story = Story()
++        self._refused_at = None
+         self._allowed = None                 # the rule under which the caller has just allowed the step
+         self._refusals = 0
+         self._places = Places(watch, hand)
+@@ -103,7 +104,7 @@
+         self._log_step(item, step, outcome, **extra)
+         if outcome == "carried":
+             await self._let_it_show(step, before)
+-        await self._wire.send_result(item, error, self._acted_at)
++        await self._wire.send_result(item, error, self._refused_at if error == "stale_target" and self._acted_at is None else self._acted_at)
+         self._wire.current = None
+         if self._run.result is not None:
+             self._run.finish()
+@@ -121,7 +122,8 @@
+     async def _refuse(self, item, why):
+         """The scene guard says no: the brain gets a fresh frame to plan again on."""
+         self._log_refusal(item, why)
+-        if not await self._watch.fresh_frame(ask=why != "no_picture"):
++        self._refused_at = self._run.clock()
++        if not await self._watch.fresh_frame(ask=why != "no_picture", since=item["frame_seq"]):
+             message = "the screen gives no new picture"
+             self._run.log.write("error", code="no_picture", message=message)
+             self._run.decide("error", message)
+@@ -178,11 +180,12 @@
+ 
+         self._allowed = None
+         seq, keys_only = item["frame_seq"], _keys_only(step)
++        about = _goes_about(step, self._hand.held)
+         places = self._places.of(step, seq)
+         park_at = heard_at + min(self._run.settings.patience_s, self._time_for_an_answer(step))
+ 
+         def scene(look):
+-            return self._watch.guard.changed(seq, look, keys_only)
++            return self._watch.guard.changed(seq, look, keys_only, about, places)
+ 
+         def place(look):
+             return "place" if self._places.changed(places, seq, look) else None
+@@ -200,6 +203,7 @@
+             await self._watch.window_after(before.front)
+         if step.verb in SHOWING:
+             await self._watch.answered_by(before, slow=step.verb == "open" or bool(OPENING & set(step.keys)))
++        self._watch.guard.another_page(before, self._watch.look())
+         still = self._watch.guard.still(before, self._watch.look())
+         file = self._questions.written_now()
+         if self._allowed and (file or await self._questions.has_worked(step, self._allowed, changed=not still)):
+@@ -218,7 +222,7 @@
+         button_down = held != self._hand.held
+ 
+         def scene_asked_on(look):
+-            return self._watch.guard.differs(asked_on, look, keys_only)
++            return self._watch.guard.differs(asked_on, look, keys_only, False, places)
+ 
+         def place_asked_on(look):
+             moved = any(self._watch.guard.place_differs(asked_on, look, point) for point in places)
+@@ -323,6 +327,8 @@
+             if step.verb not in ("type", "press") or "return" in step.keys:
+                 self._suggestions = None    # another place, or another page
+             self._story.add(step)
++            if step.verb == "type" and "\n" not in step.text:
++                self._watch.guard.follow(item["frame_seq"], self._watch.look())
+             self._refusals = 0
+         if step.verb in ("hold", "release"):
+             await self._wire.send_state()
+@@ -369,6 +375,16 @@
+     return step.verb in KEYBOARD and step.button is None
+ 
+ 
++ABOUT = {"tab", "escape", "left", "right", "up", "down", "pageup", "pagedown", "home", "end", "shift", "rightshift"}
++
++
++def _goes_about(step, held):
++    """It presses nothing and writes nothing, wherever it lands."""
++    if set(held) - {"shift", "rightshift"}:
++        return False
++    return step.verb in ("move", "scroll") or step.verb == "press" and set(step.keys) <= ABOUT
++
++
+ def _overview_closed(look):
+     return None if look.overview is True else "overview"
+ 
