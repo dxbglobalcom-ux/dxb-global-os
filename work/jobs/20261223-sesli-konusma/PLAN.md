@@ -39,7 +39,10 @@ B the base weights with a woman's clip, C Kızagan, D EMA Lightning; key in `lis
 verdict: none is natural; the two men's voices (A, C) "aşırı robotik", the two women's (B, D) "fena değil" and still
 not enough; no voice made the small sounds of a conversation ("hı hı", "hmm", "peki", "şimdi", "anladım"). What he
 wants: a male voice, natural. So a voice is first judged natural by his ear, in talk and not in read sentences, and
-only then measured for speed; the speed figures of step 1 choose nothing until then. On his word Opus 5.6 is asked
+only then measured for speed; the speed figures of step 1 choose nothing until then. The licence is no filter for
+the listening trial, his word the same day ("Ticari kullanım olmayan. Biz bir deniyoruz, bir bakalım hangileri
+mükemmel"): the most natural candidates are heard whatever their licence or size; what the winner's commercial use
+takes is told with it. On his word Opus 5.6 is asked
 how this is done: `~/.local/share/dxb/fish-audio-20261223/notes/opus-voice-20261224/REPORT.md`. A change of
 engine, a paid service, a card or a recorded person's voice goes to him before it is taken.
 
