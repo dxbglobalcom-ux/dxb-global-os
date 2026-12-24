@@ -248,12 +248,16 @@ def door_opencli(url: str, tmo: int) -> tuple[str, str]:
 
 def door_tavily(url: str, tmo: int) -> tuple[str, str]:
     rc, out, err = _sh(f'{shlex.quote(str(MCPX))} fetch-tavily {shlex.quote(url)}', tmo)
+    if out.lstrip().startswith("MCP ERROR"):   # the door's own error text is not a page (skill loop 2026-12-24)
+        return "", " ".join(out.split())[:150]
     return out, ("" if rc == 0 else f"rc={rc} {err}")
 
 
 def door_firecrawl(url: str, tmo: int) -> tuple[str, str]:
     # through mcpx.sh, so the holding's key (when wired) is used and never sits in an argument
     rc, out, err = _sh(f'{shlex.quote(str(MCPX))} fetch-firecrawl {shlex.quote(url)}', tmo)
+    if out.lstrip().startswith("MCP ERROR"):   # measured: a dead address came back "read", 422 bytes of this text
+        return "", " ".join(out.split())[:150]
     return out, ("" if rc == 0 else f"rc={rc} {err}")
 
 
@@ -778,6 +782,9 @@ def main() -> int:
               f"bytes={r['bytes']}" + ("  (CACHED SNAPSHOT)" if r["cached_snapshot"] else ""))
         if not a.out:
             print("\n" + r["text"][:1500])
+            if len(r["text"]) > 1500:
+                print(f"\n(the first 1,500 of {len(r['text']):,} characters. The whole page: --out FILE. "
+                      "Several pages together and only the lines you need: read.py)")
     return 0 if r["read"] else 1
 
 

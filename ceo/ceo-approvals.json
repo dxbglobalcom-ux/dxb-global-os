@@ -5356,6 +5356,14 @@
     "session": "Fable 5.2 session c930c360, first-hand, 2026-12-24.",
     "where": "work/jobs/20261223-sesli-konusma/PLAN.md · board/00-BOARD-OPEN-WORK.md B12"
   },
+  "elevenlabs-and-rime-free-accounts-connected-for-holding-and-construction-2026-12-24": {
+    "date": "2026-12-24",
+    "what": "Free accounts are opened at ElevenLabs and at Rime with the holding's e-mail, for the voice line's listening trial. The accounts are also to be connected (he names MCP) so that the holding can use them later and the construction's sessions can use them now.",
+    "verbatim": "11 labs where Rhyme'da ücretsiz açın. Aynen, hesaplarınızı açın. … Hesaplar MCP üzerinden de bağlanır. Holding'e belki ileride lazım olur. Bizde de inşaatta da olsun.",
+    "conditions": "His answer to the lead's question whether to open free accounts at ElevenLabs and Rime (recommended yes, no payment). Dictated; '11 labs' and 'Rhyme' are ElevenLabs and Rime. Free plans only: a paid plan, a card or a payment stays at his gate; creating and copying a key stays his click; a connection is installed by `library/STACK.md`. The question which Arabic comes first was not answered in this message.",
+    "session": "Fable 5.2 session c930c360, first-hand, 2026-12-24.",
+    "where": "work/jobs/20261223-sesli-konusma/PLAN.md · board/00-BOARD-OPEN-WORK.md B12"
+  },
   "link-review-skill-corrected-copy-installed-2026-12-24": {
     "date": "2026-12-24",
     "what": "The corrected copy of the link-review skill (dxb-watch-links) from the first skill-loop run takes the place of the live one.",
@@ -5411,5 +5419,45 @@
     "installs": "dxb-watch-links fe73081daa833c5f",
     "session": "Fable 5.2 session 4e2d1911, first-hand, 2026-12-24.",
     "where": "work/jobs/20261224-skill-loop-dxb-watch-links/REPORT.md"
+  },
+  "research-short-and-on-sonnet-medium-2026-12-24": {
+    "date": "2026-12-24",
+    "what": "The research skill (dxb-research) is the quick search and is kept short; its researchers run on Sonnet 5.6 at medium, set directly, without a judged trial of the model change.",
+    "verbatim": "Yok, Sonnet 5.6 medium kalsın. Hakeme gerek yok. … Bu araştırma skill'i hafif olan değil mi? Akademik research değil. … Kısa yapsın araştırmayı, öyle söyle.",
+    "conditions": "Said after the skill loop's first round on this skill had run ten researches on Fable 5.2 high with Opus 5.6 high researchers, because the skill's own line named Opus. Earlier the same hour: 'Sonnet 5.6 medium yeter.' The session's own choices, not his words: 'about five minutes' as the time a researcher's brief names, and one researcher by default; he named no figure. That no judges are needed is read as said of the model change.",
+    "session": "Fable 5.2 session 4e2d1911, first-hand, 2026-12-24.",
+    "where": ".claude/skills/dxb-research/SKILL.md §2"
+  },
+  "skill-loop-light-arrangement-only-2026-12-24": {
+    "date": "2026-12-24",
+    "what": "The skill loop (dxb-skill-loop) runs in the light arrangement only, as Nate Herk's own skill does (one job, about five runs and two judges a loop, on until a round stops paying); the heavy arrangement (two jobs, ten runs and four judges in a first round) goes.",
+    "verbatim": "Hayır, ağır düzen hiç gerekli değil. Ağır düzeni istemiyorum. Tamam.",
+    "conditions": "His answer to the session's proposal, after Nate Herk's skill-loop.zip was fetched and compared with ours: (1) ours runs by default in Nate's light arrangement, the heavy one kept for critical skills only; (2) the three things his has and ours lacks are added (a small runner agent, a page of lessons that grows, a before-and-after page); (3) the research skill is run in the light arrangement. He struck the heavy arrangement altogether. Install only on his yes stands.",
+    "session": "Fable 5.2 session 4e2d1911, first-hand, 2026-12-24.",
+    "where": "work/jobs/20261223-skill-loop/REPORT.md"
+  },
+  "nate-skill-loop-installed-as-is-one-addition-one-audit-2026-12-24": {
+    "date": "2026-12-24",
+    "what": "Nate Herk's own ready skill-loop skill is installed as it is, as the holding's skill loop, with one addition for this machine and one audit; ours is not rewritten into his arrangement.",
+    "verbatim": "Direkt onu yüklesek olmuyor mu? … Skill zaten hazır değil mi? — and, after the session's answer that his is the better road: Sen adamınkine bir ekleme yaptırın, o kadar. Sonra bir denetim yaptır, o kadar. Doğru mu olmuş mu diye.",
+    "conditions": "Said after the session had started a master on rewriting our own tool's contract into the light arrangement; that master was stopped before it changed a file. The session had proposed three steps: install his as it is with the small adjustments this machine needs; take our heavy skill loop out of the skills; try his once on a small skill. His answer names the addition and the audit; taking ours out and the trial are not answered. Install of a winning copy only on his yes stands (skill-loop-method-made-a-skill-2026-12-24).",
+    "session": "Fable 5.2 session 4e2d1911, first-hand, 2026-12-24.",
+    "where": ".claude/skills/skill-loop/SKILL.md"
+  },
+  "research-skill-loop-copy-installed-2026-12-24": {
+    "date": "2026-12-24",
+    "what": "The research skill (dxb-research): the corrected copy of the skill loop of 2026-12-24 15:05 (Nate Herk's skill-loop, one round) is installed in place of the live skill.",
+    "verbatim": "Evet, yeni araştırma kopyasını kur, bizim ağır aleti kaldır. LAKİN ÖNCE lütfen, şunu cvpla, Bu şeyde kalite düşmedi değil mi? Araştırma. Araştırma skillinin kalitesi düşmedi. Sadece hızlandı cevabın gelmesi.",
+    "conditions": "His yes came with a question to be answered first: whether the quality held and whether the speed came from Sonnet. Answered before the install from the loop's own record: both sides ran on Sonnet 5.6 medium; one blind pair, two judges, both for the copy (7.11 to 7.67, 7.33 to 8.00), one judge marking its truth 8 to 7 for a price taken from one source; the reply written at 4.4 and 7.9 minutes before, 3.6, 3.6 and 4.0 after. The yes is to the copy as it stood in the loop's `after` folder; the old skill is kept at ~/.local/share/dxb/skill-loop/old/dxb-research-20261224. This is an install on his order, not his acceptance of the skill's results.",
+    "session": "Fable 5.2 session 01B1e4Gf, first-hand, 2026-12-24.",
+    "where": "work/jobs/20261224-skill-loop-dxb-research/REPORT.md"
+  },
+  "own-heavy-skill-loop-taken-out-2026-12-24": {
+    "date": "2026-12-24",
+    "what": "The holding's own heavy skill-loop tool (dxb-skill-loop) is taken out of the skills, with its mirror and its tests; Nate Herk's skill-loop is the holding's one skill loop.",
+    "verbatim": "Evet, yeni araştırma kopyasını kur, bizim ağır aleti kaldır.",
+    "conditions": "His answer to the session's recommendation of the same day. Removed from the tree: 36 files of the skill, 36 of its mirror, 31 test files; all remain in Git history. The job records of the tool and the loops' folders outside the tree stay.",
+    "session": "Fable 5.2 session 01B1e4Gf, first-hand, 2026-12-24.",
+    "where": "work/jobs/20261223-skill-loop/REPORT.md"
   }
 }

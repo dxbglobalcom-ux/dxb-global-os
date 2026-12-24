@@ -7,6 +7,7 @@ the research runs it. Read only, always: nothing is liked, posted, followed or m
 ```bash
 S="/home/dxb/DxB Global OS/.claude/skills/dxb-research"; R="$S/scripts"; export PATH="$S/bin:$PATH"
 ```
+Reading and looking are one command, `read.py` (§3). Every script here answers `--help`; none needs its source opened.
 Which answer today: `bash "$R/probe.sh"` — LIVE · STANDIN (Google walled, a stand-in engine answered) · SPENT (an allowance ran out; the tool is fine) · ASIDE · FAIL · AUTH.
 
 ## 1. Web search — equivalents, run together
@@ -38,6 +39,7 @@ Which answer today: `bash "$R/probe.sh"` — LIVE · STANDIN (Google walled, a s
 ## 3. Reading a page — equivalents, one opens what another cannot
 | Tool | Good for |
 |---|---|
+| **Several pages together** | `python3 "$R/read.py" <url> <url> … --find "word\|word"` — reads them all at the same time (a Reddit thread with its comments; with `--comments` a YouTube address as its comments), saves each page whole, and prints only the lines that carry the words · again in saved pages, without the network: `read.py --saved <folder or file> --find "…"` · a sweep's folder on one screen: `read.py --sweep <outdir>` |
 | Claude WebFetch | a plain page |
 | The reading chain | `python3 "$R/fetch.py" <url>` — tries fourteen doors in order until the page opens |
 | Scrapling | a page that hides from scripts (MCP `scrapling`) |
@@ -45,6 +47,8 @@ Which answer today: `bash "$R/probe.sh"` — LIVE · STANDIN (Google walled, a s
 | The hidden Chrome | signed-in pages — Instagram, LinkedIn, Facebook: `python3 "$R/hidden.py" read <url> --text` |
 | camofox | a walled site you must act in — type, click, scroll: `camofox open <url>` (`camofox help`) |
 | Playwright · Jina | spare readers (Jina returns a cached copy — say so) |
+
+`fetch.py <url>` alone shows which door opened the page and its first 1,500 characters; the whole page is saved with `--out FILE`. `read.py` calls it for you, for every address at once.
 
 ## 4. Special jobs
 | Tool | How |

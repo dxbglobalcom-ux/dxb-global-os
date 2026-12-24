@@ -15,13 +15,18 @@ holding's own names, unreleased work or a secret into a search box.
 
 ## 2. From his word to the brief
 - **His depth decides the size.** "Kısaca araştır" → you, a few searches, a short answer. "Araştır" or
-  "orta" or "güzel" → you plus one to three researchers, with this skill. "Derin araştır" → DxB Academic
+  "orta" or "güzel" → you plus one to three researchers, with this skill.
+- **A research here is short** <!-- CEO-OK: research-short-and-on-sonnet-medium-2026-12-24 -->: this skill is the quick
+  search, not a study. One researcher unless the question clearly has separate parts; each researcher's brief
+  names its time, about five minutes, and what to bring back; the answer goes to him when the question is
+  answered, not when every source is read. The long study is DxB Academic Research (§6). "Derin araştır" → DxB Academic
   Research (§6). "Araştırma raporu" → a page.
 - **Write the brief as if you would search yourself:** what exactly to find, the short queries to type
   (3–6 words each, never his sentence), the tools by name from `TOOLS.md`, how long the return is, and what
   to bring back. A tool the question does not need is not named — a sales question opens no map reader.
 - **Hand the researcher `TOOLS.md`** (this folder) with the brief: it does not load this skill. A research
-  hand is opened as `general-purpose` with model opus — the `helper` type has no web search.
+  hand is opened as `general-purpose` with model sonnet at effort medium (Sonnet 5.6 medium)
+  <!-- CEO-OK: research-short-and-on-sonnet-medium-2026-12-24 --> — the `helper` type has no web search.
 - **Know each tool's character** and write it into the brief. ChatGPT writes long: *"Çok uzatmadan, çok
   yüzeysel olmadan, CEO'nun anlayacağı netlikte."*
 - Tools marked **lead** in `TOOLS.md` — ChatGPT, the sweep, DxB Academic Research — you run yourself.
@@ -43,6 +48,23 @@ S="/home/dxb/DxB Global OS/.agents/skills/dxb-research"; R="$S/scripts"; export 
 - Before researchers start, `bash "$R/probe.sh"` says which tools answer today, with a real search each;
   SPENT means an allowance ran out and STANDIN that Google was walled and a stand-in answered — the tool is
   fine and its equivalents carry the work.
+- **A short research opens in one turn, and nothing in it waits in a row.** Measured 2026-12-24: the probe,
+  then the sweep, then the researcher, one after another, made an eight-minute research; side by side, four.
+  In that one turn, in this order: first open the researcher, then run
+  `bash "$R/open.sh" "<3-6 words>" <outdir> --kisa "<3-6 words>" --set pazar|teknik|bilim|hepsi --find "<word|word>"`
+  (in your background where you have one). It is the sweep and, after it, one screen of what it brought:
+  which channels answered (on a short research this is the probe's answer, from the real search), what each
+  one found, and the lines of the pages it has read. The other way round, the researcher does not start
+  until the sweep has ended.
+- **Nothing is searched or read twice.** The brief names `<outdir>`: the wide search lands there within about
+  two minutes, so the researcher does not repeat it. It starts with Claude's WebSearch and the pages whose
+  address is known (the subject's own site: its price, its terms), read together with `read.py` (`TOOLS.md`
+  §3), then takes the rest from the folder: `python3 "$R/read.py" --sweep <outdir>`. It brings back each claim
+  with the sentence it stands on, word for word, the page's address, and the folder its pages are saved in.
+  While it works you read what the sweep brought, not the pages you sent it to. When it returns you check
+  yourself what the answer rests on (a price, a rule, a number, a date, what someone said), once: the
+  sentence in the page it saved (`python3 "$R/read.py" --saved <folder> --find "<words>"`), or at its
+  address when the page was not saved.
 
 ## 4. A tool that fails
 A researcher tries it once or twice and looks for the cause; then uses its equivalent from the same group;

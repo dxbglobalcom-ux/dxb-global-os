@@ -1,4 +1,44 @@
-# Skill loop on the research skill (`dxb-research`): loop 2, round 1
+# Skill loop on the research skill (`dxb-research`), 2026-12-24
+
+Two loops ran on this skill on the same day. The first, with our own heavy tool, lost and was closed on his word (below, "Loop 2, round 1"). The second, with Nate Herk's `skill-loop`, won its one round and **its copy is installed on his yes** <!-- CEO-OK: research-skill-loop-copy-installed-2026-12-24 -->.
+
+## The loop with Nate Herk's skill: one round, installed
+
+Folder, outside Git: `~/.local/share/dxb/skill-loop/dxb-research-20261224-1505` (`W`). Every number is from `W/LOOP.md`, `W/results.json`, `W/reply-times.json` and `W/verdicts/`. Before-and-after page: `W/report/index.html`.
+
+- **Job**: his question of 2026-12-03 on makeugc.ai, one job. **Runs**: five, `general-purpose`, Sonnet 5.6 medium on both sides, the same prompt; two of the skill as it was, three of the copy.
+- **Judges**: two, the `helper` seat, blind, one pair (before-1 against after-1), read in opposite order.
+
+| run | reply written, min | researcher, min | actions | cost |
+|---|---|---|---|---|
+| before-1 | 4.36 | 3.39 | 49 | $0.764 |
+| before-2 | 7.86 | 4.36 | 50 | $0.720 |
+| after-1 | 3.61 | 1.61 | 25 | $0.679 |
+| after-2 | 3.63 | 2.17 | 33 | $0.699 |
+| after-3 | 3.97 | 1.84 | 38 | $0.836 |
+
+Middle of the runs: reply written 6.11 to 3.63 minutes, actions 49.5 to 33, cost $0.742 to $0.699 (inside the noise). The loop cost $4.05 at list price; a web search's own fee is not in it.
+
+**The judges**: both handed over the copy, each about 65 % sure. Judge 1: 7.11 to 7.67 (true 8 to 7, whole 7 to 8, useful 7 to 8, plain 6 to 8). Judge 2: 7.33 to 8.00 (true 8 to 8, whole 7 to 8, useful 7 to 8, plain 7 to 8). The one point lost on `true` by judge 1: the copy's reply took the price of a video from the pricing page alone (100 credits, about 4 dollars) and did not name the documentation's other figure (160 credits).
+
+**What the copy changes** (one theme, the gather): `scripts/read.py` (new: several addresses read together, saved whole, only the lines asked for printed), `scripts/open.sh` (new: the sweep and its one-screen view in one command), `scripts/fetch.py` (says that it showed 1,500 of N characters; an error text of a door no longer counts as a read page), two bullets in `SKILL.md` §3, three lines in `TOOLS.md`. No old line changed; every `CEO-OK:` mark stands the same number of times (`diff` of the two counts: same).
+
+**What this does not prove**
+- One job, one judged pair. `after-2` and `after-3` were not judged.
+- The old skill was not always slow: before-1 wrote its reply at 4.36 minutes. The gain is that the slow case (before-2, the researcher waiting behind the sweep) did not appear in three runs of the copy.
+- The cost is not lower.
+- Not cut, named in `W/LOOP.md`: the lead waits with one long `sleep` that closes a run 0.7 to 1.5 minutes after the reply.
+
+**The install, 2026-12-24** (session 01B1e4Gf, Fable 5.2, on his yes after his question on quality and on Sonnet was answered from the record above)
+- The live skill was compared with `W/before` first: `diff -rq` empty.
+- The old skill is kept whole at `~/.local/share/dxb/skill-loop/old/dxb-research-20261224`. **To go back**: copy that folder over `.claude/skills/dxb-research` and run the mirror sync.
+- Copied in: `SKILL.md`, `TOOLS.md`, `scripts/fetch.py`, `scripts/open.sh`, `scripts/read.py`. The `S=` path line (`SKILL.md:36`, `TOOLS.md:8`) set back to the live path; no other path of the work folder is left (`grep`: none).
+- One command run from the installed skill: `read.py https://example.com https://www.iana.org/help/example-domains --find "domain|example" --dir <tmp>` answered `read 2 of 2 in 1 s`, exit 0, both pages saved.
+- **The commit and the research suite.** The commit hook's own run of `tools/tests/research` stopped the commit twice (19:50 and 19:56): 23 files and 327 tests passed, and Vitest added one unhandled error, `Timeout calling "onTaskUpdate"`. The same suite run by hand on the same staged content at 20:02 ended 23 of 23 files, 327 of 327 tests, exit 0, no error. The research ruler answered 18 of 18 both times. The commit was then made with `DXB_SKIP_B46=1`, the hook's own named skip for that suite, on the strength of the hand run.
+- **Found, not fixed** (the suite, not this install): `no-green-on-a-failure.test.ts`, "leaves with a non-zero code and names the hunters that failed", runs `fleet.sh` in one blocking call and took 56.9 s in the hand run; Vitest's worker stops answering its main process at 60 s, which is the error above. `fleet.sh` does not call the three scripts this install changed (`grep`: a comment only). The suite as a whole takes 310 to 318 s here; the hook's comment says about 75 s.
+
+## Loop 2, round 1 (our own heavy tool): lost, closed on his word
+
 
 2026-12-24. The second real use of the skill `dxb-skill-loop`, on his order (ledger `skill-loop-first-uses-link-review-then-research-2026-12-24`). Round 1 ended **lost, by quality**: the corrected copy is cheaper on both jobs, its result held on the seen job and fell on the unseen one by more than the rule allows. There is no offer, nothing is installed, the live skill is unchanged. Whether a second round is run is his to say; the lead's recommendation is to close.
 
@@ -103,6 +143,6 @@ Also measured before the loop, a correction to an earlier statement: the MakeUGC
 
 ## State
 
-- No offer. The loop is open: not closed, not installed. `L/rounds/1/next.md` is the work list of a second round, which a fresh writing hand would correct from, never a lead.
-- Told to him on 2026-12-24 with one question: close the loop, or a second round at about 25 dollars. His answer is pending. No approval is recorded.
-- Side by side for his eye: `L/show/`, the two results of pair p1 (`eski-skill-makeugc-arastirmasi.md`, `duzeltilmis-skill-makeugc-arastirmasi.md`).
+- This loop made no offer and installed nothing. It was closed on his word on 2026-12-24 after the lost round; no second round ran.
+- The tool it ran with, `dxb-skill-loop`, was taken out of the skills on his order on 2026-12-24 <!-- CEO-OK: own-heavy-skill-loop-taken-out-2026-12-24 -->; the commands named in this section are in Git history only.
+- Side by side: `L/show/`, the two results of pair p1.

@@ -124,3 +124,7 @@ What the skill itself showed in its second use:
 - Said to him before the loop: about a tenth of the week's quota. Measured: the first three runs (15.57 dollars) moved the week by about one point, so the whole loop is three to four points.
 
 **State.** The first loop's offer `fe73081daa833c5f` is installed (2026-12-24). The research skill's loop is open and at rest: session 4e2d1911 opened round 2 (`round`, a correcting hand) on its own reading of his words and stopped it at his "dur" the same hour, before any run or judge; the round's copy stands half corrected and unsealed. Whether it goes on or is closed is his to say.
+
+## Removed, 2026-12-24
+
+REMOVED — the CEO ordered it, 2026-12-24 <!-- CEO-OK: own-heavy-skill-loop-taken-out-2026-12-24 -->. `dxb-skill-loop` (36 files), its mirror (36) and its tests (`tools/tests/skill-loop`, 31) are out of the tree and remain in Git history. Nate Herk's `skill-loop` is the holding's one skill loop.
