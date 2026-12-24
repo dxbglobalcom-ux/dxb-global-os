@@ -39,6 +39,8 @@ function entriesOf(folder) {
 
 const isFile = (entry) => typeof entry === "object";
 export const isSameFile = (a, b) => isFile(a) && isFile(b) && a.sha256 === b.sha256 && a.x === b.x;
+/** What sealed files hold at a path, undefined for nothing: `constructor` is a name like any other, so only an own key counts. */
+export const fileIn = (files, path) => (Object.hasOwn(files, path) ? files[path] : undefined);
 
 /**
  * One look at a folder: the `entries` that stand in it, the `links` among them, and `differencesFrom(files)`, what stands
@@ -52,8 +54,8 @@ export function lookAt(folder) {
     entries,
     links: standing.filter((path) => entries.get(path) === "link").map((path) => path || folder),
     differencesFrom: (files) => [...new Set([...Object.keys(files), ...standing])].sort()
-      .filter((path) => !isSameFile(files[path], entries.get(path)))
-      .map((path) => ({ how: !files[path] ? "added" : !entries.has(path) ? "removed" : "changed", path: path || folder })),
+      .filter((path) => !isSameFile(fileIn(files, path), entries.get(path)))
+      .map((path) => ({ how: !fileIn(files, path) ? "added" : !entries.has(path) ? "removed" : "changed", path: path || folder })),
   };
 }
 
@@ -70,7 +72,7 @@ export const differences = (files, folder) => lookAt(folder).differencesFrom(fil
 /** Writes over `to` what differs in `from`, and deletes nothing. Returns the paths written. */
 export function copyOver(from, to) {
   const wanted = filesOf(from), standing = filesOf(to);
-  const written = Object.keys(wanted).filter((path) => !isSameFile(wanted[path], standing[path]));
+  const written = Object.keys(wanted).filter((path) => !isSameFile(wanted[path], fileIn(standing, path)));
   for (const path of written) {
     const file = join(to, path);
     writeText(file, readFileSync(join(from, path)));

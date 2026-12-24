@@ -1,5 +1,5 @@
-// What the modules of the install step share: what goes wrong, said by name (CONTRACT-INSTALL.md, C and F), the points at
-// which a test makes it go wrong (H), and a JSON object or nothing.
+// What the modules of the install step share: what goes wrong, said by name (CONTRACT-INSTALL.md, C and F), and the points
+// at which a test makes it go wrong (H).
 import { spawnSync } from "node:child_process";
 import { Refusal } from "./common.mjs";
 
@@ -23,17 +23,6 @@ export function step(name, act) {
     throw error instanceof Refusal ? error : new Trouble(null, `${name}: ${error.code ?? error.message}`);
   }
 }
-
-/** The JSON object a text holds, or null: an array is none. */
-export function objectIn(text) {
-  try {
-    const value = JSON.parse(text);
-    return isObject(value) ? value : null;
-  } catch {
-    return null;
-  }
-}
-export const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 
 const FAULT = "DXB_SKILL_LOOP_FAULT";
 const POINT = /^(?:claim|claimed|closing|clearing|(?:staged|before|after|back)-[1-9]\d*)$/;

@@ -1,36 +1,30 @@
 // What an install reads and writes in the loop's own folder (CONTRACT-INSTALL.md, C6, E3, E5, E7): the three files its
 // checks were made on, and the closing.
-import { existsSync, readFileSync, statSync } from "node:fs";
-import { Refusal, jsonText, readJson } from "./common.mjs";
-import { Trouble, objectIn, step } from "./install-trouble.mjs";
+import { Refusal, bytesOf, jsonText, objectIn, readJson } from "./common.mjs";
+import { Trouble, step } from "./install-trouble.mjs";
 import { OpenFolder } from "./open-folder.mjs";
-
-/** A file's bytes; null when no file is there. */
-const bytesOf = (file) => (statSync(file, { throwIfNoEntry: false })?.isFile() ? readFileSync(file) : null);
 
 export class LoopFiles {
   #loop;
   #kept = new Map();
 
-  /** Keeps the three files as they stand, and lets the loop speak from the bytes that are kept. */
+  /** Keeps the two files the loop was opened from; the verdict is not looked at before C6. */
   constructor(loop) {
     this.#loop = loop;
-    loop.info = JSON.parse(this.#keep("loop.json", loop.path("loop.json")));
-    loop.key = JSON.parse(this.#keep("key.json", loop.path("key.json")));
-    this.#keep("verdict.json", loop.roundPath("verdict.json"));
+    for (const [name, bytes] of loop.opened) this.#kept.set(name, { file: loop.path(name), bytes });
   }
 
-  #keep(name, file) {
-    const bytes = bytesOf(file);
-    this.#kept.set(name, { file, bytes });
-    return bytes;
-  }
-
-  /** C6. */
+  /** C6, and keeps the verdict as it was read. */
   refuseWithoutVerdict() {
-    const { file, bytes } = this.#kept.get("verdict.json"), { round } = this.#loop;
-    if (!bytes && !existsSync(file)) throw new Refusal("E_NO_OFFER", `the verdict of round ${round}: none`);
-    if (!objectIn(bytes)) throw new Refusal("E_NO_OFFER", `the verdict of round ${round}: unreadable`);
+    const name = "verdict.json", file = this.#loop.roundPath(name);
+    const refuse = (cause) => { throw new Refusal("E_NO_OFFER", `the verdict of round ${this.#loop.round}: ${cause}`); };
+    let bytes = null;
+    try {
+      bytes = bytesOf(file);
+    } catch { /* What the system does not let it read is unreadable too. */ }
+    if (bytes === undefined) refuse("none");
+    if (!objectIn(bytes)) refuse("unreadable");
+    this.#kept.set(name, { file, bytes });
   }
 
   /** E3 and E5: another content than the checks were made on is a failure. */
@@ -41,18 +35,19 @@ export class LoopFiles {
   }
 }
 
-/** E7: closes the loop as installed by one rename, unless it is closed with this offer already. */
+/** E7: closes the loop as installed by one rename, unless it is closed with this offer already; durable in either case. */
 export function closeAsInstalled(loop, { ledgerId, offer }, now, reach) {
   const name = "loop.json", written = "loop.json.installing";
   step(name, () => {
     const folder = new OpenFolder(loop.folder), info = readJson(folder.at(name));
-    if (info.closed?.offer === offer) return;
-    const { mode } = folder.entry(name);
-    info.closed = { at: now.toISOString(), why: "installed", ledgerId, offer };
-    folder.remove(written);
-    folder.make(written, jsonText(info), () => mode);
-    reach("closing", name);
-    folder.move(written, folder, name);
+    if (info.closed?.offer !== offer) {
+      const { mode } = folder.entry(name);
+      info.closed = { at: now.toISOString(), why: "installed", ledgerId, offer };
+      folder.remove(written);
+      folder.make(written, jsonText(info), () => mode);
+      reach("closing", name);
+      folder.move(written, folder, name);
+    }
     folder.sync();
   });
 }

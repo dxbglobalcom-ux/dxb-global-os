@@ -2,6 +2,7 @@
 // did not end (work/jobs/20261223-skill-loop/CONTRACT-INSTALL.md). The checks of C stand here in their order; what is done
 // under the claim is in install-run.mjs.
 import { Refusal, localDay } from "./common.mjs";
+import { fileIn } from "./folders.mjs";
 import { filesToWrite, sideOf } from "./install-files.mjs";
 import { claimToRestore, refuseInstalling } from "./install-guard.mjs";
 import { refuseWithoutYes } from "./install-ledger.mjs";
@@ -34,7 +35,7 @@ export function install(loop, { skills, ledger, now }, { ledgerId, deriveVerdict
 
 /** C9: `install` deletes nothing, so the live skill would keep a file that was not measured. */
 function refuseLackingCopy(old, copy) {
-  const lacks = Object.keys(old.files).filter((path) => !copy.files[path]);
+  const lacks = Object.keys(old.files).filter((path) => !fileIn(copy.files, path));
   if (lacks.length) throw new Refusal("E_COPY_LACKS", `${lacks.join(", ")}: the live skill would keep it unmeasured`);
 }
 

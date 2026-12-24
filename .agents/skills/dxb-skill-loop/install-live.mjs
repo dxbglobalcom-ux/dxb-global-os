@@ -73,10 +73,10 @@ export class LiveSkill {
     }
   }
 
-  /** Syncs each folder in which one of these paths has its place, or had it. */
-  syncFoldersOf(paths) {
-    for (const path of new Map(paths.map((p) => [dirname(p), p])).values()) {
-      step(path, () => this.inPlace(path, (place) => place.folder.sync()));
+  /** Syncs each folder in which one of these paths has its place, or had it, by an `attempt(name, act)` of its own. */
+  syncFoldersOf(paths, attempt = step) {
+    for (const [folder, path] of new Map(paths.map((p) => [dirname(p), p]))) {
+      attempt(folder === "." ? this.path : folder, () => this.inPlace(path, (place) => place.folder.sync()));
     }
   }
 
@@ -124,9 +124,9 @@ class Place {
   /** What stands there, as `OpenFolder.entry` says it. */
   get entry() { return this.#lacks.length ? undefined : this.folder.entry(this.name); }
 
-  /** Makes the folders the way still lacks and opens each; `made` is told the path of every one in the skill. */
+  /** Makes the folders the way still lacks and opens each; `made` is told the path of every one. Returns whether any was. */
   makeFolders(made) {
-    const parts = this.#path.split("/").slice(0, -1);
+    const parts = this.#path.split("/").slice(0, -1), isLacking = this.#lacks.length > 0;
     while (this.#lacks.length) {
       const [name] = this.#lacks, path = parts.slice(0, parts.length - this.#lacks.length + 1).join("/");
       this.folder.makeFolder(name);
@@ -137,6 +137,7 @@ class Place {
       this.folder = next;
       this.#lacks = this.#lacks.slice(1);
     }
+    return isLacking;
   }
 
   /** Takes an empty folder away that has its place here. */

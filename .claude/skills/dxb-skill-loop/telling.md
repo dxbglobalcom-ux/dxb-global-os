@@ -22,11 +22,10 @@ The cost he is told is the cold-dollar row: the decision rests on it, because a 
 ## On his yes, and only then
 
 1. The question shows him the offer's id, the one `verdict --loop "$L" --check` prints as `SAME <offer id>` just before he is asked. After his yes a new ledger entry is written: `"date"` the day of his yes as `YYYY-MM-DD`, `"what"`, `"verbatim"` his words, and `"installs": "<skill> <offer id>"`, exactly that and nothing around it. `install` finds the offer in this field alone: it is never added to an older entry, and no second entry carries it. If the id has changed since he was asked (the loop went on, a record changed), he is asked again. `E_VERDICT_DIFFERS`: run `verdict` again; the same id, and his yes holds; another, and he is asked again.
-2. `node "$T" install --loop "$L" --ledger-id <entry id>`. It refuses when somebody changed the live skill meanwhile: then their change is carried into a new loop, never written over. What can happen then:
-   - **It failed after it had begun**: the last line of stderr says which version stands live (`old`, `copy`, `mixed`) and names the next command. Run that one, after what the first line names is put right.
-   - **`--restore`** ends an install that was cut off or could not put everything back. `RESTORED`: the old skill stands, and the same yes still opens `install`. `INSTALLED`: the install was finished. Its `SINCE` lines name what somebody changed in the live skill after the install; they are left as they are and told to him.
-   - **A file named `other` or `missing`** (`E_LIVE_MIXED`) is someone's work: it is moved aside, the old side's file, where there is one, is put back with its bits (`cp -p`, from the folder named last), then `--restore`.
-   - **`E_INSTALLING`** names the claim of an install: `at work`, wait; `cut off`, run the `--restore` it names; `unreadable`, look at that folder before anything else.
+2. `node "$T" install --loop "$L" --ledger-id <entry id>`.
+   - `INSTALLED`: go on with step 3.
+   - `E_LIVE_CHANGED` or `E_SYMLINK`: somebody changed the live skill meanwhile. Their change is carried into a new loop, never written over.
+   - A last line `the live skill is …; next: …`, `E_INSTALLING`, `E_CLOSED`, or no word at all: open `when-install-stops.md` before anything is run, synced or committed. It has the next step for each of these and for every answer of `--restore` (`RESTORED`, `SINCE` lines, `E_LIVE_MIXED`, `E_NO_CLAIM`). What no command ends, a claim that is `unreadable` or whose loop is gone, the session ends by hand, as that page says.
 3. `tools/scripts/governance/sync-codex-mirror.sh`, `pnpm verify:ledger`, the door's own tests where it has any.
 4. One commit by explicit paths: the lines `install` printed, their mirror, the ledger, the report.
 5. Run the installed skill's changed commands once from the live folder.

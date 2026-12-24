@@ -2,7 +2,7 @@
 // when one of them fails.
 import { join } from "node:path";
 import { Refusal, textOf } from "./common.mjs";
-import { isSameFile } from "./folders.mjs";
+import { fileIn, isSameFile } from "./folders.mjs";
 import { Claim } from "./install-claim.mjs";
 import { FilesToWrite } from "./install-files.mjs";
 import { Installing } from "./install-guard.mjs";
@@ -71,7 +71,7 @@ export class Run {
       loopFiles.refuseChanged();
       this.#live.lookFor(this.#old.files);
       this.#files.switchAll();                                                                // E4
-      this.#files.sync(this.#files.made);                                                     // E5
+      this.#files.sync();                                                                     // E5
       this.#live.lookFor(this.#copy.files);
       loopFiles.refuseChanged();
       this.#claim.advance("committed");                                                       // E6
@@ -118,12 +118,13 @@ export class Run {
     if (this.#claim.phase === "committed") return this.#failure("E_NOT_CLOSED", [error]);     // F4
     if (this.#claim.stands) troublesOf(() => this.#claim.refuseLost());
     if (this.#files.switched) return this.#wayBack([error], this.#files.made);                // F2, F3
-    const { made } = this.#files;                                                             // F1
-    const troubles = [
-      ...troublesOf(() => this.#files.removeFolders(made)),
-      ...(this.#claim.stands ? troublesOf(() => this.#claim.clear()) : []),
-    ];
+    const troubles = this.#clearAfter(this.#files.unmakeFolders());                           // F1
     return this.#failure((error instanceof Trouble && error.code) || "E_NOT_INSTALLED", [error, ...troubles]);
+  }
+
+  /** Clears the claim unless a step before it failed: then it stays for --restore. Returns all that went wrong. */
+  #clearAfter(troubles) {
+    return troubles.length || !this.#claim.stands ? troubles : troublesOf(() => this.#claim.clear());
   }
 
   /** A --restore that did not get the claim, or could not finish or clear what it was to. The claim stays. */
@@ -135,9 +136,9 @@ export class Run {
 
   /** The way back, of an install that failed for `causes` and of --restore, which has none; null when that one succeeded. */
   #wayBack(causes, folders) {
-    const mixed = this.#mixed([...causes, ...this.#files.putBack(folders)]);
+    const failed = this.#files.putBack(folders), mixed = this.#mixed([...causes, ...failed]);
     if (mixed) return mixed;
-    const troubles = [...causes, ...troublesOf(() => this.#claim.clear())];
+    const troubles = [...causes, ...this.#clearAfter(failed)];
     return troubles.length ? this.#failure("E_NOT_INSTALLED", troubles) : null;
   }
 
@@ -147,7 +148,7 @@ export class Run {
     const looking = troublesOf(() => {
       const look = this.#live.look();
       const stateOf = ({ how, path }) => (how === "removed" ? "missing"
-        : isSameFile(look.entries.get(path), this.#copy.files[path]) ? "copy" : "other");
+        : isSameFile(look.entries.get(path), fileIn(this.#copy.files, path)) ? "copy" : "other");
       left.push(...look.differencesFrom(this.#old.files).map((difference) => `${difference.path}: ${stateOf(difference)}`));
     });
     if (!left.length && !looking.length) return null;

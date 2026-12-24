@@ -10,6 +10,8 @@ import { OpenFolder } from "./open-folder.mjs";
 /** `<name>.<8 hex digits>`, drawn at random. */
 const besideName = (name) => `${name}.${randomBytes(4).toString("hex")}`;
 const isStaged = (name) => /^(?:new|old)-[1-9]\d*$/.test(name);
+/** Does what may fail without harm: it is of a folder that is no claim and stops nothing (G5, G6). */
+const tryTo = (act) => { try { act(); } catch { /* Nothing hangs on it. */ } };
 
 /** What the system refuses in the claim is said of the claim folder. */
 export class Claim {
@@ -99,7 +101,7 @@ export class Claim {
   /** Renames a staged file onto its place in an open folder of the live skill. */
   switchTo(name, folder, as) { this.#folder.move(name, folder, as); }
 
-  /** E8. After the rename no claim stands any more, and what cannot be taken away then is no failure (G6). */
+  /** E8. After the rename no claim stands any more, and what cannot be taken away or synced then is no failure. */
   clear() {
     this.#reach("clearing", this.path);
     const beside = besideName(basename(this.path));
@@ -109,7 +111,9 @@ export class Claim {
       this.#holder.move(basename(this.path), this.#holder, beside);
     });
     this.stands = false;
+    tryTo(() => this.#holder.sync());
     this.#takeAway(beside, this.#folder, [...this.#own]);
+    tryTo(() => this.#holder.sync());
   }
 
   /** Runs `act` with a folder beside the claim that holds the record; takes it away again unless `act` made it the claim. */
@@ -161,7 +165,6 @@ export class Claim {
 
   /** Takes away a folder beside the claim with these names in it, as far as the system lets it. */
   #takeAway(beside, folder, names) {
-    const tryTo = (act) => { try { act(); } catch { /* It is no claim and stops nothing (G6). */ } };
     for (const name of names) tryTo(() => folder.remove(name));
     tryTo(() => this.#holder.removeEmpty(beside));
   }

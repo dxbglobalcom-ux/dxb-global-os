@@ -3,8 +3,8 @@
 import { randomInt } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, realpathSync } from "node:fs";
 import { join } from "node:path";
-import { Refusal, readJson, readText, sha256, writeJson, writeText } from "./common.mjs";
-import { copyOver, differences, filesOf, linksIn } from "./folders.mjs";
+import { Refusal, bytesOf, objectIn, readJson, readText, sha256, writeJson, writeText } from "./common.mjs";
+import { copyOver, differences, fileIn, filesOf, linksIn } from "./folders.mjs";
 import { JOBS, JUDGES_OF } from "./rules.mjs";
 
 const jobPage = (job) => `jobs/${job}/job.md`;
@@ -45,10 +45,23 @@ function parseCriteria(file, page) {
 }
 
 export class Loop {
+  /** The bytes `info` and `key` were read from, by the file's name. */
+  opened = new Map();
+
   constructor(folder) {
     this.folder = folder;
-    this.info = readJson(this.path("loop.json"));
-    this.key = readJson(this.path("key.json"));
+    this.info = this.#read("loop.json");
+    this.key = this.#read("key.json");
+  }
+
+  /** The JSON object one of these two holds; a loop that cannot be read is none (§5.1). */
+  #read(name) {
+    try {
+      this.opened.set(name, bytesOf(this.path(name)));
+    } catch { /* What the system does not let it read is unreadable too. */ }
+    const value = objectIn(this.opened.get(name));
+    if (!value) throw new Refusal("E_NO_LOOP", `${this.path(name)}: unreadable, it has to hold a JSON object`);
+    return value;
   }
 
   static open(folder) {
@@ -182,7 +195,7 @@ export class Loop {
     if (!differences(filesOf(this.sideFolder(this.tokenOfRound(this.round - 1))), folder).length) {
       throw new Refusal("E_NO_CHANGE", `${folder} is still the copy as it was made`);
     }
-    const files = filesOf(folder), lacks = Object.keys(this.key.sides[this.oldToken].files).filter((path) => !files[path]);
+    const files = filesOf(folder), lacks = Object.keys(this.key.sides[this.oldToken].files).filter((path) => !fileIn(files, path));
     if (lacks.length) {
       throw new Refusal("E_COPY_LACKS", `${lacks.join(", ")}: an install deletes nothing, so the live skill would keep it unmeasured`);
     }

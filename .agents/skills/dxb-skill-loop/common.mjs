@@ -1,6 +1,6 @@
 // What every module of the tool uses: refusals, files, rounding.
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 /** A step the tool will not take: exit 1. `findings` is what `marks` still prints when it fails. */
@@ -14,6 +14,21 @@ export class Refusal extends Error {
 export const sha256 = (data) => createHash("sha256").update(data).digest("hex");
 export const readText = (file) => readFileSync(file, "utf8");
 export const readJson = (file) => JSON.parse(readText(file));
+/** A file's bytes; null for anything else that stands there, undefined for nothing. */
+export function bytesOf(file) {
+  const stat = statSync(file, { throwIfNoEntry: false });
+  return stat && (stat.isFile() ? readFileSync(file) : null);
+}
+export const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+/** The JSON object a text holds, or null: an array is none. */
+export function objectIn(text) {
+  try {
+    const value = JSON.parse(text);
+    return isObject(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
 export function writeText(file, text) {
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, text);

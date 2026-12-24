@@ -1,9 +1,8 @@
 // Which claim stands on a live skill and whether its process is at work (CONTRACT-INSTALL.md, B, E1), and the guard that
 // refuses every step meanwhile (C2, R3, R4). It only reads.
 import { basename, dirname, join } from "node:path";
-import { Refusal, readText } from "./common.mjs";
+import { Refusal, isObject, objectIn, readText } from "./common.mjs";
 import { kindAt } from "./folders.mjs";
-import { isObject, objectIn } from "./install-trouble.mjs";
 import { OpenFolder } from "./open-folder.mjs";
 
 /** The claim is another's: whoever meets this has no claim and touches nothing more. */
@@ -19,23 +18,31 @@ const numberOf = (name) => Number(name.match(/^claim-([1-9]\d*)\.json$/)?.[1] ??
 
 const bootId = () => readText("/proc/sys/kernel/random/boot_id").trim();
 
-/** The state and the start of a process, or null when there is none. */
+/** The state and the start of a process, or null when there is none; throws whatever else the system answers. */
 function processAt(pid) {
+  let stat;
   try {
-    // The second field, the command's name in brackets, may itself hold spaces and brackets.
-    const stat = readText(`/proc/${pid}/stat`), fields = stat.slice(stat.lastIndexOf(")") + 2).split(" ");
-    return { state: fields[0], started: fields[22 - 3] };
-  } catch {
-    return null;
+    stat = readText(`/proc/${pid}/stat`);
+  } catch (error) {
+    if (error.code === "ENOENT") return null;
+    throw error;
   }
+  // The second field, the command's name in brackets, may itself hold spaces and brackets.
+  const fields = stat.slice(stat.lastIndexOf(")") + 2).split(" ");
+  return { state: fields[0], started: fields[22 - 3] };
 }
 
 /** What a record says of the process that writes it. */
 export const thisProcess = () => ({ pid: process.pid, started: processAt(process.pid).started, boot: bootId() });
 
+/** Whether the process of a record still lives (B): it is cut off only when that is seen. */
 function isAtWork({ pid, started, boot }) {
-  const now = boot === bootId() ? processAt(pid) : null;
-  return now !== null && now.started === started && !["Z", "X"].includes(now.state);
+  try {
+    const now = boot === bootId() ? processAt(pid) : null;
+    return now !== null && now.started === started && !["Z", "X"].includes(now.state);
+  } catch {
+    return true;
+  }
 }
 
 // What stands.
@@ -87,7 +94,7 @@ export function claimOn(live) {
 
 /** The refusal that names a claim. */
 export function installing({ path, record }) {
-  if (!record) return new Installing(`${path}: a claim that is unreadable; a person has to look at it`);
+  if (!record) return new Installing(`${path}: a claim that is unreadable; no command ends it, the session does, as when-install-stops.md says`);
   const { phase, loop, process: { pid } } = record;
   return new Installing(`${path}: ${phase}, of the loop ${loop}, pid ${pid} ${isAtWork(record.process) ? "at work" : "cut off"}; ` +
     `the way out is install --loop ${loop} --restore`);

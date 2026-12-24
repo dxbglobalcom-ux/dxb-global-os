@@ -5,7 +5,7 @@ import {
   closeSync, constants, fchmodSync, fstatSync, fsyncSync, linkSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync,
   renameSync, rmdirSync, unlinkSync, writeFileSync,
 } from "node:fs";
-import { entryAt } from "./folders.mjs";
+import { entryAt, kindAt } from "./folders.mjs";
 
 const { O_CREAT, O_DIRECTORY, O_EXCL, O_NOFOLLOW, O_RDONLY, O_WRONLY } = constants;
 
@@ -57,8 +57,25 @@ export class OpenFolder {
 
   /** Takes a file away; one that is not there is no failure. */
   remove(name) { ignoring(["ENOENT"], () => unlinkSync(this.at(name))); }
-  /** Takes a folder away when it is empty, and leaves anything else. */
-  removeEmpty(name) { ignoring(["ENOENT", "ENOTEMPTY", "EEXIST", "ENOTDIR"], () => rmdirSync(this.at(name))); }
+  /** Takes a folder away when it is empty, and leaves anything else; fails only for one that is empty and stays. */
+  removeEmpty(name) {
+    try {
+      ignoring(["ENOENT", "ENOTEMPTY", "EEXIST", "ENOTDIR"], () => rmdirSync(this.at(name)));
+    } catch (error) {
+      // Where the folder above may not be written, the system says so before it looks whether this one is empty.
+      if (this.#mayBeEmpty(name)) throw error;
+    }
+  }
+
+  /** Whether an empty folder stands at a name, or one that cannot be looked into. */
+  #mayBeEmpty(name) {
+    const path = this.at(name);
+    try {
+      return kindAt(path) === "folder" && readdirSync(path).length === 0;
+    } catch {
+      return true;
+    }
+  }
 }
 
 function ignoring(codes, act) {
