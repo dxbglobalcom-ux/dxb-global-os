@@ -45,7 +45,9 @@ test("I8 section D second positive example", () => {
   installs(t);
 });
 
-test.each([undefined, "1 January 2027", 20270101, "2027-01-02"])("I9 invalid or future date %s", date => {
+test.each([
+  undefined, "1 January 2027", 20270101, "2027-01-02", "2026-02-30", "2026-13-01", "2026-00-10"
+])("I9 invalid or future date %s", date => {
   const t = prepared();
   put(t, { ...YES(t.verdict.offer), date });
   deny(t, ["date", "2027-01-01"]);
@@ -61,6 +63,12 @@ test.each(["Europe/Istanbul", "UTC"])("I10 local date in %s", zone => {
   t.env.TZ = zone;
   if (zone === "UTC") deny(t, ["date", "2027-01-01"], ID, now);
   else installs(t, ["tool.sh"], { now });
+});
+test("I10 Istanbul refuses January 3 and names the local January 2", () => {
+  const t = prepared();
+  put(t, { ...YES(t.verdict.offer), date: "2027-01-03" });
+  t.env.TZ = "Europe/Istanbul";
+  deny(t, ["date", "2027-01-02"], ID, "2027-01-01T22:30:00Z");
 });
 
 const forms: Record<string, (x: string, value: string) => unknown> = {

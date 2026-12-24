@@ -1,7 +1,7 @@
 import { cpSync, existsSync, readlinkSync, renameSync, rmSync } from "node:fs";
 import { expect, test } from "vitest";
 import { demo, files, oldTool, read, write } from "./fixtures";
-import { claim, prepared } from "./install-fixtures";
+import { claim, prepared, runDir } from "./install-fixtures";
 import { back, before, during, fails, phase, program, quote, restored, under } from "./install-checks";
 
 test.each(["append", "add", "remove", "link"])("I26 changed live folder during staging %s", state => {
@@ -85,15 +85,25 @@ test.each(["tool.sh", "more.md", "SKILL.md"])("I44 change %s just before a switc
   expect(read(path)).toBe(original + (add ? "mine" : "mine\n"));
 });
 test.each(["append", "mode", "remove"])("I45 staged copy %s", state => {
-  const t = prepared("THREE"), start = before(t), path = claim(t) + "/new-3";
+  const t = prepared("THREE"), path = claim(t) + "/new-3", tool = t.live + "/tool.sh";
   const action = state === "append" ? "echo extra >> " : state === "mode" ? "chmod a-x " : "rm ";
-  fails(t, "E_NOT_INSTALLED", ["tool.sh"], "old", "--ledger-id", { fault: "before-1=" + program(t, action + path) });
+  const fault = "before-1=" + program(t, action + path), start = before(t);
+  fails(t, "E_NOT_INSTALLED", ["tool.sh"], "old", "--ledger-id", { fault });
+  const staged = during(t)[path];
+  if (state === "remove") expect(staged).toBeUndefined();
+  else if (state === "mode") expect(staged.bits & 0o111).toBe(0);
+  else expect(staged.sha256).not.toBe(start[t.copyPath + "/tool.sh"].sha256);
+  const end = before(t);
+  expect(end[tool].ino).toBe(start[tool].ino);
+  expect(end[tool].time).toBe(start[tool].time);
   restored(t, start, ["SKILL.md"]);
 });
 test.each(["backup", "both"])("I46 damaged rollback source %s", state => {
-  const t = prepared("THREE"), start = before(t), old = t.oldPath + "/SKILL.md";
-  const body = "echo extra >> " + claim(t) + "/old-1" + (state === "both" ? "\necho extra >> " + old : "");
-  const fault = "before-1=" + program(t, body) + ",after-3=fail";
+  const t = prepared("THREE"), old = t.oldPath + "/SKILL.md", backup = claim(t) + "/old-1";
+  const proof = runDir(t) + "/damaged";
+  const body = "echo extra >> " + backup + (state === "both" ? "\necho extra >> " + old : "");
+  const fault = "before-1=" + program(t, body + "\ncat " + backup + " > " + proof) + ",after-3=fail";
+  const start = before(t);
   if (state === "backup") fails(t, "E_NOT_INSTALLED", ["tool.sh", "EIO"], "old", "--ledger-id", { fault });
   else {
     fails(t, "E_LIVE_MIXED", ["SKILL.md: copy", "tool.sh", "EIO"], "mixed", "--restore", { fault });
@@ -105,6 +115,7 @@ test.each(["backup", "both"])("I46 damaged rollback source %s", state => {
     start[old] = before(t)[old];
     back(t);
   }
+  expect(read(proof)).toBe(demo + "extra\n");
   restored(t, start, ["SKILL.md", "tool.sh"]);
   expect(read(t.live + "/SKILL.md")).toBe(demo);
 });

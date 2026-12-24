@@ -1,5 +1,6 @@
+import { chmodSync } from "node:fs";
 import { expect, test } from "vitest";
-import { files, json, type Fixture } from "./fixtures";
+import { files, json, read, write, type Fixture } from "./fixtures";
 import { claim, ID, NOW, prepared, runDir, SECOND, skills, three, twins } from "./install-fixtures";
 import {
   args, back, before, call, during, fails, first, guard, installs, kill, liveFiles,
@@ -62,16 +63,48 @@ test("I36 (c) inner install completes before outer claims", () => {
   expect(under(current, t.live)).toEqual(under(saved, t.live));
   expect(current[t.path("loop.json")]).toEqual(saved[t.path("loop.json")]);
 });
+// Watch first, then announce and count. Even the last arrival checks all eight names.
+function barrier(t: Fixture, i: number) {
+  const path = runDir(t) + "/barrier-" + i;
+  const script = `
+    const fs = require("node:fs");
+    process.chdir(${JSON.stringify(runDir(t))});
+    const watcher = fs.watch(".", check);
+    const deadline = setTimeout(() => finish(count()), 30000);
+    function count() {
+      return fs.readdirSync(".").filter(name => /^ready-[0-7]$/.test(name)).length;
+    }
+    function finish(n) {
+      watcher.close();
+      clearTimeout(deadline);
+      fs.writeFileSync("seen-${i}", String(n));
+    }
+    function check() {
+      const n = count();
+      if (n === 8) finish(n);
+    }
+    fs.writeFileSync("ready-${i}", "", { flag: "wx" });
+    check();
+  `;
+  write(path, "#!/bin/sh\nset -eu\nexec " + quote(process.execPath) + " -e " + quote(script) + "\n");
+  chmodSync(path, 0o755);
+  return "claim=run:" + path;
+}
 test("I36 (d) eight simultaneous installs, one winner and seven permitted refusals", async () => {
   const t = prepared(), offer = t.verdict.offer;
-  const results = await Promise.all(Array.from({ length: 8 }, (_, i) => together(t, "child" + i)));
+  const faults = Array.from({ length: 8 }, (_, i) => barrier(t, i));
+  const results = await Promise.all(faults.map((fault, i) => together(t, "child" + i, { fault })));
+  for (const i of faults.keys()) {
+    expect(files(runDir(t)), "arrival at claim " + i).toContain("ready-" + i);
+    expect(files(runDir(t)), "barrier report " + i).toContain("seen-" + i);
+    expect(read(runDir(t) + "/seen-" + i)).toBe("8");
+  }
   const winners = results.filter(p => p.status === 0);
   expect(winners).toHaveLength(1);
   installs(t, ["tool.sh"], {}, winners[0]);
   for (const p of results.filter(r => r !== winners[0])) {
-    expect(p.status).toBe(1);
-    expect(p.out).toBe("");
-    expect(p.err.split("\n")[0]).toMatch(/^skill-loop: (E_INSTALLING|E_LIVE_CHANGED|E_CLOSED|E_NOT_INSTALLED): \S/);
+    if (p.err.startsWith("skill-loop: E_INSTALLING: ")) lost(p, [claim(t)]);
+    else fails(t, "E_NOT_INSTALLED", ["loop.json"], "copy", "--ledger-id", {}, p);
   }
   expect(t.info.closed).toEqual({ at: NOW, why: "installed", ledgerId: ID, offer });
 }, 60000);
@@ -96,11 +129,12 @@ test.each(["completed", "killed"])("I53 restore races a second restore, inner %s
   expect(under(before(t), t.live)).toEqual(under(during(t), t.live));
 });
 
-test.each(["staged-1", "after-3"])("I59 lose the next record at %s", point => {
-  const t = prepared("THREE"), start = before(t), dir = claim(t);
+test.each(["staged-1", "after-3", "after-1"])("I59 lose the next record at %s", point => {
+  const t = prepared("THREE"), dir = claim(t);
   const staging = point === "staged-1";
   const body = staging ? `cp ${dir}/claim-1.json ${dir}/claim-2.json` : `cp ${dir}/claim-2.json ${dir}/claim-3.json`;
-  const p = call(t, { fault: point + "=" + program(t, body) });
+  const fault = point + "=" + program(t, body), start = before(t);
+  const p = call(t, { fault });
   lost(p, [dir]);
   expect(t.info.closed).toBeNull();
   const saved = during(t), current = before(t);
@@ -117,9 +151,14 @@ test.each(["staged-1", "after-3"])("I59 lose the next record at %s", point => {
     }
     end[dir].size = atLoss[dir].size;
     end[dir].time = atLoss[dir].time;
+  } else if (point === "after-1") {
+    const sides = t.key.sides;
+    liveFiles(t, { "SKILL.md": sides[t.copy].files["SKILL.md"], "tool.sh": sides[t.old].files["tool.sh"] });
+    expect(under(current, t.live)).toEqual(under(saved, t.live));
   } else liveFiles(t);
   expect(end).toEqual(atLoss);
   expect(records(t).at(-1)).toBe(staging ? "claim-2.json" : "claim-3.json");
+  phase(t, staging ? "staging" : "switching");
   back(t);
-  restored(t, start, staging ? [] : three);
+  restored(t, start, staging ? [] : point === "after-1" ? ["SKILL.md"] : three);
 });

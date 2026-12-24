@@ -108,8 +108,8 @@ export function usage(t: Fixture, o: Call) {
   expect(before(t)).toEqual(state);
 }
 export function fails(t: Fixture, code: string, names: string[], word: "mixed" | "copy" | "old",
-  next: "--restore" | "--ledger-id", o: Call) {
-  const p = call(t, o);
+  next: "--restore" | "--ledger-id", o: Call, result?: Result) {
+  const p = result ?? call(t, o);
   const line = first(p, code, names);
   const flag = next === "--restore" ? next : "--ledger-id " + ID;
   expect(p.err.replace(/\n$/, "").split("\n").at(-1)).toBe(
