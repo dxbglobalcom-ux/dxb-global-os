@@ -12,7 +12,7 @@ Contents: 1 calling the tool · 2 the workspace · 3 what is read from a transcr
 
 ## 1. Calling the tool
 
-`node loop.mjs <command> [--flag value] …`. Node 22, standard library only. A flag's value is the next argument; `--check` (§5.7) is the one flag that takes none.
+`node loop.mjs <command> [--flag value] …`. Node 22, standard library only. A flag's value is the next argument; `--check` (§5.7) and `--restore` (§5.10) are the two flags that take none.
 
 **Places.** Each outside place is a flag, else an environment variable, else the real place. `<repo>` is the folder three levels above the folder that holds `loop.mjs`.
 
@@ -24,12 +24,13 @@ Contents: 1 calling the tool · 2 the workspace · 3 what is read from a transcr
 | approvals ledger | `--ledger` | `DXB_LEDGER` | `<repo>/ceo/ceo-approvals.json` |
 | prices | `--prices` | `DXB_SKILL_LOOP_PRICES` | `prices.json` beside `loop.mjs` |
 | clock (tests only) | none | `DXB_SKILL_LOOP_NOW`, an ISO time | the machine's clock |
+| fault points (tests only) | none | `DXB_SKILL_LOOP_FAULT`, read by `install` alone ([CONTRACT-INSTALL.md](CONTRACT-INSTALL.md), H) | none |
 
 The three templates are always read beside `loop.mjs`: `run-brief.tpl.md`, `judge-brief.tpl.md`, `criteria.tpl.md`.
 
-**Exit codes.** `0` done (a verdict of "lost" is done, not a failure). `1` refused, or a check failed. `2` wrong usage: no or unknown command, unknown flag, a required flag missing, two of a one-of group given, a value not of the form its command states. On `1` the first line of stderr is exactly `skill-loop: <CODE>: <detail>`, and `<detail>` holds the names stated for that code in §5 and §8. On `2` the first line starts with `skill-loop: usage:`. A command that exits 1 or 2 writes nothing to stdout and changes no file, with two exceptions: `marks` prints and writes its findings when it fails, and the filing of runs (§5.3) may already have written under `runs/`. `verdict --check` changes no file at all, whatever its exit code.
+**Exit codes.** `0` done (a verdict of "lost" is done, not a failure). `1` refused, or a check failed. `2` wrong usage: no or unknown command, unknown flag, a required flag missing, two of a one-of group given, a value not of the form its command states. On `1` the first line of stderr is exactly `skill-loop: <CODE>: <detail>`, and `<detail>` holds the names stated for that code in §5 and §8. On `2` the first line starts with `skill-loop: usage:`. A command that exits 1 or 2 writes nothing to stdout and changes no file, with three exceptions: `marks` prints and writes its findings when it fails; the filing of runs (§5.3) may already have written under `runs/`; and `install` once its claim stands ([CONTRACT-INSTALL.md](CONTRACT-INSTALL.md), F), whose last line of stderr says which version stands live. `verdict --check` changes no file at all, whatever its exit code.
 
-**Codes.** `E_NO_SKILL` `E_EXISTS` `E_NO_LOOP` `E_CLOSED` `E_NO_JOB` `E_NO_ROUND` `E_ROUNDS` `E_NO_VERDICT` `E_NO_CHANGE` `E_NO_LOCK` `E_LOCK_CHANGED` `E_LOCK_LATE` `E_CRITERIA` `E_JOB_CHANGED` `E_BRIEF_DIFFERS` `E_SIDE_CHANGED` `E_LEAK` `E_MARKS` `E_RUNNING` `E_LOST` `E_RUNS` `E_NO_PAIRS` `E_REPLY` `E_NO_TRANSCRIPT` `E_TRANSCRIPT` `E_PRICE_UNKNOWN` `E_PRICE_BASIS` `E_UNFINISHED` `E_MARKER` `E_UNSEEN` `E_NO_OFFER` `E_LIVE_CHANGED` `E_LEDGER` `E_SYMLINK` `E_COPY_LACKS` `E_CAP` `E_JUDGED_CHANGED` `E_VERDICT_DIFFERS`.
+**Codes.** `E_NO_SKILL` `E_EXISTS` `E_NO_LOOP` `E_CLOSED` `E_NO_JOB` `E_NO_ROUND` `E_ROUNDS` `E_NO_VERDICT` `E_NO_CHANGE` `E_NO_LOCK` `E_LOCK_CHANGED` `E_LOCK_LATE` `E_CRITERIA` `E_JOB_CHANGED` `E_BRIEF_DIFFERS` `E_SIDE_CHANGED` `E_LEAK` `E_MARKS` `E_RUNNING` `E_LOST` `E_RUNS` `E_NO_PAIRS` `E_REPLY` `E_NO_TRANSCRIPT` `E_TRANSCRIPT` `E_PRICE_UNKNOWN` `E_PRICE_BASIS` `E_UNFINISHED` `E_MARKER` `E_UNSEEN` `E_NO_OFFER` `E_LIVE_CHANGED` `E_LEDGER` `E_SYMLINK` `E_COPY_LACKS` `E_CAP` `E_JUDGED_CHANGED` `E_VERDICT_DIFFERS` `E_INSTALLING` `E_LIVE_ELSEWHERE` `E_NOT_INSTALLED` `E_LIVE_MIXED` `E_NOT_CLOSED` `E_NO_CLAIM`.
 
 ## 2. The workspace
 
@@ -125,7 +126,7 @@ Free Markdown. Each criterion opens with a heading of exactly this form; the tex
   "round": 0, "cap": null, "closed": null }
 ```
 
-`closed` becomes `{ "at": "<ISO>", "why": "<text>" }`, and after an install `{ "at", "why": "installed", "ledgerId" }`. An effort of `none` means the runner's lines carry no effort at all. `cap` is the number given to `init --cap`, in dollars, or `null`.
+`closed` becomes `{ "at": "<ISO>", "why": "<text>" }`, and after an install `{ "at", "why": "installed", "ledgerId", "offer" }`. `live` is `<skills>/<skill>` written as one plain path, links unresolved (`install` compares it so). An effort of `none` means the runner's lines carry no effort at all. `cap` is the number given to `init --cap`, in dollars, or `null`.
 
 ### 4.4 `key.json`
 
@@ -144,7 +145,7 @@ Free Markdown. Each criterion opens with a heading of exactly this form; the tex
 
 `files` lists every file by its path relative to the folder; `x` is the owner's executable bit. Folders named `__pycache__` and files ending in `.pyc` are never copied, listed or compared, anywhere in the tool. `jobs` is `null` until the first `brief`; `pairs` and `judges` are `{}` until the first `pairs`.
 
-No symbolic link is ever followed. A link inside a folder is an entry of its own, whatever its name and wherever it points, and is never in `files`. Wherever a folder is compared with its `files`, a path of `files` at which something other than a regular file stands (a link, a folder) is *changed*, and a link at any other path is *added*, also when what it points to is the same content with the same bit.
+No symbolic link is ever followed. A link inside a folder is an entry of its own, whatever its name and wherever it points, and is never in `files`. Wherever a folder is compared with its `files`, a path of `files` at which something other than a regular file stands (a link, a folder) is *changed*, and a link at any other path is *added*, also when what it points to is the same content with the same bit. What stands at a path that is not in `files` and is neither a regular file, a folder nor a link (a pipe, a socket, a device) is *added* too, and is never opened.
 
 `oldResult` and `newResult` are the sha256 of the two results' texts (§3.11, UTF-8, without a closing newline) as they were packed. `judges` holds, by round and judge, the sha256 of each file that judge was given.
 
@@ -240,11 +241,11 @@ So the id changes when one of these does, and not when `verdict` is run again, n
 
 Opens a loop. Copies `<skills>/<name>/` to `sides/<token>/` with executable bits, seals it as the old side (round 0), records the commit (`git -C <live folder> rev-parse HEAD`; `null` when that fails), makes `jobs/seen/` and `jobs/unseen/` and puts a copy of `criteria.tpl.md` as `criteria.md` into each. `--loop` names another workspace folder than the default. `--cap` is the cost of the loop at which no further run is started (§5.2); judges still are: digits, optionally a point and one or two decimals, above 0; anything else is wrong usage. No command changes it later: a loop at its cap has the runs it has judged, and is then closed.
 
-Refuses, in this order: `E_NO_SKILL` (no `SKILL.md` there), `E_SYMLINK` (the live folder is a symbolic link or holds one, at any depth and of any name; names each path), `E_EXISTS` (the workspace folder exists: a snapshot is never overwritten), `E_PRICE_UNKNOWN` (the runner's model has no price).
+Refuses, in this order: `E_NO_SKILL` (no `SKILL.md` there), `E_INSTALLING` (an install of this skill stands unfinished, whichever loop it is of; [CONTRACT-INSTALL.md](CONTRACT-INSTALL.md), C2), `E_SYMLINK` (the live folder is a symbolic link or holds one, at any depth and of any name; names each path), `E_EXISTS` (the workspace folder exists: a snapshot is never overwritten), `E_PRICE_UNKNOWN` (the runner's model has no price).
 
 Stdout: `LOOP <loop>`, `OLD <loop>/sides/<token>`, `FILES <n>`, `COMMIT <sha>` or `COMMIT none`, `CAP $<2 decimals>` or `CAP none`, one a line.
 
-All commands below that take `--loop` refuse with `E_NO_LOOP` when the folder has no `loop.json`; `round`, `brief`, `lock`, `pairs`, `verdict`, `marks`, `install` and `close` refuse with `E_CLOSED`, before any other check, when the loop is closed.
+All commands below that take `--loop` refuse with `E_NO_LOOP` when the folder has no `loop.json`; `round`, `brief`, `lock`, `pairs`, `verdict`, `marks`, `install` and `close` refuse with `E_CLOSED`, before any other check, when the loop is closed. One check comes before that one, directly after `E_NO_LOOP`: while an install of the loop stands unfinished, `brief`, `measure --loop`, `round`, `lock`, `pairs`, `verdict` (not `verdict --check`), `marks`, `install` and `close` refuse with `E_INSTALLING` ([CONTRACT-INSTALL.md](CONTRACT-INSTALL.md), C2).
 
 ### 5.2 `brief --loop <dir>`
 
@@ -437,13 +438,9 @@ Of these lines, those of a `.md` file that carry a mark are listed as *reworded*
 
 Writes `rounds/<n>/marks.json`: `{ "pass": true, "missing": [ { "id", "old": 2, "copy": 1 } ], "extra": [ same ], "unreached": [ { "id", "pages": [ "more.md" ] } ], "reworded": [ { "id", "file": "SKILL.md", "line": 8 } ], "name": true, "description": true, "linesNotFound": 0 }` (ids sorted, pages sorted, reworded in the order of `lines-not-found.md`; `name`, `description`: unchanged or not), and `rounds/<n>/lines-not-found.md`, one line each: `<file>:<line number>: <the line, trimmed>`. Stdout, in this order: `MISSING <id> old <a> copy <b>`, `UNREACHED <id> in <page>, <page>`, `EXTRA <id> old <a> copy <b>`, `REWORDED <id> <file>:<line>`, `CHANGED name`, `CHANGED description`, `LINES not found <n>`, then `MARKS pass` or `MARKS fail`.
 
-### 5.10 `install --loop <dir> --ledger-id <id>`
+### 5.10 `install --loop <dir> (--ledger-id <id> | --restore)`
 
-**Replaced, 2026-12-24, by [CONTRACT-INSTALL.md](CONTRACT-INSTALL.md)**, a critical piece with a contract of its own; its cases replace I1 to I10 of §8. What stands below is the rule as it was built first and is no longer the rule; the tool follows it until that piece lands, and until then `install` is not run on a real skill.
-
-Refusals, in this order: `E_NO_ROUND`; `E_NO_OFFER` (the current round has no verdict, or one that is not an offer; names the outcome or `none`); `E_SIDE_CHANGED` (the copy is not the one that was measured); `E_MARKS`; `E_LIVE_CHANGED` (the live folder differs from the old side's `files`; names each file changed, added or removed); `E_LEDGER` (the ledger cannot be read or is not a JSON object, or `<id>` is not one of its own keys, or begins with `_`, or its value is not an object; or the entry is not this install's: no string value in it, at any depth, contains the skill's name (the id itself is not a value), or its `date` is missing, is not of the form `YYYY-MM-DD`, or is earlier than the local date of `at` in the round's `verdict.json`; names the id, and for the last two the skill's name or the date asked for).
-
-Then every file of the copy that differs from the live one in content or executable bit is written over it with its bit. Nothing is deleted. The loop is closed with `why: "installed"` and the ledger id. Stdout: `WROTE <absolute path>` for each file written, `LEFT <absolute path>` for each live file the copy lacks, then `INSTALLED`. It never commits and never runs the mirror script.
+In [CONTRACT-INSTALL.md](CONTRACT-INSTALL.md), a critical piece with a contract of its own: its refusals, the ledger entry, the install, what happens when it fails, and `--restore`.
 
 ## 6. The rules of the verdict
 
@@ -723,7 +720,7 @@ Each: given · when · then. Exit 0 where none is named. Amounts are exact to 6 
 - V52, cheaper over both jobs. Seen as in BASE, 10 to 9; unseen old output 1,000,000 ($100.00), unseen new 1,050,000 ($105.00), exactly at its limit · `no gain`, gain `none`: 110 to 114. Unseen old 200,000 ($20.00), new 210,000 ($21.00): 30.00 to 30.00 · `no gain`. New 209,999: 29.999900 · `offer`, gain `certain`. The second with V30's judges · `offer`, `better, same cost`, gain `none`.
 - V53, the row that rose. Unseen old runs output 10,000 and read 50,000 (raw 1.05, cold 2.00); unseen new output 11,026: raw and cold 1.1026, above 1.05 × 1.05 = 1.1025 · `offer`, the one warning `unseen: the dollars row rose by more than 5 %, 1.05 to 1.10; the cold dollars row did not`, in `verdict.json` and as a `WARNING` line. Output 11,025 · `offer`, `warnings` `[]`. The first with seen new runs output 90,100 ($9.01) · `no gain`, `warnings` `[]`: only an offer carries it.
 - V54, the offer's id. BASE · `offer` is what the test computes from §4.9 with `key.json`, `lock.json`, `loop.json`, the records and the judges' replies as it wrote them (Node's `crypto`, no code of the tool). `verdict` again at 13:30 · the same id. A fourth seen old run added, valid, start 13:05, and `verdict` again · the same id, `loopCost` runs 11. V2 and V8's second · `offer` null and no `OFFER` line in `verdict.md`.
-- V55, the id is of this result. BASE, its id noted; then each change alone, followed by `verdict`, gives another id, and undoing it the first one: judge 2's reasons for p1 are `Other words.` (the outcome unchanged); the first seen new run's output is 89,999. Two loops of one skill, made with `--loop` in two folders and carried through BASE with the same agent texts · two ids.
+- V55, the id is of this result. BASE, its id noted; then each change alone, followed by `verdict`, gives another id, and undoing it the first one: judge 2's reasons for p1 are `Other words.` (the outcome unchanged); the first seen new run's output is 89,999. Two loops of one skill, made with `--loop` in two folders and carried through BASE with the same agent texts (the same results and judges' replies; each loop's prompts name its own folder) · two ids.
 - V56, `--check`. BASE · `verdict --loop L --check` at 14:00 · exit 0, stdout exactly `SAME <offer id>` and a newline, no file of the workspace changed, `runs/` included (names, bytes, times of writing). V2 · `SAME no gain`; V8's second and V36 · `SAME lost`. BASE to step 6 · exit 1, `E_NO_VERDICT`. The flag before `--loop L` · the same as after it.
 - V57, `--check` when something differs. BASE, one at a time: `gain` in the stored `verdict.json` set to `probable` · exit 1, `E_VERDICT_DIFFERS`, naming `gain`; V54's fourth old run added · the same code, naming `loopCost`, and after a new `verdict` `SAME` with the first id; judge 2's reasons changed as in V55 · the same code, naming `offer`. V43's change · `E_JUDGED_CHANGED`; a line changed in the copy · `E_SIDE_CHANGED`. In all of them no file changed by `--check`.
 - V58, exactly the criteria. Judge 1 alone changed, one at a time, in p1: `scores.A` and `scores.B` each the one key `"plain,true"`; the key `True` in place of `true`; the key `"true "`, with a space, in place of `true`; the same criteria in the other order, `plain` first. The first three · exit 1, `E_REPLY`, naming judge 1 and `form`; the last · accepted. `pairs` with one item, its `pair` `"p1,p2,p3"` · `E_REPLY`, `form`. Judge 3 with a score of 10.5 · `E_REPLY`, naming judge 3 and `form`.
@@ -744,18 +741,7 @@ Each: given · when · then. Exit 0 where none is named. Amounts are exact to 6 
 - K10, a whole name. K8's copy with one last line in `SKILL.md`: `See my-more.md.`; `See more.md.bak.`; `See More.md.` · each exit 1, `unreached`. `Open ./more.md`; `(.claude/skills/demo/more.md)`; `See more.md, then go on.` · each passes.
 - K11, one reached page is enough. The first `alpha` line stays in `SKILL.md`, the second moves to a page `more.md` that nothing names · passes, `unreached` `[]`.
 
-**Install (I)** (BASE through step 7, an offer)
-
-- I1. the copy also has a new page `more.md`, and lacks nothing · `install --ledger-id demo-yes-2027-01-01` · the live `tool.sh` prints `new` and is executable; `more.md` is there; stdout `WROTE` for these two only (`SKILL.md` is equal), then `INSTALLED`; `loop.json` closed, why `installed`, with the id; `git status` in S2's repository shows the two paths changed and no new commit.
-- I2. *Withdrawn 2026-12-24*: a copy without a file of the old side is refused at its seal (B13), so none comes to `install`.
-- I3. id `nothing-2027`; id `_doc`; id `toString` · each exit 1, `E_LEDGER`, naming the id; the live folder unchanged.
-- I4. the live `SKILL.md` changed after `init`; a file added to the live folder; a live file removed · each exit 1, `E_LIVE_CHANGED`, naming the file; nothing written. A `__pycache__/z.pyc` added · passes.
-- I5. outcome `no gain` (V2); outcome `lost` (V8's second; V36); an offer in round 1 followed by `round` · each exit 1, `E_NO_OFFER`, naming `no gain`, `lost`, `lost`, `none`. The offer `better, same cost` (V30's second) · installs.
-- I6. a line changed in the copy after the verdict · exit 1, `E_SIDE_CHANGED`: what is installed is what was measured.
-- I7. `--ledger-id` left out · exit 2.
-- I8, the entry names the skill. The ledger also has, under the id `bare-yes`, `{ "date": "2027-01-01", "what": "It is installed.", "verbatim": "evet" }` · exit 1, `E_LEDGER`, naming `bare-yes` and `demo`; the live folder unchanged. The same value under the id `demo-bare` · exit 1, `E_LEDGER`: the id is not a value. The same entry with `"verbatim": { "tr": "demo kurulsun" }` · installs.
-- I9, the entry's date (verdict 2027-01-01). The fixture's entry under the id `demo-evet`, with `date` `2026-12-31`; without `date`; with `date` `1 January 2027` · each exit 1, `E_LEDGER`, naming the id and `2027-01-01`; the live folder unchanged. `2027-01-01` · installs (I1). `2027-01-02` · installs.
-- I10, the date is the local one. Step 7's `verdict` at 2027-01-01T22:30:00Z, it and `install` with `TZ=Europe/Istanbul` (there 01:30 on 2027-01-02): I9's entry dated `2027-01-01` · exit 1, `E_LEDGER`, naming `2027-01-02`. Dated `2027-01-02` · installs.
+**Install (I)**: in [CONTRACT-INSTALL.md](CONTRACT-INSTALL.md), section I.
 
 ## 9. Acceptance on the real evidence
 

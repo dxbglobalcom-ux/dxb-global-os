@@ -10,7 +10,9 @@ import { Refusal, count, fixed, jsonText, localDay, median, readText } from "./c
 import { millionths } from "./exact.mjs";
 import { readRuns } from "./filing.mjs";
 import { linksIn } from "./folders.mjs";
-import { install } from "./install.mjs";
+import { install, restore } from "./install.mjs";
+import { refuseInstalling } from "./install-guard.mjs";
+import { faultsIn } from "./install-trouble.mjs";
 import { drawPairs } from "./judging.mjs";
 import { refuseLostMarks, reportMarks } from "./marks.mjs";
 import { listActions, recordOf, wholeCall } from "./measures.mjs";
@@ -43,6 +45,7 @@ function init({ skill, model, effort, loop, cap }, { root, skills, prices, now }
   }
   const live = join(skills, skill);
   if (!existsSync(join(live, "SKILL.md"))) throw new Refusal("E_NO_SKILL", `${skill}: no ${join(live, "SKILL.md")}`);
+  refuseInstalling(live);
   const links = linksIn(live).map((path) => join(live, path));
   if (links.length) throw new Refusal("E_SYMLINK", `${links.join(", ")}: a skill with a link cannot be copied and compared as files`);
   const folder = loop ? resolve(loop) : join(root, `${skill}-${localDay(now).replaceAll("-", "")}`);
@@ -65,9 +68,16 @@ function commitOf(folder) {
   }
 }
 
-/** Opens a loop that is still going. */
-function openLoop(folder) {
+/** Opens a loop to write in it: no install of it may stand unfinished. */
+function openToWrite(folder) {
   const loop = Loop.open(resolve(folder));
+  refuseInstalling(loop.info.live, loop.folder);
+  return loop;
+}
+
+/** The same, of a loop that is still going. */
+function openLoop(folder) {
+  const loop = openToWrite(folder);
   loop.refuseClosed();
   return loop;
 }
@@ -132,7 +142,7 @@ const limits = (loop, filed) => JOBS.map((job) => {
 }).join("");
 
 function measure(flags, places) {
-  if (flags.loop !== undefined) return String(fileRuns(Loop.open(resolve(flags.loop)), places));
+  if (flags.loop !== undefined) return String(fileRuns(openToWrite(flags.loop), places));
   const { agents, path } = askedFor(flags, places);
   return jsonText(recordOf(agents.read(path), new Prices(places.prices)));
 }
@@ -219,14 +229,34 @@ function pairs(flags, places) {
 }
 
 function verdict(flags, places) {
+  if (flags.check) {
+    const loop = Loop.open(resolve(flags.loop));
+    loop.refuseClosed();
+    return checkedVerdict(loop, places).said;
+  }
   const loop = openLoop(flags.loop);
   loop.refuseNoRound();
-  if (flags.check) loop.refuseNoVerdict();
+  const filed = fileRuns(loop, places);
+  filed.refuseRunning();
+  return writeVerdict(loop, decide(loop, filed, places.now));
+}
+
+/** The verdict derived anew and found to be the stored one: its `page`, and what `--check` prints. Writes nothing. */
+function checkedVerdict(loop, places) {
+  loop.refuseNoRound();
+  loop.refuseNoVerdict();
   const filed = runsOf(loop, places);
-  if (!flags.check) filed.store();
   filed.refuseRunning();
   const decided = decide(loop, filed, places.now);
-  return flags.check ? checkVerdict(loop, decided) : writeVerdict(loop, decided);
+  return { said: checkVerdict(loop, decided), page: decided.page };
+}
+
+function installOrRestore({ loop: folder, "ledger-id": ledgerId }, places) {
+  const reach = faultsIn(process.env);
+  if (!reach) throw new Usage("DXB_SKILL_LOOP_FAULT is for tests: <point>=<fail|kill|run:/path>, …, beside DXB_SKILL_LOOP_NOW");
+  const loop = Loop.open(resolve(folder));
+  if (ledgerId === undefined) return restore(loop, places, reach);
+  return install(loop, places, { ledgerId, deriveVerdict: () => checkedVerdict(loop, places).page, reach });
 }
 
 function marks(flags) {
@@ -252,14 +282,14 @@ const COMMANDS = {
   pairs: { run: pairs, needs: ["loop"] },
   verdict: { run: verdict, needs: ["loop"], switches: ["check"] },
   marks: { run: marks, needs: ["loop"] },
-  install: { run: (flags, places) => install(openLoop(flags.loop), places, flags["ledger-id"]), needs: ["loop", "ledger-id"] },
+  install: { run: installOrRestore, needs: ["loop"], oneOf: ["ledger-id", "restore"], switches: ["restore"] },
   close: { run: close, needs: ["loop", "why"] },
 };
 
 function parse([name, ...rest]) {
   if (!Object.hasOwn(COMMANDS, name ?? "")) throw new Usage(`loop.mjs <${Object.keys(COMMANDS).join("|")}> [--flag value] …`);
   const { run, needs = [], oneOf = [], takes = [], switches = [] } = COMMANDS[name];
-  const known = [...needs, ...oneOf, ...takes, ...switches, ...Object.keys(PLACES)], flags = {};
+  const known = [...new Set([...needs, ...oneOf, ...takes, ...switches, ...Object.keys(PLACES)])], flags = {};
   while (rest.length) {
     const given = rest.shift(), flag = given.startsWith("--") ? given.slice(2) : "";
     if (!known.includes(flag)) throw new Usage(`${name} does not take ${given}; it takes --${known.join(" --")}`);
@@ -287,5 +317,6 @@ try {
   const isUsage = error instanceof Usage;
   if (error.findings) process.stdout.write(error.findings);
   process.stderr.write(`skill-loop: ${isUsage ? "usage: " : ""}${error.message.replace(/\s*\n\s*/g, " ")}\n`);
+  if (error.lastLine) process.stderr.write(`skill-loop: ${error.lastLine}\n`);
   process.exitCode = isUsage ? 2 : 1;
 }

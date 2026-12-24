@@ -18,9 +18,10 @@ A skill runs on every job of its kind, so its waste is paid every time; and a sk
 | `node "$T" lock` · `round` · `marks` · `pairs` · `verdict`, each `--loop "$L"` | in the order of the steps below |
 | `node "$T" verdict --loop "$L" --check` | whether the stored verdict still says what the records say; writes nothing |
 | `node "$T" result --agent <id>` | a run's result, whole; one of the unseen job only after `close` |
-| `node "$T" install --loop "$L" --ledger-id <id>` · `close --loop "$L" --why "<text>"` | the end |
+| `node "$T" install --loop "$L" --ledger-id <id>` · `install --loop "$L" --restore` | puts the copy in the live skill's place, on his yes · ends an install that did not end |
+| `node "$T" close --loop "$L" --why "<text>"` | ends the loop without an install |
 
-What a command refuses, it says by name: do what it names, do not work around it. The tool counts; never copy a number or a result by hand. `E_PRICE_UNKNOWN` and `E_PRICE_BASIS`: add the model's list price with its date to `prices.json` from the provider's pricing page, as a change of its own, never by a guess.
+What a command refuses, it says by name: do what it names, do not work around it. While an install stands unfinished, its claim stops every step that writes (`E_INSTALLING`): `install --loop "$L" --restore` is the only way out of it, and on `at work` one waits. The tool counts; never copy a number or a result by hand. `E_PRICE_UNKNOWN` and `E_PRICE_BASIS`: add the model's list price with its date to `prices.json` from the provider's pricing page, as a change of its own, never by a guess.
 
 What it does not do: it cannot wall in a run or the correcting hand. What keeps a run harmless is the job's cut (`jobs-and-criteria.md`) and the holding's own hooks.
 
