@@ -5386,5 +5386,22 @@
     "conditions": "'Resource seeker' is his dictation; nothing of that name stands in the records. The lead read it as the research skill (dxb-research), which it had named to him as the next after link review, and asked him back; he confirmed in the same conversation: 'Senin önerdiğin research skill'ini diyorum.' 'Opus' in the second quotation is his dictation of OpenSky: the question he answers is the earlier session's 'Geride OpenSky'ın deneme klasörü ve onun için açtığım ayrı ChatGPT girişi duruyor. Sileyim mi? Önerim evet.' He was told before his go that one pass of a skill is about ten runs and two judges and pays back only on a skill used often; his word on the quota that evening ('kotayı da şişirmeyelim. Şimdilik.') stands: the runs start after the 5-hour window has reset.",
     "session": "Fable 5.2 session 240176ce, first-hand, 2026-12-24.",
     "where": "work/jobs/20261223-skill-loop/REPORT.md"
+  },
+  "link-review-skill-second-copy-installed-2026-12-24": {
+    "date": "2026-12-24",
+    "what": "The second corrected copy of the link-review skill (dxb-watch-links), the offer of the skill loop's first real loop (round 1, the telling), takes the place of the live one.",
+    "verbatim": "İkinci iyileştirmeyi bulmuşsa onu da yapın. Evet. Uygulayın, tamam.",
+    "conditions": "His answer to the session's question: 'Skill loop bugün link incelemede ikinci bir iyileştirme daha buldu, cevabı size anlatma kısmında. Hem daha iyi hem daha ucuz. Dünkü evetiniz ilk düzeltme içindi, bu yenisi. Bunu da kurayım mı?' The offer's id was not shown in the question (he is not spoken to in identifiers); it is the only offer on this skill, and `verdict --check` answered SAME fe73081daa833c5f before the question and again before this entry. Nothing attached.",
+    "installs": "dxb-watch-links fe73081daa833c5f",
+    "session": "Fable 5.2 session 4e2d1911, first-hand, 2026-12-24.",
+    "where": "work/jobs/20261224-skill-loop-dxb-watch-links/REPORT.md"
+  },
+  "research-skill-loop-goes-on-2026-12-24": {
+    "date": "2026-12-24",
+    "what": "The skill loop on the research skill (dxb-research) is not closed after its lost first round; it goes on.",
+    "verbatim": "Araştırma zaten az harcıyor. Araştırmanın da az harcaması falan önemli değil. Bu skill loop bizim bu skill loop'umuz bütün skill'leri en ucuzlatmalı.",
+    "conditions": "Said against the session's recommendation to close the loop because the research skill is opened rarely and the gain per research is small ('Bana bahane üretme'). The session's own reading, not his sentence: round 2 runs, inside the loop's cap of 120 dollars and the skill's four rounds; that a skill is used rarely is no reason to leave it. Nothing is installed without a yes of his to an offer.",
+    "session": "Fable 5.2 session 4e2d1911, first-hand, 2026-12-24.",
+    "where": "work/jobs/20261224-skill-loop-dxb-research/REPORT.md"
   }
 }

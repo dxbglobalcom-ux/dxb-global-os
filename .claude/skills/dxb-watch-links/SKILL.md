@@ -21,18 +21,19 @@ caption is bait; the content decides. Every link is opened; nothing is skipped.
 
 | Need | One command | It gives |
 |---|---|---|
-| A video's words and facts | `bash $K/watch.sh $J <id> <url> [video]` | `TRANSCRIPT <file>`, `META <file>` (title, channel, date, length, views, then the description with the creator's own links and chapters) and, with `video`, `VIDEO <mp4>`; or `RUNNING` — then call the same command again |
+| A video's words and facts | `bash $K/watch.sh $J <id> <url> [video]` | `TRANSCRIPT <file>`, `META <file>` (title, channel, date, length, views, then the description with the creator's own links and chapters; for a reel or a post the creator, the date, likes, comments and the caption) and `VIDEO <mp4>` with its length (YouTube: only with `video`; anything else: always); or `RUNNING` — then call the same command again. No second call for a source's facts |
 | Frames at chosen seconds | `bash $K/frames.sh $J <mp4> <sec> <sec> …`, every second in one call | sheets of six frames, each 1280 px wide with its time in the corner: one Read per sheet |
 | The whole picture | `bash $K/watchall.sh $J <mp4> cuts` (only where the screen changes) · without `cuts`, a frame a second (a short reel) | 4×3 overview sheets in time order; small text is then read with `frames.sh` |
 | A GitHub repository | `bash $K/repo.sh $J <id> <owner/repo>` · then `bash $K/repo.sh $J <id> <owner/repo> <path> <path> …` for the documents and code a claim rests on | a digest (what it is, stars, age, last push, licence, commits, contributors, releases, its documents, the newest open issues) and the files on disk |
 | What the holding already holds | `bash $K/records.sh $J <id> '<pattern>'` (example under the table) | his rulings, the board's rows, our tools, our own trials and earlier link reviews that match, each with its place |
+| One of his rulings, whole | `bash $K/entry.sh <ledger id> <ledger id> …` (the ids `records.sh` prints in brackets) | each entry as it stands in the ledger: date, what, his words, conditions, where. The ledger is never walked with code of your own |
 | A page | `python3 "/home/dxb/DxB Global OS/.claude/skills/dxb-research/scripts/fetch.py" <url>` · behind a wall, `hidden.py read <url>` in the same folder | the page's text |
 | An Instagram image post | `python3 $K/carousel.py <url> $J/carousel/<id>` | every slide |
 | An X post | `export PATH="/home/dxb/DxB Global OS/.claude/skills/dxb-research/bin:$PATH"; opencli twitter thread <url> -f yaml` | the thread |
 
 The pattern of `records.sh` is the subject's own names and three to six words a record about it would use, joined by a bar, case ignored: `bash $K/records.sh $J v1 'skill.?loop|autoresearch|blind judge|keep-if-better'`.
 
-**The order that keeps a review short.** In the first message, start everything that fetches, together: `watch.sh` for each video, `repo.sh` for each repository, each page. While they run, `records.sh` once per link. Then read: the transcript whole, the README whole, the frames from one `frames.sh` call, and the decisive passages of the records at their place — several `sed -n` ranges in one command, not one command per passage.
+**The order that keeps a review short.** In the first message, start everything that fetches, together: `watch.sh` for each video, `repo.sh` for each repository, each page. While they run, `records.sh` once per link. Then read: the transcript whole, the README whole, the frames from one `frames.sh` call, and the decisive passages of the records at their place — several `sed -n` ranges in one command, not one command per passage. One command's output stays under 30,000 characters: a longer one is put into a file and has to be read a second time. A line of a board row file is a whole paragraph of several thousand characters, so give fewer ranges to a command or cut each line (`| cut -c1-2500`) and open the one you need whole.
 Two traps of this machine: a shell call given more than 230 seconds is refused (give `watch.sh` a 230 s timeout — its work runs detached and it is simply called again), and a command line with `cd` in it is refused (absolute paths, always).
 
 ## 1. Gather the links
@@ -126,8 +127,12 @@ or tells a link runs at `high`.
   makes it easier, what the whole line still lacks. "Ours is better" needs a measurement; without one it is "not compared yet".
 `bash $K/records.sh` (§0) brings the four places in one call; what the telling rests on is then read at its place.
 
-**Told one at a time, in this order:** the link and his note · what it is · how good its result really is · what we
-already have · what we take and where it goes · one question with a recommendation. The next on his word.
+**Told one at a time. The answer to what he asked comes first, in two or three sentences**; then, in this order and each in a few
+short sentences: what it is · how good its result really is · what we already have · what we take and where it goes.
+It closes with one question and a recommendation where a decision is really his (money, a message that goes out, a new
+job, a choice between two roads); where nothing is his to decide, with one line on what happens next, and no question is
+made up. The whole telling of one link is about one screen, 250 to 400 words; what does not fit is offered in a line,
+not written. The next on his word.
 
 **A working thing is used; a better one is built only when it pays** (his order, 2026-12-07). When a link
 shows a repository or tool that works well and is free, the design uses it as it is. We build our own only

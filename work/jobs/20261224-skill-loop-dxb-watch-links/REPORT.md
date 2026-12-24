@@ -83,6 +83,6 @@ In the seen job's pairs the new side's opening sentence carries that overclaim i
 
 ## State
 
-- Offer `fe73081daa833c5f`, told to him on 2026-12-24 with the question whether the copy takes the live skill's place. His answer is pending. No approval is recorded.
-- The loop is open: not closed, not installed. `install` itself is being rebuilt as a critical piece ([CONTRACT-INSTALL.md](../20261223-skill-loop/CONTRACT-INSTALL.md)); no install runs before that piece is audited and committed, and under it his yes is a ledger entry of its own that names this offer's id.
+- Offer `fe73081daa833c5f` is installed on his yes of 2026-12-24 (ledger `link-review-skill-second-copy-installed-2026-12-24`, session 4e2d1911). `verdict --check` answered `SAME fe73081daa833c5f` before the entry was written; `install` printed `WROTE` for `SKILL.md`, `entry.sh`, `records.sh`, `watch.sh` and `INSTALLED`. This is the first run of `install` on a real skill. After it: the Codex mirror synced (`SYNC_OK`), `pnpm verify:ledger` green, and the three changed commands run once from the live folder (`entry.sh` on the new ledger id, `records.sh` on a pattern, `watch.sh` on a YouTube video: transcript, meta and video returned).
+- The id was not shown to him in the question; it is the only offer on this skill, and the entry's conditions say so.
 - Side by side for his eye: `L/show/`, the two results of pair p1 (`eski-skill-reel-incelemesi.md`, `duzeltilmis-skill-reel-incelemesi.md`).

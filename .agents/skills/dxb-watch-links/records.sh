@@ -36,6 +36,7 @@ lh = [(k, v) for k, v in led.items() if isinstance(v, dict) and (rx.search(k) or
 lh.sort(key=lambda kv: str(kv[1].get("date", "")), reverse=True)
 say(f"ceo/ceo-approvals.json — {len(lh)} entries (newest first)")
 for k, v in lh[:12]: say(f"  [{k}]  {around(json.dumps(v, ensure_ascii=False), 220)}")
+if lh: say("  (an entry whole, his words and its conditions: bash $K/entry.sh <id> <id> …)")
 if len(lh) > 12: say("  … more: " + ", ".join(k for k, _ in lh[12:40]))
 
 say("\n## 2. The board")

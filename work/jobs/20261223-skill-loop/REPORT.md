@@ -110,7 +110,7 @@ Older than this work, left as found (C): `copyOver` reopens by path after it cla
 
 What no test sees and stays so: a real power cut. The master's traces show that the syncs are called and in which order, not what a disk keeps.
 
-**State.** `install` is ready for its first real use and has not been run on a real skill. The first loop's offer waits for his yes ([its report](../20261224-skill-loop-dxb-watch-links/REPORT.md)); under the contract that yes is a new ledger entry whose `installs` names the offer.
+**State.** `install` ran for the first time on a real skill on 2026-12-24 (session 4e2d1911): the first loop's offer, on his yes, `INSTALLED` ([its report](../20261224-skill-loop-dxb-watch-links/REPORT.md), State).
 
 ## The second loop, on the research skill: round 1, 2026-12-24
 
@@ -123,4 +123,4 @@ What the skill itself showed in its second use:
 - A run of a loop is a helper: the holding's cost gate refuses what the skill tells the leading session to run in its own background (here the sweep), on both sides alike. A skill whose first step is such a command is measured with that step refused.
 - Said to him before the loop: about a tenth of the week's quota. Measured: the first three runs (15.57 dollars) moved the week by about one point, so the whole loop is three to four points.
 
-**State.** A second round is his to say (about 25 dollars; the skill was opened 9 times in 30 days); the lead's recommendation is to close. The first loop's offer `fe73081daa833c5f` still waits for his yes.
+**State.** The first loop's offer `fe73081daa833c5f` is installed (2026-12-24). The research skill's loop is not closed: he set the recommendation to close aside the same day (ledger `research-skill-loop-goes-on-2026-12-24`), and round 2 is run.

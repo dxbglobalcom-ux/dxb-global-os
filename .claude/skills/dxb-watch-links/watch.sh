@@ -5,7 +5,8 @@
 #   Writes <job-dir>/transcripts/<id>-<slug>.txt only when it has timed lines; a failure leaves
 #   <id>-<slug>.txt.failed with the reason. Idempotent; safe to call from several readers at once.
 #   YouTube also gets <id>-<slug>.meta.txt: title, channel, date, length, views, likes, then the description
-#   (the creator's own links and chapter list), so no second metadata call is needed.
+#   (the creator's own links and chapter list), so no second metadata call is needed. Any other source gets
+#   the same file: creator, account, date, length, views, likes, comments, then the caption.
 #   A whole transcript is also kept in the machine's cache beside the video, so a second reader, a later
 #   session or a re-check of the same link does not transcribe it again.
 # HOW IT IS CALLED: the work runs detached from the calling shell, and this command waits for it at most
@@ -83,6 +84,13 @@ if [ ! -s "$tx" ]; then
   else
     if getvideo; then transcribe "$base.mp4"; else fail "DOWNLOAD_FAILED $(head -c 200 "$base.err" 2>/dev/null)"; fi
   fi
+fi
+if [ "$yt" = 0 ] && [ ! -s "$meta" ]; then   # a reel, a post, an X video: its facts in the same call (what a field lacks reads NA)
+  rm -f "$base.meta.tmp"
+  timeout 90 yt-dlp --no-warnings -q --skip-download \
+    --print-to-file "%(uploader)s | %(channel)s | %(upload_date)s | %(duration_string)s | %(view_count)s views | %(like_count)s likes | %(comment_count)s comments" "$base.meta.tmp" \
+    --print-to-file "%(description)s" "$base.meta.tmp" "$url" < /dev/null 2>/dev/null
+  [ -s "$base.meta.tmp" ] && mv "$base.meta.tmp" "$meta"
 fi
 [ "$want" = video ] && [ "$yt" = 1 ] && { getvideo || echo "VIDEO_FAILED $(head -c 200 "$base.err")"; }
 [ -s "$tx" ] && [ ! -e "$tx.failed" ] && [ ! -s "$base.txt" ] && cp "$tx" "$base.txt"   # a whole transcript only
