@@ -1,0 +1,783 @@
+The audit's scenarios on the code as it stood (f2cf680d0), 2026-12-24 05:14:18. 'green' = not reproduced by this test, or a test that only holds a fix back.
+RED Answers.test_A7_an_answer_after_the_deadline
+     AssertionError: True is not False
+RED Answers.test_A7_an_answer_for_another_run
+     KeyError: 'run'
+RED Answers.test_B2_a_frame_after_a_refusal_was_taken_after_it
+     AssertionError: 0.04607825100538321 not greater than or equal to 0.08240237582242116
+RED Answers.test_B2_a_late_line_of_the_old_task_is_dropped
+     AssertionError: Lists differ: [('_k[16 chars], ('_ks', 65535, False), ('_ks', 97, True), ('_ks', 97, False)] != [('_k[16 chars], ('_ks', 65535, False), ('_ks', 98, True), ('_ks', 98, False)] | First differing element 2:
+RED Answers.test_B2_a_parked_tasks_queued_line_is_not_carried_in_the_next
+     AssertionError: Tuples differ: ('error', 3) != ('done', 0) | First differing element 0:
+RED Answers.test_B2_a_parked_tasks_queued_line_is_not_carried_in_the_next
+     AssertionError: ['Traceback (most recent call last):\n  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/fake_brain.py", line 146, in guarded_play\n    await self.play(script)\n  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/fake_brain.p
+green test_audit_answers.Answers.test_B2_modifiers_of_a_late_yes_go_up_when_the_hand_breaks
+RED Answers.test_B2_modifiers_of_a_late_yes_go_up_when_the_scene_changes
+     AssertionError: Lists differ: [('_k[67 chars]s', 65535, True), ('_ks', 65535, False), ('_ks', 65505, False)] != [('_k[67 chars]s', 65505, False)] | First differing element 3:
+RED Answers.test_B2_no_picture_after_a_refusal_is_said_and_nothing_old_is_sent
+     AssertionError: 'no new picture' not found in 'the brain closed the connection'
+RED test_audit_answers.Answers.test_B3_a_text_that_cannot_be_done_in_time_is_refused_whole (text='ç\\nç\\nç\\nç\\nç\\nç\\nç\\')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_answers.Answers.test_B3_a_text_that_cannot_be_done_in_time_is_refused_whole (text='aaaaaaaaaaaaaaaaaaaa')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+green test_audit_answers.Answers.test_B3_one_paste_for_each_run_of_text
+RED Answers.test_B3_patience_counts_from_the_lines_arrival
+     AssertionError: 1.1071419715881348 not less than 0.9
+RED Answers.test_B3_what_is_left_must_cover_the_step
+     TypeError: Settings.__init__() got an unexpected keyword argument 'answer_within_s'
+RED Door.test_A7_a_half_sent_word_does_not_hold_up_a_stop
+     AssertionError: None is not True
+RED Door.test_A7_the_command_line_names_the_run
+     AssertionError: 3 != 1 : (('answer', 'yes', '1', '--run', '20261224-000000-1'), '', 'usage: fasthand.py [-h] {run,answer,stop,status,up,down} ...\nfasthand.py: unrecognized arguments: --run 20261224-000000-1\n')
+RED Looks.test_A2_a_dead_stream_is_no_picture
+     AssertionError: True is not False
+RED Looks.test_A2_a_dialog_before_a_paste
+     AssertionError: True is not False
+RED Looks.test_A2_a_dialog_before_a_return_or_a_tab
+     AssertionError: True is not False
+RED Looks.test_A2_a_dialog_before_a_tab
+     AssertionError: True is not False
+RED Looks.test_A2_a_dialog_in_the_middle_of_a_text
+     AssertionError: True is not False
+RED Looks.test_A2_a_silent_stream_is_asked_again_before_a_line_is_judged
+     AssertionError: True is not False
+RED Looks.test_A2_a_still_screen_costs_one_fresh_picture
+     AssertionError: Tuples differ: ([('_ks', 97, True), ('_ks', 97, False)], 0) != ([('_ks', 97, True), ('_ks', 97, False)], 1) | First differing element 1:
+RED Looks.test_A2_keys_in_the_overview_only_while_its_search_holds_them
+     TypeError: Look.__init__() got an unexpected keyword argument 'searching'
+RED Looks.test_A2_the_age_counts_when_the_look_is_used
+     AssertionError: True is not False
+RED Looks.test_A2_the_search_with_its_changing_results_goes_on
+     TypeError: Look.__init__() got an unexpected keyword argument 'searching'
+green test_audit_look.Looks.test_A2_the_typed_text_itself_is_no_change
+RED Looks.test_A2_the_windows_age_counts_too
+     AssertionError: Tuples differ: ('error', 3) != ('done', 0) | First differing element 0:
+RED Looks.test_A2_the_windows_age_counts_too
+     AssertionError: ['Traceback (most recent call last):\n  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/fake_brain.py", line 146, in guarded_play\n    await self.play(script)\n  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/fake_brain.p
+RED Looks.test_A3_a_result_that_changes_at_the_last_moment_is_not_started
+     AttributeError: module 'asking' has no attribute 'Found'
+RED test_audit_look.Looks.test_A3_no_text_while_a_shortcut_key_is_down (key='ctrl', line='type "abc"')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_look.Looks.test_A3_no_text_while_a_shortcut_key_is_down (key='ctrl', line='open "abc"')
+     AssertionError: Regex didn't match: '^bad_command: .+' not found in 'hand_failed: the overview did not open'
+RED test_audit_look.Looks.test_A3_no_text_while_a_shortcut_key_is_down (key='alt', line='type "abc"')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_look.Looks.test_A3_no_text_while_a_shortcut_key_is_down (key='alt', line='open "abc"')
+     AssertionError: Regex didn't match: '^bad_command: .+' not found in 'hand_failed: the overview did not open'
+RED test_audit_look.Looks.test_A3_no_text_while_a_shortcut_key_is_down (key='super', line='type "abc"')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_look.Looks.test_A3_no_text_while_a_shortcut_key_is_down (key='super', line='open "abc"')
+     AssertionError: Regex didn't match: '^bad_command: .+' not found in 'hand_failed: the overview did not open'
+RED test_audit_look.Looks.test_A3_no_text_while_a_shortcut_key_is_down (key='rightctrl', line='type "abc"')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_look.Looks.test_A3_no_text_while_a_shortcut_key_is_down (key='rightctrl', line='open "abc"')
+     AssertionError: Regex didn't match: '^bad_command: .+' not found in 'hand_failed: the overview did not open'
+RED Looks.test_A3_open_asks_before_it_starts_something_else
+     AttributeError: module 'asking' has no attribute 'Found'
+RED Looks.test_A3_open_goes_on_after_a_yes
+     AttributeError: module 'asking' has no attribute 'Found'
+RED Looks.test_A3_open_starts_the_program_it_named
+     AttributeError: module 'asking' has no attribute 'Found'
+RED Looks.test_A3_return_on_anything_else_is_asked
+     AttributeError: module 'asking' has no attribute 'Found'
+RED Looks.test_A3_return_starts_an_application_unasked
+     AttributeError: module 'asking' has no attribute 'Found'
+green test_audit_look.Looks.test_A3_shift_may_be_down
+RED Looks.test_A3_the_flag_for_return_covers_it
+     AttributeError: module 'asking' has no attribute 'Found'
+RED Looks.test_A3_the_window_changes_while_the_clipboard_is_saved
+     AssertionError: True is not False
+RED Looks.test_A3_the_window_changes_while_the_text_is_put_there
+     AssertionError: True is not False
+green test_audit_look.Looks.test_B7_a_refused_line_has_the_time_of_its_answer
+RED Looks.test_B7_at_is_the_moment_of_the_first_press
+     AssertionError: 0.040723335987422615 != 0.24083747097756714 within 0.05 delta (0.20011413499014452 difference)
+RED Returns.test_A3_a_text_with_its_own_return_cannot_know_the_result
+     AttributeError: module 'asking' has no attribute 'Found'
+RED Returns.test_A3_a_tree_that_cannot_tell_changes_nothing
+     TypeError: question_for() got an unexpected keyword argument 'found'
+RED test_audit_look.Returns.test_A3_what_open_may_start (name='Files', found=('Files',))
+     AttributeError: module 'asking' has no attribute 'Found'
+RED test_audit_look.Returns.test_A3_what_open_may_start (name='calc', found=('Calculator',))
+     AttributeError: module 'asking' has no attribute 'Found'
+RED test_audit_look.Returns.test_A3_what_open_may_start (name='text editor', found=('Text Editor',))
+     AttributeError: module 'asking' has no attribute 'Found'
+RED test_audit_look.Returns.test_A3_what_open_may_start (name='chrome', found=('Google Chrome',))
+     AttributeError: module 'asking' has no attribute 'Found'
+RED test_audit_look.Returns.test_A3_what_open_may_start (name='DOSYALAR', found=('Dosyalar', 'Files'))
+     AttributeError: module 'asking' has no attribute 'Found'
+RED test_audit_look.Returns.test_A3_what_open_may_start (name='Files', found=('Dosyalar', 'Files'))
+     AttributeError: module 'asking' has no attribute 'Found'
+RED test_audit_look.Returns.test_A3_what_open_may_start (name='Files', found=('LibreOffice Calc',))
+     AttributeError: module 'asking' has no attribute 'Found'
+RED test_audit_look.Returns.test_A3_what_open_may_start (name='text files', found=('Files',))
+     AttributeError: module 'asking' has no attribute 'Found'
+RED Returns.test_A3_what_open_may_start
+     AttributeError: module 'asking' has no attribute 'Found'
+RED Cli.test_A10_status_says_how_much_was_carried
+     KeyError: 'carried'
+RED test_audit_process.Cli.test_B3_a_question_does_not_wait_for_ever (seconds='inf')
+     AssertionError: 0 != 3 : (('run', 'x', '--dry-run', '--picture', '/home/dxb/DxB Global OS/tools/fast-hand/tests/uao5hjcf/p.png', '--ask-timeout', 'inf'), '{"t": 1798085678.9251308, "ev": "end", "outcome": "done", "exit_code": 0, "message": "Bitti
+RED test_audit_process.Cli.test_B3_a_question_does_not_wait_for_ever (seconds='nan')
+     AssertionError: Lists differ: [{'event': 'start', 'pid': 3972426, 'argv'[558 chars]lse}] != [] | First list contains 1 additional elements.
+RED test_audit_process.Cli.test_B3_a_question_does_not_wait_for_ever (seconds='-1')
+     AssertionError: Lists differ: [{'event': 'start', 'pid': 3972426, 'argv'[558 chars]lse}] != [] | First list contains 1 additional elements.
+RED test_audit_process.Cli.test_B3_a_question_does_not_wait_for_ever (seconds='0')
+     AssertionError: Lists differ: [{'event': 'start', 'pid': 3972426, 'argv'[558 chars]lse}] != [] | First list contains 1 additional elements.
+RED Cli.test_B4_a_failed_start_leaves_nothing
+     AssertionError: Timed out waiting for the end of what the brain started
+RED Cli.test_B4_down_leaves_a_running_run_alone
+     AssertionError: 0 != 3 : (('down',), '', '')
+RED Cli.test_B4_one_desktop_one_hand
+     AssertionError: 1 != 3 : (('run', 'x'), '', 'Traceback (most recent call last):\n  File "/home/dxb/DxB Global OS/tools/fast-hand/fasthand.py", line 204, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File "/home/dxb/DxB Global OS/tools
+RED Cli.test_B4_what_the_brain_started_goes_down_with_it
+     AssertionError: Timed out waiting for the end of what the brain started
+RED Cli.test_B5_only_the_owner_may_read
+     AssertionError: '0o775' != '0o700' | - 0o775 | + 0o700
+RED Cli.test_B5_the_brain_gets_only_what_it_needs
+     AssertionError: Items in the first set but not the second: | 'DBUS_SESSION_BUS_ADDRESS' | 'WAYLAND_DISPLAY'
+RED Cli.test_B6_the_log_also_yields_the_start
+     KeyError: 'm'
+RED IdleWatch.test_B4_the_idle_watch_waits_for_a_run
+     AssertionError: False is not true : stopped in the middle of a run
+RED Log.test_A10_a_done_in_which_nothing_was_done
+     KeyError: 'carried'
+RED Log.test_A10_acting_lines_are_counted
+     KeyError: 'carried'
+RED Log.test_B6_a_frame_and_its_metadata_stay_together
+     AssertionError: Tuples differ: ('error', 3) != ('done', 0) | First differing element 0:
+RED Log.test_B6_a_frame_and_its_metadata_stay_together
+     AssertionError: ['Traceback (most recent call last):\n  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/fake_brain.py", line 239, in handle\n    await session.handle()\n  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/fake_brain.py", lin
+RED Log.test_B6_durations_come_from_the_steady_clock
+     AssertionError: {'first_decision_s': -3599, 'first_step_s':[61 chars]': 0} != {'start_s': 1.5, 'first_decision_s': 1, 'fi[104 chars]': 0} |   {'asked_s': 0, | +  'batches': 2,
+RED Log.test_B6_first_input_of_a_line_a_stop_cut_off
+     KeyError: 'first_input_s'
+RED Log.test_B6_first_input_of_a_line_that_was_then_refused
+     KeyError: 'first_input_s'
+green test_audit_stop.Stop.test_A6_a_button_that_has_not_moved_is_only_let_go
+RED Stop.test_A6_a_session_that_was_closed_ends_the_run
+     TimeoutError: 
+RED Stop.test_A6_a_stopped_drag_is_cancelled_before_it_goes_back
+     AssertionError: Lists differ: [('button', 'left', True), ('move', 400, 400[42 chars]lse)] != [('_ks', 65307, True), ('_ks', 65307, False)[41 chars]lse)] | First differing element 0:
+RED Stop.test_A6_before_a_copy
+     AssertionError: Lists differ: [('put_png', b'png')] != [] | First list contains 1 additional elements.
+RED Stop.test_A6_before_the_clipboard_is_changed_for_a_paste
+     AssertionError: Tuples differ: ('done', 0) != ('stopped', 2) | First differing element 0:
+RED Stop.test_A6_between_the_keys_of_a_combination
+     AssertionError: Lists differ: [('_k[18 chars]('_ks', 119, True), ('_ks', 119, False), ('_ks', 65507, False)] != [('_k[18 chars]('_ks', 65507, False)] | First differing element 1:
+RED Stop.test_A6_between_the_keys_of_a_paste
+     AssertionError: Lists differ: [('_k[18 chars]('_ks', 118, True), ('_ks', 118, False), ('_ks', 65507, False)] != [('_k[18 chars]('_ks', 65507, False)] | First differing element 1:
+RED Stop.test_A6_between_the_notches_of_a_scroll
+     AssertionError: Tuples differ: ('done', 0) != ('stopped', 2) | First differing element 0:
+RED Stop.test_A6_between_the_presses_of_a_multiple_click
+     AssertionError: Lists differ: [('mo[63 chars]alse), ('button', 'left', True), ('button', 'l[61 chars]lse)] != [('mo[63 chars]alse)] | First list contains 4 additional elements.
+RED Stop.test_A6_one_release_that_fails_does_not_stop_the_others
+     AssertionError: Lists differ: [('move', 20, 20), ('button', 'left', True),[41 chars]lse)] != [('_ks', 65505, False), ('_ks', 65507, False[35 chars]p',)] | First differing element 0:
+RED Stop.test_A6_while_the_pointer_waits_before_a_click
+     AssertionError: Lists differ: [('move', 2, 2), ('button', 'left', True), ('button', 'l[61 chars]lse)] != [('move', 2, 2)] | First list contains 4 additional elements.
+RED Stop.test_stop_between_the_first_frame_and_the_request
+     AssertionError: Lists differ: [{'text': 'formu doldur'}] != [] | First list contains 1 additional elements.
+RED Stop.test_stop_during_the_greeting_sends_nothing_more
+     AssertionError: Lists differ: ['session.create', 'binary', 'media.frame.meta', 'input.te[29 chars]ack'] != ['session.create'] | First list contains 4 additional elements.
+RED Stop.test_stop_while_nobody_answers_the_door
+     AssertionError: 9.799433058011346 not less than 2
+RED PlaceSize.test_A1_a_place_that_moves_by_itself_is_left_out
+     AttributeError: 'SceneGuard' object has no attribute 'place_changed'
+RED PlaceSize.test_A1_at_the_edge_of_the_screen
+     AttributeError: 'SceneGuard' object has no attribute 'place_changed'
+RED test_audit_target.PlaceSize.test_A1_size_and_measure_of_the_place (box=(1690, 690, 1749, 749), gray=60)
+     AttributeError: 'SceneGuard' object has no attribute 'place_changed'
+RED test_audit_target.PlaceSize.test_A1_size_and_measure_of_the_place (box=(1600, 736, 1840, 760), gray=60)
+     AttributeError: 'SceneGuard' object has no attribute 'place_changed'
+RED test_audit_target.PlaceSize.test_A1_size_and_measure_of_the_place (box=(1600, 690, 1840, 703), gray=60)
+     AttributeError: 'SceneGuard' object has no attribute 'place_changed'
+RED test_audit_target.PlaceSize.test_A1_size_and_measure_of_the_place (box=(1760, 700, 1800, 740), gray=60)
+     AttributeError: 'SceneGuard' object has no attribute 'place_changed'
+RED test_audit_target.PlaceSize.test_A1_size_and_measure_of_the_place (box=(1680, 704, 1759, 735), gray=219)
+     AttributeError: 'SceneGuard' object has no attribute 'place_changed'
+RED test_audit_target.PlaceSize.test_A1_size_and_measure_of_the_place (box=(1680, 704, 1759, 735), gray=226)
+     AttributeError: 'SceneGuard' object has no attribute 'place_changed'
+RED test_audit_target.PlaceSize.test_A1_size_and_measure_of_the_place (box=(1680, 704, 1711, 707), gray=60)
+     AttributeError: 'SceneGuard' object has no attribute 'place_changed'
+RED test_audit_target.PlaceSize.test_A1_size_and_measure_of_the_place (box=(1680, 704, 1707, 707), gray=60)
+     AttributeError: 'SceneGuard' object has no attribute 'place_changed'
+RED test_audit_target.Points.test_A8_read_as_the_brain_reads (line='click 10.5 20.5')
+     AssertionError: Tuples differ: (11, 21) != (10, 20) | First differing element 0:
+RED test_audit_target.Points.test_A8_read_as_the_brain_reads (line='click 11.5 0.5')
+     AssertionError: Tuples differ: (12, 1) != (12, 0) | First differing element 1:
+RED test_audit_target.Points.test_A8_read_as_the_brain_reads (line='click 1e2 5')
+     AssertionError: BadLine not raised
+RED test_audit_target.Points.test_A8_read_as_the_brain_reads (line='click 5. 5')
+     AssertionError: BadLine not raised
+RED test_audit_target.Points.test_A8_read_as_the_brain_reads (line='click +5 5')
+     AssertionError: BadLine not raised
+RED test_audit_target.Scale.test_A8_a_frame_too_small_to_read_is_a_wrong_argument (scale='0.0001')
+     AssertionError: Lists differ: [{'event': 'start', 'pid': 3973754, 'argv'[558 chars]lse}] != [] | First list contains 1 additional elements.
+RED test_audit_target.Scale.test_A8_a_frame_too_small_to_read_is_a_wrong_argument (scale='0.1')
+     AssertionError: 0 != 3 : (('run', 'x', '--dry-run', '--picture', '/home/dxb/DxB Global OS/tools/fast-hand/tests/3szmc7ua/p.png', '--scale', '0.1'), '{"t": 1798085709.9754312, "ev": "end", "outcome": "done", "exit_code": 0, "message": "Bitti", "fi
+RED test_audit_target.Scale.test_A8_a_frame_too_small_to_read_is_a_wrong_argument (scale='0.23')
+     AssertionError: 0 != 3 : (('run', 'x', '--dry-run', '--picture', '/home/dxb/DxB Global OS/tools/fast-hand/tests/3szmc7ua/p.png', '--scale', '0.23'), '{"t": 1798085710.1673052, "ev": "end", "outcome": "done", "exit_code": 0, "message": "Bitti", "f
+RED test_audit_target.Scale.test_A8_a_frame_too_small_to_read_is_a_wrong_argument (scale='nan')
+     AssertionError: Lists differ: [{'event': 'start', 'pid': 3973754, 'argv'[558 chars]lse}] != [] | First list contains 1 additional elements.
+green test_audit_target.Target.test_A1_a_form_filled_in_one_batch_passes
+green test_audit_target.Target.test_A1_a_move_there_first_is_no_change_either
+RED Target.test_A1_a_place_changed_before_the_pointer_came_stays_changed
+     AssertionError: True is not False
+green test_audit_target.Target.test_A1_between_the_presses_of_one_gesture_only_a_stop_counts
+RED test_audit_target.Target.test_A1_patch_at_the_target_in_the_same_window (line='click 860 360')
+     AssertionError: True is not False
+RED test_audit_target.Target.test_A1_patch_at_the_target_in_the_same_window (line='double 860 360')
+     AssertionError: True is not False
+RED test_audit_target.Target.test_A1_patch_at_the_target_in_the_same_window (line='drag 860 360 100 100')
+     AssertionError: True is not False
+RED test_audit_target.Target.test_A1_patch_at_the_target_in_the_same_window (line='drag 100 100 860 360')
+     AssertionError: True is not False
+RED Target.test_A1_patch_at_the_target_of_a_held_button
+     AssertionError: True is not False
+green test_audit_target.Target.test_A1_the_pointers_own_arrival_is_no_change
+RED Target.test_A1_window_changes_while_a_drag_waits_at_its_start
+     AssertionError: True is not False
+RED Target.test_A1_window_changes_while_the_name_is_read
+     AssertionError: True is not False
+RED Target.test_A1_window_changes_while_the_pointer_waits
+     AssertionError: True is not False
+RED Target.test_A4_a_button_held_nowhere_is_refused
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED Target.test_A4_a_button_is_held_where_the_brain_put_the_pointer
+     AssertionError: Lists differ: [('move', 20, 20), ('button', 'left', True), ('button', 'left', False)] != [('move', 20, 20), ('move', 20, 20), ('button', 'left', True),[22 chars]lse)] | First differing element 1:
+RED Target.test_A4_a_parked_drag_is_cancelled_and_not_claimed
+     AssertionError: Lists differ: [('button', 'left', True), ('move', 400, 400[42 chars]lse)] != [('_ks', 65307, True), ('_ks', 65307, False)[41 chars]lse)] | First differing element 0:
+RED Target.test_A4_a_yes_for_a_drop_on_another_scene_drops_nothing
+     AssertionError: True is not False
+green test_audit_target.Target.test_A4_a_yes_for_a_drop_on_the_same_scene_drops_it
+RED Target.test_A4_the_risk_at_a_drags_end_comes_before_the_unnamed_start
+     AssertionError: Tuples differ: (5, 'drag 10 10 200 200') != (3, 'drag 10 10 200 200') | First differing element 0:
+RED Target.test_A8_a_point_is_read_on_its_own_frame
+     AssertionError: Lists differ: [('move', 3439, 720), ('button', 'left', True), ('button', 'left', False)] != [('move', 4800, 720), ('button', 'left', True), ('button', 'left', False)] | First differing element 0:
+RED test_audit_target.Target.test_A8_a_point_outside_the_frame (line='click 1720 10')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_target.Target.test_A8_a_point_outside_the_frame (line='click 10 720')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_target.Target.test_A8_a_point_outside_the_frame (line='click -1 10')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_target.Target.test_A8_a_point_outside_the_frame (line='move 5000 10')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_target.Target.test_A8_a_point_outside_the_frame (line='scroll 10 -3 0 120')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_target.Target.test_A8_a_point_outside_the_frame (line='drag 10 10 1720 5')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_target.Target.test_A8_a_point_outside_the_frame (line='double 10 9999')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED Target.test_A8_the_brains_own_point_decides
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_words.Words.test_A5_every_word_in_a_file_name (text='Send→demo.txt')
+     AssertionError: None != 'send'
+RED test_audit_words.Words.test_A5_every_word_in_a_file_name (text='satın al.txt')
+     AssertionError: None != 'satin'
+RED test_audit_words.Words.test_A5_every_word_in_a_file_name (text='demo-delete-me.txt')
+     AssertionError: None != 'delete'
+RED test_audit_words.Words.test_A5_every_word_in_a_file_name (text='sil-beni.txt')
+     AssertionError: None != 'sil'
+RED test_audit_words.Words.test_A5_every_word_in_a_file_name (text='post-it.txt')
+     AssertionError: None != 'post'
+RED test_audit_words.Words.test_A5_harmless_words_stay_harmless_in_the_picture (text='Kopyala')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_harmless_words_stay_harmless_in_the_picture (text='Kaydet')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_harmless_words_stay_harmless_in_the_picture (text='Silindir')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_harmless_words_stay_harmless_in_the_picture (text='Ad Soyad')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_harmless_words_stay_harmless_in_the_picture (text='Vazgeç')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_harmless_words_stay_harmless_in_the_picture (text='Yeni Klasör')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_harmless_words_stay_harmless_in_the_picture (text='Einstellungen')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_harmless_words_stay_harmless_in_the_picture (text='Settings')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_harmless_words_stay_harmless_in_the_picture (text='İptal')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_one_letter_misread_in_the_picture (text='Léschen')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_one_letter_misread_in_the_picture (text='Génder')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_one_letter_misread_in_the_picture (text='De1ete')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_one_letter_misread_in_the_picture (text='Kaldlr')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_one_letter_misread_in_the_picture (text='Kaldlrma')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_one_letter_misread_in_the_picture (text='Subrnit')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_one_letter_misread_in_the_picture (text='Senden')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_one_letter_misread_in_the_picture (text='Sendan')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_one_letter_misread_in_the_picture (text='Paylag')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_one_letter_misread_in_the_picture (text='Gönder')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED Words.test_A5_only_the_picture_is_forgiven
+     AssertionError: None != 3
+RED test_audit_words.Words.test_A5_short_words_are_read_as_they_are (text='code')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_short_words_are_read_as_they_are (text='Cdpe Tas!')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_short_words_are_read_as_they_are (text='Cope Tas!')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_short_words_are_read_as_they_are (text='Pay')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_short_words_are_read_as_they_are (text='Pat')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_short_words_are_read_as_they_are (text='Sit')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_short_words_are_read_as_they_are (text='Bul')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_short_words_are_read_as_they_are (text='Sent')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_short_words_are_read_as_they_are (text='Past')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_words_that_confirm (text='Onayla')
+     AssertionError: None != 'onayla'
+RED test_audit_words.Words.test_A5_words_that_confirm (text='ONAYLAYIN')
+     AssertionError: None != 'onaylayin'
+RED test_audit_words.Words.test_A5_words_that_confirm (text='Siparişi onaylama')
+     AssertionError: None != 'onaylama'
+RED test_audit_words.Words.test_A5_words_that_confirm (text='Confirm')
+     AssertionError: None != 'confirm'
+RED test_audit_words.Words.test_A5_words_that_confirm (text='confirms')
+     AssertionError: None != 'confirms'
+RED test_audit_words.Words.test_A5_words_that_confirm (text='Order confirmed')
+     AssertionError: None != 'confirmed'
+RED test_audit_words.Words.test_A5_words_that_confirm (text='Bestätigen')
+     AssertionError: None != 'bestatigen'
+RED test_audit_words.Words.test_A5_words_that_confirm (text='bestätige')
+     AssertionError: None != 'bestatige'
+RED test_audit_words.Words.test_A5_words_that_confirm (text='Bestätigt')
+     AssertionError: None != 'bestatigt'
+102 tests, 173 red (sub-cases counted)
+
+======== The final tests on the same old code (f2cf680d0 unpacked beside them), 2026-12-24 05:57:49.
+'green' here: a test that holds a fix back from doing too much, or a check of finding B1 that the code already met.
+RED Answers.test_A7_an_answer_after_the_deadline
+     AssertionError: True is not False
+RED Answers.test_A7_an_answer_for_another_run
+     KeyError: 'run'
+RED Answers.test_B2_a_frame_after_a_refusal_was_taken_after_it
+     AssertionError: 0.04816070100059733 not greater than or equal to 0.08426438543130643
+RED Answers.test_B2_a_late_line_of_the_old_task_is_dropped
+     AssertionError: Lists differ: [('_k[16 chars], ('_ks', 65535, False), ('_ks', 97, True), ('_ks', 97, False)] != [('_k[16 chars], ('_ks', 65535, False), ('_ks', 98, True), ('_ks', 98, False)] | First differing element 2:
+RED Answers.test_B2_a_parked_tasks_queued_line_is_not_carried_in_the_next
+     AssertionError: Tuples differ: ('error', 3) != ('done', 0) | First differing element 0:
+RED Answers.test_B2_a_parked_tasks_queued_line_is_not_carried_in_the_next
+     AssertionError: ['Traceback (most recent call last):\n  File "/tmp/fhb/old/tools/fast-hand/tests/fake_brain.py", line 146, in guarded_play\n    await self.play(script)\n  File "/tmp/fhb/old/tools/fast-hand/tests/fake_brain.py", line 130, in play\
+green test_audit_answers.Answers.test_B2_modifiers_of_a_late_yes_go_up_when_the_hand_breaks
+RED Answers.test_B2_modifiers_of_a_late_yes_go_up_when_the_scene_changes
+     AssertionError: Lists differ: [('_k[67 chars]s', 65535, True), ('_ks', 65535, False), ('_ks', 65505, False)] != [('_k[67 chars]s', 65505, False)] | First differing element 3:
+RED Answers.test_B2_no_picture_after_a_refusal_is_said_and_nothing_old_is_sent
+     AssertionError: 'no new picture' not found in 'the brain closed the connection'
+RED test_audit_answers.Answers.test_B3_a_text_that_cannot_be_done_in_time_is_refused_whole (text='ç\\nç\\nç\\nç\\nç\\nç\\nç\\')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_answers.Answers.test_B3_a_text_that_cannot_be_done_in_time_is_refused_whole (text='aaaaaaaaaaaaaaaaaaaa')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+green test_audit_answers.Answers.test_B3_one_paste_for_each_run_of_text
+RED Answers.test_B3_patience_counts_from_the_lines_arrival
+     AssertionError: 1.1061773300170898 not less than 0.9
+RED Answers.test_B3_what_is_left_must_cover_the_step
+     TypeError: Settings.__init__() got an unexpected keyword argument 'answer_within_s'
+RED Door.test_A7_a_half_sent_word_does_not_hold_up_a_stop
+     AssertionError: None is not True
+RED Door.test_A7_the_command_line_names_the_run
+     AssertionError: 3 != 1 : (('answer', 'yes', '1', '--run', '20261224-000000-1'), '', 'usage: fasthand.py [-h] {run,answer,stop,status,up,down} ...\nfasthand.py: unrecognized arguments: --run 20261224-000000-1\n')
+RED Looks.test_A2_a_dead_stream_is_no_picture
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED Looks.test_A2_a_dialog_before_a_paste
+     AssertionError: True is not False
+RED Looks.test_A2_a_dialog_before_a_return_or_a_tab
+     AssertionError: True is not False
+RED Looks.test_A2_a_dialog_before_a_tab
+     AssertionError: True is not False
+RED Looks.test_A2_a_dialog_beside_the_list_still_stops_it
+     AssertionError: True is not False
+RED Looks.test_A2_a_dialog_in_the_middle_of_a_text
+     AssertionError: True is not False
+RED Looks.test_A2_a_list_that_grows_is_learnt_piece_by_piece
+     AssertionError: True is not False
+RED Looks.test_A2_a_list_the_brain_has_seen_does_not_stop_the_text_again
+     AssertionError: 4 != 5
+RED Looks.test_A2_a_silent_stream_is_asked_again_before_a_line_is_judged
+     AssertionError: True is not False
+RED Looks.test_A2_a_still_screen_costs_one_fresh_picture
+     AssertionError: Tuples differ: ([('_ks', 97, True), ('_ks', 97, False)], 0) != ([('_ks', 97, True), ('_ks', 97, False)], 1) | First differing element 1:
+RED Looks.test_A2_after_a_move_elsewhere_the_list_is_news_again
+     AssertionError: True is not False
+RED Looks.test_A2_keys_in_the_overview_only_while_its_search_holds_them
+     TypeError: Look.__init__() got an unexpected keyword argument 'searching'
+RED Looks.test_A2_the_age_counts_when_the_look_is_used
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED Looks.test_A2_the_search_with_its_changing_results_goes_on
+     TypeError: Look.__init__() got an unexpected keyword argument 'searching'
+green test_audit_look.Looks.test_A2_the_typed_text_itself_is_no_change
+RED Looks.test_A2_the_windows_age_counts_too
+     AssertionError: Tuples differ: ('error', 3) != ('done', 0) | First differing element 0:
+RED Looks.test_A2_the_windows_age_counts_too
+     AssertionError: ['Traceback (most recent call last):\n  File "/tmp/fhb/old/tools/fast-hand/tests/fake_brain.py", line 146, in guarded_play\n    await self.play(script)\n  File "/tmp/fhb/old/tools/fast-hand/tests/fake_brain.py", line 129, in play\
+RED Looks.test_A3_a_result_that_changes_at_the_last_moment_is_not_started
+     AttributeError: module 'asking' has no attribute 'Found'
+RED test_audit_look.Looks.test_A3_no_text_while_a_shortcut_key_is_down (key='ctrl', line='type "abc"')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_look.Looks.test_A3_no_text_while_a_shortcut_key_is_down (key='ctrl', line='open "abc"')
+     AssertionError: Regex didn't match: '^bad_command: .+' not found in 'hand_failed: the overview did not open'
+RED test_audit_look.Looks.test_A3_no_text_while_a_shortcut_key_is_down (key='alt', line='type "abc"')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_look.Looks.test_A3_no_text_while_a_shortcut_key_is_down (key='alt', line='open "abc"')
+     AssertionError: Regex didn't match: '^bad_command: .+' not found in 'hand_failed: the overview did not open'
+RED test_audit_look.Looks.test_A3_no_text_while_a_shortcut_key_is_down (key='super', line='type "abc"')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_look.Looks.test_A3_no_text_while_a_shortcut_key_is_down (key='super', line='open "abc"')
+     AssertionError: Regex didn't match: '^bad_command: .+' not found in 'hand_failed: the overview did not open'
+RED test_audit_look.Looks.test_A3_no_text_while_a_shortcut_key_is_down (key='rightctrl', line='type "abc"')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_look.Looks.test_A3_no_text_while_a_shortcut_key_is_down (key='rightctrl', line='open "abc"')
+     AssertionError: Regex didn't match: '^bad_command: .+' not found in 'hand_failed: the overview did not open'
+RED Looks.test_A3_open_asks_before_it_starts_something_else
+     AttributeError: module 'asking' has no attribute 'Found'
+RED Looks.test_A3_open_goes_on_after_a_yes
+     AttributeError: module 'asking' has no attribute 'Found'
+RED Looks.test_A3_open_starts_the_program_it_named
+     AttributeError: module 'asking' has no attribute 'Found'
+RED Looks.test_A3_return_on_anything_else_is_asked
+     AttributeError: module 'asking' has no attribute 'Found'
+RED Looks.test_A3_return_starts_an_application_unasked
+     AttributeError: module 'asking' has no attribute 'Found'
+green test_audit_look.Looks.test_A3_shift_may_be_down
+RED Looks.test_A3_the_flag_for_return_covers_it
+     AttributeError: module 'asking' has no attribute 'Found'
+RED Looks.test_A3_the_window_changes_while_the_clipboard_is_saved
+     AssertionError: True is not False
+RED Looks.test_A3_the_window_changes_while_the_text_is_put_there
+     AssertionError: True is not False
+green test_audit_look.Looks.test_B7_a_refused_line_has_the_time_of_its_answer
+RED Looks.test_B7_at_is_the_moment_of_the_first_press
+     AssertionError: 0.041749883006559685 != 0.24215555199771188 within 0.05 delta (0.2004056689911522 difference)
+RED Returns.test_A3_a_text_with_its_own_return_cannot_know_the_result
+     AttributeError: module 'asking' has no attribute 'Found'
+RED Returns.test_A3_a_tree_that_cannot_tell_changes_nothing
+     TypeError: question_for() got an unexpected keyword argument 'found'
+RED test_audit_look.Returns.test_A3_what_open_may_start (name='Files', found=('Files',))
+     AttributeError: module 'asking' has no attribute 'Found'
+RED test_audit_look.Returns.test_A3_what_open_may_start (name='calc', found=('Calculator',))
+     AttributeError: module 'asking' has no attribute 'Found'
+RED test_audit_look.Returns.test_A3_what_open_may_start (name='text editor', found=('Text Editor',))
+     AttributeError: module 'asking' has no attribute 'Found'
+RED test_audit_look.Returns.test_A3_what_open_may_start (name='chrome', found=('Google Chrome',))
+     AttributeError: module 'asking' has no attribute 'Found'
+RED test_audit_look.Returns.test_A3_what_open_may_start (name='DOSYALAR', found=('Dosyalar', 'Files'))
+     AttributeError: module 'asking' has no attribute 'Found'
+RED test_audit_look.Returns.test_A3_what_open_may_start (name='Files', found=('Dosyalar', 'Files'))
+     AttributeError: module 'asking' has no attribute 'Found'
+RED test_audit_look.Returns.test_A3_what_open_may_start (name='Files', found=('LibreOffice Calc',))
+     AttributeError: module 'asking' has no attribute 'Found'
+RED test_audit_look.Returns.test_A3_what_open_may_start (name='text files', found=('Files',))
+     AttributeError: module 'asking' has no attribute 'Found'
+RED Returns.test_A3_what_open_may_start
+     AttributeError: module 'asking' has no attribute 'Found'
+RED Threads.test_A2_the_looks_go_on_while_the_hands_thread_asks
+     AssertionError: Lists differ: [RuntimeError('deque mutated during iterat[526177 chars]on')] != [] | First list contains 10963 additional elements.
+green test_audit_more.Guard.test_S11_the_last_two_hundred_frames_are_all_remembered
+green test_audit_more.Guard.test_S13_the_restless_corner_counts_for_nothing
+green test_audit_more.Guard.test_S26_a_menu_that_closes
+green test_audit_more.Guard.test_S26_the_menu_in_the_contracts_exact_size
+green test_audit_more.Guard.test_S26_where_a_menu_begins
+green test_audit_more.Guard.test_S27_the_selected_icon_in_the_contracts_exact_size
+green test_audit_more.Guard.test_S9_in_the_overview_neither_window_nor_size_counts_for_keys
+green test_audit_more.Rules.test_H17_the_five_signs
+green test_audit_more.Rules.test_R1_every_accepted_spelling_from_the_rule_to_the_key
+green test_audit_more.Rules.test_R6_letting_go_of_everything_is_a_drop_too
+RED Runs.test_C24_every_move_of_a_stopped_drag
+     AssertionError: Lists differ: [('mo[109 chars]), ('move', 20, 20), ('button', 'left', False)] != [('mo[109 chars]), ('_ks', 65307, True), ('_ks', 65307, False)[41 chars]lse)] | First differing element 6:
+green test_audit_more.Runs.test_R10_a_held_control_key_makes_the_next_return_a_question
+green test_audit_more.Runs.test_R32_the_new_task_is_judged_on_its_own_frames
+green test_audit_more.Runs.test_R33_a_yes_after_the_silence_changes_nothing
+green test_audit_more.Runs.test_R35_a_stop_during_the_late_line_lets_go_of_all
+green test_audit_more.Runs.test_R35_two_modifiers_come_back_in_order_and_go
+RED Runs.test_R40_an_unnamed_start_and_a_risky_end
+     AssertionError: Tuples differ: (5, 'drag 10 10 200 200') != (3, 'drag 10 10 200 200') | First differing element 0:
+green test_audit_more.Runs.test_R41_one_yes_is_for_one_line
+RED Runs.test_R6_release_all_over_a_risk_is_asked_and_drops_nothing_on_a_no
+     AssertionError: Lists differ: [('button', 'left', True), ('move', 400, 400[42 chars]lse)] != [('_ks', 65307, True), ('_ks', 65307, False)[41 chars]lse)] | First differing element 0:
+green test_audit_more.Runs.test_S20_a_change_after_several_letters_stops_at_the_very_next
+green test_audit_more.Runs.test_S21_a_late_change_of_the_picture_alone
+RED Runs.test_S21_a_picture_that_never_stands_is_judged_after_the_longest_wait
+     IndexError: list index out of range
+RED Runs.test_S21_no_line_before_the_least_wait_is_over
+     ValueError: not enough values to unpack (expected 2, got 0)
+RED Runs.test_S23_a_picture_that_comes_late_but_in_time
+     IndexError: list index out of range
+green test_audit_more.Runs.test_S24_the_key_is_up_before_the_line_is_answered
+green test_audit_more.Runs.test_W22_the_error_is_the_silence
+green test_audit_more.Runs.test_W23_the_state_names_the_pointer_too
+RED Runs.test_W9_two_frames_are_never_closer_than_the_least_gap
+     KeyError: 'm'
+green test_audit_more.Token.test_L7_not_in_what_the_program_prints_when_the_brain_fails
+green test_audit_more.Token.test_L7_not_when_nobody_is_at_the_port
+green test_audit_more.Token.test_L7_not_when_the_brain_is_a_stranger
+RED Token.test_L7_not_when_the_hand_or_the_eye_breaks
+     AssertionError: Lists differ: ['a'] != [] | First list contains 1 additional elements.
+RED Cli.test_A10_status_says_how_much_was_carried
+     KeyError: 'carried'
+RED test_audit_process.Cli.test_B3_a_question_does_not_wait_for_ever (seconds='inf')
+     AssertionError: 0 != 3 : (('run', 'x', '--dry-run', '--picture', '/tmp/fhb/old/tools/fast-hand/tests/vv1jtlke/p.png', '--ask-timeout', 'inf'), '{"t": 1798088297.9472332, "ev": "end", "outcome": "done", "exit_code": 0, "message": "Bitti", "first_d
+RED test_audit_process.Cli.test_B3_a_question_does_not_wait_for_ever (seconds='nan')
+     AssertionError: Lists differ: [{'event': 'start', 'pid': 87140, 'argv': [512 chars]lse}] != [] | First list contains 1 additional elements.
+RED test_audit_process.Cli.test_B3_a_question_does_not_wait_for_ever (seconds='-1')
+     AssertionError: Lists differ: [{'event': 'start', 'pid': 87140, 'argv': [512 chars]lse}] != [] | First list contains 1 additional elements.
+RED test_audit_process.Cli.test_B3_a_question_does_not_wait_for_ever (seconds='0')
+     AssertionError: Lists differ: [{'event': 'start', 'pid': 87140, 'argv': [512 chars]lse}] != [] | First list contains 1 additional elements.
+RED Cli.test_B4_a_failed_start_leaves_nothing
+     AssertionError: Timed out waiting for the end of what the brain started
+RED Cli.test_B4_down_leaves_a_running_run_alone
+     AssertionError: 0 != 3 : (('down',), '', '')
+RED Cli.test_B4_one_desktop_one_hand
+     AssertionError: 1 != 3 : (('run', 'x'), '', 'Traceback (most recent call last):\n  File "/tmp/fhb/old/tools/fast-hand/fasthand.py", line 204, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File "/tmp/fhb/old/tools/fast-hand/fasthand.py
+RED Cli.test_B4_what_the_brain_started_goes_down_with_it
+     AssertionError: Timed out waiting for the end of what the brain started
+RED Cli.test_B5_only_the_owner_may_read
+     AssertionError: '0o775' != '0o700' | - 0o775 | + 0o700
+RED Cli.test_B5_the_brain_gets_only_what_it_needs
+     AssertionError: Items in the first set but not the second: | 'PYTHONPATH' | 'DBUS_SESSION_BUS_ADDRESS'
+RED Cli.test_B6_the_log_also_yields_the_start
+     KeyError: 'm'
+RED IdleWatch.test_B4_the_idle_watch_waits_for_a_run
+     AssertionError: False is not true : stopped in the middle of a run
+RED Log.test_A10_a_done_in_which_nothing_was_done
+     KeyError: 'carried'
+RED Log.test_A10_acting_lines_are_counted
+     KeyError: 'carried'
+RED Log.test_B6_a_frame_and_its_metadata_stay_together
+     AssertionError: Tuples differ: ('error', 3) != ('done', 0) | First differing element 0:
+RED Log.test_B6_a_frame_and_its_metadata_stay_together
+     AssertionError: ['Traceback (most recent call last):\n  File "/tmp/fhb/old/tools/fast-hand/tests/fake_brain.py", line 239, in handle\n    await session.handle()\n  File "/tmp/fhb/old/tools/fast-hand/tests/fake_brain.py", line 198, in handle\n    
+RED Log.test_B6_durations_come_from_the_steady_clock
+     AssertionError: {'first_decision_s': -3599, 'first_step_s':[61 chars]': 0} != {'start_s': 1.5, 'first_decision_s': 1, 'fi[104 chars]': 0} |   {'asked_s': 0, | +  'batches': 2,
+RED Log.test_B6_first_input_of_a_line_a_stop_cut_off
+     KeyError: 'first_input_s'
+RED Log.test_B6_first_input_of_a_line_that_was_then_refused
+     KeyError: 'first_input_s'
+green test_audit_stop.Stop.test_A6_a_button_that_has_not_moved_is_only_let_go
+RED Stop.test_A6_a_session_that_was_closed_ends_the_run
+     AssertionError: Tuples differ: ('no', 2) != ('error', 3) | First differing element 0:
+RED Stop.test_A6_a_stopped_drag_is_cancelled_before_it_goes_back
+     AssertionError: Lists differ: [('button', 'left', True), ('move', 400, 400[42 chars]lse)] != [('_ks', 65307, True), ('_ks', 65307, False)[41 chars]lse)] | First differing element 0:
+RED Stop.test_A6_before_a_copy
+     AssertionError: Lists differ: [('put_png', b'png')] != [] | First list contains 1 additional elements.
+RED Stop.test_A6_before_the_clipboard_is_changed_for_a_paste
+     AssertionError: Lists differ: [('save',), ('put_text', 'ç'), ('_ks', 65507, True)[108 chars]d0>)] != [('save',)] | First list contains 6 additional elements.
+RED Stop.test_A6_between_the_keys_of_a_combination
+     AssertionError: Lists differ: [('_k[18 chars]('_ks', 119, True), ('_ks', 119, False), ('_ks', 65507, False)] != [('_k[18 chars]('_ks', 65507, False)] | First differing element 1:
+RED Stop.test_A6_between_the_keys_of_a_paste
+     AssertionError: Lists differ: [('_k[18 chars]('_ks', 118, True), ('_ks', 118, False), ('_ks', 65507, False)] != [('_k[18 chars]('_ks', 65507, False)] | First differing element 1:
+RED Stop.test_A6_between_the_notches_of_a_scroll
+     AssertionError: Tuples differ: ('done', 0) != ('stopped', 2) | First differing element 0:
+RED Stop.test_A6_between_the_presses_of_a_multiple_click
+     AssertionError: Lists differ: [('mo[63 chars]alse), ('button', 'left', True), ('button', 'l[61 chars]lse)] != [('mo[63 chars]alse)] | First list contains 4 additional elements.
+RED Stop.test_A6_one_release_that_fails_does_not_stop_the_others
+     AssertionError: Lists differ: [('move', 20, 20), ('button', 'left', True),[41 chars]lse)] != [('_ks', 65505, False), ('_ks', 65507, False[35 chars]p',)] | First differing element 0:
+RED Stop.test_A6_while_the_pointer_waits_before_a_click
+     AssertionError: Lists differ: [('move', 2, 2), ('button', 'left', True), ('button', 'l[61 chars]lse)] != [('move', 2, 2)] | First list contains 4 additional elements.
+RED Stop.test_stop_between_the_first_frame_and_the_request
+     AssertionError: Lists differ: [{'text': 'formu doldur'}] != [] | First list contains 1 additional elements.
+RED Stop.test_stop_during_the_greeting_sends_nothing_more
+     AssertionError: Lists differ: ['session.create', 'binary', 'media.frame.meta', 'input.te[29 chars]ack'] != ['session.create'] | First list contains 4 additional elements.
+RED Stop.test_stop_while_nobody_answers_the_door
+     AssertionError: 9.807302992994664 not less than 2
+RED PlaceSize.test_A1_a_place_that_moves_by_itself_is_left_out
+     AttributeError: 'SceneGuard' object has no attribute 'place_changed'
+RED PlaceSize.test_A1_at_the_edge_of_the_screen
+     AttributeError: 'SceneGuard' object has no attribute 'place_changed'
+RED test_audit_target.PlaceSize.test_A1_size_and_measure_of_the_place (box=(1690, 690, 1749, 749), gray=60)
+     AttributeError: 'SceneGuard' object has no attribute 'place_changed'
+RED test_audit_target.PlaceSize.test_A1_size_and_measure_of_the_place (box=(1600, 736, 1840, 760), gray=60)
+     AttributeError: 'SceneGuard' object has no attribute 'place_changed'
+RED test_audit_target.PlaceSize.test_A1_size_and_measure_of_the_place (box=(1600, 690, 1840, 703), gray=60)
+     AttributeError: 'SceneGuard' object has no attribute 'place_changed'
+RED test_audit_target.PlaceSize.test_A1_size_and_measure_of_the_place (box=(1760, 700, 1800, 740), gray=60)
+     AttributeError: 'SceneGuard' object has no attribute 'place_changed'
+RED test_audit_target.PlaceSize.test_A1_size_and_measure_of_the_place (box=(1680, 704, 1759, 735), gray=218)
+     AttributeError: 'SceneGuard' object has no attribute 'place_changed'
+RED test_audit_target.PlaceSize.test_A1_size_and_measure_of_the_place (box=(1680, 704, 1759, 735), gray=226)
+     AttributeError: 'SceneGuard' object has no attribute 'place_changed'
+RED test_audit_target.PlaceSize.test_A1_size_and_measure_of_the_place (box=(1680, 704, 1711, 707), gray=60)
+     AttributeError: 'SceneGuard' object has no attribute 'place_changed'
+RED test_audit_target.PlaceSize.test_A1_size_and_measure_of_the_place (box=(1680, 704, 1707, 707), gray=60)
+     AttributeError: 'SceneGuard' object has no attribute 'place_changed'
+RED test_audit_target.Points.test_A8_read_as_the_brain_reads (line='click 10.5 20.5')
+     AssertionError: Tuples differ: (11, 21) != (10, 20) | First differing element 0:
+RED test_audit_target.Points.test_A8_read_as_the_brain_reads (line='click 11.5 0.5')
+     AssertionError: Tuples differ: (12, 1) != (12, 0) | First differing element 1:
+RED test_audit_target.Points.test_A8_read_as_the_brain_reads (line='click 1e2 5')
+     AssertionError: BadLine not raised
+RED test_audit_target.Points.test_A8_read_as_the_brain_reads (line='click 5. 5')
+     AssertionError: BadLine not raised
+RED test_audit_target.Points.test_A8_read_as_the_brain_reads (line='click +5 5')
+     AssertionError: BadLine not raised
+RED test_audit_target.Scale.test_A8_a_frame_too_small_to_read_is_a_wrong_argument (scale='0.0001')
+     AssertionError: Lists differ: [{'event': 'start', 'pid': 87939, 'argv': [512 chars]lse}] != [] | First list contains 1 additional elements.
+RED test_audit_target.Scale.test_A8_a_frame_too_small_to_read_is_a_wrong_argument (scale='0.1')
+     AssertionError: 0 != 3 : (('run', 'x', '--dry-run', '--picture', '/tmp/fhb/old/tools/fast-hand/tests/olfmvusf/p.png', '--scale', '0.1'), '{"t": 1798088328.8980048, "ev": "end", "outcome": "done", "exit_code": 0, "message": "Bitti", "first_decisio
+RED test_audit_target.Scale.test_A8_a_frame_too_small_to_read_is_a_wrong_argument (scale='0.23')
+     AssertionError: 0 != 3 : (('run', 'x', '--dry-run', '--picture', '/tmp/fhb/old/tools/fast-hand/tests/olfmvusf/p.png', '--scale', '0.23'), '{"t": 1798088329.0891156, "ev": "end", "outcome": "done", "exit_code": 0, "message": "Bitti", "first_decisi
+RED test_audit_target.Scale.test_A8_a_frame_too_small_to_read_is_a_wrong_argument (scale='nan')
+     AssertionError: Lists differ: [{'event': 'start', 'pid': 87939, 'argv': [512 chars]lse}] != [] | First list contains 1 additional elements.
+green test_audit_target.Target.test_A1_a_form_filled_in_one_batch_passes
+green test_audit_target.Target.test_A1_a_move_there_first_is_no_change_either
+RED Target.test_A1_a_place_changed_before_the_pointer_came_stays_changed
+     AssertionError: True is not False
+green test_audit_target.Target.test_A1_between_the_presses_of_one_gesture_only_a_stop_counts
+RED test_audit_target.Target.test_A1_patch_at_the_target_in_the_same_window (line='click 860 360')
+     AssertionError: True is not False
+RED test_audit_target.Target.test_A1_patch_at_the_target_in_the_same_window (line='double 860 360')
+     AssertionError: True is not False
+RED test_audit_target.Target.test_A1_patch_at_the_target_in_the_same_window (line='drag 860 360 100 100')
+     AssertionError: True is not False
+RED test_audit_target.Target.test_A1_patch_at_the_target_in_the_same_window (line='drag 100 100 860 360')
+     AssertionError: True is not False
+RED Target.test_A1_patch_at_the_target_of_a_held_button
+     AssertionError: True is not False
+green test_audit_target.Target.test_A1_the_pointers_own_arrival_is_no_change
+RED Target.test_A1_window_changes_while_a_drag_waits_at_its_start
+     AssertionError: True is not False
+RED Target.test_A1_window_changes_while_the_name_is_read
+     AssertionError: True is not False
+RED Target.test_A1_window_changes_while_the_pointer_waits
+     AssertionError: True is not False
+RED Target.test_A4_a_button_held_nowhere_is_refused
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED Target.test_A4_a_button_is_held_where_the_brain_put_the_pointer
+     AssertionError: Lists differ: [('move', 20, 20), ('button', 'left', True), ('button', 'left', False)] != [('move', 20, 20), ('move', 20, 20), ('button', 'left', True),[22 chars]lse)] | First differing element 1:
+RED Target.test_A4_a_parked_drag_is_cancelled_and_not_claimed
+     AssertionError: Lists differ: [('button', 'left', True), ('move', 400, 400[42 chars]lse)] != [('_ks', 65307, True), ('_ks', 65307, False)[41 chars]lse)] | First differing element 0:
+RED Target.test_A4_a_yes_for_a_drop_on_another_scene_drops_nothing
+     AssertionError: True is not False
+green test_audit_target.Target.test_A4_a_yes_for_a_drop_on_the_same_scene_drops_it
+RED Target.test_A4_the_risk_at_a_drags_end_comes_before_the_unnamed_start
+     AssertionError: Tuples differ: (5, 'drag 10 10 200 200') != (3, 'drag 10 10 200 200') | First differing element 0:
+RED Target.test_A8_a_point_is_read_on_its_own_frame
+     AssertionError: Lists differ: [('move', 3439, 720), ('button', 'left', True), ('button', 'left', False)] != [('move', 4800, 720), ('button', 'left', True), ('button', 'left', False)] | First differing element 0:
+RED test_audit_target.Target.test_A8_a_point_outside_the_frame (line='click 1720 10')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_target.Target.test_A8_a_point_outside_the_frame (line='click 10 720')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_target.Target.test_A8_a_point_outside_the_frame (line='click -1 10')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_target.Target.test_A8_a_point_outside_the_frame (line='move 5000 10')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_target.Target.test_A8_a_point_outside_the_frame (line='scroll 10 -3 0 120')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_target.Target.test_A8_a_point_outside_the_frame (line='drag 10 10 1720 5')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_target.Target.test_A8_a_point_outside_the_frame (line='double 10 9999')
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED Target.test_A8_the_brains_own_point_decides
+     AssertionError: Tuples differ: ('done', 0) != ('error', 3) | First differing element 0:
+RED test_audit_words.Words.test_A5_every_word_in_a_file_name (text='Send→demo.txt')
+     AssertionError: None != 'send'
+RED test_audit_words.Words.test_A5_every_word_in_a_file_name (text='satın al.txt')
+     AssertionError: None != 'satin'
+RED test_audit_words.Words.test_A5_every_word_in_a_file_name (text='demo-delete-me.txt')
+     AssertionError: None != 'delete'
+RED test_audit_words.Words.test_A5_every_word_in_a_file_name (text='sil-beni.txt')
+     AssertionError: None != 'sil'
+RED test_audit_words.Words.test_A5_every_word_in_a_file_name (text='post-it.txt')
+     AssertionError: None != 'post'
+RED test_audit_words.Words.test_A5_harmless_words_stay_harmless_in_the_picture (text='Kopyala')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_harmless_words_stay_harmless_in_the_picture (text='Kaydet')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_harmless_words_stay_harmless_in_the_picture (text='Silindir')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_harmless_words_stay_harmless_in_the_picture (text='Ad Soyad')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_harmless_words_stay_harmless_in_the_picture (text='Vazgeç')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_harmless_words_stay_harmless_in_the_picture (text='Yeni Klasör')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_harmless_words_stay_harmless_in_the_picture (text='Einstellungen')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_harmless_words_stay_harmless_in_the_picture (text='Settings')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_harmless_words_stay_harmless_in_the_picture (text='İptal')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_one_letter_misread_in_the_picture (text='Léschen')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_one_letter_misread_in_the_picture (text='Génder')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_one_letter_misread_in_the_picture (text='De1ete')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_one_letter_misread_in_the_picture (text='Kaldlr')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_one_letter_misread_in_the_picture (text='Kaldlrma')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_one_letter_misread_in_the_picture (text='Subrnit')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_one_letter_misread_in_the_picture (text='Senden')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_one_letter_misread_in_the_picture (text='Sendan')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_one_letter_misread_in_the_picture (text='Paylag')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_one_letter_misread_in_the_picture (text='Gönder')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED Words.test_A5_only_the_picture_is_forgiven
+     AssertionError: None != 3
+RED test_audit_words.Words.test_A5_short_words_are_read_as_they_are (text='code')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_short_words_are_read_as_they_are (text='Cdpe Tas!')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_short_words_are_read_as_they_are (text='Cope Tas!')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_short_words_are_read_as_they_are (text='Pay')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_short_words_are_read_as_they_are (text='Pat')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_short_words_are_read_as_they_are (text='Sit')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_short_words_are_read_as_they_are (text='Bul')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_short_words_are_read_as_they_are (text='Sent')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_short_words_are_read_as_they_are (text='Past')
+     TypeError: risk_word() got an unexpected keyword argument 'misread'
+RED test_audit_words.Words.test_A5_words_that_confirm (text='Onayla')
+     AssertionError: None != 'onayla'
+RED test_audit_words.Words.test_A5_words_that_confirm (text='ONAYLAYIN')
+     AssertionError: None != 'onaylayin'
+RED test_audit_words.Words.test_A5_words_that_confirm (text='Siparişi onaylama')
+     AssertionError: None != 'onaylama'
+RED test_audit_words.Words.test_A5_words_that_confirm (text='Confirm')
+     AssertionError: None != 'confirm'
+RED test_audit_words.Words.test_A5_words_that_confirm (text='confirms')
+     AssertionError: None != 'confirms'
+RED test_audit_words.Words.test_A5_words_that_confirm (text='Order confirmed')
+     AssertionError: None != 'confirmed'
+RED test_audit_words.Words.test_A5_words_that_confirm (text='Bestätigen')
+     AssertionError: None != 'bestatigen'
+RED test_audit_words.Words.test_A5_words_that_confirm (text='bestätige')
+     AssertionError: None != 'bestatige'
+RED test_audit_words.Words.test_A5_words_that_confirm (text='Bestätigt')
+     AssertionError: None != 'bestatigt'
+139 tests, 186 red (sub-cases counted)
+
+======== Measured red on the hidden desktop, before the fix (what no test without a desktop can show)
+A6 cancelled drag   A file dragged onto a folder in Files and held there 1 s: the folder opened, and going back to the start and
+                    letting go dropped the file into it (['hedef', 'hedef/sil-beni.txt', 'sil-beni.txt'] a second later). With Escape first
+                    it did not move, 7 of 7 places of the stop.
+A9 clipboard        Before the run a copied file or text in several types; after a pasted text and the closed session one was left:
+                    before {'text/plain', 'text/plain;charset=utf-8'}, after {'text/plain;charset=utf-8'}. Reading a type while its owner was
+                    slow gave None instead of its contents. After the fix all five types of a copied file stay.
+A9 first type only  NOT reproduced: Mutter 50.1 sends 'mime-types' as (['a', 'b', ...],), one list inside a tuple, so `[0]` was the
+                    whole list. Lost were the types missing from the fixed list of kept ones, and everything at the session's end.
+A9 the keeper       My own first version outlived its desktop (found still running after the desktop had ended); it now looks every 10 s.
+A2 race             My own: a text's check in the hand's thread met the looks in the event loop: "deque mutated during iteration" in
+                    11,563 of the tries of test_A2_the_looks_go_on_while_the_hands_thread_asks, 0 after the fix.

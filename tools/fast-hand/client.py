@@ -24,20 +24,21 @@ __all__ = ["FastHand", "Result", "Settings", "serve_control"]
 
 class FastHand:
     def __init__(self, *, url, token, eye, hand, namer, log, settings=Settings(), dry_run=False,
-                 approve=frozenset(), scale=0.5, out=None):
+                 approve=frozenset(), scale=0.5, out=None, search=None, called=None):
+        """`search()`: the `asking.Found` of the overview's search; `None`: this desktop cannot
+        tell. `called`: time.monotonic() of the program's start, for the log."""
         self._url = url
         self._log = log
         self._dry_run = dry_run
         self._approve = frozenset(approve)
         self._scale = scale
+        self._called = called
         size = frame_size(eye.screen, scale)
         self._run = Run(settings, log, out, hand)
         self._wire = Wire(self._run, token=token, eye=eye, hand=hand, scale=scale, frame_size=size, dry_run=dry_run)
-        self._watch = Watch(eye, settings, scale, self._wire.post_frame, self._run.nap)
-        questions = Questions(self._run, self._wire, eye=eye, hand=hand, namer=namer, frame_size=size,
-                              approve=self._approve)
-        self._work = Work(self._run, self._wire, self._watch, questions, eye=eye, hand=hand, frame_size=size,
-                          dry_run=dry_run)
+        self._watch = Watch(eye, self._run, scale, self._wire.post_frame)
+        questions = Questions(self._run, self._wire, hand=hand, namer=namer, search=search, approve=self._approve)
+        self._work = Work(self._run, self._wire, self._watch, questions, hand=hand, dry_run=dry_run)
 
     # --- for the caller, from any thread --------------------------------------
     def run(self, request):
@@ -49,9 +50,10 @@ class FastHand:
         """The question that waits for an answer now, or `None`."""
         return self._run.question
 
-    def answer(self, approved, number=None):
-        """Answer the open question; `False` when there is none, or it is not this `number`."""
-        return self._run.answer(approved, number)
+    def answer(self, approved, number=None, run=None):
+        """Answer the open question; `False` when there is none, its time is over, or it is not
+        this `number` of this `run` (the name of the run's log, without its ending)."""
+        return self._run.answer(approved, number, run)
 
     def stop(self):
         """End the run and let go of everything; `False` when none is going on."""
@@ -65,7 +67,8 @@ class FastHand:
     async def _whole_run(self, request):
         self._run.begin(request)
         self._log.write("request", text=request, dry_run=self._dry_run, approve=sorted(self._approve),
-                        scale=self._scale)
+                        scale=self._scale, called=self._called)
+        door = asyncio.create_task(self._leave_the_door(asyncio.current_task()))
         try:
             async with connect(self._url, open_timeout=GREETING_S, close_timeout=2, max_size=8 << 20,
                                compression=None, proxy=None) as link:
@@ -73,18 +76,31 @@ class FastHand:
                 await self._converse(request)
         except Over:
             pass
+        except asyncio.CancelledError:
+            if self._run.result is None:
+                raise
+            asyncio.current_task().uncancel()
         except (OSError, WebSocketException) as exc:
             self._run.fail("connection", f"the brain cannot be reached: {exc}")
         except Exception as exc:
             self._run.fail("client", f"the fast hand itself failed: {exc!r}")
         finally:
+            door.cancel()
             self._run.close()
         result = self._run.result
         self._run.out(self._log.end(result.outcome, result.exit_code, result.message))
         return result
 
+    async def _leave_the_door(self, run):
+        """A stop while the brain is still being called or greeted does not wait for it."""
+        await self._run.over.wait()
+        if self._run.result.outcome == "stopped" and not self._wire.greeted:
+            run.cancel()
+
     async def _converse(self, request):
+        self._run.check()
         await self._watch.frame(always=True)
+        self._run.check()
         await self._wire.start_task(request)
         listening = asyncio.create_task(self._minded(self._wire.listen()))
         await asyncio.gather(*map(self._minded, (

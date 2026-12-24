@@ -6,7 +6,6 @@ the same fact. `delete` is Backspace and `del` is the forward Delete key: the br
 means it that way, while other tools of this machine do not.
 """
 from dataclasses import dataclass
-import math
 import re
 import unicodedata
 
@@ -48,6 +47,7 @@ _POINTS = {  # verbs that are only numbers: the names of their fields, in order
     "move": ("x", "y"), "double": ("x", "y"), "drag": ("x", "y", "x2", "y2"), "scroll": ("x", "y", "dx", "dy"),
     "inspect": ("x", "y", "w", "h"), "copy": ("x", "y", "w", "h"), "wait": ("ms",),
 }
+_NUMBER = r"-?\d+(?:\.\d+)?"      # as the brain reads one
 _ESCAPES = {"n": "\n", "t": "\t", '"': '"', "'": "'", "\\": "\\"}
 
 
@@ -110,10 +110,10 @@ def parse(line):
 def _numbers(words, names):
     if len(words) < len(names):
         raise BadLine(f"needs {len(names)} numbers")
-    try:
-        return {name: math.floor(float(word) + 0.5) for name, word in zip(names, words)}
-    except (ValueError, OverflowError):
-        raise BadLine(f"needs numbers, not {' '.join(words)!r}") from None
+    if not all(re.fullmatch(_NUMBER, word) for word in words[:len(names)]):
+        raise BadLine(f"needs numbers, not {' '.join(words)!r}")
+    # `round` as the brain does it: a half goes to the even number.
+    return {name: round(float(word)) for name, word in zip(names, words)}
 
 
 def _click_options(words, button):

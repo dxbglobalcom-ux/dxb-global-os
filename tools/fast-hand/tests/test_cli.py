@@ -148,7 +148,7 @@ class Commands(CLIBase):
         self.assertEqual(start["argv"], [str(HERE / "fake_brain.py"), "serve", "--config",
                                          str(self.home / "brain.toml"), "--provider",
                                          "chatgpt:gpt-6.1-terra", "--port", str(state["port"])])
-        self.assertIn("KEEP_ME", start["names"])
+        self.assertNotIn("KEEP_ME", start["names"])  # audit B5: only what the brain needs
         self.assertIn("FREEFALL_OWNER_TOKEN", start["names"])
         self.assertEqual([n for n in start["names"] if n.endswith("_API_KEY") or
                           n.startswith(("CLAUDE", "ANTHROPIC", "OPENAI", "FASTHAND_"))], [])

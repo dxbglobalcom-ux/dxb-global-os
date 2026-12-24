@@ -66,7 +66,8 @@ class StoppedDrag(Run):
         self.launch([["drag 10 10 200 200"]])
         self.stopped()
         self.assertEqual(self.calls[:2], [("move", 20, 20), ("button", "left", True)])
-        self.assertEqual(self.calls[6:], [("move", 20, 20), ("button", "left", False)])
+        self.assertEqual(self.calls[6:], [("_ks", 0xFF1B, True), ("_ks", 0xFF1B, False),  # audit A6: Escape first
+                                          ("move", 20, 20), ("button", "left", False)])
         self.nack(["c_000000000001"], ["mouse_left"])
 
 

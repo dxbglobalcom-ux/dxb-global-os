@@ -5,7 +5,6 @@ All of it hangs on one `core.Operator`, that is on one remote-desktop session of
 compositor: when the session ends, everything here has let go.
 """
 from concurrent.futures import ThreadPoolExecutor
-import os
 import sys
 import threading
 import time
@@ -19,19 +18,22 @@ for name, version in (("Atspi", "2.0"), ("Gst", "1.0"), ("GstApp", "1.0")):
 from gi.repository import Atspi, Gio, GLib, Gst, GstApp  # noqa: E402, F401 (GstApp gives the sink its methods)
 from PIL import Image  # noqa: E402
 
-from asking import Named  # noqa: E402
+from asking import NOTHING_FOUND, Found, Named  # noqa: E402
+from clipboard import Clipboard  # noqa: E402
 from eye import Look  # noqa: E402
 from hand import Hand  # noqa: E402
 from names import written_at  # noqa: E402
 
 LOOKS_APART_S = 0.05     # the eye and the window watch refresh at most this often
 FIRST_LOOK_S = 5
-QUIET_S = 5              # a still screen sends no picture; after this long the stream is asked again
+QUIET_S = 5              # a still screen sends no picture; after this long the stream is opened again by itself
+PULL_S = 0.02            # how soon the stream is opened again when somebody asks for a fresh picture
+SEARCH_S = 1             # results arrive one after another: the wait until something is selected
 CALL_MS = 500            # a program that does not answer this fast is passed over
 
 
 class Desktop:
-    """`eye`, `hand` and `namer` for one run; a context manager."""
+    """`eye`, `hand`, `namer` and `search` for one run; a context manager."""
 
     def __init__(self, reader):
         self._reader = reader
@@ -43,6 +45,9 @@ class Desktop:
 
     def namer(self, x, y):
         return Named(self._windows.name_at(x, y), written_at(self._reader, self.eye.look().picture, x, y))
+
+    def search(self):
+        return self._windows.search()
 
     def __enter__(self):
         try:
@@ -67,8 +72,7 @@ class ScreenEye:
         self.screen = (op.width, op.height)
         self._node = op.node
         self._windows = windows
-        self._picture = None
-        self._t = 0.0
+        self._newest = None, 0.0    # a picture, and when it arrived
         self._first = threading.Event()
         self._again = threading.Event()
         self._closed = threading.Event()
@@ -81,10 +85,14 @@ class ScreenEye:
             raise RuntimeError("the screen gives no picture")
 
     def look(self):
-        front, overview, t = self._windows.now
-        return Look(picture=self._picture, front=front, overview=overview, t=min(self._t, t))
+        """The newest picture with the time it was taken, however long ago: a still screen and
+        a dead stream look alike. `restart` tells them apart: it brings a fresh picture."""
+        picture, t = self._newest
+        front, overview, searching, front_t = self._windows.now
+        return Look(picture=picture, t=t, front=front, overview=overview, searching=searching, front_t=front_t)
 
     def restart(self):
+        """Open the stream again: its first picture is the screen of that moment (0.06 s, measured)."""
         self._again.set()
 
     def close(self):
@@ -106,22 +114,19 @@ class ScreenEye:
     def _follow(self, pipe):
         """Take the stream's pictures until it breaks, goes quiet, or is to be opened again."""
         sink, trouble = pipe.get_by_name("sink"), pipe.get_bus()
-        arrived = None
-        opened = time.monotonic()
+        last = time.monotonic()
         while not (self._closed.is_set() or self._again.is_set()):
-            sample = sink.try_pull_sample(int(0.1 * Gst.SECOND))
+            sample = sink.try_pull_sample(int(PULL_S * Gst.SECOND))
             now = time.monotonic()
             if trouble.pop_filtered(Gst.MessageType.ERROR | Gst.MessageType.EOS):
                 self._closed.wait(LOOKS_APART_S)
                 return
             if sample is not None:
-                self._picture = _image(sample)
-                self._t = arrived = now
+                self._newest = _image(sample), now
+                last = now
                 self._first.set()
-                self._closed.wait(LOOKS_APART_S)
-            elif arrived is not None and now - arrived < QUIET_S:
-                self._t = now  # the compositor sends a picture only when something changes
-            elif now - (arrived or opened) >= QUIET_S:
+                self._again.wait(LOOKS_APART_S)
+            elif now - last >= QUIET_S:
                 return
 
 
@@ -138,8 +143,9 @@ def _image(sample):
 
 
 class Windows:
-    """Which window is in front, whether the overview is open, and what the shell's own
-    buttons are called. Accessibility is asked from one thread only: it is not made for more."""
+    """Which window is in front, whether the overview is open and holds the keyboard, what its
+    search has found, and what the shell's own buttons are called. Accessibility is asked
+    from one thread only: it is not made for more."""
 
     # The shell knows where its own things stand. Of a program's window accessibility knows
     # the elements but not the place on the screen, so nothing inside windows is named.
@@ -149,7 +155,7 @@ class Windows:
 
     def __init__(self, bus):
         self._bus = bus
-        self.now = (None, None, 0.0)     # front, overview, when this was true
+        self.now = (None, None, None, 0.0)      # front, overview, its search holds the keyboard, when this was true
         self.known = threading.Event()
         self._closed = threading.Event()
         self._asker = ThreadPoolExecutor(1, "fast-hand-a11y", initializer=lambda: Atspi.set_timeout(CALL_MS, CALL_MS))
@@ -177,7 +183,8 @@ class Windows:
                 # The front changes hands through an instant in which nobody has it.
                 self._closed.wait(LOOKS_APART_S)
                 front = self._asker.submit(self._active).result()
-            self.now = (front, overview, began)
+            searching = self._asker.submit(self._search_has_the_keys).result() if overview else None
+            self.now = (front, overview, searching, began)
             self.known.set()
 
     def _overview(self):
@@ -203,21 +210,76 @@ class Windows:
         return " | ".join(sorted(active))
 
     def _shell_name_at(self, x, y):
-        shell = next((program for program in _children(Atspi.get_desktop(0)) if program.get_name() == "gnome-shell"),
-                     None)
         found = []
-        waiting = [shell] if shell else []
+        for thing, _ in self._shell_things(Atspi.StateType.VISIBLE):
+            name = thing.get_name()
+            if name and thing.get_role_name() in self._NAMED_ROLES:
+                box = thing.get_extents(Atspi.CoordType.SCREEN)
+                if box.x <= x < box.x + box.width and box.y <= y < box.y + box.height:
+                    found.append((box.width * box.height, name))
+        return min(found)[1] if found else None
+
+    # --- the overview's search --------------------------------------------------------
+    def search(self):
+        """What a Return in the overview would start now (`asking.Found`), or `None` when it cannot be told."""
+        deadline = time.monotonic() + SEARCH_S
+        while True:
+            try:
+                found = self._asker.submit(self._selected_result).result()
+            except GLib.Error:
+                return None
+            if found != NOTHING_FOUND or time.monotonic() >= deadline:
+                return found
+            self._closed.wait(LOOKS_APART_S)
+
+    def _selected_result(self):
+        """The first result is selected as soon as there is one, and Return in the search field opens it."""
+        typing, selected = False, None
+        for thing, states in self._shell_things(Atspi.StateType.SHOWING):
+            role = thing.get_role_name()
+            if role == "text" and states.contains(Atspi.StateType.FOCUSED):
+                typing = True
+            elif role == "button" and states.contains(Atspi.StateType.SELECTED):
+                selected = thing
+        if not (typing and selected):
+            return NOTHING_FOUND
+        labels = tuple(thing.get_name() for thing in _below(selected) if thing.get_name())
+        # An application shows its name alone. A file, a setting or a calculation shows a second
+        # text and stands beside its provider's button; a power entry has no application's name.
+        program = _program_called(labels[0]) if len(labels) == 1 else None
+        listed = any(thing.get_role_name() == "button" and thing.get_name() for thing in _around(selected, 4))
+        if program is None or listed:
+            return Found(labels, False)
+        return Found((*labels, *program), True)
+
+    def _search_has_the_keys(self):
+        """In the overview the shell's stage has the keyboard while its search gets what is
+        typed; an open menu or dialog of the shell takes it away. `None`: cannot be told."""
+        shell = self._shell()
+        try:
+            for stage in _children(shell) if shell else []:
+                stage.clear_cache_single()
+                if stage.get_state_set().contains(Atspi.StateType.FOCUSED):
+                    return True
+            taken = any(states.contains(Atspi.StateType.FOCUSED)
+                        for _, states in self._shell_things(Atspi.StateType.SHOWING))
+            return False if taken else None
+        except GLib.Error:
+            return None
+
+    @staticmethod
+    def _shell():
+        return next((program for program in _children(Atspi.get_desktop(0)) if program.get_name() == "gnome-shell"), None)
+
+    def _shell_things(self, state):
+        """`(thing, its states)` of everything of the shell's own that is in this state."""
+        waiting = list(filter(None, [self._shell()]))
         while waiting:
             for thing in _children(waiting.pop()):
-                name = thing.get_name()
-                if name in self._WINDOWS_OF_PROGRAMS or not thing.get_state_set().contains(Atspi.StateType.VISIBLE):
-                    continue
-                waiting.append(thing)
-                if name and thing.get_role_name() in self._NAMED_ROLES:
-                    box = thing.get_extents(Atspi.CoordType.SCREEN)
-                    if box.x <= x < box.x + box.width and box.y <= y < box.y + box.height:
-                        found.append((box.width * box.height, name))
-        return min(found)[1] if found else None
+                states = thing.get_state_set()
+                if thing.get_name() not in self._WINDOWS_OF_PROGRAMS and states.contains(state):
+                    waiting.append(thing)
+                    yield thing, states
 
 
 def _children(thing):
@@ -228,81 +290,23 @@ def _children(thing):
     return [child for child in children if child is not None]
 
 
-class Clipboard:
-    """The clipboard through the compositor's own remote-desktop session. The usual
-    `wl-copy` has to open a window to reach it: that takes the focus from the program being
-    typed into, and in the overview it hangs."""
+def _below(thing):
+    for child in _children(thing):
+        yield child
+        yield from _below(child)
 
-    _INTERFACE = "org.gnome.Mutter.RemoteDesktop.Session"
-    _TEXT = ("text/plain;charset=utf-8", "text/plain", "UTF8_STRING")
-    _KEPT = (*_TEXT, "text/html", "text/uri-list", "x-special/gnome-copied-files", "image/png")
 
-    def __init__(self, op):
-        self._op = op
-        self._types = ()         # what the present owner offers
-        self._ours = {}          # what we offer: type -> bytes
-        self._is_ours = False    # we are the owner ourselves
-        self._loop = GLib.MainLoop.new(GLib.MainContext.new(), False)
-        listening = threading.Event()
-        self._thread = threading.Thread(target=self._serve, args=(listening,), name="fast-hand-clipboard",
-                                        daemon=True)
-        self._thread.start()
-        listening.wait()
-        self._call("EnableClipboard", GLib.Variant("(a{sv})", ({},)))
+def _around(thing, levels):
+    """Everything under the thing's ancestor this many levels up, but for the thing itself."""
+    above = thing
+    for _ in range(levels):
+        above = above.get_parent() or above
+    return (other for other in _below(above) if other != thing)
 
-    def save(self):
-        """What is on the clipboard now: type -> bytes."""
-        if self._is_ours:
-            return self._ours
-        return {kind: self._read(kind) for kind in self._KEPT if kind in self._types}
 
-    def restore(self, saved):
-        self._offer(saved)
-
-    def put_text(self, text):
-        self._offer(dict.fromkeys(self._TEXT, text.encode()))
-
-    def put_png(self, data):
-        self._offer({"image/png": data})
-
-    def _offer(self, contents):
-        self._ours, self._is_ours = contents, True
-        options = {"mime-types": GLib.Variant("as", list(contents))} if contents else {}
-        self._call("SetSelection", GLib.Variant("(a{sv})", (options,)))
-
-    def close(self):
-        self._loop.quit()
-        self._thread.join()
-
-    def _serve(self, listening):
-        """The signals of the session arrive on this thread."""
-        self._loop.get_context().push_thread_default()
-        for signal, handler in (("SelectionOwnerChanged", self._on_owner), ("SelectionTransfer", self._on_wanted)):
-            self._op.bus.signal_subscribe(None, self._INTERFACE, signal, self._op.sess_path, None,
-                                          Gio.DBusSignalFlags.NONE, handler)
-        listening.set()
-        self._loop.run()
-
-    def _on_owner(self, _bus, _sender, _path, _interface, _signal, parameters):
-        options = parameters.unpack()[0]
-        self._is_ours = options.get("session-is-owner", False)
-        self._types = options.get("mime-types", ((),))[0]
-
-    def _on_wanted(self, _bus, _sender, _path, _interface, _signal, parameters):
-        kind, serial = parameters.unpack()
-        with os.fdopen(self._descriptor("SelectionWrite", GLib.Variant("(u)", (serial,))), "wb") as out:
-            out.write(self._ours.get(kind, b""))
-        self._call("SelectionWriteDone", GLib.Variant("(ub)", (serial, True)))
-
-    def _read(self, kind):
-        with os.fdopen(self._descriptor("SelectionRead", GLib.Variant("(s)", (kind,))), "rb") as data:
-            return data.read()
-
-    def _descriptor(self, method, arguments):
-        reply, descriptors = self._op.bus.call_with_unix_fd_list_sync(
-            "org.gnome.Mutter.RemoteDesktop", self._op.sess_path, self._INTERFACE, method, arguments, None,
-            Gio.DBusCallFlags.NONE, CALL_MS, None, None)
-        return descriptors.get(reply.unpack()[0])
-
-    def _call(self, method, arguments):
-        self._op.sess.call_sync(method, arguments, Gio.DBusCallFlags.NONE, CALL_MS, None)
+def _program_called(name):
+    """The other names of the installed application shown under this name, or `None`."""
+    for program in Gio.AppInfo.get_all():
+        if program.should_show() and program.get_display_name() == name:
+            return tuple(filter(None, {program.get_name(), program.get_string("Name"), program.get_generic_name()} - {name}))
+    return None

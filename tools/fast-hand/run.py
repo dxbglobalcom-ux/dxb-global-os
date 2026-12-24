@@ -24,6 +24,7 @@ class Settings:
     look_age_s: float = 2.0        # an older look is not trusted
     stale_limit: int = 6           # refusals in a row before the run gives up
     silence_s: float = 100         # no word from the brain for this long ends the run
+    answer_within_s: float = 30    # the brain gives a line up after this long
 
 
 @dataclass(frozen=True)
@@ -43,6 +44,7 @@ class Open:
     event: dict
     question: Question
     since: float
+    until: float        # a later answer is refused
     closed: asyncio.Future
     word: str | None = None
 
@@ -70,10 +72,12 @@ class Run:
         waiting = self.open
         return waiting and waiting.question
 
-    def answer(self, approved, number):
+    def answer(self, approved, number, run):
         with self.lock:
             waiting = self.open
-            if waiting is None or number not in (None, waiting.event["n"]):
+            if waiting is None or time.monotonic() >= waiting.until:
+                return False
+            if number not in (None, waiting.event["n"]) or run not in (None, waiting.event["run"]):
                 return False
             waiting.word = "yes" if approved else "no"
             self.open = None
@@ -137,15 +141,24 @@ class Run:
         self.end("error", message)
 
     def let_go(self):
-        """Release everything that is down; the names of it."""
-        try:
-            released = self._hand.release_all() if self._hand else []
-        except Exception as exc:
-            self.log.write("error", code="hand", message=f"not everything could be released: {exc!r}")
+        """Release everything that is down; the names of what came up. When something does
+        not, the desktop session is closed, which lets go of it, and the run is over."""
+        if self._hand is None:
             return []
+        released = self._hand.release_all()
         if released:
             self.log.write("released", names=released)
+        if stuck := self._hand.held:
+            self._hand.cut_off()
+            message = f"could not be released: {', '.join(stuck)}; the desktop session was closed, which lets go of it"
+            self.log.write("error", code="hand", message=message)
+            self.end("error", message)
         return released
+
+    def check(self):
+        """Raise when the run is decided: a stop may be known before everybody has woken up."""
+        if self.result is not None:
+            raise Over
 
     # --- its time ---------------------------------------------------------------
     async def nap(self, seconds):

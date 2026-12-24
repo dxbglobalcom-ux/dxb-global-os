@@ -2,32 +2,36 @@
 """The fast hand: hand a small screen task over in one sentence.
 
   run "<request>"   do it; blocks, prints questions, words and the end as JSON lines
-  answer yes|no [N] answer the open question of the running run
+  answer yes|no [N] [--run ID]   answer the open question (its number and run stand in it)
   stop              stop the running run and let go of everything
   status            the running run, its question, the brain, the last end
   up, down          start or stop the brain (a run starts it by itself)
 
 Exit codes of `run`: 0 done, 2 stopped by a no or by `stop`, 3 anything else.
 """
-import argparse
-from contextlib import contextmanager
-import fcntl
-import json
-import os
-from pathlib import Path
-import signal
-import sys
 import time
+CALLED = time.monotonic()   # first of all: the log shows how long the start took
 
-import brain
-from asking import Named
-from client import FastHand, Settings, serve_control
-from control import call_control
-from eye import PictureEye
-from names import Reader, written_at
-from runlog import RunLog, events
+import argparse  # noqa: E402
+from contextlib import contextmanager, nullcontext  # noqa: E402
+import json  # noqa: E402
+import math  # noqa: E402
+import os  # noqa: E402
+from pathlib import Path  # noqa: E402
+import signal  # noqa: E402
+import sys  # noqa: E402
+
+import brain  # noqa: E402
+from asking import Named  # noqa: E402
+from client import FastHand, Settings, serve_control  # noqa: E402
+from control import call_control  # noqa: E402
+from eye import PictureEye, frame_size  # noqa: E402
+from locks import Taken, alone  # noqa: E402
+from names import Reader, written_at  # noqa: E402
+from runlog import RunLog, events  # noqa: E402
 
 MODEL = "gpt-6.1-terra"
+LEAST_WIDTH = 800       # pixels of a frame: a smaller picture of a whole screen cannot be read
 FAILED = 3
 
 
@@ -58,6 +62,7 @@ def arguments(argv):
     answer = verbs.add_parser("answer", help="answer the open question")
     answer.add_argument("word", choices=("yes", "no"))
     answer.add_argument("number", nargs="?", type=int)
+    answer.add_argument("--run", metavar="ID", help="only if the question is this run's")
     verbs.add_parser("stop", help="stop the running run")
     verbs.add_parser("status", help="show how things stand")
     verbs.add_parser("up", help="start the brain").add_argument("--model", default=MODEL)
@@ -70,21 +75,23 @@ def arguments(argv):
             parser.error("--picture is for --dry-run only")
         if not 0 < args.scale <= 1:
             parser.error("--scale must be above 0 and at most 1")
-        if not args.ask_timeout > 0:
-            parser.error("--ask-timeout must be above 0")
+        if not 0 < args.ask_timeout < math.inf:
+            parser.error("--ask-timeout must be a number above 0")
     return args
 
 
 # --- the verbs: each gives the exit code ----------------------------------------
 def run(args, home):
     ending = _Ending()
-    with _alone(home), _desktop(args, home) as (eye, hand, namer):
+    with _alone(home), _whole_desktop(args), _desktop(args, home) as (eye, hand, namer, search):
+        if frame_size(eye.screen, args.scale)[0] < LEAST_WIDTH:
+            raise Refused(f"--scale {args.scale:g} gives a picture too small to read: at least {LEAST_WIDTH} pixels wide")
         awake = _awake(home, args.model)
         log = RunLog(home / "logs" / f"{time.strftime('%Y%m%d-%H%M%S')}-{os.getpid()}.jsonl")
         fast_hand = FastHand(
             url=awake.url, token=awake.token, eye=eye, hand=hand, namer=namer, log=log,
             settings=Settings(ask_timeout_s=args.ask_timeout), dry_run=args.dry_run,
-            approve=frozenset(args.approve), scale=args.scale, out=_print_event)
+            approve=frozenset(args.approve), scale=args.scale, out=_print_event, search=search, called=CALLED)
         ending.fast_hand = fast_hand
         door = serve_control(fast_hand, home / "control.sock")
         try:
@@ -96,7 +103,8 @@ def run(args, home):
 
 
 def answer(args, home):
-    given = call_control(home / "control.sock", "answer", approved=args.word == "yes", number=args.number)
+    given = call_control(home / "control.sock", "answer", approved=args.word == "yes", number=args.number,
+                         run=args.run)
     return 0 if given else 1
 
 
@@ -120,39 +128,48 @@ def up(args, home):
 
 
 def down(args, home):
-    brain.down(home)
+    with _alone(home):
+        brain.down(home)
     return 0
 
 
 # --- what they need ---------------------------------------------------------------
 @contextmanager
 def _alone(home):
-    """One run at a time: the lock is on the folder itself and ends with this process."""
-    folder = os.open(home, os.O_RDONLY)
+    """One run at a time: the lock is on the folder itself. Whoever stops the brain takes it too."""
     try:
-        try:
-            fcntl.flock(folder, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            raise Refused("another run is going on") from None
-        yield
-    finally:
-        os.close(folder)
+        with alone(home):
+            yield
+    except Taken:
+        raise Refused("another run is going on") from None
+
+
+@contextmanager
+def _whole_desktop(args):
+    """One hand on one mouse, whatever home it was started with: the lock lies with the login
+    session, where the desktop itself lives. A dry run moves nothing and needs none."""
+    session = Path(os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}")
+    try:
+        with nullcontext() if args.dry_run else alone(session / "dxb-fast-hand.lock"):
+            yield
+    except Taken:
+        raise Refused("another fast hand is at work on this desktop") from None
 
 
 @contextmanager
 def _desktop(args, home):
-    """`(eye, hand, namer)`: a picture, or the real screen."""
+    """`(eye, hand, namer, search)`: a picture, or the real screen."""
     reader = Reader(home)
     if args.picture:
         try:
             eye = PictureEye(args.picture)
         except OSError as exc:
             raise Refused(f"the picture cannot be read: {exc}") from exc
-        yield eye, None, lambda x, y: Named(None, written_at(reader, eye.look().picture, x, y))
+        yield eye, None, lambda x, y: Named(None, written_at(reader, eye.look().picture, x, y)), None
         return
     from desktop import Desktop  # only a real run touches the desktop's own modules
     with Desktop(reader) as desktop:
-        yield desktop.eye, None if args.dry_run else desktop.hand, desktop.namer
+        yield desktop.eye, None if args.dry_run else desktop.hand, desktop.namer, desktop.search
 
 
 def _awake(home, model):
@@ -187,11 +204,21 @@ def _last_end(logs):
     return None
 
 
+def _private(home):
+    """Our folders, for their owner only, whatever they were before. The brain's own Codex home
+    is not ours to touch."""
+    folders = [home, *(home / name for name in ("work", "logs", "tessdata"))]
+    for folder in folders:
+        folder.mkdir(parents=True, exist_ok=True)
+        folder.chmod(0o700)
+    for log in (home / "logs").iterdir():
+        log.chmod(0o600)
+
+
 def main(argv=None):
     args = arguments(argv)
     home = Path(os.environ.get("FASTHAND_HOME") or Path.home() / ".local/share/dxb/fast-hand")
-    for folder in ("work", "logs", "tessdata"):
-        (home / folder).mkdir(parents=True, exist_ok=True)
+    _private(home)
     verbs = {"run": run, "answer": answer, "stop": stop, "status": status, "up": up, "down": down}
     try:
         return verbs[args.verb](args, home)

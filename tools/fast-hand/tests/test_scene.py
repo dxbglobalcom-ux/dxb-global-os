@@ -282,7 +282,7 @@ class LiveSceneTests(Run):
     def test_S23_old_picture_does_not_recover(self):
         self.eye.age = 10
         self.launch([["press a"]], look_age_s=0.2)
-        self.finish()
+        self.error("the screen gives no new picture")  # audit B2: the old picture is not sent as a new frame
         self.results("stale_target")
         self.assertEqual(self.eye.restarts, 1)
         self.refusal("no_picture")

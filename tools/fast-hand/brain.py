@@ -19,9 +19,18 @@ import subprocess
 import sys
 import time
 
+from locks import Taken, alone
+
 START_S = 20
 STOP_S = 5
+LEFT_OVER_S = 2     # what the brain has started may end by itself for this long after it
 IDLE_S = 15 * 60
+BUSY_S = 5          # while a run is going on the idle watch looks again this often
+# What the brain and the Codex it starts need of the caller's environment, and nothing else:
+# no key, no other program's settings, no way to the desktop.
+NEEDED = frozenset("""
+    PATH HOME USER LOGNAME SHELL TMPDIR LANG LANGUAGE TERM SSL_CERT_FILE SSL_CERT_DIR
+    HTTPS_PROXY HTTP_PROXY NO_PROXY ALL_PROXY https_proxy http_proxy no_proxy all_proxy""".split())
 
 
 class BrainError(RuntimeError):
@@ -52,7 +61,8 @@ def ensure(home, model):
         return _brain(state, cold=False, began=began)
     down(home)
     state = _start(home, model)
-    with os.fdopen(os.open(_state_file(home), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as out:
+    _state_file(home).unlink(missing_ok=True)   # made anew: only its owner may ever read it
+    with os.fdopen(os.open(_state_file(home), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as out:
         json.dump(state, out)
     subprocess.Popen([sys.executable, __file__, str(home)], cwd="/", start_new_session=True,
                      stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -99,7 +109,7 @@ def _start(home, model):
     port, token = _free_port(), secrets.token_hex(32)
     command = json.loads(os.environ.get("FASTHAND_BRAIN_COMMAND", "null")) or [str(home / "venv/bin/freefall")]
     command += ["serve", "--config", str(home / "brain.toml"), "--provider", f"chatgpt:{model}", "--port", str(port)]
-    with open(logs / "brain.log", "ab") as log:
+    with os.fdopen(os.open(logs / "brain.log", os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600), "ab") as log:
         try:
             process = subprocess.Popen(command, cwd=work, env=_environment(home, token), start_new_session=True,
                                        stdin=subprocess.DEVNULL, stdout=log, stderr=log)
@@ -108,16 +118,17 @@ def _start(home, model):
     try:
         _wait_until_ready(process, port)
     except BaseException:
+        started = _family(process.pid)
         process.kill()
         process.wait()
+        _end(started)
         raise
     return {"pid": process.pid, "born": _born(process.pid), "port": port, "token": token, "model": model}
 
 
 def _environment(home, token):
-    """The caller's, without other programs' keys and settings: the brain has its own sign-in."""
-    kept = {name: value for name, value in os.environ.items()
-            if not name.endswith("_API_KEY") and not name.startswith(("CLAUDE", "ANTHROPIC", "OPENAI", "FASTHAND_"))}
+    """Of the caller's only what is needed: the brain has its own sign-in."""
+    kept = {name: value for name, value in os.environ.items() if name in NEEDED or name.startswith("LC_")}
     return kept | {"CODEX_HOME": str(home / "codex-home"), "FREEFALL_OWNER_TOKEN": token}
 
 
@@ -151,17 +162,46 @@ def _born(pid):
 
 
 def _stop(pid, born):
-    # Asked first; then by force, with what it started (it leads its own process group).
-    for send, sign in ((os.kill, signal.SIGINT), (os.killpg, signal.SIGKILL)):
-        try:
-            send(pid, sign)
-        except ProcessLookupError:
-            return
+    """Asked first, then by force; what it had started goes with it either way."""
+    started = _family(pid)
+    for sign in (signal.SIGINT, signal.SIGKILL):
+        with suppress(ProcessLookupError):
+            os.kill(pid, sign)
         deadline = time.monotonic() + STOP_S
-        while time.monotonic() < deadline:
-            if _born(pid) != born:
-                return
+        while _born(pid) == born and time.monotonic() < deadline:
             time.sleep(0.02)
+    _end(started)
+
+
+def _family(pid):
+    """`(pid, born)` of everything this process has started, and what that has started: a
+    child may lead a session of its own, so the process group does not name them all. What
+    has lost its parent already is known by the session the brain leads."""
+    parents = {}
+    for entry in Path("/proc").iterdir():
+        if entry.name.isdigit():
+            with suppress(FileNotFoundError, ProcessLookupError):
+                fields = (entry / "stat").read_text().rpartition(")")[2].split()
+                parents[int(entry.name)] = {int(fields[1]), int(fields[3])}
+    family = {pid}
+    while grown := {child for child, above in parents.items() if above & family} - family:
+        family |= grown
+    return [(child, _born(child)) for child in family - {pid}]
+
+
+def _end(started):
+    """See to it that none of these is left."""
+    for sign in (signal.SIGTERM, signal.SIGKILL):
+        for pid in _left(started):
+            with suppress(ProcessLookupError):
+                os.kill(pid, sign)
+        deadline = time.monotonic() + LEFT_OVER_S
+        while _left(started) and time.monotonic() < deadline:
+            time.sleep(0.02)
+
+
+def _left(started):
+    return [pid for pid, born in started if born is not None and _born(pid) == born]
 
 
 def _stop_when_idle(home):
@@ -170,11 +210,15 @@ def _stop_when_idle(home):
         return
     process = os.pidfd_open(state["pid"])
     while True:
-        idle = time.time() - _state_file(home).stat().st_mtime
-        if idle >= IDLE_S:
-            down(home)
-            return
-        if select.select([process], [], [], IDLE_S - idle)[0]:
+        wait = IDLE_S - (time.time() - _state_file(home).stat().st_mtime)
+        if wait <= 0:
+            try:
+                with alone(home):
+                    down(home)
+                    return
+            except Taken:       # a run is going on, however long ago it began
+                wait = min(BUSY_S, IDLE_S)
+        if select.select([process], [], [], wait)[0]:
             return  # it has ended by itself or was stopped
 
 

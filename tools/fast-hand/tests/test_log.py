@@ -25,17 +25,17 @@ class Summary(Sandbox):
                           {"ev": "end", "outcome": outcome, "t": 106.25})
 
     def test_L1_done(self):
-        self.assertEqual(self.example("done"), dict(first_decision_s=1.5, first_step_s=2.0,
-                         done_s=6.25, turns=2, questions=0, asked_s=0))
+        self.assertEqual(self.example("done"), dict(start_s=None, first_decision_s=1.5, first_input_s=None,
+                         first_step_s=2.0, done_s=6.25, batches=2, carried=1, questions=0, asked_s=0))  # audit A10, B6
 
     def test_L2_error(self):
-        self.assertEqual(self.example("error"), dict(first_decision_s=1.5, first_step_s=2.0,
-                         done_s=None, turns=2, questions=0, asked_s=0))
+        self.assertEqual(self.example("error"), dict(start_s=None, first_decision_s=1.5, first_input_s=None,
+                         first_step_s=2.0, done_s=None, batches=2, carried=1, questions=0, asked_s=0))  # audit A10, B6
 
     def test_L3_request_only(self):
         self.assertEqual(self.write({"ev": "request", "t": 100}),
-                         dict(first_decision_s=None, first_step_s=None, done_s=None,
-                              turns=0, questions=0, asked_s=0))
+                         dict(start_s=None, first_decision_s=None, first_input_s=None, first_step_s=None, done_s=None,
+                              batches=0, carried=0, questions=0, asked_s=0))  # audit A10, B6
 
     def test_L4_first_carried(self):
         data = self.write({"ev": "request", "t": 100, "dry_run": False},
@@ -92,7 +92,7 @@ class LogRuns(Run):
         self.assertEqual([(e["verb"], e["outcome"]) for e in self.events("step")],
                          [("click", "carried"), ("type", "refused"), ("type", "carried")])
         self.refusal("front", "c_000000000002", self.commands()[1]["frame_seq"])
-        self.assertEqual(rows[-1]["turns"], 2)
+        self.assertEqual(rows[-1]["batches"], 2)  # audit B6: named for what it is
 
     def test_L6_answer_time(self):
         self.launch([["press del", "press a"]])

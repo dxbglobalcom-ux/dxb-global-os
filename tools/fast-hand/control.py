@@ -32,7 +32,8 @@ class _Door:
         self._path = path
         self._verbs = {
             "status": lambda request: fast_hand.status(),
-            "answer": lambda request: fast_hand.answer(request["approved"] is True, request.get("number")),
+            "answer": lambda request: fast_hand.answer(request["approved"] is True, request.get("number"),
+                                                       request.get("run")),
             "stop": lambda request: fast_hand.stop(),
         }
         self._socket = socket.socket(socket.AF_UNIX)
@@ -55,11 +56,15 @@ class _Door:
                 link, _ = self._socket.accept()
             except OSError:
                 return
-            with link:
-                link.settimeout(PATIENCE_S)
-                try:
-                    request = json.loads(link.makefile().readline())
-                    answer = self._verbs[request["verb"]](request)
-                    link.sendall(json.dumps(answer).encode() + b"\n")
-                except (OSError, ValueError, KeyError, TypeError):
-                    continue  # a caller that breaks off or speaks nonsense changes nothing
+            # Each caller by itself: one that has not finished its word must not hold up a stop.
+            threading.Thread(target=self._serve_one, args=(link,), name="fast-hand-caller", daemon=True).start()
+
+    def _serve_one(self, link):
+        with link:
+            link.settimeout(PATIENCE_S)
+            try:
+                request = json.loads(link.makefile().readline())
+                answer = self._verbs[request["verb"]](request)
+                link.sendall(json.dumps(answer).encode() + b"\n")
+            except (OSError, ValueError, KeyError, TypeError):
+                pass  # a caller that breaks off or speaks nonsense changes nothing

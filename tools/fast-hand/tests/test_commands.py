@@ -50,8 +50,9 @@ class Commands(Run):
         self.wait_for_line("wait 10000")
         self.assertIs(self.client.stop(), True)
         self.stopped()
-        expected = [("_ks", 0xFFE3, True), ("move", 20, 20), ("button", "left", True),
-                    ("move", 1000, 600), ("_ks", 0xFFE3, False), ("move", 20, 20), ("button", "left", False)]
+        # Audit A4: the pointer is put on its place again before the press. A6: Escape cancels the drag.
+        expected = [("_ks", 0xFFE3, True), ("move", 20, 20), ("move", 20, 20), ("button", "left", True),
+                    ("move", 1000, 600), ("_ks", 0xFFE3, False), *K(0xFF1B), ("move", 20, 20), ("button", "left", False)]
         self.nack(["c_000000000005"], ["ctrl", "mouse_left"])
         self.assertEqual(snapshots, [expected])
         self.assertEqual(self.calls, expected)

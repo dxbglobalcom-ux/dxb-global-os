@@ -54,8 +54,9 @@ class Rules(Isolated):
                 self.check(POINT, 3, target, approve=approve)
 
     def test_R4_harmless(self):
-        for text in ["Silindir", "Posta kutusu", "Kopyala", "Copy", "sil-beni.txt", "Kaydet"]:
+        for text in ["Silindir", "Posta kutusu", "Kopyala", "Copy", "Kaydet"]:
             self.check(POINT, None, Named(text, None))
+        self.check(POINT, 3, Named("sil-beni.txt", None))  # audit A5: every word of a file name counts
 
     def test_R5_pointer_down(self):
         for line in ["double 10 10", "click 10 10 right", "click 10 10 middle", "hold mouse left"]:
@@ -212,8 +213,9 @@ class Words(Isolated):
                       "Entfernung", "Verkaufen", "Kapat", "Kaydet", "Yeni Klasör", "İptal", "")
 
     def test_R25_filename(self):
-        self.harmless("sil-beni.txt", "sil-beni.txt dosyasını aç", '"sil-beni.txt", aç',
-                      "sil-beni.tx2'yi aç")
+        # audit A5: every word of a file name counts
+        self.check([("sil-beni.txt", "sil"), ("sil-beni.txt dosyasını aç", "sil"), ('"sil-beni.txt", aç', "sil"),
+                    ("sil-beni.tx2'yi aç", "sil")])
 
     def test_R26_filename_exceptions(self):
         self.check([(DELETE, "sil"), ("Dosyayı bul.sil", "sil"), ("a.txt'yi sil", "sil"),

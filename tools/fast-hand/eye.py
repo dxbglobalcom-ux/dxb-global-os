@@ -17,7 +17,9 @@ class Look:
     picture: Image.Image    # RGB, screen pixels
     front: str | None       # the windows that say they are active; None: unknown
     overview: bool | None   # GNOME's overview is open; None: unknown
-    t: float                # time.monotonic() of when this was last known true
+    t: float                # time.monotonic() of when the picture was taken
+    front_t: float | None = None    # of when the other fields were read; None: at `t`
+    searching: bool | None = None   # the overview's search holds the keyboard; None: unknown
 
 
 def frame_size(screen, scale):

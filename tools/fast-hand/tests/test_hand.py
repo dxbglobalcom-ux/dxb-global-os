@@ -13,7 +13,8 @@ LEFT = [("button", "left", True), ("button", "left", False)]
 RIGHT = [("button", "right", True), ("button", "right", False)]
 POINT = [("move", 200, 100)]
 ABC = K(97)+K(98)+K(99)
-DRAG = [("move", 20, 20), ("button", "left", True), ("move", 1000, 600)]
+# Audit A4: the pointer is put on its place again before the button goes down.
+DRAG = [("move", 20, 20), ("move", 20, 20), ("button", "left", True), ("move", 1000, 600)]
 
 # Literal cases from the key table. The first spelling is not necessarily the canonical one.
 KEYS = [
@@ -96,13 +97,14 @@ class HandTests(Isolated):
 
     def test_H6_wheel(self):
         self.carry("scroll 100 50 0 360", "scroll 100 50 -120 0", "scroll 100 50 0 -20")
-        self.assertEqual(self.calls, POINT+[("scroll", "down", 3)]+POINT+[("scroll", "left", 1)]+
+        # Audit A6: notch by notch, a stop is looked for before each.
+        self.assertEqual(self.calls, POINT+[("scroll", "down", 1)]*3+POINT+[("scroll", "left", 1)]+
                          POINT+[("scroll", "up", 1)])
 
     def test_H6_axes_half_up_and_cap(self):
         self.carry("scroll 100 50 180 -300", "scroll 100 50 1 20000", "scroll 100 50 0 0")
-        self.assertEqual(self.calls, POINT+[("scroll", "up", 3), ("scroll", "right", 2)]+
-                         POINT+[("scroll", "down", 100), ("scroll", "right", 1)]+POINT)
+        self.assertEqual(self.calls, POINT+[("scroll", "up", 1)]*3+[("scroll", "right", 1)]*2+
+                         POINT+[("scroll", "down", 1)]*100+[("scroll", "right", 1)]+POINT)
 
     def test_H7_ascii(self):
         self.carry('type "Ab 1"')
@@ -181,7 +183,7 @@ class HandTests(Isolated):
     def test_H20_cancel_drag(self):
         self.carry("move 10 10", "hold mouse left", "move 500 300")
         self.assertEqual(self.hand.release_all(), ["mouse_left"])
-        self.assertEqual(self.calls, DRAG+[("move", 20, 20), ("button", "left", False)])
+        self.assertEqual(self.calls, DRAG+K(0xFF1B)+[("move", 20, 20), ("button", "left", False)])  # audit A6
         self.assertEqual(self.hand.held, [])
 
     def test_H21_drop_here(self):
@@ -200,7 +202,8 @@ class HandTests(Isolated):
         self.assertEqual(self.calls, ABC)
 
     def test_H23_cancel_paste_return_and_tab(self):
-        for line, allowed, expected in [(r'type "çay\nsüt"', [True, True],
+        # Audit A3, A6: a paste asks before the clipboard, before ctrl and before v; then the Return asks.
+        for line, allowed, expected in [(r'type "çay\nsüt"', [True] * 4,
                                         [("save",), ("put_text", "çay")]+PASTE+K(0xFF0D)+[("restore", self.clip.saved)]),
                                        (r'type "a\nb"', [True], K(97)), (r'type "a\tb"', [True], K(97))]:
             with self.subTest(line=line):

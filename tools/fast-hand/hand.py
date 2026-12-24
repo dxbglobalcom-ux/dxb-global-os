@@ -1,8 +1,11 @@
 """Carries one step out with a real mouse and keyboard.
 
 `op` is a `core.Operator` (or a test's double): only `move`, `button`, `scroll` and
-`_ks` of it are used. Whatever is down is remembered, so that it can always be let go.
+`_ks` of it are used, and `stop` when something will not come up. Whatever is down is
+remembered, so that it can always be let go.
 """
+from contextlib import suppress
+import re
 import time
 
 from lines import KEYSYMS
@@ -23,12 +26,23 @@ LETTER_S = 0.02
 DRAG_REST_S = 0.12
 DRAG_MOVE_S = 0.012
 PASTE_S = 0.4           # a program reads the clipboard after ctrl+v, not during it
+SCROLL_S = 0.06         # `core.Operator.scroll` itself waits this long after a notch
+SLACK = 1.4             # what a text really takes, over the waits alone (measured)
 
 
 def screen_point(x, y, frame_size, screen):
     """The screen pixel a frame pixel stands for."""
     return tuple(min(int(value * whole / part + 0.5), whole - 1)
                  for value, whole, part in zip((x, y), screen, frame_size))
+
+
+def seconds(step):
+    """How long the hand needs for this step, not less than it really takes."""
+    if step.verb == "type":
+        return _typing_seconds(step.text)
+    if step.verb == "scroll":
+        return 1 + SCROLL_S * (_notches(step.dx) + _notches(step.dy))
+    return 1
 
 
 class Hand:
@@ -39,6 +53,7 @@ class Hand:
         self._screen = screen
         self._sleep = sleep
         self._down = {}         # name -> the pointer's place when it went down, oldest first
+        self.first_input = None     # time.monotonic() of the present step's first input
 
     @property
     def held(self):
@@ -50,44 +65,71 @@ class Hand:
         """A button is down and the pointer has moved since."""
         return any(self._down[name] != self.pointer for name in self._buttons())
 
-    def carry(self, step, frame_size, go_on=lambda: True):
-        """Do the whole step: `True`. `False`: `go_on` cut it short, in a text between two
-        letters, in a drag on its way: the button is then still down, for `release_all`."""
-        if step.x is not None:
-            self._move(screen_point(step.x, step.y, frame_size, self._screen))
+    def carry(self, step, frame_size, go_on=lambda: True, screen=None):
+        """Do the whole step: `True`. `False`: `go_on` cut it short. It is asked before the
+        pointer goes to its place, before every single press (a letter, a key of a
+        combination, a click of several, a notch of the wheel), before the clipboard is
+        changed, and on the way of a drag, whose button is then still down, for `release_all`.
+        `screen`: its size when the frame was taken."""
+        self.first_input = None
+        screen = screen or self._screen
+        match step.verb:
+            case "move" | "click" | "drag" | "scroll":
+                if not go_on():
+                    return False
+                if step.verb == "move":
+                    self._input()
+                self._move(screen_point(step.x, step.y, frame_size, screen))
         match step.verb:
             case "move":
-                pass
+                return True
             case "click":
-                self._click(step.button, step.count)
+                return self._click(step.button, step.count, go_on)
             case "drag":
-                return self._drag(screen_point(step.x2, step.y2, frame_size, self._screen), go_on)
+                return self._drag(screen_point(step.x2, step.y2, frame_size, screen), go_on)
             case "scroll":
-                self._scroll(step.dx, step.dy)
+                return self._scroll(step.dx, step.dy, go_on)
             case "press":
-                self._press(step.keys)
+                return self._press(step.keys, go_on)
             case "hold":
-                self._hold(step)
+                return self._hold(step, go_on)
             case "release":
                 self._release(step)
+                return True
             case "type":
                 return self._type(step.text, go_on)
-            case _:
-                raise ValueError(f"{step.verb} is not for the hand")
-        return True
+        raise ValueError(f"{step.verb} is not for the hand")
 
     def release_all(self):
-        """Let go of everything, the last key first. A button goes back to where it went
-        down before it is let go, so that a stopped drag drops nothing on a new place."""
-        released = [name for name in reversed(self._down) if name not in self._buttons()]
-        for name in released:
-            self._key_up(name)
+        """Let go of everything, the last key first; the names of what came up. Each is tried
+        by itself: what does not come up stays in `held`, for `cut_off`. A drag is cancelled:
+        Escape first (a folder may have opened under the pointer, and would take the drop),
+        then the button goes back to where it went down."""
+        released = []
+        for name in [name for name in reversed(self._down) if name not in self._buttons()]:
+            with suppress(Exception):
+                self._key_up(name)
+                released.append(name)
         for name in self._buttons():
             if self._down[name] not in (None, self.pointer):
-                self._move(self._down[name])
-            self._button_up(name)
-            released.append(name)
+                with suppress(Exception):
+                    self._letter(KEYSYMS["escape"])
+                with suppress(Exception):
+                    self._move(self._down[name])
+            with suppress(Exception):
+                self._button_up(name)
+                released.append(name)
         return released
+
+    def cut_off(self):
+        """Close the session: the compositor then lets go of all that was down in it."""
+        self._op.stop()
+        self._down.clear()
+
+    def _input(self):
+        """A press goes out now."""
+        if self.first_input is None:
+            self.first_input = time.monotonic()
 
     # --- mouse --------------------------------------------------------------
     def _buttons(self):
@@ -98,6 +140,7 @@ class Hand:
         self.pointer = point
 
     def _button_down(self, button):
+        self._input()
         self._down[BUTTONS[button]] = self.pointer
         self._op.button(button, True)
 
@@ -105,18 +148,23 @@ class Hand:
         self._op.button(name.removeprefix("mouse_"), False)
         del self._down[name]
 
-    def _click(self, button, count):
+    def _click(self, button, count, go_on):
         self._sleep(HOVER_S)
         for n in range(count):
             if n:
                 self._sleep(BETWEEN_CLICKS_S)
+            if not go_on():
+                return False
             self._button_down(button)
             self._sleep(CLICK_S)
             self._button_up(BUTTONS[button])
+        return True
 
     def _drag(self, end, go_on):
         start = self.pointer
         self._sleep(DRAG_REST_S)
+        if not go_on():
+            return False
         self._button_down("left")
         self._sleep(DRAG_REST_S)
         for n in range(1, DRAG_STEPS + 1):
@@ -130,14 +178,18 @@ class Hand:
         self._button_up(BUTTONS["left"])
         return True
 
-    def _scroll(self, dx, dy):
+    def _scroll(self, dx, dy, go_on):
         for amount, forward, back in ((dy, "down", "up"), (dx, "right", "left")):
-            if amount:
-                notches = min(max(int(abs(amount) / NOTCH + 0.5), 1), MOST_NOTCHES)
-                self._op.scroll(forward if amount > 0 else back, notches)
+            for _ in range(_notches(amount)):
+                if not go_on():
+                    return False
+                self._input()
+                self._op.scroll(forward if amount > 0 else back, 1)
+        return True
 
     # --- keys ---------------------------------------------------------------
     def _key_down(self, name):
+        self._input()
         self._down[name] = None
         self._op._ks(KEYSYMS[name], True)
 
@@ -145,25 +197,41 @@ class Hand:
         self._op._ks(KEYSYMS[name], False)
         del self._down[name]
 
-    def _press(self, keys):
+    def _press(self, keys, go_on):
         pressed = []
         try:
             for name in keys:
                 if name not in self._down:
+                    if not go_on():
+                        return False
                     pressed.append(name)
                     self._key_down(name)
                     self._sleep(KEY_S)
+            return True
         finally:
             for name in reversed(pressed):
                 self._key_up(name)
                 self._sleep(KEY_S)
 
-    def _hold(self, step):
+    def _hold(self, step, go_on):
+        name = step.keys[0] if step.button is None else BUTTONS[step.button]
+        if name in self._down:
+            return True
         if step.button is None:
-            if step.keys[0] not in self._down:
-                self._key_down(step.keys[0])
-        elif BUTTONS[step.button] not in self._down:
-            self._button_down(step.button)
+            if not go_on():
+                return False
+            self._key_down(name)
+            return True
+        if self.pointer is None:
+            raise ValueError("no place for the button: the pointer was not moved yet")
+        if not go_on():
+            return False
+        self._move(self.pointer)    # somebody else may have moved it since
+        self._sleep(HOVER_S)
+        if not go_on():
+            return False
+        self._button_down(step.button)
+        return True
 
     def _release(self, step):
         everything = step.keys == ("all",)
@@ -176,20 +244,21 @@ class Hand:
 
     # --- text ---------------------------------------------------------------
     def _type(self, text, go_on):
-        paste_all = len(text) > TYPED_IN_ALL
-        saved = []
+        before = []             # what was on the clipboard, once we have changed it
         try:
-            for piece in _pieces(text):
-                if piece in _AS_KEYS:
+            for piece, way in _pieces(text):
+                if way == "key":
+                    if not self._press((_AS_KEYS[piece],), go_on):
+                        return False
+                elif way == "paste":
+                    kept = before or [self.clipboard.save()]
                     if not go_on():
                         return False
-                    self._press((_AS_KEYS[piece],))
-                elif paste_all or len(piece) > TYPED_AT_MOST or not (piece.isascii() and piece.isprintable()):
-                    if not go_on():
+                    before = kept
+                    self.clipboard.put_text(piece)
+                    if not self._press(("ctrl", "v"), go_on):
                         return False
-                    if not saved:
-                        saved.append(self.clipboard.save())
-                    self._paste(piece)
+                    self._sleep(PASTE_S)
                 else:
                     for letter in piece:
                         if not go_on():
@@ -197,11 +266,12 @@ class Hand:
                         self._letter(ord(letter))
             return True
         finally:
-            for before in saved:
-                self.clipboard.restore(before)
+            for contents in before:
+                self.clipboard.restore(contents)
 
     def _letter(self, keysym):
         """One typed letter. Not kept in `held`: it is down for an instant."""
+        self._input()
         try:
             self._op._ks(keysym, True)
             self._sleep(LETTER_S)
@@ -209,25 +279,30 @@ class Hand:
             self._op._ks(keysym, False)
         self._sleep(LETTER_S)
 
-    def _paste(self, piece):
-        self.clipboard.put_text(piece)
-        self._press(("ctrl", "v"))
-        self._sleep(PASTE_S)
-
 
 _AS_KEYS = {"\n": "return", "\t": "tab"}
 
 
 def _pieces(text):
-    """The text cut at newlines and tabs, which stay as pieces of their own."""
-    piece = ""
-    for ch in text:
-        if ch in _AS_KEYS:
+    """`(piece, way)`: the text cut at newlines and tabs, and how each piece goes in: as a
+    `key` of its own, by `paste`, or in `letters`."""
+    paste_all = len(text) > TYPED_IN_ALL
+    for piece in re.split(r"([\n\t])", text):
+        if piece in _AS_KEYS:
+            yield piece, "key"
+        elif paste_all or len(piece) > TYPED_AT_MOST or not (piece.isascii() and piece.isprintable()):
             if piece:
-                yield piece
-            yield ch
-            piece = ""
+                yield piece, "paste"
         else:
-            piece += ch
-    if piece:
-        yield piece
+            yield piece, "letters"
+
+
+def _typing_seconds(text):
+    waits = {"key": lambda piece: 2 * KEY_S, "paste": lambda piece: 4 * KEY_S + PASTE_S,
+             "letters": lambda piece: 2 * LETTER_S * len(piece)}
+    return SLACK * sum(waits[way](piece) for piece, way in _pieces(text))
+
+
+def _notches(amount):
+    """How many notches of the wheel a scroll by this amount is."""
+    return min(max(int(abs(amount) / NOTCH + 0.5), 1), MOST_NOTCHES) if amount else 0

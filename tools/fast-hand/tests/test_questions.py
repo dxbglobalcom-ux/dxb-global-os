@@ -97,7 +97,8 @@ class Questions(Run):
         self.assertEqual(self.calls, before)
         self.assertEqual(self.received(TEXT), [{"text": REQUEST}])
         self.until(lambda: self.events("parked"), label="parked log entry")
-        self.assertGreaterEqual(self.events("parked")[0]["t"]-self.events("question")[0]["t"], 0.3)
+        # Audit B3: the patience counts from the line's arrival, not from the question.
+        self.assertGreaterEqual(self.events("parked")[0]["t"]-self.events("line")[1]["t"], 0.3)
         self.assertEqual(self.events("parked")[0]["cmd_id"], SECOND)
 
     def resumed(self, text, calls):
@@ -283,6 +284,7 @@ class Questions(Run):
         self.assertIs(self.client.answer(False), True)
         self.no()
         self.answers("no")
-        self.assertEqual(self.calls, [("move", 20, 20), ("button", "left", True), ("move", 400, 400),
-                                      ("move", 20, 20), ("button", "left", False)])
+        # Audit A4: the pointer is put on its place again before the press. A6: Escape cancels the drag.
+        self.assertEqual(self.calls, [("move", 20, 20), ("move", 20, 20), ("button", "left", True), ("move", 400, 400),
+                                      *K(0xFF1B), ("move", 20, 20), ("button", "left", False)])
         self.nack(["c_000000000004"], ["mouse_left"])

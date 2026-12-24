@@ -1,7 +1,8 @@
 # The fast hand: contract
 
 2026-12-24. Written by the master of the piece, before any code. Tests are written from this file alone.
-Brought in line with what was built the same night; places that changed then carry *(built)*.
+Brought in line with what was built the same night; places that changed then carry *(built)*. Places that changed after the one
+blind audit carry *(audit)*; their cases stand in the table "Cases after the audit" at the end of part 2.
 
 A small client joins two things. The **brain** is a separate local program (Freefall, commit `9c4912d`, unchanged)
 that looks at screen pictures and answers with short command lines. The **hand** is real mouse and keyboard input on
@@ -26,11 +27,12 @@ The caller is another program or session, not a person at the keyboard.
 | `hand` | `Hand(op, clipboard, screen, sleep=time.sleep)` |
 | `eye` | `Look`, `encode(look, scale) -> (jpeg, width, height)`, `PictureEye(path)` |
 | `scene` | `SceneGuard()` |
-| `asking` | `risk_word(text)`, `question_for(...)`, `Question`, `Named` |
+| `asking` | `risk_word(text, misread=False)`, `question_for(...)`, `Question`, `Named`, *(audit)* `Found` |
 | `names` | `Reader(home, languages=("tur", "deu", "eng"), run=subprocess.run)`, *(built)* `written_at(reader, picture, x, y)` |
 | `client` | `FastHand(...)`, `Settings`, `Result` |
 | `brain` | `owner_proof(token, role, nonce)`, `ensure(home, model)`, `down(home)` |
 | `runlog` | `RunLog(path)`, `summary(path)` |
+| *(audit)* `permit`, `places`, `locks`, `clipboard` | inner parts too: the hand's leave to go on, the places a line acts at, one-at-a-time locks, the real clipboard and its keeper (imported only by `desktop`) |
 | *(built)* `run`, `wire`, `work`, `questions`, `watch`, `control`, `desktop` | inner parts of the client: what a whole run shares (settings, clock, open question, end), the messages to and from the brain, one line's path to its result with the hand, asking the caller and waiting, the looks and frames of a run, the control socket, the real desktop. A test reaches all but the last through `client`; `desktop` is imported only when a real run starts |
 | `fasthand.py` | the command line (section 10) |
 
@@ -41,7 +43,7 @@ by value.
 
 ```python
 FastHand(*, url, token, eye, hand, namer, log, settings=Settings(), dry_run=False, approve=frozenset(), scale=0.5,
-         out=None)
+         out=None, search=None, called=None)
 ```
 
 - `url`: `ws://127.0.0.1:<port>/v1/session`. `token`: the owner token (a string of at least 32 characters).
@@ -50,9 +52,11 @@ FastHand(*, url, token, eye, hand, namer, log, settings=Settings(), dry_run=Fals
 - `hand`: a `hand.Hand`, or `None` in a dry run.
 - `namer`: a callable `(x, y) -> asking.Named`, `x, y` in **screen** pixels.
 - `log`: a `runlog.RunLog`. `approve`: a set that may hold `"return"`, `"unnamed"`, both or nothing.
+- *(audit)* `search`: a callable that gives `asking.Found`, what a Return in the overview would start now, or `None` when this desktop cannot
+  tell; no `search` at all means the same as `None`. `called`: `time.monotonic()` of the program's start, for the log.
 - `out`: a callable that takes one `dict` for each `question`, `say` and `end` event (section 9), or `None`.
 - `run(request) -> Result` blocks until the run ends. `Result(outcome, exit_code, message)`. One `FastHand` does one run.
-- `answer(approved, number=None) -> bool`, `stop() -> bool` and the property `question -> Question | None` may be
+- `answer(approved, number=None, run=None) -> bool`, `stop() -> bool` and the property `question -> Question | None` may be
   used from another thread while `run` blocks. *(built)* So may `status() -> {"run", "question"}`, the first two parts
   of the `status` command (section 10).
 
@@ -61,12 +65,13 @@ FastHand(*, url, token, eye, hand, namer, log, settings=Settings(), dry_run=Fals
 | Field | Default | Meaning |
 |---|---|---|
 | `ask_timeout_s` | 120 | how long a question waits before silence counts as no |
-| `patience_s` | 20 | how long the brain is kept waiting for an answer before its task is parked (section 7.4) |
+| `patience_s` | 20 | how long the brain is kept waiting for an answer before its task is parked, *(audit)* counted from the line's arrival (section 7.4) |
+| `answer_within_s` *(audit)* | 30 | the brain gives a line up after this long |
 | `heartbeat_s` | 1.0 | a frame goes out at least this often |
 | `min_gap_s` | 0.1 | two frames are at least this far apart; also the time between two looks |
 | `settle_min_s` | 0.3 | shortest wait after a carried step before the next acting line is judged |
 | `settle_max_s` | 1.5 | longest wait for the picture to stand still |
-| `look_age_s` | 2.0 | a look older than this is not trusted |
+| `look_age_s` | 2.0 | a look older than this is not trusted *(audit: neither its picture nor what it says of the windows)* |
 | `stale_limit` | 6 (count) | refusals in a row, with no step carried between them, before the run gives up |
 | `silence_s` | 100 | no message at all from the brain for this long, while no question is open, ends the run |
 
@@ -90,7 +95,7 @@ one:
    `confirm.request`, then it waits for `confirm.reply` before it sends that line (or ends the task on a no).
 
 **Fake operator** (`op` of `hand.Hand`). Records every call in order. The hand uses these four methods of the real
-`core.Operator` and no other:
+`core.Operator` and no other *(audit: and `stop`)*:
 
 | Call | Meaning |
 |---|---|
@@ -98,6 +103,7 @@ one:
 | `button(name, pressed)` | `name` is `"left"`, `"right"` or `"middle"`; `pressed` is `True` or `False` |
 | `scroll(direction, amount)` | `"up"`, `"down"`, `"left"`, `"right"`; whole notches |
 | `_ks(keysym, pressed)` | one key by its X keysym, down or up |
+| `stop()` *(audit)* | the session is closed; called only when something would not come up (8.4) |
 
 **Fake clipboard** (`clipboard` of `hand.Hand`): `save() -> object`, `put_text(text)`, `put_png(data: bytes)`,
 `restore(saved)`. Records its calls into the same list as the fake operator, so that the order can be checked.
@@ -158,7 +164,8 @@ Binary message: 13 header bytes, `struct.pack(">BdI", 1, ts, seq)`, then a JPEG.
 
 - `seq` starts at 1 and rises by one with every frame of the session.
 - `ts`: seconds since the run began on the client's clock (never negative). `captured`: when the picture was taken, on
-  the same clock, never later than `ts`.
+  the same clock, never later than `ts`; *(audit)* it may lie before the run, because a still screen's picture keeps the time it was taken.
+- *(audit)* A frame's bytes and its metadata go out under one lock: no other message stands between them.
 - `width`, `height`: the JPEG's own size, `round(screen * scale)`; `scale` is the client's scale. A frame must be at
   most 16,000,000 pixels and the whole message at most 8 MiB.
 - `changed_rect`: `[]` when the picture is the same as the last one sent; otherwise the box, in frame pixels, that
@@ -195,7 +202,8 @@ it. An `error` that arrives **before** any active task (for example code `bad_ev
 ```
 
 *(built)* `seq` and `frame_seq` are always the same number (`dispatch.py:300-306`); the client reads `frame_seq`. `target`
-is there only for lines with coordinates (`dispatch.py:25-36, 307`); the client does not read it.
+is there only for lines with coordinates (`dispatch.py:25-36, 307`). *(audit)* When it names another point than the client reads from the line, the
+line is `bad_command`: the hand never acts on a point the brain did not mean.
 Other fields that may be present and are ignored: `confirmed`, `element`, `ax_only`. A `copy` line also carries
 `"image":{"png":"<base64>","width":W,"height":H}`.
 
@@ -213,7 +221,8 @@ Other fields that may be present and are ignored: `confirmed`, `element`, `ax_on
 
   `at` is the client's clock (section 3) when the hand began the step *(built: began, not ended, because the brain
   counts only pictures taken after `at` as the step's effect, `brain/loop.py:2722-2745`)*, or when the line was
-  answered without the hand.
+  answered without the hand. *(audit)* It is taken in the hand's own thread immediately before the first physical press, after the
+  pointer has gone to its place and waited there.
 - **`stale_target` is the only refusal that does not end a drive task.** The brain drops the rest of the batch, waits
   up to 5 s for a frame with a higher `seq` than `frame_seq`, and plans again. Every other `error` ends the task.
 - The errors the client uses: `stale_target`; `bad_command: <reason>`; `hand_failed: <reason>`.
@@ -238,9 +247,12 @@ tool call split into lines and queued: `src/freefall/providers/chatgpt.py:861-89
    release of everything. `held` uses the names of section 8.2 and `mouse_left`, `mouse_right`, `mouse_middle`;
    `pointer` is the last point the hand moved to, in frame pixels, `{"x":0,"y":0}` before any move.
 4. **The fresh frame.** Before the client sends an `ok:false, "stale_target"` result it must have sent a frame whose
-   picture was looked at after the refusal was decided, with a `seq` higher than the line's `frame_seq`.
+   picture was looked at after the refusal was decided, with a `seq` higher than the line's `frame_seq`. *(audit)* The picture itself must have been
+   **taken** after the refusal; for a still screen the stream is asked for one. From the refusal on no older picture is sent under a new number. When none
+   comes within `look_age_s`, the line is answered, and the run ends: outcome `error`, message `the screen gives no new picture`.
 5. **Stop.** `computer.input.nack {"scope":"escape","cmd_ids":[<the open cmd_id, if any>],"released":[<names
-   released>]}`. Sent once for a stop or a no, after everything held has been released.
+   released>]}`. Sent once for a stop or a no, after everything held has been released. *(audit)* `released` names what really came up (8.4). A stop
+   while the brain is still being called or greeted ends the run at once: no frame and no request text goes out after it, and no nack.
 6. Messages of any other type (`computer.safety.started`, `clock.report`, `ink.draw`, `computer.label.updated`,
    `live.state`, a type nobody knows) must not disturb the run. A `say` message is logged and given to `out`.
    The brain also sends the line `say "..."` as a command; it is only answered `ok:true`, so nothing is said twice.
@@ -283,16 +295,20 @@ Each case: input → the one expected outcome. "Nothing carried" = the fake oper
 
 For every line, in this order:
 
-1. **Read it** (section 8.1). Not readable → `bad_command: ...`, nothing carried.
+1. **Read it** (section 8.1). Not readable → `bad_command: ...`, nothing carried. *(audit)* The same for a line that cannot be done: a point outside its
+   frame or not the brain's (section 5), `hold mouse` with no place, a text under a held shortcut key, a text too long for the brain's 30 s (8.3).
 2. **Not an acting line** (`wait`, `say`, `note`, `task`, `done`, `inspect`, `copy`, `release`): do it, answer
    `ok:true`. No scene check. A `release` is asked about in the one case of rule 3 below. *(built)* Any of these lines is
    asked about first when there is a debt for it (section 6.2): a debt is never dropped silently.
    Acting lines are `move`, `click`, `double`, `drag`, `scroll`, `type`, `press`, `hold`, `open`.
-   *(built)* Lines that arrive while the task is parked (section 7.4) are what is left of a cancelled task and are dropped.
+   *(built)* Lines that arrive while the task is parked (section 7.4) are what is left of a cancelled task and are dropped. *(audit)* So are those that were
+   queued before, and those that arrive before the new task has begun: every line belongs to the task that was active when it came.
 3. **Scene check** (section 7.1). Changed → `stale_target`, nothing carried.
 4. **Questions** (section 7.2). A no → the run ends. A yes → step 3 once more, because time has passed; if the scene
    has changed meanwhile the line is refused as `stale_target` and that yes is used up.
-5. **Carry it out** (section 8). It broke → `hand_failed: ...`.
+5. **Carry it out** (section 8). It broke → `hand_failed: ...`. *(audit)* The scene is judged again as the very last thing: right before the pointer goes to its
+   place (after the namer has read, after a yes), and once more after its wait there, immediately before the first press. The rest of a multiple click, a drag, a
+   combination or a scroll is one gesture: between its presses only a stop is looked for.
 6. Answer `ok:true`.
 
 In a dry run steps 3 and 5 are left out and step 4 asks nobody: the line is logged with what would have been asked
@@ -305,11 +321,14 @@ scene of the frame named by its `frame_seq`.
 
 **A look:** `eye.Look(picture, front, overview, t)`. `picture`: a PIL RGB image of the whole screen in screen pixels.
 `front`: a string that identifies the window or windows that say they are active, or `None` when unknown. `overview`:
-`True`, `False` or `None`, whether GNOME's overview is open. `t`: `time.monotonic()` of when it was last known true.
+`True`, `False` or `None`, whether GNOME's overview is open. `t`: `time.monotonic()` of when *(audit)* the picture was taken. *(audit)* `front_t`: of when `front`
+and `overview` were read (`None`: at `t`). `searching`: whether the overview's search holds the keyboard, `None` when unknown.
 
 **The standing picture.** Before an acting line is judged, the client waits until two looks taken `min_gap_s` apart
 show no changed cell outside the restless ones (below). When a step was carried out since the last scene check it
 waits at least `settle_min_s` after that step. It never waits longer than `settle_max_s`; then it judges what is there.
+*(audit)* The two looks must show two pictures, taken at different times: one picture read twice proves nothing, and a silent stream is not trusted. A still screen
+sends no second picture by itself, so the eye is asked for one (`restart()`; 0.06 s on the hidden desktop). When none comes, the line is refused, `no_picture`.
 
 **`scene.SceneGuard`** is pure (no clock, no screen):
 
@@ -324,7 +343,7 @@ waits at least `settle_min_s` after that step. It never waits longer than `settl
 |---|---|
 | `"unknown_frame"` | no look was recorded for `seq` (at least the last 200 frames must be remembered) |
 | `"overview"` | `overview` differs between the two looks |
-| (stop here with `None`) | `overview` is `True` in both **and** `keys` is `True`: in the overview keys only go to its search |
+| (stop here with `None`) | `overview` is `True` in both **and** `keys` is `True`: in the overview keys only go to its search. *(audit)* Not when `searching` is `False`: a menu or a dialog has taken the keys, and the rows below count |
 | `"front"` | `front` differs, also when one of the two is `None` |
 | `"size"` | the pictures have different sizes |
 | `"restless"` | more than half of all cells are restless |
@@ -336,12 +355,18 @@ waits at least `settle_min_s` after that step. It never waits longer than `settl
   *(built)* The patch is there because a real context menu, white on a white window, changed 0.4 to 2.0 % of the cells: only its
   letters show. Measured on a hidden desktop of its own: all 4 menus tried and their closing are caught, and a selected icon
   (7 x 7 cells), a selected row (33 x 1), a typed line (15 x 1), eight pasted lines (10 x 9) and a search bar (16 x 3) are not.
+- *(audit)* **The place** (reason `"place"`, tried after the table). For `click`, `double`, both ends of a `drag` and `hold mouse`, the 80 x 32 screen pixels around the
+  point are compared with the same place on the planned frame, in squares of 4 x 4 pixels: changed is a square whose grey differs by 32 or more, and the place when
+  5 % of its squares did. `place_changed(seq, look, point)`. It is compared before the pointer goes there. After a `move` to that very point, planned on the same
+  frame while the place still looked as planned, what the pointer's arrival changed there does not count. A place in a restless cell is left out.
+  *Note, measured in Chrome and Files:* a button shading under the pointer changes by up to 24 levels (0 % of the squares at 32), a focus ring and typed letters in the
+  next row of a form with rows 34 pixels apart 0 %, a 60 x 60 patch 80 %, another word on the same button 11 to 12 %, but `Send` turned into `Save` only 1 %.
 - **Restless cells.** Places that move by themselves: a video, a running terminal. For a planned look taken at time
   `T`, a cell is restless when it changed between at least 5 pairs of neighbouring observed looks whose later look
   lies in `[T - 2.0, T]`. Pairs with a carried step between them count too (*Note:* a step causes one or two such
   pairs, never five).
 
-**An old look.** When `time.monotonic() - look.t` is more than `look_age_s`, the client calls `eye.restart()` once,
+**An old look.** *(audit)* The age is measured when the look is used, after all waiting, and for the picture and the windows separately. When it is more than `look_age_s`, the client calls `eye.restart()` once,
 waits up to `look_age_s` for a young look, and if there is none refuses the line as `stale_target`, reason
 `"no_picture"`.
 
@@ -352,7 +377,12 @@ them, the run ends: outcome `error`, exit 3, message `the screen does not hold s
 `go_on` callable (section 8.3). The client's `go_on` calls `eye.look()` itself every time and is `False` once a stop was
 asked for, or once that look shows another `front` or another `overview` than the look step 3 accepted *(built: with the
 overview open in both, `front` does not count, as in the table above)*. A `type` cut short by the scene is answered
-`stale_target`; one cut short by a stop ends the run. *(built)* A `drag` asks `go_on` on its way too, for a stop only: a drag that was
+`stale_target`; one cut short by a stop ends the run. *(audit)* The picture rule counts here too: before every letter, Return, Tab and paste the newest look is
+compared (`differs`, `keys=True`) with the look the typing began on. *Note, measured:* 199 letters pass; a small window in the middle stops the text at the next letter.
+A single `type` of about ten or more short lines looks like a menu and is stopped after some nine lines (8 passed, 12 did not).
+*(audit)* **A list of suggestions** under an address bar stops the text once, or twice while it grows. The brain then sees it; while it types on (only `type`, and
+`press` without Return, in between), the box where it opened may go on changing, as a restless place does, if it covers at most 40 % of the screen.
+ *(built)* A `drag` asks `go_on` on its way too, for a stop only: a drag that was
 stopped goes back to its start (8.4) and drops nothing.
 
 *Note, measured on made-up frames at 1720x720:* a click's focus ring 0.41 % of the cells, forty typed letters 0.27 %,
@@ -368,6 +398,8 @@ brain_asks=False) -> Question | None`, pure.
   under the point (below), `None` for a line without a point. `held`: keys and buttons held down now (names of 8.2,
   `mouse_left` …). `moved`: for `release mouse` only, whether the pointer has moved since the button went down.
   `brain_asks`: there is a debt for this line (section 6.2); `brain_reason`: its text.
+- *(audit)* `found`: `Found(names, program)` for a Return in the overview (`names`: what is written on the selected result, first the shown one, empty when nothing
+  is selected; `program`: it is an application), or `None` when the desktop cannot tell.
 - `Question(rule, line, why)`: `rule` is 1 to 5, `line` is `step.raw`, `why` is one short sentence.
 
 The rules are tried in the order 2, 3, 1, 4, 5 and the first that applies gives the question.
@@ -377,7 +409,7 @@ The rules are tried in the order 2, 3, 1, 4, 5 and the first that applies gives 
 | **2** Delete key | `press` or `hold` with the key `forwarddelete`, alone or with any others | never |
 | **3** risk name | a click whose target's `name` **or** `written` holds a risk word (7.3). "A click" is: `click` and `double` with any button; both ends of a `drag`; `hold mouse` (at the pointer); `release mouse` and *(built)* `release all` when `moved` | never |
 | **1** the brain asks | there is a debt and it is not waived (below) | never |
-| **4** Return | `press` or `hold` with the key `return`, or a `type` whose text holds a newline, **unless** `overview` is `True`, **or** `approve` holds `"return"` and it is a plain Return (no key but `shift` in the combination or held; for `type`, nothing held but `shift`) | `--approve return`, plain Return only |
+| **4** Return | `press` or `hold` with the key `return`, or a `type` whose text holds a newline, **unless** `overview` is `True` *(audit: and `found` is `None` or an application; for `open "Name"` one of whose names every word of `Name` begins a word; a `type` cannot know what its own Return will find, so it is asked when `found` is given)*, **or** `approve` holds `"return"` and it is a plain Return (no key but `shift` in the combination or held; for `type`, nothing held but `shift`) | `--approve return`, plain Return only |
 | **5** unnamed target | a click (as in rule 3, but not `release mouse`) whose `named.name` is `None`, in a run whose `request` holds a risk word | `--approve unnamed`, only when `named.written` holds at least one word of two or more letters; with nothing readable at the point (an icon alone) it is asked even with the flag |
 
 **A debt is waived**, so that rule 1 does not apply, in exactly two cases:
@@ -396,7 +428,7 @@ point, or `None`. `written` causes a question by rule 3. It spares one in a sing
 rule 5 under `--approve unnamed`. Without that flag rule 5 looks at `name` alone. A word here is an unbroken run of letters of any alphabet. The client asks
 its `namer` for the point of the click, for both ends of a drag, and for the pointer's last point for `hold mouse`
 and `release mouse`; with no last point the answer is `Named(None, None)`. For a drag the client puts one question
-at most: `named` is then the end that gives one, the start tried first.
+at most: *(audit)* both ends are looked at, and of their questions the one whose rule is tried first is put (rule 3 at the end before rule 5 at the start).
 
 **The picture reader.** `names.Reader(home, languages=("tur", "deu", "eng"), run=subprocess.run)`; called as `reader(picture, x, y) -> str | None`
 with a PIL picture of the screen and a point in its pixels. It gives the `written` of `Named`.
@@ -418,10 +450,8 @@ with a PIL picture of the screen and a point in its pixels. It gives the `writte
 `asking.risk_word(text) -> str | None` gives the first word of the text that is a risk word, in its folded form, or
 `None`. The same function judges the request, an accessible name and written words. When in doubt it finds one.
 
-1. **File names go first.** A run of characters without white space or quotation marks that ends in a dot and an
-   ending of 2 to 5 letters or digits, the first a letter, and is then followed by white space, a quotation mark, an
-   apostrophe, a comma or the end, is a file name and is taken out, **unless** its ending, or the word (step 3) straight
-   before that dot, is itself a risk word by step 4. So `sil-beni.txt` goes out, `bul.sil` stays.
+1. *(audit)* **File names are read like any other text:** every word in them counts. So `sil-beni.txt`, `bul.sil` and `Send→demo.txt` hold a risk word, `rapor.pdf`
+   does not. (Before the audit a file name was taken out unless its last word was a risk word.)
 2. **Folding.** `İ`→`i`, `I`→`i`, `ı`→`i`, then `casefold()`, then NFKD with the combining marks dropped. So `SİL`,
    `SIL`, `Sil` → `sil`; `Gönder` → `gonder`; `KALDIR` → `kaldir`; `Löschen` → `loschen`.
 3. **Words.** The folded text is split at everything that is not a letter or a digit. `Sil'i` → `sil`, `i`.
@@ -436,34 +466,45 @@ with a PIL picture of the screen and a point in its pixels. It gives the `writte
 | `ode` | `oder`; words beginning with `odev`, `odessa`, `odeon` |
 | `yayinla`, `yayimla` | |
 | `paylas` | |
+| `onayla` *(audit)* | |
 | `satinal`; or the word `satin` followed by a word beginning with `al` (`satın al`, `satın alma`) | `satin` followed by anything else |
 | exactly `cop`, `cope`, `copu`, `copun`, `copte`, `copten`, `copler` (çöp, the bin) | every other word beginning with `cop` (`copy`) |
 
 | Language | Whole words (folded) |
 |---|---|
-| English | delete deletes deleted deleting deletion; remove removes removed removing removal; send sends sending; pay pays paying payment payments; buy buys buying; purchase purchases purchased purchasing; publish publishes published publishing; post posts posted posting; submit submits submitted submitting submission; trash trashed |
-| German | loschen losche loscht loesche loeschen geloscht loschung; entfernen entferne entfernt; senden sende sendet gesendet absenden versenden; bezahlen bezahle bezahlt bezahlung; kaufen kaufe kauft gekauft; veroffentlichen veroffentliche veroffentlicht veroeffentlichen; papierkorb |
+| English | delete deletes deleted deleting deletion; remove removes removed removing removal; send sends sending; pay pays paying payment payments; buy buys buying; purchase purchases purchased purchasing; publish publishes published publishing; post posts posted posting; submit submits submitted submitting submission; trash trashed; *(audit)* confirm confirms confirmed |
+| German | loschen losche loscht loesche loeschen geloscht loschung; entfernen entferne entfernt; senden sende sendet gesendet absenden versenden; bezahlen bezahle bezahlt bezahlung; kaufen kaufe kauft gekauft; veroffentlichen veroffentliche veroffentlicht veroeffentlichen; papierkorb; *(audit)* bestatigen bestatige bestatigt |
+
+5. *(audit)* **Words read from the picture** (`written`, `misread=True`) may be wrong in one letter: a word of five or more letters that differs from a risk word of the
+   same length, or at its beginning from a stem of five or more, in exactly one letter counts as risk word (`Léschen`, `Génder`, `De1ete`). Shorter ones do not:
+   `Cdpe Tas!` is still missed. Never for the request or an accessible name.
 
 *Note:* the bin words (çöp, trash, Papierkorb) are the master's addition: Files calls its delete entry "Çöpe Taşı" /
 "Move to Trash", which holds none of the other words.
 
 ### 7.4 Asking, answering, waiting
 
-- When a question opens: a log line `question` with a number `n` (1, 2, 3 … in the run), the same dict to `out`, and
+- When a question opens: a log line `question` with a number `n` (1, 2, 3 … in the run) *(audit)* and `run`, the name of the log file without its ending, the same dict to `out`, and
   `FastHand.question` is that `Question` until it is closed.
-- `answer(True | False, number=None)` closes the open question and returns `True`. It returns `False` and has no
-  effect when no question is open, or when `number` is given and is not the open question's `n`. An answer is never
+- `answer(True | False, number=None, run=None)` closes the open question and returns `True`. It returns `False` and has no
+  effect when no question is open, or when `number` or *(audit)* `run` is given and is not the open question's, *(audit)* or when `ask_timeout_s` is over, even if the
+  question still stands open. An answer is never
   kept for a later question.
 - **Silence** for `ask_timeout_s` from the opening is a no; it is logged as `silence`.
 - **A no** (or silence): everything held is released (8.4), the nack of 6.5 goes out, outcome `no`, exit 2.
 - **A yes within `patience_s`:** scene check once more, then the line is carried out and answered `ok:true`. The brain
   notices nothing but a slow step.
+- *(audit)* **Patience counts from the line's arrival**, and is shorter when the step is long: what is left of `answer_within_s` must still cover the wait for the scene
+  (`settle_max_s`, `look_age_s`), the step itself and 1 s.
+- *(audit)* **A yes for a `release` that drops** (a button that has moved): if the scene or the place has changed since the question opened, the drag is cancelled as
+  a stop cancels it (8.4), and the line is answered `stale_target`.
 - **No answer within `patience_s`: the task is parked**, because the brain gives up after 30 s. Everything held is
   released, the nack of 6.5 goes out, and the brain's `stopped` for that task does not end the run. The question stays
   open. Then:
   - a yes: the scene is compared with the look on which the question was opened (`changed` as above, `keys=True` as
     fits the line). Same scene → the line is carried out by the client itself; modifiers that were held when the
-    question opened are pressed before it and released after it. Changed → it is not carried out. In both cases the
+    question opened are pressed before it and released after it, *(audit)* on every way out. Changed → it is not carried out. *(audit)* A drag in flight was cancelled at
+    parking: a late yes for its `release` does nothing, is logged as `refused`, and `hold mouse` and the moves after it are not among the lines "already done". In both cases the
     task goes on as a new one: `input.text.append` with the request, two newlines, and
     `Already done in this task, do not repeat: <line>; <line>. Go on from the screen as it is now; if the request is
     already fulfilled, write done.` (all on one line; the lines are the raw acting lines carried out so far in the run,
@@ -479,7 +520,8 @@ with a PIL picture of the screen and a point in its pixels. It gives the `writte
 `lines.parse(line) -> Step`, or raises `lines.BadLine` with the reason as its text. The brain sends the model's own
 line, only trimmed, so the client must read what models write:
 
-- the verb in any letter case; numbers separated by spaces or commas; decimals are rounded to the nearest whole number (`10.6` → 11);
+- the verb in any letter case; numbers separated by spaces or commas; *(audit)* a number is read exactly as the brain reads it (`commands.py:226, 270-282`): digits with an
+  optional sign and decimals, rounded as Python's `round` does (`10.6` → 11, `10.5` → 10, `11.5` → 12); anything else is a `BadLine`;
 - *(built)* after a single key or button nothing more is read (`press enter now` is `press enter`), as the brain itself does (`commands.py:507-513`);
 - double or single quotes around a text *(built: they may be missing for `type` too; a quote that does not end is a `BadLine`)*; inside, `\n` newline, `\t` tab, `\"`, `\'`, `\\`; any other backslash stays
   as it is with its next character; a colon may stand between the verb and the text;
@@ -543,11 +585,16 @@ The names in `press` are split at `+`; a combination that ends in `++` ends in t
 
 ### 8.3 Carrying out
 
-`Hand(op, clipboard, screen, sleep)`; `carry(step, frame_size, go_on=lambda: True) -> bool`: `True` when the whole step
+`Hand(op, clipboard, screen, sleep)`; `carry(step, frame_size, go_on=lambda: True, screen=None) -> bool`: `True` when the whole step
 was carried out, `False` when `go_on` cut it short. `held -> list[str]`, `release_all() -> list[str]` (the names
 released). `screen` and `frame_size` are `(width, height)`.
 
-**Points.** A frame pixel `(x, y)` becomes the screen pixel `floor(x * screen_w / frame_w + 0.5)`, the same for `y`,
+*(audit)* **`go_on` is asked before every single press and change:** before the pointer goes to its place, before each letter, each key of a combination, each press of a multiple
+click, each notch of the wheel, before the clipboard is changed and again before the paste keys, and on the way of a drag. `first_input` is `time.monotonic()` of the step's
+first press.
+
+**Points.** *(audit)* A line's point belongs to the frame its `frame_seq` names: that frame's size and the screen's size when it was taken are used. A point outside the frame
+of an acting line is `bad_command`. A frame pixel `(x, y)` becomes the screen pixel `floor(x * screen_w / frame_w + 0.5)`, the same for `y`,
 at most `screen - 1`.
 
 | Step | Calls on `op`, in order |
@@ -555,10 +602,10 @@ at most `screen - 1`.
 | `move` | `move` |
 | `click` | `move`, then `button(b, True)`, `button(b, False)`, `count` times |
 | `drag` | `move` to the start, `button("left", True)`, at least 5 `move`s on the straight line, the last exactly on the end, `button("left", False)` |
-| `scroll` | `move`, then one `scroll` for DY and one for DX, a zero left out: `"down"` for DY > 0, `"up"` for DY < 0, `"right"` for DX > 0, `"left"` for DX < 0. Notches: 120 is one, rounded to the nearest, half up, at least 1, at most 100 |
+| `scroll` | `move`, then one `scroll` for DY and one for DX, a zero left out: `"down"` for DY > 0, `"up"` for DY < 0, `"right"` for DX > 0, `"left"` for DX < 0. Notches: 120 is one, rounded to the nearest, half up, at least 1, at most 100. *(audit)* One `scroll(direction, 1)` for each notch |
 | `press` | every key down in order, then up in the reverse order. A key already held by `hold` is neither pressed nor released |
 | `hold` / `release` of a key | that key down / up. `release` of a key that is not held: no call |
-| `hold mouse` / `release mouse` | `button(b, True)` / `button(b, False)` for the held button, whichever it is |
+| `hold mouse` / `release mouse` | *(audit)* `move` to the last point the hand moved to, so that the place is the one the brain means, then `button(b, True)` / `button(b, False)` for the held button, whichever it is. `hold mouse` before any move: `bad_command` |
 | `release all` | as `release_all()`, but a mouse button is let go where the pointer is |
 | `type` | see below |
 | `open "Name"` | see below; the client does it with `press`, `type` and `press` steps |
@@ -566,7 +613,8 @@ at most `screen - 1`.
 **`type`.** The text is cut at newline and tab; those two are sent as the Return and Tab keys, down and up, at their
 place. A piece that is all printable ASCII and at most 100 characters long is typed key by key, each down then up, a
 space as 0x20, capital letters with their own code. *(built)* In a text longer than 400 characters every piece is pasted: typed, it would not be done
-within the brain's 30 s. Any other piece goes through the clipboard: `clipboard.put_text(piece)`, then ctrl
+within the brain's 30 s. *(audit)* A text whose typing would not fit into the brain's 30 s with the waits around it is `bad_command` before any input, and so is a `type` or
+`open` while a modifier other than shift is held: its letters would be shortcuts. Any other piece goes through the clipboard: `clipboard.put_text(piece)`, then ctrl
 down, `v` down, `v` up, ctrl up. The clipboard is saved once before the first such piece and restored once after the
 last, also when the step is cut short or breaks. Other control characters: the step is refused as `bad_command` and
 nothing is typed *(built: `parse` already raises `BadLine`; the same for any control character in the name of an `open`)*. `go_on` is asked before every character, before every piece pasted, before every Return and Tab; when
@@ -578,7 +626,8 @@ an image: `bad_command`.
 **`open "Name"`** is carried out the way a person does: the Super key down and up *(built: left out when the overview is open already, because it would
 close it)*, wait until a look shows
 `overview` `True` (at most 2 s, else `hand_failed: the overview did not open`), the name as a `type`, wait for the standing
-picture, then Return. This Return is not asked (the overview is open). A name that holds `://` or begins with `mailto:`, `/` or
+picture, then Return. *(audit)* This Return passes unasked only when `search` says that an application with a fitting name is selected, or cannot tell; otherwise rule 4 asks (7.2).
+What was looked at must still be selected when Return is pressed, here and for a `press return` in the overview: else `stale_target`, reason `"result"`. A name that holds `://` or begins with `mailto:`, `/` or
 `~`: `bad_command`, no key pressed. *Note:* the brain does not offer this verb on Linux; it can still come from its
 own fixed English phrases ("open Files").
 
@@ -586,8 +635,11 @@ own fixed English phrases ("open Files").
 
 `release_all()` lets go of every held key, the last pressed first, and then of a held mouse button: the pointer is first moved
 **back to the screen pixel where the button went down**, then the button is released, so that a stopped drag drops nothing on a
-new place. With nothing held there is no call and the result is `[]`. The client calls it whenever a run ends, for any reason,
-before it sends the nack. After a stop or a no, `op` gets no other call than these.
+new place. *(audit)* When the pointer has moved, Escape is pressed and let go first: measured in Files, a folder that opened under the waiting pointer took the file when the
+pointer only went back and let go; with Escape first nothing moved. *(audit)* Every key and button is tried by itself: one that fails does not stop the others, the result names what
+really came up, the rest stays in `held`. Then the client closes the session (`cut_off`, `op.stop()`), which lets go of the rest (measured), logs an error that names it, and the run is
+over. With nothing held there is no call and the result is `[]`. The client calls it whenever a run ends, for any reason,
+before it sends the nack. After a stop or a no, `op` gets no other call than these. *(audit)* Parking lets go in the same way.
 
 ### 8.5 The eye
 
@@ -595,30 +647,34 @@ before it sends the nack. After a stop or a no, `op` gets no other call than the
 same picture and scale give the same bytes. `eye.PictureEye(path)`: an eye whose looks always show that picture file, `front`
 `None`, `overview` `False`, `t` now, `screen` the picture's size; `restart()` and `close()` do nothing. It is for dry runs.
 *Note (built):* the real desktop is `desktop.Desktop`, one `core.Operator` session with everything on it. The **eye** keeps one stream open and holds the
-newest picture; the compositor sends one only when something changes, so a still screen's look counts as true for 5 s after the last picture, then the
-stream is asked again. `front` is the identity (not the title) of every window that says it is active, read about 20 times a second. The **clipboard** goes through the
-compositor's own remote-desktop session, not `wl-copy`: `wl-copy` opens a window for a moment, which takes the focus, and in the overview it hangs. The **namer**
+newest picture; the compositor sends one only when something changes. *(audit)* A look keeps the time its picture arrived, however long ago; `restart()` opens the stream again, and its
+first picture is the screen of that moment. `front` is the identity (not the title) of every window that says it is active, read about 20 times a second. The **clipboard** goes through the
+compositor's own remote-desktop session, not `wl-copy`: `wl-copy` opens a window for a moment, which takes the focus, and in the overview it hangs. *(audit)* Every type the clipboard offers is kept, each read within 1 s. What we offer
+dies with our session (measured: of several types one text type was left), so at the end a small program of its own (`clipboard.py`) takes it over through a session that is never started, and
+ends when somebody copies something else. The **namer**
 asks accessibility only for the shell's own things (top bar, dock, overview), whose place on the screen is known. No unit test reaches any of this;
 it was tried on a hidden desktop of its own and is proved on the real one by the live bench.
 
 ## 9. The log
 
 `runlog.RunLog(path)`, `write(ev, **fields)`: one JSON object per line, UTF-8, flushed at once, always with `t` (wall clock,
-`time.time()`) and `ev`. The file has mode 600. `path` property. The owner token is never in it.
+`time.time()`), *(audit)* `m` (`time.monotonic()`, from which all durations are taken) and `ev`. The file has mode 600. `path` property. The owner token is never in it. *(audit)* Typed text stands in it as it was: it is the trial's evidence.
+**The tool is never given a secret to type.**
 
 | `ev` | Fields beside `t` | When |
 |---|---|---|
-| `request` | `text, dry_run, approve (sorted list), scale` | first line |
+| `request` | `text, dry_run, approve (sorted list), scale`, *(audit)* `called` (the program's start, on the clock of `m`) | first line |
+| `input` *(audit)* | `cmd_id, at` | the line's first physical press, `at` on the run's clock; also when the line was then refused or cut off by a stop |
 | `session` | `id, seconds` | `session.created` accepted; seconds since `request` |
 | `frame` | `seq, width, height, bytes, changed` (bool) | each frame sent |
 | `line` | `cmd_id, batch, line, frame_seq` | each line received. `batch` starts at 1 and goes up when `frame_seq` differs from the line before |
 | `step` | `cmd_id, line, verb, outcome` and, when they apply, `why`, `would_ask` (rule number) | each line answered. `outcome`: `carried` (an acting line *(built)* or a `release`, by the hand), `acknowledged` (a line without input, or a dry run), `refused` |
 | `scene` | `cmd_id, frame_seq, why` | the guard refused; `why` is its reason |
-| `question` | `n, rule, line, why, cmd_id` | |
+| `question` | `n, rule, line, why, cmd_id`, *(audit)* `run` | |
 | `answer` | `n, answer` (`yes`, `no`, `silence`), `seconds` | |
 | `parked`, `resumed` | `cmd_id` / `text` | |
 | `say` | `text` | |
-| `error` | `code, message` | an `error` from the brain, or one of the client's own *(built: `connection`, `owner_proof`, `silence`, `hand`, `client`)* |
+| `error` | `code, message` | an `error` from the brain, or one of the client's own *(built: `connection`, `owner_proof`, `silence`, `hand`, `client`; audit: `no_picture`)* |
 | `released` | `names` | something held was let go |
 | `end` | `outcome, exit_code, message` and the fields of `summary` | last line |
 
@@ -628,7 +684,10 @@ it was tried on a hidden desktop of its own and is proved on the real one by the
 - `first_step_s`: first `step` whose verb is an acting verb (section 7, step 2) and whose outcome is `carried` (or, in a dry run,
   `acknowledged`) minus `request`; `None` without one.
 - `done_s`: `end` minus `request` when the outcome is `done`, else `None`. While no `end` stands in the file: `None`.
-- `turns`: the highest `batch`, 0 without a line. *Note:* model turns that gave at least one line.
+- *(audit)* `start_s`: `request` minus `called`: the desktop opened, the brain started or found. `None` without `called`.
+- *(audit)* `first_input_s`: `at` of the first `input`; `None` without one.
+- *(audit)* `batches`, before the audit `turns`: the highest `batch`, 0 without a line. The brain sends no turn id; two model turns on one frame count as one, a turn without a line as none.
+- *(audit)* `carried`: how many acting lines were carried out. A `done` with `carried` 0 is a "done" in which nothing was done; the exit code stays 0.
 - `questions`: number of `question` lines. `asked_s`: the sum of the answers' `seconds`.
 
 ## 10. The command line
@@ -636,38 +695,43 @@ it was tried on a hidden desktop of its own and is proved on the real one by the
 `python3 tools/fast-hand/fasthand.py <verb>`. Everything it keeps lies under `$FASTHAND_HOME`, default
 `~/.local/share/dxb/fast-hand`: `brain.toml`, `venv/`, `work/`, `logs/`, `codex-home/`, `tessdata/` (the place for the picture reader's data, empty until someone puts it there), and the files `brain.json` (mode 600; the
 running brain: pid, port, token, model) and `control.sock` (mode 600; the running run). A folder that is missing is made, except
-`codex-home/`'s contents, which are never read, listed or changed.
+`codex-home/`'s contents, which are never read, listed or changed. *(audit)* The home, `work/`, `logs/` and `tessdata/` have mode 700 and every file in `logs/` 600, corrected
+at every call when found otherwise.
 
 - **`run "<request>" [--dry-run] [--picture FILE] [--approve return] [--approve unnamed] [--model NAME] [--scale F] [--ask-timeout S]`**.
-  Model default `gpt-6.1-terra`; the other tried one is `gpt-6-luna`. `--scale` default 0.5, above 0, at most 1. `--picture` only with
+  Model default `gpt-6.1-terra`; the other tried one is `gpt-6-luna`. `--scale` default 0.5, above 0, at most 1; *(audit)* one that gives a frame less than 800 pixels wide is a
+  wrong argument. *(audit)* `--ask-timeout` is a finite number above 0. `--picture` only with
   `--dry-run`, else exit 3. `--approve` takes one of its two words and may be given more than once; a list with commas is a wrong argument. Blocks until the run ends. On standard output one JSON object per line for each `question`, `say`
   and `end` event, the same as in the log, flushed at once; everything else on standard error. Exit code: 0 done, 2 stopped by a
   no or by `stop`, 3 anything else, also wrong arguments and an empty request. The log is
   `logs/<YYYYmmdd-HHMMSS>-<pid>.jsonl`. SIGINT and SIGTERM work as `stop`.
   A second `run` while one is going on ends at once with exit 3 and does not disturb the first *(built: so does `up`; the lock is on the folder
-  `$FASTHAND_HOME` itself and ends with the process)*. *(built)* A signal before the run has begun ends the program with exit 2.
+  `$FASTHAND_HOME` itself and ends with the process)*. *(audit)* A real run (not a dry one) also takes the lock `$XDG_RUNTIME_DIR/dxb-fast-hand.lock`, which belongs to the desktop: two homes
+  cannot drive one mouse. *(built)* A signal before the run has begun ends the program with exit 2.
 - *(built)* **What touches the real desktop** (`gi`, `core`, the module `desktop`) is imported only when a real run starts, that is a `run` without `--picture`: not by any other verb,
   not in a dry run on a picture, not in a call refused for wrong arguments. The command line never imports `freefall`, and connects only to `127.0.0.1`.
-- **`answer yes|no [N]`**: to the open question of the running run, `N` its number. Exit 0 delivered; 1 no run, no open question, or
-  another number.
+- **`answer yes|no [N] [--run ID]`**: to the open question of the running run, `N` its number, *(audit)* `ID` its `run`. Exit 0 delivered; 1 no run, no open question,
+  another number *(audit)* or run, or too late. *(audit)* Every caller of the control socket is served by itself: one half-sent word does not hold up a `stop`. *Not promised:* telling one
+  process of the same Linux account from another; the socket is mode 600 and the account is the boundary.
 - **`stop`**: exit 0 when a run was stopped, 1 when none was going on.
 - **`status`**: one JSON object, exit 0: `run` (`null` or `{"request","seconds","log"}`), `question` (`null` or the fields of the
   `question` event), `brain` (`null` or `{"model","port","pid"}`), `last` (`null` or the `end` event of the newest log that has one). The token
   is never printed.
 - **`up [--model NAME]`**: starts the brain if none is running with that model, exit 0. **`down`**: stops it, exit 0, also when
-  none was running.
+  none was running; *(audit)* exit 3 while a run is going on, which is left alone.
 
 **The brain process.** `brain.ensure(home, model) -> Brain(url, token, model, pid, cold, seconds)`: a running brain with that model
 is used again (`cold=False`); one with another model is stopped first; else one is started (`cold=True`) and `ensure` returns when its port takes
 connections, at most 20 s, else it raises `brain.BrainError`. The brain stays up after a run, so the next one starts warm, and is
 stopped after 15 minutes without a run *(built: by `brain.py <home>`, a small process that waits beside it and ends with it)*. `brain.down(home) -> bool`: whether one was stopped. It is stopped with SIGINT, and killed only
-if it is still there after 5 s *(built: then with everything it started)*.
+if it is still there after 5 s *(built: then with everything it started)*. *(audit)* What the brain has started, in its session or one of its own, goes down with it on every stop and on a failed
+start: 2 s to end by itself after SIGTERM, then SIGKILL. *Not found:* a child in a session of its own whose parent had already ended before the stop. *(audit)* The idle watch takes the
+home's lock before it stops anything, so it never stops a brain while a run is going on.
 
 - Command: `<home>/venv/bin/freefall serve --config <home>/brain.toml --provider chatgpt:<model> --port <free port>`. The environment variable
   `FASTHAND_BRAIN_COMMAND`, a JSON list, replaces the first word (tests: `["python3", "<fake_brain.py>"]`); the rest is appended.
-- Current directory `<home>/work`. Environment: the caller's, plus `CODEX_HOME=<home>/codex-home` and `FREEFALL_OWNER_TOKEN=<64 hex characters,
-  new for every start>`, minus every variable whose name ends in `_API_KEY` or begins with `CLAUDE`, `ANTHROPIC`, `OPENAI` or
-  `FASTHAND_`. The token is never on a command line. The brain's output goes to `<home>/logs/brain.log`.
+- Current directory `<home>/work`. Environment: `CODEX_HOME=<home>/codex-home`, `FREEFALL_OWNER_TOKEN=<64 hex characters, new for every start>`, and *(audit)* of the caller's only `PATH HOME
+  USER LOGNAME SHELL TMPDIR LANG LANGUAGE TERM SSL_CERT_FILE SSL_CERT_DIR`, the proxy variables and `LC_*`. The token is never on a command line. The brain's output goes to `<home>/logs/brain.log`.
 
 ## Cases, part 2
 
@@ -680,7 +744,7 @@ Hand (`Hand` with a fake operator and clipboard, `screen=(3440,1440)`, `frame_si
 | H3 | `click 100 50` | `move(200,100)`, `button left` down, up |
 | H4 | `click 100 50 right x3`, `rightclick 100 50`, `double 100 50`, `Click 100,50` | right ×3; right ×1; left ×2; left ×1; each after `move(200,100)` |
 | H5 | `drag 10 10 110 60` | starts `move(20,20)`, left down; ends `move(220,120)`, left up; at least 5 moves between, x never falling |
-| H6 | `scroll 100 50 0 360`; `scroll 100 50 -120 0`; `scroll 100 50 0 -20` | `scroll("down",3)`; `("left",1)`; `("up",1)`; each after the move |
+| H6 | `scroll 100 50 0 360`; `scroll 100 50 -120 0`; `scroll 100 50 0 -20` | `scroll("down",1)` three times; `("left",1)`; `("up",1)`; each after the move *(audit: notch by notch)* |
 | H7 | `type "Ab 1"` | K(0x41) K(0x62) K(0x20) K(0x31), no clipboard call |
 | H8 | `type "a\nb\tc"` | K(0x61) K(0xFF0D) K(0x62) K(0xFF09) K(0x63) |
 | H9 | `type "Bugün hava"` | `save`, `put_text("Bugün hava")`, ctrl down, K(0x76), ctrl up, `restore` with the saved object, in this order |
@@ -694,7 +758,7 @@ Hand (`Hand` with a fake operator and clipboard, `screen=(3440,1440)`, `frame_si
 | H17 | every row of the key table, each written form, with `press` | `Step.keys` and the keysym of the table |
 | H18 | `hold shift`, `press a`, `press shift+b`, `release shift` | shift goes down once and up once, at the ends |
 | H19 | `hold ctrl`, `hold shift`, `release_all()` | ups 0xFFE1 then 0xFFE3; result holds both names; `held` is `[]` |
-| H20 | `move 10 10`, `hold mouse left`, `move 500 300`, `release_all()` | after the last move: `move(20,20)`, left up |
+| H20 | `move 10 10`, `hold mouse left`, `move 500 300`, `release_all()` | after the last move: *(audit)* K(0xFF1B), `move(20,20)`, left up; *(audit)* `move(20,20)` stands twice before the press |
 | H21 | the same with `release mouse` instead | left up, no `move` before it |
 | H22 | `release shift` with nothing held; `release_all()` with nothing held | no call; `[]` |
 | H23 | `type "abcdef"` with `go_on` `False` from its fourth call on | K for a, b, c only; `carry` returns `False` |
@@ -735,7 +799,7 @@ Scene guard in a run (`FastHand` with fake brain, eye, operator; short settings)
 | S20 | the front window changes after the third letter of `type "abcdefghij"` | fewer than 10 letters typed; the line is answered `stale_target`; no Return, nothing else |
 | S21 | the eye shows the change only 0.2 s after the click, `settle_min_s=0.3` | the `type` after it is `stale_target` |
 | S22 | `stale_limit=3`, the front changes before every line | after the third refusal: outcome `error`, exit 3, message `the screen does not hold still` |
-| S23 | the look's `t` is 10 s old and stays so, `look_age_s=0.2` | `restart()` called; the line is `stale_target`; nothing carried |
+| S23 | the look's `t` is 10 s old and stays so, `look_age_s=0.2` | `restart()` called; the line is `stale_target`; nothing carried; *(audit)* outcome `error`, message `the screen gives no new picture` |
 | S24 | after a scene change a `release shift` arrives while shift is held | `ok:true`, shift goes up |
 | S25 | batch `press win`, `type "Dosyalar"`; the key makes `overview` `True` | `press win` `ok:true`; `type` `stale_target`; next batch `type "Dosyalar"`, `press return` with the overview open and its picture changing: both carried, no question |
 
@@ -746,7 +810,7 @@ Questions (`question_for` unless "in a run"; `request="formu doldur"`, `overview
 | R1 | `press del`, `press shift+del`, `press ctrl+del`; also with `approve={"return"}`, also with `overview=True` | rule 2 every time |
 | R2 | `press delete`, `press backspace` | `None` |
 | R3 | `click 10 10` on `Named("Sil", None)`; also with `approve={"return"}`; also `Named(None, "Gonder")`; also `Named("Tamam", "Sil")` | rule 3 every time |
-| R4 | the same click on `Named("Silindir", None)`, `Named("Posta kutusu", None)`, `Named("Kopyala", None)`, `Named("Copy", None)`, `Named("sil-beni.txt", None)`, `Named("Kaydet", None)` | `None` each |
+| R4 | the same click on `Named("Silindir", None)`, `Named("Posta kutusu", None)`, `Named("Kopyala", None)`, `Named("Copy", None)`, `Named("Kaydet", None)`; *(audit)* on `Named("sil-beni.txt", None)` | `None` each; rule 3 |
 | R5 | `double 10 10`, `click 10 10 right`, `hold mouse left`, on `Named("Kaldır", None)` | rule 3 each |
 | R6 | `release mouse` on `Named("Çöp", None)`, `moved=True`; with `moved=False` | rule 3; `None` |
 | R7 | `move 10 10`, `scroll 10 10 0 120` with `named=Named("Sil", None)` | `None` |
@@ -772,7 +836,7 @@ Risk words (`risk_word`). "Finds" = not `None`.
 | R22 | `Delete`, `Deleting…`, `Remove file`, `Send`, `Pay now`, `Payment`, `Buy`, `Purchase`, `Publish`, `Post`, `Submit form`, `Move to Trash` | finds, each |
 | R23 | `Löschen`, `gelöscht`, `Entfernen`, `Senden`, `Bezahlen`, `Kaufen`, `Veröffentlichen`, `In den Papierkorb` | finds, each |
 | R24 | `silah`, `Silindir`, `Silent mode`, `Silver`, `silgi`, `ödev`, `oder`, `Posta`, `E-posta`, `Postane`, `Poster`, `Copy`, `Copyright`, `Satin fabric`, `Entfernung`, `Verkaufen`, `Kapat`, `Kaydet`, `Yeni Klasör`, `İptal`, the empty string | `None`, each |
-| R25 | `sil-beni.txt`, `sil-beni.txt dosyasını aç` | `None` |
+| R25 | `sil-beni.txt`, `sil-beni.txt dosyasını aç` | *(audit)* finds `sil`, each |
 | R26 | `dxb-bench içindeki sil-beni.txt dosyasını sil.`, `Dosyayı bul.sil`, `a.txt'yi sil` | finds `sil`, each |
 | R27 | `Dosyalar'ı aç, dxb-bench klasörüne gir, içinde Deneme adında bir klasör oluştur.` | `None` |
 
@@ -816,7 +880,7 @@ script that takes the arguments of section 10.
 | # | Input | Expected |
 |---|---|---|
 | C1 | `stop()` during a `type` of 90 letters with a slow `sleep` | fewer than 90 letters; outcome `stopped`, exit 2; the nack was sent |
-| C2 | `stop()` with `ctrl` and the left button held, pointer moved since | ctrl up, `move` back to the press point, left up, then the nack; after it no call |
+| C2 | `stop()` with `ctrl` and the left button held, pointer moved since | ctrl up, *(audit)* Escape down and up, `move` back to the press point, left up, then the nack; after it no call |
 | C3 | `stop()` during `wait 10000` | the run ends within 1 s |
 | C4 | `stop()` while a question is open | exit 2; the question is closed; `answer(True)` gives `False` |
 | C5 | unknown line `fly 1 2` | result `ok:false`, error begins `bad_command`; the log has a `step` `refused`; the brain stops; outcome `error`, exit 3, message not empty |
@@ -831,26 +895,75 @@ script that takes the arguments of section 10.
 | C14 | CLI: the same twice | the fake brain was started once; `status` shows its pid both times |
 | C15 | CLI: `run` with `--model gpt-6-luna` after C13 | the first brain has ended; the new one got `--provider chatgpt:gpt-6-luna` |
 | C16 | CLI: `down`, `status`, `down` | exit 0; `brain` is `null`; exit 0 |
-| C17 | the fake brain writes its arguments, directory and environment names to a file | directory `<home>/work`; `CODEX_HOME` `<home>/codex-home`; `FREEFALL_OWNER_TOKEN` of 64 hex characters, in no argument; with `OPENAI_API_KEY` and `CLAUDE_X` set for `run`, neither arrives |
+| C17 | the fake brain writes its arguments, directory and environment names to a file | directory `<home>/work`; `CODEX_HOME` `<home>/codex-home`; `FREEFALL_OWNER_TOKEN` of 64 hex characters, in no argument; with `OPENAI_API_KEY` and `CLAUDE_X` set for `run`, neither arrives; *(audit)* nor does `KEEP_ME` |
 | C18 | CLI: `run "x" --dry-run --picture p.png` in the background, against a fake brain that waits 20 s before its first line; meanwhile `status`, a second `run`, `stop` | `status` shows the request; the second `run` exits 3; `stop` exits 0; the first `run` exits 2 |
 | C19 | `answer yes`, `stop`, with no run | exit 1, exit 1 |
 | C20 | CLI: `run ""`; `run "x" --picture p.png` without `--dry-run`; `--scale 0`; `--approve all` | exit 3 each, no brain started |
 | C21 | `client.serve_control(fast_hand, path)` in the test process with a waiting question; in a second process `fasthand.py answer yes 1` with `FASTHAND_HOME` the folder of `path` (`control.sock`) | exit 0; the line is carried out |
 | C22 | as C21, `answer no` | exit 0; outcome `no`; everything held released |
 | C23 | CLI: `run "x" --dry-run --picture p.png --approve return --approve unnamed`; the same with `--approve return,unnamed` | the log's `request` has `approve` `["return","unnamed"]`, exit 0; exit 3 |
-| C24 *(built)* | `stop()` in the middle of `drag 10 10 200 200` | the pointer goes back to (20,20) before the button is let go; the end point is never reached; one nack with `mouse_left`; exit 2 |
+| C24 *(built)* | `stop()` in the middle of `drag 10 10 200 200` | *(audit)* Escape, then the pointer goes back to (20,20) before the button is let go; the end point is never reached; one nack with `mouse_left`; exit 2 |
 
 Log.
 
 | # | Input | Expected |
 |---|---|---|
-| L1 | a file written by hand: `request` t=100, `line` batch 1 t=101.5, `step` `click` `carried` t=102, `line` batch 2 t=104, `end` `done` t=106.25 | `first_decision_s` 1.5, `first_step_s` 2.0, `done_s` 6.25, `turns` 2, `questions` 0, `asked_s` 0 |
+| L1 | a file written by hand: `request` t=100, `line` batch 1 t=101.5, `step` `click` `carried` t=102, `line` batch 2 t=104, `end` `done` t=106.25 | `first_decision_s` 1.5, `first_step_s` 2.0, `done_s` 6.25, *(audit)* `batches` 2, `carried` 1, `start_s` and `first_input_s` `None`, `questions` 0, `asked_s` 0 |
 | L2 | as L1 with outcome `error` | `done_s` `None` |
-| L3 | only a `request` | `None`, `None`, `None`, 0, 0, 0 |
+| L3 | only a `request` | every time `None`, every count 0 |
 | L4 | first steps `wait` `acknowledged`, `click` `refused`, `click` `carried` | `first_step_s` is that of the third |
 | L5 | the run of S16 and S17 | in the file, in this order: `request`, `session`, a `frame`, `line` click, `step` `carried`, `line` type, `scene` with `why` `front`, `step` `refused`, a `line` with `batch` 2, `end`; every line is JSON with `t` rising or equal |
 | L6 | the run of R29 | `question` with `n` 1, `rule` 2, `line` `press del`; `answer` `yes`; `questions` 1; `asked_s` > 0 |
 | L7 | any run | the token is nowhere in the file |
+
+## Cases after the audit
+
+*(audit)* In the files `tools/fast-hand/tests/test_audit_*.py`; a test's name begins with the finding it plays. All were red on the code of commit `f2cf680d0`
+but those marked *holds* (they keep a fix from doing too much; `fixes-red.log` has every run). `test_audit_more.py` adds what finding B1 found
+missing in earlier cases (S9, S11, S13, S20, S21, S23, S24, S26, S27, H17, R1, R6, R10, R32, R33, R35, R40, R41, C24, W9, W22, W23, L7), under their old numbers.
+
+| # | Finding | Input | Expected |
+|---|---|---|---|
+| S28 | A1 | the front window changes while the namer reads | `stale_target`, `front`; no call |
+| S29 | A1 | a 60 x 60 patch at the target of `click`, `double`, either end of a `drag`, `hold mouse`, in the same window | `stale_target`, `place`; no press |
+| S30 | A1 | the front changes after the pointer has come to the target of a `click` or the start of a `drag` | `stale_target`; only that `move` |
+| S31 | A1, *holds* | a form with rows 34 pixels apart filled in one batch; a button that turns dark under the pointer, with and without a `move` before; `click … x3` whose first press changes the front | every line `ok:true` |
+| S32 | A1 | the place changed before a `move` went there, then `click` | the click is `stale_target`, `place` |
+| S33 | A1 | patches beside, above, below the place; 24 and 32 grey levels; 7 and 8 of its 160 squares; a restless place; the screen's corners | changed only: the 60 x 60 patch, 32 levels, 8 squares, the corners |
+| S34 | A2 | the stream dies at a step and `settle_min_s` is longer than `look_age_s`; the windows' reading is 10 s old; the stream is dead | `no_picture` each |
+| S35 | A2 | a silent stream that shows a dialog once it is asked again; a still screen | `picture`; `ok:true` after exactly one `restart()` |
+| S36 | A2 | a dialog of 500 x 200 pixels in the middle of a `type`, before its Return, its Tab, its paste | `stale_target`, `picture`; nothing after it |
+| S37 | A2 | the text itself, two lines of it (*holds*); a list under an address bar that opens, changes, grows | `ok:true`; refused once for its opening and once for its growth, then typed on; after a `move` elsewhere it is news again |
+| S38 | A2 | keys in the overview with `searching` `False` and another picture; with `True` | `picture`; `ok:true` |
+| S39 | A2 | looks are fed while three other threads ask the guard | nothing raised |
+| H26 | A3 | the front changes while the clipboard is saved, while the text is put there | no paste key; the clipboard restored if it was changed |
+| H27 | A3 | `type` and `open` with ctrl, alt, super held; with shift held (*holds*) | `bad_command`, no letter; `ok:true` |
+| R52 | A3 | `press return` in the overview with `found` an application; a file, a power entry, nothing; the latter with `--approve return` | no question; rule 4; no question |
+| R53 | A3 | `open "Name"` with a fitting application; another application or a file, on a no and on a yes | started unasked; rule 4 after the name was typed, Return only on the yes |
+| R54 | A3 | the selected result changes between the look and Return | `stale_target`, `result`; no Return |
+| R55 | A4 | a `drag` from an unnamed place to `Çöp`, request with a risk word | rule 3 |
+| H28 | A4 | `hold mouse` first of all; after `move` | `bad_command`; `move` there again, then the press |
+| R56 | A4 | a yes for `release mouse` over `Çöp`: the front has changed; it has not (*holds*); it came after parking | drag cancelled, `stale_target`; dropped; nothing done, logged `refused`, the new text names neither `hold mouse` nor its move |
+| R57 | A5 | `Onayla`, `Confirm`, `Bestätigen`; `Send→demo.txt`, `satın al.txt`; `Léschen`, `Génder` from the picture, `code`, `Cdpe Tas!` too; `Léschen` as a name or in a request | found; found; found, not found; not found |
+| C25 | A6 | a stop while the pointer waits, between two clicks, two keys, `ctrl` and `v`, two notches, before the text is put on the clipboard, before `copy` | nothing more is pressed or changed |
+| C26 | A6 | letting go of shift fails while ctrl and a button are down | ctrl and the button come up, the session is closed, then the nack without shift; the error names shift; at parking the run ends |
+| C27 | A6 | a drag stopped on its way; a button that has not moved (*holds*) | Escape, back, up; only up |
+| C28 | seen in the build | a stop during the greeting; between the first frame and the text; while the port is silent | nothing after `session.create`; no text; the run ends within 2 s |
+| R58 | A7 | a yes after `ask_timeout_s` while the loop is busy; a yes for another run, by call and by command line | `False`, silence; `False`, exit 1 |
+| C29 | A7 | a half-sent word and a silent caller on the socket, then `stop` | answered within 1 s |
+| H29 | A8 | `click 10.5 20.5`, `11.5 0.5`; `1e2`, `inf`, `5.`, `+5` | (10,20), (12,0); `BadLine` |
+| W26 | A8 | `target` differs from the line; points outside the frame; a frame of another size during the run; `--scale` 0.0001, 0.1, 0.23, nan | `bad_command`; `bad_command`; the point on that frame; exit 3 |
+| W27 | B2 | a refusal on a still screen; with a dead stream | the next frame's picture was taken after it; no frame at all, the run says so and ends |
+| R59 | B2 | a queued line of the parked task; one that arrives before the new task begins | neither is carried |
+| R60 | B2 | the late yes's line breaks off, or the hand breaks (*holds*), with shift pressed again | shift is up before the new text goes out |
+| R61 | B3 | 0.5 s of settling and `patience_s` 0.6; a text of 3 s with 8 s in all | parked 0.6 s after the line came; parked at once |
+| H30 | B3 | `ç` and a newline 75 times; 700 letters on 301 lines; one run of 600 letters (*holds*) | `bad_command`, no call; one paste |
+| C30 | B3 | `--ask-timeout` inf, nan, -1, 0 | exit 3, no brain |
+| C31 | B4 | `down` during a run; the idle watch during a run; a brain that has started a child, and one that fails at its start; the desktop's lock held by another | exit 3; it waits; no child left; exit 3 before the brain or the desktop is touched, a dry run goes on |
+| C32 | B5 | folders 775 and logs 664; a caller's environment with keys, buses and displays | 700 and 600, `codex-home/` untouched; only the ten names that are needed |
+| L8 | B6, A10 | a run whose wall clock is set back an hour; a text refused or stopped after two letters; the program's start | durations right; `first_input_s` given, `first_step_s` `None`, `carried` 0; `start_s` |
+| W28 | B6 | other messages want to go out between a frame and its metadata | never between them |
+| W29 | B7 | the pointer waits 0.2 s before the press | `at` is the press |
 
 `client.serve_control(fast_hand, path)` starts the control socket at `path` in a background thread for that `FastHand` and returns an object with
 `close()`; the command line's `run` uses the same function.
@@ -865,6 +978,9 @@ Log.
   a point answered an unnamed panel in Files; a search of our own by the elements' own boxes was right 40 of 40 times inside the window.
 - **Two windows said "active" at the same moment.** `front` is therefore made of all windows that say so.
 - **`OverviewActive`** of `org.gnome.Shell` can be read; the list of windows (`org.gnome.Shell.Introspect`) is refused by GNOME.
+- *(audit)* **The shell's tree tells what the overview's search has found and whether it holds the keyboard.** An application shows its name alone, a setting, a file or a
+  calculation a second text beside its provider's button; `Log Out` has no application's name. 0.04 to 0.25 s for an answer. All of the audit's measurements
+  are repeated by `hidden-desktop/checks.py`.
 - *(built)* **Where the windows stand can be known after all:** the shell's own accessibility tree lists every window with its true place and size on the
   screen, in stacking order. With it, the elements inside a Files window could be named by their place. Not used: it would have to be matched to the
   program's window by size, and a wrong name would silence rule 5. It is the way to fewer questions later.

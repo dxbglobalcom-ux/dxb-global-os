@@ -17,6 +17,10 @@ PICTURE = 1
 GREETING_S = 10
 
 
+def _message(kind, data):
+    return json.dumps({"type": kind, "data": data}, ensure_ascii=False)
+
+
 class Wire:
     def __init__(self, run, *, token, eye, hand, scale, frame_size, dry_run):
         self._run = run
@@ -24,10 +28,12 @@ class Wire:
         self._eye = eye
         self._hand = hand
         self._scale = scale
-        self._frame_size = frame_size
+        self._sizes = eye.screen, frame_size    # of the screen and of a frame, as last sent
         self._dry_run = dry_run
 
-        self._task = None                    # our task's id; None while there is none
+        self._sending = asyncio.Lock()       # a frame's bytes and its metadata stay together
+        self.greeted = False
+        self.task = None                     # our task's id; None while there is none
         self._task_expected = False          # a text went out, its task has not begun yet
         self.parked = False
         self.done_text = self._said = self.last_error = None
@@ -57,20 +63,26 @@ class Wire:
             self._run.fail("owner_proof", "the program at the brain's port is not our brain")
             raise Over
         self._run.log.write("session", id=created.get("session"), seconds=round(self._run.clock(), 3))
+        self.greeted = True
 
     # --- to the brain -----------------------------------------------------------
     async def _send(self, kind, **data):
-        await self._link.send(json.dumps({"type": kind, "data": data}, ensure_ascii=False))
+        async with self._sending:
+            await self._link.send(_message(kind, data))
 
     async def post_frame(self, seq, look, jpeg, size, changed_rect):
         width, height = size
-        await self._link.send(FRAME_HEADER.pack(PICTURE, self._run.clock(), seq) + jpeg)
-        await self._send("media.frame.meta", seq=seq, width=width, height=height, display=1, scale=self._scale,
-                         changed_rect=changed_rect, captured=look.t - self._run.began)
+        meta = _message("media.frame.meta", dict(
+            seq=seq, width=width, height=height, display=1, scale=self._scale, changed_rect=changed_rect,
+            captured=look.t - self._run.began))
+        async with self._sending:
+            await self._link.send(FRAME_HEADER.pack(PICTURE, self._run.clock(), seq) + jpeg)
+            await self._link.send(meta)
+        self._sizes = look.picture.size, size
         self._run.log.write("frame", seq=seq, width=width, height=height, bytes=len(jpeg), changed=bool(changed_rect))
 
     async def start_task(self, text):
-        self._task, self._task_expected = None, True
+        self.task, self._task_expected = None, True
         self.done_text = self._said = self.last_error = None
         await self._send("input.text.append", text=text)
         self._heard = time.monotonic()
@@ -82,7 +94,7 @@ class Wire:
 
     async def send_state(self, changed=True):
         if changed:
-            x, y = screen_point(*(self._hand.pointer or (0, 0)), self._eye.screen, self._frame_size)
+            x, y = screen_point(*(self._hand.pointer or (0, 0)), *self._sizes)
             await self._send("client.state", held=self._hand.held, pointer={"x": x, "y": y})
 
     async def send_nack(self, released):
@@ -91,7 +103,7 @@ class Wire:
 
     async def park(self):
         """The brain would give up on us soon: end its task ourselves; the question stays open."""
-        self.parked, self._task = True, None
+        self.parked, self.task = True, None
         released = self._run.let_go()
         await self.send_state(released)
         await self.send_nack(released)
@@ -133,7 +145,7 @@ class Wire:
             await self._run.nap(min(max(left, 0.01), 1))
 
     async def _on_commands(self, data):
-        if self.parked:
+        if self.task is None:
             return  # what is left of a task we have cancelled
         for item in data["cmds"]:
             if item["frame_seq"] != self._batch_frame:
@@ -141,7 +153,7 @@ class Wire:
                 self._batch_frame = item["frame_seq"]
             self._run.log.write("line", cmd_id=item["cmd_id"], batch=self._batch, line=item["line"],
                                 frame_seq=item["frame_seq"])
-        self._run.lines.put_nowait(data["cmds"])
+        self._run.lines.put_nowait((self.task, time.monotonic(), data["cmds"]))
 
     async def _on_judged(self, data):
         if data.get("reason"):
@@ -156,8 +168,8 @@ class Wire:
     async def _on_task(self, data):
         state = data["state"]
         if self._task_expected and state == "active":
-            self._task, self._task_expected = data["task_id"], False
-        elif self._task is None or data["task_id"] != self._task:
+            self.task, self._task_expected = data["task_id"], False
+        elif self.task is None or data["task_id"] != self.task:
             return
         elif state == "stopped":
             self._run.end("error", self.last_error or "the brain stopped the task")

@@ -3,7 +3,8 @@
 Pure: it knows no clock and no screen, only the looks it is given. A picture is reduced
 to a grid of grey cells, so that a focus ring or typed letters change little and an
 opened window changes much. Places that move by themselves (a video, a running
-terminal) are left out of the comparison.
+terminal) are left out of the comparison. The place around a point is compared by itself,
+in finer squares: what stands under a click matters more than the rest.
 """
 from collections import deque
 from dataclasses import dataclass
@@ -16,12 +17,18 @@ CELL_CHANGED = 12          # grey levels
 PICTURE_CHANGED = 0.015    # share of all cells
 POPUP = (5, 10)            # cells: a changed patch at least this wide and this high
 PATCH_GAP = 2              # cells: changes this near belong to one patch
+SQUARE = 4                 # screen pixels: the side of a square of the finer comparison
+PLACE = (20, 8)            # squares around a point: 80 x 32 screen pixels, a button or a field
+SQUARE_CHANGED = 32        # grey levels: a button that shades under the pointer changes by up to 24 (measured)
+PLACE_CHANGED = 0.05       # share of its squares
+LARGEST_LIST = 0.4         # share of the screen: what popped up over more of it is no list of suggestions
 RESTLESS_PAIRS = 5         # changes inside the window below
 RESTLESS_WINDOW_S = 2.0
 HISTORY_S = 10.0           # how far back a look may still be planned on
 PLANS_KEPT = 600           # a minute of frames at ten a second
 
 _CHANGED = [255 if level >= CELL_CHANGED else 0 for level in range(256)]
+_SQUARE_CHANGED = [255 if level >= SQUARE_CHANGED else 0 for level in range(256)]
 _RESTLESS = [255 if count >= RESTLESS_PAIRS else 0 for count in range(256)]
 _ONE = [1 if level else 0 for level in range(256)]
 
@@ -52,6 +59,7 @@ def _popped_up(mask):
 class _Scene:
     """What must stay the same: the cells, not the picture, so that hundreds can be kept."""
     cells: Image.Image
+    squares: Image.Image
     size: tuple[int, int]
     front: str | None
     overview: bool | None
@@ -62,17 +70,17 @@ class SceneGuard:
     def __init__(self):
         self._plans = {}
         self._changes = deque()  # (time of the later look, cells that changed since the look before)
-        self._last = None        # (picture, cells) of the newest look: looks often share a picture
+        self._last = None        # (picture, cells, squares) of the newest look: looks often share a picture
 
     def observe(self, look):
         """Feed one look, in time order."""
         before = self._last
-        cells = self._cells(look.picture)
+        cells, squares = self._seen(look.picture)
         if before is not None and before[1] is not cells:
             self._changes.append((look.t, self._changed_cells(before[1], cells)))
         while self._changes and self._changes[0][0] < look.t - HISTORY_S:
             self._changes.popleft()
-        self._last = (look.picture, cells)
+        self._last = (look.picture, cells, squares)
 
     def planned(self, seq, look):
         """The frame `seq` shows this look."""
@@ -86,37 +94,79 @@ class SceneGuard:
         plan = self._plans.get(seq)
         return "unknown_frame" if plan is None else self.differs(plan, look, keys)
 
-    def scene(self, look):
-        """The look as a scene to compare later looks with (for `differs`)."""
-        return _Scene(self._cells(look.picture), look.picture.size, look.front, look.overview,
-                      self._restless(look.t))
+    def place_changed(self, seq, look, point):
+        """Whether the place around a screen pixel looks different from the frame `seq`."""
+        plan = self._plans.get(seq)
+        return plan is None or self.place_differs(plan, look, point)
+
+    def size(self, seq):
+        """The screen's size when the frame `seq` was taken, or `None`."""
+        plan = self._plans.get(seq)
+        return plan and plan.size
+
+    def scene(self, look, lively=None):
+        """The look as a scene to compare later looks with (for `differs`). `lively`: an area
+        (of `area_changed`) that may go on changing, as a place that moves by itself."""
+        restless = self._restless(look.t)
+        if lively:
+            restless.paste(255, lively)
+        return _Scene(*self._seen(look.picture), look.picture.size, look.front, look.overview, restless)
 
     def differs(self, scene, look, keys):
         """As `changed`, against a scene kept by the caller."""
         if look.overview is not scene.overview:
             return "overview"
-        if keys and look.overview is True:
-            return None  # in the overview keys only go to its search
+        if keys and look.overview is True and look.searching is not False:
+            return None  # in the overview keys only go to its search, unless a menu has taken them
         if look.front != scene.front:
             return "front"
         if look.picture.size != scene.size:
             return "size"
         if _marked(scene.restless) * 2 > CELLS:
             return "restless"
-        moved = ImageChops.subtract(self._changed_cells(scene.cells, self._cells(look.picture)), scene.restless)
+        moved = self._moved(scene, look)
         return "picture" if _marked(moved) >= PICTURE_CHANGED * CELLS or _popped_up(moved) else None
+
+    def area_changed(self, scene, look, lively=None):
+        """The box around all that differs and the `lively` area of before, or `None` when it
+        is too large for a list."""
+        moved = self._moved(scene, look)
+        if lively:
+            moved.paste(255, lively)
+        left, top, right, bottom = moved.getbbox()
+        return (left, top, right, bottom) if (right - left) * (bottom - top) <= LARGEST_LIST * CELLS else None
+
+    def _moved(self, scene, look):
+        return ImageChops.subtract(self._changed_cells(scene.cells, self._seen(look.picture)[0]), scene.restless)
+
+    def place_differs(self, scene, look, point):
+        """As `place_changed`, against a scene kept by the caller."""
+        if look.picture.size != scene.size:
+            return True
+        cell = tuple(at * cells // side for at, cells, side in zip(point, GRID, scene.size))
+        if scene.restless.getpixel(cell):
+            return False
+        (x, y), (width, height) = (at // SQUARE for at in point), scene.squares.size
+        box = (max(x - PLACE[0] // 2, 0), max(y - PLACE[1] // 2, 0),
+               min(x + PLACE[0] // 2, width), min(y + PLACE[1] // 2, height))
+        before, now = scene.squares.crop(box), self._seen(look.picture)[1].crop(box)
+        moved = ImageChops.difference(before, now).point(_SQUARE_CHANGED)
+        return _marked(moved) >= PLACE_CHANGED * moved.width * moved.height
 
     def still(self, before, now):
         """Nothing moved between two looks but what moves by itself."""
-        a, b = self._cells(before.picture), self._cells(now.picture)
+        a, b = self._seen(before.picture)[0], self._seen(now.picture)[0]
         if a is b:
             return True
         return not _marked(ImageChops.subtract(self._changed_cells(a, b), self._restless(now.t)))
 
-    def _cells(self, picture):
-        if self._last is not None and self._last[0] is picture:
-            return self._last[1]
-        return picture.convert("L").resize(GRID, Image.Resampling.BOX)
+    def _seen(self, picture):
+        """`(cells, squares)` of a picture."""
+        last = self._last       # once: the hand's thread asks here too while the looks go on
+        if last is not None and last[0] is picture:
+            return last[1:]
+        grey = picture.convert("L")
+        return grey.resize(GRID, Image.Resampling.BOX), grey.reduce(SQUARE)
 
     @staticmethod
     def _changed_cells(a, b):
@@ -125,7 +175,7 @@ class SceneGuard:
     def _restless(self, at):
         """Cells that changed again and again in the time before `at`."""
         counts = Image.new("L", GRID)
-        for stamp, cells in self._changes:
+        for stamp, cells in list(self._changes):    # a copy: the looks go on while the hand's thread asks
             if at - RESTLESS_WINDOW_S <= stamp <= at:
                 counts = ImageChops.add(counts, cells.point(_ONE))
         return counts.point(_RESTLESS)
