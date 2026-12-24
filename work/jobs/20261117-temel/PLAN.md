@@ -34,6 +34,7 @@ A sentence marked **[1j]** entered with the contract of stage 1's piece 22 on 20
 worker asks its desk, and that no other desk can be named. One marked **[1k]** entered with piece 23's the same day: whose memory a job reaches. One marked **[1l]** with piece 24's on 2026-12-17: what a job is born on. One marked **[1m]** with piece 25's the same day: how the halal screen asks and refuses.
 
 **[1n]** is the named change of 2026-12-17 on finishing work and handing it on (§2 N.13 and §10 ac).
+**[1o]** is the 2026-12-25 adaptation for professional expertise, visual work and continuity across models (§4.1 and §10 ad).
 
 ## 0. What this is, in one paragraph
 
@@ -1369,6 +1370,109 @@ order becomes a brief that yields such work — stage 1's test of the brief (§6
 untried. **[1b]** That tied work is one master's is decided (rule 2). The table's own limit stands beside the
 decision: the studies show speed and cost in one direction, and no blind comparison of quality by his eye exists.
 
+### 4.1 [1o] What stays with the holding when a model changes
+
+The CEO sets direction. Hamza coordinates. One standing owner follows each company or line across jobs.
+On a project, the centre leads mixed engineering work. For other mixed projects, identify the owner of the
+main delivery and have that owner check the whole against the original objective. H7 keeps one customer
+history. The job type determines its master. These responsibilities can coincide. A change of session,
+model or area of attention on the same job preserves the seat and desk (§3). Each job has its own desk.
+
+**Where a job divides.** Reuse a suitable authorized input. Keep decisions that change together on the
+same desk. Open another production job only for a different craft with a separately testable delivery.
+Link any dependency between jobs through §2 N.13. Leave optional work out until commissioned.
+Independent checking remains §4 rule 3. A specialist reading never creates a new worker or grant.
+
+**The six things a master needs.** Keep these in the existing office folder, job book, shared library
+and desk. A job starts with the short book under §4. The following are capabilities, not six forms.
+
+| Capability | Where it lives and how to see it work |
+|---|---|
+| Professional knowledge | B41 holds sources, examples and limits once. Each book points to the relevant material. A Web master can use typography, motion and buyer psychology together. |
+| Diagnosis | The master translates everyday language into a question and checks the facts. For missing sales compare actual orders with reported purchases before blaming the page. |
+| Methods | A known method opens by ID. Otherwise the master searches by need, tries another wording when useful and checks the selected version and limits. A simple answer may need none. |
+| Tools | The book names required tools and their locations. Existing needs checks and seat permissions determine availability. A missing required tool is visible. |
+| Experience | Keep the decision, result and relevant version on the job desk. At close use §3 for client facts and B64 for a proposed reusable lesson. Retain the original evidence when the model changes. |
+| Quality | Use the job's existing acceptance checks and actual output. When a method affects a decision, the short result identifies its version, what changed and the evidence or remaining uncertainty. |
+
+**Finding the right knowledge.** [The shared collection](../../../library/expert-library/collection/README.md)
+already supports direct reading and word search. Its 53 + 66 source entries and the expert register's
+overlapping specifications are separate inventories. Neither counts installed workers. Where a book
+already identifies a method, use the reference directly. For unresolved questions the stage 3 B87 design
+can use meaning and links between a problem, prior result and method to supply relevant references through
+§3's existing channels. Scope by company, client and permission before returning matches. Check the
+current source before relying on a match. Graphify maps construction files. No extra memory store or
+per-seat background recall. Candidate for B87's business questions, subject to his selection:
+“Which previous observation explains a sale counted twice, which method checked it, and does it apply here?”
+
+**Visual work.** The current primary and alternative come from the two designer seats. The English brief,
+independent alternatives, self-inspection and comparison are owned once by
+[the visual procedure](../../../.claude/skills/dxb-surface/SKILL.md). Carry that direction in the visual
+job book and brief across both construction and holding work. The designer inspects the rendered result
+and improves it. The master preserves the chosen design through implementation. Keep the existing client
+sample and review sequence (§4 rule 3). A model replacement changes the assignment, never the professional
+standard. Keep visual work at High or higher under that procedure.
+
+**Model refresh.** When a generation changes, §2 G compares candidates for the affected seats as part
+of the model room's single proposal. The paired exercise in §4 isolates what help the new model still
+needs. Vary only the book text in that comparison. Keep permissions, tools, mandatory instructions and
+checks fixed. Preserve the signed book and past evidence. A lighter future version follows the existing
+signing process. A change of seat does not erase the craft or rewrite a job's pinned inputs. Important
+assignments, mechanical changes and the CEO's own choices keep their existing decision paths.
+
+#### Coverage of the 31 responsibilities
+
+Source: CEO's *DXB-Uzmanlik-Haritasi.pdf*, version 2, pp. 3–10, 21–24, 29–30. The identifiers below
+trace its 20 proposed offices, three management decisions and eight embedded capabilities. They are
+planning references, not permanent seat IDs or a decision to open twenty offices. Apply §2 M and
+[the centre decision](../../../library/watch-links/2026-12-09-tilbury/HOLDING-CENTRE.md). Start custom
+work at the centre, specialize repeatable work and revisit a boundary if two masters must continually
+revise the same decision. For each critical capability identify the owner, equivalent backup, authority,
+outcome measure and workflow in the existing records before use (CEO wishes §7).
+
+| Area | Proposed home of an independently assessable outcome | What stays together |
+|---|---|---|
+| Management | Y3 Finance (CFO) covers economics, treasury and forecasts. Y5 Marketing (CMO) owns positioning and supporting evidence. | Y1 strategy, portfolio and expansion, Y2 operations (COO) and Y4 growth (CGO) are decisions at Hamza's table. G5 product and pricing sits with Y5 using Y3's economics. |
+| Commercial | G1 market and revenue research supplies evidence. G2 is the existing B83/H7 Customer Reception, Sales and Marketing Office, from prospecting to renewal. | G3 customer success, support policy and service, G4 partnerships and revenue operations stay with G2. Y5 supplies market strategy without taking over customer marketing or contact. Keep each client's front office separate from DXB sales. |
+| Digital | D1 Web Studio builds the site. D2 combines SEO, AEO and GEO for a separate visibility mandate. D3 manages performance campaigns. D5 investigates measurement reliability. | D4 conversion improvement, UX, visual design, mobile layout, implementation and technical search readiness stay with D1. A page edit alone opens no campaign or visibility job. |
+| Media | I1 Media Studio produces the film. I2 channels and community covers strategy, calendar, publishing, inbox and results. I3 editorial owns publications. I4 handles separately commissioned localization and dubbing. | Story, shooting, sound, edit and variants stay with I1. I5 education and digital publishing sit with I3. A sales enquiry reaches G2 through the permitted customer record. |
+| Commerce | T2 Commerce owns product, listing, price application, stock promise, order and return. | T1 sourcing and procurement and T3 logistics and returns use the same product and order history. |
+| Engineering | S1 is the engineering centre itself for custom software, automation and AI. S2 operates the OS. S3 maintains institutional knowledge and methods. | S4 capability and training sits with S3. HR retains worker creation, evaluation, development and retirement. Each profession supplies its own examples. |
+| Assurance | K1 accounting and tax, K2 legal and compliance, K3 information security and continuity, K4 independent quality, risk and audit. | Existing controls apply once. Bring in the relevant expertise for a distinct decision or independent review. Routine work has no four-office queue. |
+
+**Coverage against [the revenue inventory](../../../library/REVENUE-OPPORTUNITIES.md)** (map pp. 11–18).
+Candidate standing owners, separate from the makers of individual jobs:
+H1 → G2, H2 → G1, H3 → I3, H4 → I2, H5 → D1, H6 → I1, H7 → G2, H8 → I4, H9 → S1.
+H9 remains on hold. Outlet Euro, Magicbox and the Sales Factory retain separate objectives, terms and
+results while drawing on T2. A commission linked to a film and channel is one economic event (§2 J).
+No launch, spending, assignment or change to a venture's current scope follows from this map.
+
+First assessment only, in the inventory's order at 24 December 2026. Preserve deferred and rejected
+status. Check the underlying opportunity before routing if the list changes.
+
+| Inventory positions | Suggested first readers, in order |
+|---|---|
+| 1–8 | T2, I1, G1, G1, Y4, S3, G2, S1 |
+| 9–16 | S3, G2, T2, S1, Y3, S1, S1, K3 |
+| 26, items 1–11 | T2, G1, T2, T2, S1, T2, S1, G2, Y2, G1, S1 |
+
+#### Evidence in the existing build order
+
+- **Stage 1, pieces 30 and 44.** Use the Web book and its scheduled paired exercise. Keep the design,
+  responsive layout and code on one desk. In the trial, let the master interpret an ordinary request
+  without being handed search terms or a target card. Check the actual diagnosis and delivered result.
+  A useful alternative reading counts. An exact keyword hit alone proves nothing about the work.
+- **Stage 2.** Exercise §2 N.13 with the eight-shoe store. A usable existing film opens no Media job.
+  A commissioned new film has its own acceptance and version. Withdrawing it affects only its consumers.
+  Campaign management remains outside a store-only order. Confirm that a successor sees the current
+  choices without having to reconstruct the project from chat.
+- **Stage 3.** Connect the signed methods, rights and B87 business questions to the existing agreement,
+  separation and economic cases. Distinguish a missing method from missing permission and an obsolete
+  version. The same question for two clients must never expose the other's evidence.
+- **Stages 4 and 5.** Repeat the integrated service and recovery exercises in §6 with the actual office
+  and a replacement model. Inspect omissions of needed expertise and needless splits separately, alongside
+  rework, quality, elapsed time and cost per accepted result. Use existing checks and records.
+
 ## 5. The parts, and who writes them
 
 Every part is written new, from its contract. **Who sits in a seat since 2026-12-21 is the roster's alone
@@ -1843,6 +1947,10 @@ what was done with it is `stage-1/adapt-1c/WEIGHED.md` §2, and the text here is
   <!-- CEO-OK: foundation-carries-every-kind-of-work-four-gaps-into-the-plan-and-a-software-trial-2026-12-17 -->
   §2 N.13 assigns the four gaps. §6 and `stage-1/BUILD.md` §6, piece 31, place the two software cases beside
   the site. No existing piece is rebuilt and no commercial service is opened by this change.
+
+- ad. **[1o] Office expertise and visual production** (2026-12-25, CEO thread
+  `01a2a853-7973-7ef2-92e2-084d9712a610`). §4.1 integrates the six capabilities and the office map into
+  the existing stages. The proposed office boundaries and line assignments remain subject to the trials.
 
 Not asked now: the order of the board's rows on these stages — `reorder/ORDER.md` stands as he approved it.
 

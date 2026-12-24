@@ -80,6 +80,25 @@ Board row **B03-bis**.
 
 ## Who draws: two makers, and he sees both <!-- CEO-OK: designs-drawn-by-opus-and-astra-side-by-side-2026-12-21 -->
 
+**25 December 2026, CEO instruction, thread 01a2a853-7973-7ef2-92e2-084d9712a610.**
+For construction and the operating holding, use the roster's `designer` for the primary visual design
+and `second-designer` for the independent alternative, including 3D and animation. Both run at the
+roster's level (High today). Whichever drawing he chooses, the piece's `maker` in construction or
+the job's master in the holding implements that choice. Critical construction work uses the
+`maker` seat's critical level. The roster owns the assignments as models change.
+
+Include this English direction in each visual brief:
+
+> Push your visual design capabilities to their absolute limit. Aim for an award-winning result.
+>
+> Render your work and inspect it yourself. Look at it as a demanding creative director would. Identify what feels ordinary, artificial, unfinished or visually weak.
+>
+> Challenge your first idea. Explore better compositions, lighting, typography, materials, depth, motion and interactions. If a stronger concept exists, pursue it.
+>
+> Compare the actual rendered result against the finest relevant references. Improve it, render it again and inspect it again. Keep the improvements that genuinely elevate the experience.
+>
+> Do not settle for something merely functional or presentable. Make something exceptional. Be honest about anything you could not verify.
+
 A new look (a screen, a page, a family of cards, a site, a 3D scene) is drawn by the roster's `designer` and
 `second-designer`, each alone: the same brief, the same content, and neither sees the other's drawing nor an old
 favourite of his. Both are brought to him on one page, side by side, real pictures at the same size, each with its
