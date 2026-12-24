@@ -1,0 +1,161 @@
+{
+ "settings": {
+  "weights": "trendyol",
+  "reference_voice": "trendyol-long",
+  "cfg_value": "2.0",
+  "inference_timesteps": "10",
+  "max_num_seqs": "2",
+  "max_model_len": "1024",
+  "max_num_batched_tokens": "1024",
+  "num_kvcache_blocks": "8",
+  "prefix_cache": "1",
+  "pytorch_cuda_alloc_conf": "expandable_segments:True"
+ },
+ "start": {
+  "measured_at": "2026-12-24 04:28:55",
+  "ready_s": 14.5,
+  "very_first_sound_ms": 216.0
+ },
+ "clause": {
+  "measured_at": "2026-12-24 04:29:10",
+  "pause_s": 0.2,
+  "first_sound_ms": {
+   "n": 30,
+   "median": 58.9,
+   "p90": 59.5,
+   "worst": 60.3,
+   "best": 57.4
+  },
+  "first_byte_ms": {
+   "n": 30,
+   "median": 58.9,
+   "p90": 59.5,
+   "worst": 60.3,
+   "best": 57.4
+  },
+  "heard_ms": {
+   "n": 30,
+   "median": 98.9,
+   "p90": 139.8,
+   "worst": 149.2,
+   "best": 58.5
+  },
+  "speed_x_real_time": 5.18,
+  "speed_x_real_time_slowest": 5.04,
+  "chunks_median": 16.0,
+  "smallest_lead_over_player_ms": 130.0,
+  "starved_runs": 0,
+  "audio_s": {
+   "n": 30,
+   "median": 2.6,
+   "p90": 2.9,
+   "worst": 3.0,
+   "best": 1.8
+  },
+  "every_first_sound_ms": [
+   59.0,
+   57.4,
+   59.3,
+   58.5,
+   59.2,
+   58.9,
+   58.9,
+   59.0,
+   59.1,
+   60.3,
+   59.3,
+   58.7,
+   58.3,
+   58.6,
+   59.8,
+   58.2,
+   58.9,
+   58.8,
+   59.0,
+   59.1,
+   59.5,
+   58.0,
+   58.9,
+   59.1,
+   58.3,
+   59.2,
+   59.0,
+   58.5,
+   58.4,
+   58.4
+  ]
+ },
+ "memory": {
+  "measured_at": "2026-12-24 04:29:33",
+  "card_mib": 7000,
+  "ram_mib": 3500
+ },
+ "interrupt": {
+  "measured_at": "2026-12-24 04:29:33",
+  "activity_calibration": {
+   "idle_cores": 0.003,
+   "busy_cores": 1.017,
+   "busy_lowest_cores": 1.009,
+   "threshold_cores": 0.506,
+   "long_answer_s": 2.9
+  },
+  "watched_drops": 300,
+  "runaways": 0,
+  "runaway_list": [],
+  "freed_ms": {
+   "n": 300,
+   "median": 16.7,
+   "p90": 28.3,
+   "worst": 32.1,
+   "best": 1.3
+  },
+  "answers_that_ended_before_the_drop": 0,
+  "card_load_percent_1200ms_after_drop": {
+   "n": 30,
+   "median": 0.0,
+   "p90": 0,
+   "worst": 1,
+   "best": 0
+  },
+  "followed_drops": 100,
+  "next_first_sound_ms": {
+   "n": 100,
+   "median": 73.3,
+   "p90": 83.1,
+   "worst": 88.5,
+   "best": 58.6
+  },
+  "babbled_answers": 0,
+  "babble_list": [],
+  "memory_before": {
+   "card_mib": 7000,
+   "ram_mib": 3502
+  },
+  "memory_after": {
+   "card_mib": 7000,
+   "ram_mib": 3501
+  },
+  "memory_track": [
+   {
+    "card_mib": 7000,
+    "ram_mib": 3502
+   },
+   {
+    "card_mib": 7000,
+    "ram_mib": 3503
+   },
+   {
+    "card_mib": 7000,
+    "ram_mib": 3503
+   },
+   {
+    "card_mib": 7000,
+    "ram_mib": 3503
+   },
+   {
+    "card_mib": 7000,
+    "ram_mib": 3501
+   }
+  ]
+ }
+}

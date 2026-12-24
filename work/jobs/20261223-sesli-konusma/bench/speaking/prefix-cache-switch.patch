@@ -1,0 +1,29 @@
+diff --git a/nanovllm_voxcpm/engine/block_manager.py b/nanovllm_voxcpm/engine/block_manager.py
+index 6d80cf8..03b0f8f 100644
+--- a/nanovllm_voxcpm/engine/block_manager.py
++++ b/nanovllm_voxcpm/engine/block_manager.py
+@@ -76,11 +76,15 @@ means prefix caching can safely reuse KV blocks across requests that share the
+ same text + prompt-audio prefix.
+ """
+ 
++import os
+ from collections import deque
+ import xxhash
+ from nanovllm_voxcpm.engine.sequence import Sequence
+ 
+ 
++PREFIX_CACHE = os.environ.get("NANOVLLM_PREFIX_CACHE", "1") == "1"
++
++
+ class Block:
+ 
+     def __init__(self, block_id):
+@@ -162,7 +166,7 @@ class BlockManager:
+         for i in range(seq.num_blocks):
+             token_ids = seq.block(i)
+             h = self.compute_hash(token_ids, h) if len(token_ids) == self.block_size else -1
+-            block_id = self.hash_to_block_id.get(h, -1)
++            block_id = self.hash_to_block_id.get(h, -1) if PREFIX_CACHE else -1
+             if block_id == -1 or self.blocks[block_id].token_ids != token_ids:
+                 cache_miss = True
+             if cache_miss:

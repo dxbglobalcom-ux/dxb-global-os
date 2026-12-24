@@ -1,0 +1,115 @@
+{
+ "settings": {
+  "weights": "kizagan",
+  "reference_voice": "kizagan",
+  "cfg_value": "2.0",
+  "inference_timesteps": "10",
+  "max_num_seqs": "2",
+  "max_model_len": "1024",
+  "max_num_batched_tokens": "1024",
+  "num_kvcache_blocks": "8",
+  "prefix_cache": "0",
+  "pytorch_cuda_alloc_conf": "expandable_segments:True"
+ },
+ "start": {
+  "measured_at": "2026-12-24 02:56:17",
+  "ready_s": 11.7,
+  "very_first_sound_ms": 170.6
+ },
+ "audio": {
+  "measured_at": "2026-12-24 02:56:30",
+  "folder": "/home/dxb/.local/share/dxb/voice-bench-20261224/audio/kizagan-respelled",
+  "takes": 3
+ },
+ "understood": {
+  "recogniser": "Systran/faster-whisper-large-v3",
+  "english_terms": 108,
+  "english_terms_understood": 92,
+  "english_percent": 85.2,
+  "turkish_words": 552,
+  "turkish_wrong_words": 0,
+  "english_lost": [
+   {
+    "take": "M09-1",
+    "term": "backend",
+    "heard": "Beken tamam, front end tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M09-2",
+    "term": "backend",
+    "heard": "Bekent, tamam. Frontend tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M09-3",
+    "term": "backend",
+    "heard": "Beken tamam, frontend tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M13-1",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M13-2",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım ister misiniz?"
+   },
+   {
+    "take": "M13-3",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M15-1",
+    "term": "newsletter",
+    "heard": "Nusretter için 3 başlık hazırladım. Open rate geçen ay düşüktü."
+   },
+   {
+    "take": "M15-2",
+    "term": "newsletter",
+    "heard": "Nusret Air için 3 başlık hazırladım. Open rate geçen ay düşüktü."
+   },
+   {
+    "take": "M18-1",
+    "term": "meeting",
+    "heard": "Metik notlarını Silek kanalına attım. Deadline Cuma günü."
+   },
+   {
+    "take": "M18-1",
+    "term": "Slack",
+    "heard": "Metik notlarını Silek kanalına attım. Deadline Cuma günü."
+   },
+   {
+    "take": "M18-2",
+    "term": "Slack",
+    "heard": "Meeting notlarını size kanalına attım. Deadline Cuma günü."
+   },
+   {
+    "take": "M18-3",
+    "term": "meeting",
+    "heard": "MİTİK NOTLARINI SİLEK KANALINA ATTIM DEADLINE CUMA GÜNÜ"
+   },
+   {
+    "take": "M18-3",
+    "term": "Slack",
+    "heard": "MİTİK NOTLARINI SİLEK KANALINA ATTIM DEADLINE CUMA GÜNÜ"
+   },
+   {
+    "take": "M19-1",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş, kısaltınca respon süresi yarıya iniyor."
+   },
+   {
+    "take": "M19-2",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş. Kısaltınca respon süresi yarıya iniyor."
+   },
+   {
+    "take": "M19-3",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş, kısaltınca respon süresi yarı yayınlıyor."
+   }
+  ],
+  "turkish_wrong": []
+ }
+}

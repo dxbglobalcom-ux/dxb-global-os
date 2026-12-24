@@ -1,0 +1,39 @@
+diff --git a/deployment/app/api/routes/generate.py b/deployment/app/api/routes/generate.py
+index 7ce61a1..ddc27e4 100644
+--- a/deployment/app/api/routes/generate.py
++++ b/deployment/app/api/routes/generate.py
+@@ -22,6 +22,23 @@ from app.services.mp3 import stream_mp3, stream_pcm
+ router = APIRouter(tags=["generation"])
+ 
+ 
++class EngineStreamingResponse(StreamingResponse):
++    """Closes the engine's stream however the response ends.
++
++    Left to the garbage collector, a stream whose caller hung up goes on generating, now and then to its last word.
++    """
++
++    def __init__(self, content: AsyncIterator[bytes], engine_stream: Any, **kwargs: Any) -> None:
++        super().__init__(content, **kwargs)
++        self.engine_stream = engine_stream
++
++    async def __call__(self, scope: Any, receive: Any, send: Any) -> None:
++        try:
++            await super().__call__(scope, receive, send)
++        finally:
++            await self.engine_stream.aclose()
++
++
+ def _decode_latents_base64(value: str, field_name: str, feat_dim: int) -> bytes:
+     try:
+         latents = base64.b64decode(value)
+@@ -252,8 +269,9 @@ async def generate(
+         if not ttfb_recorded:
+             GENERATE_TTFB_SECONDS.observe(time.perf_counter() - start_t)
+ 
+-    return StreamingResponse(
++    return EngineStreamingResponse(
+         body(),
++        stream,
+         media_type=media_type,
+         headers={
+             "X-Audio-Sample-Rate": str(sample_rate),

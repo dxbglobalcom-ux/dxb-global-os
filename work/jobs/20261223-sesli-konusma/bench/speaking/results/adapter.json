@@ -1,0 +1,380 @@
+{
+ "settings": {
+  "weights": "voxcpm2",
+  "reference_voice": "trendyol",
+  "cfg_value": "2.0",
+  "inference_timesteps": "10",
+  "max_num_seqs": "2",
+  "max_model_len": "1024",
+  "max_num_batched_tokens": "1024",
+  "num_kvcache_blocks": "8",
+  "prefix_cache": "0",
+  "pytorch_cuda_alloc_conf": "expandable_segments:True",
+  "lora_enabled": "true",
+  "lora_max_lora_rank": "64"
+ },
+ "start": {
+  "measured_at": "2026-12-24 02:33:36",
+  "ready_s": 13.7,
+  "very_first_sound_ms": 208.9
+ },
+ "clause": {
+  "measured_at": "2026-12-24 02:33:51",
+  "pause_s": 0.2,
+  "first_sound_ms": {
+   "n": 30,
+   "median": 56.9,
+   "p90": 58.5,
+   "worst": 68.5,
+   "best": 56.0
+  },
+  "first_byte_ms": {
+   "n": 30,
+   "median": 56.9,
+   "p90": 58.5,
+   "worst": 68.5,
+   "best": 56.0
+  },
+  "heard_ms": {
+   "n": 30,
+   "median": 96.7,
+   "p90": 150.8,
+   "worst": 176.3,
+   "best": 56.2
+  },
+  "speed_x_real_time": 4.02,
+  "speed_x_real_time_slowest": 3.94,
+  "chunks_median": 16.0,
+  "smallest_lead_over_player_ms": 121.3,
+  "starved_runs": 0,
+  "audio_s": {
+   "n": 30,
+   "median": 2.6,
+   "p90": 2.7,
+   "worst": 3.0,
+   "best": 1.9
+  },
+  "every_first_sound_ms": [
+   57.8,
+   60.8,
+   56.9,
+   56.0,
+   58.5,
+   68.5,
+   56.5,
+   56.1,
+   56.6,
+   58.5,
+   56.2,
+   56.3,
+   56.5,
+   56.3,
+   56.1,
+   57.9,
+   57.3,
+   57.1,
+   56.3,
+   56.8,
+   57.1,
+   56.2,
+   56.3,
+   56.2,
+   57.8,
+   56.1,
+   58.4,
+   57.7,
+   57.7,
+   57.3
+  ]
+ },
+ "sentence": {
+  "measured_at": "2026-12-24 02:34:18",
+  "pause_s": 0.2,
+  "first_sound_ms": {
+   "n": 30,
+   "median": 58.3,
+   "p90": 60.5,
+   "worst": 65.5,
+   "best": 55.8
+  },
+  "first_byte_ms": {
+   "n": 30,
+   "median": 58.3,
+   "p90": 60.5,
+   "worst": 65.5,
+   "best": 55.8
+  },
+  "heard_ms": {
+   "n": 30,
+   "median": 94.0,
+   "p90": 137.7,
+   "worst": 158.8,
+   "best": 57.0
+  },
+  "speed_x_real_time": 4.06,
+  "speed_x_real_time_slowest": 4.0,
+  "chunks_median": 25.5,
+  "smallest_lead_over_player_ms": 121.2,
+  "starved_runs": 0,
+  "audio_s": {
+   "n": 30,
+   "median": 4.1,
+   "p90": 4.6,
+   "worst": 5.0,
+   "best": 2.7
+  },
+  "every_first_sound_ms": [
+   58.5,
+   58.6,
+   59.1,
+   57.6,
+   60.4,
+   60.5,
+   59.2,
+   58.7,
+   58.5,
+   56.1,
+   58.2,
+   55.8,
+   58.8,
+   59.1,
+   57.1,
+   56.9,
+   60.2,
+   65.5,
+   57.0,
+   61.8,
+   60.2,
+   57.7,
+   56.8,
+   59.3,
+   58.2,
+   56.6,
+   56.7,
+   56.9,
+   56.7,
+   56.7
+  ]
+ },
+ "rested": {
+  "measured_at": "2026-12-24 02:34:57",
+  "pause_s": 4,
+  "first_sound_ms": {
+   "n": 30,
+   "median": 59.3,
+   "p90": 60.8,
+   "worst": 62.4,
+   "best": 58.4
+  },
+  "first_byte_ms": {
+   "n": 30,
+   "median": 59.3,
+   "p90": 60.8,
+   "worst": 62.4,
+   "best": 58.4
+  },
+  "heard_ms": {
+   "n": 30,
+   "median": 99.0,
+   "p90": 149.0,
+   "worst": 150.2,
+   "best": 58.5
+  },
+  "speed_x_real_time": 4.01,
+  "speed_x_real_time_slowest": 3.97,
+  "chunks_median": 16.0,
+  "smallest_lead_over_player_ms": 120.5,
+  "starved_runs": 0,
+  "audio_s": {
+   "n": 30,
+   "median": 2.6,
+   "p90": 2.9,
+   "worst": 3.0,
+   "best": 1.9
+  },
+  "every_first_sound_ms": [
+   60.2,
+   59.3,
+   58.7,
+   59.0,
+   59.9,
+   58.4,
+   59.4,
+   59.2,
+   59.0,
+   59.4,
+   58.8,
+   59.0,
+   59.1,
+   59.0,
+   59.6,
+   59.4,
+   59.0,
+   60.8,
+   59.2,
+   58.5,
+   62.4,
+   60.7,
+   59.1,
+   59.7,
+   59.6,
+   60.6,
+   59.3,
+   59.3,
+   61.1,
+   60.5
+  ]
+ },
+ "memory": {
+  "measured_at": "2026-12-24 02:37:17",
+  "card_mib": 7274,
+  "ram_mib": 4050
+ },
+ "audio": {
+  "measured_at": "2026-12-24 02:37:17",
+  "folder": "/home/dxb/.local/share/dxb/voice-bench-20261224/audio/adapter",
+  "takes": 3
+ },
+ "interrupt": {
+  "measured_at": "2026-12-24 01:54:13",
+  "activity_calibration": {
+   "idle_cores": 0.003,
+   "busy_cores": 1.014,
+   "busy_lowest_cores": 1.004,
+   "threshold_cores": 0.503,
+   "long_answer_s": 3.88
+  },
+  "watched_drops": 300,
+  "runaways": 0,
+  "runaway_list": [],
+  "freed_ms": {
+   "n": 300,
+   "median": 22.0,
+   "p90": 37.2,
+   "worst": 40.3,
+   "best": 2.1
+  },
+  "answers_that_ended_before_the_drop": 0,
+  "card_load_percent_1200ms_after_drop": {
+   "n": 30,
+   "median": 0.0,
+   "p90": 0,
+   "worst": 0,
+   "best": 0
+  },
+  "followed_drops": 100,
+  "next_first_sound_ms": {
+   "n": 100,
+   "median": 73.2,
+   "p90": 89.1,
+   "worst": 98.6,
+   "best": 55.4
+  },
+  "babbled_answers": 0,
+  "babble_list": [],
+  "memory_before": {
+   "card_mib": 7274,
+   "ram_mib": 4150
+  },
+  "memory_after": {
+   "card_mib": 7274,
+   "ram_mib": 4151
+  },
+  "memory_track": [
+   {
+    "card_mib": 7274,
+    "ram_mib": 4150
+   },
+   {
+    "card_mib": 7274,
+    "ram_mib": 4150
+   },
+   {
+    "card_mib": 7274,
+    "ram_mib": 4150
+   },
+   {
+    "card_mib": 7274,
+    "ram_mib": 4150
+   },
+   {
+    "card_mib": 7274,
+    "ram_mib": 4151
+   }
+  ]
+ },
+ "understood": {
+  "recogniser": "Systran/faster-whisper-large-v3",
+  "english_terms": 108,
+  "english_terms_understood": 100,
+  "english_percent": 92.6,
+  "turkish_words": 552,
+  "turkish_wrong_words": 0,
+  "english_lost": [
+   {
+    "take": "M09-1",
+    "term": "backend",
+    "heard": "Baken tamam. Frontend tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M09-3",
+    "term": "backend",
+    "heard": "Baken tamam, frontend tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M13-2",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M13-3",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M14-1",
+    "term": "uptime",
+    "heard": "Server geceliğin yeniden başlamış, Optima yine de %99."
+   },
+   {
+    "take": "M19-1",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş, kısaltınca respons süresi yarıya iniyor."
+   },
+   {
+    "take": "M19-2",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş. Kısaltınca respon süresi yarı yayınlıyor."
+   },
+   {
+    "take": "M19-3",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş, kısaltınca respons süresi yarıya iniyor."
+   }
+  ],
+  "turkish_wrong": []
+ },
+ "stability": {
+  "files": 120,
+  "faults": [],
+  "pitch_hz": {
+   "p5": 100,
+   "median": 114,
+   "p95": 129
+  },
+  "jump_at_chunk_joints": 1.109,
+  "jump_in_mid_chunk": 1.096,
+  "joints": 2244
+ },
+ "first_run_that_night": {
+  "measured_at": "2026-12-24 01:49:48",
+  "very_first_sound_ms": 979.7,
+  "clause_first_sound_ms": {
+   "n": 30,
+   "median": 56.4,
+   "p90": 58.8,
+   "worst": 800.6
+  },
+  "note": "the adapter's kernels were compiled then; later starts found them compiled"
+ }
+}

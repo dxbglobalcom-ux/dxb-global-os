@@ -1,0 +1,433 @@
+{
+ "settings": {
+  "weights": "kizagan",
+  "reference_voice": "kizagan",
+  "cfg_value": "2.0",
+  "inference_timesteps": "10",
+  "max_num_seqs": "2",
+  "max_model_len": "1024",
+  "max_num_batched_tokens": "1024",
+  "num_kvcache_blocks": "8",
+  "prefix_cache": "0",
+  "pytorch_cuda_alloc_conf": "expandable_segments:True"
+ },
+ "start": {
+  "measured_at": "2026-12-24 02:28:49",
+  "ready_s": 11.4,
+  "very_first_sound_ms": 172.1
+ },
+ "clause": {
+  "measured_at": "2026-12-24 02:29:01",
+  "pause_s": 0.2,
+  "first_sound_ms": {
+   "n": 30,
+   "median": 42.8,
+   "p90": 43.3,
+   "worst": 43.5,
+   "best": 42.4
+  },
+  "first_byte_ms": {
+   "n": 30,
+   "median": 42.8,
+   "p90": 43.3,
+   "worst": 43.5,
+   "best": 42.4
+  },
+  "heard_ms": {
+   "n": 30,
+   "median": 72.9,
+   "p90": 112.8,
+   "worst": 132.9,
+   "best": 42.6
+  },
+  "speed_x_real_time": 5.37,
+  "speed_x_real_time_slowest": 5.31,
+  "chunks_median": 16.0,
+  "smallest_lead_over_player_ms": 131.1,
+  "starved_runs": 0,
+  "audio_s": {
+   "n": 30,
+   "median": 2.6,
+   "p90": 2.9,
+   "worst": 3.0,
+   "best": 1.8
+  },
+  "every_first_sound_ms": [
+   42.5,
+   42.7,
+   42.7,
+   42.7,
+   42.9,
+   42.7,
+   42.9,
+   43.2,
+   43.0,
+   43.5,
+   43.0,
+   42.6,
+   42.7,
+   43.3,
+   42.4,
+   42.7,
+   42.8,
+   43.5,
+   42.8,
+   42.9,
+   42.7,
+   42.6,
+   42.6,
+   42.7,
+   43.0,
+   42.4,
+   42.7,
+   42.9,
+   42.9,
+   43.3
+  ]
+ },
+ "sentence": {
+  "measured_at": "2026-12-24 02:29:23",
+  "pause_s": 0.2,
+  "first_sound_ms": {
+   "n": 30,
+   "median": 44.2,
+   "p90": 44.6,
+   "worst": 45.2,
+   "best": 42.6
+  },
+  "first_byte_ms": {
+   "n": 30,
+   "median": 44.2,
+   "p90": 44.6,
+   "worst": 45.2,
+   "best": 42.6
+  },
+  "heard_ms": {
+   "n": 30,
+   "median": 74.1,
+   "p90": 124.4,
+   "worst": 144.5,
+   "best": 43.0
+  },
+  "speed_x_real_time": 5.42,
+  "speed_x_real_time_slowest": 5.38,
+  "chunks_median": 25.5,
+  "smallest_lead_over_player_ms": 130.6,
+  "starved_runs": 0,
+  "audio_s": {
+   "n": 30,
+   "median": 4.1,
+   "p90": 4.5,
+   "worst": 5.0,
+   "best": 2.4
+  },
+  "every_first_sound_ms": [
+   44.2,
+   44.3,
+   44.5,
+   44.3,
+   44.1,
+   44.3,
+   42.8,
+   44.0,
+   44.2,
+   44.4,
+   43.0,
+   44.6,
+   45.2,
+   44.2,
+   44.0,
+   44.2,
+   43.9,
+   44.5,
+   44.2,
+   42.6,
+   44.3,
+   44.3,
+   45.2,
+   44.4,
+   44.1,
+   43.8,
+   43.2,
+   44.3,
+   43.9,
+   44.1
+  ]
+ },
+ "rested": {
+  "measured_at": "2026-12-24 02:29:53",
+  "pause_s": 4,
+  "first_sound_ms": {
+   "n": 30,
+   "median": 42.7,
+   "p90": 43.1,
+   "worst": 43.3,
+   "best": 42.2
+  },
+  "first_byte_ms": {
+   "n": 30,
+   "median": 42.7,
+   "p90": 43.1,
+   "worst": 43.3,
+   "best": 42.2
+  },
+  "heard_ms": {
+   "n": 30,
+   "median": 67.8,
+   "p90": 122.7,
+   "worst": 132.7,
+   "best": 42.3
+  },
+  "speed_x_real_time": 5.38,
+  "speed_x_real_time_slowest": 5.33,
+  "chunks_median": 15.5,
+  "smallest_lead_over_player_ms": 131.1,
+  "starved_runs": 0,
+  "audio_s": {
+   "n": 30,
+   "median": 2.5,
+   "p90": 2.9,
+   "worst": 2.9,
+   "best": 1.9
+  },
+  "every_first_sound_ms": [
+   42.7,
+   42.7,
+   42.5,
+   42.8,
+   42.8,
+   42.6,
+   42.9,
+   42.7,
+   42.3,
+   43.0,
+   42.8,
+   42.4,
+   42.3,
+   42.7,
+   42.8,
+   42.7,
+   42.9,
+   42.5,
+   42.6,
+   43.3,
+   42.6,
+   42.2,
+   42.5,
+   42.5,
+   42.6,
+   42.7,
+   43.1,
+   42.6,
+   42.5,
+   43.1
+  ]
+ },
+ "memory": {
+  "measured_at": "2026-12-24 02:32:07",
+  "card_mib": 7000,
+  "ram_mib": 3616
+ },
+ "audio": {
+  "measured_at": "2026-12-24 02:32:07",
+  "folder": "/home/dxb/.local/share/dxb/voice-bench-20261224/audio/kizagan",
+  "takes": 3
+ },
+ "interrupt": {
+  "measured_at": "2026-12-24 01:23:59",
+  "activity_calibration": {
+   "idle_cores": 0.002,
+   "busy_cores": 1.015,
+   "busy_lowest_cores": 1.007,
+   "threshold_cores": 0.505,
+   "long_answer_s": 2.98
+  },
+  "watched_drops": 300,
+  "runaways": 0,
+  "runaway_list": [],
+  "freed_ms": {
+   "n": 300,
+   "median": 16.6,
+   "p90": 27.9,
+   "worst": 32.4,
+   "best": 2.0
+  },
+  "answers_that_ended_before_the_drop": 0,
+  "card_load_percent_1200ms_after_drop": {
+   "n": 30,
+   "median": 1.0,
+   "p90": 1,
+   "worst": 1,
+   "best": 0
+  },
+  "followed_drops": 100,
+  "next_first_sound_ms": {
+   "n": 100,
+   "median": 57.0,
+   "p90": 67.9,
+   "worst": 74.3,
+   "best": 43.4
+  },
+  "babbled_answers": 0,
+  "babble_list": [],
+  "memory_before": {
+   "card_mib": 7000,
+   "ram_mib": 3506
+  },
+  "memory_after": {
+   "card_mib": 7002,
+   "ram_mib": 3507
+  },
+  "memory_track": [
+   {
+    "card_mib": 7000,
+    "ram_mib": 3506
+   },
+   {
+    "card_mib": 7002,
+    "ram_mib": 3507
+   },
+   {
+    "card_mib": 7002,
+    "ram_mib": 3507
+   },
+   {
+    "card_mib": 7002,
+    "ram_mib": 3507
+   },
+   {
+    "card_mib": 7002,
+    "ram_mib": 3507
+   }
+  ]
+ },
+ "understood": {
+  "recogniser": "Systran/faster-whisper-large-v3",
+  "english_terms": 108,
+  "english_terms_understood": 89,
+  "english_percent": 82.4,
+  "turkish_words": 552,
+  "turkish_wrong_words": 2,
+  "english_lost": [
+   {
+    "take": "M04-1",
+    "term": "full duplex",
+    "heard": "Ses tarafı full duplek çalışıyor. Yani aynı anda hem dinliyor hem konuşuyor."
+   },
+   {
+    "take": "M06-2",
+    "term": "benchmark",
+    "heard": "Bençmark sonuçları geldi. Yeni model eskisinden %30 daha hızlı."
+   },
+   {
+    "take": "M09-1",
+    "term": "backend",
+    "heard": "Bahyen tamam. Fronten tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M09-1",
+    "term": "frontend",
+    "heard": "Bahyen tamam. Fronten tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M09-2",
+    "term": "backend",
+    "heard": "Baken tamam. Frontend tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M09-3",
+    "term": "backend",
+    "heard": "Baken tamam. Frontend tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M13-1",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M13-2",
+    "term": "Claude",
+    "heard": "ChatGPT ile Cloud arasında küçük bir karşılaştırma yaptım ister misiniz?"
+   },
+   {
+    "take": "M13-3",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M14-1",
+    "term": "uptime",
+    "heard": "Server geceleyin yeniden başlamış, Optima yine de %99."
+   },
+   {
+    "take": "M14-2",
+    "term": "uptime",
+    "heard": "Server geceliğin yeniden başlamış. Optima yine de %99."
+   },
+   {
+    "take": "M14-3",
+    "term": "uptime",
+    "heard": "Server geceliğin yeniden başlamış, optima yine de %99."
+   },
+   {
+    "take": "M15-1",
+    "term": "newsletter",
+    "heard": "Nuseter için 3 başlık hazırladım. Open rate geçen ay düşüktü."
+   },
+   {
+    "take": "M15-3",
+    "term": "newsletter",
+    "heard": "Nusletter için 3 başlık hazırladım. Open rate geçen ay düşüktü."
+   },
+   {
+    "take": "M18-2",
+    "term": "meeting",
+    "heard": "MİTİNK NOTLARINI SİLE KANALINA ATTIM DEADLINE CUMA GÜNÜ"
+   },
+   {
+    "take": "M18-2",
+    "term": "Slack",
+    "heard": "MİTİNK NOTLARINI SİLE KANALINA ATTIM DEADLINE CUMA GÜNÜ"
+   },
+   {
+    "take": "M19-1",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş, kısaltınca respons süresi yarıya iniyor."
+   },
+   {
+    "take": "M19-2",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş, kısaltınca respon süresi yarıya iniyor."
+   },
+   {
+    "take": "M19-3",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş. Kısaltınca respon süresi yarıya iniyor."
+   }
+  ],
+  "turkish_wrong": [
+   {
+    "take": "P10-1",
+    "wrong_words": 1,
+    "heard": "Uçağınız sabah 7.30'da kalkıyor. Evden 5'e çıkmanız yeterli."
+   },
+   {
+    "take": "P15-2",
+    "wrong_words": 1,
+    "heard": "Raporu bitirdim. Okumak mı isterseniz yoksa ben mi anlatayım?"
+   }
+  ]
+ },
+ "stability": {
+  "files": 120,
+  "faults": [],
+  "pitch_hz": {
+   "p5": 101,
+   "median": 111,
+   "p95": 131
+  },
+  "jump_at_chunk_joints": 1.106,
+  "jump_in_mid_chunk": 1.092,
+  "joints": 2196
+ }
+}

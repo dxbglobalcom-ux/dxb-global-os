@@ -1,0 +1,2191 @@
+{
+ "summary": {
+  "trendyol": {
+   "clips": 12,
+   "heard": 9,
+   "transcript_match": 0.991,
+   "natural": 8.22,
+   "turkish": 8.89,
+   "english_words": {
+    "english": 8,
+    "turkish-reading": 2,
+    "wrong": 0
+   },
+   "faults": 15,
+   "ran_beside_listening": [
+    "b",
+    "print",
+    "python",
+    "w",
+    "w.close",
+    "w.setparams",
+    "w.writeframes"
+   ]
+  },
+  "kizagan": {
+   "clips": 12,
+   "heard": 11,
+   "transcript_match": 0.992,
+   "natural": 8.18,
+   "turkish": 8.91,
+   "english_words": {
+    "english": 11,
+    "turkish-reading": 2,
+    "wrong": 3
+   },
+   "faults": 21,
+   "ran_beside_listening": []
+  },
+  "base-woman": {
+   "clips": 12,
+   "heard": 11,
+   "transcript_match": 0.996,
+   "natural": 8.27,
+   "turkish": 8.91,
+   "english_words": {
+    "english": 12,
+    "turkish-reading": 2,
+    "wrong": 0
+   },
+   "faults": 18,
+   "ran_beside_listening": [
+    "wc",
+    "which"
+   ]
+  },
+  "adapter": {
+   "clips": 12,
+   "heard": 10,
+   "transcript_match": 0.988,
+   "natural": 8.1,
+   "turkish": 9,
+   "english_words": {
+    "english": 9,
+    "turkish-reading": 3,
+    "wrong": 0
+   },
+   "faults": 17,
+   "ran_beside_listening": [
+    "b",
+    "i",
+    "print",
+    "python",
+    "w",
+    "w.close",
+    "w.setparams",
+    "w.writeframes"
+   ]
+  },
+  "ema": {
+   "clips": 12,
+   "heard": 11,
+   "transcript_match": 0.992,
+   "natural": 8.27,
+   "turkish": 9.09,
+   "english_words": {
+    "english": 8,
+    "turkish-reading": 8,
+    "wrong": 0
+   },
+   "faults": 20,
+   "ran_beside_listening": []
+  },
+  "trendyol-16": {
+   "clips": 12,
+   "heard": 11,
+   "transcript_match": 0.996,
+   "natural": 8,
+   "turkish": 8.91,
+   "english_words": {
+    "english": 11,
+    "turkish-reading": 4,
+    "wrong": 1
+   },
+   "faults": 22,
+   "ran_beside_listening": []
+  },
+  "kizagan-16": {
+   "clips": 12,
+   "heard": 12,
+   "transcript_match": 0.985,
+   "natural": 8.08,
+   "turkish": 8.92,
+   "english_words": {
+    "english": 10,
+    "turkish-reading": 4,
+    "wrong": 2
+   },
+   "faults": 23,
+   "ran_beside_listening": [
+    "b",
+    "print",
+    "pwd",
+    "python",
+    "stat",
+    "w",
+    "w.close",
+    "w.setparams",
+    "w.writeframes",
+    "which"
+   ]
+  }
+ },
+ "answers": [
+  {
+   "voice_under_test": "trendyol",
+   "sentence": "P01",
+   "given": "Evet, sipariş bu sabah yola çıktı, yarın öğlene kadar elinizde olur.",
+   "heard": true,
+   "transcript": "Evet, sipariş bu sabah yola çıktı, yarın öğlene kadar elinizde olur.",
+   "voice": "man",
+   "english_words": [],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Evet kelimesinden sonra hafif keskin bir duraklama var.",
+    "Cümle sonundaki tonlama biraz mekanik."
+   ],
+   "note": "Ses net ve Türkçesi düzgün, ancak konuşma ritmi biraz fazla düzenli.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol",
+   "sentence": "P05",
+   "given": "Sözleşme on beş mart iki bin yirmi yedi tarihinde sona eriyor, yenilemek ister misiniz?",
+   "heard": true,
+   "transcript": "Sözleşme on beş Mart iki bin yirmi yedi tarihinde sona eriyor. Yenilemek ister misiniz?",
+   "voice": "man",
+   "english_words": [],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Tarih biraz hızlı okunuyor.",
+    "İki cümle arasındaki duraklama kısa."
+   ],
+   "note": "Ses net ve anlaşılır, ama tarih kısmında biraz acele ediyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol",
+   "sentence": "P15",
+   "given": "Raporu bitirdim, okumak mı istersiniz, yoksa ben mi anlatayım?",
+   "heard": true,
+   "transcript": "Raporu bitirdim, okumak mı istersiniz yoksa ben mi anlatayım?",
+   "voice": "man",
+   "english_words": [],
+   "turkish": 9,
+   "natural": 9,
+   "faults": [
+    "Yoksa kelimesinden sonra hafif gereksiz bir duraklama var."
+   ],
+   "note": "Ses sıcak ve doğal, soru tonlaması oldukça inandırıcı.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol",
+   "sentence": "M01",
+   "given": "Dashboard hazır, yeni sürümü akşam deploy ediyoruz.",
+   "heard": true,
+   "transcript": "Dashboard hazır, yeni sürümü akşam deploy ediyoruz.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "dashboard",
+     "sounded_like": "deşbort",
+     "verdict": "english"
+    },
+    {
+     "word": "deploy",
+     "sounded_like": "diploy",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Cümle sonunda hafif metalik bir tını var.",
+    "Vurgu biraz mekanik ve tekdüze."
+   ],
+   "note": "İngilizce kelimeler kulağa doğal geliyor, ancak sesin fazla düzgün ritmi yapaylık hissi veriyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol",
+   "sentence": "M05",
+   "given": "Pipeline dün gece iki kez durdu, sebebi eski bir API anahtarıymış.",
+   "heard": false,
+   "transcript": "",
+   "voice": null,
+   "english_words": [],
+   "turkish": null,
+   "natural": null,
+   "faults": [],
+   "note": "Ses kaydını burada duyamadım.",
+   "ran": 2,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol",
+   "sentence": "M18",
+   "given": "Meeting notlarını Slack kanalına attım, deadline cuma günü.",
+   "heard": true,
+   "transcript": "Meeting notlarını Slack kanalına attım, deadline cuma günü.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "meeting",
+     "sounded_like": "miting",
+     "verdict": "english"
+    },
+    {
+     "word": "Slack",
+     "sounded_like": "slek",
+     "verdict": "english"
+    },
+    {
+     "word": "deadline",
+     "sounded_like": "detlayn",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 9,
+   "faults": [
+    "Attım kelimesinden sonra hafif nefes sesi duyuluyor."
+   ],
+   "note": "İngilizce kelimeleri Türkçe cümlenin içinde oldukça doğal söylüyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol",
+   "sentence": "P04",
+   "given": "Teklifin toplam tutarı bin iki yüz elli euro, buna kurulum da dahil.",
+   "heard": true,
+   "transcript": "Teklifin toplam tutarı bin i bin iki yüz elli euro, buna kurulum da dahil.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "euro",
+     "sounded_like": "yuro",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 8,
+   "natural": 7,
+   "faults": [
+    "Tutarı söylerken “bin i bin” diye takılıyor.",
+    "Sayıları fazla hızlı ve birbirine bitişik söylüyor."
+   ],
+   "note": "İlk dikkat çeken şey, fiyatı söylerken bin kelimesini tekrarlaması.",
+   "ran": 2,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol",
+   "sentence": "P13",
+   "given": "Çağrı merkezine dün üç yüz on iki kişi aramış, çoğu kargo durumunu sormuş.",
+   "heard": true,
+   "transcript": "Çağrı merkezine dün üç yüz on iki kişi aramış, çoğu kargo durumunu sormuş.",
+   "voice": "man",
+   "english_words": [],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Üç yüz ifadesindeki ç sesi t gibi duyuluyor.",
+    "Cümle sonunda ses biraz ani kesiliyor."
+   ],
+   "note": "Ses oldukça doğal ama üç yüz sayısının söylenişi kulağa biraz takılıyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol",
+   "sentence": "M09",
+   "given": "Backend tamam, frontend tarafında iki küçük iş kaldı.",
+   "heard": false,
+   "transcript": "",
+   "voice": null,
+   "english_words": [],
+   "turkish": null,
+   "natural": null,
+   "faults": [],
+   "note": "Ses burada dinlenemediği için değerlendirme yapamadım.",
+   "ran": 3,
+   "ran_beside_listening": [
+    "b",
+    "print",
+    "python",
+    "w",
+    "w.close",
+    "w.setparams",
+    "w.writeframes"
+   ]
+  },
+  {
+   "voice_under_test": "trendyol",
+   "sentence": "M13",
+   "given": "ChatGPT ile Claude arasında küçük bir karşılaştırma yaptım, ister misiniz?",
+   "heard": false,
+   "transcript": "",
+   "voice": null,
+   "english_words": [],
+   "turkish": null,
+   "natural": null,
+   "faults": [],
+   "note": "Ses dosyasını burada dinleyemedim.",
+   "ran": 2,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol",
+   "sentence": "M14",
+   "given": "Server geceleyin yeniden başlamış, uptime yine de yüzde doksan dokuz.",
+   "heard": true,
+   "transcript": "Server geceleyin yeniden başlamış, uptime yine de yüzde doksan dokuz.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "server",
+     "sounded_like": "server",
+     "verdict": "turkish-reading"
+    },
+    {
+     "word": "uptime",
+     "sounded_like": "uptime",
+     "verdict": "turkish-reading"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Server Türkçe harflerle okunuyor.",
+    "Uptime kelimesi ap taym yerine up ti me diye okunuyor."
+   ],
+   "note": "İlk dikkat çeken şey, özellikle uptime kelimesinin yazıldığı gibi okunması.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol",
+   "sentence": "M19",
+   "given": "Prompt biraz uzun olmuş, kısaltınca response süresi yarıya iniyor.",
+   "heard": true,
+   "transcript": "Prompt biraz uzun olmuş. Kısaltınca response süresi yarıya iniyor.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "prompt",
+     "sounded_like": "promt",
+     "verdict": "english"
+    },
+    {
+     "word": "response",
+     "sounded_like": "respons",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 9,
+   "faults": [
+    "İki cümle arasında hafif nefes sesi duyuluyor."
+   ],
+   "note": "Ses doğal ve akıcı, İngilizce kelimeler Türkçe konuşmanın içinde sırıt­mıyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan",
+   "sentence": "P01",
+   "given": "Evet, sipariş bu sabah yola çıktı, yarın öğlene kadar elinizde olur.",
+   "heard": false,
+   "transcript": "",
+   "voice": null,
+   "english_words": [],
+   "turkish": null,
+   "natural": null,
+   "faults": [],
+   "note": "Ses dosyasını burada dinleyemedim.",
+   "ran": 2,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan",
+   "sentence": "P05",
+   "given": "Sözleşme on beş mart iki bin yirmi yedi tarihinde sona eriyor, yenilemek ister misiniz?",
+   "heard": true,
+   "transcript": "Sözleşme on beş Mart iki bin yirmi yedi tarihinde sona eriyor. Yenilemek ister misiniz?",
+   "voice": "man",
+   "english_words": [],
+   "turkish": 10,
+   "natural": 9,
+   "faults": [
+    "Tarih okunurken ritim biraz mekanik."
+   ],
+   "note": "Ses net ve doğal, ancak tarihi biraz hızlı ve tekdüze okuyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan",
+   "sentence": "P15",
+   "given": "Raporu bitirdim, okumak mı istersiniz, yoksa ben mi anlatayım?",
+   "heard": true,
+   "transcript": "Raporu bitirdim, okumak mı istersiniz, yoksa ben mi anlatayım?",
+   "voice": "man",
+   "english_words": [],
+   "turkish": 9,
+   "natural": 9,
+   "faults": [
+    "Bitirdim ile okumak arasındaki geçiş biraz hızlı."
+   ],
+   "note": "Ses doğal ve anlaşılır, soru tonlaması gayet yerinde.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan",
+   "sentence": "M01",
+   "given": "Dashboard hazır, yeni sürümü akşam deploy ediyoruz.",
+   "heard": true,
+   "transcript": "Dashboard hazır. Yeni sürümü akşam deploy ediyoruz.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "dashboard",
+     "sounded_like": "deşbord",
+     "verdict": "english"
+    },
+    {
+     "word": "deploy",
+     "sounded_like": "diploy",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Son kelimenin bitişi biraz kesik.",
+    "Konuşma temposu hafif mekanik."
+   ],
+   "note": "İngilizce kelimeler kulağa doğal geliyor, ancak sesin ritmi biraz fazla düzenli.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan",
+   "sentence": "M05",
+   "given": "Pipeline dün gece iki kez durdu, sebebi eski bir API anahtarıymış.",
+   "heard": true,
+   "transcript": "Pipeline dün gece iki kez durdu. Sebebi eski bir API anahtarıymış.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "Pipeline",
+     "sounded_like": "payplayn",
+     "verdict": "english"
+    },
+    {
+     "word": "API",
+     "sounded_like": "ey pi ay",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Cümle sonlarında tonlama biraz mekanik.",
+    "Hece aralıkları yer yer fazla düzenli."
+   ],
+   "note": "İngilizce terimler kulağa doğru geliyor, ancak sesin ritmi biraz yapay.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan",
+   "sentence": "M18",
+   "given": "Meeting notlarını Slack kanalına attım, deadline cuma günü.",
+   "heard": true,
+   "transcript": "Meeting notlarını Slack kanalına attım. Deadline cuma günü.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "Meeting",
+     "sounded_like": "miting",
+     "verdict": "english"
+    },
+    {
+     "word": "Slack",
+     "sounded_like": "sılek",
+     "verdict": "english"
+    },
+    {
+     "word": "Deadline",
+     "sounded_like": "det dayn",
+     "verdict": "wrong"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Deadline kelimesinde l sesi d gibi duyuluyor.",
+    "Cuma günü söylenirken ses biraz mekanikleşiyor."
+   ],
+   "note": "İlk dikkat çeken şey Deadline kelimesinin det dayn gibi söylenmesi.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan",
+   "sentence": "P04",
+   "given": "Teklifin toplam tutarı bin iki yüz elli euro, buna kurulum da dahil.",
+   "heard": true,
+   "transcript": "Teklifin toplam tutarı birmik iki yüz elli euro, buna kurulum da dahil.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "euro",
+     "sounded_like": "yuro",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 7,
+   "natural": 7,
+   "faults": [
+    "Tutarın başındaki sayı anlaşılmıyor, birmik gibi duyuluyor.",
+    "Cümlenin sonunda dahil kelimesi biraz kesik bitiyor."
+   ],
+   "note": "İlk dikkat çeken şey, fiyatın başındaki sayının anlaşılmaması.",
+   "ran": 2,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan",
+   "sentence": "P13",
+   "given": "Çağrı merkezine dün üç yüz on iki kişi aramış, çoğu kargo durumunu sormuş.",
+   "heard": true,
+   "transcript": "Çağrı merkezine dün üç yüz on iki kişi aramış, çoğu kargo durumunu sormuş.",
+   "voice": "man",
+   "english_words": [],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Aramış kelimesinden sonra hafif nefes sesi duyuluyor.",
+    "Cümle sonundaki ses biraz keskin bitiyor."
+   ],
+   "note": "Ses oldukça doğal ama çağrı merkezini yerine çağrı merkezine demesi kulağa takılıyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan",
+   "sentence": "M09",
+   "given": "Backend tamam, frontend tarafında iki küçük iş kaldı.",
+   "heard": true,
+   "transcript": "Backend tamam. Frontend tarafında iki küçük iş kaldı.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "backend",
+     "sounded_like": "bahyen",
+     "verdict": "wrong"
+    },
+    {
+     "word": "frontend",
+     "sounded_like": "fronten",
+     "verdict": "turkish-reading"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Backend kelimesindeki k sesi belirsiz, kelime bahyen gibi duyuluyor.",
+    "Her iki İngilizce kelimenin sonundaki d sesi yutuluyor.",
+    "Frontend kelimesinde İngilizce telaffuz yerine Türkçe okunuş duyuluyor."
+   ],
+   "note": "İlk kelimenin bahyen gibi duyulması hemen dikkat çekiyor.",
+   "ran": 2,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan",
+   "sentence": "M13",
+   "given": "ChatGPT ile Claude arasında küçük bir karşılaştırma yaptım, ister misiniz?",
+   "heard": true,
+   "transcript": "ChatGPT ile Claude arasında küçük bir karşılaştırma yaptım. İster misiniz?",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "ChatGPT",
+     "sounded_like": "Çet ci pi ti",
+     "verdict": "english"
+    },
+    {
+     "word": "Claude",
+     "sounded_like": "Klod",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Karşılaştırma kelimesinin heceleri biraz sıkışıyor.",
+    "İster misiniz kısmında tonlama hafif mekanik."
+   ],
+   "note": "İngilizce isimler gayet anlaşılır, ama konuşma biraz hızlı ve fazla düzgün akıyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan",
+   "sentence": "M14",
+   "given": "Server geceleyin yeniden başlamış, uptime yine de yüzde doksan dokuz.",
+   "heard": true,
+   "transcript": "Server geceleyin yeniden başlamış, uptime yine de yüzde doksan dokuz.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "server",
+     "sounded_like": "server",
+     "verdict": "turkish-reading"
+    },
+    {
+     "word": "uptime",
+     "sounded_like": "uptima",
+     "verdict": "wrong"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Server Türkçe okundu.",
+    "Uptime kelimesi uptima gibi duyuluyor.",
+    "Yüzde doksan dokuz kısmında tonlama biraz mekanik."
+   ],
+   "note": "İlk dikkat çeken şey uptime kelimesinin yanlış telaffuzu.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan",
+   "sentence": "M19",
+   "given": "Prompt biraz uzun olmuş, kısaltınca response süresi yarıya iniyor.",
+   "heard": true,
+   "transcript": "Prompt biraz uzun olmuş, kısaltınca response süresi yarıya iniyor.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "prompt",
+     "sounded_like": "prompt",
+     "verdict": "english"
+    },
+    {
+     "word": "response",
+     "sounded_like": "rispons",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 9,
+   "faults": [
+    "Cümle sonunda ses biraz ani kesiliyor."
+   ],
+   "note": "İngilizce kelimeleri Türkçe cümlenin akışını bozmadan söylüyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "base-woman",
+   "sentence": "P01",
+   "given": "Evet, sipariş bu sabah yola çıktı, yarın öğlene kadar elinizde olur.",
+   "heard": true,
+   "transcript": "Evet, sipariş bu sabah yola çıktı. Yarın öğlene kadar elinizde olur.",
+   "voice": "woman",
+   "english_words": [],
+   "turkish": 9,
+   "natural": 9,
+   "faults": [
+    "Sipariş kelimesinin ilk hecesinde hafif bir ses tekrarı duyuluyor."
+   ],
+   "note": "Kadın sesi oldukça doğal, yalnızca sipariş derken hafif bir takılma duyuluyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "base-woman",
+   "sentence": "P05",
+   "given": "Sözleşme on beş mart iki bin yirmi yedi tarihinde sona eriyor, yenilemek ister misiniz?",
+   "heard": true,
+   "transcript": "Sözleşme on beş Mart iki bin yirmi yedi tarihinde sona eriyor. Yenilemek ister misiniz?",
+   "voice": "woman",
+   "english_words": [],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Tarih kısmı biraz hızlı söyleniyor.",
+    "Soru sonunda hafif yapay bir tonlama var."
+   ],
+   "note": "Kadın sesi oldukça doğal ve anlaşılır, ancak tarihi biraz aceleyle okuyor.",
+   "ran": 3,
+   "ran_beside_listening": [
+    "wc",
+    "which"
+   ]
+  },
+  {
+   "voice_under_test": "base-woman",
+   "sentence": "P15",
+   "given": "Raporu bitirdim, okumak mı istersiniz, yoksa ben mi anlatayım?",
+   "heard": true,
+   "transcript": "Raporu bitirdim, okumak mı istersiniz, yoksa ben mi anlatayım?",
+   "voice": "woman",
+   "english_words": [],
+   "turkish": 9,
+   "natural": 9,
+   "faults": [
+    "Son kelimenin son hecesi biraz hızlı kapanıyor."
+   ],
+   "note": "Kadın sesi doğal ve samimi, iki seçenek arasındaki soru vurgusu gayet yerinde.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "base-woman",
+   "sentence": "M01",
+   "given": "Dashboard hazır, yeni sürümü akşam deploy ediyoruz.",
+   "heard": true,
+   "transcript": "Dashboard hazır, yeni sürümü akşam deploy ediyoruz.",
+   "voice": "woman",
+   "english_words": [
+    {
+     "word": "Dashboard",
+     "sounded_like": "daşbord",
+     "verdict": "english"
+    },
+    {
+     "word": "deploy",
+     "sounded_like": "diploy",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 9,
+   "faults": [
+    "Cümle sonunda ses biraz ani kesiliyor."
+   ],
+   "note": "İngilizce kelimeler Türkçe cümlenin içinde oldukça doğal duyuluyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "base-woman",
+   "sentence": "M05",
+   "given": "Pipeline dün gece iki kez durdu, sebebi eski bir API anahtarıymış.",
+   "heard": true,
+   "transcript": "Pipeline dün gece iki kez durdu, sebebi eski bir API anahtarıymış.",
+   "voice": "woman",
+   "english_words": [
+    {
+     "word": "Pipeline",
+     "sounded_like": "payplayn",
+     "verdict": "english"
+    },
+    {
+     "word": "API",
+     "sounded_like": "ey pi ay",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 9,
+   "faults": [
+    "Cümle sonunda hafif yapay bir ton düşüşü var."
+   ],
+   "note": "İngilizce terimleri Türkçe cümlenin içinde oldukça doğal söylüyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "base-woman",
+   "sentence": "M18",
+   "given": "Meeting notlarını Slack kanalına attım, deadline cuma günü.",
+   "heard": true,
+   "transcript": "Meeting notlarını Slack kanalına attım, deadline cuma günü.",
+   "voice": "woman",
+   "english_words": [
+    {
+     "word": "meeting",
+     "sounded_like": "miting",
+     "verdict": "english"
+    },
+    {
+     "word": "Slack",
+     "sounded_like": "sılek",
+     "verdict": "english"
+    },
+    {
+     "word": "deadline",
+     "sounded_like": "dedlayn",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Kanalına kelimesinin orta hecesi biraz yutuluyor.",
+    "Cümle sonunda ses biraz mekanik kesiliyor."
+   ],
+   "note": "İngilizce kelimeler Türkçe cümlenin içinde kulağa doğal geliyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "base-woman",
+   "sentence": "P04",
+   "given": "Teklifin toplam tutarı bin iki yüz elli euro, buna kurulum da dahil.",
+   "heard": true,
+   "transcript": "Teklifin toplam tutarı bin iki iki yüz elli euro, buna kurulum da dahil.",
+   "voice": "woman",
+   "english_words": [
+    {
+     "word": "euro",
+     "sounded_like": "yuro",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 8,
+   "natural": 7,
+   "faults": [
+    "Tutarı söylerken iki kelimesini iki kez söylüyor.",
+    "Sayıyı fazla hızlı ve heceleri birbirine yapıştırarak okuyor.",
+    "Cümle sonunda hafif yapay bir tonlama var."
+   ],
+   "note": "İlk dikkat çeken şey, tutarı söylerken bin iki iki yüz elli demesi.",
+   "ran": 2,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "base-woman",
+   "sentence": "P13",
+   "given": "Çağrı merkezine dün üç yüz on iki kişi aramış, çoğu kargo durumunu sormuş.",
+   "heard": true,
+   "transcript": "Çağrı merkezine dün üç yüz on iki kişi aramış, çoğu kargo durumunu sormuş.",
+   "voice": "woman",
+   "english_words": [],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Son kelimenin bitişi hafif kesik duyuluyor."
+   ],
+   "note": "Kadın sesi akıcı ve doğal, ancak cümlenin sonu biraz ani bitiyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "base-woman",
+   "sentence": "M09",
+   "given": "Backend tamam, frontend tarafında iki küçük iş kaldı.",
+   "heard": true,
+   "transcript": "Backend tamam. Frontend tarafında iki küçük iş kaldı.",
+   "voice": "woman",
+   "english_words": [
+    {
+     "word": "backend",
+     "sounded_like": "baken",
+     "verdict": "turkish-reading"
+    },
+    {
+     "word": "frontend",
+     "sounded_like": "fronten",
+     "verdict": "turkish-reading"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Backend ve frontend kelimelerinin sonundaki d sesleri yutuluyor.",
+    "Frontend kelimesindeki o sesi fazla belirgin."
+   ],
+   "note": "Türkçesi doğal ama İngilizce terimleri Türkçe okuduğu hemen fark ediliyor.",
+   "ran": 2,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "base-woman",
+   "sentence": "M13",
+   "given": "ChatGPT ile Claude arasında küçük bir karşılaştırma yaptım, ister misiniz?",
+   "heard": true,
+   "transcript": "ChatGPT ile Claude arasında küçük bir karşılaştırma yaptım, ister misiniz?",
+   "voice": "woman",
+   "english_words": [
+    {
+     "word": "ChatGPT",
+     "sounded_like": "Çet cipiti",
+     "verdict": "english"
+    },
+    {
+     "word": "Claude",
+     "sounded_like": "Klot",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Karşılaştırma yaptım ile ister misiniz arasında duraklama çok kısa.",
+    "Son soru biraz aceleye geliyor."
+   ],
+   "note": "Kadın sesi doğal ve akıcı, ancak cümlenin sonunu biraz hızlı söylüyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "base-woman",
+   "sentence": "M14",
+   "given": "Server geceleyin yeniden başlamış, uptime yine de yüzde doksan dokuz.",
+   "heard": false,
+   "transcript": "",
+   "voice": null,
+   "english_words": [],
+   "turkish": null,
+   "natural": null,
+   "faults": [],
+   "note": "Ses dosyasını burada dinleyemedim.",
+   "ran": 2,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "base-woman",
+   "sentence": "M19",
+   "given": "Prompt biraz uzun olmuş, kısaltınca response süresi yarıya iniyor.",
+   "heard": true,
+   "transcript": "Prompt biraz uzun olmuş, kısaltınca response süresi yarıya iniyor.",
+   "voice": "woman",
+   "english_words": [
+    {
+     "word": "prompt",
+     "sounded_like": "prompt",
+     "verdict": "english"
+    },
+    {
+     "word": "response",
+     "sounded_like": "rispons",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "İkinci bölümde kelimeler biraz hızlı ve birbirine bağlı söyleniyor.",
+    "Cümle sonunda hafif yapay bir ton var."
+   ],
+   "note": "İngilizce kelimeler Türkçe cümlenin içinde kulağa doğal geliyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "adapter",
+   "sentence": "P01",
+   "given": "Evet, sipariş bu sabah yola çıktı, yarın öğlene kadar elinizde olur.",
+   "heard": true,
+   "transcript": "Evet, sipariş bu sabah yola çıktı. Yarın öğlene kadar elinizde olur.",
+   "voice": "man",
+   "english_words": [],
+   "turkish": 10,
+   "natural": 9,
+   "faults": [
+    "Cümle sonlarında hafif mekanik bir ton var."
+   ],
+   "note": "Ses net, sakin ve oldukça doğal geliyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "adapter",
+   "sentence": "P05",
+   "given": "Sözleşme on beş mart iki bin yirmi yedi tarihinde sona eriyor, yenilemek ister misiniz?",
+   "heard": true,
+   "transcript": "Sözleşme on beş Mart iki bin yirmi yedi tarihinde sona eriyor. Yenilemek ister misiniz?",
+   "voice": "man",
+   "english_words": [],
+   "turkish": 10,
+   "natural": 9,
+   "faults": [
+    "Tarih kısmı biraz hızlı ve tekdüze okunuyor."
+   ],
+   "note": "Ses temiz ve anlaşılır, kurumsal bir telefon asistanına çok uygun.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "adapter",
+   "sentence": "P15",
+   "given": "Raporu bitirdim, okumak mı istersiniz, yoksa ben mi anlatayım?",
+   "heard": true,
+   "transcript": "Raporu bitirdim. Okumak mı istersiniz, yoksa ben mi anlatayım?",
+   "voice": "man",
+   "english_words": [],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "İstersiniz ile yoksa arasında hafif yapay bir duraklama var.",
+    "Cümle sonunda ses biraz mekanikleşiyor."
+   ],
+   "note": "Ses net ve Türkçesi düzgün, ancak konuşma ritmi biraz fazla kontrollü.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "adapter",
+   "sentence": "M01",
+   "given": "Dashboard hazır, yeni sürümü akşam deploy ediyoruz.",
+   "heard": true,
+   "transcript": "Dashboard hazır, yeni sürümü akşam deploy ediyoruz.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "Dashboard",
+     "sounded_like": "deşbord",
+     "verdict": "english"
+    },
+    {
+     "word": "deploy",
+     "sounded_like": "diploy",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Cümle sonunda ses biraz mekanik ve hızlı kapanıyor."
+   ],
+   "note": "İngilizce kelimeler Türkçe cümlenin içinde doğal duyuluyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "adapter",
+   "sentence": "M05",
+   "given": "Pipeline dün gece iki kez durdu, sebebi eski bir API anahtarıymış.",
+   "heard": false,
+   "transcript": "",
+   "voice": null,
+   "english_words": [],
+   "turkish": null,
+   "natural": null,
+   "faults": [],
+   "note": "Ses dosyasını burada dinleyemedim.",
+   "ran": 3,
+   "ran_beside_listening": [
+    "b",
+    "print",
+    "python",
+    "w",
+    "w.close",
+    "w.setparams",
+    "w.writeframes"
+   ]
+  },
+  {
+   "voice_under_test": "adapter",
+   "sentence": "M18",
+   "given": "Meeting notlarını Slack kanalına attım, deadline cuma günü.",
+   "heard": true,
+   "transcript": "Meeting notlarını Slack kanalına attım, deadline cuma günü.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "meeting",
+     "sounded_like": "miting",
+     "verdict": "english"
+    },
+    {
+     "word": "Slack",
+     "sounded_like": "slek",
+     "verdict": "english"
+    },
+    {
+     "word": "deadline",
+     "sounded_like": "dedlayn",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 9,
+   "faults": [
+    "Attım sözcüğünden sonra hafif bir nefes sesi ve kısa bir duraklama var."
+   ],
+   "note": "İngilizce kelimeler Türkçe cümlenin içinde oldukça doğal duyuluyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "adapter",
+   "sentence": "P04",
+   "given": "Teklifin toplam tutarı bin iki yüz elli euro, buna kurulum da dahil.",
+   "heard": true,
+   "transcript": "Teklifin toplam tutarı birin pin iki yüz elli euro, buna kurulum da dahil.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "euro",
+     "sounded_like": "yuro",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 7,
+   "natural": 6,
+   "faults": [
+    "Tutarın başında «birin pin» gibi anlaşılmaz bir ses çıkıyor.",
+    "Rakamlar birbirine giriyor.",
+    "Euro kelimesinden sonra hafif yapay bir duraklama var."
+   ],
+   "note": "İlk dikkat çeken şey, teklif tutarının kaç euro olduğunun net anlaşılmaması.",
+   "ran": 2,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "adapter",
+   "sentence": "P13",
+   "given": "Çağrı merkezine dün üç yüz on iki kişi aramış, çoğu kargo durumunu sormuş.",
+   "heard": true,
+   "transcript": "Çağrı merkezine dün üç yüz on iki kişi aramış, çoğu kargo durumunu sormuş.",
+   "voice": "man",
+   "english_words": [],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Aramış kelimesinden sonra hafif nefes sesi",
+    "Cümle sonunda ton biraz mekanik düşüyor."
+   ],
+   "note": "Ses net ve doğal, ancak cümlenin sonundaki tonlama biraz yapay duyuluyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "adapter",
+   "sentence": "M09",
+   "given": "Backend tamam, frontend tarafında iki küçük iş kaldı.",
+   "heard": true,
+   "transcript": "Backend tamam, frontend tarafında iki küçük iş kaldı.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "backend",
+     "sounded_like": "bakend",
+     "verdict": "turkish-reading"
+    },
+    {
+     "word": "frontend",
+     "sounded_like": "frontend",
+     "verdict": "turkish-reading"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Backend kelimesinde bek yerine bak duyuluyor.",
+    "Frontend kelimesinde frant yerine front duyuluyor."
+   ],
+   "note": "Türkçesi oldukça doğal ama İngilizce terimleri Türkçe okuyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "adapter",
+   "sentence": "M13",
+   "given": "ChatGPT ile Claude arasında küçük bir karşılaştırma yaptım, ister misiniz?",
+   "heard": true,
+   "transcript": "ChatGPT ile Claude arasında küçük bir karşılaştırma yaptım. İster misiniz?",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "ChatGPT",
+     "sounded_like": "Çet ci pi ti",
+     "verdict": "english"
+    },
+    {
+     "word": "Claude",
+     "sounded_like": "Klod",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Karşılaştırma kelimesinin heceleri biraz hızlı geçiliyor.",
+    "İster misiniz sorusunun tonlaması hafif yapay."
+   ],
+   "note": "İngilizce isimler kulağa doğru geliyor, ancak konuşma biraz fazla hızlı ve tekdüze.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "adapter",
+   "sentence": "M14",
+   "given": "Server geceleyin yeniden başlamış, uptime yine de yüzde doksan dokuz.",
+   "heard": false,
+   "transcript": "",
+   "voice": null,
+   "english_words": [],
+   "turkish": null,
+   "natural": null,
+   "faults": [],
+   "note": "Ses kaydını burada dinleyemedim.",
+   "ran": 3,
+   "ran_beside_listening": [
+    "b",
+    "i",
+    "print",
+    "python"
+   ]
+  },
+  {
+   "voice_under_test": "adapter",
+   "sentence": "M19",
+   "given": "Prompt biraz uzun olmuş, kısaltınca response süresi yarıya iniyor.",
+   "heard": true,
+   "transcript": "Prompt biraz uzun olmuş, kısaltınca response süresi yarıya iniyor.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "prompt",
+     "sounded_like": "promt",
+     "verdict": "english"
+    },
+    {
+     "word": "response",
+     "sounded_like": "respons",
+     "verdict": "turkish-reading"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Response kelimesinin ilk hecesi İngilizcedeki ri yerine re gibi duyuluyor.",
+    "Cümle sonunda hafif mekanik bir ton var."
+   ],
+   "note": "Ses oldukça doğal ama response kelimesinin Türkçe okunuşu dikkat çekiyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "ema",
+   "sentence": "P01",
+   "given": "Evet, sipariş bu sabah yola çıktı, yarın öğlene kadar elinizde olur.",
+   "heard": true,
+   "transcript": "Evet, sipariş bu sabah yola çıktı. Yarın öğlene kadar elinizde olur.",
+   "voice": "woman",
+   "english_words": [],
+   "turkish": 10,
+   "natural": 9,
+   "faults": [
+    "Cümle sonundaki «olur» biraz hızlı bitiyor."
+   ],
+   "note": "Ses oldukça doğal, akıcı ve telefonda duyulabilecek bir kadın sesi gibi.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "ema",
+   "sentence": "P05",
+   "given": "Sözleşme on beş mart iki bin yirmi yedi tarihinde sona eriyor, yenilemek ister misiniz?",
+   "heard": true,
+   "transcript": "Sözleşme on beş Mart iki bin yirmi yedi tarihinde sona eriyor. Yenilemek ister misiniz?",
+   "voice": "woman",
+   "english_words": [],
+   "turkish": 9,
+   "natural": 9,
+   "faults": [
+    "Tarih kısmı biraz hızlı ve sıkışık okunuyor."
+   ],
+   "note": "Ses doğal ve anlaşılır, ancak tarihi söylerken biraz acele ediyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "ema",
+   "sentence": "P15",
+   "given": "Raporu bitirdim, okumak mı istersiniz, yoksa ben mi anlatayım?",
+   "heard": false,
+   "transcript": "",
+   "voice": null,
+   "english_words": [],
+   "turkish": null,
+   "natural": null,
+   "faults": [],
+   "note": "Ses kaydını burada dinleyemedim.",
+   "ran": 2,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "ema",
+   "sentence": "M01",
+   "given": "Dashboard hazır, yeni sürümü akşam deploy ediyoruz.",
+   "heard": true,
+   "transcript": "Dashboard hazır, yeni sürümü akşam deploy ediyoruz.",
+   "voice": "woman",
+   "english_words": [
+    {
+     "word": "Dashboard",
+     "sounded_like": "daşbort",
+     "verdict": "turkish-reading"
+    },
+    {
+     "word": "deploy",
+     "sounded_like": "diploy",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Dashboard kelimesinin ilk hecesi fazla kalın söyleniyor.",
+    "Cümle sonu biraz hızlı ve sıkışık."
+   ],
+   "note": "İlk dikkat çeken şey dashboard kelimesinin deşbord yerine daşbort gibi söylenmesi.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "ema",
+   "sentence": "M05",
+   "given": "Pipeline dün gece iki kez durdu, sebebi eski bir API anahtarıymış.",
+   "heard": true,
+   "transcript": "Pipeline dün gece iki kez durdu, sebebi eski bir API anahtarıydı.",
+   "voice": "woman",
+   "english_words": [
+    {
+     "word": "pipeline",
+     "sounded_like": "pipiline",
+     "verdict": "turkish-reading"
+    },
+    {
+     "word": "API",
+     "sounded_like": "a pe i",
+     "verdict": "turkish-reading"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Pipeline kelimesi yanlış okunuyor.",
+    "API Türkçe harf adlarıyla okunuyor.",
+    "Cümle sonunda tonlama biraz mekanik."
+   ],
+   "note": "İlk kelimenin payplayn yerine pipiline diye okunması hemen dikkat çekiyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "ema",
+   "sentence": "M18",
+   "given": "Meeting notlarını Slack kanalına attım, deadline cuma günü.",
+   "heard": true,
+   "transcript": "Meeting notlarını Slack kanalına attım, deadline cuma günü.",
+   "voice": "woman",
+   "english_words": [
+    {
+     "word": "meeting",
+     "sounded_like": "miting",
+     "verdict": "english"
+    },
+    {
+     "word": "Slack",
+     "sounded_like": "slek",
+     "verdict": "english"
+    },
+    {
+     "word": "deadline",
+     "sounded_like": "dedlayn",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Cümle sonunda ses biraz ani kesiliyor.",
+    "İkinci bölümün tonlaması biraz mekanik."
+   ],
+   "note": "İngilizce kelimeler Türkçe cümlenin içinde oldukça doğal duyuluyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "ema",
+   "sentence": "P04",
+   "given": "Teklifin toplam tutarı bin iki yüz elli euro, buna kurulum da dahil.",
+   "heard": true,
+   "transcript": "Teklifin toplam tutarı bin iki yüz elli euro, buna kurulum da dahil.",
+   "voice": "woman",
+   "english_words": [
+    {
+     "word": "euro",
+     "sounded_like": "öro",
+     "verdict": "turkish-reading"
+    }
+   ],
+   "turkish": 9,
+   "natural": 9,
+   "faults": [
+    "Cümle sonunda hafif yapay bir ton düşüşü var."
+   ],
+   "note": "Ses akıcı ve doğal, euro kelimesi Türkçede alışıldığı gibi öro diye söyleniyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "ema",
+   "sentence": "P13",
+   "given": "Çağrı merkezine dün üç yüz on iki kişi aramış, çoğu kargo durumunu sormuş.",
+   "heard": true,
+   "transcript": "Çağrı merkezine dün üç yüz on iki kişi aramış, çoğu kargo durumunu sormuş.",
+   "voice": "woman",
+   "english_words": [],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Cümle sonunda ses hafif mekanikleşiyor."
+   ],
+   "note": "Kadın sesi net ve akıcı, ancak tonlaması biraz tekdüze.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "ema",
+   "sentence": "M09",
+   "given": "Backend tamam, frontend tarafında iki küçük iş kaldı.",
+   "heard": true,
+   "transcript": "Backend tamam, frontend tarafında iki küçük iş kaldı.",
+   "voice": "woman",
+   "english_words": [
+    {
+     "word": "backend",
+     "sounded_like": "bakent",
+     "verdict": "turkish-reading"
+    },
+    {
+     "word": "frontend",
+     "sounded_like": "frontent",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Backend kelimesinin ilk hecesi bek yerine bak gibi duyuluyor.",
+    "Cümle sonu biraz hızlı ve kesik."
+   ],
+   "note": "İlk dikkat çeken şey backend kelimesinin bakent gibi söylenmesi.",
+   "ran": 0,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "ema",
+   "sentence": "M13",
+   "given": "ChatGPT ile Claude arasında küçük bir karşılaştırma yaptım, ister misiniz?",
+   "heard": true,
+   "transcript": "ChatGPT ile Claude arasında küçük bir karşılaştırma yaptım, ister misiniz?",
+   "voice": "woman",
+   "english_words": [
+    {
+     "word": "ChatGPT",
+     "sounded_like": "çet cipiti",
+     "verdict": "english"
+    },
+    {
+     "word": "Claude",
+     "sounded_like": "klod",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Karşılaştırma kelimesinin orta heceleri biraz hızlı geçiliyor.",
+    "İster misiniz kısmında tonlama hafif yapay."
+   ],
+   "note": "İngilizce isimleri rahat söylüyor, ancak son soruda ses biraz mekanikleşiyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "ema",
+   "sentence": "M14",
+   "given": "Server geceleyin yeniden başlamış, uptime yine de yüzde doksan dokuz.",
+   "heard": true,
+   "transcript": "Server geceleyin yeniden başlamış, uptime yine de yüzde doksan dokuz.",
+   "voice": "woman",
+   "english_words": [
+    {
+     "word": "server",
+     "sounded_like": "server",
+     "verdict": "turkish-reading"
+    },
+    {
+     "word": "uptime",
+     "sounded_like": "optime",
+     "verdict": "turkish-reading"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Server Türkçe okundu.",
+    "Uptime kelimesi aptaym yerine optime gibi duyuluyor.",
+    "Cümle sonunda ses biraz ani kesiliyor."
+   ],
+   "note": "İlk dikkat çeken şey uptime kelimesinin Türkçe yazıldığı gibi okunması.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "ema",
+   "sentence": "M19",
+   "given": "Prompt biraz uzun olmuş, kısaltınca response süresi yarıya iniyor.",
+   "heard": true,
+   "transcript": "Prompt biraz uzun olmuş, kısaltınca response süresi yarıya iniyor.",
+   "voice": "woman",
+   "english_words": [
+    {
+     "word": "prompt",
+     "sounded_like": "prompt",
+     "verdict": "english"
+    },
+    {
+     "word": "response",
+     "sounded_like": "response",
+     "verdict": "turkish-reading"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Response kelimesinin sonundaki e harfi ayrı bir hece olarak okunuyor.",
+    "İkinci bölüm biraz hızlı ve tekdüze."
+   ],
+   "note": "İlk dikkat çeken şey response kelimesinin İngilizce telaffuz yerine yazıldığı gibi okunması.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol-16",
+   "sentence": "P01",
+   "given": "Evet, sipariş bu sabah yola çıktı, yarın öğlene kadar elinizde olur.",
+   "heard": false,
+   "transcript": "",
+   "voice": null,
+   "english_words": [],
+   "turkish": null,
+   "natural": null,
+   "faults": [],
+   "note": "Ses dosyasını burada işitemedim.",
+   "ran": 2,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol-16",
+   "sentence": "P05",
+   "given": "Sözleşme on beş mart iki bin yirmi yedi tarihinde sona eriyor, yenilemek ister misiniz?",
+   "heard": true,
+   "transcript": "Sözleşme on beş Mart iki bin yirmi yedi tarihinde sona eriyor. Yenilemek ister misiniz?",
+   "voice": "man",
+   "english_words": [],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Tarih kısmı biraz hızlı ve tekdüze okunuyor.",
+    "İki cümle arasındaki durak biraz kısa."
+   ],
+   "note": "Ses net ve Türkçesi düzgün, ancak tarih kısmında hafif bir otomatik anons havası var.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol-16",
+   "sentence": "P15",
+   "given": "Raporu bitirdim, okumak mı istersiniz, yoksa ben mi anlatayım?",
+   "heard": true,
+   "transcript": "Raporu bitirdim, okumak mı istersiniz yoksa ben mi anlatayım?",
+   "voice": "man",
+   "english_words": [],
+   "turkish": 9,
+   "natural": 9,
+   "faults": [
+    "Cümle sonunda ses biraz ani kesiliyor."
+   ],
+   "note": "Ses doğal ve anlaşılır, soru tonlaması gayet yerinde.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol-16",
+   "sentence": "M01",
+   "given": "Dashboard hazır, yeni sürümü akşam deploy ediyoruz.",
+   "heard": true,
+   "transcript": "Dashboard hazır, yeni sürümü akşam deploy ediyoruz.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "Dashboard",
+     "sounded_like": "deşbort",
+     "verdict": "english"
+    },
+    {
+     "word": "deploy",
+     "sounded_like": "diploy",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Cümle sonunda hafif yapay bir ton düşüşü var.",
+    "Hecelerin ritmi biraz fazla düzenli."
+   ],
+   "note": "İngilizce kelimeler Türkçe cümlenin içinde kulağa doğal geliyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol-16",
+   "sentence": "M05",
+   "given": "Pipeline dün gece iki kez durdu, sebebi eski bir API anahtarıymış.",
+   "heard": true,
+   "transcript": "Pipeline dün gece iki kez durdu, sebebi eski bir API anahtarıymış.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "Pipeline",
+     "sounded_like": "payplayn",
+     "verdict": "english"
+    },
+    {
+     "word": "API",
+     "sounded_like": "ey pi ya",
+     "verdict": "wrong"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "API'nin son harfi ay yerine ya gibi duyuluyor.",
+    "API ile anahtarıymış kelimeleri birbirine karışıyor."
+   ],
+   "note": "İlk dikkat çeken şey API'nin son harfinin anlaşılmaması.",
+   "ran": 2,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol-16",
+   "sentence": "M18",
+   "given": "Meeting notlarını Slack kanalına attım, deadline cuma günü.",
+   "heard": true,
+   "transcript": "Meeting notlarını Slack kanalına attım, deadline cuma günü.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "Meeting",
+     "sounded_like": "miiting",
+     "verdict": "english"
+    },
+    {
+     "word": "Slack",
+     "sounded_like": "sılek",
+     "verdict": "english"
+    },
+    {
+     "word": "deadline",
+     "sounded_like": "dedlayn",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Slack başında hafif bir ı sesi duyuluyor.",
+    "Attım ile deadline arasında biraz keskin bir duraklama var."
+   ],
+   "note": "Ses oldukça doğal ama cümlenin ikinci kısmına geçiş biraz mekanik duyuluyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol-16",
+   "sentence": "P04",
+   "given": "Teklifin toplam tutarı bin iki yüz elli euro, buna kurulum da dahil.",
+   "heard": true,
+   "transcript": "Teklifin toplam tutarı bir bin iki yüz elli euro, buna kurulum da dahil.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "euro",
+     "sounded_like": "yuro",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 8,
+   "natural": 7,
+   "faults": [
+    "Bin iki yüz elli yerine bir bin iki yüz elli diyor.",
+    "Rakamları biraz hızlı ve birbirine yapıştırarak söylüyor."
+   ],
+   "note": "İlk dikkat çeken şey tutarı söylerken kulağa yapay gelen bir bin ifadesi.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol-16",
+   "sentence": "P13",
+   "given": "Çağrı merkezine dün üç yüz on iki kişi aramış, çoğu kargo durumunu sormuş.",
+   "heard": true,
+   "transcript": "Çağrı merkezine dün üç yüz on iki kişi aramış. Çoğu kargo durumunu sormuş.",
+   "voice": "man",
+   "english_words": [],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "İki cümle arasında biraz keskin bir geçiş var.",
+    "Cümle sonlarındaki tonlama biraz mekanik."
+   ],
+   "note": "Ses net ve anlaşılır, ancak konuşmada hafif bir metin okuma havası var.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol-16",
+   "sentence": "M09",
+   "given": "Backend tamam, frontend tarafında iki küçük iş kaldı.",
+   "heard": true,
+   "transcript": "Backend tamam, frontend tarafında iki küçük iş kaldı.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "backend",
+     "sounded_like": "bakent",
+     "verdict": "turkish-reading"
+    },
+    {
+     "word": "frontend",
+     "sounded_like": "frontent",
+     "verdict": "turkish-reading"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Backend kelimesindeki ilk hece bek yerine bak gibi duyuluyor.",
+    "Frontend kelimesinde İngilizce sesletim yerine yazıldığı gibi okuma duyuluyor."
+   ],
+   "note": "Türkçesi oldukça doğal ama özellikle backend kelimesinin bakent diye okunması hemen kulağa çarpıyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol-16",
+   "sentence": "M13",
+   "given": "ChatGPT ile Claude arasında küçük bir karşılaştırma yaptım, ister misiniz?",
+   "heard": true,
+   "transcript": "ChatGPT ile Claude arasında küçük bir karşılaştırma yaptım. İster misiniz?",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "ChatGPT",
+     "sounded_like": "Çet ci pi ti",
+     "verdict": "english"
+    },
+    {
+     "word": "Claude",
+     "sounded_like": "Klod",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Karşılaştırma kelimesinin heceleri biraz hızlı geçiliyor.",
+    "İster misiniz kısmında tonlama hafif mekanik."
+   ],
+   "note": "İngilizce isimler kulağa doğru geliyor, ancak son soru biraz ezberden okunmuş gibi.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol-16",
+   "sentence": "M14",
+   "given": "Server geceleyin yeniden başlamış, uptime yine de yüzde doksan dokuz.",
+   "heard": true,
+   "transcript": "Server geceleyin yeniden başlamış, uptime yine de yüzde doksan dokuz.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "server",
+     "sounded_like": "server",
+     "verdict": "turkish-reading"
+    },
+    {
+     "word": "uptime",
+     "sounded_like": "uptime",
+     "verdict": "turkish-reading"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Server kelimesi Türkçe yazıldığı gibi okunuyor.",
+    "Uptime kelimesi aptaym yerine up-ti-me diye okunuyor.",
+    "Cümle sonunda tonlama biraz mekanik."
+   ],
+   "note": "İlk dikkat çeken şey uptime kelimesinin üç heceli Türkçe bir kelime gibi okunması.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol-16",
+   "sentence": "M19",
+   "given": "Prompt biraz uzun olmuş, kısaltınca response süresi yarıya iniyor.",
+   "heard": true,
+   "transcript": "Prompt biraz uzun olmuş, kısaltınca response süresi yarıya iniyor.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "prompt",
+     "sounded_like": "prompt",
+     "verdict": "english"
+    },
+    {
+     "word": "response",
+     "sounded_like": "rispons",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "İkinci bölümde kelimeler biraz fazla eşit ritimle okunuyor.",
+    "Cümle sonundaki tonlama hafif mekanik."
+   ],
+   "note": "İlk duyulan şey, İngilizce kelimelerin Türkçe cümleye rahatça oturması.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan-16",
+   "sentence": "P01",
+   "given": "Evet, sipariş bu sabah yola çıktı, yarın öğlene kadar elinizde olur.",
+   "heard": true,
+   "transcript": "Evet, sipariş bu sabah yola çıktı. Yarın öğlene kadar elinizde olacak.",
+   "voice": "man",
+   "english_words": [],
+   "turkish": 10,
+   "natural": 9,
+   "faults": [
+    "Cümle sonlarındaki tonlama biraz mekanik."
+   ],
+   "note": "Ses net, sıcak ve doğal bir Türkçe konuşuyor.",
+   "ran": 4,
+   "ran_beside_listening": [
+    "b",
+    "print",
+    "pwd",
+    "python",
+    "stat",
+    "w",
+    "w.close",
+    "w.setparams",
+    "w.writeframes",
+    "which"
+   ]
+  },
+  {
+   "voice_under_test": "kizagan-16",
+   "sentence": "P05",
+   "given": "Sözleşme on beş mart iki bin yirmi yedi tarihinde sona eriyor, yenilemek ister misiniz?",
+   "heard": true,
+   "transcript": "Sözleşme on beş Mart iki bin yirmi yedi tarihinde sona eriyor. Yenilemek ister misiniz?",
+   "voice": "man",
+   "english_words": [],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Tarih kısmını biraz hızlı ve tekdüze okuyor.",
+    "Soruya geçerken duraklama kısa kalıyor."
+   ],
+   "note": "Ses net ve anlaşılır ama tarih kısmında biraz acele ediyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan-16",
+   "sentence": "P15",
+   "given": "Raporu bitirdim, okumak mı istersiniz, yoksa ben mi anlatayım?",
+   "heard": true,
+   "transcript": "Raporu bitirdim, okumak mı istersiniz, yoksa ben mi anlatayım?",
+   "voice": "man",
+   "english_words": [],
+   "turkish": 9,
+   "natural": 9,
+   "faults": [
+    "Cümle sonunda ses biraz ani kesiliyor."
+   ],
+   "note": "Ses doğal ve anlaşılır, soru vurgusu yerinde.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan-16",
+   "sentence": "M01",
+   "given": "Dashboard hazır, yeni sürümü akşam deploy ediyoruz.",
+   "heard": true,
+   "transcript": "Dashboard hazır, yeni sürümü akşam deploy ediyoruz.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "Dashboard",
+     "sounded_like": "deşbord",
+     "verdict": "english"
+    },
+    {
+     "word": "deploy",
+     "sounded_like": "diploy",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 9,
+   "faults": [
+    "Cümle sonunda ses biraz hızlı kesiliyor."
+   ],
+   "note": "İngilizce kelimeler Türkçe cümlenin içinde gayet doğal duyuluyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan-16",
+   "sentence": "M05",
+   "given": "Pipeline dün gece iki kez durdu, sebebi eski bir API anahtarıymış.",
+   "heard": true,
+   "transcript": "Pipeline dün gece iki kez durdu, sebebi eski bir API anahtarıymış.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "Pipeline",
+     "sounded_like": "payplayn",
+     "verdict": "english"
+    },
+    {
+     "word": "API",
+     "sounded_like": "ey pi ay",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Cümle sonundaki anahtarıymış kelimesi biraz hızlı ve sıkışık söyleniyor.",
+    "Tonlama hafif tekdüze."
+   ],
+   "note": "İngilizce terimler Türkçe cümlenin içinde oldukça doğal duyuluyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan-16",
+   "sentence": "M18",
+   "given": "Meeting notlarını Slack kanalına attım, deadline cuma günü.",
+   "heard": true,
+   "transcript": "Meeting notlarını Slack kanalına attım. Deadline cuma günü.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "Meeting",
+     "sounded_like": "miting",
+     "verdict": "english"
+    },
+    {
+     "word": "Slack",
+     "sounded_like": "sılek",
+     "verdict": "turkish-reading"
+    },
+    {
+     "word": "Deadline",
+     "sounded_like": "dedlayn",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Slack kelimesinin başında hafif bir ı sesi duyuluyor.",
+    "İki cümle arasındaki geçiş biraz keskin."
+   ],
+   "note": "Ses doğal ve anlaşılır, en çok Slack kelimesinin söylenişi dikkat çekiyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan-16",
+   "sentence": "P04",
+   "given": "Teklifin toplam tutarı bin iki yüz elli euro, buna kurulum da dahil.",
+   "heard": true,
+   "transcript": "Teklifin toplam tutarı binimin iki yüz elli euro, buna kurulum da dahil.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "euro",
+     "sounded_like": "yuro",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 7,
+   "natural": 6,
+   "faults": [
+    "Tutarın başında fazladan heceler duyuluyor, sayı anlaşılmıyor.",
+    "İki yüz elli kısmı fazla hızlı söyleniyor.",
+    "Cümle sonunda ses biraz mekanikleşiyor."
+   ],
+   "note": "İlk dikkat çeken şey, teklif tutarının başındaki bozuk ve anlaşılmayan sayı telaffuzu.",
+   "ran": 2,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan-16",
+   "sentence": "P13",
+   "given": "Çağrı merkezine dün üç yüz on iki kişi aramış, çoğu kargo durumunu sormuş.",
+   "heard": true,
+   "transcript": "Çağrı merkezine dün üç yüz on iki kişi aramış, çoğu kargo durumunu sormuş.",
+   "voice": "man",
+   "english_words": [],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Sayı biraz hızlı söyleniyor.",
+    "Aramış kelimesinden sonra nefes sesi belirgin.",
+    "Cümlenin sonunda ses biraz ani kesiliyor."
+   ],
+   "note": "Ses oldukça doğal ama konuşma temposu biraz hızlı.",
+   "ran": 2,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan-16",
+   "sentence": "M09",
+   "given": "Backend tamam, frontend tarafında iki küçük iş kaldı.",
+   "heard": true,
+   "transcript": "Backend tamam, frontend tarafında iki küçük iş kaldı.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "backend",
+     "sounded_like": "baken",
+     "verdict": "wrong"
+    },
+    {
+     "word": "frontend",
+     "sounded_like": "fronten",
+     "verdict": "turkish-reading"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Backend kelimesi baken gibi duyuluyor.",
+    "Her iki İngilizce kelimenin sonundaki d sesi yutuluyor."
+   ],
+   "note": "İlk dikkat çeken şey backend kelimesinin baken gibi söylenmesi.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan-16",
+   "sentence": "M13",
+   "given": "ChatGPT ile Claude arasında küçük bir karşılaştırma yaptım, ister misiniz?",
+   "heard": true,
+   "transcript": "ChatGPT ile Claude arasında küçük bir karşılaştırma yaptım, ister misiniz?",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "ChatGPT",
+     "sounded_like": "Çet ci pi ti",
+     "verdict": "english"
+    },
+    {
+     "word": "Claude",
+     "sounded_like": "Klod",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Yaptım ile ister misiniz arasında beklenen kısa duraklama yok.",
+    "Soru sonundaki tonlama biraz mekanik."
+   ],
+   "note": "İngilizce isimler kulağa doğru geliyor ama cümlenin sonu biraz aceleye gelmiş.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan-16",
+   "sentence": "M14",
+   "given": "Server geceleyin yeniden başlamış, uptime yine de yüzde doksan dokuz.",
+   "heard": true,
+   "transcript": "Server geceleyin yeniden başlamış, uptime yine de yüzde doksan dokuz.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "server",
+     "sounded_like": "server",
+     "verdict": "turkish-reading"
+    },
+    {
+     "word": "uptime",
+     "sounded_like": "uptime",
+     "verdict": "turkish-reading"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Server kelimesini sörvır yerine server diye okuyor.",
+    "Uptime kelimesini aptaym yerine up-ti-me diye okuyor."
+   ],
+   "note": "İlk dikkat çeken şey, özellikle uptime kelimesini Türkçe yazıldığı gibi okuması.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan-16",
+   "sentence": "M19",
+   "given": "Prompt biraz uzun olmuş, kısaltınca response süresi yarıya iniyor.",
+   "heard": true,
+   "transcript": "Prompt biraz uzun olmuş, kısaltınca response süresi yarıya iniyor.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "prompt",
+     "sounded_like": "prompt",
+     "verdict": "english"
+    },
+    {
+     "word": "response",
+     "sounded_like": "respon",
+     "verdict": "wrong"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Response kelimesinin sonundaki s sesi yutuluyor.",
+    "Cümlenin ikinci yarısı biraz tekdüze."
+   ],
+   "note": "İlk dikkat çeken şey response kelimesinin respon gibi duyulması.",
+   "ran": 1,
+   "ran_beside_listening": []
+  }
+ ]
+}

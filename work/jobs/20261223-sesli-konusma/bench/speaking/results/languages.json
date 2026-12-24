@@ -1,0 +1,94 @@
+{
+ "first_sound_ms": {
+  "en-base": {
+   "n": 10,
+   "median": 43.0,
+   "p90": 46.2,
+   "worst": 46.2,
+   "best": 42.7
+  },
+  "de-base": {
+   "n": 10,
+   "median": 44.5,
+   "p90": 47.7,
+   "worst": 47.7,
+   "best": 44.2
+  },
+  "ar-base": {
+   "n": 10,
+   "median": 47.6,
+   "p90": 51.5,
+   "worst": 51.5,
+   "best": 47.0
+  },
+  "tr-base": {
+   "n": 10,
+   "median": 44.6,
+   "p90": 45.0,
+   "worst": 45.0,
+   "best": 44.0
+  },
+  "en-adapter": {
+   "n": 10,
+   "median": 95.9,
+   "p90": 100.4,
+   "worst": 100.4,
+   "best": 57.2
+  },
+  "de-adapter": {
+   "n": 10,
+   "median": 58.0,
+   "p90": 63.3,
+   "worst": 63.3,
+   "best": 56.5
+  },
+  "ar-adapter": {
+   "n": 10,
+   "median": 57.4,
+   "p90": 57.8,
+   "worst": 57.8,
+   "best": 56.8
+  },
+  "tr-adapter": {
+   "n": 10,
+   "median": 56.7,
+   "p90": 59.4,
+   "worst": 59.4,
+   "best": 55.6
+  }
+ },
+ "recogniser_heard": {
+  "ar-adapter": {
+   "language": "ar",
+   "text": "صباح الخير، لقد غادر طلبك المستودع اليوم وسيصل يوم الجمعة"
+  },
+  "ar-base": {
+   "language": "ar",
+   "text": "صباح الخير، لقد غادر طلبك المستودع اليوم وسيصل يوم الجمعة"
+  },
+  "de-adapter": {
+   "language": "de",
+   "text": "Guten Morgen, Ihre Bestellung hat heute das Lager verlassen und kommt am Freitag an."
+  },
+  "de-base": {
+   "language": "de",
+   "text": "Guten Morgen. Ihre Bestellung hat heute das Lager verlassen und kommt am Freitag an."
+  },
+  "en-adapter": {
+   "language": "en",
+   "text": "Good morning, your order left the warehouse today and it should arrive on Friday."
+  },
+  "en-base": {
+   "language": "en",
+   "text": "Good morning, your order left the warehouse today and it should arrive on Friday."
+  },
+  "tr-adapter": {
+   "language": "tr",
+   "text": "Günaydın, siparişiniz bugün depodan çıktı. Cuma günü elinizde olur."
+  },
+  "tr-base": {
+   "language": "tr",
+   "text": "Günaydın, siparişiniz bugün depodan çıktı. Cuma günü elinizde olur."
+  }
+ }
+}

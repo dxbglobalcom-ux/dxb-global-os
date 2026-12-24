@@ -1,0 +1,192 @@
+{
+ "settings": {
+  "weights": "kizagan",
+  "reference_voice": "woman",
+  "cfg_value": "2.0",
+  "inference_timesteps": "10",
+  "max_num_seqs": "2",
+  "max_model_len": "1024",
+  "max_num_batched_tokens": "1024",
+  "num_kvcache_blocks": "8",
+  "prefix_cache": "0",
+  "pytorch_cuda_alloc_conf": "expandable_segments:True"
+ },
+ "start": {
+  "measured_at": "2026-12-24 05:23:28",
+  "ready_s": 19.7,
+  "very_first_sound_ms": 249.4
+ },
+ "clause": {
+  "measured_at": "2026-12-24 05:23:48",
+  "pause_s": 0.2,
+  "first_sound_ms": {
+   "n": 30,
+   "median": 48.6,
+   "p90": 57.4,
+   "worst": 60.6,
+   "best": 43.6
+  },
+  "first_byte_ms": {
+   "n": 30,
+   "median": 48.6,
+   "p90": 57.4,
+   "worst": 60.6,
+   "best": 43.6
+  },
+  "heard_ms": {
+   "n": 30,
+   "median": 87.1,
+   "p90": 129.5,
+   "worst": 135.9,
+   "best": 44.1
+  },
+  "speed_x_real_time": 5.17,
+  "speed_x_real_time_slowest": 4.93,
+  "chunks_median": 16.0,
+  "smallest_lead_over_player_ms": 128.0,
+  "starved_runs": 0,
+  "audio_s": {
+   "n": 30,
+   "median": 2.6,
+   "p90": 2.9,
+   "worst": 3.0,
+   "best": 1.8
+  },
+  "every_first_sound_ms": [
+   56.3,
+   52.5,
+   49.2,
+   45.9,
+   48.0,
+   45.0,
+   46.2,
+   48.8,
+   48.7,
+   49.0,
+   45.3,
+   48.4,
+   44.0,
+   43.6,
+   57.4,
+   49.5,
+   54.9,
+   49.0,
+   53.4,
+   47.0,
+   44.1,
+   60.6,
+   57.2,
+   47.2,
+   53.9,
+   58.0,
+   48.3,
+   43.6,
+   44.9,
+   46.0
+  ]
+ },
+ "audio": {
+  "measured_at": "2026-12-24 05:24:11",
+  "folder": "/home/dxb/.local/share/dxb/voice-bench-20261224/audio/kizagan-woman",
+  "takes": 3
+ },
+ "understood": {
+  "recogniser": "Systran/faster-whisper-large-v3",
+  "english_terms": 108,
+  "english_terms_understood": 94,
+  "english_percent": 87.0,
+  "turkish_words": 552,
+  "turkish_wrong_words": 2,
+  "english_lost": [
+   {
+    "take": "M06-3",
+    "term": "benchmark",
+    "heard": "Bençmark sonuçları geldi. Yeni model eskisinden %30 daha hızlı."
+   },
+   {
+    "take": "M09-1",
+    "term": "backend",
+    "heard": "Backhand tamam. Fronthand tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M09-1",
+    "term": "frontend",
+    "heard": "Backhand tamam. Fronthand tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M09-2",
+    "term": "backend",
+    "heard": "Baken tamam. Frontend tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M13-1",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M13-2",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M13-3",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım, ister misiniz?"
+   },
+   {
+    "take": "M14-1",
+    "term": "uptime",
+    "heard": "Server geceliğin yeniden başlamış, ıptime yine de %99."
+   },
+   {
+    "take": "M14-2",
+    "term": "uptime",
+    "heard": "Server geceleyin yeniden başlamış, ıptima yine de %99."
+   },
+   {
+    "take": "M15-2",
+    "term": "newsletter",
+    "heard": "Nüzletter için 3 başlık hazırladım. Open rate geçen ay düşüktü."
+   },
+   {
+    "take": "M18-2",
+    "term": "meeting",
+    "heard": "Miting notlarını Slack kanalına attım. Deadline Cuma günü."
+   },
+   {
+    "take": "M19-1",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş, kısaltınca respon süresi yarıya iniyor."
+   },
+   {
+    "take": "M19-2",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş, kısaltınca respons süresi yarıya iniyor."
+   },
+   {
+    "take": "M19-3",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş. Kısaltınca, respons süresi yarıya iniyor."
+   }
+  ],
+  "turkish_wrong": [
+   {
+    "take": "P05-2",
+    "wrong_words": 2,
+    "heard": "Sözleşme 15 Mart 2027 tarihinde sona eriyor. Yeni demek ister misiniz?"
+   }
+  ]
+ },
+ "stability": {
+  "files": 120,
+  "faults": [],
+  "pitch_hz": {
+   "p5": 100,
+   "median": 114,
+   "p95": 132
+  },
+  "jump_at_chunk_joints": 1.043,
+  "jump_in_mid_chunk": 1.073,
+  "joints": 2195
+ }
+}

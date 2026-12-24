@@ -1,0 +1,493 @@
+{
+ "settings": {
+  "device": "cpu",
+  "voice": "male-01"
+ },
+ "start": {
+  "measured_at": "2026-12-24 04:03:51",
+  "ready_s": 2.3,
+  "very_first_sound_ms": 503.0
+ },
+ "clause": {
+  "measured_at": "2026-12-24 03:14:16",
+  "pause_s": 0.2,
+  "first_sound_ms": {
+   "n": 30,
+   "median": 477.5,
+   "p90": 500.1,
+   "worst": 540.5,
+   "best": 455.3
+  },
+  "first_byte_ms": {
+   "n": 30,
+   "median": 477.5,
+   "p90": 500.1,
+   "worst": 540.5,
+   "best": 455.3
+  },
+  "heard_ms": {
+   "n": 30,
+   "median": 584.9,
+   "p90": 613.0,
+   "worst": 640.5,
+   "best": 555.3
+  },
+  "speed_x_real_time": 2.45,
+  "speed_x_real_time_slowest": 2.12,
+  "chunks_median": 2.0,
+  "smallest_lead_over_player_ms": -210.4,
+  "starved_runs": 12,
+  "audio_s": {
+   "n": 30,
+   "median": 2.4,
+   "p90": 2.8,
+   "worst": 2.9,
+   "best": 1.8
+  },
+  "every_first_sound_ms": [
+   480.8,
+   474.9,
+   466.5,
+   476.8,
+   540.5,
+   475.0,
+   493.0,
+   477.5,
+   474.2,
+   477.6,
+   496.1,
+   482.5,
+   486.9,
+   473.4,
+   480.2,
+   489.4,
+   474.7,
+   513.7,
+   480.8,
+   473.5,
+   455.3,
+   500.1,
+   475.0,
+   477.5,
+   476.9,
+   464.8,
+   479.2,
+   474.8,
+   467.5,
+   481.6
+  ]
+ },
+ "sentence": {
+  "measured_at": "2026-12-24 03:14:57",
+  "pause_s": 0.2,
+  "first_sound_ms": {
+   "n": 30,
+   "median": 481.5,
+   "p90": 502.1,
+   "worst": 505.9,
+   "best": 459.8
+  },
+  "first_byte_ms": {
+   "n": 30,
+   "median": 481.5,
+   "p90": 502.1,
+   "worst": 505.9,
+   "best": 459.8
+  },
+  "heard_ms": {
+   "n": 30,
+   "median": 583.9,
+   "p90": 607.8,
+   "worst": 615.9,
+   "best": 569.8
+  },
+  "speed_x_real_time": 2.58,
+  "speed_x_real_time_slowest": 2.4,
+  "chunks_median": 3.0,
+  "smallest_lead_over_player_ms": -212.5,
+  "starved_runs": 29,
+  "audio_s": {
+   "n": 30,
+   "median": 4.0,
+   "p90": 4.6,
+   "worst": 5.2,
+   "best": 2.3
+  },
+  "every_first_sound_ms": [
+   487.8,
+   485.6,
+   479.6,
+   492.0,
+   479.9,
+   487.8,
+   479.5,
+   505.9,
+   470.0,
+   480.6,
+   473.4,
+   475.4,
+   484.9,
+   500.5,
+   478.3,
+   472.1,
+   482.3,
+   502.1,
+   459.8,
+   492.7,
+   465.7,
+   488.0,
+   468.8,
+   486.8,
+   484.5,
+   482.4,
+   480.4,
+   469.7,
+   504.2,
+   478.1
+  ]
+ },
+ "rested": {
+  "measured_at": "2026-12-24 03:15:52",
+  "pause_s": 4,
+  "first_sound_ms": {
+   "n": 30,
+   "median": 492.9,
+   "p90": 505.7,
+   "worst": 513.2,
+   "best": 472.9
+  },
+  "first_byte_ms": {
+   "n": 30,
+   "median": 492.9,
+   "p90": 505.7,
+   "worst": 513.2,
+   "best": 472.9
+  },
+  "heard_ms": {
+   "n": 30,
+   "median": 598.8,
+   "p90": 613.8,
+   "worst": 624.3,
+   "best": 537.0
+  },
+  "speed_x_real_time": 2.49,
+  "speed_x_real_time_slowest": 2.1,
+  "chunks_median": 2.0,
+  "smallest_lead_over_player_ms": -188.4,
+  "starved_runs": 8,
+  "audio_s": {
+   "n": 30,
+   "median": 2.5,
+   "p90": 2.9,
+   "worst": 3.1,
+   "best": 1.7
+  },
+  "every_first_sound_ms": [
+   503.2,
+   481.0,
+   504.8,
+   473.0,
+   505.6,
+   494.3,
+   488.5,
+   491.7,
+   500.2,
+   482.0,
+   486.8,
+   494.0,
+   500.8,
+   502.3,
+   483.2,
+   484.3,
+   498.1,
+   510.8,
+   490.3,
+   488.1,
+   513.2,
+   487.0,
+   505.7,
+   487.3,
+   489.1,
+   503.8,
+   487.0,
+   498.1,
+   499.3,
+   472.9
+  ]
+ },
+ "memory": {
+  "measured_at": "2026-12-24 03:18:21",
+  "card_mib": 0,
+  "ram_mib": 1139
+ },
+ "audio": {
+  "measured_at": "2026-12-24 03:18:21",
+  "folder": "/home/dxb/.local/share/dxb/voice-bench-20261224/audio/yazgi",
+  "takes": 3
+ },
+ "interrupt": {
+  "measured_at": "2026-12-24 04:03:54",
+  "activity_calibration": {
+   "idle_cores": 0.0,
+   "busy_cores": 11.999,
+   "busy_lowest_cores": 11.923,
+   "threshold_cores": 5.962,
+   "long_answer_s": 6.3
+  },
+  "watched_drops": 300,
+  "runaways": 300,
+  "runaway_list": [
+   {
+    "drop": 1,
+    "hung_up_after_ms": 260,
+    "ran_on_ms": 954
+   },
+   {
+    "drop": 2,
+    "hung_up_after_ms": 650,
+    "ran_on_ms": 1286
+   },
+   {
+    "drop": 3,
+    "hung_up_after_ms": 1479,
+    "ran_on_ms": 1175
+   },
+   {
+    "drop": 5,
+    "hung_up_after_ms": 823,
+    "ran_on_ms": 1083
+   },
+   {
+    "drop": 6,
+    "hung_up_after_ms": 143,
+    "ran_on_ms": 1134
+   },
+   {
+    "drop": 7,
+    "hung_up_after_ms": 1301,
+    "ran_on_ms": 1227
+   },
+   {
+    "drop": 9,
+    "hung_up_after_ms": 338,
+    "ran_on_ms": 909
+   },
+   {
+    "drop": 10,
+    "hung_up_after_ms": 887,
+    "ran_on_ms": 1075
+   },
+   {
+    "drop": 11,
+    "hung_up_after_ms": 100,
+    "ran_on_ms": 1134
+   },
+   {
+    "drop": 13,
+    "hung_up_after_ms": 1465,
+    "ran_on_ms": 1065
+   },
+   {
+    "drop": 14,
+    "hung_up_after_ms": 1110,
+    "ran_on_ms": 909
+   },
+   {
+    "drop": 15,
+    "hung_up_after_ms": 1079,
+    "ran_on_ms": 871
+   },
+   {
+    "drop": 17,
+    "hung_up_after_ms": 804,
+    "ran_on_ms": 1181
+   },
+   {
+    "drop": 18,
+    "hung_up_after_ms": 1456,
+    "ran_on_ms": 1099
+   },
+   {
+    "drop": 19,
+    "hung_up_after_ms": 994,
+    "ran_on_ms": 1119
+   },
+   {
+    "drop": 21,
+    "hung_up_after_ms": 425,
+    "ran_on_ms": 828
+   },
+   {
+    "drop": 22,
+    "hung_up_after_ms": 289,
+    "ran_on_ms": 1049
+   },
+   {
+    "drop": 23,
+    "hung_up_after_ms": 550,
+    "ran_on_ms": 802
+   },
+   {
+    "drop": 25,
+    "hung_up_after_ms": 744,
+    "ran_on_ms": 1184
+   },
+   {
+    "drop": 26,
+    "hung_up_after_ms": 829,
+    "ran_on_ms": 1191
+   }
+  ],
+  "freed_ms": {
+   "n": 0,
+   "median": null,
+   "p90": null,
+   "worst": null
+  },
+  "answers_that_ended_before_the_drop": 0,
+  "card_load_percent_1200ms_after_drop": {
+   "n": 0,
+   "median": null,
+   "p90": null,
+   "worst": null
+  },
+  "followed_drops": 100,
+  "next_first_sound_ms": {
+   "n": 100,
+   "median": 1623.8,
+   "p90": 2396.9,
+   "worst": 3835.8,
+   "best": 1189.8
+  },
+  "babbled_answers": 0,
+  "babble_list": [],
+  "memory_before": {
+   "card_mib": 0,
+   "ram_mib": 1000
+  },
+  "memory_after": {
+   "card_mib": 0,
+   "ram_mib": 1244
+  },
+  "memory_track": [
+   {
+    "card_mib": 0,
+    "ram_mib": 1000
+   },
+   {
+    "card_mib": 0,
+    "ram_mib": 1141
+   },
+   {
+    "card_mib": 0,
+    "ram_mib": 1227
+   },
+   {
+    "card_mib": 0,
+    "ram_mib": 1247
+   },
+   {
+    "card_mib": 0,
+    "ram_mib": 1225
+   }
+  ]
+ },
+ "understood": {
+  "recogniser": "Systran/faster-whisper-large-v3",
+  "english_terms": 108,
+  "english_terms_understood": 94,
+  "english_percent": 87.0,
+  "turkish_words": 552,
+  "turkish_wrong_words": 0,
+  "english_lost": [
+   {
+    "take": "M06-2",
+    "term": "benchmark",
+    "heard": "Bençmark sonuçları geldi. Yeni model eskisinden %30 daha hızlı."
+   },
+   {
+    "take": "M09-2",
+    "term": "backend",
+    "heard": "Backhand tamam. Fronthand tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M09-2",
+    "term": "frontend",
+    "heard": "Backhand tamam. Fronthand tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M11-1",
+    "term": "feature",
+    "heard": "Bu fiyatür bir sonraki release ile birlikte açılacak."
+   },
+   {
+    "take": "M11-2",
+    "term": "release",
+    "heard": "Bu feature bir sonraki Rallye'de birlikte açılacak."
+   },
+   {
+    "take": "M11-3",
+    "term": "feature",
+    "heard": "Bu fiyatür bir sonraki release ile birlikte açılacak."
+   },
+   {
+    "take": "M13-1",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım, ister misiniz?"
+   },
+   {
+    "take": "M13-2",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım, ister misiniz?"
+   },
+   {
+    "take": "M13-3",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım, ister misiniz?"
+   },
+   {
+    "take": "M14-1",
+    "term": "uptime",
+    "heard": "Server geceleyin yeniden başlamış. Optim yine de %99."
+   },
+   {
+    "take": "M14-2",
+    "term": "uptime",
+    "heard": "Server geceleyin yeniden başlamış, aptime yine de %99."
+   },
+   {
+    "take": "M15-2",
+    "term": "open rate",
+    "heard": "Newsletter için 3 başlık hazırladım. Open Red geçen ay düşüktü."
+   },
+   {
+    "take": "M18-1",
+    "term": "meeting",
+    "heard": "Mating notlarını Slack kanalına attım. Deadline Cuma günü."
+   },
+   {
+    "take": "M18-3",
+    "term": "meeting",
+    "heard": "Metin, notlarını Slack kanalına attım. Deadline Cuma günü."
+   }
+  ],
+  "turkish_wrong": []
+ },
+ "stability": {
+  "files": 120,
+  "faults": [
+   {
+    "file": "/home/dxb/.local/share/dxb/voice-bench-20261224/audio/yazgi/P09-2.wav",
+    "hole_s": 0.98
+   }
+  ],
+  "pitch_hz": {
+   "p5": 98,
+   "median": 114,
+   "p95": 132
+  },
+  "jump_at_chunk_joints": 1.021,
+  "jump_in_mid_chunk": 1.051,
+  "joints": 2266
+ }
+}

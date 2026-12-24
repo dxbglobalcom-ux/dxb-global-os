@@ -1,0 +1,416 @@
+{
+ "settings": {
+  "engine": "chatterbox"
+ },
+ "start": {
+  "measured_at": "2026-12-24 04:46:33",
+  "ready_s": 2.8,
+  "very_first_sound_ms": 11740.8
+ },
+ "clause": {
+  "measured_at": "2026-12-24 04:46:47",
+  "pause_s": 0.2,
+  "first_sound_ms": {
+   "n": 30,
+   "median": 1409.2,
+   "p90": 1891.9,
+   "worst": 2502.7,
+   "best": 1157.1
+  },
+  "first_byte_ms": {
+   "n": 30,
+   "median": 1409.2,
+   "p90": 1891.9,
+   "worst": 2502.7,
+   "best": 1157.1
+  },
+  "heard_ms": {
+   "n": 30,
+   "median": 1429.9,
+   "p90": 1911.9,
+   "worst": 2532.7,
+   "best": 1177.1
+  },
+  "speed_x_real_time": 1.8,
+  "speed_x_real_time_slowest": 0.93,
+  "chunks_median": 1.0,
+  "smallest_lead_over_player_ms": null,
+  "starved_runs": 0,
+  "audio_s": {
+   "n": 30,
+   "median": 2.5,
+   "p90": 3.0,
+   "worst": 4.4,
+   "best": 1.8
+  },
+  "every_first_sound_ms": [
+   1382.8,
+   1347.1,
+   1991.1,
+   1427.6,
+   1481.3,
+   1789.9,
+   1384.3,
+   1308.5,
+   1359.1,
+   1393.9,
+   1332.0,
+   1316.8,
+   1891.9,
+   2502.7,
+   1462.6,
+   1377.0,
+   1426.6,
+   1302.8,
+   1344.8,
+   1503.7,
+   1349.2,
+   1424.6,
+   1157.1,
+   1461.4,
+   1530.5,
+   1393.1,
+   1393.4,
+   1471.5,
+   1430.6,
+   1609.5
+  ]
+ },
+ "sentence": {
+  "measured_at": "2026-12-24 03:44:14",
+  "pause_s": 0.2,
+  "first_sound_ms": {
+   "n": 30,
+   "median": 2000.9,
+   "p90": 2301.3,
+   "worst": 2673.3,
+   "best": 1454.5
+  },
+  "first_byte_ms": {
+   "n": 30,
+   "median": 2000.9,
+   "p90": 2301.3,
+   "worst": 2673.3,
+   "best": 1454.5
+  },
+  "heard_ms": {
+   "n": 30,
+   "median": 2019.6,
+   "p90": 2331.3,
+   "worst": 2673.3,
+   "best": 1464.5
+  },
+  "speed_x_real_time": 2.01,
+  "speed_x_real_time_slowest": 1.68,
+  "chunks_median": 1.0,
+  "smallest_lead_over_player_ms": null,
+  "starved_runs": 0,
+  "audio_s": {
+   "n": 30,
+   "median": 4.0,
+   "p90": 4.7,
+   "worst": 5.6,
+   "best": 2.5
+  },
+  "every_first_sound_ms": [
+   2051.7,
+   1821.4,
+   1953.3,
+   2158.2,
+   2412.5,
+   2039.5,
+   1613.7,
+   2013.0,
+   1989.0,
+   1978.2,
+   1621.9,
+   2093.3,
+   2098.2,
+   2301.3,
+   1982.8,
+   1948.0,
+   1883.7,
+   2124.2,
+   1986.4,
+   1454.5,
+   2169.9,
+   1756.2,
+   2056.5,
+   1978.5,
+   2673.3,
+   2157.4,
+   1636.6,
+   1954.4,
+   2099.0,
+   2012.9
+  ]
+ },
+ "rested": {
+  "measured_at": "2026-12-24 03:45:28",
+  "pause_s": 4,
+  "first_sound_ms": {
+   "n": 30,
+   "median": 1561.8,
+   "p90": 2098.4,
+   "worst": 2579.2,
+   "best": 1231.6
+  },
+  "first_byte_ms": {
+   "n": 30,
+   "median": 1561.8,
+   "p90": 2098.4,
+   "worst": 2579.2,
+   "best": 1231.6
+  },
+  "heard_ms": {
+   "n": 30,
+   "median": 1577.4,
+   "p90": 2118.4,
+   "worst": 2589.2,
+   "best": 1241.6
+  },
+  "speed_x_real_time": 1.62,
+  "speed_x_real_time_slowest": 0.75,
+  "chunks_median": 1.0,
+  "smallest_lead_over_player_ms": null,
+  "starved_runs": 0,
+  "audio_s": {
+   "n": 30,
+   "median": 2.4,
+   "p90": 3.3,
+   "worst": 4.6,
+   "best": 1.6
+  },
+  "every_first_sound_ms": [
+   1546.8,
+   1896.3,
+   2098.4,
+   1672.5,
+   2257.2,
+   1707.3,
+   1433.9,
+   1370.8,
+   1468.8,
+   1546.5,
+   1813.7,
+   1461.0,
+   1231.6,
+   1570.1,
+   1522.5,
+   1463.0,
+   2579.2,
+   1397.2,
+   1418.9,
+   1694.5,
+   1710.9,
+   1538.2,
+   2090.3,
+   1710.6,
+   1605.8,
+   1466.2,
+   1568.3,
+   1450.1,
+   1555.3,
+   1757.9
+  ]
+ },
+ "memory": {
+  "measured_at": "2026-12-24 04:47:46",
+  "card_mib": 3624,
+  "ram_mib": 3023
+ },
+ "audio": {
+  "measured_at": "2026-12-24 03:48:18",
+  "folder": "/home/dxb/.local/share/dxb/voice-bench-20261224/audio/voicebox-chatterbox",
+  "takes": 3
+ },
+ "interrupt_not_finished": {
+  "first_try": "2026-12-24 03:55:34 the kernel killed the server at the bench's 13 GB memory ceiling, part-way through the 40 hang-ups (3.2 GB before them)",
+  "second_try": "2026-12-24 04:49 stopped by hand at 8.6 GB and rising (6.6 GB when the hang-ups began), to protect the machine",
+  "crash": "3 answers failed with 'TypeError: expected Tensor as element 0 in argument 0, but got NoneType' when a new sentence was asked while the hung-up one was still being made"
+ },
+ "understood": {
+  "recogniser": "Systran/faster-whisper-large-v3",
+  "english_terms": 108,
+  "english_terms_understood": 93,
+  "english_percent": 86.1,
+  "turkish_words": 552,
+  "turkish_wrong_words": 35,
+  "english_lost": [
+   {
+    "take": "M01-2",
+    "term": "deploy",
+    "heard": "Dashboard hazır, yeni sürümü akşam depreye ediyoruz."
+   },
+   {
+    "take": "M04-1",
+    "term": "full duplex",
+    "heard": "Ses tarafı full dupleks oluşuyor. Yani aynı anda hem dinliyor hem konuşuyor."
+   },
+   {
+    "take": "M05-1",
+    "term": "pipeline",
+    "heard": "Piperine dün gece iki kez durdu. Sebebi eski bir API anahtarıymış."
+   },
+   {
+    "take": "M05-3",
+    "term": "pipeline",
+    "heard": "Piperine dün gece iki kez durdu. Sebebi eski bir API anahtarıymış."
+   },
+   {
+    "take": "M13-1",
+    "term": "Claude",
+    "heard": "ChatGPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M13-2",
+    "term": "ChatGPT",
+    "heard": "ChatGBT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M13-2",
+    "term": "Claude",
+    "heard": "ChatGBT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M13-3",
+    "term": "ChatGPT",
+    "heard": "Chat CGPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M13-3",
+    "term": "Claude",
+    "heard": "Chat CGPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M14-1",
+    "term": "uptime",
+    "heard": "Server geceliğin yeniden başlamış. Oktime yine de %99."
+   },
+   {
+    "take": "M14-3",
+    "term": "uptime",
+    "heard": "Server geceliğin yeniden başlamış, oktime yine de %99."
+   },
+   {
+    "take": "M15-2",
+    "term": "open rate",
+    "heard": "Newsletter için 3 başlık hazırladım. OpenRata geçen ay düşüktü."
+   },
+   {
+    "take": "M15-3",
+    "term": "newsletter",
+    "heard": "News Detail için 3 başlık hazırladım. OpenRat'e geçen ay düşüktü."
+   },
+   {
+    "take": "M19-1",
+    "term": "prompt",
+    "heard": "Chrome biraz uzun olmuş. Kısaltınca responsa süresi yarı yayınlıyor."
+   },
+   {
+    "take": "M19-1",
+    "term": "response",
+    "heard": "Chrome biraz uzun olmuş. Kısaltınca responsa süresi yarı yayınlıyor."
+   }
+  ],
+  "turkish_wrong": [
+   {
+    "take": "P03-1",
+    "wrong_words": 2,
+    "heard": "Toplantı saat 14 Asım'da başlıyor, yaklaşık 40 dakika sürecek."
+   },
+   {
+    "take": "P03-2",
+    "wrong_words": 1,
+    "heard": "Toplantı saat 10.09'da başlıyor, yaklaşık 40 dakika sürecek."
+   },
+   {
+    "take": "P03-3",
+    "wrong_words": 2,
+    "heard": "Toplantı saat 10.09'a başlıyor. Yaklaşık 40 dakika sürecek."
+   },
+   {
+    "take": "P04-1",
+    "wrong_words": 2,
+    "heard": "Teklifin toplam tutarı MİZİZEN ZJÖRO buna kurulum da dahil."
+   },
+   {
+    "take": "P04-2",
+    "wrong_words": 4,
+    "heard": "Teklifin toplam tutarı Minus Eksin 1 Euro, buna kurulun da dahil."
+   },
+   {
+    "take": "P04-3",
+    "wrong_words": 2,
+    "heard": "Teklifin toplam tutarı minim bilse euro. Buna kurulum da dahil."
+   },
+   {
+    "take": "P05-1",
+    "wrong_words": 4,
+    "heard": "Sözleşme 15 Mart İrviniz Yoku Zerrihin'de sona eriyor. Yenilemek ister misiniz?"
+   },
+   {
+    "take": "P05-2",
+    "wrong_words": 2,
+    "heard": "Sözleşme 15 Mart 2017'de sona eriyor. Yenilemek ister misiniz?"
+   },
+   {
+    "take": "P05-3",
+    "wrong_words": 1,
+    "heard": "Sözleşme 15 Mart 2017 tarihinde sona eriyor. Yenilemek ister misiniz?"
+   },
+   {
+    "take": "P09-2",
+    "wrong_words": 1,
+    "heard": "Şöyle özetleyeyim, rüt seçenek var, bence en doğrusu ikincisi."
+   },
+   {
+    "take": "P12-1",
+    "wrong_words": 1,
+    "heard": "Aylık ücret 810.000 Euro, yıllık öderseniz 2 ay ücretsiz oluyor."
+   },
+   {
+    "take": "P12-2",
+    "wrong_words": 2,
+    "heard": "Aylık ücret bir 800 Euro, yıllık öderseniz 2 ay ücretsiz oluyor."
+   },
+   {
+    "take": "P12-3",
+    "wrong_words": 2,
+    "heard": "Aylık ücret 1,5 yüzyıl. Yıllık öderseniz 2 ay ücretsiz oluyor."
+   },
+   {
+    "take": "P13-1",
+    "wrong_words": 2,
+    "heard": "Çağrı merkezine dün 3200 ilkişi aramış, çoğu kargo durumunu sormuş."
+   },
+   {
+    "take": "P13-2",
+    "wrong_words": 2,
+    "heard": "Çağrı merkezine dün 30-200 kişi aramış, çoğu kargo durumunu sormuş."
+   },
+   {
+    "take": "P13-3",
+    "wrong_words": 5,
+    "heard": "Çağrı merkezine dün 30'a yakışık kişiyi aramış, çoğu kaygo durumunu sormuş."
+   }
+  ]
+ },
+ "stability": {
+  "files": 120,
+  "faults": [
+   {
+    "file": "/home/dxb/.local/share/dxb/voice-bench-20261224/audio/voicebox-chatterbox/M03-2.wav",
+    "hole_s": 0.89
+   }
+  ],
+  "pitch_hz": {
+   "p5": 108,
+   "median": 118,
+   "p95": 132
+  },
+  "jump_at_chunk_joints": 1.009,
+  "jump_in_mid_chunk": 0.935,
+  "joints": 2232
+ }
+}

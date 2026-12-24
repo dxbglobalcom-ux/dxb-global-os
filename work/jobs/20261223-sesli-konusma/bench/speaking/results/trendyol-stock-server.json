@@ -1,0 +1,100 @@
+{
+ "settings": {
+  "weights": "trendyol",
+  "reference_voice": "trendyol",
+  "cfg_value": "2.0",
+  "inference_timesteps": "10",
+  "max_num_seqs": "2",
+  "max_model_len": "1024",
+  "max_num_batched_tokens": "1024",
+  "num_kvcache_blocks": "8",
+  "prefix_cache": "0",
+  "pytorch_cuda_alloc_conf": "expandable_segments:True",
+  "server": "nanovllm-voxcpm's own HTTP demo, unpatched"
+ },
+ "interrupt": {
+  "measured_at": "2026-12-24 00:56:18",
+  "activity_calibration": {
+   "idle_cores": 0.005,
+   "busy_cores": 1.018,
+   "busy_lowest_cores": 1.009,
+   "threshold_cores": 0.507,
+   "long_answer_s": 3.12
+  },
+  "watched_drops": 300,
+  "runaways": 4,
+  "runaway_list": [
+   {
+    "drop": 67,
+    "after_ms": 1120
+   },
+   {
+    "drop": 267,
+    "after_ms": 1321
+   },
+   {
+    "drop": 302,
+    "after_ms": 1303
+   },
+   {
+    "drop": 342,
+    "after_ms": 801
+   }
+  ],
+  "freed_ms": {
+   "n": 296,
+   "median": 14.6,
+   "p90": 26.4,
+   "worst": 31.0,
+   "best": 2.5
+  },
+  "answers_that_ended_before_the_drop": 0,
+  "card_load_percent_1200ms_after_drop": {
+   "n": 30,
+   "median": 1.0,
+   "p90": 1,
+   "worst": 1,
+   "best": 0
+  },
+  "followed_drops": 100,
+  "next_first_sound_ms": {
+   "n": 100,
+   "median": 55.7,
+   "p90": 69.1,
+   "worst": 98.1,
+   "best": 43.0
+  },
+  "babbled_answers": 0,
+  "babble_list": [],
+  "memory_before": {
+   "card_mib": 7000,
+   "ram_mib": 3607
+  },
+  "memory_after": {
+   "card_mib": 7020,
+   "ram_mib": 3610
+  },
+  "memory_track": [
+   {
+    "card_mib": 7000,
+    "ram_mib": 3607
+   },
+   {
+    "card_mib": 7000,
+    "ram_mib": 3608
+   },
+   {
+    "card_mib": 7020,
+    "ram_mib": 3610
+   },
+   {
+    "card_mib": 7020,
+    "ram_mib": 3610
+   },
+   {
+    "card_mib": 7020,
+    "ram_mib": 3610
+   }
+  ]
+ }
+}

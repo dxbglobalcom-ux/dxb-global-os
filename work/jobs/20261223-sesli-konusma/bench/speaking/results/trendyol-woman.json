@@ -1,0 +1,181 @@
+{
+ "settings": {
+  "weights": "trendyol",
+  "reference_voice": "woman",
+  "cfg_value": "2.0",
+  "inference_timesteps": "10",
+  "max_num_seqs": "2",
+  "max_model_len": "1024",
+  "max_num_batched_tokens": "1024",
+  "num_kvcache_blocks": "8",
+  "prefix_cache": "0",
+  "pytorch_cuda_alloc_conf": "expandable_segments:True"
+ },
+ "start": {
+  "measured_at": "2026-12-24 02:50:30",
+  "ready_s": 11.7,
+  "very_first_sound_ms": 172.5
+ },
+ "clause": {
+  "measured_at": "2026-12-24 02:50:42",
+  "pause_s": 0.2,
+  "first_sound_ms": {
+   "n": 30,
+   "median": 44.2,
+   "p90": 44.9,
+   "worst": 45.2,
+   "best": 42.6
+  },
+  "first_byte_ms": {
+   "n": 30,
+   "median": 44.2,
+   "p90": 44.9,
+   "worst": 45.2,
+   "best": 42.6
+  },
+  "heard_ms": {
+   "n": 30,
+   "median": 92.8,
+   "p90": 134.7,
+   "worst": 144.2,
+   "best": 42.6
+  },
+  "speed_x_real_time": 5.29,
+  "speed_x_real_time_slowest": 5.19,
+  "chunks_median": 16.0,
+  "smallest_lead_over_player_ms": 129.9,
+  "starved_runs": 0,
+  "audio_s": {
+   "n": 30,
+   "median": 2.6,
+   "p90": 2.9,
+   "worst": 3.0,
+   "best": 1.9
+  },
+  "every_first_sound_ms": [
+   44.6,
+   43.1,
+   42.6,
+   44.8,
+   42.8,
+   44.2,
+   44.8,
+   43.2,
+   43.2,
+   45.2,
+   43.1,
+   42.8,
+   44.4,
+   42.8,
+   43.0,
+   44.9,
+   44.7,
+   44.6,
+   44.0,
+   44.6,
+   44.2,
+   43.0,
+   44.7,
+   45.1,
+   42.6,
+   44.4,
+   43.8,
+   43.0,
+   44.5,
+   44.7
+  ]
+ },
+ "audio": {
+  "measured_at": "2026-12-24 02:51:05",
+  "folder": "/home/dxb/.local/share/dxb/voice-bench-20261224/audio/trendyol-woman",
+  "takes": 3
+ },
+ "understood": {
+  "recogniser": "Systran/faster-whisper-large-v3",
+  "english_terms": 108,
+  "english_terms_understood": 95,
+  "english_percent": 88.0,
+  "turkish_words": 552,
+  "turkish_wrong_words": 0,
+  "english_lost": [
+   {
+    "take": "M09-1",
+    "term": "backend",
+    "heard": "Baken tamam. Frontend tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M09-2",
+    "term": "backend",
+    "heard": "Backhand tamam, fronthand tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M09-2",
+    "term": "frontend",
+    "heard": "Backhand tamam, fronthand tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M09-3",
+    "term": "backend",
+    "heard": "Baken tamam, frontend tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M13-1",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M13-2",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M13-3",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M14-1",
+    "term": "uptime",
+    "heard": "Server geceliğin yeniden başlamış, Optima yine de %99."
+   },
+   {
+    "take": "M14-2",
+    "term": "uptime",
+    "heard": "Server geceliğin yeniden başlamış, ıpdene yine de %99."
+   },
+   {
+    "take": "M14-3",
+    "term": "uptime",
+    "heard": "Server geceliğin yeniden başlamış. Optime yine de %99."
+   },
+   {
+    "take": "M19-1",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş, kısaltınca respon süresi yarı yayınlıyor."
+   },
+   {
+    "take": "M19-2",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş. Kısaltınca respon süresi yarıya iniyor."
+   },
+   {
+    "take": "M19-3",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş. Kısaltınca respon süresi yarıya iniyor."
+   }
+  ],
+  "turkish_wrong": []
+ },
+ "stability": {
+  "files": 120,
+  "faults": [],
+  "pitch_hz": {
+   "p5": 103,
+   "median": 118,
+   "p95": 137
+  },
+  "jump_at_chunk_joints": 1.052,
+  "jump_in_mid_chunk": 1.056,
+  "joints": 2196
+ }
+}

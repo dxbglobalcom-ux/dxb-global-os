@@ -1,0 +1,87 @@
+{
+ "settings": {
+  "device": "cpu",
+  "voice": "male-01"
+ },
+ "start": {
+  "measured_at": "2026-12-24 03:26:09",
+  "ready_s": 1.8,
+  "very_first_sound_ms": 472.2
+ },
+ "audio": {
+  "measured_at": "2026-12-24 03:26:12",
+  "folder": "/home/dxb/.local/share/dxb/voice-bench-20261224/audio/yazgi-respelled",
+  "takes": 3
+ },
+ "understood": {
+  "recogniser": "Systran/faster-whisper-large-v3",
+  "english_terms": 108,
+  "english_terms_understood": 96,
+  "english_percent": 88.9,
+  "turkish_words": 552,
+  "turkish_wrong_words": 0,
+  "english_lost": [
+   {
+    "take": "M05-2",
+    "term": "pipeline",
+    "heard": "Tip eline dün gece iki kez durdu, sebebi eski bir API anahtarıymış."
+   },
+   {
+    "take": "M11-1",
+    "term": "feature",
+    "heard": "Bu fiyatür bir sonraki release ile birlikte açılacak."
+   },
+   {
+    "take": "M11-2",
+    "term": "release",
+    "heard": "Bu feature bir sonraki reliyaz ile birlikte açılacak."
+   },
+   {
+    "take": "M11-3",
+    "term": "feature",
+    "heard": "Bu fiyatür bir sonraki relizi ile birlikte açılacak."
+   },
+   {
+    "take": "M11-3",
+    "term": "release",
+    "heard": "Bu fiyatür bir sonraki relizi ile birlikte açılacak."
+   },
+   {
+    "take": "M13-1",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M13-2",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım, ister misiniz?"
+   },
+   {
+    "take": "M13-3",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M15-1",
+    "term": "open rate",
+    "heard": "Newsletter için 3 başlık hazırladım. Open Red geçen ay düşüktü."
+   },
+   {
+    "take": "M19-1",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş, kısaltınca respons süresi yarıya iniyor."
+   },
+   {
+    "take": "M19-2",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş, kısaltınca respons süresi yarıya iniyor."
+   },
+   {
+    "take": "M19-3",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş, kısaltınca respon süresi yarıya iniyor."
+   }
+  ],
+  "turkish_wrong": []
+ }
+}

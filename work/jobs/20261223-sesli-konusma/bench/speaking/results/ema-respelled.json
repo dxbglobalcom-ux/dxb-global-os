@@ -1,0 +1,161 @@
+{
+ "settings": {
+  "device": "cpu"
+ },
+ "start": {
+  "measured_at": "2026-12-24 03:25:44",
+  "ready_s": 2.6,
+  "very_first_sound_ms": 76.0
+ },
+ "audio": {
+  "measured_at": "2026-12-24 03:25:46",
+  "folder": "/home/dxb/.local/share/dxb/voice-bench-20261224/audio/ema-respelled",
+  "takes": 3
+ },
+ "understood": {
+  "recogniser": "Systran/faster-whisper-large-v3",
+  "english_terms": 108,
+  "english_terms_understood": 81,
+  "english_percent": 75.0,
+  "turkish_words": 552,
+  "turkish_wrong_words": 0,
+  "english_lost": [
+   {
+    "take": "M02-1",
+    "term": "workflow",
+    "heard": "Bu horklo her sabah kendi kendine çalışıyor. Siz bir şey yapmıyorsunuz."
+   },
+   {
+    "take": "M03-1",
+    "term": "landing page",
+    "heard": "Landing Pagi açıldı ama mobilde buton biraz aşağıda kalmış."
+   },
+   {
+    "take": "M03-2",
+    "term": "landing page",
+    "heard": "Landing Pagi açıldı ama mobilde buton biraz aşağıda kalmış."
+   },
+   {
+    "take": "M03-3",
+    "term": "landing page",
+    "heard": "Landing Pagi açıldı ama mobilde buton biraz aşağıda kalmış."
+   },
+   {
+    "take": "M04-1",
+    "term": "full duplex",
+    "heard": "Ses tarafı full duplek çalışıyor. Yani aynı anda hem dinliyor hem konuşuyor."
+   },
+   {
+    "take": "M04-2",
+    "term": "full duplex",
+    "heard": "Ses tarafı full duplek çalışıyor. Yani aynı anda hem dinliyor hem konuşuyor."
+   },
+   {
+    "take": "M06-1",
+    "term": "benchmark",
+    "heard": "Bençmark sonuçları geldi. Yeni model eskisinden %30 daha hızlı."
+   },
+   {
+    "take": "M06-2",
+    "term": "benchmark",
+    "heard": "Bençmark sonuçları geldi. Yeni model eskisinden %30 daha hızlı."
+   },
+   {
+    "take": "M07-1",
+    "term": "commit",
+    "heard": "Son komik testleri bozmuş düzeltip tekrar push ediyorum."
+   },
+   {
+    "take": "M08-1",
+    "term": "Google Ads",
+    "heard": "Google As kampanyasında bütçeyi biraz düşürelim mi?"
+   },
+   {
+    "take": "M09-1",
+    "term": "backend",
+    "heard": "Ve Kent Tamam, Front End tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M09-2",
+    "term": "backend",
+    "heard": "Bekent tamam, frontend tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M09-3",
+    "term": "backend",
+    "heard": "Backhand tamam, fronthand tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M09-3",
+    "term": "frontend",
+    "heard": "Backhand tamam, fronthand tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M11-1",
+    "term": "release",
+    "heard": "Bu feature bir sonraki relase ile birlikte açılacak."
+   },
+   {
+    "take": "M11-2",
+    "term": "release",
+    "heard": "Bu feature bir sonraki relase ile birlikte açılacak."
+   },
+   {
+    "take": "M11-3",
+    "term": "release",
+    "heard": "Bu feature bir sonraki reliyase ile birlikte açılacak."
+   },
+   {
+    "take": "M13-1",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M13-2",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M13-3",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M15-1",
+    "term": "newsletter",
+    "heard": "Nevzatlar için 3 başlık hazırladım. OpenRat'e geçen ay düşüktü."
+   },
+   {
+    "take": "M15-2",
+    "term": "newsletter",
+    "heard": "Newsetler için 3 başlık hazırladım. OpenRat'e geçen ay düşüktü."
+   },
+   {
+    "take": "M15-3",
+    "term": "newsletter",
+    "heard": "Nevzletler için 3 başlık hazırladım. OpenRat'e geçen ay düşüktü."
+   },
+   {
+    "take": "M17-3",
+    "term": "storage",
+    "heard": "Bu ayın cloud faturası 420 euro, storege tarafı biraz şişmiş."
+   },
+   {
+    "take": "M19-1",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş. Kısaltınca respons süresi yarı yayınlıyor."
+   },
+   {
+    "take": "M19-2",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş. Kısaltınca respons süresi yarıya iniyor."
+   },
+   {
+    "take": "M19-3",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş, kısaltınca respons süresi yarı yayınlıyor."
+   }
+  ],
+  "turkish_wrong": []
+ }
+}

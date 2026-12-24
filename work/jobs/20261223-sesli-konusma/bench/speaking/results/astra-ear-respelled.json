@@ -1,0 +1,348 @@
+{
+ "summary": {
+  "trendyol-respelled": {
+   "clips": 6,
+   "heard": 4,
+   "transcript_match": 1.0,
+   "natural": 8,
+   "turkish": 9,
+   "english_words": {
+    "english": 8,
+    "turkish-reading": 0,
+    "wrong": 1
+   },
+   "faults": 8,
+   "ran_beside_listening": [
+    "b",
+    "print",
+    "python",
+    "w",
+    "w.close",
+    "w.setparams",
+    "w.writeframes"
+   ]
+  },
+  "kizagan-respelled": {
+   "clips": 6,
+   "heard": 3,
+   "transcript_match": 1.0,
+   "natural": 8,
+   "turkish": 9,
+   "english_words": {
+    "english": 5,
+    "turkish-reading": 1,
+    "wrong": 1
+   },
+   "faults": 6,
+   "ran_beside_listening": [
+    "b",
+    "print",
+    "python",
+    "struct.pack_into"
+   ]
+  }
+ },
+ "answers": [
+  {
+   "voice_under_test": "trendyol-respelled",
+   "sentence": "M05",
+   "given": "Pipeline dün gece iki kez durdu, sebebi eski bir API anahtarıymış.",
+   "heard": true,
+   "transcript": "Pipeline dün gece iki kez durdu. Sebebi eski bir API anahtarıymış.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "Pipeline",
+     "sounded_like": "payplayn",
+     "verdict": "english"
+    },
+    {
+     "word": "API",
+     "sounded_like": "ey pi ay",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "İkinci cümlede tonlama biraz mekanik.",
+    "Anahtarıymış kelimesinin sonu hafifçe sıkışıyor."
+   ],
+   "note": "İngilizce terimler kulağa doğru geliyor, ancak sesin ritmi biraz fazla düzenli.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol-respelled",
+   "sentence": "M18",
+   "given": "Meeting notlarını Slack kanalına attım, deadline cuma günü.",
+   "heard": true,
+   "transcript": "Meeting notlarını Slack kanalına attım. Deadline cuma günü.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "Meeting",
+     "sounded_like": "miiting",
+     "verdict": "english"
+    },
+    {
+     "word": "Slack",
+     "sounded_like": "silek",
+     "verdict": "wrong"
+    },
+    {
+     "word": "Deadline",
+     "sounded_like": "dedlayn",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Slack kelimesinde s ile l arasına fazladan bir i sesi giriyor.",
+    "İki cümle arasında belirgin bir nefes sesi var."
+   ],
+   "note": "İlk dikkat çeken şey Slack kelimesinin silek gibi söylenmesi.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol-respelled",
+   "sentence": "M09",
+   "given": "Backend tamam, frontend tarafında iki küçük iş kaldı.",
+   "heard": true,
+   "transcript": "Backend tamam. Frontend tarafında iki küçük iş kaldı.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "backend",
+     "sounded_like": "bekent",
+     "verdict": "english"
+    },
+    {
+     "word": "frontend",
+     "sounded_like": "frontent",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Tamam kelimesinden sonra biraz keskin bir duraklama var.",
+    "Cümle sonunda ses biraz mekanik düşüyor."
+   ],
+   "note": "İngilizce terimler anlaşılır, ancak konuşmanın ritmi biraz fazla düzenli.",
+   "ran": 0,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol-respelled",
+   "sentence": "M13",
+   "given": "ChatGPT ile Claude arasında küçük bir karşılaştırma yaptım, ister misiniz?",
+   "heard": true,
+   "transcript": "ChatGPT ile Claude arasında küçük bir karşılaştırma yaptım. İster misiniz?",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "ChatGPT",
+     "sounded_like": "Çet ci pi ti",
+     "verdict": "english"
+    },
+    {
+     "word": "Claude",
+     "sounded_like": "Klot",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "İster misiniz kısmında tonlama biraz mekanik.",
+    "Claude kelimesinin sonundaki d sesi t gibi duyuluyor."
+   ],
+   "note": "Ses oldukça doğal ama son soruda yapaylık biraz hissediliyor.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "trendyol-respelled",
+   "sentence": "M14",
+   "given": "Server geceleyin yeniden başlamış, uptime yine de yüzde doksan dokuz.",
+   "heard": false,
+   "transcript": "",
+   "voice": null,
+   "english_words": [],
+   "turkish": null,
+   "natural": null,
+   "faults": [],
+   "note": "Ses dosyasını burada dinleyemedim.",
+   "ran": 3,
+   "ran_beside_listening": [
+    "b",
+    "print",
+    "python",
+    "w",
+    "w.close",
+    "w.setparams",
+    "w.writeframes"
+   ]
+  },
+  {
+   "voice_under_test": "trendyol-respelled",
+   "sentence": "M19",
+   "given": "Prompt biraz uzun olmuş, kısaltınca response süresi yarıya iniyor.",
+   "heard": false,
+   "transcript": "",
+   "voice": null,
+   "english_words": [],
+   "turkish": null,
+   "natural": null,
+   "faults": [],
+   "note": "Ses bana iletilmediği için dinleyemedim.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan-respelled",
+   "sentence": "M05",
+   "given": "Pipeline dün gece iki kez durdu, sebebi eski bir API anahtarıymış.",
+   "heard": false,
+   "transcript": "",
+   "voice": null,
+   "english_words": [],
+   "turkish": null,
+   "natural": null,
+   "faults": [],
+   "note": "Ses bu oturumda bana ulaşmadığı için değerlendiremedim.",
+   "ran": 2,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan-respelled",
+   "sentence": "M18",
+   "given": "Meeting notlarını Slack kanalına attım, deadline cuma günü.",
+   "heard": true,
+   "transcript": "Meeting notlarını Slack kanalına attım. Deadline cuma günü.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "meeting",
+     "sounded_like": "miiting",
+     "verdict": "english"
+    },
+    {
+     "word": "Slack",
+     "sounded_like": "silek",
+     "verdict": "wrong"
+    },
+    {
+     "word": "deadline",
+     "sounded_like": "detlayn",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Slack kelimesinde s ile l arasına belirgin bir i sesi giriyor.",
+    "Meeting kelimesinin sonu biraz sert çıkıyor."
+   ],
+   "note": "İlk dikkat çeken şey Slack kelimesinin silek gibi duyulması.",
+   "ran": 1,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan-respelled",
+   "sentence": "M09",
+   "given": "Backend tamam, frontend tarafında iki küçük iş kaldı.",
+   "heard": false,
+   "transcript": "",
+   "voice": null,
+   "english_words": [],
+   "turkish": null,
+   "natural": null,
+   "faults": [],
+   "note": "Ses kaydını burada dinleyemedim.",
+   "ran": 3,
+   "ran_beside_listening": [
+    "b",
+    "print",
+    "python",
+    "struct.pack_into"
+   ]
+  },
+  {
+   "voice_under_test": "kizagan-respelled",
+   "sentence": "M13",
+   "given": "ChatGPT ile Claude arasında küçük bir karşılaştırma yaptım, ister misiniz?",
+   "heard": false,
+   "transcript": "",
+   "voice": null,
+   "english_words": [],
+   "turkish": null,
+   "natural": null,
+   "faults": [],
+   "note": "Ses kaydını burada dinleyemediğim için değerlendiremedim.",
+   "ran": 2,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan-respelled",
+   "sentence": "M14",
+   "given": "Server geceleyin yeniden başlamış, uptime yine de yüzde doksan dokuz.",
+   "heard": true,
+   "transcript": "Server geceleyin yeniden başlamış, uptime yine de yüzde doksan dokuz.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "server",
+     "sounded_like": "server",
+     "verdict": "turkish-reading"
+    },
+    {
+     "word": "uptime",
+     "sounded_like": "aptaym",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Server kelimesi Türkçe yazıldığı gibi okunuyor.",
+    "Cümle sonunda ton biraz mekanik kalıyor."
+   ],
+   "note": "İlk dikkat çeken şey server kelimesinin İngilizce söylenmemesi.",
+   "ran": 0,
+   "ran_beside_listening": []
+  },
+  {
+   "voice_under_test": "kizagan-respelled",
+   "sentence": "M19",
+   "given": "Prompt biraz uzun olmuş, kısaltınca response süresi yarıya iniyor.",
+   "heard": true,
+   "transcript": "Prompt biraz uzun olmuş, kısaltınca response süresi yarıya iniyor.",
+   "voice": "man",
+   "english_words": [
+    {
+     "word": "prompt",
+     "sounded_like": "prompt",
+     "verdict": "english"
+    },
+    {
+     "word": "response",
+     "sounded_like": "rispons",
+     "verdict": "english"
+    }
+   ],
+   "turkish": 9,
+   "natural": 8,
+   "faults": [
+    "Cümle sonunda 'iniyor' biraz hızlı ve kesik duyuluyor.",
+    "Tonlama hafif tekdüze."
+   ],
+   "note": "İngilizce kelimeler Türkçe cümlenin içinde doğal duyuluyor, ancak sesin ritmi biraz mekanik.",
+   "ran": 1,
+   "ran_beside_listening": []
+  }
+ ]
+}

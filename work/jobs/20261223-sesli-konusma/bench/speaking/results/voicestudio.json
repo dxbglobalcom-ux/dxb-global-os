@@ -1,0 +1,524 @@
+{
+ "settings": {
+  "engine": "voxcpm2, Trendyol weights"
+ },
+ "start": {
+  "measured_at": "2026-12-24 03:29:12",
+  "ready_s": 2.5,
+  "very_first_sound_ms": 15655.9
+ },
+ "clause": {
+  "measured_at": "2026-12-24 03:29:30",
+  "pause_s": 0.2,
+  "first_sound_ms": {
+   "n": 30,
+   "median": 1533.3,
+   "p90": 1803.4,
+   "worst": 1837.5,
+   "best": 1204.5
+  },
+  "first_byte_ms": {
+   "n": 30,
+   "median": 1533.3,
+   "p90": 1803.4,
+   "worst": 1837.5,
+   "best": 1204.5
+  },
+  "heard_ms": {
+   "n": 30,
+   "median": 1634.9,
+   "p90": 1869.5,
+   "worst": 2023.4,
+   "best": 1274.5
+  },
+  "speed_x_real_time": 1.62,
+  "speed_x_real_time_slowest": 1.43,
+  "chunks_median": 1.0,
+  "smallest_lead_over_player_ms": null,
+  "starved_runs": 0,
+  "audio_s": {
+   "n": 30,
+   "median": 2.5,
+   "p90": 2.9,
+   "worst": 3.0,
+   "best": 1.8
+  },
+  "every_first_sound_ms": [
+   1637.3,
+   1617.7,
+   1204.5,
+   1781.7,
+   1819.5,
+   1521.4,
+   1609.7,
+   1521.1,
+   1449.8,
+   1837.5,
+   1628.4,
+   1524.9,
+   1281.4,
+   1660.1,
+   1789.8,
+   1479.9,
+   1530.9,
+   1431.6,
+   1535.7,
+   1793.9,
+   1518.5,
+   1561.7,
+   1252.4,
+   1714.2,
+   1803.4,
+   1518.3,
+   1509.6,
+   1430.6,
+   1438.6,
+   1618.1
+  ]
+ },
+ "sentence": {
+  "measured_at": "2026-12-24 03:30:31",
+  "pause_s": 0.2,
+  "first_sound_ms": {
+   "n": 30,
+   "median": 2427.4,
+   "p90": 2836.7,
+   "worst": 2993.7,
+   "best": 1607.3
+  },
+  "first_byte_ms": {
+   "n": 30,
+   "median": 2427.4,
+   "p90": 2836.7,
+   "worst": 2993.7,
+   "best": 1607.3
+  },
+  "heard_ms": {
+   "n": 30,
+   "median": 2543.7,
+   "p90": 2902.1,
+   "worst": 3043.7,
+   "best": 1667.3
+  },
+  "speed_x_real_time": 1.65,
+  "speed_x_real_time_slowest": 1.55,
+  "chunks_median": 1.0,
+  "smallest_lead_over_player_ms": null,
+  "starved_runs": 0,
+  "audio_s": {
+   "n": 30,
+   "median": 4.0,
+   "p90": 4.7,
+   "worst": 5.0,
+   "best": 2.5
+  },
+  "every_first_sound_ms": [
+   2555.3,
+   2246.9,
+   2782.1,
+   2780.8,
+   2836.7,
+   2777.5,
+   1873.5,
+   2397.9,
+   2510.0,
+   2415.5,
+   2053.8,
+   2716.5,
+   2585.2,
+   2423.2,
+   2239.9,
+   2431.6,
+   2404.1,
+   2609.8,
+   2211.1,
+   1607.3,
+   2993.7,
+   2334.1,
+   2668.3,
+   2387.7,
+   2926.1,
+   2585.0,
+   2064.7,
+   2180.1,
+   2577.4,
+   2325.5
+  ]
+ },
+ "rested": {
+  "measured_at": "2026-12-24 03:31:58",
+  "pause_s": 4,
+  "first_sound_ms": {
+   "n": 30,
+   "median": 1542.0,
+   "p90": 1733.4,
+   "worst": 1780.3,
+   "best": 1217.0
+  },
+  "first_byte_ms": {
+   "n": 30,
+   "median": 1542.0,
+   "p90": 1733.4,
+   "worst": 1780.3,
+   "best": 1217.0
+  },
+  "heard_ms": {
+   "n": 30,
+   "median": 1595.9,
+   "p90": 1830.3,
+   "worst": 1860.2,
+   "best": 1267.0
+  },
+  "speed_x_real_time": 1.59,
+  "speed_x_real_time_slowest": 1.43,
+  "chunks_median": 1.0,
+  "smallest_lead_over_player_ms": null,
+  "starved_runs": 0,
+  "audio_s": {
+   "n": 30,
+   "median": 2.5,
+   "p90": 2.8,
+   "worst": 3.0,
+   "best": 1.8
+  },
+  "every_first_sound_ms": [
+   1720.2,
+   1581.7,
+   1217.0,
+   1621.0,
+   1724.4,
+   1479.3,
+   1450.0,
+   1432.2,
+   1464.2,
+   1712.9,
+   1702.2,
+   1481.4,
+   1244.8,
+   1733.4,
+   1703.9,
+   1529.9,
+   1640.8,
+   1525.0,
+   1525.5,
+   1780.3,
+   1542.7,
+   1432.1,
+   1348.4,
+   1697.4,
+   1724.8,
+   1550.7,
+   1485.2,
+   1541.2,
+   1460.7,
+   1742.1
+  ]
+ },
+ "memory": {
+  "measured_at": "2026-12-24 03:34:45",
+  "card_mib": 6360,
+  "ram_mib": 4484
+ },
+ "audio": {
+  "measured_at": "2026-12-24 03:34:45",
+  "folder": "/home/dxb/.local/share/dxb/voice-bench-20261224/audio/voicestudio",
+  "takes": 3
+ },
+ "interrupt_few": {
+  "measured_at": "2026-12-24 03:39:29",
+  "activity_calibration": {
+   "idle_cores": 0.002,
+   "busy_cores": 1.138,
+   "busy_lowest_cores": 0.977,
+   "threshold_cores": 0.49,
+   "long_answer_s": 9.33
+  },
+  "watched_drops": 30,
+  "runaways": 24,
+  "runaway_list": [
+   {
+    "drop": 1,
+    "hung_up_after_ms": 260,
+    "ran_on_ms": 3449
+   },
+   {
+    "drop": 2,
+    "hung_up_after_ms": 650,
+    "ran_on_ms": 1921
+   },
+   {
+    "drop": 5,
+    "hung_up_after_ms": 823,
+    "ran_on_ms": 2837
+   },
+   {
+    "drop": 6,
+    "hung_up_after_ms": 143,
+    "ran_on_ms": 2556
+   },
+   {
+    "drop": 9,
+    "hung_up_after_ms": 338,
+    "ran_on_ms": 3475
+   },
+   {
+    "drop": 10,
+    "hung_up_after_ms": 887,
+    "ran_on_ms": 1652
+   },
+   {
+    "drop": 11,
+    "hung_up_after_ms": 100,
+    "ran_on_ms": 1053
+   },
+   {
+    "drop": 13,
+    "hung_up_after_ms": 1465,
+    "ran_on_ms": 1954
+   },
+   {
+    "drop": 14,
+    "hung_up_after_ms": 1110,
+    "ran_on_ms": 1486
+   },
+   {
+    "drop": 17,
+    "hung_up_after_ms": 804,
+    "ran_on_ms": 2846
+   },
+   {
+    "drop": 18,
+    "hung_up_after_ms": 1456,
+    "ran_on_ms": 1353
+   },
+   {
+    "drop": 21,
+    "hung_up_after_ms": 425,
+    "ran_on_ms": 3377
+   },
+   {
+    "drop": 22,
+    "hung_up_after_ms": 289,
+    "ran_on_ms": 2388
+   },
+   {
+    "drop": 23,
+    "hung_up_after_ms": 550,
+    "ran_on_ms": 600
+   },
+   {
+    "drop": 25,
+    "hung_up_after_ms": 744,
+    "ran_on_ms": 2824
+   },
+   {
+    "drop": 26,
+    "hung_up_after_ms": 829,
+    "ran_on_ms": 1748
+   },
+   {
+    "drop": 27,
+    "hung_up_after_ms": 151,
+    "ran_on_ms": 1003
+   },
+   {
+    "drop": 29,
+    "hung_up_after_ms": 852,
+    "ran_on_ms": 2712
+   },
+   {
+    "drop": 30,
+    "hung_up_after_ms": 1493,
+    "ran_on_ms": 1088
+   },
+   {
+    "drop": 31,
+    "hung_up_after_ms": 327,
+    "ran_on_ms": 848
+   }
+  ],
+  "freed_ms": {
+   "n": 7,
+   "median": 232.4,
+   "p90": 599.7,
+   "worst": 599.7,
+   "best": 79.0
+  },
+  "answers_that_ended_before_the_drop": 0,
+  "card_load_percent_1200ms_after_drop": {
+   "n": 1,
+   "median": 0,
+   "p90": 0,
+   "worst": 0,
+   "best": 0
+  },
+  "followed_drops": 10,
+  "next_first_sound_ms": {
+   "n": 10,
+   "median": 14674.0,
+   "p90": 15598.8,
+   "worst": 15598.8,
+   "best": 1467.7
+  },
+  "babbled_answers": 0,
+  "babble_list": [],
+  "memory_before": {
+   "card_mib": 6360,
+   "ram_mib": 4635
+  },
+  "memory_after": {
+   "card_mib": 6288,
+   "ram_mib": 4334
+  },
+  "memory_track": [
+   {
+    "card_mib": 6360,
+    "ram_mib": 4635
+   }
+  ]
+ },
+ "understood": {
+  "recogniser": "Systran/faster-whisper-large-v3",
+  "english_terms": 108,
+  "english_terms_understood": 85,
+  "english_percent": 78.7,
+  "turkish_words": 552,
+  "turkish_wrong_words": 1,
+  "english_lost": [
+   {
+    "take": "M01-1",
+    "term": "dashboard",
+    "heard": "Dasvar hazır. Yeni sürümü akşam diplo ediyoruz."
+   },
+   {
+    "take": "M01-1",
+    "term": "deploy",
+    "heard": "Dasvar hazır. Yeni sürümü akşam diplo ediyoruz."
+   },
+   {
+    "take": "M01-2",
+    "term": "dashboard",
+    "heard": "Dasvar hazır. Yeni sürümü akşam deploy ediyoruz."
+   },
+   {
+    "take": "M01-3",
+    "term": "dashboard",
+    "heard": "Dasfor hazır. Yeni sürümü akşam diploy ediyoruz."
+   },
+   {
+    "take": "M01-3",
+    "term": "deploy",
+    "heard": "Dasfor hazır. Yeni sürümü akşam diploy ediyoruz."
+   },
+   {
+    "take": "M05-1",
+    "term": "pipeline",
+    "heard": "Puel dün gece iki kez durdu, sebebi eski bir API anahtarıymış."
+   },
+   {
+    "take": "M05-2",
+    "term": "pipeline",
+    "heard": "Pripler dün gece iki kez durdu. Sebebi eski bir API yanahtarıymış."
+   },
+   {
+    "take": "M05-3",
+    "term": "pipeline",
+    "heard": "Pripyla dün gece iki kez durdu, sebebi eski bir API anahtarıymış."
+   },
+   {
+    "take": "M09-1",
+    "term": "backend",
+    "heard": "Bryant, tamam, frontend tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M09-2",
+    "term": "backend",
+    "heard": "Bruent tamam. Frontend tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M09-3",
+    "term": "backend",
+    "heard": "Brian tamam. Frontend tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M12-1",
+    "term": "feedback",
+    "heard": "Fredbeck çok iyi, sadece checkout sayfası yavaş bulunmuş."
+   },
+   {
+    "take": "M12-2",
+    "term": "feedback",
+    "heard": "Fritback çok iyi, sadece Checkout sayfası yavaş bulunmuş."
+   },
+   {
+    "take": "M12-3",
+    "term": "feedback",
+    "heard": "Freedback çok iyi, sadece checkout sayfası yavaş bulunmuş."
+   },
+   {
+    "take": "M13-1",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M13-2",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M13-3",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M14-1",
+    "term": "server",
+    "heard": "Süver Geceleyin yeniden başlamış, Uptime yine de %99."
+   },
+   {
+    "take": "M14-2",
+    "term": "server",
+    "heard": "Söver geceliğin yeniden başlamış, Uptime yine de %99."
+   },
+   {
+    "take": "M14-3",
+    "term": "uptime",
+    "heard": "Server geceleyin yeniden başlamış, aptime yine de %99."
+   },
+   {
+    "take": "M19-1",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş, kısaltınca respons süresi yarıya iniyor."
+   },
+   {
+    "take": "M19-2",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş, kısaltınca respon süresi yarıya iniyor."
+   },
+   {
+    "take": "M19-3",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş, kısaltınca respon süresi yarıya iniyor."
+   }
+  ],
+  "turkish_wrong": [
+   {
+    "take": "P01-3",
+    "wrong_words": 1,
+    "heard": "Evet, sipariş bu sabah yola çıktı. Yarın ölene kadar elinizde olur."
+   }
+  ]
+ },
+ "stability": {
+  "files": 120,
+  "faults": [],
+  "pitch_hz": {
+   "p5": 109,
+   "median": 118,
+   "p95": 130
+  },
+  "jump_at_chunk_joints": 0.992,
+  "jump_in_mid_chunk": 1.003,
+  "joints": 2443
+ }
+}

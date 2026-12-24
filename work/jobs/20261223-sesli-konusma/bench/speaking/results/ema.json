@@ -1,0 +1,459 @@
+{
+ "settings": {
+  "device": "cpu"
+ },
+ "start": {
+  "measured_at": "2026-12-24 02:57:59",
+  "ready_s": 15.3,
+  "very_first_sound_ms": 54.9
+ },
+ "clause": {
+  "measured_at": "2026-12-24 02:58:15",
+  "pause_s": 0.2,
+  "first_sound_ms": {
+   "n": 30,
+   "median": 47.5,
+   "p90": 65.8,
+   "worst": 69.9,
+   "best": 44.8
+  },
+  "first_byte_ms": {
+   "n": 30,
+   "median": 47.5,
+   "p90": 65.8,
+   "worst": 69.9,
+   "best": 44.8
+  },
+  "heard_ms": {
+   "n": 30,
+   "median": 62.2,
+   "p90": 85.8,
+   "worst": 105.8,
+   "best": 45.4
+  },
+  "speed_x_real_time": 25.24,
+  "speed_x_real_time_slowest": 16.48,
+  "chunks_median": 2.0,
+  "smallest_lead_over_player_ms": 904.8,
+  "starved_runs": 0,
+  "audio_s": {
+   "n": 30,
+   "median": 2.3,
+   "p90": 2.6,
+   "worst": 2.6,
+   "best": 1.8
+  },
+  "every_first_sound_ms": [
+   46.8,
+   44.8,
+   65.8,
+   45.1,
+   58.9,
+   49.7,
+   46.4,
+   47.3,
+   45.4,
+   55.2,
+   45.8,
+   47.3,
+   69.6,
+   47.8,
+   47.6,
+   49.7,
+   49.1,
+   46.2,
+   46.1,
+   46.3,
+   51.7,
+   47.6,
+   69.9,
+   47.9,
+   54.3,
+   47.4,
+   52.5,
+   46.9,
+   46.9,
+   47.5
+  ]
+ },
+ "sentence": {
+  "measured_at": "2026-12-24 02:58:24",
+  "pause_s": 0.2,
+  "first_sound_ms": {
+   "n": 30,
+   "median": 49.3,
+   "p90": 52.4,
+   "worst": 52.6,
+   "best": 46.5
+  },
+  "first_byte_ms": {
+   "n": 30,
+   "median": 49.3,
+   "p90": 52.4,
+   "worst": 52.6,
+   "best": 46.5
+  },
+  "heard_ms": {
+   "n": 30,
+   "median": 58.8,
+   "p90": 79.3,
+   "worst": 81.7,
+   "best": 47.7
+  },
+  "speed_x_real_time": 21.09,
+  "speed_x_real_time_slowest": 18.6,
+  "chunks_median": 2.0,
+  "smallest_lead_over_player_ms": 828.8,
+  "starved_runs": 0,
+  "audio_s": {
+   "n": 30,
+   "median": 3.8,
+   "p90": 4.5,
+   "worst": 5.0,
+   "best": 2.5
+  },
+  "every_first_sound_ms": [
+   49.2,
+   50.2,
+   49.8,
+   49.3,
+   52.6,
+   48.5,
+   49.0,
+   47.1,
+   48.1,
+   51.5,
+   52.5,
+   49.4,
+   48.8,
+   50.2,
+   47.3,
+   48.8,
+   48.2,
+   49.4,
+   49.7,
+   46.5,
+   49.3,
+   47.7,
+   49.4,
+   49.0,
+   52.4,
+   51.7,
+   47.7,
+   48.4,
+   52.3,
+   50.8
+  ]
+ },
+ "rested": {
+  "measured_at": "2026-12-24 02:58:36",
+  "pause_s": 4,
+  "first_sound_ms": {
+   "n": 30,
+   "median": 53.4,
+   "p90": 70.2,
+   "worst": 132.5,
+   "best": 47.2
+  },
+  "first_byte_ms": {
+   "n": 30,
+   "median": 53.4,
+   "p90": 70.2,
+   "worst": 132.5,
+   "best": 47.2
+  },
+  "heard_ms": {
+   "n": 30,
+   "median": 64.4,
+   "p90": 103.7,
+   "worst": 182.5,
+   "best": 47.3
+  },
+  "speed_x_real_time": 22.45,
+  "speed_x_real_time_slowest": 13.28,
+  "chunks_median": 2.0,
+  "smallest_lead_over_player_ms": 896.8,
+  "starved_runs": 0,
+  "audio_s": {
+   "n": 30,
+   "median": 2.3,
+   "p90": 2.6,
+   "worst": 2.6,
+   "best": 1.8
+  },
+  "every_first_sound_ms": [
+   52.8,
+   48.2,
+   132.5,
+   50.3,
+   51.4,
+   54.7,
+   54.0,
+   53.1,
+   53.7,
+   55.3,
+   53.7,
+   53.4,
+   70.2,
+   47.7,
+   47.5,
+   52.1,
+   47.3,
+   47.2,
+   47.8,
+   50.0,
+   53.4,
+   47.6,
+   75.7,
+   53.3,
+   53.5,
+   55.5,
+   55.1,
+   48.1,
+   55.6,
+   53.7
+  ]
+ },
+ "memory": {
+  "measured_at": "2026-12-24 03:00:39",
+  "card_mib": 0,
+  "ram_mib": 920
+ },
+ "audio": {
+  "measured_at": "2026-12-24 03:00:39",
+  "folder": "/home/dxb/.local/share/dxb/voice-bench-20261224/audio/ema",
+  "takes": 3
+ },
+ "interrupt": {
+  "measured_at": "2026-12-24 03:01:01",
+  "activity_calibration": {
+   "idle_cores": 0.0,
+   "busy_cores": 12.001,
+   "busy_lowest_cores": 11.97,
+   "threshold_cores": 5.985,
+   "long_answer_s": 0.38
+  },
+  "watched_drops": 300,
+  "runaways": 0,
+  "runaway_list": [],
+  "freed_ms": {
+   "n": 300,
+   "median": 69.8,
+   "p90": 150.5,
+   "worst": 194.0,
+   "best": 3.7
+  },
+  "answers_that_ended_before_the_drop": 1250,
+  "card_load_percent_1200ms_after_drop": {
+   "n": 30,
+   "median": 0.0,
+   "p90": 0,
+   "worst": 3,
+   "best": 0
+  },
+  "followed_drops": 100,
+  "next_first_sound_ms": {
+   "n": 100,
+   "median": 124.8,
+   "p90": 188.3,
+   "worst": 227.1,
+   "best": 48.1
+  },
+  "babbled_answers": 0,
+  "babble_list": [],
+  "memory_before": {
+   "card_mib": 0,
+   "ram_mib": 923
+  },
+  "memory_after": {
+   "card_mib": 0,
+   "ram_mib": 946
+  },
+  "memory_track": [
+   {
+    "card_mib": 0,
+    "ram_mib": 923
+   },
+   {
+    "card_mib": 0,
+    "ram_mib": 928
+   },
+   {
+    "card_mib": 0,
+    "ram_mib": 934
+   },
+   {
+    "card_mib": 0,
+    "ram_mib": 940
+   },
+   {
+    "card_mib": 0,
+    "ram_mib": 946
+   }
+  ]
+ },
+ "understood": {
+  "recogniser": "Systran/faster-whisper-large-v3",
+  "english_terms": 108,
+  "english_terms_understood": 81,
+  "english_percent": 75.0,
+  "turkish_words": 552,
+  "turkish_wrong_words": 1,
+  "english_lost": [
+   {
+    "take": "M03-1",
+    "term": "landing page",
+    "heard": "Landing Pagi açıldı ama mobilde buton biraz aşağıda kalmış."
+   },
+   {
+    "take": "M03-2",
+    "term": "landing page",
+    "heard": "Landing Pagi açıldı ama mobilde buton biraz aşağıda kalmış."
+   },
+   {
+    "take": "M03-3",
+    "term": "landing page",
+    "heard": "Landing Pagi açıldı ama mobilde buton biraz aşağıda kalmış."
+   },
+   {
+    "take": "M05-1",
+    "term": "pipeline",
+    "heard": "Pipiline dün gece iki kez durdu. Sebebi eski bir API anahtarıymış."
+   },
+   {
+    "take": "M05-2",
+    "term": "pipeline",
+    "heard": "Pipiline dün gece iki kez durdu. Sebebi eski bir API anahtarıymış."
+   },
+   {
+    "take": "M06-3",
+    "term": "benchmark",
+    "heard": "Bençmark sonuçları geldi. Yeni model eskisinden %30 daha hızlı."
+   },
+   {
+    "take": "M07-2",
+    "term": "commit",
+    "heard": "Son kombit testleri bozmuş düzeltip tekrar push ediyorum."
+   },
+   {
+    "take": "M09-1",
+    "term": "backend",
+    "heard": "Bakken tamam, frontend tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M09-2",
+    "term": "backend",
+    "heard": "Backhand tamam, fronthand tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M09-2",
+    "term": "frontend",
+    "heard": "Backhand tamam, fronthand tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M09-3",
+    "term": "backend",
+    "heard": "Backhand tamam, fronthand tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M09-3",
+    "term": "frontend",
+    "heard": "Backhand tamam, fronthand tarafında iki küçük iş kaldı."
+   },
+   {
+    "take": "M11-1",
+    "term": "release",
+    "heard": "Bu feature bir sonraki relase ile birlikte açılacak."
+   },
+   {
+    "take": "M11-2",
+    "term": "release",
+    "heard": "Bu feature bir sonraki reliyase ile birlikte açılacak."
+   },
+   {
+    "take": "M11-3",
+    "term": "release",
+    "heard": "Bu feature bir sonraki relase ile birlikte açılacak."
+   },
+   {
+    "take": "M13-1",
+    "term": "Claude",
+    "heard": "Chat GPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M13-2",
+    "term": "Claude",
+    "heard": "ChatGPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M13-3",
+    "term": "Claude",
+    "heard": "ChatGPT ile Cloud arasında küçük bir karşılaştırma yaptım. İster misiniz?"
+   },
+   {
+    "take": "M14-1",
+    "term": "uptime",
+    "heard": "Server geceliğin yeniden başlamış. Optime yine de %99."
+   },
+   {
+    "take": "M14-2",
+    "term": "uptime",
+    "heard": "Server geceleyin yeniden başlamış. Optime yine de %99."
+   },
+   {
+    "take": "M14-3",
+    "term": "uptime",
+    "heard": "Server geceleyin yeniden başlamış. Optime yine de %99."
+   },
+   {
+    "take": "M15-1",
+    "term": "newsletter",
+    "heard": "Nevzletler için 3 başlık hazırladım. OpenRat'e geçen ay düşüktü."
+   },
+   {
+    "take": "M15-2",
+    "term": "newsletter",
+    "heard": "Nevizletler için 3 başlık hazırladım. OpenRat'e geçen ay düşüktü."
+   },
+   {
+    "take": "M15-3",
+    "term": "newsletter",
+    "heard": "Nevzletler için 3 başlık hazırladım. OpenRat'e geçen ay düşüktü."
+   },
+   {
+    "take": "M19-1",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş, kısaltınca responsa süresi yarıya iniyor."
+   },
+   {
+    "take": "M19-2",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş, kısaltınca responsa süresi yarı yayınlıyor."
+   },
+   {
+    "take": "M19-3",
+    "term": "response",
+    "heard": "Prompt biraz uzun olmuş, kısaltınca responsa süresi yarı yayınlıyor."
+   }
+  ],
+  "turkish_wrong": [
+   {
+    "take": "P04-3",
+    "wrong_words": 1,
+    "heard": "Teknifin toplam tutarı 1250 Euro, buna kurulum da dahil."
+   }
+  ]
+ },
+ "stability": {
+  "files": 120,
+  "faults": [],
+  "pitch_hz": {
+   "p5": 219,
+   "median": 247,
+   "p95": 265
+  },
+  "jump_at_chunk_joints": 0.923,
+  "jump_in_mid_chunk": 0.904,
+  "joints": 2141
+ }
+}
