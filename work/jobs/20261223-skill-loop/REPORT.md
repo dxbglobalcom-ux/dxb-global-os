@@ -123,4 +123,4 @@ What the skill itself showed in its second use:
 - A run of a loop is a helper: the holding's cost gate refuses what the skill tells the leading session to run in its own background (here the sweep), on both sides alike. A skill whose first step is such a command is measured with that step refused.
 - Said to him before the loop: about a tenth of the week's quota. Measured: the first three runs (15.57 dollars) moved the week by about one point, so the whole loop is three to four points.
 
-**State.** The first loop's offer `fe73081daa833c5f` is installed (2026-12-24). The research skill's loop is not closed: he set the recommendation to close aside the same day (ledger `research-skill-loop-goes-on-2026-12-24`), and round 2 is run.
+**State.** The first loop's offer `fe73081daa833c5f` is installed (2026-12-24). The research skill's loop is open and at rest: session 4e2d1911 opened round 2 (`round`, a correcting hand) on its own reading of his words and stopped it at his "dur" the same hour, before any run or judge; the round's copy stands half corrected and unsealed. Whether it goes on or is closed is his to say.

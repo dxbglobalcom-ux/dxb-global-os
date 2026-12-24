@@ -199,7 +199,7 @@ real product photos — the setting must belong to the product.
 
 ## Waiting on his approval
 
-- The skill loop (2026-12-24). One answer: whether the sentence of the effort reminder changes. (The link-review offer `fe73081daa833c5f` is installed <!-- CEO-OK: link-review-skill-second-copy-installed-2026-12-24 -->; the research skill's loop goes on, round 2 <!-- CEO-OK: research-skill-loop-goes-on-2026-12-24 -->.)
+- The skill loop (2026-12-24). Two answers: whether the research skill's loop is closed or goes on (round 2 was opened by session 4e2d1911 on its own reading and stopped at his "dur" before any run; the round's copy stands half corrected and unsealed, the live skill unchanged); whether the sentence of the effort reminder changes. Asked and not answered: signing up to Nate Herk's free community to fetch his own ready skill-loop skill and compare it with ours. (The link-review offer `fe73081daa833c5f` is installed <!-- CEO-OK: link-review-skill-second-copy-installed-2026-12-24 -->.)
 - Voice, the interruptible conversation (2026-12-24). The folder "Ses Seçimi" on his Desktop: four voices, the same six sentences, letters only; he chooses the voice by ear. Nothing else of this job waits on him.
 [Review examples](Codex/2026-12-19%20-%20CEO%20review/Review.html) are a dated, read-only view of this list. Resumption of construction awaits his word. The review filter opens first. Decisions and later items remain separate.
 

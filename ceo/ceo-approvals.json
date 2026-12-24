@@ -5395,13 +5395,5 @@
     "installs": "dxb-watch-links fe73081daa833c5f",
     "session": "Fable 5.2 session 4e2d1911, first-hand, 2026-12-24.",
     "where": "work/jobs/20261224-skill-loop-dxb-watch-links/REPORT.md"
-  },
-  "research-skill-loop-goes-on-2026-12-24": {
-    "date": "2026-12-24",
-    "what": "The skill loop on the research skill (dxb-research) is not closed after its lost first round; it goes on.",
-    "verbatim": "Araştırma zaten az harcıyor. Araştırmanın da az harcaması falan önemli değil. Bu skill loop bizim bu skill loop'umuz bütün skill'leri en ucuzlatmalı.",
-    "conditions": "Said against the session's recommendation to close the loop because the research skill is opened rarely and the gain per research is small ('Bana bahane üretme'). The session's own reading, not his sentence: round 2 runs, inside the loop's cap of 120 dollars and the skill's four rounds; that a skill is used rarely is no reason to leave it. Nothing is installed without a yes of his to an offer.",
-    "session": "Fable 5.2 session 4e2d1911, first-hand, 2026-12-24.",
-    "where": "work/jobs/20261224-skill-loop-dxb-research/REPORT.md"
   }
 }
