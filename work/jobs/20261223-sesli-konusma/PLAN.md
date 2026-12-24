@@ -38,8 +38,9 @@ Turkish, English, German and Arabic. His words, none of them an acceptance:
 - the stand-in callers who speak first "resmen robot", in every file — "yapay zekâ kokuyor", "plastik yüz";
 - "daha iyisi oluyorsa daha iyisi olması daha güzel."
 The Arabic that comes first he left to us ("adını sen söyle", the lead's reading): Modern Standard. A third round on
-our own engines follows: precision, the English manner, more free-talking reference voices, a natural caller
-(`bench/listening2/results/round3/`).
+our own engines follows: precision, the English manner, more free-talking reference voices
+(`bench/listening2/results/round3/`). The callers are left as they are, his word: "O ilklerle uğraşmayın… cevap veren
+önemli."
 
 ## What is built
 
