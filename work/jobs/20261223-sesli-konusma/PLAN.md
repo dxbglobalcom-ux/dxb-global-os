@@ -30,7 +30,18 @@ saw). R = verified in code or a captured trace; S = a source says it; U = unveri
 
 ## What is built
 
-The holding's own conversation line, Turkish first, with the holding's model as the brain.
+The holding's own conversation line, with the holding's model as the brain. Its languages, his order of
+2026-12-24: English first, the known European languages, Turkish and Arabic
+<!-- CEO-OK: voice-first-listening-set-refused-languages-and-natural-male-voice-2026-12-24 -->.
+
+**His ear, 2026-12-24: the first listening set is refused whole.** Four voices on six read sentences (A Trendyol,
+B the base weights with a woman's clip, C Kızagan, D EMA Lightning; key in `listening-key.json` of the bench). His
+verdict: none is natural; the two men's voices (A, C) "aşırı robotik", the two women's (B, D) "fena değil" and still
+not enough; no voice made the small sounds of a conversation ("hı hı", "hmm", "peki", "şimdi", "anladım"). What he
+wants: a male voice, natural. So a voice is first judged natural by his ear, in talk and not in read sentences, and
+only then measured for speed; the speed figures of step 1 choose nothing until then. On his word Opus 5.6 is asked
+how this is done: `~/.local/share/dxb/fish-audio-20261223/notes/opus-voice-20261224/REPORT.md`. A change of
+engine, a paid service, a card or a recorded person's voice goes to him before it is taken.
 
 1. **The pieces measured on the card first** (the bench, through B33's order): Turkish hearing and speaking with
    English words in the same sentence; speed and memory with hearing and speaking resident together; the fast

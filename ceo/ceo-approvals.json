@@ -5348,6 +5348,14 @@
     "session": "Fable 5.2 session 7da68450, first-hand, 2026-12-24.",
     "where": "work/jobs/20261223-sesli-konusma/PLAN.md · board/00-BOARD-OPEN-WORK.md B12"
   },
+  "voice-first-listening-set-refused-languages-and-natural-male-voice-2026-12-24": {
+    "date": "2026-12-24",
+    "what": "He listened to the first blind listening set of the voice line (four voices, six read sentences) and refused all of it as not natural. The voice line's languages are English first, the known European languages, Turkish and Arabic. The voice wanted is a male one, and natural; it makes the small human sounds of a conversation (\"hı hı\", \"hmm\", \"peki\", \"şimdi\", \"anladım\"). Opus 5.6 is consulted on how it is done.",
+    "verbatim": "Türkçe, Arapça ve Avrupa dilleri bilinen. … Bu listenin hepsini reddediyorum. … biz erkek sesi aslında istiyorduk aslında ama doğal ya, doğal. … Opus 5.6 ile konuşun, bunu nasıl yaparsınız?",
+    "conditions": "A refusal and an order, not an acceptance of anything. Of the four he called the two women's voices (B and D) 'doğal gibi, fena değil' and the two men's (A and C) 'aşırı robotik'; none is taken. 'Başta İngilizce' are his words for the order of the languages. No engine, service or spend is chosen by this entry; a paid service, a card or a voice actor stays at his gate.",
+    "session": "Fable 5.2 session c930c360, first-hand, 2026-12-24.",
+    "where": "work/jobs/20261223-sesli-konusma/PLAN.md · board/00-BOARD-OPEN-WORK.md B12"
+  },
   "link-review-skill-corrected-copy-installed-2026-12-24": {
     "date": "2026-12-24",
     "what": "The corrected copy of the link-review skill (dxb-watch-links) from the first skill-loop run takes the place of the live one.",
