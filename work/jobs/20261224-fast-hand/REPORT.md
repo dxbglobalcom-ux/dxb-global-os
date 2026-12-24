@@ -94,6 +94,24 @@ His unsaved note's draft file was byte for byte the same after every run. The te
 - In the afternoon the lead's own answering script said yes to "Move to Trash" in a run that was meant to be answered no at the deletion: the test file went to the trash and was put back.
 - The diagnostician's probes used up to two cores for 25 minutes at the time the master measured seconds; the affected runs are named in `trial/finishing-measured.md`.
 
+## The evening of 24 Dec: his own use, on his live screen (measured by the lead, session dbc277dd)
+
+His word (ledger `fast-hand-used-by-him-directly-like-skydive-2026-12-24`): the tool goes into daily use and he uses it himself, on his own desktop, the way Skydive is used. What that showed:
+
+- **The face he speaks to was never built.** The tool takes its sentence from a terminal, so from a session; he asked, rightly, why he must tell a session and whose quota that spends. Two drawings of his box stand in `~/.local/share/dxb/fast-hand/design-direct/` (not yet shown to him).
+- **"Finished, ready" was wider than what had been tried.** Every run before this evening was on an empty, still workspace. On his live screen, five runs (logs `~/.local/share/dxb/fast-hand/logs/20261224-`):
+
+| Log | Scene | Result |
+|---|---|---|
+| `195240` | a game page in Chrome beside his code editor, text streaming there | 5 of 21 lines carried, the rest refused `picture`; the brain gave up |
+| the run before 19:57 | the same game alone on an empty workspace (the page carries animated advertisements) | 7 presses carried, 5 refused `picture`, 1 `front` when he changed the workspace |
+| `200343` | the game maximized on his workspace | 3 presses and 2 clicks carried, 7 refused `picture`, 2 `front`; stopped by the lead |
+| `201020` | "open Files, make a folder", his code editor's chat box in front | **the brain never opened Files; five lines were typed into his chat box and a Return sent a message in his name**; only the second Return was asked (rule 1). No file was made or lost |
+| `201955` | a still page of the lead's own with 16 numbered buttons, maximized | 16 of 16 clicks carried, none refused, 24.2 s on the page's own clock, `done` after 33.5 s |
+
+- **What stands open from it, worst first:** (1) text and Return go into whatever has the keyboard, a chat box included, and the first send is not asked under `--approve return`; (2) the guard against a changed picture refuses lines when anything else on the screen moves or the page animates after the hand's own key; (3) no way in for him without a session. A master is diagnosing (1) and (2) and writing the contract of his direct use, `DIRECT.md`; no code has changed.
+- The tool is not run on his real screen again until (1) is closed, except a show he asks for on a still, full-screen page with clicks only.
+
 ## Waiting on him
 
-- Whether the tool goes on to daily use by the holding's sessions on his desktop. He said on 24 Dec: after the fixes, then we see. The lead's recommendation: yes, on a workspace of its own, with item 5 above built first.
+- His choice between the two drawings of the box, when they are shown to him.
