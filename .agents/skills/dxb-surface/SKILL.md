@@ -67,6 +67,12 @@ Board row **B03-bis**.
 - **The design comes first, in every job that is seen, the holding's own and a client's** <!-- CEO-OK: design-first-then-the-workings-in-all-the-holdings-work-2026-12-22 -->:
   a picture of the look, his choice, then the workings. The lead looks at it with his eyes first; a picture that is not
   beautiful is not shown to him.
+- **Every design is classy and glass, three-dimensional and in motion, with emoji and icons of the first rank, and the
+  best that can be made; a simple design is forbidden** <!-- CEO-OK: every-design-classy-glass-and-the-best-2026-12-24 -->
+  — his rule for the holding and its construction, in every area, for everything that is designed: *"Her zaman glassy olacak. Her şey
+  class ve glassy… Nerede emoji, nerede bu 3 boyutlu 3D ve motion?… 3D'li böyle görüntü, böyle manyak bir şey istiyorum
+  ya. Animasyonlu… Basite kaçmak yok. Basit dizayn yasak… bütün her alandaki… kesinlikle basit bir şey yapılamaz. Asla. Yasak… Bu da bütün dizaynla ilgili şeyler için geçerli."* A flat,
+  opaque, plain or merely tidy design is not brought to him. Every designer's brief carries this sentence.
 - **He approves the design before it is built.** *"Önce bana örnek design sunulacak, gerçeğe
   geçmeden önce. Beğenmediğimi asla onaylamam."* A visual package — every major page, every state
   — comes before implementation. This is not bureaucracy: a working visual is the most precise
