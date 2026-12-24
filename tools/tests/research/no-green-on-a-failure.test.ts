@@ -14,9 +14,10 @@
 //        reading chain had no route for a quora.com address at all: `no platform adapter for
 //        this url`. Being able to open the search page never meant the ANSWER page would open.
 
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { promisify } from "node:util";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { Bench, makeBench, sample } from "./engine-copy.js";
 
@@ -95,7 +96,7 @@ describe("N04 — the page the CEO's browser can open has a route", () => {
 });
 
 describe("N09 — a run where nothing was read does not end with 'the answer is ready'", () => {
-  it("leaves with a non-zero code and names the hunters that failed", () => {
+  it("leaves with a non-zero code and names the hunters that failed", async () => {
     // the model stand-in: every hunter dies with exit 9, exactly as it did in the audit
     execFileSync("bash", [
       "-c",
@@ -107,16 +108,19 @@ describe("N09 — a run where nothing was read does not end with 'the answer is 
     const out = join(b.root, "fleet-failed");
     let stdout = "";
     let code = 0;
+    // NOT execFileSync: the run takes about a minute, and a worker blocked that long cannot answer
+    // Vitest ('Timeout calling "onTaskUpdate"' failed a run whose tests all passed, 2026-12-24).
     try {
-      stdout = execFileSync("bash", [join(b.engine, "fleet", "fleet.sh"), out, "--q", "no hunter answers", "--hunters", "2", "--timeout", "20"], {
+      const run = promisify(execFile)("bash", [join(b.engine, "fleet", "fleet.sh"), out, "--q", "no hunter answers", "--hunters", "2", "--timeout", "20"], {
         encoding: "utf8",
         env: { ...process.env, PATH: `${b.bin}:${process.env.PATH}`, PYTHONDONTWRITEBYTECODE: "1" },
-        stdio: ["ignore", "pipe", "pipe"],
       });
+      run.child.stdin?.end(); // nothing to read, as with stdio "ignore"
+      stdout = (await run).stdout;
     } catch (e) {
-      const err = e as { stdout?: string; stderr?: string; status?: number };
+      const err = e as { stdout?: string; stderr?: string; code?: number };
       stdout = String(err.stdout ?? "") + String(err.stderr ?? "");
-      code = err.status ?? 1;
+      code = err.code ?? 1;
     }
     expect(stdout).not.toMatch(/CEVAP HAZIR/);
     expect(stdout, stdout.slice(-1200)).toMatch(/rapor getirmedi|BASARISIZ/);
