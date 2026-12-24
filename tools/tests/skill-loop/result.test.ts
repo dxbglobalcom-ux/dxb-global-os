@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { Fixture, response, text, user, result, noNotes } from "./fixtures";
+import { Fixture, base, response, text, user, result, noNotes } from "./fixtures";
 
 const args = ["result", "--agent", "r"];
 const first = "=== RESULT ===", last = "=== RUN NOTES ===";
@@ -24,7 +24,6 @@ test("R2 absent, repeated, reversed and empty markers", () => {
     [result("    "), first]
   ]) {
     t.agent("r", { final });
-    // CONTRACT? §5.5 R2 reversed markers. Name RUN NOTES, the first marker encountered out of order.
     t.command(args, "E_MARKER", [marker]);
   }
 });
@@ -39,4 +38,17 @@ test("R4 unfinished text is withheld", () => {
   const t = new Fixture();
   t.agent("r", { unfinished: true });
   t.command(args, "E_UNFINISHED");
+});
+
+test("R5 protect all parts and descendants before checking completion", () => {
+  const t = base(6, { runs: { un1: { child: {} } } });
+  t.add("later", "un", 3, "12:10", { unfinished: true });
+  for (const options of [
+    ["--agent", "uo1"], ["--agent", "uo1", "--part", "notes"], ["--transcript", t.transcript("un1")],
+    ["--agent", "later"], ["--agent", "un1kid"], ["--agent", "j3", "--part", "reply"]
+  ]) t.command(["result", ...options], "E_UNSEEN");
+  expect(t.ok("result", "--agent", "sn1")).toBe("Result of seen run 4.\n");
+  expect(t.ok("result", "--agent", "j1", "--part", "reply")).toBe(t.replies.j1 + "\n");
+  t.run("close", "--why", "done");
+  expect(t.ok("result", "--agent", "uo1")).toBe("Result of unseen run 1.\n");
 });

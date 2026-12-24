@@ -15,6 +15,7 @@ function equalCost(o: Options = {}) {
 test("V1 exact cold limits, complete verdict and median table", () => {
   const t = base(7);
   const tied = { judge1: "tie", judge2: "tie", to: "tie" };
+  const blindTie = { judge3: "tie", judge4: "tie", to: "tie" };
   const job = {
     holds: true,
     pairsOld: 0,
@@ -29,10 +30,11 @@ test("V1 exact cold limits, complete verdict and median table", () => {
     round: 1,
     at: iso("13:00"),
     ...offer,
+    offer: expect.stringMatching(/^[0-9a-f]{16}$/),
     rules,
     invalid: { old: [], new: [] },
     warnings: [],
-    loopCost: { runs: 10, judges: 2, dollars: 65.4 },
+    loopCost: { runs: 10, judges: 4, dollars: 65.600000 },
     jobs: {
       seen: {
         ...job,
@@ -58,7 +60,7 @@ test("V1 exact cold limits, complete verdict and median table", () => {
       unseen: {
         ...job,
         ties: 2,
-        pairs: { p4: tied, p5: tied },
+        pairs: { p4: blindTie, p5: blindTie },
         old: { ...side, runs: ["uo1", "uo2"], dollars: [2, 2], coldDollars: [2, 2], median: 2, coldMedian: 2 },
         new: {
           ...side,
@@ -86,7 +88,9 @@ test("V1 exact cold limits, complete verdict and median table", () => {
     "| pairs won | 0 | 0 | ties 3 | 0 | 0 | ties 2 |",
     "",
     "DECIDED BY cold dollars; the dollars row decides one thing only, that the seen job's must fall.",
-    "LOOP COST $65.40 (10 runs, 2 judges, all rounds; the session's own reading and writing is not in it)"
+    "PAIR p1 old so1 new sn1",
+    "OFFER " + t.verdict.offer,
+    "LOOP COST $65.60 (10 runs, 4 judges, all rounds; the session's own reading and writing is not in it)"
   ));
 });
 
@@ -131,7 +135,10 @@ test("V27 raw seen median must also fall", () => {
 
 test("V28 unseen cold limit applies even when raw doubles or falls", () => {
   const warm = { output: 10000, read: 50000 };
-  expect(cost({ uo1: warm, uo2: warm }, offer, "unseen").old).toMatchObject({ median: 1.05, coldMedian: 2 });
+  const warning = "unseen: the dollars row rose by more than 5 %, 1.05 to 2.10; the cold dollars row did not";
+  const t = check({ runs: { uo1: warm, uo2: warm } }, { ...offer, warnings: [warning] });
+  expect(t.md.split("\n").filter(x => x.startsWith("WARNING "))).toEqual(["WARNING " + warning]);
+  expect(t.verdict.jobs.unseen.old).toMatchObject({ median: 1.05, coldMedian: 2 });
   expect(cost(unseen({ output: 11000, read: 50000 }), offer, "unseen").new).toMatchObject({ median: 1.15, coldMedian: 2.1 });
   expect(cost(unseen({ output: 11000, read: 50001 }), none, "unseen").new).toMatchObject({ median: 1.150001, coldMedian: 2.100020 });
 });
@@ -166,7 +173,10 @@ test("V32 same-cost limit on each job, to one millionth", () => {
 test("V33 same-cost limit uses cold medians", () => {
   expect(cost(seen({ output: 100000, read: 25000 }), same, "seen", better).new).toMatchObject({ median: 10.025, coldMedian: 10.5 });
   expect(cost(seen({ output: 100000, read: 25001 }), none, "seen", better).new).toMatchObject({ median: 10.025001, coldMedian: 10.500020 });
-  expect(cost({ ...warmed, ...seen({ output: 100000 }) }, same, "seen", better).old).toMatchObject({ median: 8.1, coldMedian: 10 });
+  const warning = "seen: the dollars row rose by more than 5 %, 8.10 to 10.00; the cold dollars row did not";
+  const t = check({ ...better, runs: { ...warmed, ...seen({ output: 100000 }) } }, { ...same, warnings: [warning] });
+  expect(t.md.split("\n").filter(x => x.startsWith("WARNING "))).toEqual(["WARNING " + warning]);
+  expect(t.verdict.jobs.seen.old).toMatchObject({ median: 8.1, coldMedian: 10 });
 });
 
 test("V34 gain precedes same-cost, loss precedes both, unseen improvement alone fails", () => {
@@ -177,4 +187,79 @@ test("V34 gain precedes same-cost, loss precedes both, unseen improvement alone 
     votes: ["tie", "tie", "tie", "new"],
     edit: (p, n, j, letter) => { if (n >= 4) p.scores[letter].plain = 10; }
   }, none);
+});
+
+// §7 inputs only. Expected medians and outcomes below are literal §8 figures.
+function micros(input: number, remainder = 0): Agent {
+  return { input, output: 0, ...(remainder ? { child: { model: "m-kid", input: remainder } } : {}) };
+}
+const tiny = { output: 1 };
+const smallUnseen = { uo1: tiny, uo2: tiny, un1: tiny, un2: tiny };
+
+test("V48 90 percent rounding at 346.5 and 345.6 micro-dollars", () => {
+  for (const [before, after, prior, next, outcome] of [
+    [micros(38, 5), micros(34, 7), 0.000385, 0.000347, offer],
+    [micros(38, 5), micros(34, 8), 0.000385, 0.000348, none],
+    [micros(38, 4), micros(34, 6), 0.000384, 0.000346, offer],
+    [micros(38, 4), micros(34, 7), 0.000384, 0.000347, none]
+  ] as const) {
+    const job = cost({ ...old(before), ...seen(after), ...smallUnseen }, outcome);
+    expect([job.old.coldMedian, job.new.coldMedian]).toEqual([prior, next]);
+  }
+});
+
+test("V49 105 percent and two-run median both round half up", () => {
+  for (const [uo1, uo2, after, prior, next, outcome] of [
+    [micros(13), micros(13), micros(13, 7), 0.000130, 0.000137, offer],
+    [micros(13), micros(13), micros(13, 8), 0.000130, 0.000138, none],
+    [micros(12, 9), micros(12, 9), micros(13, 5), 0.000129, 0.000135, offer],
+    [micros(12, 9), micros(12, 9), micros(13, 6), 0.000129, 0.000136, none],
+    [micros(13), micros(13, 1), micros(13, 8), 0.000131, 0.000138, offer],
+    [micros(13), micros(13, 1), micros(13, 9), 0.000131, 0.000139, none]
+  ] as const) {
+    const job = cost({ uo1, uo2, ...unseen(after) }, outcome, "unseen");
+    expect([job.old.coldMedian, job.new.coldMedian]).toEqual([prior, next]);
+  }
+}, 15000);
+
+test("V50 better at the same cost admits 137 but refuses 138", () => {
+  const prior = { ...old(micros(13)), ...smallUnseen };
+  const job = cost({ ...prior, ...seen(micros(13, 7)) }, same, "seen", better);
+  expect([job.old.coldMedian, job.new.coldMedian]).toEqual([0.000130, 0.000137]);
+  expect(cost({ ...prior, ...seen(micros(13, 8)) }, none, "seen", better).new.coldMedian).toBe(0.000138);
+});
+
+test("V51 one millionth beyond each quarter-point boundary", () => {
+  for (const [plain, score, mean, outcome] of [
+    [7, 6.999976, 7.749999, lost],
+    [9, 9.000024, 8.250001, { ...offer, title: improved }]
+  ] as const) {
+    const t = check({ plain, edit(p, n, j, letter) {
+      if (n === 1 && j === 1) p.scores[letter].plain = score;
+    } }, outcome);
+    expect(t.verdict.jobs.seen.meanNew).toBe(mean);
+  }
+});
+
+test("V52 both cold medians together must fall for a gain", () => {
+  const combined = (prior: number, next: number) => ({
+    uo1: { output: prior }, uo2: { output: prior }, ...unseen({ output: next })
+  });
+  cost(combined(1000000, 1050000), none);
+  cost(combined(200000, 210000), none);
+  cost(combined(200000, 209999), offer);
+  cost(combined(200000, 210000), same, "seen", better);
+});
+
+test("V53 warn on an offer only and strictly above the raw limit", () => {
+  const warm = { output: 10000, read: 50000 };
+  const warning = "unseen: the dollars row rose by more than 5 %, 1.05 to 1.10; the cold dollars row did not";
+  for (const [output, extra, outcome, warnings] of [
+    [11026, {}, offer, [warning]],
+    [11025, {}, offer, []],
+    [11026, seen({ output: 90100 }), none, []]
+  ] as const) {
+    const t = check({ runs: { uo1: warm, uo2: warm, ...unseen({ output }), ...extra } }, { ...outcome, warnings });
+    expect(t.md.split("\n").filter(row => row.startsWith("WARNING "))).toEqual(warnings.map(w => "WARNING " + w));
+  }
 });

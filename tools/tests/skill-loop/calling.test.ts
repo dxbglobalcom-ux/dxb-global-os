@@ -22,7 +22,7 @@ test("X2 an empty directory is not a loop", () => {
 test("X3 closure precedes every other check", () => {
   const t = base(1);
   expect(t.run("close", "--why", "done")).toBe("CLOSED\n");
-  expect(t.info.closed).toEqual({ at: iso("08:00"), why: "done" });
+  expect(t.info.closed).toEqual({ at: iso("08:10"), why: "done" });
   for (const cmd of ["round", "brief", "lock", "pairs", "verdict", "marks"]) t.fail(cmd, "E_CLOSED");
   t.command(["install", "--loop", t.loop, "--ledger-id", yes], "E_CLOSED");
   t.command(["close", "--loop", t.loop, "--why", "again"], "E_CLOSED");
@@ -35,4 +35,15 @@ test("X4 root flag overrides environment", () => {
   expect(out.split("\n")[0]).toBe("LOOP " + other + "/demo-20270101");
   expect(existsSync(other + "/demo-20270101/loop.json")).toBe(true);
   expect(existsSync(t.loop)).toBe(false);
+});
+
+test("X5 invalid caps and misplaced check flags change nothing", () => {
+  const t = new Fixture();
+  for (const cap of ["0", "-5", "ten", "1.234"]) t.command([...initArgs, "--cap", cap], "usage");
+  t.command(["verdict", "--loop", t.loop, "--check", "yes"], "usage");
+  t.command(["brief", "--loop", t.loop, "--check"], "usage");
+  // Positive controls: a parser rejecting both flags unconditionally also exits 2 above.
+  t.init("--cap", "1.23");
+  expect(t.info.cap).toBe(1.23);
+  t.command(["verdict", "--loop", t.loop, "--check"], "E_NO_ROUND");
 });

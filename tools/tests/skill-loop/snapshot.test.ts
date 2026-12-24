@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, mkdirSync, renameSync, symlinkSync } from "node:fs";
 import { expect, test } from "vitest";
 import { Fixture, demo, oldTool, lines, read, write, files, executable, sha, iso, tpl, initArgs } from "./fixtures";
 
@@ -27,7 +27,7 @@ test("S1 snapshot, executable bit, seal, project facts and templates", () => {
       }
     },
     jobs: null,
-    pairs: {}
+    pairs: {}, judges: {}
   });
   expect(t.info).toEqual({
     skill: "demo",
@@ -36,10 +36,10 @@ test("S1 snapshot, executable bit, seal, project facts and templates", () => {
     createdAt: iso("08:00"),
     runner: { model: "m-run", effort: "high" },
     round: 0,
-    closed: null
+    closed: null, cap: null
   });
   for (const job of ["seen", "unseen"]) expect(read(t.path("jobs/" + job + "/criteria.md"))).toBe(tpl("criteria"));
-  expect(out).toBe(lines("LOOP " + t.loop, "OLD " + t.oldPath, "FILES 2", "COMMIT none"));
+  expect(out).toBe(lines("LOOP " + t.loop, "OLD " + t.oldPath, "FILES 2", "COMMIT none", "CAP none"));
 });
 
 test("S2 record the live repository commit", () => {
@@ -79,4 +79,22 @@ test("S6 separate loops draw distinct tokens", () => {
   expect(a).toHaveLength(1);
   expect(b).toHaveLength(1);
   expect(a[0]).not.toBe(b[0]);
+});
+
+test.each(["link.md", "pages", "gone.md", "x.pyc", "demo"])("S7 refuse live symlink %s", name => {
+  const t = new Fixture();
+  const path = name === "demo" ? t.live : t.live + "/" + name;
+  let target = t.live + "/SKILL.md";
+  if (name === "pages") mkdirSync(target = t.t + "/pages");
+  if (name === "gone.md") target = t.t + "/missing";
+  if (name === "demo") renameSync(t.live, target = t.t + "/actual");
+  symlinkSync(target, path);
+  t.command(initArgs, "E_SYMLINK", [name]);
+  expect(files(t.t + "/loops")).toEqual([]);
+});
+
+test("S8 cap is numeric in the loop and printed to cents", () => {
+  const t = new Fixture();
+  expect(t.init("--cap", "40.5").split("\n").slice(-2)).toEqual(["CAP $40.50", ""]);
+  expect(t.info.cap).toBe(40.5);
 });

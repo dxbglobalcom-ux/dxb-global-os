@@ -1,5 +1,6 @@
+import { rmSync } from "node:fs";
 import { expect, test } from "vitest";
-import { Fixture, answer, block, family, iso, read, response, text, user, write } from "./fixtures";
+import { Fixture, open, sessionCopy, answer, block, family, iso, read, response, text, user, write } from "./fixtures";
 
 const outside = { kind: null, job: null, side: null, round: null, judge: null, touchedLive: null, valid: null, why: [] };
 const args = ["measure", "--agent", "r"];
@@ -151,15 +152,19 @@ test("M11 each model priced independently", () => {
   expect(t.measure("r")).toMatchObject({ models: ["m-run", "m-kid"], efforts: ["high", "medium"], dollars: 1.1 });
 });
 
-test("M12 missing, ambiguous, session and explicit transcript", () => {
+test("M12 choose by bytes then path unless session or transcript is explicit", () => {
   const t = new Fixture();
-  t.command(["measure", "--agent", "absent123"], "E_NO_TRANSCRIPT", ["absent123", "0"]);
-  t.agent("duplicate");
-  const path = t.agent("duplicate", { session: "s2", output: 10000 });
-  t.command(["measure", "--agent", "duplicate"], "E_NO_TRANSCRIPT", ["duplicate", "2"]);
-  const record = t.measure("duplicate", "--session", "s2");
-  expect(record).toMatchObject({ agentId: "duplicate", transcript: path, dollars: 1 });
-  expect(JSON.parse(t.ok("measure", "--transcript", path))).toEqual(record);
+  t.command(["measure", "--agent", "absent123"], "E_NO_TRANSCRIPT", ["absent123"]);
+  const first = t.agent("duplicate");
+  const second = t.agent("duplicate", { session: "s2", output: 10000 });
+  expect(t.measure("duplicate")).toMatchObject({ transcript: second, dollars: 1 });
+  for (const [session, transcript, dollars] of [["s1", first, 0], ["s2", second, 1]] as const) {
+    const record = t.measure("duplicate", "--session", session);
+    expect(record).toMatchObject({ agentId: "duplicate", transcript, dollars });
+    expect(JSON.parse(t.ok("measure", "--transcript", transcript))).toEqual(record);
+  }
+  t.agent("duplicate", { output: 20000 });
+  expect(t.measure("duplicate")).toMatchObject({ transcript: first, dollars: 2 });
 });
 
 test("M13 interior corruption and partial last line", () => {
@@ -171,4 +176,31 @@ test("M13 interior corruption and partial last line", () => {
   t.command(args, "E_TRANSCRIPT", ["agent-r.jsonl", "3"]);
   write(path, body + "{");
   expect(t.measure("r")).toMatchObject({ responses: 2, finished: true, markers: true });
+});
+
+test("M14 child survives parent selection and missing metadata across sessions", () => {
+  const t = new Fixture();
+  const first = t.agent("r", { output: 10000, calls: [open()] });
+  const child = t.agent("k", { model: "m-kid", output: 100000, parent: "r", via: "tu_a" });
+  const second = sessionCopy(t, "r", "long");
+  const check = (record: any, transcript: string) => expect(record).toMatchObject({
+    transcript, children: [{ agentId: "k", transcript: child }], total: { actions: 2, dollars: 2 }
+  });
+  check(t.measure("r"), second);
+  check(t.measure("r", "--session", "s1"), first);
+  for (const path of [first, second]) check(JSON.parse(t.ok("measure", "--transcript", path)), path);
+  const cut = sessionCopy(t, "k", "cut");
+  check(t.measure("r"), second);
+  for (const path of [second, cut]) rmSync(path.replace(".jsonl", ".meta.json"));
+  check(t.measure("r"), second);
+  expect(t.ok("actions", "--agent", "r").split("\n")[1]).toBe("1.1\tt+0s\tRead\t2 ch\t-\t/x");
+});
+
+test("M15 add exact fractional costs before rounding the total", () => {
+  const t = new Fixture();
+  const half = { model: "m-kid", calls: [], read: 249 };
+  t.agent("k", half);
+  expect.soft(t.measure("k")).toMatchObject({ dollars: 0.000125, coldDollars: 0.000498 });
+  t.agent("r", { ...half, child: half });
+  expect(t.measure("r").total).toMatchObject({ dollars: 0.000249 });
 });

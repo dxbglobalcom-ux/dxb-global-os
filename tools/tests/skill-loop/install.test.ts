@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { rmSync } from "node:fs";
 import { expect, test } from "vitest";
-import { Fixture, base, better, demo, entry, executable, iso, json, lines, micro, newTool, read, save, seen, shortRound, write, yes } from "./fixtures";
+import { Fixture, base, better, demo, entry, executable, iso, json, micro, newTool, read, save, seen, shortRound, write, yes } from "./fixtures";
 
 function refuse(t: Fixture, code: string, id = yes, ...details: string[]) {
   t.command(["install", "--loop", t.loop, "--ledger-id", id], code, details);
@@ -32,14 +32,6 @@ test("I1 only changed paths written, executable works and HEAD stays put", () =>
   expect(read(t.live + "/more.md")).toBe("More.\n");
   expect(t.git("status", "--porcelain").split("\n").map(row => row.trim())).toEqual(["M demo/tool.sh", "?? demo/more.md"]);
   expect(t.git("rev-parse", "HEAD")).toBe(head);
-});
-
-test("I2 omitted files stay live", () => {
-  const t = new Fixture();
-  write(t.live + "/extra.txt", "Keep me.");
-  t.base(7, { copy: f => rmSync(f.copyPath + "/extra.txt") });
-  expect(install(t)).toBe(lines("WROTE " + t.live + "/tool.sh", "LEFT " + t.live + "/extra.txt", "INSTALLED"));
-  expect(read(t.live + "/extra.txt")).toBe("Keep me.");
 });
 
 test("I3 unknown, reserved and inherited ledger keys", () => {

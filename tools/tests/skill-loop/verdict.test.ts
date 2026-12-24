@@ -3,7 +3,7 @@ import { expect, test } from "vitest";
 import { Options, Fixture, base, beta, complete, criteria, demo, iso, json, lines, load, noNotes, read, save, seen, sha, shortRound, stopped, write } from "./fixtures";
 import { check, improved, lost, offer, rules } from "./verdict-helpers";
 
-const unfinished = { outcome: "lost", title: null, lostBy: "unfinished runs", gain: "none", jobs: null, warnings: [] };
+const unfinished = { outcome: "lost", title: null, lostBy: "unfinished runs", gain: "none", offer: null, jobs: null, warnings: [] };
 const pending = (agentId: string) => ({ agentId, why: ["unfinished"] });
 const missing = (agentId: string) => ({ agentId, why: ["markers"] });
 const unseenLost: Options = { votes: ["tie", "tie", "tie", "old", "old"] };
@@ -55,12 +55,12 @@ test("V13 unseen alone can lose", () => {
 test("V14 quality loss precedes no gain", () => {
   expect(check({ ...unseenLost, runs: seen({ output: 90001 }) }, { ...lost, gain: "none" }).verdict.jobs.seen.new.median).toBe(9.0001);
 });
-const wrong = 'WRONG new "Result of seen new 1.": made up';
+const wrong = 'WRONG new "Result of seen run 4.": made up';
 function errors(all: boolean): Options {
   return {
     edit: (p, n, j, letter) => {
-      if (j !== 1) return;
-      if (n === 1) p.wrong.push({ in: letter, quote: "Result of seen new 1.", why: "made up" });
+      if (j !== 1 && j !== 3) return;
+      if (n === 1) p.wrong.push({ in: letter, quote: "Result of seen run 4.", why: "made up" });
       if (all && n === 2) p.wrong.push({ in: letter, quote: "never written", why: "also" });
       if (all && n === 4) p.wrong.push({ in: letter, quote: "UNSEEN-SECRET quote", why: "UNSEEN-SECRET why" });
     }
@@ -78,6 +78,10 @@ test("V15 reveal seen reasons only and flag absent quotes", () => {
     "| plain | 8.00 | 8.00 |",
     "UNSEEN quality not held"
   ]) expect(t.next.split("\n")).toContain(line);
+  const rows = t.next.split("\n").filter(Boolean);
+  expect(rows.slice(rows.indexOf("Seen reason p3 2.") + 1, rows.indexOf("| criterion | old | new |"))).toEqual([
+    "CLOSING 1 Seen closing 1.", "CLOSING 2 Seen closing 2."
+  ]);
   for (const page of [read(t.report("verdict.json")), t.md, t.next]) expect(page).not.toContain("UNSEEN-SECRET");
 });
 
@@ -93,17 +97,17 @@ test("V17 lock content and millisecond ordering", () => {
   write(t.path("jobs/seen/criteria.md"), criteria + " ");
   noVerdict(t, "E_LOCK_CHANGED");
   const f = base(6);
-  changeTime(f, "11:00:00.001");
+  changeTime(f, "09:00:00.001");
   noVerdict(f, "E_LOCK_LATE");
-  changeTime(f, "11:00:00.000");
+  changeTime(f, "09:00:00.000");
   expect(f.decide()).toMatchObject(offer);
 });
 
 test("V18 earliest invalid run also sets the lock deadline", () => {
   const t = base(6);
-  t.add("early", "sn", 4, "10:59", { final: noNotes });
-  changeTime(t, "10:59:30");
-  noVerdict(t, "E_LOCK_LATE");
+  t.add("early", "so", 4, "08:59", { final: noNotes });
+  changeTime(t, "08:59:30");
+  noVerdict(t, "E_LOCK_LATE", "early");
 });
 
 test("V19 recheck a paired run after transcript truncation", () => {
@@ -123,6 +127,7 @@ test("V20 validate every reply field, boundaries, fence and absent judge", () =>
     (_, p) => { p.winner = "C"; },
     body => { body.pairs.pop(); },
     (body, p) => { body.pairs.push(p); },
+    (body, p) => { body.pairs.push({ ...p, pair: "p4" }); },
     (_, p) => { p.wrong.push({ in: "A", quote: "", why: "absent" }); }
   ];
   for (const change of bad) {
@@ -139,6 +144,8 @@ test("V20 validate every reply field, boundaries, fence and absent judge", () =>
   // Use a clean workspace for the absent judge, without an earlier filed reply.
   const absent = base(5);
   absent.judge(1);
+  absent.judge(3);
+  absent.judge(4);
   absent.time = "13:00";
   invalidReply(absent, "no reply", 2);
   t.judge(1, {
@@ -154,7 +161,7 @@ test("V20 validate every reply field, boundaries, fence and absent judge", () =>
 test("V21 first valid retry wins, failed judge still costs money", () => {
   const t = base(6, { edit: (p, n, j) => { if (j === 1 && n === 1) p.scores.A.true = 10.5; } });
   t.judge(1, {}, "retry", "12:30");
-  expect(t.decide()).toMatchObject({ ...offer, loopCost: { runs: 10, judges: 3, dollars: 65.5 } });
+  expect(t.decide()).toMatchObject({ ...offer, loopCost: { runs: 10, judges: 5, dollars: 65.700000 } });
 });
 
 test("V22 no pairs", () => { noVerdict(base(4), "E_NO_PAIRS"); });
@@ -164,7 +171,7 @@ test("V23 ordered warnings leave weighted result intact", () => {
   const call = load(t.live + "/SKILL.md");
   t.base(7, {
     judge2: { model: "m-run" },
-    runs: { sn1: { calls: [{}, call, call] } },
+    runs: { sn1: { calls: [call, call] } },
     votes: [["new", "tie"]],
     edit: (p, n, j, letter) => { if (n === 1 && j === 1) p.scores[letter].true = 7; }
   });
@@ -193,7 +200,7 @@ test("V25 invalid runs are listed and paid for", () => {
   t.add("sn4", "sn", 4, "11:30");
   t.pairs();
   t.judges();
-  expect(t.decide()).toMatchObject({ invalid: { new: [missing("sn3")] }, loopCost: { runs: 11, judges: 2, dollars: 74.4 } });
+  expect(t.decide()).toMatchObject({ invalid: { new: [missing("sn3")] }, loopCost: { runs: 11, judges: 4, dollars: 74.600000 } });
   expect(t.md.split("\n")).toContain("INVALID sn3 seen new: markers");
 });
 
@@ -214,7 +221,7 @@ test("V35 one unfinished and two missing markers do not lose", () => {
   expect(t.decide()).toMatchObject({
     ...offer,
     invalid: { new: [pending("sn4"), missing("sn5"), missing("sn6")] },
-    loopCost: { runs: 13, judges: 2, dollars: 92.4 }
+    loopCost: { runs: 13, judges: 4, dollars: 92.600000 }
   });
 });
 
@@ -250,7 +257,7 @@ test("V37 unfinished loss overrides existing pairs, judges and changed page", ()
   const t = base(6);
   stopped(t);
   write(t.path("jobs/seen/criteria.md"), criteria + " ");
-  expect(t.decide()).toMatchObject({ ...unfinished, loopCost: { runs: 12, judges: 2, dollars: 76.5 } });
+  expect(t.decide()).toMatchObject({ ...unfinished, loopCost: { runs: 12, judges: 4, dollars: 76.700000 } });
   expect(t.next).toBe(lines(
     "# Round 2: work list",
     "OUTCOME lost — by unfinished runs",
@@ -268,14 +275,14 @@ test("V38 unfinished old runs affect only reporting and cost", () => {
   expect(t.decide()).toMatchObject({
     ...offer,
     invalid: { old: [pending("so4"), pending("so5")] },
-    loopCost: { runs: 12, judges: 2, dollars: 85.4 }
+    loopCost: { runs: 12, judges: 4, dollars: 85.600000 }
   });
   expect(t.md.split("\n").filter(r => r.startsWith("INVALID "))).toEqual(["INVALID so4 seen old: unfinished", "INVALID so5 seen old: unfinished"]);
 });
 
 test("V39 completed transcripts cancel the earlier unfinished loss", () => {
   const t = shortRound();
-  expect(t.decide()).toMatchObject(unfinished);
+  expect.soft(t.decide()).toMatchObject(unfinished);
   complete(t, "u1");
   complete(t, "u2");
   t.fail("verdict", "E_NO_PAIRS");

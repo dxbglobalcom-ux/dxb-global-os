@@ -1,8 +1,12 @@
 import { expect } from "vitest";
-import { Workspace, bash, criteria, files, initArgs, iso, lines, load, newTool, open, read, result, text, write, type Agent } from "./workspace";
+import { Workspace, bash, criteria, files, initArgs, iso, lines, load, newTool, prompt, open, read, result, text, write, type Agent } from "./workspace";
 
 export * from "./workspace";
 
+export const judges = [1, 2, 3, 4] as const;
+type Judge = typeof judges[number];
+export const judgeLine = (t: Fixture, j: number) => "PROMPT\tjudge\t" + j + "\t1\t" + prompt(t.judgeFile(j));
+export const badScore: Ballot = { edit: (p, n, j) => { if (j === 1 && n === 1) p.scores.A.true = 10.5; } };
 export const pairIds = ["p1", "p2", "p3", "p4", "p5"];
 export const runIds = ["so1", "so2", "so3", "sn1", "sn2", "sn3", "uo1", "uo2", "un1", "un2"];
 type Side = "old" | "new";
@@ -13,12 +17,14 @@ export type Ballot = {
   edit?: (pair: any, n: number, j: number, newLetter: "A" | "B") => void,
   transform?: (body: any, j: number) => string,
   judge1?: Agent,
-  judge2?: Agent;
+  judge2?: Agent,
+  judge3?: Agent,
+  judge4?: Agent;
 };
 export type Options = Ballot & {
   runs?: Record<string, Agent>,
   copy?: (t: Fixture) => void,
-  beforeLock?: (t: Fixture) => void,
+  cap?: string,
   skipLock?: boolean;
 };
 export const better: Options = { votes: ["new"], plain: 9.1 };
@@ -31,13 +37,14 @@ export function old(...runs: Agent[]): Record<string, Agent> {
 export const unseen = (opts: Agent) => ({ un1: opts, un2: opts });
 
 // The two named stops split BASE step 3 at the copy and seal boundaries.
-type Step = 1 | 2 | "afterRound" | "beforeBrief" | 3 | 4 | 5 | 6 | 7;
+type Step = 1 | "firstBrief" | 2 | "afterRound" | "beforeBrief" | 3 | 4 | 5 | 6 | 7;
 
 export class Fixture extends Workspace {
   prefix = "";
   first = "";
   second = "";
   paired = "";
+  replies: Record<string, string> = {};
 
   init(...args: string[]) {
     const out = this.ok(...initArgs, ...args);
@@ -67,13 +74,18 @@ export class Fixture extends Workspace {
     const job = side[0] === "s" ? "seen" : "unseen";
     const which = side[1] === "o" ? "old" : "new";
     const row = (this.second + "\n" + this.first).split("\n").find(s => s.startsWith(`PROMPT\t${job}\t${which}\t`));
-    if (!row) throw new Error("Missing prompt for " + side);
+    const token = which === "old" ? this.old : this.copy;
+    const printed = row?.split("\t")[4];
+    expect(printed, side + " prompt").toBe(prompt(this.brief(token, job === "seen" ? 1 : 2)));
+    const numbers = { so: [1, 2, 3], sn: [4, 5, 6], uo: [1, 2], un: [3, 4] }[side];
+    const k = numbers[i - 1] ?? (7 + i - numbers.length - 1);
     this.agent(this.prefix + id, {
       start,
-      prompt: row.split("\t")[4],
+      prompt: printed,
       output: { so: 100000, sn: 90000, uo: 20000, un: 21000 }[side],
-      final: result(`Result of ${job} ${which} ${i}.`),
-      ...a
+      final: result(`Result of ${job} run ${k}.`),
+      ...a,
+      calls: [...(a.skipOpen ? [] : [load(this.path("sides/" + token + "/SKILL.md"))]), ...(a.calls ?? [])]
     });
   }
   step4(o: Options = {}, later = false, onlyNew = false) {
@@ -88,15 +100,18 @@ export class Fixture extends Workspace {
     this.paired = this.run("pairs");
     return this.paired;
   }
-  judge(j: 1 | 2, o: Ballot = {}, id = "j" + j, start = j === 1 ? "12:00" : "12:01") {
+  judge(j: Judge, o: Ballot = {}, id = "j" + j, start = "12:0" + (j - 1)) {
+    const row = this.paired.split("\n").find(s => s.startsWith("PROMPT\tjudge\t" + j + "\t"));
+    const printed = prompt(this.judgeFile(j));
+    expect(row, "pairs output for judge " + j).toBe(judgeLine(this, j));
     const key = this.key.pairs[this.round];
-    const pairs = pairIds.map((pair, index) => {
-      const n = index + 1;
+    const pairs = (j <= 2 ? ["p1", "p2", "p3"] : ["p4", "p5"]).map(pair => {
+      const n = Number(pair.slice(1)), index = n - 1;
       const newLetter = key[pair]["judge" + j + "A"] === "new" ? "A" : "B";
       const scores = { A: { true: 8, plain: 8 }, B: { true: 8, plain: 8 } };
       if (n <= 3 && o.plain !== undefined) scores[newLetter].plain = o.plain;
       const v = o.votes?.[index] ?? "tie";
-      const choice = Array.isArray(v) ? v[j - 1] : v;
+      const choice = Array.isArray(v) ? v[(j - 1) % 2] : v;
       const winner = choice === "new" ? newLetter : choice === "old" ? (newLetter === "A" ? "B" : "A") : choice;
       const item = {
         pair,
@@ -108,22 +123,21 @@ export class Fixture extends Workspace {
       o.edit?.(item, n, j, newLetter);
       return item;
     });
-    const body = { pairs, closing: "UNSEEN-SECRET closing." };
+    const body = { pairs, closing: (j <= 2 ? "Seen" : "UNSEEN-SECRET") + " closing " + j + "." };
     const reply = o.transform ? o.transform(body, j) : JSON.stringify(body);
-    const row = this.paired.split("\n").find(s => s.startsWith("PROMPT\tjudge\t" + j + "\t"))!;
+    this.replies[this.prefix + id] = reply;
     this.agent(this.prefix + id, {
       start,
-      prompt: row.split("\t")[4],
+      prompt: printed,
       model: "m-kid",
       output: 10000,
       calls: [load(this.judgeFile(j))],
       final: "=== REPLY ===\n" + reply,
-      ...(j === 1 ? o.judge1 : o.judge2)
+      ...o[`judge${j}`]
     });
   }
   judges(o: Ballot = {}, later = false) {
-    this.judge(1, o, "j1", later ? "15:00" : "12:00");
-    this.judge(2, o, "j2", later ? "15:01" : "12:01");
+    for (const j of judges) this.judge(j, o, "j" + j, (later ? "15:0" : "12:0") + (j - 1));
   }
   decide(time = "13:00") {
     this.time = time;
@@ -133,15 +147,18 @@ export class Fixture extends Workspace {
   }
   base(step: Step, o: Options = {}, custom?: string) {
     if (custom) this.loop = custom;
-    this.init(...(custom ? ["--loop", custom] : []));
+    this.init(...(custom ? ["--loop", custom] : []), ...(o.cap ? ["--cap", o.cap] : []));
     this.jobs();
+    this.time = "08:05";
+    if (!o.skipLock) this.run("lock");
+    this.time = "08:10";
     if (step === 1) return this;
     this.first = this.run("brief");
+    if (step === "firstBrief") return this;
     for (const [i, start] of ["09:00", "09:01", "09:02"].entries()) this.add("so" + (i + 1), "so", i + 1, start, o.runs?.["so" + (i + 1)]);
     if (step === 2) return this;
-    o.beforeLock?.(this);
-    this.time = "10:00";
-    if (!o.skipLock) this.run("lock");
+    // CONTRACT? F4/F16 need an invalid old run, but §5.6 requires three valid ones. Add a fourth.
+    if (o.runs?.so4) this.add("so4", "so", 4, "09:03", o.runs.so4);
     this.startRound();
     if (step === "afterRound") return this;
     write(this.copyPath + "/tool.sh", newTool);
@@ -174,9 +191,9 @@ export function shortRound(noCall = false) {
     "sn",
     1,
     "11:00",
-    { unfinished: true, calls: [{}, {}], child: { calls: [{}, {}], start: "11:03", end: "11:04" } }
+    { unfinished: true, calls: [{}], child: { calls: [{}, {}], start: "11:03", end: "11:04" } }
   );
-  t.add("u2", "sn", 2, "11:01", { unfinished: true, calls: noCall ? [] : [{}] });
+  t.add("u2", "sn", 2, "11:01", { unfinished: true, skipOpen: noCall });
   t.time = "13:00";
   return t;
 }
@@ -213,3 +230,45 @@ export function family(t: Fixture, model = "m-kid") {
   t.agent("z2", { output: 10000, parent: "z1", via: "call_0" });
 }
 export const user = { type: "user", timestamp: iso("10:00"), message: { content: "Say hello." } };
+
+export function sessionCopy(t: Fixture, id: string, kind: "cut" | "long" | "whole") {
+  const source = t.transcript(id), dest = t.transcript(id, "s2");
+  const body = read(source);
+  write(dest, kind === "cut" ? lines(...body.split("\n").slice(0, 2))
+    : kind === "long" ? body + '{"type":"data-flow-records"}\n' : body);
+  write(dest.replace(".jsonl", ".meta.json"), read(source.replace(".jsonl", ".meta.json")));
+  return dest;
+}
+
+export function changeRun(t: Fixture, id: string, kind: "cut" | "replace") {
+  const path = t.transcript(id), body = read(path);
+  const updated = kind === "cut" ? lines(...body.trimEnd().split("\n").slice(0, -1))
+    : body.replace(/Result of (?:un)?seen run \d+\./, "Another text.");
+  expect(updated).not.toBe(body);
+  write(path, updated);
+}
+
+export function nextCopy(cap?: string) {
+  const t = base(7, { plain: 6.9, cap });
+  expect(t.verdict.outcome).toBe("lost");
+  const firstLock = read(t.path("lock.json"));
+  expect(JSON.parse(firstLock).at).toBe(iso("08:05"));
+  const prior = t.copy;
+  t.startRound("13:05");
+  expect(t.copy).not.toBe(prior);
+  expect(t.info.round).toBe(2);
+  expect(read(t.copyPath + "/tool.sh")).toBe(newTool);
+  expect(read(t.path("lock.json"))).toBe(firstLock);
+  write(t.copyPath + "/tool.sh", newTool + "echo next\n");
+  t.prefix = "second";
+  t.time = "13:10";
+  return t;
+}
+
+export function secondRuns() {
+  const t = nextCopy();
+  t.issue("13:10");
+  t.step4({}, true, true);
+  t.time = "14:40";
+  return t;
+}

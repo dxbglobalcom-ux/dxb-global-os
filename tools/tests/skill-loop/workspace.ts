@@ -1,6 +1,6 @@
 import { spawnSync, execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { chmodSync, cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { chmodSync, closeSync, openSync, cpSync, mkdirSync, mkdtempSync, lstatSync, readlinkSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { afterAll, afterEach, expect } from "vitest";
 
@@ -99,6 +99,7 @@ export type Agent = Usage & {
   calls?: Call[],
   final?: string,
   unfinished?: boolean,
+  skipOpen?: boolean,
   child?: Agent;
 };
 export function response(id: string, content: object[], u: Usage = {}, at = "10:00", stop = "tool_use", model = "m-run", effort = "high") {
@@ -131,14 +132,15 @@ function clean(dirs: string[]) { for (const dir of dirs.splice(0)) rmSync(dir, {
 afterEach(() => clean(transient));
 afterAll(() => clean(shared));
 
-function snapshot(root: string, except: string[]) {
+function snapshot(root: string, except: string[], times: boolean) {
   const tree: Record<string, string> = {};
   function walk(dir: string) {
     for (const name of files(dir)) {
       const path = join(dir, name);
       if (except.includes(path)) continue;
-      const info = statSync(path);
-      tree[relative(root, path)] = info.mode + ":" + (info.isDirectory() ? "dir" : sha(path));
+      const info = lstatSync(path, { bigint: true });
+      tree[relative(root, path)] = info.mode + ":" + (times ? info.mtimeNs + ":" : "") +
+        (info.isSymbolicLink() ? "link:" + readlinkSync(path) : info.isDirectory() ? "dir" : sha(path));
       if (info.isDirectory()) walk(path);
     }
   }
@@ -218,30 +220,39 @@ export class Workspace {
   command(args: string[], code?: string, details: string[] = []) {
     const [cmd] = args;
     // §1 permits partial filing under runs/ and only the two marks reports.
-    const filing = args.includes("--loop") && (["measure", "lock", "brief", "pairs", "verdict"].includes(cmd) || (cmd === "round" && this.round > 0));
+    const filing = args.includes("--loop") && ["measure", "lock", "brief", "pairs", "verdict", "round"].includes(cmd);
+    const dry = args.includes("--check");
     const findings = cmd === "marks" && code === "E_MARKS";
-    const mayFile = filing && code !== "usage" && code !== "E_CLOSED" && code !== "E_NO_LOOP";
+    const mayFile = !dry && filing && code !== "usage" && code !== "E_CLOSED" && code !== "E_NO_LOOP";
     const except = mayFile ? [this.path("runs")] : [];
     if (findings) except.push(this.report("marks.json"), this.report("lines-not-found.md"));
-    const check = !!code || (!filing && ["measure", "actions", "result"].includes(cmd));
-    const before = check ? snapshot(this.t, except) : null;
-    const p = spawnSync(
-      process.execPath,
-      [this.script, ...args],
-      {
+    const check = dry || !!code || (!filing && ["measure", "actions", "result"].includes(cmd));
+    const before = check ? snapshot(this.t, except, dry) : null;
+    // In the restricted runner even a Node console.log can vanish on a pipe.
+    // Capture both streams as regular files inside T, outside the loop.
+    const out = this.t + "/stdout", err = this.t + "/stderr";
+    const stdout = openSync(out, "w"), stderr = openSync(err, "w");
+    let p;
+    try {
+      const processResult = spawnSync(process.execPath, [this.script, ...args], {
         cwd: this.t,
         env: { ...this.env, DXB_SKILL_LOOP_NOW: iso(this.time) },
-        stdio: ["ignore", "pipe", "pipe"],
-        encoding: "utf8",
+        stdio: ["ignore", stdout, stderr],
         timeout: 10000
-      }
-    );
+      });
+      p = { ...processResult, stdout: read(out), stderr: read(err) };
+    } finally {
+      closeSync(stdout);
+      closeSync(stderr);
+      rmSync(out);
+      rmSync(err);
+    }
     if (p.error) throw p.error;
     if (p.stderr.includes("MODULE_NOT_FOUND") && p.stderr.includes(this.script)) {
       throw new Error(p.stderr);
     }
-    expect(p.status, p.stderr).toBe(code === "usage" ? 2 : code ? 1 : 0);
-    if (check) expect(snapshot(this.t, except)).toEqual(before);
+    expect(p.status, cmd + " " + p.stderr).toBe(code === "usage" ? 2 : code ? 1 : 0);
+    if (check) expect(snapshot(this.t, except, dry)).toEqual(before);
     const first = p.stderr.split("\n")[0];
     if (code) {
       if (!findings) expect(p.stdout).toBe("");
@@ -288,7 +299,7 @@ export class Workspace {
     }
     rows.push(response(
       "msg_" + (calls.length + 1),
-      [text(a.final ?? result("Result of seen old 1."))],
+      [text(a.final ?? result("Result of seen run 1."))],
       a,
       end,
       a.unfinished ? "tool_use" : "end_turn",
