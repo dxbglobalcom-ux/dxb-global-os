@@ -6,6 +6,7 @@ from audit_bench import AuditRun
 from harness import NoDesktop
 
 with NoDesktop():
+    from document import Document
     from filewindow import FileWindow
 
 BOTH = {"return", "unnamed"}
@@ -47,6 +48,9 @@ class Front:
 
     def dialog(self):
         return None
+
+    def document(self):
+        return Document(None)
 
     def edit_name(self):
         self.opened += 1

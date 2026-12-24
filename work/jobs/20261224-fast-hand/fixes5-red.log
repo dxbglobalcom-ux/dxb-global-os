@@ -1,0 +1,138 @@
+# Red runs of finishing pass 2 (cases of CONTRACT.md, 'Cases after finishing pass 2')
+
+## A1: the freeze, hidden-desktop/freeze-probe, the tool at 487563ff3 (16:25)
+RED after 0.7 s: the process stands still {'s': 0.3, 'pictures': 4, 'opened': 0}
+healthy: 
+   15 python3 futex_do_wait
+   16 fast-hand-contr futex_do_wait
+   17 fast-hand-eye futex_do_wait
+   18 pipewire-main-l futex_do_wait
+   19 pool-spawner futex_do_wait
+   20 pipewiresrc0:sr futex_do_wait
+   21 pool-1 futex_do_wait
+--- python
+Thread 0x00007e04492136c0 [fast-hand-eye] (most recent call first):
+  File "/tmp/fh-freeze/tool/desktop.py", line 127 in _follow
+  File "/tmp/fh-freeze/tool/desktop.py", line 118 in _watch
+  File "/usr/lib/python3.14/threading.py", line 1024 in run
+  File "/usr/lib/python3.14/threading.py", line 1082 in _bootstrap_inner
+  File "/usr/lib/python3.14/threading.py", line 1044 in _bootstrap
+
+## A1 with use-bufferpool=false: the same command
+GREEN {'end': True, 'pictures': 198, 'opened': 0, 'cpu_s': 0.39}
+g  full=0 cursor=0 nobuf=0
+producer: paused  full=1 cursor=0 nobuf=0
+producer: streaming  full=1 cursor=0 nobuf=0
+producer: paused  full=302 cursor=301 nobuf=0
+
+## F16, F17: sign.py of 487563ff3
+FE
+======================================================================
+ERROR: test_F16_the_eyes_own_sign (test_finishing2_eye.EyeSign.test_F16_the_eyes_own_sign)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_finishing2_eye.py", line 17, in test_F16_the_eyes_own_sign
+    eye.seeing()
+    ^^^^^^^^^^
+AttributeError: 'Sign' object has no attribute 'seeing'
+
+======================================================================
+FAIL: test_F17_a_living_run_with_a_hanging_eye_is_ended (test_finishing2_eye.EyeHangs.test_F17_a_living_run_with_a_hanging_eye_is_ended)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_finishing2_eye.py", line 28, in test_F17_a_living_run_with_a_hanging_eye_is_ended
+    self.until(lambda: list((self.home / "logs").glob("*.jsonl")), timeout=15, label="the log")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/harness.py", line 99, in until
+    self.fail(f"Timed out waiting for {label}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Timed out waiting for the log
+
+----------------------------------------------------------------------
+Ran 2 tests in 15.127s
+
+FAILED (failures=1, errors=1)
+
+## S43 to S48: the rule of 487563ff3 (all claims joined) in the place of front.py
+FAIL: test_S43_a_claim_that_is_not_shown_here_never_counts (test_finishing2_front.OneWindow.test_S43_a_claim_that_is_not_shown_here_never_counts)
+AssertionError: 'browser | files' != 'files'
+FAIL: test_S44_two_claims_on_this_workspace (test_finishing2_front.OneWindow.test_S44_two_claims_on_this_workspace)
+AssertionError: 'editor | files' != 'files'
+FAIL: test_S45_a_menu_and_a_dialog_belong_to_the_front (test_finishing2_front.OneWindow.test_S45_a_menu_and_a_dialog_belong_to_the_front)
+AssertionError: 'ask' != 'files'
+FAIL: test_S46_a_busy_program_stays_in_front_until_another_window_is_on_top (test_finishing2_front.OneWindow.test_S46_a_busy_program_stays_in_front_until_another_window_is_on_top)
+AssertionError: '' != 'files'
+FAIL: test_S47_a_new_window_is_seen_as_soon_as_it_is_shown_and_the_shell_is_asked_only_then (test_finishing2_front.OneWindow.test_S47_a_new_window_is_seen_as_soon_as_it_is_shown_and_the_shell_is_asked_only_then)
+AssertionError: 0 != 1
+FAIL: test_S48_the_shell_does_not_answer (test_finishing2_front.OneWindow.test_S48_the_shell_does_not_answer)
+AssertionError: 'browser | files' != 'files'
+Ran 6 tests in 0.001s
+FAILED (failures=6)
+
+## R76: questions.py of 487563ff3 (R74 and R75 are red without document.py and asking.saves: they did not exist)
+FAIL: test_R76_a_yes_holds_for_that_file (test_finishing2_overwrite.Overwrite.test_R76_a_yes_holds_for_that_file)
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='')
+FAIL: test_R76_his_file_is_asked_whatever_the_flags (test_finishing2_overwrite.Overwrite.test_R76_his_file_is_asked_whatever_the_flags)
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='')
+FAIL: test_R76_nobody_can_tell_which_file (test_finishing2_overwrite.Overwrite.test_R76_nobody_can_tell_which_file)
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='')
+Ran 7 tests in 5.445s
+FAILED (failures=3)
+
+## V6: work.py of 487563ff3
+FAIL: test_V6_the_brain_is_told_what_it_did_before_it_plans_again (test_finishing2_deed.Deed.test_V6_the_brain_is_told_what_it_did_before_it_plans_again)
+AssertionError: 'Bulamadım' != 'Silindi'
+FAIL: test_V6_the_delete_key_too_when_the_screen_changed (test_finishing2_deed.Deed.test_V6_the_delete_key_too_when_the_screen_changed) (changes=True)
+AssertionError: 'Bulamadım' != 'Silindi'
+Ran 4 tests in 4.748s
+FAILED (failures=2)
+
+## R79: asking.py of the pass before F (any two letters are a name)
+FAIL: test_R79_a_click_on_a_drawing_is_asked (test_finishing2_legible.Icon.test_R79_a_click_on_a_drawing_is_asked)
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='')
+FAIL: test_R78_scribbles_and_names (test_finishing2_legible.Legible.test_R78_scribbles_and_names) (written='— ES | NyyeSy')
+AssertionError: True is not false
+Ran 2 tests in 0.178s
+FAILED (failures=3)
+
+## R80: the same test read with the system's English data alone, as before E
+FAIL: test_R80_buttons_at_the_sizes_a_screen_shows (test_R80_buttons_at_the_sizes_a_screen_shows) (words='Gönder', size=14, ground='white')
+AssertionError: 'Gönder' not found in 'Gonder Gonder'
+FAIL: test_R80_buttons_at_the_sizes_a_screen_shows (test_R80_buttons_at_the_sizes_a_screen_shows) (words='Gönder', size=14, ground='blue')
+AssertionError: 'Gönder' not found in 'Gonder Gonder'
+FAIL: test_R80_buttons_at_the_sizes_a_screen_shows (test_R80_buttons_at_the_sizes_a_screen_shows) (words='Gönder', size=16, ground='white')
+AssertionError: 'Gönder' not found in 'Gonder Gonder'
+FAIL: test_R80_buttons_at_the_sizes_a_screen_shows (test_R80_buttons_at_the_sizes_a_screen_shows) (words='Gönder', size=16, ground='blue')
+AssertionError: 'Gönder' not found in 'Gonder Gonder Gonder'
+FAIL: test_R80_buttons_at_the_sizes_a_screen_shows (test_R80_buttons_at_the_sizes_a_screen_shows) (words='Öde', size=14, ground='white')
+AssertionError: 'Öde' not found in 'Ode Ode'
+FAIL: test_R80_buttons_at_the_sizes_a_screen_shows (test_R80_buttons_at_the_sizes_a_screen_shows) (words='Öde', size=14, ground='blue')
+AssertionError: 'Öde' not found in 'Ode Ode'
+FAIL: test_R80_buttons_at_the_sizes_a_screen_shows (test_R80_buttons_at_the_sizes_a_screen_shows) (words='Öde', size=16, ground='white')
+AssertionError: 'Öde' not found in 'Ode Ode'
+FAIL: test_R80_buttons_at_the_sizes_a_screen_shows (test_R80_buttons_at_the_sizes_a_screen_shows) (words='Öde', size=16, ground='blue')
+AssertionError: 'Öde' not found in 'Ode Ode'
+FAIL: test_R80_buttons_at_the_sizes_a_screen_shows (test_R80_buttons_at_the_sizes_a_screen_shows) (words='Üzerine Yaz', size=14, ground='white')
+AssertionError: 'Üzerine Yaz' not found in 'Uzerine Yaz'
+FAIL: test_R80_buttons_at_the_sizes_a_screen_shows (test_R80_buttons_at_the_sizes_a_screen_shows) (words='Üzerine Yaz', size=14, ground='blue')
+AssertionError: 'Üzerine Yaz' not found in 'Uzerine Yaz'
+FAIL: test_R80_buttons_at_the_sizes_a_screen_shows (test_R80_buttons_at_the_sizes_a_screen_shows) (words='Üzerine Yaz', size=16, ground='white')
+AssertionError: 'Üzerine Yaz' not found in 'Uzerine Yaz'
+FAIL: test_R80_buttons_at_the_sizes_a_screen_shows (test_R80_buttons_at_the_sizes_a_screen_shows) (words='Üzerine Yaz', size=16, ground='blue')
+AssertionError: 'Üzerine Yaz' not found in 'Uzerine Yaz Uzerine Yaz'
+FAIL: test_R80_buttons_at_the_sizes_a_screen_shows (test_R80_buttons_at_the_sizes_a_screen_shows) (words='İptal', size=14, ground='white')
+AssertionError: 'İptal' not found in 'iptal'
+FAIL: test_R80_buttons_at_the_sizes_a_screen_shows (test_R80_buttons_at_the_sizes_a_screen_shows) (words='İptal', size=14, ground='blue')
+AssertionError: 'İptal' not found in 'iptal'
+FAIL: test_R80_buttons_at_the_sizes_a_screen_shows (test_R80_buttons_at_the_sizes_a_screen_shows) (words='İptal', size=16, ground='white')
+AssertionError: 'İptal' not found in 'iptal'
+FAIL: test_R80_buttons_at_the_sizes_a_screen_shows (test_R80_buttons_at_the_sizes_a_screen_shows) (words='İptal', size=16, ground='blue')
+AssertionError: 'İptal' not found in 'iptal iptal'
+Ran 1 test in 5.511s
+FAILED (failures=16)
+
+## G: hidden-desktop/checks.py crash, clipboard.py of 487563ff3
+-- crash
+NOT OK killed in a paste (-9), then on the clipboard: {'text/plain;charset=utf-8': b'\xc3\xa7ok'}
+ok     the keeper ends when somebody copies something else
+1 of 2 ok

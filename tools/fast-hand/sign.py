@@ -8,9 +8,11 @@ import threading
 import time
 
 ALIVE_S = 3         # so long the sign of life is good; a healthy process renews it all the time
+SEEING_S = 10       # so long the eye's own sign is good: it comes round in 0.1 s, and a run that gets no picture ends by
+                    # itself after about 6 s; past this the eye hangs in a call, and the run could not even close it
 PAGE_BYTES = 128
-_TIMES = 24         # the page begins with three doubles, each written in one go: the places below
-_ALIVE, _OWED, _WATCHED = range(3)      # a time of 0 means: nothing there yet, nothing down
+_TIMES = 32         # the page begins with four doubles, each written in one go: the places below
+_ALIVE, _OWED, _WATCHED, _SEEING = range(4)      # a time of 0 means: nothing there yet, nothing down
 
 
 class Sign:
@@ -25,6 +27,13 @@ class Sign:
     # --- the run ------------------------------------------------------------------
     def alive(self):
         self._times[_ALIVE] = time.monotonic() + ALIVE_S
+
+    def seeing(self):
+        """The eye on the screen has come round, with a new picture or without."""
+        self._times[_SEEING] = time.monotonic() + SEEING_S
+
+    def eye_closed(self):
+        self._times[_SEEING] = 0
 
     def down(self, name, within=None):
         """This key or button goes down now and must be up again `within` seconds. Without them
@@ -76,4 +85,7 @@ class Sign:
         owed, silent = self.owed, f"the last sign of life came {now - self._times[_ALIVE] + ALIVE_S:.1f} s ago"
         if owed and now > owed[1]:
             return f"{owed[0]} was put down and did not come up in time ({now - owed[1]:.1f} s over); {silent}"
-        return silent if now > self._times[_ALIVE] else None
+        if now > self._times[_ALIVE]:
+            return silent
+        seeing = self._times[_SEEING]
+        return f"the eye on the screen hangs, its last sign came {now - seeing + SEEING_S:.1f} s ago" if 0 < seeing < now else None

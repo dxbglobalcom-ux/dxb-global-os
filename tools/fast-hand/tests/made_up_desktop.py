@@ -5,6 +5,7 @@ FAKE_DESKTOP, a JSON object, says how it behaves:
   sticks_at     {"call": [...], "how": "alone" | "whole", "nth": 1}: this call of the operator never comes back, and
                 with "whole" it keeps the interpreter, so that every thread of the process stands still
   sticks_closing "alone" | "whole": the same for the closing of the desktop
+  eye_hangs     true: the eye on the screen came round once, at the opening, and never again
   no_guard      "off": a run without a guard; "broken": the guard ends at its start
   times         other values for the times in `sign`, `guard` and `hand`
 Every call of the operator is written to calls.jsonl before it is made.
@@ -66,6 +67,8 @@ class Desktop:
         self.eye = Eye(Look(picture=picture(), front="files", overview=False, t=time.monotonic()))
         self.hand = hand.Hand(op, Clipboard(op), self.eye.screen, **({"sign": sign} if sign else {}))
         self.namer, self.search, self.front = Namer(Named), None, None
+        if PLAN.get("eye_hangs"):
+            sign.seeing()
 
     def __enter__(self):
         return self

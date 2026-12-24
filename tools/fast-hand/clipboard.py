@@ -1,8 +1,8 @@
 """The clipboard of the real desktop, and the keeper of what the owner had on it.
 
-Run as a program (`clipboard.py`, the contents on standard input) this file is the keeper:
-it offers them until somebody copies something else or the desktop is gone. Without it all but one text type
-would be gone with the session that offered them (measured).
+Run as a program (`clipboard.py`, the contents on standard input) this file is the keeper: it waits until its standard
+input ends, that is until the run hands over or is gone, however it ended. Then it offers them until somebody copies
+something else or the desktop is gone. Without it all but one text type would be gone with the session that offered them (measured).
 """
 from contextlib import suppress
 import os
@@ -36,6 +36,7 @@ class Clipboard:
         self._ours = {}          # what we offer: type -> bytes
         self._is_ours = False    # we are the owner ourselves
         self._confirmed = False  # the compositor has said so
+        self._keeper = None      # waits with what was there before us
         self.lost = threading.Event()   # somebody else has copied something after us
         self._loop = GLib.MainLoop.new(GLib.MainContext.new(), False)
         listening = threading.Event()
@@ -52,6 +53,7 @@ class Clipboard:
         contents = {kind: data for kind in self._types if (data := self._read(kind)) is not None}
         if self._types and not contents:
             raise RuntimeError("what is on the clipboard could not be saved")
+        self._wait_with(contents)
         return contents
 
     def restore(self, saved):
@@ -71,9 +73,20 @@ class Clipboard:
     def close(self):
         """What we offer would go with our session: a small program of its own takes it over."""
         if self._is_ours and self._ours:
-            _leave_with_a_keeper(self._ours)
+            if self._keeper is None or self._keeper.contents != self._ours:
+                self._wait_with(self._ours)
+            keeper, self._keeper = self._keeper, None   # it is the next owner, and not somebody else's copy
+            keeper.take_over()
+        else:
+            self._wait_with(None)
         self._loop.quit()
         self._thread.join()
+
+    def _wait_with(self, contents):
+        """A keeper stands ready with these from now on, and no other (`None`: none)."""
+        former, self._keeper = self._keeper, _Keeper(contents) if contents else None
+        if former:
+            former.dismiss()
 
     def _serve(self, listening):
         """The signals of the session arrive on this thread."""
@@ -91,6 +104,7 @@ class Clipboard:
         if self._is_ours:
             self._confirmed = True
         elif self._confirmed:       # not the owner before us, whose news may still be on its way
+            self._wait_with(None)   # what was there before us is not wanted back any more
             self.lost.set()
 
     def _on_wanted(self, _bus, _sender, _path, _interface, _signal, parameters):
@@ -144,24 +158,40 @@ class _QuietSession:
         return Gio.DBusProxy.new_sync(self.bus, Gio.DBusProxyFlags.NONE, None, self._NAME, path, interface, None)
 
 
-def _leave_with_a_keeper(contents):
-    keeper = subprocess.Popen([sys.executable, __file__], cwd="/", start_new_session=True, stdin=subprocess.PIPE,
-                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
-    with keeper.stdin as out, suppress(BrokenPipeError):
-        pickle.dump(contents, out)
-    with keeper.stdout as word:
-        if not (select.select([word], [], [], KEEPER_S)[0] and word.readline()):
-            print("fasthand: what was on the clipboard could not be kept", file=sys.stderr)
+class _Keeper:
+    """The program that waits with these contents."""
+
+    def __init__(self, contents):
+        self.contents = contents
+        self._process = subprocess.Popen([sys.executable, __file__], cwd="/", start_new_session=True, stdin=subprocess.PIPE,
+                                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        with suppress(BrokenPipeError):
+            pickle.dump(contents, self._process.stdin)
+            self._process.stdin.flush()
+
+    def take_over(self):
+        """Our session is about to close: come back when the contents are offered by it."""
+        self._process.stdin.close()
+        with self._process.stdout as word:
+            if not (select.select([word], [], [], KEEPER_S)[0] and word.readline()):
+                print("fasthand: what was on the clipboard could not be kept", file=sys.stderr)
+
+    def dismiss(self):
+        self._process.kill()
+        self._process.communicate()
 
 
 def _keep(contents):
     session = _QuietSession()
     clipboard = Clipboard(session)
     clipboard.restore(contents)
-    print("kept", flush=True)
+    with suppress(BrokenPipeError):     # the run is gone, nobody listens
+        print("kept", flush=True)
     while not (clipboard.lost.wait(STILL_THERE_S) or session.bus.is_closed()):
         pass
 
 
 if __name__ == "__main__":
-    _keep(pickle.load(sys.stdin.buffer))
+    kept = pickle.load(sys.stdin.buffer)
+    sys.stdin.buffer.read()
+    _keep(kept)

@@ -11,7 +11,7 @@ import time
 
 sys.path.insert(0, "/home/dxb/DxB Global OS/tools/fast-hand")
 sys.dont_write_bytecode = True
-from desktop import Gio, Windows  # noqa: E402
+from windows import Gio, Windows  # noqa: E402
 
 windows, began, last, slowest, silent = Windows(Gio.bus_get_sync(Gio.BusType.SESSION)), time.monotonic(), None, 0, Counter()
 read = 0.0

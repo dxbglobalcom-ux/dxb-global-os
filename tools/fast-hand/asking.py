@@ -1,12 +1,15 @@
 """When a person must be asked before a line is carried out. Pure.
 
-The rules, in the order they are tried: 2 a key that deletes or can press a button that destroys, 3 a click on something
+The rules, in the order they are tried: 2 a key that deletes or can press a button that destroys, or a save over a file
+that was there, 3 a click on something
 whose name is a risk word, 1 what the brain itself asks, 4 Return, 5 a click on something
 without a name in a run whose request holds a risk word.
 """
 from dataclasses import dataclass
 import re
 import unicodedata
+
+from legible import is_a_name
 
 # --- risk words -------------------------------------------------------------
 # Turkish adds endings, so a Turkish word counts by its beginning; the others count whole.
@@ -32,6 +35,7 @@ _WHOLE_WORDS = frozenset("""
     uberschreiben uberschreibe uberschreibt verwerfen verwerfe verworfen""".split())
 _ROWS = ("don t save", "dont save", "without saving", "nicht speichern", "ohne speichern")   # words that count together
 # On a button of a window that asks (`Dialog`) these say it too; anywhere else they are ordinary words.
+_SAVE_WORD = re.compile(r"(?<!farkli )\b(?:save|kaydet)\b(?! as\b)")      # but not `Save As…`, `Farklı Kaydet`
 _ON_A_BUTTON = re.compile(r"(degistir|uzerine|gozden|kaydetme).*|at")
 LONG_WORD = 5       # letters: from here on a word may be misread by one of them
 
@@ -125,9 +129,10 @@ class Question:
 
 
 def question_for(step, *, request, overview, named, approve=frozenset(), held=(), moved=False,
-                 brain_reason=None, brain_asks=False, found=None, dialog=None):
+                 brain_reason=None, brain_asks=False, found=None, dialog=None, overwrites=None):
     """The question this line needs first, or `None`. `found`: what the overview's search has
-    found, `None` when the desktop cannot tell. `dialog`: the window in front asks something."""
+    found, `None` when the desktop cannot tell. `dialog`: the window in front asks something.
+    `overwrites`: the line saves, over this file."""
     named = named or NOTHING_KNOWN
     drops = step.verb == "release" and moved and (step.button is not None or step.keys == ("all",))
     clicks = step.verb in ("click", "drag") or step.verb == "hold" and step.button is not None
@@ -137,10 +142,12 @@ def question_for(step, *, request, overview, named, approve=frozenset(), held=()
 
     if step.verb in ("press", "hold") and "forwarddelete" in step.keys:
         return ask(2, "The Delete key deletes what is selected.")
+    if overwrites:
+        return ask(2, f"It saves the document in front over {overwrites}, which this run did not write.")
     danger = dialog and dialog.destroying
     if danger and _may_press(step, dialog):
         return ask(2, f"The window in front asks {dialog.title!r}, and this key can press {danger!r}.")
-    if danger and clicks and (named.written is None or _destroys(named.written, misread=True)):
+    if danger and clicks and (not is_a_name(named.written) or _destroys(named.written, misread=True)):
         return ask(3, f"The window in front asks {dialog.title!r}, and the click lands on {named.written!r}.")
     if clicks or drops:
         for words, misread in ((named.name, False), (named.written, True)):
@@ -154,9 +161,23 @@ def question_for(step, *, request, overview, named, approve=frozenset(), held=()
         if found is not None and not _starts_program(step, found):
             return ask(4, f"Return would open {found.names[0]!r}." if found.names else "Nobody knows what Return opens.")
     if clicks and named.name is None and (risk := risk_word(request)):
-        if not ("unnamed" in approve and re.search(r"[^\W\d_]{2,}", named.written or "")):
+        if not ("unnamed" in approve and is_a_name(named.written)):
             return ask(5, f"The request says {risk!r}, and what is under the click has no name.")
     return None
+
+
+def saves(step, held, named, dialog):
+    """The step saves the document in front: by its key, its menu entry or button, or the button of a window that asks."""
+    if step.verb == "click":
+        return step.button == "left" and _says_save(named.name, named.written)
+    if step.verb != "press":
+        return False
+    keys = {key.removeprefix("right") for key in (*step.keys, *held)}
+    return keys == {"ctrl", "s"} or bool(dialog) and set(step.keys) in PRESSING and _says_save(dialog.focused)
+
+
+def _says_save(*names):
+    return any(_SAVE_WORD.search(" ".join(_words(name))) for name in names if name)
 
 
 def _may_press(step, dialog):

@@ -9,7 +9,7 @@ import sys
 import threading
 import time
 
-from rehearse import CTRL, ESC, H, SHIFT, SUPER, Desktop, Reader, click, core, go, key, outcomes, quiet_desktop, start
+from rehearse import CTRL, ESC, H, SHIFT, SUPER, TOOL, Desktop, Reader, click, core, go, key, outcomes, quiet_desktop, start
 from clipboard import Clipboard
 from hand import seconds
 from lines import parse
@@ -227,6 +227,36 @@ def clipboard():
                "the same for a text with its formatted twin")
 
 
+def crash():
+    """A run that is killed in the middle of a pasted text: what was copied before comes back."""
+    before = {"text/plain;charset=utf-8": b"bir", "text/html": b"<b>bir</b>"}
+    with Peek() as other:
+        other.restore(before)
+        time.sleep(.5)
+        with subprocess.Popen([sys.executable, "-B", "-c", CRASH, TOOL, H]) as run:
+            pass
+        time.sleep(1.5)
+        report(run.returncode == -9 and on_the_clipboard()[0] == before, f"killed in a paste ({run.returncode}), then on the clipboard: {on_the_clipboard()[0]}")
+        other.put_text("yeni")
+        time.sleep(1)
+        keepers = subprocess.run(["pgrep", "-f", "^[^ ]*python3 .*fast-hand/clipboard.py"], capture_output=True, text=True)
+        report(not keepers.stdout, "the keeper ends when somebody copies something else")
+
+
+CRASH = """
+import os, signal, sys, time
+sys.path.insert(0, sys.argv[1])
+from desktop import Desktop
+from lines import parse
+from names import Reader
+with Desktop(Reader(sys.argv[2])) as desktop:
+    time.sleep(.3)
+    put = desktop.hand.clipboard.put_text
+    desktop.hand.clipboard.put_text = lambda text: (put(text), time.sleep(.2), os.kill(os.getpid(), signal.SIGKILL))
+    desktop.hand.carry(parse('type "çok"'), (3440, 1440))
+"""
+
+
 def place():
     """A form with rows 34 pixels apart, filled in one batch; a button that turns dark under the pointer."""
     quiet_desktop()
@@ -256,7 +286,7 @@ def closing_releases():
     report(text() == "Xy", "a key held by a session comes up when the session is closed")
 
 
-CHECKS = (fresh_picture, typing, many_lines, dialog, search, open_program, cancelled_drag, clipboard, place, closing_releases)
+CHECKS = (fresh_picture, typing, many_lines, dialog, search, open_program, cancelled_drag, clipboard, crash, place, closing_releases)
 
 if __name__ == "__main__":
     for check in CHECKS:

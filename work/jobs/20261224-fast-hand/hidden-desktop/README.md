@@ -15,6 +15,7 @@ and the base folder `/tmp/fh` (new, and removed at the end):
     python3 tools/fast-hand/fasthand.py up                                  # the brain, outside
     "$D/walled.sh" up /tmp/fh                                               # /tmp/fh must be new
     "$D/walled.sh" run /tmp/fh python3 -B "$D/finishing.py" save 2          # saving, opening, replacing and the earlier tasks; see its head
+    "$D/walled.sh" run /tmp/fh python3 -B "$D/finishing2.py" menu 3         # one window in front, his files, deletions, Turkish buttons
     "$D/walled.sh" down /tmp/fh
 
 Without it, the programs the brain is to use are then started by the hidden desktop itself (its overview, `gapplication launch ...` as in `guard-checks.py`):
@@ -35,6 +36,8 @@ what `inside.sh` starts stands outside that wall. Without the wall, for lines we
 - `real-brain.py` uses the installed brain in `~/.local/share/dxb/fast-hand` and writes its logs there. `fasthand.py down` stops it.
 - A headless desktop has no keyboard and no mouse until one is used; `rehearse.py` keeps a pair of its own for that. Without it no window
   says it is active, and the first click of a run is lost.
+
+`freeze-probe/` needs no desktop: it shows the freeze of 2026-12-24 again.
 
 What it cannot do: without `bwrap` only its home is its own, and the network is shared either way; a test must not write outside `/tmp/fh`. It
 draws in software, slower than the real one. It has one screen of 3440 x 1440, a US keyboard, no extensions, no dock and none of the CEO's

@@ -8,4 +8,5 @@ How this desktop works (not part of the task):
 - Write no wait lines: every line waits by itself until the screen stands still.
 - The home folder is {home}. A folder the task names without a place is there. {folders}
 - In a window that asks where to save, give the whole path: press ctrl+a, type "{home}/folder/name.txt", press return. In one that asks which file to open: type "{home}/folder/name.txt", press return, and nothing before it. The window finds the folder by itself.
+- You remember a click by its numbers only: once the screen shows the task fulfilled (the file has gone, the folder is there), write done at once and check nothing elsewhere.
 - When the task was to save a file, write done "saved {home}/folder/name.txt", with its real path, right after that return, without waiting for a new screenshot. If this done is refused, the file is not on the disk yet: look at the screen again.

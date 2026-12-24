@@ -64,6 +64,7 @@ class Run:
         self.halted = threading.Event()
 
         self.request = None
+        self.may_write = []                  # the files the save windows were filled in with, or a yes was given for
         self.over = asyncio.Event()
         self.lines = asyncio.Queue()         # the brain's lines, message by message; `None` ends them
 

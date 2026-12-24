@@ -28,7 +28,7 @@ class FastHand:
                  ways=""):
         """`search()`: the `asking.Found` of the overview's search; `None`: this desktop cannot
         tell. `called`: time.monotonic() of the program's start, for the log. `front`: what
-        the desktop knows of the front window (`desktop.Windows`), `None`: nothing. `ways`: what
+        the desktop knows of the front window (`windows.Windows`), `None`: nothing. `ways`: what
         the brain is told about this desktop, after each request."""
         self._url = url
         self._log = log

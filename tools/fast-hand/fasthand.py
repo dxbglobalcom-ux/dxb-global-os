@@ -34,6 +34,7 @@ from names import Reader, written_at  # noqa: E402
 from runlog import RunLog, events  # noqa: E402
 
 MODEL = "gpt-6.1-terra"
+LANGUAGES = ("tur", "eng")      # what the picture reader reads; the data of each lies in <home>/tessdata
 STOP_ANSWER_S = 2       # a living run answers a `stop` at once
 LEAST_WIDTH = 800       # pixels of a frame: a smaller picture of a whole screen cannot be read
 FAILED = 3
@@ -170,7 +171,7 @@ def _whole_desktop(args):
 @contextmanager
 def _desktop(args, home, log):
     """`(eye, hand, namer, search, front)`: a picture, or the real screen, with a guard over its hand."""
-    reader = Reader(home)
+    reader = Reader(home, LANGUAGES)
     if args.picture:
         try:
             eye = PictureEye(args.picture)

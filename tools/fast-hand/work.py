@@ -3,6 +3,7 @@ line is judged against the screen, asked about when it must be, and done by the 
 """
 import asyncio
 import base64
+from contextlib import suppress
 import functools
 import time
 
@@ -16,10 +17,11 @@ from permit import Permit
 from places import Places, ends
 from run import Over
 import saved
+from story import Story
 
 OVERVIEW_S = 2
 MARGIN_S = 1        # of the time the brain gives a line, for what nobody has counted
-UNSAVED_LIMIT = 2   # a `done` without its file is refused once; the next one ends the run
+SAME_ANSWER_S = 0.5     # the lines of one answer follow each other's results in a few hundredths
 SHOWING = {"click", "press", "open"}    # after these the screen gets time to show their result
 OPENING = {"return", "ctrl", "rightctrl", "alt", "rightalt", "super", "rightsuper"}     # keys that may open a window
 BY_HAND = ACTING | {"release"}      # the lines the hand carries out; `release` needs no scene check
@@ -43,17 +45,17 @@ class Work:
         self._front = front
         self._dry_run = dry_run
         self._acted_at = None
-        self._carried = []                   # the acting steps carried out in this run
+        self._story = Story()
+        self._allowed = None                 # the rule under which the caller has just allowed the step
         self._refusals = 0
         self._places = Places(watch, hand)
-        self._to_save = None                 # the file the last save window was filled in with
-        self._unsaved = 0                    # how often a `done` came without its file
+        self._promised = saved.Promised(run)
         self._suggestions = None             # the area of what popped up while a text was typed
 
     # --- the lines, one by one ------------------------------------------------------
     async def work_off(self):
         """Work off the brain's lines until the run is over."""
-        while (message := await self._run.lines.get()) is not None:
+        while (message := await self._next()) is not None:
             task, heard_at, items = message
             if task != self._wire.task:
                 continue    # its task was parked meanwhile
@@ -63,6 +65,17 @@ class Work:
                     error = await self._line(item, error, heard_at)
                 except _Parked:
                     break
+
+    async def _next(self):
+        """The next message with lines. When none follows a deed at once, the brain is planning a new answer from the screen
+        alone, where the deed can no longer be seen: it gets a new task that tells it, and loses nothing by it."""
+        if self._story.untold:
+            with suppress(TimeoutError):
+                return await asyncio.wait_for(self._run.lines.get(), SAME_ANSWER_S)
+            self._run.check()
+            await self._wire.park()
+            await self._wire.resume(self._story.told(self._run.request))
+        return await self._run.lines.get()
 
     async def _line(self, item, error_before, heard_at):
         """One line, from its arrival to its result; the error that was answered, or `None`."""
@@ -162,6 +175,7 @@ class Work:
             await self._do_quietly(step, item)
             return "acknowledged"
 
+        self._allowed = None
         seq, keys_only = item["frame_seq"], _keys_only(step)
         places = self._places.of(step, seq)
         park_at = heard_at + min(self._run.settings.patience_s, self._time_for_an_answer(step))
@@ -185,6 +199,9 @@ class Work:
             await self._watch.window_after(before.front)
         if step.verb in SHOWING:
             await self._watch.answered_by(before, slow=step.verb == "open" or bool(OPENING & set(step.keys)))
+        still = self._watch.guard.still(before, self._watch.look())
+        if await self._questions.has_worked(step, self._allowed, changed=not still):
+            self._story.deed(step)
 
     async def _ask_first(self, step, item, scene, place, places, park_at, searched):
         """Come back when the step may be done now: the scene is the right one, and the
@@ -205,15 +222,17 @@ class Work:
             moved = any(self._watch.guard.place_differs(asked_on, look, point) for point in places)
             return "place" if moved else None
 
-        if await self._questions.ask(question, park_at):
+        parked = await self._questions.ask(question, park_at)
+        self._allowed = question.rule
+        if parked:
             if button_down:
-                self._forget_drag()
+                self._story.forget_drag()
             await self._carry_after_parking(step, item, held, scene_asked_on, place_asked_on, dropping)
             raise _Parked
         if dropping:
             _, why = await self._watch.judge(lambda look: scene_asked_on(look) or place_asked_on(look))
             if why:
-                self._forget_drag()
+                self._story.forget_drag()
                 await self._wire.send_state(self._run.let_go())
                 raise _Stale(why)
         await self._judge(step, scene, place)
@@ -233,30 +252,18 @@ class Work:
         if step.verb == "wait":
             await self._run.nap(step.ms / 1000)
         elif step.verb == "done":
-            await self._see_it_saved(step.text)
+            if not await self._promised.kept(step.text):
+                raise _Stale("not_saved")
             self._wire.done_text = step.text
         elif step.verb == "copy":
             png = _png(item)
             self._run.check()
             await asyncio.to_thread(self._hand.clipboard.put_png, png)
 
-    async def _see_it_saved(self, text):
-        """What the `done` line says was saved is looked for on the disk (`_Stale` when it is not there)."""
-        for path in saved.paths_in(text) or filter(None, [self._to_save]):
-            deadline = time.monotonic() + saved.WAIT_S
-            while (size := saved.written(path, self._run.began_at)) is None:
-                if time.monotonic() >= deadline:
-                    self._unsaved += 1
-                    if self._unsaved >= UNSAVED_LIMIT:
-                        self._run.fail("not_saved", f"the brain says it is done, but {path} was not written")
-                        raise Over
-                    raise _Stale("not_saved")
-                await self._run.nap(self._run.settings.min_gap_s)
-            self._run.log.write("saved", path=str(path), bytes=size)
-
     async def _carry_after_parking(self, step, item, held, scene, place, dropping):
         """The yes came late: do the line ourselves if the screen is still the one the
         question was about, and give the brain the rest as a new task."""
+        before = self._watch.look()
         try:
             if dropping:
                 raise _Stale("the drag was cancelled while the question waited")
@@ -272,10 +279,8 @@ class Work:
             raise Over from exc
         else:
             self._log_step(item, step, "carried")
-        done = "; ".join(step.raw for step in self._carried)
-        done = f"Already done in this task, do not repeat: {done}. " if done else ""
-        await self._wire.resume(f"{self._run.request}\n\n{done}Go on from the screen as it is now; "
-                                "if the request is already fulfilled, write done.")
+            await self._let_it_show(step, before)
+        await self._wire.resume(self._story.told(self._run.request))
 
     async def _carry_with(self, held, step, item, scene, place):
         """The step with these modifiers down, which come up again whatever happens."""
@@ -307,7 +312,7 @@ class Work:
         if step.verb in ACTING:
             if step.verb not in ("type", "press") or "return" in step.keys:
                 self._suggestions = None    # another place, or another page
-            self._carried.append(step)
+            self._story.add(step)
             self._refusals = 0
         if step.verb in ("hold", "release"):
             await self._wire.send_state()
@@ -336,7 +341,8 @@ class Work:
         finally:
             self._run.log.write("file_window", cmd_id=item["cmd_id"], path=str(path), saves=window.saves, shown=shown)
         if name is not None:
-            self._to_save = path
+            self._promised.file = path
+            self._run.may_write.append(path)
         await self._watch.answered_by(begun, slow=False)
         guard.follow(item["frame_seq"], self._watch.look())
 
@@ -363,11 +369,6 @@ class Work:
     def _drops(self, step):
         """The step lets a button go on a new place."""
         return step.verb == "release" and self._hand.dragging and (step.button is not None or step.keys == ("all",))
-
-    def _forget_drag(self):
-        """The button was let go of on the way: the brain must not hear that it was dragged."""
-        pressed = max(n for n, step in enumerate(self._carried) if step.verb == "hold" and step.button)
-        self._carried[pressed:] = [step for step in self._carried[pressed + 1:] if step.verb != "move"]
 
     async def _search_for(self, name, scene):
         """The first half of `open`: the overview, and the name in its search."""

@@ -1,0 +1,6 @@
+# The freeze, shown again without a desktop
+The tool's own `ScreenEye` on a PipeWire of its own, fed with what the compositor sends: whole pictures, and buffers without one. Cause and stacks: `diagnosis.md` beside the logs (`audit-build/hang-20261224/`).
+1. The PipeWire headers are not installed here: unpack the source of the installed version (`pipewire --version`) at `/tmp/fh-freeze/src/pw`; put `pipewire/version.h` (from its `src/pipewire/version.h.in`) under `/tmp/fh-freeze/inc`.
+2. `freeze-probe/prepare.sh` builds `producer` and `widen.so` and copies the tool to `/tmp/fh-freeze/tool`; the repository copy is not touched.
+3. `FH_WIDEN_US=20000 FH_PRELOAD=/tmp/fh-freeze/probe/widen.so /tmp/fh-freeze/probe/sealed.sh python3 -B /tmp/fh-freeze/probe/red.py /tmp/fh-freeze/tool 640 360 60 2 10 0` prints `RED` and exits 1 when the process stands still, `GREEN` and 0 when it lives (10 s). Red without `use-bufferpool=false` in `desktop.py` (take it out of the copy in `/tmp/fh-freeze/tool`), green with it.
+4. `same.py <tool folder>` in the place of `red.py`: the pictures of a 3440 x 1440 stream are right. `blind.py <tool folder> stop`: what the eye does when the stream does not answer while it is opened (2 minutes).

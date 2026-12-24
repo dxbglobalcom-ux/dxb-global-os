@@ -1,4 +1,5 @@
 """Reads the words around a point from the picture, with the tesseract program."""
+from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
 from pathlib import Path
 import subprocess
@@ -33,9 +34,10 @@ class Reader:
         return words if done.returncode == 0 and words else None
 
     def _language(self):
-        """Our own reading data when it is all there, else the system's English."""
+        """Our own reading data when it is all there, else the system's English. `--oem 1`: ours holds an older reading
+        method too, which would run beside the newer one and double the time (measured)."""
         if all((self._data / f"{language}.traineddata").exists() for language in self._languages):
-            return ["--tessdata-dir", str(self._data), "-l", "+".join(self._languages)]
+            return ["--tessdata-dir", str(self._data), "-l", "+".join(self._languages), "--oem", "1"]
         return ["-l", "eng"]
 
 
@@ -49,8 +51,10 @@ def written_at(reader, picture, x, y):
     places = [(picture, x, y)]
     if button := _button(picture, x, y):
         places.append((button, BOX[0] // 2, BOX[1] // 2))
-    found = [reader(*place) for place in places]
-    found += [words for place in places if risk_word(words := reader(*place, LARGER) or "", misread=True)]
+    with ThreadPoolExecutor(len(places)) as side_by_side:
+        found = list(side_by_side.map(lambda place: reader(*place), places))
+        larger = list(side_by_side.map(lambda place: reader(*place, LARGER), places))
+    found += [words for words in larger if risk_word(words or "", misread=True)]
     return " ".join(filter(None, found)) or None
 
 
