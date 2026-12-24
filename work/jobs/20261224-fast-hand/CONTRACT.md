@@ -34,6 +34,7 @@ The caller is another program or session, not a person at the keyboard.
 | `brain` | `owner_proof(token, role, nonce)`, `ensure(home, model)`, `down(home)` |
 | `runlog` | `RunLog(path)`, `summary(path)` |
 | *(audit)* `permit`, `places`, `locks`, `clipboard` | inner parts too: the hand's leave to go on, the places a line acts at, one-at-a-time locks, the real clipboard and its keeper (imported only by `desktop`) |
+| *(trial)* `guard`, `sign`, `processes` | `guard`: `start(log) -> Sign`, `at_work(home, log)`, `running(home)`; `sign`: `Sign(page=None)`; the program that watches a run, the page they share, and which process a pid means (section 10.1) |
 | *(built)* `run`, `wire`, `work`, `questions`, `watch`, `control`, `desktop` | inner parts of the client: what a whole run shares (settings, clock, open question, end), the messages to and from the brain, one line's path to its result with the hand, asking the caller and waiting, the looks and frames of a run, the control socket, the real desktop. A test reaches all but the last through `client`; `desktop` is imported only when a real run starts |
 | `fasthand.py` | the command line (section 10) |
 
@@ -597,7 +598,7 @@ The names in `press` are split at `+`; a combination that ends in `++` ends in t
 
 ### 8.3 Carrying out
 
-`Hand(op, clipboard, screen, sleep)`; `carry(step, frame_size, go_on=lambda: True, screen=None) -> bool`: `True` when the whole step
+`Hand(op, clipboard, screen, sleep, sign=None)`, *(trial)* `sign`: a `sign.Sign`, told of every key and button before it goes down and after it came up (10.1); `carry(step, frame_size, go_on=lambda: True, screen=None) -> bool`: `True` when the whole step
 was carried out, `False` when `go_on` cut it short. `held -> list[str]`, `release_all() -> list[str]` (the names
 released). `screen` and `frame_size` are `(width, height)`.
 
@@ -651,7 +652,7 @@ new place. *(audit)* When the pointer has moved, Escape is pressed and let go fi
 pointer only went back and let go; with Escape first nothing moved. *(audit)* Every key and button is tried by itself: one that fails does not stop the others, the result names what
 really came up, the rest stays in `held`. Then the client closes the session (`cut_off`, `op.stop()`), which lets go of the rest (measured), logs an error that names it, and the run is
 over. With nothing held there is no call and the result is `[]`. The client calls it whenever a run ends, for any reason,
-before it sends the nack. After a stop or a no, `op` gets no other call than these. *(audit)* Parking lets go in the same way.
+before it sends the nack. *(trial)* A run that cannot call it any more is ended from outside (10.1), and the compositor lets go. After a stop or a no, `op` gets no other call than these. *(audit)* Parking lets go in the same way.
 
 ### 8.5 The eye
 
@@ -686,11 +687,13 @@ it was tried on a hidden desktop of its own and is proved on the real one by the
 | `answer` | `n, answer` (`yes`, `no`, `silence`), `seconds` | |
 | `parked`, `resumed` | `cmd_id` / `text` | |
 | `say` | `text` | |
-| `error` | `code, message` | an `error` from the brain, or one of the client's own *(built: `connection`, `owner_proof`, `silence`, `hand`, `client`; audit: `no_picture`)* |
+| `error` | `code, message` | an `error` from the brain, or one of the client's own *(built: `connection`, `owner_proof`, `silence`, `hand`, `client`; audit: `no_picture`; trial: `frozen`, written by the guard or by `stop` after the run's process is gone, with `stacks`, the path of the file with its Python stacks, or `null`)* |
 | `released` | `names` | something held was let go |
-| `end` | `outcome, exit_code, message` and the fields of `summary` | last line |
+| `end` | `outcome, exit_code, message` and the fields of `summary` | last line. *(trial)* Outcome `frozen`: the run stood still and was ended from outside; `exit_code` is then what a shell sees, 138 or 137 (10.1) |
 
 `runlog.summary(path) -> dict`, from the file alone:
+
+*(trial)* A file without a `request` (the run froze at its start) gives `None` for every time and 0 for every count.
 
 - `first_decision_s`: first `line` minus `request`; `None` without one.
 - `first_step_s`: first `step` whose verb is an acting verb (section 7, step 2) and whose outcome is `carried` (or, in a dry run,
@@ -715,7 +718,7 @@ at every call when found otherwise.
   wrong argument. *(audit)* `--ask-timeout` is a finite number above 0. `--picture` only with
   `--dry-run`, else exit 3. `--approve` takes one of its two words and may be given more than once; a list with commas is a wrong argument. Blocks until the run ends. On standard output one JSON object per line for each `question`, `say`
   and `end` event, the same as in the log, flushed at once; everything else on standard error. Exit code: 0 done, 2 stopped by a
-  no or by `stop`, 3 anything else, also wrong arguments and an empty request. The log is
+  no or by `stop`, 3 anything else, also wrong arguments and an empty request; *(trial)* above 128 (below 0 for Python's `subprocess`): the process was killed, see 10.1. The log is
   `logs/<YYYYmmdd-HHMMSS>-<pid>.jsonl`. SIGINT and SIGTERM work as `stop`.
   A second `run` while one is going on ends at once with exit 3 and does not disturb the first *(built: so does `up`; the lock is on the folder
   `$FASTHAND_HOME` itself and ends with the process)*. *(audit)* A real run (not a dry one) also takes the lock `$XDG_RUNTIME_DIR/dxb-fast-hand.lock`, which belongs to the desktop: two homes
@@ -725,12 +728,15 @@ at every call when found otherwise.
 - **`answer yes|no [N] [--run ID]`**: to the open question of the running run, `N` its number, *(audit)* `ID` its `run`. Exit 0 delivered; 1 no run, no open question,
   another number *(audit)* or run, or too late. *(audit)* Every caller of the control socket is served by itself: one half-sent word does not hold up a `stop`. *Not promised:* telling one
   process of the same Linux account from another; the socket is mode 600 and the account is the boundary.
-- **`stop`**: exit 0 when a run was stopped, 1 when none was going on.
+- **`stop`**: exit 0 when a run was stopped, 1 when none was going on. *(trial)* **It always ends a run**, and comes back when the run's process is gone. The control socket has
+  2 s to answer. A run that answers has 10 s to wind down. One that does not answer (it is still starting, or it stands still) gets SIGTERM, which works as `stop` in a run that lives, and
+  3 s. What is still there after that is ended by force as the guard does it (10.1), with the same last lines in its log. So a run is gone at most 16 s after `stop`, one that stands still after about 5 s.
 - **`status`**: one JSON object, exit 0: `run` (`null` or `{"request","seconds","log"}`), `question` (`null` or the fields of the
   `question` event), `brain` (`null` or `{"model","port","pid"}`), `last` (`null` or the `end` event of the newest log that has one). The token
   is never printed.
 - **`up [--model NAME]`**: starts the brain if none is running with that model, exit 0. **`down`**: stops it, exit 0, also when
-  none was running; *(audit)* exit 3 while a run is going on, which is left alone.
+  none was running; *(audit)* exit 3 while a run is going on, which is left alone. *(trial)* It never waits for a run, a frozen one neither: it says 3 at once, and once the guard or `stop`
+  has ended the run it goes through.
 
 **The brain process.** `brain.ensure(home, model) -> Brain(url, token, model, pid, cold, seconds)`: a running brain with that model
 is used again (`cold=False`); one with another model is stopped first; else one is started (`cold=True`) and `ensure` returns when its port takes
@@ -744,6 +750,33 @@ home's lock before it stops anything, so it never stops a brain while a run is g
   `FASTHAND_BRAIN_COMMAND`, a JSON list, replaces the first word (tests: `["python3", "<fake_brain.py>"]`); the rest is appended.
 - Current directory `<home>/work`. Environment: `CODEX_HOME=<home>/codex-home`, `FREEFALL_OWNER_TOKEN=<64 hex characters, new for every start>`, and *(audit)* of the caller's only `PATH HOME
   USER LOGNAME SHELL TMPDIR LANG LANGUAGE TERM SSL_CERT_FILE SSL_CERT_DIR`, the proxy variables and `LC_*`. The token is never on a command line. The brain's output goes to `<home>/logs/brain.log`.
+
+### 10.1 The guard *(trial)*
+
+*Note:* once in 62 real runs every thread of the run's process stood still while a key was down. The desktop repeated the key for four minutes; `stop` and SIGTERM did nothing. The cause is not
+known, so nothing inside that process is trusted to end it.
+
+- **A process of its own.** Every real run (not a dry one) starts `guard.py` before it opens the desktop, and does not begin (exit 3) when the guard is not there within 5 s. A run whose guard
+  is killed later stops as by `stop` and says so on standard error. The two share one page of
+  memory: the run writes on it, the guard reads it every 0.1 s. The guard holds the run's process by a descriptor (`pidfd`) it was given by the run itself, so it can never hit another process.
+- **The sign of life.** A thread of the run writes every 0.2 s that the process is alive for 3 more seconds. It needs nothing but the interpreter, so a long wait, an open question, a slow brain, a slow start or a long
+  text do not touch it; and it stops as soon as the process as a whole stands still. *Note, measured* (`trial/guard-measured.md`): with eight busy processes for every processor two signs were at most 0.56 s apart, a
+  key was down for at most 0.29 s, a modifier or button for 1.1 s.
+- **What must come up.** The hand writes, before it puts a key or button down, by when it will be up again: a key that repeats (every key but the modifiers) within 1 s, a modifier or a button of a `press`, `type`, `click` or
+  `drag` within 5 s. *Note:* the desktop begins to repeat a key after 0.5 s and then sends 33 a second; a letter is down for 0.02 s, a key of `press` for 0.04 s for each key of its combination, a button of a drag for about 0.6 s, and
+  ctrl may wait `look_age_s` for a young picture before its `v`. `scroll` turns the wheel by notches and holds nothing. What a `hold` line put down may stay until `silence_s` + `answer_within_s` (130 s) after
+  the brain's last word: a brain that is silent for `silence_s` ends the run by itself (section 4), and the guard comes only when that did not happen.
+- **The end.** A time that has passed on three looks in a row (so that a machine that stood still as a whole is not taken for a frozen run) means: the run is ended, whichever of the two times it is. The guard asks it for its stacks with SIGUSR1: `faulthandler` writes the
+  Python stack of every thread to `logs/<the log's name>.stacks` (mode 600) from the signal handler, without the interpreter, and the signal then ends the process: exit status 138 in a shell, -10 for `subprocess`. A process that was
+  stopped (SIGSTOP) is woken for it. What is still there after 1 s gets SIGKILL: 137, -9. No other thread is given time to go on. With the process its desktop session closes, and the compositor lets go of every key and button (measured
+  for a letter, ctrl, a held shift and a mouse button, 11 of 11 freezes with something down).
+- **The record.** Then the guard writes the last two lines of the log: `error` with `code` `frozen`, what was missing, and `stacks`; and `end` with `outcome` `frozen`. It also prints that `end` on the run's standard output. A log that has its `end` already
+  (the process froze on its way out) gets nothing more.
+- **A caller** that sees an exit status above 128, or `frozen` as the `last` of `status`, knows: the run was ended in the middle of its work. Nothing is held down, but the last line may be half done (a text cut off, one letter
+  many times). What was on the clipboard before a pasted text is lost. Look at the screen before starting again, and report the `stacks` file.
+- **SIGTERM and SIGINT** do nothing to a process that stands still as a whole: Python's own handler needs the interpreter. The guard ends such a run whether or not somebody sent one.
+- **Its own end.** The guard ends with the run's process, however that ended, and removes the stack file when nothing stands in it. It holds no lock, and touches neither mouse nor keys.
+- `<home>/run.json` (mode 600) names the running run for `stop`: pid, the start time of that process, its log. It counts only while that very process lives.
 
 ## Cases, part 2
 
@@ -992,6 +1025,31 @@ T1 is the key name `delete`, T2 the reader of small text.
 | R65 | T2 | the reading program replaced by a fake: the pictures it gets; one of its answers missing; all missing | 300 x 40, then 900 x 120, 1.0 s each; the other words; `None` |
 | R66 | T2 | a click on that row, on a screen that shows the kept cut, `approve={"return","unnamed"}`, the real reading program | asked under rule 3; on a no nothing is pressed |
 | R67 | T2 | the plain reading gives nothing or signs, the enlarged one words that are no risk words | the enlarged ones are not in the result |
+
+In the files `test_trial_guard*.py`, red on the code of commit `83cb3d47f` but those marked *holds*; `fixes3-red.log` has the run. G1 to G5 are the lead's points: the whole process stands still, a key stays down, `stop`, the
+record, the stacks. "A real run" is `fasthand.py` as a process with the tests' eye, operator and brain behind a made-up module `desktop`. "Ended" = the process is gone, exit -10, the log's last two lines are `error` `frozen` and `end` `frozen`.
+
+| # | Point | Input | Expected |
+|---|---|---|---|
+| H32 | G2 | a letter, `press ctrl+shift+a`, a click, a drag, a pasted text, a scroll, with a `Sign` | while a key is down it must be up within 1 s, a modifier or button within 5 s; afterwards nothing is owed |
+| H33 | G2 | `hold shift`, `hold mouse`, with the brain's last word said to count until T; T moves on; `release` | owed by T; by the new T; nothing |
+| H34 | G2 | the key's or button's up-call fails, then the session is closed | still owed; nothing |
+| F1 | G1 | `Sign`: alive, 2.9 s and 3.1 s later; a key down 0.9 s and 1.1 s later | nothing, overdue; nothing, overdue, and the text names the key |
+| F2 | G1, G4, G5 | a real run stopped with SIGSTOP in the middle of a `type` | ended within 4 s; at most one more letter; the stack file (mode 600) shows more than one thread; the `end` is on its standard output |
+| F3 | G1, G5 | one call in a thread of a real run keeps the interpreter and never comes back, a key down; no key down (its 3 s made 1) | ended within 4 s, within 3 s; the stack names the place |
+| F4 | G2, G5 | the key's up-call never comes back, all else lives; the same for the button of a click (its 5 s made 2) | ended within 4 s, within 5 s; the text names the key |
+| F5 | G1, *holds* | a real run with a slow start, `wait`, an open question answered late, a slow brain turn, a long `type`, `hold shift` over several lines; the times shortened so that each of these lasts longer than they do | exit 0, all lines carried |
+| F6 | | after a run that ended `done`, by a no, by `stop`, by an error, by a refusal at its start, and by SIGKILL from elsewhere | the guard is gone within 1 s, no stack file, no line added to the log |
+| F7 | G1 | after a frozen run: `status`; a new run; `down` | `last` is `frozen`, `run` `null`; done, exit 0; exit 0 |
+| F8 | G3 | `stop` for a run stopped with SIGSTOP, without a guard; for a dry run stopped so (the 3 s made 0.3); for a run that says yes and does not end (the 10 s made 2) | exit 0 each; ended |
+| F9 | G3 | `stop` while the desktop is still being opened; during an ordinary run | exit 0, the run ends by itself with exit 2; exit 0, the process is gone when `stop` comes back |
+| F10 | G3, *holds* | `run.json` names a living process that was started at another time; one that is gone; half a file | exit 1, that process lives on; exit 1 each |
+| F11 | G3 | `down` for a frozen run; SIGTERM to it | exit 3 within 1.5 s; ended by the guard |
+| F12 | G1 | the guard cannot be started | exit 3, no key |
+| F13 | G1 | the process freezes after its `end` is in the log | killed; the log still ends with that `end`, once |
+| F14 | G1 | run and guard both stood still for longer than the sign is good for; the guard goes on first, finds the time passed, and the run 0.15 s later (*holds*) | nothing ended |
+| F15 | G1 | the guard is killed in the middle of a `type` | the run stops by itself, exit 2 |
+| L9 | G4 | `summary` of a log with only `error` and `end` | times `None`, counts 0 |
 
 `client.serve_control(fast_hand, path)` starts the control socket at `path` in a background thread for that `FastHand` and returns an object with
 `close()`; the command line's `run` uses the same function.

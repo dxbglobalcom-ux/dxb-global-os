@@ -7,13 +7,14 @@
   status            the running run, its question, the brain, the last end
   up, down          start or stop the brain (a run starts it by itself)
 
-Exit codes of `run`: 0 done, 2 stopped by a no or by `stop`, 3 anything else.
+Exit codes of `run`: 0 done, 2 stopped by a no or by `stop`, 3 anything else; 137 or 138 (killed): it
+stood still and was ended from outside, the log's last lines say why.
 """
 import time
 CALLED = time.monotonic()   # first of all: the log shows how long the start took
 
 import argparse  # noqa: E402
-from contextlib import contextmanager, nullcontext  # noqa: E402
+from contextlib import contextmanager, nullcontext, suppress  # noqa: E402
 import json  # noqa: E402
 import math  # noqa: E402
 import os  # noqa: E402
@@ -22,6 +23,7 @@ import signal  # noqa: E402
 import sys  # noqa: E402
 
 import brain  # noqa: E402
+import guard  # noqa: E402
 from asking import Named  # noqa: E402
 from client import FastHand, Settings, serve_control  # noqa: E402
 from control import call_control  # noqa: E402
@@ -31,6 +33,7 @@ from names import Reader, written_at  # noqa: E402
 from runlog import RunLog, events  # noqa: E402
 
 MODEL = "gpt-6.1-terra"
+STOP_ANSWER_S = 2       # a living run answers a `stop` at once
 LEAST_WIDTH = 800       # pixels of a frame: a smaller picture of a whole screen cannot be read
 FAILED = 3
 
@@ -83,11 +86,13 @@ def arguments(argv):
 # --- the verbs: each gives the exit code ----------------------------------------
 def run(args, home):
     ending = _Ending()
-    with _alone(home), _whole_desktop(args), _desktop(args, home) as (eye, hand, namer, search):
+    path = home / "logs" / f"{time.strftime('%Y%m%d-%H%M%S')}-{os.getpid()}.jsonl"
+    with (_alone(home), _whole_desktop(args), guard.at_work(home, path),
+          _desktop(args, home, path) as (eye, hand, namer, search)):
         if frame_size(eye.screen, args.scale)[0] < LEAST_WIDTH:
             raise Refused(f"--scale {args.scale:g} gives a picture too small to read: at least {LEAST_WIDTH} pixels wide")
         awake = _awake(home, args.model)
-        log = RunLog(home / "logs" / f"{time.strftime('%Y%m%d-%H%M%S')}-{os.getpid()}.jsonl")
+        log = RunLog(path)
         fast_hand = FastHand(
             url=awake.url, token=awake.token, eye=eye, hand=hand, namer=namer, log=log,
             settings=Settings(ask_timeout_s=args.ask_timeout), dry_run=args.dry_run,
@@ -109,7 +114,11 @@ def answer(args, home):
 
 
 def stop(args, home):
-    return 0 if call_control(home / "control.sock", "stop") else 1
+    at_work = guard.running(home)
+    answer = call_control(home / "control.sock", "stop", patience=STOP_ANSWER_S)
+    if at_work:
+        at_work.see_it_stop(answer)
+    return 0 if at_work or answer else 1
 
 
 def status(args, home):
@@ -157,8 +166,8 @@ def _whole_desktop(args):
 
 
 @contextmanager
-def _desktop(args, home):
-    """`(eye, hand, namer, search)`: a picture, or the real screen."""
+def _desktop(args, home, log):
+    """`(eye, hand, namer, search)`: a picture, or the real screen, with a guard over its hand."""
     reader = Reader(home)
     if args.picture:
         try:
@@ -167,8 +176,9 @@ def _desktop(args, home):
             raise Refused(f"the picture cannot be read: {exc}") from exc
         yield eye, None, lambda x, y: Named(None, written_at(reader, eye.look().picture, x, y)), None
         return
+    sign = None if args.dry_run else guard.start(log)
     from desktop import Desktop  # only a real run touches the desktop's own modules
-    with Desktop(reader) as desktop:
+    with Desktop(reader, sign) as desktop:
         yield desktop.eye, None if args.dry_run else desktop.hand, desktop.namer, desktop.search
 
 
@@ -212,7 +222,8 @@ def _private(home):
         folder.mkdir(parents=True, exist_ok=True)
         folder.chmod(0o700)
     for log in (home / "logs").iterdir():
-        log.chmod(0o600)
+        with suppress(FileNotFoundError):   # a guard has just cleared its run's stack file away
+            log.chmod(0o600)
 
 
 def main(argv=None):
@@ -222,7 +233,7 @@ def main(argv=None):
     verbs = {"run": run, "answer": answer, "stop": stop, "status": status, "up": up, "down": down}
     try:
         return verbs[args.verb](args, home)
-    except (Refused, brain.BrainError) as exc:
+    except (Refused, brain.BrainError, guard.NoGuard) as exc:
         print(f"fasthand: {exc}", file=sys.stderr)
         return FAILED
 

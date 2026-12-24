@@ -190,7 +190,7 @@ def cancelled_drag():
         report(inside() == ["hedef", "sil-beni.txt"], f"a drag cancelled {where} leaves the file where it was")
     inside = files()
     rows = go("stopdrag", "taşı", [[f"drag {FILE[0] // 2} {FILE[1] // 2} {FOLDER[0] // 2} {FOLDER[1] // 2}"]],
-              during=lambda _, run: threading.Timer(1.75, run.stop).start(), show=False)
+              during=lambda _, run: threading.Timer(2.1, run.stop).start(), show=False)     # 2.0 to 2.2 s: the button is down
     time.sleep(1)
     report(rows[-1]["outcome"] == "stopped" and inside() == ["hedef", "sil-beni.txt"],
            "a stop in the middle of a drag, through the whole client, moves nothing "

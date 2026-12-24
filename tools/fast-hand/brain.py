@@ -20,6 +20,7 @@ import sys
 import time
 
 from locks import Taken, alone
+from processes import born as _born
 
 START_S = 20
 STOP_S = 5
@@ -149,16 +150,6 @@ def _wait_until_ready(process, port):
         except OSError:
             time.sleep(0.05)
     raise BrainError(f"the brain did not answer within {START_S} s; see logs/brain.log")
-
-
-def _born(pid):
-    """When the process started (kernel ticks), so that a reused pid is not taken for it.
-    `None` when it is gone."""
-    try:
-        fields = Path(f"/proc/{pid}/stat").read_text().rpartition(")")[2].split()
-    except (FileNotFoundError, ProcessLookupError):
-        return None
-    return None if fields[0] == "Z" else int(fields[19])
 
 
 def _stop(pid, born):

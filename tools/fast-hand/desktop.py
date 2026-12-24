@@ -35,13 +35,14 @@ CALL_MS = 500            # a program that does not answer this fast is passed ov
 class Desktop:
     """`eye`, `hand`, `namer` and `search` for one run; a context manager."""
 
-    def __init__(self, reader):
+    def __init__(self, reader, sign=None):
+        """`sign`: a `sign.Sign`, for the run's guard."""
         self._reader = reader
         self._op = core.Operator()
         self._windows = Windows(self._op.bus)
         self.eye = ScreenEye(self._op, self._windows)
         self._clipboard = Clipboard(self._op)
-        self.hand = Hand(self._op, self._clipboard, self.eye.screen)
+        self.hand = Hand(self._op, self._clipboard, self.eye.screen, sign=sign)
 
     def namer(self, x, y):
         return Named(self._windows.name_at(x, y), written_at(self._reader, self.eye.look().picture, x, y))

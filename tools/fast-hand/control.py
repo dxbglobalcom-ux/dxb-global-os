@@ -15,10 +15,10 @@ def serve_control(fast_hand, path):
     return _Door(fast_hand, Path(path))
 
 
-def call_control(path, verb, **request):
-    """What the running run says, or `None` when there is none."""
+def call_control(path, verb, patience=PATIENCE_S, **request):
+    """What the running run says, or `None` when there is none, or it says nothing for `patience` seconds."""
     with socket.socket(socket.AF_UNIX) as link:
-        link.settimeout(PATIENCE_S)
+        link.settimeout(patience)
         try:
             link.connect(os.fspath(path))
             link.sendall(json.dumps({"verb": verb, **request}).encode() + b"\n")

@@ -140,6 +140,10 @@ class Wire:
             if self._run.question is not None:
                 self._heard = time.monotonic()
             left = self._heard + self._run.settings.silence_s - time.monotonic()
+            if self._hand is not None:
+                # Later than our own end of the run: past it only a run that stands still holds anything.
+                settings = self._run.settings
+                self._hand.may_hold_until(self._heard + settings.silence_s + settings.answer_within_s)
             if left <= 0:
                 self._run.fail("silence", f"no word from the brain for {self._run.settings.silence_s:g} s")
             await self._run.nap(min(max(left, 0.01), 1))

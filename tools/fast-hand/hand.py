@@ -8,7 +8,8 @@ from contextlib import suppress
 import re
 import time
 
-from lines import KEYSYMS
+from lines import KEYSYMS, MODIFIERS
+from sign import Sign
 
 BUTTONS = {name: f"mouse_{name}" for name in ("left", "right", "middle")}
 TYPED_AT_MOST = 100     # letters of one piece; longer pieces are pasted
@@ -16,6 +17,12 @@ TYPED_IN_ALL = 400      # a longer text is pasted piece by piece: the brain wait
 NOTCH = 120             # what the brain scrolls by for one notch of the wheel
 MOST_NOTCHES = 100
 DRAG_STEPS = 25
+
+# Seconds until what a line puts down must be up again; past them the run's guard ends the run.
+# The desktop begins to repeat a key after 0.5 s. A letter is down for 0.02 s; ctrl may wait
+# 2 s for a young picture before its `v`, and a drag takes less than one.
+REPEATING_S = 1     # a key that would be typed again and again
+RESTING_S = 5       # a modifier or a button: down, it does nothing by itself
 
 # Seconds, as `core.Operator` waits them on this desktop.
 HOVER_S = 0.03
@@ -46,12 +53,14 @@ def seconds(step):
 
 
 class Hand:
-    def __init__(self, op, clipboard, screen, sleep=time.sleep):
+    def __init__(self, op, clipboard, screen, sleep=time.sleep, sign=None):
+        """`sign`: a `Sign` the run's guard reads; it is told of everything that goes down or comes up."""
         self.clipboard = clipboard
         self.pointer = None     # the last screen pixel the pointer was moved to
         self._op = op
         self._screen = screen
         self._sleep = sleep
+        self._sign = sign or Sign()
         self._down = {}         # name -> the pointer's place when it went down, oldest first
         self.first_input = None     # time.monotonic() of the present step's first input
 
@@ -125,6 +134,11 @@ class Hand:
         """Close the session: the compositor then lets go of all that was down in it."""
         self._op.stop()
         self._down.clear()
+        self._sign.all_up()
+
+    def may_hold_until(self, moment):
+        """What a `hold` line put down may stay down until then: the brain was heard just now."""
+        self._sign.holds_until(moment)
 
     def _input(self):
         """A press goes out now."""
@@ -139,14 +153,16 @@ class Hand:
         self._op.move(*point)
         self.pointer = point
 
-    def _button_down(self, button):
+    def _button_down(self, button, within):
         self._input()
         self._down[BUTTONS[button]] = self.pointer
+        self._sign.down(BUTTONS[button], within)
         self._op.button(button, True)
 
     def _button_up(self, name):
         self._op.button(name.removeprefix("mouse_"), False)
         del self._down[name]
+        self._sign.up(name)
 
     def _click(self, button, count, go_on):
         self._sleep(HOVER_S)
@@ -155,7 +171,7 @@ class Hand:
                 self._sleep(BETWEEN_CLICKS_S)
             if not go_on():
                 return False
-            self._button_down(button)
+            self._button_down(button, RESTING_S)
             self._sleep(CLICK_S)
             self._button_up(BUTTONS[button])
         return True
@@ -165,7 +181,7 @@ class Hand:
         self._sleep(DRAG_REST_S)
         if not go_on():
             return False
-        self._button_down("left")
+        self._button_down("left", RESTING_S)
         self._sleep(DRAG_REST_S)
         for n in range(1, DRAG_STEPS + 1):
             if not go_on():
@@ -188,14 +204,16 @@ class Hand:
         return True
 
     # --- keys ---------------------------------------------------------------
-    def _key_down(self, name):
+    def _key_down(self, name, within):
         self._input()
         self._down[name] = None
+        self._sign.down(name, within)
         self._op._ks(KEYSYMS[name], True)
 
     def _key_up(self, name):
         self._op._ks(KEYSYMS[name], False)
         del self._down[name]
+        self._sign.up(name)
 
     def _press(self, keys, go_on):
         pressed = []
@@ -205,7 +223,7 @@ class Hand:
                     if not go_on():
                         return False
                     pressed.append(name)
-                    self._key_down(name)
+                    self._key_down(name, RESTING_S if name in MODIFIERS else REPEATING_S)
                     self._sleep(KEY_S)
             return True
         finally:
@@ -220,7 +238,7 @@ class Hand:
         if step.button is None:
             if not go_on():
                 return False
-            self._key_down(name)
+            self._key_down(name, within=None)
             return True
         if self.pointer is None:
             raise ValueError("no place for the button: the pointer was not moved yet")
@@ -230,7 +248,7 @@ class Hand:
         self._sleep(HOVER_S)
         if not go_on():
             return False
-        self._button_down(step.button)
+        self._button_down(step.button, within=None)
         return True
 
     def _release(self, step):
@@ -271,16 +289,20 @@ class Hand:
 
     def _letter(self, keysym):
         """One typed letter. Not kept in `held`: it is down for an instant."""
+        name = _NAMES.get(keysym, chr(keysym))
         self._input()
+        self._sign.down(name, REPEATING_S)
         try:
             self._op._ks(keysym, True)
             self._sleep(LETTER_S)
         finally:
             self._op._ks(keysym, False)
+        self._sign.up(name)
         self._sleep(LETTER_S)
 
 
 _AS_KEYS = {"\n": "return", "\t": "tab"}
+_NAMES = {keysym: name for name, keysym in KEYSYMS.items()}
 
 
 def _pieces(text):

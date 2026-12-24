@@ -45,13 +45,13 @@ def summary(path):
 
 
 def _times(rows):
-    request = next(row for row in rows if row["ev"] == "request")
+    request = next((row for row in rows if row["ev"] == "request"), {})     # none: it froze at its start
     done_step = "acknowledged" if request.get("dry_run") else "carried"
     clock = "m" if all("m" in row for row in rows) else "t"
     called = request.get("called")
 
     def seconds_to(wanted):
-        return next((round(row[clock] - request[clock], 3) for row in rows if wanted(row)), None)
+        return next((round(row[clock] - request[clock], 3) for row in rows if request and wanted(row)), None)
 
     lines = [row["batch"] for row in rows if row["ev"] == "line"]
     return {
