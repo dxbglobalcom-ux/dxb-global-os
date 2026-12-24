@@ -1,0 +1,49 @@
+// What every module of the tool uses: refusals, files, rounding.
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
+
+/** A step the tool will not take: exit 1. `findings` is what `marks` still prints when it fails. */
+export class Refusal extends Error {
+  constructor(code, detail, findings = "") {
+    super(`${code}: ${detail}`);
+    this.findings = findings;
+  }
+}
+
+export const sha256 = (data) => createHash("sha256").update(data).digest("hex");
+export const readText = (file) => readFileSync(file, "utf8");
+export const readJson = (file) => JSON.parse(readText(file));
+export function writeText(file, text) {
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, text);
+}
+export const writeJson = (file, value) => writeText(file, jsonText(value));
+export const jsonText = (value) => JSON.stringify(value, null, 2) + "\n";
+
+/** Half away from zero on the decimal digits: 7.725 is 7.73, whatever its binary form. */
+export function roundTo(number, places) {
+  const digits = Math.round(Math.abs(number) * 1e6) / 1e6;
+  return (Math.sign(number) * Number(`${Math.round(Number(`${digits}e${places}`))}e-${places}`)) || 0;
+}
+export const round6 = (number) => roundTo(number, 6);
+export const fixed = (number, places) => roundTo(number, places).toFixed(places);
+
+export const sum = (numbers) => numbers.reduce((total, n) => total + n, 0);
+export const mean = (numbers) => sum(numbers) / numbers.length;
+export function median(numbers) {
+  const sorted = [...numbers].sort((a, b) => a - b);
+  const half = sorted.length / 2;
+  return mean(sorted.slice(Math.ceil(half) - 1, Math.floor(half) + 1));
+}
+
+/** Lines as a file or the screen gets them, each closed by a newline. */
+export const textOf = (lines) => lines.map((line) => `${line}\n`).join("");
+export const collapse = (text) => text.replace(/\s+/g, " ").trim();
+export const count = (text, part) => text.split(part).length - 1;
+
+/** The day of a moment where the machine stands, `YYYY-MM-DD`. */
+export function localDay(date) {
+  const two = (n) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;
+}
