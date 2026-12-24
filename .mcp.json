@@ -16,6 +16,15 @@
         "chromium"
       ],
       "env": {}
+    },
+    "rime": {
+      "type": "http",
+      "url": "https://mcp.rime.ai",
+      "headersHelper": "bash tools/scripts/mcp/rime-headers.sh"
+    },
+    "elevenlabs": {
+      "type": "http",
+      "url": "https://api.elevenlabs.io/v1/mcp"
     }
   }
 }
