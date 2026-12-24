@@ -1948,7 +1948,7 @@ what was done with it is `stage-1/adapt-1c/WEIGHED.md` §2, and the text here is
   §2 N.13 assigns the four gaps. §6 and `stage-1/BUILD.md` §6, piece 31, place the two software cases beside
   the site. No existing piece is rebuilt and no commercial service is opened by this change.
 
-- ad. **[1o] Office expertise and visual production** (2026-12-25, CEO thread
+- ad. **[1o] Office expertise and visual production** <!-- CEO-OK: visual-production-and-office-expertise-2026-12-25 --> (2026-12-25, CEO thread
   `01a2a853-7973-7ef2-92e2-084d9712a610`). §4.1 integrates the six capabilities and the office map into
   the existing stages. The proposed office boundaries and line assignments remain subject to the trials.
 

@@ -80,7 +80,7 @@ Board row **B03-bis**.
 
 ## Who draws: two makers, and he sees both <!-- CEO-OK: designs-drawn-by-opus-and-astra-side-by-side-2026-12-21 -->
 
-**25 December 2026, CEO instruction, thread 01a2a853-7973-7ef2-92e2-084d9712a610.**
+**25 December 2026, CEO instruction, thread 01a2a853-7973-7ef2-92e2-084d9712a610.** <!-- CEO-OK: visual-production-and-office-expertise-2026-12-25 -->
 For construction and the operating holding, use the roster's `designer` for the primary visual design
 and `second-designer` for the independent alternative, including 3D and animation. Both run at the
 roster's level (High today). Whichever drawing he chooses, the piece's `maker` in construction or
