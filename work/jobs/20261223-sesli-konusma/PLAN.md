@@ -28,6 +28,19 @@ saw). R = verified in code or a captured trace; S = a source says it; U = unveri
   model (S).
 - No ready full-duplex model joins Turkish, an outside brain and one 16 GB card (S, reader C).
 
+## His ear on the second set (2026-12-24, evening)
+
+The set: the Live 3 recording as the measure, and Drama 3 from its open weights on our card, one man, in talk, in
+Turkish, English, German and Arabic. His words, none of them an acceptance:
+- the Live 3 woman "çok aşırı doğal", "normal bir insanmış gibi";
+- our Turkish answer "biraz daha doğal geldi, iyi, fena değil"; the German one's way of answering "iyiydi, fena
+  değil"; the Arabic "çok güzel olmuş"; the English "filmde iki kişinin konuşması gibi", like an AI dubbing a film;
+- the stand-in callers who speak first "resmen robot", in every file — "yapay zekâ kokuyor", "plastik yüz";
+- "daha iyisi oluyorsa daha iyisi olması daha güzel."
+The Arabic that comes first he left to us ("adını sen söyle", the lead's reading): Modern Standard. A third round on
+our own engines follows: precision, the English manner, more free-talking reference voices, a natural caller
+(`bench/listening2/results/round3/`).
+
 ## What is built
 
 The holding's own conversation line, with the holding's model as the brain. Its languages, his order of
