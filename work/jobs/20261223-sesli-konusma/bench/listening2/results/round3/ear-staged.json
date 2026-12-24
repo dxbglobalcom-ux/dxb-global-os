@@ -1,0 +1,936 @@
+[
+ {
+  "candidate": "known/man-59",
+  "heard": true,
+  "staged": [],
+  "simply_talks": true,
+  "session": "c1890bb9fc"
+ },
+ {
+  "candidate": "known/man-59",
+  "heard": true,
+  "staged": [],
+  "simply_talks": true,
+  "session": "93f2718d37"
+ },
+ {
+  "candidate": "known/man-59",
+  "heard": true,
+  "staged": [],
+  "simply_talks": true,
+  "session": "6d6ae5272f"
+ },
+ {
+  "candidate": "known/man-49",
+  "heard": true,
+  "staged": [],
+  "simply_talks": true,
+  "session": "8d0bde1259"
+ },
+ {
+  "candidate": "known/man-49",
+  "heard": true,
+  "staged": [],
+  "simply_talks": true,
+  "session": "c3b16c1531"
+ },
+ {
+  "candidate": "known/man-49",
+  "heard": true,
+  "staged": [],
+  "simply_talks": true,
+  "session": "dd6b1a63ce"
+ },
+ {
+  "candidate": "known/man-59b",
+  "heard": true,
+  "staged": [],
+  "simply_talks": true,
+  "session": "205154b6aa"
+ },
+ {
+  "candidate": "known/man-59b",
+  "heard": true,
+  "staged": [],
+  "simply_talks": true,
+  "session": "076248a08e"
+ },
+ {
+  "candidate": "known/man-59b",
+  "heard": true,
+  "staged": [],
+  "simply_talks": true,
+  "session": "6b649dd8a0"
+ },
+ {
+  "candidate": "known/woman-live3",
+  "heard": true,
+  "staged": [],
+  "simply_talks": true,
+  "session": "311d033bf0"
+ },
+ {
+  "candidate": "known/woman-live3",
+  "heard": true,
+  "staged": [
+   "That's a cheeseburger meal with a large cola and six-piece nuggets: an unusually even, singsong readback, with a pronounced lift on nuggets.",
+   "We've got a cheeseburger for three forty-nine: the price comes out in a polished, rehearsed cadence."
+  ],
+  "simply_talks": false,
+  "session": "7b7e99a095"
+ },
+ {
+  "candidate": "known/woman-live3",
+  "heard": true,
+  "staged": [],
+  "simply_talks": true,
+  "session": "a7f4db0743"
+ },
+ {
+  "candidate": "en/he-heard",
+  "heard": true,
+  "staged": [
+   "Hmm, let me check: the thoughtful hum and audible intake of breath feel deliberately placed.",
+   "Okay, so they're fine with the price: a polished, measured delivery with a pronounced stress on 'fine'.",
+   "What they're not happy about is, um, the launch date: the contrast is very deliberately stressed and the hesitation feels inserted for effect.",
+   "They've already printed the flyers: the little two-beat laugh and sharp breath afterwards sound performed.",
+   "Yeah, with the date on them: the pause and dry emphasis sound like a rehearsed punchline.",
+   "The ninth of March or nothing: a dramatic pause before 'or nothing' and a very decisive downward inflection.",
+   "Right, I'll write it up. You can have a look before it goes out: the delivery becomes unusually smooth and evenly paced, with a glossy dubbed quality."
+  ],
+  "simply_talks": false,
+  "session": "93cbd4cbea"
+ },
+ {
+  "candidate": "en/he-heard",
+  "heard": true,
+  "staged": [
+   "Hmm, let me check: the thoughtful hum and audible inhale feel deliberately placed.",
+   "Okay, so they're fine with the price: a polished, measured delivery with a drawn-out stress on 'price'.",
+   "What they're not happy about is, um, the launch date: the hesitation feels inserted for effect, followed by a very neatly stressed reveal.",
+   "They've already printed the flyers: the little laugh and sharp intake of breath afterwards sound performed.",
+   "Yeah, with the date on them: the pause and emphasis give it a scripted punchline quality.",
+   "So it's the ninth of March or nothing: a particularly deliberate, dramatic closing cadence.",
+   "Right. I'll write it up: the isolated 'Right' and conspicuous breath make the transition sound rehearsed."
+  ],
+  "simply_talks": false,
+  "session": "00cd145338"
+ },
+ {
+  "candidate": "en/he-heard",
+  "heard": true,
+  "staged": [
+   "Hmm, let me check: the thoughtful hum and audible inhale feel deliberately placed.",
+   "Okay, so they're fine with the price: a polished, measured delivery with a conspicuous breath at the end.",
+   "What they're not happy about is, um, the launch date: the hesitation sounds inserted for effect, with very deliberate emphasis on the reveal.",
+   "They've already printed the flyers: the little laugh and sharp intake of breath afterward sound performed.",
+   "Yeah, with the date on them: the pause and dry emphasis sound like a scripted punchline.",
+   "So it's the ninth of March or nothing: unusually neat dramatic emphasis and a decisive downward finish.",
+   "Right, I'll write it up: the isolated acknowledgment and breath sound rehearsed.",
+   "You can have a look before it goes out: smooth, evenly paced voice-over delivery."
+  ],
+  "simply_talks": false,
+  "session": "329a59282f"
+ },
+ {
+  "candidate": "tr/he-heard",
+  "heard": true,
+  "staged": [
+   "İlk gülüş: İki kısa heceyle başlayıp birden kesiliyor. Araya konmuş bir tepki gibi.",
+   "Hımm, bi bakayım: Hımm fazla belirgin. Düşündüğünü oynuyor gibi.",
+   "Evet, dün akşam yazmış: Evetten önceki nefes ve ardından gelen tane tane söyleyiş dublaj hissi veriyor.",
+   "Fiyatı değil de, şey, teslim tarihini soruyor: Şey iki durak arasına fazla düzgün oturuyor. Tereddüt hazırlanmış gibi.",
+   "Ayın on beşine yetişir mi diye: Baştaki nefes ve cümlenin sonuna doğru sesini indirişi metin okur gibi.",
+   "Valla sıkışık, ama yetişir: İki kelime grubunun vurgusu fazla hesaplı. Ardından gelen gülüş ve derin nefes de oynanmış gibi.",
+   "Yalnız tasarım bu hafta bitmeli: Birden ciddi bir tona geçip cümleyi reklam seslendirmesi gibi bitiriyor.",
+   "Peki, yazayım. Önce size göstereyim: Her parçayı ayrı ayrı, aynı pürüzsüz sesle ve belirgin duraklarla söylüyor."
+  ],
+  "simply_talks": false,
+  "session": "abe3e54f2b"
+ },
+ {
+  "candidate": "tr/he-heard",
+  "heard": true,
+  "staged": [
+   "İlk gülüş: İki kısa heceyle başlayıp bitiyor, araya yerleştirilmiş gibi.",
+   "Hımm, bi bakayım: Düşünme sesi fazla belirgin, ardından repliğe geçiyor.",
+   "Evet, dün akşam yazmış: Evet'i ayrı bir vurguyla söylüyor, devamında dublaj tonuna giriyor.",
+   "Fiyatı değil de, şey, teslim tarihini soruyor: Şey'in iki yanındaki duraklama ve duyulur nefes, tereddüdü oynuyormuş hissi veriyor.",
+   "Ayın on beşine yetişir mi diye: Kelimeleri fazla düzgün ve ölçülü sıralıyor.",
+   "Valla sıkışık, ama yetişir: İki parçanın vurgusu fazla hesaplı geliyor.",
+   "Yetişir'den sonraki gülüş: Kısa gülüş ve ardından gelen derin nefes fazla gösterişli.",
+   "Yalnız tasarım bu hafta bitmeli: Birden ciddi bir tona geçip cümleyi ders verir gibi okuyor.",
+   "Peki, yazayım. Önce size göstereyim: Her parçayı ayrı ayrı, aynı cilalı sesle tamamlıyor."
+  ],
+  "simply_talks": false,
+  "session": "de21fe0352"
+ },
+ {
+  "candidate": "tr/he-heard",
+  "heard": true,
+  "staged": [
+   "Müşteri vardı sözünün ardından gelen gülüş: İki kısa heceyle hazır bir tepki gibi duyuluyor.",
+   "Hımm, bi bakayım: Düşündüğünü belli etmek için hımm sesini özellikle uzatıyor gibi.",
+   "Evet, dün akşam yazmış: Öncesindeki belirgin nefes ve evet kelimesinin tek başına vurgulanması dublaj hissi veriyor.",
+   "Fiyatı değil de, şey, teslim tarihini soruyor: Şey kelimesinin iki yanındaki bekleyiş ve ardından gelen nefes fazla düzenli. Tereddüt oynanmış gibi.",
+   "Ayın on beşine yetişir mi diye: Kelimeleri fazla tane tane söylüyor, cümlenin sonunu okur gibi indiriyor.",
+   "Valla sıkışık, ama yetişir: İki parçanın vurgusu fazla hesaplı duyuluyor.",
+   "Ama yetişir sonrasındaki gülüş ve nefes: Gülüş birden başlayıp bitiyor, ardından derin bir nefes geliyor. Ayrı ayrı oynanmış gibi.",
+   "Yalnız tasarım bu hafta bitmeli: Gülüşten hemen sonra ciddi bir sesle bu hafta bitmeli kısmını replik gibi vurguluyor.",
+   "Peki, yazayım. Önce size göstereyim: Peki ile yazayım arasındaki uzun boşluk ve son cümlenin pürüzsüz kapanışı seslendirme hissi veriyor."
+  ],
+  "simply_talks": false,
+  "session": "751557884f"
+ },
+ {
+  "candidate": "de/he-heard",
+  "heard": true,
+  "staged": [
+   "Naja … schön wird's nicht: the little breathy chuckle sounds deliberately inserted, with a conspicuous pause before the line.",
+   "Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin: unusually polished delivery, with neatly placed stresses and a rehearsed-sounding reassuring finish."
+  ],
+  "simply_talks": false,
+  "session": "7e90e06b85"
+ },
+ {
+  "candidate": "de/he-heard",
+  "heard": true,
+  "staged": [
+   "Naja … schön wird’s nicht: the little breathy chuckle sounds deliberately placed, with a conspicuous intake of breath before the punchline.",
+   "Ich schreib’s zusammen und zeig’s Ihnen, bevor es rausgeht: the voice takes on a polished, evenly paced announcer quality, with a very neat closing cadence."
+  ],
+  "simply_talks": false,
+  "session": "632fc7f85e"
+ },
+ {
+  "candidate": "de/he-heard",
+  "heard": true,
+  "staged": [
+   "Mhm: sehr sauber gesetzter, fast gesungener Bestätigungston",
+   "Hm, Moment, ich schau mal: das nachdenkliche Brummen und die anschließende Pause wirken einstudiert",
+   "Die wollen nur, ähm, zwei Wochen früher fertig sein: das Ähm steht auffällig für sich, wie eine vorgespielte Wortsuche",
+   "Na ja … schön wird’s nicht: das kleine Lachen mit dem hörbaren Einatmen danach klingt wie eine gespielte Reaktion",
+   "Aber wenn die Texte bis Mittwoch da sind, dann kriegen wir das hin: auffällig gleichmäßiger, vorgetragener Satzbogen mit einer sehr deutlichen Atempause",
+   "Ich schreib’s kurz zusammen und zeig’s Ihnen, bevor es rausgeht: sehr glatt und gleichmäßig gesprochen, mit einer ausgesprochen sauberen Schlussmelodie"
+  ],
+  "simply_talks": false,
+  "session": "3971e21303"
+ },
+ {
+  "candidate": "ar/he-heard",
+  "heard": true,
+  "staged": [
+   "آها: sounds unusually deep and polished, almost like a separate voice.",
+   "ممم... لحظة... نعم: the drawn-out hum, audible breath and neatly separated words sound like an acted hesitation.",
+   "كتبوا لنا صباح اليوم، السعر مناسب لهم: very measured delivery with conspicuous breaths between complete phrases.",
+   "لكن... يعني... يسألون عن موعد التسليم: the pauses around يعني sound deliberately placed to demonstrate hesitation.",
+   "والله، الوقت ضيق: the drawn-out opening and emphatic ending sound theatrical.",
+   "ضيق... لكن نستطيع: the little chuckle followed by a pronounced intake of breath sounds inserted on cue.",
+   "فقط نحتاج الصور منهم قبل يوم الخميس: switches back into a smooth, carefully enunciated recital.",
+   "طيب... أكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها: the isolated acknowledgment and polished, evenly paced closing sentence sound dubbed."
+  ],
+  "simply_talks": false,
+  "session": "e2a4944aba"
+ },
+ {
+  "candidate": "ar/he-heard",
+  "heard": true,
+  "staged": [
+   "آها: رد قصير بنبرة مصقولة ومقفلة فجأة.",
+   "ممم، لحظة، نعم: التردد ممدود والوقفات بين الكلمات تبدو مرتبة مسبقاً.",
+   "كتبوا لنا صباح اليوم، السعر مناسب لهم: إلقاء منتظم مع شهيق واضح يفصل الجمل كأنه يقرأ نصاً.",
+   "لكن، يعني، يسألون عن موعد التسليم: التوقف حول «يعني» مبالغ فيه وكأنه يمثل التفكير.",
+   "والله، الوقت ضيق: مدّ «والله» والتشديد على «ضيق» فيهما نبرة تمثيلية.",
+   "بعد «الوقت ضيق»: الضحكة القصيرة ثم الشهيق يبدوان مفتعلين.",
+   "لكن نستطيع: انتقال مفاجئ من الضحكة إلى نبرة تقريرية جادة.",
+   "فقط نحتاج الصور منهم قبل يوم الخميس: تقسيم الجملة والتشديد على الموعد يشبهان الدبلجة.",
+   "طيب، أكتب الرسالة الآن وأعرضها عليك قبل أن نرسلها: «طيب» منفصلة ثم بقية الكلام بإيقاع قراءة واضح ونبرة مصقولة."
+  ],
+  "simply_talks": false,
+  "session": "4f2270dbfa"
+ },
+ {
+  "candidate": "ar/he-heard",
+  "heard": true,
+  "staged": [
+   "آها: a very rounded, isolated acknowledgment with a conspicuously clean falling pitch.",
+   "ممم، لحظة، نعم: the prolonged hum, audible breath and separately placed words sound like a performed moment of thinking.",
+   "كتبوا لنا صباح اليوم، السعر مناسب لهم: neatly measured delivery with a pronounced breath between two equally finished phrases.",
+   "لكن، يعني، يسألون عن موعد التسليم: the hesitation is laid out in distinct beats, with an audible intake of breath before the sentence resumes.",
+   "والله، الوقت ضيق: the drawn-out opening and emphatic downward delivery sound theatrical.",
+   "ضيق، لكن نستطيع: the little two-part chuckle followed by a conspicuous inhalation sounds inserted for effect.",
+   "فقط نحتاج الصور منهم قبل يوم الخميس: unusually polished, evenly articulated delivery with a deliberate closing cadence.",
+   "طيب، أكتب الرسالة الآن، وأعرضها عليك قبل أن نرسلها: a detached acknowledgment followed by a carefully paced, almost narrated closing line."
+  ],
+  "simply_talks": false,
+  "session": "86f16d0b94"
+ },
+ {
+  "candidate": "en/drama-3-q4+written@nerd",
+  "heard": true,
+  "staged": [
+   "Mm-hmm: very rounded, with a conspicuously neat upward inflection.",
+   "Hmm, let me check: the thoughtful hum and the little breath sound deliberately placed.",
+   "Okay, so they're fine with the price: a polished, measured delivery, with a very distinct intake of breath before and after.",
+   "What they're NOT happy about is, um, the launch date: the contrast is heavily marked, and the hesitation sounds inserted for effect.",
+   "Well, they've already printed the flyers: the little laugh immediately afterward sounds performed, followed by a conspicuous breath.",
+   "Yeah, with the date on them: delivered like the punchline to the preceding laugh.",
+   "So it's the ninth of March or nothing: very deliberate emphasis and a dramatic downward finish on 'nothing'.",
+   "Right. I'll write it up: the isolated 'Right' and audible intake of breath sound cued."
+  ],
+  "simply_talks": false,
+  "session": "198ee3e9fb"
+ },
+ {
+  "candidate": "en/drama-3-q4+written@nerd",
+  "heard": true,
+  "staged": [
+   "Hmm. Let me check: the thoughtful hum and the pause sound deliberately placed.",
+   "Okay, so they're fine with the price: a polished, measured delivery with a conspicuous breath at the end.",
+   "What they're NOT happy about is, um, the launch date: the contrast is heavily stressed and the hesitation sounds rehearsed.",
+   "They've already printed the flyers: the little laugh afterwards sounds performed, followed by a very distinct intake of breath.",
+   "Yeah, with the date on them: delivered like the punchline to the preceding laugh.",
+   "So it's the ninth of March or nothing: the emphatic falling cadence sounds like a scripted conclusion."
+  ],
+  "simply_talks": false,
+  "session": "912402406c"
+ },
+ {
+  "candidate": "en/drama-3-q4+written@nerd",
+  "heard": true,
+  "staged": [
+   "Hmm, let me check: the thoughtful hum and little breath sound deliberately placed.",
+   "Okay, so they're fine with the price: a conspicuously clean intake of breath and measured delivery.",
+   "What they're NOT happy about is, um, the launch date: the emphatic NOT and drawn-out hesitation sound rehearsed.",
+   "Well, they've already printed the flyers: the little laugh immediately afterward sounds performed.",
+   "Yeah, with the date on them: the breath and knowing emphasis make it sound like a scripted punchline.",
+   "So it's the ninth of March or nothing: unusually deliberate dramatic emphasis on the date and nothing.",
+   "Right. I'll write it up: the isolated Right and audible breath sound cued."
+  ],
+  "simply_talks": false,
+  "session": "0b0d94a785"
+ },
+ {
+  "candidate": "tr/drama-3-q4@nerd",
+  "heard": true,
+  "staged": [
+   "İlk gülüş: İki kısa heceyle gülüp ardından belirgin bir nefes alıyor. Gülüş biraz oynanmış gibi.",
+   "Hımm, bir bakayım: Düşündüğünü belli etmek için özellikle duraklıyor gibi.",
+   "Evet, dün akşam yazmış: Evetten sonra aldığı derin nefes ve cümleye yeniden girişinde dublaj havası var.",
+   "Fiyatı değil de... şey... teslim tarihini soruyor: Şeyin iki yanındaki bekleyiş ve ardından gelen nefes fazla düzenli. Tereddüdü canlandırıyor gibi.",
+   "Valla sıkışık, ama yetişir: İki parçaya da ayrı ayrı vurgu veriyor. Replik okur gibi.",
+   "Ama yetişir sonrasındaki gülüş: Baştakiyle çok benzer bir gülüş ve hemen arkasından yine belirgin bir nefes geliyor.",
+   "Yalnız tasarım bu hafta bitmeli: Gülüşten birden ciddi, tok bir anlatım tonuna geçiyor. Her kelimeyi özenle basıyor."
+  ],
+  "simply_talks": false,
+  "session": "5ab5224c22"
+ },
+ {
+  "candidate": "tr/drama-3-q4@nerd",
+  "heard": true,
+  "staged": [
+   "Müşteri vardı sözünün ardından: İki hecelik gülüş ve arkasından gelen belirgin nefes biraz oynanmış gibi.",
+   "Hım, bir bakayım: Düşündüğünü belli etmek için özellikle duraklıyor gibi.",
+   "Evet, dün akşam yazmış: Evet'ten sonraki uzun nefes cümlenin akışını kesiyor.",
+   "Fiyatı değil de... şey... teslim tarihini soruyor: Şey iki durak arasına fazla özenle yerleştirilmiş gibi.",
+   "Valla sıkışık ama yetişir: Sıkışık ve yetişir kelimelerine ayrı ayrı fazla vurgu yapıyor.",
+   "Ama yetişir sözünün ardından: Gülüş ve hemen ardından nefes alış ilk gülüşle çok benzer, tekrarlanmış bir efekt gibi.",
+   "Yalnız tasarım bu hafta bitmeli: Birden ciddi bir tona geçip cümleyi ders verir gibi okuyor.",
+   "Peki, öyle yazayım. Önce size göstereyim: Kısa parçaların her birini ayrı bir replik gibi bitiriyor."
+  ],
+  "simply_talks": false,
+  "session": "e11bcd47e5"
+ },
+ {
+  "candidate": "tr/drama-3-q4@nerd",
+  "heard": true,
+  "staged": [
+   "İlk gülüş: İki kısa heceyle gülüp belirgin bir nefes alıyor. Gülüş biraz oynanmış gibi.",
+   "Hımm, bir bakayım: Düşünme sesiyle cümle arasındaki geçiş fazla ölçülü.",
+   "Evet, dün akşam yazmış: Evet ayrı bir replik gibi duruyor. Ardından gelen nefes çok belirgin.",
+   "Fiyatı değil de... şey... teslim tarihini soruyor: Duraklamalar ve şey kelimesinin vurgusu, tereddüdü özellikle gösteriyormuş hissi veriyor.",
+   "Ayın on beşine yetişir mi diye: Kelimeleri fazla düzgün ve tek tek seslendiriyor. Dublaj havası var.",
+   "Valla sıkışık, ama yetişir: Sıkışık ve yetişir üzerindeki karşılıklı vurgu fazla teatral.",
+   "Ama yetişir sonrasındaki gülüş: İlk gülüşe çok benziyor. Peşinden yine aynı belirgin nefes geliyor.",
+   "Yalnız tasarım bu hafta bitmeli: Gülüşten ciddi sese geçiş çok keskin. Cümleyi ders verir gibi okuyor.",
+   "Peki, yazayım. Önce size göstereyim: Üç parçayı ayrı ayrı, fazla temiz ve ölçülü söylüyor."
+  ],
+  "simply_talks": false,
+  "session": "3902bc712f"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written@m60",
+  "heard": true,
+  "staged": [],
+  "simply_talks": true,
+  "session": "7f95da572d"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written@m60",
+  "heard": true,
+  "staged": [
+   "Um ... yeah, I think so?: the hesitation hangs a little too neatly before the questioning rise.",
+   "Let me just look: the voice drops into a conspicuous mutter, followed by a very audible breath.",
+   "Yeah, so the price is okay: a sudden reset into a smoother, more projected voice.",
+   "Which is fine. I mean, we're nearly done anyway: the pauses and changes of emphasis sound a little rehearsed.",
+   "Yeah, sure. I'll write something up, and I'll send it to you first: the delivery becomes unusually even and polished, with a tidy closing cadence."
+  ],
+  "simply_talks": false,
+  "session": "4a36decdd7"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written@m60",
+  "heard": true,
+  "staged": [
+   "Um ... yeah, I think so?: the hesitation hangs there a little too neatly, followed by a conspicuous questioning lift.",
+   "Yeah, so the price is okay, they just want to move the date a bit: the delivery settles into a smooth, evenly paced read.",
+   "Which is fine, I mean, we're nearly done anyway: the little pauses around 'I mean' sound deliberately placed."
+  ],
+  "simply_talks": false,
+  "session": "47174c9225"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written+loose@m60",
+  "heard": true,
+  "staged": [],
+  "simply_talks": true,
+  "session": "92f5c25db9"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written+loose@m60",
+  "heard": true,
+  "staged": [],
+  "simply_talks": true,
+  "session": "ec113d3541"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written+loose@m60",
+  "heard": true,
+  "staged": [],
+  "simply_talks": true,
+  "session": "97bd2b860e"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written@m59",
+  "heard": true,
+  "staged": [
+   "Um, yeah, I think so: the drawn-out um and the gap before yeah sound like a deliberately placed hesitation.",
+   "Let me just look: the pause and conspicuous intake of breath afterward feel like acting out the search.",
+   "Which is fine, I mean, we're nearly done anyway: the little pauses separate the phrases into unusually tidy beats.",
+   "Yeah, sure. I'll write something up: the voice comes back with a sudden layer of hiss, giving it a dubbed-in quality."
+  ],
+  "simply_talks": false,
+  "session": "d51145bbf1"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written@m59",
+  "heard": true,
+  "staged": [
+   "Um, yeah, I think so: the drawn-out um and the neatly spaced pause sound like a performed hesitation.",
+   "Let me just look: the conspicuous breath in the silence afterward sounds placed.",
+   "Yeah, so the price is okay, they just want to move the date a bit: the smooth, evenly stressed delivery sounds rehearsed.",
+   "Which is fine, I mean, we're nearly done anyway: the little pauses around I mean sound scripted.",
+   "I'll write something up and I'll send it to you first: the voice briefly breaks up and loses clarity around send it."
+  ],
+  "simply_talks": false,
+  "session": "4cf5fe3104"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written@m59",
+  "heard": true,
+  "staged": [
+   "Um, yeah, I think so: the drawn-out hesitation and the gap before 'yeah' sound deliberately placed.",
+   "Let me just look: the line is very deliberately separated, with a conspicuous breath before he resumes.",
+   "Yeah, so the price is okay, they just want to move the date a bit: the evenly paced explanation has a slightly recited quality.",
+   "Which is fine, I mean, we're nearly done anyway: the little pauses around 'I mean' sound rehearsed.",
+   "Yeah, sure. I'll write something up and I'll send it to you first: the smooth, measured closing sounds like a dubbed line."
+  ],
+  "simply_talks": false,
+  "session": "9388760a6d"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written@m49",
+  "heard": true,
+  "staged": [],
+  "simply_talks": true,
+  "session": "0998acd5b2"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written@m49",
+  "heard": true,
+  "staged": [],
+  "simply_talks": true,
+  "session": "133b1b3694"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written@m49",
+  "heard": true,
+  "staged": [],
+  "simply_talks": true,
+  "session": "633b7f5e7f"
+ },
+ {
+  "candidate": "en/he-heard-in-a-room",
+  "heard": true,
+  "staged": [
+   "Hmm. Let me check: the hum and the pause sound deliberately placed, followed by a conspicuous breath.",
+   "They're fine with the price, what they're NOT happy about is, um, the launch date: very carefully balanced stresses, with an oddly isolated hesitation before the reveal.",
+   "They've already printed the flyers: the little double chuckle and sharp intake of breath sound performed.",
+   "Yeah, with the date on them: delivered like a rehearsed punchline.",
+   "The ninth of March or nothing: a dramatic beat before 'or nothing' and a very deliberate downward finish.",
+   "Right. I'll write it up: the clipped acknowledgment, audible breath and clean restart sound like separate recorded cues."
+  ],
+  "simply_talks": false,
+  "session": "e6532e585f"
+ },
+ {
+  "candidate": "en/he-heard-in-a-room",
+  "heard": true,
+  "staged": [
+   "Hmm. Let me check: the thinking sound feels deliberately placed, followed by a conspicuous breath.",
+   "Okay, so they're fine with the price: very smooth, measured delivery with a polished narrator quality.",
+   "What they're not happy about is, um, the launch date: the hesitation feels inserted for effect, with an unusually neat pause before the answer.",
+   "They've already printed the flyers: the little laugh and sharp intake of breath afterward sound performed.",
+   "Yeah, with the date on them: the pause and emphasis feel timed like a punchline.",
+   "The ninth of March or nothing: the emphatic closing cadence sounds rehearsed.",
+   "Right. I'll write it up. You can have a look before it goes out: unusually clean, evenly paced closing lines with a voice-over gloss."
+  ],
+  "simply_talks": false,
+  "session": "8ee1b14286"
+ },
+ {
+  "candidate": "en/he-heard-in-a-room",
+  "heard": true,
+  "staged": [
+   "Hmm. Let me check: the low hum feels placed, followed by a conspicuous breath and a neatly timed pause.",
+   "Okay, so they're fine with the price: a polished, measured delivery with very deliberate emphasis on 'fine'.",
+   "What they're not happy about is, um, the launch date: the hesitation sounds inserted for effect, with a carefully stressed reveal.",
+   "They've already printed the flyers: the little two-beat laugh and sharp inhale afterwards sound performed.",
+   "Yeah, with the date on them: the pause and emphasis give it a scripted punchline rhythm.",
+   "The ninth of March or nothing: the dramatic pause before 'or nothing' sounds rehearsed.",
+   "Right. I'll write it up. You can have a look before it goes out: the voice has a smooth, slightly synthetic gloss and a very tidy closing cadence."
+  ],
+  "simply_talks": false,
+  "session": "0c013f6ae6"
+ },
+ {
+  "candidate": "tr/drama-3-q4@m60",
+  "heard": true,
+  "staged": [
+   "İlk hı hı: Gülüş ve ardından gelen nefes fazla belirgin, sanki özellikle eklenmiş.",
+   "Hımm, bir bakayım: Düşünme sesi uzatılmış, ardından cümleye fazla temiz giriyor.",
+   "Fiyatı değil de, şey, teslim tarihini soruyor: Şey'in iki yanındaki duraklar ve nefesler fazla düzenli. Tereddüdü oynuyor gibi.",
+   "Ayın on beşine yetişir mi diye: Kelimeleri tek tek vurguluyor, metin okur gibi.",
+   "Valla sıkışık ama yetişir: Ardından gelen kısa kahkaha ve derin nefes, repliğin parçası gibi duyuluyor.",
+   "Yalnız tasarım bu hafta bitmeli: Birden ciddi bir tona geçiyor. Vurgusu dublajı andırıyor.",
+   "Peki: Sesin tınısı birden değişiyor, kelime fazla parlak ve keskin çıkıyor."
+  ],
+  "simply_talks": false,
+  "session": "55a7322bbc"
+ },
+ {
+  "candidate": "tr/drama-3-q4@m60",
+  "heard": true,
+  "staged": [
+   "Hı hı: Küçük gülüşün ardından gelen nefes fazla belirgin.",
+   "Hımm, bi bakayım: Hımm sesi uzuyor, ardından söz sanki işaret beklemiş gibi başlıyor.",
+   "Evet, dün akşam yazmış: Evet ayrı bir replik gibi vurgulanıyor.",
+   "Fiyatı değil de şey, teslim tarihini soruyor: Şey iki düzenli boşluğun arasına yerleştirilmiş gibi. Tereddüt pek doğal gelmiyor.",
+   "Ayın on beşine yetişir mi diye: Kelimeleri fazla tane tane söylüyor, sesinde dublajı andıran bir pürüzsüzlük var.",
+   "Valla sıkışık ama yetişir: İki kısmın vurgusu fazla hesaplı. Sonundaki gülüş ve nefes de oynanmış gibi.",
+   "Yalnız bu hafta tasarım bitmeli: Birden ciddi bir tona geçip cümleyi okur gibi söylüyor.",
+   "Peki: Sesin rengi birden değişiyor, kelime fazla parlak ve keskin çıkıyor.",
+   "Yazayım, önce size göstereyim: Peki'den sonra uzun bir boşluk var. Son cümle ezberden söylenmiş gibi akıyor."
+  ],
+  "simply_talks": false,
+  "session": "7be2408d4c"
+ },
+ {
+  "candidate": "tr/drama-3-q4@m60",
+  "heard": true,
+  "staged": [
+   "İlk hı hı: Gülümseyerek verilen tepki fazla belirgin, ardından gelen nefes de ayrı bir efekt gibi.",
+   "Hımm, bir bakayım: Düşünme sesi uzatılmış, ardından repliğe geçiyor gibi.",
+   "Fiyatı değil de şey, teslim tarihini soruyor: Şeyin iki yanındaki duraklama ve nefes, tereddüdü özellikle oynuyor hissi veriyor.",
+   "Valla sıkışık ama yetişir: Yetişirden sonraki küçük kahkaha ve derin nefes biraz yapmacık.",
+   "Peki: Ses birden parlıyor, tonlama çizgi film dublajı gibi."
+  ],
+  "simply_talks": false,
+  "session": "31d923b0c9"
+ },
+ {
+  "candidate": "tr/drama-3-q4@m59",
+  "heard": true,
+  "staged": [
+   "Hı hı: Hafif gülerek verdiği karşılık fazla ayarlanmış gibi.",
+   "Hımm, bi bakayım: Düşünme sesiyle cümle arasındaki geçiş biraz oynanmış gibi.",
+   "Fiyatı değil de... şey, teslim tarihini soruyor: Duraklama ve ardından gelen 'şey' özellikle yerleştirilmiş gibi duyuluyor.",
+   "Ayın on beşine yetişir mi diye: Kelimeleri fazla düzgün vurguluyor, dublaj havası var.",
+   "Valla sıkışık, ama yetişir: İki parçanın vurgusu ve aradaki es biraz teatral.",
+   "Yetişir'den sonraki gülüş ve nefes: Kısa gülüşün ardından belirgin biçimde nefes alması oynanmış gibi.",
+   "Yalnız tasarım bu hafta bitmeli: Birden ciddileşip cümleyi ders verir gibi okuyor.",
+   "Peki, yazayım. Önce size göstereyim: Her parçayı ayrı ayrı, fazla temiz bir tonlamayla bitiriyor."
+  ],
+  "simply_talks": false,
+  "session": "a08e0fe42a"
+ },
+ {
+  "candidate": "tr/drama-3-q4@m59",
+  "heard": true,
+  "staged": [
+   "Hı hı: Küçük bir gülüş eklenmiş gibi duyuluyor.",
+   "Hım, bi bakayım: Düşündüğünü belli etmek için mırıldanıyor gibi.",
+   "Fiyatı değil de... şey: Duraklama fazla belirgin. Şey de sanki sırası gelince söyleniyor.",
+   "Valla sıkışık, ama yetişir: İki tarafı da ayrı ayrı vurguluyor. Replik gibi geliyor.",
+   "Yetişir'den sonraki gülüş ve nefes: Gülüş birden başlayıp kesiliyor. Ardından derin bir nefes alıp ciddi sesine dönüyor.",
+   "Yalnız tasarım bu hafta bitmeli: Kelimeleri fazla özenli söylüyor. Dublaj havası var.",
+   "Peki, yazayım: İki kelimenin arasında gereğinden uzun bir boşluk var."
+  ],
+  "simply_talks": false,
+  "session": "6ad275f139"
+ },
+ {
+  "candidate": "tr/drama-3-q4@m59",
+  "heard": true,
+  "staged": [
+   "Hı hı: Fazla belirgin, küçük bir gülüş gibi oynanmış.",
+   "Fiyatı değil de... şey: Duraklama ve ardından gelen şey, tereddüt ettiğini göstermek için konmuş gibi.",
+   "Valla sıkışık ama yetişir: İki parçanın vurgusu fazla düzenli, replik okur gibi.",
+   "Yetişir'den sonraki gülüş ve nefes: Gülüş birden başlayıp bitiyor, ardından gelen nefes de fazla belirgin.",
+   "Yalnız tasarım bu hafta bitmeli: Birden ciddi bir tona geçiyor, kelimeleri tek tek vurguluyor.",
+   "Peki, yazayım. Ona göre cevap vereyim: Aralar fazla düzenli, son cümlede dublaj havası var."
+  ],
+  "simply_talks": false,
+  "session": "9abefc9a57"
+ },
+ {
+  "candidate": "tr/drama-3-q4@m49",
+  "heard": true,
+  "staged": [
+   "İlk kıkırdama: Biraz hazır bekleyen bir gülüş gibi geliyor.",
+   "Fiyatı değil de... şey... teslim tarihini soruyor: Duraklamalar fazla belirgin, kelime arıyormuş gibi yapıyor hissi veriyor.",
+   "Valla sıkışık ama yetişir: Ardından gelen kısa gülüş ve derin nefes biraz oynanmış gibi.",
+   "Yalnız tasarım bu hafta bitmeli: Birden ciddileşip kelimeleri tek tek vurguluyor, dublaj havası var."
+  ],
+  "simply_talks": false,
+  "session": "e2820a8459"
+ },
+ {
+  "candidate": "tr/drama-3-q4@m49",
+  "heard": true,
+  "staged": [
+   "İlk gülüş: Daha soru bitmeden gelen kısa kıkırdama, ardından belirgin nefes, biraz oynanmış gibi.",
+   "Fiyatı değil de... şey... teslim tarihini soruyor: Duraklar fazla düzenli. 'Şey' sanki tereddüt ettiğini göstermek için ayrıca söyleniyor.",
+   "Valla sıkışık ama yetişir: 'Sıkışık' ve 'yetişir' vurguları fazla belirgin, replik okur gibi.",
+   "Yetişir'den sonraki gülüş: İki kısa heceyle gülüp hemen derin nefes alması yapmacık duyuluyor.",
+   "Yalnız tasarım bu hafta bitmeli: Gülüşten sonra birden ciddi, pürüzsüz bir dublaj tonuna geçiyor."
+  ],
+  "simply_talks": false,
+  "session": "141346cb32"
+ },
+ {
+  "candidate": "tr/drama-3-q4@m49",
+  "heard": true,
+  "staged": [
+   "İlk gülüş: Daha soru bitmeden gelen kısa kıkırdama, araya özellikle konmuş gibi.",
+   "Fiyatı değil de... şey... teslim tarihini soruyor: ‘Şey’ iki belirgin durak arasında tek başına kalıyor. Tereddüdü oynuyor gibi.",
+   "Ama yetişir: Ardından gelen küçük kahkaha ve derin nefes biraz gösterişli.",
+   "Yalnız tasarım bu hafta bitmeli: Birden sesini ciddileştirip kelimeleri tek tek vurguluyor. Replik gibi geliyor."
+  ],
+  "simply_talks": false,
+  "session": "02ec9a6d90"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written+loose@m49",
+  "heard": true,
+  "staged": [],
+  "simply_talks": true,
+  "session": "239da1403f"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written+loose@m49",
+  "heard": true,
+  "staged": [],
+  "simply_talks": true,
+  "session": "0a72ae71ea"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written+loose@m49",
+  "heard": true,
+  "staged": [],
+  "simply_talks": true,
+  "session": "849e5accdf"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written+loose@m60-quiet",
+  "heard": true,
+  "staged": [],
+  "simply_talks": true,
+  "session": "26ee0d49d3"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written+loose@m60-quiet",
+  "heard": true,
+  "staged": [
+   "Let me just look: the conspicuous breath in the pause sounds like a performed moment of checking.",
+   "Yeah, so the price is okay, they just wanna move the date a bit: the delivery suddenly becomes very smooth and evenly paced, like a rehearsed explanation.",
+   "Which is fine, I mean, we're nearly done anyway: the little pause before this and the neatly placed 'I mean' sound scripted.",
+   "Yeah, sure. I'll write something up and I'll send it to you first: the polished, evenly resolved delivery sounds like a dubbed closing line."
+  ],
+  "simply_talks": false,
+  "session": "2da4a8460d"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written+loose@m60-quiet",
+  "heard": true,
+  "staged": [
+   "Let me just look: the conspicuous inhale that follows sounds like a deliberately inserted thinking pause.",
+   "Yeah, so the price is okay, they just wanna move the date a bit: the delivery suddenly becomes very smooth and runs through both clauses in one rehearsed-sounding sweep.",
+   "Which is fine, I mean, we're nearly done anyway: the little rise and fall on 'fine' and the neatly timed 'I mean' sound performed.",
+   "Yeah, sure. I'll write something up and I'll send it to you first: the brisk, polished closing cadence sounds like a read line."
+  ],
+  "simply_talks": false,
+  "session": "12bdb4dc82"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written+loose@m49-quiet",
+  "heard": true,
+  "staged": [
+   "Um, yeah, I think so: the hesitation and rising pitch sound a little rehearsed.",
+   "Let me just look: the voice drops into a conspicuously breathy register, followed by a very audible intake of breath.",
+   "Yeah, so the price is okay: the voice suddenly resets to a fuller, brighter, unusually polished delivery.",
+   "Nothing really, they just put the ninth on some flyers: the stresses fall in a very regular, recited rhythm.",
+   "Which is fine, I mean, we're nearly done anyway: the breath before the line and the neatly timed 'I mean' sound performed.",
+   "Yeah, sure. I'll write something up and I'll send it to you first: the cheerful pitch reset and smooth closing cadence sound like a dubbed line."
+  ],
+  "simply_talks": false,
+  "session": "2f30fa1a0f"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written+loose@m49-quiet",
+  "heard": true,
+  "staged": [
+   "Yeah, so the price is okay, they just want to move the date a bit: the delivery suddenly becomes very smooth and evenly projected, like a prepared explanation.",
+   "Which is fine, I mean, we're nearly done anyway: the breath before it and the neatly placed 'I mean' sound rehearsed.",
+   "Yeah, sure. I'll write something up and I'll send it to you first: the bright restart and carefully rounded ending sound like a dubbed closing line."
+  ],
+  "simply_talks": false,
+  "session": "2a57e75a15"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written+loose@m49-quiet",
+  "heard": true,
+  "staged": [
+   "Yeah, so the price is okay, they just want to move the date a bit: suddenly very clear and evenly paced after the quieter hesitation, with a slightly recited cadence.",
+   "Nothing really, they just put the ninth on some flyers: the emphasis on 'ninth' and the drawn-out ending on 'flyers' sound a little performed.",
+   "Yeah, sure. I'll write something up and I'll send it to you first: unusually polished, with a measured rhythm and a very deliberate closing emphasis on 'first'."
+  ],
+  "simply_talks": false,
+  "session": "b1c612557b"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written+loose@nerd",
+  "heard": true,
+  "staged": [
+   "Mm-hmm: a very rounded, isolated acknowledgment, almost a different voice.",
+   "Um, yeah, I think so: the hesitation sounds deliberately placed before a very clean delivery.",
+   "Let me just look: the distinct inhale afterwards sounds like a cue for the next line.",
+   "Yeah, so the price is okay, they just wanna move the date a bit: very smooth, evenly paced explanatory delivery, with a polished voice-over quality.",
+   "Nothing really, they just put the ninth on some flyers: the emphasis on 'ninth' and the neatly timed breath after 'flyers' sound rehearsed.",
+   "Which is fine, I mean, we're nearly done anyway: 'I mean' rolls straight through like part of a written sentence.",
+   "Yeah, sure. I'll write something up and I'll send it to you first: a conspicuously clean closing cadence, almost like a dubbed line."
+  ],
+  "simply_talks": false,
+  "session": "10b901f461"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written+loose@nerd",
+  "heard": true,
+  "staged": [
+   "Mm-hmm: a very rounded, isolated two-note response, with a different vocal colour from the rest.",
+   "Um, yeah, I think so: the hesitation sounds neatly placed, followed by a very smooth delivery.",
+   "Let me just look: a conspicuously clean stop, then a pronounced audible intake of breath before the next line.",
+   "Yeah, so the price is okay, they just want to move the date a bit: very evenly shaped, with a polished explanatory cadence.",
+   "Nothing really, they just put the ninth on some flyers: the stresses sound carefully distributed, followed by another conspicuous breath.",
+   "Which is fine, I mean, we're nearly done anyway: the apparent afterthought flows like a rehearsed continuation.",
+   "Yeah, sure. I'll write something up and I'll send it to you first: unusually tidy, evenly paced closing delivery."
+  ],
+  "simply_talks": false,
+  "session": "924c611904"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written+loose@nerd",
+  "heard": true,
+  "staged": [
+   "Mm-hmm: unusually deep and rounded, almost a different voice from the following answer.",
+   "Um, yeah, I think so: the hesitation sounds carefully placed, with a neat little rise and fall.",
+   "Let me just look: the line ends very cleanly, followed by a conspicuous isolated intake of breath.",
+   "Yeah, so the price is okay, they just want to move the date a bit: very even, polished delivery with a rehearsed emphasis on price and date.",
+   "Nothing really, they just put the ninth on some flyers: a smooth recited rhythm, followed by another conspicuously clear breath.",
+   "Which is fine. I mean, we're nearly done anyway: the little qualifications sound performed, with a particularly tidy downward finish.",
+   "Yeah, sure. I'll write something up and I'll send it to you first: the voice sounds fuller again and the closing line has a polished dubbing cadence."
+  ],
+  "simply_talks": false,
+  "session": "a998d2f45e"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written@nerd",
+  "heard": true,
+  "staged": [
+   "Um, yeah, I think so: the hesitation feels deliberately spaced out, with a very distinct restart on 'yeah'.",
+   "Let me just look: the conspicuous inhale afterward sounds like a performed thinking pause.",
+   "Yeah, so the price is okay: a polished, measured delivery, with an unusually neat emphasis on 'okay'.",
+   "Nothing really: the quick, clean change into a reassuring tone sounds dubbed.",
+   "Which is fine. I mean, we're nearly done anyway: the breath and the successive little resets sound rehearsed, especially the falling cadence on 'anyway'.",
+   "Yeah, sure. I'll write something up, and I'll send it to you first: the audible breath and evenly separated phrases have a voice-over quality."
+  ],
+  "simply_talks": false,
+  "session": "412246448a"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written@nerd",
+  "heard": true,
+  "staged": [
+   "Mm-hmm: very rounded, with a rather deliberate upward turn.",
+   "Um, yeah, I think so: the drawn-out hesitation and the neatly spaced words sound performed.",
+   "Let me just look: the conspicuous intake of breath afterwards sounds like a cue to resume speaking.",
+   "Yeah, so the price is okay: a sudden reset into a polished, explanatory voice, with a very deliberate stress on 'okay'.",
+   "Nothing really: the voice comes back unusually clean and bright, with a rehearsed little downward inflection.",
+   "Some flyers, which is fine: the audible breath and the carefully separated reassurance sound acted.",
+   "I mean, we're nearly done anyway: a very smooth, almost recited cadence.",
+   "Yeah, sure. I'll write something up, and I'll send it to you first: the breath after 'sure' and the evenly delivered closing promise have a dubbed quality."
+  ],
+  "simply_talks": false,
+  "session": "fb811f91f6"
+ },
+ {
+  "candidate": "en-calm/drama-3-q4+written@nerd",
+  "heard": true,
+  "staged": [
+   "Um, yeah, I think so: the hesitation sounds deliberately spaced out, with a pronounced change of tone on 'yeah'.",
+   "Let me just look: the conspicuous intake of breath afterward sounds like a performed thinking pause.",
+   "Yeah, so the price is okay: the voice comes back unusually clean and polished, with a carefully placed emphasis on 'okay'.",
+   "Nothing really: the quick, neatly shaped delivery sounds like a rehearsed response.",
+   "Which is fine. I mean, we're nearly done anyway: the breath, the little pause and the emphasis on 'nearly done' sound arranged.",
+   "Yeah, sure. I'll write something up, and I'll send it to you first: the audible breath and evenly paced closing cadence sound like a scripted sign-off."
+  ],
+  "simply_talks": false,
+  "session": "a17ed68849"
+ },
+ {
+  "candidate": "tr-calm/drama-3-q4+loose@m49",
+  "heard": true,
+  "staged": [
+   "Fiyat tamam da şey, teslim tarihini soruyor: ‘şey’ sanki önceden yerine konmuş, ardından hiç aranmadan cümle akıyor.",
+   "Tasarımı bu hafta bitirirsek sorun kalmaz: Kelimeleri fazla tane tane söylüyor, cümlenin sonunu dublaj gibi bağlıyor.",
+   "Peki yazıyorum şimdi, göndermeden önce size de gösteririm: Tek nefeste, fazla düzgün bir ritimle okuyor."
+  ],
+  "simply_talks": false,
+  "session": "659c9b00d2"
+ },
+ {
+  "candidate": "tr-calm/drama-3-q4+loose@m49",
+  "heard": true,
+  "staged": [
+   "Fiyat tamam da şey, teslim tarihini soruyor: ‘Şey’ fazla düzgün ve kısa, sanki tereddüt edeceği yer önceden belirlenmiş.",
+   "Tasarımı bu hafta bitirirsek sorun kalmaz: Kelimeler fazla tane tane, cümle sonundaki ses düşüşü dublaj gibi.",
+   "Peki yazıyorum şimdi, göndermeden önce size de gösteririm: Son kısmı bir nefeste, aynı hızla okuyup bitiriyor."
+  ],
+  "simply_talks": false,
+  "session": "c4f481a604"
+ },
+ {
+  "candidate": "tr-calm/drama-3-q4+loose@m49",
+  "heard": true,
+  "staged": [
+   "Fiyat tamam da şey, teslim tarihini soruyor: ‘şey’ fazla düzgün yerleşiyor, aradığı kelimeyi zaten biliyormuş gibi devam ediyor.",
+   "Tasarımı bu hafta bitirirsek sorun kalmaz: Vurgular fazla düzenli, cümleyi okur gibi bitiriyor.",
+   "Peki yazıyorum şimdi, göndermeden önce sana da gösteririm: Ses birden daha parlak ve sunucu gibi, sonunu ezberden söyler gibi bağlıyor."
+  ],
+  "simply_talks": false,
+  "session": "e7c1b80073"
+ },
+ {
+  "candidate": "tr-calm/drama-3-q4+loose@m60",
+  "heard": true,
+  "staged": [
+   "Evet ya, dün akşam yazmış: Öncesindeki uzun nefes fazla belirgin. Cümleye birden tertemiz, tok bir sesle giriyor.",
+   "Fiyat tamam da şey, teslim tarihini soruyor: ‘Şey’ sanki önceden belirlenmiş bir durak. Ardından hiç aranmadan düzgün bir okuyuşa geçiyor.",
+   "Ayın on beşine yetişir mi diye: Kelimeleri aynı açıklıkta, tane tane söylüyor. Sonunu dublaj gibi indiriyor.",
+   "Yetişir ya, biraz sıkışık ama olur: Üç parçaya ayrı ayrı vurgu veriyor. Özellikle ‘ama olur’ fazla oynanmış geliyor.",
+   "Tasarımı bu hafta bitirirsek sorun kalmaz: Başındaki nefes ve ‘sorun kalmaz’ öncesindeki durak fazla düzenli. Replik okur gibi.",
+   "Peki yazıyorum şimdi, göndermeden önce size de gösteririm: Birden hızlanıyor ama sesindeki parlaklık ve kelimelerin belirginliği hiç değişmiyor."
+  ],
+  "simply_talks": false,
+  "session": "158808bd40"
+ },
+ {
+  "candidate": "tr-calm/drama-3-q4+loose@m60",
+  "heard": true,
+  "staged": [
+   "Evet ya, dün akşam yazmış: Öncesindeki uzun nefes fazla belirgin, ardından ses birden dublaj gibi berrak ve tok çıkıyor.",
+   "Fiyat tamam da şey: Şey kelimesi sanki tereddüt etmesi gereken yere özellikle konmuş gibi duyuluyor.",
+   "Ayın on beşine yetişir mi diye: Kelimeleri fazla düzgün sıralıyor, cümlenin sonunu okur gibi indiriyor.",
+   "Yetişir ya, biraz sıkışık ama olur: Her parçaya ayrı vurgu veriyor. Özellikle ama olur kısmı oynanmış gibi geliyor.",
+   "Tasarımı bu hafta bitirirsek sorun kalmaz: Öncesindeki nefes ve sorun kalmaz derken sesi kararlı biçimde indirmesi dublaj hissi veriyor.",
+   "Peki yazıyorum şimdi, göndermeden önce size de gösteririm: Tek seferde fazla pürüzsüz ve hazır bir replik gibi söylüyor."
+  ],
+  "simply_talks": false,
+  "session": "94430d2dab"
+ },
+ {
+  "candidate": "tr-calm/drama-3-q4+loose@m60",
+  "heard": true,
+  "staged": [
+   "Evet ya, dün akşam yazmış: Öncesindeki uzun nefes ve ardından birden berraklaşan ses, repliğe hazırlanmış gibi.",
+   "Fiyat tamam da şey, teslim tarihini soruyor: ‘Şey’ fazla belirgin. Söyleyeceğini arayan birinin tereddüdü gibi gelmiyor.",
+   "Yetişir ya, biraz sıkışık ama olur: Üç parçanın vurgusu da fazla ayarlı. Özellikle ‘ama olur’ dublaj gibi.",
+   "Tasarımı bu hafta bitirirsek sorun kalmaz: Kelimeleri fazla düzgün vurguluyor. Sonunu da kesin bir tonla kapatıyor.",
+   "Peki yazıyorum şimdi, göndermeden size de gösteririm: Birden hızlanıp bütün cümleyi tek nefeste okur gibi söylüyor."
+  ],
+  "simply_talks": false,
+  "session": "1434b57273"
+ },
+ {
+  "candidate": "tr-calm/drama-3-q4@m49",
+  "heard": true,
+  "staged": [
+   "Hı hı: Fazla tok ve belirgin, hazır bir onay sesi gibi.",
+   "Hımm, bi bakayım: Düşünme sesiyle söz arasındaki geçiş biraz oynanmış gibi.",
+   "Evet ya, dün akşam yazmış: Öncesindeki nefes ve ardından gelen canlı vurgu fazla ayarlı.",
+   "Fiyat tamam da... şey: Duraklama ve tereddüt özellikle gösteriliyor gibi.",
+   "Ayın on beşine yetişir mi diye: Kelimeleri fazla düzgün sıralıyor, okuma havası var.",
+   "Yetişir ya: Güven veren ton biraz abartılı, son heceyi uzatıyor.",
+   "Tasarımı bu hafta bitirirsek sorun kalmaz: Tek nefeste, düzgün bir dublaj cümlesi gibi çıkıyor.",
+   "Peki, yazıyorum şimdi. Göndermeden önce sana gösteririm: Ses birden daha tok ve parlak geliyor, kapanış repliği gibi."
+  ],
+  "simply_talks": false,
+  "session": "cff275d4d4"
+ },
+ {
+  "candidate": "tr-calm/drama-3-q4@m49",
+  "heard": true,
+  "staged": [
+   "Hı hı: Fazla tok ve belirgin, karşısındakini dinlerken kendiliğinden çıkmış gibi gelmiyor.",
+   "Hımm, bi bakayım: Düşünme sesiyle sözün arasındaki geçiş fazla hesaplı geliyor.",
+   "Fiyat tamam da… şey… teslim tarihini soruyor: Duraklamalar fazla düzenli. Şey tek başına özellikle söylenmiş gibi.",
+   "Yetişir ya: Ya uzarken sesin iniş çıkışı biraz dublaj gibi.",
+   "Tasarımı bu hafta bitirirsek sorun kalmaz: Kelimeleri fazla düzgün ve eşit vurguyla sıralıyor, cümleyi okuyor gibi.",
+   "Peki, yazıyorum şimdi. Göndermeden önce sana gösteririm: Ses birden daha tok ve parlak geliyor. İki cümleyi de replik gibi tamamlıyor."
+  ],
+  "simply_talks": false,
+  "session": "854fc9fb3e"
+ },
+ {
+  "candidate": "tr-calm/drama-3-q4@m49",
+  "heard": true,
+  "staged": [
+   "Fiyat tamam da... şey...: Duraklama fazla düzenli, özellikle ‘şey’ ayrı bir replik gibi çıkıyor.",
+   "Yetişir ya: ‘Ya’yı uzatıp sesini yükseltmesi biraz dublaj havası veriyor.",
+   "Tasarımı bu hafta bitirirsek sorun kalmaz: Kelimeleri fazla tane tane, hazır bir cümleyi okur gibi söylüyor.",
+   "Peki, yazıyorum şimdi. Göndermeden önce sana da gösteririm: Sesi birden daha tok ve cilalı geliyor, kapanış repliği gibi."
+  ],
+  "simply_talks": false,
+  "session": "7071f95d44"
+ }
+]

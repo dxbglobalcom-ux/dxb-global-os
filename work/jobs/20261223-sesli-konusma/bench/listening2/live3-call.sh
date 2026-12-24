@@ -4,7 +4,7 @@
 set -euo pipefail
 voice=$1; seconds=${2:-198}
 rig=$HOME/.local/share/dxb/fish-audio-20261223/side-by-side
-out=$HOME/.local/share/dxb/voice-bench-20261224/round2/live3/$voice
+out=$("$HOME/.local/share/dxb/voice-bench-20261224/round2/venv/harness/bin/python" -B "$(dirname "$0")/paths.py")/live3/$voice  # refuses a round that is over
 agent=4e992ef5601c4de3b70de473ca0613ab
 mkdir -p "$out"
 python3 -m http.server 8932 --bind 127.0.0.1 --directory "$(dirname "$0")/live3-page" >/dev/null 2>&1 &

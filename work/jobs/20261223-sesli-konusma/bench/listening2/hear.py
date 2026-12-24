@@ -12,12 +12,15 @@ import soundfile as sf
 from faster_whisper import WhisperModel
 
 from exchanges import load
-from paths import ROUND
-from takes import faults, match
+from paths import ROUND, writable
+from takes import faults, match, speaks
 
 
 def heard(model, path, text, language):
     samples, rate = sf.read(path, dtype="float32")
+    silent = faults(samples, rate, 0)
+    if not speaks(silent):  # a recogniser writes words down of silence too
+        return {"written_down": "", "words": [], "match": 0.0, **silent}
     segments = list(model.transcribe(str(path), language=language, beam_size=5, word_timestamps=True,
                                      condition_on_previous_text=False)[0])
     words = [word for segment in segments for word in segment.words]
@@ -25,10 +28,11 @@ def heard(model, path, text, language):
     return {"written_down": written_down,
             "words": [[w.word.strip(), round(w.start, 2), round(w.end, 2)] for w in words],
             "match": match(text, written_down, language),
-            **faults(samples, rate, words[-1].end if words else 0)}
+            **faults(samples, rate, words[-1].end if words else 0, ends_in_sound=text.endswith("}"))}
 
 
 def main(names):
+    writable()
     exchanges = load()
     where = {"device": "cpu", "compute_type": "int8", "cpu_threads": 12} if os.environ.get("HEAR_ON") == "cpu" else {
         "device": "cuda", "compute_type": "int8_float16"}

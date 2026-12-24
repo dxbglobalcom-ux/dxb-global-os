@@ -2,13 +2,13 @@
 import base64
 import json
 from collections.abc import Callable
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 
-from paths import BENCH, ROUND
+from paths import BENCH, SECOND
 
 PORT = 8791
-OMNI = ROUND / "venv/omni"
-OMNI_CONFIGS = ROUND / "src/sglang-omni/examples/configs"
+OMNI = SECOND / "venv/omni"
+OMNI_CONFIGS = SECOND / "src/sglang-omni/examples/configs"
 WEIGHTS = BENCH / "weights/round2"
 NANO = BENCH / "src/nanovllm-voxcpm/deployment"
 WRITTEN_LAUGH = {"*": "Haha.", "tr": "Hehe.", "ar": "هههه."}
@@ -34,23 +34,30 @@ class Server:
     ready_path: str
     speak_path: str
     raw_rate: int | None = None  # the rate of headerless 16-bit audio; None: the engine answers with a WAV file
+    memory: str = "13G"  # the most main memory it may take, the file pages it reads included
 
 
 @dataclass(frozen=True)
 class Candidate:
     server: str
-    ask: Callable  # Line -> request body
+    ask: Callable  # Line, and what `manner` holds -> request body
     laugh: dict  # by language, "*" for the others: how this engine is told to laugh
     engine: str
     version: str
     settings: str
     licence: str
     breath: str = ""  # its mark for a breath, if it has one
-    voice: str = ""  # which of a language's human references: "", "-2" or "-free"
+    voice: str = ""  # which of a language's human references: "", "-2", "-free", or "-NAME" of a man
     remembers: bool = False  # whether his earlier lines are sent along
+    respelled: dict = field(default_factory=dict)  # a word as the script has it: as this engine must be given it
+    commas: bool = True  # this family of engines makes a pause of nearly every one
+    manner: dict = field(default_factory=dict)  # what its engine is asked for beside the line
 
     def spelled(self, text, language):
         """The line in this engine's own marks; empty if it was nothing but a mark the engine does not have."""
+        for word, given in self.respelled.items():
+            text = text.replace(word, given)
+        text = text if self.commas else text.replace(",", "").replace("،", "")
         return text.replace("{laugh}", self.laugh.get(language, self.laugh["*"])).replace("{breath}", self.breath).strip()
 
     def written(self):
@@ -59,6 +66,11 @@ class Candidate:
 
     def in_voice(self, voice):
         return replace(self, voice=voice)
+
+    def reference(self, language, references):
+        """The name of the recording it clones: the language's own of this voice, else the one the man has for all languages."""
+        own = language + self.voice
+        return own if own in references else self.voice.removeprefix("-")
 
 
 def nano(steps):
@@ -78,7 +90,7 @@ def nano(steps):
 
 def omni(weights, *options):
     return Server(["env", "SGLANG_ENABLE_JIT_DEEPGEMM=0", f"PATH={OMNI / 'bin'}:/usr/bin:/bin",
-                   f"CUDA_HOME={ROUND / 'cuda-home'}", OMNI / "bin/sgl-omni", "serve", "--model-path", WEIGHTS / weights,
+                   f"CUDA_HOME={SECOND / 'cuda-home'}", OMNI / "bin/sgl-omni", "serve", "--model-path", WEIGHTS / weights,
                    "--port", PORT, *options],
                   "/health", "/v1/audio/speech")
 
@@ -96,15 +108,28 @@ SERVERS = {
     "firered-instruct": omni("FireRedTTS3-Instruct-HF", "--config", OMNI_CONFIGS / "firered_tts3_instruct.yaml", *FIRERED_SHARE),
     "firered-base": omni("FireRedTTS3-Base-HF", "--config", OMNI_CONFIGS / "firered_tts3_base.yaml", *FIRERED_SHARE),
 }
-SERVERS["drama-3"] = Server(
-    [ROUND / "src/audio.cpp/build/cuda/bin/audiocpp_server", "--no-ui", "--host", "127.0.0.1", "--port", PORT, "--backend", "cuda",
-     "--threads", 10, "--task", "tts", "--family", "fish_drama3",
-     "--model", WEIGHTS / "drama-3-gguf/drama-3-backbone-8bit-experts-Q3_K_S.gguf",
-     "--session-option", "moe_cpu_expert_layers=20",  # its port gives 12 for a 16 GB card; the desktop takes the rest
-     "--session-option", "moe_cpu_expert_mmap=true",  # read from the file: this machine's memory is nearly full
-     "--session-option", "fish_drama3.context_length=2048", "--session-option", "fish_drama3.codec_window_frames=32",
-     "--session-option", "fish_drama3.codec_encoder_chunk_samples=65536"],
-    "/health", "/v1/audio/speech")
+
+
+def audiocpp(package, memory="13G", **options):
+    """Drama 3 on audio.cpp; `options` place its experts."""
+    options |= {"fish_drama3.codec_window_frames": 32, "fish_drama3.codec_encoder_chunk_samples": 65536}
+    return Server([SECOND / "src/audio.cpp/build/cuda/bin/audiocpp_server", "--no-ui", "--host", "127.0.0.1", "--port", PORT,
+                   "--backend", "cuda", "--threads", 10, "--task", "tts", "--family", "fish_drama3", "--model", package,
+                   *(part for name, value in options.items() for part in ("--session-option", f"{name}={value}"))],
+                  "/health", "/v1/audio/speech", memory=memory)
+
+
+Q3_PACKAGE = WEIGHTS / "drama-3-gguf/drama-3-backbone-8bit-experts-Q3_K_S.gguf"
+Q4_PACKAGE = WEIGHTS / "drama-3-gguf/drama-3-backbone-8bit-F32-routers-BF16-embed-head-experts-Q4_K_S.gguf"
+# its port gives 12 processor layers for a 16 GB card; the desktop takes the rest, and since the third round the CEO's dictation may
+# load beside it. They are read from the file: memory is nearly full
+Q8_PACKAGE = BENCH / "weights/round3/drama-3-backbone-F16-experts-Q8_0.gguf"  # made on this machine from the published weights
+SERVERS |= {
+    "drama-3-q8": audiocpp(Q8_PACKAGE, "24G", **{"moe_cpu_expert_layers": 40, "moe_cpu_expert_mmap": "true", "fish_drama3.context_length": 4096}),
+    "drama-3": audiocpp(Q3_PACKAGE, **{"moe_cpu_expert_layers": 20, "moe_cpu_expert_mmap": "true", "fish_drama3.context_length": 2048}),
+    "drama-3-q4": audiocpp(Q4_PACKAGE, "22G", **{"moe_cpu_expert_layers": 36, "moe_cpu_expert_mmap": "true", "fish_drama3.context_length": 4096}),
+    "drama-3-q3": audiocpp(Q3_PACKAGE, **{"moe_cpu_expert_layers": 22, "moe_cpu_expert_mmap": "true", "fish_drama3.context_length": 4096}),
+}
 
 
 def voxcpm2(steps, cfg, style=""):
@@ -132,12 +157,12 @@ def cloned(settings):
     return ask
 
 
-def drama3(line):
+def drama3(line, temperature=1.0, direction=""):
     clip = {"type": "base64", "data": base64.b64encode(line.reference_wav).decode()}
-    options = {"temperature": 1.0, "top_p": 0.9}
+    options = {"temperature": temperature, "top_p": 0.9, "text_chunk_size": 400}  # a line in one breath, never cut in two
     if line.said_before:
         options["previous_takes"] = json.dumps([{"text": text, "audio_path": str(file)} for text, file in line.said_before])
-    return {"model": "fish_drama3", "input": line.text, "voice_ref": clip, "reference_text": line.reference_words,
+    return {"model": "fish_drama3", "input": direction + line.text, "voice_ref": clip, "reference_text": line.reference_words,
             "seed": line.seed, "options": options}
 
 
@@ -185,3 +210,33 @@ CANDIDATES["drama-3-soft"] = replace(CANDIDATES["drama-3"], laugh={"*": "[chuckl
                                      settings=CANDIDATES["drama-3"].settings + "; softer laugh, no mark for a breath")
 CANDIDATES["drama-3-remembering"] = replace(CANDIDATES["drama-3-soft"], remembers=True,
                                             settings=CANDIDATES["drama-3-soft"].settings + "; his earlier lines sent along")
+
+
+def with_manner(candidate, said, **manner):
+    """The candidate asked for something more, and `said` of it in its settings."""
+    return replace(candidate, manner=candidate.manner | manner, settings=f"{candidate.settings}; {said}")
+
+
+EASY = "[casual and low-key, an ordinary phone call with a colleague, thinking while he talks, not performing]"
+MANNERS = {  # what can be joined to the name of a Drama 3 candidate, in any number: drama-3-q4+loose+easy
+    "written": Candidate.written,
+    "easy": lambda c: with_manner(c, f"told before every line: {EASY}", direction=EASY + " "),
+    "loose": lambda c: replace(c, commas=False, settings=c.settings + "; the line is given without its commas"),
+    "cool": lambda c: with_manner(c, "temperature lowered to 0.7", temperature=0.7),
+}
+# "Hı hı" comes out of it as a giggle, 6 takes of 6 by the machine ear; "Mm-hmm" as the hum that is meant, 4 of 4
+HUM = {"Hı hı.": "Mm-hmm."}
+for precision, stored in {"q3": "8-bit backbone, 3-bit experts", "q4": "8-bit backbone, 4-bit experts, routers, embedding and head as published",
+                          "q8": "everything in 16 bits but the experts, those in 8 bits as they are published"}.items():
+    CANDIDATES[f"drama-3-{precision}"] = replace(CANDIDATES["drama-3"], server=f"drama-3-{precision}", respelled=HUM, settings=(
+        f"{stored}; temperature 1.0, top-p 0.9 (its port's), clip with its transcript; \"Hı hı\" given to it as \"Mm-hmm\""))
+
+
+def candidate(name):
+    """BASE, BASE+MANNER..., and either with @VOICE: the reference named VOICE in references.json."""
+    base, _, voice = name.partition("@")
+    base, *manners = base.split("+")
+    found = CANDIDATES[base]
+    for manner in manners:
+        found = MANNERS[manner](found)
+    return found.in_voice(f"-{voice}") if voice else found

@@ -46,10 +46,17 @@ our own engines follows: precision, the English manner, more free-talking refere
 bütün Türkçelerde karşı tarafın verdiği cevaplar hiç benim seviyemde değil. O Live seviyesinde de değil. Çıta o…
 Almanca ve Arapçada neredeyse tutturulmuş… Türkçe'de tutturulmamış", the English "aynı, yapaylık"; "Bu ses motorundan
 ötürü mü? Mutlaka vardır bunun bir çaresi. Bulun şunu. Opus'a söyle bulsun… Kesinlikle kabul etmiyorum bunları." On
-that word Opus 5.6 diagnoses the cause and the remedy on the processor, while round three keeps the card:
+that word Opus 5.6 diagnoses the cause and the remedy on the processor, with round three stopped:
 `~/.local/share/dxb/fish-audio-20261223/notes/opus-diagnosis-20261224/REPORT.md` (causes ranked, the experiments for
 the card in order, the remedy in four shelves). No Turkish or English clip goes to him again before that diagnosis
 has been weighed and its first experiments run.
+
+**Evening handover, 24 December.** On the CEO's instruction Astra took over B12 from Fable
+(c930c360). For this listening step focus on English and Turkish. File 5 is a rejected baseline.
+The target is the way the woman answering in Live 3 reacts in conversation. The male preference
+stands. The callers stay as recorded. Opus 5.6 is the maker. Local experiments and evidence
+are in `~/.local/share/dxb/voice-bench-20261224/round4/`. The heavy GPU queue was stopped
+because of fan noise. The first runs use a CPU limit.
 
 ## What is built
 

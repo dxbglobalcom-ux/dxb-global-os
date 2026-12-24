@@ -17,6 +17,21 @@
     "pieces": ["Right.", "I'll write it up, and you can have a look before it goes out."]}
   ]
  },
+ "en-calm": {
+  "language": "English",
+  "code": "en",
+  "caller_of": "en",
+  "turns": [
+   {"id": "c1", "who": "caller", "text": "Hey, quick one. The dental clinic in Austin, the one that wanted the booking site..."},
+   {"id": "a1", "who": "agent", "after": "c1", "gap": 0.2, "text": "Mm-hmm.", "sound": "listening"},
+   {"id": "c2", "who": "caller", "after": "c1", "gap": 1.2, "text": "did they sign off on the price?"},
+   {"id": "a2", "who": "agent", "after": "c2", "gap": 0.45, "text": "Um, yeah, I think so. Let me just look. Yeah, so the price is okay, they just want to move the date a bit.", "sound": "hesitation"},
+   {"id": "c3", "who": "caller", "after": "a2", "gap": 0.35, "text": "Why, what's wrong with it?"},
+   {"id": "a3", "who": "agent", "after": "c3", "gap": 0.4, "text": "Nothing really, they just put the ninth on some flyers. Which is fine, I mean, we're nearly done anyway."},
+   {"id": "c4", "who": "caller", "after": "a3", "gap": 0.35, "text": "Okay. Then tell them the ninth."},
+   {"id": "a4", "who": "agent", "after": "c4", "gap": 0.4, "text": "Yeah, sure. I'll write something up, and I'll send it to you first.", "sound": "close"}
+  ]
+ },
  "de": {
   "language": "German",
   "code": "de",
@@ -67,14 +82,79 @@
    {"id": "a3", "who": "agent", "after": "c3", "gap": 0.4, "text": "والله، الوقت ضيق. {laugh} لكن نستطيع. فقط نحتاج الصور منهم قبل يوم الخميس.", "sound": "laugh",
     "pieces": ["والله، الوقت ضيق.", "{laugh}", "لكن نستطيع. فقط نحتاج الصور منهم قبل يوم الخميس."]},
    {"id": "c4", "who": "caller", "after": "a3", "gap": 0.35, "text": "حسنًا، أخبرهم بذلك."},
-   {"id": "a4", "who": "agent", "after": "c4", "gap": 0.4, "text": "طيب. سأكتب الرسالة الآن، وأعرضها عليك قبل أن نرسلها.", "sound": "close",
-    "pieces": ["طيب.", "سأكتب الرسالة الآن، وأعرضها عليك قبل أن نرسلها."]}
+   {"id": "a4", "who": "agent", "after": "c4", "gap": 0.4, "text": "طيب. سأكتب الرسالة الآن، وأعرضها عليكِ قبل أن نرسلها.", "sound": "close",
+    "pieces": ["طيب.", "سأكتب الرسالة الآن، وأعرضها عليكِ قبل أن نرسلها."]}
+  ]
+ },
+ "tr-calm": {
+  "language": "Turkish",
+  "code": "tr",
+  "caller_of": "tr",
+  "turns": [
+   {"id": "c1", "who": "caller", "text": "Ya şu Berlin'deki müşteri vardı..."},
+   {"id": "a1", "who": "agent", "after": "c1", "gap": 0.2, "text": "Hı hı.", "sound": "listening"},
+   {"id": "c2", "who": "caller", "after": "c1", "gap": 1.2, "text": "ondan ses çıktı mı?"},
+   {"id": "a2", "who": "agent", "after": "c2", "gap": 0.45, "text": "Hmm, bir bakayım. Evet ya, dün akşam yazmış. Fiyat tamam da, şey, teslim tarihini soruyor, ayın on beşine yetişir mi diye.", "sound": "hesitation"},
+   {"id": "c3", "who": "caller", "after": "a2", "gap": 0.35, "text": "E, yetişir mi?"},
+   {"id": "a3", "who": "agent", "after": "c3", "gap": 0.4, "text": "Yetişir ya, biraz sıkışık ama olur. Tasarımı bu hafta bitirirsek sorun kalmaz."},
+   {"id": "c4", "who": "caller", "after": "a3", "gap": 0.35, "text": "Tamam, öyle yaz."},
+   {"id": "a4", "who": "agent", "after": "c4", "gap": 0.4, "text": "Peki, yazıyorum şimdi, göndermeden size de gösteririm.", "sound": "close"}
+  ]
+ },
+ "de-calm": {
+  "language": "German",
+  "code": "de",
+  "caller_of": "de",
+  "turns": [
+   {"id": "c1", "who": "caller", "text": "Sagen Sie mal, das Hotel in Salzburg, die mit der neuen Webseite..."},
+   {"id": "a1", "who": "agent", "after": "c1", "gap": 0.2, "text": "Mhm.", "sound": "listening"},
+   {"id": "c2", "who": "caller", "after": "c1", "gap": 1.2, "text": "haben die sich schon gemeldet?"},
+   {"id": "a2", "who": "agent", "after": "c2", "gap": 0.45, "text": "Ähm, ja, ich glaub schon, Moment. Ja, heute früh. Also, der Preis ist okay, die wollen nur zwei Wochen früher fertig sein.", "sound": "hesitation"},
+   {"id": "c3", "who": "caller", "after": "a2", "gap": 0.35, "text": "Zwei Wochen? Geht das denn?"},
+   {"id": "a3", "who": "agent", "after": "c3", "gap": 0.4, "text": "Ja, geht schon, ist halt ein bisschen knapp. Wenn wir die Texte bis Mittwoch haben, dann passt das."},
+   {"id": "c4", "who": "caller", "after": "a3", "gap": 0.35, "text": "Gut, dann sagen Sie denen zu."},
+   {"id": "a4", "who": "agent", "after": "c4", "gap": 0.4, "text": "Ja, mach ich. Ich schreib das kurz zusammen und schick's Ihnen vorher noch mal.", "sound": "close"}
+  ]
+ },
+ "ar-calm": {
+  "language": "Arabic",
+  "code": "ar",
+  "caller_of": "ar",
+  "turns": [
+   {"id": "c1", "who": "caller", "text": "بخصوص شركة العطور في دبي..."},
+   {"id": "a1", "who": "agent", "after": "c1", "gap": 0.2, "text": "أها.", "sound": "listening"},
+   {"id": "c2", "who": "caller", "after": "c1", "gap": 1.2, "text": "هل وصلنا منهم رد؟"},
+   {"id": "a2", "who": "agent", "after": "c2", "gap": 0.45, "text": "اممم، لحظة. نعم، كتبوا لنا صباح اليوم. السعر مناسب لهم، لكن، يعني، يسألون عن موعد التسليم.", "sound": "hesitation"},
+   {"id": "c3", "who": "caller", "after": "a2", "gap": 0.35, "text": "وهل نستطيع التسليم قبل نهاية الشهر؟"},
+   {"id": "a3", "who": "agent", "after": "c3", "gap": 0.4, "text": "نعم، أظن ذلك. الوقت ضيق قليلًا، لكن إذا وصلتنا الصور قبل يوم الخميس فلا مشكلة."},
+   {"id": "c4", "who": "caller", "after": "a3", "gap": 0.35, "text": "حسنًا، أخبرهم بذلك."},
+   {"id": "a4", "who": "agent", "after": "c4", "gap": 0.4, "text": "طيب، سأكتب لهم الآن، وأرسل الرسالة إليكِ أولًا.", "sound": "close"}
+  ]
+ },
+ "tr-minute": {
+  "language": "Turkish",
+  "code": "tr",
+  "caller_voice": "tr-TR-EmelNeural",
+  "turns": [
+   {"id": "c1", "who": "caller", "text": "Merhaba, ben Kemal. Geçen hafta site için konuşmuştuk."},
+   {"id": "a1", "who": "agent", "after": "c1", "gap": 0.6, "text": "Aa, Kemal Bey, merhaba. Evet evet, hatırlıyorum. Diş kliniğinin sitesiydi, değil mi?"},
+   {"id": "c2", "who": "caller", "after": "a1", "gap": 0.45, "text": "Aynen. Ne zaman biter, onu soracaktım."},
+   {"id": "a2", "who": "agent", "after": "c2", "gap": 0.7, "text": "Hmm, bir bakayım… Tasarım bu hafta bitiyor. Yani, ayın on beşinde yayında olur. Bir aksilik çıkmazsa tabii. {laugh}", "sound": "laugh"},
+   {"id": "c3", "who": "caller", "after": "a2", "gap": 0.5, "text": "Peki randevu kısmı da olacak mı? Hastalar..."},
+   {"id": "a3", "who": "agent", "after": "c3", "gap": 0.15, "text": "Hı hı.", "sound": "listening"},
+   {"id": "c4", "who": "caller", "after": "c3", "gap": 1.1, "text": "oradan randevu alabilsin istiyorum."},
+   {"id": "a4", "who": "agent", "after": "c4", "gap": 0.6, "text": "Olacak, o iş bizde. Hasta gününü, saatini seçiyor, size de telefonunuza bildirim geliyor. İsterseniz WhatsApp'tan da gelir."},
+   {"id": "c5", "who": "caller", "after": "a4", "gap": 0.5, "text": "Güzel. Fiyat değişti mi?"},
+   {"id": "a5", "who": "agent", "after": "c5", "gap": 0.6, "text": "Yok, değişmedi. Bin iki yüz elli euro. Yarısı şimdi, yarısı teslimde. Şey, bir de alan adını biz alıyoruz, o da fiyatın içinde."},
+   {"id": "c6", "who": "caller", "after": "a5", "gap": 0.6, "text": "Tamam, anlaştık o zaman."},
+   {"id": "a6", "who": "agent", "after": "c6", "gap": 0.55, "text": "Peki, süper. Ben size bugün bir özet yazayım, önce siz bir bakın. Görüşmek üzere Kemal Bey.", "sound": "close"}
   ]
  },
  "swap": {
   "language": "English",
   "code": "en",
   "caller_audio": "live3-en1-30s-dialogue.wav",
+  "caller_audio_sha256": "15750bd08d4c764fc6990a0a6e62a05e3b4b19b0004ad7a04590e6aefc6dba3f",
   "turns": [
    {"id": "a1", "who": "agent", "at": 5.66, "lasts": 0.56, "text": "Okay.", "sound": "listening"},
    {"id": "a2", "who": "agent", "at": 6.98, "lasts": 3.54, "text": "That's a cheeseburger meal with a large cola and six-piece nuggets."},

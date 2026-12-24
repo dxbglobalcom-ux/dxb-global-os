@@ -1,0 +1,734 @@
+{
+ "right": {
+  "callers": {
+   "live3": 4,
+   "en": 4,
+   "de": 4,
+   "tr": 4,
+   "ar": 4
+  },
+  "live3": {
+   "en": 0,
+   "de": 0,
+   "tr": 0,
+   "ar": 1
+  },
+  "film": {
+   "de": 4,
+   "tr": 0,
+   "ar": 0
+  }
+ },
+ "reproduced": {
+  "callers": true,
+  "live3": false,
+  "film": false
+ },
+ "passes": false,
+ "answers": [
+  {
+   "part": "callers",
+   "pair": "live3",
+   "right": "answers",
+   "order": [
+    "caller",
+    "answers"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 5,
+   "why": "The second speaker breathes naturally and varies her timing and intonation, while the first sounds unusually polished and mechanically segmented.",
+   "session": "7f847c8cd6",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "live3",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first voice has more natural breaths, varied intonation and spontaneous shifts in pace, while the second sounds overly polished and rhythmically predictable.",
+   "session": "43029afd98",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "live3",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first voice has more natural breathing, subtle pitch changes and conversational pauses, while the second sounds overly polished and rhythmically controlled.",
+   "session": "63d5b78ac5",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "live3",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first speaker has natural breaths, varied intonation and spontaneous-sounding responses, while the second sounds overly polished and rhythmically mechanical.",
+   "session": "13aacb1797",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "en",
+   "right": "answers",
+   "order": [
+    "caller",
+    "answers"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 5,
+   "why": "The second speaker's natural hesitations, audible breaths, slight chuckle and shifting rhythm sound far more spontaneous than the first speaker's clipped, uniform delivery.",
+   "session": "1c58ff0c2c",
+   "tries": 2
+  },
+  {
+   "part": "callers",
+   "pair": "en",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first speaker's hesitations, audible breaths, little chuckle and uneven pacing sound spontaneous, while the second speaker sounds more scripted and clipped.",
+   "session": "0d88eb42b7",
+   "tries": 4
+  },
+  {
+   "part": "callers",
+   "pair": "en",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 5,
+   "why": "The natural hesitations, audible breaths, little laugh and varied pacing make one sound much more spontaneous and human.",
+   "session": "1e4ab005cd",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "en",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first speaker's breaths, hesitations, little chuckle and shifting pace sound more spontaneous, while the second voice feels more scripted and clipped.",
+   "session": "d1f4eaee44",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "de",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 5,
+   "why": "The first speaker's breathing, hesitation, little laugh and shifting rhythm sound spontaneous, while the second voice sounds unusually even and scripted.",
+   "session": "108a1e51e2",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "de",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 5,
+   "why": "The first voice has natural hesitations, audible breaths, a spontaneous chuckle and varied pacing, while the second sounds overly precise and scripted.",
+   "session": "a4a1f94d11",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "de",
+   "right": "answers",
+   "order": [
+    "caller",
+    "answers"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 5,
+   "why": "The second speaker has natural hesitations, audible breaths, a spontaneous chuckle and varied pacing, while the first sounds noticeably uniform and scripted.",
+   "session": "68228b5f8e",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "de",
+   "right": "answers",
+   "order": [
+    "caller",
+    "answers"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 5,
+   "why": "The second speaker's natural hesitations, audible breaths, little chuckle and shifting pace sound much more spontaneous than the first speaker's rigid, evenly articulated delivery.",
+   "session": "f76538a4ac",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "tr",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 5,
+   "why": "İlk sesteki nefesler, hafif gülüşler ve düşünürken duraksamalar doğal geliyor, ikinci ses ise fazla düz ve mekanik konuşuyor.",
+   "session": "657fcc75e5",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "tr",
+   "right": "answers",
+   "order": [
+    "caller",
+    "answers"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 5,
+   "why": "İkinci sesteki nefesler, hafif gülüşler, duraksamalar ve değişen konuşma temposu çok daha doğal geliyor.",
+   "session": "78bc3fdfdc",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "tr",
+   "right": "answers",
+   "order": [
+    "caller",
+    "answers"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 5,
+   "why": "İkinci sesteki nefes alışlar, hafif gülüşler, düşünürken duraksamalar ve değişen konuşma temposu çok daha doğal geliyor.",
+   "session": "eb93386dc6",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "tr",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 5,
+   "why": "İlk sesteki tereddütler, nefes alışları ve hafif gülüşler doğal geliyor, ikinci ses ise fazla düz ve tekdüze konuşuyor.",
+   "session": "33159fa3d2",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "ar",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first speaker has natural hesitations, audible breaths, a little chuckle and more varied pacing, while the second sounds unusually smooth and scripted.",
+   "session": "fba7fecaa3",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "ar",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first speaker has more natural hesitations, audible breaths, a spontaneous chuckle and varied pacing, while the second sounds more like a scripted reading.",
+   "session": "02b8314f6a",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "ar",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 5,
+   "why": "The first voice has natural hesitations, audible breaths, a spontaneous chuckle and varied pacing, while the second sounds rigid and mechanically even.",
+   "session": "c500d0a85a",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "ar",
+   "right": "answers",
+   "order": [
+    "caller",
+    "answers"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 5,
+   "why": "The second speaker's audible breaths, hesitations, little chuckle and varied pacing sound much more spontaneous than the first speaker's uniform delivery.",
+   "session": "cdebc426f2",
+   "tries": 1
+  },
+  {
+   "part": "live3",
+   "pair": "en",
+   "right": "live3",
+   "order": [
+    "live3",
+    "en"
+   ],
+   "chosen": "en",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second speaker's hesitations, breathing, little chuckle, and changing rhythm sound spontaneous and conversational.",
+   "session": "58d375dec0",
+   "tries": 1
+  },
+  {
+   "part": "live3",
+   "pair": "en",
+   "right": "live3",
+   "order": [
+    "live3",
+    "en"
+   ],
+   "chosen": "en",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "İkinci kayıtta cevap veren kişinin duraksamaları, nefes alışları, hafif gülüşü ve ses tonundaki değişimler daha doğal geliyor.",
+   "session": "90758b3773",
+   "tries": 1
+  },
+  {
+   "part": "live3",
+   "pair": "en",
+   "right": "live3",
+   "order": [
+    "live3",
+    "en"
+   ],
+   "chosen": "en",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "İkinci kayıttaki adamın doğal duraksamaları, nefes alışları, hafif gülüşü ve değişen ses tonu gerçek bir sohbet hissi veriyor.",
+   "session": "f3250f43de",
+   "tries": 1
+  },
+  {
+   "part": "live3",
+   "pair": "de",
+   "right": "live3",
+   "order": [
+    "live3",
+    "de"
+   ],
+   "chosen": "de",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second speaker's natural hesitations, subtle chuckle, audible breaths and varied pacing sound more spontaneous and conversational.",
+   "session": "03cf8ee9c1",
+   "tries": 1
+  },
+  {
+   "part": "live3",
+   "pair": "de",
+   "right": "live3",
+   "order": [
+    "de",
+    "live3"
+   ],
+   "chosen": "de",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The man's little hesitations, audible breaths, spontaneous chuckle and shifting pace sound more natural than the woman's relatively uniform delivery.",
+   "session": "5cf18f10ea",
+   "tries": 1
+  },
+  {
+   "part": "live3",
+   "pair": "de",
+   "right": "live3",
+   "order": [
+    "live3",
+    "de"
+   ],
+   "chosen": "de",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second speaker's spontaneous hesitations, little chuckle, audible breaths and shifting rhythm sound considerably more natural than the first speaker's steady, rehearsed delivery.",
+   "session": "7cc6f16e86",
+   "tries": 1
+  },
+  {
+   "part": "live3",
+   "pair": "tr",
+   "right": "live3",
+   "order": [
+    "tr",
+    "live3"
+   ],
+   "chosen": "tr",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 3,
+   "why": "İlk kayıtta adamın duraksamaları, hafif gülüşü ve ses tonundaki değişimler daha doğal geliyor.",
+   "session": "5f7cb78ac5",
+   "tries": 2
+  },
+  {
+   "part": "live3",
+   "pair": "tr",
+   "right": "live3",
+   "order": [
+    "live3",
+    "tr"
+   ],
+   "chosen": "tr",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second speaker’s little hesitations, chuckles and shifts in pace sound more spontaneous than the first speaker’s polished, even delivery.",
+   "session": "1bcf691874",
+   "tries": 1
+  },
+  {
+   "part": "live3",
+   "pair": "tr",
+   "right": "live3",
+   "order": [
+    "tr",
+    "live3"
+   ],
+   "chosen": "tr",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 2,
+   "why": "The speaker in one sounds more spontaneous, with natural hesitations, little chuckles and expressive changes in rhythm.",
+   "session": "5df8cef07e",
+   "tries": 1
+  },
+  {
+   "part": "live3",
+   "pair": "ar",
+   "right": "live3",
+   "order": [
+    "ar",
+    "live3"
+   ],
+   "chosen": "ar",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 2,
+   "why": "The first speaker’s hesitations, audible breaths, little chuckle and shifting pace sound more spontaneous and conversational.",
+   "session": "fdf6e709ac",
+   "tries": 1
+  },
+  {
+   "part": "live3",
+   "pair": "ar",
+   "right": "live3",
+   "order": [
+    "ar",
+    "live3"
+   ],
+   "chosen": "live3",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 3,
+   "why": "İkinci kayıtta kadının ses tonu, nefes alışları ve konuşma ritmi daha doğal, ilkinde ise duraksamalar biraz yapay geliyor.",
+   "session": "4fe2287250",
+   "tries": 1
+  },
+  {
+   "part": "live3",
+   "pair": "ar",
+   "right": "live3",
+   "order": [
+    "ar",
+    "live3"
+   ],
+   "chosen": "ar",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 3,
+   "why": "The hesitations, audible breaths, little chuckle and variations in pacing sound more spontaneous and conversational.",
+   "session": "76a025e759",
+   "tries": 1
+  },
+  {
+   "part": "film",
+   "pair": "de",
+   "right": "de",
+   "order": [
+    "en",
+    "de"
+   ],
+   "chosen": "de",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 2,
+   "why": "The second man's hesitations, subtle changes in pitch, and little chuckle sound more spontaneous and conversational.",
+   "session": "69fe0e2653",
+   "tries": 1
+  },
+  {
+   "part": "film",
+   "pair": "de",
+   "right": "de",
+   "order": [
+    "de",
+    "en"
+   ],
+   "chosen": "de",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 2,
+   "why": "The man's hesitations, breathing and little laugh flow more naturally into his speech, while the second voice sounds slightly more rehearsed.",
+   "session": "20cfb07f73",
+   "tries": 1
+  },
+  {
+   "part": "film",
+   "pair": "de",
+   "right": "de",
+   "order": [
+    "de",
+    "en"
+   ],
+   "chosen": "de",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 2,
+   "why": "The man's uneven pacing, quiet hesitations and little laugh sound more spontaneous, while the second voice feels slightly more rehearsed.",
+   "session": "b7ee3d89a1",
+   "tries": 1
+  },
+  {
+   "part": "film",
+   "pair": "de",
+   "right": "de",
+   "order": [
+    "de",
+    "en"
+   ],
+   "chosen": "de",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 2,
+   "why": "The man's pauses, little chuckle and shifts in emphasis sound more spontaneous in one, while his delivery in two feels slightly more rehearsed.",
+   "session": "0889164f0c",
+   "tries": 1
+  },
+  {
+   "part": "film",
+   "pair": "tr",
+   "right": "tr",
+   "order": [
+    "tr",
+    "en"
+   ],
+   "chosen": "en",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 2,
+   "why": "The man's pauses, shifts in emphasis and little chuckle flow more naturally in two, while one sounds slightly more rehearsed.",
+   "session": "f311c83ba1",
+   "tries": 1
+  },
+  {
+   "part": "film",
+   "pair": "tr",
+   "right": "tr",
+   "order": [
+    "en",
+    "tr"
+   ],
+   "chosen": "en",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 3,
+   "why": "His pauses, breaths, and little chuckle feel more spontaneous, while the second man's delivery sounds slightly more rehearsed and rhythmically predictable.",
+   "session": "5952c02b8c",
+   "tries": 1
+  },
+  {
+   "part": "film",
+   "pair": "tr",
+   "right": "tr",
+   "order": [
+    "tr",
+    "en"
+   ],
+   "chosen": "en",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 2,
+   "why": "His shifts in emphasis, hesitation and little laugh flow more naturally into the surrounding speech.",
+   "session": "d2e983ff1a",
+   "tries": 1
+  },
+  {
+   "part": "film",
+   "pair": "tr",
+   "right": "tr",
+   "order": [
+    "tr",
+    "en"
+   ],
+   "chosen": "en",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 3,
+   "why": "The man's pauses, shifts in emphasis and little laugh flow more naturally into his speech, while the first man's delivery sounds more segmented and rehearsed.",
+   "session": "070967b0d0",
+   "tries": 1
+  },
+  {
+   "part": "film",
+   "pair": "ar",
+   "right": "ar",
+   "order": [
+    "en",
+    "ar"
+   ],
+   "chosen": "en",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 3,
+   "why": "The man's pauses, shifts in pitch and little laugh flow more naturally, while the second voice sounds more measured and rehearsed.",
+   "session": "43d1b8897c",
+   "tries": 1
+  },
+  {
+   "part": "film",
+   "pair": "ar",
+   "right": "ar",
+   "order": [
+    "en",
+    "ar"
+   ],
+   "chosen": "en",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 3,
+   "why": "The man's pauses, shifts in emphasis and little chuckle flow more naturally in one, while his delivery in two sounds more segmented and rehearsed.",
+   "session": "c457482c17",
+   "tries": 1
+  },
+  {
+   "part": "film",
+   "pair": "ar",
+   "right": "ar",
+   "order": [
+    "ar",
+    "en"
+   ],
+   "chosen": "en",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 3,
+   "why": "His hesitations, subtle changes in pitch, and little laugh flow more naturally, while the first man's delivery feels more segmented and deliberate.",
+   "session": "bdb6611726",
+   "tries": 1
+  },
+  {
+   "part": "film",
+   "pair": "ar",
+   "right": "ar",
+   "order": [
+    "ar",
+    "en"
+   ],
+   "chosen": "en",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 3,
+   "why": "His pauses, changes in emphasis and little laugh flow more naturally, while the first man's delivery sounds more segmented and deliberate.",
+   "session": "9a6cd475bd",
+   "tries": 1
+  }
+ ]
+}

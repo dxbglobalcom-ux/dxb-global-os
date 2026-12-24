@@ -1,0 +1,734 @@
+{
+ "right": {
+  "callers": {
+   "live3": 4,
+   "en": 4,
+   "de": 4,
+   "tr": 4,
+   "ar": 4
+  },
+  "live3": {
+   "en": 3,
+   "de": 3,
+   "tr": 3,
+   "ar": 3
+  },
+  "film": {
+   "de": 4,
+   "tr": 0,
+   "ar": 0
+  }
+ },
+ "reproduced": {
+  "callers": true,
+  "live3": true,
+  "film": false
+ },
+ "passes": false,
+ "answers": [
+  {
+   "part": "callers",
+   "pair": "live3",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 5,
+   "why": "One sounds casually responsive, with naturally shifting emphasis and pace, while two delivers each phrase with conspicuously polished timing and a staged-sounding hesitation.",
+   "session": "b2b239a98d",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "live3",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 5,
+   "why": "One sounds spontaneously responsive, while two has conspicuously polished phrasing, carefully spaced pauses and an almost staged hesitation.",
+   "session": "5d3ac0df5a",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "live3",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 5,
+   "why": "One has a naturally shifting conversational rhythm and vocal colour, while two sounds unusually polished, with conspicuously placed pauses and rehearsed changes of emphasis.",
+   "session": "8d1cfbf792",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "live3",
+   "right": "answers",
+   "order": [
+    "caller",
+    "answers"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 5,
+   "why": "The second voice flows naturally through the order and reacts with subtle changes in tone, while the first sounds conspicuously segmented, with carefully placed emphasis and an especially artificial-sounding hesitation.",
+   "session": "b240b88446",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "en",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "One sounds like he is thinking as he speaks, with small, uneven shifts in pace and tone, while two delivers each phrase with conspicuously neat emphasis and abrupt transitions.",
+   "session": "a2fb5e4032",
+   "tries": 2
+  },
+  {
+   "part": "callers",
+   "pair": "en",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first voice shifts pace and tone as if thinking through the conversation, while the second sounds unusually polished, with each phrase delivered on cue.",
+   "session": "08b188ae26",
+   "tries": 2
+  },
+  {
+   "part": "callers",
+   "pair": "en",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first voice shifts pace and emphasis as if thinking through the answer, while the second delivers each question with a conspicuously polished, rehearsed cadence.",
+   "session": "f9a8f84aa5",
+   "tries": 3
+  },
+  {
+   "part": "callers",
+   "pair": "en",
+   "right": "answers",
+   "order": [
+    "caller",
+    "answers"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 3,
+   "why": "The second voice sounds more like someone thinking through an answer as he speaks, while the first has a consistently polished, rehearsed cadence.",
+   "session": "de6ef78fb3",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "de",
+   "right": "answers",
+   "order": [
+    "caller",
+    "answers"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 5,
+   "why": "The second voice shifts naturally in pace, emphasis and tone as the speaker thinks, while the first sounds unusually uniform and rehearsed.",
+   "session": "2cee6463b7",
+   "tries": 3
+  },
+  {
+   "part": "callers",
+   "pair": "de",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 5,
+   "why": "İlk ses düşünürken kendiliğinden yavaşlayıp hızlanıyor, ikinci ses ise her cümleyi önceden belirlenmiş bir vurguyla okuyor gibi geliyor.",
+   "session": "8bbc4e0d56",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "de",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 5,
+   "why": "The first voice shifts pace and tone as if thinking through the conversation, while the second sounds mechanically even, with conspicuously placed stresses and pauses.",
+   "session": "3119857a92",
+   "tries": 2
+  },
+  {
+   "part": "callers",
+   "pair": "de",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 5,
+   "why": "The first voice shifts pace and emphasis as if thinking aloud, while the second has a conspicuously even, rehearsed cadence and almost identical question inflections.",
+   "session": "6db1663e52",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "tr",
+   "right": "answers",
+   "order": [
+    "caller",
+    "answers"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "İkinci seste konuşurken düşünüyormuş gibi doğal bir ritim ve ton değişimi duyuyorum, ilkinde ise cümleler peş peşe ve aynı kalıpla okunuyor gibi geliyor.",
+   "session": "c2d3baf9cc",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "tr",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 3,
+   "why": "Birinci ses yer yer rol yapıyor gibi gelse de konuşurken tonu daha doğal değişiyor, ikinci ses ise cümleleri aynı ezgiyle peş peşe okuyor.",
+   "session": "1b792e6f36",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "tr",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "İlk seste düşünürken konuşmanın ritmi ve sesin rengi daha doğal değişiyor, ikinci ses ise her cümleyi aynı tonda okuyup aniden kesiyor.",
+   "session": "9f13792c7e",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "tr",
+   "right": "answers",
+   "order": [
+    "caller",
+    "answers"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "İkinci ses yer yer rol yapıyor gibi gelse de konuşurken tonu ve ritmi daha doğal değişiyor, birinci ses ise cümleleri aynı mekanik vurguyla okuyor.",
+   "session": "a086fb3f9d",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "ar",
+   "right": "answers",
+   "order": [
+    "caller",
+    "answers"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 3,
+   "why": "İkinci ses yer yer rol yapıyor gibi gelse de konuşurken tonu ve temposu daha doğal değişiyor, ilk ses ise metin okur gibi akıyor.",
+   "session": "b15931bbbb",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "ar",
+   "right": "answers",
+   "order": [
+    "answers",
+    "caller"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 3,
+   "why": "İlk seste konuşmanın temposu ve tonu düşünceyle birlikte değişiyor, ikinci ses ise soruları bile aynı düzgün ve kontrollü ritimle okuyor.",
+   "session": "0a844d0c9d",
+   "tries": 1
+  },
+  {
+   "part": "callers",
+   "pair": "ar",
+   "right": "answers",
+   "order": [
+    "caller",
+    "answers"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second voice changes pace and emphasis as if thinking through the answer, while the first maintains a polished, evenly projected reading rhythm.",
+   "session": "231faa2759",
+   "tries": 4
+  },
+  {
+   "part": "callers",
+   "pair": "ar",
+   "right": "answers",
+   "order": [
+    "caller",
+    "answers"
+   ],
+   "chosen": "answers",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "İkinci ses konuşurken düşünüyor gibi geliyor, ilk ses ise soruları bile aynı düzgün ritimle metinden okuyor gibi.",
+   "session": "b4adaf8a28",
+   "tries": 1
+  },
+  {
+   "part": "live3",
+   "pair": "en",
+   "right": "live3",
+   "order": [
+    "en",
+    "live3"
+   ],
+   "chosen": "live3",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second speaker sounds casually responsive, while the first speaker's carefully timed hesitation, chuckle and emphatic delivery feel rehearsed.",
+   "session": "aadc75a6fb",
+   "tries": 1
+  },
+  {
+   "part": "live3",
+   "pair": "en",
+   "right": "live3",
+   "order": [
+    "en",
+    "live3"
+   ],
+   "chosen": "live3",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second speaker sounds casually responsive, while the first speaker's emphases, pauses and chuckle feel deliberately staged for the listener.",
+   "session": "cdf0fdab6b",
+   "tries": 1
+  },
+  {
+   "part": "live3",
+   "pair": "en",
+   "right": "live3",
+   "order": [
+    "en",
+    "live3"
+   ],
+   "chosen": "live3",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second responder sounds casually engaged in the exchange, while the first has a noticeably staged rhythm, with carefully placed pauses, emphasis and laughter.",
+   "session": "288100228a",
+   "tries": 2
+  },
+  {
+   "part": "live3",
+   "pair": "de",
+   "right": "live3",
+   "order": [
+    "de",
+    "live3"
+   ],
+   "chosen": "live3",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second speaker sounds casually responsive, while the first speaker’s pauses, chuckle and shifts in emphasis feel deliberately performed.",
+   "session": "163d9a0bc5",
+   "tries": 1
+  },
+  {
+   "part": "live3",
+   "pair": "de",
+   "right": "live3",
+   "order": [
+    "live3",
+    "de"
+   ],
+   "chosen": "live3",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 3,
+   "why": "The first voice sounds casually responsive and uneven in a natural way, while the second voice’s pauses, chuckle and changes of emphasis feel more deliberately performed.",
+   "session": "574735fe5b",
+   "tries": 1
+  },
+  {
+   "part": "live3",
+   "pair": "de",
+   "right": "live3",
+   "order": [
+    "live3",
+    "de"
+   ],
+   "chosen": "live3",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 3,
+   "why": "The first voice moves through the order with an unselfconscious everyday rhythm, while the second voice’s pauses, chuckle and changes of emphasis sound more deliberately performed.",
+   "session": "cda6ea4115",
+   "tries": 1
+  },
+  {
+   "part": "live3",
+   "pair": "tr",
+   "right": "live3",
+   "order": [
+    "live3",
+    "tr"
+   ],
+   "chosen": "live3",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "İlk kayıtta kadın siparişi konuşmanın akışına göre tekrarlarken ikinci kayıtta erkeğin duraksamaları, vurguları ve gülüşü önceden çalışılmış gibi geliyor.",
+   "session": "b2e0a1e64b",
+   "tries": 1
+  },
+  {
+   "part": "live3",
+   "pair": "tr",
+   "right": "live3",
+   "order": [
+    "live3",
+    "tr"
+   ],
+   "chosen": "live3",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The woman in one sounds casually responsive, while the man in two gives his hesitations, chuckles and changes of emphasis a noticeably rehearsed, almost dubbed quality.",
+   "session": "c23fe20613",
+   "tries": 1
+  },
+  {
+   "part": "live3",
+   "pair": "tr",
+   "right": "live3",
+   "order": [
+    "tr",
+    "live3"
+   ],
+   "chosen": "live3",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second speaker sounds casually responsive, while the first speaker's carefully spaced hesitations, emphatic shifts and chuckles feel deliberately performed.",
+   "session": "d9e72a9a95",
+   "tries": 1
+  },
+  {
+   "part": "live3",
+   "pair": "ar",
+   "right": "live3",
+   "order": [
+    "ar",
+    "live3"
+   ],
+   "chosen": "live3",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "İkinci kayıtta kadın siparişi tekrarlarken doğal bir akışla konuşuyor, ilkinde erkeğin duraksamaları ve vurguları sahnelenmiş gibi geliyor.",
+   "session": "1082ff7dcd",
+   "tries": 3
+  },
+  {
+   "part": "live3",
+   "pair": "ar",
+   "right": "live3",
+   "order": [
+    "ar",
+    "live3"
+   ],
+   "chosen": "live3",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second speaker sounds casually responsive, with an uneven conversational rhythm, while the first speaker’s pauses, emphasis and chuckle sound deliberately staged.",
+   "session": "12507c2a2f",
+   "tries": 3
+  },
+  {
+   "part": "live3",
+   "pair": "ar",
+   "right": "live3",
+   "order": [
+    "live3",
+    "ar"
+   ],
+   "chosen": "live3",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The first responder sounds casually engaged in the call, while the second responder's pauses, breaths and chuckle sound deliberately placed to convey a rehearsed emotion.",
+   "session": "ebb1ee28bb",
+   "tries": 1
+  },
+  {
+   "part": "film",
+   "pair": "de",
+   "right": "de",
+   "order": [
+    "en",
+    "de"
+   ],
+   "chosen": "de",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The German man's voice shifts naturally as he thinks and responds, while the English man's pauses and emphases sound more deliberately performed.",
+   "session": "3fd6a191ea",
+   "tries": 1
+  },
+  {
+   "part": "film",
+   "pair": "de",
+   "right": "de",
+   "order": [
+    "en",
+    "de"
+   ],
+   "chosen": "de",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The German man's voice shifts in pace and colour as if he's thinking aloud, while the English man's emphases and pauses sound more deliberately performed.",
+   "session": "78daf304cf",
+   "tries": 1
+  },
+  {
+   "part": "film",
+   "pair": "de",
+   "right": "de",
+   "order": [
+    "de",
+    "en"
+   ],
+   "chosen": "de",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 4,
+   "why": "The German man's voice shifts naturally as he thinks and responds, while the English man's pauses, chuckle and emphatic stresses sound more deliberately performed.",
+   "session": "81b05b49c3",
+   "tries": 1
+  },
+  {
+   "part": "film",
+   "pair": "de",
+   "right": "de",
+   "order": [
+    "en",
+    "de"
+   ],
+   "chosen": "de",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The German speaker’s voice shifts naturally as he thinks and responds, while the English speaker’s pauses, emphasis and chuckle sound more deliberately performed.",
+   "session": "28d36af7cd",
+   "tries": 1
+  },
+  {
+   "part": "film",
+   "pair": "tr",
+   "right": "tr",
+   "order": [
+    "en",
+    "tr"
+   ],
+   "chosen": "en",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 3,
+   "why": "İlk kayıtta adamın sesi konuşmanın akışına göre kendiliğinden değişiyor, ikincideyse vurgular ve duraklamalar daha çok dublaj hissi veriyor.",
+   "session": "347b5edc2f",
+   "tries": 1
+  },
+  {
+   "part": "film",
+   "pair": "tr",
+   "right": "tr",
+   "order": [
+    "tr",
+    "en"
+   ],
+   "chosen": "en",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 4,
+   "why": "The second man's voice shifts naturally as his thoughts unfold, while the first man's pauses, emphasis and chuckles sound more deliberately performed.",
+   "session": "9bdea927da",
+   "tries": 1
+  },
+  {
+   "part": "film",
+   "pair": "tr",
+   "right": "tr",
+   "order": [
+    "en",
+    "tr"
+   ],
+   "chosen": "en",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 3,
+   "why": "İlk kayıtta adamın sesi düşüncesiyle birlikte kendiliğinden değişiyor, ikincideyse vurgular ve duraksamalar biraz fazla özenle yerleştirilmiş gibi geliyor.",
+   "session": "75645e8a34",
+   "tries": 1
+  },
+  {
+   "part": "film",
+   "pair": "tr",
+   "right": "tr",
+   "order": [
+    "tr",
+    "en"
+   ],
+   "chosen": "en",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 3,
+   "why": "İkinci kayıtta adamın sesi düşüncesiyle birlikte doğal biçimde değişiyor, ilkinde ise vurgular ve duraklamalar daha çok önceden çalışılmış gibi geliyor.",
+   "session": "e4d809809a",
+   "tries": 1
+  },
+  {
+   "part": "film",
+   "pair": "ar",
+   "right": "ar",
+   "order": [
+    "ar",
+    "en"
+   ],
+   "chosen": "en",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 3,
+   "why": "The second man's voice shifts naturally as he thinks through his answers, while the first man's pauses and emphasis sound more deliberately performed.",
+   "session": "f08cb0a012",
+   "tries": 2
+  },
+  {
+   "part": "film",
+   "pair": "ar",
+   "right": "ar",
+   "order": [
+    "en",
+    "ar"
+   ],
+   "chosen": "en",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 3,
+   "why": "The first man's emphasis and pacing shift naturally with his thoughts, while the second man's pauses and changes of tone sound more deliberately performed.",
+   "session": "146e836806",
+   "tries": 1
+  },
+  {
+   "part": "film",
+   "pair": "ar",
+   "right": "ar",
+   "order": [
+    "ar",
+    "en"
+   ],
+   "chosen": "en",
+   "heard_both": true,
+   "more_human": "two",
+   "by_how_much": 3,
+   "why": "The second man's voice shifts naturally as he works through his answer, while the first man's pauses and changes of emphasis sound more deliberately staged.",
+   "session": "87ec0cfae2",
+   "tries": 1
+  },
+  {
+   "part": "film",
+   "pair": "ar",
+   "right": "ar",
+   "order": [
+    "en",
+    "ar"
+   ],
+   "chosen": "en",
+   "heard_both": true,
+   "more_human": "one",
+   "by_how_much": 3,
+   "why": "The first man's thoughts flow into one another more naturally, while the second man's pauses and changes of emphasis sound more deliberately staged.",
+   "session": "0aa8de282c",
+   "tries": 1
+  }
+ ]
+}

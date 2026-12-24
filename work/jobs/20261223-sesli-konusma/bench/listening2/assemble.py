@@ -1,23 +1,29 @@
-"""python assemble.py [CANDIDATE...] : the chosen take of every line put into its exchange, and the key of the round.
+"""python assemble.py [CANDIDATE...] [--whole] : the chosen take of every answer behind the caller it answers, and the key of the round.
 
-clips/SCRIPT/CANDIDATE.wav       the exchange, both voices, the agent in full band
-clips/SCRIPT-line/CANDIDATE.wav  the same with the agent on the line the Live 3 recording went through
-key.json                         what every clip is: engine, version, settings, reference, licence, where it ran, its takes
+clips/SCRIPT.LINE/CANDIDATE.wav       one answer behind the caller's recorded words, the agent in full band
+clips/SCRIPT.LINE-line/CANDIDATE.wav  the same with the agent on the line the Live 3 recording went through
+clips/swap/..., clips/swap-line/...   his answers on the fixed recording of the Live 3 call
+clips/SCRIPT/..., only with --whole   the whole talk, to be listened to. The caller's later words move with the length of
+                                      his answers, so two of these are never compared
+key.json                              what every clip is: engine, version, settings, reference, licence, where it ran, its takes
 
-Every clip has one loudness. A candidate is a folder under turns/ that hear.py has heard, whoever filled it.
+Nothing is laid under a voice: where he is silent his track is empty. Every clip has one loudness. A candidate is a folder under turns/ that hear.py has heard, whoever filled it.
 """
+import argparse
+import io
 import json
 import subprocess
 import sys
+from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
 import soundfile as sf
 from scipy.signal import butter, sosfiltfilt
 
-from exchanges import load, without
-from paths import ROUND
-from takes import chosen
+from exchanges import PINNED, load, with_replies, without
+from paths import ROUND, SECOND, keep, writable
+from takes import chosen, speaks
 
 sys.path.append(str(Path(__file__).parent.parent / "speaking"))
 from listening import loudness  # noqa: E402
@@ -30,6 +36,7 @@ PEAK = 0.84  # -1.5 dB, so that what lies between the samples stays under -1
 SPEAKER_BAND_HZ = (120, 4100)  # the bench agent is set to an intercom speaker: its recording holds nothing above
 LINE_KBITS = 80  # the size of that call's Opus packets
 EDGE_S = 0.03
+VOICES = {"voice_to_judge": "the man who answers", "caller": "the woman who speaks first: a stand-in made with edge-tts, not to be judged"}
 SPOKEN_LINE_S = 1.0  # shorter ones are sounds, too short to measure a loudness on
 
 
@@ -52,6 +59,8 @@ def on_the_line(samples):
 
 def at_loudness(samples, scratch):
     """The samples at LUFS, their peaks held under PEAK."""
+    if not samples.any():
+        return samples  # silence has no loudness to bring anywhere
     for _ in range(3):  # holding the peaks takes a little loudness away again
         sf.write(scratch, samples, RATE, subtype="FLOAT")
         louder = samples * 10 ** ((LUFS - loudness(scratch)[0]) / 20)
@@ -80,14 +89,19 @@ def track(pieces, starts, length_s):
 
 
 def spoken(candidate, script, turns, heard):
-    """The chosen take of each of the agent's lines, trimmed; and which take it was. None if a line has none."""
+    """The chosen take of each of the agent's lines, trimmed; and which take it was. None if a line has none with speech in it."""
     folder = ROUND / "turns" / candidate
+    picked = json.loads((folder / "picked.json").read_text()) if (folder / "picked.json").exists() else {}  # "SCRIPT/LINE": take, by the ear
     pieces, used = {}, {}
     for turn in (t for t in turns if t["who"] == "agent"):
-        takes = {int(key.rsplit("-", 1)[1]): found for key, found in heard.items() if key.startswith(f"{script}/{turn['id']}-")}
+        takes = {int(key.rsplit("-", 1)[1]): found for key, found in heard.items()
+                 if key.startswith(f"{script}/{turn['id']}-") and speaks(found)}
         if not takes:
             return None
-        used[turn["id"]] = take = chosen(takes, turn.get("lasts"))
+        take = picked.get(f"{script}/{turn['id']}", chosen(takes, turn.get("lasts")))
+        if take not in takes or not (folder / script / f"{turn['id']}-{take}.wav").exists():
+            sys.exit(f"{folder.name}: take {take!r} of {script}/{turn['id']} is no checked take, there are {sorted(takes)}: see picked.json and heard.json")
+        used[turn["id"]] = take
         samples = loaded(folder / script / f"{turn['id']}-{take}.wav")
         start, end = (int(takes[take][edge] * RATE) for edge in ("from_s", "to_s"))
         cut = samples[max(0, start - int(EDGE_S * RATE)) : end + int(EDGE_S * RATE)].copy()
@@ -102,8 +116,8 @@ def evened(pieces, scratch):
     """The spoken lines at one loudness, so that he does not jump from line to line; a sound on its own keeps the place
     beside them that the engine gave it."""
     lines = {turn: at_loudness(samples, scratch) for turn, samples in pieces.items() if len(samples) >= SPOKEN_LINE_S * RATE}
-    lift = np.mean([rms(lines[turn]) / rms(pieces[turn]) for turn in lines])
-    scratch.unlink()
+    lift = np.mean([rms(lines[turn]) / rms(pieces[turn]) for turn in lines]) if lines else 1.0  # a sound that is the whole answer
+    scratch.unlink(missing_ok=True)
     return {turn: lines[turn] if turn in lines else np.clip(samples * lift, -PEAK, PEAK) for turn, samples in pieces.items()}
 
 
@@ -115,25 +129,37 @@ def write_clip(name, folder, caller, agent):
     """One clip from the two voices' tracks; its path."""
     path = ROUND / "clips" / folder / f"{name}.wav"
     path.parent.mkdir(parents=True, exist_ok=True)
-    both = at_loudness(caller, path) + at_loudness(agent, path)
-    sf.write(path, at_loudness(both, path), RATE, subtype="PCM_16")
+    scratch, file = path.with_suffix(".part.wav"), io.BytesIO()
+    both = at_loudness(caller, scratch) + at_loudness(agent, scratch)
+    sf.write(file, at_loudness(both, scratch), RATE, format="WAV", subtype="PCM_16")
+    scratch.unlink()
+    keep(path, file.getvalue())
     return str(path.relative_to(ROUND))
 
 
+def recorded_caller(path, pin):
+    if not path.exists() or sha256(path.read_bytes()).hexdigest() != pin:
+        sys.exit(f"{path} is not the recording that was heard: the callers stay as they are")
+    return loaded(path)
+
+
 def callers(script, exchange):
-    """The caller's part: his own channel of the recording for the swap, else a file per line."""
+    """The caller's part, as recorded: his own channel of the call for the swap, else a file per line."""
     if "caller_audio" in exchange:
-        return {}, loaded(LIVE3 / exchange["caller_audio"])
-    folder = ROUND / "callers" / script.removesuffix("-bank")
-    return {t["id"]: loaded(folder / f"{t['id']}.wav") for t in exchange["turns"] if t["who"] == "caller"}, None
+        return {}, recorded_caller(LIVE3 / exchange["caller_audio"], exchange["caller_audio_sha256"])
+    folder = exchange.get("caller_of", script.removesuffix("-bank"))
+    files = {t["id"]: f"{folder}/{t['id']}.wav" for t in exchange["turns"] if t["who"] == "caller"}
+    return {turn: recorded_caller(SECOND / "callers" / file, PINNED.get(file)) for turn, file in files.items()}, None
 
 
-def main(names):
-    exchanges = load()
-    (ROUND / "clips").mkdir(exist_ok=True)
+def main(names, whole=False):
+    writable()
+    exchanges = {script: exchange for script, exchange in with_replies(load()).items()
+                 if "caller_audio" in exchange or ("takes_of" not in exchange) == whole}
     key = {}
     for script, exchange in exchanges.items():
         lines, recorded = callers(script, exchange)
+        takes_of = exchange.get("takes_of", script)
         if recorded is not None:
             key[write_clip("live3-female", f"{script}-line", recorded, loaded(LIVE3 / exchange["caller_audio"], channel=1))] = {
                 "engine": "Fish Audio Live 3", "version": "the call en1 of 2026-12-24, drive-thru agent, voice Clara by default (not seen on the wire)",
@@ -142,12 +168,12 @@ def main(names):
                 "ran": "reached through the service", "seconds": round(len(recorded) / RATE, 1), "agent_on_the_line": True}
         for name in names or sorted(folder.parent.name for folder in (ROUND / "turns").glob("*/heard.json")):
             heard = json.loads((ROUND / "turns" / name / "heard.json").read_text())
-            marks_it_lacks = {t["id"] for t in exchange["turns"] if t["text"] == "{breath}" and f"{script}/{t['id']}-1" not in heard}
+            marks_it_lacks = {t["id"] for t in exchange["turns"] if t["text"] == "{breath}" and f"{takes_of}/{t['id']}-1" not in heard}
             turns = without(exchange["turns"], marks_it_lacks)
-            found = spoken(name, script, turns, heard)
+            found = spoken(name, takes_of, turns, heard)
             if not found:
-                if any(line.startswith(f"{script}/") for line in heard):
-                    print("left out:", name, "has not every line of", script)
+                if any(line.startswith(f"{takes_of}/") for line in heard):
+                    print("left out:", name, "has no take with speech for all of", script)
                 continue
             pieces, used = found
             seconds = {turn: len(samples) / RATE for turn, samples in {**lines, **pieces}.items()}
@@ -157,14 +183,20 @@ def main(names):
             about = json.loads((ROUND / "turns" / name / "about.json").read_text())
             about["reference"] = about.pop("references")[exchange["code"]]
             agent = track(pieces, starts, length_s)
-            about |= {"seconds": round(length_s, 1), "takes": used, "starts_s": {t: round(s, 2) for t, s in starts.items()}}
+            about |= VOICES | {"seconds": round(length_s, 1), "takes": used, "starts_s": {t: round(s, 2) for t, s in starts.items()},
+                              "for_comparison": not whole or recorded is not None}
             key[write_clip(name, script, caller, agent)] = {**about, "agent_on_the_line": False}
             key[write_clip(name, f"{script}-line", caller, on_the_line(agent))] = {**about, "agent_on_the_line": True}
+    for clip, about in key.items():
+        about["sha256"] = sha256((ROUND / clip).read_bytes()).hexdigest() if (ROUND / clip).exists() else None
     print(len(key), "clips")
     file = ROUND / "key.json"
-    file.write_text(json.dumps((json.loads(file.read_text()) if names and file.exists() else {}) | key,
-                               indent=1, ensure_ascii=False) + "\n")
+    keep(file, (json.dumps((json.loads(file.read_text()) if file.exists() else {}) | key, indent=1, ensure_ascii=False) + "\n").encode())
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    asked = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    asked.add_argument("candidates", nargs="*", metavar="CANDIDATE")
+    asked.add_argument("--whole", action="store_true", help="the whole talk of each script too")
+    asked = asked.parse_args()
+    main(asked.candidates, asked.whole)
