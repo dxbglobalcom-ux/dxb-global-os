@@ -38,7 +38,8 @@ The holding's own conversation line, with the holding's model as the brain. Its 
 B the base weights with a woman's clip, C Kızagan, D EMA Lightning; key in `listening-key.json` of the bench). His
 verdict: none is natural; the two men's voices (A, C) "aşırı robotik", the two women's (B, D) "fena değil" and still
 not enough; no voice made the small sounds of a conversation ("hı hı", "hmm", "peki", "şimdi", "anladım"). What he
-wants: a male voice, natural. So a voice is first judged natural by his ear, in talk and not in read sentences, and
+wants: a male voice, natural; his bar, the same day: "wow dedirtecek, işte bu tam insan sesi", the other side
+feeling full naturalness, as in the Live 3 recording he heard — nothing clearly below Fish Live 3 goes to him. So a voice is first judged natural by his ear, in talk and not in read sentences, and
 only then measured for speed; the speed figures of step 1 choose nothing until then. The licence is no filter for
 the listening trial, his word the same day ("Ticari kullanım olmayan. Biz bir deniyoruz, bir bakalım hangileri
 mükemmel"): the most natural candidates are heard whatever their licence or size; what the winner's commercial use
