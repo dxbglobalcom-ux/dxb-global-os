@@ -1,6 +1,6 @@
 import { existsSync, rmSync } from "node:fs";
 import { expect, test } from "vitest";
-import { base, changeRun, Fixture, read, save, secondRuns, stopped, write, type Options } from "./fixtures";
+import { base, changeRun, Fixture, read, save, secondRuns, stopped, write } from "./fixtures";
 import { offer } from "./verdict-helpers";
 
 function refuse(t: Fixture, code: string, ...details: string[]) {
@@ -49,8 +49,10 @@ test("V46 verdict checks the fixed job before judging", () => {
 test("V47 finished parents wait for active children except on the old side", () => {
   const child = { start: "12:50", unfinished: true, model: "m-kid" };
   for (const id of ["sn1", "j2", "so1"]) {
-    const options: Options = id === "j2" ? { judge2: { child } } : { runs: { [id]: { child } } };
-    const t = base(6, options);
+    const t = base(6);
+    if (id === "j2") t.judge(2, { judge2: { child } });
+    else if (id === "sn1") t.add(id, "sn", 1, "11:00", { child });
+    else t.add(id, "so", 1, "09:00", { child });
     if (id === "so1") expect(t.decide()).toMatchObject(offer);
     else {
       t.time = "13:04:59";

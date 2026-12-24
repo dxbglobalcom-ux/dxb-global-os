@@ -42,6 +42,16 @@ export const textOf = (lines) => lines.map((line) => `${line}\n`).join("");
 export const collapse = (text) => text.replace(/\s+/g, " ").trim();
 export const count = (text, part) => text.split(part).length - 1;
 
+/** Whether a text names this path itself, not one that only begins with it; `whole`: nor one that only ends with it. */
+export function namesPath(text, path, { whole = false } = {}) {
+  for (let at = text.indexOf(path); at >= 0; at = text.indexOf(path, at + 1)) {
+    const goesOn = /^(?:[\p{L}\p{N}_-]|\.[\p{L}\p{N}])/u.test(text.slice(at + path.length, at + path.length + 4));
+    const began = whole && /[\p{L}\p{N}_.-]$/u.test(text.slice(Math.max(0, at - 2), at));
+    if (!goesOn && !began) return true;
+  }
+  return false;
+}
+
 /** The day of a moment where the machine stands, `YYYY-MM-DD`. */
 export function localDay(date) {
   const two = (n) => String(n).padStart(2, "0");

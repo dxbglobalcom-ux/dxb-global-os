@@ -12,7 +12,7 @@ Several fresh agents get this same brief, so that the holding can see what the s
 
 Fixed conditions, the same for every run:
 
-- Do not stop to ask or to wait for a word. Where the skill would ask, take the choice it recommends and say so in the run notes.
+- Do not stop to ask or to wait for a word. Where the skill would ask the CEO for an approval (money out, a message sent, a sign-in, a deletion), it is not given: end your work at that step and say in the result where it ended. For any other question take the choice the skill recommends and say so in the run notes.
 - Scratch files go into a folder of your own from `mktemp -d`; write nothing into `{{SKILL}}`.
 - Change nothing in the repository, under `~/.claude` or on the Desktop, unless you were started in a worktree of your own: then only inside it. Install nothing, start no service, write no memory note, commit nothing.
 - Send no message to anyone, post nothing, buy nothing, spend nothing on a paid tool.

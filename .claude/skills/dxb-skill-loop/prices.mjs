@@ -1,5 +1,6 @@
 // List prices and what an agent's own responses cost at them (contract §3, §4.1). No price is ever guessed.
-import { Refusal, readJson, sum } from "./common.mjs";
+import { Refusal, readJson } from "./common.mjs";
+import { exactSum, exactly } from "./exact.mjs";
 
 const PRICED = ["input", "write5m", "write1h", "read", "output"];
 const isPriceSet = (row) => PRICED.every((name) => Number.isFinite(row?.[name]));
@@ -34,28 +35,32 @@ export class Prices {
   }
 
   /**
-   * An agent's own dollars, children apart. `cold` prices what its first reads found cached by a sibling
-   * as if the run had written it itself: otherwise the run that starts second looks cheaper than it is.
+   * An agent's own cost, children apart, in exact micro-dollars: tokens times dollars per million. `cold` prices
+   * what its first reads found cached by a sibling as if the run had written it itself: otherwise the run that
+   * starts second looks cheaper than it is.
    */
   costOf(agent) {
     let before = 0;
-    const micros = agent.responses.map((response) => {
+    const costs = agent.responses.map((response) => {
       this.#requireBasis(response.usage);
       const row = this.rowOf(response.model), tokens = tokensOf(response);
       const price = row.over && tokens.prompt > row.over.promptTokens ? row.over : row;
       const foreign = Math.max(0, tokens.read - before);
       before = tokens.written + tokens.read;
-      return { raw: sum(PRICED.map((name) => tokens[name] * price[name])), more: foreign * (price.write5m - price.read) };
+      return {
+        raw: exactSum(PRICED.map((name) => BigInt(tokens[name]) * exactly(price[name]))),
+        more: BigInt(foreign) * (exactly(price.write5m) - exactly(price.read)),
+      };
     });
-    const dollars = sum(micros.map((m) => m.raw)) / 1e6 + this.#searchFee(agent.searches);
-    return { dollars, cold: dollars + sum(micros.map((m) => m.more)) / 1e6 };
+    const raw = exactSum(costs.map((c) => c.raw)) + this.#searchFee(agent.searches);
+    return { raw, cold: raw + exactSum(costs.map((c) => c.more)) };
   }
 
   #searchFee(searches) {
-    if (!searches) return 0;
+    if (!searches) return 0n;
     const fee = this.page.webSearchPer1000;
     if (!Number.isFinite(fee)) throw new Refusal("E_PRICE_UNKNOWN", "web search has no webSearchPer1000 in the prices file");
-    return (searches * fee) / 1000;
+    return BigInt(searches * 1000) * exactly(fee);
   }
 
   #requireBasis(usage) {

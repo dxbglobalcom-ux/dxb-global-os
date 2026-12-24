@@ -10,9 +10,12 @@ export const RULES = {
   seenFall: 0.1,
   unseenRise: 1.05,
   sameCostRise: 1.05,
+  rawRiseWarns: 1.05,
 };
 
-/** The two jobs in their fixed order, the two judges, and the runs each job needs a side. */
+/** The two sides and the two jobs in their fixed order, the judges of each job, and the runs it needs a side. */
+export const SIDES = ["old", "new"];
 export const JOBS = ["seen", "unseen"];
-export const JUDGES = [1, 2];
+export const JUDGES_OF = { seen: [1, 2], unseen: [3, 4] };
+export const JUDGES = JOBS.flatMap((job) => JUDGES_OF[job]);
 export const NEEDED = { seen: RULES.seenRuns, unseen: RULES.unseenRuns };

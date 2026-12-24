@@ -1,6 +1,5 @@
-// What a sub-agent's transcript says (contract §3): the only module that knows its form.
-import { closeSync, existsSync, openSync, readFileSync, readdirSync, readSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+// What one sub-agent's transcript says (contract §3): the only module that knows its form.
+import { closeSync, openSync, readSync } from "node:fs";
 import { Refusal } from "./common.mjs";
 
 const PIECE = 64 * 1024;
@@ -56,54 +55,6 @@ function* rowsOf(path) {
   }
 }
 
-const subfolders = (dir) =>
-  existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name) : [];
-const idOf = (path) => basename(path).replace(/^agent-|\.jsonl$/g, "");
-const transcriptsIn = (folder) =>
-  existsSync(folder) ? readdirSync(folder).filter((n) => /^agent-.*\.jsonl$/.test(n)).map((n) => join(folder, n)) : [];
-
-/** Every sub-agent's transcript under Claude's projects folder. */
-export function allTranscripts(projects) {
-  return subfolders(projects).flatMap((project) =>
-    subfolders(join(projects, project)).flatMap((session) => transcriptsIn(join(projects, project, session, "subagents"))));
-}
-
-export function findTranscript(projects, id, session) {
-  const found = subfolders(projects)
-    .flatMap((project) => (session ? [session] : subfolders(join(projects, project)))
-      .map((name) => join(projects, project, name, "subagents", `agent-${id}.jsonl`)))
-    .filter((path) => existsSync(path));
-  if (found.length !== 1) {
-    const way = found.length ? "; name its session with --session" : "";
-    throw new Refusal("E_NO_TRANSCRIPT", `${id}: ${found.length} transcripts found, one is needed${way}`);
-  }
-  return found[0];
-}
-
-function metaOf(path) {
-  try {
-    return JSON.parse(readFileSync(path.replace(/\.jsonl$/, ".meta.json"), "utf8")) ?? {};
-  } catch {
-    return {};
-  }
-}
-
-const childrenInFolder = new Map();
-function childPathsOf(path) {
-  const folder = dirname(path);
-  if (!childrenInFolder.has(folder)) {
-    childrenInFolder.set(folder, Map.groupBy(transcriptsIn(folder), (file) => metaOf(file).parentAgentId));
-  }
-  return childrenInFolder.get(folder).get(idOf(path)) ?? [];
-}
-
-/** The transcript of the agent the session itself opened, above this one. */
-export function topmost(path) {
-  const parent = metaOf(path).parentAgentId;
-  const above = parent && join(dirname(path), `agent-${parent}.jsonl`);
-  return above && existsSync(above) ? topmost(above) : path;
-}
-
 const blocksOf = (row) => (Array.isArray(row.message?.content) ? row.message.content : []);
 
 function answerOf(block, flag) {
@@ -116,11 +67,10 @@ function answerOf(block, flag) {
 }
 
 /**
- * One agent as its transcript shows it, with the agents it opened, to any depth.
+ * One agent as its own transcript shows it.
  * Times are milliseconds or null. A call is `{ id, name, input, at, answer }`, its answer null when none came.
  */
-export function readAgent(path) {
-  if (!existsSync(path)) throw new Refusal("E_NO_TRANSCRIPT", `${path}: 0 transcripts found, one is needed`);
+export function readTranscript(path) {
   const responses = new Map(), calls = new Map(), texts = new Map();
   const models = new Set(), efforts = new Set();
   let start = null, end = null, refusals = 0, errors = 0, searches = 0, last = null;
@@ -166,18 +116,12 @@ export function readAgent(path) {
     if (row?.type === "user") userLine(row);
   }
   return {
-    id: idOf(path), path, openedBy: metaOf(path).toolUseId, start, end, refusals, errors, searches,
+    path, start, end, refusals, errors, searches,
     responses: [...responses.values()], calls: [...calls.values()], models: [...models], efforts: [...efforts],
     finished: last?.finished ?? false,
     finalMessage: (texts.get(last?.id) ?? []).join("\n"),
-    children: childPathsOf(path).map(readAgent).sort(byStart),
   };
 }
-
-/** Order of start; equal starts by id, one without a time last. */
-export const byStart = (a, b) => (a.start ?? Infinity) - (b.start ?? Infinity) || (a.id < b.id ? -1 : 1);
-
-export const withDescendants = (agent) => [agent, ...agent.children.flatMap(withDescendants)];
 
 // The markers a final message is split at (§3.11). A marker counts only alone on its line.
 

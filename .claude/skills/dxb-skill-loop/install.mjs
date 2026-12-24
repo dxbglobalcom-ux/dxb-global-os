@@ -2,8 +2,8 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { Refusal, localDay, readJson, textOf } from "./common.mjs";
+import { copyOver, differences, filesOf } from "./folders.mjs";
 import { refuseLostMarks } from "./marks.mjs";
-import { copyOver, differences, filesOf } from "./workspace.mjs";
 
 function verdictOf(loop) {
   const file = loop.roundPath("verdict.json");
@@ -37,7 +37,7 @@ export function install(loop, { ledger, now }, id) {
   if (verdict.outcome !== "offer") throw new Refusal("E_NO_OFFER", `the verdict of round ${loop.round}: ${verdict.outcome ?? "none"}`);
   loop.refuseChangedSides([loop.copyToken]);
   refuseLostMarks(loop);
-  const changed = differences(loop.key.sides[loop.oldToken].files, filesOf(live));
+  const changed = differences(loop.key.sides[loop.oldToken].files, live);
   if (changed.length) throw new Refusal("E_LIVE_CHANGED", `since the snapshot: ${changed.join(", ")}`);
   refuseWithoutYes(ledger, id, skill, localDay(new Date(verdict.at)));
 

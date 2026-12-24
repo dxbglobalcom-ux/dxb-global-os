@@ -1,5 +1,6 @@
 // What is told of one agent: its record (contract §4.6) and the list of its calls (§5.4).
-import { round6, roundTo, sum, textOf } from "./common.mjs";
+import { roundTo, sum, textOf } from "./common.mjs";
+import { dollarsOf, exactSum } from "./exact.mjs";
 import { tokensOf } from "./prices.mjs";
 import { splitRun } from "./transcripts.mjs";
 
@@ -19,8 +20,8 @@ function build(agent, prices, { role = OUTSIDE, markers = !splitRun(agent.finalM
   const all = {
     actions: agent.calls.length + sum(children.map((c) => c.all.actions)),
     refusals: agent.refusals + sum(children.map((c) => c.all.refusals)),
-    dollars: own.dollars + sum(children.map((c) => c.all.dollars)),
-    cold: own.cold + sum(children.map((c) => c.all.cold)),
+    raw: own.raw + exactSum(children.map((c) => c.all.raw)),
+    cold: own.cold + exactSum(children.map((c) => c.all.cold)),
   };
   const record = {
     agentId: agent.id, transcript: agent.path, ...role,
@@ -34,9 +35,9 @@ function build(agent, prices, { role = OUTSIDE, markers = !splitRun(agent.finalM
     startingLoad: tokens[0]?.prompt ?? 0,
     actions: agent.calls.length, refusals: agent.refusals, errors: agent.errors, searches: agent.searches,
     finished: agent.finished, markers: agent.finished && markers,
-    dollars: round6(own.dollars), coldDollars: round6(own.cold),
+    dollars: dollarsOf(own.raw), coldDollars: dollarsOf(own.cold),
     children: children.map((c) => c.record),
-    total: { actions: all.actions, refusals: all.refusals, dollars: round6(all.dollars), coldDollars: round6(all.cold) },
+    total: { actions: all.actions, refusals: all.refusals, dollars: dollarsOf(all.raw), coldDollars: dollarsOf(all.cold) },
     ...check,
   };
   return { record, all };

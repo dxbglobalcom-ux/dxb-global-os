@@ -50,3 +50,26 @@ Measured again on the same eleven transcripts by a reader of the successor sessi
 - **The loop's own cost:** about $26.6 at list price for six runs, the child and two judges ($0.74); the lead's own work is not in it.
 
 The skill made from this method (`dxb-skill-loop`, contract in `CONTRACT.md` beside this file) measures in dollars at dated list prices with children counted, and does not carry the index.
+
+## The skill's audit and its fixes, 2026-12-24
+
+One blind pass by GPT-6.2 Sol at high over `a72e64b2f`; its report is `SOL.md` beside this file. Eight blocking findings (A), four to fix in the pass (B), one older (C). The lead weighed each; seventeen decisions went into `CONTRACT.md` (§11 lists them with their cases), the test author (GPT-6.3 Astra, high, blind to the code) rewrote the tests from the contract, and the piece's master (Opus 5.6, high) changed the tool and the pages. The lead's own run after the fixes: 16 files, 201 tests, 201 passed. There is no second audit round.
+
+What was closed, by finding:
+
+- **A paired result or an A/B order changed after the packets were drawn** still got an offer. Now `pairs` records what each judge was given and `verdict` refuses when it differs (`E_JUDGED_CHANGED`); the measure is locked before the first run of the loop, not before the first new one.
+- **Blindness.** A judge's path that climbed out of its folder passed; `result` printed an unseen run that `actions` refused; one judge who read both jobs could carry the unseen job into the seen job's reasons. Now paths are resolved before the check, `result` refuses like `actions`, and each job has its own two judges (four a round), so the seen judges' closing lines can go to the correcting hand.
+- **Counting.** A helper started with a run's own prompt was a run of its own and also in its parent's cost; a parent's helpers were lost when the parent stood in two session copies; a finished run's helper still at work did not hold the verdict. A run is now the agent the session started, once, with its helpers gathered over every copy.
+- **Replies and limits.** A reply with one key `"plain,true"` passed as two scores; `0.90 ×` and `1.05 ×` were a micro-dollar off at the boundary. Criteria are compared id by id and the limits are computed exactly.
+- **A run that never opened its own side's skill** counted. It is invalid now (`unopened`).
+- **The copy and the folder that will stand.** A copy that lacks a file of the old skill, or holds a symbolic link, is refused at its seal.
+- **B:** the pages led a session into `E_LOCK_LATE` in its second round and did not say how to go on after `E_REPLY`; `marks` let a ruling move to a page nobody opens; "cheaper" could hide a dearer sum of the two jobs; the tests compared the tool with itself in one place. All corrected; a cap (`init --cap`) bounds a loop's spend.
+
+Where the lead narrowed a finding, and why:
+
+- The tool does not wall in a run or the correcting hand: the session's Agent tool has no such switch. What keeps a run harmless is the job's cut and the holding's own hooks; the pages say so.
+- A result that says of itself which version made it is not checked by words: both sides get the same brief and a runner cannot know its side. The pages forbid the copy to call itself corrected.
+- The two boundary lines in the templates stay (owed in every brief by `dxb-team3`), and so does the `cd` line (a fact of this machine a fresh agent lacks).
+- The side-by-side for his eye stays in the loop's folder and goes to his Desktop only when he asks.
+
+**`install` is a critical piece of its own.** The audit passed it with a ledger entry that was not his yes to the offer at hand (any entry naming the skill with a date of the day counted). It decides whether he said yes, so it is rebuilt from a contract of its own (`CONTRACT-INSTALL.md`), read blind before any test, with three auditors. Until that lands, `install` is not run on a real skill. Finding C stands as the correction above already says: the first, hand-run loop does not show that its measure was fixed first.

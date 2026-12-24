@@ -1,10 +1,11 @@
 // One loop's folder (contract §2, §4.2-4.5): its facts, its sides, its jobs, its briefs, and whether they still stand
 // as they were fixed.
 import { randomInt } from "node:crypto";
-import { chmodSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync } from "node:fs";
 import { join } from "node:path";
 import { Refusal, readJson, readText, sha256, writeJson, writeText } from "./common.mjs";
-import { JOBS } from "./rules.mjs";
+import { copyOver, differences, filesOf, linksIn } from "./folders.mjs";
+import { JOBS, JUDGES_OF } from "./rules.mjs";
 
 const jobPage = (job) => `jobs/${job}/job.md`;
 const criteriaPage = (job) => `jobs/${job}/criteria.md`;
@@ -14,53 +15,14 @@ const BEFORE = "Read the brief at ", AFTER = " with the Read tool and do exactly
 /** What the session gives an agent; a run is known by it. */
 export const promptFor = (briefFile) => `${BEFORE}${briefFile}${AFTER}`;
 
-/** The loop folder and job of the run brief a prompt names, or null. */
-export function runBriefIn(prompt) {
+/** The loop folder and job of the brief a prompt names, a run's or a judge's, or null. */
+export function briefIn(prompt) {
   if (!prompt?.startsWith(BEFORE) || !prompt.includes(AFTER)) return null;
-  const parts = prompt.slice(BEFORE.length, prompt.indexOf(AFTER)).match(/^(.+)\/briefs\/[a-z][a-z0-9]{7}-([12])\.md$/);
-  return parts && { loop: parts[1], job: JOBS[parts[2] - 1] };
-}
-
-// Folders of a skill's files.
-
-/** Every file of a folder by its relative path, sorted, with its content's sha256 and its executable bit. */
-export function filesOf(folder) {
-  const found = {};
-  const walk = (inside) => {
-    for (const name of readdirSync(join(folder, inside)).sort()) {
-      const path = inside ? `${inside}/${name}` : name;
-      const stat = statSync(join(folder, path));
-      if (stat.isDirectory()) {
-        if (name !== "__pycache__") walk(path);
-      } else if (!name.endsWith(".pyc")) {
-        found[path] = { sha256: sha256(readFileSync(join(folder, path))), x: Boolean(stat.mode & 0o100) };
-      }
-    }
-  };
-  if (existsSync(folder)) walk("");
-  return found;
-}
-
-const isSameFile = (a, b) => a?.sha256 === b?.sha256 && a?.x === b?.x;
-
-/** What stands otherwise in `now` than in `before`, each as "changed x", "added x" or "removed x". */
-export function differences(before, now) {
-  return [...new Set([...Object.keys(before), ...Object.keys(now)])].sort()
-    .filter((path) => !isSameFile(before[path], now[path]))
-    .map((path) => `${!before[path] ? "added" : !now[path] ? "removed" : "changed"} ${path}`);
-}
-
-/** Writes over `to` what differs in `from`, and deletes nothing. Returns the paths written. */
-export function copyOver(from, to) {
-  const wanted = filesOf(from), standing = filesOf(to);
-  const written = Object.keys(wanted).filter((path) => !isSameFile(wanted[path], standing[path]));
-  for (const path of written) {
-    const file = join(to, path);
-    writeText(file, readFileSync(join(from, path)));
-    const mode = statSync(file).mode;
-    chmodSync(file, wanted[path].x ? mode | 0o111 : mode & ~0o111);
-  }
-  return written;
+  const file = prompt.slice(BEFORE.length, prompt.indexOf(AFTER));
+  const [, ofRun, number] = file.match(/^(.+)\/briefs\/[a-z][a-z0-9]{7}-([12])\.md$/) ?? [];
+  if (ofRun) return { loop: ofRun, job: JOBS[number - 1] };
+  const [, ofJudge, judge] = file.match(/^(.+)\/judges\/\d+\/(\d)\/brief\.md$/) ?? [];
+  return ofJudge ? { loop: ofJudge, job: JOBS.find((job) => JUDGES_OF[job].includes(Number(judge))) } : null;
 }
 
 // The criteria page.
@@ -94,18 +56,17 @@ export class Loop {
     return new Loop(realpathSync(folder));
   }
 
-  /** A new loop with the live skill as its old side. */
-  static create(folder, { skill, live, commit, runner, now, criteriaTemplate }) {
-    if (existsSync(folder)) throw new Refusal("E_EXISTS", `${folder} is there already; a snapshot is never overwritten`);
+  /** A new loop with the live skill as its old side. The folder must not be there yet. */
+  static create(folder, { skill, live, commit, runner, cap, now, criteriaTemplate }) {
     mkdirSync(folder, { recursive: true });
     const path = realpathSync(folder), token = drawToken();
     copyOver(live, join(path, "sides", token));
     for (const job of JOBS) writeText(join(path, criteriaPage(job)), criteriaTemplate);
     writeJson(join(path, "key.json"), {
       sides: { [token]: { side: "old", round: 0, sealedAt: now.toISOString(), files: filesOf(join(path, "sides", token)) } },
-      jobs: null, pairs: {},
+      jobs: null, pairs: {}, judges: {},
     });
-    writeJson(join(path, "loop.json"), { skill, live, commit, createdAt: now.toISOString(), runner, round: 0, closed: null });
+    writeJson(join(path, "loop.json"), { skill, live, commit, createdAt: now.toISOString(), runner, round: 0, cap, closed: null });
     return new Loop(path);
   }
 
@@ -128,17 +89,32 @@ export class Loop {
 
   /** The words that tell a judge or a reader which side is which. */
   leaksIn(text) { return [...this.tokens, this.folder].filter((word) => text.includes(word)); }
+  /** Refuses when one of the `[name, text]` pairs holds such a word. */
+  refuseLeaks(texts) {
+    const leaks = texts.map(([name, text]) => [name, this.leaksIn(text)]).filter(([, words]) => words.length);
+    if (leaks.length) throw new Refusal("E_LEAK", leaks.map(([name, words]) => `${name}: ${words.join(", ")}`).join("; "));
+  }
 
   jobText(job) { return readText(this.path(jobPage(job))).trim(); }
   criteriaText(job) { return readText(this.path(criteriaPage(job))).trim(); }
   criteria(job) { return parseCriteria(this.path(criteriaPage(job)), criteriaPage(job)); }
   briefFile(token, job) { return this.path(briefPage(token, job)); }
+  judgeFile(round, judge, name = "brief.md") { return this.path("judges", String(round), String(judge), name); }
+
+  /** The old side of every round: the old runs of the first pairs drawn, `[{ id, job, sha256 }]`, the last of its result. */
+  get fixedOldRuns() {
+    return Object.values(Object.values(this.key.pairs)[0] ?? {})
+      .map((pair) => ({ id: pair.old, job: pair.job, sha256: pair.oldResult }));
+  }
 
   refuseClosed() {
     if (this.info.closed) throw new Refusal("E_CLOSED", `closed at ${this.info.closed.at}: ${this.info.closed.why}`);
   }
   refuseNoRound() {
     if (this.round === 0) throw new Refusal("E_NO_ROUND", "no round is open yet; `round` opens the first");
+  }
+  refuseNoVerdict() {
+    if (!existsSync(this.roundPath("verdict.json"))) throw new Refusal("E_NO_VERDICT", `round ${this.round} has no verdict yet`);
   }
 
   /** The next round, with a copy of the round before as its unsealed new side. Returns the copy's folder. */
@@ -153,13 +129,17 @@ export class Loop {
     return this.sideFolder(token);
   }
 
-  /** The sha256 of both jobs' texts, as the first brief fixes them; refuses a missing one. */
-  readJobs() {
-    return Object.fromEntries(JOBS.map((job) => {
-      const file = this.path(jobPage(job));
-      if (!existsSync(file) || !readText(file).trim()) throw new Refusal("E_NO_JOB", `${jobPage(job)} is missing or empty`);
-      return [job, sha256(readFileSync(file))];
-    }));
+  /** The sha256 of both jobs' texts as the first brief fixes them; refuses a text that is no longer or not yet fit. */
+  checkedJobs() {
+    if (this.key.jobs) {
+      this.refuseChangedJobs();
+      return this.key.jobs;
+    }
+    for (const page of JOBS.map(jobPage)) {
+      if (!existsSync(this.path(page)) || !readText(this.path(page)).trim()) throw new Refusal("E_NO_JOB", `${page} is missing or empty`);
+    }
+    this.#refuseLeakingPages(JOBS.map(jobPage));
+    return Object.fromEntries(JOBS.map((job) => [job, this.#sha(jobPage(job))]));
   }
 
   refuseChangedJobs() {
@@ -173,6 +153,7 @@ export class Loop {
   writeLock(now) {
     for (const job of JOBS) this.criteria(job);
     const pages = JOBS.map(criteriaPage);
+    this.#refuseLeakingPages(pages);
     writeJson(this.path("lock.json"), { at: now.toISOString(), files: Object.fromEntries(pages.map((page) => [page, this.#sha(page)])) });
   }
 
@@ -182,28 +163,31 @@ export class Loop {
     if (changed.length) throw new Refusal("E_LOCK_CHANGED", `${changed.join(", ")}: ${lock ? "not as locked" : "never locked"}`);
   }
 
+  /** Once a run has started such a page could not be corrected any more, and `pairs` would refuse its packets. */
+  #refuseLeakingPages(pages) { this.refuseLeaks(pages.map((page) => [page, readText(this.path(page))])); }
+
   #sha(page) { return existsSync(this.path(page)) ? sha256(readFileSync(this.path(page))) : null; }
 
   /** Refuses when a sealed side is not what was sealed. */
   refuseChangedSides(tokens = this.tokens.filter((token) => this.isSealed(token))) {
-    const changed = tokens.map((token) => [token, differences(this.key.sides[token].files, filesOf(this.sideFolder(token)))])
+    const changed = tokens.map((token) => [token, differences(this.key.sides[token].files, this.sideFolder(token))])
       .filter(([, files]) => files.length);
     if (changed.length) throw new Refusal("E_SIDE_CHANGED", changed.map(([token, files]) => `${token}: ${files.join(", ")}`).join("; "));
   }
 
-  refuseUnchangedCopy() {
-    const before = filesOf(this.sideFolder(this.tokenOfRound(this.round - 1)));
-    if (!differences(before, filesOf(this.sideFolder(this.copyToken))).length) {
-      throw new Refusal("E_NO_CHANGE", `${this.sideFolder(this.copyToken)} is still the copy as it was made`);
+  /** Refuses a copy that cannot be measured as the folder that will stand after an install. */
+  refuseUnfitCopy() {
+    const folder = this.sideFolder(this.copyToken), links = linksIn(folder);
+    if (links.length) throw new Refusal("E_SYMLINK", `${links.map((path) => path || folder).join(", ")}: a copy holds files, no links`);
+    if (!differences(filesOf(this.sideFolder(this.tokenOfRound(this.round - 1))), folder).length) {
+      throw new Refusal("E_NO_CHANGE", `${folder} is still the copy as it was made`);
     }
-  }
-
-  /** Installed, a path of the loop would point at a folder that goes away. */
-  refuseLeakInCopy() {
-    const folder = this.sideFolder(this.copyToken);
-    const leaks = Object.keys(filesOf(folder)).map((path) => [path, this.leaksIn(readFileSync(join(folder, path)))])
-      .filter(([, words]) => words.length);
-    if (leaks.length) throw new Refusal("E_LEAK", leaks.map(([path, words]) => `${path}: ${words.join(", ")}`).join("; "));
+    const files = filesOf(folder), lacks = Object.keys(this.key.sides[this.oldToken].files).filter((path) => !files[path]);
+    if (lacks.length) {
+      throw new Refusal("E_COPY_LACKS", `${lacks.join(", ")}: an install deletes nothing, so the live skill would keep it unmeasured`);
+    }
+    // Installed, a path of the loop would point at a folder that goes away.
+    this.refuseLeaks(Object.keys(files).map((path) => [path, readFileSync(join(folder, path))]));
   }
 
   sealCopy(now) {

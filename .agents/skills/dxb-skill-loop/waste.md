@@ -26,7 +26,9 @@ What to look for. The first four are the source method's, the rest our own first
 ## Correct the copy
 
 - Several fixes in one round, each tied to a row above. A fix without a row is a guess: leave it out.
-- Rewrite only the lines the row is about. Every ruling mark of his stays, on the sentence it belongs to, and that sentence keeps its sense; it may move to another page. `name` and `description` stay: this loop does not measure when a skill is called.
+- Rewrite only the lines the row is about. Every ruling mark of his stays, on the sentence it belongs to, and that sentence keeps its sense; it may move, but only to a page that is reached from `SKILL.md`: named there, or in a page that is. `name` and `description` stay: this loop does not measure when a skill is called.
 - **Paths.** The pages go on naming the live folder, because that is where they will be installed; the run brief tells the runner to read it as its own folder. A path of the loop in the copy is refused. A script finds its neighbours from its own place, never by the live path: a new run that names the live path of a file the copy changed has used the old one, and is invalid (`live`).
+- **No file of the skill is dropped.** An install deletes nothing, so a file no longer needed stays, unreferenced; a copy that lacks one is refused, and so is a symbolic link.
+- The copy never says of itself that it is corrected, new or faster: a runner that repeats it tells the judges which side it is.
 - Try every new or changed script by hand, on the job's own material and on one bad input, before the runs: a broken script costs a round.
-- `marks --loop "$L"`: a missing mark is put back. `rounds/<n>/lines-not-found.md` is read whole, and each line there is either justified in the report or restored.
+- `marks --loop "$L"`: a missing mark is put back, an unreached one gets its page named from a reached one, and each reworded one is justified in the report. `rounds/<n>/lines-not-found.md` is read whole, and each line there is either justified in the report or restored.

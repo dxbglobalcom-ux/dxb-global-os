@@ -39,6 +39,7 @@ function baseId(t: Fixture) {
     rows.push(["run", pair, side, record.agentId, key.pairs[1][pair][side + "Result"], amount, amount].join("\t"));
   }
   for (const j of [1, 2, 3, 4]) rows.push(["reply", j, "j" + j, hash(t.replies["j" + j])].join("\t"));
+  rows.push("outcome\toffer\tsame quality, cheaper");
   return hash(lines(...rows)).slice(0, 16);
 }
 

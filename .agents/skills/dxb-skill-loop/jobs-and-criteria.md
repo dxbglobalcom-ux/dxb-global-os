@@ -14,7 +14,7 @@
 
 ## The measure: `jobs/<job>/criteria.md`
 
-Written before the first new run and then locked. From three sources, each cited:
+Written and locked before the first run of the loop, whichever side it is of. A page, `job.md` too, that holds a side's folder name or a path of the loop is refused at `lock` or at the first `brief`. From three sources, each cited:
 
 1. **the skill's own stated purpose**, from its page;
 2. **what he said about this skill's results**: ledger entries and his messages, likes and dislikes *with their reasons*, so that the judge thinks as he does. A reason ("he could not tell what he had to decide") judges a new case; a bare "he disliked it" does not;

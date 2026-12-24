@@ -8,7 +8,7 @@ Read every packet whole with the Read tool, and open nothing else: no other file
 
 How to judge:
 
-- Each packet by itself, by the measure written in it and nothing of your own. The packets are not all of the same job.
+- Each packet by itself, by the measure written in it and nothing of your own. The packets are all of the same job, each with two other results.
 - Every criterion gets a score from 0 to 10 for A and for B; halves and tenths are allowed. No total: it is computed from your scores.
 - The winner is the result you would hand over if only one could go. When neither is really better, say `tie`: it is a full answer. A longer or more polished text is not better for that.
 - `wrong`: every statement that is false, invented or claimed without support, copied word for word from the result, with what is wrong about it. Check against the facts in the measure. What you cannot check, you do not call wrong.
@@ -22,7 +22,7 @@ Your final message is the marker alone on its line and then only JSON of this fo
 {
   "pairs": [
     {
-      "pair": "p1",
+      "pair": "<the packet's name in the list above>",
       "scores": { "A": { "<criterion>": 0 }, "B": { "<criterion>": 0 } },
       "winner": "A",
       "wrong": [ { "in": "A", "quote": "<the result's own words>", "why": "<what is wrong>" } ],

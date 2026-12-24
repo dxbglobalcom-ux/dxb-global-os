@@ -2,7 +2,7 @@
 
 ## Side by side, for his eye
 
-A folder on his Desktop with one old and one new result of the seen job, taken with `result`, named so that he sees which is which. Take pair 1, not the prettiest pair.
+One old and one new result of the seen job, in a folder `show/` inside the loop's folder, named so that he sees which is which. They are taken with `result` for the two runs `verdict.md` names for pair p1, not for the prettiest pair. The folder is put on his Desktop only when he asks for it.
 
 ## The telling
 
@@ -13,11 +13,11 @@ As the core's language section says. The decision first: one question with a rec
 - the bundle of changes is proven, not each change;
 - what the pages left out: the warnings and the invalid runs the verdict lists, what the criteria named as not judged, and the session's own work, which is not in the cost.
 
-The cost he is told is the cold-dollar row: the decision rests on it, because a run started after a sibling looks cheaper than it is in the plain one. Say it in his terms, without the name. *Probable* gain is told as probable. A loop that found nothing better is told the same way: what was tried, what holds it.
+The cost he is told is the cold-dollar row: the decision rests on it, because a run started after a sibling looks cheaper than it is in the plain one. Say it in his terms, without the name. When `verdict.md` carries the warning that a job's dollars row rose, both rows are told. *Probable* gain is told as probable. A loop that found nothing better is told the same way: what was tried, what holds it.
 
 ## The record
 
-`work/jobs/<YYYYMMDD>-skill-loop-<skill>/REPORT.md`, in English: the two jobs with their sources, runner and judges by model and level, `verdict.md` of every round, each change with the waste row behind it, every line of `lines-not-found.md` with its reason, the limits above, what the judges' closing lines name for old and new alike, and the loop's folder.
+`work/jobs/<YYYYMMDD>-skill-loop-<skill>/REPORT.md`, in English: the two jobs with their sources, runner and judges by model and level, `verdict.md` of every round, each change with the waste row behind it, every line of `lines-not-found.md` and every reworded mark with its reason, the limits above, what the seen job's two judges name in their closing lines for old and new alike (`CLOSING` in `next.md`), and the loop's folder.
 
 ## On his yes, and only then
 

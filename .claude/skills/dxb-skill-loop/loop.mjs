@@ -5,17 +5,20 @@ import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { Agents } from "./agents.mjs";
 import { Refusal, count, fixed, jsonText, localDay, median, readText } from "./common.mjs";
-import { fileLoop } from "./filing.mjs";
+import { millionths } from "./exact.mjs";
+import { readRuns } from "./filing.mjs";
+import { linksIn } from "./folders.mjs";
 import { install } from "./install.mjs";
 import { drawPairs } from "./judging.mjs";
 import { refuseLostMarks, reportMarks } from "./marks.mjs";
 import { listActions, recordOf, wholeCall } from "./measures.mjs";
 import { Prices } from "./prices.mjs";
-import { JOBS, NEEDED, RULES } from "./rules.mjs";
-import { REPLY, findTranscript, promptOf, readAgent, splitJudge, splitRun, topmost } from "./transcripts.mjs";
-import { decide } from "./verdict.mjs";
-import { Loop, promptFor, runBriefIn } from "./workspace.mjs";
+import { JOBS, JUDGES, NEEDED, RULES } from "./rules.mjs";
+import { REPLY, splitJudge, splitRun } from "./transcripts.mjs";
+import { checkVerdict, decide, writeVerdict } from "./verdict.mjs";
+import { Loop, briefIn, promptFor } from "./workspace.mjs";
 
 class Usage extends Error {}
 
@@ -29,20 +32,29 @@ const PLACES = {
   prices: ["DXB_SKILL_LOOP_PRICES", join(DOOR, "prices.json")],
 };
 const template = (name) => readText(join(DOOR, `${name}.tpl.md`));
+const inDollars = (amount) => `$${fixed(amount, 2)}`;
 const tabbed = (...fields) => `${fields.join("\t")}\n`;
 
 // The commands: each takes its flags and the places, and returns what is printed.
 
-function init({ skill, model, effort, loop }, { root, skills, prices, now }) {
+function init({ skill, model, effort, loop, cap }, { root, skills, prices, now }) {
+  if (cap !== undefined && !(/^\d+(\.\d{1,2})?$/.test(cap) && Number(cap) > 0)) {
+    throw new Usage("--cap is dollars above 0, with at most two decimals");
+  }
   const live = join(skills, skill);
   if (!existsSync(join(live, "SKILL.md"))) throw new Refusal("E_NO_SKILL", `${skill}: no ${join(live, "SKILL.md")}`);
-  new Prices(prices).rowOf(model);
+  const links = linksIn(live).map((path) => join(live, path));
+  if (links.length) throw new Refusal("E_SYMLINK", `${links.join(", ")}: a skill with a link cannot be copied and compared as files`);
   const folder = loop ? resolve(loop) : join(root, `${skill}-${localDay(now).replaceAll("-", "")}`);
+  if (existsSync(folder)) throw new Refusal("E_EXISTS", `${folder} is there already; a snapshot is never overwritten`);
+  new Prices(prices).rowOf(model);
   const made = Loop.create(folder, {
-    skill, live, commit: commitOf(live), runner: { model, effort }, now, criteriaTemplate: template("criteria"),
+    skill, live, commit: commitOf(live), runner: { model, effort }, cap: cap === undefined ? null : Number(cap),
+    now, criteriaTemplate: template("criteria"),
   });
   const files = Object.keys(made.key.sides[made.oldToken].files).length;
-  return `LOOP ${made.folder}\nOLD ${made.sideFolder(made.oldToken)}\nFILES ${files}\nCOMMIT ${made.info.commit ?? "none"}\n`;
+  return `LOOP ${made.folder}\nOLD ${made.sideFolder(made.oldToken)}\nFILES ${files}\nCOMMIT ${made.info.commit ?? "none"}\n` +
+    `CAP ${cap === undefined ? "none" : inDollars(made.info.cap)}\n`;
 }
 
 function commitOf(folder) {
@@ -60,18 +72,19 @@ function openLoop(folder) {
   return loop;
 }
 
-const fileRuns = (loop, { projects, prices, now }) => fileLoop({ loop, projects, prices: new Prices(prices), repo: REPO, now });
+const runsOf = (loop, { projects, prices, now }) => readRuns({ loop, projects, prices: new Prices(prices), repo: REPO, now });
+const fileRuns = (loop, places) => runsOf(loop, places).store();
 
 function brief(flags, places) {
-  const loop = openLoop(flags.loop);
-  const jobs = loop.key.jobs ?? loop.readJobs();
-  loop.refuseChangedJobs();
-  const filed = fileRuns(loop, places);
+  const loop = openLoop(flags.loop), jobs = loop.checkedJobs(), filed = fileRuns(loop, places);
+  if (!loop.lock) throw new Refusal("E_NO_LOCK", "the measure is not locked; `lock` fixes it before the first run");
+  loop.refuseChangedLock();
+  filed.refuseChangedOldRuns();
+  const due = runsDue(loop, filed);
+  refuseAtCap(loop, filed, due);
   const isNewCopy = loop.round > 0 && !loop.isSealed(loop.copyToken);
   if (isNewCopy) {
-    if (!loop.lock) throw new Refusal("E_NO_LOCK", "the measure is not locked; `lock` fixes it before a new run");
-    loop.refuseUnchangedCopy();
-    loop.refuseLeakInCopy();
+    loop.refuseUnfitCopy();
     refuseLostMarks(loop);
   }
   if (loop.round > 0) {
@@ -82,16 +95,32 @@ function brief(flags, places) {
   loop.key.jobs = jobs;
   loop.saveKey();
   loop.writeBriefs(template("run-brief"));
-  return (dueRuns(loop, filed) || "DUE none\n") + (loop.round > 0 ? sameBriefs(loop) + limits(loop, filed) : "");
+  const prompts = due.map((run) => tabbed("PROMPT", run.job, run.side, run.missing, promptFor(run.brief)))
+    .concat(judgePrompts(loop, filed));
+  return (prompts.join("") || "DUE none\n") + (loop.round > 0 ? sameBriefs(loop) + limits(loop, filed) : "");
 }
 
-function dueRuns(loop, filed) {
+/** The sides whose runs are still too few, each with how many are `missing` and the brief to give them. */
+function runsDue(loop, filed) {
   const wanted = loop.round === 0 ? [["seen", "old"]] : JOBS.flatMap((job) => [[job, "old"], [job, "new"]]);
   return wanted.map(([job, side]) => {
     const token = side === "old" ? loop.oldToken : loop.copyToken;
-    const due = NEEDED[job] - filed.validRuns(token, job).length;
-    return due > 0 ? tabbed("PROMPT", job, side, due, promptFor(loop.briefFile(token, job))) : "";
-  }).join("");
+    return { job, side, missing: NEEDED[job] - filed.validRuns(token, job).length, brief: loop.briefFile(token, job) };
+  }).filter((run) => run.missing > 0);
+}
+
+/** A cap holds back runs, never judges: runs that are paid for do not stay unjudged. */
+function refuseAtCap(loop, filed, due) {
+  const { cap } = loop.info;
+  if (cap === null || !due.length || millionths(filed.dollars) < millionths(cap)) return;
+  throw new Refusal("E_CAP", `the loop has cost ${inDollars(filed.dollars)}, its cap is ${inDollars(cap)}: no further run is started`);
+}
+
+/** The lines for the round's judges that have no valid reply yet; none before its pairs are drawn. */
+function judgePrompts(loop, filed) {
+  if (!loop.key.pairs[loop.round]) return [];
+  return JUDGES.filter((judge) => !filed.replyOf(judge))
+    .map((judge) => tabbed("PROMPT", "judge", judge, 1, promptFor(loop.judgeFile(loop.round, judge))));
 }
 
 const sameBriefs = (loop) => JOBS.map((job) =>
@@ -103,19 +132,36 @@ const limits = (loop, filed) => JOBS.map((job) => {
 }).join("");
 
 function measure(flags, places) {
-  if (flags.loop === undefined) return jsonText(recordOf(readAgent(transcriptOf(flags, places)), new Prices(places.prices)));
-  return String(fileRuns(Loop.open(resolve(flags.loop)), places));
+  if (flags.loop !== undefined) return String(fileRuns(Loop.open(resolve(flags.loop)), places));
+  const { agents, path } = askedFor(flags, places);
+  return jsonText(recordOf(agents.read(path), new Prices(places.prices)));
 }
 
-const transcriptOf = ({ agent, session, transcript }, { projects }) =>
-  transcript === undefined ? findTranscript(projects, agent, session) : resolve(transcript);
+/** The transcript the flags name, among all the agents its tree may stand in. */
+function askedFor({ agent, session, transcript }, { projects }) {
+  if (transcript === undefined) {
+    const agents = new Agents(projects);
+    return { agents, path: agents.find(agent, session) };
+  }
+  const path = resolve(transcript);
+  if (!existsSync(path)) throw new Refusal("E_NO_TRANSCRIPT", `${path} is not there`);
+  return { agents: new Agents(projects, path), path };
+}
+
+/** The agent the flags name, unless it saw the unseen job of a loop that is still open. */
+function readSeen(flags, places) {
+  const { agents, path } = askedFor(flags, places);
+  for (const prompt of agents.promptsUpFrom(path)) {
+    const given = briefIn(prompt);
+    if (given?.job === "unseen" && existsSync(join(given.loop, "loop.json")) && !Loop.open(given.loop).info.closed) {
+      throw new Refusal("E_UNSEEN", `${path} is of the unseen job of ${given.loop}: what is seen there would be tuned for`);
+    }
+  }
+  return agents.read(path);
+}
 
 function actions(flags, places) {
-  const path = transcriptOf(flags, places), agent = readAgent(path);
-  const given = runBriefIn(promptOf(topmost(path)));
-  if (given?.job === "unseen" && existsSync(join(given.loop, "loop.json")) && !Loop.open(given.loop).info.closed) {
-    throw new Refusal("E_UNSEEN", `${agent.id} did the unseen job of ${given.loop}: what is seen there would be tuned for`);
-  }
+  const agent = readSeen(flags, places);
   if (flags.whole === undefined) return listActions(agent);
   const call = wholeCall(agent, flags.whole);
   if (call === null) throw new Usage(`${agent.id} has no call ${flags.whole}`);
@@ -125,7 +171,7 @@ function actions(flags, places) {
 function result(flags, places) {
   const part = flags.part ?? "result";
   if (!["result", "notes", "reply"].includes(part)) throw new Usage("--part is result, notes or reply");
-  const agent = readAgent(transcriptOf(flags, places));
+  const agent = readSeen(flags, places);
   if (!agent.finished) throw new Refusal("E_UNFINISHED", `${agent.id} has no final message`);
   const parts = part === "reply" ? splitJudge(agent.finalMessage) : splitRun(agent.finalMessage);
   const fault = parts.fault ?? (parts.reply === "" ? REPLY : null);
@@ -134,10 +180,10 @@ function result(flags, places) {
 }
 
 function round(flags, places) {
-  const loop = openLoop(flags.loop);
-  if (loop.round > 0) {
-    const filed = fileRuns(loop, places);
-    if (!existsSync(loop.roundPath("verdict.json"))) throw new Refusal("E_NO_VERDICT", `round ${loop.round} has no verdict yet`);
+  const loop = openLoop(flags.loop), filed = fileRuns(loop, places);
+  if (loop.round === 0) filed.refuseTooFewOldRuns();
+  else {
+    loop.refuseNoVerdict();
     if (loop.round >= RULES.maxRounds) throw new Refusal("E_ROUNDS", `${RULES.maxRounds} rounds are the most; \`close\` the loop`);
     filed.refuseRunning();
   }
@@ -146,9 +192,10 @@ function round(flags, places) {
 }
 
 function lock(flags, places) {
-  const loop = openLoop(flags.loop);
-  const started = fileRuns(loop, places).runs.filter((run) => run.record.side === "new");
-  if (started.length) throw new Refusal("E_LOCK_LATE", `the new-side run ${started[0].id} started at ${started[0].record.start}`);
+  const loop = openLoop(flags.loop), [first] = fileRuns(loop, places).runs;
+  if (first) {
+    throw new Refusal("E_LOCK_LATE", `the run ${first.id} started at ${first.record.start}: whoever read a result could bend the measure to it`);
+  }
   loop.writeLock(places.now);
   return `LOCKED ${loop.lock.at}\n`;
 }
@@ -160,21 +207,26 @@ function pairs(flags, places) {
   loop.refuseChangedJobs();
   loop.refuseChangedSides();
   loop.refuseDifferingBriefs();
+  filed.refuseChangedOldRuns();
   if (loop.key.pairs[loop.round]) throw new Refusal("E_EXISTS", `the pairs of round ${loop.round} were drawn already`);
   filed.refuseRunning();
   const lost = filed.losingRuns;
   if (lost.length) {
     throw new Refusal("E_LOST", `${lost.map((run) => run.id).join(", ")}: unfinished runs of the copy lost the round; go to \`verdict\``);
   }
-  const prompts = drawPairs(loop, filed.runsToPair(), template("judge-brief"));
-  return prompts.map((prompt, i) => tabbed("PROMPT", "judge", i + 1, 1, prompt)).join("");
+  drawPairs(loop, filed.runsToPair(), template("judge-brief"));
+  return judgePrompts(loop, filed).join("");
 }
 
 function verdict(flags, places) {
-  const loop = openLoop(flags.loop), filed = fileRuns(loop, places);
+  const loop = openLoop(flags.loop);
   loop.refuseNoRound();
+  if (flags.check) loop.refuseNoVerdict();
+  const filed = runsOf(loop, places);
+  if (!flags.check) filed.store();
   filed.refuseRunning();
-  return decide(loop, filed, places.now);
+  const decided = decide(loop, filed, places.now);
+  return flags.check ? checkVerdict(loop, decided) : writeVerdict(loop, decided);
 }
 
 function marks(flags) {
@@ -190,7 +242,7 @@ function close(flags, { now }) {
 
 const ONE_AGENT = ["agent", "transcript"];
 const COMMANDS = {
-  init: { run: init, needs: ["skill", "model", "effort"], takes: ["loop"] },
+  init: { run: init, needs: ["skill", "model", "effort"], takes: ["loop", "cap"] },
   brief: { run: brief, needs: ["loop"] },
   measure: { run: measure, oneOf: [...ONE_AGENT, "loop"], takes: ["session"] },
   actions: { run: actions, oneOf: ONE_AGENT, takes: ["session", "whole"] },
@@ -198,7 +250,7 @@ const COMMANDS = {
   round: { run: round, needs: ["loop"] },
   lock: { run: lock, needs: ["loop"] },
   pairs: { run: pairs, needs: ["loop"] },
-  verdict: { run: verdict, needs: ["loop"] },
+  verdict: { run: verdict, needs: ["loop"], switches: ["check"] },
   marks: { run: marks, needs: ["loop"] },
   install: { run: (flags, places) => install(openLoop(flags.loop), places, flags["ledger-id"]), needs: ["loop", "ledger-id"] },
   close: { run: close, needs: ["loop", "why"] },
@@ -206,13 +258,14 @@ const COMMANDS = {
 
 function parse([name, ...rest]) {
   if (!Object.hasOwn(COMMANDS, name ?? "")) throw new Usage(`loop.mjs <${Object.keys(COMMANDS).join("|")}> [--flag value] …`);
-  const { run, needs = [], oneOf = [], takes = [] } = COMMANDS[name];
-  const known = [...needs, ...oneOf, ...takes, ...Object.keys(PLACES)], flags = {};
-  for (let i = 0; i < rest.length; i += 2) {
-    const flag = rest[i].startsWith("--") ? rest[i].slice(2) : "";
-    if (!known.includes(flag)) throw new Usage(`${name} does not take ${rest[i]}; it takes --${known.join(" --")}`);
-    if (rest[i + 1] === undefined) throw new Usage(`${rest[i]} needs a value`);
-    flags[flag] = rest[i + 1];
+  const { run, needs = [], oneOf = [], takes = [], switches = [] } = COMMANDS[name];
+  const known = [...needs, ...oneOf, ...takes, ...switches, ...Object.keys(PLACES)], flags = {};
+  while (rest.length) {
+    const given = rest.shift(), flag = given.startsWith("--") ? given.slice(2) : "";
+    if (!known.includes(flag)) throw new Usage(`${name} does not take ${given}; it takes --${known.join(" --")}`);
+    if (switches.includes(flag)) flags[flag] = true;
+    else if (rest.length) flags[flag] = rest.shift();
+    else throw new Usage(`${given} needs a value`);
   }
   const missing = needs.filter((flag) => flags[flag] === undefined);
   if (missing.length) throw new Usage(`${name} needs --${missing.join(" --")}`);
