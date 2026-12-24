@@ -1,0 +1,88 @@
+"""Reads the words around a point from the picture, with the tesseract program."""
+from io import BytesIO
+from pathlib import Path
+import subprocess
+
+from PIL import Image, ImageChops
+
+BOX = (300, 40)      # pixels around the point
+LIMIT_S = 1.0
+GROUND = 24          # a pixel this close to the button's colour is still the button
+ROUND_CORNER = 3     # pixels cut off at a button's edges
+
+
+class Reader:
+    """Called with a picture and a point; gives the words there, or `None`."""
+
+    def __init__(self, home, languages=("tur", "deu", "eng"), run=subprocess.run):
+        self._data = Path(home) / "tessdata"
+        self._languages = languages
+        self._run = run
+
+    def __call__(self, picture, x, y):
+        try:
+            done = self._run(["tesseract", "-", "-", "--psm", "6", *self._language()], input=_around(picture, x, y),
+                             capture_output=True, timeout=LIMIT_S)
+            words = " ".join(done.stdout.decode("utf-8", "replace").split())
+        except Exception:
+            return None  # an unread name is an ordinary answer: the rules for asking stand without it
+        return words if done.returncode == 0 and words else None
+
+    def _language(self):
+        """Our own reading data when it is all there, else the system's English."""
+        if all((self._data / f"{language}.traineddata").exists() for language in self._languages):
+            return ["--tessdata-dir", str(self._data), "-l", "+".join(self._languages)]
+        return ["-l", "eng"]
+
+
+def written_at(reader, picture, x, y):
+    """The words at a point: around it, and on the coloured button it lies on. A small
+    button on a page of another colour is hardly read from the plain picture (measured
+    with nine risk words on blue: 1 against 8), so it is also read alone, dark on white."""
+    button = _button(picture, x, y)
+    found = [reader(picture, x, y), button and reader(button, BOX[0] // 2, BOX[1] // 2)]
+    return " ".join(filter(None, found)) or None
+
+
+def _button(picture, x, y):
+    """The button under the point as dark letters on white, or `None` where the ground
+    does not end within the box: there the plain picture says it all."""
+    around, x, y = _cut(picture, x, y)
+    near = around.crop((max(x - 20, 0), max(y - 12, 0), x + 20, y + 12))
+    ground = max(near.getcolors(near.width * near.height))[1]
+    away = ImageChops.difference(around, Image.new("RGB", around.size, ground)).split()
+    away = ImageChops.lighter(ImageChops.lighter(*away[:2]), away[2])
+    across, down = away.point([255 if level < GROUND else 0 for level in range(256)]).getprojection()
+    (left, right), (top, bottom) = _stretch(across, x), _stretch(down, y)
+    if (right - left, bottom - top) == around.size:
+        return None
+    if min(right - left, bottom - top) <= 2 * ROUND_CORNER:
+        return None
+    letters = ImageChops.invert(away).crop((left + ROUND_CORNER, top + ROUND_CORNER,
+                                            right - ROUND_CORNER, bottom - ROUND_CORNER))
+    page = Image.new("L", BOX, 255)
+    page.paste(letters, ((BOX[0] - letters.width) // 2, (BOX[1] - letters.height) // 2))
+    return page
+
+
+def _stretch(marks, at):
+    """The unbroken run of marked places around `at`, as (first, one past the last)."""
+    first = last = at
+    while first > 0 and marks[first - 1]:
+        first -= 1
+    while last < len(marks) and marks[last]:
+        last += 1
+    return first, max(last, at + 1)
+
+
+def _cut(picture, x, y):
+    """The box around the point, less at an edge, and the point's place in it."""
+    left, top = max(x - BOX[0] // 2, 0), max(y - BOX[1] // 2, 0)
+    right, bottom = x - BOX[0] // 2 + BOX[0], y - BOX[1] // 2 + BOX[1]
+    return (picture.crop((left, top, min(right, picture.width), min(bottom, picture.height))), x - left, y - top)
+
+
+def _around(picture, x, y):
+    out = BytesIO()
+    _cut(picture, x, y)[0].save(out, "PNG")
+    return out.getvalue()
