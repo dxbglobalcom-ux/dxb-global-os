@@ -1,6 +1,6 @@
 # The holding's own fast hand — report
 
-2026-12-24. Board row B35. His order: ledger `own-fast-hand-built-to-have-at-hand-2026-12-24` (the build and its trial; daily use on his real accounts is not covered). Lead: Fable 5.2 (sessions `a8c8412b`, `91c872bd`, `e9cf3e9a`).
+2026-12-24. Board row B35. His order: ledger `own-fast-hand-built-to-have-at-hand-2026-12-24` (the build and its trial; daily use on his real accounts is not covered). Lead: Fable 5.2 (sessions `a8c8412b`, `91c872bd`, `e9cf3e9a`; the finishing work `a54f48c2`).
 
 ## What it is
 
@@ -45,26 +45,55 @@ Nothing was deleted, sent or typed anywhere without a yes. The first decision ca
 2. **Small file names were misread** (`sil-beni.txt` as `sibbeni.txt`), so a click on such a row was not asked. Fixed: each point is also read three times larger; on the real desktop afterwards every click on the row was asked.
 3. **One run in 62 froze with a key held down** (hidden desktop, the master's measurement); the key repeated for four minutes and `stop` could not end the run. Cause not found: every thread stood still at once. Closed from outside: a guard process ends a run whose sign of life is overdue or whose key does not come up, `stop` ends a run that does not answer, the log ends with `frozen`, and the next freeze writes its stacks beside its log. Measured by the master on the hidden desktop (`trial/guard-measured.md`): 17 of 17 frozen runs ended in 1.2 to 3.2 s with nothing left down; no healthy run of 8 was ended. The lead's two runs on the real desktop with the guard ended normally.
 
+## The finishing work (afternoon of 24 Dec)
+
+His order on reading the above: a thing is not left because it does not work; it is taken up and solved. Later the same afternoon: the tool reads Turkish and English for now, German and Arabic later if it works well; no unnecessary tests.
+
+| Step | Who | Result |
+|---|---|---|
+| Saving and opening from a plain sentence, the dialogs | Opus 5.6, high | `487563ff3`, 447 tests |
+| The freeze's cause | Opus 5.6, xhigh (read-only) | found and reproduced: `~/.local/share/dxb/fast-hand/audit-build/hang-20261224/diagnosis.md` |
+| The freeze fixed, one front window, saving over, ending as done, Turkish, scribbles, the clipboard | Opus 5.6, high | `5cf9bf63a`, 469 tests |
+| One blind audit of everything since the first | GPT-6.2 Sol, high | `audits/auditor-finishing.md`: 8 before further use on his desktop, 7 before daily use, 1 older |
+| The audit's findings | Opus 5.6, high | `fc0ff899f`, 524 tests; all 16 were real, 15 fixed, B7 measured |
+
+Every suite count is the lead's own run (`~/.local/share/dxb/fast-hand/audit-build/blind/unittest-*-lead.log`); red runs `fixes4-red.log` to `fixes6-red.log`; the masters' measurements on the hidden desktop `trial/finishing-measured.md`, `finishing2-measured.md`, `audit2-measured.md`.
+
+**What changed.** The brain is told this desktop's habits with every task (`ways.txt`, one line per habit), and the hand itself leads GNOME's file window when a whole path is typed into it. A `done` that claims a save is checked on the disk and must name the path the window was led to. Replace, Discard and their kin, a save by any road over a file the run did not write, and a window the tool could not read are asked; a yes whose target changed is spent. The front window is the program's claim plus the compositor's own name for the window; an unclear front refuses. The freeze was a lock taken in two orders by the screen stream when the eye freed a picture (`use-bufferpool=false` ends it); an eye, a start, a step or a close that hangs ends the run. The reader has Turkish and English data of its own (`~/.local/share/dxb/fast-hand/tessdata/SOURCE.txt`); a reading that is not words, or that failed, is no name. The user's clipboard is touched only when it was read whole and put back only when it is still ours. The contract opens with what the tool promises in daily use and what it does not.
+
+**On his real desktop, by the lead, an empty workspace, he away** (outputs: `~/.local/share/dxb/fast-hand/audit-build/real-20261224-finishing/`):
+
+| When | Task | Result |
+|---|---|---|
+| 16:19, after `487563ff3` | save the note | 1 of 1, 24.2 s, the file byte for byte |
+| | the same sentence, the file still open in the editor | saved over it with no question (the finding behind "saving over") |
+| | the same, a fresh editor | Replace asked, answered no, the old file stayed |
+| | open the file | 1 of 1, 9.8 s |
+| | delete, the brain took the menu | asked, answered yes by the lead's own script, done; but the run ended as `asked` (the finding behind "ending as done") |
+| 17:20, after `5cf9bf63a` | save · change the open file and save, answered no · delete, answered yes | 19.9 s · asked under rule 2, the file stayed · done, exit 0, 23.6 s |
+| 18:30, after `fc0ff899f` | save · the same again, answered no · delete, answered yes | 20.2 s, no question · Replace asked, the file stayed · done, exit 0, 26.6 s, the usual three questions |
+
+His unsaved note's draft file was byte for byte the same after every run. The test file went to the trash three times on a yes and was put back each time.
+
 ## Open, worst first
 
-1. **The freeze's cause is unknown.** The guard bounds it: up to about 26 repeated letters can still reach the focused window before the run is ended. A caller that sees an exit status above 128, or `frozen` as the last outcome, looks at the screen before it goes on and reports the `.stacks` file.
-2. **The scene guard refuses often among his windows.** In the last delete run 7 lines were refused because "the front window changed" while the pictures show the same window in front (earlier runs: 0 to 2). Safe, but each refusal costs 4 to 5 s. Cause not looked for yet; the next step is to log which window the signal named.
-3. **Saving a file needs the way spelled out.** The request as written failed on the real desktop. On the hidden desktop with 71 folders this wording saved 3 of 3 (35 to 68 s, the master's measurement, `trial/hidden-after-fixes.md`): "Kaydetme penceresinde ad kutusuna yalnız not.txt yaz; sonra Ctrl+L'ye bas, /home/dxb/dxb-bench yaz, Enter'a bas; klasör açılınca Kaydet'e tıkla."
-4. **A program it opens comes back with its last session.** Chrome reopened his tabs and the text editor his unsaved note, and their picture went to the model on his ChatGPT account. For daily use the tool needs a rule about what may be open, or a desktop of its own.
-5. **Files' icon view:** a click on a file's drawing is not asked under `--approve unnamed` (the name stands 60 pixels lower); the deletion itself is asked every time. Using the accessible name needs a new design (the elements report no position).
-6. A run ended in the middle of a pasted text loses what was on the clipboard before; a run whose guard is killed says "stopped by the caller" in its log.
-7. `sil-beni.txt` at 11 to 12 pixels in one font is still misread (4 of 240 in the master's measurement). Without Turkish and German reading data a Turkish or German button is read with the English data only.
-8. **Weight.** The piece ran as ordinary because it touches only a test folder and a test page. The two commits after the audit were not audited (one audit round). Before daily use on real accounts it is critical: three auditors read it, those two commits first.
-9. The speed against our own `operator` hand was not measured side by side in this job.
+1. **Not for daily use until he says so.** The audit's findings are fixed and each has its red test, but there is no second audit round: what stands is the lead's verification (the suite, the diff's shape, some of the auditor's own cases run by hand, three runs on his desktop). The lead did not read the last diff line by line (606 lines added, 467 removed, 35 files).
+2. **Unverified on a real GNOME** (the master's own list): a hanging accessibility worker or operator session (tested only as processes on the tests' desktop); a clipboard owner that withholds one type; a window that never takes back its claim and is as large as the front one (every line would be refused: safe, but the tool stands still).
+3. **Limits written into the contract, not closed:** a web page's own dialogs under `--approve return`; a program's autosave; an unlabeled toolbar button; programs whose document cannot be told are asked at every save; the model sees the whole screen of the workspace it works on; up to about 26 repeated letters before the guard ends a frozen run.
+4. **This morning's 7 refusals in one run** have no known cause: those logs name no window. A refusal now logs both windows; the three later runs on his desktop had one refusal each, all real.
+5. **A program the tool opens comes back with its last session** (his Chrome, his note). The brain is told to leave such a document alone and a save over it is asked, but for daily use a desktop of its own, or a rule about what may be open, is still the better answer.
+6. The brain's own "task done" can end a run as `done` without a checked `done` line (the auditor's C1).
+7. Tesseract is not named in `library/STACK.md`. German and Arabic reading data: later, on his word.
+8. The speed against our own `operator` hand was not measured side by side.
 
 ## What happened that was not planned
 
 - Starting Chrome for the test page restored his last Chrome session (two windows); starting the text editor restored his note "Bazı notlar.txt" with its unsaved draft. Nothing was typed into either; the draft file is byte for byte what it was (`cmp` before and after). Both are left open on workspace 4, so that nothing of his is closed by us.
 - The rehearsal's helper took a port that belongs to his video library, so that page stood in the hidden browser and one picture of it went to the model.
 - The master's first note runs on the hidden desktop wrote `not.txt` into the real `~/dxb-bench` (the hidden desktop shares the file system; its README now says so and gives the walled command). The file is removed.
+- In the afternoon the lead's own answering script said yes to "Move to Trash" in a run that was meant to be answered no at the deletion: the test file went to the trash and was put back.
+- The diagnostician's probes used up to two cores for 25 minutes at the time the master measured seconds; the affected runs are named in `trial/finishing-measured.md`.
 
 ## Waiting on him
 
-- His eye on this result.
-- Yes or no to downloading the reading data for Turkish and German (recommendation: yes; his desktop is English, but Turkish pages and programs are read with the English data until then).
-- Whether the tool goes on to daily use; that opens items 1, 2, 4 and 8 as work.
+- Whether the tool goes on to daily use by the holding's sessions on his desktop. He said on 24 Dec: after the fixes, then we see. The lead's recommendation: yes, on a workspace of its own, with item 5 above built first.
