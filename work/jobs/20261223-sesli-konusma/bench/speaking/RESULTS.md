@@ -142,9 +142,32 @@ voices on twelve sentences, and the two respelled Turkish voices on six. A machi
   - "Claude" was said right ("Klod") by every voice heard: the proxy's loss there is the recogniser's.
   - "backend" was misread by every voice heard ("baken", "bakent"); respelled "bekend" it was heard right (one clip).
   - "uptime" was read by its letters; respelled "aptaym" it was heard right (one clip).
-- **A price**: "1.250 euro" (P04, take 1) was heard garbled from the adapter ("birin pin iki yüz elli") and from Kızagan
-  at 16 steps; clean from the others. One session each, not repeated: a lead for the hearing bench, not a verdict.
+- **A price is misread by every VoxCPM2 voice**: "1.250 euro" (P04, take 1, given to the engines in digits) came back
+  garbled from all six ("bin i bin", "birmik", "bin iki iki", "birin pin", "bir bin", "binimin iki yüz elli"); only EMA
+  said "bin iki yüz elli". "312" and "15 Mart 2027" came back right from all seven. One session per clip. The first
+  writing of this line ("clean from the others") was the lead's error, found by the audit.
 - **16 steps instead of 10**: no gain this ear hears (8.0 and 8.1 against 8.2 and 8.2).
+
+## After the audit (`../../SOL.md`; GPT-6.2 Sol, blind, one pass over 3c6729d4b)
+
+Both tables stand: 288 cells recomputed from the JSON files, 0 differ; the self-check's sabotages stand. What does not
+stand as written, and is to be fixed and measured again by the piece's master before any of it carries a decision:
+
+- **First sound and "heard"** credit the chunk in which the first loud 10 ms window begins, and reads within 2 ms are
+  merged: at a chunk border the figure can be early. The 43–45 ms are the harness's figure until measured again.
+- **"0 runaways" and "free after 17 ms"** are read from the processor time of the engine's unit; work that goes on on the
+  card alone would not be seen. The counts stand as counts of that watch.
+- **A hang-up** is stamped before the socket is closed, and an answer that ended first is drawn again (EMA: 1,250
+  times), so EMA's hang-ups are early ones only.
+- **Card memory** is a reading at two moments, not a peak inside a request.
+- **The English-terms proxy** joins words and matches a prefix ("commitment" passes for "commit"): whether the adapter
+  really passes 90 % is open.
+- **"The answer"** speaks for every VoxCPM2 setting from the base weights' warm figures and names a 150–200 ms share
+  that is reader C's estimate, not the plan's. The engine choice and the 1.3 s question stay open until the fixes and
+  the trial with the hearing model on the same card.
+- **The second ear** cannot rule out by its command check that a session read the text elsewhere (the check also
+  missed one log form); "heard" is the session's own statement. A silent clip and a clip that does not match its text
+  are to be added as controls.
 
 ## Stability (120 files per voice; `stability.py`)
 
