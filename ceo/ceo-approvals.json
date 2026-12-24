@@ -5370,5 +5370,13 @@
     "conditions": "Said while a free trial account was being opened for the voice job. It covers signing in and signing up with the holding's own account. It does not cover typing a password, a card or a payment, and money out stays at his gate. An account is still opened only on his yes.",
     "session": "Fable 5.2 session 7da68450, first-hand, 2026-12-24.",
     "where": "~/.claude/CLAUDE.md, the paragraph on sign-ins · the memory note he-only-clicks-approvals-2026-10-17"
+  },
+  "own-fast-hand-built-to-have-at-hand-2026-12-24": {
+    "date": "2026-12-24",
+    "what": "The holding builds its own fast hand now (a fast brain, the open-source Freefall, on the holding's own `operator` hand), so that it has one at hand. Said after the lead had measured that it gains nothing inside a web page and had recommended waiting.",
+    "verbatim": "Sıkıntı değil ya. Anthropic bize şey verdi. 2 kat kullanma şeyi verdi. […] Biz de bu işi yapalım yani. Elimizde bulunsun. Çünkü skydive evet şu an Mac'te veya Windows'ta falan var galiba. ChatGPT'nin ama ben kullanamıyorum. Linux'um var ve Avrupa'dayım. Ve bu iş dediğim gibi bir session'da biter hani dedim. Halledelim, ne diyorsun? Opus 5.6 da hızlı bu konuda galiba. Ta kodu yazmada falan gibi.",
+    "conditions": "He asked the lead's view in the same message. He expects it to fit one session and named Opus 5.6 for writing the code. It covers the build and its trial; it does not cover a new sign-in, money out, or daily use on his real accounts, which stay at his gate.",
+    "session": "Fable 5.2 session a8c8412b, first-hand, 2026-12-24.",
+    "where": "work/STATE.md, Next · work/jobs/20261224-fast-hand/"
   }
 }

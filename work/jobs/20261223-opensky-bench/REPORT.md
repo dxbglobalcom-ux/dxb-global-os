@@ -101,8 +101,11 @@ OpenSky's "screen must be still before typing" rule was not separated.
 
 ## What remains on the machine
 
-- `~/.local/share/dxb/opensky-trial-20261223/`: the app, the signed-in clean Codex home (not logged
-  out), scripts, `runs/`, `shots/` (full-screen pictures of his desktop, local only), the readers' reports.
+- Nothing of the trial folder `~/.local/share/dxb/opensky-trial-20261223/`: on his word to another session
+  (`240176ce`) it was deleted on 2026-12-24 at 01:07, its Codex home logged out first (app, sign-in, scripts,
+  `runs/`, `shots/`). The per-run files this report cites no longer exist; the numbers above are what was read
+  from them. The readers' reports were recovered from the session records into
+  `work/jobs/20261224-fast-hand/recovered/`.
 - `~/.config/Opensky/` with its preferences and its restore token; GNOME's remembered screen-sharing
   permission for it stays until revoked.
 - `~/dxb-bench/sil-beni.txt`.
@@ -144,3 +147,6 @@ So for work inside a web page (Kleinanzeigen, a form, a message) the fast hand b
 15 to 18 s today against an estimated 10 to 15 s. Its gain is only where there is no browser road:
 desktop programs, and pages that refuse the browser tool. The earlier recommendation to build our
 own client now is withdrawn; it is worth building when a real job of that kind comes up.
+
+**2026-12-24 01:09, his order:** build our own all the same, so that the holding has it at hand (Skydive is not
+available to him on Linux in Europe). The job is `work/jobs/20261224-fast-hand/`.
