@@ -11,8 +11,8 @@ with NoDesktop():
 from harness import Run, BATCH, CLICK, FILES, K, picture, decode, RESULT
 
 
-def look(box=None, *, t=10, front="files", overview=False, size=(1720, 720), gray=250):
-    return Look(picture=picture(size, box, gray), front=front, overview=overview, t=t)
+def look(box=None, *, t=10, front="files", overview=False, searching=None, size=(1720, 720), gray=250):
+    return Look(picture=picture(size, box, gray), front=front, overview=overview, searching=searching, t=t)
 
 
 WINDOW = (300, 200, 999, 649)
@@ -62,7 +62,10 @@ class SceneTests(Isolated):
         self.check(look(WINDOW, overview=True), "overview")
 
     def test_S9_overview_keys(self):
-        self.check(look(WINDOW, overview=True), None, initial=look(overview=True, t=9))
+        self.check(look(WINDOW, overview=True, searching=True), None, initial=look(overview=True, t=9))
+
+    def test_S54_overview_nobody_knows_where_the_keys_go(self):
+        self.check(look(WINDOW, overview=True), "overview", initial=look(overview=True, t=9))
 
     def test_S9_overview_pointer(self):
         self.check(look(WINDOW, overview=True), "picture", initial=look(overview=True, t=9), keys=False)

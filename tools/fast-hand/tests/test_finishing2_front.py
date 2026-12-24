@@ -5,7 +5,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from harness import Isolated, NoDesktop
 with NoDesktop():
-    from front import Claim, Front
+    from front import Claim, Front, Place
 
 FILES, FILES_SHOWN = (890, 550), (940, 600)         # with its own shadow
 EDITOR, EDITOR_SHOWN = (700, 520), (750, 570)
@@ -21,14 +21,13 @@ def claim(name, program=None, dialog=False):
 class OneWindow(Isolated):
     def setUp(self):
         super().setUp()
-        self.front, self.looks = Front(), 0
+        self.front = Front()
 
     def now(self, *claims, shown, silent=()):
-        def stack():
-            self.looks += 1
-            return shown
+        """`shown`: the sizes of the compositor's windows, which are their names here too."""
         claims = [claim(name) if isinstance(name, str) else name for name in claims]
-        return self.front.of(claims, silent, stack).name
+        found = self.front.of(claims, silent, None if shown is None else [Place(str(size), size) for size in shown])
+        return found and found.name
 
     def test_S43_a_claim_that_is_not_shown_here_never_counts(self):
         both = [EDITOR_SHOWN, FILES_SHOWN]
@@ -40,7 +39,7 @@ class OneWindow(Isolated):
 
     def test_S44_two_claims_on_this_workspace(self):
         self.assertEqual(self.now("editor", "files", shown=[EDITOR_SHOWN, FILES_SHOWN]), "files", "the higher one")
-        self.assertEqual(self.now("editor", "files", "files 2", shown=[EDITOR_SHOWN, FILES_SHOWN]), "files 2", "the later one")
+        self.assertEqual(self.now("editor", "files", "files 2", shown=[EDITOR_SHOWN, FILES_SHOWN]), None)
 
     def test_S45_a_menu_and_a_dialog_belong_to_the_front(self):
         self.now("files", shown=[FILES_SHOWN])
@@ -56,18 +55,11 @@ class OneWindow(Isolated):
         self.now("files", shown=[EDITOR_SHOWN, FILES_SHOWN])
         self.assertEqual(self.now(shown=[EDITOR_SHOWN, FILES_SHOWN]), "", "it answered, and is not active")
 
-    def test_S47_a_new_window_is_seen_as_soon_as_it_is_shown_and_the_shell_is_asked_only_then(self):
+    def test_S47_a_new_window_is_seen_as_soon_as_it_is_shown(self):
         self.now("browser", "files", shown=[FILES_SHOWN])
-        self.now("browser", "files", shown=[FILES_SHOWN])
-        self.assertEqual(self.looks, 1)
         self.assertEqual(self.now("browser", "files", "editor", shown=[FILES_SHOWN]), "files")
         self.assertEqual(self.now("browser", "files", "editor", shown=[FILES_SHOWN, EDITOR_SHOWN]), "editor")
-        self.now("editor", shown=[EDITOR_SHOWN])
-        self.looks = 0
-        for _ in range(100):        # its claim comes back, and is never shown
-            self.assertEqual(self.now("editor", "browser", shown=[EDITOR_SHOWN]), "editor")
-        self.assertLess(self.looks, 50)
 
     def test_S48_the_shell_does_not_answer(self):
-        self.now("browser", shown=None)
-        self.assertEqual(self.now("browser", "files", shown=None), "files")
+        self.now("browser", shown=[])
+        self.assertIsNone(self.now("browser", "files", shown=None))

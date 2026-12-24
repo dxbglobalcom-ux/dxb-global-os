@@ -8,6 +8,7 @@ import threading
 import time
 
 from asking import Question
+from saved import Files
 
 EXIT_CODES = {"done": 0, "no": 2, "stopped": 2, "asked": 3, "error": 3}
 
@@ -64,7 +65,7 @@ class Run:
         self.halted = threading.Event()
 
         self.request = None
-        self.may_write = []                  # the files the save windows were filled in with, or a yes was given for
+        self.files = Files()
         self.over = asyncio.Event()
         self.lines = asyncio.Queue()         # the brain's lines, message by message; `None` ends them
 

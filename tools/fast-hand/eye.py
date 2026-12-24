@@ -15,11 +15,12 @@ JPEG_QUALITY = 85
 class Look:
     """What the screen showed at one moment."""
     picture: Image.Image    # RGB, screen pixels
-    front: str | None       # the windows that say they are active; None: unknown
+    front: str | None       # the window in front, by its program's word; "": nobody says so; None: not clear which one
     overview: bool | None   # GNOME's overview is open; None: unknown
     t: float                # time.monotonic() of when the picture was taken
     front_t: float | None = None    # of when the other fields were read; None: at `t`
     searching: bool | None = None   # the overview's search holds the keyboard; None: unknown
+    place: str | None = None        # which of the compositor's windows it is
     title: str = ""                 # of the windows in `front`, for the log alone: it changes as one types
     silent: tuple[str, ...] = ()    # the programs that did not answer when `front` was read
 

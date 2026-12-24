@@ -6,7 +6,7 @@ import subprocess
 
 from PIL import Image, ImageChops
 
-from asking import risk_word
+from asking import Named, destroys
 
 BOX = (300, 40)      # pixels around the point
 LIMIT_S = 1.0
@@ -15,9 +15,13 @@ GROUND = 24          # a pixel this close to the button's colour is still the bu
 ROUND_CORNER = 3     # pixels cut off at a button's edges
 
 
+class Unread(Exception):
+    """The reading failed: nobody knows what stands there."""
+
+
 class Reader:
-    """Called with a picture and a point; gives the words there, or `None`. `enlarged`: how
-    many times larger the reading program gets them."""
+    """Called with a picture and a point; gives the words there, or `None` when there are none; `Unread` when it failed.
+    `enlarged`: how many times larger the reading program gets them."""
 
     def __init__(self, home, languages=("tur", "deu", "eng"), run=subprocess.run):
         self._data = Path(home) / "tessdata"
@@ -29,9 +33,11 @@ class Reader:
             done = self._run(["tesseract", "-", "-", "--psm", "6", *self._language()],
                              input=_around(picture, x, y, enlarged), capture_output=True, timeout=LIMIT_S)
             words = " ".join(done.stdout.decode("utf-8", "replace").split())
-        except Exception:
-            return None  # an unread name is an ordinary answer: the rules for asking stand without it
-        return words if done.returncode == 0 and words else None
+        except Exception as exc:
+            raise Unread from exc
+        if done.returncode:
+            raise Unread
+        return words or None
 
     def _language(self):
         """Our own reading data when it is all there, else the system's English. `--oem 1`: ours holds an older reading
@@ -42,20 +48,35 @@ class Reader:
 
 
 def written_at(reader, picture, x, y):
-    """The words at a point: around it, and on the coloured button it lies on. A small
+    """The words at a point (see `named_at`), or `None`."""
+    return named_at(reader, picture, x, y).written
+
+
+def named_at(reader, picture, x, y, name=None):
+    """What the picture says at a point, beside its accessible `name`: the words around it, and on the coloured button it lies on. A small
     button on a page of another colour is hardly read from the plain picture (measured
     with nine risk words on blue: 1 against 8), so it is also read alone, dark on white.
 
     Both are read enlarged too, for small letters. Enlarged, the lines of an icon often become
-    words, so that reading counts only with a risk word in it: it may bring a question, not spare one."""
+    words, so that reading counts only with a word in it that destroys: it may bring a question, not spare one."""
+    failed = []
+
+    def read(place, enlarged=1):
+        try:
+            return reader(*place, enlarged)
+        except Unread:
+            failed.append(place)
+            return None
+
     places = [(picture, x, y)]
     if button := _button(picture, x, y):
         places.append((button, BOX[0] // 2, BOX[1] // 2))
     with ThreadPoolExecutor(len(places)) as side_by_side:
-        found = list(side_by_side.map(lambda place: reader(*place), places))
-        larger = list(side_by_side.map(lambda place: reader(*place, LARGER), places))
-    found += [words for words in larger if risk_word(words or "", misread=True)]
-    return " ".join(filter(None, found)) or None
+        found = list(side_by_side.map(read, places))
+        larger = list(side_by_side.map(lambda place: read(place, LARGER), places))
+    alone = found[1] if button else None
+    found += [words for words in larger if destroys(words or "", misread=True)]
+    return Named(name, " ".join(filter(None, found)) or None, alone, read=not failed)
 
 
 def _button(picture, x, y):

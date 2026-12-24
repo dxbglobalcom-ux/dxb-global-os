@@ -12,7 +12,7 @@ from harness import NoDesktop, Isolated
 with NoDesktop():
     from asking import Named, Question, question_for, risk_word
     from lines import parse
-    from names import Reader
+    from names import Reader, Unread
 from harness import Sandbox, REQUEST, DELETE, FORM, UNKNOWN, RISK, picture
 from fakes import OCR
 
@@ -288,7 +288,10 @@ class PictureReader(Sandbox):
             with self.subTest(response=response):
                 self.run_ocr.response = response
                 count = len(self.run_ocr.calls)
-                self.assertIsNone(self.reader(self.image, 200, 100))
+                if getattr(response, "stdout", None) == b" \n":
+                    self.assertIsNone(self.reader(self.image, 200, 100))
+                else:
+                    self.assertRaises(Unread, self.reader, self.image, 200, 100)
                 self.assertEqual(len(self.run_ocr.calls), count+1)
 
     def test_edge_and_custom_order(self):

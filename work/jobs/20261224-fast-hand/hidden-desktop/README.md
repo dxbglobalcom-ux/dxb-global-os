@@ -16,6 +16,8 @@ and the base folder `/tmp/fh` (new, and removed at the end):
     "$D/walled.sh" up /tmp/fh                                               # /tmp/fh must be new
     "$D/walled.sh" run /tmp/fh python3 -B "$D/finishing.py" save 2          # saving, opening, replacing and the earlier tasks; see its head
     "$D/walled.sh" run /tmp/fh python3 -B "$D/finishing2.py" menu 3         # one window in front, his files, deletions, Turkish buttons
+    "$D/walled.sh" run /tmp/fh python3 -B "$D/audit2.py"                    # after the second audit: windows that cannot be read, twins, a changed file; no brain
+    "$D/walled.sh" run /tmp/fh python3 -B "$D/probe-window.py"              # what accessibility tells of the front window, and how fast; probe-front.py: what the compositor tells
     "$D/walled.sh" down /tmp/fh
 
 Without it, the programs the brain is to use are then started by the hidden desktop itself (its overview, `gapplication launch ...` as in `guard-checks.py`):

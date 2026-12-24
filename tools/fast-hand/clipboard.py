@@ -34,7 +34,7 @@ class Clipboard:
         self._session = session
         self._types = ()         # what the present owner offers
         self._ours = {}          # what we offer: type -> bytes
-        self._is_ours = False    # we are the owner ourselves
+        self.is_ours = False     # we are the owner ourselves: nobody has copied anything after us
         self._confirmed = False  # the compositor has said so
         self._keeper = None      # waits with what was there before us
         self.lost = threading.Event()   # somebody else has copied something after us
@@ -47,12 +47,13 @@ class Clipboard:
         self._call("EnableClipboard", GLib.Variant("(a{sv})", ({},)))
 
     def save(self):
-        """What is on the clipboard now, in every type its owner offers: type -> bytes."""
-        if self._is_ours:
+        """What is on the clipboard now, in every type its owner offers: type -> bytes. Less than all of it is not to be had:
+        whoever put half of it back would have lost the other half."""
+        if self.is_ours:
             return self._ours
-        contents = {kind: data for kind in self._types if (data := self._read(kind)) is not None}
-        if self._types and not contents:
-            raise RuntimeError("what is on the clipboard could not be saved")
+        contents = {kind: self._read(kind) for kind in self._types}
+        if None in contents.values():
+            raise RuntimeError("what is on the clipboard could not be read whole")
         self._wait_with(contents)
         return contents
 
@@ -66,13 +67,13 @@ class Clipboard:
         self._offer({"image/png": data})
 
     def _offer(self, contents):
-        self._ours, self._is_ours = contents, True
+        self._ours, self.is_ours = contents, True
         options = {"mime-types": GLib.Variant("as", list(contents))} if contents else {}
         self._call("SetSelection", GLib.Variant("(a{sv})", (options,)))
 
     def close(self):
         """What we offer would go with our session: a small program of its own takes it over."""
-        if self._is_ours and self._ours:
+        if self.is_ours and self._ours:
             if self._keeper is None or self._keeper.contents != self._ours:
                 self._wait_with(self._ours)
             keeper, self._keeper = self._keeper, None   # it is the next owner, and not somebody else's copy
@@ -100,10 +101,10 @@ class Clipboard:
     def _on_owner(self, _bus, _sender, _path, _interface, _signal, parameters):
         options = parameters.unpack()[0]
         self._types = options.get("mime-types", ((),))[0]
-        self._is_ours = options.get("session-is-owner", False)
-        if self._is_ours:
-            self._confirmed = True
+        if options.get("session-is-owner", False):
+            self.is_ours = self._confirmed = True
         elif self._confirmed:       # not the owner before us, whose news may still be on its way
+            self.is_ours = self._confirmed = False
             self._wait_with(None)   # what was there before us is not wanted back any more
             self.lost.set()
 

@@ -1,0 +1,22 @@
+   ASK 2 press return - What the window in front shows could not be read, and this key can press a button of it.
+ok     unread asked [(2, 'What the window in front shows could not be read, and this key can press a button of it.')] refused [] []
+   ASK 2 press return - What the window in front shows could not be read, and this key can press a button of it.
+ok     stopped asked [(2, 'What the window in front shows could not be read, and this key can press a button of it.')] refused [] []
+ok     twin asked [] refused ['front'] ['acknowledged', 'refused'] [({'front': 'python3 :1.11/org/dxb/twin2/a11y/7ecf2b33_ab34_418c_8203_2af9eae79e29', 'place': '/org/a11y/atspi/accessible/2065', 'title': 'Twin', 'silent': []}, {'front': 'python3 :1.10/org/dxb/twin1/a11y/a391f03c_89cc_4f8e_9d30_671f674b9ced', 'place': '/org/a11y/atspi/accessible/2061', 'title': 'Twin', 'silent': []})]
+Exception in thread Thread-3:
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.14/threading.py", line 1385, in run
+    self.function(*self.args, **self.kwargs)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ProcessLookupError: [Errno 3] No such process
+ok     twin-stays asked [] refused [] ['acknowledged', 'carried'] []
+   ASK 2 press ctrl+s - It saves the document in front over /tmp/fh/home/dxb-bench/not.txt, which this run did not write.
+ok     changed asked [(2, 'It saves the document in front over /tmp/fh/home/dxb-bench/not.txt, which this run did not write.')] refused [] ['carried', 'carried', 'carried', 'carried', 'carried', 'carried', 'acknowledged', 'carried'] "somebody else's\n"
+ok     elsewhere asked [] refused ['file_window'] ['carried', 'carried', 'refused'] shown [False] on the disk []
+   ASK 2 press return - The window in front asks 'Save Changes?', and this key can press 'Discard'.
+ok     moved asked [(2, "The window in front asks 'Save Changes?', and this key can press 'Discard'.")] refused ['question'] ['refused']
+ok     overview asked [] refused [] ['carried', 'acknowledged', 'carried'] searching {True: 134}
+8 of 8

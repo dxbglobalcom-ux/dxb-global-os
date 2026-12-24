@@ -15,7 +15,7 @@ with NoDesktop():
 
 HOME = Path("~/.local/share/dxb/fast-hand").expanduser()
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-ASKED = {"Sil": True, "Gönder": True, "Öde": True, "Üzerine Yaz": False, "Kaydetmeden Kapat": True, "İptal": False, "Kaydet": False}
+ASKED = {"Sil": True, "Gönder": True, "Öde": True, "Üzerine Yaz": True, "Kaydetmeden Kapat": True, "İptal": False, "Kaydet": False}
 GROUNDS = {"white": ((250, 250, 250), (30, 30, 30)), "blue": ((53, 132, 228), (255, 255, 255))}
 
 

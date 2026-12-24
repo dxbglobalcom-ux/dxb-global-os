@@ -39,14 +39,20 @@ class Front:
     def __init__(self, *, saves=True, name="taslak.txt", typing="name", stuck=None):
         self.saves, self.name, self.typing, self.stuck = saves, name, typing, stuck
         self.place, self.places, self.ready = "", ("Home Home",), saves
-        self.opened = 0
+        self.opened, self.asks = 0, False
         self._ctrl = False
 
     def file_window(self):
         return FileWindow(saves=self.saves, name=self.name if self.saves else None, typing=self.typing,
-                          places=self.places, ready=self.ready)
+                          places=self.places, ready=self.ready, **({"asks": True} if self.asks else {}))
+
+    def has_the_keys(self, field):
+        return self.typing == field
 
     def dialog(self):
+        return None
+
+    def focused(self):
         return None
 
     def document(self):

@@ -31,6 +31,7 @@ LOOK_S = 0.1        # the guard looks this often
 LOOKS = 3           # one look too late may be the guard's own fault: the whole machine may have stood still
 STACKS_S = 1        # until a process has written its stacks and ended
 WIND_DOWN_S = 10    # a run that answers lets go, says goodbye to the brain and closes the desktop
+KILLED_S = 5        # until a killed process is gone; one that hangs in the kernel does nothing more either way
 NO_ANSWER_S = 3     # one that says nothing may still be starting: it ends by SIGTERM, if it lives
 WRITES_STACKS = signal.SIGUSR1
 
@@ -111,7 +112,7 @@ class RunProcess:
         self.log = log
 
     def gone(self, within=0):
-        """Whether it has ended, `within` seconds at the latest (`None`: wait for it)."""
+        """Whether it has ended, `within` seconds at the latest."""
         return bool(select.select([self._process], [], [], within)[0])
 
     def see_it_stop(self, answer):
@@ -134,7 +135,7 @@ class RunProcess:
             if not self.gone(STACKS_S):
                 ended_by = signal.SIGKILL
                 self._signal(ended_by)
-                self.gone(None)
+                self.gone(KILLED_S)
             return self._close_log(f"the run stood still and was ended from outside: {why}", 128 + ended_by)
 
     def _signal(self, sign):

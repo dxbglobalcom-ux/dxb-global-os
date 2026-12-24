@@ -7,6 +7,11 @@ _TOKEN = re.compile(r"[\w.\-'’/@:+&]+")
 _HUMPS = re.compile(r"[A-Z]?[a-z]+|[A-Z]+")    # `You` and `Tube`
 _SHORTCUT = re.compile(r"\b(?:Ctrl|Shift|Alt|Super)\+\S+")     # stands beside a menu entry
 
+# How the words of the languages here begin when they do not begin with a vowel or with one consonant and a vowel.
+_BEGINNINGS = ("bl br ch chl chr cl cr dr dw fl fr gh gl gn gr kl kn kr ph pl pr ps rh sc sch schl schm schn schr schw scr sh shr sk sl sm "
+               "sn sp spl spr sq st str sw th thr tr ts tw wh wr zw").split()
+_BEGINS = re.compile(rf"(?:[^aeiouy]?|{'|'.join(_BEGINNINGS)})[aeiouy]")
+
 
 def is_a_name(written):
     """Whether at least half of what was read stands in words, or all of it in short ones (`OK`, `Aç`)."""
@@ -26,7 +31,7 @@ def _is_a_word(token):
     runs = [_HUMPS.findall(run) for run in re.split(r"[^A-Za-z]+", _plain(token))]
     if any(len(humps) > 1 and min(map(len, humps)) < 3 for humps in runs):
         return False    # `NyyeSy`
-    return any(len(hump) >= 3 and _can_be_spoken(hump) for humps in runs for hump in humps)
+    return any(len(hump) >= 3 and _can_be_spoken(hump) and _BEGINS.match(hump.lower()) for humps in runs for hump in humps)
 
 
 def _is_a_short_word(token):

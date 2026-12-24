@@ -33,8 +33,8 @@ class Words(Isolated):
 
 
 class Rules(Isolated):
-    def rule(self, line, buttons, focused=None, written=None):
-        question = question_for(parse(line), request="yaz ve kaydet", overview=False, named=Named(None, written),
+    def rule(self, line, buttons, focused=None, written=None, alone=None):
+        question = question_for(parse(line), request="yaz ve kaydet", overview=False, named=Named(None, written, alone=alone),
                                 approve=frozenset(BOTH), dialog=Dialog("Replace When Saving?", buttons, focused))
         return question and question.rule
 
@@ -58,7 +58,8 @@ class Rules(Isolated):
     def test_R70_unsaved_work(self):
         self.assertIsNone(self.rule("press return", CHANGES, "Save"))
         self.assertEqual(self.rule("click 5 5", CHANGES, "Cancel", "Discard"), 3)
-        self.assertIsNone(self.rule("click 5 5", CHANGES, "Cancel", "Save"))
+        self.assertIsNone(self.rule("click 5 5", CHANGES, "Cancel", "Save", alone="Save"))
+        self.assertEqual(self.rule("click 5 5", CHANGES, "Cancel", "Save"), 3)
         self.assertEqual(self.rule("click 5 5", CHANGES, "Cancel", None), 3)
 
     def test_R71_holds_other_dialogs(self):

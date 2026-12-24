@@ -58,7 +58,7 @@ def _popped_up(mask):
 
 def _window(look):
     """What a look or a scene knows of the front window, for the log."""
-    return {"front": look.front, "title": look.title[:TITLE_LETTERS], "silent": list(look.silent)}
+    return {"front": look.front, "place": look.place, "title": look.title[:TITLE_LETTERS], "silent": list(look.silent)}
 
 
 @dataclass(frozen=True)
@@ -68,6 +68,7 @@ class _Scene:
     squares: Image.Image
     size: tuple[int, int]
     front: str | None
+    place: str | None
     overview: bool | None
     restless: Image.Image
     title: str
@@ -136,7 +137,7 @@ class SceneGuard:
         restless = self._restless(look.t)
         if lively:
             restless.paste(255, lively)
-        return _Scene(*self._seen(look.picture), look.picture.size, look.front, look.overview, restless,
+        return _Scene(*self._seen(look.picture), look.picture.size, look.front, look.place, look.overview, restless,
                       look.title, look.silent)
 
     def differs(self, scene, look, keys):
@@ -144,7 +145,8 @@ class SceneGuard:
         if look.overview is not scene.overview:
             return "overview"
         if keys and look.overview is True and look.searching is not False:
-            return None  # in the overview keys only go to its search, unless a menu has taken them
+            # In the overview keys only go to its search, unless a menu has taken them, or nobody knows.
+            return None if look.searching else "overview"
         if why := self.window_differs(scene, look):
             return why
         if look.picture.size != scene.size:
@@ -158,7 +160,7 @@ class SceneGuard:
         """As `differs`, but whatever the front window itself shows does not count."""
         if look.overview is not scene.overview:
             return "overview"
-        if look.front != scene.front:
+        if look.front is None or (look.front, look.place) != (scene.front, scene.place):
             self.front_change = {"before": _window(scene), "after": _window(look), "told_by": "accessibility"}
             return "front"
         return None

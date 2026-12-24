@@ -17,11 +17,10 @@ for name, version in (("Gst", "1.0"), ("GstApp", "1.0")):
 from gi.repository import Gst, GstApp  # noqa: E402, F401 (GstApp gives the sink its methods)
 from PIL import Image  # noqa: E402
 
-from asking import Named  # noqa: E402
 from clipboard import Clipboard  # noqa: E402
 from eye import Look  # noqa: E402
 from hand import Hand  # noqa: E402
-from names import written_at  # noqa: E402
+from names import named_at  # noqa: E402
 from sign import Sign  # noqa: E402
 from windows import LOOKS_APART_S, Windows  # noqa: E402
 
@@ -31,7 +30,7 @@ PULL_S = 0.02            # how soon the stream is opened again when somebody ask
 
 
 class Desktop:
-    """`eye`, `hand`, `namer`, `search` and `front` for one run; a context manager."""
+    """`eye`, `hand`, `namer`, `search` and `front` (`frontwindow.FrontWindow`) for one run; a context manager."""
 
     def __init__(self, reader, sign=None):
         """`sign`: a `sign.Sign`, for the run's guard."""
@@ -44,10 +43,10 @@ class Desktop:
 
     @property
     def front(self):
-        return self._windows
+        return self._windows.front
 
     def namer(self, x, y):
-        return Named(self._windows.name_at(x, y), written_at(self._reader, self.eye.look().picture, x, y))
+        return named_at(self._reader, self.eye.look().picture, x, y, self._windows.name_at(x, y))
 
     def search(self):
         return self._windows.search()
@@ -93,9 +92,9 @@ class ScreenEye:
         """The newest picture with the time it was taken, however long ago: a still screen and
         a dead stream look alike. `restart` tells them apart: it brings a fresh picture."""
         picture, t = self._newest
-        (front, title, silent), overview, searching, front_t = self._windows.now
+        (front, place, title, silent), overview, searching, front_t = self._windows.now
         return Look(picture=picture, t=t, front=front, overview=overview, searching=searching, front_t=front_t,
-                    title=title, silent=silent)
+                    place=place, title=title, silent=silent)
 
     def restart(self):
         """Open the stream again: its first picture is the screen of that moment (0.06 s, measured)."""

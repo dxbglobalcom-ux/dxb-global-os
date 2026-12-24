@@ -17,13 +17,13 @@ windows, began, last, slowest, silent = Windows(Gio.bus_get_sync(Gio.BusType.SES
 read = 0.0
 while time.monotonic() - began < float(sys.argv[1] if len(sys.argv) > 1 else 60):
     time.sleep(0.01)
-    (front, title, missing), overview, _, at = windows.now
+    (front, place, title, missing), overview, _, at = windows.now
     if at == read:
         continue
     slowest, read = max(slowest, at - read if read else 0), at
     silent.update(missing)
-    if (front, overview) != last:
-        print(f"{at - began:7.2f}  {front!r}  title {title[:40]!r}  overview {overview}  silent {list(missing)}", flush=True)
-        last = front, overview
+    if (front, place, overview) != last:
+        print(f"{at - began:7.2f}  {front!r} {place}  title {title[:40]!r}  overview {overview}  silent {list(missing)}", flush=True)
+        last = front, place, overview
 windows.close()
 print(f"longest time between two readings {slowest:.2f} s; silent {dict(silent)}")

@@ -30,6 +30,7 @@ class Clipboard:
     def __init__(self, op):
         self.calls = op.calls
         self.saved = object()
+        self.is_ours = True     # nobody has copied anything after us
 
     def save(self):
         self.calls.append(("save",))
@@ -55,6 +56,8 @@ class Eye:
         self.before = self.on_restart = lambda: None
 
     def set(self, **fields):
+        if fields.get("overview"):
+            fields = {"searching": True, **fields}      # as the real one (measured)
         self.current = dataclasses.replace(self.current, **fields)
 
     def look(self):

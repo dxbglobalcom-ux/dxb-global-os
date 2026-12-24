@@ -82,7 +82,7 @@ class Way(FinishingRun):
         self.go(Front(), f'type "{self.file}"')
         self.finish()
         self.results(True)
-        self.assertEqual(self.typed(), f"<ctrl+a>not.txt<ctrl+l>{self.folder}<Return>")
+        self.assertEqual(self.typed(), f"<ctrl+l>{self.folder}<Return><ctrl+a>not.txt")
         [row] = self.events("file_window")
         self.assertEqual((row["path"], row["saves"], row["shown"]), (str(self.file), True, True))
 
@@ -90,7 +90,7 @@ class Way(FinishingRun):
         self.go(Front(typing=None), f'type "{self.file}"')
         self.finish()
         self.assertEqual(self.front.opened, 1)
-        self.assertEqual(self.typed(), f"<ctrl+a>not.txt<ctrl+l>{self.folder}<Return>")
+        self.assertEqual(self.typed(), f"<ctrl+l>{self.folder}<Return><ctrl+a>not.txt")
 
     def test_D3_a_folder_alone(self):
         self.go(Front(name="kalir.txt"), f'type "{self.folder}/"')
@@ -160,11 +160,11 @@ class Way(FinishingRun):
         self.launch([[f'type "{self.file}"']], approve=BOTH)
         self.finish()
         self.refusal("front")
-        self.assertEqual(self.typed(), "<ctrl+a>not.txt<ctrl+l>/")
+        self.assertEqual(self.typed(), "<ctrl+l>/")
 
     def test_D9_the_address_box_does_not_open(self):
         self.refused(Front(stuck="ctrl+l"))
-        self.assertEqual(self.typed(), "<ctrl+a>not.txt<ctrl+l>")
+        self.assertEqual(self.typed(), "<ctrl+l>")
 
     def changing(self, front):
         """The window shows another folder once the way has been gone."""
@@ -181,7 +181,7 @@ class Way(FinishingRun):
         self.launch([[f'type "{self.file}"', "press return"]], approve=BOTH)
         self.finish()
         self.results(True, True)
-        self.assertTrue(self.typed().endswith("<Return><Return>"))
+        self.assertTrue(self.typed().endswith("<Return><ctrl+a>not.txt<Return>"))
 
     def test_D8_a_click_after_the_way(self):
         front = Front()

@@ -34,6 +34,7 @@ DRAG_REST_S = 0.12
 DRAG_MOVE_S = 0.012
 PASTE_S = 0.4           # a program reads the clipboard after ctrl+v, not during it
 SCROLL_S = 0.06         # `core.Operator.scroll` itself waits this long after a notch
+STEP_S = 10             # over what a step needs; past it the session does not answer any more
 SLACK = 1.4             # what a text really takes, over the waits alone (measured)
 
 
@@ -81,7 +82,13 @@ class Hand:
         changed, and on the way of a drag, whose button is then still down, for `release_all`.
         `screen`: its size when the frame was taken."""
         self.first_input = None
-        screen = screen or self._screen
+        self._sign.busy(f"the hand's {step.verb}", seconds(step) + STEP_S)
+        try:
+            return self._carry(step, frame_size, go_on, screen or self._screen)
+        finally:
+            self._sign.idle()
+
+    def _carry(self, step, frame_size, go_on, screen):
         match step.verb:
             case "move" | "click" | "drag" | "scroll":
                 if not go_on():
@@ -114,6 +121,7 @@ class Hand:
         by itself: what does not come up stays in `held`, for `cut_off`. A drag is cancelled:
         Escape first (a folder may have opened under the pointer, and would take the drop),
         then the button goes back to where it went down."""
+        self._sign.busy("letting go", STEP_S)
         released = []
         for name in [name for name in reversed(self._down) if name not in self._buttons()]:
             with suppress(Exception):
@@ -128,6 +136,7 @@ class Hand:
             with suppress(Exception):
                 self._button_up(name)
                 released.append(name)
+        self._sign.idle()
         return released
 
     def cut_off(self):
@@ -269,7 +278,8 @@ class Hand:
                     if not self._press((_AS_KEYS[piece],), go_on):
                         return False
                 elif way == "paste":
-                    kept = before or [self.clipboard.save()]
+                    # What somebody has copied since our last piece is what the clipboard holds now.
+                    kept = before if before and self.clipboard.is_ours else [self.clipboard.save()]
                     if not go_on():
                         return False
                     before = kept
@@ -284,8 +294,8 @@ class Hand:
                         self._letter(ord(letter))
             return True
         finally:
-            for contents in before:
-                self.clipboard.restore(contents)
+            if before and self.clipboard.is_ours:
+                self.clipboard.restore(*before)
 
     def _letter(self, keysym):
         """One typed letter. Not kept in `held`: it is down for an instant."""

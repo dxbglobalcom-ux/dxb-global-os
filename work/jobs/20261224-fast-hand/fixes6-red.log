@@ -1,0 +1,1311 @@
+# Red run of the cases after the second audit (CONTRACT.md), the tool at 5cf9bf63a, the tests as they are now
+# python3 -B -m unittest discover -s <the tool at 5cf9bf63a with today's tests>/tests -p 'test_audit2_*.py' -v
+
+test_K2_between_two_pieces (test_audit2_ends.HisClipboard.test_K2_between_two_pieces) ... FAIL
+test_K2_he_copies_something_while_the_text_is_pasted (test_audit2_ends.HisClipboard.test_K2_he_copies_something_while_the_text_is_pasted) ... FAIL
+test_K1_the_line_fails_and_nothing_is_touched (test_audit2_ends.InARun.test_K1_the_line_fails_and_nothing_is_touched) ... ok
+test_G1_a_closing_that_never_ends (test_audit2_ends.NothingWaitsForEver.test_G1_a_closing_that_never_ends) ... FAIL
+test_G1_a_desktop_that_does_not_open (test_audit2_ends.NothingWaitsForEver.test_G1_a_desktop_that_does_not_open) ... FAIL
+test_G1_a_step_that_never_comes_back (test_audit2_ends.NothingWaitsForEver.test_G1_a_step_that_never_comes_back) ... FAIL
+test_G1_accessibility_that_never_answers (test_audit2_ends.NothingWaitsForEver.test_G1_accessibility_that_never_answers) ... FAIL
+test_G2_the_worker (test_audit2_ends.NothingWaitsForEver.test_G2_the_worker) ... ERROR
+test_K1_one_type_that_cannot_be_read (test_audit2_ends.RealClipboard.test_K1_one_type_that_cannot_be_read) ... FAIL
+test_K2_whose_it_is (test_audit2_ends.RealClipboard.test_K2_whose_it_is) ... ERROR
+test_S53_another_of_the_compositors_windows (test_audit2_front.Refused.test_S53_another_of_the_compositors_windows) ... ERROR
+test_S53_nobody_knows_which_window_is_in_front (test_audit2_front.Refused.test_S53_nobody_knows_which_window_is_in_front) ... FAIL
+test_S50_the_order_is_looked_at_every_time (test_audit2_front.Unclear.test_S50_the_order_is_looked_at_every_time) ... 
+  test_S50_the_order_is_looked_at_every_time (test_audit2_front.Unclear.test_S50_the_order_is_looked_at_every_time) (wanted='a') ... FAIL
+test_S50_the_shell_does_not_answer (test_audit2_front.Unclear.test_S50_the_shell_does_not_answer) ... FAIL
+test_S50_two_claims_fit_the_one_window_that_is_shown (test_audit2_front.Unclear.test_S50_two_claims_fit_the_one_window_that_is_shown) ... FAIL
+test_S51_the_program_in_front_is_busy (test_audit2_front.Unclear.test_S51_the_program_in_front_is_busy) ... FAIL
+test_S52_something_stands_over_the_only_claim (test_audit2_front.Unclear.test_S52_something_stands_over_the_only_claim) ... FAIL
+test_R81_a_reading_that_failed_is_asked (test_audit2_names.Failed.test_R81_a_reading_that_failed_is_asked) ... 
+  test_R81_a_reading_that_failed_is_asked (test_audit2_names.Failed.test_R81_a_reading_that_failed_is_asked) (answers=(TimeoutExpired('tesseract', 1), TimeoutExpired('tesseract', 1))) ... ERROR
+  test_R81_a_reading_that_failed_is_asked (test_audit2_names.Failed.test_R81_a_reading_that_failed_is_asked) (answers=(TimeoutExpired('tesseract', 1), b'')) ... ERROR
+  test_R81_a_reading_that_failed_is_asked (test_audit2_names.Failed.test_R81_a_reading_that_failed_is_asked) (answers=(b'Ad Soyad', TimeoutExpired('tesseract', 1))) ... ERROR
+  test_R81_a_reading_that_failed_is_asked (test_audit2_names.Failed.test_R81_a_reading_that_failed_is_asked) (answers=(b'', b'')) ... ERROR
+test_R82_a_word_that_destroys_only_in_the_enlarged_reading (test_audit2_names.Failed.test_R82_a_word_that_destroys_only_in_the_enlarged_reading) ... ERROR
+test_R83_letters_no_word_begins_with (test_audit2_names.Failed.test_R83_letters_no_word_begins_with) ... 
+  test_R83_letters_no_word_begins_with (test_audit2_names.Failed.test_R83_letters_no_word_begins_with) (written='XZQY') ... FAIL
+  test_R83_letters_no_word_begins_with (test_audit2_names.Failed.test_R83_letters_no_word_begins_with) (written='qzav') ... FAIL
+test_Y5_only_plain_names_and_quoted (test_audit2_names.Folders.test_Y5_only_plain_names_and_quoted) ... FAIL
+test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) ... 
+  test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='press return') ... ERROR
+  test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='press space') ... ERROR
+  test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='press ctrl+return') ... ERROR
+  test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='press alt+r') ... ERROR
+  test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='press r') ... ERROR
+  test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='type "x\\n"') ... ERROR
+  test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='type " "') ... ERROR
+  test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='type "plain text"') ... ERROR
+  test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='press r') ... ERROR
+  test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='press tab') ... ERROR
+  test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='press escape') ... ERROR
+  test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='press ctrl+a') ... ERROR
+test_Q2_the_button_or_entry_that_has_the_keyboard (test_audit2_questions.NotKnown.test_Q2_the_button_or_entry_that_has_the_keyboard) ... 
+  test_Q2_the_button_or_entry_that_has_the_keyboard (test_audit2_questions.NotKnown.test_Q2_the_button_or_entry_that_has_the_keyboard) (focused='Move to Trash', line='press return') ... ERROR
+  test_Q2_the_button_or_entry_that_has_the_keyboard (test_audit2_questions.NotKnown.test_Q2_the_button_or_entry_that_has_the_keyboard) (focused='Move to Trash', line='press space') ... ERROR
+  test_Q2_the_button_or_entry_that_has_the_keyboard (test_audit2_questions.NotKnown.test_Q2_the_button_or_entry_that_has_the_keyboard) (focused='Üzerine Yaz', line='press return') ... ERROR
+  test_Q2_the_button_or_entry_that_has_the_keyboard (test_audit2_questions.NotKnown.test_Q2_the_button_or_entry_that_has_the_keyboard) (focused='Üzerine Yaz', line='press space') ... ERROR
+  test_Q2_the_button_or_entry_that_has_the_keyboard (test_audit2_questions.NotKnown.test_Q2_the_button_or_entry_that_has_the_keyboard) (focused='', line='press return') ... ERROR
+  test_Q2_the_button_or_entry_that_has_the_keyboard (test_audit2_questions.NotKnown.test_Q2_the_button_or_entry_that_has_the_keyboard) (focused='', line='press space') ... ERROR
+  test_Q2_the_button_or_entry_that_has_the_keyboard (test_audit2_questions.NotKnown.test_Q2_the_button_or_entry_that_has_the_keyboard) (focused='Open', line='press return') ... ERROR
+  test_Q2_the_button_or_entry_that_has_the_keyboard (test_audit2_questions.NotKnown.test_Q2_the_button_or_entry_that_has_the_keyboard) (focused='Open', line='press space') ... ERROR
+  test_Q2_the_button_or_entry_that_has_the_keyboard (test_audit2_questions.NotKnown.test_Q2_the_button_or_entry_that_has_the_keyboard) (focused=None, line='press return') ... ERROR
+  test_Q2_the_button_or_entry_that_has_the_keyboard (test_audit2_questions.NotKnown.test_Q2_the_button_or_entry_that_has_the_keyboard) (focused=None, line='press space') ... ERROR
+test_Q2_the_button_or_entry_that_has_the_keyboard (test_audit2_questions.NotKnown.test_Q2_the_button_or_entry_that_has_the_keyboard) ... ERROR
+test_Q7_the_kin_of_uzerine_yaz_count_everywhere (test_audit2_questions.Words.test_Q7_the_kin_of_uzerine_yaz_count_everywhere) ... 
+  test_Q7_the_kin_of_uzerine_yaz_count_everywhere (test_audit2_questions.Words.test_Q7_the_kin_of_uzerine_yaz_count_everywhere) (text='Üzerine Yaz') ... FAIL
+  test_Q7_the_kin_of_uzerine_yaz_count_everywhere (test_audit2_questions.Words.test_Q7_the_kin_of_uzerine_yaz_count_everywhere) (text='ÜZERİNE YAZ') ... FAIL
+  test_Q7_the_kin_of_uzerine_yaz_count_everywhere (test_audit2_questions.Words.test_Q7_the_kin_of_uzerine_yaz_count_everywhere) (text='Üzerine yazılsın') ... FAIL
+  test_Q7_the_kin_of_uzerine_yaz_count_everywhere (test_audit2_questions.Words.test_Q7_the_kin_of_uzerine_yaz_count_everywhere) (text='Değiştir') ... FAIL
+  test_Q7_the_kin_of_uzerine_yaz_count_everywhere (test_audit2_questions.Words.test_Q7_the_kin_of_uzerine_yaz_count_everywhere) (text='Gözden Çıkar') ... FAIL
+  test_Q7_the_kin_of_uzerine_yaz_count_everywhere (test_audit2_questions.Words.test_Q7_the_kin_of_uzerine_yaz_count_everywhere) (text='Kaydetme') ... FAIL
+  test_Q7_the_kin_of_uzerine_yaz_count_everywhere (test_audit2_questions.Words.test_Q7_the_kin_of_uzerine_yaz_count_everywhere) (text='Değişiklikleri At') ... FAIL
+test_Q8_a_click_beside_a_button_that_destroys (test_audit2_questions.Words.test_Q8_a_click_beside_a_button_that_destroys) ... 
+  test_Q8_a_click_beside_a_button_that_destroys (test_audit2_questions.Words.test_Q8_a_click_beside_a_button_that_destroys) (written='OK', alone=None) ... ERROR
+  test_Q8_a_click_beside_a_button_that_destroys (test_audit2_questions.Words.test_Q8_a_click_beside_a_button_that_destroys) (written='Cancel', alone=None) ... ERROR
+  test_Q8_a_click_beside_a_button_that_destroys (test_audit2_questions.Words.test_Q8_a_click_beside_a_button_that_destroys) (written='Cancel Replace', alone='Replace') ... ERROR
+  test_Q8_a_click_beside_a_button_that_destroys (test_audit2_questions.Words.test_Q8_a_click_beside_a_button_that_destroys) (written=None, alone=None) ... ERROR
+  test_Q8_a_click_beside_a_button_that_destroys (test_audit2_questions.Words.test_Q8_a_click_beside_a_button_that_destroys) (written='Cancel Replace', alone='Cancel') ... ERROR
+test_Q3_a_run_whose_front_window_could_not_be_read (test_audit2_questions.Yes.test_Q3_a_run_whose_front_window_could_not_be_read) ... FAIL
+test_Q4_after_a_late_yes (test_audit2_questions.Yes.test_Q4_after_a_late_yes) ... FAIL
+test_Q4_holds_nothing_has_changed (test_audit2_questions.Yes.test_Q4_holds_nothing_has_changed) ... ok
+test_Q4_the_focus_has_moved_when_the_yes_comes (test_audit2_questions.Yes.test_Q4_the_focus_has_moved_when_the_yes_comes) ... FAIL
+test_Q5_his_file_has_changed_when_the_yes_comes (test_audit2_questions.Yes.test_Q5_his_file_has_changed_when_the_yes_comes) ... FAIL
+test_Q6_other_words_stand_under_the_click (test_audit2_questions.Yes.test_Q6_other_words_stand_under_the_click) ... FAIL
+test_V10_no_line_before_all_of_it_is_there (test_audit2_saves.Claims.test_V10_no_line_before_all_of_it_is_there) ... FAIL
+test_V11_a_click_is_told_as_a_click (test_audit2_saves.Claims.test_V11_a_click_is_told_as_a_click) ... FAIL
+test_V9_what_a_done_line_claims (test_audit2_saves.Claims.test_V9_what_a_done_line_claims) ... 
+  test_V9_what_a_done_line_claims (test_audit2_saves.Claims.test_V9_what_a_done_line_claims) (text='Not saved /a/b.txt') ... FAIL
+  test_V9_what_a_done_line_claims (test_audit2_saves.Claims.test_V9_what_a_done_line_claims) (text='not saved: /a/b.txt') ... FAIL
+  test_V9_what_a_done_line_claims (test_audit2_saves.Claims.test_V9_what_a_done_line_claims) (text='It was not saved /a') ... FAIL
+test_V9_what_a_done_line_claims (test_audit2_saves.Claims.test_V9_what_a_done_line_claims) ... FAIL
+test_V11_a_replace_by_key_is_a_deed_and_the_file_it_wrote_is_named (test_audit2_saves.HisFile.test_V11_a_replace_by_key_is_a_deed_and_the_file_it_wrote_is_named) ... ERROR
+test_V11_what_nobody_saw_written_is_left_to_the_screen (test_audit2_saves.HisFile.test_V11_what_nobody_saw_written_is_left_to_the_screen) ... ERROR
+test_V8_saved_somewhere_else (test_audit2_saves.HisFile.test_V8_saved_somewhere_else) ... FAIL
+test_W3_a_path_that_was_only_typed_gives_no_right (test_audit2_saves.HisFile.test_W3_a_path_that_was_only_typed_gives_no_right) ... FAIL
+test_W4_a_link_that_leads_elsewhere_now (test_audit2_saves.HisFile.test_W4_a_link_that_leads_elsewhere_now) ... FAIL
+test_W4_the_file_it_wrote_as_long_as_it_is_that_one (test_audit2_saves.HisFile.test_W4_the_file_it_wrote_as_long_as_it_is_that_one) ... FAIL
+test_W5_a_yes_whose_save_wrote_nothing (test_audit2_saves.HisFile.test_W5_a_yes_whose_save_wrote_nothing) ... FAIL
+test_W5_a_yes_whose_save_wrote_the_file (test_audit2_saves.HisFile.test_W5_a_yes_whose_save_wrote_the_file) ... ok
+test_W6_a_title_whose_file_is_not_there (test_audit2_saves.HisFile.test_W6_a_title_whose_file_is_not_there) ... FAIL
+test_W1_a_combination_is_a_set_of_keys (test_audit2_saves.Keys.test_W1_a_combination_is_a_set_of_keys) ... 
+  test_W1_a_combination_is_a_set_of_keys (test_audit2_saves.Keys.test_W1_a_combination_is_a_set_of_keys) (line='press ctrl+s+shift', held=(), focused=None) ... FAIL
+  test_W1_a_combination_is_a_set_of_keys (test_audit2_saves.Keys.test_W1_a_combination_is_a_set_of_keys) (line='press ctrl+alt+s', held=(), focused=None) ... FAIL
+test_W1_holds_save_as_is_none (test_audit2_saves.Keys.test_W1_holds_save_as_is_none) ... ok
+test_W2_a_save_entry_or_button_that_has_the_keyboard (test_audit2_saves.Keys.test_W2_a_save_entry_or_button_that_has_the_keyboard) ... 
+  test_W2_a_save_entry_or_button_that_has_the_keyboard (test_audit2_saves.Keys.test_W2_a_save_entry_or_button_that_has_the_keyboard) (line='press return', held=(), focused='Save Ctrl+S') ... ERROR
+  test_W2_a_save_entry_or_button_that_has_the_keyboard (test_audit2_saves.Keys.test_W2_a_save_entry_or_button_that_has_the_keyboard) (line='press space', held=(), focused='Kaydet') ... ERROR
+  test_W2_a_save_entry_or_button_that_has_the_keyboard (test_audit2_saves.Keys.test_W2_a_save_entry_or_button_that_has_the_keyboard) (line='type "\\n"', held=(), focused='Save') ... FAIL
+  test_W2_a_save_entry_or_button_that_has_the_keyboard (test_audit2_saves.Keys.test_W2_a_save_entry_or_button_that_has_the_keyboard) (line='press return', held=(), focused='Save As…') ... ERROR
+test_D11_before_the_folders_return (test_audit2_window.Way.test_D11_before_the_folders_return) ... FAIL
+test_D11_the_keyboard_leaves_the_address_box (test_audit2_window.Way.test_D11_the_keyboard_leaves_the_address_box) ... FAIL
+test_D12_a_window_that_asks_appears_inside (test_audit2_window.Way.test_D12_a_window_that_asks_appears_inside) ... FAIL
+test_D13_the_whole_folder_counts (test_audit2_window.Way.test_D13_the_whole_folder_counts) ... FAIL
+test_D13_what_the_path_bar_starts_at_counts (test_audit2_window.Way.test_D13_what_the_path_bar_starts_at_counts) ... 
+  test_D13_what_the_path_bar_starts_at_counts (test_audit2_window.Way.test_D13_what_the_path_bar_starts_at_counts) (folder='/tmp/a', places=('Ubuntu Ubuntu', 'tmp', 'a')) ... ERROR
+  test_D13_what_the_path_bar_starts_at_counts (test_audit2_window.Way.test_D13_what_the_path_bar_starts_at_counts) (folder='/tmp/a', places=('Home Home', 'tmp', 'a')) ... ERROR
+  test_D13_what_the_path_bar_starts_at_counts (test_audit2_window.Way.test_D13_what_the_path_bar_starts_at_counts) (folder=PosixPath('/home/dxb/a'), places=('Home Home', 'a')) ... ERROR
+  test_D13_what_the_path_bar_starts_at_counts (test_audit2_window.Way.test_D13_what_the_path_bar_starts_at_counts) (folder=PosixPath('/home/dxb/a'), places=('Ubuntu Ubuntu', 'a')) ... ERROR
+  test_D13_what_the_path_bar_starts_at_counts (test_audit2_window.Way.test_D13_what_the_path_bar_starts_at_counts) (folder=PosixPath('/home/dxb'), places=('Home Home',)) ... ERROR
+  test_D13_what_the_path_bar_starts_at_counts (test_audit2_window.Way.test_D13_what_the_path_bar_starts_at_counts) (folder='/', places=('Ubuntu Ubuntu',)) ... ERROR
+  test_D13_what_the_path_bar_starts_at_counts (test_audit2_window.Way.test_D13_what_the_path_bar_starts_at_counts) (folder='/tmp/a', places=('a',)) ... ERROR
+  test_D13_what_the_path_bar_starts_at_counts (test_audit2_window.Way.test_D13_what_the_path_bar_starts_at_counts) (folder='/tmp/a', places=()) ... ERROR
+test_D14_the_name_comes_last_and_keeps_the_keyboard (test_audit2_window.Way.test_D14_the_name_comes_last_and_keeps_the_keyboard) ... FAIL
+test_D15_another_window_comes_after_the_last_key (test_audit2_window.Way.test_D15_another_window_comes_after_the_last_key) ... FAIL
+test_D16_a_folder_in_a_window_that_opens (test_audit2_window.Way.test_D16_a_folder_in_a_window_that_opens) ... FAIL
+
+======================================================================
+ERROR: test_G2_the_worker (test_audit2_ends.NothingWaitsForEver.test_G2_the_worker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_ends.py", line 49, in test_G2_the_worker
+    import asker
+ModuleNotFoundError: No module named 'asker'
+
+======================================================================
+ERROR: test_K2_whose_it_is (test_audit2_ends.RealClipboard.test_K2_whose_it_is)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_ends.py", line 118, in test_K2_whose_it_is
+    self.assertTrue(self.clip.is_ours)
+                    ^^^^^^^^^^^^^^^^^
+AttributeError: 'Clipboard' object has no attribute 'is_ours'
+
+======================================================================
+ERROR: test_S53_another_of_the_compositors_windows (test_audit2_front.Refused.test_S53_another_of_the_compositors_windows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_front.py", line 71, in test_S53_another_of_the_compositors_windows
+    self.eye.set(place="1")
+    ~~~~~~~~~~~~^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/fakes.py", line 61, in set
+    self.current = dataclasses.replace(self.current, **fields)
+                   ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/dataclasses.py", line 1770, in replace
+    return _replace(obj, **changes)
+  File "/usr/lib/python3.14/dataclasses.py", line 1804, in _replace
+    return self.__class__(**changes)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^
+TypeError: Look.__init__() got an unexpected keyword argument 'place'
+
+======================================================================
+ERROR: test_R81_a_reading_that_failed_is_asked (test_audit2_names.Failed.test_R81_a_reading_that_failed_is_asked) (answers=(TimeoutExpired('tesseract', 1), TimeoutExpired('tesseract', 1)))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_names.py", line 53, in test_R81_a_reading_that_failed_is_asked
+    named = self.named(*answers)
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_names.py", line 44, in named
+    return names.named_at(names.Reader("/nowhere", run=run), picture((500, 300)), 200, 100)
+           ^^^^^^^^^^^^^^
+AttributeError: module 'names' has no attribute 'named_at'
+
+======================================================================
+ERROR: test_R81_a_reading_that_failed_is_asked (test_audit2_names.Failed.test_R81_a_reading_that_failed_is_asked) (answers=(TimeoutExpired('tesseract', 1), b''))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_names.py", line 53, in test_R81_a_reading_that_failed_is_asked
+    named = self.named(*answers)
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_names.py", line 44, in named
+    return names.named_at(names.Reader("/nowhere", run=run), picture((500, 300)), 200, 100)
+           ^^^^^^^^^^^^^^
+AttributeError: module 'names' has no attribute 'named_at'
+
+======================================================================
+ERROR: test_R81_a_reading_that_failed_is_asked (test_audit2_names.Failed.test_R81_a_reading_that_failed_is_asked) (answers=(b'Ad Soyad', TimeoutExpired('tesseract', 1)))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_names.py", line 53, in test_R81_a_reading_that_failed_is_asked
+    named = self.named(*answers)
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_names.py", line 44, in named
+    return names.named_at(names.Reader("/nowhere", run=run), picture((500, 300)), 200, 100)
+           ^^^^^^^^^^^^^^
+AttributeError: module 'names' has no attribute 'named_at'
+
+======================================================================
+ERROR: test_R81_a_reading_that_failed_is_asked (test_audit2_names.Failed.test_R81_a_reading_that_failed_is_asked) (answers=(b'', b''))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_names.py", line 53, in test_R81_a_reading_that_failed_is_asked
+    named = self.named(*answers)
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_names.py", line 44, in named
+    return names.named_at(names.Reader("/nowhere", run=run), picture((500, 300)), 200, 100)
+           ^^^^^^^^^^^^^^
+AttributeError: module 'names' has no attribute 'named_at'
+
+======================================================================
+ERROR: test_R82_a_word_that_destroys_only_in_the_enlarged_reading (test_audit2_names.Failed.test_R82_a_word_that_destroys_only_in_the_enlarged_reading)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_names.py", line 58, in test_R82_a_word_that_destroys_only_in_the_enlarged_reading
+    self.assertIn("Üzerine Yaz", self.named(b"Uzenne Yaz", "Üzerine Yaz".encode()).written)
+                                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_names.py", line 44, in named
+    return names.named_at(names.Reader("/nowhere", run=run), picture((500, 300)), 200, 100)
+           ^^^^^^^^^^^^^^
+AttributeError: module 'names' has no attribute 'named_at'
+
+======================================================================
+ERROR: test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='press return')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 29, in test_Q1_a_window_that_could_not_be_read
+    self.assertEqual(rule(line, dialog=asking.NOT_READ, held=held), 2)
+                                       ^^^^^^^^^^^^^^^
+AttributeError: module 'asking' has no attribute 'NOT_READ'
+
+======================================================================
+ERROR: test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='press space')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 29, in test_Q1_a_window_that_could_not_be_read
+    self.assertEqual(rule(line, dialog=asking.NOT_READ, held=held), 2)
+                                       ^^^^^^^^^^^^^^^
+AttributeError: module 'asking' has no attribute 'NOT_READ'
+
+======================================================================
+ERROR: test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='press ctrl+return')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 29, in test_Q1_a_window_that_could_not_be_read
+    self.assertEqual(rule(line, dialog=asking.NOT_READ, held=held), 2)
+                                       ^^^^^^^^^^^^^^^
+AttributeError: module 'asking' has no attribute 'NOT_READ'
+
+======================================================================
+ERROR: test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='press alt+r')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 29, in test_Q1_a_window_that_could_not_be_read
+    self.assertEqual(rule(line, dialog=asking.NOT_READ, held=held), 2)
+                                       ^^^^^^^^^^^^^^^
+AttributeError: module 'asking' has no attribute 'NOT_READ'
+
+======================================================================
+ERROR: test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='press r')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 29, in test_Q1_a_window_that_could_not_be_read
+    self.assertEqual(rule(line, dialog=asking.NOT_READ, held=held), 2)
+                                       ^^^^^^^^^^^^^^^
+AttributeError: module 'asking' has no attribute 'NOT_READ'
+
+======================================================================
+ERROR: test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='type "x\\n"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 29, in test_Q1_a_window_that_could_not_be_read
+    self.assertEqual(rule(line, dialog=asking.NOT_READ, held=held), 2)
+                                       ^^^^^^^^^^^^^^^
+AttributeError: module 'asking' has no attribute 'NOT_READ'
+
+======================================================================
+ERROR: test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='type " "')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 29, in test_Q1_a_window_that_could_not_be_read
+    self.assertEqual(rule(line, dialog=asking.NOT_READ, held=held), 2)
+                                       ^^^^^^^^^^^^^^^
+AttributeError: module 'asking' has no attribute 'NOT_READ'
+
+======================================================================
+ERROR: test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='type "plain text"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 32, in test_Q1_a_window_that_could_not_be_read
+    self.assertIsNone(rule(line, dialog=asking.NOT_READ))
+                                        ^^^^^^^^^^^^^^^
+AttributeError: module 'asking' has no attribute 'NOT_READ'
+
+======================================================================
+ERROR: test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='press r')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 32, in test_Q1_a_window_that_could_not_be_read
+    self.assertIsNone(rule(line, dialog=asking.NOT_READ))
+                                        ^^^^^^^^^^^^^^^
+AttributeError: module 'asking' has no attribute 'NOT_READ'
+
+======================================================================
+ERROR: test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='press tab')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 32, in test_Q1_a_window_that_could_not_be_read
+    self.assertIsNone(rule(line, dialog=asking.NOT_READ))
+                                        ^^^^^^^^^^^^^^^
+AttributeError: module 'asking' has no attribute 'NOT_READ'
+
+======================================================================
+ERROR: test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='press escape')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 32, in test_Q1_a_window_that_could_not_be_read
+    self.assertIsNone(rule(line, dialog=asking.NOT_READ))
+                                        ^^^^^^^^^^^^^^^
+AttributeError: module 'asking' has no attribute 'NOT_READ'
+
+======================================================================
+ERROR: test_Q1_a_window_that_could_not_be_read (test_audit2_questions.NotKnown.test_Q1_a_window_that_could_not_be_read) (line='press ctrl+a')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 32, in test_Q1_a_window_that_could_not_be_read
+    self.assertIsNone(rule(line, dialog=asking.NOT_READ))
+                                        ^^^^^^^^^^^^^^^
+AttributeError: module 'asking' has no attribute 'NOT_READ'
+
+======================================================================
+ERROR: test_Q2_the_button_or_entry_that_has_the_keyboard (test_audit2_questions.NotKnown.test_Q2_the_button_or_entry_that_has_the_keyboard) (focused='Move to Trash', line='press return')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 38, in test_Q2_the_button_or_entry_that_has_the_keyboard
+    self.assertEqual(rule(line, focused=focused), wanted)
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 20, in rule
+    question = question_for(parse(line), request="yaz ve kaydet", overview=False, approve=frozenset(BOTH), **known)
+TypeError: question_for() got an unexpected keyword argument 'focused'
+
+======================================================================
+ERROR: test_Q2_the_button_or_entry_that_has_the_keyboard (test_audit2_questions.NotKnown.test_Q2_the_button_or_entry_that_has_the_keyboard) (focused='Move to Trash', line='press space')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 38, in test_Q2_the_button_or_entry_that_has_the_keyboard
+    self.assertEqual(rule(line, focused=focused), wanted)
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 20, in rule
+    question = question_for(parse(line), request="yaz ve kaydet", overview=False, approve=frozenset(BOTH), **known)
+TypeError: question_for() got an unexpected keyword argument 'focused'
+
+======================================================================
+ERROR: test_Q2_the_button_or_entry_that_has_the_keyboard (test_audit2_questions.NotKnown.test_Q2_the_button_or_entry_that_has_the_keyboard) (focused='Üzerine Yaz', line='press return')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 38, in test_Q2_the_button_or_entry_that_has_the_keyboard
+    self.assertEqual(rule(line, focused=focused), wanted)
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 20, in rule
+    question = question_for(parse(line), request="yaz ve kaydet", overview=False, approve=frozenset(BOTH), **known)
+TypeError: question_for() got an unexpected keyword argument 'focused'
+
+======================================================================
+ERROR: test_Q2_the_button_or_entry_that_has_the_keyboard (test_audit2_questions.NotKnown.test_Q2_the_button_or_entry_that_has_the_keyboard) (focused='Üzerine Yaz', line='press space')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 38, in test_Q2_the_button_or_entry_that_has_the_keyboard
+    self.assertEqual(rule(line, focused=focused), wanted)
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 20, in rule
+    question = question_for(parse(line), request="yaz ve kaydet", overview=False, approve=frozenset(BOTH), **known)
+TypeError: question_for() got an unexpected keyword argument 'focused'
+
+======================================================================
+ERROR: test_Q2_the_button_or_entry_that_has_the_keyboard (test_audit2_questions.NotKnown.test_Q2_the_button_or_entry_that_has_the_keyboard) (focused='', line='press return')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 38, in test_Q2_the_button_or_entry_that_has_the_keyboard
+    self.assertEqual(rule(line, focused=focused), wanted)
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 20, in rule
+    question = question_for(parse(line), request="yaz ve kaydet", overview=False, approve=frozenset(BOTH), **known)
+TypeError: question_for() got an unexpected keyword argument 'focused'
+
+======================================================================
+ERROR: test_Q2_the_button_or_entry_that_has_the_keyboard (test_audit2_questions.NotKnown.test_Q2_the_button_or_entry_that_has_the_keyboard) (focused='', line='press space')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 38, in test_Q2_the_button_or_entry_that_has_the_keyboard
+    self.assertEqual(rule(line, focused=focused), wanted)
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 20, in rule
+    question = question_for(parse(line), request="yaz ve kaydet", overview=False, approve=frozenset(BOTH), **known)
+TypeError: question_for() got an unexpected keyword argument 'focused'
+
+======================================================================
+ERROR: test_Q2_the_button_or_entry_that_has_the_keyboard (test_audit2_questions.NotKnown.test_Q2_the_button_or_entry_that_has_the_keyboard) (focused='Open', line='press return')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 38, in test_Q2_the_button_or_entry_that_has_the_keyboard
+    self.assertEqual(rule(line, focused=focused), wanted)
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 20, in rule
+    question = question_for(parse(line), request="yaz ve kaydet", overview=False, approve=frozenset(BOTH), **known)
+TypeError: question_for() got an unexpected keyword argument 'focused'
+
+======================================================================
+ERROR: test_Q2_the_button_or_entry_that_has_the_keyboard (test_audit2_questions.NotKnown.test_Q2_the_button_or_entry_that_has_the_keyboard) (focused='Open', line='press space')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 38, in test_Q2_the_button_or_entry_that_has_the_keyboard
+    self.assertEqual(rule(line, focused=focused), wanted)
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 20, in rule
+    question = question_for(parse(line), request="yaz ve kaydet", overview=False, approve=frozenset(BOTH), **known)
+TypeError: question_for() got an unexpected keyword argument 'focused'
+
+======================================================================
+ERROR: test_Q2_the_button_or_entry_that_has_the_keyboard (test_audit2_questions.NotKnown.test_Q2_the_button_or_entry_that_has_the_keyboard) (focused=None, line='press return')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 38, in test_Q2_the_button_or_entry_that_has_the_keyboard
+    self.assertEqual(rule(line, focused=focused), wanted)
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 20, in rule
+    question = question_for(parse(line), request="yaz ve kaydet", overview=False, approve=frozenset(BOTH), **known)
+TypeError: question_for() got an unexpected keyword argument 'focused'
+
+======================================================================
+ERROR: test_Q2_the_button_or_entry_that_has_the_keyboard (test_audit2_questions.NotKnown.test_Q2_the_button_or_entry_that_has_the_keyboard) (focused=None, line='press space')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 38, in test_Q2_the_button_or_entry_that_has_the_keyboard
+    self.assertEqual(rule(line, focused=focused), wanted)
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 20, in rule
+    question = question_for(parse(line), request="yaz ve kaydet", overview=False, approve=frozenset(BOTH), **known)
+TypeError: question_for() got an unexpected keyword argument 'focused'
+
+======================================================================
+ERROR: test_Q2_the_button_or_entry_that_has_the_keyboard (test_audit2_questions.NotKnown.test_Q2_the_button_or_entry_that_has_the_keyboard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 39, in test_Q2_the_button_or_entry_that_has_the_keyboard
+    self.assertIsNone(rule("press down", focused="Move to Trash"))
+                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 20, in rule
+    question = question_for(parse(line), request="yaz ve kaydet", overview=False, approve=frozenset(BOTH), **known)
+TypeError: question_for() got an unexpected keyword argument 'focused'
+
+======================================================================
+ERROR: test_Q8_a_click_beside_a_button_that_destroys (test_audit2_questions.Words.test_Q8_a_click_beside_a_button_that_destroys) (written='OK', alone=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 57, in test_Q8_a_click_beside_a_button_that_destroys
+    self.assertEqual(rule("click 5 5", named=Named(None, written, alone=alone), dialog=dialog), wanted)
+                                             ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Named.__init__() got an unexpected keyword argument 'alone'
+
+======================================================================
+ERROR: test_Q8_a_click_beside_a_button_that_destroys (test_audit2_questions.Words.test_Q8_a_click_beside_a_button_that_destroys) (written='Cancel', alone=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 57, in test_Q8_a_click_beside_a_button_that_destroys
+    self.assertEqual(rule("click 5 5", named=Named(None, written, alone=alone), dialog=dialog), wanted)
+                                             ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Named.__init__() got an unexpected keyword argument 'alone'
+
+======================================================================
+ERROR: test_Q8_a_click_beside_a_button_that_destroys (test_audit2_questions.Words.test_Q8_a_click_beside_a_button_that_destroys) (written='Cancel Replace', alone='Replace')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 57, in test_Q8_a_click_beside_a_button_that_destroys
+    self.assertEqual(rule("click 5 5", named=Named(None, written, alone=alone), dialog=dialog), wanted)
+                                             ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Named.__init__() got an unexpected keyword argument 'alone'
+
+======================================================================
+ERROR: test_Q8_a_click_beside_a_button_that_destroys (test_audit2_questions.Words.test_Q8_a_click_beside_a_button_that_destroys) (written=None, alone=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 57, in test_Q8_a_click_beside_a_button_that_destroys
+    self.assertEqual(rule("click 5 5", named=Named(None, written, alone=alone), dialog=dialog), wanted)
+                                             ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Named.__init__() got an unexpected keyword argument 'alone'
+
+======================================================================
+ERROR: test_Q8_a_click_beside_a_button_that_destroys (test_audit2_questions.Words.test_Q8_a_click_beside_a_button_that_destroys) (written='Cancel Replace', alone='Cancel')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 57, in test_Q8_a_click_beside_a_button_that_destroys
+    self.assertEqual(rule("click 5 5", named=Named(None, written, alone=alone), dialog=dialog), wanted)
+                                             ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Named.__init__() got an unexpected keyword argument 'alone'
+
+======================================================================
+ERROR: test_V11_a_replace_by_key_is_a_deed_and_the_file_it_wrote_is_named (test_audit2_saves.HisFile.test_V11_a_replace_by_key_is_a_deed_and_the_file_it_wrote_is_named)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_saves.py", line 168, in test_V11_a_replace_by_key_is_a_deed_and_the_file_it_wrote_is_named
+    self.assertIn(f"The caller allowed {ENTER}, and {self.file} was written.", self.replaced(writes=True))
+                                                                               ~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_saves.py", line 156, in replaced
+    return self.received("input.text.append")[1]["text"]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_V11_what_nobody_saw_written_is_left_to_the_screen (test_audit2_saves.HisFile.test_V11_what_nobody_saw_written_is_left_to_the_screen)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_saves.py", line 171, in test_V11_what_nobody_saw_written_is_left_to_the_screen
+    text = self.replaced(writes=False)
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_saves.py", line 156, in replaced
+    return self.received("input.text.append")[1]["text"]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_W2_a_save_entry_or_button_that_has_the_keyboard (test_audit2_saves.Keys.test_W2_a_save_entry_or_button_that_has_the_keyboard) (line='press return', held=(), focused='Save Ctrl+S')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_saves.py", line 27, in check
+    self.assertEqual(bool(saves(parse(line), held, Named(None, None), focused)), wanted)
+                          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/asking.py", line 176, in saves
+    return keys == {"ctrl", "s"} or bool(dialog) and set(step.keys) in PRESSING and _says_save(dialog.focused)
+                                                                                               ^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'focused'
+
+======================================================================
+ERROR: test_W2_a_save_entry_or_button_that_has_the_keyboard (test_audit2_saves.Keys.test_W2_a_save_entry_or_button_that_has_the_keyboard) (line='press space', held=(), focused='Kaydet')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_saves.py", line 27, in check
+    self.assertEqual(bool(saves(parse(line), held, Named(None, None), focused)), wanted)
+                          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/asking.py", line 176, in saves
+    return keys == {"ctrl", "s"} or bool(dialog) and set(step.keys) in PRESSING and _says_save(dialog.focused)
+                                                                                               ^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'focused'
+
+======================================================================
+ERROR: test_W2_a_save_entry_or_button_that_has_the_keyboard (test_audit2_saves.Keys.test_W2_a_save_entry_or_button_that_has_the_keyboard) (line='press return', held=(), focused='Save As…')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_saves.py", line 27, in check
+    self.assertEqual(bool(saves(parse(line), held, Named(None, None), focused)), wanted)
+                          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/asking.py", line 176, in saves
+    return keys == {"ctrl", "s"} or bool(dialog) and set(step.keys) in PRESSING and _says_save(dialog.focused)
+                                                                                               ^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'focused'
+
+======================================================================
+ERROR: test_D13_what_the_path_bar_starts_at_counts (test_audit2_window.Way.test_D13_what_the_path_bar_starts_at_counts) (folder='/tmp/a', places=('Ubuntu Ubuntu', 'tmp', 'a'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_window.py", line 70, in test_D13_what_the_path_bar_starts_at_counts
+    self.assertIs(filewindow.is_shown(Path(folder), places), wanted)
+                  ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'filewindow' has no attribute 'is_shown'
+
+======================================================================
+ERROR: test_D13_what_the_path_bar_starts_at_counts (test_audit2_window.Way.test_D13_what_the_path_bar_starts_at_counts) (folder='/tmp/a', places=('Home Home', 'tmp', 'a'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_window.py", line 70, in test_D13_what_the_path_bar_starts_at_counts
+    self.assertIs(filewindow.is_shown(Path(folder), places), wanted)
+                  ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'filewindow' has no attribute 'is_shown'
+
+======================================================================
+ERROR: test_D13_what_the_path_bar_starts_at_counts (test_audit2_window.Way.test_D13_what_the_path_bar_starts_at_counts) (folder=PosixPath('/home/dxb/a'), places=('Home Home', 'a'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_window.py", line 70, in test_D13_what_the_path_bar_starts_at_counts
+    self.assertIs(filewindow.is_shown(Path(folder), places), wanted)
+                  ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'filewindow' has no attribute 'is_shown'
+
+======================================================================
+ERROR: test_D13_what_the_path_bar_starts_at_counts (test_audit2_window.Way.test_D13_what_the_path_bar_starts_at_counts) (folder=PosixPath('/home/dxb/a'), places=('Ubuntu Ubuntu', 'a'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_window.py", line 70, in test_D13_what_the_path_bar_starts_at_counts
+    self.assertIs(filewindow.is_shown(Path(folder), places), wanted)
+                  ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'filewindow' has no attribute 'is_shown'
+
+======================================================================
+ERROR: test_D13_what_the_path_bar_starts_at_counts (test_audit2_window.Way.test_D13_what_the_path_bar_starts_at_counts) (folder=PosixPath('/home/dxb'), places=('Home Home',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_window.py", line 70, in test_D13_what_the_path_bar_starts_at_counts
+    self.assertIs(filewindow.is_shown(Path(folder), places), wanted)
+                  ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'filewindow' has no attribute 'is_shown'
+
+======================================================================
+ERROR: test_D13_what_the_path_bar_starts_at_counts (test_audit2_window.Way.test_D13_what_the_path_bar_starts_at_counts) (folder='/', places=('Ubuntu Ubuntu',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_window.py", line 70, in test_D13_what_the_path_bar_starts_at_counts
+    self.assertIs(filewindow.is_shown(Path(folder), places), wanted)
+                  ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'filewindow' has no attribute 'is_shown'
+
+======================================================================
+ERROR: test_D13_what_the_path_bar_starts_at_counts (test_audit2_window.Way.test_D13_what_the_path_bar_starts_at_counts) (folder='/tmp/a', places=('a',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_window.py", line 70, in test_D13_what_the_path_bar_starts_at_counts
+    self.assertIs(filewindow.is_shown(Path(folder), places), wanted)
+                  ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'filewindow' has no attribute 'is_shown'
+
+======================================================================
+ERROR: test_D13_what_the_path_bar_starts_at_counts (test_audit2_window.Way.test_D13_what_the_path_bar_starts_at_counts) (folder='/tmp/a', places=())
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_window.py", line 70, in test_D13_what_the_path_bar_starts_at_counts
+    self.assertIs(filewindow.is_shown(Path(folder), places), wanted)
+                  ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'filewindow' has no attribute 'is_shown'
+
+======================================================================
+FAIL: test_K2_between_two_pieces (test_audit2_ends.HisClipboard.test_K2_between_two_pieces)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_ends.py", line 86, in test_K2_between_two_pieces
+    self.assertEqual([call for call in self.op.calls if call[0] in ("save", "restore")], [("save",), ("save",), ("restore", his)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('save',), ('restore', <object object at 0x7deb0acc4e50>)] != [('save',), ('save',), ('restore', <object object at 0x7deb0acc4e70>)]
+
+First differing element 1:
+('restore', <object object at 0x7deb0acc4e50>)
+('save',)
+
+Second list contains 1 additional elements.
+First extra element 2:
+('restore', <object object at 0x7deb0acc4e70>)
+
+- [('save',), ('restore', <object object at 0x7deb0acc4e50>)]
+?                                                       ^
+
++ [('save',), ('save',), ('restore', <object object at 0x7deb0acc4e70>)]
+?             +++++++++++                                          ^
+
+
+======================================================================
+FAIL: test_K2_he_copies_something_while_the_text_is_pasted (test_audit2_ends.HisClipboard.test_K2_he_copies_something_while_the_text_is_pasted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_ends.py", line 71, in test_K2_he_copies_something_while_the_text_is_pasted
+    self.assertEqual(self.op.calls, [("save",), ("put_text", "çay"), *PASTE])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('sa[98 chars] 65507, False), ('restore', <object object at 0x7deb0acc4e90>)] != [('sa[98 chars] 65507, False)]
+
+First list contains 1 additional elements.
+First extra element 6:
+('restore', <object object at 0x7deb0acc4e90>)
+
+  [('save',),
+   ('put_text', 'çay'),
+   ('_ks', 65507, True),
+   ('_ks', 118, True),
+   ('_ks', 118, False),
+-  ('_ks', 65507, False),
+?                       ^
+
++  ('_ks', 65507, False)]
+?                       ^
+
+-  ('restore', <object object at 0x7deb0acc4e90>)]
+
+======================================================================
+FAIL: test_G1_a_closing_that_never_ends (test_audit2_ends.NothingWaitsForEver.test_G1_a_closing_that_never_ends)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_ends.py", line 45, in test_G1_a_closing_that_never_ends
+    self.assertLess(run.returncode, 0)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 not less than 0
+
+======================================================================
+FAIL: test_G1_a_desktop_that_does_not_open (test_audit2_ends.NothingWaitsForEver.test_G1_a_desktop_that_does_not_open)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_ends.py", line 23, in test_G1_a_desktop_that_does_not_open
+    self.assertLess(run.returncode, 0, err)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 not less than 0 : Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/made_up_desktop.py", line 110, in <module>
+    import asker
+ModuleNotFoundError: No module named 'asker'
+
+
+======================================================================
+FAIL: test_G1_a_step_that_never_comes_back (test_audit2_ends.NothingWaitsForEver.test_G1_a_step_that_never_comes_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_ends.py", line 30, in test_G1_a_step_that_never_comes_back
+    self.until(lambda: self.calls("move", 20, 20), timeout=15, label="the move")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/harness.py", line 99, in until
+    self.fail(f"Timed out waiting for {label}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Timed out waiting for the move
+
+======================================================================
+FAIL: test_G1_accessibility_that_never_answers (test_audit2_ends.NothingWaitsForEver.test_G1_accessibility_that_never_answers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_ends.py", line 37, in test_G1_accessibility_that_never_answers
+    self.assertEqual(run.returncode, 3, (out, err))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 3 : ('', 'Traceback (most recent call last):\n  File "/tmp/fh/red/tools/fast-hand/tests/made_up_desktop.py", line 110, in <module>\n    import asker\nModuleNotFoundError: No module named \'asker\'\n')
+
+======================================================================
+FAIL: test_K1_one_type_that_cannot_be_read (test_audit2_ends.RealClipboard.test_K1_one_type_that_cannot_be_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_ends.py", line 109, in test_K1_one_type_that_cannot_be_read
+    with self.assertRaisesRegex(RuntimeError, "whole"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_S53_nobody_knows_which_window_is_in_front (test_audit2_front.Refused.test_S53_nobody_knows_which_window_is_in_front)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_front.py", line 67, in test_S53_nobody_knows_which_window_is_in_front
+    self.refusal("front", FIRST)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/harness.py", line 258, in refusal
+    self.assertEqual([e["why"] for e in matches], [why])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['front']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'front'
+
+- []
++ ['front']
+
+======================================================================
+FAIL: test_S50_the_order_is_looked_at_every_time (test_audit2_front.Unclear.test_S50_the_order_is_looked_at_every_time) (wanted='a')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_front.py", line 46, in test_S50_the_order_is_looked_at_every_time
+    self.assertEqual(found and found.name, wanted)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'b' != 'a'
+- b
++ a
+
+
+======================================================================
+FAIL: test_S50_the_shell_does_not_answer (test_audit2_front.Unclear.test_S50_the_shell_does_not_answer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_front.py", line 36, in test_S50_the_shell_does_not_answer
+    self.assertIsNone(self.now("a", shown=None))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('a', None) is not None
+
+======================================================================
+FAIL: test_S50_two_claims_fit_the_one_window_that_is_shown (test_audit2_front.Unclear.test_S50_two_claims_fit_the_one_window_that_is_shown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_front.py", line 33, in test_S50_two_claims_fit_the_one_window_that_is_shown
+    self.assertIsNone(self.now("a", "b", shown={"1": SHOWN}))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('a', None) is not None
+
+======================================================================
+FAIL: test_S51_the_program_in_front_is_busy (test_audit2_front.Unclear.test_S51_the_program_in_front_is_busy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_front.py", line 50, in test_S51_the_program_in_front_is_busy
+    self.assertEqual(self.now(shown={"1": SHOWN}, silent=("a",)), ("a", "1"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('a', None) != ('a', '1')
+
+First differing element 1:
+None
+'1'
+
+- ('a', None)
++ ('a', '1')
+
+======================================================================
+FAIL: test_S52_something_stands_over_the_only_claim (test_audit2_front.Unclear.test_S52_something_stands_over_the_only_claim)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_front.py", line 56, in test_S52_something_stands_over_the_only_claim
+    self.assertIsNone(self.now("a", shown={"1": SHOWN, "2": (1000, 500)}))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('a', None) is not None
+
+======================================================================
+FAIL: test_R83_letters_no_word_begins_with (test_audit2_names.Failed.test_R83_letters_no_word_begins_with) (written='XZQY')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_names.py", line 63, in test_R83_letters_no_word_begins_with
+    self.assertFalse(is_a_name(written))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_R83_letters_no_word_begins_with (test_audit2_names.Failed.test_R83_letters_no_word_begins_with) (written='qzav')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_names.py", line 63, in test_R83_letters_no_word_begins_with
+    self.assertFalse(is_a_name(written))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_Y5_only_plain_names_and_quoted (test_audit2_names.Folders.test_Y5_only_plain_names_and_quoted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_names.py", line 29, in test_Y5_only_plain_names_and_quoted
+    self.assertEqual([line for line in lines if "Belgeler" in line], [f'Documents is "{self.home}/Belgeler"'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['- The home folder is /tmp/fh/red/tools/fa[348 chars]2).'] != ['Documents is "/tmp/fh/red/tools/fast-hand[22 chars]er"']
+
+First differing element 0:
+'- The home folder is /tmp/fh/red/tools/fa[347 chars](2).'
+'Documents is "/tmp/fh/red/tools/fast-hand[21 chars]ler"'
+
+Diff is 644 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_Q7_the_kin_of_uzerine_yaz_count_everywhere (test_audit2_questions.Words.test_Q7_the_kin_of_uzerine_yaz_count_everywhere) (text='Üzerine Yaz')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 46, in test_Q7_the_kin_of_uzerine_yaz_count_everywhere
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_Q7_the_kin_of_uzerine_yaz_count_everywhere (test_audit2_questions.Words.test_Q7_the_kin_of_uzerine_yaz_count_everywhere) (text='ÜZERİNE YAZ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 46, in test_Q7_the_kin_of_uzerine_yaz_count_everywhere
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_Q7_the_kin_of_uzerine_yaz_count_everywhere (test_audit2_questions.Words.test_Q7_the_kin_of_uzerine_yaz_count_everywhere) (text='Üzerine yazılsın')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 46, in test_Q7_the_kin_of_uzerine_yaz_count_everywhere
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_Q7_the_kin_of_uzerine_yaz_count_everywhere (test_audit2_questions.Words.test_Q7_the_kin_of_uzerine_yaz_count_everywhere) (text='Değiştir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 46, in test_Q7_the_kin_of_uzerine_yaz_count_everywhere
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_Q7_the_kin_of_uzerine_yaz_count_everywhere (test_audit2_questions.Words.test_Q7_the_kin_of_uzerine_yaz_count_everywhere) (text='Gözden Çıkar')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 46, in test_Q7_the_kin_of_uzerine_yaz_count_everywhere
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_Q7_the_kin_of_uzerine_yaz_count_everywhere (test_audit2_questions.Words.test_Q7_the_kin_of_uzerine_yaz_count_everywhere) (text='Kaydetme')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 46, in test_Q7_the_kin_of_uzerine_yaz_count_everywhere
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_Q7_the_kin_of_uzerine_yaz_count_everywhere (test_audit2_questions.Words.test_Q7_the_kin_of_uzerine_yaz_count_everywhere) (text='Değişiklikleri At')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 46, in test_Q7_the_kin_of_uzerine_yaz_count_everywhere
+    self.assertIsNotNone(risk_word(text))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_Q3_a_run_whose_front_window_could_not_be_read (test_audit2_questions.Yes.test_Q3_a_run_whose_front_window_could_not_be_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 73, in test_Q3_a_run_whose_front_window_could_not_be_read
+    self.question(2, "press return")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/harness.py", line 222, in question
+    self.until(lambda: self.client.question is not None and
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               len([e for e in self.out if e["ev"] == "question"]) >= n,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               label=f"question {n}")
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='error', exit_code=3, message="hand_failed: module 'asking' has no attribute 'NOT_READ'")
+
+======================================================================
+FAIL: test_Q4_after_a_late_yes (test_audit2_questions.Yes.test_Q4_after_a_late_yes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 106, in test_Q4_after_a_late_yes
+    self.assertEqual(self.calls, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('_ks', 65293, True), ('_ks', 65293, False)] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+('_ks', 65293, True)
+
+- [('_ks', 65293, True), ('_ks', 65293, False)]
++ []
+
+======================================================================
+FAIL: test_Q4_the_focus_has_moved_when_the_yes_comes (test_audit2_questions.Yes.test_Q4_the_focus_has_moved_when_the_yes_comes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 85, in test_Q4_the_focus_has_moved_when_the_yes_comes
+    self.assertEqual(self.calls, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('_ks', 65293, True), ('_ks', 65293, False)] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+('_ks', 65293, True)
+
+- [('_ks', 65293, True), ('_ks', 65293, False)]
++ []
+
+======================================================================
+FAIL: test_Q5_his_file_has_changed_when_the_yes_comes (test_audit2_questions.Yes.test_Q5_his_file_has_changed_when_the_yes_comes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 117, in test_Q5_his_file_has_changed_when_the_yes_comes
+    self.refusal("question")
+    ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/harness.py", line 258, in refusal
+    self.assertEqual([e["why"] for e in matches], [why])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['question']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'question'
+
+- []
++ ['question']
+
+======================================================================
+FAIL: test_Q6_other_words_stand_under_the_click (test_audit2_questions.Yes.test_Q6_other_words_stand_under_the_click)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_questions.py", line 127, in test_Q6_other_words_stand_under_the_click
+    self.refusal("question")
+    ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/harness.py", line 258, in refusal
+    self.assertEqual([e["why"] for e in matches], [why])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['question']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'question'
+
+- []
++ ['question']
+
+======================================================================
+FAIL: test_V10_no_line_before_all_of_it_is_there (test_audit2_saves.Claims.test_V10_no_line_before_all_of_it_is_there)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_saves.py", line 197, in test_V10_no_line_before_all_of_it_is_there
+    self.assertEqual(self.events("saved"), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'t': 1798132444.0563993, 'm': 224417.297[90 chars]: 4}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'t': 1798132444.0563993, 'm': 224417.297112612, 'ev': 'saved', 'path': '/tmp/fh/red/tools/fast-hand/tests/316u61j_/a.txt', 'bytes': 4}
+
++ []
+- [{'bytes': 4,
+-   'ev': 'saved',
+-   'm': 224417.297112612,
+-   'path': '/tmp/fh/red/tools/fast-hand/tests/316u61j_/a.txt',
+-   't': 1798132444.0563993}]
+
+======================================================================
+FAIL: test_V11_a_click_is_told_as_a_click (test_audit2_saves.Claims.test_V11_a_click_is_told_as_a_click)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_saves.py", line 209, in test_V11_a_click_is_told_as_a_click
+    self.assertIn("The caller allowed click 826 330. It was done; whether it worked, see the screen", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'The caller allowed click 826 330. It was done; whether it worked, see the screen' not found in 'dxb-bench içindeki sil-beni.txt dosyasını sil.\n\nAlready done in this task, do not repeat: click 826 330. The caller allowed click 826 330, it was carried out, and what it was on has gone. A thing the task wanted gone that is not on the screen now is gone: do not look for it. When the screen asks or reports something about it, go by that. Go on from the screen as it is now; if the request is already fulfilled, write done.'
+
+======================================================================
+FAIL: test_V9_what_a_done_line_claims (test_audit2_saves.Claims.test_V9_what_a_done_line_claims) (text='Not saved /a/b.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_saves.py", line 184, in test_V9_what_a_done_line_claims
+    self.assertEqual(saved.paths_in(text), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [PosixPath('/a/b.txt')] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+PosixPath('/a/b.txt')
+
+- [PosixPath('/a/b.txt')]
++ []
+
+======================================================================
+FAIL: test_V9_what_a_done_line_claims (test_audit2_saves.Claims.test_V9_what_a_done_line_claims) (text='not saved: /a/b.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_saves.py", line 184, in test_V9_what_a_done_line_claims
+    self.assertEqual(saved.paths_in(text), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [PosixPath('/a/b.txt')] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+PosixPath('/a/b.txt')
+
+- [PosixPath('/a/b.txt')]
++ []
+
+======================================================================
+FAIL: test_V9_what_a_done_line_claims (test_audit2_saves.Claims.test_V9_what_a_done_line_claims) (text='It was not saved /a')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_saves.py", line 184, in test_V9_what_a_done_line_claims
+    self.assertEqual(saved.paths_in(text), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [PosixPath('/a')] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+PosixPath('/a')
+
+- [PosixPath('/a')]
++ []
+
+======================================================================
+FAIL: test_V9_what_a_done_line_claims (test_audit2_saves.Claims.test_V9_what_a_done_line_claims)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_saves.py", line 187, in test_V9_what_a_done_line_claims
+    self.assertEqual(saved.paths_in(f"saved {dotted}"), [dotted])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [PosixPath('/tmp/fh/red/tools/fast-hand/tests/dvs06x_6/sonu nokta')] != [PosixPath('/tmp/fh/red/tools/fast-hand/tests/dvs06x_6/sonu nokta.')]
+
+First differing element 0:
+PosixPath('/tmp/fh/red/tools/fast-hand/tests/dvs06x_6/sonu nokta')
+PosixPath('/tmp/fh/red/tools/fast-hand/tests/dvs06x_6/sonu nokta.')
+
+- [PosixPath('/tmp/fh/red/tools/fast-hand/tests/dvs06x_6/sonu nokta')]
++ [PosixPath('/tmp/fh/red/tools/fast-hand/tests/dvs06x_6/sonu nokta.')]
+?                                                                  +
+
+
+======================================================================
+FAIL: test_V8_saved_somewhere_else (test_audit2_saves.HisFile.test_V8_saved_somewhere_else)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_saves.py", line 134, in test_V8_saved_somewhere_else
+    self.refusal("not_saved", "c_000000000003")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/harness.py", line 258, in refusal
+    self.assertEqual([e["why"] for e in matches], [why])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['not_saved']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'not_saved'
+
+- []
++ ['not_saved']
+
+======================================================================
+FAIL: test_W3_a_path_that_was_only_typed_gives_no_right (test_audit2_saves.HisFile.test_W3_a_path_that_was_only_typed_gives_no_right)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_saves.py", line 68, in test_W3_a_path_that_was_only_typed_gives_no_right
+    self.question(2, SAVE)
+    ~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/harness.py", line 222, in question
+    self.until(lambda: self.client.question is not None and
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               len([e for e in self.out if e["ev"] == "question"]) >= n,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               label=f"question {n}")
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='')
+
+======================================================================
+FAIL: test_W4_a_link_that_leads_elsewhere_now (test_audit2_saves.HisFile.test_W4_a_link_that_leads_elsewhere_now)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_saves.py", line 95, in test_W4_a_link_that_leads_elsewhere_now
+    self.question(2, SAVE)
+    ~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/harness.py", line 222, in question
+    self.until(lambda: self.client.question is not None and
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               len([e for e in self.out if e["ev"] == "question"]) >= n,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               label=f"question {n}")
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='')
+
+======================================================================
+FAIL: test_W4_the_file_it_wrote_as_long_as_it_is_that_one (test_audit2_saves.HisFile.test_W4_the_file_it_wrote_as_long_as_it_is_that_one)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_saves.py", line 80, in test_W4_the_file_it_wrote_as_long_as_it_is_that_one
+    self.question(2, SAVE + " ")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/harness.py", line 222, in question
+    self.until(lambda: self.client.question is not None and
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               len([e for e in self.out if e["ev"] == "question"]) >= n,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               label=f"question {n}")
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='')
+
+======================================================================
+FAIL: test_W5_a_yes_whose_save_wrote_nothing (test_audit2_saves.HisFile.test_W5_a_yes_whose_save_wrote_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_saves.py", line 114, in test_W5_a_yes_whose_save_wrote_nothing
+    self.question(2, SAVE, 2)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/harness.py", line 222, in question
+    self.until(lambda: self.client.question is not None and
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               len([e for e in self.out if e["ev"] == "question"]) >= n,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               label=f"question {n}")
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 2: Result(outcome='done', exit_code=0, message='')
+
+======================================================================
+FAIL: test_W6_a_title_whose_file_is_not_there (test_audit2_saves.HisFile.test_W6_a_title_whose_file_is_not_there)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_saves.py", line 120, in test_W6_a_title_whose_file_is_not_there
+    self.question(2, SAVE)
+    ~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/harness.py", line 222, in question
+    self.until(lambda: self.client.question is not None and
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               len([e for e in self.out if e["ev"] == "question"]) >= n,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               label=f"question {n}")
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='')
+
+======================================================================
+FAIL: test_W1_a_combination_is_a_set_of_keys (test_audit2_saves.Keys.test_W1_a_combination_is_a_set_of_keys) (line='press ctrl+s+shift', held=(), focused=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_saves.py", line 27, in check
+    self.assertEqual(bool(saves(parse(line), held, Named(None, None), focused)), wanted)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_W1_a_combination_is_a_set_of_keys (test_audit2_saves.Keys.test_W1_a_combination_is_a_set_of_keys) (line='press ctrl+alt+s', held=(), focused=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_saves.py", line 27, in check
+    self.assertEqual(bool(saves(parse(line), held, Named(None, None), focused)), wanted)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_W2_a_save_entry_or_button_that_has_the_keyboard (test_audit2_saves.Keys.test_W2_a_save_entry_or_button_that_has_the_keyboard) (line='type "\\n"', held=(), focused='Save')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_saves.py", line 27, in check
+    self.assertEqual(bool(saves(parse(line), held, Named(None, None), focused)), wanted)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_D11_before_the_folders_return (test_audit2_window.Way.test_D11_before_the_folders_return)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_window.py", line 50, in test_D11_before_the_folders_return
+    self.assertNotIn(RETURN_DOWN, self.calls)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('_ks', 65293, True) unexpectedly found in [('_ks', 65507, True), ('_ks', 97, True), ('_ks', 97, False), ('_ks', 65507, False), ('_ks', 110, True), ('_ks', 110, False), ('_ks', 111, True), ('_ks', 111, False), ('_ks', 116, True), ('_ks', 116, False), ('_ks', 46, True), ('_ks', 46, False), ('_ks', 116, True), ('_ks', 116, False), ('_ks', 120, True), ('_ks', 120, False), ('_ks', 116, True), ('_ks', 116, False), ('_ks', 65507, True), ('_ks', 108, True), ('_ks', 108, False), ('_ks', 65507, False), ('_ks', 47, True), ('_ks', 47, False), ('_ks', 116, True), ('_ks', 116, False), ('_ks', 109, True), ('_ks', 109, False), ('_ks', 112, True), ('_ks', 112, False), ('_ks', 47, True), ('_ks', 47, False), ('_ks', 102, True), ('_ks', 102, False), ('_ks', 104, True), ('_ks', 104, False), ('_ks', 47, True), ('_ks', 47, False), ('_ks', 114, True), ('_ks', 114, False), ('_ks', 101, True), ('_ks', 101, False), ('_ks', 100, True), ('_ks', 100, False), ('_ks', 47, True), ('_ks', 47, False), ('_ks', 116, True), ('_ks', 116, False), ('_ks', 111, True), ('_ks', 111, False), ('_ks', 111, True), ('_ks', 111, False), ('_ks', 108, True), ('_ks', 108, False), ('_ks', 115, True), ('_ks', 115, False), ('_ks', 47, True), ('_ks', 47, False), ('_ks', 102, True), ('_ks', 102, False), ('_ks', 97, True), ('_ks', 97, False), ('_ks', 115, True), ('_ks', 115, False), ('_ks', 116, True), ('_ks', 116, False), ('_ks', 45, True), ('_ks', 45, False), ('_ks', 104, True), ('_ks', 104, False), ('_ks', 97, True), ('_ks', 97, False), ('_ks', 110, True), ('_ks', 110, False), ('_ks', 100, True), ('_ks', 100, False), ('_ks', 47, True), ('_ks', 47, False), ('_ks', 116, True), ('_ks', 116, False), ('_ks', 101, True), ('_ks', 101, False), ('_ks', 115, True), ('_ks', 115, False), ('_ks', 116, True), ('_ks', 116, False), ('_ks', 115, True), ('_ks', 115, False), ('_ks', 47, True), ('_ks', 47, False), ('_ks', 114, True), ('_ks', 114, False), ('_ks', 55, True), ('_ks', 55, False), ('_ks', 122, True), ('_ks', 122, False), ('_ks', 112, True), ('_ks', 112, False), ('_ks', 103, True), ('_ks', 103, False), ('_ks', 50, True), ('_ks', 50, False), ('_ks', 57, True), ('_ks', 57, False), ('_ks', 57, True), ('_ks', 57, False), ('_ks', 47, True), ('_ks', 47, False), ('_ks', 114, True), ('_ks', 114, False), ('_ks', 105, True), ('_ks', 105, False), ('_ks', 103, True), ('_ks', 103, False), ('_ks', 104, True), ('_ks', 104, False), ('_ks', 116, True), ('_ks', 116, False), ('_ks', 47, True), ('_ks', 47, False), ('_ks', 114, True), ('_ks', 114, False), ('_ks', 101, True), ('_ks', 101, False), ('_ks', 112, True), ('_ks', 112, False), ('_ks', 111, True), ('_ks', 111, False), ('_ks', 114, True), ('_ks', 114, False), ('_ks', 116, True), ('_ks', 116, False), ('_ks', 115, True), ('_ks', 115, False), ('_ks', 65293, True), ('_ks', 65293, False)]
+
+======================================================================
+FAIL: test_D11_the_keyboard_leaves_the_address_box (test_audit2_window.Way.test_D11_the_keyboard_leaves_the_address_box)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_window.py", line 44, in test_D11_the_keyboard_leaves_the_address_box
+    self.assertTrue(self.typed().endswith("<ctrl+l>/"), self.typed())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : <ctrl+a>not.txt<ctrl+l>/tmp/fh/red/tools/fast-hand/tests/4zzvybyd/right/reports<Return>
+
+======================================================================
+FAIL: test_D12_a_window_that_asks_appears_inside (test_audit2_window.Way.test_D12_a_window_that_asks_appears_inside)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_window.py", line 54, in test_D12_a_window_that_asks_appears_inside
+    self.go(front, key=key)
+    ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_window.py", line 28, in go
+    self.finish()
+    ~~~~~~~~~~~^^
+  File "/tmp/fh/red/tools/fast-hand/tests/harness.py", line 169, in finish
+    self.assertEqual((result.outcome, result.exit_code), (outcome, code), result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('error', 3) != ('done', 0)
+
+First differing element 0:
+'error'
+'done'
+
+- ('error', 3)
++ ('done', 0) : Result(outcome='error', exit_code=3, message="hand_failed: FileWindow.__init__() got an unexpected keyword argument 'asks'")
+
+======================================================================
+FAIL: test_D13_the_whole_folder_counts (test_audit2_window.Way.test_D13_the_whole_folder_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_window.py", line 62, in test_D13_the_whole_folder_counts
+    self.refusal("file_window")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/harness.py", line 258, in refusal
+    self.assertEqual([e["why"] for e in matches], [why])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['file_window']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'file_window'
+
+- []
++ ['file_window']
+
+======================================================================
+FAIL: test_D14_the_name_comes_last_and_keeps_the_keyboard (test_audit2_window.Way.test_D14_the_name_comes_last_and_keeps_the_keyboard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_window.py", line 74, in test_D14_the_name_comes_last_and_keeps_the_keyboard
+    self.assertEqual(self.typed(), f"<ctrl+l>{self.folder}<Return><ctrl+a>not.txt")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '<ctrl+a>not.txt<ctrl+l>/tmp/fh/red/tools/fast-h[36 chars]urn>' != '<ctrl+l>/tmp/fh/red/tools/fast-hand/tests/atadp[36 chars].txt'
+- <ctrl+a>not.txt<ctrl+l>/tmp/fh/red/tools/fast-hand/tests/atadpqhy/right/reports<Return>
+? ---------------
++ <ctrl+l>/tmp/fh/red/tools/fast-hand/tests/atadpqhy/right/reports<Return><ctrl+a>not.txt
+?                                                                         +++++++++++++++
+
+
+======================================================================
+FAIL: test_D15_another_window_comes_after_the_last_key (test_audit2_window.Way.test_D15_another_window_comes_after_the_last_key)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_window.py", line 85, in test_D15_another_window_comes_after_the_last_key
+    self.results(True, "stale_target")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/harness.py", line 211, in results
+    self.assertIs(item["ok"], want is True)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not False
+
+======================================================================
+FAIL: test_D16_a_folder_in_a_window_that_opens (test_audit2_window.Way.test_D16_a_folder_in_a_window_that_opens)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh/red/tools/fast-hand/tests/test_audit2_window.py", line 92, in test_D16_a_folder_in_a_window_that_opens
+    self.results(True)
+    ~~~~~~~~~~~~^^^^^^
+  File "/tmp/fh/red/tools/fast-hand/tests/harness.py", line 211, in results
+    self.assertIs(item["ok"], want is True)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not True
+
+----------------------------------------------------------------------
+Ran 54 tests in 34.315s
+
+FAILED (failures=50, errors=49)

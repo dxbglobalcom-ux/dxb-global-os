@@ -23,11 +23,11 @@ class Ways(Sandbox):
         (self.home / ".config/user-dirs.dirs").write_text(
             '# written by xdg\nXDG_DOCUMENTS_DIR="$HOME/Belgeler"\nXDG_MUSIC_DIR="$HOME/Yok"\n')
         text = self.home / "ways.txt"
-        text.write_text("# for us\nThe home folder is {home}. {folders}\n\n# more\nNo waits.\n")
+        text.write_text("# for us\nThe home folder is {home}.\n{folders}\n\n# more\nNo waits.\n")
         told = ways.told(text, self.home)
         self.assertNotIn("for us", told)
-        self.assertIn(f"The home folder is {self.home}. ", told)
-        self.assertIn(f"Documents is {self.home}/Belgeler", told)
+        self.assertIn(f"The home folder is {self.home}.\n", told)
+        self.assertIn(f'Documents is "{self.home}/Belgeler"', told)
         self.assertNotIn("Yok", told)
         self.assertTrue(told.endswith("No waits."))
 

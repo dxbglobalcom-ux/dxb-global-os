@@ -4,11 +4,11 @@ line is judged against the screen, asked about when it must be, and done by the 
 import asyncio
 import base64
 from contextlib import suppress
-import functools
 import time
 
 from websockets.exceptions import ConnectionClosed
 
+from asker import Hangs
 from asking import SHIFTS
 import filewindow
 from hand import seconds
@@ -18,6 +18,7 @@ from places import Places, ends
 from run import Over
 import saved
 from story import Story
+from way import Way
 
 OVERVIEW_S = 2
 MARGIN_S = 1        # of the time the brain gives a line, for what nobody has counted
@@ -42,7 +43,6 @@ class Work:
         self._watch = watch
         self._questions = questions
         self._hand = hand
-        self._front = front
         self._dry_run = dry_run
         self._acted_at = None
         self._story = Story()
@@ -50,6 +50,7 @@ class Work:
         self._refusals = 0
         self._places = Places(watch, hand)
         self._promised = saved.Promised(run)
+        self._way = Way(run, watch, front, self._move_hand)
         self._suggestions = None             # the area of what popped up while a text was typed
 
     # --- the lines, one by one ------------------------------------------------------
@@ -94,7 +95,7 @@ class Work:
             except _Stale as exc:
                 error, extra = "stale_target", {"why": str(exc)}
                 await self._refuse(item, str(exc))
-            except (Over, _Parked, ConnectionClosed):
+            except (Over, _Parked, ConnectionClosed, Hangs):
                 raise
             except Exception as exc:
                 error = f"hand_failed: {exc or type(exc).__name__}"
@@ -200,8 +201,9 @@ class Work:
         if step.verb in SHOWING:
             await self._watch.answered_by(before, slow=step.verb == "open" or bool(OPENING & set(step.keys)))
         still = self._watch.guard.still(before, self._watch.look())
-        if await self._questions.has_worked(step, self._allowed, changed=not still):
-            self._story.deed(step)
+        file = self._questions.written_now()
+        if self._allowed and (file or await self._questions.has_worked(step, self._allowed, changed=not still)):
+            self._story.deed(step, file)
 
     async def _ask_first(self, step, item, scene, place, places, park_at, searched):
         """Come back when the step may be done now: the scene is the right one, and the
@@ -235,7 +237,12 @@ class Work:
                 self._story.forget_drag()
                 await self._wire.send_state(self._run.let_go())
                 raise _Stale(why)
-        await self._judge(step, scene, place)
+        await self._as_allowed(step, scene, place)
+
+    async def _as_allowed(self, step, scene, place):
+        """The step may still be carried out, and on the very thing the caller said yes to."""
+        if not await self._questions.still_so(await self._judge(step, scene, place)):
+            raise _Stale("question")
 
     async def _judge(self, step, scene, place):
         """The look the step may be carried out on; `_Stale` when the scene has changed."""
@@ -267,12 +274,12 @@ class Work:
         try:
             if dropping:
                 raise _Stale("the drag was cancelled while the question waited")
-            await self._judge(step, scene, place)
+            await self._as_allowed(step, scene, place)
             await self._carry_with(held, step, item, scene, place)
         except _Stale as exc:
             self._log_refusal(item, str(exc))
             self._log_step(item, step, "refused", why=str(exc))
-        except (Over, ConnectionClosed):
+        except (Over, ConnectionClosed, Hangs):
             raise
         except Exception as exc:
             self._run.fail("hand", f"hand_failed: {exc or type(exc).__name__}")
@@ -305,8 +312,11 @@ class Work:
             arrived = self._places.before_move(step, item["frame_seq"])
             await self._move_hand(step, scene, sizes=self._watch.sizes(item["frame_seq"]))
             arrived()
-        elif step.verb == "type" and (way := await self._way_through_a_file_window(step)):
-            await self._fill_in(*way, item, scene)
+        elif step.verb == "type" and (led := await self._way.through(step)):
+            try:
+                await self._way.go(*led, item, scene)
+            except filewindow.Lost as exc:
+                raise _Stale(str(exc)) from None
         else:
             await self._move_hand(step, scene, place, self._watch.sizes(item["frame_seq"]))
         if step.verb in ACTING:
@@ -317,34 +327,6 @@ class Work:
         if step.verb in ("hold", "release"):
             await self._wire.send_state()
         return "carried"
-
-    async def _way_through_a_file_window(self, step):
-        """`(path, window, place, name)` when the text is a path and a file window in front can be led there."""
-        path = filewindow.path_in(step.text)
-        window = path and self._front and await asyncio.to_thread(self._front.file_window)
-        parts = window and filewindow.parts(path, window)
-        return (path, window, *parts) if parts else None
-
-    async def _fill_in(self, path, window, place, name, item, scene):
-        """Give the file window its name and folder; what that changes is no news to the brain's next keys."""
-        begun = self._watch.look()
-        if why := scene(begun):
-            raise _Stale(why)
-        guard, shown = self._watch.guard, False
-        same_window = functools.partial(guard.window_differs, guard.scene(begun))
-        try:
-            await filewindow.fill_in(place, name, look=self._front.file_window, edit_name=self._front.edit_name,
-                                     hand=lambda step: self._move_hand(step, same_window, own_window=True))
-            shown = True
-        except filewindow.Lost:
-            raise _Stale("file_window") from None
-        finally:
-            self._run.log.write("file_window", cmd_id=item["cmd_id"], path=str(path), saves=window.saves, shown=shown)
-        if name is not None:
-            self._promised.file = path
-            self._run.may_write.append(path)
-        await self._watch.answered_by(begun, slow=False)
-        guard.follow(item["frame_seq"], self._watch.look())
 
     async def _move_hand(self, step, scene, place=None, sizes=(None, None), own_window=False):
         """The hand does the step in its own thread, and asks a `Permit` before every press."""

@@ -7,15 +7,15 @@ takes for one it has not found yet.
 class Story:
     def __init__(self):
         self._carried = []      # the acting steps carried out in this run
-        self._deeds = []        # of these the ones the caller allowed and that have done their work
+        self._deeds = []        # of these the ones the caller allowed and that have done something, with the file they wrote
         self.untold = False     # a deed the brain has not been told of
 
     def add(self, step):
         self._carried.append(step)
 
-    def deed(self, step):
-        """The caller allowed this step, and it has done what it was for."""
-        self._deeds.append(step)
+    def deed(self, step, file):
+        """The caller allowed this step, and something came of it: this `file` was written, or (`None`) the screen has changed."""
+        self._deeds.append((step, file))
         self.untold = True
 
     def forget_drag(self):
@@ -27,10 +27,12 @@ class Story:
         """The request with all of it, for a new task."""
         self.untold = False
         done = f"Already done in this task, do not repeat: {_lines(self._carried)}. " if self._carried else ""
-        deeds = (f"The caller allowed {_lines(self._deeds)}, it was carried out, and what it was on has gone. A thing the task wanted gone that "
-                 "is not on the screen now is gone: do not look for it. When the screen asks or reports something about it, go by that. "
-                 ) if self._deeds else ""
-        return f"{request}\n\n{done}{deeds}Go on from the screen as it is now; if the request is already fulfilled, write done."
+        wrote = "".join(f"The caller allowed {step.raw}, and {file} was written. " for step, file in self._deeds if file)
+        unsure = _lines(step for step, file in self._deeds if not file)
+        deeds = (f"The caller allowed {unsure}. It was done; whether it worked, see the screen: a thing the task wanted gone that is not on it "
+                 "now is gone, do not look for it elsewhere; when it is still there, or the screen asks or reports something about it, go by "
+                 "that. ") if unsure else ""
+        return f"{request}\n\n{done}{wrote}{deeds}Go on from the screen as it is now; if the request is already fulfilled, write done."
 
 
 def _lines(steps):

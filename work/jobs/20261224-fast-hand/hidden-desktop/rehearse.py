@@ -76,9 +76,10 @@ def quiet_desktop():
             time.sleep(1.2)
 
 
-def go(label, request, batches, think=1.0, answers=(), approve=(), during=None, show=True, **settings):
+def go(label, request, batches, think=1.0, answers=(), approve=(), during=None, show=True, front=False, **settings):
     """One run with a fake brain that plays these batches of lines. `answers`: yes or no to the
-    questions, in order; `during(desktop, fast_hand)` is called just before it starts."""
+    questions, in order; `during(desktop, fast_hand)` is called just before it starts; `front`: the run is told
+    what the front window shows, as a real one is."""
     async def play(session):
         await session.state("active")
         for batch in batches:
@@ -113,7 +114,7 @@ def go(label, request, batches, think=1.0, answers=(), approve=(), during=None, 
 
     with Desktop(Reader(H)) as desktop:
         fast_hand = FastHand(url=peer.url, token=TOKEN, eye=desktop.eye, hand=desktop.hand, namer=desktop.namer,
-                             search=desktop.search, log=RunLog(path), out=out, approve=frozenset(approve),
+                             search=desktop.search, front=desktop.front if front else None, log=RunLog(path), out=out, approve=frozenset(approve),
                              settings=Settings(**{"ask_timeout_s": 5, **settings}))
         if during:
             during(desktop, fast_hand)

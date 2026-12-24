@@ -14,6 +14,6 @@ class Refusal(FinishingRun):
         self.finish()
         [row] = self.events("scene")
         self.assertEqual(row["why"], "front")
-        self.assertEqual(row["before"], {"front": "files :1.5/a/1", "title": "dxb-bench", "silent": []})
-        self.assertEqual(row["after"], {"front": "", "title": "x" * 60, "silent": ["slack"]})
+        self.assertEqual(row["before"], {"front": "files :1.5/a/1", "place": None, "title": "dxb-bench", "silent": []})
+        self.assertEqual(row["after"], {"front": "", "place": None, "title": "x" * 60, "silent": ["slack"]})
         self.assertEqual(row["told_by"], "accessibility")

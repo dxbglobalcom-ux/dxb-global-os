@@ -227,6 +227,26 @@ def clipboard():
                "the same for a text with its formatted twin")
 
 
+def meanwhile():
+    """Somebody copies something between our text and its ctrl+v's end: that stays, at once and after the session."""
+    files()
+    asked = []
+    with Peek() as other:
+        other.put_text("önce")
+        with Desktop(Reader(H)) as desktop:
+            time.sleep(.3)
+
+            def go_on():
+                asked.append(1)
+                if len(asked) == 3:     # before the clipboard, before ctrl, before v
+                    other.put_text("sonra")
+                    time.sleep(.3)
+                return True
+            desktop.hand.carry(parse('type "ç"'), SCREEN, go_on)
+        time.sleep(.5)
+        report(on_the_clipboard()[0].get("text/plain;charset=utf-8") == "sonra".encode(), "what is copied while we paste stays on the clipboard")
+
+
 def crash():
     """A run that is killed in the middle of a pasted text: what was copied before comes back."""
     before = {"text/plain;charset=utf-8": b"bir", "text/html": b"<b>bir</b>"}
@@ -286,7 +306,7 @@ def closing_releases():
     report(text() == "Xy", "a key held by a session comes up when the session is closed")
 
 
-CHECKS = (fresh_picture, typing, many_lines, dialog, search, open_program, cancelled_drag, clipboard, crash, place, closing_releases)
+CHECKS = (fresh_picture, typing, many_lines, dialog, search, open_program, cancelled_drag, clipboard, meanwhile, crash, place, closing_releases)
 
 if __name__ == "__main__":
     for check in CHECKS:

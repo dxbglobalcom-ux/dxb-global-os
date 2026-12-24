@@ -11,6 +11,7 @@ import asyncio
 from websockets.asyncio.client import connect
 from websockets.exceptions import ConnectionClosed, WebSocketException
 
+from asker import Hangs
 from control import serve_control
 from eye import frame_size
 from questions import Questions
@@ -28,7 +29,7 @@ class FastHand:
                  ways=""):
         """`search()`: the `asking.Found` of the overview's search; `None`: this desktop cannot
         tell. `called`: time.monotonic() of the program's start, for the log. `front`: what
-        the desktop knows of the front window (`windows.Windows`), `None`: nothing. `ways`: what
+        the desktop knows of the front window (`frontwindow.FrontWindow`), `None`: nothing. `ways`: what
         the brain is told about this desktop, after each request."""
         self._url = url
         self._log = log
@@ -125,5 +126,7 @@ class FastHand:
             pass
         except ConnectionClosed:
             self._run.end("error", self._wire.last_error or "the brain closed the connection")
+        except Hangs as exc:
+            self._run.fail("accessibility", str(exc))
         except Exception as exc:
             self._run.fail("client", f"the fast hand itself failed: {exc!r}")

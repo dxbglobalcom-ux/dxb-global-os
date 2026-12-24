@@ -2,12 +2,33 @@
 wait for the caller's answer, with the brain's task parked when that takes long.
 """
 import asyncio
+from dataclasses import dataclass
+from pathlib import Path
 import time
 
-from asking import NOTHING_FOUND, NOTHING_KNOWN, RULES, question_for, risk_word, saves
+from asking import (NOTHING_FOUND, NOTHING_KNOWN, RULES, Dialog, Named, presses_a_button, question_for, risk_word,
+                    saves, words_in)
 from lines import ACTING
 from run import Open, Over
-from saved import written
+from saved import state
+
+UNTOLD = "a file whose name cannot be told"
+
+
+@dataclass(frozen=True)
+class _Seen:
+    """What a question about a step rests on."""
+    named: tuple[Named, ...]        # what is under its places
+    dialog: Dialog | None = None
+    focused: str | None = None
+    over: Path | str | None = None      # what a save of the document in front would write over, when this run did not write it itself
+    file: Path | None = None            # what the step would write, as far as anybody knows
+    on_disk: tuple | None = None        # the `saved.state` of that file
+
+    def told(self):
+        """What the caller has to go by: the words count, not the strokes that a blinking cursor is read as now and then."""
+        named = [(name.name, words_in(name.written or ""), words_in(name.alone or ""), name.read) for name in self.named]
+        return named, self.dialog, self.focused, self.over, self.file, self.on_disk
 
 
 class Questions:
@@ -21,51 +42,66 @@ class Questions:
         self._approve = approve
         self._asked = 0
         self._found = None      # what the overview's search had found when the last step was looked at
-        self._over = None       # the file the last step looked at would be saved over
+        self._seen = None       # what the last step looked at rests on, and how it was looked at, to do it again
+        self._looked_at = ()
 
     async def needed(self, step, item, look, places, searched):
         """What must be asked before this step, or `None`. `places`: the screen pixels it acts
         at. `searched`: a Return would start what the overview's search has found by now."""
         self._found = await self._result(step) if searched and look.overview is True else None
-        self._over = None
-        dialog, held = await self._dialog(step), tuple(self._hand.held) if self._hand else ()
-        questions = []
-        for point in places or [None]:
-            named = await asyncio.to_thread(self._namer, *point) if point else NOTHING_KNOWN
-            if self._front and saves(step, held, named, dialog):
-                self._over = await self._saved_over()
-            questions.append(question_for(
-                step, request=self._run.request, overview=look.overview, named=named, approve=self._approve,
-                held=held, moved=bool(self._hand and self._hand.dragging),
-                brain_asks=item["cmd_id"] in self._wire.debts, brain_reason=self._wire.debts.get(item["cmd_id"]),
-                found=self._found, dialog=dialog, overwrites=self._over))
+        held = tuple(self._hand.held) if self._hand else ()
+        self._looked_at = step, places, held
+        self._seen = seen = await self._look_at(look, *self._looked_at)
+        questions = [question_for(
+            step, request=self._run.request, overview=look.overview, named=named, approve=self._approve,
+            held=held, moved=bool(self._hand and self._hand.dragging),
+            brain_asks=item["cmd_id"] in self._wire.debts, brain_reason=self._wire.debts.get(item["cmd_id"]),
+            found=self._found, dialog=seen.dialog, focused=seen.focused, overwrites=seen.over) for named in seen.named]
         return min(filter(None, questions), key=lambda question: RULES.index(question.rule), default=None)
 
+    async def still_so(self, look):
+        """What the last question rested on is still what it was: a yes is for what was seen."""
+        return (await self._look_at(look, *self._looked_at)).told() == self._seen.told()
+
+    async def _look_at(self, look, step, places, held):
+        named = tuple([await asyncio.to_thread(self._namer, *point) for point in places]) or (NOTHING_KNOWN,)
+        if self._front is None or look.overview is True or step.verb in ("move", "scroll", "open") or step.verb not in ACTING:
+            return _Seen(named)
+        return await asyncio.to_thread(self._read_front, step, held, named)
+
+    def _read_front(self, step, held, named):
+        front, files = self._front, self._run.files
+        dialog, focused = front.dialog(), front.focused() if presses_a_button(step) else None
+        over = file = None
+        if any(saves(step, held, name, focused) for name in named):
+            document = front.document()
+            file = document and document.file
+            if document is None or file and not state(file):
+                over = UNTOLD
+            elif file and not files.ours(file):
+                over = file
+        if files.filled and step.verb in ("click", "press") and (window := front.file_window()) and window.saves:
+            file = files.filled[-1]
+        return _Seen(named, dialog, focused, over, file, file and state(file))
+
+    def written_now(self):
+        """The file the last step looked at has just written, or `None`."""
+        seen = self._seen
+        return seen.file if seen.file and self._run.files.note(seen.file, seen.on_disk) else None
+
     async def has_worked(self, step, rule, changed):
-        """Whether the step the caller allowed under this rule has done something for good: the Delete key `changed` the screen,
-        or the button or menu entry with the risky name has gone. A file's row that was only selected is still there."""
+        """Whether the step the caller allowed under this rule has done something for good, as far as the screen tells: the Delete
+        key `changed` it, or the window that asked, the button or the menu entry with the risky name has gone. A file's row that
+        was only selected is still there."""
+        if rule == 2 and "forwarddelete" not in step.keys:
+            asked = self._seen.dialog
+            return bool(asked and asked.destroying) and await asyncio.to_thread(self._front.dialog) is None
         if rule == 2:
-            return changed and "forwarddelete" in step.keys
+            return changed
         if rule not in (1, 3) or step.verb != "click" or step.button != "left":
             return False
         named = await asyncio.to_thread(self._namer, *self._hand.pointer)
-        return not (risk_word(named.name or "") or risk_word(named.written or "", misread=True))
-
-    async def _dialog(self, step):
-        """What the window in front asks, for a step that could press one of its buttons."""
-        if self._front is None or step.verb in ("move", "scroll", "open") or step.verb not in ACTING:
-            return None
-        return await asyncio.to_thread(self._front.dialog)
-
-    async def _saved_over(self):
-        """The file a save would write over now, when this run did not write it itself."""
-        document = await asyncio.to_thread(self._front.document)
-        if document is None:
-            return "a file whose name cannot be told"
-        file, run = document.file, self._run
-        if file is None or not file.exists() or file in run.may_write and written(file, run.began_at) is not None:
-            return None
-        return file
+        return named.read and not (risk_word(named.name or "") or risk_word(named.written or "", misread=True))
 
     async def _result(self, step):
         """What a Return of this step would start, or `None` when it has none or nobody can tell."""
@@ -109,7 +145,6 @@ class Questions:
             run.end("no", "the caller said no" if word == "no" else "nobody answered the question")
             raise Over
         self._wire.debts.pop(self._wire.current, None)      # paid
-        run.may_write.append(self._over)
         return self._wire.parked
 
     async def _wait_for_answer(self, waiting, until):

@@ -23,7 +23,7 @@ DEL = K(0xFFFF)
 
 class Guard(Isolated):
     def look(self, t, shown=None, front="files", overview=False):
-        return Look(picture=shown or picture((1720, 720)), front=front, overview=overview, t=t)
+        return Look(picture=shown or picture((1720, 720)), front=front, overview=overview, searching=overview, t=t)
 
     def judged(self, planned, now, keys=True):
         guard = SceneGuard()

@@ -5,10 +5,10 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from harness import Isolated, NoDesktop
 with NoDesktop():
-    from asking import Dialog, Named, saves
+    from asking import Named, saves
     from document import Document, shown_in
     from lines import parse
-from finishing_bench import BOTH, FinishingRun, Front
+from finishing_bench import BOTH, RETURN, FinishingRun, Front
 
 CTRL_S = [("_ks", 0xFFE3, True), ("_ks", 0x73, True), ("_ks", 0x73, False), ("_ks", 0xFFE3, False)]
 EDITOR = "gnome-text-editor"
@@ -32,19 +32,18 @@ class Titles(Isolated):
 
 class Saves(Isolated):
     def test_R75_the_lines_that_save(self):
-        ask = Dialog("Save Changes?", ("Cancel", "Discard", "Save"), "Save")
-        for line, held, written, dialog in (
+        for line, held, written, focused in (
                 ("press ctrl+s", (), None, None), ("press s", ("ctrl",), None, None), ("click 5 5", (), "Save Ctrl+S", None),
-                ("click 5 5", (), "Save As… Save", None), ("click 5 5", (), "Kaydet", None), ("press return", (), None, ask)):
+                ("click 5 5", (), "Save As… Save", None), ("click 5 5", (), "Kaydet", None), ("press return", (), None, "Save")):
             with self.subTest(line=line, written=written):
-                self.assertTrue(saves(parse(line), held, Named(None, written), dialog))
-        for line, held, written, dialog in (
+                self.assertTrue(saves(parse(line), held, Named(None, written), focused))
+        for line, held, written, focused in (
                 ("press ctrl+shift+s", (), None, None), ("press s", (), None, None), ("press ctrl+a", (), None, None),
                 ("click 5 5", (), "Save As…", None), ("click 5 5", (), "Farklı Kaydet", None), ("click 5 5 right", (), "Save", None),
                 ("press return", (), None, None), ('type "save"', (), None, None),
-                ("press return", (), None, Dialog("Save Changes?", ("Cancel", "Save"), "Cancel"))):
+                ("press return", (), None, "Cancel")):
             with self.subTest(line=line, written=written):
-                self.assertFalse(saves(parse(line), held, Named(None, written), dialog))
+                self.assertFalse(saves(parse(line), held, Named(None, written), focused))
 
 
 class Overwrite(FinishingRun):
@@ -71,6 +70,7 @@ class Overwrite(FinishingRun):
     def test_R76_a_yes_holds_for_that_file(self):
         self.file.write_text("his")
         self.shows(Document(self.file))
+        self.after_call(CTRL_S[1], lambda: self.file.write_text("ours"))
         self.launch([["press ctrl+s", "press ctrl+s"]], approve=BOTH)
         self.question(2, "press ctrl+s")
         self.client.answer(True)
@@ -85,23 +85,19 @@ class Overwrite(FinishingRun):
         self.client.answer(True)
         self.finish()
 
-    def test_R77_holds_no_file_yet_or_gone(self):
-        for document in (Document(None), Document(self.file)):
-            with self.subTest(document=document):
-                run = Overwrite()
-                try:
-                    run.setUp()
-                    run.shows(document)
-                    run.launch([["press ctrl+s"]], approve=BOTH)
-                    run.finish()
-                    run.answers()
-                finally:
-                    run.doCleanups()
+    def test_R77_holds_no_file_yet(self):
+        self.shows(Document(None))
+        self.launch([["press ctrl+s"]], approve=BOTH)
+        self.finish()
+        self.answers()
 
     def test_R77_holds_the_file_this_run_wrote(self):
-        self.op.after = self.front.key
+        def program(call):
+            if call == ("_ks", RETURN, True) and self.front.typing == "name":
+                self.file.write_text("ours")
+            self.front.key(call)
+        self.op.after = program
         self.shows(Document(self.file), save_window=True)
-        self.before_line("press ctrl+s", lambda: self.file.write_text("ours"))
         self.launch([[f'type "{self.file}"', "press return", "press ctrl+s"]], approve=BOTH)
         self.finish()
         self.answers()

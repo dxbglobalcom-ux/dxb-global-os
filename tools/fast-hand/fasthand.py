@@ -25,17 +25,19 @@ import sys  # noqa: E402
 import brain  # noqa: E402
 import guard  # noqa: E402
 import ways  # noqa: E402
-from asking import Named  # noqa: E402
 from client import FastHand, Settings, serve_control  # noqa: E402
 from control import call_control  # noqa: E402
 from eye import PictureEye, frame_size  # noqa: E402
 from locks import Taken, alone  # noqa: E402
-from names import Reader, written_at  # noqa: E402
+from names import Reader, named_at  # noqa: E402
 from runlog import RunLog, events  # noqa: E402
+from sign import Sign  # noqa: E402
 
 MODEL = "gpt-6.1-terra"
 LANGUAGES = ("tur", "eng")      # what the picture reader reads; the data of each lies in <home>/tessdata
 STOP_ANSWER_S = 2       # a living run answers a `stop` at once
+OPENING_S = 30          # the desktop is open by then,
+CLOSING_S = 20          # and after its closing the whole program is gone by then: past them the guard ends the run
 LEAST_WIDTH = 800       # pixels of a frame: a smaller picture of a whole screen cannot be read
 FAILED = 3
 
@@ -177,12 +179,17 @@ def _desktop(args, home, log):
             eye = PictureEye(args.picture)
         except OSError as exc:
             raise Refused(f"the picture cannot be read: {exc}") from exc
-        yield eye, None, lambda x, y: Named(None, written_at(reader, eye.look().picture, x, y)), None, None
+        yield eye, None, lambda x, y: named_at(reader, eye.look().picture, x, y), None, None
         return
-    sign = None if args.dry_run else guard.start(log)
+    sign = Sign() if args.dry_run else guard.start(log)
+    sign.busy("opening the desktop", OPENING_S)
     from desktop import Desktop  # only a real run touches the desktop's own modules
     with Desktop(reader, sign) as desktop:
-        yield desktop.eye, None if args.dry_run else desktop.hand, desktop.namer, desktop.search, desktop.front
+        sign.idle()
+        try:
+            yield desktop.eye, None if args.dry_run else desktop.hand, desktop.namer, desktop.search, desktop.front
+        finally:
+            sign.busy("closing the desktop", CLOSING_S)
 
 
 def _awake(home, model):

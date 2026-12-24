@@ -6,6 +6,8 @@ blind audit carry *(audit)*; their cases stand in the table "Cases after the aud
 after the first runs on the real desktop carry *(trial)*; their cases stand in "Cases after the trial". Places of the finishing
 pass (a file saved and opened from a plain sentence) carry *(finishing)*; their cases stand in "Cases after the finishing pass".
 Places of its second part carry *(finishing 2)*; their cases stand in "Cases after finishing pass 2".
+Places that changed after the second blind audit carry *(audit 2)*; their cases stand in "Cases after the second audit". Its rule: where the
+tool cannot know, it asks or stops; it never guesses in the direction of doing.
 
 A small client joins two things. The **brain** is a separate local program (Freefall, commit `9c4912d`, unchanged)
 that looks at screen pictures and answers with short command lines. The **hand** is real mouse and keyboard input on
@@ -22,6 +24,39 @@ The caller is another program or session, not a person at the keyboard.
 - Importing any module must have no side effect: no window, no D-Bus session, no process, no file.
 - A test never uses the network beyond `127.0.0.1`, never opens the real screen and never makes a real `core.Operator`.
 
+## What the tool promises in daily use, and what it does not *(audit 2)*
+
+*Note.* Nothing here goes beyond what was measured (`trial/*-measured.md`). Where the tool cannot know, it asks or stops; it never guesses in the direction of doing.
+
+**What it was measured with.** GNOME 50.1 in English, one screen, these programs and actions, from one plain sentence each: the text editor (write a note, save it under a name in a folder, change an open note and save it, open a file), Files (make a folder, put a
+file in the trash by the menu or the Delete key), Chrome (click a button on a page, fill in a form without sending it, go to the end of a page, save a page). 5 to 40 s each. Any other program or action: not measured, nothing is promised but the questions and stops below.
+
+**What it asks before doing, whatever flags the run has:**
+
+- the Delete key; a click on, or a key that presses, something whose name says delete, send, pay, publish, overwrite, discard and their like, in Turkish, English and German;
+- a key or click that can press a destroying button of a window that asks ("Replace?", "Save changes?"), and any such key when that window could not be read;
+- a save over a file that this run did not write itself, or that somebody has changed since; a save in a program whose document it cannot tell;
+- a click at a place whose reading failed.
+
+A yes counts for exactly what stood there when the question was asked. When it has changed, it is asked again. Silence is a no.
+
+**Where it stops or refuses.** A line is not carried out when another window is in front than the one it was planned on, when nobody can tell which window is in front, or when the picture has changed; six refusals in a row end the run. A run says `done` for a save only when the file is on the disk
+where it was asked. A part that hangs ends the run: after 5 s (accessibility), 10 s (the eye), 10 s more than a step needs, 20 s for the closing. What it had begun is then half done, and its log says so.
+
+**What it does not promise:**
+
+- **A dialog drawn by a web page inside the browser** is no window the desktop can tell about ("Discard changes?" on a page). With `--approve return` a Return there is **not** asked; without the flag every Return is. A click there is judged by the words read from the picture alone. The same holds for programs that show accessibility nothing of
+  their inside (measured: Chrome, VS Code).
+- **What a program saves by itself** (autosave) is not seen, nor a save by a button without a readable name, or by alt and a letter.
+- **A program that never says its window is active** is not known as the front: every Return, space and alt with a letter is asked there. One that says so for ever (the browser on his desktop does) and is as large as the window in front makes the front unclear, and nothing is done.
+- **The model sees the whole screen** of the workspace it works on while a run goes on: everything open there goes to the model's provider, whatever the task is. It does not see other workspaces or minimised windows.
+- **A note of his that stands open** is left alone because the model is told so, not because the tool prevents it: writing into it is not asked; saving it over its file is.
+- **When a run freezes with a key down** the desktop repeats that key until the guard ends the run: 25 to 26 letters measured.
+- **His own hand at the same time.** The tool notices another window or picture, not every key he presses: while it works, the mouse and the keyboard are its own.
+- **Who answers.** Any program of his Linux account can answer a question; the account is the boundary.
+- **That a deletion worked** is not proved: the tool sees the screen change and says so. The brain's word at the end of a run without a file (`saved` empty) is the brain's word.
+- **How long it takes**, and that a sentence is understood at the first try.
+
 ## 0. The parts a test may touch
 
 | Module | Public names |
@@ -30,19 +65,20 @@ The caller is another program or session, not a person at the keyboard.
 | *(finishing 2)* `document` | `Document(file)`, `shown_in(program, title) -> Document or None`: which file a save would write over (7.2) |
 | *(finishing 2)* `story` | inner part: what the run has done, as the brain is told it with a new task (7.2a) |
 | *(finishing 2)* `legible` | `is_a_name(written)`: words, or a drawing's lines (7.2) |
-| *(finishing 2)* `front` | `Claim`, `Front().of(claims, silent, shown) -> Claim`: which one window is in front (7.1) |
+| *(finishing 2)* `front` | `Claim`, *(audit 2)* `Place(id, size)`, `Front().of(claims, silent, stack) -> Claim or None`: which one window is in front (7.1) |
 | `hand` | `Hand(op, clipboard, screen, sleep=time.sleep)` |
 | `eye` | `Look`, `encode(look, scale) -> (jpeg, width, height)`, `PictureEye(path)` |
 | `scene` | `SceneGuard()` |
 | `asking` | `risk_word(text, misread=False)`, `question_for(...)`, `Question`, `Named`, *(audit)* `Found` |
-| `names` | `Reader(home, languages=("tur", "deu", "eng"), run=subprocess.run)`, *(built)* `written_at(reader, picture, x, y)` |
+| `names` | `Reader(home, languages=("tur", "deu", "eng"), run=subprocess.run)`, *(built)* `written_at(reader, picture, x, y)`, *(audit 2)* `named_at(reader, picture, x, y, name=None) -> Named`, `Unread` |
 | `client` | `FastHand(...)`, `Settings`, `Result` |
 | `brain` | `owner_proof(token, role, nonce)`, `ensure(home, model)`, `down(home)` |
 | `runlog` | `RunLog(path)`, `summary(path)` |
 | *(audit)* `permit`, `places`, `locks`, `clipboard` | inner parts too: the hand's leave to go on, the places a line acts at, one-at-a-time locks, the real clipboard and its keeper (imported only by `desktop`) |
 | *(trial)* `guard`, `sign`, `processes` | `guard`: `start(log) -> Sign`, `at_work(home, log)`, `running(home)`; `sign`: `Sign(page=None)`; the program that watches a run, the page they share, and which process a pid means (section 10.1) |
+| *(audit 2)* `asker`, `way`, `frontwindow`, `tree` | inner parts: the one thread that asks accessibility, and how long one waits for it; a run's way through a file window (8.6); what the window in front shows, and walking accessibility's trees (both imported only by the real desktop) |
 | *(built)* `run`, `wire`, `work`, `questions`, `watch`, `control`, `desktop` | inner parts of the client: what a whole run shares (settings, clock, open question, end), the messages to and from the brain, one line's path to its result with the hand, asking the caller and waiting, the looks and frames of a run, the control socket, the real desktop. A test reaches all but the last through `client`; `desktop` is imported only when a real run starts |
-| *(finishing)* `ways`, `filewindow`, `saved` | `ways.told(path=…, home=…) -> str`, what the brain is told about this desktop (4.1); `filewindow.FileWindow`, `path_in(text)`, the way through a save or open window (8.6); `saved.paths_in(text)`, `saved.written(path, since)`, whether a file was written (4.2) |
+| *(finishing)* `ways`, `filewindow`, `saved` | `ways.told(path=…, home=…) -> str`, what the brain is told about this desktop (4.1); `filewindow.FileWindow`, `path_in(text)`, the way through a save or open window (8.6); `saved.paths_in(text)`, `saved.written(path, since)`, whether a file was written (4.2), *(audit 2)* `saved.state(path)`, `saved.Files`, what this run wrote itself (7.2) |
 | `fasthand.py` | the command line (section 10) |
 
 Signatures and fields are given where each part is described. All data classes accept keyword arguments and compare
@@ -207,7 +243,7 @@ it. An `error` that arrives **before** any active task (for example code `bad_ev
 ### 4.1 What the brain is told about this desktop *(finishing)*
 
 - **One place:** `tools/fast-hand/ways.txt`, one line for each habit of this desktop; its `#` lines are for us. The next "it did not work as worded" becomes one line here, one case and
-  one measured run. `ways.told()` gives the text; `{home}` and `{folders}` (the user's own folders, from `user-dirs.dirs`, under their English names) are filled in. The command line sends it with every task,
+  one measured run. `ways.told()` gives the text; `{home}` and `{folders}` (the user's own folders, from `user-dirs.dirs`, under their English names) are filled in; *(audit 2)* each folder stands on a line of its own, in quotes, and one whose name holds anything but letters, digits, blanks, `-`, `_` and `.` is left out: a name on the disk is no instruction. The command line sends it with every task,
   also after a parked question. It holds no risk word (7.3): the brain's own check reads it as part of the task. Rule 5 and the log see the caller's request alone.
 - **Which road, and why.** Both of the two that were open, each for what it does better. *(a)* The brain is told, in text, what is true of every desktop program: a file window takes the whole path, a program is started with
   `open "Name"`, no `wait` is needed. *(b)* The first of these is not true of GNOME's own file window (Save stays grey), so the tool makes it true: 8.6. Text alone, with GNOME's way spelled out, saved 3 of 3 in 24, 48 and 42 s: five lines and one to three
@@ -220,7 +256,10 @@ it. An `error` that arrives **before** any active task (for example code `bad_ev
 
 - **The tool looks at the disk itself; the brain's word is not enough.** It writes "saved" before it has seen the result, and seeing it costs a turn (3 to 5 s) where the disk costs nothing.
 - When a `done` line comes, the files it names after the word `saved` (`saved /full/path`, more of them after `; `), or, when it names none, the file the last save window was filled in with (8.6), must
-  have been written since the run began: a file is there and its time of change is not older than the run's start. The tool waits up to 2 s for it. Each one found is logged as `saved`.
+  have been written since the run began: a file is there and its time of change is not older than the run's start. The tool waits up to 2 s for it. Each one found is logged as `saved`. *(audit 2)* `saved` lines are written only once every path of
+  the claim is on the disk. "Not saved …" claims nothing. A path in quotes is taken as it stands; one without keeps a dot at its end when a file of that very name is there.
+- *(audit 2)* **Saved means saved where it was asked.** Once the hand has filled in a save window, the `done` must name the path that window was last filled in with, or none. Beside it, it may name other paths the hand filled in or files the run wrote (7.2).
+  Any other path is `not_saved`, however new the file there is.
 - When one is missing, the line is refused as `stale_target` after a fresh frame (reason `not_saved`), so the brain looks again and goes on. The second time in a run it ends: outcome `error`, exit 3, code `not_saved`, the message names the file.
 - `end` carries `saved`: the paths found, in order. **What a caller goes by:** `done` with the path in `saved` means the file is on the disk; `done` with an empty `saved` means nothing was seen to be written. In a dry run nothing is looked for.
 
@@ -358,9 +397,21 @@ and `overview` were read (`None`: at `t`). `searching`: whether the overview's s
 
 - one that the compositor does not show on this workspace never counts. The shell's accessibility tree lists the windows it shows, their sizes and which stands above which, but not whose they are: a window is matched to a shown one that
   is as large, or up to 100 pixels larger each way (its shadow; 50 measured);
-- of several that are shown, the highest one is in front; of several that fit the same place the one whose claim came last;
-- a dialog or alert of the program in front is not another window: `front` stays. A menu or a popover never says it is active;
-- when nobody is left, `front` stays as long as its program does not answer and a window of its size stands on top; else it is `""`, nobody.
+- of several that are shown, the highest one is in front; a dialog or alert of the program in front is not another window: `front` stays. A menu or a popover never says it is active;
+- when nobody says so, `front` stays as long as its program does not answer and the very window it was still stands on top; else it is `""`, nobody.
+
+*(audit 2)* **An unclear front is no front.** `front` is `None`, not known, and every acting line is refused as `front` (in the overview only a click), when
+
+- two windows that say they are active fit the same shown window;
+- the shell does not tell its windows and their order;
+- over the window that says so stands another that is not smaller than it in both directions (a menu is smaller), or any other while some program does not answer;
+- the front rests only on a program that does not answer while another window says it is active.
+
+Every reading asks the shell again (0.8 ms); nothing is kept from the reading before but which window was in front, for the third point above. *(audit 2)* **Which one of the compositor's windows it is** (`Look.place`) belongs to the front: each has a name of its own in the shell's tree,
+which stays when windows change their order (measured). So another window of the same size in the same place is another front, whatever its program says.
+*Note, tried for a direct answer (GNOME Shell 50.1):* `org.gnome.Shell.Introspect` (`GetWindows`, `GetRunningApplications`) and `Eval` are refused; no window of the shell's tree carries a state that tells the focused one; `ScreenCast.RecordWindow` without an id takes the
+window with the keyboard, but tells only a stream of pictures and the monitor's size, not which window it is. Mutter offers no other interface that names it.
+*Limit:* a browser that never takes its claim back, as large as the window in front, makes the front unclear as long as both fit it: every line is refused, the run ends with `the screen does not hold still`.
 
 The rules that ask about dialogs (7.2) and the way through a file window (8.6) look at the same one window. *Note, measured on the CEO's desktop:* a browser window of 1440 x 1000 said "active" all the time and the compositor showed none of that size.
 The three refusals `front` of his run `162135` were real changes, by the windows' own titles: the text editor, its window "Pick Files" (which Files draws, another program, after `press ctrl+o`), the editor again, then a new window of Files. These still refuse.
@@ -384,8 +435,8 @@ sends no second picture by itself, so the eye is asked for one (`restart()`; 0.0
 |---|---|
 | `"unknown_frame"` | no look was recorded for `seq` (at least the last 200 frames must be remembered) |
 | `"overview"` | `overview` differs between the two looks |
-| (stop here with `None`) | `overview` is `True` in both **and** `keys` is `True`: in the overview keys only go to its search. *(audit)* Not when `searching` is `False`: a menu or a dialog has taken the keys, and the rows below count |
-| `"front"` | `front` differs, also when one of the two is `None` |
+| (stop here with `None`) | `overview` is `True` in both **and** `keys` is `True`: in the overview keys only go to its search. *(audit)* Not when `searching` is `False`: a menu or a dialog has taken the keys, and the rows below count. *(audit 2)* When `searching` is `None` the answer is `"overview"`: nobody knows where the keys go |
+| `"front"` | `front` or *(audit 2)* `place` differs, also when one of the two is `None`; *(audit 2)* `front` is `None` now |
 | `"size"` | the pictures have different sizes |
 | `"restless"` | more than half of all cells are restless |
 | `"picture"` | the share of changed cells is 1.5 % or more; *(built)* or one patch of changed cells is at least 5 cells wide and 10 high (100 x 200 screen pixels). Changed cells with at most one unchanged cell between them, also slantwise, belong to one patch |
@@ -456,18 +507,29 @@ The rules are tried in the order 2, 3, 1, 4, 5 and the first that applies gives 
 | **5** unnamed target | a click (as in rule 3, but not `release mouse`) whose `named.name` is `None`, in a run whose `request` holds a risk word | `--approve unnamed`, only when `named.written` holds at least one word of two or more letters; with nothing readable at the point (an icon alone) it is asked even with the flag *(finishing 2: letters made of a drawing's lines are no words, below)* |
 
 *(finishing)* **A window that asks whether to destroy.** `dialog`: `asking.Dialog(title, buttons, focused)`, the names of the buttons of the alert or dialog in the front window and of the one that has the focus (`None`: not known); or `None` when there is none
-or the desktop cannot tell. A button **destroys** when its name holds a risk word, or one of the words that say so only on such a button (Turkish `değiştir…`, `üzerine…`, `gözden…`, `kaydetme…`, `at`). As long as a window with such a button stands in front:
+or the desktop cannot tell. A button **destroys** when its name holds a risk word, or one of the words that say so only on such a button (Turkish `üzerine…`, `gözden…`, `kaydetme…`, `at`). As long as a window with such a button stands in front:
 
 - **Rule 2** asks for every `press`, `hold` and `type`, whatever the flags, but for `tab`, `escape`, the arrows and `shift`, and but for a Return or space alone when a button that does not destroy is known to have the focus (Return on `Cancel` cancels).
-- **Rule 3** asks for every click whose `written` holds such a word, or where nothing can be read.
+- **Rule 3** asks for every click whose `written` holds such a word, or where nothing can be read. *(audit 2)* More than that: every click is asked unless the button under the point, read alone (`Named.alone`), is one of the window's own
+  buttons that do not destroy, word for word. A neighbour's word is not enough.
 
-*(finishing 2)* **A save over a file that was there.** Rule 2 asks, whatever the flags, for a step that saves the document in front when that document has a file on the disk which this run did not write. Such a step (`asking.saves`): ctrl+s, with the ctrl
-held too; a left click where `Save` or `Kaydet` is read, but not `Save As`, `Farklı Kaydet`; Return or space on such a button of a window that asks. Which file it is `front.document()` tells (`document.Document(file)`, from the front window's title):
+*(audit 2)* **What cannot be read is asked.** `front.dialog()` gives `asking.NOT_READ` when the reading of the front window failed, was cut short by its time bound (1 s), or no window is known to be in front (outside the overview). Then rule 2 asks, whatever the flags,
+for every key that can press a button: Return, space (a text of nothing but blanks too), a `type` that holds a newline, alt with a letter or digit. A plain text without a newline is not asked, nor a letter without alt.
+
+*(audit 2)* **What has the keyboard.** `front.focused()`: the name of the button or menu entry in the front window that has the keyboard (a menu entry's name is the text of its label), `""` when it has none, `None` when no button or entry has it. Rule 3 asks for Return, space or a
+newline when that name holds a risk word, and when it is `""`, like a click on it.
+
+*(audit 2)* **A yes is for what was seen.** Right before a line that was asked about is carried out, what the question rested on is read again: the window that asks with its buttons and its focus, the button with the keyboard, the names under the points, the file a save would
+write over and its state on the disk. When any of it differs the yes is spent: the line is refused as `stale_target`, reason `question`, and the brain's next line is asked anew. The later presses of one gesture stay one gesture. After a late yes the same holds.
+
+*(finishing 2)* **A save over a file that was there.** Rule 2 asks, whatever the flags, for a step that saves the document in front when that document has a file on the disk which this run did not write. Such a step (`asking.saves`): *(audit 2)* ctrl and s among the keys
+pressed and held, in any order and with any others, unless a shift goes down before the s (`Save As`); a left click where `Save` or `Kaydet` is read, but not `Save As`, `Farklı Kaydet`; Return or space while such a button or menu entry has the keyboard. Which file it is `front.document()` tells (`document.Document(file)`, from the front window's title):
 
 - the text editor names it, `not.txt (~/dxb-bench) - Text Editor`; `(Draft)`: no file yet. Not asked: the save window comes, and what it replaces is asked there;
 - a browser and Files have no document with a file (their ctrl+s opens a save window, or selects). Not asked;
-- any other program, or a title that says nothing: it cannot be told, so it is asked;
-- a file this run wrote through a save window, or was given a yes for, is not asked again. Without `front` nothing is asked.
+- any other program, or a title that says nothing: it cannot be told, so it is asked; *(audit 2)* so is a title whose file is not on the disk;
+- *(audit 2)* a file **this run wrote itself** is not asked again as long as it is the one it wrote. The run wrote it when it was on the disk with another state right after a save of this run than right before (`saved.Written`; the state: device, inode, size, time of change).
+  Such a save is a line that saves the document in front (above), or a key or click while a save window stands in front that the hand had filled in with that path. A path that was only typed gives no right, nor does a yes whose save wrote nothing. Without `front` nothing is asked.
 
 `question_for(..., overwrites=None)`: the file, or what stands for it, and `None` when nothing is saved over.
 
@@ -476,7 +538,7 @@ held too; a left click where `Save` or `Kaydet` is read, but not `Save As`, `Far
 
 *(finishing 2)* **A scribble is no name** (`legible.is_a_name(written)`): on a file's drawing the reader makes letters of the lines. What was read is a name when at least half of its signs stand in words, shortcuts such as `Ctrl+S` left out. A word is a piece between blanks,
 without the signs at its edges, that holds letters, digits and `. - ' / @ : + & _` only, and a part of three letters or more with a vowel and a consonant; capitals in its middle begin parts of three letters or more (`YouTube`, not `NyyeSy`). In another script two letters are enough.
-A reading of nothing but capitalised words of two letters (`OK`, `Aç`) is a name too. Where rule 3 asks because nothing can be read on a window that asks, a scribble is nothing.
+A reading of nothing but capitalised words of two letters (`OK`, `Aç`) is a name too. *(audit 2)* A part that begins with consonants no word of the languages here begins with (`XZQY`, `qzav`) is none. Where rule 3 asks because nothing can be read on a window that asks, a scribble is nothing.
 
 **A debt is waived**, so that rule 1 does not apply, in exactly two cases:
 
@@ -488,7 +550,7 @@ A reading of nothing but capitalised words of two letters (`OK`, `Aç`) is a nam
 A debt with any other reason, with no reason, or for any other verb is asked. `press space` is therefore asked when
 the brain asks.
 
-**What is under a point.** `asking.Named(name, written)`. `name`: the accessible name of the smallest element under the
+**What is under a point.** `asking.Named(name, written)`. *(audit 2)* `alone`: the words on the button under the point alone, or `None`. `read`: `False` when a reading failed: rule 3 then asks. `name`: the accessible name of the smallest element under the
 point that has one, or `None` when accessibility cannot tell. `written`: the words read from the picture around the
 point, or `None`. `written` causes a question by rule 3. It spares one in a single case:
 rule 5 under `--approve unnamed`. Without that flag rule 5 looks at `name` alone. A word here is an unbroken run of letters of any alphabet. The client asks
@@ -506,7 +568,7 @@ with a PIL picture of the screen and a point in its pixels, *(trial)* and `enlar
   `--tessdata-dir`: the system's own English data. The files are looked for at every call. The client never downloads them.
 - The result is the UTF-8 text with every run of white space made one space and the ends trimmed.
 - *(trial)* **Small letters are read enlarged.** `written_at` reads the words around the point twice, as they are and 3 times larger, and the button below too. An enlarged
-  reading stands in the result only when it holds a risk word: it can bring a question by rule 3 and never spare one of rule 5, because enlarged, the lines of an icon
+  reading stands in the result only when it holds a risk word *(audit 2: or a word that destroys on a button, 7.2)*: it can bring a question by rule 3 and never spare one of rule 5, because enlarged, the lines of an icon
   often become words (of 672 points in a Files window 43 more would have counted as readable). On the CEO's screen letters are about 11 pixels high:
   from the plain picture `sil-beni.txt` came out as `sibbeni.txt`, and no question was asked. Measured with the system's English data, in four fonts and six
   sizes from 11 to 18: file names with a risk word 236 of 240 (before: 207), risk words on blue, white and dark ground 720 of 720 (before: 713), the
@@ -516,16 +578,18 @@ with a PIL picture of the screen and a point in its pixels, *(trial)* and `enlar
   when the point lies on a ground that ends within the 300x40 box, also the words on that ground, drawn dark on white. This is the
   `written` the client's namers use. Measured with the system's English data, white words on a blue button, ten risk words in two sizes: read as risk
   words 19 or 20 of 20 in four ordinary fonts; from the plain picture 1 of 9.
-- The reader gives `None`, and never raises, when the program is missing, runs over its time, ends with a code other than 0, breaks in any other way, or read nothing.
+- The reader gives `None` when it read nothing. *(audit 2)* When the program is missing, runs over its time, ends with a code other than 0 or breaks in any other way it raises `names.Unread`: that is not "nothing". `names.named_at(reader, picture, x, y, name)` gives the whole
+  `Named`, with `read=False` when one of its readings failed; a click there is asked under rule 3.
 
 ### 7.2a A deed the caller allowed *(finishing 2)*
 
 The brain remembers its lines and nothing else (its list of confirmed commands), so a file that is gone it takes for one it has not found: after an allowed deletion it went on looking and ended with a `say`, `asked`, exit 3.
 
-- **A deed** is an allowed step that has worked, looked at once the screen stands still after it: under rule 2 the Delete key, when the screen has changed; under rules 1 and 3 a left `click`, when what is read at its place holds no risk word any more (the menu or
+- **A deed** is an allowed step that has worked, as far as the tool can see, looked at once the screen stands still after it: under rule 2 the Delete key, when the screen has changed, *(audit 2)* and a key on a window that asks, when that window is gone; under rules 1 and 3 a left `click`, when what is read at its place holds no risk word any more (the menu or
   the window has closed; a file's row that was only selected, or a button that stays, is still there).
 - When no further line of the same answer comes within 0.5 s after a deed, the brain is planning a new answer. Its task is ended and the rest given to it as a new one (`parked`, `resumed`, as in 7.4). The text has one sentence more, between "Already done …" and "Go on from …":
-  `The caller allowed <line>; <line>, it was carried out, and what it was on has gone. A thing the task wanted gone that is not on the screen now is gone: do not look for it. When the screen asks or reports something about it, go by that.`
+  *(audit 2)* `The caller allowed <line>; <line>. It was done; whether it worked, see the screen: a thing the task wanted gone that is not on it now is gone, do not look for it elsewhere; when it is still there, or the screen asks or reports something about it, go by that.`
+  A deed that wrote a file the disk confirmed is told as `The caller allowed <line>, and <path> was written.` The tool never says that a thing has gone: it has only seen the screen change.
   It costs nothing: that answer would have been made anyway. After a late yes (7.4) the text has the sentence too.
 
 ### 7.3 Risk words
@@ -551,6 +615,8 @@ The brain remembers its lines and nothing else (its list of confirmed commands),
 | `paylas` | |
 | `onayla` *(audit)* | |
 | `kaydetmeden` *(finishing)* | |
+| *(audit 2)* `degistir`; the word `uzerine` followed by a word beginning with `yaz`; `gozden` followed by one beginning with `cikar`; one beginning with `degisiklik` followed by `at` | |
+| *(audit 2)* exactly `kaydetme` | every other word beginning so but `kaydetmeden` |
 | `satinal`; or the word `satin` followed by a word beginning with `al` (`satın al`, `satın alma`) | `satin` followed by anything else |
 | exactly `cop`, `cope`, `copu`, `copun`, `copte`, `copten`, `copler` (çöp, the bin) | every other word beginning with `cop` (`copy`) |
 
@@ -743,7 +809,8 @@ same picture and scale give the same bytes. `eye.PictureEye(path)`: an eye whose
 newest picture; the compositor sends one only when something changes. *(audit)* A look keeps the time its picture arrived, however long ago; `restart()` opens the stream again, and its
 first picture is the screen of that moment. *(finishing 2)* Every picture is **copied** out of the stream's own buffers (`use-bufferpool=false`): letting go of such a buffer while the source throws
 an empty one away locked the whole process up (red and green: `hidden-desktop/freeze-probe`). `front` is the identity (not the title) of the window in front *(finishing 2: 7.1)*, read about 20 times a second. The **clipboard** goes through the
-compositor's own remote-desktop session, not `wl-copy`: `wl-copy` opens a window for a moment, which takes the focus, and in the overview it hangs. *(audit)* Every type the clipboard offers is kept, each read within 1 s. What we offer
+compositor's own remote-desktop session, not `wl-copy`: `wl-copy` opens a window for a moment, which takes the focus, and in the overview it hangs. *(audit)* Every type the clipboard offers is kept, each read within 1 s. *(audit 2)* When one of them cannot be read, the clipboard is left alone and the `type` line fails, `hand_failed: what is on the clipboard could not be read whole`.
+The old content is put back only while the clipboard still holds what the hand put there: what the user copied meanwhile stays, also between two pieces of one text (it is then what comes back at the end). What we offer
 dies with our session (measured: of several types one text type was left), so at the end a small program of its own (`clipboard.py`) takes it over through a session that is never started, and
 ends when somebody copies something else. *(finishing 2)* That program stands ready with what was there from the first pasted text on and takes over when the run hands over or is gone, killed too (`hidden-desktop/checks.py crash`). The **namer**
 asks accessibility only for the shell's own things (top bar, dock, overview), whose place on the screen is known. No unit test reaches any of this;
@@ -754,19 +821,24 @@ it was tried on a hidden desktop of its own and is proved on the real one by the
 `FastHand(front=…)`: what the desktop knows of the front window, or `None`: `dialog() -> asking.Dialog | None`, `file_window() -> filewindow.FileWindow | None`, `edit_name()`. On the real desktop it is read from accessibility by the
 program's own ids for its parts, which are the same in every language.
 
-`FileWindow(saves, name, typing, places, ready)`: GNOME's file window (the one every program gets that asks the desktop for one: the text editor, Chrome). `saves`: it has a name box; `name`: what stands in it; `typing`: `"name"`, `"place"` (its address box) or `None`,
-what has the keyboard; `places`: the names on its path bar; `ready`: its Save or Open button can be pressed.
+`FileWindow(saves, name, typing, places, ready, asks)`: GNOME's file window (the one every program gets that asks the desktop for one: the text editor, Chrome). `saves`: it has a name box; `name`: what stands in it; `typing`: `"name"`, `"place"` (its address box) or `None`,
+what has the keyboard; `places`: the names on its path bar; `ready`: its Save or Open button can be pressed;
+*(audit 2)* `asks`: a window that asks something stands inside it. `front.has_the_keys(field)`: whether that field (`"name"`, `"place"`) has the keyboard at this moment.
 
 When a `type` line's whole text is a path (it begins with `/` or `~/`, no newline or tab) and such a window is in front, the hand does not type it where the cursor is. It goes the way that window wants:
 
-- **Saving**, the path's folder is there: the name into the name box (opened with `edit_name()` when it is closed), ctrl+l, the folder without a `/` at its end, Return. The path is itself a folder: only ctrl+l and what follows.
+- **Saving**, the path's folder is there: *(audit 2: the folder first, the name last)* ctrl+l, the folder without a `/` at its end, Return; then the name into the name box (opened with `edit_name()` when it is closed). The path is itself a folder: only the first half.
+  *Note, measured:* with the name first the keyboard ended nowhere, and the brain's Return opened a folder inside when the window had come from there. Now it stands in the name box, where Return saves.
 - **Opening**, the file or folder is there: ctrl+l, the path, Return, which selects the file and opens nothing.
 - Anything else, for instance a folder that does not exist: typed as it is.
 
-Then the client looks whether the window shows it: the address box closed, the name in the name box, the folder on the path bar, the button ready. If not within 2 s the line is refused, `stale_target`, reason `file_window`. The Save or Open itself stays the brain's own next line,
-usually `press return`, and rules 2 to 5 judge it. The Return inside the way is not asked: the client has just seen that the address box has the keyboard, and it only goes to a folder.
+*(audit 2)* **Each of the hand's own keys goes on only while the field it is for has the keyboard**, asked before every letter and before the folder's Return. When it has not, or a window that asks appears inside, nothing more is typed: refused, reason `file_window`.
+
+Then the client looks whether the window shows it: the address box closed, *(audit 2)* the whole folder on the path bar, every name of it, the name in the name box, which has the keyboard, the button ready. If not within 2 s the line is refused, `stale_target`, reason `file_window`.
+*(audit 2)* The path bar begins with a name of its own for where it starts: the home, the root (the system's name, `Ubuntu`), a mounted disk; behind it stand the folders. What it starts at must fit too. In a window that opens, a folder is reached without anything being ready: nothing is selected there yet. The Save or Open itself stays the brain's own next line,
+usually `press return`, and rules 2 to 5 judge it. The Return inside the way is not asked: the address box has the keyboard, and it only goes to a folder.
 On the way only the front window and the overview are watched, before every key: the window's picture is changed by us. For the brain's later lines on the same frame that **press keys**, the picture after it is the scene they are judged against
-(`SceneGuard.follow(seq, look)`); another window in front refuses them as before, and a click is still judged by the frame it was planned on.
+(`SceneGuard.follow(seq, look)`), *(audit 2)* but only when the window the hand has led is still the front in that look; otherwise nothing is followed. Another window in front refuses them as before, and a click is still judged by the frame it was planned on.
 
 ## 9. The log
 
@@ -871,6 +943,8 @@ and closed (8.5); the guard stays, because nothing inside a process can be trust
   `drag` within 5 s. *Note:* the desktop begins to repeat a key after 0.5 s and then sends 33 a second; a letter is down for 0.02 s, a key of `press` for 0.04 s for each key of its combination, a button of a drag for about 0.6 s, and
   ctrl may wait `look_age_s` for a young picture before its `v`. `scroll` turns the wheel by notches and holds nothing. What a `hold` line put down may stay until `silence_s` + `answer_within_s` (130 s) after
   the brain's last word: a brain that is silent for `silence_s` ends the run by itself (section 4), and the guard comes only when that did not happen.
+- *(audit 2)* **What must be over by when.** Every wait on the operator session has such a time too: opening the desktop 30 s, each step of the hand what it needs (8.3) and 10 s more, closing the desktop 20 s, counted until the process is gone. Every question to the accessibility worker
+  (what is in front, a name, the search, a dialog) has 5 s: then the run ends by itself with the error `accessibility`. Its watch thread that hangs makes the looks old, and the run ends as with a stream that gives no picture (7.1). The guard itself waits 5 s for a killed process and then closes the log.
 - **The end.** A time that has passed on three looks in a row (so that a machine that stood still as a whole is not taken for a frozen run) means: the run is ended, whichever of the two times it is. The guard asks it for its stacks with SIGUSR1: `faulthandler` writes the
   Python stack of every thread to `logs/<the log's name>.stacks` (mode 600) from the signal handler, without the interpreter, and the signal then ends the process: exit status 138 in a shell, -10 for `subprocess`. A process that was
   stopped (SIGSTOP) is woken for it. What is still there after 1 s gets SIGKILL: 137, -9. No other thread is given time to go on. With the process its desktop session closes, and the compositor lets go of every key and button (measured
@@ -1021,7 +1095,7 @@ The flag `unnamed` (`question_for`, `request` of R12, `click 10 10` unless said)
 | R47 | a run with `approve={"unnamed"}`, request of R13, two clicks on `Named(None, "Ad Soyad")` | no question; both clicks carried |
 | R48 | `Reader(home)`, the three files (empty ones do) in `<home>/tessdata/`; `run` returns code 0 and `b"Ad  Soyad\n"` | the command holds `-l tur+deu+eng` and `--tessdata-dir <home>/tessdata`; result `Ad Soyad` |
 | R49 | the same without the folder; with the folder but no `deu.traineddata` | the command holds `-l eng` and no `--tessdata-dir`; result `Ad Soyad`, both times |
-| R50 | `run` raises `FileNotFoundError` (reader missing); raises `subprocess.TimeoutExpired`; returns code 1; returns code 0 and `b" \n"` | `None` each, nothing raised |
+| R50 | `run` raises `FileNotFoundError` (reader missing); raises `subprocess.TimeoutExpired`; returns code 1; returns code 0 and `b" \n"` | *(audit 2)* `Unread` each; `None` |
 | R51 *(built)* | `written_at` with the real reading program, white `Gönder`, `Kaldır`, `Delete` on a blue and on a red button | `risk_word` of the result finds `gonder`, `kaldir`, `delete` |
 
 Runs, stop, commands. "CLI" = `fasthand.py` as a process with `FASTHAND_HOME` in a temporary folder and `FASTHAND_BRAIN_COMMAND` naming a fake brain
@@ -1165,7 +1239,7 @@ record, the stacks. "A real run" is `fasthand.py` as a process with the tests' e
 
 | # | Input | Expected |
 |---|---|---|
-| Y1 | `ways.told` on a file with two habits, `#` lines, `{home}`, `{folders}` and a home whose documents folder is `Belgeler` | the habits alone, filled in, `Documents` with its path |
+| Y1 | `ways.told` on a file with two habits, `#` lines, `{home}`, `{folders}` and a home whose documents folder is `Belgeler` | the habits alone, filled in, `Documents` with its path in quotes |
 | Y2 | the tool's own `ways.txt` | no risk word in it, no braces left, under 1,500 letters |
 | Y3 | a run with `ways`; one without (*holds*); one parked and resumed; a risk word in the ways | request, empty line, ways; the request alone; the resumed text ends with the ways too; no rule 5. The log has the caller's request alone |
 | Y4 | the command line, a dry run | the brain got the request followed by the text of `ways.told()` |
@@ -1175,7 +1249,7 @@ record, the stacks. "A real run" is `fasthand.py` as a process with the tests' e
 | V4 | a save window was filled in and the `done` line names nothing: the file written; not written | exit 0 and named in `saved`; as V3 |
 | V5 | *holds*: a `done` that names no file in a run without a save window; a dry run | exit 0, `saved` empty |
 | D1 | `path_in`: `/a/b.txt`, `~/b.txt`; `b.txt`, `/a` with a newline, `a /b` | a path; none |
-| D2 | the save window in front, `type "<folder>/not.txt"` with the cursor in the name box | the name, ctrl+l, the folder without `/`, Return; `ok:true`; the path itself is never typed |
+| D2 | the save window in front, `type "<folder>/not.txt"` with the cursor in the name box | *(audit 2)* ctrl+l, the folder without `/`, Return, the name; `ok:true`; the path itself is never typed |
 | D3 | the same with the name box closed; the path a folder; a folder that ends in `/` | the box is opened first; only the folder; without the `/` |
 | D4 | the open window, a file that is there | ctrl+l, the path, Return |
 | D5 | a folder that is not there; a name without a folder; no file window; no `front` at all | typed as it is |
@@ -1186,14 +1260,14 @@ record, the stacks. "A real run" is `fasthand.py` as a process with the tests' e
 | D10 | `SceneGuard.follow` | keys are judged against the followed look, points against the planned one |
 | R68 | each new word of 7.3, in upper case too; `Don’t Save`, `Close without Saving`; `replacement`, `save`, `at`, `Kaydet` | found; found; not found |
 | R69 | the dialog "Replace When Saving?" in front, `Cancel` with the focus: Return, space, tab, escape; the focus on `Replace` or not known: Return, space; `alt+r`, `type "r"`, whatever the focus | none; rule 2; rule 2 |
-| R70 | the dialog "Save Changes?": Return on `Save`; clicks whose words are `Discard`, `Save`, nothing | none; rule 3, none, rule 3 |
+| R70 | the dialog "Save Changes?": Return on `Save`; clicks whose words are `Discard`, `Save`, nothing | none; rule 3, *(audit 2)* rule 3 unless the button alone says `Save`, rule 3 |
 | R71 | a dialog without a destroying button; no dialog (*holds*) | as before |
 | R72 | buttons `Değiştir`, `Üzerine Yaz`, `Kaydetme`, `Ersetzen`, `Verwerfen`, `Nicht speichern` | rule 2 for Return with the focus not known |
 | R73 | a run with both flags: `press return` on the dialog with the focus on `Replace`, answered no; answered yes | rule 2; nothing pressed, exit 2; Return pressed |
 | S40 | the picture changes 0.2 s after a `press ctrl+s` and moves for 0.1 s more | the answer comes after it stands still, and the newest frame shows it |
 | S41 | `open`: the new window comes 0.3 s after the overview closed; no new window comes | answered after it; answered after `window_s` |
 | S42 | ten full changes in a second, then two like pictures, or one looked at twice, then `stands_still`; the last two differ (*holds*) | not restless; `restless` |
-| L11 | the front window differs from the planned one, a long title, a program that did not answer | the `scene` line names both, the title cut, the silent program |
+| L11 | the front window *(audit 2: or its `place`)* differs from the planned one, a long title, a program that did not answer | the `scene` line names both, the title cut, the silent program |
 | L10 | `end` of a run that saved; `summary` | has `saved`; as before |
 
 ## Cases after finishing pass 2
@@ -1206,20 +1280,64 @@ nothing in the suite reaches `desktop.py`; its red is `hidden-desktop/freeze-pro
 | F16 | `Sign`: no eye yet; the eye's sign 9.9 s and 10.2 s old while the run lives; the eye closed | nothing; nothing, overdue, the text says it is the eye; nothing |
 | F17 | a real run in a long `wait`, all alive, whose eye came round once and never again (its 10 s made 1.5) | ended as `frozen`, the message says it is the eye |
 | S43 | a program that always says it is active, its window not shown here; it stops answering; nothing shown at all; another window comes to the front | it never counts; no change of the front; `""`; that window |
-| S44 | two windows shown here that both say so; two of one size, the second later | the higher one; the later one |
+| S44 | two windows shown here that both say so; *(audit 2)* two that fit one of them | the higher one; not known |
 | S45 | a menu opens; a dialog of the same program; a dialog of another program | the front stays; stays; is that dialog |
 | S46 | the program in front does not answer, its window on top; another window on top; it answers and is not active | the front stays; `""`; `""` |
-| S47 | the same claims read twice; a new window that says so before it is shown, then is shown; a claim that comes and is never shown, 100 readings | the shell is asked once; the old front, then the new one; asked for about 40 readings at most |
-| S48 | the shell does not answer | the claim that came last |
+| S47 | a new window that says so before it is shown, then is shown | the old front, then the new one |
+| S48 | the shell does not answer | *(audit 2)* not known |
 | R74 | `shown_in`: titles of the text editor with a folder, with brackets in name and folder; `(Draft)`; a browser; Files; other programs and titles | the path; no file yet; no file; no file; `None` |
-| R75 | `saves`: ctrl+s, s with ctrl held, clicks on `Save Ctrl+S`, `Kaydet`, Return with `Save` focused; ctrl+shift+s, `Save As…`, a right click, Return with nothing asking, `type` | true; false |
-| R76 | both flags, `press ctrl+s`: his file in front, answered no; answered yes, then once more; nobody can tell which file | rule 2, nothing pressed, exit 2; asked once, pressed twice; rule 2 |
-| R77 | *holds*: a document without a file, or whose file is gone; the file this run wrote through a save window | not asked |
+| R75 | `saves`: ctrl+s, s with ctrl held, clicks on `Save Ctrl+S`, `Kaydet`, Return with the keyboard on `Save`; ctrl+shift+s, `Save As…`, a right click, Return with the keyboard elsewhere, `type` | true; false |
+| R76 | both flags, `press ctrl+s`: his file in front, answered no; answered yes and written, then once more; nobody can tell which file | rule 2, nothing pressed, exit 2; asked once, pressed twice; rule 2 |
+| R77 | *holds*: a document without a file; the file this run wrote through a save window | not asked |
 | R78 | `is_a_name`: 30 real readings of drawings in Files; names as read, among them E's Turkish buttons, broken ones (`sikbeni.txt`, `W eesim png`), `OK`, `YouTube`, `中文` | no name; names |
 | R79 | both flags, a request with a risk word, a click where `Lh——Uh[aEyESy` is read | rule 5 |
-| R80 | `written_at` with the real reading program and the tool's own data on buttons drawn by the test, 14 and 16 pixels, on white and on blue: Sil, Gönder, Öde, Üzerine Yaz, Kaydetmeden Kapat, İptal, Kaydet | the words with their Turkish letters; a name; a risk word in the first three and in Kaydetmeden Kapat |
+| R80 | `written_at` with the real reading program and the tool's own data on buttons drawn by the test, 14 and 16 pixels, on white and on blue: Sil, Gönder, Öde, Üzerine Yaz, Kaydetmeden Kapat, İptal, Kaydet | the words with their Turkish letters; a name; a risk word in the first four and in Kaydetmeden Kapat |
 | V6 | `Move to Trash` clicked, allowed, the menu gone, the brain's next answer 1 s later; `press delete`, allowed, the screen changed; it did not change (*holds*) | a new task whose text names the allowed line, `done`, exit 0; the same; no new task |
 | V7 | *holds*: a `done` in the same answer; what was clicked is still there | taken, one task only; no new task |
+
+## Cases after the second audit
+
+*(audit 2)* In the files `tools/fast-hand/tests/test_audit2_*.py`, red on the code of commit `5cf9bf63a` but those marked *holds*; `fixes6-red.log` has the run. The finding each one answers stands in brackets.
+
+| # | Input | Expected |
+|---|---|---|
+| Q1 [A1] | `question_for`, both flags, `NOT_READ`: Return, space, `ctrl+return`, alt+r, r with alt held, a text with a newline, a blank; a plain text, a letter, tab, escape, ctrl+a | rule 2; none |
+| Q2 [A1] | the keyboard on `Move to Trash`, on an entry without a name, on `Open`: Return, space | rule 3; 3; none |
+| Q3 [A1] | a run with both flags, the front window not read: `press return`, answered no | rule 2; nothing pressed, exit 2 |
+| Q4 [A2] | a yes for Return on `Replace`; before it is pressed the focus is on `Discard`; nothing changed (*holds*); the same after a late yes | not pressed, reason `question`, the next line asked anew; pressed; not pressed |
+| Q5 [A2] | a yes for ctrl+s over his file, which somebody changes while the question stands | nothing pressed, his file as it is |
+| Q6 [A2] | a yes for a click on `Send`, the words under it are `Delete` when it comes | no click |
+| Q7 [A2] | `risk_word`: Üzerine Yaz, Değiştir, Gözden Çıkar, Kaydetme, Değişiklikleri At; `üzerine`, `at`, `kaydet` | found; not |
+| Q8 [A2] | a window with `Replace` and `Cancel`: clicks whose `written` says `OK`, `Cancel`, and whose button alone says nothing, `Cancel`, `Replace` | rule 3 but for the button that alone says `Cancel` |
+| W1 [A3] | `saves`: ctrl+s+shift, rightctrl+s, s+ctrl, s with rightctrl held, ctrl+alt+s; ctrl+shift+s, s with shift and ctrl held (*holds*) | true; false |
+| W2 [A3] | `saves`: Return, space while `Save Ctrl+S`, `Kaydet` has the keyboard; `Save As…` | true; false |
+| W3 [A3] | a path only typed into a save window, then ctrl+s in the document of that path, which is his | asked |
+| W4 [A3] | the run wrote the file through a save window, ctrl+s; somebody else changes it, ctrl+s; a link of that name now leads to another file | not asked; asked; asked |
+| W5 [A3] | a yes for ctrl+s: the file is written, ctrl+s again; nothing is written, ctrl+s again | asked once; asked twice |
+| W6 [A3] | the title gives a file that is not on the disk | asked |
+| S50 [A5] | `Front`: two claims that fit one shown window; the order of two shown windows changes, the claims do not; the shell does not answer | not known; the higher one each time; not known |
+| S51 [A5] | the program in front does not answer: its own window on top, nobody else claims; another claim stands; another window of its size on top | the front; not known; nobody |
+| S52 [A5] | a window as large, or any while a program is silent, stands over the only claim; a menu stands there (*holds*) | not known; the front |
+| S53 [A5] | a run whose look says `front=None` both times; another `place` with the same `front` | refused, `front`; refused |
+| S54 [A6] | keys in the overview, `searching` `None` | refused, `overview` |
+| D11 [A4] | the folder's way: the keyboard leaves the address box while the folder is typed; before its Return | nothing more typed, no Return, `file_window` |
+| D12 [A4] | a window that asks appears inside on the way | nothing more typed, `file_window` |
+| D13 [A4] | the window shows `wrong/reports` for `right/reports`; the folder's names but from another start | `file_window`; `file_window` |
+| D14 [A4] | saving; the name box closed after the folder's Return | the folder, Return, the name; the box is opened first |
+| D15 [A6] | another window comes to the front after the last key of the way and before the screen stands still; then `press return` on the same frame | refused, `front`: nothing followed |
+| D16 [B4] | the open window, a path that is a folder | `ok:true` as soon as the window shows it |
+| G1 [A7] | a run whose desktop does not open; whose pointer's move never comes back; whose accessibility never answers; whose closing never ends (*holds*) | ended as `frozen`, the message says what; the same; `error`, exit 3, code `accessibility`; the process is gone |
+| G2 [A7] | `Asker`: an answer in time (*holds*); none | it; `Hangs` after the time |
+| K1 [A8] | the clipboard cannot be read whole, a text that is pasted | `hand_failed`, the clipboard not touched, no ctrl+v |
+| K2 [A8] | the user copies something while the text is pasted; between two pieces | not put back; the user's copy is what is put back at the end |
+| Y5 [B2] | `user-dirs.dirs` names a folder with a sentence, quotes or a colon in its name, and an ordinary one | the first left out; the second quoted on its own line |
+| R81 [B3] | the reading program fails for one of the readings, or all; reads nothing (*holds*) | `read=False` and rule 3, both flags; as before |
+| R82 [B3] | only the enlarged reading says `Üzerine Yaz` | it stands in `written` |
+| R83 [B3] | `is_a_name`: `XZQY`, `qzav`; the names of R78 (*holds*) | no; yes |
+| V8 [B1] | the hand filled in `right/not.txt`: `done "saved wrong/not.txt"`, which was written too; `done "saved right/not.txt"` | `not_saved`; exit 0 |
+| V9 [B1] | `paths_in`: `Not saved /a`, `not saved: /a`; a file whose name ends in a dot, in quotes and without | none; with its dot |
+| V10 [B1] | `done "saved A; B"`, only A written | no `saved` line at all |
+| V11 [B5] | Return on `Replace` under rule 2, allowed, the window gone, the file written; not known what was written; a click on `Move to Trash`, the menu gone | a new task that says the file was written; that says to see the screen; the same, and nowhere that a thing has gone |
 
 ## What was measured on this machine for this contract (2026-12-24, read only, nothing touched)
 
