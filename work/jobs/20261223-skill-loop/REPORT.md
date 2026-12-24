@@ -111,3 +111,16 @@ Older than this work, left as found (C): `copyOver` reopens by path after it cla
 What no test sees and stays so: a real power cut. The master's traces show that the syncs are called and in which order, not what a disk keeps.
 
 **State.** `install` is ready for its first real use and has not been run on a real skill. The first loop's offer waits for his yes ([its report](../20261224-skill-loop-dxb-watch-links/REPORT.md)); under the contract that yes is a new ledger entry whose `installs` names the offer.
+
+## The second loop, on the research skill: round 1, 2026-12-24
+
+The second real use, on `dxb-research` ([its report](../20261224-skill-loop-dxb-research/REPORT.md)): ten runs by Fable 5.2 at high, four judges of Opus 5.6 at medium, 49.33 dollars at list price of a cap of 120. **Lost, by quality.** The corrected copy (a table of what the two scripts take and give, the researchers started after the sweep, two new scripts for subtitles and for saved pages) is cheaper on both jobs (cold dollars −13.8 % and −9.9 %); its score stood on the seen job (7.36 against 7.36) and fell on the unseen one by 0.46, where the rule allows 0.25. No offer; the live skill is unchanged; the loop is open.
+
+What the skill itself showed in its second use:
+
+- The rule held where a reading by feel would not have: cheaper and equal on the job the copy was corrected on, and still not offered.
+- Two new runs of the unseen job reached the live skill; the verdict warns of it. While the loop is open the tool keeps those runs closed (`E_UNSEEN`), so what they reached is not known before `close`.
+- A run of a loop is a helper: the holding's cost gate refuses what the skill tells the leading session to run in its own background (here the sweep), on both sides alike. A skill whose first step is such a command is measured with that step refused.
+- Said to him before the loop: about a tenth of the week's quota. Measured: the first three runs (15.57 dollars) moved the week by about one point, so the whole loop is three to four points.
+
+**State.** A second round is his to say (about 25 dollars; the skill was opened 9 times in 30 days); the lead's recommendation is to close. The first loop's offer `fe73081daa833c5f` still waits for his yes.
