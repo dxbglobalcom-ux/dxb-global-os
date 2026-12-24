@@ -439,6 +439,8 @@ Writes `rounds/<n>/marks.json`: `{ "pass": true, "missing": [ { "id", "old": 2, 
 
 ### 5.10 `install --loop <dir> --ledger-id <id>`
 
+**Replaced, 2026-12-24, by [CONTRACT-INSTALL.md](CONTRACT-INSTALL.md)**, a critical piece with a contract of its own; its cases replace I1 to I10 of §8. What stands below is the rule as it was built first and is no longer the rule; the tool follows it until that piece lands, and until then `install` is not run on a real skill.
+
 Refusals, in this order: `E_NO_ROUND`; `E_NO_OFFER` (the current round has no verdict, or one that is not an offer; names the outcome or `none`); `E_SIDE_CHANGED` (the copy is not the one that was measured); `E_MARKS`; `E_LIVE_CHANGED` (the live folder differs from the old side's `files`; names each file changed, added or removed); `E_LEDGER` (the ledger cannot be read or is not a JSON object, or `<id>` is not one of its own keys, or begins with `_`, or its value is not an object; or the entry is not this install's: no string value in it, at any depth, contains the skill's name (the id itself is not a value), or its `date` is missing, is not of the form `YYYY-MM-DD`, or is earlier than the local date of `at` in the round's `verdict.json`; names the id, and for the last two the skill's name or the date asked for).
 
 Then every file of the copy that differs from the live one in content or executable bit is written over it with its bit. Nothing is deleted. The loop is closed with `why: "installed"` and the ledger id. Stdout: `WROTE <absolute path>` for each file written, `LEFT <absolute path>` for each live file the copy lacks, then `INSTALLED`. It never commits and never runs the mirror script.
