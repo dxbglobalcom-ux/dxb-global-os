@@ -97,6 +97,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #speed{display:flex;gap:3px;align-items:center;padding:4px;border-radius:20px;background:#ffffff90;box-shadow:inset 0 1px 4px #1b3a7a33}
 #speed button{min-width:42px;height:30px;border-radius:15px;font-weight:700;font-size:14px;color:var(--soft)}#speed button:hover{background:#fff}
 #speed button[aria-pressed=true]{color:#fff;background:linear-gradient(160deg,#17cdbb,#0a8f9b);box-shadow:0 7px 11px -7px #0a8f9b,inset 0 1px 0 #ffffff90}
+.col{position:relative;padding:0 11px 11px 0}.col header{margin-right:-11px}
+.col.w{flex:0 0 var(--w);min-width:0}.col.t{align-self:flex-start;height:var(--t);max-height:100%}
+.edge{position:absolute;touch-action:none;z-index:3}.edge:after{content:"";position:absolute;border-radius:4px;background:#7f9cc8;opacity:.45;transition:.15s}
+.edge:hover:after,.edge.held:after,.edge:focus-visible:after{opacity:1;background:var(--gold)}
+.edge.e{right:0;top:70px;bottom:24px;width:13px;cursor:ew-resize}.edge.e:after{right:4px;top:calc(50% - 24px);width:4px;height:48px}
+.edge.s{left:20px;right:26px;bottom:0;height:13px;cursor:ns-resize}.edge.s:after{bottom:4px;left:calc(50% - 24px);height:4px;width:48px}
+.edge.se{right:0;bottom:0;width:26px;height:26px;cursor:nwse-resize}.edge.se:after{right:7px;bottom:7px;width:11px;height:11px;background:none!important;border:solid #7f9cc8;border-width:0 3.5px 3.5px 0;border-radius:0 0 7px 0}.edge.se:hover:after,.edge.se.held:after,.edge.se:focus-visible:after{border-color:var(--gold)}
+body.sizing,body.sizing *{user-select:none!important}
 </style></head><body>
 <div class="sky"><i></i><i></i><i></i></div>
 <section id="top" class="glass">
@@ -140,7 +148,7 @@ function draw(){
   const keep={};document.querySelectorAll('.col').forEach(c=>keep[c.dataset.n]=c);
   $('#cols').replaceChildren(...open.map(n=>fill(keep[n]||column(n))));mark()}
 function column(n){const c=el('section','col glass'+(n===SAID||n===NOTES?' said':''));c.dataset.n=n;const h=el('header'),x=el('button','x','×');x.title='Bu listeyi kapat';x.setAttribute('aria-label',n+' listesini kapat');
-  x.onclick=()=>{open=open.filter(o=>o!==n);draw()};const g=el('span','grip','⠿');h.title='Tutup sürükleyin';h.tabIndex=0;h.setAttribute('aria-label',bare(n)+' kartı: sürükleyin ya da sağ-sol ok tuşuyla taşıyın');h.onpointerdown=e=>drag(e,c);h.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&e.target===h){e.preventDefault();shift(c,d);order();h.focus()}};h.append(g,el('span','em',icon(n)),el('b','',bare(n)),el('span','n'),x);c.append(h,el('div','list'));return c}
+  x.onclick=()=>{open=open.filter(o=>o!==n);draw()};const g=el('span','grip','⠿');h.title='Tutup sürükleyin';h.tabIndex=0;h.setAttribute('aria-label',bare(n)+' kartı: sürükleyin ya da sağ-sol ok tuşuyla taşıyın');h.onpointerdown=e=>drag(e,c);h.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&e.target===h){e.preventDefault();shift(c,d);order();h.focus()}};h.append(g,el('span','em',icon(n)),el('b','',bare(n)),el('span','n'),x);c.append(h,el('div','list'),...['e','s','se'].map(k=>edge(c,k)));size(c);return c}
 function fill(c){const n=c.dataset.n,l=c.querySelector('.list'),top=l.scrollTop,it=items(n);c.querySelector('.n').textContent=it.length;l.replaceChildren();let sub=null;
   if(!it.length)l.append(el('div','empty',n===HEART?'Beğendiğiniz sesin yanındaki kalbe basın, burada toplansın.':n===NOTES?'Bir sesin yanındaki 📝 işaretine basıp yazın. Hepsi burada toplanır.':'Bu klasörde ses yok.'));
   let vv=null;for(const i of it){const me=said[i.id];if(n===SAID&&me.v!==vv){vv=me.v;sub=null;l.append(el('div','sub v',V[vv][0]+' '+V[vv][1]+' · '+it.filter(x=>said[x.id].v===vv).length))}
@@ -192,6 +200,17 @@ function drag(e,c){if(e.button||e.target.closest('button'))return;const box=$('#
   addEventListener('pointermove',move);addEventListener('pointerup',end);addEventListener('pointercancel',end)}
 const RATES=[1,1.1,1.2,1.3,1.5];let rate=1;
 function speed(v){rate=v;au.defaultPlaybackRate=au.playbackRate=v;$('#speed').replaceChildren(...RATES.map(x=>{const b=el('button','',String(x).replace('.',',')+'×');b.setAttribute('aria-pressed',x===v);b.title=x===1?'Kaydın kendi hızı':'Sesi inceltmeden hızlandırır';b.onclick=()=>speed(x);return b}))}
+const sizes=store.get('sizes',{});
+function size(c){const z=sizes[c.dataset.n]||{};c.classList.toggle('w',!!z.w);c.classList.toggle('t',!!z.t);c.style.setProperty('--w',z.w+'px');c.style.setProperty('--t',z.t+'px')}
+function setSize(c,w,t){const z=sizes[c.dataset.n]={...sizes[c.dataset.n]};if(w)z.w=Math.round(Math.max(240,Math.min(1600,w)));if(t){const max=$('#cols').clientHeight-6;z.t=Math.max(170,Math.round(t));if(z.t>=max-4)delete z.t}size(c)}
+function edge(c,k){const g=el('div','edge '+k),keep=()=>store.set('sizes',sizes);g.title='Tutup çekin: '+{e:'en',s:'boy',se:'en ve boy'}[k]+'. Çift tıklayınca eski hâline döner';
+  if(k==='se'){g.tabIndex=0;g.setAttribute('role','button');g.setAttribute('aria-label',bare(c.dataset.n)+' kartının boyutu: ok tuşlarıyla değiştirin');
+    g.onkeydown=e=>{const d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];if(d){e.preventDefault();e.stopPropagation();setSize(c,d[0]&&c.offsetWidth+d[0],d[1]&&c.offsetHeight+d[1]);keep()}}}
+  g.ondblclick=()=>{const z=sizes[c.dataset.n]||{};if(k!=='s')delete z.w;if(k!=='e')delete z.t;size(c);keep()};
+  g.onpointerdown=e=>{if(e.button)return;e.preventDefault();g.setPointerCapture(e.pointerId);const x=e.clientX,y=e.clientY,w=c.offsetWidth,t=c.offsetHeight;g.classList.add('held');document.body.classList.add('sizing');
+    g.onpointermove=m=>{const dx=m.clientX-x,dy=m.clientY-y;if(dx||dy)setSize(c,k!=='s'&&dx&&w+dx,k!=='e'&&dy&&t+dy)};
+    g.onpointerup=g.onpointercancel=()=>{g.onpointermove=g.onpointerup=g.onpointercancel=null;g.classList.remove('held');document.body.classList.remove('sizing');keep()}};
+  return g}
 function mark(){document.querySelectorAll('.col').forEach(c=>{const on=c.dataset.n===curCol;c.classList.toggle('on',on);
   c.querySelectorAll('.row').forEach(r=>{r.classList.toggle('cur',on&&r.dataset.id===cur);r.classList.toggle('heard',heard.has(r.dataset.id))})});
   $('#play path').setAttribute('d',au.paused?'M6 3l15 9-15 9z':'M5 3h5v18H5zM14 3h5v18h-5z');
