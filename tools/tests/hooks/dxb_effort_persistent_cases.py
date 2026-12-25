@@ -1,5 +1,7 @@
 """Managed and ordinary Astra prompts against an isolated app server fixture."""
 import json
+import os
+import time
 from tempfile import TemporaryDirectory
 from pathlib import Path
 from unittest.mock import Mock, patch
@@ -9,6 +11,9 @@ import dxb_session as session
 
 THREAD = "12345678-1234-1234-1234-123456789abc"
 TURN = "abcdefab-1234-1234-1234-123456789abc"
+OTHER = "99999999-1234-1234-1234-123456789abc"
+NEXT = "88888888-1234-1234-1234-123456789abc"
+CHOOSER = "dxb_task_effort.py"
 
 
 class PersistentCases:
@@ -40,7 +45,8 @@ class PersistentCases:
         registry = Mock(root=Path.cwd())
         registry.snapshot.return_value = jobs or {}
         registry.related.return_value = ""
-        event = dict(session_id=extra.pop("session_id", THREAD), turn_id=TURN, cwd=str(Path.cwd()), model="gpt-6.3-astra",
+        event = dict(session_id=extra.pop("session_id", THREAD), turn_id=extra.pop("turn_id", TURN),
+                     cwd=str(Path.cwd()), model="gpt-6.3-astra",
                      hook_event_name="UserPromptSubmit", prompt=text, **extra)
         with patch("dxb_session.project_references", return_value=""), patch("dxb_session.suggestions", return_value=""):
             return session.handle("astra", event, registry)
@@ -49,103 +55,182 @@ class PersistentCases:
         sent = [json.loads(c.args[0]) for c in self.ws.send.call_args_list]
         return [m["params"]["effort"] for m in sent if m["method"] == "turn/settings/update"]
 
-    def assert_effort(self, text, expected, **kwargs):
+    @property
+    def topic(self):
+        return session.RUNTIME / f"{THREAD}.effort-topic"
+
+    def request_choice(self, text="Review the code.", *, sid=THREAD, turn=TURN, jobs=None):
         self.replies()
-        self.prompt(text, **kwargs)
-        self.assertEqual(self.updates(), [expected], text)
+        hint, _ = self.prompt(text, jobs, session_id=sid, turn_id=turn)
+        sent = [json.loads(c.args[0]) for c in self.ws.send.call_args_list]
+        self.assertEqual(["initialize", "initialized", "thread/read", "thread/turns/list"],
+                         [m["method"] for m in sent])
+        self.assertEqual({"threadId": sid, "includeTurns": False}, sent[2]["params"])
+        self.assertEqual({"threadId": sid, "limit": 1, "sortDirection": "desc", "itemsView": "notLoaded"},
+                         sent[3]["params"])
+        self.assertIn(CHOOSER, hint)
+        self.assertIn(turn, hint)
+        self.assertNotIn(text, hint)
+        self.assertNotIn("Requested", hint)
+        return hint
 
-    def test_short_follow_ups_keep_the_active_task_level(self):
-        for follow_up in ("What next?", "Go ahead with that, thanks.", "It still doesn't work.",
-                          "You dropped to medium again."):
-            with self.subTest(follow_up=follow_up):
-                self.assert_effort("Review the code.", "high")
-                self.assert_effort(follow_up, "high")
+    def choose(self, level="high", *, sid=THREAD, turn=TURN, **response):
+        import dxb_task_effort
+        self.replies(**response)
+        return dxb_task_effort.choose_for_turn(sid, turn, level, runtime=session.RUNTIME, cwd=Path.cwd())
 
-    def test_explicit_high_task_allows_follow_up_in_this_thread(self):
-        self.assert_effort("Use high effort to review the code.", "high")
-        other = "99999999-1234-1234-1234-123456789abc"
-        with patch.dict(self.thread, id=other):
-            self.assert_effort("What next?", "medium", session_id=other)
-        self.assert_effort("What next?", "high")
+    def test_decision_is_left_to_the_lead_even_with_keyword_matches(self):
+        for text in ("Merhaba!", "You dropped to medium again.", "Sen yönet.", "Review the code.",
+                     "Bu iş bize para kazandırır mı?", "Use high effort for the worker.",
+                     "Olağanüstü zor ve kritik bir mimariyi tasarla.", "Thanks."):
+            with self.subTest(text=text):
+                self.request_choice(text)
+        hint = self.request_choice("What next?", jobs={"job": dict(phase="active", lane="fable-limit")})
+        self.assertRegex(hint.lower(), r"conversation|context|dialogue|exchange")
+        self.assertRegex(hint.lower(), r"before|first")
+        self.assertFalse(self.topic.exists())
 
-    def test_short_follow_ups_do_not_reopen_a_closed_topic(self):
-        for reset, level in (("Thanks.", "low"), ("What's the price of this product?", "medium"),
-                             ("Use medium effort.", "medium")):
-            with self.subTest(reset=reset):
-                self.assert_effort("Review the code.", "high")
-                self.assert_effort(reset, level)
-                self.assert_effort("What next?", "medium")
+    def test_lead_can_choose_each_level_for_identical_words(self):
+        for level in ("low", "medium", "high", "xhigh"):
+            with self.subTest(level=level):
+                self.request_choice("Please proceed.")
+                self.assertIs(self.choose(level), True)
+                self.assertEqual([level], self.updates())
+                self.assertEqual(level, self.topic.read_text().strip())
 
-    def test_go_ahead_after_a_decision_is_distinct_from_a_signoff(self):
-        self.assert_effort("OK", "low")
-        self.assert_effort("Evaluate the deployment options.", "high")
-        for reply in ("OK", "Please proceed.", "Is that a problem?", "Still unresolved.",
-                      "Yes, please.", "Sure.", "Why?", "It's still broken."):
-            self.assert_effort(reply, "high")
-        self.assert_effort("OK thanks", "low")
-        self.assert_effort("What next?", "medium")
-        self.assert_effort("High", "high")
-        self.assert_effort("What next?", "medium")
+    def test_prior_choice_is_advisory_for_a_new_subject(self):
+        self.request_choice("Private project A: please review the risks.")
+        self.assertIs(self.choose("xhigh"), True)
+        self.turn["id"] = NEXT
+        hint = self.request_choice("How do you spell Friday?", turn=NEXT)
+        self.assertNotIn("Private project A", hint)
+        self.assertRegex(hint.lower(), r"(previous|prior|last|recent)[^\n]{0,80}xhigh")
+        self.assertIs(self.choose("low", turn=NEXT), True)
+        self.assertEqual(["low"], self.updates())
+        self.assertEqual("low", self.topic.read_text().strip())
+        for path in session.RUNTIME.iterdir():
+            if path.is_file():
+                self.assertNotIn(b"Private project A", path.read_bytes())
+                self.assertNotIn(b"spell Friday", path.read_bytes())
 
-    def test_effort_correction_recovers_even_after_topic_was_lost(self):
-        self.assert_effort("Review the code.", "high")
-        self.assert_effort("Read this.", "medium")
-        self.assert_effort("You dropped to medium again.", "high")
-        self.assert_effort("What next?", "high")
-        self.assert_effort("The reply was medium. Would the work run at high?", "high")
-        self.assert_effort("Why is this still on medium?", "high")
-        self.assert_effort("What is high?", "medium")
-        self.assert_effort("Use medium effort.", "medium")
-        self.assert_effort("What next?", "medium")
-        self.thread["reasoningEffort"] = "persistent"
-        self.replies()
-        self.prompt("You dropped to medium again.")
-        self.assertEqual(self.updates(), [])
+    def test_topic_hint_is_local_and_expires_after_half_an_hour(self):
+        self.request_choice()
+        self.assertIs(self.choose("xhigh"), True)
+        self.turn["id"] = NEXT
+        previous = r"(previous|prior|last|recent)[^\n]{0,80}xhigh"
+        with patch.dict(self.thread, id=OTHER):
+            self.assertNotRegex(self.request_choice(sid=OTHER, turn=NEXT).lower(), previous)
+        for seconds, fresh in ((1798, True), (1800, False), (-60, False)):
+            with self.subTest(age=seconds):
+                self.topic.write_text("xhigh")
+                stamp = time.time() - seconds
+                os.utime(self.topic, (stamp, stamp))
+                hint = self.request_choice(turn=NEXT).lower()
+                (self.assertRegex if fresh else self.assertNotRegex)(hint, previous)
 
-    def test_level_alone_does_not_seed_a_topic_in_cover_lane(self):
-        self.assert_effort("High", "high", jobs={"job": dict(phase="active", lane="fable-limit")})
-        self.assert_effort("What next?", "medium")
+    def test_runtime_directory_can_be_created_on_first_request(self):
+        with patch.object(session, "RUNTIME", session.RUNTIME / "missing"):
+            self.request_choice()
+            self.assertIs(self.choose("medium"), True)
+            self.assertEqual(["medium"], self.updates())
 
-    def test_context_is_local_and_resets(self):
-        ask = self.assert_effort
-        ask("Bu iş bize para kazandırır mı?", "high")
-        ask("WARM_PING (1/5)", "low")
-        ask("Peki Amerika’da?", "high")
-        ask("Almanya’da?", "high")
-        ask("Peki ya Almanya?", "high")
-        ask("Ya ikisini aynı anda yapsak?", "high")
-        ask("Tamam, teşekkür ederim.", "low")
-        ask("Peki Amerika’da?", "medium")
-        ask("Bu sistemi geliştirelim mi?", "high")
-        ask("Bu ürünün fiyatı nedir?", "medium")
-        ask("Peki Amerika’da?", "medium")
-        ask("Bu işe girmeye değer mi?", "high")
-        ask("Medium'da çalış.", "medium")
-        ask("Peki Amerika’da?", "medium")
+    def test_matching_live_turn_alone_cannot_authorize_a_choice(self):
+        self.assertIs(self.choose(), False)
+        self.assertEqual([], self.updates())
+        self.request_choice()
+        for target, key, value, args in ((self.thread, "id", OTHER, {"sid": OTHER}),
+                                         (self.turn, "id", NEXT, {"turn": NEXT})):
+            with self.subTest(key=key, value=value), patch.dict(target, {key: value}):
+                self.assertIs(self.choose(**args), False)
+                self.assertEqual([], self.updates())
+        self.assertFalse(self.topic.exists())
 
-    def test_context_retains_no_text_and_expires(self):
-        self.replies()
-        self.prompt("Bu işten zarar eder miyiz?")
-        marker = session.RUNTIME / f"{THREAD}.effort-topic"
-        self.assertEqual(marker.read_bytes(), b"")
-        session.os.utime(marker, (1, 1))
-        self.replies()
-        self.prompt("Almanya’da?")
-        self.assertEqual(self.updates(), ["medium"])
+    def test_rejected_hook_does_not_enable_a_later_choice(self):
+        for changes in (dict(agentRole="worker"), dict(reasoningEffort="persistent")):
+            with self.subTest(changes=changes):
+                with patch.dict(self.thread, changes):
+                    self.replies()
+                    hint, _ = self.prompt("Please proceed.")
+                    self.assertNotIn(CHOOSER, hint)
+                    self.assertEqual([], self.updates())
+                self.assertIs(self.choose(), False)
+                self.assertEqual([], self.updates())
 
-    def test_new_thread_and_missing_runtime(self):
-        self.replies()
-        self.prompt("Bu iş bize para kazandırır mı?")
-        other = "99999999-1234-1234-1234-123456789abc"
-        self.thread["id"] = other
-        self.replies()
-        self.prompt("Peki Amerika’da?", session_id=other)
-        self.assertEqual(self.updates(), ["medium"])
-        self.runtime.cleanup()
-        with patch.object(session, "RUNTIME", Path(self.runtime.name) / "missing"):
+    def test_unavailable_runtime_cannot_grant_a_choice(self):
+        unavailable = session.RUNTIME / "file"
+        unavailable.touch()
+        with patch.object(session, "RUNTIME", unavailable):
             self.replies()
-            self.prompt("Gelir modelini tasarlayalım.", session_id=other)
-            self.assertEqual(self.updates(), ["high"])
+            hint, _ = self.prompt("Please proceed.")
+            self.assertNotIn(CHOOSER, hint)
+            self.assertEqual([], self.updates())
+            self.assertIs(self.choose(), False)
+            self.assertEqual([], self.updates())
+
+    def test_choice_rechecks_identity_and_active_turn(self):
+        for target, changes in ((self.thread, dict(cwd="/tmp", model="other", status={"type": "idle"},
+                                                  reasoningEffort=None, parentThreadId=TURN, agentRole="worker")),
+                                (self.turn, dict(id=NEXT, status="completed"))):
+            for key, value in changes.items():
+                with self.subTest(key=key):
+                    self.request_choice()
+                    with patch.dict(target, {key: value}):
+                        self.assertIs(self.choose(), False)
+                        self.assertEqual([], self.updates())
+                    self.assertFalse(self.topic.exists())
+
+    def test_persistent_selected_between_hook_and_choice(self):
+        self.request_choice()
+        self.thread["reasoningEffort"] = "Persistent"
+        self.assertIsNone(self.choose())
+        self.assertEqual([], self.updates())
+        self.assertFalse(self.topic.exists())
+
+    def test_invalid_lead_choices_do_not_override_the_turn(self):
+        for level in ("max", "persistent", "ultra", "auto", ""):
+            with self.subTest(level=level):
+                self.request_choice()
+                self.assertIs(self.choose(level), False)
+                self.assertEqual([], self.updates())
+                self.assertFalse(self.topic.exists())
+
+    def test_unconfirmed_choice_is_not_remembered(self):
+        self.request_choice()
+        self.assertIs(self.choose(update='{"id":4,"error":{}}'), False)
+        self.assertEqual(["high"], self.updates())
+        self.assertFalse(self.topic.exists())
+
+    def test_fixed_paths_do_not_invite_a_lead_override(self):
+        for text, levels in (("Use low effort.", ["low"]), ("Use max effort.", ["max"]),
+                             ("WARM_PING (1/5)", ["low"])):
+            with self.subTest(text=text):
+                self.replies()
+                hint, _ = self.prompt(text)
+                self.assertNotIn(CHOOSER, hint)
+                self.assertEqual(levels, self.updates())
+                self.assertIs(self.choose(), False)
+                self.assertEqual([], self.updates())
+
+    def test_same_turn_steering_cancels_an_earlier_invitation(self):
+        for text, turn in (("Use low effort.", TURN), ("WARM_PING (1/5)", NEXT)):
+            with self.subTest(text=text):
+                self.turn["id"] = turn
+                self.request_choice(turn=turn)
+                self.replies()
+                hint, _ = self.prompt(text, turn_id=turn)
+                self.assertNotIn(CHOOSER, hint)
+                self.assertEqual(["low"], self.updates())
+                self.assertIs(self.choose("high", turn=turn), False)
+                self.assertEqual([], self.updates())
+                self.replies()
+                self.assertNotIn(CHOOSER, self.prompt("Continue.", turn_id=turn)[0])
+
+    def test_direct_command_clears_previous_hint(self):
+        self.request_choice()
+        self.assertIs(self.choose("xhigh"), True)
+        self.replies()
+        self.prompt("Use medium effort.")
+        self.assertFalse(self.topic.exists())
 
     def test_persistent_before_and_after_handover(self):
         self.thread["reasoningEffort"] = "persistent"
@@ -157,6 +242,7 @@ class PersistentCases:
                     hint, _ = self.prompt(text, jobs)
                     self.assertEqual([], self.updates())
                     self.assertIn("persistent", hint)
+                    self.assertNotIn(CHOOSER, hint)
                     self.assertNotIn("Requested", hint)
                     if phase == "offered" and not text.startswith("WARM"):
                         self.assertIn(session.FROZEN, hint)
@@ -237,13 +323,16 @@ class PersistentCases:
         for selected in ("low", "medium", "high", "xhigh", "max", "ultra"):
             with self.subTest(selected=selected):
                 self.thread["reasoningEffort"] = selected
-                self.replies()
-                self.prompt("Persistent ne demek? Kod yaz.")
-                self.assertEqual(["high"], self.updates())
+                self.request_choice("Persistent ne demek? Kod yaz.")
         self.connect.reset_mock()
         for attr in ("agent_id", "agent_type"):
             self.assertIsNone(self.prompt("High kullan", **{attr: "worker"}))
         self.connect.assert_not_called()
+
+    def test_worker_hook_cannot_enable_a_choice(self):
+        self.assertIsNone(self.prompt("Please proceed.", agent_id="worker"))
+        self.assertIs(self.choose(), False)
+        self.assertEqual([], self.updates())
 
     def test_selection_is_read_again_after_explicit_change(self):
         self.thread["reasoningEffort"] = "persistent"
@@ -255,9 +344,8 @@ class PersistentCases:
         self.assertEqual([], self.updates())
         self.assertIn("persistent", hint)
         self.thread["reasoningEffort"] = "medium"
-        self.replies()
-        self.prompt("Kod yaz.")
-        self.assertEqual(["high"], self.updates())
+        self.turn["id"] = NEXT
+        self.request_choice("Write code.", turn=NEXT)
 
     def test_unconfirmed_identity_or_level_never_updates(self):
         for target, changes in ((self.thread, dict(id=TURN, cwd="/tmp", model="other", status={"type": "idle"},
@@ -269,3 +357,4 @@ class PersistentCases:
                     hint, _ = self.prompt("Kod yaz.")
                     self.assertEqual([], self.updates())
                     self.assertIn("No runtime change", hint)
+                    self.assertNotIn(CHOOSER, hint)

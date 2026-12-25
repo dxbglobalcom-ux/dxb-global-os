@@ -98,24 +98,6 @@ def _plain(prompt):
     return _QUOTED.sub(" ", prompt).lower().translate(str.maketrans("ıçğöşüâîû", "icgosuaiu", "\u0307"))
 
 
-def continuation(prompt: str) -> bool:
-    """Only short references whose meaning depends on the preceding subject."""
-    text = re.sub(r"[^a-z0-9]+", " ", _plain(prompt)).strip()
-    if len(text) > 160:
-        return False
-    if re.fullmatch(r"(?:(?:peki|simdi|o zaman|yani|so|and) )*"
-                    r"(?:neden|niye|why|ne yap(?:acagiz|acaz|alim)|what (?:s |is )?next|what do we do now|"
-                    r"sorunlu mu|(?:is|was) (?:it|that|this) a problem|"
-                    r"(?:(?:it|that|this)(?: s| is)? )?still (?:doesn t work|unresolved|broken|not working))", text):
-        return True
-    return bool(re.fullmatch(
-        r"(?:(?:peki|ya) (?:[a-z]+ ){0,2}[a-z]*(?:da|de|ta|te)|"
-        r"(?:peki ya|peki|ya) [a-z]+|[a-z]+ (?:da|de|ta|te)(?: da| de)?|"
-        r"(?:peki |ya )?(?:ikisi\w*|ikincisi\w*|digeri\w*|bunu|bunun|onu|ayni\w*)"
-        r"(?: (?:ayni anda|birlikte|de|da|ols\w*|yap\w*|denersek|icin|ne olur)){0,4}|"
-        r"(?:what about|how about|and) (?:in |for )?(?:both(?: at once)?|the other one|[a-z]+))", text))
-
-
 _DIFFICULT = re.compile(r"\b(?:karmasik|cok asamali|zor|complex|difficult|hard)\b")
 _CRITICAL = re.compile(
     r"\b(?:kritik|(?:cok|gercekten) onemli|critical|(?:very|truly) important|"
@@ -216,8 +198,8 @@ def _exceptional_task(phrase, clauses):
                for clause in clauses)
 
 
-def selection(prompt: str, *, leading: bool = False) -> tuple[str, bool]:
-    """Classify a task, ignoring quoted examples and incidental names of levels."""
+def selection(prompt: str, *, leading: bool = False, commands_only=False):
+    """The live hook uses commands_only. Heuristic scores are for offline comparisons."""
     if re.match(r"^\s*warm_ping\b", prompt, re.I):
         return "low", False
     plain = _plain(prompt)
@@ -234,6 +216,8 @@ def selection(prompt: str, *, leading: bool = False) -> tuple[str, bool]:
         punctuated = re.sub(r"\bmaks\b", "max", punctuated)
         punctuated = _THINK_AT.sub(lambda match: _TURKISH_LEVELS[match[1]], punctuated)
         phrase = punctuated.replace(",", " ")
+        if commands_only and _HYPOTHETICAL.search(phrase):
+            continue
         if _HYPOTHETICAL.search(phrase):
             # A conditional business case can require analysis, never an effort override.
             if _substantive(phrase) or _MAJOR.search(phrase):
@@ -245,14 +229,20 @@ def selection(prompt: str, *, leading: bool = False) -> tuple[str, bool]:
         if len(parts) == 1 and (bare := re.fullmatch(_LEVEL + r"(?: please| lutfen)?", phrase)):
             if bare[1] != "max":  # A name alone is ambiguous.
                 return bare[1], True
-        sentences.extend(filter(None, clauses))
-        demanding |= _demanding_task(phrase)
+        if commands_only and (direct := re.fullmatch(
+                _LEVEL + r" sec(?: ya| lutfen)?|select " + _LEVEL + r" effort", phrase)):
+            requested = direct[1] or direct[2]
+            continue
         # A spoken filler can introduce a direct level, never a transfer.
         example = _EXAMPLE.search(phrase)
         if not example or example[0] in ("mesela", "ornegin"):
             for request in _REQUEST.finditer(phrase):
                 if _direct_request(request, punctuated):
                     requested = request[1] or request[2]
+        if commands_only:
+            continue
+        sentences.extend(filter(None, clauses))
+        demanding |= _demanding_task(phrase)
         if example:
             continue
         exceptional |= _exceptional_task(phrase, clauses)
@@ -265,6 +255,8 @@ def selection(prompt: str, *, leading: bool = False) -> tuple[str, bool]:
             continuing |= any(_affirmative(m) for m in _CONTINUE.finditer(phrase))
     if requested:
         return requested, True
+    if commands_only:
+        return None, False
     # A downgrade can itself have erased the topic marker. This is feedback,
     # not an explicit selection of the lower level being reported.
     if re.fullmatch(r"(?:bak )?yine (?:low|medium)(?:da)?|"
@@ -362,6 +354,8 @@ def _update(session_id, turn_id, effort, deadline, cwd, explicit):
         })["data"]
         if turn["id"] != turn_id or turn["status"] != "inProgress":
             return False
+        if effort is None:
+            return True
         result = rpc(4, "turn/settings/update", {
             "threadId": session_id, "turnId": turn_id, "effort": effort,
         })
@@ -370,7 +364,18 @@ def _update(session_id, turn_id, effort, deadline, cwd, explicit):
 
 def apply_turn(session_id: str, turn_id: str, effort: str, *, cwd=".", explicit=False) -> bool | None:
     """True for an applied request, None for verified Persistent left intact, False if unconfirmed."""
-    if effort not in _LEVELS or not all(isinstance(s, str) and _UUID.fullmatch(s) for s in (session_id, turn_id)):
+    if effort not in _LEVELS:
+        return False
+    return _turn(session_id, turn_id, effort, cwd, explicit)
+
+
+def probe_turn(session_id, turn_id, cwd):
+    """Check the live seat without changing its effort."""
+    return _turn(session_id, turn_id, None, cwd, False)
+
+
+def _turn(session_id, turn_id, effort, cwd, explicit):
+    if not all(isinstance(s, str) and _UUID.fullmatch(s) for s in (session_id, turn_id)):
         return False
     deadline = time.monotonic() + _TIMEOUT
     applied = False

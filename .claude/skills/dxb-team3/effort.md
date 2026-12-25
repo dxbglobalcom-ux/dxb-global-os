@@ -29,8 +29,11 @@ His word on the level overrides: "bunu high'da düşün" is done.
 
 **Codex.** The Astra terminal shows the current step in every project conversation when the
 provider has reported it. It labels the saved setting separately. New conversations normally
-start at Medium. The selector uses High for evaluation, design and planning, XHigh for difficult
-or critical decisions and demanding work, and reserves automatic Max for exceptional cases.
+start at Medium. For ordinary interactive turns the lead now chooses the level from the conversation and the
+work it authorizes. The hook supplies a command bound to this turn. Use it before substantive work.
+A recent choice is a hint. Preserve the level of continuing work across short replies, and reassess
+a new subject. The command accepts Low through XHigh. Direct user choices and Persistent take priority.
+The earlier keyword scores remain available to offline tests only.
 <!-- CEO-OK: astra-visible-effort-every-session-2026-12-20 -->
 
 Keep a lead's selected Persistent effort through automatic routing, including its first

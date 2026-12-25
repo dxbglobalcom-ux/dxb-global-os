@@ -40,6 +40,9 @@ class Jobs(HandoverCases, StandbyCases, WorkingPrinciplesCases, unittest.TestCas
         self.runtime = home / "runtime"
         self.runtime.mkdir()
         self.footer = self.runtime / (self.a.split("/")[1] + ".json")
+        probe = patch("dxb_task_effort.probe_turn", return_value=False)
+        probe.start()
+        self.addCleanup(probe.stop)
         runtime = patch("dxb_session.RUNTIME", self.runtime)
         runtime.start()
         self.addCleanup(runtime.stop)
@@ -215,15 +218,15 @@ class Jobs(HandoverCases, StandbyCases, WorkingPrinciplesCases, unittest.TestCas
             self.assertIn("job", self.reg.related("Türkçe dikte"))
             self.assertEqual(self.reg.opening(), "")
 
-    @patch("dxb_session.apply_turn", return_value=True)
+    @patch("dxb_session.prepare_choice", return_value="choose work level")
     def test_failed_first_write_does_not_break_effort(self, change):
         self.assertRaises(Conflict, self.run_job, "claim", self.a)
         self.assertEqual("", self.reg.opening())
-        self.assertIn("high", self.event(self.a, "UserPromptSubmit", prompt="Kod yaz"))
+        self.assertIn("choose work level", self.event(self.a, "UserPromptSubmit", prompt="Write code"))
         with patch.object(self.reg, "snapshot", side_effect=sqlite3.Error):
             output = self.event(self.a, "UserPromptSubmit", prompt="Selam")
             self.assertIn("unavailable", output)
-            self.assertEqual(change.call_args.args[2], "low")
+            self.assertFalse(change.call_args.kwargs["cover"])
 
     def test_ambiguous_jobs_do_not_share_counts(self):
         self.start()
@@ -266,7 +269,8 @@ class Jobs(HandoverCases, StandbyCases, WorkingPrinciplesCases, unittest.TestCas
         self.assertNotIn("done", self.reg.snapshot()["job"])
 
     @patch("dxb_session.apply_turn", return_value=True)
-    def test_prompt_routing(self, change):
+    @patch("dxb_session.prepare_choice", return_value="choose xhigh for cover")
+    def test_prompt_routing(self, choice, change):
         self.start()
         self.event(self.a, "UserPromptSubmit", prompt="hello", agent_id="nested")
         self.event(self.a, "UserPromptSubmit", prompt="hello", model="gpt-6.2-sol")
@@ -277,10 +281,12 @@ class Jobs(HandoverCases, StandbyCases, WorkingPrinciplesCases, unittest.TestCas
         self.assertIn("xhigh", output)
         self.assertIn("job", output)
         self.assertNotIn("verify changed tests", output)
-        self.assertEqual(change.call_args.args[2], "xhigh")
+        self.assertTrue(choice.call_args.kwargs["cover"])
+        choice.assert_called_once()
+        change.assert_not_called()
         self.assertEqual(self.reg.snapshot()["job"], rec)
         self.assertIn("low", self.event(self.a, "UserPromptSubmit", prompt="WARM_PING (1/5)"))
-        change.return_value = False
+        choice.return_value = "No runtime change"
         self.assertIn("No runtime change", self.event(self.a, "UserPromptSubmit", prompt="Continue"))
 
     def test_wrong_session_ignored(self):

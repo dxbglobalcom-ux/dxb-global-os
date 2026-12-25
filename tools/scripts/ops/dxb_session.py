@@ -17,7 +17,8 @@ from dxb_continuity import Conflict, Registry, ROOT, identity
 from dxb_context_usage import thread_usage
 from dxb_project_memory import project_references
 from dxb_decisions import follow_up
-from dxb_effort import _plain, apply_turn, continuation, selection
+from dxb_effort import apply_turn, selection
+from dxb_task_effort import fixed_turn, prepare_choice
 from dxb_recall import suggestions
 from dxb_roster import model_id
 from dxb_standby import fable_prompt, wake_standby
@@ -245,71 +246,6 @@ def _references(registry, owner, prompt):
     return "\n".join(filter(None, (primary, notes, history)))
 
 
-def _task_reply(prompt):
-    """Recognize assent to proceed or an unresolved issue, not a greeting or sign-off."""
-    if len(prompt) > 200:
-        return False
-    text = re.sub(r"[^a-z0-9]+", " ", _plain(prompt)).strip()
-    # Clarifying the difference between the reply and the work is still on topic.
-    if re.search(r"\b(?:medium|low)(?:da)?\b", text):
-        if (re.search(r"\b(?:why|neden|niye)\b", text)
-                and re.search(r"\b(?:still|always|again|hep|surekli|yine|hala)\b", text)):
-            return True
-        if (re.search(r"\b(?:reply|answer|response|cvp|cevap\w*|yanit\w*)\b", text)
-                and re.search(r"\b(?:work|task|job|is|isi|gorev\w*)\b", text)
-                and re.search(r"\bx?high(?:da)?\b", text)):
-            return True
-    # Strip conversational padding only around a complete action, never a new task.
-    assent = {"ok", "okay", "yes", "sure", "tamam", "evet", "peki", "aynen", "olur", "tmm"}
-    thanks = {"thanks", "thank", "tesekkurler"}
-    padding = assent | thanks | {"great", "please", "now", "harikasin", "guzel", "hadi",
-                                 "ozaman", "lutfen", "simdi", "then", "you"}
-    words = re.sub(r"\bo zaman\b", "ozaman", text).split()
-    if padding.issuperset(words):
-        return not assent.isdisjoint(words) and thanks.isdisjoint(words)
-    while words and words[0] in padding:
-        words.pop(0)
-    while words and words[-1] in padding:
-        words.pop()
-    if re.fullmatch(r"(?:go ahead|proceed|do it|continue|try again|run it again)(?: with (?:that|it))?|"
-                    r"(?:is|gorev) sende|devam et|basla|(?:tekrar )?dene|"
-                    r"(?:(?:deminki|ayni|denemeyi|testi|isi|tekrar) ){0,3}yap"
-                    r"(?: (?:deminki|ayni|denemeyi|testi|isi)){0,3}",
-                    " ".join(words)):
-        return True
-    return bool(re.fullmatch(r"(?:(?:bu|lakin|ama|hala|maalesef|malesef|yine|olm\w*|iste+) )*"
-                             r"(?:cozulmedi|olmadi|olmuyor|calismiyor)(?: (?:yine|hala|maalesef|malesef|iste+))*", text))
-
-
-def _explicit_task(prompt):
-    """A one-turn level override alone cannot start a substantive topic."""
-    task = re.sub(r"\b(?:high|xhigh|max|yuksek|maksimum)\b", " ", _plain(prompt))
-    level, explicit = selection(task)
-    return not explicit and level in ("high", "xhigh", "max")
-
-
-def _conversation_level(sid, prompt, leading):
-    """Carry a reasoning floor for a short follow-up. Store no prompt or decision."""
-    level, explicit = selection(prompt, leading=leading)
-    if prompt.lstrip().lower().startswith("warm_ping"):
-        return level, explicit
-    # identity() has checked the session UUID. An empty marker lasts only in the user runtime.
-    marker = RUNTIME / f"{sid}.effort-topic"
-    try:
-        if not explicit and ((level == "medium" and continuation(prompt))
-                             or (level in ("low", "medium") and _task_reply(prompt))):
-            if marker.exists() and 0 <= time.time() - marker.stat().st_mtime < 1800:
-                level = "high"
-        if level in ("high", "xhigh", "max") and (not explicit or _explicit_task(prompt)):
-            RUNTIME.mkdir(mode=0o700, exist_ok=True)
-            marker.touch(mode=0o600)
-        else:
-            marker.unlink(missing_ok=True)
-    except OSError:
-        pass  # The current message still has its own independent selection.
-    return level, explicit
-
-
 def handle(client, data, registry):
     """Prepare context and the session eligible for a reminder, if any."""
     if (not isinstance(data, dict) or data.get("agent_id") or data.get("agent_type")
@@ -344,20 +280,23 @@ def handle(client, data, registry):
             offered = any(v["phase"] == "offered" for v in jobs)
         except REGISTRY_ERRORS:
             active, offered, unavailable = [], False, True
-        level, explicit = _conversation_level(sid, prompt, any(v["lane"] != "regular" for v in active))
-        applied = apply_turn(sid, data.get("turn_id"), level, cwd=data["cwd"], explicit=explicit)
-        if applied is None:
-            context = ["Selected effort persistent. No automatic change requested."]
-        elif applied:
-            context = [f"Task effort {level}. Requested for subsequent model steps only."]
+        level, explicit = selection(prompt, commands_only=True)
+        turn = data.get("turn_id")
+        if level is None:
+            context = [prepare_choice(sid, turn, runtime=RUNTIME, cwd=data["cwd"],
+                                      cover=any(v["lane"] != "regular" for v in active))]
         else:
-            context = [f"No runtime change confirmed for {level}. Actual effort unknown."]
+            applied = fixed_turn(sid, turn, level, apply=apply_turn, runtime=RUNTIME, cwd=data["cwd"], explicit=explicit)
+            if applied is None:
+                context = ["Selected effort persistent. No automatic change requested."]
+            elif applied:
+                context = [f"Task effort {level}. Requested for subsequent model steps only."]
+            else:
+                context = [f"No runtime change confirmed for {level}. Actual effort unknown."]
         if prompt.lstrip().startswith("WARM_PING"):
             if (turn := turn_key(data)) and RUNTIME.is_dir():
                 (RUNTIME / f"{sid}.handover-stop").write_text(turn)
             return context[0], None
-        if not explicit and level in ("high", "xhigh", "max") and applied is not None:
-            context.append("Before advising, check the relevant source first. A level request is not proof of use.")
         if offered:
             context.append(FROZEN)
         if refs := _references(registry, owner, prompt):

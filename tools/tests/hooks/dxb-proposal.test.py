@@ -178,6 +178,9 @@ class BothHandlers(unittest.TestCase):
         self.owners = (identity("astra", str(uuid.uuid4())), identity("fable", str(uuid.uuid4())))
         runtime = home / "runtime"
         runtime.mkdir()
+        probe = patch("dxb_task_effort.probe_turn", return_value=False)
+        probe.start()
+        self.addCleanup(probe.stop)
         started = patch("dxb_session.RUNTIME", runtime)
         started.start()
         self.addCleanup(started.stop)
