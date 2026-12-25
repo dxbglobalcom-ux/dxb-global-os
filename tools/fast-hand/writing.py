@@ -118,7 +118,7 @@ class Writing:
             return None
         done = doing.of_a_text(self._before, look, self._box(look))
         self._lists = tuple({*self._lists, *done.lively})
-        return doing.Doing(done.drawn, self._lists)
+        return doing.Doing(done.drawn, self._lists).and_also(self._typist.hints.come_or_gone(self._before, look))
 
 
 def _is_no_mark(patch, stood):

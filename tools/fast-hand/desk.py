@@ -12,6 +12,7 @@ import doing
 from filewindow import is_shown
 from front import top_at
 from hands import HisHands
+from hints import Hints
 from pagewords import PageWords
 import ink
 from seat import Seat, is_an_empty_tab
@@ -30,7 +31,8 @@ class Desk:
         `front`: what it knows of the window in front, each `None` when there is none."""
         self.keyboard = keyboard
         self.seat = Seat()
-        self.typist = Typist(watch, keyboard, read, hand, run.halted)
+        self.hints = Hints(run, watch, keyboard, read, hand)
+        self.typist = Typist(watch, keyboard, read, hand, run.halted, self.hints)
         self.pages = PageWords(run, watch, read)
         self.hands = HisHands(keyboard.last_input, hand)
         self._run = run
@@ -285,6 +287,12 @@ class Desk:
     def _note_a_copy(self, step):
         if _is_one_of(COPIES, step, self._hand.held):
             self._copied, self._copied_at = self._copies_before, time.monotonic()
+
+    def changed_beside(self, scene, look):
+        """What has changed since this scene without being news (`doing.Doing`), or `None`: late work of the run's own steps, and hints
+        that have come or gone."""
+        late, hints = self.trail.late(look), scene and self.hints.come_or_gone(scene, look)
+        return late.and_also(hints) if late else hints
 
     def about_to_press(self):
         self.trail.about_to_press(self._watch.peek())

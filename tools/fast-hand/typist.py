@@ -23,8 +23,10 @@ HIGHER = 20         # pixels: a field further up than the one before is not the 
 
 
 class Typist:
-    def __init__(self, watch, keyboard, read, hand, halted):
-        """`keyboard`: what the desktop tells of the keyboard; `read(picture, box)`: the words there, or `None`: nothing can be read."""
+    def __init__(self, watch, keyboard, read, hand, halted, hints):
+        """`keyboard`: what the desktop tells of the keyboard; `read(picture, box)`: the words there, or `None`: nothing can be read.
+        `hints`: `hints.Hints`."""
+        self.hints = hints
         self._watch = watch
         self._keyboard = keyboard
         self._hand = hand

@@ -26,3 +26,17 @@ on it (sorted out in DIRECT.md §2.4), and it is not to be copied as it is.
 | `refused.py`, `prototype-refused.diff` | how old the picture is that the real brain plans on after a refused line, with and without a picture in other bytes (`FH_ANEW=1`) |
 | `lock.py` | that a lock goes along with an inherited descriptor |
 | `ways-draft.txt` | the habits with the two new lines, 1,499 letters, neither of the two word lists in it |
+
+**The stop key** (25 Dec, `stop-key/`; paths in these say `/tmp/fh13`). They stand on the scripts of `~/.local/share/dxb/fast-hand-3/together-3/scripts/` (`bench.py`, `walled.sh`, `in.sh`, `scenes.py`), copied to
+`/tmp/fh13/t` with that path in them; what they gave lies in `~/.local/share/dxb/fast-hand-3/stop-key/`.
+
+| File | Shows |
+|---|---|
+| `roads.py` (`countb.sh`) | which of the 32 bound combinations a press meets while the hand holds this or that, on both layouts; where the desktop gives the key to nobody; how often a key held down starts its command. No box |
+| `presses.py` (`direct.sh`, `sayfa.html`) | the real box, tool and hand with a made-up brain: does a press stop the run, how often did the command start, did a box open, what was typed after it |
+| `shellkeys.py` | who has the keyboard on an empty desktop and over the desktop's own menus |
+| `hints.py` | the hints of Files and the text editor: their windows, their words, and what the program calls the thing under the mouse |
+| `held.py` | the key held down and pressed twice: which windows of ours come and go (loads `presses.py`, there `presses2.py`) |
+| `rows.py` | where the rows of Files' side list begin and end, by name and by mouse |
+| `late.py` | the save window with the hint under the mouse, the real tool and a made-up brain: which line is refused |
+| `scenes.py` | the scenes with the real brain, `u` presses the key while the passport number's capital U is down (saved as `scenes3.py` beside the `scenes.py` of together-3) |

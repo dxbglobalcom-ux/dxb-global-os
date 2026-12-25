@@ -20,7 +20,7 @@ from tree import all_children, around, below, children, corner, size  # noqa: E4
 
 LOOKS_APART_S = 0.05     # the eye and the window watch refresh at most this often
 SEARCH_S = 1             # results arrive one after another: the wait until something is selected
-UNKNOWN = {"front": None, "place": None, "title": "", "silent": (), "windows": (), "holder": None, "program": ""}
+UNKNOWN = {"front": None, "place": None, "title": "", "silent": (), "windows": (), "holder": None, "program": "", "menu": False}
 CALL_MS = 500            # a program that does not answer this fast is passed over
 
 
@@ -73,10 +73,14 @@ class Windows:
                     # The front changes hands through an instant in which nobody has it.
                     self._closed.wait(LOOKS_APART_S)
                     front = self._asker.ask(self._active)
-                searching = self._asker.ask(self._search_has_the_keys) if overview else None
+                nobody = overview or front["front"] == ""
+                stage_has_it = self._asker.ask(self._search_has_the_keys) if nobody else None
+                searching = stage_has_it if overview else None
                 if overview:
                     # The shell has the keyboard, whatever a program says.
                     front = front | {"front": "", "place": None, "title": "", "holder": "", "program": ""}
+                elif stage_has_it is False:
+                    front = front | {"menu": True}
                 self.now = (front, overview, searching, began)
                 self.known.set()
 

@@ -1,0 +1,377 @@
+# The cases of this piece on the tool as it was before it (commit 3491d53b4), 2026-12-25 17:44:01. bind.py and keypress.py were not there; a look did not know a menu of the desktop's own.
+=== test_stop_key
+test_repeats_that_come_out_of_their_order (test_stop_key.HeldDown.test_repeats_that_come_out_of_their_order)
+Measured on a busy machine: a process that was started later can be the first to look. ... ERROR
+test_the_box_he_closes_stays_closed (test_stop_key.HeldDown.test_the_box_he_closes_stays_closed) ... FAIL
+test_the_box_he_opens_stays (test_stop_key.HeldDown.test_the_box_he_opens_stays) ... FAIL
+test_two_presses_of_his_are_two (test_stop_key.HeldDown.test_two_presses_of_his_are_two) ... FAIL
+test_a_key_with_modifiers_of_its_own (test_stop_key.TheBinding.test_a_key_with_modifiers_of_its_own) ... FAIL
+test_it_is_taken_back_and_nothing_else (test_stop_key.TheBinding.test_it_is_taken_back_and_nothing_else) ... FAIL
+test_the_key_is_bound_with_all_the_hand_can_hold (test_stop_key.TheBinding.test_the_key_is_bound_with_all_the_hand_can_hold) ... FAIL
+test_what_something_else_has_is_left_alone_and_named (test_stop_key.TheBinding.test_what_something_else_has_is_left_alone_and_named) ... FAIL
+test_it_is_answered_before_the_box_has_gone (test_stop_key.ThePressThatClosesTheBox.test_it_is_answered_before_the_box_has_gone)
+Measured on a busy machine: the box's process had ended before its answer was out, and the same press opened the next box. ... FAIL
+test_he_touches_something (test_stop_key.WhereTheDesktopGivesTheKeyToNobody.test_he_touches_something) ... ERROR
+test_on_an_empty_desktop_his_key_works (test_stop_key.WhereTheDesktopGivesTheKeyToNobody.test_on_an_empty_desktop_his_key_works) ... ERROR
+test_what_he_did_before_does_not_count (test_stop_key.WhereTheDesktopGivesTheKeyToNobody.test_what_he_did_before_does_not_count) ... ERROR
+
+======================================================================
+ERROR: test_repeats_that_come_out_of_their_order (test_stop_key.HeldDown.test_repeats_that_come_out_of_their_order)
+Measured on a busy machine: a process that was started later can be the first to look.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_stop_key.py", line 133, in test_repeats_that_come_out_of_their_order
+    self.assertEqual(taken(100, 100.51, 100.57, 100.54, 100.6, 100.63), [False] + [True] * 5)
+                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_stop_key.py", line 130, in taken
+    with mock.patch.object(keypress.processes, "born", lambda pid: int(moment * keypress.TICKS)):
+                           ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'processes'
+
+======================================================================
+ERROR: test_he_touches_something (test_stop_key.WhereTheDesktopGivesTheKeyToNobody.test_he_touches_something)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_stop_key.py", line 176, in test_he_touches_something
+    self.a_menu_opens(0)
+    ~~~~~~~~~~~~~~~~~^^^
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_stop_key.py", line 171, in a_menu_opens
+    self.eye.set(front="", holder="?w1", title="", program="", menu=menu)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh13/old/tools/fast-hand/tests/fakes.py", line 61, in set
+    self.current = dataclasses.replace(self.current, **fields)
+                   ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/dataclasses.py", line 1770, in replace
+    return _replace(obj, **changes)
+  File "/usr/lib/python3.14/dataclasses.py", line 1804, in _replace
+    return self.__class__(**changes)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^
+TypeError: Look.__init__() got an unexpected keyword argument 'menu'
+
+======================================================================
+ERROR: test_on_an_empty_desktop_his_key_works (test_stop_key.WhereTheDesktopGivesTheKeyToNobody.test_on_an_empty_desktop_his_key_works)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_stop_key.py", line 186, in test_on_an_empty_desktop_his_key_works
+    self.a_menu_opens(0, menu=False)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_stop_key.py", line 171, in a_menu_opens
+    self.eye.set(front="", holder="?w1", title="", program="", menu=menu)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh13/old/tools/fast-hand/tests/fakes.py", line 61, in set
+    self.current = dataclasses.replace(self.current, **fields)
+                   ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/dataclasses.py", line 1770, in replace
+    return _replace(obj, **changes)
+  File "/usr/lib/python3.14/dataclasses.py", line 1804, in _replace
+    return self.__class__(**changes)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^
+TypeError: Look.__init__() got an unexpected keyword argument 'menu'
+
+======================================================================
+ERROR: test_what_he_did_before_does_not_count (test_stop_key.WhereTheDesktopGivesTheKeyToNobody.test_what_he_did_before_does_not_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_stop_key.py", line 182, in test_what_he_did_before_does_not_count
+    self.a_menu_opens(-1)
+    ~~~~~~~~~~~~~~~~~^^^^
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_stop_key.py", line 171, in a_menu_opens
+    self.eye.set(front="", holder="?w1", title="", program="", menu=menu)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh13/old/tools/fast-hand/tests/fakes.py", line 61, in set
+    self.current = dataclasses.replace(self.current, **fields)
+                   ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/dataclasses.py", line 1770, in replace
+    return _replace(obj, **changes)
+  File "/usr/lib/python3.14/dataclasses.py", line 1804, in _replace
+    return self.__class__(**changes)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^
+TypeError: Look.__init__() got an unexpected keyword argument 'menu'
+
+======================================================================
+FAIL: test_the_box_he_closes_stays_closed (test_stop_key.HeldDown.test_the_box_he_closes_stays_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_stop_key.py", line 121, in test_the_box_he_closes_stays_closed
+    self.assertEqual(self.presses(0, 1.2, 1.7, 1.73, 1.76, 1.79), ["box", "gone"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['box', 'gone', 'box', 'gone', 'box', 'gone', 'box'] != ['box', 'gone']
+
+First list contains 5 additional elements.
+First extra element 2:
+'box'
+
+- ['box', 'gone', 'box', 'gone', 'box', 'gone', 'box']
++ ['box', 'gone']
+
+======================================================================
+FAIL: test_the_box_he_opens_stays (test_stop_key.HeldDown.test_the_box_he_opens_stays)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_stop_key.py", line 118, in test_the_box_he_opens_stays
+    self.assertEqual(self.presses(0, 0.5, 0.53, 0.56, 0.59, 0.62), ["box"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['box', 'gone', 'box', 'gone', 'box', 'gone', 'box', 'gone', 'box'] != ['box']
+
+First list contains 8 additional elements.
+First extra element 1:
+'gone'
+
+- ['box', 'gone', 'box', 'gone', 'box', 'gone', 'box', 'gone', 'box']
++ ['box']
+
+======================================================================
+FAIL: test_two_presses_of_his_are_two (test_stop_key.HeldDown.test_two_presses_of_his_are_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_stop_key.py", line 138, in test_two_presses_of_his_are_two
+    self.assertEqual(self.presses(0, 0.9), ["box", "gone"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['box', 'gone', 'box'] != ['box', 'gone']
+
+First list contains 1 additional elements.
+First extra element 2:
+'box'
+
+- ['box', 'gone', 'box']
+?               -------
+
++ ['box', 'gone']
+
+======================================================================
+FAIL: test_a_key_with_modifiers_of_its_own (test_stop_key.TheBinding.test_a_key_with_modifiers_of_its_own)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_stop_key.py", line 80, in test_a_key_with_modifiers_of_its_own
+    self.bind("set", "<Control><Alt>j")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_stop_key.py", line 59, in bind
+    self.assertEqual(done.returncode, code, done.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /usr/bin/python3: can't open file '/tmp/fh13/old/tools/fast-hand/bind.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_it_is_taken_back_and_nothing_else (test_stop_key.TheBinding.test_it_is_taken_back_and_nothing_else)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_stop_key.py", line 93, in test_it_is_taken_back_and_nothing_else
+    self.bind("set")
+    ~~~~~~~~~^^^^^^^
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_stop_key.py", line 59, in bind
+    self.assertEqual(done.returncode, code, done.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /usr/bin/python3: can't open file '/tmp/fh13/old/tools/fast-hand/bind.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_the_key_is_bound_with_all_the_hand_can_hold (test_stop_key.TheBinding.test_the_key_is_bound_with_all_the_hand_can_hold)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_stop_key.py", line 73, in test_the_key_is_bound_with_all_the_hand_can_hold
+    self.bind("set")
+    ~~~~~~~~~^^^^^^^
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_stop_key.py", line 59, in bind
+    self.assertEqual(done.returncode, code, done.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /usr/bin/python3: can't open file '/tmp/fh13/old/tools/fast-hand/bind.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_what_something_else_has_is_left_alone_and_named (test_stop_key.TheBinding.test_what_something_else_has_is_left_alone_and_named)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_stop_key.py", line 86, in test_what_something_else_has_is_left_alone_and_named
+    said = self.bind("set", "F9")
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_stop_key.py", line 59, in bind
+    self.assertEqual(done.returncode, code, done.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /usr/bin/python3: can't open file '/tmp/fh13/old/tools/fast-hand/bind.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_it_is_answered_before_the_box_has_gone (test_stop_key.ThePressThatClosesTheBox.test_it_is_answered_before_the_box_has_gone)
+Measured on a busy machine: the box's process had ended before its answer was out, and the same press opened the next box.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_stop_key.py", line 161, in test_it_is_answered_before_the_box_has_gone
+    self.assertLess(done.index("answered"), done.index("the box has gone"))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 not less than 1
+
+----------------------------------------------------------------------
+Ran 12 tests in 6.555s
+
+FAILED (failures=8, errors=4)
+=== test_direct_hints
+test_a_click_on_what_it_covers (test_direct_hints.Hints.test_a_click_on_what_it_covers) ... ok
+test_a_dialog_of_its_size_that_has_the_keyboard (test_direct_hints.Hints.test_a_dialog_of_its_size_that_has_the_keyboard) ... ok
+test_a_mouse_at_the_edge_of_what_it_is_about (test_direct_hints.Hints.test_a_mouse_at_the_edge_of_what_it_is_about)
+Measured in Files: between two rows the program names the list alone. ... FAIL
+test_a_window_in_the_place_of_the_hint_that_went (test_direct_hints.Hints.test_a_window_in_the_place_of_the_hint_that_went) ... ok
+test_a_window_of_its_size_that_says_something_else (test_direct_hints.Hints.test_a_window_of_its_size_that_says_something_else) ... ok
+test_it_comes (test_direct_hints.Hints.test_it_comes) ... FAIL
+test_it_comes_while_a_text_is_typed (test_direct_hints.Hints.test_it_comes_while_a_text_is_typed) ... ok
+test_it_goes (test_direct_hints.Hints.test_it_goes) ... FAIL
+test_it_goes_through_an_instant_without_a_size (test_direct_hints.Hints.test_it_goes_through_an_instant_without_a_size) ... FAIL
+test_it_is_misread_while_it_fades_in (test_direct_hints.Hints.test_it_is_misread_while_it_fades_in) ... FAIL
+test_something_else_that_changes_with_it (test_direct_hints.Hints.test_something_else_that_changes_with_it) ... ok
+
+======================================================================
+FAIL: test_a_mouse_at_the_edge_of_what_it_is_about (test_direct_hints.Hints.test_a_mouse_at_the_edge_of_what_it_is_about)
+Measured in Files: between two rows the program names the list alone.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_direct_hints.py", line 65, in test_a_mouse_at_the_edge_of_what_it_is_about
+    self.assertEqual(self.after(self.comes), "carried")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'picture' != 'carried'
+- picture
++ carried
+
+
+======================================================================
+FAIL: test_it_comes (test_direct_hints.Hints.test_it_comes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_direct_hints.py", line 42, in test_it_comes
+    self.assertEqual(self.after(self.comes), "carried")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'picture' != 'carried'
+- picture
++ carried
+
+
+======================================================================
+FAIL: test_it_goes (test_direct_hints.Hints.test_it_goes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_direct_hints.py", line 46, in test_it_goes
+    self.assertEqual(self.after(self.goes), "carried")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'picture' != 'carried'
+- picture
++ carried
+
+
+======================================================================
+FAIL: test_it_goes_through_an_instant_without_a_size (test_direct_hints.Hints.test_it_goes_through_an_instant_without_a_size)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_direct_hints.py", line 72, in test_it_goes_through_an_instant_without_a_size
+    self.assertEqual(self.after(goes), "carried")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'picture' != 'carried'
+- picture
++ carried
+
+
+======================================================================
+FAIL: test_it_is_misread_while_it_fades_in (test_direct_hints.Hints.test_it_is_misread_while_it_fades_in)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_direct_hints.py", line 59, in test_it_is_misread_while_it_fades_in
+    self.assertEqual(self.after(self.goes), "carried")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'picture' != 'carried'
+- picture
++ carried
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 10.809s
+
+FAILED (failures=5)
+=== test_direct_cursor
+test_the_keyboard_is_in_the_text_and_only_the_reading_fails (test_direct_cursor.TheCursor.test_the_keyboard_is_in_the_text_and_only_the_reading_fails) ... ok
+test_the_page_has_moved_the_keyboard_to_an_older_draft (test_direct_cursor.TheCursor.test_the_page_has_moved_the_keyboard_to_an_older_draft) ... FAIL
+
+======================================================================
+FAIL: test_the_page_has_moved_the_keyboard_to_an_older_draft (test_direct_cursor.TheCursor.test_the_page_has_moved_the_keyboard_to_an_older_draft)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_direct_cursor.py", line 29, in test_the_page_has_moved_the_keyboard_to_an_older_draft
+    self.assertEqual(self.left(), (TR, EN, False))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('Yaz[13 chars]dim: metnin tamamını size gösteremiyorum. Gönd[115 chars]alse) != ('Yaz[13 chars]dim: imleç başka bir kutuda olabilir. Gönderme[152 chars]alse)
+
+First differing element 0:
+'Yazdım, göndermedim: metnin tamamını size gösteremiyorum. Gönd[13 chars]ldı.'
+'Yazdım, göndermedim: imleç başka bir kutuda olabilir. Gönderme[34 chars]kın.'
+
+- ('Yazdım, göndermedim: metnin tamamını size gösteremiyorum. Göndermek size '
+-  'kaldı.',
+-  'I typed it and did not send it: I cannot show you the whole text. Sending it '
+-  'is up to you.',
++ ('Yazdım, göndermedim: imleç başka bir kutuda olabilir. Göndermeden önce hangi '
++  'kutuda durduğuna bakın.',
++  'I typed it and did not send it: the cursor may be in another box. Look which '
++  'box it is in before you send.',
+   False)
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.396s
+
+FAILED (failures=1)
+=== test_direct_run, the case instant
+test_ZA24_the_runs_own_window_comes_through_an_instant_without_one (test_direct_run.HisHand.test_ZA24_the_runs_own_window_comes_through_an_instant_without_one)
+Measured when a save window opens: for 0.06 s nobody is in front. That is not how the step leaves the screen. ... FAIL
+
+======================================================================
+FAIL: test_ZA24_the_runs_own_window_comes_through_an_instant_without_one (test_direct_run.HisHand.test_ZA24_the_runs_own_window_comes_through_an_instant_without_one)
+Measured when a save window opens: for 0.06 s nobody is in front. That is not how the step leaves the screen.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_direct_run.py", line 205, in test_ZA24_the_runs_own_window_comes_through_an_instant_without_one
+    self.over()
+    ~~~~~~~~~^^
+  File "/tmp/fh13/old/tools/fast-hand/tests/direct_bench.py", line 261, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('yielded', 'window') != ('done', None)
+
+First differing element 0:
+'yielded'
+'done'
+
+- ('yielded', 'window')
++ ('done', None) : (Result(outcome='yielded', exit_code=2, message='another window is in front than the one the run worked in', code='window'), ['carried', 'carried', 'acknowledged'])
+
+----------------------------------------------------------------------
+Ran 1 test in 4.238s
+
+FAILED (failures=1)
+=== test_direct_talk, the case he_presses_twice
+test_ZB1_he_presses_twice_to_stop_it (test_direct_talk.TheKey.test_ZB1_he_presses_twice_to_stop_it)
+In a fright: the run has ended before the second press comes, and that opens no box. ... FAIL
+
+======================================================================
+FAIL: test_ZB1_he_presses_twice_to_stop_it (test_direct_talk.TheKey.test_ZB1_he_presses_twice_to_stop_it)
+In a fright: the run has ended before the second press comes, and that opens no box.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fh13/old/tools/fast-hand/tests/test_direct_talk.py", line 63, in test_ZB1_he_presses_twice_to_stop_it
+    self.assertLine("stopped")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/tmp/fh13/old/tools/fast-hand/tests/talk_bench.py", line 145, in assertLine
+    self.assertEqual(self.face.line, telling.line(name))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != Line(text='Durdum.', good=True)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+# His key on the hidden desktop as it was: Ctrl+Alt+J, bound alone (together-3/logs/out-keyrace.txt)
+[  19.01] nothing typed by the hand: the command came 8 of 8
+[  23.99] the hand holds a small u: the command came 8 of 8
+[  28.97] the hand holds a capital U: the command came 0 of 8
+[  33.95] the hand holds an @: the command came 0 of 8
+[  38.93] the hand holds ctrl+v: the command came 8 of 8
+[  50.33] while the hand types e-mail address, key quick: the command came 19 of 20
+[  65.63] while the hand types e-mail address, key as a person: 50 ms apart, 60 ms down: the command came 20 of 20
+[  76.77] while the hand types capitals and small, key quick: the command came 19 of 20
+[  91.85] while the hand types capitals and small, key as a person: 50 ms apart, 60 ms down: the command came 19 of 20
+[ 103.04] while the hand types ALL CAPITALS, key quick: the command came 8 of 20
+[ 118.43] while the hand types ALL CAPITALS, key as a person: 50 ms apart, 60 ms down: the command came 12 of 20

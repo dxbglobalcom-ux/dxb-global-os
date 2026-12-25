@@ -42,6 +42,7 @@ class Values:
         self._keyboard = keyboard
         self._read = read
         self.all = []
+        self.with_the_keyboard = True    # `False`: at the last `outgoing` nothing showed that the keyboard stood in a text of the run
 
     @property
     def last(self):
@@ -105,10 +106,11 @@ class Values:
         `has_the_keyboard(value)`: the field this one stands in has it now. What the run has written elsewhere in the window, behind
         another click, is no part of it."""
         there = [value for value in self.all if value.window == look.holder]
+        self.with_the_keyboard = bool(there) and has_the_keyboard(there[-1])
         if not there:
             return ""
         form = [value for value in there if value.chain == there[-1].chain]
-        if not has_the_keyboard(there[-1]) or not all(self._is_all(value, look, len(form) == 1, in_a_terminal) for value in form):
+        if not self.with_the_keyboard or not all(self._is_all(value, look, len(form) == 1, in_a_terminal) for value in form):
             return None
         return "\n".join(value.text for value in form)
 

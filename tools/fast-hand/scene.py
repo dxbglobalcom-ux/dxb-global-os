@@ -130,6 +130,10 @@ class SceneGuard:
             del self._plans[oldest]
             self._followed.pop(oldest, None)
 
+    def planned_on(self, seq):
+        """The scene of the frame `seq`, or `None`."""
+        return self._plans.get(seq)
+
     def follow(self, seq, look):
         """What the front window shows now is our own doing: no news to the frame's later lines that press keys."""
         self._followed[seq] = self.scene(look)

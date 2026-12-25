@@ -257,7 +257,9 @@ def _ended(event):
     if outcome in ("left", "no", "yielded", "error") and code in _BY_CODE[outcome]:
         return _BY_CODE[outcome][code], outcome == "yielded"
     if outcome == "left":
-        return ("left" if typed else "left_untyped"), False
+        if not typed:
+            return "left_untyped", False
+        return ("left" if event.get("cursor") != "elsewhere" else "left_astray"), False
     if outcome in ("asked", "stopped"):
         return outcome, outcome == "stopped"
     return "halfway", False
@@ -287,6 +289,7 @@ _ENDINGS = {
         "unchecked": "Yaptım, sonucunu ayrıca denetlemedim: {message} · {n} sn",
         "asked": "{message}",
         "left": "Yazdım, göndermedim: metnin tamamını size gösteremiyorum. Göndermek size kaldı.",
+        "left_astray": "Yazdım, göndermedim: imleç başka bir kutuda olabilir. Göndermeden önce hangi kutuda durduğuna bakın.",
         "left_untyped": "Göndermedim: metnin tamamını size gösteremiyorum. Göndermek size kaldı.",
         "not_deleted": "Silmedim: neyin seçili olduğunu okuyamadım. Silmek size kaldı.",
         "not_run": "Komutu çalıştırmadım: tamamını size gösteremiyorum. Çalıştırmak size kaldı.",
@@ -319,6 +322,7 @@ _ENDINGS = {
         "unchecked": "Done, but I did not check the result: {message} · {n} s",
         "asked": "{message}",
         "left": "I typed it and did not send it: I cannot show you the whole text. Sending it is up to you.",
+        "left_astray": "I typed it and did not send it: the cursor may be in another box. Look which box it is in before you send.",
         "left_untyped": "I did not send it: I cannot show you the whole text. Sending it is up to you.",
         "not_deleted": "I did not delete it: I could not read what is selected. Deleting it is up to you.",
         "not_run": "I did not run the command: I cannot show you all of it. Running it is up to you.",

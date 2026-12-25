@@ -23,6 +23,9 @@ class Keyboard:
     def folder(self):
         return None
 
+    def names_under(self, x, y):
+        return ()
+
     def under(self, x, y):
         return None
 

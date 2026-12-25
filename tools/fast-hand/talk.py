@@ -14,6 +14,7 @@ NOTHING, BOX, LEAVING = "nothing of ours", "the box is open", "the box goes, the
 WORK, LINE = "a run works", "the closing line stands"
 
 ARRIVES_S = 2       # an answer nobody has confirmed is given up after this long
+FRIGHT_S = 1        # presses this soon behind one that has stopped a run still mean that
 AT_ONCE_S = 1       # words that take longer than this from the end of his speech are waited for with a line in the box
 UNHEARD = {hearing.NOTHING: "nothing_heard", hearing.CANNOT: "cannot_hear"}
 
@@ -41,6 +42,7 @@ class Talk:
         self._speaking = False      # he holds the speak key, and the microphone is open
         self._sentence = None       # waits to be started, with no window of ours in the way any more
         self._run = None            # until its process has gone
+        self._no_box_before = clock.now()   # until then the key opens none
 
     @property
     def at_rest(self):
@@ -49,6 +51,8 @@ class Talk:
 
     def pressed(self):
         """His key."""
+        if self._at is LINE and self._clock.now() < self._no_box_before:
+            return
         {NOTHING: self._come, BOX: self._shut, LEAVING: self._call_off, WORK: self._stop, LINE: self._open}[self._at]()
 
     def _come(self):
@@ -184,10 +188,12 @@ class Talk:
         self._run.begin(partial(self._start, sentence, self._brain))
 
     def _call_off(self):
+        self._no_box_before = self._clock.now() + FRIGHT_S
         self._sentence = None
         self._close_with(telling.line("stopped", self._lang))
 
     def _stop(self):
+        self._no_box_before = self._clock.now() + FRIGHT_S
         self._run.stop()
 
     def _close_with(self, line):

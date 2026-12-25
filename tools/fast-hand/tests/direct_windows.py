@@ -99,6 +99,9 @@ class Files(Window):
     def told(self):
         return Field("address", "text", "", self.text, "location_entry") if self.address else Field("list", "table", "Content View", None)
 
+    def names_under(self, x, y):
+        return ()
+
     def under(self, x, y):
         return "row" if y > 60 else None
 

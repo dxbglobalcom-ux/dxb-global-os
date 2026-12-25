@@ -191,6 +191,9 @@ class Keyboard:
     def folder(self):
         return self.place
 
+    def names_under(self, x, y):
+        return ()
+
     def under(self, x, y):
         return self.lies(x, y)
 

@@ -19,6 +19,7 @@ KIND = ". "         # Files calls a file by its name and its kind: `a.txt. File`
 LEVELS = 14         # from what lies under a point up to what a click on it presses or selects (measured: 0 to 6)
 ROWS = {"table cell", "table row", "list item", "tree item"}
 FILES_VIEW = "NautilusFilesView"    # as Files calls the part of its window that shows a folder
+WINDOWS = {"frame", "window", "dialog", "alert"}
 INSIDE_A_FIELD = {"invalid", "panel", "text", "filler"}     # parts of a field's own; a picture in it can be a button
 
 
@@ -56,6 +57,11 @@ class Keyboard:
         """What a click there would do no more than select or put the keyboard into: `"row"`, `"text"`; `None`: something else lies
         there, or its program does not tell. `x`, `y`: from the upper left corner of the window that has the keyboard."""
         return self._quietly(self._only_selects, x, y)
+
+    def names_under(self, x, y):
+        """What the program calls the thing that lies there, and what that belongs to, by names and descriptions; `()`: it does not
+        tell. `x`, `y`: as in `under`."""
+        return self._quietly(self._called, x, y) or ()
 
     def program(self):
         """The name the user knows the program in front by, `""`: nobody knows."""
@@ -136,6 +142,16 @@ class Keyboard:
             inside.add(role)
             thing = thing.get_parent()
         return None
+
+    def _called(self, x, y):
+        window, names = self._find(), []
+        thing = window and window.get_accessible_at_point(x, y, Atspi.CoordType.WINDOW)
+        for _ in range(LEVELS):
+            if thing is None or thing.get_role_name() in WINDOWS:
+                break
+            names += thing.get_name(), thing.get_description()
+            thing = thing.get_parent()
+        return tuple(filter(None, names))
 
     def _shown_name(self):
         window = self._find()

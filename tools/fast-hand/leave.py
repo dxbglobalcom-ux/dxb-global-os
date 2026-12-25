@@ -104,6 +104,8 @@ class Leave:
         look = self._watch.look()
         found = await asyncio.to_thread(self._desk.typist.texts.still_there, look)
         self._run.values = told(found)
+        if not self._desk.typist.texts.with_the_keyboard:
+            self._run.values["cursor"] = "elsewhere"
         return any(value.window == look.holder for value, _ in found)
 
     async def _all_in_sight(self, step, look, scene, place):

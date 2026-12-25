@@ -137,7 +137,9 @@ class FastHand:
         listening = asyncio.create_task(self._minded(self._wire.listen()))
         going_on = [self._watch.show(), self._work.work_off(), self._wire.mind_silence()]
         if self._desk:
-            going_on.append(self._desk.pages.keep_reading())
+            going_on += self._desk.pages.keep_reading(), self._desk.hints.keep_noticing()
+            if self._run.direct:
+                going_on.append(self._work.alongside.mind_the_menus())
         await asyncio.gather(*map(self._minded, going_on))
         # All of them end by themselves when the run is over: no frame and no step is cut in half.
         released = self._run.let_go()

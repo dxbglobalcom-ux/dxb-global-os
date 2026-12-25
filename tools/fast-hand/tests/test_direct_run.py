@@ -193,6 +193,18 @@ class HisHand(DirectRun):
         self.elsewhere_after(3100)
         self.over("yielded", "window")
 
+    def test_ZA24_the_runs_own_window_comes_through_an_instant_without_one(self):
+        """Measured when a save window opens: for 0.06 s nobody is in front. That is not how the step leaves the screen."""
+        def opens(key):
+            if key == "f":
+                self.eye.set(front="", holder="?w1", place="w1", program="", title="")
+                threading.Timer(1.0, lambda: self.eye.set(front="chrome", holder="w5", place="w1", program="Google Chrome", title="Save",
+                                                          windows=(W2, W1, Place("w5", (900, 500), (1200, 500))))).start()
+        self.page.on_key = opens
+        self.go([CLICK, "press ctrl+f", "wait 3200"], ["press ctrl+l"], settle_max_s=1.5)
+        self.over()
+        self.assertEqual(self.lines(), ["carried", "carried", "acknowledged", "carried"])
+
     def test_ZA24_another_window_right_after_it(self):
         self.elsewhere_after(400)
         self.over()

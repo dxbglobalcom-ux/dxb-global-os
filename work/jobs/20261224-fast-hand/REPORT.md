@@ -160,7 +160,23 @@ His word (ledger `fast-hand-used-by-him-directly-like-skydive-2026-12-24`): the 
 - **Not planned:** at 02:27 the machine ran out of memory (30 GB, swap full) while both fix masters ran the whole suite at once, one run at 9 GB; Claude Code ended the lead's background commands and both masters with them; the lead ended the two runs by their numbers and resumed both masters. The face's master filled memory three times (22:41) and the machine ended helpers of other sessions. On his real screen, by our probes: a crash window may have opened (22:18), and a small question "x açılsın mı?" may have stood twice for some seconds (about 01:50); neither could do anything. The reader touched one tab of the holding's research browser (reloaded by the lead) and sent one made-up sentence to an outside speech service.
 - **On his word, not set:** starting the box's windows at login (the first press after a login takes 2 to 3 s without it; about 500 MB all day); his Chrome started so that the tool can read fields and buttons inside pages (would shrink the questions in web pages).
 
+## The last measurement and the stop key (25 Dec, afternoon; lead: session c614f595)
+
+The night's work had stopped at 04:11, when the machine went down. The rest of its fixes were read, tested (847, OK) and committed: `3491d53b4`.
+
+| Step | Who | Result |
+|---|---|---|
+| Box and tool together, real brain, hidden desktop, windows of normal size (`brief-helper-together-3.txt`; raw `~/.local/share/dxb/fast-hand-3/together-3/`) | Opus 5.6, medium (a reader) | 22 runs: folder 3 of 3 (24.6 to 42.6 s), note 2 of 2, save over with one question, delete with one question, form 12 of 12 in 20 to 22 s without a question, message sent once on a yes and not on a no, nothing sent, deleted or overwritten without a yes. **One stop press was lost:** the hand held shift for a capital letter, and the desktop saw another combination |
+| The stop key, the hint under the mouse, the closing line of an unsent text (`brief-master-stop-key.txt`) | Opus 5.6, xhigh, a session of its own | `master-stop-key-return.md`: Pause stopped the run in 68 of 68 presses on the finished code. A further fault closed: for 0.06 s no window is in front when a save window opens, and the run took that for him leaving |
+| Verification | the lead | the diff read line by line; 874 tests, OK, file by file (`~/.local/share/dxb/fast-hand-3/lead-suite/`) |
+
+- **Two of the tests depend on the machine's calm:** with every core busy `test_direct_guard` ZA8 fails on its time limits (4 of 4 runs), on a calm machine it passes (3 of 3). It is the test's clock and its moving neighbour, not a wrong step of the hand; left as it is.
+- **What remains with the key:** a press can be lost during the 0.2 s of the hand's own alt+tab, while it drags a window by its title, and right after its ctrl+shift+u; the next press stops. Up to three letters can still arrive after a stop.
+- **Not measured:** a whole spoken Turkish sentence, his real screen, key, microphone and Chrome, real chat sites.
+- The master and one full test run were ended from outside by Claude Code when a film render of another session filled the memory; both were taken up again, nothing was lost.
+
 ## Waiting on him
 
 - Two short answers asked on 24 Dec: whether "Web 5.6" in his design rule means Opus 5.6; whether the core's sentence that nothing moves for decoration is reworded to fit that rule (the lead's proposal: motion is rich and never shows a state that is not true).
-- When the build is audited and fixed: his own trial on his screen.
+- The key: Pause is recommended, F9 if his keyboard has none (`tools/fast-hand/bind.py set`); set only on his yes.
+- Then his own first trial on his screen.

@@ -43,10 +43,10 @@ class Work:
         self._refused = Counter()            # and of each line since it was last carried out
         self._places = Places(watch, hand)
         self._desk = desk
-        self._alongside = Alongside(run, watch, hand, desk)
-        self._handling = Handling(run, wire, watch, hand, desk, self._story, self._alongside)
+        self.alongside = Alongside(run, watch, hand, desk)
+        self._handling = Handling(run, wire, watch, hand, desk, self._story, self.alongside)
         self._leave = Leave(run, wire, watch, questions, hand=hand, desk=desk, places=self._places, story=self._story,
-                            handling=self._handling, alongside=self._alongside, give_back=self._give_back)
+                            handling=self._handling, alongside=self.alongside, give_back=self._give_back)
         self._overview = Overview(run, watch, questions, desk, self._handling, self._leave)
         self._quiet = Quiet(run, wire, watch, hand, desk, _png)
         self._way = Way(run, watch, front, self._handling.move_hand, *([desk.may_choose] if desk else []))
@@ -238,8 +238,8 @@ class Work:
         places = self._places.of(step, seq)
         scene, place = self._compared(step, seq, places)
         if self._desk:
-            await self._alongside.heed_the_user()
-            await self._alongside.keep_off_our_windows(step, seq)
+            await self.alongside.heed_the_user()
+            await self.alongside.keep_off_our_windows(step, seq)
         scene, place = await self._leave.ask_first(step, item, scene, place, places, park_at)
         if step.verb == "open":
             await self._overview.search_for(step, scene)
@@ -253,7 +253,7 @@ class Work:
 
         def scene(look):
             why = as_planned(look)
-            if why == "picture" and self._desk and (late := self._desk.trail.late(look)):
+            if why == "picture" and self._desk and (late := self._desk.changed_beside(guard.planned_on(seq), look)):
                 guard.own(seq, look, late)
                 why = as_planned(look)
             return why
@@ -286,7 +286,7 @@ class Work:
             done = await asyncio.to_thread(self._desk.did, step, before, look, self._questions.found_names)
             self._watch.guard.own(self._seq, look, done)
             self._questions.carried(self._leave.allowed)
-            self._alongside.let_the_sign_back(step)
+            self.alongside.let_the_sign_back(step)
             if step.verb == "type":     # the brain may plan its next answer on the newest picture: that has to show the text
                 await self._watch.frame(always=True)
 

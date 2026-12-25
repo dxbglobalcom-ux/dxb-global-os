@@ -53,6 +53,18 @@ class TheKey(Bench):
         self.clock.pass_(20)
         self.assertEqual((self.face.front, self.free), ("box", False))
 
+    def test_ZB1_he_presses_twice_to_stop_it(self):
+        """In a fright: the run has ended before the second press comes, and that opens no box."""
+        run = self.working()
+        self.talk.pressed()
+        self.end(run, "stopped")
+        self.clock.pass_(0.2)
+        self.talk.pressed()
+        self.assertLine("stopped")
+        self.clock.pass_(1)
+        self.talk.pressed()
+        self.assertEqual((self.face.front, self.face.line), ("box", None))
+
     def test_ZB1_the_next_run_waits_for_the_process_before_it(self):
         run = self.working()
         self.end(run)

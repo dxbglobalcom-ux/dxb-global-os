@@ -27,23 +27,39 @@ class Alongside:
     async def heed_the_user(self):
         """He may use his mouse and keyboard at any time: then the run waits, or gives up when he has gone to another window."""
         desk = self._desk
-        try:
-            touched = await desk.his_hand()
-            if not self._run.direct:
+        touched = await self._his_hand()
+        if not self._run.direct:
+            return
+        until = time.monotonic() + HANDS_AT_MOST_S
+        while True:
+            look = self._watch.look()
+            last = self._hand.last_input
+            idle = last is None or time.monotonic() - last >= IDLE_S
+            if (touched or idle) and desk.is_elsewhere(look):
+                self._give_up("window", "another window is in front than the one the run worked in")
+            if not touched or desk.hands.still_for() >= HANDS_STILL_S:
                 return
-            until = time.monotonic() + HANDS_AT_MOST_S
-            while True:
-                look = self._watch.look()
-                last = self._hand.last_input
-                idle = last is None or time.monotonic() - last >= IDLE_S
-                if (touched or idle) and desk.is_elsewhere(look):
-                    self._give_up("window", "another window is in front than the one the run worked in")
-                if not touched or desk.hands.still_for() >= HANDS_STILL_S:
-                    return
-                if time.monotonic() >= until:
-                    self._give_up("hands", "the user is using mouse and keyboard")
-                await self._run.nap(self._run.settings.min_gap_s)
-                await desk.his_hand()
+            if time.monotonic() >= until:
+                self._give_up("hands", "the user is using mouse and keyboard")
+            await self._run.nap(self._run.settings.min_gap_s)
+            await self._his_hand()
+
+    async def mind_the_menus(self):
+        """While a menu or dialog of the desktop's own is open, the desktop gives his key to nobody (measured), so that he could not stop
+        the run with it. There whatever he touches stops it."""
+        since = None
+        while True:
+            await self._run.nap(self._run.settings.min_gap_s)
+            since = (since or time.monotonic()) if self._watch.peek().menu else None
+            if since is not None:
+                await self._his_hand()
+                if self._desk.hands.touched_since(since):
+                    self._give_up("hands", "the user touched mouse or keyboard while a menu of the desktop was open")
+
+    async def _his_hand(self):
+        """As `Desk.his_hand`; a desktop whose clock does not answer ends the run."""
+        try:
+            return await self._desk.his_hand()
         except NoClock as exc:
             self._run.fail("desktop", str(exc))
             raise Over from exc

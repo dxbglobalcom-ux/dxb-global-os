@@ -4,7 +4,7 @@
   direct.py [--lang tr|en]
 
 The first press takes the desktop and opens the box; this process then stays until its last line has gone. Every further press
-is a new process that hands the press to that one and ends. What the presses mean stands in `talk`; here is what `talk` is handed:
+is a new process that hands the press to that one and ends; a key held down is one press (`keypress`). What the presses mean stands in `talk`; here is what `talk` is handed:
 one thread for everything, the lock on the desktop, and `fasthand.py` as a program of its own.
 """
 import argparse
@@ -27,6 +27,7 @@ import time
 
 from face import Face
 from hearing import Hearing, Machine
+from keypress import is_a_repeat
 from peers import LOCK, holder_of, lives
 from talk import Talk
 import telling
@@ -34,6 +35,7 @@ import telling
 TOOL = [sys.executable, "-B", str(Path(__file__).with_name("fasthand.py"))]
 DOOR = "dxb-fast-hand-box.sock"         # all of these in $XDG_RUNTIME_DIR
 LOG = "dxb-fast-hand-box.log"           # what the running tool complains about
+PRESSED = "dxb-fast-hand-pressed"       # when his key was last pressed
 
 PASSED_ON_S = 1         # the box that has the desktop takes a press within this long, or it is stuck
 ON_ITS_WAY_S = 0.1      # and has so much less for it: its answer is to be back in time
@@ -83,6 +85,8 @@ class Desktop:
         self._lock_file, self._door_file, self._home, self._loop, self.stop = folder / LOCK, folder / DOOR, home, loop, stop
         self.lock = None        # the descriptor, while we have it
         self._door = None
+        self._answered = threading.Event()      # whoever has handed us the last press knows that we have it
+        self._answered.set()
         self.on_press = None
 
     def take(self):
@@ -101,6 +105,7 @@ class Desktop:
         return True
 
     def free(self):
+        self._answered.wait(PASSED_ON_S)        # else the press that has closed the box would open the next one
         self._door_file.unlink(missing_ok=True)
         self._door.close()
         os.close(self.lock)
@@ -151,6 +156,8 @@ class Desktop:
                         link.sendall(b"true\n")
                 except (OSError, ValueError, KeyError, TypeError):
                     pass
+                finally:
+                    self._answered.set()
 
     def _press(self, until):
         """On the box's own thread; whether that got to it in time. If not, it never comes to it."""
@@ -158,6 +165,7 @@ class Desktop:
 
         def press():
             if settled.acquire(blocking=False):
+                self._answered.clear()
                 taken.set()
                 self.on_press()
         self._loop.deliver(press)
@@ -318,6 +326,8 @@ def main(argv=None):
     for sign in (signal.SIGTERM, signal.SIGHUP):
         signal.signal(sign, lambda *_: sys.exit(1))
     folder = Path(os.environ["XDG_RUNTIME_DIR"])
+    if is_a_repeat(folder / PRESSED):
+        return      # he only holds the key: its press has done what it does
     home = Path(os.environ.get("FASTHAND_HOME") or Path.home() / ".local/share/dxb/fast-hand")
     loop = Loop()
     tool = Tool(folder, home, loop)

@@ -166,7 +166,7 @@ class Watch:
             await self._run.nap(settings.min_gap_s)
             now = self.look()
             if (time.monotonic() >= earliest and self.guard.still(before, now)
-                    and not (slow and self._same_picture(seen, now))):
+                    and not (slow and self._same_picture(seen, now)) and not self._changes_hands(seen, now)):
                 break
             before = now
         self.guard.stands_still()
@@ -180,6 +180,11 @@ class Watch:
             if look.overview is not True and look.front and look.front != front:
                 return
             await self._run.nap(self._settings.min_gap_s)
+
+    @staticmethod
+    def _changes_hands(seen, now):
+        """The front goes from one window to the next through an instant in which nobody has it (0.06 s, measured)."""
+        return bool(seen.front) and now.front == "" and not (now.overview or now.menu)
 
     @staticmethod
     def _same_picture(a, b):
