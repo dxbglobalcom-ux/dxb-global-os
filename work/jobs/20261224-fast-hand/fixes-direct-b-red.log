@@ -1,0 +1,558 @@
+##### test_direct_consent.py on the tree as it was (box files as in 61faafc37)
+EEEEEE.............
+======================================================================
+ERROR: test_A7_a_key_that_is_down_when_the_question_comes (test_direct_consent.AYes.test_A7_a_key_that_is_down_when_the_question_comes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_consent.py", line 92, in test_A7_a_key_that_is_down_when_the_question_comes
+    consent.shown(10.0, False, True)        # ctrl, say: it went down elsewhere and sends no repeat
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+TypeError: Consent.shown() takes from 2 to 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_A7_a_question_that_loses_the_keyboard_forgets_the_chosen_button (test_direct_consent.AYes.test_A7_a_question_that_loses_the_keyboard_forgets_the_chosen_button)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_consent.py", line 107, in test_A7_a_question_that_loses_the_keyboard_forgets_the_chosen_button
+    self.assertIsNone(self.consent.lost())
+                      ^^^^^^^^^^^^^^^^^
+AttributeError: 'Consent' object has no attribute 'lost'
+
+======================================================================
+ERROR: test_A7_a_question_that_loses_the_keyboard_forgets_the_mouse (test_direct_consent.AYes.test_A7_a_question_that_loses_the_keyboard_forgets_the_mouse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_consent.py", line 115, in test_A7_a_question_that_loses_the_keyboard_forgets_the_mouse
+    self.consent.lost()
+    ^^^^^^^^^^^^^^^^^
+AttributeError: 'Consent' object has no attribute 'lost'
+
+======================================================================
+ERROR: test_A7_escape_is_a_no_also_with_a_key_down (test_direct_consent.AYes.test_A7_escape_is_a_no_also_with_a_key_down)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_consent.py", line 101, in test_A7_escape_is_a_no_also_with_a_key_down
+    consent.shown(10.0, False, True)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+TypeError: Consent.shown() takes from 2 to 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_A7_what_was_out_of_view_stays_so (test_direct_consent.AYes.test_A7_what_was_out_of_view_stays_so)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_consent.py", line 126, in test_A7_what_was_out_of_view_stays_so
+    consent.lost()
+    ^^^^^^^^^^^^
+AttributeError: 'Consent' object has no attribute 'lost'
+
+======================================================================
+ERROR: test_A7_without_the_keyboard_nothing_is_a_yes (test_direct_consent.AYes.test_A7_without_the_keyboard_nothing_is_a_yes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_consent.py", line 121, in test_A7_without_the_keyboard_nothing_is_a_yes
+    self.consent.lost()
+    ^^^^^^^^^^^^^^^^^
+AttributeError: 'Consent' object has no attribute 'lost'
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.001s
+
+FAILED (errors=6)
+##### test_direct_telling.py on the tree as it was (box files as in 61faafc37)
+FF.FFFFFF.
+======================================================================
+FAIL: test_A3_two_files_of_one_name_never_read_alike (test_direct_telling.Sentences.test_A3_two_files_of_one_name_never_read_alike)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_telling.py", line 154, in test_A3_two_files_of_one_name_never_read_alike
+    self.assertFalse([one for one in said if "/" in one])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['/home/dxb/Teklif.pdf silinsin mi?', '/home/dxb/Belgeler/Teklif.pdf silinsin mi?', '/home/dxb/Belgeler/2026/Teklif.pdf silinsin mi?', '/home/dxb/İndirilenler/2026/Teklif.pdf silinsin mi?', '/home/dxb/Belgeler/2026/2026/Teklif.pdf silinsin mi?', '/home/dxb/Kişisel klasör/Teklif.pdf silinsin mi?', '/mnt/Belgeler/Teklif.pdf silinsin mi?', '/Teklif.pdf silinsin mi?', '/2026/Teklif.pdf silinsin mi?'] is not false
+
+======================================================================
+FAIL: test_B8_the_boxs_own_lines (test_direct_telling.Sentences.test_B8_the_boxs_own_lines)
+All of them, whole, in both languages, and each with its like.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_telling.py", line 188, in test_B8_the_boxs_own_lines
+    self.assertEqual({name: telling.line(name, lang).text for name in telling._LINES[lang]}, {name: both[number] for name, both in lines.items()})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'sto[324 chars].', 'not_ready': 'Dinlemeye hazırlanıyorum, ya[66 chars]iz.'} != {'sto[324 chars].', 'writing': 'Sözlerinizi yazıya döküyorum.'[52 chars]iz.'}
+  {'cannot_hear': 'Şu an dinleyemiyorum, yazabilirsiniz.',
+   'not_known': 'Cevabınızın ulaşıp ulaşmadığını bilmiyorum, durdurdum.',
+-  'not_ready': 'Dinlemeye hazırlanıyorum, yazabilirsiniz.',
+   'not_started': 'Kutu kapanmadı, başlatmadım.',
+   'nothing_heard': 'Bir şey duymadım.',
+   'session_stopped': 'Bir oturum fareyi ve klavyeyi kullanıyordu, durdurdum.',
+   'stopped': 'Durdum.',
++  'writing': 'Sözlerinizi yazıya döküyorum.',
+   'yes_unused': 'Soru penceresi kapanmadı; onayınızı kullanmadım, durdurdum.'}
+
+======================================================================
+FAIL: test_ZB7_every_question (test_direct_telling.Sentences.test_ZB7_every_question) [{'kind': 'delete', 'act': 'press', 'forever': False, 'selected': ['/home/dxb/Belgeler/Teklif.pdf']}]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_telling.py", line 138, in test_ZB7_every_question
+    self.assertEqual(telling.question(event, "tr"), telling.Asked(turkish, known.get("text"), known.get("picture")))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Asked(sentence='/home/dxb/Belgeler/Teklif.pdf silinsin mi[23 chars]None) != Asked(sentence='Belgeler klasöründeki Teklif.pdf silinsin[26 chars]None)
+
+======================================================================
+FAIL: test_ZB7_every_question (test_direct_telling.Sentences.test_ZB7_every_question) [{'kind': 'delete', 'act': 'press', 'forever': True, 'selected': ['/home/dxb/Belgeler/a.txt', '/home/dxb/Belgeler/b.txt']}]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_telling.py", line 138, in test_ZB7_every_question
+    self.assertEqual(telling.question(event, "tr"), telling.Asked(turkish, known.get("text"), known.get("picture")))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Asked(sentence='2 öğe silinsin mi: /home/dxb/Belgeler/a.t[64 chars]None) != Asked(sentence='Belgeler klasöründeki 2 öğe silinsin mi: [48 chars]None)
+
+======================================================================
+FAIL: test_ZB7_every_question (test_direct_telling.Sentences.test_ZB7_every_question) [{'kind': 'delete', 'act': 'press', 'forever': False, 'selected': ['/home/dxb/A/a.txt', '/home/dxb/B/a.txt']}]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_telling.py", line 138, in test_ZB7_every_question
+    self.assertEqual(telling.question(event, "tr"), telling.Asked(turkish, known.get("text"), known.get("picture")))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Asked[25 chars] mi: /home/dxb/A/a.txt, /home/dxb/B/a.txt?', t[18 chars]None) != Asked[25 chars] mi: A klasöründeki a.txt, B klasöründeki a.tx[24 chars]None)
+
+======================================================================
+FAIL: test_ZB7_every_question (test_direct_telling.Sentences.test_ZB7_every_question) [{'kind': 'delete', 'act': 'press', 'forever': False, 'selected': ['a.txt']}]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_telling.py", line 138, in test_ZB7_every_question
+    self.assertEqual(telling.question(event, "tr"), telling.Asked(turkish, known.get("text"), known.get("picture")))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Asked[24 chars]n mi?', text=None, picture=None) != Asked[24 chars]n mi? Hangi klasörde olduğunu göremiyorum.', t[18 chars]None)
+
+======================================================================
+FAIL: test_ZB7_every_question (test_direct_telling.Sentences.test_ZB7_every_question) [{'kind': 'save_over', 'act': 'press', 'program': 'Metin Düzenleyici', 'file': '/home/dxb/Belgeler/not.txt'}]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_telling.py", line 138, in test_ZB7_every_question
+    self.assertEqual(telling.question(event, "tr"), telling.Asked(turkish, known.get("text"), known.get("picture")))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Asked(sentence='not.txt dosyasının üzerine kaydedeyim mi?[22 chars]None) != Asked(sentence='Belgeler klasöründeki not.txt dosyasının [44 chars]None)
+
+======================================================================
+FAIL: test_ZB7_every_question (test_direct_telling.Sentences.test_ZB7_every_question) [{'kind': 'save_over', 'act': 'press', 'program': 'Metin Düzenleyici', 'file': 'not.txt'}]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_telling.py", line 138, in test_ZB7_every_question
+    self.assertEqual(telling.question(event, "tr"), telling.Asked(turkish, known.get("text"), known.get("picture")))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Asked[47 chars]m mi?', text=None, picture=None) != Asked[47 chars]m mi? Hangi klasörde olduğunu göremiyorum.', t[18 chars]None)
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (failures=8)
+##### test_direct_talk.py on the tree as it was (box files as in 61faafc37)
+E...............E...F....F.........FFF.....
+======================================================================
+ERROR: test_A7_the_question_loses_the_keyboard_with_yes_chosen (test_direct_talk.AQuestion.test_A7_the_question_loses_the_keyboard_with_yes_chosen)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_talk.py", line 268, in test_A7_the_question_loses_the_keyboard_with_yes_chosen
+    self.face.input("lost")
+    ~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/dxb/DxB Global OS/tools/fast-hand/talk.py", line 256, in _input
+    given = getattr(question.consent, what)(*how)
+            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Consent' object has no attribute 'lost'
+
+======================================================================
+ERROR: test_ZB9_the_key_held_for_60_s (test_direct_talk.HisVoice.test_ZB9_the_key_held_for_60_s)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_talk.py", line 393, in test_ZB9_the_key_held_for_60_s
+    self.full()
+    ~~~~~~~~~^^
+TypeError: 'NoneType' object is not callable
+
+======================================================================
+FAIL: test_ZB9_words_that_take_long (test_direct_talk.HisVoice.test_ZB9_words_that_take_long)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_talk.py", line 389, in test_ZB9_words_that_take_long
+    self.assertEqual(self.face.said, [("say", "Sözlerinizi yazıya döküyorum."), ("add", "Formu doldur")])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('say', 'Dinlemeye hazırlanıyorum, yazabilirsiniz.'), ('add', 'Formu doldur')] != [('say', 'Sözlerinizi yazıya döküyorum.'), ('add', 'Formu doldur')]
+
+First differing element 0:
+('say', 'Dinlemeye hazırlanıyorum, yazabilirsiniz.')
+('say', 'Sözlerinizi yazıya döküyorum.')
+
+- [('say', 'Dinlemeye hazırlanıyorum, yazabilirsiniz.'), ('add', 'Formu doldur')]
++ [('say', 'Sözlerinizi yazıya döküyorum.'), ('add', 'Formu doldur')]
+
+======================================================================
+FAIL: test_ZB1_a_session_has_the_desktop (test_direct_talk.TheKey.test_ZB1_a_session_has_the_desktop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_talk.py", line 71, in test_ZB1_a_session_has_the_desktop
+    self.assertFalse(self.free)     # the face obeys only the one who has the desktop (A7 of the audit)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_B3_a_choice_is_no_choice_before_it_was_accepted (test_direct_talk.TheSentence.test_B3_a_choice_is_no_choice_before_it_was_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_talk.py", line 140, in test_B3_a_choice_is_no_choice_before_it_was_accepted
+    self.assertEqual(self.runs, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [namespace(sentence='Formu doldur', brain=[305 chars]90>)] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+namespace(sentence='Formu doldur', brain=('astra', 'medium'), exit=<bound method _Run._gone of <talk._Run object at 0x711954e27490>>, answers=[], stops=0, say=<function Bench.start.<locals>.<lambda> at 0x711954e27530>, answer=<function Bench.start.<locals>.<lambda> at 0x711954e275e0>, stop=<function Bench.start.<locals>.<lambda> at 0x711954e27690>)
+
++ []
+- [namespace(sentence='Formu doldur',
+-            brain=('astra', 'medium'),
+-            exit=<bound method _Run._gone of <talk._Run object at 0x711954e27490>>,
+-            answers=[],
+-            stops=0,
+-            say=<function Bench.start.<locals>.<lambda> at 0x711954e27530>,
+-            answer=<function Bench.start.<locals>.<lambda> at 0x711954e275e0>,
+-            stop=<function Bench.start.<locals>.<lambda> at 0x711954e27690>)]
+
+======================================================================
+FAIL: test_B3_a_choice_that_is_refused_after_enter_starts_nothing (test_direct_talk.TheSentence.test_B3_a_choice_that_is_refused_after_enter_starts_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_talk.py", line 152, in test_B3_a_choice_that_is_refused_after_enter_starts_nothing
+    self.assertEqual((self.runs, self.face.line), ([], telling.Line(self.refusal, False)))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ([namespace(sentence='Formu doldur', brain=[312 chars]None) != ([], Line(text='the plan does not offer it', good=False))
+
+First differing element 0:
+[namespace(sentence='Formu doldur', brain=[305 chars]70>)]
+[]
+
++ ([], Line(text='the plan does not offer it', good=False))
+- ([namespace(sentence='Formu doldur',
+-             brain=('astra', 'medium'),
+-             exit=<bound method _Run._gone of <talk._Run object at 0x711954e30470>>,
+-             answers=[],
+-             stops=0,
+-             say=<function Bench.start.<locals>.<lambda> at 0x711954e30510>,
+-             answer=<function Bench.start.<locals>.<lambda> at 0x711954e305c0>,
+-             stop=<function Bench.start.<locals>.<lambda> at 0x711954e30670>)],
+-  None)
+
+======================================================================
+FAIL: test_B3_his_key_while_the_choice_is_asked (test_direct_talk.TheSentence.test_B3_his_key_while_the_choice_is_asked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_talk.py", line 165, in test_B3_his_key_while_the_choice_is_asked
+    self.assertEqual(self.runs, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [namespace(sentence='Formu doldur', brain=[305 chars]90>)] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+namespace(sentence='Formu doldur', brain=('astra', 'medium'), exit=<bound method _Run._gone of <talk._Run object at 0x711954e31390>>, answers=[], stops=1, say=<function Bench.start.<locals>.<lambda> at 0x711954e31430>, answer=<function Bench.start.<locals>.<lambda> at 0x711954e314e0>, stop=<function Bench.start.<locals>.<lambda> at 0x711954e31590>)
+
++ []
+- [namespace(sentence='Formu doldur',
+-            brain=('astra', 'medium'),
+-            exit=<bound method _Run._gone of <talk._Run object at 0x711954e31390>>,
+-            answers=[],
+-            stops=1,
+-            say=<function Bench.start.<locals>.<lambda> at 0x711954e31430>,
+-            answer=<function Bench.start.<locals>.<lambda> at 0x711954e314e0>,
+-            stop=<function Bench.start.<locals>.<lambda> at 0x711954e31590>)]
+
+----------------------------------------------------------------------
+Ran 43 tests in 0.004s
+
+FAILED (failures=5, errors=2)
+##### test_direct_command.py on the tree as it was (box files as in 61faafc37)
+FFE..F./usr/lib/python3.14/subprocess.py:1139: ResourceWarning: subprocess 1220581 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.F.......
+======================================================================
+ERROR: test_B3_the_choices_come_in_their_order (test_direct_command.Seam.test_B3_the_choices_come_in_their_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_command.py", line 230, in test_B3_the_choices_come_in_their_order
+    self.assertEqual((told[:4], told[4]["chosen"]), (["medium", "low", "medium", "low"], {"model": "gpt-6.3-astra", "effort": "low"}))
+                                ~~~~~~~^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+
+======================================================================
+FAIL: test_A8_the_box_is_ended_while_he_speaks (test_direct_command.Seam.test_A8_the_box_is_ended_while_he_speaks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_command.py", line 207, in test_A8_the_box_is_ended_while_he_speaks
+    self.assertIn("the microphone is shut", box.communicate(timeout=5)[0])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'the microphone is shut' not found in ''
+
+======================================================================
+FAIL: test_B3_a_run_that_nobody_can_find_yet_is_ended_all_the_same (test_direct_command.Seam.test_B3_a_run_that_nobody_can_find_yet_is_ended_all_the_same)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_command.py", line 214, in test_B3_a_run_that_nobody_can_find_yet_is_ended_all_the_same
+    self.until(lambda: self.gone, 6)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_command.py", line 76, in until
+    self.assertTrue(there())
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_B4_the_line_of_somebody_who_has_gone_is_not_believed (test_direct_command.Seam.test_B4_the_line_of_somebody_who_has_gone_is_not_believed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_command.py", line 187, in test_B4_the_line_of_somebody_who_has_gone_is_not_believed
+    self.assertIsNone(self.desktop.who())
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'who': 'run', 'pid': 1220573, 'home': '/its/home'} is not None
+
+======================================================================
+FAIL: test_ZB1_the_box_that_has_it_does_not_answer (test_direct_command.Seam.test_ZB1_the_box_that_has_it_does_not_answer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_command.py", line 165, in test_ZB1_the_box_that_has_it_does_not_answer
+    self.assertEqual(set(carried_out), {"awake"})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'a press that was given up'
+
+----------------------------------------------------------------------
+Ran 16 tests in 30.454s
+
+FAILED (failures=4, errors=1)
+##### test_direct_hearing.py on the tree as it was (box files as in 61faafc37)
+.EFEE.........E........E....F.......
+======================================================================
+ERROR: test_B7_a_recording_that_does_not_come_to_its_end_is_not_waited_for (test_direct_hearing.TheEarsProcess.test_B7_a_recording_that_does_not_come_to_its_end_is_not_waited_for)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_hearing.py", line 528, in test_B7_a_recording_that_does_not_come_to_its_end_is_not_waited_for
+    self.assertEqual(half.recv(100), b"")
+                     ~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+======================================================================
+ERROR: test_B7_more_than_he_can_say_in_60_s_is_not_taken (test_direct_hearing.TheEarsProcess.test_B7_more_than_he_can_say_in_60_s_is_not_taken)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_hearing.py", line 516, in test_B7_more_than_he_can_say_in_60_s_is_not_taken
+    self.assertEqual(link.recv(100), b"")
+                     ~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+======================================================================
+ERROR: test_B7_the_recordings_of_two_links_are_kept_apart (test_direct_hearing.TheEarsProcess.test_B7_the_recordings_of_two_links_are_kept_apart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_hearing.py", line 508, in test_B7_the_recordings_of_two_links_are_kept_apart
+    self.assertEqual(json.loads(link.recv(1000)), {"n": 1, "text": "Dosyaları aç."})
+                                ~~~~~~~~~^^^^^^
+TimeoutError: timed out
+
+======================================================================
+ERROR: test_let_go_in_time_is_not_told_of_the_60_s (test_direct_hearing.TheEarsSideOfZB9.test_let_go_in_time_is_not_told_of_the_60_s)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_hearing.py", line 189, in test_let_go_in_time_is_not_told_of_the_60_s
+    self.hearing.begin(1, on_full=lambda: full.append(1))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Hearing.begin() got an unexpected keyword argument 'on_full'
+
+======================================================================
+ERROR: test_the_key_held_for_60_s (test_direct_hearing.TheEarsSideOfZB9.test_the_key_held_for_60_s)
+The microphone is shut, and what he has said until then is heard (B9 of the audit).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_hearing.py", line 174, in test_the_key_held_for_60_s
+    self.hearing.begin(1, on_full=lambda: (full.append(self.clock.now()), self.hearing.end(1, self.told.append)))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Hearing.begin() got an unexpected keyword argument 'on_full'
+
+======================================================================
+FAIL: test_B7_it_hears_nobody_but_the_box_that_has_the_desktop (test_direct_hearing.TheEarsProcess.test_B7_it_hears_nobody_but_the_box_that_has_the_desktop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_hearing.py", line 495, in test_B7_it_hears_nobody_but_the_box_that_has_the_desktop
+    self.assertEqual(stranger.recv(100), b"")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'{"n": 1, "text": "Dosyalar\\u0131 a\\u00e7."}\n' != b''
+
+======================================================================
+FAIL: test_the_box_is_killed_while_it_records (test_direct_hearing.TheRecorder.test_the_box_is_killed_while_it_records)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_hearing.py", line 296, in test_the_box_is_killed_while_it_records
+    self.wait(lambda: not process.exists() or " Z " in process.joinpath("stat").read_text(), 1)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_hearing.py", line 302, in wait
+    self.assertTrue(there())
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 36 tests in 13.731s
+
+FAILED (failures=2, errors=5)
+##### test_direct_face.py on the tree as it was (box files as in 61faafc37)
+F/usr/lib/python3.14/subprocess.py:1139: ResourceWarning: subprocess 1222550 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+F/usr/lib/python3/dist-packages/gi/overrides/__init__.py:159: PyGIDeprecationWarning: GLib.unix_signal_add_full is deprecated; use GLibUnix.signal_add_full instead
+  value = getattr(proxy, attr)
+FFFFF.FF
+======================================================================
+FAIL: test_A7_the_box_speaks_to_no_stranger (test_direct_face.Caller.test_A7_the_box_speaks_to_no_stranger)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_face.py", line 80, in test_A7_the_box_speaks_to_no_stranger
+    self.until(lambda: self.orders("question"))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_face.py", line 49, in until
+    self.assertTrue(there())
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_B2_a_late_gone_is_not_taken_for_the_window_that_stands (test_direct_face.Caller.test_B2_a_late_gone_is_not_taken_for_the_window_that_stands)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_face.py", line 65, in test_B2_a_late_gone_is_not_taken_for_the_window_that_stands
+    self.until(lambda: len(self.orders("gone")) == 2)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_face.py", line 49, in until
+    self.assertTrue(there())
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_A7_a_second_program_does_not_throw_out_the_box (test_direct_face.Windows.test_A7_a_second_program_does_not_throw_out_the_box)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_face.py", line 161, in test_A7_a_second_program_does_not_throw_out_the_box
+    self.assertNotIn("gone", other.communicate()[0])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'gone' unexpectedly found in 'b\'{"gone": true}\\n\'\n'
+
+======================================================================
+FAIL: test_A7_it_obeys_only_the_box_that_has_the_desktop (test_direct_face.Windows.test_A7_it_obeys_only_the_box_that_has_the_desktop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_face.py", line 153, in test_A7_it_obeys_only_the_box_that_has_the_desktop
+    self.assertEqual((self.told(stranger), self.front.shown), (None, False))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ([], False) != (None, False)
+
+First differing element 0:
+[]
+None
+
+- ([], False)
+?  ^^
+
++ (None, False)
+?  ^^^^
+
+
+======================================================================
+FAIL: test_A7_keys_that_are_down_when_it_is_shown (test_direct_face.Windows.test_A7_keys_that_are_down_when_it_is_shown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_face.py", line 185, in test_A7_keys_that_are_down_when_it_is_shown
+    self.assertEqual(self.told(box), [{"input": ["shown", 1.0, False, True], "n": 1}])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'input': ['shown', 1.0, False], 'n': 1}] != [{'input': ['shown', 1.0, False, True], 'n': 1}]
+
+First differing element 0:
+{'input': ['shown', 1.0, False], 'n': 1}
+{'input': ['shown', 1.0, False, True], 'n': 1}
+
+- [{'input': ['shown', 1.0, False], 'n': 1}]
++ [{'input': ['shown', 1.0, False, True], 'n': 1}]
+?                                ++++++
+
+
+======================================================================
+FAIL: test_A7_what_the_page_says_of_an_earlier_question_is_dropped (test_direct_face.Windows.test_A7_what_the_page_says_of_an_earlier_question_is_dropped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_face.py", line 175, in test_A7_what_the_page_says_of_an_earlier_question_is_dropped
+    self.assertEqual(self.told(box), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'input': ['button', False, 1.0, 'yes'], 'n': 2}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'input': ['button', False, 1.0, 'yes'], 'n': 2}
+
+- [{'input': ['button', False, 1.0, 'yes'], 'n': 2}]
++ []
+
+======================================================================
+FAIL: test_B2_gone_names_what_it_closed (test_direct_face.Windows.test_B2_gone_names_what_it_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_face.py", line 203, in test_B2_gone_names_what_it_closed
+    self.assertEqual([said for said in self.told(box) if "gone" in said], [{"gone": True, "n": 7}])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'gone': True}] != [{'gone': True, 'n': 7}]
+
+First differing element 0:
+{'gone': True}
+{'gone': True, 'n': 7}
+
+- [{'gone': True}]
++ [{'gone': True, 'n': 7}]
+?               ++++++++
+
+
+======================================================================
+FAIL: test_B9_a_question_is_seen_only_when_it_takes_the_click (test_direct_face.Windows.test_B9_a_question_is_seen_only_when_it_takes_the_click)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_face.py", line 212, in test_B9_a_question_is_seen_only_when_it_takes_the_click
+    self.assertEqual(self.front.opacity, 0)     # drawn, but the pointer over it is still with the window beneath
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_ZB8_the_sign_is_off_within_half_a_second_also_when_its_page_hangs (test_direct_face.Windows.test_ZB8_the_sign_is_off_within_half_a_second_also_when_its_page_hangs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/tests/test_direct_face.py", line 232, in test_ZB8_the_sign_is_off_within_half_a_second_also_when_its_page_hangs
+    self.assertTrue(self.aside.shown)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 10 tests in 16.133s
+
+FAILED (failures=9)
+Traceback (most recent call last):
+  File "/home/dxb/DxB Global OS/tools/fast-hand/facewindows.py", line 71, in <lambda>
+    caller.disconnected.connect(lambda: self._hung_up(caller))
+                                        ~~~~~~~~~~~~~^^^^^^^^
+  File "/home/dxb/DxB Global OS/tools/fast-hand/facewindows.py", line 77, in _hung_up
+    self._left_alone()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/dxb/DxB Global OS/tools/fast-hand/facewindows.py", line 83, in _left_alone
+    self._stop_waiting()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/dxb/DxB Global OS/tools/fast-hand/facewindows.py", line 153, in _stop_waiting
+    self._look.stop()
+    ~~~~~~~~~~~~~~~^^
+RuntimeError: wrapped C/C++ object of type QTimer has been deleted
+##### hidden-desktop/direct/box/audit.py on the tree as it was: real windows, real keys and mouse
+held:    ctrl goes down over another window, then the question comes; Tab, Enter with it held -> True (a yes)
+lost:    Evet chosen, a click on another window, a click on the question's glass, Enter alone -> True (a yes)
+outside: speak button let go inside, beside the glass, outside the window, in the top bar -> on_speak(False) after 0.0 s each time (not red on this desktop)
+first:   clicks that fell through after the question was seen, s after its first pixel: 0.011, 0.012, 0.041, 0.054, 0.061, 0.112
+second:  a second program sends {"moment": "gone"} -> it is told {"gone": true}; the box's question goes and is heard as closed
+outside, the overview called with the button held (tree as it was, with the pointer capture added): speak True, and no False after the button was let go; it came only when the pointer was back over the box
+spoken (found on the way, not in the audit; box files as in 61faafc37 in this point): the speak key held for 3 s -> speak True, False after 1.5 s, True at once, False after 3.0 s: two recordings, the first one's words lost
+        by itself, on a busy machine: 1 of 12 holds; in the whole way once "Tekrar" and once "Bir sey duymadim." for "Tekrar uzuntulu bir tereddude dustum."

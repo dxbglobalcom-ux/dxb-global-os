@@ -9,36 +9,28 @@ in finer squares: what stands under a click matters more than the rest.
 What another window shows is no news: only the window in front is compared, and what stands on top at the point of a click. Once
 the guard is told what the hand does (`acted`), it also counts ink: cells whose finer squares have changed, which sees thin letters.
 """
-from collections import deque
 from dataclasses import dataclass, replace
 import math
 
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageStat
 
 from front import top_at
 import grid
 from grid import CELLS, CHANGED_SQUARES, GRID, SQUARE
+from moving import Moving
 
-CELL_CHANGED = 12          # grey levels
 PICTURE_CHANGED = 0.015    # share of all cells
 PLACE = (20, 8)            # squares around a point: 80 x 32 screen pixels, a button or a field
 PLACE_CHANGED = 0.05       # share of its squares
 LARGEST_LIST = 0.4         # share of the screen: what popped up over more of it is no list of suggestions
-RESTLESS_PAIRS = 5         # changes inside the window below
-RESTLESS_WINDOW_S = 2.0
-HISTORY_S = 10.0           # how far back a look may still be planned on
 TITLE_LETTERS = 60         # a log is no place for whole titles
 PLANS_KEPT = 600           # a minute of frames at ten a second
 
 INK_NEWS = 10              # ink cells: so many are news while the hand has done nothing,
 INK_PATCH = (5, 7)         # and a patch this wide and high is once it has: its own step may shade a row or draw a ring
 NEAR = (600, 300)          # screen pixels around a point
+SHADE_AT_MOST = 64         # grey levels: a row that is selected gets no other shade than this
 AT_THE_POINTER = 150       # screen pixels around the pointer: what the first press of a gesture changes there is its own doing
-BY_ITSELF_S = 3.0          # after the hand's last step: what changes later has changed without it
-
-_CHANGED = [255 if level >= CELL_CHANGED else 0 for level in range(256)]
-_RESTLESS = [255 if count >= RESTLESS_PAIRS else 0 for count in range(256)]
-_ONE = [1 if level else 0 for level in range(256)]
 
 
 def _window(look):
@@ -72,37 +64,16 @@ class SceneGuard:
         self._knows_the_keyboard = knows_the_keyboard
         self._plans = {}
         self._followed = {}      # seq -> the scene our own hand has made of it, for lines that press keys
-        self._changes = deque()  # (time of the later look, cells that changed since the look before)
-        self._alike = False      # the newest two looks show the same everywhere
+        self._moving = Moving()
         self.front_change = None    # the windows of the last answer `front`, for the log
         self._last = None        # (picture, cells, squares) of the newest look: looks often share a picture
         self._acted = None       # when the hand last did something; None: nobody tells
-        self._by_itself = Image.new("L", GRID)   # cells of the window below that have changed without the hand
-        self._its_window = None
 
     def observe(self, look):
         """Feed one look, in time order."""
-        before = self._last
-        cells, squares = self._seen(look.picture)
-        self._note_what_moves(look, before, cells, squares)
-        self._alike = before is not None and before[1] is cells
-        if before is not None and before[1] is not cells:
-            changed = self._changed_cells(before[1], cells)
-            self._changes.append((look.t, changed))
-            self._alike = not grid.marked(changed)
-        while self._changes and self._changes[0][0] < look.t - HISTORY_S:
-            self._changes.popleft()
-        self._last = (look.picture, cells, squares)
-
-    def _note_what_moves(self, look, before, cells, squares):
-        if self._acted is None:
-            return
-        window = look.place, look.holder, look.area, look.title
-        if window != self._its_window:
-            self._its_window, self._by_itself = window, Image.new("L", GRID)
-        elif before is not None and before[1] is not cells and look.t > self._acted + BY_ITSELF_S:
-            changed = ImageChops.lighter(self._changed_cells(before[1], cells), grid.ink(before[2], squares))
-            self._by_itself = ImageChops.lighter(self._by_itself, ImageChops.darker(changed, grid.seen_of(look)))
+        seen = self._seen(look.picture)
+        self._moving.note(look, self._last and self._last[1:], seen, self._acted)
+        self._last = (look.picture, *seen)
 
     def acted(self, t):
         """The hand has done something at this moment."""
@@ -113,26 +84,31 @@ class SceneGuard:
         moved = self._moved(self.scene(before), look)
         if not self.window_differs(self.scene(before), look) and grid.marked(moved) < PICTURE_CHANGED * grid.marked(grid.seen_of(look)):
             return False
-        self._by_itself = Image.new("L", GRID)
+        self._moving.another_page()
         return True
 
-    def own(self, seq, look, boxes):
-        """What the hand has written stands in these boxes: it is put into the picture planned on, and nothing else is."""
+    def own(self, seq, look, doing):
+        """The hand has changed this (`doing.Doing`): it is put into the picture planned on, and nothing else is."""
         for plans in (self._plans, self._followed):
             if scene := plans.get(seq):
-                plans[seq] = self._with(scene, look, boxes)
+                plans[seq] = self.with_own(scene, look, doing)
 
-    def _with(self, scene, look, boxes):
+    def with_own(self, scene, look, doing):
+        """As `own`, for a scene kept by the caller. A list that a text has opened goes on changing: it counts as a place that moves
+        by itself."""
         cells, squares = scene.cells.copy(), scene.squares.copy()
         now_cells, now_squares = self._seen(look.picture)
-        for box in boxes:
+        for box in doing.drawn:
             for kept, now, (across, down) in ((cells, now_cells, (scene.size[0] / GRID[0], scene.size[1] / GRID[1])),
                                               (squares, now_squares, (SQUARE, SQUARE))):
                 part = (max(int(box[0] / across), 0), max(int(box[1] / down), 0),
                         min(math.ceil(box[2] / across), now.width), min(math.ceil(box[3] / down), now.height))
                 if part[0] < part[2] and part[1] < part[3]:
                     kept.paste(now.crop(part), part[:2])
-        return replace(scene, cells=cells, squares=squares)
+        by_itself = scene.by_itself
+        for box in doing.lively:
+            by_itself = ImageChops.lighter(by_itself, grid.box(box, scene.size))
+        return replace(scene, cells=cells, squares=squares, by_itself=by_itself)
 
     def news(self, seq, look):
         """The box, in screen pixels, around what the window in front shows otherwise than on the frame `seq`, for the log."""
@@ -143,10 +119,8 @@ class SceneGuard:
         return box and [at * side // cells for at, side, cells in zip(box, plan.size * 2, GRID * 2)]
 
     def stands_still(self):
-        """A step has run its course. When the newest two pictures are alike everywhere, what moved before (a window
-        that opened, the overview) was the step's own doing, and no place counts as restless for it."""
-        if self._alike:
-            self._changes.clear()
+        """A step has run its course: what moved until now was its own doing (`Moving.stands_still`)."""
+        self._moving.stands_still()
 
     def planned(self, seq, look):
         """The frame `seq` shows this look."""
@@ -197,10 +171,22 @@ class SceneGuard:
         ink = grid.ink(scene.squares, self._seen(look.picture)[1])
         return grid.marked(ImageChops.darker(ink, ImageChops.darker(scene.seen, grid.seen_of(look)))) < INK_NEWS
 
-    def gesture_differs(self, scene, look, pointer):
-        """Why the rest of a gesture may not go on, or `None`. `scene`: as it stood when its button went down."""
+    def not_as_asked(self, scene, look, points):
+        """Why a yes does not count any more for a step that acts at these screen pixels, or `None`. `scene`: as it stood when the
+        user was asked. A window of ours over the window he was asked about hides what may have changed there."""
+        if why := self.window_differs(scene, look) or self._under(scene, look, points):
+            return why
+        if grid.marked(ImageChops.subtract(scene.seen, grid.seen_of(look))):
+            return "sign"
+        return None if self.same(scene, look) else "question"
+
+    def gesture_differs(self, scene, look, pointer, again=False):
+        """Why the rest of a gesture may not go on, or `None`. `scene`: as it stood when its button went down. `again`: it goes down
+        once more at the same place, which may be shaded now and nothing else."""
         if why := self.window_differs(scene, look) or self._under(scene, look, [pointer]):
             return why
+        if again and self._another_thing(scene, look, pointer):
+            return "place"
         elsewhere = ImageChops.invert(grid.box(grid.around(pointer, 2 * AT_THE_POINTER, 2 * AT_THE_POINTER), scene.size))
         moved = ImageChops.darker(self._moved(scene, look), elsewhere)
         ink = ImageChops.darker(self._ink_moved(scene, look), elsewhere)
@@ -242,11 +228,11 @@ class SceneGuard:
     def scene(self, look, lively=None):
         """The look as a scene to compare later looks with (for `differs`). `lively`: an area
         (of `area_changed`) that may go on changing, as a place that moves by itself."""
-        restless = self._restless(look.t)
+        restless = self._moving.restless(look.t)
         if lively:
             restless.paste(255, lively)
         return _Scene(*self._seen(look.picture), look.picture.size, look.front, look.place, look.overview, restless,
-                      look.title, look.silent, look.holder, look.windows, look.area, grid.seen_of(look), self._by_itself,
+                      look.title, look.silent, look.holder, look.windows, look.area, grid.seen_of(look), self._moving.by_itself,
                       look.t if look.front_t is None else max(look.t, look.front_t))
 
     def differs(self, scene, look, keys):
@@ -291,7 +277,7 @@ class SceneGuard:
         return (left, top, right, bottom) if (right - left) * (bottom - top) <= LARGEST_LIST * CELLS else None
 
     def _moved(self, scene, look):
-        changed = ImageChops.subtract(self._changed_cells(scene.cells, self._seen(look.picture)[0]), scene.restless)
+        changed = ImageChops.subtract(grid.changed(scene.cells, self._seen(look.picture)[0]), scene.restless)
         return ImageChops.darker(changed, ImageChops.darker(scene.seen, grid.seen_of(look)))
 
     def place_differs(self, scene, look, point):
@@ -301,19 +287,34 @@ class SceneGuard:
         cell = tuple(at * cells // side for at, cells, side in zip(point, GRID, scene.size))
         if scene.restless.getpixel(cell):
             return False
-        (x, y), (width, height) = (at // SQUARE for at in point), scene.squares.size
-        box = (max(x - PLACE[0] // 2, 0), max(y - PLACE[1] // 2, 0),
-               min(x + PLACE[0] // 2, width), min(y + PLACE[1] // 2, height))
-        before, now = scene.squares.crop(box), self._seen(look.picture)[1].crop(box)
+        before, now = self._at(point, scene.squares), self._at(point, self._seen(look.picture)[1])
         moved = ImageChops.difference(before, now).point(CHANGED_SQUARES)
         return grid.marked(moved) >= PLACE_CHANGED * moved.width * moved.height
+
+    @staticmethod
+    def _at(point, squares):
+        """The place around a screen pixel."""
+        x, y = (at // SQUARE for at in point)
+        return squares.crop((max(x - PLACE[0] // 2, 0), max(y - PLACE[1] // 2, 0),
+                             min(x + PLACE[0] // 2, squares.width), min(y + PLACE[1] // 2, squares.height)))
+
+    def _another_thing(self, scene, look, point):
+        """What stands at the place has other lines now: its ground may have another shade, as of a row that was selected."""
+        if scene.size != look.picture.size:
+            return True
+        before, now = self._at(point, scene.squares), self._at(point, self._seen(look.picture)[1])
+        shade = int(ImageStat.Stat(now).median[0] - ImageStat.Stat(before).median[0])
+        if abs(shade) > SHADE_AT_MOST:
+            return True
+        moved = ImageChops.difference(before.point([min(max(level + shade, 0), 255) for level in range(256)]), now)
+        return grid.marked(moved.point(CHANGED_SQUARES)) >= PLACE_CHANGED * moved.width * moved.height
 
     def still(self, before, now):
         """Nothing moved between two looks but what moves by itself; in the window in front alone, while it stays the same."""
         a, b = self._seen(before.picture)[0], self._seen(now.picture)[0]
         if a is b:
             return True
-        moved = ImageChops.subtract(self._changed_cells(a, b), self._restless(now.t))
+        moved = ImageChops.subtract(grid.changed(a, b), self._moving.restless(now.t))
         if (before.front, before.place, before.holder, before.area) == (now.front, now.place, now.holder, now.area):
             moved = ImageChops.darker(moved, grid.seen_of(now))
         return not grid.marked(moved)
@@ -325,15 +326,3 @@ class SceneGuard:
             return last[1:]
         grey = picture.convert("L")
         return grey.resize(GRID, Image.Resampling.BOX), grey.reduce(SQUARE)
-
-    @staticmethod
-    def _changed_cells(a, b):
-        return ImageChops.difference(a, b).point(_CHANGED)
-
-    def _restless(self, at):
-        """Cells that changed again and again in the time before `at`."""
-        counts = Image.new("L", GRID)
-        for stamp, cells in list(self._changes):    # a copy: the looks go on while the hand's thread asks
-            if at - RESTLESS_WINDOW_S <= stamp <= at:
-                counts = ImageChops.add(counts, cells.point(_ONE))
-        return counts.point(_RESTLESS)

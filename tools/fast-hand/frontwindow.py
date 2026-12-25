@@ -138,7 +138,10 @@ class FrontWindow:
             name = Atspi.Text.get_text(parts["filename_entry"][0], 0, -1)
         elif "filename_label" in parts:
             name = parts["filename_label"][0].get_name()
+        address = parts.get("location_entry", (None,))[0]
         return FileWindow(
+            accepts=parts["accept_button"][0].get_name() or self._label(parts["accept_button"][0]) or None,
+            address=address and Atspi.Text.get_text(address, 0, -1),
             saves="filename_widget" in parts, name=name, typing=next(typing, None),
             places=self._places(parts["path_bar"][0]) if "path_bar" in parts else (),
             ready=parts["accept_button"][1].contains(Atspi.StateType.SENSITIVE),

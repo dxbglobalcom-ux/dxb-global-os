@@ -19,14 +19,15 @@ class Handling:
         self.acted_at = None                 # the present line's first press, on the run's clock
         self.suggestions = None              # the area of what popped up while a text was typed
 
-    async def move_hand(self, step, scene, place=None, sizes=(None, None), own_window=False, permit=None, pasted=None):
-        """The hand does the step in its own thread, and asks a `Permit` before every press; gives it back."""
+    async def move_hand(self, step, scene, place=None, sizes=(None, None), own_window=False, permit=None, **how):
+        """The hand does the step in its own thread, and asks a `Permit` before every press; gives it back. `how`: as in
+        `Hand.carry`."""
         if self._run.halted.is_set():
             raise Over
         permit = permit or Permit(self._watch, self._run.halted, step, scene, place or nowhere, self.suggestions,
                                   own_window, lambda: self._hand.pointer)
         try:
-            whole = await asyncio.to_thread(self._hand.carry, step, sizes[0], permit, sizes[1], pasted)
+            whole = await asyncio.to_thread(self._hand.carry, step, sizes[0], permit, sizes[1], **how)
         finally:
             self._watch.stepped()
             if self._hand.first_input is not None and self.acted_at is None:
@@ -45,9 +46,9 @@ class Handling:
 
     async def write(self, step, scene, seq):
         """A text goes from its first letter to its ink, and only then on."""
-        writing = self._desk.typist.writing(step, scene, self.suggestions)
+        writing = await asyncio.to_thread(self._desk.typist.writing, step, scene, self.suggestions)
         try:
-            await self.move_hand(step, scene, permit=writing, pasted=writing.pasted)
+            await self.move_hand(step, scene, permit=writing, pasted=writing.pasted, first_alone=writing.first_alone)
             if not await asyncio.to_thread(writing.finish):
                 raise Stale(writing.why) if writing.why else Over
         except Stale as exc:
@@ -56,7 +57,7 @@ class Handling:
                 await self._alongside.clear(look.area)
             raise
         look = self._watch.peek()
-        self._watch.guard.own(seq, look, self._desk.typist.own_rows(look))
+        self._watch.guard.own(seq, look, self._desk.typist.own_rows(look).and_also(writing.own_doing(look)))
 
     def drops(self, step):
         """The step lets a button go on a new place."""

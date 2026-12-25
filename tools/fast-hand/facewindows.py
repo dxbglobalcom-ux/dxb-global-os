@@ -17,6 +17,7 @@ import json
 import os
 from pathlib import Path
 import resource
+import signal
 import socket
 import subprocess
 import sys
@@ -29,8 +30,9 @@ from PyQt6.QtCore import QObject, QRect, QTimer, QUrl, pyqtSignal  # noqa: E402
 from PyQt6.QtGui import QGuiApplication  # noqa: E402
 from PyQt6.QtNetwork import QLocalServer  # noqa: E402
 
-from face import SOCKET  # noqa: E402
+from face import SOCKET, WINDOWS  # noqa: E402
 import ground  # noqa: E402
+import peers  # noqa: E402
 from pane import Pane, end_process  # noqa: E402
 
 PAGES = Path(__file__).resolve().parent / "face"
@@ -43,8 +45,8 @@ def address():
 
 
 class _Face(QObject):
-    """What one caller at a time shows on both windows. The newest caller has the face; with a caller all goes that it showed,
-    but for a closing line, which stands its time."""
+    """What one caller shows on both windows: the box that has the desktop, and nobody else. With it all goes that it showed, but for a
+    closing line, which stands its time."""
 
     def __init__(self, panes, server):
         super().__init__()
@@ -53,7 +55,8 @@ class _Face(QObject):
         self._caller = None
         self._sign = None           # what the sign is to show while the hand works
         self._clear = None          # the part of the screen that is to be free of it
-        self._going = None          # the order whose window somebody waits to see gone
+        self._going = None          # the order whose window somebody waits to see gone,
+        self._goes = None           # and the number under which that is told
         self._late = QTimer(singleShot=True, interval=GONE_MS, timeout=lambda: self._gone(False))
         self._look = QTimer(interval=5, timeout=self._look_whether_it_has_gone)
         self._front.told.connect(lambda what: self._tell(**what))
@@ -65,8 +68,12 @@ class _Face(QObject):
 
     # --- the caller ----------------------------------------------------------------
     def _called(self):
+        caller = self._server.nextPendingConnection()
+        if not peers.is_the_box(int(caller.socketDescriptor())):
+            caller.abort()
+            return
         self._left_alone()
-        caller = self._caller = self._server.nextPendingConnection()
+        self._caller = caller
         caller.readyRead.connect(lambda: self._read(caller))
         caller.disconnected.connect(lambda: self._hung_up(caller))
         self._read(caller)
@@ -88,8 +95,6 @@ class _Face(QObject):
     def _read(self, caller):
         while caller is self._caller and caller.canReadLine():
             request = json.loads(bytes(caller.readLine()))
-            if request["moment"] == "end":
-                end_process()
             self._verbs[request["moment"]](request)
 
     def _tell(self, **said):
@@ -133,8 +138,8 @@ class _Face(QObject):
         self._front.more(order.pop("moment"), **order)
 
     # --- the way out of what has the keyboard ----------------------------------------------
-    def _go(self, _):
-        self._going = self._front.order or {}
+    def _go(self, order):
+        self._going, self._goes = self._front.order or {}, order["n"]
         self._front.leave()
         self._late.start()
         self._look.start()
@@ -146,7 +151,7 @@ class _Face(QObject):
 
     def _gone(self, there):
         self._stop_waiting()
-        self._tell(gone=there)
+        self._tell(gone=there, n=self._goes)
 
     def _stop_waiting(self):
         self._late.stop()
@@ -163,6 +168,7 @@ class _X:
         x.XInternAtom.argtypes = ctypes.c_void_p, ctypes.c_char_p, ctypes.c_int
         x.XDefaultRootWindow.argtypes = x.XFree.argtypes = (ctypes.c_void_p,)
         x.XFlush.argtypes = (ctypes.c_void_p,)
+        x.XQueryKeymap.argtypes = ctypes.c_void_p, ctypes.c_char_p
         x.XChangeProperty.argtypes = [ctypes.c_void_p] + [ctypes.c_ulong] * 3 + [ctypes.c_int] * 2 + [ctypes.c_char_p, ctypes.c_int]
         x.XGetWindowProperty.argtypes = [ctypes.c_void_p, ctypes.c_ulong, ctypes.c_ulong, ctypes.c_long, ctypes.c_long, ctypes.c_int,
                                          ctypes.c_ulong] + [ctypes.c_void_p] * 5
@@ -175,6 +181,13 @@ class _X:
         """Change something about it: its owner hears of it, with the server's time."""
         self._x.XChangeProperty(self._display, int(window.winId()), self._now, self._string, 8, 0, b"", 0)
         self._x.XFlush(self._display)
+
+    def keys_down(self):
+        """The keys that are down now, by their codes; the server hears them all from the compositor when a window of its own gets the
+        keyboard, a modifier too, of which no window is told (measured)."""
+        bits = ctypes.create_string_buffer(32)
+        self._x.XQueryKeymap(self._display, bits)
+        return frozenset(8 * n + bit for n, byte in enumerate(bits.raw) for bit in range(8) if byte >> bit & 1)
 
     def in_front(self, window):
         """Whether the compositor has it in front. Qt itself says so also when the compositor has refused it (measured)."""
@@ -193,6 +206,9 @@ class _NoX:
 
     def touch(self, window):
         pass
+
+    def keys_down(self):
+        return frozenset()
 
     def in_front(self, window):
         return window.isActive()
@@ -264,7 +280,7 @@ def serve():
         """Who can call it finds both pages ready."""
         if all(pane.up for pane in panes):
             waiting.stop()
-            if _somebody_there():
+            if _the_other():
                 end_process("the face is there already")
             QLocalServer.removeServer(address())    # what a broken one has left
             if not server.listen(address()):
@@ -275,16 +291,15 @@ def serve():
     del face, engine
 
 
-def _somebody_there():
+def _the_other():
+    """The process that has the windows already, or `None`. Another program at our door is not it."""
     with socket.socket(socket.AF_UNIX) as link:
-        return link.connect_ex(address()) == 0
+        return peers.process_at(link) if link.connect_ex(address()) == 0 and peers.is_program(link, WINDOWS) else None
 
 
 def end():
-    with socket.socket(socket.AF_UNIX) as link:
-        if link.connect_ex(address()) == 0:
-            link.sendall(b'{"moment": "end"}\n')
-            link.recv(1)
+    if process := _the_other():
+        os.kill(process, signal.SIGTERM)
 
 
 if __name__ == "__main__":

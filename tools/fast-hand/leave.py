@@ -15,13 +15,17 @@ import target
 MARGIN_S = 1        # of the time the brain gives a line, for what nobody has counted
 WINDOW_BACK_S = 1   # after a yes, until the window it was given for is in front again
 SEND = "sending is left to the user: the whole text cannot be shown"
+DELETION = "the deletion is left to the user: what is selected cannot be read, and it would not come back"
 CLICK_FIRST = ('The keyboard was not where this line belongs: nothing was typed. First click the field it is for, or write '
                'open "<the program>"; then type. ')
 NO_RETURN = "Return was not pressed, it could have sent something: click instead. "
+NO_FIELD = ("The key was not pressed: nothing shows that the keyboard is in a field. To write over what stands in a field, click it "
+            "three times (click X Y x3) and type. ")
+NOT_SEEN = "Nothing was removed: what is selected cannot be read, and it would not come back. Click the file it is about first. "
 
 
 class Leave:
-    def __init__(self, run, wire, watch, questions, *, hand, desk, places, story, handling, give_back):
+    def __init__(self, run, wire, watch, questions, *, hand, desk, places, story, handling, alongside, give_back):
         """`give_back(why, more, step, item)`: the line is not carried out, and the brain gets the rest as a new task."""
         self._run = run
         self._wire = wire
@@ -32,6 +36,7 @@ class Leave:
         self._places = places
         self._story = story
         self._handling = handling
+        self._alongside = alongside
         self._give_back = give_back
         self.allowed = None                  # the rule under which the caller has just allowed the step
         self.put_back = []                   # modifiers that went down again after a late yes: they come up behind the step
@@ -49,25 +54,57 @@ class Leave:
         what is left to be compared."""
         look = await self.judge(step, scene, place)
         if self._desk and (why := await asyncio.to_thread(self._desk.why_not_here, step, look)):
-            if "keyboard" not in self._sent_away:
-                await self._send_away("keyboard", CLICK_FIRST, step, item)
+            await self._once("keyboard", CLICK_FIRST, step, item)
+            look = await self._all_in_sight(step, look, scene, place)
             question = Question(4, step.raw, f"The run has not put the keyboard here ({why}).", "elsewhere")
             await self._questions.needed(step, item, look, places, searched=False)
             scene, place = await self._ask(question, step, item, look, scene, place, places, park_at)
             look = self._watch.look()
-            self._desk.seat.given(look)
+            await asyncio.to_thread(self._desk.take_the_seat, look)
         closes = self._desk and self._change_of_his_windows(step, look, places)
         question = await self._questions.needed(step, item, look, places, searched=step.verb != "open")
         if closes and (question is None or question.rule != 2):
             question = Question(2, step.raw, "It closes the window, or a part of it.", "closes")
         if question is None:
+            self.in_time(step)
             return scene, place
-        if self._desk and question.kind in LEAVES and not (text := await self._questions.text_that_leaves(question)):
-            if text == "" and "return" in step.keys and "send" not in self._sent_away:
-                await self._send_away("send", NO_RETURN, step, item)
-            self._run.end("left", SEND)
-            raise Over
+        if self._desk:
+            if (seen := await self._all_in_sight(step, look, scene, place)) is not look:
+                look = seen
+                question = await self._questions.needed(step, item, look, places, searched=step.verb != "open") or question
+            await self._may_be_asked(question, step, item)
         return await self._ask(question, step, item, look, scene, place, places, park_at)
+
+    async def _may_be_asked(self, question, step, item):
+        """Nobody is asked for a yes to what cannot be shown: the step is left to the user."""
+        if question.kind in LEAVES and not (text := await self._questions.text_that_leaves(question)):
+            if text == "" and "return" in step.keys:
+                await self._once("send", NO_RETURN, step, item)
+            self._leave_it(SEND)
+        if self._questions.deletes_unseen(question):
+            await self._once("selection", NOT_SEEN, step, item)
+            self._leave_it(DELETION)
+        if question.kind == "key_unseen" and target.on_the_text(step.keys):
+            await self._once("field", NO_FIELD, step, item)
+
+    def _leave_it(self, message):
+        self._run.end("left", message)
+        raise Over
+
+    async def _all_in_sight(self, step, look, scene, place):
+        """The look a question can rest on: no window of ours covers a part of the window it is about."""
+        if not self._run.direct or not self._alongside.is_covered(look.area):
+            return look
+        await self._alongside.clear(look.area, for_a_question=True)
+        if self._alongside.is_covered(look.area):
+            raise Stale("sign")
+        return await self.judge(step, scene, place)
+
+    def in_time(self, step):
+        """`Stale` when the brain would give the line up before the step is done. It is one account from the line's arrival on, for
+        all that was read and asked meanwhile."""
+        if self._desk and not self._wire.parked and self._by - time.monotonic() < seconds(step) + MARGIN_S:
+            raise Stale("time")
 
     async def judge(self, step, scene, place):
         """The look the step may be carried out on; `Stale` when the scene has changed."""
@@ -82,8 +119,7 @@ class Leave:
         moved = place(look) if why is None or self._desk and why == "picture" else None
         if why := moved or why:
             raise Stale(why)
-        if self._desk and not self._wire.parked and self._by - time.monotonic() < seconds(step) + MARGIN_S:
-            raise Stale("time")
+        self.in_time(step)
         return look
 
     def _change_of_his_windows(self, step, look, places):
@@ -110,7 +146,7 @@ class Leave:
 
         def scene_asked_on(look):
             if self._desk:
-                return guard.window_differs(asked_on, look) or (None if guard.same(asked_on, look) else "question")
+                return guard.not_as_asked(asked_on, look, places)
             return guard.differs(asked_on, look, keys_only)
 
         def place_asked_on(look):
@@ -144,17 +180,19 @@ class Leave:
         return scene, place
 
     async def _see_the_window_back(self, asked_on):
-        """The question had a window of its own. A yes counts only for the window it was asked about."""
+        """The question had a window of its own. A yes counts only for the window it was asked about, and once all of it is seen again."""
         self._desk.hands.excuse()
         until = time.monotonic() + WINDOW_BACK_S
-        while (look := self._watch.look()).holder != asked_on.holder or look.front != asked_on.front:
+        while (look := self._watch.look()).holder != asked_on.holder or look.front != asked_on.front or (
+                self._run.direct and self._alongside.is_covered(look.area) and time.monotonic() < until):
             if time.monotonic() >= until:
                 self._run.end("no", "the window the question was about did not come back to the front", "front")
                 raise Over
             await self._run.nap(self._run.settings.min_gap_s)
         self._desk.hands.excuse()
 
-    async def _send_away(self, why, more, step, item):
-        """The line is not carried out, and the brain begins anew with a sentence more; once in a run for each reason."""
-        self._sent_away.add(why)
-        await self._give_back(why, more, step, item)
+    async def _once(self, why, more, step, item):
+        """The first time in a run for this reason the line is not carried out, and the brain begins anew with a sentence more."""
+        if why not in self._sent_away:
+            self._sent_away.add(why)
+            await self._give_back(why, more, step, item)

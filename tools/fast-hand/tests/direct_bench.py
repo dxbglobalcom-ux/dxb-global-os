@@ -1,5 +1,6 @@
 """The drawn page of DIRECT.md 7, as it answers to mouse and keyboard, and a run that is told of the keyboard."""
 import functools
+import threading
 import time
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -43,9 +44,19 @@ class Page:
         self.tab = "moves"          # or "stays", "late", "button"
         self.blocks = []            # (box, grey) drawn over the page
         self.words = "Uçuş formu"   # what a reading of the whole page gives
+        self.row = 1000             # letters in a row: a longer text goes on in the next one
+        self.swallows_ctrl = False
+        self.hint = 0               # letters of a grey hint in each empty field
+        self.ink_after = 0          # seconds from a letter to its ink
+        self.drawn = []             # when the page was drawn
+        self.marked = False         # a Tab has marked what stands in the field: the next letter replaces it
+        self.misread = lambda words: words
         self.unread = lambda box: False
         self.down = set()
         self.due = []               # (when, what) that happens by itself
+        self.blinks = True          # the mark comes and goes every half second, and stands still so long after a key
+        self.touched = time.monotonic()
+        self.ticking = threading.RLock()
         self.on_key = lambda name: None
         self.on_click = lambda n: None
         self.draw()
@@ -65,7 +76,11 @@ class Page:
             self.down.add(name)
             self._key(name)
 
+    def mark_shows(self):
+        return not self.blinks or int((time.monotonic() - self.touched) / 0.5) % 2 == 0
+
     def _clicked(self):
+        self.touched = time.monotonic()
         x, y = self.pointer
         for n in range(12):
             left, top = COLUMNS[n % 3], ROWS[n // 3]
@@ -75,35 +90,45 @@ class Page:
         self.on_click(self.focus)
 
     def _key(self, name):
+        self.touched = time.monotonic()
         if name == "tab":
             self._tab()
         elif "ctrl" in self.down:
-            if name == "v" and isinstance(self.focus, int):
+            if name == "v" and isinstance(self.focus, int) and not self.swallows_ctrl:
                 self.texts[self.focus] += self.bench.clip.text
         elif len(name) == 1 and isinstance(self.focus, int):
-            self.texts[self.focus] += name
+            self.texts[self.focus] = name if self.marked else self.texts[self.focus] + name
+            self.marked = False
         self.on_key(name)
-        self.draw()
+        if self.ink_after and len(name) == 1:
+            self.due.append((time.monotonic() + self.ink_after, lambda: None))
+        else:
+            self.draw()
 
     def _tab(self):
         if self.focus is None or self.tab == "stays":
             return
         def move():
             self.focus = "button" if self.tab == "button" else self.order[(self.order.index(self.focus) + 1) % 12]
+            self.marked = self.focus != "button" and bool(self.texts[self.focus])
         if self.tab == "late":
             self.due.append((time.monotonic() + 0.3, move))
         else:
             move()
 
     def tick(self):
-        """Called before every look."""
-        for due in [due for due in self.due if due[0] <= time.monotonic()]:
-            self.due.remove(due)
-            due[1]()
+        """Called before every look, by whichever thread looks."""
+        with self.ticking:
+            for due in [due for due in self.due if due[0] <= time.monotonic()]:
+                self.due.remove(due)
+                due[1]()
+                self.draw()
+        if self.mark_shows() != self.drawn_with_a_mark and isinstance(self.focus, int):
             self.draw()
 
     # --- what it shows -----------------------------------------------------------------
     def draw(self):
+        shows = self.drawn_with_a_mark = self.mark_shows()
         picture = Image.new("RGB", SCREEN, (32,) * 3)
         pen = ImageDraw.Draw(picture)
         pen.rectangle((880, 40, 2559, 1439), fill=(255,) * 3)
@@ -111,17 +136,21 @@ class Page:
             left, top = COLUMNS[n % 3], ROWS[n // 3]
             has_it = n == self.focus
             pen.rectangle((left, top, left + 479, top + 59), outline=(90 if has_it else 180,) * 3, width=4 if has_it else 1)
+            for k in range(self.hint if not text else 0):
+                pen.rectangle((left + 16 + 12 * k, top + 22, left + 23 + 12 * k, top + 37), fill=(150,) * 3)
             for k, letter in enumerate(text):
                 if letter != " ":
-                    pen.rectangle((left + 16 + 12 * k, top + 22, left + 23 + 12 * k, top + 37), fill=(0,) * 3)
-            if has_it:
-                x = left + 16 + 12 * len(text)
-                pen.rectangle((x, top + 18, x + 1, top + 41), fill=(0,) * 3)
+                    x, y = left + 16 + 12 * (k % self.row), top + 22 + 30 * (k // self.row)
+                    pen.rectangle((x, y, x + 7, y + 15), fill=(0,) * 3)
+            if has_it and shows:
+                x, y = left + 16 + 12 * (len(text) % self.row), top + 18 + 30 * (len(text) // self.row)
+                pen.rectangle((x, y, x + 1, y + 23), fill=(0,) * 3)
         if self.focus == "button":
             pen.rectangle((1992, 700, 2200, 759), outline=(90,) * 3, width=4)
         for box, grey in self.blocks:
             pen.rectangle(box, fill=(grey,) * 3)
         self.bench.eye.set(picture=picture)
+        self.drawn.append(time.monotonic())
 
     def read(self, picture, box, page=False):
         """The drawn text of a box; of a whole page its words."""
@@ -131,10 +160,12 @@ class Page:
             raise Unread
         read = []
         for n, text in enumerate(self.texts):
-            left, top = COLUMNS[n % 3] + 16, ROWS[n // 3] + 22
-            if top < box[3] and box[1] < top + 16:
-                read.append("".join(letter for k, letter in enumerate(text) if left + 12 * k < box[2] and box[0] < left + 12 * k + 8))
-        return " ".join(filter(None, read))
+            for row in range(len(text) // self.row + 1):
+                left, top = COLUMNS[n % 3] + 16, ROWS[n // 3] + 22 + 30 * row
+                if top < box[3] and box[1] < top + 16:
+                    letters = text[row * self.row:(row + 1) * self.row]
+                    read.append("".join(letter for k, letter in enumerate(letters) if left + 12 * k < box[2] and box[0] < left + 12 * k + 8))
+        return self.misread(" ".join(filter(None, read)))
 
 
 class Keyboard:
@@ -145,11 +176,23 @@ class Keyboard:
         self.told = None        # the `Field`
         self.name = "Google Chrome"
         self.files = None
+        self.place = None       # the folder they lie in
+        self.lies = lambda x, y: None       # what a click only selects there
         self.his = None         # when he touched something
         self.broken = False
 
     def field(self):
         return self.told() if callable(self.told) else self.told
+
+    def has_it(self, id):
+        field = self.field()
+        return field is not None and field.id == id
+
+    def folder(self):
+        return self.place
+
+    def under(self, x, y):
+        return self.lies(x, y)
 
     def text_of(self, id):
         field = self.field()

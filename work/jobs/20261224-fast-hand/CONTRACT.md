@@ -84,6 +84,7 @@ where it was asked. A part that hangs ends the run: after 5 s (accessibility), 1
 | *(direct)* `seat`, `ink`, `target` | pure: where the run has put the keyboard; what new writing looks like and whether a value stands there; what a key or click does at its place |
 | *(direct)* `desk`, `typist`, `pagewords`, `hands`, `veil`, `about` | inner parts: what the run keeps of the keyboard, going from field to field on evidence, what the page speaks of, the user's own hand, our own windows taken out of a look, `question.about` |
 | *(direct)* `leave`, `handling`, `alongside`, `overview`, `steps`, `grid` | parts of `work` and `scene` in files of their own: may a step be done now; what the hand is given and what came of it; the user's hands and our windows meanwhile; the way through the overview; what a step is; a picture as a grid of cells |
+| *(direct)* `writing`, `values`, `doing`, `moving`, `quiet` | after the audit, out of `typist`, `scene` and `work`: one text's way into its field; what the run has written and whether it stands there; what a step of the hand's own is known to change; what moves by itself; the lines that touch nothing |
 | *(direct)* `keyboard`, `ownwindows`, `choice` | what the real desktop tells of the keyboard and where the box's windows stand (imported only by it); which brain, and what the plan offers |
 | `fasthand.py` | the command line (section 10) |
 

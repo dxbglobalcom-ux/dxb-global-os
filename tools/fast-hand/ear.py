@@ -4,7 +4,9 @@
 
 A box speaks to it over a socket, in lines of JSON: `{}`, a recording is on its way; `{"n": 3, "bytes": 96000}` and right behind
 it the sound, 16 kHz, one channel, 16 bits. The answer is `{"n": 3, "text": "…"}`, the text empty when nobody spoke. A recording
-that is still waiting when the next one comes is not heard. When neither card nor processor can hear, the ear ends.
+that is still waiting when the next one of the same box comes is not heard. Nobody is listened to but the box that has the desktop;
+one that says more than a recording can hold, or stops in the middle of it, is hung up on. When neither card nor processor can hear,
+the ear ends.
 
 Sound and words stay in memory: of an error that comes while it hears, only the kind is written down.
 """
@@ -20,6 +22,7 @@ import threading
 import time
 
 from locks import Taken, alone
+import peers
 
 SOCKET = "dxb-fast-hand-ear.sock"       # in $XDG_RUNTIME_DIR, as the two beside it
 LOCK = "dxb-fast-hand-ear.lock"
@@ -30,6 +33,9 @@ KINDS = {"cuda": "int8_float16", "cpu": "int8"}     # how the engine calculates 
 THREADS = 10
 CARD_NEEDS_MIB = 4096       # it takes 2.0 GB, and failed with 2.7 free (measured)
 RATE = 16000
+LONGEST_BYTES = 61 * 2 * RATE        # he can hold the key for 60 s
+ORDER_BYTES = 200
+ARRIVES_S = 5               # a recording is here so soon after its first byte: it comes from this machine's memory
 A_SECOND_OF_NOTHING = bytes(2 * RATE)
 LANGUAGES = ("tr", "en")
 STAYS_S = 15 * 60           # after its last use
@@ -130,12 +136,12 @@ class _Recording:
 
 
 class _Desk:
-    """Where the newest recording lies until the engine takes it, and the account of when the ear was last used."""
+    """Where the newest recording of each box lies until the engine takes it, and the account of when the ear was last used."""
 
     def __init__(self, now):
         self._now = now
         self._laid = threading.Condition()
-        self._recording = None
+        self._waiting = {}      # the link -> its recording, the one that has waited longest first
         self._used = self._began = now()
         self._busy = True       # getting ready counts as work
         self.broken = False
@@ -145,30 +151,28 @@ class _Desk:
 
     def lay(self, recording):
         with self._laid:
-            self._recording = recording
+            self._waiting[recording.link] = recording
             self._laid.notify()
 
     def forget(self, link):
         """That box has gone."""
         with self._laid:
-            if self._recording and self._recording.link is link:
-                self._recording = None
+            self._waiting.pop(link, None)
 
     def next(self):
-        """The newest recording, once there is one; to ask for it says that the one before is done."""
+        """A recording, once there is one; to ask for it says that the one before is done."""
         with self._laid:
             self.used()
             self._busy = False
-            self._laid.wait_for(lambda: self._recording)
-            recording, self._recording = self._recording, None
+            self._laid.wait_for(lambda: self._waiting)
             self._busy, self._began = True, self._now()
-            return recording
+            return self._waiting.pop(next(iter(self._waiting)))
 
     def is_over(self):
         with self._laid:
             if self._busy:
                 return self.broken or self._now() - self._began >= HANGS_S
-            return self._recording is None and self._now() - self._used >= STAYS_S
+            return not self._waiting and self._now() - self._used >= STAYS_S
 
 
 def serve(listener, library, now=time.monotonic):
@@ -200,18 +204,64 @@ def _work(ear, desk):
         desk.broken = True
 
 
+class _Said:
+    """What comes over a link: nothing for as long as it likes, but what has begun is here in time and not without end."""
+
+    def __init__(self, link):
+        self._link, self._have = link, bytearray()
+        self._until = None
+
+    def line(self):
+        """The next order, `b""` when the box has gone."""
+        self._until = time.monotonic() + ARRIVES_S if self._have else None
+        if not self._have and not self._more():
+            return b""
+        while (end := self._have.find(b"\n")) < 0:
+            if len(self._have) > ORDER_BYTES:
+                raise ValueError("no order is so long")
+            self._more() or self._broke_off()
+        return self._take(end + 1)
+
+    def sound(self, count):
+        """What stands behind the order."""
+        if not 0 <= count <= LONGEST_BYTES:
+            raise ValueError("no recording is so long")
+        while len(self._have) < count:
+            self._more() or self._broke_off()
+        return self._take(count)
+
+    def _more(self):
+        self._link.settimeout(None if self._until is None else max(self._until - time.monotonic(), 0.001))
+        piece = self._link.recv(1 << 16)
+        self._until = self._until or time.monotonic() + ARRIVES_S
+        self._have += piece
+        return piece
+
+    def _take(self, count):
+        piece = bytes(self._have[:count])
+        del self._have[:count]
+        return piece
+
+    @staticmethod
+    def _broke_off():
+        raise ValueError("it broke off")
+
+
 def _attend(link, desk):
     """Take the recordings of one box until it goes."""
     desk.used()
-    with link, link.makefile("rb") as said:
+    said = _Said(link)
+    with link:
         try:
-            for line in said:
+            while line := said.line():
+                if not peers.is_the_box(link):
+                    break
                 desk.used()
                 order = json.loads(line)
                 if order:
-                    desk.lay(_Recording(link, order["n"], said.read(order["bytes"])))
-        except (OSError, ValueError):
-            pass        # it broke, perhaps in the middle of a line
+                    desk.lay(_Recording(link, order["n"], said.sound(order["bytes"])))
+        except (OSError, ValueError, KeyError, TypeError):
+            pass        # it broke, or speaks nonsense
         desk.forget(link)
 
 

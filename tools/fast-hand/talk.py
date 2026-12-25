@@ -37,6 +37,8 @@ class Talk:
         self._awaited = None        # the recording whose words are on their way
         self._box = None
         self._brain = None          # `(model, level)` for the next run; `None`: the tool's own choice
+        self._choosing = 0          # choices of his that nobody has said yes or no to yet
+        self._speaking = False      # he holds the speak key, and the microphone is open
         self._sentence = None       # waits to be started, with no window of ours in the way any more
         self._run = None            # until its process has gone
 
@@ -55,7 +57,8 @@ class Talk:
         who = self._owner.who() or {}
         if who.get("who") == "run":
             self._owner.stop(who.get("home"))
-            self._face.closing(telling.line("session_stopped", self._lang))
+            if self._take():
+                self._close_with(telling.line("session_stopped", self._lang))
         elif not self._owner.pass_on():
             if self._take():        # that box was just going
                 return self._open()
@@ -96,29 +99,53 @@ class Talk:
         self._box.brains(models, self._brain, while_open(partial(self._choose, while_open, models)))
 
     def _choose(self, while_open, models, model, level):
-        before, self._brain = self._brain, (model, level)
+        """What he has chosen counts only when the tool has said yes; a sentence he sends meanwhile waits for that."""
+        self._choosing += 1
 
-        def refused(why):
-            self._brain = before
-            self._box.say(telling.Line(why, False))
+        def told(why):
+            self._choosing -= 1
+            if not why:
+                self._brain = model, level
+                self._go()
+            elif not self._choosing:        # else a later choice of his settles it
+                refused(telling.Line(why, False))
+
+        def refused(line):
+            if self._at is LEAVING:     # the sentence was for this brain, so no other one gets it
+                self._sentence = None
+                self._close_with(line)
+            else:
+                while_open(show)(line)
+
+        def show(line):
+            self._box.say(line)
             self._show_brains(while_open, models)
-        self._brains.choose(model, level, while_open(lambda why: why and refused(why)))
+        self._brains.choose(model, level, told)
 
     def _speaks(self, while_open, down):
         """`down`: `True` he holds the speak key, `False` he lets go, `None` the box has lost the keyboard while he held it."""
-        if down is None:
-            return self._ear.cancel()
         if down:
             self._spoken += 1
             self._awaited = None
-            return self._ear.begin(self._spoken, while_open(self._box.level))
+            self._speaking = True
+            return self._ear.begin(self._spoken, while_open(self._box.level), while_open(partial(self._has_spoken_long, while_open)))
+        if not self._speaking:
+            return
+        self._speaking = False
+        if down is None:
+            return self._ear.cancel()
         this = self._awaited = self._spoken
-
-        def patience():
-            if self._awaited == this:
-                self._box.say(telling.line("not_ready", self._lang))
         self._ear.end(this, while_open(self._heard))
-        self._clock.later(AT_ONCE_S, while_open(patience))
+        self._clock.later(AT_ONCE_S, while_open(partial(self._say_that_it_writes, this)))
+
+    def _has_spoken_long(self, while_open):
+        """The longest he can speak at once is over while he still holds the key."""
+        self._speaks(while_open, False)
+        self._say_that_it_writes(self._spoken)
+
+    def _say_that_it_writes(self, recording):
+        if self._awaited == recording:
+            self._box.say(telling.line("writing", self._lang))
 
     def _heard(self, what):
         if what.id != self._awaited:
@@ -148,8 +175,8 @@ class Talk:
 
     # --- the run --------------------------------------------------------------------------------------
     def _go(self):
-        """Start the sentence that waits, once the run before it has gone."""
-        if self._sentence is None or self._run:
+        """Start the sentence that waits, once the run before it has gone and his brain is settled."""
+        if self._sentence is None or self._run or self._choosing:
             return
         sentence, self._sentence = self._sentence, None
         self._at = WORK

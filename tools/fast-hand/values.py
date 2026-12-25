@@ -1,0 +1,159 @@
+"""The texts a run has written: do they stand where they were written, and which of them would leave by a Return or a click.
+
+At the end a word misread by one letter still counts (`ink.stands`). Before a text leaves nothing does: every word and every sign of it
+has to be read as it was typed (`ink.exactly`), or accessibility tells it.
+"""
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, replace
+import re
+
+from PIL import Image
+
+import ink
+from names import Unread
+
+ONE_LINE = 60       # letters: a longer text may go on in the next line
+SIDE_BY_SIDE = 6
+READ_AROUND = (10, 8, 60, 8)        # pixels to the left, above, to the right and below of a value that is read back
+BEFORE_IT_GOES = (40, 24, 60, 24)   # of a text that is about to leave: what stood there before must be seen
+SIZES = (1, 2, 3)   # how many times larger a text that is about to leave is read: small signs are misread at their own size
+PROMPT = re.compile(r"[$#%>❯»]\s*$")
+
+
+@dataclass(frozen=True)
+class Value:
+    """A text this run has written, and where it stands."""
+    text: str
+    box: tuple              # of its ink, in screen pixels
+    window: str | None
+    field: str | None       # as accessibility names it, or `None`
+    before: str = ""        # what stood in that field before
+    chain: int = 0          # the fields a run goes through by Tab from one click on are one form
+    in_sight: bool = True   # `False`: the page has moved since, nobody knows where it stands now
+
+    @property
+    def has_lines(self):
+        return "\n" in self.text or len(self.text) > ONE_LINE
+
+
+class Values:
+    def __init__(self, keyboard, read):
+        """`keyboard`: what the desktop tells of the keyboard; `read(picture, box)`: the words there, or `None`: nothing can be read."""
+        self._keyboard = keyboard
+        self._read = read
+        self.all = []
+
+    @property
+    def last(self):
+        return self.all[-1] if self.all else None
+
+    # --- what becomes of them ---------------------------------------------------------------
+    def add(self, value, written_over):
+        """`written_over`: what stood in its place goes, on purpose and not by a Tab that went round."""
+        if written_over:
+            self.all = [old for old in self.all if not (old.window == value.window and _same_place(old, value))]
+        self.all.append(value)
+
+    def goes_on(self, value):
+        """The last one goes on with this text, in the same field."""
+        former = self.last
+        self.all[-1] = replace(former, text=former.text + value.text, box=ink.around([former.box, value.box]))
+
+    def new_line(self):
+        if self.all:
+            self.all[-1] = replace(self.last, text=self.last.text + "\n")
+
+    def used_up(self):
+        """The run's own step has sent them, saved them, or left the page."""
+        self.all.clear()
+
+    def lost_sight(self):
+        """The page has moved."""
+        self.all = [replace(value, in_sight=False) for value in self.all]
+
+    # --- do they stand there? -----------------------------------------------------------------
+    def read_back(self, look):
+        """`[(value, "whole" | "else" | "unread")]`."""
+        with ThreadPoolExecutor(SIDE_BY_SIDE) as side_by_side:
+            return list(zip(self.all, side_by_side.map(lambda value: self._stands(value, look), self.all)))
+
+    def _stands(self, value, look):
+        now = value.field and self._keyboard.text_of(value.field)
+        if now is not None:
+            return "whole" if is_added(value.text, value.before, now) else "else"
+        if not value.in_sight or value.window != look.holder:
+            return "unread"
+        if ink.is_flat(look.picture, value.box):
+            return "else"
+        found = ink.stands(value.text, self._words(look.picture, value.box, READ_AROUND))
+        return "unread" if found == "else" and value.has_lines else found
+
+    def outgoing(self, look, has_the_keyboard, in_a_terminal=False):
+        """The text that would leave from here, whole, or `None` when it cannot be shown whole; `""`: the run has written none.
+        `has_the_keyboard(value)`: the field this one stands in has it now. What the run has written elsewhere in the window, behind
+        another click, is no part of it."""
+        there = [value for value in self.all if value.window == look.holder]
+        if not there:
+            return ""
+        form = [value for value in there if value.chain == there[-1].chain]
+        if not has_the_keyboard(there[-1]) or not all(self._is_all(value, look, len(form) == 1, in_a_terminal) for value in form):
+            return None
+        return "\n".join(value.text for value in form)
+
+    def _is_all(self, value, look, alone, in_a_terminal):
+        """This very text stands there, and nothing beside it."""
+        now = value.field and self._keyboard.text_of(value.field)
+        if now is not None:
+            return now.strip() == value.text.strip()
+        if not value.in_sight:
+            return False
+        if in_a_terminal:
+            box = look.area[0], value.box[1], *value.box[2:]
+            return any(_is_the_command(value.text.strip(), line or "") for line in self._readings(look.picture, box, READ_AROUND))
+        return ink.exactly(value.text, self._readings(look.picture, value.box, BEFORE_IT_GOES if alone else READ_AROUND))
+
+    def _readings(self, picture, box, around):
+        """The words there, read again and again, each time larger."""
+        for times in SIZES:
+            if times == 1:
+                yield self._words(picture, box, around)
+                continue
+            part = picture.crop(_wider(box, around, picture.size))
+            larger = part.resize((part.width * times, part.height * times), Image.Resampling.LANCZOS)
+            yield self._words(larger, (0, 0, *larger.size), (0, 0, 0, 0))
+
+    def _words(self, picture, box, around):
+        if self._read is None:
+            return None
+        try:
+            return self._read(picture, _wider(box, around, picture.size))
+        except Unread:
+            return None
+
+
+def _wider(box, around, size):
+    return (max(box[0] - around[0], 0), max(box[1] - around[1], 0), min(box[2] + around[2], size[0]), min(box[3] + around[3], size[1]))
+
+
+def _is_the_command(text, line):
+    before, typed, after = line.rpartition(text)
+    return bool(typed and PROMPT.search(before)) and not after.strip()
+
+
+def _same_place(old, new):
+    return old.field == new.field if old.field and new.field else ink.touches(old.box, new.box, 0)
+
+
+def is_added(text, before, now):
+    """What stands in the field `now` is this text alone, or this text put into what stood there `before`."""
+    text = text.strip()
+    if now.strip() == text:
+        return True
+    return any(now[:at] + now[at + len(text):] in (before, before + "\n") for at in _places(text, now))
+
+
+def _places(text, now):
+    at = now.find(text)
+    while at >= 0:
+        yield at
+        at = now.find(text, at + 1)

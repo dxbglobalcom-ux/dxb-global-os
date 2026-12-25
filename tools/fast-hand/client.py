@@ -89,6 +89,7 @@ class FastHand:
                         scale=self._scale, called=self._called)
         door = asyncio.create_task(self._leave_the_door(asyncio.current_task()))
         try:
+            self._run.check()
             async with connect(self._url, open_timeout=GREETING_S, close_timeout=2, max_size=8 << 20,
                                compression=None, proxy=None) as link:
                 await self._wire.greet(link)

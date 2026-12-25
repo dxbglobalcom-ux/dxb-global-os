@@ -1,143 +1,9 @@
-"""ZB1 to ZB4, ZB6, ZB8, ZB9 and ZB11 of DIRECT.md: from the key to the closing line, with a made-up face, run, ear, owner and clock."""
-import heapq
-from pathlib import Path
-from types import SimpleNamespace
-import sys
+"""ZB1 to ZB4, ZB6, ZB8, ZB9 and ZB11 of DIRECT.md: from the key to the closing line; A7, B3 and B9 of its audit."""
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from talk_bench import BRAINS, Bench
 from hearing import CANNOT, NOTHING, Heard
-from talk import Talk
 import telling
-
-SEND = dict.fromkeys(telling.ABOUT) | {"kind": "send", "act": "press", "program": "Chrome", "title": "Sohbet", "keys": ["return"],
-                                       "text": "Yarın geliyorum.", "picture": "/x/q1.png"}
-BRAINS = {"known": True, "models": [{"name": "terra", "levels": ["low"]}, {"name": "astra", "levels": ["low", "medium"]},
-                                    {"name": "sol", "levels": ["low"]}], "chosen": {"model": "terra", "effort": "low"}}
-
-
-class Clock:
-    def __init__(self):
-        self.t, self.due = 100.0, []
-
-    def now(self):
-        return self.t
-
-    def later(self, seconds, call):
-        heapq.heappush(self.due, (self.t + seconds, len(self.due) + self.t * 1e6, call))
-
-    def pass_(self, seconds):
-        until = self.t + seconds
-        while self.due and self.due[0][0] <= until:
-            self.t, _, call = heapq.heappop(self.due)
-            call()
-        self.t = until
-
-
-class Face:
-    """Notes what stands; `gone` waits until the test lets the window go."""
-
-    def __init__(self):
-        self.front, self.sign, self.line, self.clears, self.waits, self.said = None, False, None, [], [], []
-        self.asked, self.stood, self.levels, self.lists = None, None, [], []
-
-    def ask(self, on_text, on_speak, on_close):
-        self.front, self.line, self.boxes = "box", None, getattr(self, "boxes", 0) + 1
-        self.text, self.speak, self.shut = on_text, on_speak, on_close
-        return SimpleNamespace(add=lambda words: self.said.append(("add", words)), say=lambda line: self.said.append(("say", line.text)),
-                               level=self.levels.append, brains=lambda *what: self.lists.append(what))
-
-    def question(self, asked, until, on_input):
-        self.front, self.asked, self.until, self.input = "question", asked, until, on_input
-        return SimpleNamespace(stand=lambda on: setattr(self, "stood", on))
-
-    def gone(self, then):
-        self.waits.append(then)
-
-    def leaves(self, there=True):
-        """The window has left the screen, or has not in time."""
-        if there:
-            self.front = None
-        waits, self.waits = self.waits, []
-        for then in waits:
-            then(there)
-
-    def working(self, on):
-        self.sign = on
-
-    def clear(self, box):
-        self.clears.append(box)
-
-    def closing(self, line):
-        self.line = line
-
-    # what he does with a question
-    def shown(self, at=10.0):
-        self.input("shown", at, False)
-
-    def yes(self, at=12.0):
-        self.input("button", True, at, "yes")
-        self.input("button", False, at + 0.1, "yes")
-
-    def no(self, at=12.0):
-        self.input("button", True, at, "no")
-        self.input("button", False, at + 0.1, "no")
-
-
-class Bench(unittest.TestCase):
-    def setUp(self):
-        self.clock, self.face, self.runs, self.calls = Clock(), Face(), [], []
-        self.free, self.holder, self.passes = True, None, True
-        self.ear = SimpleNamespace(begin=self.begin, end=lambda id, then: self.calls.append(("end", id)) or setattr(self, "then", then),
-                                   cancel=lambda: self.calls.append(("cancel",)))
-        self.owner = SimpleNamespace(take=self.take, free=lambda: setattr(self, "free", True), who=lambda: self.holder,
-                                     pass_on=lambda: self.calls.append(("pass on",)) or self.passes,
-                                     stop=lambda home: self.calls.append(("stop", home)))
-        self.brains = SimpleNamespace(known=lambda then: then(BRAINS), choose=self.choose)
-        self.refusal = None
-        self.talk = self.talker()
-
-    def talker(self, brains=None):
-        return Talk(self.face, self.start, self.ear, self.clock, self.owner, "tr", brains)
-
-    def begin(self, id, on_level):
-        self.calls.append(("begin", id))
-        self.level = on_level
-
-    def take(self):
-        free, self.free = self.free, False
-        return free
-
-    def choose(self, model, level, then):
-        self.calls.append(("choose", model, level))
-        then(self.refusal)
-
-    def start(self, sentence, brain, on_event, on_exit):
-        run = SimpleNamespace(sentence=sentence, brain=brain, exit=on_exit, answers=[], stops=0,
-                              say=lambda ev, **more: on_event({"ev": ev, **more}))
-        run.answer = lambda approved, n, then: run.answers.append((approved, n)) or setattr(run, "reply", then)
-        run.stop = lambda: setattr(run, "stops", run.stops + 1)
-        self.runs.append(run)
-        return run
-
-    def working(self, sentence="Formu doldur"):
-        self.talk.pressed()
-        self.face.text(sentence)
-        self.face.leaves()
-        return self.runs[-1]
-
-    def asked(self, n=1):
-        run = self.runs[-1] if self.runs and n > 1 else self.working()
-        run.say("question", n=n, about=SEND, line="press return", until=self.clock.now() + 120)
-        self.face.shown()
-        return run
-
-    def end(self, run, outcome="done", code=None, **more):
-        run.say("end", **{"outcome": outcome, "code": code, "message": "", "seconds": 3, "carried": 0, "cut": 0, "typed": 0, "seen": 0,
-                          "unseen": [], "saved": [], **more})
-
-    def assertLine(self, name):
-        self.assertEqual(self.face.line, telling.line(name))
 
 
 class TheKey(Bench):
@@ -202,7 +68,15 @@ class TheKey(Bench):
         self.talk.pressed()
         self.assertEqual((self.calls, self.face.front), ([("stop", "/its/home")], None))
         self.assertLine("session_stopped")
-        self.assertTrue(self.talk.at_rest)
+        self.assertFalse(self.free)     # the face obeys only the one who has the desktop (A7 of the audit)
+        self.clock.pass_(6)
+        self.assertTrue(self.free and self.talk.at_rest)
+
+    def test_ZB1_the_next_press_after_a_session_opens_the_box(self):
+        self.free, self.holder = False, {"who": "run", "pid": 1, "home": "/its/home"}
+        self.talk.pressed()
+        self.talk.pressed()
+        self.assertEqual((self.face.front, self.calls), ("box", [("stop", "/its/home")]))
 
     def test_ZB1_another_box_has_it(self):
         self.free, self.holder = False, {"who": "box", "pid": 1, "home": "/its/home"}
@@ -255,6 +129,67 @@ class TheSentence(Bench):
         self.face.text("Formu doldur")
         self.face.leaves()
         self.assertEqual(self.runs[0].brain, ("astra", "medium"))
+
+    def test_B3_a_choice_is_no_choice_before_it_was_accepted(self):
+        self.choosing_takes_time = True
+        self.talk = self.talker(self.brains)
+        self.talk.pressed()
+        self.face.lists[-1][2]("astra", "medium")
+        self.face.text("Formu doldur")
+        self.face.leaves()
+        self.assertEqual(self.runs, [])
+        self.chosen()
+        self.assertEqual([run.brain for run in self.runs], [("astra", "medium")])
+
+    def test_B3_a_choice_that_is_refused_after_enter_starts_nothing(self):
+        self.choosing_takes_time, self.refusal = True, "the plan does not offer it"
+        self.talk = self.talker(self.brains)
+        self.talk.pressed()
+        self.face.lists[-1][2]("astra", "medium")
+        self.face.text("Formu doldur")
+        self.face.leaves()
+        self.chosen()
+        self.assertEqual((self.runs, self.face.line), ([], telling.Line(self.refusal, False)))
+        self.clock.pass_(12)
+        self.assertTrue(self.talk.at_rest)
+
+    def test_B3_a_choice_that_is_refused_while_the_box_goes(self):
+        self.choosing_takes_time, self.refusal = True, "the plan does not offer it"
+        self.talk = self.talker(self.brains)
+        self.talk.pressed()
+        self.face.lists[-1][2]("astra", "medium")
+        self.face.text("Formu doldur")
+        self.chosen()
+        self.face.leaves()
+        self.assertEqual((self.runs, self.face.line), ([], telling.Line(self.refusal, False)))
+
+    def test_B3_of_two_choices_the_later_one_counts(self):
+        self.choosing_takes_time, self.refusal = True, "the plan does not offer it"
+        self.talk = self.talker(self.brains)
+        self.talk.pressed()
+        choose = self.face.lists[-1][2]
+        choose("sol", "medium")
+        first = self.chosen
+        choose("sol", "low")
+        first()
+        self.refusal = None
+        self.chosen()
+        self.assertEqual((self.face.said, len(self.face.lists)), ([], 1))
+        self.face.text("Formu doldur")
+        self.face.leaves()
+        self.assertEqual(self.runs[0].brain, ("sol", "low"))
+
+    def test_B3_his_key_while_the_choice_is_asked(self):
+        self.choosing_takes_time = True
+        self.talk = self.talker(self.brains)
+        self.talk.pressed()
+        self.face.lists[-1][2]("astra", "medium")
+        self.face.text("Formu doldur")
+        self.face.leaves()
+        self.talk.pressed()
+        self.chosen()
+        self.assertEqual(self.runs, [])
+        self.assertLine("stopped")
 
     def test_ZB11_nobody_knows_the_brains(self):
         self.brains.known = lambda then: then({"known": False, "models": [], "chosen": {"model": "terra", "effort": "low"}})
@@ -352,6 +287,16 @@ class AQuestion(Bench):
         self.face.leaves()
         self.assertEqual(run.answers, [(True, 2)])
 
+    def test_A7_the_question_loses_the_keyboard_with_yes_chosen(self):
+        run = self.asked()
+        self.face.input("key", "tab", True, 11.0, False)
+        self.face.input("key", "tab", False, 11.1, False)
+        self.face.input("lost")
+        self.assertEqual(self.face.stood, "no")
+        self.face.input("shown", 20.0, False, False)
+        self.face.input("key", "return", True, 21.0, False)
+        self.assertEqual(run.answers, [(False, 1)])
+
     def test_the_buttons_show_where_the_keyboard_is(self):
         self.asked()
         self.face.input("key", "tab", True, 11.0)
@@ -390,6 +335,15 @@ class TheEnd(Bench):
         self.clock.pass_(7)
         self.assertFalse(self.free)     # its process still closes the desktop
         run.exit()
+        self.assertTrue(self.free)
+
+    def test_B3_two_ends_the_first_counts(self):
+        run = self.working()
+        self.end(run, message="Açtım", carried=1)
+        self.face.closing = lambda line: self.fail("a second line")
+        self.end(run, "error", "desktop")
+        run.exit()
+        self.clock.pass_(6)
         self.assertTrue(self.free)
 
     def test_ZB6_frozen_and_his_own_stop(self):
@@ -458,7 +412,16 @@ class HisVoice(Bench):
         id, then = self.speak()
         self.clock.pass_(5)
         then(Heard(id, "Formu doldur"))
-        self.assertEqual(self.face.said, [("say", "Dinlemeye hazırlanıyorum, yazabilirsiniz."), ("add", "Formu doldur")])
+        self.assertEqual(self.face.said, [("say", "Sözlerinizi yazıya döküyorum."), ("add", "Formu doldur")])
+
+    def test_ZB9_the_key_held_for_60_s(self):
+        self.face.speak(True)
+        self.full()
+        self.assertEqual((self.calls[-1], self.face.said), (("end", 1), [("say", "Sözlerinizi yazıya döküyorum.")]))
+        self.then(Heard(1, "Formu doldur"))
+        self.face.speak(False)      # now he lets go
+        self.clock.pass_(5)
+        self.assertEqual((self.calls, self.face.said[1:]), ([("begin", 1), ("end", 1)], [("add", "Formu doldur")]))
 
 
 if __name__ == "__main__":

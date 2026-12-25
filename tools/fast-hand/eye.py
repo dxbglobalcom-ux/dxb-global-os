@@ -8,8 +8,8 @@ import time
 
 from PIL import Image
 
-JPEG_QUALITY = 85
-OTHER_QUALITY = 84      # the same picture in other bytes
+QUALITIES = (85, 84, 83)    # the same picture in other bytes: no two of three in a row are alike
+JPEG_QUALITY = QUALITIES[0]
 
 
 @dataclass(frozen=True, kw_only=True)

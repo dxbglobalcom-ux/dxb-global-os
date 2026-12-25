@@ -40,8 +40,10 @@ class Guard(DirectRun):
         self.say(True)
         self.over()
         self.assertEqual(self.lines()[:3], ["carried"] * 3)
-        waited = self.events("input")[0]["at"] - (self.events("line")[0]["m"] - self.client._run.began)
-        self.assertLess(waited, 0.5)
+        lines = [event["m"] - self.client._run.began for event in self.events("line")][:3]
+        lines[2] = self.events("answer")[0]["m"] - self.client._run.began       # the Return waits for him before
+        for line, event in zip(lines, self.events("input")):
+            self.assertLess(event["at"] - line, 0.5 if line != lines[2] else 2, lines)     # and then for the mark in the text, twice
 
     def test_ZA8_without_windows_it_is_the_whole_screen(self):
         self.moving_neighbour()
@@ -57,6 +59,25 @@ class Guard(DirectRun):
     def test_ZA9_other_words_around_the_button(self):
         self.before_line("click 550 450", self.headline)
         self.go(["click 550 450"])
+        self.over()
+        self.assertEqual((self.lines(), self.calls), (["picture"], []))
+
+    def test_ZA9_other_words_before_a_text(self):
+        self.before_line("wait 200", self.headline)
+        self.go([CLICK], ["wait 200", 'type "ab"'])
+        self.over()
+        self.assertEqual((self.lines()[-1], self.letters()), ("picture", ""))
+
+    def rows(self, down=0):
+        """A list of ten rows with free ground to the right of the words."""
+        self.page.blocks = [((1000 + 12 * k, 640 + 36 * n + down, 1007 + 12 * k, 655 + 36 * n + down), 0)
+                            for n in range(10) for k in range(5 + 3 * (n % 4))]
+        self.page.draw()
+
+    def test_ZA9_a_list_one_row_lower(self):
+        self.rows()
+        self.before_line("click 640 400", lambda: self.rows(down=36))
+        self.go(["click 640 400"])
         self.over()
         self.assertEqual((self.lines(), self.calls), (["picture"], []))
 
@@ -138,12 +159,28 @@ class Guard(DirectRun):
         self.assertEqual(self.lines()[-1], "picture")
 
 
+    def test_ZA12_what_is_judged_and_waited_for(self):
+        """An arrow with shift held, Escape, and a Tab as the first key behind ctrl+f."""
+        for before, line in ((["hold shift"], "press down"), ([], "press escape"), (["press ctrl+f"], "press tab")):
+            with self.subTest(line=line):
+                run = Guard("headline")
+                try:
+                    run.setUp()
+                    judged = []
+                    run.go([CLICK, *before, line])
+                    run.note_what_waits(judged)
+                    run.over()
+                    self.assertIn(line, judged)
+                finally:
+                    run.doCleanups()
+
+
 class Moving(DirectRun):
     """ZA10, in a third of its seconds."""
     def test_ZA10_what_moves_by_itself(self):
-        import scene
+        import moving
         from unittest.mock import patch
-        self.enterContext(patch.object(scene, "BY_ITSELF_S", 0.6))
+        self.enterContext(patch.object(moving, "BY_ITSELF_S", 0.6))
         def change():
             self.page.blocks = [((950, 700, 1249, 1299), 100 + 80 * (len(self.changes) % 2))]
             self.changes.append(1)
@@ -161,9 +198,9 @@ class Moving(DirectRun):
         self.assertEqual([line for line in self.lines() if line != "acknowledged"], ["picture", "carried", "picture"])
 
     def test_ZA10_what_moves_by_itself_still_spends_a_yes(self):
-        import scene
+        import moving
         from unittest.mock import patch
-        self.enterContext(patch.object(scene, "BY_ITSELF_S", 0.3))
+        self.enterContext(patch.object(moving, "BY_ITSELF_S", 0.3))
         def change(grey):
             self.page.blocks = [((950, 700, 1249, 1299), grey)]
             self.page.draw()

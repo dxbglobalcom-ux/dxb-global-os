@@ -20,7 +20,7 @@ import telling
 grounds, out, scenes = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3:] or ["whole", "no", "states", "clear", "session"]
 out.mkdir(parents=True, exist_ok=True)
 TOOL = HERE.parents[5] / "tools/fast-hand"
-WORK = Path("/tmp/fh7/way")
+WORK = BASE / "way"
 KEYS, SLOT = "org.gnome.settings-daemon.plugins.media-keys", "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
 ABOUT = dict.fromkeys(telling.ABOUT)
 PICTURE = str(out / "window.png")
@@ -28,8 +28,21 @@ SEND = ABOUT | {"kind": "send", "act": "press", "program": "Google Chrome", "tit
                 "text": "Yarın 10'da geliyorum.", "picture": PICTURE}
 DELETE = ABOUT | {"kind": "delete", "act": "press", "program": "Dosyalar", "keys": ["forwarddelete"], "forever": False, "selected": ["a.txt", "b.txt"]}
 DONE = {"end": {"outcome": "done", "exit_code": 0, "typed": 12, "seen": 12, "carried": 24}}
-BEGIN, YES_AT = {"begin": True}, (1880, 0)
+BEGIN = {"begin": True}
+# A run that a session has started, as `fasthand.py run` holds the desktop.
+SESSION = """
+import os, sys, time
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+import guard, locks
+home = Path(sys.argv[3]); home.mkdir(exist_ok=True); (home / "log").touch()
+with locks.alone(sys.argv[2], {"who": "run", "pid": os.getpid(), "home": str(home)}), guard.at_work(home, home / "log"):
+    print("holds it", flush=True)
+    time.sleep(60)
+"""
 
+if not Path(PICTURE).exists():      # without it a question that shows it can rightly not be answered yes
+    __import__("PIL.Image").Image.open(grounds / "page.png").crop((900, 0, 2580, 1400)).save(PICTURE)
 WORK.mkdir(exist_ok=True)
 (WORK / "tool").mkdir(exist_ok=True)
 for name, at in (("direct.py", TOOL / "direct.py"), ("fasthand.py", TOOL / "tests/made_up_tool.py")):
@@ -119,7 +132,7 @@ def keep(name):
 def at_rest():
     """Nothing of ours runs or stands, and the lock is free."""
     def free():
-        with open("/tmp/fh7/run/dxb-fast-hand.lock", "a") as lock:
+        with open(BASE / "run/dxb-fast-hand.lock", "a") as lock:
             try:
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 return True
@@ -291,18 +304,14 @@ def clear():
 
 
 def session():
-    lock = open("/tmp/fh7/run/dxb-fast-hand.lock", "a+")
-    fcntl.flock(lock, fcntl.LOCK_EX)
-    os.ftruncate(lock.fileno(), 0)
-    lock.write(json.dumps({"who": "run", "pid": 1, "home": "/tmp/fh7/its-home"}) + "\n")
-    lock.flush()
+    its = subprocess.Popen([sys.executable, "-B", "-c", SESSION, str(TOOL), str(BASE / "run/dxb-fast-hand.lock"), str(BASE / "its-home")], stdout=subprocess.PIPE)
+    its.stdout.readline()
     play()
     t = press()
     until(lambda: next((w for w in ours() if w[2] > 1000), None))
-    print(f"state 6, a session's run has the desktop: the line after {time.monotonic() - t:.2f} s, stop called with {[c['home'] for c in calls('stop')]}")
+    print(f"state 6, a session's run has the desktop: the line after {time.monotonic() - t:.2f} s, stop called with {[c['home'] for c in calls('stop')]}, it has ended: {its.poll() is not None}")
     time.sleep(1)
     keep("way-8-oturum")
-    lock.close()
     print("   the next press opens the box:", round(open_box(), 2), "s")
     op.key("escape")
     print("   at rest:", at_rest())
@@ -317,7 +326,7 @@ def killed():
         send("Calis")
         run = calls("run")[0]["pid"]
         time.sleep(1)
-        os.kill(json.loads(Path("/tmp/fh7/run/dxb-fast-hand.lock").read_text())["pid"], sign)
+        os.kill(json.loads((BASE / "run/dxb-fast-hand.lock").read_text())["pid"], sign)
         t = time.monotonic()
         if sign == 9:
             time.sleep(0.5)
@@ -328,7 +337,7 @@ def killed():
 
 
 def voice():
-    assert shutil.which("pw-record") == "/tmp/fh7/bin/pw-record", "the real recorder would open his microphone"
+    assert shutil.which("pw-record") == str(BASE / "bin/pw-record"), "the real recorder would open his microphone"
     play(BEGIN, {"sleep": 1}, DONE)
     open_box()
     time.sleep(1)
@@ -336,8 +345,10 @@ def voice():
     time.sleep(3)
     keep("way-9-dinliyor")
     op._ks(core.NAMED["f8"], False)
-    time.sleep(8)       # the first time its engine loads
-    keep("way-10-sozler")
+    time.sleep(2)
+    keep("way-10-yaziyor")
+    time.sleep(14)      # the first time its engine loads
+    keep("way-11-sozler")
     op.key("return", hold=0.02)
     print("voice: the run was given:", (until(lambda: calls("run"))[1] or [{"argv": [0, None]}])[0]["argv"][1])
     print("   at rest:", at_rest())

@@ -143,6 +143,7 @@ class Field:
     role: str
     name: str
     text: str | None
+    part: str = ""      # what its program calls this part of its window
 
 
 @dataclass(frozen=True)

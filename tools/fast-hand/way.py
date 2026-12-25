@@ -8,18 +8,20 @@ import filewindow
 
 
 class Way:
-    def __init__(self, run, watch, front, move_hand):
-        """`front`: what the desktop knows of the front window, or `None`. `move_hand(step, reason, own_window)`: as in `work`."""
+    def __init__(self, run, watch, front, move_hand, may_choose=lambda: True):
+        """`front`: what the desktop knows of the front window, or `None`. `move_hand(step, reason, own_window)`: as in `work`.
+        `may_choose()`: as in `filewindow.parts`."""
         self._run = run
         self._watch = watch
         self._front = front
         self._move_hand = move_hand
+        self._may_choose = may_choose
 
     async def through(self, step):
         """`(path, window, place, name)` when the text is a path and a file window in front can be led there, else `None`."""
         path = filewindow.path_in(step.text)
         window = path and self._front and await asyncio.to_thread(self._front.file_window)
-        parts = window and filewindow.parts(path, window)
+        parts = window and filewindow.parts(path, window, self._may_choose())
         return (path, window, *parts) if parts else None
 
     async def go(self, path, window, place, name, item, scene):

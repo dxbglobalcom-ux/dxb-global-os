@@ -1,19 +1,25 @@
-"""What the real desktop tells of the keyboard: which field has it, what stands there, which files are selected, whose window it is,
-and when it was last touched. Imported only when a real run starts; no unit test reaches it.
+"""What the real desktop tells of the keyboard: which field has it, what stands there, which files are selected and in which folder,
+what a click would only select, whose window it is, and when it was last touched. Imported only when a real run starts; no unit test
+reaches it.
 
 A browser tells nothing of its inside (measured): there `field` is `None`, and the run goes by the picture.
 """
+from pathlib import Path
 import time
 
 from gi.repository import Atspi, Gio, GLib
 
 from asking import Field
-from target import FILES
+from target import BUTTONS, FILES
 from tree import all_children, shown_name
 
 CALL_MS = 500       # a clock that does not answer this fast does not answer
 READING_S = 1       # a window is searched for so long at most (measured: 0.01 to 0.04 s)
 KIND = ". "         # Files calls a file by its name and its kind: `a.txt. File`
+LEVELS = 14         # from what lies under a point up to what a click on it presses or selects (measured: 0 to 6)
+ROWS = {"table cell", "table row", "list item", "tree item"}
+FILES_VIEW = "NautilusFilesView"    # as Files calls the part of its window that shows a folder
+INSIDE_A_FIELD = {"invalid", "panel", "text", "filler"}     # parts of a field's own; a picture in it can be a button
 
 
 class Keyboard:
@@ -33,9 +39,23 @@ class Keyboard:
         thing = self._things.get(id)
         return self._quietly(lambda: _text(thing)) if thing else None
 
+    def has_it(self, id):
+        """Whether this field of before has the keyboard now. It alone is asked: this goes out before every letter."""
+        thing = self._things.get(id)
+        return bool(thing and self._quietly(lambda: thing.get_state_set().contains(Atspi.StateType.FOCUSED)))
+
     def selected(self):
         """The names of what is selected in Files, or `None`."""
         return self._quietly(self._selected_files)
+
+    def folder(self):
+        """The folder the window of Files in front shows, a `Path`, or `None`: another program is in front, or it shows no folder."""
+        return self._quietly(self._shown_folder)
+
+    def under(self, x, y):
+        """What a click there would do no more than select or put the keyboard into: `"row"`, `"text"`; `None`: something else lies
+        there, or its program does not tell. `x`, `y`: from the upper left corner of the window that has the keyboard."""
+        return self._quietly(self._only_selects, x, y)
 
     def program(self):
         """The name the user knows the program in front by, `""`: nobody knows."""
@@ -49,9 +69,9 @@ class Keyboard:
         return now - idle.unpack()[0] / 1000
 
     # --- on the asker's thread ----------------------------------------------------------
-    def _quietly(self, question):
+    def _quietly(self, question, *about):
         try:
-            return self._ask(question)
+            return self._ask(question, *about)
         except GLib.Error:
             return None
 
@@ -66,7 +86,8 @@ class Keyboard:
             return None
         id = f"{thing.app.bus_name}{thing.path}"
         self._things[id] = thing
-        return Field(id=id, role=thing.get_role_name(), name=thing.get_name() or "", text=_text(thing))
+        return Field(id=id, role=thing.get_role_name(), name=thing.get_name() or "", text=_text(thing),
+                     part=thing.get_accessible_id() or "")
 
     def _still_has_it(self, window):
         try:
@@ -81,6 +102,40 @@ class Keyboard:
         found = [thing for thing, states in self._shown(window)
                  if states.contains(Atspi.StateType.SELECTED) and thing.get_role_name() in ("table cell", "list item")]
         return tuple(sorted((thing.get_name() or "").rpartition(KIND)[0] or thing.get_name() for thing in found)) or None
+
+    def _shown_folder(self):
+        """Files tells the place of each of its tabs, but not which one is in front: the title has its last name."""
+        window = self._find()
+        if window is None or window.get_application().get_name() != FILES:
+            return None
+        told = self._bus.call_sync(
+            FILES, "/org/freedesktop/FileManager1", "org.freedesktop.DBus.Properties", "Get",
+            GLib.Variant("(ss)", ("org.freedesktop.FileManager1", "OpenWindowsWithLocations")), None, Gio.DBusCallFlags.NONE, CALL_MS,
+            None).unpack()[0]
+        places = {Gio.File.new_for_uri(uri).get_path() for uris in told.values() for uri in uris}   # `None`: the trash, a search
+        title = window.get_name()
+        named = [place for place in map(Path, places - {None}) if title == place.name or place == Path.home() and len(places) == 1]
+        return named[0] if len(named) == 1 else None
+
+    def _only_selects(self, x, y):
+        window = self._find()
+        thing, inside = window and window.get_accessible_at_point(x, y, Atspi.CoordType.WINDOW), set()
+        for _ in range(LEVELS):
+            if thing is None:
+                return None
+            role, states = thing.get_role_name(), thing.get_state_set()
+            if role == "text":
+                return "text" if states.contains(Atspi.StateType.EDITABLE) and inside <= INSIDE_A_FIELD else None
+            if role in ROWS:
+                return "row" if states.contains(Atspi.StateType.SELECTABLE) else None
+            # Its ground, or an empty page that is not shown: in some windows Files tells that one instead of the row (measured).
+            if thing.get_accessible_id() == FILES_VIEW:
+                return "row"
+            if role in BUTTONS:
+                return None
+            inside.add(role)
+            thing = thing.get_parent()
+        return None
 
     def _shown_name(self):
         window = self._find()

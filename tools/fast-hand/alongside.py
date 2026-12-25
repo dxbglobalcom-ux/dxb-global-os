@@ -21,7 +21,8 @@ class Alongside:
         self._watch = watch
         self._hand = hand
         self._desk = desk
-        self._cleared = None                 # the box our own windows were asked away from
+        self._cleared = None                 # the box our own windows were asked away from,
+        self._for_a_question = False         # and only until what was asked about is done
 
     async def heed_the_user(self):
         """He may use his mouse and keyboard at any time: then the run waits, or gives up when he has gone to another window."""
@@ -59,17 +60,23 @@ class Alongside:
             await self.clear((x - width // 2, y - height // 2, x + width // 2, y + height // 2))
             raise Stale("sign")
 
-    async def clear(self, box):
-        """Ask our own windows away from this box, and wait until they are gone."""
+    def is_covered(self, box):
+        """A window of ours stands over a part of it."""
+        return any(ink.touches(box, ours, 0) for ours in self._watch.look().covered)
+
+    async def clear(self, box, for_a_question=False):
+        """Ask our own windows away from this box, and wait until they are gone. `for_a_question`: they may come back behind the step
+        it is about."""
         self._run.tell("clear", box=list(box))
-        self._cleared = box
+        self._cleared, self._for_a_question = box, for_a_question
         until = time.monotonic() + SIGN_GONE_S
-        while any(ink.touches(box, ours, 0) for ours in self._watch.look().covered) and time.monotonic() < until:
+        while self.is_covered(box) and time.monotonic() < until:
             await self._run.nap(self._run.settings.min_gap_s)
 
     def let_the_sign_back(self, step):
-        """The work has gone on elsewhere."""
-        if self._cleared and step.verb in ("click", "drag") and not _crosses([self._cleared], [self._hand.pointer]):
+        """The work has gone on elsewhere, or what was asked about is done."""
+        elsewhere = step.verb in ("click", "drag") and not _crosses([self._cleared or (0, 0, 0, 0)], [self._hand.pointer])
+        if self._cleared and (self._for_a_question or elsewhere):
             self._cleared = None
             self._run.tell("clear", box=None)
 

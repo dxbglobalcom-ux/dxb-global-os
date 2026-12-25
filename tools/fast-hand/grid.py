@@ -9,6 +9,9 @@ SQUARE = 4                 # screen pixels: the side of a square of the finer co
 SQUARE_CHANGED = 32        # grey levels: a button that shades under the pointer changes by up to 24 (measured)
 INK = 15                   # of 255: 2 of the 25 squares of a cell have changed (1 gives 10, 2 give 20)
 
+CELL_CHANGED = 12          # grey levels
+
+_CHANGED = [255 if level >= CELL_CHANGED else 0 for level in range(256)]
 CHANGED_SQUARES = [255 if level >= SQUARE_CHANGED else 0 for level in range(256)]
 _INK = [255 if share >= INK else 0 for share in range(256)]
 
@@ -48,6 +51,11 @@ def box(area, size):
 def around(point, width, height):
     x, y = point
     return x - width // 2, y - height // 2, x + width // 2, y + height // 2
+
+
+def changed(a, b):
+    """The cells that have another grey."""
+    return ImageChops.difference(a, b).point(_CHANGED)
 
 
 def ink(a, b):

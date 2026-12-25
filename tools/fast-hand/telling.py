@@ -5,6 +5,8 @@ What cannot be told rightly is shown as the raw line, never as something harmles
 from dataclasses import dataclass
 from pathlib import PurePath
 
+import whereabouts
+
 ABOUT = ("kind", "act", "program", "title", "name", "keys", "text", "picture", "selected", "forever", "file", "asks", "button", "word")
 
 
@@ -49,16 +51,14 @@ class _Known:
     """The fields of `about` as they are said to him; one that is not known and is needed ends the sentence."""
 
     def __init__(self, about, lang):
-        self._about, self._lang = about, lang
+        self._about, self.lang = about, lang
 
     def __getitem__(self, field):
         value = self._about[field]
         if value is None or value == "" or value == []:
             raise _Untold
         if field == "keys":
-            return keys(value, self._lang)
-        if field == "file":
-            return PurePath(value).name
+            return keys(value, self.lang)
         return value
 
     def has(self, field):
@@ -100,7 +100,8 @@ def _delete(known, say):
     known.needs("forever")
     if known.has("selected"):
         names = known["selected"]
-        sentence = say["delete" if len(names) == 1 else "delete_many"].format(n=len(names), selected=", ".join(names))
+        files, n = whereabouts.told(known["file"] if known.has("file") else None, names, known.lang), len(names)
+        sentence = say["delete" if n == 1 else "delete_many"].format(where=files.where, selected=files.names, n=n) + files.unknown
     else:
         sentence = say["delete_unknown"]
     return f"{sentence} {say['forever']}" if known["forever"] else sentence
@@ -108,7 +109,11 @@ def _delete(known, say):
 
 def _save_over(known, say):
     known.needs("program")
-    return say["save_over" if known.has("file") else "save_over_unknown"].format_map(known)
+    if not known.has("file"):
+        return say["save_over_unknown"]
+    path = PurePath(known["file"])
+    file = whereabouts.told(path.parent if path.is_absolute() else None, [path.name], known.lang)
+    return say["save_over"].format(where=file.where, file=file.names) + file.unknown
 
 
 def _window_asks(known, say):
@@ -172,11 +177,11 @@ _QUESTIONS = {
         "no_name": "Adı olmayan bir düğmeye basmam gerekiyor. Basayım mı?",
         "place_unread": "Basacağım yerde ne yazdığını okuyamadım. Yine de basayım mı?",
         "page_unread": "Bu sayfayı okuyamadım. “{name}” yazan yere basayım mı?",
-        "delete": "{selected} silinsin mi?",
-        "delete_many": "{n} öğe silinsin mi: {selected}?",
+        "delete": "{where}{selected} silinsin mi?",
+        "delete_many": "{where}{n} öğe silinsin mi: {selected}?",
         "delete_unknown": "Seçili olanı sileyim mi? Neyin seçili olduğunu okuyamadım.",
         "forever": "Geri gelmez.",
-        "save_over": "{file} dosyasının üzerine kaydedeyim mi?",
+        "save_over": "{where}{file} dosyasının üzerine kaydedeyim mi?",
         "save_over_unknown": "Hangi dosyanın üzerine kaydedeceğimi göremiyorum. Yine de kaydedeyim mi?",
         "asks": "Ekranda “{asks}” diye soruluyor.",
         "answer": "“{button}” diyeyim mi?",
@@ -206,11 +211,11 @@ _QUESTIONS = {
         "no_name": "I need to press a button that has no name. Shall I?",
         "place_unread": "I could not read what is written there. Shall I click anyway?",
         "page_unread": "I could not read this page. Shall I click “{name}”?",
-        "delete": "Delete {selected}?",
-        "delete_many": "Delete {n} items: {selected}?",
+        "delete": "Delete {selected}{where}?",
+        "delete_many": "Delete {n} items{where}: {selected}?",
         "delete_unknown": "Delete what is selected? I could not read what that is.",
         "forever": "It will not come back.",
-        "save_over": "Save over {file}?",
+        "save_over": "Save over {file}{where}?",
         "save_over_unknown": "I cannot see which file this would save over. Save anyway?",
         "asks": "The screen asks “{asks}”.",
         "answer": "Shall I answer “{button}”?",
@@ -364,7 +369,7 @@ _LINES = {
         "yes_unused": "Soru penceresi kapanmadı; onayınızı kullanmadım, durdurdum.",
         "session_stopped": "Bir oturum fareyi ve klavyeyi kullanıyordu, durdurdum.",
         "nothing_heard": "Bir şey duymadım.",
-        "not_ready": "Dinlemeye hazırlanıyorum, yazabilirsiniz.",
+        "writing": "Sözlerinizi yazıya döküyorum.",
         "cannot_hear": "Şu an dinleyemiyorum, yazabilirsiniz.",
     },
     "en": {
@@ -374,7 +379,7 @@ _LINES = {
         "yes_unused": "The question window did not close; I did not use your yes and stopped.",
         "session_stopped": "A session was using the mouse and keyboard; I stopped it.",
         "nothing_heard": "I heard nothing.",
-        "not_ready": "I am getting ready to listen, you can type.",
+        "writing": "I am writing down what you said.",
         "cannot_hear": "I cannot listen right now, you can type.",
     },
 }

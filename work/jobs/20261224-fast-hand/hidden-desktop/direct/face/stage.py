@@ -10,6 +10,7 @@ import time
 sys.dont_write_bytecode = True
 assert os.environ.get("WAYLAND_DISPLAY") == "fh-5" and os.environ.get("DISPLAY") != ":0", "only on the hidden desktop"
 HERE = Path(__file__).resolve().parent
+BASE = Path(os.environ["XDG_RUNTIME_DIR"]).parent
 sys.path[:0] = [str(HERE.parents[5] / "tools/fast-hand"), "/opt/dxb-operator"]
 import core  # noqa: E402
 import gi  # noqa: E402
@@ -117,6 +118,14 @@ class Ground:
         self._process.terminate()
         self._process.wait()
         time.sleep(0.5)
+
+
+def take_the_desktop(loop):
+    """This process is the box from here on: the face obeys only the one that holds the desktop's lock."""
+    import direct
+    desktop = direct.Desktop(BASE / "run", BASE / "home", loop, None)
+    assert desktop.take(), "somebody has the desktop"
+    return desktop
 
 
 def keyboard():

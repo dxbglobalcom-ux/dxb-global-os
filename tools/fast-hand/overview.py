@@ -26,8 +26,8 @@ class Overview:
             await self._overview_is(True)
         try:
             await self._handling.move_hand(Step(verb="type", raw=step.text, text=step.text), overview_closed)
-            look = await self._leave.judge(step, overview_closed, nowhere)
-            fits = look.searching is True and await self._questions.fits(step)
+            await self._leave.judge(step, search_left, nowhere)
+            fits = await self._questions.fits(step)
         except Stale:
             if not self._desk:
                 raise
@@ -49,3 +49,8 @@ class Overview:
 
 def overview_closed(look):
     return None if look.overview is True else "overview"
+
+
+def search_left(look):
+    """The overview has closed, or its search has not the keyboard any more: a Return would not start what it has found."""
+    return overview_closed(look) or (None if look.searching is True else "result")

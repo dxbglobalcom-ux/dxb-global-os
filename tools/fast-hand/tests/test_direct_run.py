@@ -5,6 +5,8 @@ import threading
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from PIL import Image
+
 from direct_bench import CLICK, KEY, W1, W2, DirectRun, Found, Named, Place
 from harness import Isolated, NoDesktop
 
@@ -119,6 +121,17 @@ class Answers(DirectRun):
         self.over("no", "silence")
         self.assertFalse(self.client.answer(True, 1, "run", KEY))
 
+    def test_ZA22_after_its_time_while_it_still_stands(self):
+        """The run has not yet closed it: the time alone refuses the answer."""
+        self.keyboard.files = ("a.txt",)
+        self.go([CLICK, "press delete"])
+        self.asked("delete")
+        waiting = self.client._run.open
+        waiting.until = time.monotonic() - 0.01
+        self.assertFalse(self.client.answer(True, 1, "run", KEY))
+        self.assertIs(self.client._run.open, waiting)
+        self.assertEqual((waiting.word, self.pressed(0xFFFF)), (None, 0))
+
     def yes_from_another_window(self, back):
         self.keyboard.files = ("a.txt",)
         self.go([CLICK, "press delete"])
@@ -222,7 +235,7 @@ class Ends(DirectRun):
                      and not data["data"]["results"][0]["ok"]]
         frames = [(m, data[13:]) for m, data in self.peer.received if isinstance(data, bytes)]
         before, after = [raw for m, raw in frames if m < refused][-1], [raw for m, raw in frames if m > refused][:2]
-        self.assertTrue(before != after[0] != after[1])
+        self.assertEqual(len({before, *after}), 3)
 
     def test_ZA29_the_time_a_line_has(self):
         self.go([CLICK, "wait 300", f'type "{"a" * 90}"'], answer_within_s=9)
@@ -244,7 +257,7 @@ class Ends(DirectRun):
             ("opens", ["press return"], scene(overview=True, found=Found(("Power Off",), False)), {"name": "Power Off"}),
             ("save_over", [CLICK, "press ctrl+s"], scene(document=Document(note)), {"file": str(note), "program": "Google Chrome"}),
             ("window_asks", [CLICK, "press return"], scene(dialog=asks), {"asks": "Replace?", "button": "Replace"}),
-            ("window_unread", [CLICK, "press return"], scene(dialog=NOT_READ), {"keys": ["return"]}),
+            ("window_unread", [CLICK, "press return"], scene(dialog=NOT_READ, program="gnome-text-editor"), {"keys": ["return"]}),
             ("no_name", ["click 700 600"], scene(dialog=asks), {"act": "click", "picture": None}),
             ("place_unread", ["click 700 600"], scene(named=Named(None, None, read=False)), {"act": "click", "picture": None}),
             ("unnamed", ["click 700 600"], scene(request="bunu sil"), {"word": "sil", "picture": None}),
@@ -261,6 +274,8 @@ class Ends(DirectRun):
                         run.page.on_click = lambda n: setattr(run, "dialog", state.get("dialog"))
                     if "found" in state:
                         run.with_client(search=lambda: state["found"])
+                    if "program" in state:
+                        run.eye.set(program=state["program"])
                     if "named" in state:
                         run.namer.default = state["named"]
                     if state.get("seat"):
@@ -271,6 +286,9 @@ class Ends(DirectRun):
                     about = run.asked(kind)
                     self.assertEqual(set(about), {"kind", "act", "program", "title", "name", "keys", "text", "picture", "selected", "forever",
                                                   "file", "asks", "button", "word"})
+                    if "picture" in wanted:     # the window alone, with a red ring around the place of the click
+                        with Image.open(about["picture"]) as picture:
+                            self.assertEqual((picture.size, picture.getpixel((1400 - 880, 1200 - 40 - 33))), (W1.size, (230, 30, 30)))
                     for name, value in wanted.items():
                         self.assertTrue(about[name] == value if value is not None else about[name], (name, about))
                 finally:

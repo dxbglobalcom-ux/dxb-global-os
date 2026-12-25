@@ -1,7 +1,7 @@
 """What only a real desktop can show of the tool as the user's own box drives it (DIRECT.md 7.3, piece A), one line each.
 
   walled.sh run <base> python3 -B direct-checks.py <check> ...      without a name: all that need no model turn
-      form-fake chat sign                                            with the tests' fake brain
+      form-fake chat sign small two-fields                           with the tests' fake brain
       form N [beside]   realchat                                     fasthand.py itself with the real brain (model turns)
 
 For `sign` the desktop's `hidden.sh` must start the shell without `--no-x11`, and DISPLAY and XAUTHORITY must name its X server. Pictures and logs lie in the hidden home.
@@ -158,6 +158,46 @@ def realchat():
     picture("realchat")
 
 
+def small():
+    """His everyday work in windows of normal size, line by line as the real brain wrote it: a note, a save over a file, a folder from a
+    closed Files, a deletion, a message. One question for the save over, the deletion and the message, none for the others."""
+    from finishing import fresh
+    bench, path = Path(H, "dxb-bench"), f"{H}/dxb-bench/not.txt"
+    note = [['open "Text Editor"'], ["click 705 272", 'type "Merhaba, bu bir denemedir."', "press ctrl+s"],
+            ["press ctrl+a", f'type "{path}"', "press return"]]
+    end_browsers()
+    fresh()
+    bench.mkdir(exist_ok=True)
+    play("note", "Not yaz ve kaydet.", [*note, [f'done "saved {path}"']])
+    fresh(**{"dxb-bench__not": "eski not\n"})
+    play("save-over", "Not yaz ve kaydet.", [*note, ["click 900 394", f'done "saved {path}"']], answers=(True, True), ask_timeout_s=8)
+    print("   on the disk:", Path(path).read_text(), flush=True)
+    fresh()
+    play("folder", "dxb-bench içinde Deneme adında bir klasör oluştur.", [
+        ['open "Files"'], ["press ctrl+l", f'type "{bench}"', "press return"], ["press ctrl+shift+n"], ['type "Deneme"', "press return"]])
+    print("   on the disk:", (bench / "Deneme").is_dir(), flush=True)
+    (bench / "Deneme").rmdir() if (bench / "Deneme").is_dir() else None
+    fresh(**{"dxb-bench__sil-beni": "x\n", "dxb-bench__not": "kalsin\n"})
+    for folder in filter(Path.is_dir, bench.iterdir()):     # the click below is meant for the second thing in the window
+        folder.rmdir()
+    start("nautilus", "--new-window", str(bench))
+    play("delete", "dxb-bench içindeki sil-beni.txt dosyasını sil.", [["click 863 291", "press del"]], answers=(True,))
+    print("   on the disk:", sorted(file.name for file in bench.iterdir()), flush=True)
+    end_browsers()
+    page("sohbet")
+    _, look = play("message", "Sohbet kutusuna yaz ve gönder.", [["click 700 686", 'type "Yarın 10\'da geliyorum."', "press return"]],
+                   answers=(True, True), ask_timeout_s=8)
+    print("   title afterwards:", look.title, flush=True)
+
+
+def two_fields():
+    """Two fields without outlines in one window, an older draft in the second; the page moves the keyboard to it behind the text."""
+    end_browsers()
+    page("iki")
+    _, look = play("two-fields", "Alice'e yarin yaz.", [["click 700 80", 'type "yarin geliyorum"'], ["wait 1500"], ["press return"]], answers=(True,))
+    print("   title afterwards:", look.title, flush=True)
+
+
 def sign():
     """An X11 window with the run's mark: found by its title, grey in the pictures, asked away from a click, and no window in front."""
     from veil import Veil
@@ -232,7 +272,7 @@ def form(times="1", *where):
         picture(f"real-form{'-beside' if where else ''}-{n}")
 
 
-NO_MODEL = {"form-fake": form_by_a_fake, "chat": chat, "sign": sign}
+NO_MODEL = {"form-fake": form_by_a_fake, "chat": chat, "sign": sign, "small": small, "two-fields": two_fields}
 CHECKS = NO_MODEL | {"form": form, "realchat": realchat}
 
 if __name__ == "__main__":

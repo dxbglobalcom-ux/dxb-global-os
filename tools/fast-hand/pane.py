@@ -9,7 +9,7 @@ import sys
 import time
 
 from PIL import Image
-from PyQt6.QtCore import QMetaObject, QObject, QRect, Qt, QTimer, Q_ARG, pyqtSignal, pyqtSlot
+from PyQt6.QtCore import QEvent, QMetaObject, QObject, QRect, Qt, QTimer, Q_ARG, pyqtSignal, pyqtSlot
 
 import ground
 
@@ -20,7 +20,10 @@ BAR_LEFT, BAR_RIGHT = 12, 84    # free room beside the sign in the top bar; at t
 SIGN_FROM_RIGHT = 116       # when the bar cannot be read: where the drawing has it
 MORE_GROUND = 240           # below the box: it grows with a long sentence
 DRAWS_MS = 2000             # a page that has drawn nothing by then is broken, and its window has the keyboard
-LEAVES_MS = 900             # a page that does not say it is gone is taken away after this long
+LEAVES_MS = 900             # a page that does not say it is gone is taken away after this long,
+SIGN_LEAVES_MS = 400        # and the sign, which the hand waits for, after this: its way out takes 0.35 s
+TAKES_CLICKS_MS = 300       # by then the compositor's own way of showing a window is over, 0.19 s after its call (measured)
+DOWN_MS = 20                # so often it is looked whether the keys are up again that were down when a question came
 STAMP_MS = 2                # so long Qt needs to hear the X server's time of now
 ASKS_AGAIN_MS, ASKS = 15, 100   # a window that did not get the keyboard asks for it again, so often
 
@@ -42,11 +45,16 @@ class Pane(QObject):
         self._built = 0             # counts the moments: what comes late for an earlier one is nothing
         self._leaving = False
         self._sign_at = None        # a sign that comes back during a run stands where it stood
-        self._patience = QTimer(singleShot=True, interval=LEAVES_MS, timeout=self._empty)
+        self._patience = QTimer(singleShot=True, timeout=self._empty)
         self._undrawn = QTimer(singleShot=True, interval=DRAWS_MS, timeout=self.broke)
         self._stays = QTimer(singleShot=True, timeout=self.leave)
         self._keyboard = QTimer(interval=ASKS_AGAIN_MS, timeout=self._stamp)
         self._asks = 0
+        self._drawn = self._takes_clicks = False
+        self._clicks = QTimer(singleShot=True, interval=TAKES_CLICKS_MS, timeout=self._takes_them)
+        self._down = frozenset()
+        self._up = QTimer(interval=DOWN_MS, timeout=self._look_at_the_keys)
+        window.installEventFilter(self)
         self._pictured.connect(self._arrive)
         window.setProperty("ear", self)
 
@@ -74,7 +82,7 @@ class Pane(QObject):
             self._leaving = True
             self._built += 1
             self._stays.stop()
-            self._patience.start()
+            self._patience.start(SIGN_LEAVES_MS if self.order["moment"] == "working" else LEAVES_MS)
             self._run("leave")
 
     def forget_place(self):
@@ -106,15 +114,43 @@ class Pane(QObject):
                 self._window.setHeight(tall)
         elif "drawn" in said:
             self._window.setProperty("pictures", 2)
-        elif self.moment:
-            self.told.emit({**said, "n": self.order["n"]})
+        elif self.moment and said["n"] == self.order["n"]:      # else it is about the one before
+            if said.get("input", [None])[0] == "shown":
+                self._down = self._x.keys_down()
+                self._up.start()
+                said["input"].append(bool(self._down))
+            self.told.emit(said)
+
+    def _look_at_the_keys(self):
+        """Of a key that went down over another window the page never hears, or never that it is up."""
+        if not self._down & self._x.keys_down():
+            self._up.stop()
+            if self._down:
+                self.more("up")
 
     @pyqtSlot()
     def seen(self):
         """What the page has drawn is in the window."""
         self._undrawn.stop()
-        self._window.setOpacity(1)
-        self._run("seen")
+        self._drawn = True
+        self._appear()
+
+    def eventFilter(self, window, event):
+        if event.type() == QEvent.Type.Enter:
+            self._takes_them()
+        return False
+
+    def _takes_them(self):
+        self._takes_clicks = True
+        self._appear()
+
+    def _appear(self):
+        """While the compositor brings a window in, a click on it still goes to the one beneath: a question is not seen before it takes
+        the click, which the pointer coming to it shows, when it lies there."""
+        if self._drawn and self.moment and (self._takes_clicks or self.moment != "question"):
+            self._drawn = False
+            self._window.setOpacity(1)
+            self._run("seen")
 
     @pyqtSlot()
     def closed(self):
@@ -131,7 +167,7 @@ class Pane(QObject):
         self.order = order
         self._built += 1
         screen = self._screen.size()        # a page that was never shown takes the screen for nothing wide and high (measured)
-        self._run("prepare", **{**order, "n": self._built, "now": time.monotonic(), "screen": [screen.width(), screen.height()]})
+        self._run("prepare", **{**order, "number": order.get("n"), "n": self._built, "now": time.monotonic(), "screen": [screen.width(), screen.height()]})
 
     def _stand(self, glass, room):
         """The size is known: find the place, take the picture of what lies there, and only then show the window."""
@@ -187,6 +223,8 @@ class Pane(QObject):
         self._window.setGeometry(whole)
         self._window.setOpacity(0)      # until its first picture is there a window is a black board (seen)
         self._undrawn.start()
+        self._drawn = self._takes_clicks = False
+        self._clicks.start()
         self._run("arrive", ground=picture and "data:image/jpeg;base64," + base64.b64encode(ground.jpeg(picture)).decode())
         self._asks = ASKS
         self._stamp()
@@ -214,7 +252,7 @@ class Pane(QObject):
         return not self._window.flags() & Qt.WindowType.WindowDoesNotAcceptFocus
 
     def _empty(self):
-        for timer in (self._patience, self._keyboard, self._undrawn):
+        for timer in (self._patience, self._keyboard, self._undrawn, self._clicks, self._up):
             timer.stop()
         self._window.hide()
         if self.order and self.order["moment"] == "closing":

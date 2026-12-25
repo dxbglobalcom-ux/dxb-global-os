@@ -12,25 +12,34 @@ EDITOR, FILES, CALCULATOR, SETTINGS, CHROME = (
     "gnome-text-editor", "org.gnome.Nautilus", "gnome-calculator", "gnome-control-center", "Google Chrome")
 TERMINALS = {"ptyxis", "gnome-terminal", "gnome-terminal-server", "kgx"}
 KNOWN = {EDITOR, FILES, CALCULATOR, SETTINGS}   # their shortcuts are known, and they ask before anything unsaved goes
+BUTTONS = {"button", "push button", "toggle button", "check box", "radio button", "switch", "link", "menu item", "combo box"}
+UNSURE = "unsure"
+ADDRESS_BOX = "location_entry"      # as Files calls it
 FILE_ROLES = {"table", "table cell", "list item"}
 
-_CTRL = {"ctrl", "rightctrl"}
+CTRL = {"ctrl", "rightctrl"}
 _ALT = {"alt", "rightalt"}
 ARROWS = {"left", "right", "up", "down"}
 _PLAIN = ARROWS | {"tab", "escape", "home", "end", "pageup", "pagedown", "backspace", "super", "rightsuper",
                    "mute", "volumedown", "volumeup"}
 _PLAIN_WITH_CTRL = ARROWS | set("acflntxyz") | {"tab", "home", "end"}
+_ON_THE_TEXT = [{"backspace"}, *({"ctrl", key} for key in "axyz")]     # they change, or mark for the next letter, what stands in a field
 WITHOUT_A_SEAT = [{"super"}, {"alt", "tab"}, {"pageup"}, {"pagedown"}, {"home"}, {"end"}]
 
 
 def plain(keys):
     """These keys together send, run or press nothing, wherever they land."""
     others = set(keys) - SHIFTS
-    if others & _CTRL:
-        return others - _CTRL <= _PLAIN_WITH_CTRL
+    if others & CTRL:
+        return others - CTRL <= _PLAIN_WITH_CTRL
     if others & _ALT:
         return others - _ALT == {"tab"}
     return others <= _PLAIN
+
+
+def on_the_text(keys):
+    """These keys change the text of whatever has the keyboard, or select all of it for the next letter to replace."""
+    return {_plain_name(key) for key in keys} - {"shift"} in _ON_THE_TEXT
 
 
 def is_a_letter(keys):
@@ -39,14 +48,43 @@ def is_a_letter(keys):
     return len(others) == 1 and len(next(iter(others))) == 1
 
 
+def leaves(step, shown, *, focused, dialog, words, unnamed, program, field):
+    """`"send"` or `"runs"` when this step can send a text or run a command, whatever else there is to ask about it, else `None`.
+    `shown`: what `does` gives, `focused`: the button that has the keyboard, `words`: those on the thing a click lands on, `unnamed`:
+    it lands on a picture without words while the run's own text waits and the user's sentence speaks of sending."""
+    if step.verb == "click":
+        return "send" if unnamed or words and effect(words, misread=True) == "send" else None
+    if step.verb != "press" or shown is not None:
+        return None
+    if focused is not None:
+        return "send" if _sends(focused) else None
+    if "return" not in step.keys:
+        return None
+    if dialog is not None and (dialog.read or program in KNOWN):
+        # It answers the window: by the button that has the keyboard, or, when that is not known, by any of them.
+        answers = [dialog.focused] if dialog.focused else [dialog.title, *dialog.buttons]
+        return "send" if any(map(_sends, answers)) else None
+    return "runs" if in_a_terminal(program, field) else "send"
+
+
+def _sends(words):
+    return effect(words) == "send"
+
+
+def speaks_of_sending(request):
+    """The user's sentence asks for something to be sent."""
+    return any(map(_SENDS.fullmatch, words_in(request)))
+
+
 def in_a_terminal(program, field):
     return program in TERMINALS or field is not None and field.role == "terminal"
 
 
 def does(step, program, field, dialog, title, seat, found=None, saving=None):
     """What a press does here, in one word, or `None` when nobody can show it. `step.keys`: all that is down, `field`: what has the
-    keyboard, `dialog`: the window that asks. `found`: what the overview's search has selected, when it is open. `saving`: the hand
-    has led GNOME's file window to a name that is free (`True`), or to a file to be opened (`False`)."""
+    keyboard, `dialog`: the window that asks. `found`: what the overview's search has selected, when it is open. `saving`: GNOME's file
+    window is in front, and the hand has led it to a name that is free (`True`), it opens a file (`False`), or it would save nobody
+    knows what (`UNSURE`)."""
     keys, role = set(step.keys) - SHIFTS, field and field.role
     if found is not None:
         return "starts" if found.program else None
@@ -54,6 +92,8 @@ def does(step, program, field, dialog, title, seat, found=None, saving=None):
         return "blank" if program == EDITOR and role == "text" and dialog is None else None
     if keys != {"return"}:
         return "shortcut" if len(step.keys) > 1 and program in KNOWN and "return" not in keys else None
+    if saving == UNSURE:
+        return None
     if saving is not None and dialog is None:
         return "saves" if saving else "chooses" if EDITOR in seat.programs else None
     if program == EDITOR and role == "text" and dialog is None:

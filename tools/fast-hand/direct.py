@@ -10,11 +10,13 @@ one thread for everything, the lock on the desktop, and `fasthand.py` as a progr
 import argparse
 import ast
 import fcntl
+from functools import partial
 import heapq
 import itertools
 import json
 import os
 from pathlib import Path
+import queue
 import secrets
 import signal
 import socket
@@ -25,18 +27,20 @@ import time
 
 from face import Face
 from hearing import Hearing, Machine
+from peers import LOCK, holder_of, lives
 from talk import Talk
 import telling
 
 TOOL = [sys.executable, "-B", str(Path(__file__).with_name("fasthand.py"))]
-LOCK = "dxb-fast-hand.lock"             # all of these in $XDG_RUNTIME_DIR
-DOOR = "dxb-fast-hand-box.sock"
+DOOR = "dxb-fast-hand-box.sock"         # all of these in $XDG_RUNTIME_DIR
 LOG = "dxb-fast-hand-box.log"           # what the running tool complains about
 
 PASSED_ON_S = 1         # the box that has the desktop takes a press within this long, or it is stuck
+ON_ITS_WAY_S = 0.1      # and has so much less for it: its answer is to be back in time
 NOTED_S = 0.3           # whoever has just taken the lock has written its name into it by then
 ANSWERED_S = 5
 STOPPED_S = 3           # a run that was told to stop is gone by then
+ENDED_S = 0.5           # and by then one that `fasthand.py stop` has ended
 LAST_WORDS_S = 2        # after a run's process its guard may still have something to say
 
 
@@ -103,21 +107,24 @@ class Desktop:
         self.lock = None
 
     def who(self):
-        """What the one who has it has written down, or `None`."""
+        """What the one who has it has written down; `None` when it has written nothing yet, or has ended and left the lock to another."""
         until = time.monotonic() + NOTED_S
-        while time.monotonic() < until:
+        while time.monotonic() < until and (holder := holder_of(self._lock_file)) and lives(holder):
             try:
-                return dict(json.loads(self._lock_file.read_text()))
-            except (OSError, ValueError, TypeError):
-                time.sleep(0.01)
+                noted = dict(json.loads(self._lock_file.read_text()))
+                if noted["pid"] == holder:      # else it is still the line of the one before
+                    return noted
+            except (OSError, ValueError, TypeError, KeyError):
+                pass
+            time.sleep(0.01)
         return None
 
     def pass_on(self):
-        """Hand our press to the box that has the desktop; whether it has taken it."""
+        """Hand our press to the box that has the desktop; whether it has taken it. One it has not taken by then it drops."""
         until = time.monotonic() + PASSED_ON_S
         while (left := until - time.monotonic()) > 0:
             try:
-                return _exchange(self._door_file, {"verb": "press"}, left) is True
+                return _exchange(self._door_file, {"verb": "press", "until": until - ON_ITS_WAY_S}, left) is True
             except (ConnectionError, FileNotFoundError):    # it is just coming, or just going
                 time.sleep(0.02)
         return False
@@ -139,20 +146,22 @@ class Desktop:
             with link:
                 link.settimeout(PASSED_ON_S)
                 try:
-                    if json.loads(link.makefile().readline()) == {"verb": "press"} and self._press():
+                    asked = json.loads(link.makefile().readline())
+                    if asked["verb"] == "press" and self._press(asked["until"]):
                         link.sendall(b"true\n")
-                except (OSError, ValueError):
+                except (OSError, ValueError, KeyError, TypeError):
                     pass
 
-    def _press(self):
-        """On the box's own thread; whether that got to it in time."""
-        taken = threading.Event()
+    def _press(self, until):
+        """On the box's own thread; whether that got to it in time. If not, it never comes to it."""
+        settled, taken = threading.Lock(), threading.Event()       # who gets the lock says what becomes of the press
 
         def press():
-            taken.set()
-            self.on_press()
+            if settled.acquire(blocking=False):
+                taken.set()
+                self.on_press()
         self._loop.deliver(press)
-        return taken.wait(PASSED_ON_S)
+        return taken.wait(min(until - time.monotonic(), PASSED_ON_S)) or not settled.acquire(blocking=False)
 
 
 # --- the tool, a program of its own -----------------------------------------------------------------------
@@ -161,6 +170,8 @@ class Tool:
 
     def __init__(self, folder, home, loop):
         self._log, self._home, self._loop = folder / LOG, home, loop
+        self._asked = queue.SimpleQueue()       # one after the other: of two choices the later one is to stay
+        threading.Thread(target=self._ask, name="fast-hand-ask", daemon=True).start()
         self.running = None
 
     def start(self, sentence, brain, mark, lock, on_event, on_exit):
@@ -179,21 +190,25 @@ class Tool:
             except ValueError:
                 told = {"known": False}
             then(told)
-        self._ask(tell, "brains")
+        self._asked.put((tell, ["brains"]))
 
     def choose(self, model, level, then):
-        self._ask(lambda done: then(None if done.returncode == 0 else done.stderr.strip() or f"exit {done.returncode}"),
-                  "choose", model, level)
+        self._asked.put((lambda done: then(None if done.returncode == 0 else done.stderr.strip() or f"exit {done.returncode}"),
+                         ["choose", model, level]))
 
     def popen(self, *arguments, **how):
         with open(self._log, "wb") as log:
             return subprocess.Popen([*TOOL, *arguments], stderr=log, env=self._env(self._home), **how)
 
-    def _ask(self, then, *arguments):
-        def ask():
-            done = subprocess.run([*TOOL, *arguments], stdin=subprocess.DEVNULL, capture_output=True, text=True, env=self._env(self._home))
-            self._loop.deliver(lambda: then(done))
-        threading.Thread(target=ask, name="fast-hand-ask", daemon=True).start()
+    def _ask(self):
+        while True:
+            then, arguments = self._asked.get()
+            try:
+                done = subprocess.run([*TOOL, *arguments], stdin=subprocess.DEVNULL, capture_output=True, text=True, env=self._env(self._home),
+                                      timeout=ANSWERED_S)
+            except subprocess.TimeoutExpired as late:
+                done = subprocess.CompletedProcess(late.cmd, 1, "", str(late))
+            self._loop.deliver(partial(then, done))
 
     @staticmethod
     def _env(home):
@@ -239,6 +254,10 @@ class Running:
                 self._process.wait(STOPPED_S)
             except subprocess.TimeoutExpired:
                 self._tool.stop()
+                try:
+                    self._process.wait(ENDED_S)
+                except subprocess.TimeoutExpired:       # so early that `stop` does not find it: it has pressed nothing yet
+                    self._process.kill()
         if self._process.poll() is None:
             threading.Thread(target=end, name="fast-hand-stop").start()
 
@@ -296,13 +315,15 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="direct.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--lang", choices=("tr", "en"), default="tr")
     lang = parser.parse_args(argv).lang
-    signal.signal(signal.SIGTERM, lambda *_: sys.exit(1))
+    for sign in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(sign, lambda *_: sys.exit(1))
     folder = Path(os.environ["XDG_RUNTIME_DIR"])
     home = Path(os.environ.get("FASTHAND_HOME") or Path.home() / ".local/share/dxb/fast-hand")
     loop = Loop()
     tool = Tool(folder, home, loop)
     desktop = Desktop(folder, home, loop, tool.stop)
     face = Face(lang, deliver=loop.deliver)
+    ear = Hearing(Machine(), loop)
 
     def start(sentence, brain, on_event, on_exit):
         return tool.start(sentence, brain, face.mark, desktop.lock, on_event, on_exit)
@@ -310,13 +331,14 @@ def main(argv=None):
     def name_the_key():
         name = key_name(lang)
         loop.deliver(lambda: face.stop_with(name))
-    talk = Talk(face, start, Hearing(Machine(), loop), loop, desktop, lang, tool)
+    talk = Talk(face, start, ear, loop, desktop, lang, tool)
     desktop.on_press = talk.pressed
     try:
         talk.pressed()
         threading.Thread(target=name_the_key, name="fast-hand-key", daemon=True).start()
         loop.run(lambda: talk.at_rest)
     finally:
+        ear.cancel()
         if tool.running:
             tool.running.stop()
         face.close()

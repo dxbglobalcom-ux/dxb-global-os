@@ -11,6 +11,7 @@ import time
 from asking import Question
 from saved import Files
 
+STOPPED = "stopped by the caller"
 EXIT_CODES = {"done": 0, "no": 2, "left": 2, "stopped": 2, "yielded": 2, "asked": 3, "error": 3}
 TO_THE_CALLER = {"question", "say", "end"}      # events every caller gets; the user's own box gets all that `tell` writes
 
@@ -78,13 +79,14 @@ class Run:
         self._hand = hand
         self.direct = direct
 
-        self.lock = threading.RLock()        # guards the next four: other threads reach them
+        self.lock = threading.RLock()        # guards the next five: other threads reach them
         self.result = None
         self.open = None
         self._running = False
+        self._not_even_begun = False         # it was stopped before its beginning
         self.halted = threading.Event()
 
-        self.request = None
+        self.began = self.request = None
         self.files = Files()
         self.values = {"typed": 0, "seen": 0, "unseen": []}     # what became of the texts this run wrote
         self.over = asyncio.Event()
@@ -119,7 +121,11 @@ class Run:
             waiting.closed.set_result(None)
 
     def stop(self):
-        if not self.decide("stopped", "stopped by the caller"):
+        with self.lock:
+            if self.began is None:
+                self._not_even_begun = True
+                return False
+        if not self.decide("stopped", STOPPED):
             return False
         self.loop.call_soon_threadsafe(self.finish)
         return True
@@ -141,11 +147,13 @@ class Run:
     # --- its beginning and its end ----------------------------------------------
     def begin(self, request):
         self.loop = asyncio.get_running_loop()
-        self.began = time.monotonic()
         self.began_at = time.time()     # on the clock of the disk
         self.request = request
         with self.lock:
+            self.began = time.monotonic()
             self._running = True
+            if self._not_even_begun:
+                self.decide("stopped", STOPPED)
 
     def close(self):
         with self.lock:

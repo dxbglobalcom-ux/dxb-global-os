@@ -13,13 +13,16 @@ import sys
 import threading
 import time
 
+import peers
+
+WINDOWS = Path(__file__).resolve().with_name("facewindows.py")
 SOCKET = "dxb-fast-hand-face.sock"      # in $XDG_RUNTIME_DIR
 LOG = "dxb-fast-hand-face.log"          # beside it: what the process of the windows complains about
 UP_S = 10                               # a cold start takes 1 to 2 s (measured)
 
 
 class Face:
-    """One at a time per desktop: a second one takes the windows from the first. Every callback comes through `deliver`."""
+    """Only for the box that has the desktop (`peers`): the windows obey nobody else. Every callback comes through `deliver`."""
 
     def __init__(self, lang="tr", deliver=None):
         """`deliver(call)` runs `call()` on the caller's one thread; without it the callbacks come on a thread of the face's own."""
@@ -29,7 +32,7 @@ class Face:
         self._link = None
         self._shown = 0             # counts what was shown in front: what he does with an earlier one is nothing
         self._calls = {}            # what the page says -> whom it is told, for the window in front
-        self._then = None
+        self._going = {}            # the window that goes -> whom that is told
         self._chosen = None         # whom a choice in the box is told
         self._stop_key = ""
         self.mark = None            # eight hex digits, new with every box: all windows from then on are called dxb-fast-hand-<mark>
@@ -51,15 +54,16 @@ class Face:
     def question(self, asked, until, on_input):
         """Ask him. `asked`: a `telling.Asked`; `until`, on the clock of `time.monotonic()`: when silence is a no; the window counts
         down to it and does nothing at its end. `on_input(what, ...)` is told all he does, and what became visible, as the calls of
-        `consent.Consent` take it: `"shown"`, `"end_seen"`, `"key"`, `"button"`, `"closed"`, with the page's own clock in seconds."""
+        `consent.Consent` take it: `"shown"`, `"all_up"`, `"lost"`, `"end_seen"`, `"key"`, `"button"`, `"closed"`, with the page's own
+        clock in seconds."""
         self._front("question", {"input": lambda told: on_input(*told)},
                     sentence=asked.sentence, text=asked.text, picture=asked.picture, until=until)
         return Question(self)
 
     def gone(self, then):
         """Close what has the keyboard; `then(True)` once it is off the screen, `then(False)` when that takes longer than 1 s."""
-        self._then = then
-        self._send("gone")
+        self._going[self._shown] = then
+        self._send("gone", n=self._shown)
 
     # --- those that never have it --------------------------------------------------------------------
     def working(self, on):
@@ -116,12 +120,11 @@ class Face:
                 self._link = None
         if broke:       # its windows went with it: the box is closed, and so is a question
             self._deliver(lambda: self._heard({"n": self._shown, "close": [], "input": ["closed"]}))
-            self._deliver(lambda: self._heard({"gone": False}))
+            self._deliver(lambda: [self._heard({"n": n, "gone": False}) for n in list(self._going)])
 
     def _heard(self, said):
         if "gone" in said:
-            then, self._then = self._then, None
-            if then:
+            if then := self._going.pop(said["n"], None):
                 then(said["gone"])
         elif said["n"] == self._shown:
             for what in self._calls.keys() & said.keys():
@@ -171,8 +174,7 @@ def _reach():
     if link:
         return link
     with open(folder / LOG, "wb") as log:
-        process = subprocess.Popen([sys.executable, "-B", str(Path(__file__).resolve().with_name("facewindows.py"))],
-                                   stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
+        process = subprocess.Popen([sys.executable, "-B", str(WINDOWS)], stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
     deadline = time.monotonic() + UP_S
     while time.monotonic() < deadline:
         if link := _link(folder / SOCKET):
@@ -184,8 +186,9 @@ def _reach():
 
 
 def _link(path):
+    """`None` when nobody answers, and when it is another program: what comes from there counts as what he does."""
     link = socket.socket(socket.AF_UNIX)
-    if link.connect_ex(os.fspath(path)) == 0:
+    if link.connect_ex(os.fspath(path)) == 0 and peers.is_program(link, WINDOWS):
         return link
     link.close()
     return None

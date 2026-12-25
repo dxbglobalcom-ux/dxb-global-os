@@ -24,11 +24,14 @@ class Permit:
         self._reasons = ([lambda look: reason(look) or place(look)] + [reason] * _comes_to_a_point(step)
                          + _rest_of_the_gesture(step, self._gone_on))
         self._typing = step.verb == "type"
+        self._clicks = step.verb == "click"
         self._own_window = own_window
         self._lively = lively
         self._begun = None      # the scene a text began on, or a button went down on
 
-    def __call__(self):
+    def __call__(self, own=lambda look: None):
+        """`own(look)`: what the text typed so far has changed beside itself (`doing.Doing`), or `None`. It is not kept: whoever types
+        holds this permit and pictures of the screen, and the two would hold each other."""
         if self._halted.is_set():
             return False
         if self._own_window:
@@ -38,10 +41,9 @@ class Permit:
                 self.look, self.why = self._watch.glance(reason)
                 self._begun = self._begun_on(reason)
         elif self._typing:
-            guard = self._watch.guard
-            self.look, self.why = self._watch.glance(lambda look: guard.differs(self._begun, look, keys=True))
+            self.look, self.why = self._watch.glance(lambda look: self._other_than_begun(look, own))
             if self.why == "picture":
-                self.popped_up = guard.area_changed(self._begun, self.look, self._lively)
+                self.popped_up = self._watch.guard.area_changed(self._begun, self.look, self._lively)
         return self.why is None and not self._halted.is_set()
 
     def _begun_on(self, reason):
@@ -49,8 +51,16 @@ class Permit:
             return self._begun
         return self._watch.guard.scene(self.look, self._lively if self._typing else None)
 
+    def _other_than_begun(self, look, own):
+        guard = self._watch.guard
+        why = guard.differs(self._begun, look, keys=True)
+        if why != "picture" or not (doing := own(look)):
+            return why
+        self._begun = guard.with_own(self._begun, look, doing)
+        return guard.differs(self._begun, look, keys=True)
+
     def _gone_on(self, look):
-        return self._watch.guard.gesture_differs(self._begun, look, self._pointer())
+        return self._watch.guard.gesture_differs(self._begun, look, self._pointer(), again=self._clicks)
 
 
 def _comes_to_a_point(step):

@@ -161,7 +161,7 @@ class Sending(DirectRun):
 
     def test_ZA16_a_long_text(self):
         text = " ".join(f"kelime{n}" for n in range(90))
-        self.page.read = lambda picture, box, page=False: self.page.texts[0]
+        self.page.row = 100     # nine rows, read from the picture's box alone
         self.go([CLICK, f'type "{text}"', "press return"])
         self.assertEqual(self.asked("send")["text"], text)
         self.say(False)
@@ -203,7 +203,8 @@ class Clicks(DirectRun):
         self.every(("Sipariş ver", "", "pays"))
 
     def test_ZA18_what_would_be_deleted(self):
-        for files, keys, forever in ((("a.txt",), "delete", False), (tuple("abcd"), "delete", False), (None, "shift+delete", True)):
+        for files, keys, forever in ((("a.txt",), "delete", False), (tuple("abcd"), "delete", False), (None, "delete", False),
+                                     (("a.txt",), "shift+delete", True)):
             with self.subTest(files=files):
                 run = Clicks("every")
                 try:

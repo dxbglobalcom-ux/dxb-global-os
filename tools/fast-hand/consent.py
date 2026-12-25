@@ -18,15 +18,27 @@ class Consent:
     def __init__(self, shown_at=math.inf, long=False):
         """`shown_at`: when the question had come wholly on the screen. `long`: something of it lies out of view; no yes before
         `end_seen()`."""
-        self.on = "no"          # which button has the keyboard
-        self.shown(shown_at, long)
-        self._down = {}         # the keys that are down -> whether they began alive and mean something here
         self._dead_at = -math.inf       # the newest moment of an input that counts for nothing
-        self._pressed = None    # the button that a living press of the mouse went down on
+        self.lost()
+        self.shown(shown_at, long)
 
-    def shown(self, at, long=False):
-        """For a question that hears him before it stands there whole."""
-        self._shown_at, self._unread = at, long
+    def shown(self, at, long=False, held=False):
+        """It stands there whole and has the keyboard, for the first time or again. `held`: a key is down that went down elsewhere, a
+        modifier perhaps, of which nobody hears; until `all_up` nothing is a yes."""
+        self._shown_at, self._unread, self._held = at, long, held
+
+    def all_up(self, t):
+        """The keys that were down when it was shown have come up."""
+        self._held = False
+        self._bury(t)
+
+    def lost(self):
+        """The keyboard has gone to another window, and what he does there nobody tells: all that was half given is forgotten, until it is
+        `shown` again."""
+        self.on = "no"          # which button has the keyboard
+        self._down = {}         # the keys that are down -> whether they began alive and mean something here
+        self._pressed = None    # the button that a living press of the mouse went down on
+        self._shown_at = math.inf
 
     def end_seen(self):
         """The end of what did not fit has been in view."""
@@ -75,7 +87,7 @@ class Consent:
         return False
 
     def _alive(self, t):
-        return (t >= self._shown_at + QUIET_S and t - self._dead_at >= QUIET_S
+        return (not self._held and t >= self._shown_at + QUIET_S and t - self._dead_at >= QUIET_S
                 and all(self._down.values()))      # a key held down from before, or one that means nothing: he is still typing
 
     def _bury(self, t):

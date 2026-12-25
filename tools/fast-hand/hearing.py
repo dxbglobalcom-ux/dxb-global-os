@@ -26,8 +26,9 @@ MICROPHONE_S = 1            # held so long without a sound arriving: there is no
 
 QUIET_DB, LOUD_DB = -50, -15    # recorded voices speak at -30 to -15, their pauses lie below -50 (measured)
 
-# It hands over a piece every 128 ms, and what is left when it is told to end (measured). The count ends it even when we hang.
-RECORDER = ["pw-record", "--raw", "--rate", str(ear.RATE), "--channels", "1", "--format", "s16", "--latency", "20ms",
+# It hands over a piece every 128 ms, and what is left when it is told to end (measured). The count ends it even when we hang, and the
+# system kills it with the thread that has started it: the caller's one thread, which lives as long as the box.
+RECORDER = ["setpriv", "--pdeathsig", "KILL", "pw-record", "--raw", "--rate", str(ear.RATE), "--channels", "1", "--format", "s16", "--latency", "20ms",
             "--sample-count", str((LONGEST_S + 1) * ear.RATE), "-"]
 SHUT_S = 0.2                # so long it may take to end
 
@@ -50,6 +51,7 @@ class _Recording:
     n: int                      # its number at the ear
     began: float
     on_level: object
+    on_full: object
     microphone: object = None
     sound: bytearray = field(default_factory=bytearray)
     on_heard: object = None     # there when he has let go
@@ -74,12 +76,13 @@ class Hearing:
         self._ear = None
         self._wake_the_ear()
 
-    def begin(self, id, on_level=None):
+    def begin(self, id, on_level=None, on_full=None):
         """He holds the key: open the microphone. The recording before this one is forgotten, its words too.
-        `on_level(value)`, 0 to 1, about eight times a second while the microphone gives sound: how loud it is."""
+        `on_level(value)`, 0 to 1, about eight times a second while the microphone gives sound: how loud it is.
+        `on_full()`: he has held it for 60 s. Let go for him: call `end`, and what he has said until now is heard."""
         self.cancel()
         self._count += 1
-        recording = self._recording = _Recording(id, self._count, self._clock.now(), on_level)
+        recording = self._recording = _Recording(id, self._count, self._clock.now(), on_level, on_full)
         self._wake_the_ear()
         self._ear.expect()
         try:
@@ -87,7 +90,7 @@ class Hearing:
                                                             lambda: self._soon(self._has_ended, recording))
         except OSError:
             return self._fail(recording, CANNOT)
-        self._clock.later(LONGEST_S, lambda: self._held_too_long(recording))
+        self._clock.later(LONGEST_S, lambda: self._held_so_long(recording))
 
     def end(self, id, on_heard):
         """He lets go: shut the microphone. `on_heard(Heard)` comes once, unless the recording is forgotten before."""
@@ -130,9 +133,9 @@ class Hearing:
         else:
             self._fail(recording, CANNOT if self._clock.now() - recording.began >= MICROPHONE_S else NOTHING)
 
-    def _held_too_long(self, recording):
-        if not recording.on_heard:
-            self._fail(recording, NOTHING)
+    def _held_so_long(self, recording):
+        if recording is self._recording and not (recording.on_heard or recording.why):
+            recording.on_full()
 
     # --- what comes from the ear ------------------------------------------------------------------
     def _wake_the_ear(self):

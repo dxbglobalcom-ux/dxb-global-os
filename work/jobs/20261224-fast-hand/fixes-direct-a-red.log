@@ -1,0 +1,2106 @@
+The cases of piece A's fixes on the tree as it was before them (61faafc37): 2026-12-25 02:12:11
+python3 -B -m unittest discover -s <old tree>/tools/fast-hand/tests -p <pattern>
+
+##### test_direct_sending.py
+.FFFF.FFFFFFFFFFF..FFF
+======================================================================
+FAIL: test_A2_a_command_the_brain_asks_about (test_direct_sending.AnotherQuestion.test_A2_a_command_the_brain_asks_about)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_sending.py", line 164, in test_A2_a_command_the_brain_asks_about
+    self.nothing_goes()
+    ~~~~~~~~~~~~~~~~~^^
+  File "tools/fast-hand/tests/test_direct_sending.py", line 20, in nothing_goes
+    end = self.over(outcome, timeout=20)
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('no', 'silence') != ('left', None)
+
+First differing element 0:
+'no'
+'left'
+
+- ('no', 'silence')
++ ('left', None) : (Result(outcome='no', exit_code=2, message='nobody answered the question', code='silence'), ['carried', 'carried'])
+
+======================================================================
+FAIL: test_A2_a_window_asks_whether_to_send (test_direct_sending.AnotherQuestion.test_A2_a_window_asks_whether_to_send)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_sending.py", line 130, in test_A2_a_window_asks_whether_to_send
+    self.older_draft()
+    ~~~~~~~~~~~~~~~~^^
+  File "tools/fast-hand/tests/test_direct_sending.py", line 123, in older_draft
+    self.nothing_goes()
+    ~~~~~~~~~~~~~~~~~^^
+  File "tools/fast-hand/tests/test_direct_sending.py", line 20, in nothing_goes
+    end = self.over(outcome, timeout=20)
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('no', 'silence') != ('left', None)
+
+First differing element 0:
+'no'
+'left'
+
+- ('no', 'silence')
++ ('left', None) : (Result(outcome='no', exit_code=2, message='nobody answered the question', code='silence'), ['carried'])
+
+======================================================================
+FAIL: test_A2_a_window_that_cannot_be_read (test_direct_sending.AnotherQuestion.test_A2_a_window_that_cannot_be_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_sending.py", line 142, in test_A2_a_window_that_cannot_be_read
+    self.older_draft()
+    ~~~~~~~~~~~~~~~~^^
+  File "tools/fast-hand/tests/test_direct_sending.py", line 123, in older_draft
+    self.nothing_goes()
+    ~~~~~~~~~~~~~~~~~^^
+  File "tools/fast-hand/tests/test_direct_sending.py", line 20, in nothing_goes
+    end = self.over(outcome, timeout=20)
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('no', 'silence') != ('left', None)
+
+First differing element 0:
+'no'
+'left'
+
+- ('no', 'silence')
++ ('left', None) : (Result(outcome='no', exit_code=2, message='nobody answered the question', code='silence'), ['carried'])
+
+======================================================================
+FAIL: test_A2_an_icon_that_may_send (test_direct_sending.AnotherQuestion.test_A2_an_icon_that_may_send)
+The paper plane behind the run's own text: it is asked as what it may be, with the text.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_sending.py", line 151, in test_A2_an_icon_that_may_send
+    self.assertEqual(self.asked("send", 2)["text"], "yarin")
+                     ~~~~~~~~~~^^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 269, in asked
+    self.assertEqual(event["about"]["kind"], kind, event)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'unnamed' != 'send'
+- unnamed
++ send
+ : {'t': 1798161147.5079384, 'm': 253120.748651652, 'ev': 'question', 'n': 2, 'about': {'kind': 'unnamed', 'act': 'click', 'program': 'Google Chrome', 'title': 'Uçuş - Google Chrome', 'name': None, 'keys': None, 'text': None, 'picture': 'tools/fast-hand/tests/vndxuetg/run-q2.png', 'selected': None, 'forever': None, 'file': None, 'asks': None, 'button': None, 'word': 'gonder'}, 'rule': 5, 'line': 'click 700 600', 'why': "The request says 'gonder', and what is under the click has no name.", 'until': 253125.748647222, 'cmd_id': 'c_000000000003', 'run': 'run'}
+
+======================================================================
+FAIL: test_A2_the_brain_asks (test_direct_sending.AnotherQuestion.test_A2_the_brain_asks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_sending.py", line 138, in test_A2_the_brain_asks
+    self.older_draft({"line": "press return", "ask": "risk 0.90 >= 0.6"})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/test_direct_sending.py", line 123, in older_draft
+    self.nothing_goes()
+    ~~~~~~~~~~~~~~~~~^^
+  File "tools/fast-hand/tests/test_direct_sending.py", line 20, in nothing_goes
+    end = self.over(outcome, timeout=20)
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('no', 'silence') != ('left', None)
+
+First differing element 0:
+'no'
+'left'
+
+- ('no', 'silence')
++ ('left', None) : (Result(outcome='no', exit_code=2, message='nobody answered the question', code='silence'), ['carried'])
+
+======================================================================
+FAIL: test_A2_the_send_button_of_a_window_that_asks (test_direct_sending.AnotherQuestion.test_A2_the_send_button_of_a_window_that_asks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_sending.py", line 135, in test_A2_the_send_button_of_a_window_that_asks
+    self.older_draft()
+    ~~~~~~~~~~~~~~~~^^
+  File "tools/fast-hand/tests/test_direct_sending.py", line 123, in older_draft
+    self.nothing_goes()
+    ~~~~~~~~~~~~~~~~~^^
+  File "tools/fast-hand/tests/test_direct_sending.py", line 20, in nothing_goes
+    end = self.over(outcome, timeout=20)
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('no', 'silence') != ('left', None)
+
+First differing element 0:
+'no'
+'left'
+
+- ('no', 'silence')
++ ('left', None) : (Result(outcome='no', exit_code=2, message='nobody answered the question', code='silence'), ['carried'])
+
+======================================================================
+FAIL: test_A4_a_turkish_value_goes_in_behind_its_first_letter (test_direct_sending.Paste.test_A4_a_turkish_value_goes_in_behind_its_first_letter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_sending.py", line 186, in test_A4_a_turkish_value_goes_in_behind_its_first_letter
+    self.assertEqual([call[1] for call in self.calls if call[0] == "put_text"], ["ürkiye", "İ", "stanbul"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['Türkiye', 'İstanbul'] != ['ürkiye', 'İ', 'stanbul']
+
+First differing element 0:
+'Türkiye'
+'ürkiye'
+
+Second list contains 1 additional elements.
+First extra element 2:
+'stanbul'
+
+- ['Türkiye', 'İstanbul']
+?   -
+
++ ['ürkiye', 'İ', 'stanbul']
+?              ++++
+
+
+======================================================================
+FAIL: test_T4_a_paste_that_the_page_swallows (test_direct_sending.Paste.test_T4_a_paste_that_the_page_swallows) (text='Yarın geliyorum.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_sending.py", line 177, in test_T4_a_paste_that_the_page_swallows
+    run.over(timeout=20)
+    ~~~~~~~~^^^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('left', None) != ('done', None)
+
+First differing element 0:
+'left'
+'done'
+
+- ('left', None)
+?   ^ --
+
++ ('done', None)
+?   ^^^
+ : (Result(outcome='left', exit_code=2, message='sending is left to the user: the whole text cannot be shown', code=None), ['carried', 'acknowledged', 'carried'])
+
+======================================================================
+FAIL: test_T4_a_paste_that_the_page_swallows (test_direct_sending.Paste.test_T4_a_paste_that_the_page_swallows) (text='İstanbul')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_sending.py", line 177, in test_T4_a_paste_that_the_page_swallows
+    run.over(timeout=20)
+    ~~~~~~~~^^^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('left', None) != ('done', None)
+
+First differing element 0:
+'left'
+'done'
+
+- ('left', None)
+?   ^ --
+
++ ('done', None)
+?   ^^^
+ : (Result(outcome='left', exit_code=2, message='sending is left to the user: the whole text cannot be shown', code=None), ['carried', 'acknowledged', 'carried'])
+
+======================================================================
+FAIL: test_A1_a_program_that_names_its_fields (test_direct_sending.TheField.test_A1_a_program_that_names_its_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_sending.py", line 69, in test_A1_a_program_that_names_its_fields
+    self.assertEqual([event["about"]["kind"] for event in self.events("question")], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['send'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'send'
+
+- ['send']
++ []
+
+======================================================================
+FAIL: test_A1_the_keyboard_moves_while_he_is_asked (test_direct_sending.TheField.test_A1_the_keyboard_moves_while_he_is_asked)
+The two fields look alike with and without the keyboard, so that the picture alone would not tell.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_sending.py", line 59, in test_A1_the_keyboard_moves_while_he_is_asked
+    self.until(lambda: self.lines()[-1:] == ["question"], label="the yes is spent")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before the yes is spent: Result(outcome='done', exit_code=0, message='', code=None)
+
+======================================================================
+FAIL: test_A1_the_page_moves_the_keyboard_to_an_older_draft (test_direct_sending.TheField.test_A1_the_page_moves_the_keyboard_to_an_older_draft)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_sending.py", line 36, in test_A1_the_page_moves_the_keyboard_to_an_older_draft
+    self.nothing_goes()
+    ~~~~~~~~~~~~~~~~~^^
+  File "tools/fast-hand/tests/test_direct_sending.py", line 20, in nothing_goes
+    end = self.over(outcome, timeout=20)
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('no', 'silence') != ('left', None)
+
+First differing element 0:
+'no'
+'left'
+
+- ('no', 'silence')
++ ('left', None) : (Result(outcome='no', exit_code=2, message='nobody answered the question', code='silence'), ['carried', 'carried', 'acknowledged'])
+
+======================================================================
+FAIL: test_A1_the_run_itself_goes_to_the_older_draft (test_direct_sending.TheField.test_A1_the_run_itself_goes_to_the_older_draft) (way='click 860 115')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_sending.py", line 47, in test_A1_the_run_itself_goes_to_the_older_draft
+    run.nothing_goes()
+    ~~~~~~~~~~~~~~~~^^
+  File "tools/fast-hand/tests/test_direct_sending.py", line 20, in nothing_goes
+    end = self.over(outcome, timeout=20)
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('no', 'silence') != ('left', None)
+
+First differing element 0:
+'no'
+'left'
+
+- ('no', 'silence')
++ ('left', None) : (Result(outcome='no', exit_code=2, message='nobody answered the question', code='silence'), ['carried', 'carried', 'carried'])
+
+======================================================================
+FAIL: test_A1_the_run_itself_goes_to_the_older_draft (test_direct_sending.TheField.test_A1_the_run_itself_goes_to_the_older_draft) (way='press tab')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_sending.py", line 47, in test_A1_the_run_itself_goes_to_the_older_draft
+    run.nothing_goes()
+    ~~~~~~~~~~~~~~~~^^
+  File "tools/fast-hand/tests/test_direct_sending.py", line 20, in nothing_goes
+    end = self.over(outcome, timeout=20)
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('no', 'silence') != ('left', None)
+
+First differing element 0:
+'no'
+'left'
+
+- ('no', 'silence')
++ ('left', None) : (Result(outcome='no', exit_code=2, message='nobody answered the question', code='silence'), ['carried', 'carried', 'carried'])
+
+======================================================================
+FAIL: test_A1_what_the_run_wrote_elsewhere_is_no_part_of_it (test_direct_sending.TheField.test_A1_what_the_run_wrote_elsewhere_is_no_part_of_it)
+The name in a search field, then the message in another one: the message alone is shown.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_sending.py", line 75, in test_A1_what_the_run_wrote_elsewhere_is_no_part_of_it
+    self.assertEqual(self.asked("send")["text"], "yarin")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Ali\nyarin' != 'yarin'
+- Ali
+  yarin
+
+
+======================================================================
+FAIL: test_A1_a_text_that_is_nearly_the_same (test_direct_sending.TheText.test_A1_a_text_that_is_nearly_the_same) (text='Pay 1.250', shown='pay 1250')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_sending.py", line 95, in test_A1_a_text_that_is_nearly_the_same
+    run.nothing_goes()
+    ~~~~~~~~~~~~~~~~^^
+  File "tools/fast-hand/tests/test_direct_sending.py", line 20, in nothing_goes
+    end = self.over(outcome, timeout=20)
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('no', 'silence') != ('left', None)
+
+First differing element 0:
+'no'
+'left'
+
+- ('no', 'silence')
++ ('left', None) : (Result(outcome='no', exit_code=2, message='nobody answered the question', code='silence'), ['carried', 'carried'])
+
+======================================================================
+FAIL: test_A1_a_text_that_is_nearly_the_same (test_direct_sending.TheText.test_A1_a_text_that_is_nearly_the_same) (text='Send to Alice', shown='Send to Alixe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_sending.py", line 95, in test_A1_a_text_that_is_nearly_the_same
+    run.nothing_goes()
+    ~~~~~~~~~~~~~~~~^^
+  File "tools/fast-hand/tests/test_direct_sending.py", line 20, in nothing_goes
+    end = self.over(outcome, timeout=20)
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('no', 'silence') != ('left', None)
+
+First differing element 0:
+'no'
+'left'
+
+- ('no', 'silence')
++ ('left', None) : (Result(outcome='no', exit_code=2, message='nobody answered the question', code='silence'), ['carried', 'carried'])
+
+======================================================================
+FAIL: test_A1_a_text_that_is_nearly_the_same (test_direct_sending.TheText.test_A1_a_text_that_is_nearly_the_same) (text='kelime0 kelime1 keli', shown='kelime0 kelime1 keli')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_sending.py", line 95, in test_A1_a_text_that_is_nearly_the_same
+    run.nothing_goes()
+    ~~~~~~~~~~~~~~~~^^
+  File "tools/fast-hand/tests/test_direct_sending.py", line 20, in nothing_goes
+    end = self.over(outcome, timeout=20)
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('no', 'silence') != ('left', None)
+
+First differing element 0:
+'no'
+'left'
+
+- ('no', 'silence')
++ ('left', None) : (Result(outcome='no', exit_code=2, message='nobody answered the question', code='silence'), ['carried', 'carried'])
+
+----------------------------------------------------------------------
+Ran 18 tests in 66.981s
+
+FAILED (failures=18)
+
+##### test_direct_places.py
+.FFFFFFFFFFFFFFFFEFFEFF.FFFFFFFFFF
+======================================================================
+ERROR: test_A5_the_address_box_holds_another_path_than_was_typed (test_direct_places.LastKeys.test_A5_the_address_box_holds_another_path_than_was_typed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 175, in test_A5_the_address_box_holds_another_path_than_was_typed
+    window = filewindow.FileWindow(saves=False, name=None, typing="place", places=(), ready=True, address="/tmp/baska")
+TypeError: FileWindow.__init__() got an unexpected keyword argument 'address'
+
+======================================================================
+ERROR: test_A4_what_goes_by_letters (test_direct_places.Pieces.test_A4_what_goes_by_letters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 363, in test_A4_what_goes_by_letters
+    from hand import goes_by_letters
+ImportError: cannot import name 'goes_by_letters' from 'hand' (tools/fast-hand/hand.py)
+
+======================================================================
+FAIL: test_A6_another_window_over_the_point (test_direct_places.AfterAYes.test_A6_another_window_over_the_point)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 250, in test_A6_another_window_over_the_point
+    self.assertEqual((self.lines(), self.calls.count(("button", "left", True))), (["under"], 0))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried'], 1) != (['under'], 0)
+
+First differing element 0:
+['carried']
+['under']
+
+- (['carried'], 1)
++ (['under'], 0)
+
+======================================================================
+FAIL: test_A6_the_first_press_brings_a_button_under_the_pointer (test_direct_places.AfterAYes.test_A6_the_first_press_brings_a_button_under_the_pointer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 288, in test_A6_the_first_press_brings_a_button_under_the_pointer
+    self.assertEqual(self.second_press(button), (["place"], 1))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried'], 2) != (['place'], 1)
+
+First differing element 0:
+['carried']
+['place']
+
+- (['carried'], 2)
++ (['place'], 1)
+
+======================================================================
+FAIL: test_A6_the_sign_comes_back_behind_the_step (test_direct_places.AfterAYes.test_A6_the_sign_comes_back_behind_the_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 272, in test_A6_the_sign_comes_back_behind_the_step
+    self.until(lambda: self.events("clear"), label="clear")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/harness.py", line 99, in until
+    self.fail(f"Timed out waiting for {label}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Timed out waiting for clear
+
+======================================================================
+FAIL: test_A6_what_our_own_sign_covered_was_seen_before_he_is_asked (test_direct_places.AfterAYes.test_A6_what_our_own_sign_covered_was_seen_before_he_is_asked)
+The sign stands over a part of the window, not over the place of the click.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 258, in test_A6_what_our_own_sign_covered_was_seen_before_he_is_asked
+    [cleared] = self.until(lambda: self.events("clear"), label="clear")
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/harness.py", line 99, in until
+    self.fail(f"Timed out waiting for {label}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Timed out waiting for clear
+
+======================================================================
+FAIL: test_A3_another_folder_spends_the_yes (test_direct_places.Deletion.test_A3_another_folder_spends_the_yes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 42, in test_A3_another_folder_spends_the_yes
+    self.assertEqual((self.lines()[-1], self.pressed(DELETE)), ("question", 0))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('carried', 1) != ('question', 0)
+
+First differing element 0:
+'carried'
+'question'
+
+- ('carried', 1)
++ ('question', 0)
+
+======================================================================
+FAIL: test_A3_for_ever_and_nobody_can_tell_of_what (test_direct_places.Deletion.test_A3_for_ever_and_nobody_can_tell_of_what)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 25, in test_A3_for_ever_and_nobody_can_tell_of_what
+    self.over("left")
+    ~~~~~~~~~^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('no', 'silence') != ('left', None)
+
+First differing element 0:
+'no'
+'left'
+
+- ('no', 'silence')
++ ('left', None) : (Result(outcome='no', exit_code=2, message='nobody answered the question', code='silence'), ['carried'])
+
+======================================================================
+FAIL: test_A3_the_question_has_the_folder_beside_the_name (test_direct_places.Deletion.test_A3_the_question_has_the_folder_beside_the_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 33, in test_A3_the_question_has_the_folder_beside_the_name
+    self.assertEqual((about["selected"], about["file"]), (["Teklif.pdf"], "/home/dxb/Belgeler"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['Teklif.pdf'], None) != (['Teklif.pdf'], '/home/dxb/Belgeler')
+
+First differing element 1:
+None
+'/home/dxb/Belgeler'
+
+- (['Teklif.pdf'], None)
++ (['Teklif.pdf'], '/home/dxb/Belgeler')
+
+======================================================================
+FAIL: test_B5_a_change_far_away_is_no_other_field (test_direct_places.Evidence.test_B5_a_change_far_away_is_no_other_field)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 312, in test_B5_a_change_far_away_is_no_other_field
+    self.assertFalse(ink.left(before, now, mark))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_B5_a_letter_far_away_is_not_the_first_letter (test_direct_places.Evidence.test_B5_a_letter_far_away_is_not_the_first_letter)
+The click has put the keyboard nowhere, and a line of the page goes on by itself.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 322, in test_B5_a_letter_far_away_is_not_the_first_letter
+    self.assertEqual((self.lines()[-1], self.letters()), ("no_ink", "a"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('carried', 'ab') != ('no_ink', 'a')
+
+First differing element 0:
+'carried'
+'no_ink'
+
+- ('carried', 'ab')
++ ('no_ink', 'a')
+
+======================================================================
+FAIL: test_B5_somebody_else_has_copied_behind_the_runs_ctrl_c (test_direct_places.Evidence.test_B5_somebody_else_has_copied_behind_the_runs_ctrl_c)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 335, in test_B5_somebody_else_has_copied_behind_the_runs_ctrl_c
+    self.assertEqual((self.lines()[-1], self.pressed(V)), ("clipboard", 0))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('carried', 1) != ('clipboard', 0)
+
+First differing element 0:
+'carried'
+'clipboard'
+
+- ('carried', 1)
++ ('clipboard', 0)
+
+======================================================================
+FAIL: test_B5_the_clipboard_changes_between_ctrl_and_v (test_direct_places.Evidence.test_B5_the_clipboard_changes_between_ctrl_and_v)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 343, in test_B5_the_clipboard_changes_between_ctrl_and_v
+    self.assertEqual((self.lines()[-1], self.pressed(V)), ("clipboard", 0))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('carried', 1) != ('clipboard', 0)
+
+First differing element 0:
+'carried'
+'clipboard'
+
+- ('carried', 1)
++ ('clipboard', 0)
+
+======================================================================
+FAIL: test_A5_a_file_for_a_browser_is_not_chosen_by_the_hands_own_return (test_direct_places.LastKeys.test_A5_a_file_for_a_browser_is_not_chosen_by_the_hands_own_return)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 195, in test_A5_a_file_for_a_browser_is_not_chosen_by_the_hands_own_return
+    self.assertEqual((self.lines()[-1], front.place), ("carried", str(self.home)))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('file_window', 'tools/fast-hand/tests/ed_1szzq/teklif.txt') != ('carried', '/tmp/fh9-old/tools/fast-hand/tests/ed_1szzq')
+
+First differing element 0:
+'file_window'
+'carried'
+
+- ('file_window', 'tools/fast-hand/tests/ed_1szzq/teklif.txt')
+?   ^ - ---- --                                               -----------
+
++ ('carried', 'tools/fast-hand/tests/ed_1szzq')
+?   ^^^^
+
+
+======================================================================
+FAIL: test_A5_a_name_in_another_folder_than_the_run_has_led_to (test_direct_places.LastKeys.test_A5_a_name_in_another_folder_than_the_run_has_led_to)
+The hand has led the window to one folder, and he has gone to another one with the same name in the box.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 165, in test_A5_a_name_in_another_folder_than_the_run_has_led_to
+    self.over("left", timeout=20)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('done', None) != ('left', None)
+
+First differing element 0:
+'done'
+'left'
+
+- ('done', None)
+?   ^^^
+
++ ('left', None)
+?   ^ ++
+ : (Result(outcome='done', exit_code=0, message='', code=None), ['carried', 'carried', 'acknowledged', 'carried'])
+
+======================================================================
+FAIL: test_A5_a_new_tab_that_was_there_before (test_direct_places.LastKeys.test_A5_a_new_tab_that_was_there_before) (opens=False)
+The title was that of an empty tab already, and the page swallows ctrl+t.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 224, in test_A5_a_new_tab_that_was_there_before
+    self.assertEqual(run.pressed(RETURN), int(opens), run.lines())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : ['carried', 'carried', 'carried', 'carried']
+
+======================================================================
+FAIL: test_A5_and_the_click_that_chooses_it_is_asked (test_direct_places.LastKeys.test_A5_and_the_click_that_chooses_it_is_asked) (line='click 700 600')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 206, in test_A5_and_the_click_that_chooses_it_is_asked
+    self.assertEqual(run.asked("risk_name")["name"], "Open")
+                     ~~~~~~~~~^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 267, in asked
+    self.until(lambda: self.client.question and len(self.events("question")) == n, label=f"question {n}")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='', code=None)
+
+======================================================================
+FAIL: test_A5_and_the_click_that_chooses_it_is_asked (test_direct_places.LastKeys.test_A5_and_the_click_that_chooses_it_is_asked) (line='double 700 600')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 206, in test_A5_and_the_click_that_chooses_it_is_asked
+    self.assertEqual(run.asked("risk_name")["name"], "Open")
+                     ~~~~~~~~~^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 267, in asked
+    self.until(lambda: self.client.question and len(self.events("question")) == n, label=f"question {n}")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='', code=None)
+
+======================================================================
+FAIL: test_A5_the_search_loses_the_keyboard_before_the_return_of_open (test_direct_places.LastKeys.test_A5_the_search_loses_the_keyboard_before_the_return_of_open)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 237, in test_A5_the_search_loses_the_keyboard_before_the_return_of_open
+    self.assertEqual((self.pressed(RETURN), self.lines()), (0, ["result"]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, ['carried']) != (0, ['result'])
+
+First differing element 0:
+1
+0
+
+- (1, ['carried'])
++ (0, ['result'])
+
+======================================================================
+FAIL: test_B6_a_reading_uses_up_the_time_of_the_line (test_direct_places.OneDeadline.test_B6_a_reading_uses_up_the_time_of_the_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 358, in test_B6_a_reading_uses_up_the_time_of_the_line
+    self.assertEqual((self.lines()[-1], self.calls), ("time", []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('carried', [('move', 1400, 1200), ('button[40 chars]se)]) != ('time', [])
+
+First differing element 0:
+'carried'
+'time'
+
++ ('time', [])
+- ('carried',
+-  [('move', 1400, 1200), ('button', 'left', True), ('button', 'left', False)])
+
+======================================================================
+FAIL: test_A4_a_blank_does_not_press_the_button_the_page_went_to (test_direct_places.TheField.test_A4_a_blank_does_not_press_the_button_the_page_went_to) (told=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 69, in test_A4_a_blank_does_not_press_the_button_the_page_went_to
+    self.assertEqual((run.pressed(SPACE), run.lines()[-1]), (0, "keyboard" if told else "no_ink"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 'carried') != (0, 'no_ink')
+
+First differing element 0:
+1
+0
+
+- (1, 'carried')
++ (0, 'no_ink')
+
+======================================================================
+FAIL: test_A4_a_blank_does_not_press_the_button_the_page_went_to (test_direct_places.TheField.test_A4_a_blank_does_not_press_the_button_the_page_went_to) (told=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 69, in test_A4_a_blank_does_not_press_the_button_the_page_went_to
+    self.assertEqual((run.pressed(SPACE), run.lines()[-1]), (0, "keyboard" if told else "no_ink"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 'carried') != (0, 'keyboard')
+
+First differing element 0:
+1
+0
+
+- (1, 'carried')
++ (0, 'keyboard')
+
+======================================================================
+FAIL: test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink (test_direct_places.TheField.test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink) (keys='ctrl+x')
+In the chat box of an editor that tells nothing of its inside.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 103, in test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink
+    self.assertEqual(run.asked("key_unseen")["keys"], keys.split("+"))
+                     ~~~~~~~~~^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 267, in asked
+    self.until(lambda: self.client.question and len(self.events("question")) == n, label=f"question {n}")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='', code=None)
+
+======================================================================
+FAIL: test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink (test_direct_places.TheField.test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink) (keys='ctrl+a')
+In the chat box of an editor that tells nothing of its inside.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 103, in test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink
+    self.assertEqual(run.asked("key_unseen")["keys"], keys.split("+"))
+                     ~~~~~~~~~^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 267, in asked
+    self.until(lambda: self.client.question and len(self.events("question")) == n, label=f"question {n}")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='', code=None)
+
+======================================================================
+FAIL: test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink (test_direct_places.TheField.test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink) (keys='backspace')
+In the chat box of an editor that tells nothing of its inside.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 103, in test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink
+    self.assertEqual(run.asked("key_unseen")["keys"], keys.split("+"))
+                     ~~~~~~~~~^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 267, in asked
+    self.until(lambda: self.client.question and len(self.events("question")) == n, label=f"question {n}")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='', code=None)
+
+======================================================================
+FAIL: test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink (test_direct_places.TheField.test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink) (keys='ctrl+z')
+In the chat box of an editor that tells nothing of its inside.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 103, in test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink
+    self.assertEqual(run.asked("key_unseen")["keys"], keys.split("+"))
+                     ~~~~~~~~~^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 267, in asked
+    self.until(lambda: self.client.question and len(self.events("question")) == n, label=f"question {n}")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='', code=None)
+
+======================================================================
+FAIL: test_A4_nothing_is_pasted_before_the_first_letter_stands (test_direct_places.TheField.test_A4_nothing_is_pasted_before_the_first_letter_stands) (text='Türkiye')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 89, in test_A4_nothing_is_pasted_before_the_first_letter_stands
+    self.assertEqual((run.letters(), run.pressed(V), run.lines()[-1]), (typed, 0, "no_ink"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('av', 1, 'no_ink') != ('aT', 0, 'no_ink')
+
+First differing element 0:
+'av'
+'aT'
+
+- ('av', 1, 'no_ink')
+?    ^   ^
+
++ ('aT', 0, 'no_ink')
+?    ^   ^
+
+
+======================================================================
+FAIL: test_A4_nothing_is_pasted_before_the_first_letter_stands (test_direct_places.TheField.test_A4_nothing_is_pasted_before_the_first_letter_stands) (text='xxxxxxxxx')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 89, in test_A4_nothing_is_pasted_before_the_first_letter_stands
+    self.assertEqual((run.letters(), run.pressed(V), run.lines()[-1]), (typed, 0, "no_ink"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('av', 1, 'no_ink') != ('ax', 0, 'no_ink')
+
+First differing element 0:
+'av'
+'ax'
+
+- ('av', 1, 'no_ink')
+?    ^   ^
+
++ ('ax', 0, 'no_ink')
+?    ^   ^
+
+
+======================================================================
+FAIL: test_A4_the_field_has_changed_between_two_lines (test_direct_places.TheField.test_A4_the_field_has_changed_between_two_lines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 120, in test_A4_the_field_has_changed_between_two_lines
+    self.assertEqual((self.lines()[-1], self.letters()), ("keyboard", ""))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('carried', 'ab') != ('keyboard', '')
+
+First differing element 0:
+'carried'
+'keyboard'
+
+- ('carried', 'ab')
++ ('keyboard', '')
+
+======================================================================
+FAIL: test_A4_where_the_field_is_named_not_one_letter_goes_elsewhere (test_direct_places.TheField.test_A4_where_the_field_is_named_not_one_letter_goes_elsewhere)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 77, in test_A4_where_the_field_is_named_not_one_letter_goes_elsewhere
+    self.assertEqual(self.letters(), "ab")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'abcdef' != 'ab'
+- abcdef
++ ab
+
+
+======================================================================
+FAIL: test_B9_only_the_address_box_of_files_may_be_written_over (test_direct_places.TheField.test_B9_only_the_address_box_of_files_may_be_written_over) (part='location_entry')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 141, in test_B9_only_the_address_box_of_files_may_be_written_over
+    self.assertEqual(run.lines()[-1], "carried" if goes else "keyboard")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'hand_failed: Field.__init__() takes 5 positional arguments but 6 were given' != 'carried'
+- hand_failed: Field.__init__() takes 5 positional arguments but 6 were given
++ carried
+
+
+======================================================================
+FAIL: test_B9_only_the_address_box_of_files_may_be_written_over (test_direct_places.TheField.test_B9_only_the_address_box_of_files_may_be_written_over) (part='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 141, in test_B9_only_the_address_box_of_files_may_be_written_over
+    self.assertEqual(run.lines()[-1], "carried" if goes else "keyboard")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'hand_failed: Field.__init__() takes 5 positional arguments but 6 were given' != 'keyboard'
+- hand_failed: Field.__init__() takes 5 positional arguments but 6 were given
++ keyboard
+
+
+----------------------------------------------------------------------
+Ran 27 tests in 41.158s
+
+FAILED (failures=30, errors=2)
+
+##### test_direct_small.py
+FFFFFFFF....F.F.FF
+======================================================================
+FAIL: test_T1_a_line_that_is_refused_again_and_again_ends_the_run (test_direct_small.OwnDoing.test_T1_a_line_that_is_refused_again_and_again_ends_the_run)
+Other lines go through between: only this one never does.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 70, in test_T1_a_line_that_is_refused_again_and_again_ends_the_run
+    self.over("error", "restless")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('done', None) != ('error', 'restless')
+
+First differing element 0:
+'done'
+'error'
+
+- ('done', None)
++ ('error', 'restless') : (Result(outcome='done', exit_code=0, message='', code=None), ['carried', 'picture', 'carried', 'no_ink', 'carried', 'no_ink', 'carried', 'no_ink', 'carried', 'no_ink', 'carried', 'no_ink'])
+
+======================================================================
+FAIL: test_T1_a_note_whose_title_follows_the_text (test_direct_small.OwnDoing.test_T1_a_note_whose_title_follows_the_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 26, in test_T1_a_note_whose_title_follows_the_text
+    self.assertEqual((self.lines(), self.page.text), (["carried"] * 3, NOTE))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried', 'picture'], 'M') != (['carried', 'carried', 'carried'], 'Merhaba, bu bir denemedir.')
+
+First differing element 0:
+['carried', 'picture']
+['carried', 'carried', 'carried']
+
+- (['carried', 'picture'], 'M')
++ (['carried', 'carried', 'carried'], 'Merhaba, bu bir denemedir.')
+
+======================================================================
+FAIL: test_T1_a_path_whose_first_letter_opens_a_list (test_direct_small.OwnDoing.test_T1_a_path_whose_first_letter_opens_a_list)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 45, in test_T1_a_path_whose_first_letter_opens_a_list
+    self.over()
+    ~~~~~~~~~^^
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('error', 'hand') != ('done', None)
+
+First differing element 0:
+'error'
+'done'
+
+- ('error', 'hand')
++ ('done', None) : (Result(outcome='error', exit_code=3, message='hand_failed: Field.__init__() takes 5 positional arguments but 6 were given', code='hand'), ['carried', 'carried', 'hand_failed: Field.__init__() takes 5 positional arguments but 6 were given'])
+
+======================================================================
+FAIL: test_T1_and_T2_a_deletion_is_one_click_one_key_one_question (test_direct_small.OwnDoing.test_T1_and_T2_a_deletion_is_one_click_one_key_one_question)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 59, in test_T1_and_T2_a_deletion_is_one_click_one_key_one_question
+    self.assertEqual(self.asked("delete")["selected"], ["sil-beni.txt"])
+                     ~~~~~~~~~~^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 269, in asked
+    self.assertEqual(event["about"]["kind"], kind, event)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'unnamed' != 'delete'
+- unnamed
++ delete
+ : {'t': 1798161247.4316366, 'm': 253220.672349819, 'ev': 'question', 'n': 1, 'about': {'kind': 'unnamed', 'act': 'click', 'program': 'Files', 'title': 'dxb-bench', 'name': None, 'keys': None, 'text': None, 'picture': 'tools/fast-hand/tests/ep5ssqc_/run-q1.png', 'selected': None, 'forever': None, 'file': None, 'asks': None, 'button': None, 'word': 'sil'}, 'rule': 5, 'line': 'click 910 303', 'why': "The request says 'sil', and what is under the click has no name.", 'until': 253225.672343519, 'cmd_id': 'c_000000000001', 'run': 'run'}
+
+======================================================================
+FAIL: test_T1_foreign_news_beside_the_list (test_direct_small.OwnDoing.test_T1_foreign_news_beside_the_list)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 52, in test_T1_foreign_news_beside_the_list
+    self.over()
+    ~~~~~~~~~^^
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('error', 'hand') != ('done', None)
+
+First differing element 0:
+'error'
+'done'
+
+- ('error', 'hand')
++ ('done', None) : (Result(outcome='error', exit_code=3, message='hand_failed: Field.__init__() takes 5 positional arguments but 6 were given', code='hand'), ['carried', 'carried', 'hand_failed: Field.__init__() takes 5 positional arguments but 6 were given'])
+
+======================================================================
+FAIL: test_T1_foreign_news_in_the_middle_of_it_still_count (test_direct_small.OwnDoing.test_T1_foreign_news_in_the_middle_of_it_still_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 33, in test_T1_foreign_news_in_the_middle_of_it_still_count
+    self.assertEqual((self.lines()[-1], self.page.text), ("picture", "Merhaba, bu bir d"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('picture', 'M') != ('picture', 'Merhaba, bu bir d')
+
+First differing element 1:
+'M'
+'Merhaba, bu bir d'
+
+- ('picture', 'M')
++ ('picture', 'Merhaba, bu bir d')
+
+======================================================================
+FAIL: test_T1_foreign_news_with_the_last_letter_stop_the_next_line (test_direct_small.OwnDoing.test_T1_foreign_news_with_the_last_letter_stop_the_next_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 40, in test_T1_foreign_news_with_the_last_letter_stop_the_next_line
+    self.assertEqual(self.lines(), ["carried", "carried", "picture"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['carried', 'picture'] != ['carried', 'carried', 'picture']
+
+First differing element 1:
+'picture'
+'carried'
+
+Second list contains 1 additional elements.
+First extra element 2:
+'picture'
+
+- ['carried', 'picture']
++ ['carried', 'carried', 'picture']
+?             +++++++++++
+
+
+======================================================================
+FAIL: test_T2_a_new_folder_in_the_files_window_he_looks_at (test_direct_small.Questions.test_T2_a_new_folder_in_the_files_window_he_looks_at)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 103, in test_T2_a_new_folder_in_the_files_window_he_looks_at
+    self.assertEqual((self.lines(), self.events("question")), (["carried"], []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['keyboard'], []) != (['carried'], [])
+
+First differing element 0:
+['keyboard']
+['carried']
+
+- (['keyboard'], [])
++ (['carried'], [])
+
+======================================================================
+FAIL: test_T2_the_brains_doubt_about_a_row_is_not_asked (test_direct_small.Questions.test_T2_the_brains_doubt_about_a_row_is_not_asked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 80, in test_T2_the_brains_doubt_about_a_row_is_not_asked
+    self.over()
+    ~~~~~~~~~^^
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('no', 'silence') != ('done', None)
+
+First differing element 0:
+'no'
+'done'
+
+- ('no', 'silence')
++ ('done', None) : (Result(outcome='no', exit_code=2, message='nobody answered the question', code='silence'), [])
+
+======================================================================
+FAIL: test_T3_nor_a_second_time (test_direct_small.SaveOver.test_T3_nor_a_second_time)
+The program asks again behind the save: that is another save.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 172, in test_T3_nor_a_second_time
+    self.assertEqual(self.file.read_text(), "yeni")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'eski' != 'yeni'
+- eski
++ yeni
+
+
+======================================================================
+FAIL: test_T3_one_yes_covers_the_programs_own_question (test_direct_small.SaveOver.test_T3_one_yes_covers_the_programs_own_question)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 150, in test_T3_one_yes_covers_the_programs_own_question
+    self.over(timeout=20)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('no', 'silence') != ('done', None)
+
+First differing element 0:
+'no'
+'done'
+
+- ('no', 'silence')
++ ('done', None) : (Result(outcome='no', exit_code=2, message='nobody answered the question', code='silence'), ['carried', 'carried', 'carried'])
+
+======================================================================
+FAIL: test_T5_the_brain_plans_on_a_picture_that_shows_the_last_letter (test_direct_small.ThePicture.test_T5_the_brain_plans_on_a_picture_that_shows_the_last_letter)
+The newest picture it has when the result of a text comes shows that text.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 183, in test_T5_the_brain_plans_on_a_picture_that_shows_the_last_letter
+    self.assertLess(shown.getpixel(((968 + 16 + 12 + 4) // 2, 230 // 2))[0], 90)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 255 not less than 90
+
+----------------------------------------------------------------------
+Ran 18 tests in 26.476s
+
+FAILED (failures=12)
+
+##### test_direct_cli.py
+
+##### once more, with the fields the new made-up desktops tell of added to the old tree's Field (part) and FileWindow (accepts, address), so that what is red is its behaviour
+##### test_direct_small.py
+FFFFFFFF....F.F.FF
+======================================================================
+FAIL: test_T1_a_line_that_is_refused_again_and_again_ends_the_run (test_direct_small.OwnDoing.test_T1_a_line_that_is_refused_again_and_again_ends_the_run)
+Other lines go through between: only this one never does.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 70, in test_T1_a_line_that_is_refused_again_and_again_ends_the_run
+    self.over("error", "restless")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('done', None) != ('error', 'restless')
+
+First differing element 0:
+'done'
+'error'
+
+- ('done', None)
++ ('error', 'restless') : (Result(outcome='done', exit_code=0, message='', code=None), ['carried', 'picture', 'carried', 'no_ink', 'carried', 'no_ink', 'carried', 'no_ink', 'carried', 'no_ink', 'carried', 'no_ink'])
+
+======================================================================
+FAIL: test_T1_a_note_whose_title_follows_the_text (test_direct_small.OwnDoing.test_T1_a_note_whose_title_follows_the_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 26, in test_T1_a_note_whose_title_follows_the_text
+    self.assertEqual((self.lines(), self.page.text), (["carried"] * 3, NOTE))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried', 'picture'], 'M') != (['carried', 'carried', 'carried'], 'Merhaba, bu bir denemedir.')
+
+First differing element 0:
+['carried', 'picture']
+['carried', 'carried', 'carried']
+
+- (['carried', 'picture'], 'M')
++ (['carried', 'carried', 'carried'], 'Merhaba, bu bir denemedir.')
+
+======================================================================
+FAIL: test_T1_a_path_whose_first_letter_opens_a_list (test_direct_small.OwnDoing.test_T1_a_path_whose_first_letter_opens_a_list)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 46, in test_T1_a_path_whose_first_letter_opens_a_list
+    self.assertEqual((self.lines(), self.page.text), (["carried"] * 4, "/home/dxb/dxb-bench"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried', 'carried', 'picture'], '/') != (['carried', 'carried', 'carried', 'carried'], '/home/dxb/dxb-bench')
+
+First differing element 0:
+['carried', 'carried', 'picture']
+['carried', 'carried', 'carried', 'carried']
+
+- (['carried', 'carried', 'picture'], '/')
++ (['carried', 'carried', 'carried', 'carried'], '/home/dxb/dxb-bench')
+
+======================================================================
+FAIL: test_T1_and_T2_a_deletion_is_one_click_one_key_one_question (test_direct_small.OwnDoing.test_T1_and_T2_a_deletion_is_one_click_one_key_one_question)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 59, in test_T1_and_T2_a_deletion_is_one_click_one_key_one_question
+    self.assertEqual(self.asked("delete")["selected"], ["sil-beni.txt"])
+                     ~~~~~~~~~~^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 269, in asked
+    self.assertEqual(event["about"]["kind"], kind, event)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'unnamed' != 'delete'
+- unnamed
++ delete
+ : {'t': 1798161616.8534417, 'm': 253590.094155242, 'ev': 'question', 'n': 1, 'about': {'kind': 'unnamed', 'act': 'click', 'program': 'Files', 'title': 'dxb-bench', 'name': None, 'keys': None, 'text': None, 'picture': 'tools/fast-hand/tests/pkrmiha7/run-q1.png', 'selected': None, 'forever': None, 'file': None, 'asks': None, 'button': None, 'word': 'sil'}, 'rule': 5, 'line': 'click 910 303', 'why': "The request says 'sil', and what is under the click has no name.", 'until': 253595.094151112, 'cmd_id': 'c_000000000001', 'run': 'run'}
+
+======================================================================
+FAIL: test_T1_foreign_news_beside_the_list (test_direct_small.OwnDoing.test_T1_foreign_news_beside_the_list)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 53, in test_T1_foreign_news_beside_the_list
+    self.assertEqual((self.lines()[-1], self.page.text), ("picture", "/hom"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('picture', '/') != ('picture', '/hom')
+
+First differing element 1:
+'/'
+'/hom'
+
+- ('picture', '/')
++ ('picture', '/hom')
+?               +++
+
+
+======================================================================
+FAIL: test_T1_foreign_news_in_the_middle_of_it_still_count (test_direct_small.OwnDoing.test_T1_foreign_news_in_the_middle_of_it_still_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 33, in test_T1_foreign_news_in_the_middle_of_it_still_count
+    self.assertEqual((self.lines()[-1], self.page.text), ("picture", "Merhaba, bu bir d"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('picture', 'M') != ('picture', 'Merhaba, bu bir d')
+
+First differing element 1:
+'M'
+'Merhaba, bu bir d'
+
+- ('picture', 'M')
++ ('picture', 'Merhaba, bu bir d')
+
+======================================================================
+FAIL: test_T1_foreign_news_with_the_last_letter_stop_the_next_line (test_direct_small.OwnDoing.test_T1_foreign_news_with_the_last_letter_stop_the_next_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 40, in test_T1_foreign_news_with_the_last_letter_stop_the_next_line
+    self.assertEqual(self.lines(), ["carried", "carried", "picture"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['carried', 'picture'] != ['carried', 'carried', 'picture']
+
+First differing element 1:
+'picture'
+'carried'
+
+Second list contains 1 additional elements.
+First extra element 2:
+'picture'
+
+- ['carried', 'picture']
++ ['carried', 'carried', 'picture']
+?             +++++++++++
+
+
+======================================================================
+FAIL: test_T2_a_new_folder_in_the_files_window_he_looks_at (test_direct_small.Questions.test_T2_a_new_folder_in_the_files_window_he_looks_at)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 103, in test_T2_a_new_folder_in_the_files_window_he_looks_at
+    self.assertEqual((self.lines(), self.events("question")), (["carried"], []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['keyboard'], []) != (['carried'], [])
+
+First differing element 0:
+['keyboard']
+['carried']
+
+- (['keyboard'], [])
++ (['carried'], [])
+
+======================================================================
+FAIL: test_T2_the_brains_doubt_about_a_row_is_not_asked (test_direct_small.Questions.test_T2_the_brains_doubt_about_a_row_is_not_asked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 80, in test_T2_the_brains_doubt_about_a_row_is_not_asked
+    self.over()
+    ~~~~~~~~~^^
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('no', 'silence') != ('done', None)
+
+First differing element 0:
+'no'
+'done'
+
+- ('no', 'silence')
++ ('done', None) : (Result(outcome='no', exit_code=2, message='nobody answered the question', code='silence'), [])
+
+======================================================================
+FAIL: test_T3_nor_a_second_time (test_direct_small.SaveOver.test_T3_nor_a_second_time)
+The program asks again behind the save: that is another save.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 172, in test_T3_nor_a_second_time
+    self.assertEqual(self.file.read_text(), "yeni")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'eski' != 'yeni'
+- eski
++ yeni
+
+
+======================================================================
+FAIL: test_T3_one_yes_covers_the_programs_own_question (test_direct_small.SaveOver.test_T3_one_yes_covers_the_programs_own_question)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 150, in test_T3_one_yes_covers_the_programs_own_question
+    self.over(timeout=20)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('no', 'silence') != ('done', None)
+
+First differing element 0:
+'no'
+'done'
+
+- ('no', 'silence')
++ ('done', None) : (Result(outcome='no', exit_code=2, message='nobody answered the question', code='silence'), ['carried', 'carried', 'carried'])
+
+======================================================================
+FAIL: test_T5_the_brain_plans_on_a_picture_that_shows_the_last_letter (test_direct_small.ThePicture.test_T5_the_brain_plans_on_a_picture_that_shows_the_last_letter)
+The newest picture it has when the result of a text comes shows that text.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 183, in test_T5_the_brain_plans_on_a_picture_that_shows_the_last_letter
+    self.assertLess(shown.getpixel(((968 + 16 + 12 + 4) // 2, 230 // 2))[0], 90)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 255 not less than 90
+
+----------------------------------------------------------------------
+Ran 18 tests in 25.631s
+
+FAILED (failures=12)
+##### test_direct_places.py
+FFFFF
+##### test_direct.py
+.FFFFFFFFFFFFFFFFFFFEFF.FFFFFFFFF
+======================================================================
+ERROR: test_A4_what_goes_by_letters (test_direct_places.Pieces.test_A4_what_goes_by_letters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 363, in test_A4_what_goes_by_letters
+    from hand import goes_by_letters
+ImportError: cannot import name 'goes_by_letters' from 'hand' (tools/fast-hand/hand.py)
+
+======================================================================
+FAIL: test_A6_another_window_over_the_point (test_direct_places.AfterAYes.test_A6_another_window_over_the_point)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 250, in test_A6_another_window_over_the_point
+    self.assertEqual((self.lines(), self.calls.count(("button", "left", True))), (["under"], 0))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried'], 1) != (['under'], 0)
+
+First differing element 0:
+['carried']
+['under']
+
+- (['carried'], 1)
++ (['under'], 0)
+
+======================================================================
+FAIL: test_A6_the_first_press_brings_a_button_under_the_pointer (test_direct_places.AfterAYes.test_A6_the_first_press_brings_a_button_under_the_pointer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 288, in test_A6_the_first_press_brings_a_button_under_the_pointer
+    self.assertEqual(self.second_press(button), (["place"], 1))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried'], 2) != (['place'], 1)
+
+First differing element 0:
+['carried']
+['place']
+
+- (['carried'], 2)
++ (['place'], 1)
+
+======================================================================
+FAIL: test_A6_the_sign_comes_back_behind_the_step (test_direct_places.AfterAYes.test_A6_the_sign_comes_back_behind_the_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 272, in test_A6_the_sign_comes_back_behind_the_step
+    self.until(lambda: self.events("clear"), label="clear")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/harness.py", line 99, in until
+    self.fail(f"Timed out waiting for {label}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Timed out waiting for clear
+
+======================================================================
+FAIL: test_A6_what_our_own_sign_covered_was_seen_before_he_is_asked (test_direct_places.AfterAYes.test_A6_what_our_own_sign_covered_was_seen_before_he_is_asked)
+The sign stands over a part of the window, not over the place of the click.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 258, in test_A6_what_our_own_sign_covered_was_seen_before_he_is_asked
+    [cleared] = self.until(lambda: self.events("clear"), label="clear")
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/harness.py", line 99, in until
+    self.fail(f"Timed out waiting for {label}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Timed out waiting for clear
+
+======================================================================
+FAIL: test_A3_another_folder_spends_the_yes (test_direct_places.Deletion.test_A3_another_folder_spends_the_yes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 42, in test_A3_another_folder_spends_the_yes
+    self.assertEqual((self.lines()[-1], self.pressed(DELETE)), ("question", 0))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('carried', 1) != ('question', 0)
+
+First differing element 0:
+'carried'
+'question'
+
+- ('carried', 1)
++ ('question', 0)
+
+======================================================================
+FAIL: test_A3_for_ever_and_nobody_can_tell_of_what (test_direct_places.Deletion.test_A3_for_ever_and_nobody_can_tell_of_what)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 25, in test_A3_for_ever_and_nobody_can_tell_of_what
+    self.over("left")
+    ~~~~~~~~~^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('no', 'silence') != ('left', None)
+
+First differing element 0:
+'no'
+'left'
+
+- ('no', 'silence')
++ ('left', None) : (Result(outcome='no', exit_code=2, message='nobody answered the question', code='silence'), ['carried'])
+
+======================================================================
+FAIL: test_A3_the_question_has_the_folder_beside_the_name (test_direct_places.Deletion.test_A3_the_question_has_the_folder_beside_the_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 33, in test_A3_the_question_has_the_folder_beside_the_name
+    self.assertEqual((about["selected"], about["file"]), (["Teklif.pdf"], "/home/dxb/Belgeler"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['Teklif.pdf'], None) != (['Teklif.pdf'], '/home/dxb/Belgeler')
+
+First differing element 1:
+None
+'/home/dxb/Belgeler'
+
+- (['Teklif.pdf'], None)
++ (['Teklif.pdf'], '/home/dxb/Belgeler')
+
+======================================================================
+FAIL: test_B5_a_change_far_away_is_no_other_field (test_direct_places.Evidence.test_B5_a_change_far_away_is_no_other_field)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 312, in test_B5_a_change_far_away_is_no_other_field
+    self.assertFalse(ink.left(before, now, mark))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_B5_a_letter_far_away_is_not_the_first_letter (test_direct_places.Evidence.test_B5_a_letter_far_away_is_not_the_first_letter)
+The click has put the keyboard nowhere, and a line of the page goes on by itself.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 322, in test_B5_a_letter_far_away_is_not_the_first_letter
+    self.assertEqual((self.lines()[-1], self.letters()), ("no_ink", "a"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('carried', 'ab') != ('no_ink', 'a')
+
+First differing element 0:
+'carried'
+'no_ink'
+
+- ('carried', 'ab')
++ ('no_ink', 'a')
+
+======================================================================
+FAIL: test_B5_somebody_else_has_copied_behind_the_runs_ctrl_c (test_direct_places.Evidence.test_B5_somebody_else_has_copied_behind_the_runs_ctrl_c)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 335, in test_B5_somebody_else_has_copied_behind_the_runs_ctrl_c
+    self.assertEqual((self.lines()[-1], self.pressed(V)), ("clipboard", 0))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('carried', 1) != ('clipboard', 0)
+
+First differing element 0:
+'carried'
+'clipboard'
+
+- ('carried', 1)
++ ('clipboard', 0)
+
+======================================================================
+FAIL: test_B5_the_clipboard_changes_between_ctrl_and_v (test_direct_places.Evidence.test_B5_the_clipboard_changes_between_ctrl_and_v)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 343, in test_B5_the_clipboard_changes_between_ctrl_and_v
+    self.assertEqual((self.lines()[-1], self.pressed(V)), ("clipboard", 0))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('carried', 1) != ('clipboard', 0)
+
+First differing element 0:
+'carried'
+'clipboard'
+
+- ('carried', 1)
++ ('clipboard', 0)
+
+======================================================================
+FAIL: test_A5_a_file_for_a_browser_is_not_chosen_by_the_hands_own_return (test_direct_places.LastKeys.test_A5_a_file_for_a_browser_is_not_chosen_by_the_hands_own_return)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 195, in test_A5_a_file_for_a_browser_is_not_chosen_by_the_hands_own_return
+    self.assertEqual((self.lines()[-1], front.place), ("carried", str(self.home)))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('file_window', 'tools/fast-hand/tests/jywfmviq/teklif.txt') != ('carried', '/tmp/fh9-old/tools/fast-hand/tests/jywfmviq')
+
+First differing element 0:
+'file_window'
+'carried'
+
+- ('file_window', 'tools/fast-hand/tests/jywfmviq/teklif.txt')
+?   ^ - ---- --                                               -----------
+
++ ('carried', 'tools/fast-hand/tests/jywfmviq')
+?   ^^^^
+
+
+======================================================================
+FAIL: test_A5_a_name_in_another_folder_than_the_run_has_led_to (test_direct_places.LastKeys.test_A5_a_name_in_another_folder_than_the_run_has_led_to)
+The hand has led the window to one folder, and he has gone to another one with the same name in the box.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 165, in test_A5_a_name_in_another_folder_than_the_run_has_led_to
+    self.over("left", timeout=20)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 255, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('done', None) != ('left', None)
+
+First differing element 0:
+'done'
+'left'
+
+- ('done', None)
+?   ^^^
+
++ ('left', None)
+?   ^ ++
+ : (Result(outcome='done', exit_code=0, message='', code=None), ['carried', 'carried', 'acknowledged', 'carried'])
+
+======================================================================
+FAIL: test_A5_a_new_tab_that_was_there_before (test_direct_places.LastKeys.test_A5_a_new_tab_that_was_there_before) (opens=False)
+The title was that of an empty tab already, and the page swallows ctrl+t.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 224, in test_A5_a_new_tab_that_was_there_before
+    self.assertEqual(run.pressed(RETURN), int(opens), run.lines())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : ['carried', 'carried', 'carried', 'carried']
+
+======================================================================
+FAIL: test_A5_and_the_click_that_chooses_it_is_asked (test_direct_places.LastKeys.test_A5_and_the_click_that_chooses_it_is_asked) (line='click 700 600')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 206, in test_A5_and_the_click_that_chooses_it_is_asked
+    self.assertEqual(run.asked("risk_name")["name"], "Open")
+                     ~~~~~~~~~^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 267, in asked
+    self.until(lambda: self.client.question and len(self.events("question")) == n, label=f"question {n}")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='', code=None)
+
+======================================================================
+FAIL: test_A5_and_the_click_that_chooses_it_is_asked (test_direct_places.LastKeys.test_A5_and_the_click_that_chooses_it_is_asked) (line='double 700 600')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 206, in test_A5_and_the_click_that_chooses_it_is_asked
+    self.assertEqual(run.asked("risk_name")["name"], "Open")
+                     ~~~~~~~~~^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 267, in asked
+    self.until(lambda: self.client.question and len(self.events("question")) == n, label=f"question {n}")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='', code=None)
+
+======================================================================
+FAIL: test_A5_the_address_box_holds_another_path_than_was_typed (test_direct_places.LastKeys.test_A5_the_address_box_holds_another_path_than_was_typed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 179, in test_A5_the_address_box_holds_another_path_than_was_typed
+    self.assertNotIn("press return", pressed)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'press return' unexpectedly found in ['press ctrl+l', '/tmp', 'press return']
+
+======================================================================
+FAIL: test_A5_the_search_loses_the_keyboard_before_the_return_of_open (test_direct_places.LastKeys.test_A5_the_search_loses_the_keyboard_before_the_return_of_open)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 237, in test_A5_the_search_loses_the_keyboard_before_the_return_of_open
+    self.assertEqual((self.pressed(RETURN), self.lines()), (0, ["result"]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, ['carried']) != (0, ['result'])
+
+First differing element 0:
+1
+0
+
+- (1, ['carried'])
++ (0, ['result'])
+
+======================================================================
+FAIL: test_B6_a_reading_uses_up_the_time_of_the_line (test_direct_places.OneDeadline.test_B6_a_reading_uses_up_the_time_of_the_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 358, in test_B6_a_reading_uses_up_the_time_of_the_line
+    self.assertEqual((self.lines()[-1], self.calls), ("time", []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('carried', [('move', 1400, 1200), ('button[40 chars]se)]) != ('time', [])
+
+First differing element 0:
+'carried'
+'time'
+
++ ('time', [])
+- ('carried',
+-  [('move', 1400, 1200), ('button', 'left', True), ('button', 'left', False)])
+
+======================================================================
+FAIL: test_A4_a_blank_does_not_press_the_button_the_page_went_to (test_direct_places.TheField.test_A4_a_blank_does_not_press_the_button_the_page_went_to) (told=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 69, in test_A4_a_blank_does_not_press_the_button_the_page_went_to
+    self.assertEqual((run.pressed(SPACE), run.lines()[-1]), (0, "keyboard" if told else "no_ink"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 'carried') != (0, 'no_ink')
+
+First differing element 0:
+1
+0
+
+- (1, 'carried')
++ (0, 'no_ink')
+
+======================================================================
+FAIL: test_A4_a_blank_does_not_press_the_button_the_page_went_to (test_direct_places.TheField.test_A4_a_blank_does_not_press_the_button_the_page_went_to) (told=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 69, in test_A4_a_blank_does_not_press_the_button_the_page_went_to
+    self.assertEqual((run.pressed(SPACE), run.lines()[-1]), (0, "keyboard" if told else "no_ink"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 'carried') != (0, 'keyboard')
+
+First differing element 0:
+1
+0
+
+- (1, 'carried')
++ (0, 'keyboard')
+
+======================================================================
+FAIL: test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink (test_direct_places.TheField.test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink) (keys='ctrl+x')
+In the chat box of an editor that tells nothing of its inside.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 103, in test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink
+    self.assertEqual(run.asked("key_unseen")["keys"], keys.split("+"))
+                     ~~~~~~~~~^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 267, in asked
+    self.until(lambda: self.client.question and len(self.events("question")) == n, label=f"question {n}")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='', code=None)
+
+======================================================================
+FAIL: test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink (test_direct_places.TheField.test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink) (keys='ctrl+a')
+In the chat box of an editor that tells nothing of its inside.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 103, in test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink
+    self.assertEqual(run.asked("key_unseen")["keys"], keys.split("+"))
+                     ~~~~~~~~~^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 267, in asked
+    self.until(lambda: self.client.question and len(self.events("question")) == n, label=f"question {n}")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='', code=None)
+
+======================================================================
+FAIL: test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink (test_direct_places.TheField.test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink) (keys='backspace')
+In the chat box of an editor that tells nothing of its inside.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 103, in test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink
+    self.assertEqual(run.asked("key_unseen")["keys"], keys.split("+"))
+                     ~~~~~~~~~^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 267, in asked
+    self.until(lambda: self.client.question and len(self.events("question")) == n, label=f"question {n}")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='', code=None)
+
+======================================================================
+FAIL: test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink (test_direct_places.TheField.test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink) (keys='ctrl+z')
+In the chat box of an editor that tells nothing of its inside.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 103, in test_A4_keys_that_change_a_text_wait_for_the_runs_own_ink
+    self.assertEqual(run.asked("key_unseen")["keys"], keys.split("+"))
+                     ~~~~~~~~~^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 267, in asked
+    self.until(lambda: self.client.question and len(self.events("question")) == n, label=f"question {n}")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='', code=None)
+
+======================================================================
+FAIL: test_A4_nothing_is_pasted_before_the_first_letter_stands (test_direct_places.TheField.test_A4_nothing_is_pasted_before_the_first_letter_stands) (text='Türkiye')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 89, in test_A4_nothing_is_pasted_before_the_first_letter_stands
+    self.assertEqual((run.letters(), run.pressed(V), run.lines()[-1]), (typed, 0, "no_ink"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('av', 1, 'no_ink') != ('aT', 0, 'no_ink')
+
+First differing element 0:
+'av'
+'aT'
+
+- ('av', 1, 'no_ink')
+?    ^   ^
+
++ ('aT', 0, 'no_ink')
+?    ^   ^
+
+
+======================================================================
+FAIL: test_A4_nothing_is_pasted_before_the_first_letter_stands (test_direct_places.TheField.test_A4_nothing_is_pasted_before_the_first_letter_stands) (text='xxxxxxxxx')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 89, in test_A4_nothing_is_pasted_before_the_first_letter_stands
+    self.assertEqual((run.letters(), run.pressed(V), run.lines()[-1]), (typed, 0, "no_ink"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('av', 1, 'no_ink') != ('ax', 0, 'no_ink')
+
+First differing element 0:
+'av'
+'ax'
+
+- ('av', 1, 'no_ink')
+?    ^   ^
+
++ ('ax', 0, 'no_ink')
+?    ^   ^
+
+
+======================================================================
+FAIL: test_A4_the_field_has_changed_between_two_lines (test_direct_places.TheField.test_A4_the_field_has_changed_between_two_lines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 120, in test_A4_the_field_has_changed_between_two_lines
+    self.assertEqual((self.lines()[-1], self.letters()), ("keyboard", ""))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('carried', 'ab') != ('keyboard', '')
+
+First differing element 0:
+'carried'
+'keyboard'
+
+- ('carried', 'ab')
++ ('keyboard', '')
+
+======================================================================
+FAIL: test_A4_where_the_field_is_named_not_one_letter_goes_elsewhere (test_direct_places.TheField.test_A4_where_the_field_is_named_not_one_letter_goes_elsewhere)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 77, in test_A4_where_the_field_is_named_not_one_letter_goes_elsewhere
+    self.assertEqual(self.letters(), "ab")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'abcdef' != 'ab'
+- abcdef
++ ab
+
+
+======================================================================
+FAIL: test_B9_only_the_address_box_of_files_may_be_written_over (test_direct_places.TheField.test_B9_only_the_address_box_of_files_may_be_written_over) (part='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 141, in test_B9_only_the_address_box_of_files_may_be_written_over
+    self.assertEqual(run.lines()[-1], "carried" if goes else "keyboard")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'carried' != 'keyboard'
+- carried
++ keyboard
+
+
+----------------------------------------------------------------------
+Ran 27 tests in 41.212s
+
+FAILED (failures=30, errors=1)
+E..................
+======================================================================
+ERROR: test_ZA3_the_whole_form (test_direct.Form.test_ZA3_the_whole_form)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct.py", line 125, in test_ZA3_the_whole_form
+    first, *more = [when for when, where in letters if where == field]
+    ^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected at least 1, got 0)
+
+----------------------------------------------------------------------
+Ran 19 tests in 25.107s
+
+FAILED (errors=1)
+
+##### test_direct_[kgr]*.py
+.................EE..................................F.................
+======================================================================
+ERROR: test_ZA10_what_moves_by_itself (test_direct_guard.Moving.test_ZA10_what_moves_by_itself)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_guard.py", line 181, in test_ZA10_what_moves_by_itself
+    import moving
+ModuleNotFoundError: No module named 'moving'
+
+======================================================================
+ERROR: test_ZA10_what_moves_by_itself_still_spends_a_yes (test_direct_guard.Moving.test_ZA10_what_moves_by_itself_still_spends_a_yes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_guard.py", line 201, in test_ZA10_what_moves_by_itself_still_spends_a_yes
+    import moving
+ModuleNotFoundError: No module named 'moving'
+
+======================================================================
+FAIL: test_ZA29_two_pictures_in_other_bytes (test_direct_run.Ends.test_ZA29_two_pictures_in_other_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_run.py", line 238, in test_ZA29_two_pictures_in_other_bytes
+    self.assertEqual(len({before, *after}), 3)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 3
+
+----------------------------------------------------------------------
+Ran 71 tests in 51.668s
+
+FAILED (failures=1, errors=2)
+finished
+
+##### later, one file at a time: test_direct_cli.py -k B3 -k B4
+FFFFF
+##### later, one file at a time: test_direct_small.py -k hint -k late -k outline -k words_beside
+.FFF
+======================================================================
+FAIL: test_T3_the_button_beside_loses_its_outline_when_the_pointer_comes (test_direct_small.Arrival.test_T3_the_button_beside_loses_its_outline_when_the_pointer_comes)
+Measured in GNOME's `Replace?`: `Cancel` had the keyboard.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 215, in test_T3_the_button_beside_loses_its_outline_when_the_pointer_comes
+    self.assertEqual(self.arrives(lambda: setattr(self.page, "blocks", [])), ["carried"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['picture'] != ['carried']
+
+First differing element 0:
+'picture'
+'carried'
+
+- ['picture']
++ ['carried']
+
+======================================================================
+FAIL: test_T1_a_hint_that_goes_away_at_a_key (test_direct_small.OwnDoing.test_T1_a_hint_that_goes_away_at_a_key)
+It stood under the pointer when the brain looked.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 74, in test_T1_a_hint_that_goes_away_at_a_key
+    self.assertEqual(self.lines(), ["carried"] * 3)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['carried', 'carried', 'picture'] != ['carried', 'carried', 'carried']
+
+First differing element 2:
+'picture'
+'carried'
+
+- ['carried', 'carried', 'picture']
+?                         ^ ----
+
++ ['carried', 'carried', 'carried']
+?                         ^^^^  +
+
+
+======================================================================
+FAIL: test_T1_a_row_that_is_shaded_late (test_direct_small.OwnDoing.test_T1_a_row_that_is_shaded_late)
+The program shows what is selected only after the step has been taken for done.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_small.py", line 81, in test_T1_a_row_that_is_shaded_late
+    self.asked("delete")
+    ~~~~~~~~~~^^^^^^^^^^
+  File "tools/fast-hand/tests/direct_bench.py", line 270, in asked
+    self.until(lambda: self.client.question and len(self.events("question")) == n, label=f"question {n}")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/harness.py", line 96, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='', code=None)
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.321s
+
+FAILED (failures=3)
+
+##### later, one file at a time: test_direct_sending.py -k edge
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.534s
+
+OK
+
+##### later, one file at a time: test_direct_places.py -k stroke -k outline
+F.
+======================================================================
+FAIL: test_B5_the_outline_that_goes_is_not_the_place_the_keyboard_went_to (test_direct_places.Evidence.test_B5_the_outline_that_goes_is_not_the_place_the_keyboard_went_to)
+Measured in Chrome: the old field loses its outline some hundredths before the new one shows a mark.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_places.py", line 336, in test_B5_the_outline_that_goes_is_not_the_place_the_keyboard_went_to
+    self.assertFalse(ink.left(before, only_gone, mark))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.058s
+
+FAILED (failures=1)
+
+##### later, one file at a time: test_direct.py -k hint -k lets_go
+FF.
+======================================================================
+FAIL: test_ZA4_fields_with_a_hint_in_them (test_direct.Form.test_ZA4_fields_with_a_hint_in_them) (seen=True)
+The first letter takes a hint away that is longer than the value; and in the end the Tab is not even seen to arrive.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct.py", line 163, in test_ZA4_fields_with_a_hint_in_them
+    self.assertEqual((run.page.texts[:3], end["seen"]), (["Yılmaz", "12.03", "İzmir"], 3), run.lines())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['Yılmaz', '12.03', 'İzmir'], 2) != (['Yılmaz', '12.03', 'İzmir'], 3)
+
+First differing element 1:
+2
+3
+
+- (['Yılmaz', '12.03', 'İzmir'], 2)
+?                                ^
+
++ (['Yılmaz', '12.03', 'İzmir'], 3)
+?                                ^
+ : ['carried', 'carried', 'carried', 'carried', 'carried', 'carried', 'acknowledged']
+
+======================================================================
+FAIL: test_ZA4_fields_with_a_hint_in_them (test_direct.Form.test_ZA4_fields_with_a_hint_in_them) (seen=False)
+The first letter takes a hint away that is longer than the value; and in the end the Tab is not even seen to arrive.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct.py", line 163, in test_ZA4_fields_with_a_hint_in_them
+    self.assertEqual((run.page.texts[:3], end["seen"]), (["Yılmaz", "12.03", "İzmir"], 3), run.lines())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['Yılmaz', '12.03', 'İzmir'], 2) != (['Yılmaz', '12.03', 'İzmir'], 3)
+
+First differing element 1:
+2
+3
+
+- (['Yılmaz', '12.03', 'İzmir'], 2)
+?                                ^
+
++ (['Yılmaz', '12.03', 'İzmir'], 3)
+?                                ^
+ : ['carried', 'carried', 'carried', 'carried', 'carried', 'carried', 'acknowledged']
+
+----------------------------------------------------------------------
+Ran 2 tests in 4.038s
+
+FAILED (failures=2)
+
+##### later: test_direct_cli.py -k without_its_end (rc 1; 124: ended after 38 s)
+FF
+======================================================================
+FAIL: test_B3_a_line_without_its_end (test_direct_cli.DirectCli.test_B3_a_line_without_its_end) (ending='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_cli.py", line 157, in test_B3_a_line_without_its_end
+    self.ends(self.start(ending=ending), "arguments", "error", 3)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/test_direct_cli.py", line 53, in ends
+    self.assertEqual((end["ev"], end["code"], end["outcome"], end["exit_code"], process.returncode),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     ("end", code, outcome, exit_code, exit_code), (end, errors))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('end', None, 'done', 0, 0) != ('end', 'arguments', 'error', 3, 3)
+
+First differing element 1:
+None
+'arguments'
+
+- ('end', None, 'done', 0, 0)
++ ('end', 'arguments', 'error', 3, 3) : ({'t': 1798165893.005038, 'm': 257866.245751689, 'ev': 'end', 'run': '20261225-033132-1540532', 'outcome': 'done', 'code': None, 'exit_code': 0, 'message': 'Bitti', 'typed': 0, 'seen': 0, 'unseen': [], 'model': 'gpt-6.1-terra', 'effort': 'low', 'seconds': 0.633, 'cut': 0, 'saved': [], 'start_s': 0.192, 'first_input_s': 0.1729, 'first_decision_s': 0.033, 'first_step_s': 0.223, 'done_s': 0.633, 'batches': 1, 'carried': 1, 'questions': 0, 'asked_s': 0}, 'brain: started, gpt-6.1-terra, 0.05 s\n')
+
+======================================================================
+FAIL: test_B3_a_line_without_its_end (test_direct_cli.DirectCli.test_B3_a_line_without_its_end)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_cli.py", line 158, in test_B3_a_line_without_its_end
+    self.assertEqual(process_events(self.home, "start"), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'event': 'start', 'pid': 1540535, 'argv'[444 chars]lse}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'event': 'start', 'pid': 1540535, 'argv': ['tools/fast-hand/tests/fake_brain.py', 'serve', '--config', '/tmp/fh9-old/tools/fast-hand/tests/xp7p7q1v/brain.toml', '--provider', 'chatgpt:gpt-6.1-terra', '--port', '53673'], 'cwd': '/tmp/fh9-old/tools/fast-hand/tests/xp7p7q1v/work', 'names': ['CODEX_HOME', 'FREEFALL_OWNER_TOKEN', 'HOME', 'LC_CTYPE', 'PATH', 'TMPDIR'], 'codex': '/tmp/fh9-old/tools/fast-hand/tests/xp7p7q1v/codex-home', 'hex_token': True, 'token_in_args': False}
+
+Diff is 688 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1 test in 1.143s
+
+FAILED (failures=2)
+
+##### later: test_direct_cli.py -k closing_of_the (rc 1; 124: ended after 38 s)
+F
+======================================================================
+FAIL: test_B3_the_closing_of_the_desktop_fails (test_direct_cli.DirectCli.test_B3_the_closing_of_the_desktop_fails)
+`ends` counts them: one `end`, the last line, and its exit code is the program's.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_cli.py", line 164, in test_B3_the_closing_of_the_desktop_fails
+    self.ends(self.start(), None, "done", 0)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/test_direct_cli.py", line 51, in ends
+    self.assertEqual([event["ev"] for event in events].count("end"), 1, (out, errors))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : ('{"t": 1798165893.5977554, "m": 257866.838468841, "ev": "begin", "model": "gpt-6.1-terra", "effort": "low", "socket": "tools/fast-hand/tests/p6nb5___/control.sock", "log": "/tmp/fh9-old/tools/fast-hand/tests/p6nb5___/logs/20261225-033133-1540586.jsonl", "run": "20261225-033133-1540586"}\n{"t": 1798165894.2212555, "m": 257867.461968965, "ev": "end", "run": "20261225-033133-1540586", "outcome": "done", "code": null, "exit_code": 0, "message": "Bitti", "typed": 0, "seen": 0, "unseen": [], "model": "gpt-6.1-terra", "effort": "low", "seconds": 0.625, "cut": 0, "saved": [], "start_s": 0.179, "first_input_s": 0.1673, "first_decision_s": 0.031, "first_step_s": 0.218, "done_s": 0.625, "batches": 1, "carried": 1, "questions": 0, "asked_s": 0}\n{"t": 1798165894.2220564, "m": 257867.462769853, "ev": "end", "run": "20261225-033133-1540586", "outcome": "error", "code": "desktop", "exit_code": 3, "message": "RuntimeError(\'the session does not close\')", "typed": 0, "seen": 0, "unseen": [], "model": "gpt-6.1-terra", "effort": "low", "seconds": 0.626, "cut": 0, "saved": [], "start_s": 0.179, "first_input_s": 0.1673, "first_decision_s": 0.031, "first_step_s": 0.218, "done_s": 0.625, "batches": 1, "carried": 1, "questions": 0, "asked_s": 0}\n', 'brain: started, gpt-6.1-terra, 0.05 s\nTraceback (most recent call last):\n  File "/tmp/fh9-old/tools/fast-hand/tests/direct_desktop.py", line 63, in <module>\n    sys.exit(made_up.fasthand.main())\n             ~~~~~~~~~~~~~~~~~~~~~^^\n  File "/tmp/fh9-old/tools/fast-hand/fasthand.py", line 343, in main\n    return verbs[args.verb](args, home)\n           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File "/tmp/fh9-old/tools/fast-hand/fasthand.py", line 118, in run\n    _desktop(args, home, path, handed_over) as (eye, hand, namer, search, front, keyboard, read)):\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/lib/python3.14/contextlib.py", line 148, in __exit__\n    next(self.gen)\n    ~~~~^^^^^^^^^^\n  File "/tmp/fh9-old/tools/fast-hand/fasthand.py", line 269, in _desktop\n    with Desktop(reader, sign, **({"mark": given["mark"]} if given else {})) as desktop:\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/tmp/fh9-old/tools/fast-hand/tests/direct_desktop.py", line 48, in __exit__\n    raise RuntimeError("the session does not close")\nRuntimeError: the session does not close\n')
+
+----------------------------------------------------------------------
+Ran 1 test in 0.997s
+
+FAILED (failures=1)
+
+##### later: test_direct_cli.py -k not_begun (rc 1; 124: ended after 38 s)
+F
+======================================================================
+FAIL: test_B3_stopped_when_all_is_there_and_the_run_has_not_begun (test_direct_cli.DirectCli.test_B3_stopped_when_all_is_there_and_the_run_has_not_begun)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_cli.py", line 174, in test_B3_stopped_when_all_is_there_and_the_run_has_not_begun
+    self.ends(process, None, "stopped", 2)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/fast-hand/tests/test_direct_cli.py", line 53, in ends
+    self.assertEqual((end["ev"], end["code"], end["outcome"], end["exit_code"], process.returncode),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     ("end", code, outcome, exit_code, exit_code), (end, errors))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('end', None, 'done', 0, 0) != ('end', None, 'stopped', 2, 2)
+
+First differing element 2:
+'done'
+'stopped'
+
+- ('end', None, 'done', 0, 0)
+?                 ---   ^  ^
+
++ ('end', None, 'stopped', 2, 2)
+?                ++++++    ^  ^
+ : ({'t': 1798165896.8088539, 'm': 257870.049567428, 'ev': 'end', 'run': '20261225-033134-1540613', 'outcome': 'done', 'code': None, 'exit_code': 0, 'message': 'Bitti', 'typed': 0, 'seen': 0, 'unseen': [], 'model': 'gpt-6.1-terra', 'effort': 'low', 'seconds': 0.622, 'cut': 0, 'saved': [], 'start_s': 1.678, 'first_input_s': 0.1685, 'first_decision_s': 0.032, 'first_step_s': 0.219, 'done_s': 0.622, 'batches': 1, 'carried': 1, 'questions': 0, 'asked_s': 0}, '')
+
+----------------------------------------------------------------------
+Ran 1 test in 2.494s
+
+FAILED (failures=1)
+
+##### later: test_direct_cli.py -k another_descriptor (rc 124; 124: ended after 38 s)
+F
+##### later: test_direct_cli.py -k does_not_take (rc 1; 124: ended after 38 s)
+F
+======================================================================
+FAIL: test_B4_the_child_does_not_take_the_lock_again (test_direct_cli.DirectCli.test_B4_the_child_does_not_take_the_lock_again)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_cli.py", line 139, in test_B4_the_child_does_not_take_the_lock_again
+    with locks.handed_over(path, given):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "tools/fast-hand/locks.py", line 46, in handed_over
+    fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1241, in _execute_mock_call
+    raise effect
+AssertionError: taken again
+
+----------------------------------------------------------------------
+Ran 1 test in 0.132s
+
+FAILED (failures=1)
+
+##### later: test_direct_cli.py -k does_not_find (rc 1; 124: ended after 38 s)
+F
+======================================================================
+FAIL: test_B4_who_comes_next_does_not_find_the_one_before (test_direct_cli.DirectCli.test_B4_who_comes_next_does_not_find_the_one_before)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tools/fast-hand/tests/test_direct_cli.py", line 150, in test_B4_who_comes_next_does_not_find_the_one_before
+    self.assertEqual(locks.holder(path), {})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'who': 'run', 'pid': 1541360, 'home': '/x'} != {}
+- {'home': '/x', 'pid': 1541360, 'who': 'run'}
++ {}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.119s
+
+FAILED (failures=1)

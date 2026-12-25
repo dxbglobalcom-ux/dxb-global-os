@@ -120,13 +120,12 @@ def run(args, home):
             raise Refused(f"--scale {args.scale:g} gives a picture too small to read: at least {LEAST_WIDTH} pixels wide")
         awake = _awake(home, args.model, args.effort)
         log, door_at = RunLog(path), home / "control.sock"
-        fast_hand = FastHand(
+        ending.fast_hand = fast_hand = FastHand(
             url=awake.url, token=awake.token, eye=eye, hand=hand, namer=namer, log=log,
             settings=Settings(ask_timeout_s=args.ask_timeout), dry_run=args.dry_run,
-            approve=frozenset(args.approve), scale=args.scale, out=_print_event, search=search, called=CALLED,
+            approve=frozenset(args.approve), scale=args.scale, out=args.told, search=search, called=CALLED,
             front=front, ways=ways.told(), keyboard=keyboard, read=read, brain=(args.model, args.effort),
             direct=handed_over and Direct(handed_over["key"], handed_over["mark"], str(door_at)))
-        ending.fast_hand = fast_hand
         door = serve_control(fast_hand, door_at)
         try:
             return fast_hand.run(args.request).exit_code
@@ -205,13 +204,16 @@ def _log_of_this_run(home):
 
 
 def _handed_over():
-    """`{"key", "mark", "lock"}`: the one line the user's box writes on our standard input. It is on no command line and in no log."""
+    """`{"key", "mark", "lock"}`: the one line the user's box writes on our standard input, taken only whole, with its end. It is on no
+    command line and in no log."""
     line, until = b"", time.monotonic() + HANDED_OVER_S
     while not line.endswith(b"\n"):
         if not select.select([0], [], [], max(until - time.monotonic(), 0))[0] or not (more := os.read(0, 4096)):
             break
         line += more
     try:
+        if line.count(b"\n") != 1 or not line.endswith(b"\n"):
+            raise ValueError
         given = json.loads(line)
         key, mark, lock = given["key"], given["mark"], given["lock"]
         if not (_is_hex(key, 64) and _is_hex(mark, 8) and type(lock) is int):
@@ -297,8 +299,18 @@ class _Ending:
         self.fast_hand.stop()
 
 
-def _print_event(event):
-    print(json.dumps(event, ensure_ascii=False), flush=True)
+class _Told:
+    """What the caller reads on our standard output. A run has one `end`: whatever goes wrong behind it is told on standard error."""
+
+    def __init__(self):
+        self.ended = None       # with which exit code, once the end is told
+
+    def __call__(self, event):
+        if self.ended is not None:
+            return
+        if event["ev"] == "end":
+            self.ended = event["exit_code"]
+        print(json.dumps(event, ensure_ascii=False), flush=True)
 
 
 def _last_end(logs):
@@ -322,11 +334,13 @@ def _private(home):
 
 
 def _never_began(home, args, outcome, code, exit_code, message):
-    """The user's box reads one `end` of every run, also of one that never began."""
+    """The user's box reads one `end` of every run, also of one that never began; one that has told its end already tells no other."""
+    if args is not None and args.told.ended is not None:
+        return
     log = RunLog(_log_of_this_run(home))
     end = log.end(outcome, exit_code, message, code, model=getattr(args, "model", None), effort=getattr(args, "effort", None))
     log.close()
-    _print_event(end)
+    _Told()(end)
 
 
 def main(argv=None):
@@ -339,6 +353,7 @@ def main(argv=None):
     never_began = partial(_never_began, home) if direct else lambda *_: None
     try:
         args = arguments(argv)
+        args.told = _Told()
         _private(home)
         return verbs[args.verb](args, home)
     except (Refused, brain.BrainError, guard.NoGuard) as exc:
@@ -351,6 +366,9 @@ def main(argv=None):
             never_began(args, "stopped", None, STOPPED, "stopped by the caller")
         raise
     except Exception as exc:
+        if args is not None and args.told.ended is not None:
+            print(f"fasthand: after the run's end: {exc!r}", file=sys.stderr)
+            return args.told.ended
         never_began(args, "error", "desktop", FAILED, repr(exc))
         raise
 

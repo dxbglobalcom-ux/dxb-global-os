@@ -9,7 +9,6 @@ import time
 from names import Unread
 import target
 
-WAIT_S = 2          # a click waits this long for a reading
 STILL_S = 0.4       # the page stands still this long before it is read again
 AROUND = 700        # pixels: a word this near to a click belongs to it
 
@@ -33,26 +32,25 @@ class PageWords:
             if look.overview is not True and self._watch.guard.still(before, look) and not self._is_read(look):
                 await self._read_page(look)
 
-    async def speaks_of(self, look):
-        """The kinds of words on the page in front, or `None` when they could not be read in time."""
+    async def speaks_of(self, look, until):
+        """The kinds of words on the page in front, or `None` when they could not be read until then."""
         if self._read is None:
             return None
-        deadline = time.monotonic() + WAIT_S
         while not self._is_read(look):
-            left = deadline - time.monotonic()
+            left = until - time.monotonic()
             if left <= 0:
                 return None
             with suppress(TimeoutError):
                 await asyncio.wait_for(asyncio.shield(self._soon(look)), left)
         return self._words
 
-    async def around(self, look, point):
-        """The kinds of words within 350 pixels of a screen pixel, or `None`."""
+    async def around(self, look, point, until):
+        """The kinds of words within 350 pixels of a screen pixel, or `None`: not read until then."""
         x, y = point
         left, top, right, bottom = look.area
         box = (max(x - AROUND // 2, left), max(y - AROUND // 2, top), min(x + AROUND // 2, right), min(y + AROUND // 2, bottom))
         try:
-            return await asyncio.wait_for(asyncio.to_thread(self._kinds, look.picture, box), WAIT_S)
+            return await asyncio.wait_for(asyncio.to_thread(self._kinds, look.picture, box), max(until - time.monotonic(), 0))
         except TimeoutError:
             return None
 

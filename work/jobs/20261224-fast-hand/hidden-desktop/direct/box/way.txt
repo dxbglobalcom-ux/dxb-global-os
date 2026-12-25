@@ -1,35 +1,23 @@
 --- whole
 before the key, in front: ground
-key -> the box has the keyboard: 0.14 s
-Enter -> the run has started: 0.24 s; in front: dxb-fast-hand-0123abcd
+key -> the box has the keyboard: 0.17 s
+Enter -> the run has started: 0.24 s; in front: dxb-fast-hand-edc04fd5
    the run got: ['Bu formu doldur', '--approve', 'return', '--approve', 'unnamed', '--direct', '--model', 'gpt-6.1-terra', '--effort', 'low'] | line on standard input right: True
-   titles of our windows: ['dxb-fast-hand-dcf8451b'] | the run's mark: dcf8451b | in front: ground
+   titles of our windows: ['dxb-fast-hand-edc04fd5'] | the run's mark: edc04fd5 | in front: ground
 question 1: in front: ours | the sign: away
-yes after 2 s (Tab, Enter) -> the run has it: 0.21 s, {'verb': 'answer', 'approved': True, 'number': 1, 'run': '20261225-101500-739339'}, right key True, reply True
+yes after 2 s (Tab, Enter) -> the run has it: 0.22 s, {'verb': 'answer', 'approved': True, 'number': 1, 'run': '20261225-101500-1311483'}, right key True, reply True
    in front while it goes on: ground | the sign: True
-yes after 25 s (a click) -> the run has it: 0.26 s, {'verb': 'answer', 'approved': True, 'number': 2, 'run': '20261225-101500-739339'}, reply True
-the closing line stands: ('dxb-fast-hand-dcf8451b', 2808, 1306, 648, 174)
+yes after 25 s (a click) -> the run has it: 0.26 s, {'verb': 'answer', 'approved': True, 'number': 2, 'run': '20261225-101500-1311483'}, reply True
+the closing line stands: ('dxb-fast-hand-edc04fd5', 2808, 1306, 648, 174)
    in front with the line up: ground
    at rest, the lock free: True | in front: ground
---- no
-no (Escape) -> the run has it: 0.00 s, {'verb': 'answer', 'approved': False, 'number': 1, 'run': '20261225-101500-744232'}
-   Escape -> the closing line: 0.06 s
-   at rest: True | in front: ground
---- states
-state 2, the box is open: gone after 0.26 s, runs started 0, at rest True, in front dxb-fast-hand-14021c4d
-state 3, the process runs and has not begun: the line after 0.41 s
-   at rest True
-state 4, the run works: the line after 0.42 s
-state 5, the line stands: the box after 0.09 s; our windows then: [(2500, 1302, 956, 178), (1310, 469, 818, 300)]
-state 4b, a question stands: the line after 0.10 s, answers sent: 0, at rest True, in front ground
---- clear
-clear came about 246050.15: the sign was off at +0.35 s, back 0.03 s after `null`; a box elsewhere leaves it: True
+--- voice
+voice: the run was given: Tekrar üzüntülü bir tereddüde düştüm.
    at rest: True
---- session
-state 6, a session's run has the desktop: the line after 0.10 s, stop called with ['/tmp/fh7/its-home']
-   the next press opens the box: 0.1 s
+--- clear
+clear came about 253343.08: the sign was off at +0.34 s, back 0.04 s after `null`; a box elsewhere leaves it: True
    at rest: True
 --- killed
-the box ended: its run was gone after 0.01 s, stop called 0 times, at rest True
+the box ended: its run was gone after 0.03 s, stop called 0 times, at rest True
    its run lives on: True | the sign: False
-the box killed: its run was gone after 1.07 s, stop called 1 times, at rest True
+the box killed: its run was gone after 1.11 s, stop called 1 times, at rest True

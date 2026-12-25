@@ -10,14 +10,18 @@ import time
 from PIL import ImageDraw
 
 import about
-from asking import (AS_TODAY, NOTHING_FOUND, NOTHING_KNOWN, RULES, Dialog, Named, presses_a_button, question_for, risk_word,
-                    saves, starts, words_in)
+from asking import (AS_TODAY, NOTHING_FOUND, NOTHING_KNOWN, RULES, SHIFTS, Dialog, Named, destroys, presses_a_button, question_for,
+                    risk_word, saves, starts, words_in)
+from filewindow import is_shown
+import ink
+from legible import is_a_name
 from lines import ACTING
 from run import Open, Over
 from saved import state
 import target
 
 UNTOLD = "a file whose name cannot be told"
+ICON = 12           # pixels around the place of a click: something is drawn there, or it is empty ground
 SHOWS_THE_WINDOW = {"send", "runs", "pays", "signs_in", "risk_name", "no_name", "place_unread", "page_unread", "unnamed", "brain"}
 RING = 34           # pixels: the circle around the place of a click on a question's picture
 RED = (230, 30, 30)
@@ -33,12 +37,21 @@ class _Seen:
     over: Path | str | None = None      # what a save of the document in front would write over, when this run did not write it itself
     file: Path | None = None            # what the step would write, as far as anybody knows
     on_disk: tuple | None = None        # the `saved.state` of that file
-    selected: tuple[str, ...] | None = None     # what the Delete key would take
+    selected: tuple[str, ...] | None = None     # what the Delete key would take,
+    folder: Path | None = None          # and where it lies
 
     def told(self):
         """What the caller has to go by: the words count, not the strokes that a blinking cursor is read as now and then."""
         named = [(name.name, words_in(name.written or ""), words_in(name.alone or ""), name.read) for name in self.named]
-        return named, self.dialog, self.focused, self.over, self.file, self.on_disk, self.selected
+        return named, self.dialog, self.focused, self.over, self.file, self.on_disk, self.selected, self.folder
+
+
+@dataclass(frozen=True)
+class _SavedOver:
+    """The user has said yes to a save over this file, and the save went out."""
+    file: Path
+    on_disk: tuple          # the `saved.state` of the file he was asked about
+    window: str | None      # the file window it was asked in
 
 
 class Questions:
@@ -60,6 +73,7 @@ class Questions:
         self._found = None      # what the overview's search had found when the last step was looked at
         self._seen = None       # what the last step looked at rests on, and how it was looked at, to do it again
         self._looked_at = ()
+        self._saved_over = None     # the `_SavedOver` of the last step
 
     async def needed(self, step, item, look, places, searched):
         """What must be asked before this step, or `None`. `places`: the screen pixels it acts
@@ -67,8 +81,14 @@ class Questions:
         self._found = await self._result(step) if searched and look.overview is True else None
         held = tuple(self._hand.held) if self._hand else ()
         self._looked_at = step, places, held
+        self._look, self._text = look, None
+        if self._desk and places and await asyncio.to_thread(self._desk.only_selects, step, look, places):
+            self._seen = _Seen((NOTHING_KNOWN,))
+            return None
         self._seen = seen = await self._look_at(look, *self._looked_at)
-        self._look, self._text, effect, lands = look, None, AS_TODAY, [None] * len(seen.named)
+        if await asyncio.to_thread(self._is_said_yes_to, step, seen, look):
+            return None
+        effect, lands = AS_TODAY, [None] * len(seen.named)
         if self._desk and look.overview is not True:
             if step.verb in ("type", "press"):
                 effect = await asyncio.to_thread(self._desk.effect, step, held, look, seen.dialog)
@@ -81,30 +101,68 @@ class Questions:
                 brain_asks=item["cmd_id"] in self._wire.debts, brain_reason=self._wire.debts.get(item["cmd_id"]),
                 found=self._found, dialog=seen.dialog, focused=seen.focused, overwrites=seen.over, effect=effect, lands=kind)
             if question:
-                questions.append((RULES.index(question.rule), self._called_rightly(question, kind, seen), named))
+                questions.append((RULES.index(question.rule), self._called_rightly(question, kind, seen, named, effect), named))
         if not questions:
             return None
         _, question, self._named = min(questions, key=lambda row: row[0])
         return question
 
-    def _called_rightly(self, question, lands, seen):
-        """With the kind the user is told: the words of a risky name say more than that it is one, and where a window asks, a key
-        answers it."""
+    def _called_rightly(self, question, lands, seen, named, effect):
+        """With the kind the user is told: what can send or run is that, whatever else there was to ask about it; the words of a risky
+        name say more than that it is one; and where a window asks, a key answers it."""
+        if not self._desk or question.kind == "save_over":      # what that does is known
+            return question
+        step = self._looked_at[0]
+        if leaves := target.leaves(
+                step, effect, focused=seen.focused, dialog=seen.dialog, words=named.name or named.alone or named.written,
+                unnamed=self._is_an_icon_that_may_send(step, named), program=self._look.program, field=self._desk.keyboard.field()):
+            return replace(question, kind=leaves)
         if question.kind == "risk_name":
-            focused = seen.focused and self._desk and target.effect(seen.focused)
+            focused = seen.focused and target.effect(seen.focused)
             return replace(question, kind=lands or focused or question.kind)
-        if question.rule == 4 and self._desk and seen.dialog and seen.dialog.read:
+        if question.rule == 4 and seen.dialog and seen.dialog.read:
             return replace(question, kind="window_asks")
-        if question.kind == "send" and self._desk and target.in_a_terminal(self._look.program, self._desk.keyboard.field()):
-            return replace(question, kind="runs")
         return question
+
+    def _is_an_icon_that_may_send(self, step, named):
+        """The click lands on a picture without words, the run's own text waits, and the user's sentence speaks of sending."""
+        if step.verb != "click" or named.name or named.alone or is_a_name(named.written):
+            return False
+        x, y = self._looked_at[1][0]
+        return (target.speaks_of_sending(self._run.request) and self._desk.text_waits(self._look)
+                and not ink.is_flat(self._look.picture, (x - ICON, y - ICON, x + ICON, y + ICON)))
+
+    def _is_said_yes_to(self, step, seen, look):
+        """The program's own question whether to replace a file, right behind the user's yes to save over that very file; the step
+        answers it with the one button that does."""
+        said, self._saved_over = self._saved_over, None
+        if said is None or not (seen.dialog and seen.dialog.destroying) or look.holder != said.window or state(said.file) != said.on_disk:
+            return False
+        window, replaces = self._front.file_window(), words_in(seen.dialog.destroying)
+        it_is = window and window.asks and window.saves and window.name == said.file.name and is_shown(said.file.parent, window.places)
+        answer = seen.named[0].alone if step.verb == "click" else seen.dialog.focused if set(step.keys) == {"return"} else None
+        if not it_is or sum(map(destroys, seen.dialog.buttons)) != 1 or words_in(answer or "") != replaces:
+            return False
+        self._saved_over = said
+        return True
 
     async def text_that_leaves(self, question):
         """For a question by which a text would leave: all of it, `None` when it cannot be shown whole, `""` when this run has
         written none."""
         self._in_a_terminal = question.kind == "runs"
-        self._text = await asyncio.to_thread(self._desk.typist.outgoing, self._look, self._in_a_terminal)
+        self._text = await asyncio.to_thread(self._desk.text_that_leaves, self._look, self._in_a_terminal)
         return self._text
+
+    def deletes_unseen(self, question):
+        """The deletion is for ever, and nobody can tell of what."""
+        step, _, held = self._looked_at
+        return question.kind == "delete" and bool(SHIFTS & {*held, *step.keys}) and not self._seen.selected
+
+    def carried(self, rule):
+        """The last step looked at went out. `rule`: the one under which the user has allowed it, or `None`."""
+        seen = self._seen
+        if rule == 2 and isinstance(seen.over, Path) and seen.on_disk and seen.dialog is None:
+            self._saved_over = _SavedOver(seen.over, seen.on_disk, self._look.holder)
 
     async def fits(self, step):
         """What the overview's search has selected is the program an `open` names."""
@@ -121,7 +179,7 @@ class Questions:
             return False
         if self._text is None:
             return True
-        return self._text == await asyncio.to_thread(self._desk.typist.outgoing, look, self._in_a_terminal)
+        return self._text == await asyncio.to_thread(self._desk.text_that_leaves, look, self._in_a_terminal)
 
     async def _look_at(self, look, step, places, held):
         named = tuple([await asyncio.to_thread(self._namer, *point) for point in places]) or (NOTHING_KNOWN,)
@@ -142,10 +200,12 @@ class Questions:
                 over = file
         if files.filled and step.verb in ("click", "press") and (window := front.file_window()) and window.saves:
             file = files.filled[-1]
-            if self._desk and "return" in step.keys and dialog is None and window.name == file.name and state(file) and not files.ours(file):
+            shows_it = window.name == file.name and is_shown(file.parent, window.places)
+            if self._desk and "return" in step.keys and dialog is None and shows_it and state(file) and not files.ours(file):
                 over = file
-        deletes = self._desk and "forwarddelete" in step.keys
-        return _Seen(named, dialog, focused, over, file, file and state(file), self._desk.keyboard.selected() if deletes else None)
+        deletes, keyboard = self._desk and "forwarddelete" in step.keys, self._desk and self._desk.keyboard
+        return _Seen(named, dialog, focused, over, file, file and state(file), keyboard.selected() if deletes else None,
+                     keyboard.folder() if deletes else None)
 
     def written_now(self):
         """The file the last step looked at has just written, or `None`."""
@@ -191,7 +251,8 @@ class Questions:
         return about.told(
             question, step, request=self._run.request, keys=(*held, *step.keys), program=keyboard and keyboard.program(),
             title=look.title, named=self._named, dialog=seen.dialog, focused=seen.focused, found=self._found,
-            over=None if seen.over == UNTOLD else seen.over, selected=seen.selected, text=self._text, picture=picture)
+            over=None if seen.over == UNTOLD else seen.over, selected=seen.selected, folder=seen.folder, text=self._text,
+            picture=picture)
 
     def _picture(self, look, places, n):
         """The window as it stands, with a ring around the place of a click, in a file for the user's eyes."""

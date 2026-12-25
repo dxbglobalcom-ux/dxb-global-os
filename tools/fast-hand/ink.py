@@ -4,6 +4,7 @@ Two pictures are compared in squares of 4 x 4 screen pixels, as `scene` compares
 `(left, top, right, bottom)` in screen pixels.
 """
 from difflib import SequenceMatcher
+import unicodedata
 
 from PIL import Image, ImageChops
 
@@ -18,9 +19,12 @@ LINE = 24               # pixels between two lines of one text at most
 BEHIND, BEFORE = 8, 12  # pixels around the right end of a text: there its mark stands
 ABOVE = 8
 RING = 5                # squares: from this size on a patch with nothing in its middle is an outline
-ELSEWHERE = 3           # squares that must have changed beside the mark when the keyboard has moved on
-MOST = 0.9              # of the words of a long text
+CARET = (3, 4, 15)      # squares: a writing mark is no wider than this, no lower and no higher
+AT_AN_EDGE = 7          # squares: with the edge of its field, which gets another colour at the same moment, it is as wide at most
+SMUDGE = 3              # signs: a mark or a line may be read as less
+OUTLINE = 8             # squares: an outline that has come around a field is as wide at least
 LONG_WORD = 5           # letters: from here on one of them may be misread
+_ALIKE = str.maketrans({"’": "'", "‘": "'", "´": "'", "`": "'", "“": '"', "”": '"', "„": '"', "–": "-", "—": "-", "…": "..."})
 _CHANGED = [255 if level >= SQUARE_CHANGED else 0 for level in range(256)]
 
 
@@ -38,13 +42,38 @@ def mark(before, now, text_box):
     return end - BEFORE, top - ABOVE, end + BEHIND, bottom + ABOVE
 
 
+def with_its_mark(text_box):
+    """The box of a text, and room for the mark before, in or behind it."""
+    left, top, right, bottom = text_box
+    return left - BEFORE, top - ABOVE, right + BEHIND, bottom + ABOVE
+
+
 def left(before, now, mark, within=None):
-    """The mark has gone from its place and something has changed elsewhere: the keyboard is in another field."""
+    """The mark has gone from its place and another field looks as if it had the keyboard now."""
     news = _news(before, now, within)
     if not _count(news.crop(_squares(mark))):
         return False
-    news.paste(0, _squares(_wider(mark, 2 * SQUARE)))
-    return _count(news) >= ELSEWHERE
+    return bool(fields(before, now, within, but=mark))
+
+
+def fields(before, now, within=None, but=None):
+    """What looks as if the keyboard had come there: a writing mark, or an outline around a field. What only changes, a line of a
+    text that goes on by itself, is none. `but`: the mark of before; its field, whose outline goes, is not meant."""
+    news = _news(before, now, within)
+    found = [tuple(at * SQUARE for at in patch) for patch in _marked_fields(news)]
+    return [box for box in found if but is None or not touches(box, but, 0)]
+
+
+def outlines(before, now, within=None):
+    """The outlines that have come or gone; inside them nothing else has changed."""
+    news = _news(before, now, within)
+    return [tuple(at * SQUARE for at in patch) for patch in _patches(news) if _is_an_outline(news, patch)]
+
+
+def is_a_mark(box):
+    """A patch of the size of a writing mark."""
+    wide, low, high = (side * SQUARE for side in CARET)
+    return box[2] - box[0] <= wide and low <= box[3] - box[1] <= high
 
 
 def written(before, now, within=None):
@@ -82,16 +111,44 @@ def stands(text, read):
     return "whole" if alike or "".join(wanted) == "".join(found) else "else"
 
 
-def nearly_all(text, read):
-    """For a text of many words, as `stands`: nine of ten of them in their order, and at most one word before or behind them."""
-    wanted, found = words_in(text), words_in(read or "")
-    blocks = [block for block in SequenceMatcher(None, wanted, found, autojunk=False).get_matching_blocks() if block.size]
-    if sum(block.size for block in blocks) < MOST * len(wanted) or not blocks:
-        return False
-    first, last = blocks[0], blocks[-1]
-    before = first.b - first.a
-    behind = len(found) - last.b - (len(wanted) - last.a)
-    return before <= 1 and behind <= 1 and len(found) <= len(wanted) / MOST + 1
+def exactly(text, readings):
+    """This text stands there as it is, with every sign, and nothing before, in or behind it. One reading misreads a word here and
+    another there: each word has to be read right in one of them, and between two words one of them has to show that nothing stands.
+    What one of them has read beside it and is no smudge stands there."""
+    wanted = _as_written(text)
+    words, gaps = set(), set()      # those that were shown; a gap has the number of the word behind it
+    for read in readings:
+        found = _as_written(read or "")
+        if wanted and "".join(wanted) == "".join(found):
+            return True
+        blocks = SequenceMatcher(None, wanted, found, autojunk=False).get_matching_blocks()
+        if any(_more(wanted[a:b], found[c:d]) for a, b, c, d in _between(blocks)):
+            return False
+        for at, there, size in blocks:
+            words.update(range(at, at + size))
+            gaps.update(range(at + 1, at + size))
+            if size and at == there == 0:
+                gaps.add(0)
+            if size and at + size == len(wanted) and there + size == len(found):
+                gaps.add(len(wanted))
+        if wanted and len(words) == len(wanted) and len(gaps) == len(wanted) + 1:
+            return True
+    return False
+
+
+def _between(blocks):
+    """What stands before, between and behind the words that are alike, as `(from, to)` in the one text and in the other."""
+    ends = [(0, 0), *((at + size, there + size) for at, there, size in blocks)]
+    return [(a, block.a, c, block.b) for (a, c), block in zip(ends, blocks)]
+
+
+def _more(wanted, found):
+    return sum(map(len, found)) - sum(map(len, wanted)) >= SMUDGE
+
+
+def _as_written(text):
+    """Its words with their signs; signs that look alike are one. An upright line by itself is the edge of a field, or its mark."""
+    return [word for word in unicodedata.normalize("NFC", text).translate(_ALIKE).split() if word.strip("|")]
 
 
 def is_flat(picture, box):
@@ -156,6 +213,16 @@ def _patches(news):
         across, down = zip(*patch)
         found.append((min(across), min(down), max(across) + 1, max(down) + 1))
     return sorted(found)
+
+
+def _marked_fields(news):
+    return [patch for patch in _patches(news) if is_a_mark([at * SQUARE for at in patch]) or _is_at_an_edge(patch)
+            or patch[2] - patch[0] >= OUTLINE and _is_an_outline(news, patch)]
+
+
+def _is_at_an_edge(patch):
+    wide, high = patch[2] - patch[0], patch[3] - patch[1]
+    return wide <= AT_AN_EDGE and wide < high <= CARET[2]
 
 
 def _is_an_outline(news, patch):

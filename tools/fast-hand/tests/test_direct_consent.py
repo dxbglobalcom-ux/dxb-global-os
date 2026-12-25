@@ -86,6 +86,47 @@ class AYes(unittest.TestCase):
         self.assertEqual(click(consent, 10.55), (None, None))
         self.assertEqual(click(consent, 11.2), (None, True))
 
+    # --- A7 of the audit
+    def test_A7_a_key_that_is_down_when_the_question_comes(self):
+        consent = Consent()
+        consent.shown(10.0, False, True)        # ctrl, say: it went down elsewhere and sends no repeat
+        self.assertEqual(press(consent, "tab", 11.0), None)
+        self.assertEqual((press(consent, "return", 12.0), click(consent, 13.0)), (None, (None, None)))
+        consent.all_up(14.0)
+        self.assertEqual(click(consent, 14.3), (None, None))        # it follows a dead one at once
+        self.assertEqual(click(consent, 15.0), (None, True))
+
+    def test_A7_escape_is_a_no_also_with_a_key_down(self):
+        consent = Consent()
+        consent.shown(10.0, False, True)
+        self.assertIs(consent.key("escape", True, 10.1), False)
+
+    def test_A7_a_question_that_loses_the_keyboard_forgets_the_chosen_button(self):
+        press(self.consent, "tab", 11.0)
+        self.assertEqual(self.consent.on, "yes")
+        self.assertIsNone(self.consent.lost())
+        self.assertEqual(self.consent.on, "no")
+        self.consent.shown(20.0)
+        self.assertIsNone(press(self.consent, "return", 20.3))      # it has just come back
+        self.assertIs(press(self.consent, "return", 21.0), False)
+
+    def test_A7_a_question_that_loses_the_keyboard_forgets_the_mouse(self):
+        self.consent.button(True, 11.0, "yes")
+        self.consent.lost()
+        self.consent.shown(11.1)
+        self.assertIsNone(self.consent.button(False, 11.2, "yes"))
+        self.assertIsNone(self.consent.button(False, 12.0, "yes"))
+
+    def test_A7_without_the_keyboard_nothing_is_a_yes(self):
+        self.consent.lost()
+        self.assertEqual(click(self.consent, 12.0), (None, None))
+
+    def test_A7_what_was_out_of_view_stays_so(self):
+        consent = Consent(10.0, long=True)
+        consent.lost()
+        consent.shown(20.0, True)
+        self.assertEqual(click(consent, 21.0), (None, None))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,5 +1,7 @@
-"""`made_up_desktop.py` as a direct run opens it: it is told the mark of the box's windows, and knows the keyboard."""
+"""`made_up_desktop.py` as a direct run opens it: it is told the mark of the box's windows, and knows the keyboard. FAKE_DESKTOP may say
+too: `closing_fails` true: the closing raises; `slow_door_s`: the control door opens this late, before the run begins."""
 import sys
+import time
 import types
 
 import made_up_desktop as made_up
@@ -13,6 +15,15 @@ class Keyboard:
         return None
 
     def text_of(self, id):
+        return None
+
+    def has_it(self, id):
+        return False
+
+    def folder(self):
+        return None
+
+    def under(self, x, y):
         return None
 
     def selected(self):
@@ -31,7 +42,22 @@ class Desktop(made_up.Desktop):
         self.eye.set(holder="w1", place="w1")
         self.keyboard = Keyboard(self.hand)
 
+    def __exit__(self, *about):
+        super().__exit__(*about)
+        if made_up.PLAN.get("closing_fails"):
+            raise RuntimeError("the session does not close")
+
+
+def slow_door(open_door):
+    def opened(*about):
+        print("at the door", file=sys.stderr, flush=True)
+        time.sleep(made_up.PLAN["slow_door_s"])
+        return open_door(*about)
+    return opened
+
 
 if __name__ == "__main__":
     sys.modules["desktop"] = types.SimpleNamespace(Desktop=Desktop)
+    if "slow_door_s" in made_up.PLAN:
+        made_up.fasthand.serve_control = slow_door(made_up.fasthand.serve_control)
     sys.exit(made_up.fasthand.main())

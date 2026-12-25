@@ -1,13 +1,17 @@
 """ZA1 to ZA6 of DIRECT.md: where the run may write, and the way through a form, on a drawn page. ZA7 to ZA31 stand in
 `test_direct_guard.py`, `test_direct_keys.py` and `test_direct_run.py`, what needs the command line in `test_direct_cli.py`."""
+import gc
 import json
 from pathlib import Path
 import sys
 import threading
 import time
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from direct_bench import CLICK, W1, W2, DirectRun, Field, Found, Place
+from PIL import Image
+
+from direct_bench import CLICK, SCREEN, W1, W2, DirectRun, Field, Found, Place
 from harness import records
 
 VALUES = ["Ahmet", "Yilmaz", "12.03.1985", "U1234", "Turkiye", "a@example.com", "+90 532", "Istanbul", "Berlin", "15.01.2027",
@@ -33,6 +37,16 @@ class Place_(DirectRun):
         self.over("no", "no")
         self.assertEqual(self.lines(), ["carried", "keyboard"])
         self.assertEqual(self.letters(), "")
+
+    def test_ZA1_the_lines_of_that_evening(self):
+        """ctrl+l, a path and Return, with a chat box that has the keyboard and his draft in it: nothing of it goes out."""
+        self.page.focus, self.page.texts[0] = 0, "onun taslagi"
+        evening = ["press ctrl+l", 'type "/home/dxb/dxb-bench"', "press return"]
+        self.go(evening, then=[evening])
+        self.assertEqual(self.asked("elsewhere")["keys"], ["ctrl", "l"])
+        self.say(False)
+        self.over("no", "no")
+        self.assertEqual((self.lines(), self.calls, self.page.texts[0]), (["keyboard"], [], "onun taslagi"))
 
     def seat(self, *lines, refused=False):
         self.go(*([line] for line in lines), ['type "ab"'])
@@ -73,12 +87,13 @@ class Place_(DirectRun):
         self.seat('open "Chrome"', "press ctrl+t")
 
     def test_ZA2_a_dialog_of_the_runs_own(self):
-        self.page.on_key = lambda key: key == "n" and self.eye.set(holder="d1")
-        self.eye.current.windows      # the dialog lies on the page
+        dialog = Place("d1", (700, 300), (900, 100))      # it lies on the page, over the first fields
+        self.page.on_key = lambda key: key == "n" and self.eye.set(holder="d1", windows=(W2, W1, dialog))
         self.eye.set(program="org.gnome.Nautilus")
         self.go([CLICK, "press ctrl+shift+n"], ['type "ab"'])
         self.over()
         self.assertEqual(self.lines(), ["carried"] * 3)
+        self.assertEqual((self.eye.current.windows[-1], self.client._desk.seat.why_not(self.eye.look())), (dialog, None))
 
     def test_ZA2_a_window_that_came_by_itself(self):
         self.on_click_later(0.4, lambda: self.eye.set(front="code", place="w2", holder="w2", program="code"))
@@ -99,20 +114,55 @@ class Place_(DirectRun):
 class Form(DirectRun):
     def test_ZA3_the_whole_form(self):
         values = VALUES[:4] + ["Türkiye"] + VALUES[5:]
-        judged = []
+        judged, self.page.ink_after = [], 0.04
         self.go(form(values), ['done "Bitti"'])
         self.note_what_waits(judged)
-        end = self.over()
+        letters = []            # (when it went down, which field it went to)
+        after = self.op.after
+        self.op.after = lambda call: (call[0] == "_ks" and call[2] and 0x20 < call[1] < 0x7F and "ctrl" not in self.page.down
+                                      and letters.append((time.monotonic(), self.page.focus)), after(call))
+        end = self.over(timeout=30)
         self.assertEqual(self.lines(), ["carried"] * 24 + ["acknowledged"])
         self.assertEqual(self.page.texts, values)
         self.assertEqual((end["typed"], end["seen"], end["unseen"], end["questions"]), (12, 12, [], 0))
+        for field, value in enumerate(values):
+            first, *more = [when for when, where in letters if where == field]
+            shown = min(when for when in self.page.drawn if when > first)
+            self.assertTrue(all(when > shown for when in more), (value, first, shown, more[:1]))
         self.assertEqual([line for line in judged if line in ("press tab", *map('type "{}"'.format, values[1:]))], [])
+
+    def test_a_run_lets_go_of_its_pictures(self):
+        """15 MB each on his screen. Whoever holds them in a circle keeps them until Python looks for circles (measured: 430 MB)."""
+        gc.collect()
+        gc.disable()
+        self.addCleanup(gc.enable)
+        self.go(form(VALUES[:6]))
+        self.over()
+        kept = [thing for thing in gc.get_objects() if isinstance(thing, Image.Image) and thing.size == SCREEN]
+        self.assertLess(len(kept), 8)
 
     def test_ZA4_the_field_moves_late(self):
         self.page.tab = "late"
         self.go([CLICK, 'type "Ahmet"', "press tab", 'type "a b"'], ['done "x"'])
         self.over()
         self.assertEqual(self.page.texts[:2], ["Ahmet", "a b"])
+
+    def test_ZA4_fields_with_a_hint_in_them(self):
+        """The first letter takes a hint away that is longer than the value; and in the end the Tab is not even seen to arrive."""
+        for seen in (True, False):
+            with self.subTest(seen=seen):
+                run = Form("test_ZA3_the_whole_form")
+                try:
+                    run.setUp()
+                    run.page.hint = 20
+                    run.page.draw()
+                    if not seen:
+                        run.enterContext(patch("ink.left", return_value=False))
+                    run.go([CLICK, 'type "Yılmaz"', "press tab", 'type "12.03"', "press tab", 'type "İzmir"'], ['done "x"'])
+                    end = run.over()
+                    self.assertEqual((run.page.texts[:3], end["seen"]), (["Yılmaz", "12.03", "İzmir"], 3), run.lines())
+                finally:
+                    run.doCleanups()
 
     def test_ZA4_the_field_keeps_the_keyboard(self):
         self.page.tab = "stays"
@@ -148,8 +198,6 @@ class Form(DirectRun):
         self.assertEqual(self.told_at_the_end(lambda: self.change(1, "YilmazYilmaz")), ["Yilmaz"])
 
     def test_ZA5_the_last_tab_went_round(self):
-        self.page.on_key = lambda key: key == "tab" and self.page.focus == 0 and self.page.texts.__setitem__(0, "")
-        self.page.on_click = lambda n: None
         self.assertEqual(self.told_at_the_end(lambda: None, tail=("press tab", 'type "Ali Veli"')), ["Ahmet"])
 
     def test_ZA5_a_value_that_cannot_be_read(self):

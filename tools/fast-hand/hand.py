@@ -77,21 +77,21 @@ class Hand:
         """A button is down and the pointer has moved since."""
         return any(self._down[name] != self.pointer for name in self._buttons())
 
-    def carry(self, step, frame_size, go_on=lambda: True, screen=None, pasted=None):
+    def carry(self, step, frame_size, go_on=lambda: True, screen=None, pasted=None, first_alone=False):
         """Do the whole step: `True`. `False`: `go_on` cut it short. It is asked before the
         pointer goes to its place, before every single press (a letter, a key of a
         combination, a click of several, a notch of the wheel), before the clipboard is
         changed, and on the way of a drag, whose button is then still down, for `release_all`.
         `screen`: its size when the frame was taken. `pasted()`: waits until a program has taken a pasted text, `False` when it
-        shows none; without it that has a fixed time."""
+        shows none; without it that has a fixed time. `first_alone`: no more than the first letter of a text goes out at once."""
         self.first_input = self.why = None
         self._sign.busy(f"the hand's {step.verb}", seconds(step) + STEP_S)
         try:
-            return self._carry(step, frame_size, go_on, screen or self._screen, pasted or self._leave_time_to_paste)
+            return self._carry(step, frame_size, go_on, screen or self._screen, pasted or self._leave_time_to_paste, first_alone)
         finally:
             self._sign.idle()
 
-    def _carry(self, step, frame_size, go_on, screen, pasted):
+    def _carry(self, step, frame_size, go_on, screen, pasted, first_alone):
         match step.verb:
             case "move" | "click" | "drag" | "scroll":
                 if not go_on():
@@ -116,7 +116,7 @@ class Hand:
                 self._release(step)
                 return True
             case "type":
-                return self._type(step.text, go_on, pasted)
+                return self._type(_pieces(step.text, first_alone), go_on, pasted)
         raise ValueError(f"{step.verb} is not for the hand")
 
     def release_all(self):
@@ -283,10 +283,10 @@ class Hand:
                 self._key_up(name)
 
     # --- text ---------------------------------------------------------------
-    def _type(self, text, go_on, pasted):
+    def _type(self, pieces, go_on, pasted):
         before = []             # what was on the clipboard, once we have changed it
         try:
-            for piece, way in _pieces(text):
+            for piece, way in pieces:
                 if way == "key":
                     if not self._press((_AS_KEYS[piece],), go_on):
                         return False
@@ -338,10 +338,13 @@ _AS_KEYS = {"\n": "return", "\t": "tab"}
 _NAMES = {keysym: name for name, keysym in KEYSYMS.items()}
 
 
-def _pieces(text):
+def _pieces(text, first_alone=False):
     """`(piece, way)`: the text cut at newlines and tabs, and how each piece goes in: as a
-    `key` of its own, by `paste`, or in `letters`."""
+    `key` of its own, by `paste`, or in `letters`. `first_alone`: before a piece that is pasted its first letter goes in by itself."""
     paste_all = len(text) > TYPED_IN_ALL
+    if first_alone and not goes_by_letters(text):
+        yield text[0], "letters" if goes_by_letters(text[0]) else "paste"
+        text, paste_all = text[1:], True
     for piece in re.split(r"([\n\t])", text):
         if piece in _AS_KEYS:
             yield piece, "key"
@@ -350,6 +353,11 @@ def _pieces(text):
                 yield piece, "paste"
         else:
             yield piece, "letters"
+
+
+def goes_by_letters(text):
+    """No piece of it has to be pasted."""
+    return all(way != "paste" for _, way in _pieces(text))
 
 
 def _typing_seconds(text):

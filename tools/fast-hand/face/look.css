@@ -219,6 +219,10 @@ kbd{font-size:14px;padding:3px 6px;border-radius:7px;font-weight:700;background:
 .here .message{animation:notice .6s ease both}
 .working.here .message{animation:wake .66s ease both}
 .here .prompt .icon{animation:fold 1.12s cubic-bezier(.25,.68,.29,1) both}
+/* A question begins its way in when it can be seen; until then something moves, or its window gets no picture. */
+.unseen .prompt,.unseen .prompt .icon{animation-play-state:paused}
+.unseen:after{content:"";position:fixed;inset:0;animation:draw .1s infinite alternate}
+@keyframes draw{from{background:#00000001}to{background:#00000003}}
 .here .icon.done{animation:check .84s cubic-bezier(.18,.61,.27,1) both}
 .here .icon.fail{animation:caution 1.26s ease both}
 .going .glass{animation:rise .18s ease-in both}

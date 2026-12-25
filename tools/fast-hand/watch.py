@@ -8,7 +8,7 @@ import time
 
 from PIL import ImageChops
 
-from eye import JPEG_QUALITY, OTHER_QUALITY, encode, frame_size
+from eye import QUALITIES, encode, frame_size
 from scene import SceneGuard
 
 
@@ -30,7 +30,7 @@ class Watch:
         self._sending = asyncio.Lock()
         self._seq = 0
         self._sent = None       # the picture of the last frame, its JPEG and size
-        self._quality = JPEG_QUALITY
+        self._quality = 0       # which of `QUALITIES` it was sent in
         self._sent_at = 0.0
         self._stepped_at = None
         self._not_before = 0.0  # an older picture is not sent any more: a line was refused since
@@ -75,8 +75,8 @@ class Watch:
             if not (always or due):
                 return
             if rect or anew:
-                self._quality = OTHER_QUALITY if anew and self._quality == JPEG_QUALITY else JPEG_QUALITY
-                jpeg, *size = encode(look, self._scale, self._quality)
+                self._quality = (self._quality + 1) % len(QUALITIES) if anew else 0
+                jpeg, *size = encode(look, self._scale, QUALITIES[self._quality])
                 self._sent = look.picture, jpeg, size
             self._seq += 1
             self._sent_at = now
@@ -84,8 +84,8 @@ class Watch:
             await self._post(self._seq, look, *self._sent[1:], rect)
 
     async def twice_anew(self):
-        """After a refused line's result. The brain waits for a picture that differs from the one before, 1.5 s on a still screen,
-        and goes by the bytes."""
+        """After a refused line's result, and at the beginning of a task that takes up another's rest. The brain waits for a picture
+        that differs from the one before, 1.5 s on a still screen, and goes by the bytes."""
         await self.frame(always=True, anew=True)
         await self._run.nap(ANEW_APART_S)
         await self.frame(always=True, anew=True)

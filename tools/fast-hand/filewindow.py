@@ -36,6 +36,8 @@ class FileWindow:
     places: tuple[str, ...]     # the names on the path bar
     ready: bool                 # its Save or Open button can be pressed
     asks: bool = False          # a window that asks something stands inside it
+    accepts: str | None = None  # the words on its Save or Open button
+    address: str | None = None  # what stands in the address box; `None`: it is not open, or nobody knows
 
 
 def path_in(text):
@@ -45,10 +47,12 @@ def path_in(text):
     return Path(text).expanduser()
 
 
-def parts(path, window):
-    """`(what to go to, name for the name box)`, or `None` when the window cannot be led there."""
+def parts(path, window, may_choose=True):
+    """`(what to go to, name for the name box)`, or `None` when the window cannot be led there. `may_choose`: a file to be opened may
+    be selected; without it, as in a browser that may send the file at once, the window is led to its folder alone."""
     if not window.saves:
-        return (path, None) if path.exists() else None
+        place = path if may_choose or path.is_dir() else path.parent
+        return (place, None) if path.exists() else None
     if path.is_dir():
         return path, None
     return (path.parent, path.name) if path.parent.is_dir() else None
@@ -92,6 +96,8 @@ async def fill_in(place, name, *, look, edit_name, hand):
     await shows(lambda window: window.typing == "place")
     # Without a `/` at its end: with one, the window completes it to the only folder inside.
     await hand(_type(str(place)), "place")
+    # The window may have made another path of it, and Return would go there. The `/` it adds itself changes nothing.
+    await shows(lambda window: window.typing == "place" and (window.address is None or Path(window.address) == place))
     await hand(_press("return"), "place")
     # A file to be opened is selected then; in a folder alone nothing is, and nothing can be pressed yet.
     await shows(lambda window: window.typing != "place" and is_shown(folder, window.places) and (window.ready or place == folder))

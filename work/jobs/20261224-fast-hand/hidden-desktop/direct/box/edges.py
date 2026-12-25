@@ -13,7 +13,8 @@ import telling
 
 grounds, scenes = Path(sys.argv[1]), sys.argv[2:] or ["cold", "letters", "nox"]
 op, loop = keyboard(), Loop()
-back = Ground(grounds / "wallpaper.png", "/tmp/fh7/ground.log")
+desktop = take_the_desktop(loop)
+back = Ground(grounds / "wallpaper.png", BASE / "ground.log")
 op.move(600, 900)
 op.click()
 
@@ -91,5 +92,6 @@ def nox():
 
 for scene in scenes:
     {"cold": cold, "letters": letters, "nox": nox}[scene]()
+desktop.free()
 back.close()
 op.stop()

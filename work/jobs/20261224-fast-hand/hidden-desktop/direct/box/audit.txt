@@ -1,0 +1,33 @@
+--- held
+ctrl goes down over another window, then the question comes
+   the X server says: [37] | shown, held: [(169.872, False, True)]
+   Tab, Enter with it held -> None
+   after it came up, Tab, Enter -> True
+a letter goes down over another window, then the question comes
+   the X server says: [38] | shown, held: [(175.77180000001192, False, True)]
+   Tab, Enter with it held -> None
+   after it came up, Tab, Enter -> True
+--- lost
+chosen before: yes
+the keyboard is back; chosen now: no | [(1.85, 'key', 'tab', False, 181.1303000000119, False), (2.24, 'lost'), (3.13, 'shown', 182.40910000002384, False, False), (3.13, 'button', True, 182.40940000000597, None), (3.13, 'button', True, 182.40940000000597, None), (3.13, 'button', False, 182.45930000001192, None)]
+Enter alone -> False
+the mouse went down on Evet, another window took the keyboard, it came up on Evet -> None | [(1.03, 'shown', 185.6545, False, False), (1.65, 'button', True, 186.27040000000596, 'yes'), (1.65, 'button', True, 186.2705, 'yes'), (2.75, 'lost')]
+--- outside
+let go inside: [(-0.6, True), (0.0, False)]
+let go beside the glass, in the window: [(-0.8, True), (0.0, False)]
+let go outside the window: [(-0.8, True), (0.0, False)]
+let go the top bar: [(-0.8, True), (0.0, False)]
+let go in the overview: [(-1.28, True), (-0.6, False)]
+--- spoken
+held for 3 s: [(0.0, True), (3.06, False)]
+held for 3 s: [(0.0, True), (3.06, False)]
+held for 3 s: [(0.0, True), (3.06, False)]
+held for 3 s: [(0.0, True), (3.06, False)]
+--- first
+clicks beneath before anything was seen, s: [-0.266, -0.261, -0.23, -0.205, -0.176, -0.152, -0.132, -0.13, -0.091, -0.073, -0.068]
+clicks that fell through after it was seen, s after its first pixel: []
+clicks the question took, s after its first pixel: [-0.032, -0.013, -0.006, 0.025, 0.048, 0.06, 0.119, 0.123, 0.148, 0.154, 0.181, 0.185, 0.206, 0.227, 0.247, 0.258, 0.288, 0.307, 0.328, 0.347]
+--- second
+a second program calls: it is told nothing: ConnectionResetError(104, 'Connection reset by peer')
+the first one's question still stands: True | None [(1.03, 'shown', 305.93310000002384, False, False)]
+and hears his yes: True

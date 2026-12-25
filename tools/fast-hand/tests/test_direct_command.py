@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from unittest import mock
@@ -12,6 +13,7 @@ from unittest import mock
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import direct
+import locks
 
 BEGIN, ABOUT = {"begin": True}, {"kind": "opens", "name": "x"}
 # The command itself, with a face and an ear that show and hear nothing.
@@ -28,8 +30,20 @@ class Face:
     def closing(self, line): note(line.text)
     def __getattr__(self, name): return lambda *a: None
 direct.TOOL, direct.Face = [sys.executable, "-B", sys.argv[2]], Face
-direct.Machine, direct.Hearing = object, lambda *a: SimpleNamespace(cancel=lambda: None)
+direct.Machine, direct.Hearing = object, lambda *a: SimpleNamespace(cancel=lambda: note("the microphone is shut"))
 direct.main([])
+"""
+# A run that a session has started, as `fasthand.py run` holds the desktop; argv: the tool's folder, the lock, its home.
+SESSION = """
+import os, sys, time
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+import guard, locks
+home = Path(sys.argv[3]); home.mkdir()
+(home / "log").touch()
+with locks.alone(sys.argv[2], {"who": "run", "pid": os.getpid(), "home": str(home)}), guard.at_work(home, home / "log"):
+    print("holds it", flush=True)
+    time.sleep(30)
 """
 
 
@@ -70,6 +84,7 @@ class Seam(unittest.TestCase):
     def press(self):
         process = subprocess.Popen([sys.executable, "-B", "-c", PRESS, str(HERE.parent), str(HERE / "made_up_tool.py")], stdout=subprocess.PIPE, text=True)
         self.addCleanup(process.stdout.close)
+        self.addCleanup(process.wait)
         self.addCleanup(process.kill)
         return process
 
@@ -124,7 +139,7 @@ class Seam(unittest.TestCase):
         run = self.run_it()
         self.until(lambda: self.events)
         run.stop()
-        self.until(lambda: self.gone, 6)
+        self.until(lambda: self.gone, 9)
         self.assertEqual([call["home"] for call in self.calls("stop")], [str(self.folder / "home")])
 
     def test_ZB1_two_presses_at_once(self):
@@ -132,23 +147,88 @@ class Seam(unittest.TestCase):
         time.sleep(0.05)
         second = self.press()
         said = [json.loads(line)[1] for press in (first, second) for line in press.communicate(timeout=10)[0].splitlines()]
-        self.assertEqual((said, self.calls("run"), self.calls("stop")), (["box", "gone"], [], []))
+        self.assertEqual((said[:3], said.count("box"), self.calls("run"), self.calls("stop")),
+                         (["box", "the microphone is shut", "gone"], 1, [], []))
 
     def test_ZB1_the_box_that_has_it_does_not_answer(self):
         self.assertTrue(self.desktop.take())        # its loop does not run
+        carried_out = []
+        self.desktop.on_press = lambda: carried_out.append("a press that was given up")
         began = time.monotonic()
-        said = self.press().communicate(timeout=10)[0]
-        self.assertEqual((said, [call["home"] for call in self.calls("stop")]), ("", [str(self.folder / "home")]))
+        said = [json.loads(line)[1] for line in self.press().communicate(timeout=10)[0].splitlines()]
+        self.assertNotIn("box", said)
+        self.assertEqual([call["home"] for call in self.calls("stop")], [str(self.folder / "home")])
         self.assertLess(time.monotonic() - began, 3)
+        self.until(lambda: True)
+        for _ in range(3):      # B4 of the audit: it wakes up, and that press is over
+            self.loop.later(0.02, lambda: carried_out.append("awake"))
+        self.until(lambda: carried_out.count("awake") == 3)
+        self.assertEqual(set(carried_out), {"awake"})
         self.desktop.free()
 
     def test_ZB1_a_sessions_run_has_it(self):
-        self.assertTrue(self.desktop.take())
-        self.desktop._lock_file.write_text(json.dumps({"who": "run", "pid": 1, "home": "/its/home"}) + "\n")
-        said = json.loads(self.press().communicate(timeout=10)[0])[1]
+        session = subprocess.Popen([sys.executable, "-B", "-c", SESSION, str(HERE.parent), str(self.folder / direct.LOCK), str(self.folder / "its")],
+                                   stdout=subprocess.PIPE, text=True)
+        self.addCleanup(session.stdout.close)
+        self.addCleanup(session.wait)
+        self.addCleanup(session.kill)
+        self.assertEqual(session.stdout.readline(), "holds it\n")
+        box = self.press()
+        said = json.loads(box.stdout.readline())[1]
         self.assertEqual((said, [call["home"] for call in self.calls("stop")]),
-                         ("Bir oturum fareyi ve klavyeyi kullanıyordu, durdurdum.", ["/its/home"]))
-        self.desktop.free()
+                         ("Bir oturum fareyi ve klavyeyi kullanıyordu, durdurdum.", [str(self.folder / "its")]))
+        self.assertIsNotNone(session.poll())
+
+    # --- the audit
+    def test_B4_the_line_of_somebody_who_has_gone_is_not_believed(self):
+        gone = subprocess.Popen(["true"])
+        gone.wait()
+        (self.folder / direct.LOCK).write_text(json.dumps({"who": "run", "pid": gone.pid, "home": "/its/home"}) + "\n")
+        with locks.alone(self.folder / direct.LOCK):        # it is held, and the new line is not written yet
+            self.assertIsNone(self.desktop.who())
+        with locks.alone(self.folder / direct.LOCK, {"who": "run", "pid": os.getppid(), "home": "/its/home"}):
+            self.assertIsNone(self.desktop.who())           # that one lives, and does not hold it
+        with locks.alone(self.folder / direct.LOCK, {"who": "run", "pid": os.getpid(), "home": "/its/home"}):
+            self.assertEqual(self.desktop.who()["home"], "/its/home")
+
+    def test_B4_a_press_that_waits_for_the_loop_is_carried_out_once(self):
+        self.assertTrue(self.desktop.take())
+        self.addCleanup(self.desktop.free)
+        pressed, passed = [], []
+        self.desktop.on_press = lambda: pressed.append(1)
+        threading.Thread(target=lambda: passed.append(self.desktop.pass_on())).start()
+        time.sleep(0.5)
+        self.until(lambda: passed, 3)
+        self.assertEqual((passed, pressed), ([True], [1]))
+
+    def test_A8_the_box_is_ended_while_he_speaks(self):
+        box = self.press()
+        self.assertIn("box", box.stdout.readline())
+        box.terminate()
+        self.assertIn("the microphone is shut", box.communicate(timeout=5)[0])
+
+    def test_B3_a_run_that_nobody_can_find_yet_is_ended_all_the_same(self):
+        self.play({"stuck": 30})
+        run = self.run_it()
+        self.until(lambda: self.calls("run"))
+        run.stop()
+        self.until(lambda: self.gone, 6)
+        self.assertEqual(len(self.calls("stop")), 1)
+
+    def test_B3_two_ends_and_all_of_the_output_is_read(self):
+        last = {"ev": "end", "outcome": "error", "code": "desktop"}
+        self.play(BEGIN, {"say": {"ev": "end", "outcome": "done", "code": None}}, {"say": last}, {"exit": 3})
+        self.run_it()
+        self.until(lambda: self.gone)
+        self.assertEqual([(event["ev"], event.get("outcome")) for event in self.events], [("begin", None), ("end", "done"), ("end", "error")])
+
+    def test_B3_the_choices_come_in_their_order(self):
+        told = []
+        for level in ("medium", "low", "medium", "low"):
+            self.tool.choose("gpt-6.3-astra", level, lambda why, level=level: told.append(level))
+        self.tool.known(told.append)
+        self.until(lambda: len(told) == 5)
+        self.assertEqual((told[:4], told[4]["chosen"]), (["medium", "low", "medium", "low"], {"model": "gpt-6.3-astra", "effort": "low"}))
 
     def test_ZB11_the_brains(self):
         told = []
