@@ -120,6 +120,7 @@ class H(BaseHTTPRequestHandler):
                 else: d.pop(body["id"], None)
                 save(SAID, d)
             tell({"said": d}); return self.reply(d)
+        if self.path == "/rename": return self.rename(str(body.get("id") or ""), str(body.get("name") or ""))
         if self.path in ("/delete", "/undelete"): return self.bin(str(body.get("id") or ""), self.path == "/undelete")
         if self.path == "/play": return self.reply({"windows": tell({"play": body.get("id")}, newest=True)})
         self.reply({}, code=404)
@@ -134,6 +135,19 @@ class H(BaseHTTPRequestHandler):
         else: ok = os.path.isfile(p) and subprocess.run(["gio", "trash", p]).returncode == 0
         if not ok: return self.reply({"error": "nothing done"}, code=400)
         tell({"library": 1}); self.reply({"ok": True})
+
+    def rename(self, rel, name):  # the file itself takes his name; heart, verdict and notes go with it
+        p, name = os.path.normpath(f"{ROOT}/{rel}"), " ".join(name.replace("/", "-").split()).lstrip(".")[:120].strip()
+        ext = os.path.splitext(p)[1]; q = f"{os.path.dirname(p)}/{name}{ext}"
+        if not p.startswith(ROOT + "/") or ext.lower() not in TYPES or not os.path.isfile(p) or not name: return self.reply({}, code=400)
+        with lock:
+            if q != p and os.path.exists(q): return self.reply({"error": "taken"}, code=409)
+            os.rename(p, q); a, b = os.path.relpath(p, ROOT), os.path.relpath(q, ROOT)
+            if a != b:
+                save(HEARTS, [b if x == a else x for x in load(HEARTS, [])])
+                d = load(SAID, {}); d.pop(b, None); save(SAID, {b if k == a else k: v for k, v in d.items()})
+                save(NOTES, [{**x, "id": b} if x["id"] == a else x for x in load(NOTES, [])])
+        tell({"library": 1}); self.reply({"id": b})
 
     def note(self, b):
         now, text = time.strftime("%Y-%m-%d %H:%M"), str(b.get("text") or "").strip()

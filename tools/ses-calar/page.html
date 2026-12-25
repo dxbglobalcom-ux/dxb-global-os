@@ -82,6 +82,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #pop{position:fixed;inset:auto;margin:0;width:340px;padding:16px 18px;color:var(--ink);background:linear-gradient(160deg,#fff,#eef4ff)}
 #pop b{display:block;margin-bottom:8px}#pop p{color:var(--soft);margin-bottom:6px}#pop div{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}#pop .chip{padding:7px 12px}
 .d{width:34px;height:34px;font-size:17px;flex:none;border-radius:50%;opacity:.45}.d:hover,.d:focus-visible{background:#ffe1e6;opacity:1;transform:scale(1.12)}#say.un{color:var(--ink);display:flex;gap:16px;align-items:center}#say.un:empty{display:none}#say button{color:#fff;background:linear-gradient(160deg,#4d8dff,#2456d6);border-radius:14px;padding:7px 15px;font-weight:700}
+.e{width:30px;height:34px;font-size:15px;flex:none;border-radius:50%;opacity:.45}.e:hover,.e:focus-visible{background:#fff;opacity:1;transform:scale(1.12)}.ren{flex:1 1 0;min-width:0;margin:5px 8px 5px 12px;font:inherit;font-weight:600;color:var(--ink);padding:8px 12px;border:2px solid #2f6bf2;border-radius:12px;background:#fff}
 .m{min-width:34px;height:34px;font-size:17px;flex:none;border-radius:17px;opacity:.38;white-space:nowrap;padding:0 3px}.m:hover{background:#fff;opacity:1}.m.has{opacity:1;font-weight:700;font-size:14px}.m.wait{background:#ffe3a3;box-shadow:inset 0 1px 0 #fff}
 #note{position:fixed;inset:auto 24px 24px auto;margin:0;width:min(460px,94vw);max-height:82vh;color:var(--ink);background:linear-gradient(160deg,#fff,#eaf2ff);padding:18px 20px;box-shadow:0 34px 70px -18px #1b3a7a99,inset 0 1.5px 0 #fff}
 #note:popover-open{display:flex;flex-direction:column;gap:11px;animation:in .3s cubic-bezier(.2,.9,.3,1.1)}
@@ -159,7 +160,7 @@ function fill(c){const n=c.dataset.n,l=c.querySelector('.list'),top=l.scrollTop,
     g.append(ic,el('span','',i.name),el('time','',mm(Math.round(i.sec))));g.onclick=()=>cur===i.id&&curCol===n?toggle():play(i.id,n);
     h.setAttribute('aria-pressed',hearts.includes(i.id));h.setAttribute('aria-label',i.name+' için kalp');h.onclick=()=>heart(i.id);const b=el('button','b'+(me?'':' none'),me?V[me.v][0]:'💬');b.setAttribute('aria-label',i.name+' için ne dedim');b.title=me?me.q.map(q=>q.t).join('\n')||V[me.v][2]:'Ne düşündüğünüzü işaretleyin';b.onclick=()=>pop(i,b);
     const m=el('button','m'+(of(i.id).length?' has':'')+(waits(i.id)?' wait':''),'📝'+(of(i.id).length||''));m.title='Not ya da soru yaz';m.setAttribute('aria-label',i.name+' için not ya da soru');m.onclick=()=>write(i);
-    const d=el('button','d','🗑️');d.title='Sil (çöp kutusuna gider)';d.setAttribute('aria-label',i.name+' kaydını sil');d.onclick=()=>toss(i);r.append(g,b,m,d,h);if(n===NOTES){const q=el('div','q');for(const x of of(i.id))q.append(card(x));r.append(q)}if(n===SAID&&me.q.length)r.append(quotes(me));l.append(r)}
+    const d=el('button','d','🗑️');d.title='Sil (çöp kutusuna gider)';d.setAttribute('aria-label',i.name+' kaydını sil');d.onclick=()=>toss(i);const w=el('button','e','✏️');w.title='İsmini değiştir';w.setAttribute('aria-label',i.name+' kaydının ismini değiştir');w.onclick=()=>rename(i,g);r.append(g,b,m,w,d,h);if(n===NOTES){const q=el('div','q');for(const x of of(i.id))q.append(card(x));r.append(q)}if(n===SAID&&me.q.length)r.append(quotes(me));l.append(r)}
   l.scrollTop=top;return c}
 function quotes(me){const d=el('div','q');for(const q of me.q){const p=el('p','','“'+q.t+'” ');p.append(el('small','',q.w));d.append(p)}return d}
 function pop(i,at){const p=$('#pop'),me=said[i.id],d=el('div');p.replaceChildren(el('b','',i.name));for(const q of me?.q||[])p.append(el('p','','“'+q.t+'” — '+q.w));
@@ -223,6 +224,11 @@ async function play(id,col){const i=byId[id];if(!i)return;if(cur&&cur!==id)last=
 function toggle(){if(!cur){const n=open[0],f=n&&items(n)[0];return f&&play(f.id,n)}if(au.paused){line.postMessage('stop');listen();au.play()}else au.pause()}
 function step(d){const l=items(curCol||open[0]),k=l.findIndex(i=>i.id===cur),t=l[k<0?0:k+d];if(t)play(t.id,curCol||open[0]);return!!t}
 function swap(){if(last)play(last.id,last.col)}
+function rename(i,g){const x=el('input','ren'),s=$('#say');x.value=i.name;x.maxLength=120;x.setAttribute('aria-label','Yeni isim');let over=false;const back=()=>{if(over)return;over=true;x.replaceWith(g)};
+  const keep=async()=>{if(over)return;const v=x.value.trim();if(!v||v===i.name)return back();over=true;const r=await fetch('/rename',{method:'POST',body:JSON.stringify({id:i.id,name:v})}).catch(()=>0);s.className='';
+    if(!r?.ok){s.textContent=r?.status===409?'Bu klasörde aynı isimde bir ses var.':'İsim değiştirilemedi.';over=false;x.focus();return}
+    s.textContent='';const {id}=await r.json();if(last?.id===i.id)last.id=id;const was=cur===i.id;if(was){const t=au.currentTime,p=au.paused;cur=id;au.src=url(id);au.currentTime=t;if(!p)au.play().catch(()=>0)}peaks[id]=peaks[i.id];await load();if(was)$('#now').textContent=byId[id]?.name||v;document.querySelectorAll('.col').forEach(fill);mark();paint()};
+  x.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();keep()}if(e.key==='Escape')back()};x.onblur=keep;g.replaceWith(x);x.focus();x.select()}
 let undo;async function toss(i){if(cur===i.id){au.pause();au.removeAttribute('src');cur=null;$('#now').textContent='Bir sese tıklayın';$('#from').textContent='';paint()}if(last?.id===i.id)last=null;
   const r=await fetch('/delete',{method:'POST',body:JSON.stringify({id:i.id})}).catch(()=>0),s=$('#say');clearTimeout(undo);if(!r?.ok){s.className='';s.textContent='Silinemedi: '+i.name;return}
   await load();const b=el('button','','Geri al');s.className='un';s.replaceChildren(el('span','','🗑️ Silindi: '+i.name),b);const off=()=>{s.className='';s.textContent=''};undo=setTimeout(off,12000);
