@@ -3,6 +3,7 @@ import asyncio
 
 from run import Stale
 import saved
+from values import told
 
 
 class Quiet:
@@ -41,8 +42,7 @@ class Quiet:
             return True
         await self._watch.judge(lambda look: None)
         found = await asyncio.to_thread(texts.read_back, self._watch.look())
-        unseen = [value.text for value, how in found if how != "whole"]
-        self._run.values = {"typed": len(found), "seen": len(found) - len(unseen), "unseen": unseen}
+        self._run.values = told(found)
         wrong = any(how == "else" for _, how in found) and not self._unseen
         self._unseen = self._unseen or wrong
         return not wrong

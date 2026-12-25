@@ -11,6 +11,7 @@ from harness import NoDesktop, decode
 
 with NoDesktop():
     from asking import Dialog
+    import telling
 
 RETURN, DELETE = 0xFF0D, 0xFFFF
 NOTE = "Merhaba, bu bir denemedir."
@@ -229,3 +230,47 @@ class ThePicture(DirectRun):
         shown = decode(frames[-1])
         self.assertLess(shown.getpixel(((968 + 16 + 12 + 4) // 2, 230 // 2))[0], 90)
 
+
+class LeftToHim(DirectRun):
+    """After the audit: the end says what was not done, and whether he finds a text of the run there."""
+
+    def left(self, code=None):
+        """`(typed, how his line begins)`."""
+        end = self.over("left", code, timeout=20)
+        self.assertEqual((self.pressed(RETURN), self.events("question")), (0, []), self.lines())
+        return end["typed"], telling.ending(end).text.split(":")[0]
+
+    def test_a_message_that_was_typed_behind_a_draft(self):
+        self.page.texts[0] = "eski "
+        self.go([CLICK, 'type "yarin"', "press return"])
+        self.assertEqual(self.left(), (1, "Yazdım, göndermedim"))
+
+    def test_a_typed_text_that_is_read_as_quite_another_one(self):
+        self.page.misread = lambda words: "bambaska bir sey" if len(words) > 1 else words
+        self.go([CLICK, 'type "yarin"', "press return"])
+        self.assertEqual(self.left(), (1, "Yazdım, göndermedim"))
+
+    def test_a_button_that_sends_where_the_run_has_typed_nothing(self):
+        self.namer.default = Named("Gönder", None)
+        self.go(["click 700 600"])
+        self.assertEqual(self.left(), (0, "Göndermedim"))
+
+    def test_a_text_the_page_has_thrown_away(self):
+        def empties():
+            self.page.texts[0] = ""
+            self.page.draw()
+        self.before_line("wait 400", empties)
+        self.go([CLICK, 'type "yarin"'], ["wait 400"], ["press return"])
+        self.assertEqual(self.left("key"), (0, "Son tuşa basmadım"))
+
+    def test_a_key_on_a_button_that_says_nothing_of_sending(self):
+        self.focused = "Daha fazla"
+        self.go([CLICK, "press return"], then=[[CLICK, "press return"]])
+        self.assertEqual(self.left("key"), (0, "Son tuşa basmadım"))
+
+    def test_a_command_that_cannot_be_read_whole(self):
+        self.keyboard.told = lambda: Field("f", "terminal", "", None)
+        self.eye.set(program="ptyxis")
+        self.page.misread = lambda words: "dxb:~$ " + words.replace("ls", "1s -")
+        self.go([CLICK, 'type "ls"', "press return"])
+        self.assertEqual(self.left("command"), (1, "Komutu çalıştırmadım"))

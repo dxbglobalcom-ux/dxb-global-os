@@ -21,7 +21,7 @@ class Deletion(DirectRun):
 
     def test_A3_for_ever_and_nobody_can_tell_of_what(self):
         self.go([CLICK, "press shift+delete"], then=[["press shift+delete"]])
-        self.over("left")
+        self.over("left", "selection")
         self.assertEqual((self.pressed(DELETE), self.events("question"), self.lines()), (0, [], ["carried", "selection"]))
         self.assertIn("Nothing was removed: what is selected cannot be read", self.texts_told()[1])
 
@@ -161,7 +161,7 @@ class LastKeys(DirectRun):
             front.places = ("Ubuntu", *str(self.home / "iki").split("/")[1:])
         self.before_line("wait 300", goes_elsewhere)
         self.go([CLICK, f'type "{self.home}/bir/not.txt"'], ["wait 300"], ["press return"], then=[["press return"]])
-        self.over("left", timeout=20)
+        self.over("left", "save", timeout=20)
         self.assertEqual(front.name, "not.txt")
         self.assertEqual([call for call in self.calls if call == ("_ks", RETURN, True)][1:], [])
 

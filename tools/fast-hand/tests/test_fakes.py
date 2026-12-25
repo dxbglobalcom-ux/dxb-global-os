@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import struct
 import sys
+import tempfile
+import threading
 import time
 import unittest
 
@@ -193,7 +195,7 @@ class DeviceTests(unittest.TestCase):
         self.assertEqual(namer.calls, [(20, 10), (10, 20)])
 
 
-from harness import Sandbox, HERE, configure_peer, cli_env, process_events, stop_child
+from harness import Sandbox, HERE, configure_peer, cli_env, process_events, stop_child, records
 
 
 class ProcessTest(Sandbox):
@@ -225,3 +227,21 @@ class ProcessTest(Sandbox):
         self.assertEqual(proc.returncode, 0, err)
         self.assertIn(b"fake brain ready", out)
         self.assertEqual(process_events(self.home, "interrupt"), [{"event": "interrupt", "pid": proc.pid}])
+
+
+class ReadingALog(unittest.TestCase):
+    def test_half_a_line_is_waited_for(self):
+        """The end of a page (4096 bytes) of the file is seen before the rest of a line that goes over it, also in the middle of a letter."""
+        rows = [{"ev": "say", "text": "bir"}, {"ev": "say", "text": "yarın"}]
+        whole = "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows).encode()
+        for cut in (whole.index(b"yar"), whole.index("ı".encode()) + 1, len(whole) - 1):
+            with self.subTest(cut=cut), tempfile.TemporaryDirectory() as home:
+                path = Path(home, "run.jsonl")
+                path.write_bytes(whole[:cut])
+                with path.open("ab", buffering=0) as log:
+                    rest = threading.Timer(0.1, log.write, [whole[cut:]])
+                    rest.start()
+                    try:
+                        self.assertEqual(records(path), rows)
+                    finally:
+                        rest.join()

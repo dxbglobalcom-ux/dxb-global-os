@@ -136,7 +136,7 @@ class Sending(DirectRun):
 
     def test_ZA16_the_run_has_typed_nothing(self):
         self.go([CLICK, "press return"], then=[[CLICK, "press return"]])
-        self.over("left")
+        self.over("left", "key")
         self.assertIn("Return was not pressed, it could have sent something: click instead.", self.texts_told()[1])
         self.assertEqual((self.lines(), self.pressed(RETURN)), (["carried", "send", "carried"], 0))
 

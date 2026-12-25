@@ -56,15 +56,31 @@ def leaves(step, shown, *, focused, dialog, words, unnamed, program, field):
         return "send" if unnamed or words and effect(words, misread=True) == "send" else None
     if step.verb != "press" or shown is not None:
         return None
-    if focused is not None:
-        return "send" if _sends(focused) else None
-    if "return" not in step.keys:
+    if focused is None and "return" not in step.keys:
         return None
-    if dialog is not None and (dialog.read or program in KNOWN):
-        # It answers the window: by the button that has the keyboard, or, when that is not known, by any of them.
-        answers = [dialog.focused] if dialog.focused else [dialog.title, *dialog.buttons]
-        return "send" if any(map(_sends, answers)) else None
+    if focused is not None or dialog is not None and (dialog.read or program in KNOWN):
+        return "send" if _says_it_sends(focused, dialog) else None
     return "runs" if in_a_terminal(program, field) else "send"
+
+
+def _says_it_sends(focused, dialog):
+    if focused is not None:
+        return _sends(focused)
+    if dialog is None:
+        return False
+    # The key answers the window: by the button that has the keyboard, or, when that is not known, by any of them.
+    answers = [dialog.focused] if dialog.focused else [dialog.title, *dialog.buttons]
+    return any(map(_sends, answers))
+
+
+def left_undone(step, kind, *, focused, dialog, saving, stands):
+    """What is not done when a step that `leaves` is left to the user, as the `code` of the run's end; `None`: a message is not sent.
+    `kind`: that of its question, `saving`: as in `does`, `stands`: a text of the run's own stands in this window."""
+    if kind == "runs":
+        return "command"
+    if saving == UNSURE:
+        return "save"
+    return None if stands or step.verb != "press" or _says_it_sends(focused, dialog) else "key"
 
 
 def _sends(words):

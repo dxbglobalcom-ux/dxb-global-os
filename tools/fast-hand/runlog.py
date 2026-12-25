@@ -13,6 +13,8 @@ class RunLog:
         # The log holds requests and typed text: for its owner only.
         self._file = os.fdopen(os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600), "w",
                                encoding="utf-8")
+        # The guard goes on with the log of a run it has killed: behind half a line its first event could not be read.
+        os.truncate(self.path, len(_whole_lines(self.path)))
 
     def write(self, ev, **fields):
         """Append one event and give it back as it stands in the file. `t` is the wall clock,
@@ -42,8 +44,13 @@ class RunLog:
 
 
 def events(path):
-    with open(path, encoding="utf-8") as rows:
-        return [json.loads(row) for row in rows]
+    return [json.loads(row) for row in _whole_lines(path).splitlines()]
+
+
+def _whole_lines(path):
+    """A last line without its line end is not there yet: it is being written, or its run was killed meanwhile."""
+    raw = Path(path).read_bytes()
+    return raw[:raw.rfind(b"\n") + 1]
 
 
 def summary(path):

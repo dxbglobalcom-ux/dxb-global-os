@@ -5,6 +5,7 @@ What cannot be told rightly is shown as the raw line, never as something harmles
 from dataclasses import dataclass
 from pathlib import PurePath
 
+from keynames import keys
 import whereabouts
 
 ABOUT = ("kind", "act", "program", "title", "name", "keys", "text", "picture", "selected", "forever", "file", "asks", "button", "word")
@@ -229,24 +230,6 @@ _QUESTIONS = {
     },
 }
 
-# As they stand on the keyboard; a letter or a function key is its own capital.
-_KEYS = {
-    "tr": {"return": "Enter", "space": "Boşluk", "escape": "Esc", "forwarddelete": "Delete", "pageup": "Page Up", "pagedown": "Page Down",
-           "rightctrl": "Ctrl", "rightshift": "Shift", "alt": "Alt", "rightalt": "AltGr", "super": "Windows", "rightsuper": "Windows",
-           "left": "Sol ok", "right": "Sağ ok", "up": "Yukarı ok", "down": "Aşağı ok", "capslock": "Caps Lock", "i": "İ",
-           "mute": "Sesi kapatma", "volumeup": "Sesi açma", "volumedown": "Sesi kısma"},
-    "en": {"return": "Enter", "space": "Space", "escape": "Esc", "forwarddelete": "Delete", "pageup": "Page Up", "pagedown": "Page Down",
-           "rightctrl": "Ctrl", "rightshift": "Shift", "alt": "Alt", "rightalt": "AltGr", "super": "Windows", "rightsuper": "Windows",
-           "left": "Left arrow", "right": "Right arrow", "up": "Up arrow", "down": "Down arrow", "capslock": "Caps Lock",
-           "mute": "Mute", "volumeup": "Volume up", "volumedown": "Volume down"},
-}
-
-
-def keys(names, lang="tr"):
-    """A key, or keys held together, as they are called on the keyboard; `names`: the tool's own."""
-    return "+".join(_KEYS[lang].get(name) or name.capitalize() for name in names)
-
-
 # --- the closing line ------------------------------------------------------------------------------
 def ending(event, lang="tr"):
     """What the `end` of a run says; `None`: the run is gone and has said nothing."""
@@ -271,10 +254,10 @@ def _ended(event):
         if event.get("saved"):
             return "saved", True
         return ("typed" if typed and typed == event.get("seen") else "unchecked"), True
+    if outcome in ("left", "no", "yielded", "error") and code in _BY_CODE[outcome]:
+        return _BY_CODE[outcome][code], outcome == "yielded"
     if outcome == "left":
         return ("left" if typed else "left_untyped"), False
-    if outcome in ("no", "yielded", "error") and code in _BY_CODE[outcome]:
-        return _BY_CODE[outcome][code], outcome == "yielded"
     if outcome in ("asked", "stopped"):
         return outcome, outcome == "stopped"
     return "halfway", False
@@ -288,6 +271,7 @@ def _behind(event, say):
 
 
 _BY_CODE = {
+    "left": {"selection": "not_deleted", "command": "not_run", "save": "not_confirmed", "key": "not_pressed"},
     "no": {"no": "no", "silence": "silence", "front": "front"},
     "yielded": {"window": "window", "hands": "hands"},
     "error": {"busy": "busy", "model": "model", "signed_out": "signed_out", "brain": "brain", "restless": "restless",
@@ -304,6 +288,10 @@ _ENDINGS = {
         "asked": "{message}",
         "left": "Yazdım, göndermedim: metnin tamamını size gösteremiyorum. Göndermek size kaldı.",
         "left_untyped": "Göndermedim: metnin tamamını size gösteremiyorum. Göndermek size kaldı.",
+        "not_deleted": "Silmedim: neyin seçili olduğunu okuyamadım. Silmek size kaldı.",
+        "not_run": "Komutu çalıştırmadım: tamamını size gösteremiyorum. Çalıştırmak size kaldı.",
+        "not_confirmed": "Kaydetmedim: nereye kaydedeceğimi doğrulayamadım. Kaydetmek size kaldı.",
+        "not_pressed": "Son tuşa basmadım: ne yapacağını göremiyorum. Basmak size kaldı.",
         "no": "Yapmadım.",
         "silence": "Cevap gelmedi, yapmadım.",
         "front": "Öndeki pencere geri gelmedi; onayınızı kullanmadım.",
@@ -332,6 +320,10 @@ _ENDINGS = {
         "asked": "{message}",
         "left": "I typed it and did not send it: I cannot show you the whole text. Sending it is up to you.",
         "left_untyped": "I did not send it: I cannot show you the whole text. Sending it is up to you.",
+        "not_deleted": "I did not delete it: I could not read what is selected. Deleting it is up to you.",
+        "not_run": "I did not run the command: I cannot show you all of it. Running it is up to you.",
+        "not_confirmed": "I did not save it: I could not make sure where it would go. Saving it is up to you.",
+        "not_pressed": "I did not press the last key: I cannot see what it would do. Pressing it is up to you.",
         "no": "I did not do it.",
         "silence": "No answer came, so I did not do it.",
         "front": "The window in front did not come back; I did not use your yes.",

@@ -11,11 +11,17 @@ from questions import LEAVES
 from run import Over, Stale
 from steps import key, only_keys
 import target
+from values import told
 
 MARGIN_S = 1        # of the time the brain gives a line, for what nobody has counted
 WINDOW_BACK_S = 1   # after a yes, until the window it was given for is in front again
-SEND = "sending is left to the user: the whole text cannot be shown"
-DELETION = "the deletion is left to the user: what is selected cannot be read, and it would not come back"
+LEFT = {            # what is left to the user, by the `code` of the run's end
+    None: "sending is left to the user: the whole text cannot be shown",
+    "command": "the command is left to the user: the whole of it cannot be shown",
+    "save": "the save is left to the user: its folder or name cannot be confirmed",
+    "key": "the key is left to the user: nobody can show what it does here",
+    "selection": "the deletion is left to the user: what is selected cannot be read, and it would not come back",
+}
 CLICK_FIRST = ('The keyboard was not where this line belongs: nothing was typed. First click the field it is for, or write '
                'open "<the program>"; then type. ')
 NO_RETURN = "Return was not pressed, it could have sent something: click instead. "
@@ -80,16 +86,25 @@ class Leave:
         if question.kind in LEAVES and not (text := await self._questions.text_that_leaves(question)):
             if text == "" and "return" in step.keys:
                 await self._once("send", NO_RETURN, step, item)
-            self._leave_it(SEND)
+            stands = await self._count_the_texts()
+            self._leave_it(await self._questions.left_undone(question, stands))
         if self._questions.deletes_unseen(question):
             await self._once("selection", NOT_SEEN, step, item)
-            self._leave_it(DELETION)
+            await self._count_the_texts()
+            self._leave_it("selection")
         if question.kind == "key_unseen" and target.on_the_text(step.keys):
             await self._once("field", NO_FIELD, step, item)
 
-    def _leave_it(self, message):
-        self._run.end("left", message)
+    def _leave_it(self, code):
+        self._run.end("left", LEFT[code], code)
         raise Over
+
+    async def _count_the_texts(self):
+        """The end tells of the texts of this run that still stand, as behind a `done`. Whether one does in the window in front."""
+        look = self._watch.look()
+        found = await asyncio.to_thread(self._desk.typist.texts.still_there, look)
+        self._run.values = told(found)
+        return any(value.window == look.holder for value, _ in found)
 
     async def _all_in_sight(self, step, look, scene, place):
         """The look a question can rest on: no window of ours covers a part of the window it is about."""

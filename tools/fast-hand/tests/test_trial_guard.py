@@ -281,6 +281,14 @@ class Stop(RealRun):
         self.invoke("stop", expected=1)
         self.invoke("down")
 
+    def test_F8_a_run_that_froze_in_the_middle_of_a_line_of_its_log(self):
+        run = self.real([LONG], no_guard="off")
+        since = self.frozen(run)
+        with self.log().open("ab") as log:
+            log.write(b'{"t": 1798167391.7610335, "m":')
+        self.invoke("stop")
+        self.ended(run, since, 8)
+
     def test_F8_a_frozen_dry_run(self):
         from harness import picture
         picture().save(self.home / "p.png")

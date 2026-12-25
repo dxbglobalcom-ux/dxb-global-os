@@ -153,6 +153,12 @@ class Questions:
         self._text = await asyncio.to_thread(self._desk.text_that_leaves, self._look, self._in_a_terminal)
         return self._text
 
+    async def left_undone(self, question, stands):
+        """Why the run ends when nobody can be asked this, as `target.left_undone` calls it."""
+        step, seen = self._looked_at[0], self._seen
+        saving = await asyncio.to_thread(self._desk.saving) if "return" in step.keys else None
+        return target.left_undone(step, question.kind, focused=seen.focused, dialog=seen.dialog, saving=saving, stands=stands)
+
     def deletes_unseen(self, question):
         """The deletion is for ever, and nobody can tell of what."""
         step, _, held = self._looked_at

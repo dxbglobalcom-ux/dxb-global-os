@@ -77,6 +77,18 @@ class Values:
         with ThreadPoolExecutor(SIDE_BY_SIDE) as side_by_side:
             return list(zip(self.all, side_by_side.map(lambda value: self._stands(value, look), self.all)))
 
+    def still_there(self, look):
+        """As `read_back`, without a text of which nothing is left."""
+        return [(value, how) for value, how in self.read_back(look) if not self._is_gone(value, look)]
+
+    def _is_gone(self, value, look):
+        now = value.field and self._keyboard.text_of(value.field)
+        if now is not None:
+            return not now.strip()
+        left, top, right, bottom = value.box
+        # Its right half alone: in an emptied field the mark blinks at the left end.
+        return value.in_sight and value.window == look.holder and ink.is_flat(look.picture, ((left + right) // 2, top, right, bottom))
+
     def _stands(self, value, look):
         now = value.field and self._keyboard.text_of(value.field)
         if now is not None:
@@ -129,6 +141,12 @@ class Values:
             return self._read(picture, _wider(box, around, picture.size))
         except Unread:
             return None
+
+
+def told(found):
+    """What the `end` of a run says of its texts. `found`: as `read_back` gives them."""
+    unseen = [value.text for value, how in found if how != "whole"]
+    return {"typed": len(found), "seen": len(found) - len(unseen), "unseen": unseen}
 
 
 def _wider(box, around, size):

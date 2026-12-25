@@ -140,6 +140,26 @@ His word (ledger `fast-hand-used-by-him-directly-like-skydive-2026-12-24`): the 
 - **Not planned:** the face measurement's web-view probe crashed and Ubuntu's crash window opened on his real desktop; the lead ended that one process by its number and removed the two crash files the probes had left.
 - **The limits that remain, as they stand in `DIRECT.md` §8**, the first three: a button whose words say nothing ("Devam") is clicked unasked; who gets a message the tool cannot read out, it shows the window; it sees that each typed value stands on the screen, not that it stands in the right field. And: in a web page, a chat and a code editor it asks at every Return.
 
+## The direct piece built, audited once and fixed (night of 24 to 25 Dec; lead: session 78d3fee5 after aeba0af1)
+
+| Step | Who | Result |
+|---|---|---|
+| The tool's side from `DIRECT.md` [A] | Opus 5.6, xhigh, a session of its own | `master-direct-build-a-return.md`; cut off at 23:35 when the old lead session closed, resumed, nothing lost |
+| The box's face from the drawing he chose | Opus 5.6, high | `master-box-face-return.md` |
+| The box's workings and the joint with the face | Opus 5.6, xhigh, a session of its own | `master-box-workings-return.md` |
+| The ear | Opus 5.6, high | `master-box-hearing-return.md` |
+| The build committed | the lead | `61faafc37`, 710 tests by the lead's own run; three files split under the size hook by plain moves |
+| One blind audit | GPT-6.2 Sol, high | `audits/auditor-direct.md`: 9 that block (one of them: the whole way never measured), 9 to fix, 1 older |
+| Box and real tool together, hidden desktop, real brain | Opus 5.6, medium (a reader) | `helper-together-return.md`: form, send question, stop key right; Files and the editor in windows of normal size failed; too many questions |
+| The fixes, tool's side and box's side | Opus 5.6, xhigh, two fresh sessions | `master-direct-fixes-a-return.md`, `master-direct-fixes-b-return.md`; red runs `fixes-direct-a-red.log`, `fixes-direct-b-red.log` |
+| The fixes committed | the lead | `c23ba4163`, 838 tests by the lead's own run (`~/.local/share/dxb/fast-hand-3/audit-direct/blind/unittest-fixes-lead.log`) |
+
+- **His order kept:** no test-author stage, one auditor, the findings fixed, no trial by the lead on his screen. The lead read the returns, `consent.py`, `hearing.py`, `ear.py` and pictures of the box; it did not read the two large diffs line by line.
+- **The lead's rulings on the audit:** his sentence stays on the run's command line and in its log (the audit's A8, last part: 6.1 and `CONTRACT.md`); payment and sign-in stay asked, his own yes being his gate; a deletion that is forever with an unread selection is not done; a press on the box's own door by another program of his account counts as his key. C1 (a "saved" line proves the file, not who wrote it) is older and stays here.
+- **Left as limits after the fixes** (`DIRECT.md` §8 as changed): inside a web page a click into an unlabelled box is still asked, so a message asks twice; a page that moves the keyboard in the last tenth of a second before a blank or Return is not noticed; backspace and ctrl with a, x, y, z in an unproven field are refused once, then asked; a system window that comes by itself while he holds the speak button keeps the microphone open until the mouse is over the box again, 60 s at most.
+- **Not planned:** at 02:27 the machine ran out of memory (30 GB, swap full) while both fix masters ran the whole suite at once, one run at 9 GB; Claude Code ended the lead's background commands and both masters with them; the lead ended the two runs by their numbers and resumed both masters. The face's master filled memory three times (22:41) and the machine ended helpers of other sessions. On his real screen, by our probes: a crash window may have opened (22:18), and a small question "x açılsın mı?" may have stood twice for some seconds (about 01:50); neither could do anything. The reader touched one tab of the holding's research browser (reloaded by the lead) and sent one made-up sentence to an outside speech service.
+- **On his word, not set:** starting the box's windows at login (the first press after a login takes 2 to 3 s without it; about 500 MB all day); his Chrome started so that the tool can read fields and buttons inside pages (would shrink the questions in web pages).
+
 ## Waiting on him
 
 - Two short answers asked on 24 Dec: whether "Web 5.6" in his design rule means Opus 5.6; whether the core's sentence that nothing moves for decoration is reworded to fit that rule (the lead's proposal: motion is rich and never shows a state that is not true).

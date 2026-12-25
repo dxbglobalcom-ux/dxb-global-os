@@ -7,7 +7,7 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from harness import NoDesktop
 with NoDesktop():
-    from runlog import RunLog, summary
+    from runlog import RunLog, events, summary
 from harness import Run, Sandbox, K, TOKEN, CLICK, BATCH, records
 
 
@@ -65,6 +65,15 @@ class Summary(Sandbox):
         self.assertEqual((line["ev"], line["text"]), ("say", "İstanbul"))
         self.assertTrue(before <= line["t"] <= time.time())
         self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o600)
+
+    def test_half_a_line_at_the_end_is_not_there_yet(self):
+        """Another process reads the log while the run writes it, or after the run was killed in the middle of a line."""
+        path, first = self.home / "half.jsonl", {"ev": "request", "text": "bir"}
+        line = json.dumps({"ev": "say", "text": "yarın"}, ensure_ascii=False).encode()
+        for half in (line[:line.index(b"yar")], line[:line.index("ı".encode()) + 1], line):
+            with self.subTest(half=half):
+                path.write_bytes(json.dumps(first).encode() + b"\n" + half)
+                self.assertEqual(events(path), [first])
 
 
 class LogRuns(Run):

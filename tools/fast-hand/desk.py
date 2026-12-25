@@ -158,14 +158,14 @@ class Desk:
         if _is_one_of(PASTES, step, held) or {"s"} < set(keys) and {"ctrl", "rightctrl"} & set(keys):
             return "its own rule"
         return target.does(replace(step, keys=keys), look.program, self.keyboard.field(), dialog, look.title, self.seat,
-                           saving=self._saving() if "return" in keys else None)
+                           saving=self.saving() if "return" in keys else None)
 
     def _is_in_a_field(self):
         """The desktop tells of a text field, or the keyboard is in a text of the run's own."""
         field = self.keyboard.field()
         return field.role == "text" if field else self.typist.is_in_a_text_of_ours()
 
-    def _saving(self):
+    def saving(self):
         """As `target.does` wants it. The window has to show the folder still, not only the name: he, or a click, may have changed it."""
         window = self._front and self._front.file_window()
         if not window or window.typing == "place":      # its address box only goes to a folder

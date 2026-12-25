@@ -288,6 +288,9 @@ Keys are named as on the keyboard: Enter, Boşluk, Ctrl+Enter. Pictures lie in `
 | `asked` | {message} *(the brain's own words, mostly in the language of his sentence)* | no |
 | `left` | Yazdım, göndermedim: metnin tamamını size gösteremiyorum. Göndermek size kaldı. *(`typed` 0: Göndermedim: … )* | no |
 | `left`, `selection` *(after the audit)* | Silmedim: neyin seçili olduğunu okuyamadım. Silmek size kaldı. | no |
+| `left`, `command` *(after the audit)* | Komutu çalıştırmadım: tamamını size gösteremiyorum. Çalıştırmak size kaldı. | no |
+| `left`, `save` *(after the audit)* | Kaydetmedim: nereye kaydedeceğimi doğrulayamadım. Kaydetmek size kaldı. | no |
+| `left`, `key` *(after the audit)* | Son tuşa basmadım: ne yapacağını göremiyorum. Basmak size kaldı. | no |
 | `no`: `no` · `silence` · `front` | Yapmadım. · Cevap gelmedi, yapmadım. · Öndeki pencere geri gelmedi; onayınızı kullanmadım. | no |
 | `stopped` · `yielded`: `window`, `hands` | Durdum. · Başka bir pencereye geçtiniz, bıraktım. · Fareyi ve klavyeyi siz kullanıyordunuz, bıraktım. | yes |
 | `error`: `busy` | Şu an başka bir iş yapılıyor. | no |
@@ -345,7 +348,7 @@ One JSON object per line, each flushed. Everything else goes to standard error a
 | `say` | `text` | the brain speaks; [B] shows nothing: what matters comes again in `end` |
 | `end` | `outcome`, `code`, `exit_code`, `message`, `seconds`, `carried` (lines done), `cut` (lines begun and not finished), `typed`, `seen` (numbers of values), `unseen` (texts), `saved` (paths), `model`, `effort`, and today's times | **exactly once, the last line, also when the run never began** |
 
-`message` is for a person only with `asked`, `done`, `model` and `not_saved`. `code`: `null` with `done`, `asked`, `left` (but `selection`, a deletion that was not done *(after the audit)*), `stopped`; `no`, `silence`, `front`; `window`, `hands`; and with `error` `arguments`, `busy`, `model`, `signed_out`, `brain`, `no_picture`, `restless`, `not_saved`, `accessibility`, `desktop`, `hand`, `silence`, `client`; `frozen` with `frozen`.
+`message` is for a person only with `asked`, `done`, `model` and `not_saved`. `code`: `null` with `done`, `asked`, `left` (but *(after the audit)* `selection`, a deletion that was not done; `command`, a command that was not run; `save`, a save whose folder or name could not be confirmed; `key`, a key nobody can place while no text of the run stands there; and with every `left` `typed` counts the run's texts that still stand), `stopped`; `no`, `silence`, `front`; `window`, `hands`; and with `error` `arguments`, `busy`, `model`, `signed_out`, `brain`, `no_picture`, `restless`, `not_saved`, `accessibility`, `desktop`, `hand`, `silence`, `client`; `frozen` with `frozen`.
 
 A session's run prints `question`, `say` and `end` as today, with `about`, `code`, `cut`, `typed`, `seen`, `unseen`, `model`, `effort` added; `begin`, `answer` and `clear` stand in its log alone.
 

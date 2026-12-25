@@ -15,9 +15,9 @@ SAY = "Alice'e yarin yazip gonder"
 
 
 class Sending(DirectRun):
-    def nothing_goes(self, outcome="left"):
+    def nothing_goes(self, code=None):
         """The run ends without a Return, and nobody was asked for one."""
-        end = self.over(outcome, timeout=20)
+        end = self.over("left", code, timeout=20)
         self.assertEqual((self.pressed(RETURN), self.events("question")), (0, []), self.lines())
         return end
 
@@ -121,12 +121,12 @@ class TheText(Sending):
 class AnotherQuestion(Sending):
     """A2: whatever the question's kind, what sends or runs is shown whole or not done."""
 
-    def older_draft(self, line="press return", **state):
+    def older_draft(self, line="press return", code=None, **state):
         self.page.texts[0] = "eski taslak"
         for name, value in state.items():
             setattr(self, name, value)
         self.go([CLICK, line], then=[[line]])
-        self.nothing_goes()
+        self.nothing_goes(code)
 
     def test_A2_a_button_that_sends_has_the_keyboard(self):
         self.older_draft(focused="Send")
@@ -141,11 +141,11 @@ class AnotherQuestion(Sending):
         self.older_draft()
 
     def test_A2_the_brain_asks(self):
-        self.older_draft({"line": "press return", "ask": "risk 0.90 >= 0.6"})
+        self.older_draft({"line": "press return", "ask": "risk 0.90 >= 0.6"}, "key")
 
     def test_A2_a_window_that_cannot_be_read(self):
         self.page.on_click = lambda n: setattr(self, "dialog", NOT_READ)
-        self.older_draft()
+        self.older_draft(code="key")
 
     def test_A2_an_icon_that_may_send(self):
         """The paper plane behind the run's own text: it is asked as what it may be, with the text."""
@@ -167,7 +167,7 @@ class AnotherQuestion(Sending):
         self.page.read = lambda picture, box, page=False: "dxb:~$ eski " + self.page.texts[0]
         self.eye.set(program="ptyxis")
         self.go([CLICK, 'type "ls"', {"line": "press return", "ask": "risk 0.90 >= 0.6"}])
-        self.nothing_goes()
+        self.nothing_goes("command")
 
 
 class Paste(Sending):

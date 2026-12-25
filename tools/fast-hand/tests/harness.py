@@ -54,7 +54,13 @@ def decode(raw):
 
 
 def records(path):
-    return [json.loads(row) for row in path.read_text(encoding="utf-8").splitlines()]
+    """Whole lines only. While a line is written over the end of a page (4096 bytes) of the file, its first half can already be read."""
+    deadline = time.monotonic() + 5
+    while (raw := path.read_bytes()) and not raw.endswith(b"\n"):
+        if time.monotonic() >= deadline:
+            raise AssertionError(f"half a line, and the rest never came: {raw[raw.rfind(b'\n') + 1:]!r}")
+        time.sleep(0.005)
+    return [json.loads(row) for row in raw.splitlines()]
 
 
 class NoDesktop:
