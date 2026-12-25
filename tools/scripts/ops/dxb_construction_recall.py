@@ -202,7 +202,7 @@ def _snapshot(root, revision):
                 extra.update(memory._read(root, blobs, names, most=memory.RECORD_MOST))
             except GIT_ERRORS as error:
                 warnings.append(_git_warning(error) + " Search incomplete in " + label)
-    sources, owners = Passages(), Passages()
+    sources, owners = Passages(markdown=True), Passages()
     detail_lines = {}
     for path in selected:
         text = texts.get(path) or extra.get(path, "")

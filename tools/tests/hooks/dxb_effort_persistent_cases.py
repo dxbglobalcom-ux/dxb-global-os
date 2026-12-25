@@ -49,12 +49,65 @@ class PersistentCases:
         sent = [json.loads(c.args[0]) for c in self.ws.send.call_args_list]
         return [m["params"]["effort"] for m in sent if m["method"] == "turn/settings/update"]
 
-    def test_context_is_local_and_resets(self):
-        def ask(text, expected, **kwargs):
-            self.replies()
-            self.prompt(text, **kwargs)
-            self.assertEqual(self.updates(), [expected], text)
+    def assert_effort(self, text, expected, **kwargs):
+        self.replies()
+        self.prompt(text, **kwargs)
+        self.assertEqual(self.updates(), [expected], text)
 
+    def test_short_follow_ups_keep_the_active_task_level(self):
+        for follow_up in ("What next?", "Go ahead with that, thanks.", "It still doesn't work.",
+                          "You dropped to medium again."):
+            with self.subTest(follow_up=follow_up):
+                self.assert_effort("Review the code.", "high")
+                self.assert_effort(follow_up, "high")
+
+    def test_explicit_high_task_allows_follow_up_in_this_thread(self):
+        self.assert_effort("Use high effort to review the code.", "high")
+        other = "99999999-1234-1234-1234-123456789abc"
+        with patch.dict(self.thread, id=other):
+            self.assert_effort("What next?", "medium", session_id=other)
+        self.assert_effort("What next?", "high")
+
+    def test_short_follow_ups_do_not_reopen_a_closed_topic(self):
+        for reset, level in (("Thanks.", "low"), ("What's the price of this product?", "medium"),
+                             ("Use medium effort.", "medium")):
+            with self.subTest(reset=reset):
+                self.assert_effort("Review the code.", "high")
+                self.assert_effort(reset, level)
+                self.assert_effort("What next?", "medium")
+
+    def test_go_ahead_after_a_decision_is_distinct_from_a_signoff(self):
+        self.assert_effort("OK", "low")
+        self.assert_effort("Evaluate the deployment options.", "high")
+        for reply in ("OK", "Please proceed.", "Is that a problem?", "Still unresolved.",
+                      "Yes, please.", "Sure.", "Why?", "It's still broken."):
+            self.assert_effort(reply, "high")
+        self.assert_effort("OK thanks", "low")
+        self.assert_effort("What next?", "medium")
+        self.assert_effort("High", "high")
+        self.assert_effort("What next?", "medium")
+
+    def test_effort_correction_recovers_even_after_topic_was_lost(self):
+        self.assert_effort("Review the code.", "high")
+        self.assert_effort("Read this.", "medium")
+        self.assert_effort("You dropped to medium again.", "high")
+        self.assert_effort("What next?", "high")
+        self.assert_effort("The reply was medium. Would the work run at high?", "high")
+        self.assert_effort("Why is this still on medium?", "high")
+        self.assert_effort("What is high?", "medium")
+        self.assert_effort("Use medium effort.", "medium")
+        self.assert_effort("What next?", "medium")
+        self.thread["reasoningEffort"] = "persistent"
+        self.replies()
+        self.prompt("You dropped to medium again.")
+        self.assertEqual(self.updates(), [])
+
+    def test_level_alone_does_not_seed_a_topic_in_cover_lane(self):
+        self.assert_effort("High", "high", jobs={"job": dict(phase="active", lane="fable-limit")})
+        self.assert_effort("What next?", "medium")
+
+    def test_context_is_local_and_resets(self):
+        ask = self.assert_effort
         ask("Bu iş bize para kazandırır mı?", "high")
         ask("WARM_PING (1/5)", "low")
         ask("Peki Amerika’da?", "high")

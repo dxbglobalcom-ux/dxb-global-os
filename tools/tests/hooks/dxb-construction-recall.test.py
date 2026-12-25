@@ -232,6 +232,42 @@ class ConstructionRecall(unittest.TestCase):
                 self.assertTrue(part["warnings"])
                 self.assertTrue(any(p.startswith(path + ":") for p in part["sources"]), part)
 
+    def test_exact_heading_survives_frequent_terms_without_guessing_from_them(self):
+        notes = [f"Batch {i}: verify payment status and customer details before routing refunds."
+                 for i in range(40)]
+        text = "# Settlement checks\n\n## 4.1 [1o] Customer payment routing\n\n## Payment routing\n\n" + "\n\n".join(notes)
+        write(self.root, RULE, text)
+        git(self.root, "commit", "-qm", "Record settlement checks", "--", RULE)
+        self.lines[RULE] = text.splitlines()
+        self.reason = "unavailable: offline"
+        for query, expected in (("customer payment routing", [RULE + ":3"]),
+                                ("payment routing", [RULE + ":5"]),
+                                ("routing payment customer", []), ("payment", [])):
+            with self.subTest(query=query):
+                self.assertEqual(self.ask(question=query)["question"]["sources"], expected)
+        text += "\n\n## Payment routing\n" + "\n## Customer payment routing\n" * 4
+        write(self.root, RULE, text)
+        git(self.root, "commit", "-qm", "Repeat template headings", "--", RULE)
+        self.lines[RULE] = text.splitlines()
+        for query in ("payment routing", "customer payment routing"):
+            self.assertEqual(self.ask(question=query)["question"]["sources"], [])
+
+    def test_distinctive_terms_can_span_one_section_but_not_two(self):
+        question = "What happens to empirical observations and techniques when the operator changes?"
+        notes = "\n\n".join(f"Batch {i}: check the inventory." for i in range(60))
+        for boundary, expected in (("### Separate", []), ("\n" * 81, []), ("#### Detail", [RULE + ":1"])):
+            text = ("### Operator transition\n\nObservations are kept here.\n\n" + boundary
+                    + "\n\nChoose suitable techniques.\n\n## Logs\n\n" + notes)
+            write(self.root, RULE, text)
+            git(self.root, "commit", "-qm", "Organize guidance", "--", RULE)
+            self.lines[RULE] = text.splitlines()
+            self.assertEqual(self.ask(question=question)["question"]["sources"], expected)
+        self.assertNotIn(RULE + ":1", self.ask(question=question + " briefly explain")["question"]["sources"])
+        write(self.root, CODE, "empirical observations and techniques")
+        git(self.root, "commit", "-qm", "Add direct evidence", "--", CODE)
+        self.lines[CODE] = ["empirical observations and techniques"]
+        self.assertEqual(self.ask(question=question)["question"]["sources"], [CODE + ":1", RULE + ":1"])
+
     def test_only_committed_content_and_addresses(self):
         write(self.root, CODE, "export const label = 'orchid stairway climbing';")
         write(self.root, "board/rows/B99.md", "# B99 orchid stairway climbing\n")

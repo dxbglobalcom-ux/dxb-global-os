@@ -44,25 +44,43 @@ def _passages(path, text):
     paragraph = []
     for number, line in enumerate(text.split("\n"), 1):
         if paragraph and (not line.strip() or line.startswith("#") or len(paragraph) >= 10):
-            yield start, " ".join(paragraph)
+            yield start, "\n".join(paragraph)
             paragraph.clear()
         if line.strip():
             if not paragraph:
                 start = number
             paragraph.append(line)
     if paragraph:
-        yield start, " ".join(paragraph)
+        yield start, "\n".join(paragraph)
 
 
 class Passages:
     """An in-process inverted index of the selected committed text only."""
 
-    def __init__(self):
+    def __init__(self, *, markdown=False):
+        self.markdown = markdown
         self.items = []
         self.postings = defaultdict(list)
+        self.headings = defaultdict(list)
+        self._current_section = None
+        self.sections = {}
 
     def add(self, pointer, text):
         words = _words(text)
+        path, _, line = pointer.rpartition(":")
+        if self.markdown and path.endswith(".md") and line.isdecimal():
+            if re.match(r"^#{1,3}\s", text):
+                self._current_section = (path, int(line), pointer)
+            if re.match(r"^#{1,6}\s", text):
+                raw = text.partition("\n")[0]
+                title = re.sub(r"^#+\s+(?:\d+(?:\.\d+)*\.?\s+)?(?:\[[^\]]+\]\s+)?", "", raw)
+                if len(set(_words(title))) >= 2:
+                    for key in {_normalize(title).strip(), _normalize(raw).strip()}:
+                        self.headings[key].append(pointer)
+            if words and self._current_section:
+                file, start, heading = self._current_section
+                if file == path and 0 <= int(line) - start < 80:
+                    self.sections[len(self.items)] = heading
         if not words:
             return
         for word in set(words):
@@ -71,20 +89,31 @@ class Passages:
 
     def rank(self, sentences):
         scores = Counter()
+        hints = Counter()
         for sentence in sentences:
             words = _words(sentence)
+            exact = self.headings.get(_normalize(sentence).strip(), ())
+            # A common template title does not identify a particular record.
+            if len(exact) <= (1 if len(set(words)) < 3 else 3):
+                for pointer in exact:
+                    scores[pointer] = max(scores[pointer], 100)
             pairs = memory._pairs(words)
             weights = Counter()
             count = Counter()
             terms = set(words)
+            section_hits = defaultdict(set)
+            rarity = {}
             for word in sorted(terms):
                 postings = self.postings.get(word)
                 if not postings:
                     continue
                 weight = math.log((len(self.items) + 1) / len(postings))
+                rarity[word] = weight / math.log(len(self.items) + 1)
                 for i in postings:
                     weights[i] += weight
                     count[i] += 1
+                    if i in self.sections:
+                        section_hits[self.sections[i]].add(word)
             for i, n in count.items():
                 # Two incidental words in a large collection are common. Require
                 # a phrase or wider agreement, plus evidence that is distinctive
@@ -101,4 +130,13 @@ class Passages:
                     continue
                 score = (weights[i] + 4 * adjacent) / (1 + len(passage) / 200)
                 scores[pointer] = max(score, scores[pointer])
+            # A long question can name concepts explained in separate paragraphs.
+            for pointer, hits in section_hits.items():
+                if (len(hits) >= 3 and len(hits) * 2 >= len(terms)
+                        and sum(rarity[w] >= .7 for w in hits) >= 2):
+                    hints[pointer] = max(hints[pointer], sum(rarity[w] for w in sorted(hits)))
+        # Preserve direct results across all variants and rank section hints below them.
+        floor = min(scores.values(), default=1)
+        for pointer, weight in hints.items():
+            scores.setdefault(pointer, min(floor, 1) * weight / (1 + weight))
         return scores

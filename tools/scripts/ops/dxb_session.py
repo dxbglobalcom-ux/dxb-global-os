@@ -17,7 +17,7 @@ from dxb_continuity import Conflict, Registry, ROOT, identity
 from dxb_context_usage import thread_usage
 from dxb_project_memory import project_references
 from dxb_decisions import follow_up
-from dxb_effort import apply_turn, continuation, selection
+from dxb_effort import _plain, apply_turn, continuation, selection
 from dxb_recall import suggestions
 from dxb_roster import model_id
 from dxb_standby import fable_prompt, wake_standby
@@ -245,6 +245,49 @@ def _references(registry, owner, prompt):
     return "\n".join(filter(None, (primary, notes, history)))
 
 
+def _task_reply(prompt):
+    """Recognize assent to proceed or an unresolved issue, not a greeting or sign-off."""
+    if len(prompt) > 200:
+        return False
+    text = re.sub(r"[^a-z0-9]+", " ", _plain(prompt)).strip()
+    # Clarifying the difference between the reply and the work is still on topic.
+    if re.search(r"\b(?:medium|low)(?:da)?\b", text):
+        if (re.search(r"\b(?:why|neden|niye)\b", text)
+                and re.search(r"\b(?:still|always|again|hep|surekli|yine|hala)\b", text)):
+            return True
+        if (re.search(r"\b(?:reply|answer|response|cvp|cevap\w*|yanit\w*)\b", text)
+                and re.search(r"\b(?:work|task|job|is|isi|gorev\w*)\b", text)
+                and re.search(r"\bx?high(?:da)?\b", text)):
+            return True
+    # Strip conversational padding only around a complete action, never a new task.
+    assent = {"ok", "okay", "yes", "sure", "tamam", "evet", "peki", "aynen", "olur", "tmm"}
+    thanks = {"thanks", "thank", "tesekkurler"}
+    padding = assent | thanks | {"great", "please", "now", "harikasin", "guzel", "hadi",
+                                 "ozaman", "lutfen", "simdi", "then", "you"}
+    words = re.sub(r"\bo zaman\b", "ozaman", text).split()
+    if padding.issuperset(words):
+        return not assent.isdisjoint(words) and thanks.isdisjoint(words)
+    while words and words[0] in padding:
+        words.pop(0)
+    while words and words[-1] in padding:
+        words.pop()
+    if re.fullmatch(r"(?:go ahead|proceed|do it|continue|try again|run it again)(?: with (?:that|it))?|"
+                    r"(?:is|gorev) sende|devam et|basla|(?:tekrar )?dene|"
+                    r"(?:(?:deminki|ayni|denemeyi|testi|isi|tekrar) ){0,3}yap"
+                    r"(?: (?:deminki|ayni|denemeyi|testi|isi)){0,3}",
+                    " ".join(words)):
+        return True
+    return bool(re.fullmatch(r"(?:(?:bu|lakin|ama|hala|maalesef|malesef|yine|olm\w*|iste+) )*"
+                             r"(?:cozulmedi|olmadi|olmuyor|calismiyor)(?: (?:yine|hala|maalesef|malesef|iste+))*", text))
+
+
+def _explicit_task(prompt):
+    """A one-turn level override alone cannot start a substantive topic."""
+    task = re.sub(r"\b(?:high|xhigh|max|yuksek|maksimum)\b", " ", _plain(prompt))
+    level, explicit = selection(task)
+    return not explicit and level in ("high", "xhigh", "max")
+
+
 def _conversation_level(sid, prompt, leading):
     """Carry a reasoning floor for a short follow-up. Store no prompt or decision."""
     level, explicit = selection(prompt, leading=leading)
@@ -253,10 +296,11 @@ def _conversation_level(sid, prompt, leading):
     # identity() has checked the session UUID. An empty marker lasts only in the user runtime.
     marker = RUNTIME / f"{sid}.effort-topic"
     try:
-        if not explicit and level == "medium" and continuation(prompt):
+        if not explicit and ((level == "medium" and continuation(prompt))
+                             or (level in ("low", "medium") and _task_reply(prompt))):
             if marker.exists() and 0 <= time.time() - marker.stat().st_mtime < 1800:
                 level = "high"
-        if not explicit and level in ("high", "xhigh", "max"):
+        if level in ("high", "xhigh", "max") and (not explicit or _explicit_task(prompt)):
             RUNTIME.mkdir(mode=0o700, exist_ok=True)
             marker.touch(mode=0o600)
         else:

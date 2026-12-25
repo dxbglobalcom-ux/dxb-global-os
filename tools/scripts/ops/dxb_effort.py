@@ -101,6 +101,13 @@ def _plain(prompt):
 def continuation(prompt: str) -> bool:
     """Only short references whose meaning depends on the preceding subject."""
     text = re.sub(r"[^a-z0-9]+", " ", _plain(prompt)).strip()
+    if len(text) > 160:
+        return False
+    if re.fullmatch(r"(?:(?:peki|simdi|o zaman|yani|so|and) )*"
+                    r"(?:neden|niye|why|ne yap(?:acagiz|acaz|alim)|what (?:s |is )?next|what do we do now|"
+                    r"sorunlu mu|(?:is|was) (?:it|that|this) a problem|"
+                    r"(?:(?:it|that|this)(?: s| is)? )?still (?:doesn t work|unresolved|broken|not working))", text):
+        return True
     return bool(re.fullmatch(
         r"(?:(?:peki|ya) (?:[a-z]+ ){0,2}[a-z]*(?:da|de|ta|te)|"
         r"(?:peki ya|peki|ya) [a-z]+|[a-z]+ (?:da|de|ta|te)(?: da| de)?|"
@@ -258,6 +265,12 @@ def selection(prompt: str, *, leading: bool = False) -> tuple[str, bool]:
             continuing |= any(_affirmative(m) for m in _CONTINUE.finditer(phrase))
     if requested:
         return requested, True
+    # A downgrade can itself have erased the topic marker. This is feedback,
+    # not an explicit selection of the lower level being reported.
+    if re.fullmatch(r"(?:bak )?yine (?:low|medium)(?:da)?|"
+                    r"(?:you (?:dropped|switched) to )?(?:low|medium) again",
+                    re.sub(r"[^a-z0-9]+", " ", plain).strip()):
+        return "high", False
     if takeover:
         return "xhigh", False
     if exceptional and not re.search(r"\b(?:max|maks|maksimum)\b", plain):
