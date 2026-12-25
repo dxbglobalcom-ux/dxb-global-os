@@ -120,8 +120,20 @@ class H(BaseHTTPRequestHandler):
                 else: d.pop(body["id"], None)
                 save(SAID, d)
             tell({"said": d}); return self.reply(d)
+        if self.path in ("/delete", "/undelete"): return self.bin(str(body.get("id") or ""), self.path == "/undelete")
         if self.path == "/play": return self.reply({"windows": tell({"play": body.get("id")}, newest=True)})
         self.reply({}, code=404)
+
+    def bin(self, rel, back):  # to the computer's own trash and back; what he said about it stays, so a return is complete
+        p = os.path.normpath(f"{ROOT}/{rel}")
+        if not p.startswith(ROOT + "/") or os.path.splitext(p)[1].lower() not in TYPES: return self.reply({}, code=404)
+        if back:
+            r = subprocess.run(["gio", "trash", "--list"], capture_output=True, text=True)
+            u = [x.split("\t", 1)[0] for x in r.stdout.splitlines() if x.split("\t", 1)[-1] == p]
+            ok = bool(u) and not os.path.exists(p) and subprocess.run(["gio", "trash", "--restore", u[-1]]).returncode == 0
+        else: ok = os.path.isfile(p) and subprocess.run(["gio", "trash", p]).returncode == 0
+        if not ok: return self.reply({"error": "nothing done"}, code=400)
+        tell({"library": 1}); self.reply({"ok": True})
 
     def note(self, b):
         now, text = time.strftime("%Y-%m-%d %H:%M"), str(b.get("text") or "").strip()

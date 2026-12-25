@@ -81,6 +81,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .col.said .row{flex-wrap:wrap}.col.said .go{flex:1 1 0}.sub.v{font-size:16px;color:var(--ink);padding-top:18px}
 #pop{position:fixed;inset:auto;margin:0;width:340px;padding:16px 18px;color:var(--ink);background:linear-gradient(160deg,#fff,#eef4ff)}
 #pop b{display:block;margin-bottom:8px}#pop p{color:var(--soft);margin-bottom:6px}#pop div{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}#pop .chip{padding:7px 12px}
+.d{width:34px;height:34px;font-size:17px;flex:none;border-radius:50%;opacity:.45}.d:hover,.d:focus-visible{background:#ffe1e6;opacity:1;transform:scale(1.12)}#say.un{color:var(--ink);display:flex;gap:16px;align-items:center}#say.un:empty{display:none}#say button{color:#fff;background:linear-gradient(160deg,#4d8dff,#2456d6);border-radius:14px;padding:7px 15px;font-weight:700}
 .m{min-width:34px;height:34px;font-size:17px;flex:none;border-radius:17px;opacity:.38;white-space:nowrap;padding:0 3px}.m:hover{background:#fff;opacity:1}.m.has{opacity:1;font-weight:700;font-size:14px}.m.wait{background:#ffe3a3;box-shadow:inset 0 1px 0 #fff}
 #note{position:fixed;inset:auto 24px 24px auto;margin:0;width:min(460px,94vw);max-height:82vh;color:var(--ink);background:linear-gradient(160deg,#fff,#eaf2ff);padding:18px 20px;box-shadow:0 34px 70px -18px #1b3a7a99,inset 0 1.5px 0 #fff}
 #note:popover-open{display:flex;flex-direction:column;gap:11px;animation:in .3s cubic-bezier(.2,.9,.3,1.1)}
@@ -158,7 +159,7 @@ function fill(c){const n=c.dataset.n,l=c.querySelector('.list'),top=l.scrollTop,
     g.append(ic,el('span','',i.name),el('time','',mm(Math.round(i.sec))));g.onclick=()=>cur===i.id&&curCol===n?toggle():play(i.id,n);
     h.setAttribute('aria-pressed',hearts.includes(i.id));h.setAttribute('aria-label',i.name+' için kalp');h.onclick=()=>heart(i.id);const b=el('button','b'+(me?'':' none'),me?V[me.v][0]:'💬');b.setAttribute('aria-label',i.name+' için ne dedim');b.title=me?me.q.map(q=>q.t).join('\n')||V[me.v][2]:'Ne düşündüğünüzü işaretleyin';b.onclick=()=>pop(i,b);
     const m=el('button','m'+(of(i.id).length?' has':'')+(waits(i.id)?' wait':''),'📝'+(of(i.id).length||''));m.title='Not ya da soru yaz';m.setAttribute('aria-label',i.name+' için not ya da soru');m.onclick=()=>write(i);
-    r.append(g,b,m,h);if(n===NOTES){const q=el('div','q');for(const x of of(i.id))q.append(card(x));r.append(q)}if(n===SAID&&me.q.length)r.append(quotes(me));l.append(r)}
+    const d=el('button','d','🗑️');d.title='Sil (çöp kutusuna gider)';d.setAttribute('aria-label',i.name+' kaydını sil');d.onclick=()=>toss(i);r.append(g,b,m,d,h);if(n===NOTES){const q=el('div','q');for(const x of of(i.id))q.append(card(x));r.append(q)}if(n===SAID&&me.q.length)r.append(quotes(me));l.append(r)}
   l.scrollTop=top;return c}
 function quotes(me){const d=el('div','q');for(const q of me.q){const p=el('p','','“'+q.t+'” ');p.append(el('small','',q.w));d.append(p)}return d}
 function pop(i,at){const p=$('#pop'),me=said[i.id],d=el('div');p.replaceChildren(el('b','',i.name));for(const q of me?.q||[])p.append(el('p','','“'+q.t+'” — '+q.w));
@@ -222,6 +223,10 @@ async function play(id,col){const i=byId[id];if(!i)return;if(cur&&cur!==id)last=
 function toggle(){if(!cur){const n=open[0],f=n&&items(n)[0];return f&&play(f.id,n)}if(au.paused){line.postMessage('stop');listen();au.play()}else au.pause()}
 function step(d){const l=items(curCol||open[0]),k=l.findIndex(i=>i.id===cur),t=l[k<0?0:k+d];if(t)play(t.id,curCol||open[0]);return!!t}
 function swap(){if(last)play(last.id,last.col)}
+let undo;async function toss(i){if(cur===i.id){au.pause();au.removeAttribute('src');cur=null;$('#now').textContent='Bir sese tıklayın';$('#from').textContent='';paint()}if(last?.id===i.id)last=null;
+  const r=await fetch('/delete',{method:'POST',body:JSON.stringify({id:i.id})}).catch(()=>0),s=$('#say');clearTimeout(undo);if(!r?.ok){s.className='';s.textContent='Silinemedi: '+i.name;return}
+  await load();const b=el('button','','Geri al');s.className='un';s.replaceChildren(el('span','','🗑️ Silindi: '+i.name),b);const off=()=>{s.className='';s.textContent=''};undo=setTimeout(off,12000);
+  b.onclick=async()=>{clearTimeout(undo);const q=await fetch('/undelete',{method:'POST',body:JSON.stringify({id:i.id})}).catch(()=>0);off();if(!q?.ok)s.textContent='Geri alınamadı. Çöp kutusunda duruyor.';await load()}}
 async function heart(id){const on=!hearts.includes(id);const r=await fetch('/heart',{method:'POST',body:JSON.stringify({id,on})});if(r.ok)gotHearts(await r.json());else $('#say').textContent='Kalp kaydedilemedi.'}
 function gotHearts(h){hearts=h;document.querySelectorAll('.row').forEach(r=>r.querySelector('.h').setAttribute('aria-pressed',h.includes(r.dataset.id)));
   const c=[...document.querySelectorAll('.col')].find(c=>c.dataset.n===HEART);if(c)fill(c);mark()}
@@ -246,7 +251,7 @@ onkeydown=e=>{if(e.key==='Escape'&&on)return $('#shut').click();if(e.target.clos
 onkeyup=e=>{if(e.key===' '&&e.target.tagName==='BUTTON'&&!e.target.closest('#note'))e.preventDefault()};onresize=()=>paint();
 line.onmessage=()=>au.pause();
 const show=id=>{const i=byId[id];if(!i)return;if(!open.includes(i.folder)){open=[...open,i.folder];draw()}play(id,i.folder)};
-new EventSource('/events').onmessage=async e=>{const m=JSON.parse(e.data);if(m.hearts)gotHearts(m.hearts);if(m.said)gotSaid(m.said);if(m.notes)gotNotes(m.notes);if(m.play){if(!byId[m.play])await load();show(m.play)}};
+new EventSource('/events').onmessage=async e=>{const m=JSON.parse(e.data);if(m.hearts)gotHearts(m.hearts);if(m.said)gotSaid(m.said);if(m.notes)gotNotes(m.notes);if(m.library)await load();if(m.play){if(!byId[m.play])await load();show(m.play)}};
 onfocus=load;
 au.preservesPitch=true;speed(1);
 load().then(()=>{const p=new URLSearchParams(location.search).get('play');if(p)show(p)}).catch(()=>$('#say').textContent='Ses listesi okunamadı.');
