@@ -1,0 +1,6 @@
+[Unit]
+Description=DxB Ses Çalar (local voice library page)
+[Service]
+ExecStart=/usr/bin/python3 -I /home/dxb/tools/ses-calar/server.py
+Environment=PATH=/home/dxb/.local/bin:/usr/bin:/bin
+Restart=on-failure

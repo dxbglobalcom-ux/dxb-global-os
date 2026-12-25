@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=DxB Ses Çalar
+Comment=Ses kütüphanesi: klasörler yan yana
+Exec=/home/dxb/tools/ses-calar/open.sh %f
+Icon=/home/dxb/.local/share/icons/hicolor/512x512/apps/dxb-ses-calar.png
+Terminal=false
+Categories=AudioVideo;Player;Audio;
+MimeType=audio/mpeg;audio/x-wav;audio/wav;audio/vnd.wave;audio/flac;audio/ogg;audio/mp4;
+StartupWMClass=chrome-ses-calar.localhost__-Default
