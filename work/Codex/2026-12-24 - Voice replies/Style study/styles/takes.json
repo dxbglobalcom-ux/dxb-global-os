@@ -1,0 +1,114 @@
+{
+  "second-04": {
+    "takes": [
+      "deep",
+      "deep",
+      "deep",
+      "deep",
+      "deep",
+      "deep",
+      "deep",
+      "deep"
+    ],
+    "scale": 1.061549509589683,
+    "preset": 4
+  },
+  "style-01": {
+    "takes": [
+      "base",
+      "firm",
+      "firm",
+      "base",
+      "base",
+      "base",
+      "firm",
+      "base"
+    ],
+    "scale": 1,
+    "preset": 1
+  },
+  "style-02": {
+    "takes": [
+      "bright",
+      "bright",
+      "bright",
+      "firm",
+      "base",
+      "bright",
+      "bright",
+      "bright"
+    ],
+    "scale": 1,
+    "preset": 2
+  },
+  "style-03": {
+    "takes": [
+      "story",
+      "story",
+      "story",
+      "base",
+      "firm",
+      "story",
+      "base",
+      "story"
+    ],
+    "scale": 1,
+    "preset": 3
+  },
+  "style-04": {
+    "takes": [
+      "firm",
+      "firm",
+      "firm",
+      "firm",
+      "firm",
+      "firm",
+      "firm",
+      "firm"
+    ],
+    "scale": 1,
+    "preset": 4
+  },
+  "style-05": {
+    "takes": [
+      "firm",
+      "bright",
+      "bright",
+      "bright",
+      "firm",
+      "bright",
+      "bright",
+      "firm"
+    ],
+    "scale": 1,
+    "preset": 5
+  },
+  "style-06": {
+    "takes": [
+      "firm",
+      "base",
+      "firm",
+      "firm",
+      "base",
+      "firm",
+      "base",
+      "firm"
+    ],
+    "scale": 1.0049728545929344,
+    "preset": 6
+  },
+  "style-07": {
+    "takes": [
+      "story",
+      "base",
+      "base",
+      "bright",
+      "story",
+      "base",
+      "base",
+      "story"
+    ],
+    "scale": 1,
+    "preset": 7
+  }
+}

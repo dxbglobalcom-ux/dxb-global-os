@@ -1,0 +1,55 @@
+{
+ "id": "dxb-global-corporate-tr-male-v1",
+ "subject": "DxB Global Technology Holding: engineering, studios, automation, and its holding OS with AI employees (in development, future tense kept)",
+ "target_duration_s": [15.0, 20.0],
+ "body": {
+  "language": "tr-TR",
+  "render": "ONE generation of the full text. Never render or splice sentence by sentence.",
+  "transcript": "Şirketlere özel yazılım ve otomasyon geliştiriyoruz. Web sitenizi tasarlıyor, reklam filminizi hazırlıyoruz. Şimdi hepsini, tek bir işletim sisteminde topluyoruz. Yapay zekâ çalışanlarınız, ekibinizle birlikte çalışacak. Yön sizde.",
+  "syllables": 83,
+  "phrases": [
+   {"text": "Şirketlere özel yazılım ve otomasyon geliştiriyoruz.", "focus": "özel", "direction": "Plain statement, already mid-conversation. No announcer launch.", "pause_after_s": 0.35},
+   {"text": "Web sitenizi tasarlıyor, reklam filminizi hazırlıyoruz.", "focus": "reklam filminizi", "direction": "One thought; first half stays open, second half lands. Not a list.", "pause_after_s": 0.45},
+   {"text": "Şimdi hepsini, tek bir işletim sisteminde topluyoruz.", "focus": "tek", "direction": "The turn of the ad. Slightly slower on 'tek bir', no added volume.", "pause_after_s": 0.35},
+   {"text": "Yapay zekâ çalışanlarınız, ekibinizle birlikte çalışacak.", "focus": "birlikte", "direction": "Matter-of-fact, no wonder in the voice. Long â in zekâ.", "pause_after_s": 0.4},
+   {"text": "Yön sizde.", "focus": "sizde", "direction": "Quiet, direct, falling. Do not slow down for effect.", "pause_after_s": 0.5}
+  ]
+ },
+ "tag": {
+  "language": "en-US",
+  "render": "Separate generation, SAME stock voice, language set to English.",
+  "transcript": "D X B Global.",
+  "ipa": "ˌdiː ˌɛks ˈbiː ˈɡloʊbəl",
+  "ssml": "<speak xml:lang=\"en-US\"><say-as interpret-as=\"characters\">DXB</say-as> Global.</speak>",
+  "forbidden": ["Di eks bi", "De iks be", "dixbi", "any Turkish respelling"],
+  "direction": "One phrase, even letters, stress on B and GLO, falling close. Same level and distance as the body.",
+  "expected_s": [0.9, 1.7]
+ },
+ "voice_direction": "Adult Turkish man, native Istanbul Turkish, low relaxed chest voice, close microphone. Speaks to one business owner across a table. Assured, unhurried, dry. Small pitch movement, clear falling sentence ends, short natural breaths. Not a trailer, not a news bulletin, not cheerful.",
+ "voice_settings_intent": "Speed 1.0 first. Mid stability, low style exaggeration. Correct pace by regenerating at 0.95-1.05, never by time-stretching or pitch-shifting.",
+ "casting": {
+  "pool": "4 authorized stock male voices labelled native Turkish; reject multilingual voices with an English accent in Turkish",
+  "takes_per_voice": 3,
+  "rule": "Cast by category (low, calm, Turkish corporate). Do not match or imitate the speaker in selected.wav."
+ },
+ "assembly": {"body_to_tag_gap_s": 0.5, "loudness_lufs": -16, "true_peak_dbtp": -1.5, "music": "none in the audition"},
+ "acoustic_gate": {
+  "applies_to": "raw body take, before assembly",
+  "basis": "HEURISTIC: 1 liked and 2 rejected files. A FAIL means regenerate or listen closely; a PASS does not mean natural.",
+  "limits": {
+   "f0_median_hz": [80, 125],
+   "f0_range_p5_p95_st": [5.5, 12.5],
+   "longest_pause_s": [0.2, 0.8],
+   "longest_breath_group_s": [1.0, 4.2],
+   "pause_share": [0.05, 0.18],
+   "nuclei_per_s_talk": [4.0, 5.2],
+   "digital_zero_share": [0, 0.03],
+   "clipped_samples": [0, 0]
+  }
+ },
+ "human_gate": [
+  "Transcribe the final file with ASR: body must match word for word; the tag must read as D X B / DXB, not DXP.",
+  "A native Turkish listener, blind, marks every word that sounds foreign or machine-made. Any mark on the body rejects the take.",
+  "Loudness-match the best 2 takes, listen beside selected.wav, and send the CEO only one that holds up."
+ ]
+}

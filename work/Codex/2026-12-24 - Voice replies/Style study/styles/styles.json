@@ -1,0 +1,314 @@
+[
+  {
+    "id": 1,
+    "label": "Sakin güven",
+    "reference": "Ekrem T. · Goodyear",
+    "direction": "Ease into a private thought, let the two examples flow, lower the voice on the turn and leave room for the name.",
+    "rate": [
+      0.99,
+      1.04,
+      1.02,
+      0.92,
+      1.0,
+      1.03,
+      1,
+      0.95,
+      1
+    ],
+    "pause": [
+      0.4,
+      0.16,
+      0.42,
+      0.46,
+      0.36,
+      0.15,
+      0.46,
+      0.72
+    ],
+    "gain": [
+      0,
+      -0.8,
+      -1,
+      -1.7,
+      0.6,
+      0,
+      -1,
+      -0.8,
+      1
+    ],
+    "tone": -1
+  },
+  {
+    "id": 2,
+    "label": "Akıcı tanıtım",
+    "reference": "Doğa Y. · Renault Captur",
+    "direction": "Conversational start, two bright moving clauses, keep momentum through the turn and land the result cleanly.",
+    "rate": [
+      1.04,
+      1.08,
+      1.07,
+      1.04,
+      1.01,
+      1.05,
+      1.02,
+      0.94,
+      1.03
+    ],
+    "pause": [
+      0.22,
+      0.12,
+      0.27,
+      0.12,
+      0.21,
+      0.11,
+      0.29,
+      0.45
+    ],
+    "gain": [
+      0.2,
+      0.7,
+      1.1,
+      0.4,
+      0.7,
+      -0.3,
+      1,
+      0.7,
+      0.5
+    ],
+    "tone": 0.8
+  },
+  {
+    "id": 3,
+    "label": "İçten hikâye",
+    "reference": "Doğu A. · Vodafone",
+    "direction": "Talk to one person. Light first beat, a half-smile in the middle, soften and lean in for the final line.",
+    "rate": [
+      1.02,
+      1.08,
+      1,
+      0.97,
+      1.04,
+      0.97,
+      1.02,
+      0.98,
+      0.98
+    ],
+    "pause": [
+      0.31,
+      0.17,
+      0.55,
+      0.21,
+      0.35,
+      0.17,
+      0.42,
+      0.48
+    ],
+    "gain": [
+      -0.2,
+      0.2,
+      -0.4,
+      1,
+      -0.5,
+      0.4,
+      0.3,
+      -1.3,
+      0
+    ],
+    "tone": 0
+  },
+  {
+    "id": 4,
+    "label": "Kararlı ve tok",
+    "reference": "Cahit Ş. · Tümosan",
+    "direction": "Low-key confidence. Balanced paired stresses, quick clean resets, no sales shout. Punch the words for one system and control.",
+    "rate": [
+      0.97,
+      0.96,
+      0.96,
+      0.96,
+      0.96,
+      0.97,
+      0.99,
+      0.94,
+      0.96
+    ],
+    "pause": [
+      0.31,
+      0.29,
+      0.31,
+      0.29,
+      0.31,
+      0.27,
+      0.33,
+      0.41
+    ],
+    "gain": [
+      0.7,
+      1,
+      1,
+      -0.4,
+      1.6,
+      0,
+      0.4,
+      1.7,
+      0.6
+    ],
+    "tone": -1
+  },
+  {
+    "id": 5,
+    "label": "Kurumsal ivme",
+    "reference": "Cihan Ü. · ODE",
+    "direction": "Move forward in one sustained arc. Crescendo from capabilities into the future. Pull back before the brand.",
+    "rate": [
+      1.01,
+      1.04,
+      1.06,
+      1.07,
+      1.05,
+      1.1,
+      1.03,
+      0.96,
+      1
+    ],
+    "pause": [
+      0.2,
+      0.12,
+      0.18,
+      0.1,
+      0.25,
+      0.1,
+      0.3,
+      0.49
+    ],
+    "gain": [
+      -0.6,
+      0,
+      0.4,
+      0.8,
+      1,
+      1.2,
+      1.8,
+      0.1,
+      0.8
+    ],
+    "tone": 0.5
+  },
+  {
+    "id": 6,
+    "label": "Dramatik ağırlık",
+    "reference": "Ercan D. · Dogmental",
+    "direction": "Give each idea its own landing, build weight in short steps and deliver a final decisive signature.",
+    "rate": [
+      1,
+      0.98,
+      0.98,
+      0.92,
+      1,
+      0.99,
+      1,
+      0.9,
+      0.98
+    ],
+    "pause": [
+      0.42,
+      0.37,
+      0.45,
+      0.43,
+      0.42,
+      0.37,
+      0.5,
+      0.61
+    ],
+    "gain": [
+      0.5,
+      0.8,
+      1.6,
+      -1.2,
+      1.4,
+      0,
+      0.6,
+      2,
+      1
+    ],
+    "tone": -1.6
+  },
+  {
+    "id": 7,
+    "label": "İkili vurgu",
+    "reference": "Birol B. · Mobil Naklet",
+    "direction": "Narrate in short pairs. Accentuate the two studio actions as if counting them, then pick up the story.",
+    "rate": [
+      1.05,
+      0.95,
+      0.95,
+      1.07,
+      1.05,
+      0.96,
+      0.97,
+      1.01,
+      1
+    ],
+    "pause": [
+      0.52,
+      0.35,
+      0.53,
+      0.18,
+      0.48,
+      0.31,
+      0.46,
+      0.56
+    ],
+    "gain": [
+      -0.6,
+      1.3,
+      1.4,
+      0.2,
+      0.3,
+      0.8,
+      0.9,
+      0.4,
+      0.6
+    ],
+    "tone": 0
+  },
+  {
+    "id": 8,
+    "label": "Merak ve davet",
+    "reference": "Alper T. A. · Encoreist",
+    "direction": "Open intimate and airy. Suspend the thought after the turn, then invite the listener in with a quiet ending.",
+    "rate": [
+      1.03,
+      1.08,
+      1.06,
+      0.96,
+      1.04,
+      1.04,
+      1.04,
+      0.91,
+      1
+    ],
+    "pause": [
+      0.29,
+      0.13,
+      0.69,
+      0.69,
+      0.4,
+      0.14,
+      0.67,
+      0.67
+    ],
+    "gain": [
+      -0.8,
+      -0.4,
+      0.1,
+      -0.9,
+      0.8,
+      0.2,
+      -0.7,
+      -1.6,
+      0.2
+    ],
+    "tone": -0.3
+  }
+]

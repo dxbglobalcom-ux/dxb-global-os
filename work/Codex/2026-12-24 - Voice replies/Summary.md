@@ -50,3 +50,21 @@ Private originals in round4/brand60, including the original Sound score and pair
 ## Rejection and handover
 
 The CEO rejected the 60-second spot. The human quality he heard in the phone trial is missing and the performance falls far short of Alper's demo. The benchmark is natural human speech in the style of a professional premium corporate advertisement, with a voice cast specifically for advertising. Neither previous ad is a fallback. He asked for a fresh Astra session in the same VS Code workspace. No new rendering during handover.
+
+## 25 December · Short private comparisons
+
+The CEO liked the corporate story, rejected Murat's artificial delivery and asked for free alternatives, 15–20 seconds each. The two professional references are preferences, not proof of naturalness. No sign-up, payment, publication or artist training. The Ses Bankasi trial was not used. Narakeet's Mahir and Kemal spelled part of DxB out, and Murat's finished minute was refused. In the raw Murat track, ffmpeg silencedetect at -48 dB for 0.32 s found eight internal pauses of 1.12–1.44 s. This does not isolate a cause.
+
+Private evidence under round4/reference-review. REA inspect-artifact returned unsupported_target for both MP3s. Local Whisper via check-command provided exploratory timings for 1, 6 and Murat and nine audition windows. These are not quality scores. The earlier numbered local MP3s are the holding's own v1–v6 auditions. The [professional reference](https://www.sesbankasi.com/sanatci/birol-b) files are separate, for private evaluation under [the provider's terms](https://www.sesbankasi.com/kullanim-kosullari). The Desktop listening folder holds seven Birol and four Alper demos in six categories, four extracts, and two original DxB trials. All 17 passed ffmpeg -xerror decode. No public usage rights established.
+
+short.py reordered existing Fish Drama 3 reads v6 (A) and v1 (B), paired with a cut from the preceding Sound score. No speed change or artist voice input. Both heard end to end. soxi -D returned 15.000000 twice, ebur128 measured -19.3 and -19.0 LUFS, -1.4 dBTP each. Neither is an artist replica. Naturalness remains unresolved. This is a private audition collection, not an operational licensed voice library.
+
+The CEO rejected both 15-second cuts. The brand name lacked English pronunciation and the delivery still sounded artificial. Both original requests (brand60/v1.json and v6.json) spelled the brand phonetically inside a Turkish read. The edit in reference-review/short.py moved those takes to the end without changing their performance. Neither tested a native English brand read. The later trials below used separate English tags.
+
+## 25 December · Session close, voice-b12-1224
+
+The CEO liked the six professional male ad examples. He distinguished voice identity from delivery and wants **eight** delivery styles usable with our own voices. The references in order are Ekrem (Goodyear), Doğa (Captur), Doğu (Vodafone), Cahit (Tümosan), Cihan (ODE), Ercan (Dogmental), Birol (Mobil Naklet) and Alper (Encoreist). The extra four demos were other performances by the last two artists. The earlier twelve-item experiment is out of scope. The phone work is separate. The subject is the whole technology holding, its studios, automation and the operating system in development. No chair story. Private trials only, no payment, no artist cloning, no automatic sequential playback.
+
+The [checkpoint](Style%20study/README.md) contains the production settings and evidence. Opus 5.6 high independently measured the reference and the rejected takes and directed a 27-word treatment. Astra rendered and reviewed four original male reads locally with Fish Drama 3. The CEO described the first short read as nasal. The later four-way comparison used a separate numbering system. Its fourth, softer DxB voice was his tentative preference. That is not artist 4. The user asked for a commit before closing. No final selection or naturalness verdict.
+
+The style study is partial. Styles 1–7 exist as internal mixes. Only style 4 has been offered with two voices. Different cadence settings alone have not established eight convincingly distinct performances. Style 8, testing transfer across voices and the remaining listening checks are outstanding. Rendering stopped during a follow-up read. No active service required on exit.
