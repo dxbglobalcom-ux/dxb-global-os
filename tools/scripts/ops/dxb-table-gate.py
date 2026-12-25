@@ -1,23 +1,17 @@
 #!/usr/bin/env python3
-"""The stage-table rule: a stage table that does not say who works at which level goes back to its writer.
+"""The stage-table rule: a table of a job's stages goes back to its writer, to be sent as a "Kısa Haber".
 
-The CEO's rule of 2026-12-17 (~/.claude/CLAUDE.md, "Every table of a job's stages names the level"):
-    | Aşama | Kim | Seviye | Ne yapıyor | Durum |
-Kim names the model. Seviye is low, medium, high, xhigh, max or persistent. The rule was written and still
-slipped the same day. Only the reply that ends a turn is read. This file holds the rule; the Stop decision — one
-per stop, shared with the address rule, at most two returns per turn, an exhausted limit kept until the turn
-ends — is dxb-reply-gate.py's, and running this file alone applies only this rule through it. Any error lets the
-reply through.
+The CEO's rule of 2026-12-25 (~/.claude/CLAUDE.md, "News of a job is short"), in place of the table he had
+ordered on 2026-12-17: the result first, then who works at which level and what it does, then what is next.
+Only the reply that ends a turn is read. This file holds the rule; the Stop decision — one per stop, shared with
+the address rule, at most two returns per turn, an exhausted limit kept until the turn ends — is
+dxb-reply-gate.py's, and running this file alone applies only this rule through it. Any error lets the reply
+through.
 Test: tools/tests/hooks/dxb-table-gate.test.py in the holding's repository.
 """
 import importlib.util
 import os
 import re
-
-FORM = "| Aşama | Kim | Seviye | Ne yapıyor | Durum |"
-MODEL = re.compile(r"\b(fable|opus|sonnet|haiku|astra|sol|gpt|gemini|codex)\b", re.I)
-LEVEL = re.compile(r"\b(low|medium|high|xhigh|max|persistent)\b", re.I)
-HIM = re.compile(r"\b(siz|sizin|muhittin|ceo)\b", re.I)
 
 
 def cells(line):
@@ -39,42 +33,18 @@ def tables(text):
 
 
 def faults(text):
-    found = []
-    for head, rows in tables(text):
-        if not head or not head[0].startswith("Aşama"):
-            continue
-        col = {}
-        for name, start in (("Kim", "Kim"), ("Seviye", "Seviye"), ("Ne yapıyor", "Ne yap"), ("Durum", "Durum")):
-            at = [i for i, h in enumerate(head) if h.startswith(start)]
-            if at:
-                col[name] = at[0]
-            else:
-                found.append(f'the column "{name}" is missing')
-        if "Kim" not in col or "Seviye" not in col:
-            continue
-        for row in rows:
-            if len(row) <= max(col["Kim"], col["Seviye"]):
-                found.append(f'row "{row[0]}" is cut short')
-                continue
-            who, level = row[col["Kim"]], row[col["Seviye"]]
-            if MODEL.search(who):
-                if not LEVEL.search(level):
-                    found.append(f'row "{row[0]}" names no level')
-            elif not HIM.search(who):
-                found.append(f'row "{row[0]}" does not name the model')
-    return found
+    return ["it holds a table of the job's stages" for head, _ in tables(text) if head and head[0].startswith("Aşama")][:1]
 
 
 def what_is_wrong(found):
-    return "the stage table is not in the CEO's form (his rule, 2026-12-17): " + "; ".join(found[:6])
+    return "the news of the job is not in the CEO's short form (his rule, 2026-12-25): " + "; ".join(found)
 
 
 def how_to_send(form_only):
-    """The table's rewrite; form_only=False when the whole reply goes again for another rule too."""
-    head = (f"the table whole, as {FORM} — Kim the model by name, Seviye low, medium, high, xhigh, max or persistent "
-            "for each model in the row. Take the levels from what really ran; do not guess.")
-    return head + (" Send only the corrected table under one short line to him, without repeating the rest of the "
-                   "report." if form_only else "")
+    """The rewrite; form_only=False when the whole reply goes again for another rule too."""
+    form = ('the news as a "Kısa Haber", without the table: the result in a line or two; then "Şu an", who works (the '
+            "model by name, its level in brackets) and what it does, in at most three short points; then what is next.")
+    return form + (" Take the levels from what really ran; do not guess." if form_only else "")
 
 
 def main():

@@ -16,12 +16,12 @@ HOOK = os.path.expanduser("~/.claude/hooks/dxb-reply-gate.py")
 if "--source" in sys.argv:
     sys.argv.remove("--source")
     HOOK = str(Path(__file__).resolve().parents[2] / "scripts/ops/dxb-reply-gate.py")
-FORM = "| Aşama | Kim | Seviye | Ne yapıyor | Durum |"
-GOOD_TABLE = FORM + "\n|---|---|---|---|---|\n| Kod | Opus | high | Yazıyor | Sürüyor |\n"
-BAD_TABLE = FORM + "\n|---|---|---|---|---|\n| Kod | Ben | — | Yazıyor | Sürüyor |\n"
+FORM = "Kısa Haber"
+SHORT = "**Şu an** Opus 5.6 (high) kodu yazıyor. Sırada denetim var.\n"
+BAD_TABLE = "| Aşama | Kim | Seviye | Ne yapıyor | Durum |\n|---|---|---|---|---|\n| Kod | Opus | high | Yazıyor | Sürüyor |\n"
 BOTH_WRONG = "Kod yazıldı.\n\n" + BAD_TABLE
 ADDRESSED_BAD_TABLE = "Muhittin Bey, kod yazıldı.\n\n" + BAD_TABLE
-BARE_GOOD_TABLE = "Düzeltilmiş tablo:\n\n" + GOOD_TABLE
+BARE_SHORT = "Kod yazılıyor.\n\n" + SHORT
 
 
 def typed(text):
@@ -93,22 +93,21 @@ class ReplyGate(unittest.TestCase):
         first = s.stop(BOTH_WRONG)
         self.assertIn("Muhittin Bey", first)
         self.assertIn(FORM, first)
-        self.assertIn("does not name the model", first)
-        self.assertNotIn("Send only the corrected table", first)  # the whole reply goes again, addressed
+        self.assertIn("The same answer otherwise", first)  # the whole reply goes again, addressed
         self.assertIsNotNone(s.stop(BOTH_WRONG))
         self.assertIsNone(s.stop(BOTH_WRONG))
 
-    def test_a6_a_table_correction_without_the_address_goes_back(self):
-        """SOL A6: addressed with a bad table, then a corrected table without the address: through/through before."""
+    def test_a6_a_correction_without_the_address_goes_back(self):
+        """SOL A6: addressed with a bad table, then a correction without the address: through/through before."""
         s = Session(self, typed("durum?"))
         table_only = s.stop(ADDRESSED_BAD_TABLE)
-        self.assertIn("Send only the corrected table", table_only)
+        self.assertIn("without the table", table_only)
         self.assertIn('opens with "Muhittin Bey,"', table_only)
-        address_only = s.stop(BARE_GOOD_TABLE)
+        address_only = s.stop(BARE_SHORT)
         self.assertIsNotNone(address_only)
         self.assertIn('opening with "Muhittin Bey,"', address_only)
-        self.assertIsNone(s.stop(BARE_GOOD_TABLE), "the two rules share the turn's two returns")
-        self.assertIsNone(s.stop("Muhittin Bey,\n\n" + GOOD_TABLE))
+        self.assertIsNone(s.stop(BARE_SHORT), "the two rules share the turn's two returns")
+        self.assertIsNone(s.stop("Muhittin Bey,\n\n" + SHORT))
 
     def test_c_a_spent_limit_stays_spent_until_the_turn_ends(self):
         """SOL C: the table gate gave block, block, through, block, block, through within one turn."""
@@ -127,13 +126,13 @@ class ReplyGate(unittest.TestCase):
     def test_the_table_rule_in_a_turn_not_his_asks_for_no_address(self):
         s = Session(self, notification())
         reason = s.stop(BAD_TABLE)
-        self.assertIn("Send only the corrected table", reason)
+        self.assertIn("without the table", reason)
         self.assertNotIn("Muhittin Bey", reason)
         self.assertIsNone(Session(self, notification()).stop("Bitti."))
 
     def test_right_replies_pass(self):
         s = Session(self, typed("durum?"))
-        self.assertIsNone(s.stop("Muhittin Bey,\n\n" + GOOD_TABLE))
+        self.assertIsNone(s.stop("Muhittin Bey,\n\n" + SHORT))
         self.assertIsNone(s.stop("Muhittin Bey, bitti."))
 
     def test_a_counter_that_cannot_be_written_lets_the_reply_through(self):

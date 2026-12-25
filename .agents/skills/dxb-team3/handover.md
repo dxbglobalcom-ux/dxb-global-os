@@ -50,8 +50,8 @@ terminal without `resume`. Use `resume UUID` only to reconnect to the same conte
    `~/.local/bin/dxb-astra-handoff receipt SOURCE_UUID --sha256 HASH --checked`. The sender
    verifies `~/.local/bin/dxb-astra-handoff status` against that exact recipient and its reply.
    Check the assigned lead effort on the exact new thread, including after any reconnect.
-   For a Persistent lead verify the initial prompt kept that choice and the first stage
-   table uses it in Seviye for work actually done at that level. Check the routed turn as well
+   For a Persistent lead verify the initial prompt kept that choice and the first news
+   of the job names it for work actually done at that level. Check the routed turn as well
    as the saved selection. If they disagree, retain ownership and correct the same recipient
    before offering work.
    A receipt records review only. For a transfer of work, use the ready, offer and accept

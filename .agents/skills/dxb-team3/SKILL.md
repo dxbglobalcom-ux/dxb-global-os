@@ -89,17 +89,11 @@ actual need in place of the example, then `read ID` for the chosen method and it
 method supplies guidance, never authority or an extra owner. The master may find a better approach.
 <!-- CEO-OK: holding-use-of-both-skill-collections-2026-12-18 -->
 
-**The stage table, in every session** <!-- CEO-OK: stage-table-shown-first-in-every-piece-2026-12-16 --> <!-- CEO-OK: stage-table-in-every-session-who-does-what-2026-12-17 -->:
-Report the work he commissioned. For the holding, show only the stages of the system being built.
-Session settings, handover mechanics and routine updates do not count as stages. Answer questions directly.
-The first job report, a successor's report and a change of stage open with the current position.
-Give the piece number where applicable, its plain Turkish name and what it does for the holding.
-Before details, give the full table in Turkish with a separate level column <!-- CEO-OK: stage-table-names-model-and-level-every-session-2026-12-17 -->:
-`| Aşama | Kim | Seviye | Ne yapıyor | Durum |`. Kim names the model. Seviye gives the actual level of each
-model in order (low, medium, high, xhigh, max or Persistent). Durum gives the result, current work or next step.
-Cover the whole job. Separate tests, build, independent review, fixes and verification where relevant.
-Mark **Şu an** and **Sırada**. Include versions when known. Distinguish assignments from measured work.
-Put future work with no assigned model or level below the table. Never guess a level.
+**News of the job, in every session: "Kısa Haber"** <!-- CEO-OK: work-news-in-the-short-form-no-stage-table-2026-12-25 -->:
+first the result in a line or two, the piece by its plain Turkish name; then **Şu an**, who works (the model by name, its
+level in brackets) and what it does, in at most three short points; then what comes next and whether anything is asked of him.
+No table of stages, no long explanation. Say what was measured, never guess a level. Report the work he commissioned;
+session settings, handover mechanics and routine updates are not news. Answer questions directly.
 
 **What reaches him as a question:** starting a job, its plan (once), money out, a contract, an identity
 step, a halal doubt his plain list does not settle, a discovery that would change the scope he approved, the architecture or
@@ -223,7 +217,7 @@ Before the commit and before you tell him: read `close.md` — the commit, the r
   what it inherits — against the holding's written purpose (the core, already loaded), the approved plan's part for
   the piece, and his original messages including corrections at the source lines the predecessor identified.
   Check the shared instructions against the source with `tools/scripts/governance/sync-codex-mirror.sh --check`.
-  Follow §1 for the opening. In up to five lines beside the full table, say what was inherited and where it
+  Follow §1 for the opening. In up to five lines beside the news of the job, say what was inherited and where it
   looks weak. Continue within the assigned ownership. A note's "next" is the predecessor's reading, not an order.
 - **The handover** is done by the engineer, never the CEO
   <!-- CEO-OK: handover-at-50-without-asking-2026-10-01 -->, at the break: the note's form, the steps that open the

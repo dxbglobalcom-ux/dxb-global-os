@@ -4818,14 +4818,14 @@
     "date": "2026-12-16",
     "what": "In the work on a piece, the report opens with where the work stands: the stages, who does each and at which level, which one we are in, what is next — given first, without his asking.",
     "verbatim": "İşte bu şekilde istiyorum ben. Bu kural olsun. Yani böyle bana hani parçayla ilgili kim ne yapacak, hangi aşamadayız lütfen bu şekilde en başta verilsin. Hani bileyim. Ben bu şekilde de öğreniyorum.",
-    "conditions": "Said after the stage table of piece 22 (stage, who, state). In the same message he accepted the lead's recommendation that the contract's correction is thought at xhigh and the rest of the piece is run at high.",
+    "conditions": "Said after the stage table of piece 22 (stage, who, state). In the same message he accepted the lead's recommendation that the contract's correction is thought at xhigh and the rest of the piece is run at high. Replaced on his word by `work-news-in-the-short-form-no-stage-table-2026-12-25`.",
     "where": ".claude/skills/dxb-team3/SKILL.md §1"
   },
   "stage-table-in-every-session-who-does-what-2026-12-17": {
     "date": "2026-12-17",
     "what": "The stage table stands in every session's report on a job, and says not only the stage and its state but who does what in it.",
     "verbatim": "Bunu her session'da yazmalı. Hangi aşama kim hangi aşamayı yapıyor, ne durumda? Bu tablo her zaman olmalı. Sadece aşama ve durum değil. Kim neyi yapıyor o da. Ve bu her session'da olmalı.",
-    "conditions": "Said when the session that took over piece 24 gave its first report without the table: the rule stood in close.md, which is read only before a commit. It now stands in the door itself, SKILL.md §1.",
+    "conditions": "Said when the session that took over piece 24 gave its first report without the table: the rule stood in close.md, which is read only before a commit. It now stands in the door itself, SKILL.md §1. Replaced on his word by `work-news-in-the-short-form-no-stage-table-2026-12-25`.",
     "where": ".claude/skills/dxb-team3/SKILL.md §1, §7"
   },
   "halal-screen-reads-the-sentence-not-the-word-2026-12-17": {
@@ -4846,7 +4846,7 @@
     "date": "2026-12-17",
     "what": "A rule for every session: the stage table has a column of its own for the level at which each one works (medium, high, xhigh, max), beside who does what and its state; a table without it is not sent.",
     "verbatim": "Arkadaşım en yukarıdan beri tamam mı şeyi yazmamışsınız şu tablolara. Hangi seviyede kim ne yapıyor? Kim ne yapıyor, ne aşamada falan yazmışsınız ama hangi seviyelerde yazmamışsınız? High mı, max mi, x high mı? Ya bu bütün session'larda böyle olacak ya. Bu kaide ya. Bunu kural olarak yazın ya. Yeter artık.",
-    "conditions": "The door already said 'at which level' inside a sentence, and the session of piece 25 left it out of its tables four times. It is now a fixed form with its own column, in the door and in the global instructions every session loads.",
+    "conditions": "The door already said 'at which level' inside a sentence, and the session of piece 25 left it out of its tables four times. It is now a fixed form with its own column, in the door and in the global instructions every session loads. Replaced on his word by `work-news-in-the-short-form-no-stage-table-2026-12-25`.",
     "where": ".claude/skills/dxb-team3/SKILL.md §1; ~/.claude/CLAUDE.md 'Talking to the CEO'"
   },
   "repeated-rules-become-guards-offer-and-screen-walk-2026-12-17": {
@@ -5491,5 +5491,13 @@
     "conditions": "His response to both proposals. Preserve replaceable seats. This commissions planning and later staged construction. It does not settle twenty office assignments, open production or change the model room decision rights. The separate WhatsApp list review remains paused for later.",
     "session": "Codex thread 01a2a853-7973-7ef2-92e2-084d9712a610, dictated, 2026-12-25.",
     "where": ".claude/skills/dxb-surface/SKILL.md, Who draws; work/jobs/20261117-temel/PLAN.md §4.1"
+  },
+  "work-news-in-the-short-form-no-stage-table-2026-12-25": {
+    "date": "2026-12-25",
+    "what": "A rule for every session, in place of the table of stages: news of a job is short. The result first; then who works, at which level, and what it does; then what comes next. No large tables, no long explanations.",
+    "verbatim": "Bak ben bu tarz istiyordum. Sonra bir büyük kutular, büyük açıklamalar yaptılar. Ekranı doldurma falan. ... Tamam. ... kısa kim hangi seviyede ne yapıyor? ... Bir tablo açılıyor falan. Ben böyle istiyorum. Komple bunu bir kural, onu silip her şeyi komple bir kural haline getirebilir miyiz? Yani böyle büyük falan filan değil tabii, koca kural.",
+    "conditions": "Said of the fast hand's short report (the result, then Opus 5.6 (medium) and three points), in answer to the session's one-line question whether this form should replace the table in every session. The session named the form \"Kısa Haber\" at his request. It replaces the three stage-table entries of 2026-12-16 and 2026-12-17; the model and its level are still named.",
+    "session": "c614f595-952c-4d21-9d84-fe47d3c9ec91, dictated, 2026-12-25",
+    "where": "~/.claude/CLAUDE.md 'Talking to the CEO'; .claude/skills/dxb-team3/SKILL.md §1; ~/.codex/AGENTS.md; tools/scripts/ops/dxb-table-gate.py"
   }
 }

@@ -19,7 +19,7 @@ Holds §6 of the door (`SKILL.md`).
   how many findings, and for each one that blocked or was fixed, one plain sentence in his language saying what
   it was, what it would have meant for him, and what is being done; what stood is said in a line. A short summary,
   never a long account (his word the same evening).
-- **The stage table opens the report**: `SKILL.md` §1.
+- **The report is a "Kısa Haber"**: `SKILL.md` §1.
 - **His words** are written once, in `ceo/ceo-approvals.json`, and only where a record
   must rest on his order or approval (LAW B) — never copied into commits, doors or STATE.
 - **STATE** is written once, when the job is told and nothing is left in hand (a session's end cannot
