@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+exec blender -b --factory-startup --python-exit-code 1 --python floor.py -- "$@"
