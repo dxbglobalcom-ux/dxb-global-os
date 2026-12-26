@@ -27,6 +27,7 @@ not here. What is accepted is read from `ceo/ceo-approvals.json`, never from mem
 
 ## Where we left off
 
+2026-12-26 — [Social media team comparison](Codex/2026-12-26%20-%20Social%20media%20team%20comparison/Summary.md). The fictional shop demonstrates weekly production. DxB has separate film trials and a wider agency plan.
 2026-12-26 — B83 H7 [Clay account review](Codex/2026-12-26%20-%20Clay%20account%20review/Summary.md). Global client finding, including alternate buyers and public contact channels, is on the [H7 planning list](../board/rows/B83.md). Clay CLI connected. Live search with address reuse and Sonnet 5.6 made 5 held drafts in 23.4 s. Prior Clay lookup returned 9/13 across seven domains. No outreach.
 2026-12-26 — B43 [automated office comparison and playback checks](Codex/2026-12-25%20-%20Gece%20uc%20timing%20review/Summary.md). Desktop/DxB Global - Astra has the 35 s Turkish C2 and two English C2 voice trials on identical localized pictures. The CEO liked the English Breeze reading. Private evaluation only. The mock-up sources and delivery checksums are saved alongside the review. The intermittent display issue was not reproduced in decoding.
 2026-12-25, noon (session 4dbb54f2) — The graphics card dropped off the bus twice last night (04:10, 04:58) and once on 20 Nov, each time under film rendering; last reading 84 °C. A known fault of the RTX 50 family, not the December driver. The root service `dxb-gpu-cool` (early fan, 150 W, clock ceiling; `/home/dxb/tools/gpu-guard/`) was switched OFF on his word on 25 Dec evening, for now; the card is back at 180 W with its own fan. On again: `pkexec systemctl enable --now dxb-gpu-cool`. Trial: the scene that dropped the card and five more, 13 heavy minutes, 70 °C at most, no fault. Not yet proven over a whole night. Both 20-second films were refused by him. The Ubuntu crash window is switched off (user units `update-notifier-crash.path` and `.service` masked), tested.
@@ -125,6 +126,7 @@ Earlier days: `.planning/STATE-ARCHIVE.md` § "Moved out of STATE.md on 2026-11-
 
 ## Next
 
+B28 — the existing unpublished week remains at its board rank. No trial started by the comparison.
 B43 — the next trial is two realistic versions by Astra and Opus from the same C2 English 02 reference, to evaluate previs first. Parked for the night on the CEO’s instruction. The 42 s mock-up is separate.
 DxB brand film 2, "Gece üç" (B43), the 42 s mock-up: the session closed for the night, 26 Dec about 03:00. He has it in two forms, Desktop "DXB GLOBAL - Gece Üç": 03 (lit) and 04 (the quick draft, every scene a mannequin). He has given no verdict on the story yet; filming only after his yes. When it goes on: corrections are made in the quick draft (`previs/r.sh OUT SET A-B --step 2 --fast --tex`, `previs/cut.py OUT.mp4 --fast`, production `~/Videos/dxb-motion/dxb-gece-uc-20s`), and one scene is first tried with the mock-up given to H3 as reference video, never done here. Open points of the critic: `critic/two/answer.md` there.
 Office expertise — when construction resumes, use B85 §4.1 for the Web Studio book (piece 30) and paired trial (44). Check the rendered result and independent method choice. B87 recall is planned for stage 3. Office boundaries remain proposals.
@@ -208,7 +210,7 @@ real product photos — the setting must belong to the product.
 
 ## Waiting on his approval
 
-- B43 — wait for him to resume before filming. No automatic start. His praise concerned the Breeze voice.
+- B43 — filming remains paused until he resumes it. The social media comparison did not reopen production. His praise concerned the Breeze voice.
 - DxB brand film 2, "Gece üç" (B43): his word on the 42 s mock-up, yes or what is wrong; not pressed, he closed for the night. 25 Dec about 20:30 he refused the first mock-up's words (flat, primary-school Turkish), the brand spelled out letter by letter, the conveyor belt inside a holding and the oversized, flat-looking roof sign; he liked the voice and the music ("Ses tamam iyi"). He does not want to point out such details himself: a mock-up reaches him only after a critic on our side has been through it. Film 1 "İlk Adım" stays on the Desktop.
 - Sales factory (24 Dec). The CEO has his list to review. The pause in 0000j stands.
 - "DxB Ses Çalar" now holds the films (26 Dec, 03:36, open on his screen): a glass bar on the left opens and closes every film (Astra, Opus) and every voice list, films stand side by side, "Birlikte oynat" runs them together with one sound. His eye is awaited. Films are read from his Desktop folders; the folder list is `FILMS` in `tools/ses-calar/server.py`.
