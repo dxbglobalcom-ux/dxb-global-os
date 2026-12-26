@@ -21,6 +21,7 @@ from clipboard import Clipboard  # noqa: E402
 from eye import Look  # noqa: E402
 from hand import Hand  # noqa: E402
 from names import named_at  # noqa: E402
+from opener import Opener  # noqa: E402
 from ownwindows import OwnWindows  # noqa: E402
 from sign import Sign  # noqa: E402
 from windows import LOOKS_APART_S, Windows  # noqa: E402
@@ -41,6 +42,7 @@ class Desktop:
         self._windows = Windows(self._op.bus, OwnWindows(mark) if mark else None)
         self.eye = ScreenEye(self._op, self._windows, sign or Sign())
         self._clipboard = Clipboard(self._op)
+        self.opener = Opener()
         self.hand = Hand(self._op, self._clipboard, self.eye.screen, sign=sign)
 
     @property

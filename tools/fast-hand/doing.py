@@ -21,10 +21,9 @@ ALIKE = 12          # pixels: a row that is not selected any more has the size o
 @dataclass(frozen=True)
 class Doing:
     drawn: tuple = ()       # boxes whose contents are the step's work, as they stand now
-    lively: tuple = ()      # boxes that go on changing while the hand types: a list
 
     def and_also(self, other):
-        return Doing(self.drawn + other.drawn, self.lively + other.lively) if other else self
+        return Doing(self.drawn + other.drawn) if other else self
 
 
 class Trail:
@@ -67,7 +66,7 @@ def of_a_text(before, look, text):
     """`before`: the look the typing began on, `text`: the box of its ink so far."""
     left, _, right, _ = look.area
     row = left, text[1] - ROW, right, text[3] + ROW
-    return Doing((row, *_title(before, look)), tuple(lists(look, row)))
+    return Doing((row, *_title(before, look)))
 
 
 def of_a_click(before, look, point, selects, former):
@@ -88,11 +87,11 @@ def of_a_click(before, look, point, selects, former):
 
 def of_a_key(before, look, field):
     """`field`: what has the keyboard now. The address box of Files takes the place of the path in the title bar; and a hint that
-    stood under the pointer goes away: what it has hidden nobody has seen, so it counts as a place that moves by itself."""
+    stood under the pointer goes away."""
     left, top, right, _ = look.area
     shown = lists(look, look.area)
     gone = tuple(box for box in lists(before, before.area) if box not in shown) if before.holder == look.holder else ()
-    return Doing(((left, top, right, top + HEADER),) if field and field.part == ADDRESS_BOX else (), gone)
+    return Doing((((left, top, right, top + HEADER),) if field and field.part == ADDRESS_BOX else ()) + gone)
 
 
 def lists(look, row):

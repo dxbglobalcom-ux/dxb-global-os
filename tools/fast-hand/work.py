@@ -8,14 +8,17 @@ from contextlib import suppress
 
 from websockets.exceptions import ConnectionClosed
 
+from again import Again
 from alongside import Alongside
 from asker import Hangs
 from asking import SHIFTS
 import filewindow
 from hand import screen_point, seconds
 from handling import Handling
+from landing import Landing
 from leave import MARGIN_S, Leave
-from lines import ACTING, MODIFIERS, BadLine, parse
+from lines import ACTING, MODIFIERS, NO_WAY, BadLine, is_an_address, parse
+from opening import WINDOW_S, Opening
 from overview import OVERVIEW_S, Overview, overview_closed, search_left
 from places import Places, ends
 from quiet import Quiet
@@ -31,7 +34,7 @@ BY_HAND = ACTING | {"release"}      # the lines the hand carries out; `release` 
 
 
 class Work:
-    def __init__(self, run, wire, watch, questions, *, hand, front, dry_run, desk=None):
+    def __init__(self, run, wire, watch, questions, *, hand, front, dry_run, desk=None, opener=None):
         self._run = run
         self._wire = wire
         self._watch = watch
@@ -43,11 +46,14 @@ class Work:
         self._refused = Counter()            # and of each line since it was last carried out
         self._places = Places(watch, hand)
         self._desk = desk
+        self._again = Again(run, watch, desk)
+        self._landing = desk and Landing(watch, hand, desk, self._places)
         self.alongside = Alongside(run, watch, hand, desk)
         self._handling = Handling(run, wire, watch, hand, desk, self._story, self.alongside)
-        self._leave = Leave(run, wire, watch, questions, hand=hand, desk=desk, places=self._places, story=self._story,
+        self._leave = Leave(run, wire, watch, questions, hand=hand, desk=desk, places=self._places, landing=self._landing, story=self._story,
                             handling=self._handling, alongside=self.alongside, give_back=self._give_back)
-        self._overview = Overview(run, watch, questions, desk, self._handling, self._leave)
+        self._opening = Opening(run, watch, questions, desk, self._handling, Overview(run, watch, questions, desk, self._handling, self._leave),
+                                opener)
         self._quiet = Quiet(run, wire, watch, hand, desk, _png)
         self._way = Way(run, watch, front, self._handling.move_hand, *([desk.may_choose] if desk else []))
         self._seq = None                     # the frame the present line was planned on
@@ -56,7 +62,7 @@ class Work:
     async def work_off(self):
         """Work off the brain's lines until the run is over."""
         if self._desk:
-            self._desk.settled(self._watch.look())
+            self._desk.begins(self._watch.look())
         while (message := await self._next()) is not None:
             task, heard_at, items = message
             if task != self._wire.task:
@@ -73,16 +79,16 @@ class Work:
         alone, where the deed can no longer be seen: it gets a new task that tells it, and loses nothing by it."""
         if self._story.untold:
             with suppress(TimeoutError):
-                return await asyncio.wait_for(self._run.lines.get(), SAME_ANSWER_S)
+                return await asyncio.wait_for(self._again.next(), SAME_ANSWER_S)
             self._run.check()
             await self._wire.park()
             await self._wire.resume(self._story.told(self._run.request))
-        return await self._run.lines.get()
+        return await self._again.next()
 
     async def _line(self, item, error_before, heard_at):
         """One line, from its arrival to its result; the error that was answered, or `None`."""
         self._wire.current, self._handling.acted_at = item["cmd_id"], None
-        step, outcome, error, extra = None, "refused", error_before, {"why": error_before}
+        step, outcome, error, extra, told = None, "refused", error_before, {"why": error_before}, False
         before = self._watch.look()
         if error_before is None:
             try:
@@ -106,8 +112,13 @@ class Work:
         self._log_step(item, step, outcome, **extra)
         if outcome == "carried":
             self._refused.pop(item["line"], None)
+            told = self._watch.holds_the_picture
+            if told:
+                await self._wire.send_result(item, error, self._handling.acted_at)
+                await self._again.goes_on(item)
             await self._let_it_show(self._last_part or step, self._before_part or before)
-        await self._wire.send_result(item, error, self._handling.acted_at)
+        if not told:
+            await self._wire.send_result(item, error, self._handling.acted_at)
         if self._desk and error == "stale_target" and self._run.result is None:
             await self._watch.twice_anew()
         self._wire.current = None
@@ -133,8 +144,6 @@ class Work:
             message = "the screen gives no new picture"
             self._run.log.write("error", code="no_picture", message=message)
             self._run.decide("error", message, "no_picture")
-        if self._desk:
-            self._desk.refused(why, self._watch.look())
         self._refusals += 1
         self._refused[item["line"]] += 1
         if max(self._refusals, self._refused[item["line"]]) >= self._run.settings.stale_limit:
@@ -152,6 +161,8 @@ class Work:
             for x, y in ends(step):
                 if not (0 <= x < width and 0 <= y < height):
                     raise BadLine(f"{x},{y} lies outside the picture")
+        if step.verb == "open" and not self._opening.can(step):
+            raise BadLine(NO_WAY)
         if self._hand is None:
             return step
         if step.verb == "hold" and step.button and self._hand.pointer is None:
@@ -169,7 +180,7 @@ class Work:
         settings = self._run.settings
         needs = settings.settle_max_s + settings.look_age_s + seconds(step) + (step.ms or 0) / 1000 + MARGIN_S
         if step.verb == "open":
-            needs += OVERVIEW_S + settings.settle_max_s
+            needs += (WINDOW_S if is_an_address(step.text) else OVERVIEW_S) + settings.settle_max_s
         return settings.answer_within_s - needs
 
     async def _rehearse(self, step, item):
@@ -219,8 +230,9 @@ class Work:
         raise Parked
 
     async def _part_by_part(self, step, item, park_at):
-        """Where the keyboard is known, a Tab or Return inside a text is a step of its own, and so is the text behind it."""
-        pieces = parts(step) if self._desk else [step]
+        """Where the keyboard is known, a Tab inside a text is a step of its own, and so is the text behind it; in a terminal each of its
+        line breaks too, elsewhere only those before and behind it: the others are written."""
+        pieces = parts(step, lines=not self._desk.is_in_a_terminal()) if self._desk else [step]
         for n, part in enumerate(pieces):
             if n:
                 await self._let_it_show(self._last_part, self._before_part)
@@ -241,30 +253,23 @@ class Work:
             await self.alongside.heed_the_user()
             await self.alongside.keep_off_our_windows(step, seq)
         scene, place = await self._leave.ask_first(step, item, scene, place, places, park_at)
-        if step.verb == "open":
-            await self._overview.search_for(step, scene)
-        return await self._carry(step, item, scene, place)
+        try:
+            if step.verb == "open" and not is_an_address(step.text):
+                await self._opening.select(step, scene)
+            return await self._carry(step, item, scene, place)
+        except Stale:
+            await self._leave.refused()
+            raise
 
     def _compared(self, step, seq, places):
         """`(scene, place)` as in `Permit`: what has to be as it was planned."""
         guard, keys_only = self._watch.guard, only_keys(step)
-        only_the_window = self._desk and self._desk.compares_the_window_only(step, self._hand.held)
+        if self._desk:
+            return self._landing.planned(step, seq, places)
         points = [screen_point(x, y, *self._watch.sizes(seq)) for x, y in ends(step)] or places
 
         def scene(look):
-            why = as_planned(look)
-            if why == "picture" and self._desk and (late := self._desk.changed_beside(guard.planned_on(seq), look)):
-                guard.own(seq, look, late)
-                why = as_planned(look)
-            return why
-
-        def as_planned(look):
-            if why := guard.window_changed(seq, look, points) if only_the_window else (
-                    guard.changed(seq, look, keys_only) or guard.under_changed(seq, look, points)):
-                return why
-            if self._desk and not only_the_window and self._places.have_other_neighbours(places, seq, look):
-                return "picture"
-            return None
+            return guard.changed(seq, look, keys_only) or guard.under_changed(seq, look, points)
 
         def place(look):
             return "place" if self._places.changed(places, seq, look) else None
@@ -272,10 +277,10 @@ class Work:
 
     async def _let_it_show(self, step, before):
         """Give the screen the time to show what the step did; `before`: the look before it."""
-        known = self._desk and self._desk.shows_at_once(step)
-        if step.verb == "open":
-            await self._watch.window_after(before.front)
-        if step.verb in SHOWING and not known:
+        shown = step.verb not in SHOWING or self._desk and (self._desk.shows_at_once(step) or await self._opening.window_of(step, before))
+        if step.verb == "open" and not self._desk:
+            await self._watch.window_comes(lambda look: look.front and look.front != before.front)
+        if not shown:
             await self._watch.answered_by(before, slow=step.verb == "open" or bool(OPENING & set(step.keys)))
         look = self._watch.look()
         still = self._watch.guard.still(before, look)
@@ -283,8 +288,9 @@ class Work:
         if self._leave.allowed and (file or await self._questions.has_worked(step, self._leave.allowed, changed=not still)):
             self._story.deed(step, file)
         if self._desk:
-            done = await asyncio.to_thread(self._desk.did, step, before, look, self._questions.found_names)
+            done = await asyncio.to_thread(self._desk.did, step, before, look, self._opening.names)
             self._watch.guard.own(self._seq, look, done)
+            self._landing.shows(before, look, self._seq)
             self._questions.carried(self._leave.allowed)
             self.alongside.let_the_sign_back(step)
             if step.verb == "type":     # the brain may plan its next answer on the newest picture: that has to show the text
@@ -306,7 +312,10 @@ class Work:
         if self._desk:
             self._leave.in_time(step)
             self._desk.about_to_press()
-        if step.verb == "open":
+        await asyncio.to_thread(self._again.begins, step)
+        if step.verb == "open" and is_an_address(step.text):
+            await self._opening.show(step, scene)
+        elif step.verb == "open":
             started = self._questions.same_result(search_left if self._desk else overview_closed)
             await self._handling.move_hand(key("press", "return"), started)
         elif step.verb == "press" and "return" in step.keys:
@@ -324,9 +333,9 @@ class Work:
                 self._desk.seat.given(self._watch.look())
         elif self._desk and step.verb == "type" and self._watch.look().overview is not True:
             await self._handling.write(step, scene, item["frame_seq"])
-        elif self._desk and self._desk.pastes(step, self._hand.held):
+        elif self._desk and self._desk.copies.pastes(step, self._hand.held):
             def reason(look):
-                return scene(look) or (None if self._desk.may_paste(step, self._hand.held) else "clipboard")
+                return scene(look) or (None if self._desk.copies.may_paste(step, self._hand.held) else "clipboard")
             await self._handling.move_hand(step, reason, own_window=True)
         elif self._desk and step.verb == "press" and set(step.keys) - SHIFTS == {"tab"}:
             permit = await self._handling.move_hand(step, scene)
@@ -338,6 +347,8 @@ class Work:
             raise Stale(why)
         else:
             await self._handling.move_hand(step, scene, place, self._watch.sizes(item["frame_seq"]))
+        if self._desk:
+            self._landing.went(step, item["frame_seq"])
         if step.verb in ACTING:
             if step.verb not in ("type", "press") or "return" in step.keys:
                 self._handling.suggestions = None    # another place, or another page

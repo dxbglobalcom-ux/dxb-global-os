@@ -1,7 +1,8 @@
-"""ZA7 to ZA12 of DIRECT.md: what is news on the screen, what is not, and which keys wait for nothing."""
+"""ZA7 to ZA12 of DIRECT.md, as they stand after his first trial: what is news to a click, and that keys and texts wait for nothing."""
 from pathlib import Path
 import sys
 import threading
+import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from direct_bench import CLICK, SIGN, W1, W2, DirectRun, Place, at
@@ -17,8 +18,11 @@ class Guard(DirectRun):
         self.over()
         return self.lines()[-1]
 
-    def test_ZA7_a_block_that_appears_is_news(self):
-        self.assertEqual(self.news_after_a_value([((1000, 700, 1199, 999), 100)], "press ctrl+f"), "picture")
+    def test_ZA7_a_block_that_appears_is_news_to_a_click_beside_it(self):
+        self.assertEqual(self.news_after_a_value([((1000, 700, 1199, 999), 100)], "click 550 325"), "picture")
+
+    def test_ZA7_and_none_to_a_key(self):
+        self.assertEqual(self.news_after_a_value([((1000, 700, 1199, 999), 100)], "press ctrl+f"), "carried")
 
     def test_ZA7_a_little_text_to_the_side_is_none(self):
         self.assertEqual(self.news_after_a_value([((2100, 200 + 20 * n, 2107, 215 + 20 * n), 100) for n in range(3)]), "carried")
@@ -66,7 +70,7 @@ class Guard(DirectRun):
         self.before_line("wait 200", self.headline)
         self.go([CLICK], ["wait 200", 'type "ab"'])
         self.over()
-        self.assertEqual((self.lines()[-1], self.letters()), ("picture", ""))
+        self.assertEqual((self.lines()[-1], self.letters()), ("carried", "ab"))
 
     def rows(self, down=0):
         """A list of ten rows with free ground to the right of the words."""
@@ -150,17 +154,16 @@ class Guard(DirectRun):
         self.go([CLICK, *["press down"] * 4])
         self.note_what_waits(judged)
         self.over()
-        self.assertEqual((self.lines(), judged), (["carried"] * 5, [CLICK]))
+        self.assertEqual((self.lines(), judged), (["carried"] * 5, []))
 
-    def test_ZA12_and_not_behind_a_tab(self):
+    def test_ZA12_and_behind_a_tab(self):
         self.page.on_key = lambda key: key == "down" and (self.page.blocks.append(((1000, 700, 1500, 1000), 90)), self.page.draw())
         self.go([CLICK, "press tab", "press down", "press down"])
         self.over()
-        self.assertEqual(self.lines()[-1], "picture")
+        self.assertEqual(self.lines(), ["carried"] * 4)
 
-
-    def test_ZA12_what_is_judged_and_waited_for(self):
-        """An arrow with shift held, Escape, and a Tab as the first key behind ctrl+f."""
+    def test_ZA12_no_key_waits(self):
+        """Nor an arrow with shift held, Escape, or a Tab as the first key behind ctrl+f."""
         for before, line in ((["hold shift"], "press down"), ([], "press escape"), (["press ctrl+f"], "press tab")):
             with self.subTest(line=line):
                 run = Guard("headline")
@@ -170,44 +173,52 @@ class Guard(DirectRun):
                     run.go([CLICK, *before, line])
                     run.note_what_waits(judged)
                     run.over()
-                    self.assertIn(line, judged)
+                    self.assertEqual((judged, set(run.lines())), ([], {"carried"}))
                 finally:
                     run.doCleanups()
 
 
 class Moving(DirectRun):
-    """ZA10, in a third of its seconds."""
-    def test_ZA10_what_moves_by_itself(self):
-        import moving
-        from unittest.mock import patch
-        self.enterContext(patch.object(moving, "BY_ITSELF_S", 0.6))
-        def change():
-            self.page.blocks = [((950, 700, 1249, 1299), 100 + 80 * (len(self.changes) % 2))]
-            self.changes.append(1)
-            self.page.draw()
-        self.changes = []
-        far, near = "click 1050 500", "click 650 400"
-        def before(event):
-            if event["type"] == "computer.commands" and event["data"]["cmds"][0]["line"] != "wait 900":
-                if len(self.changes) == 3:
-                    self.eye.set(title="Başka")
-                change()
-        self.peer.before_send = before
-        self.go(["wait 900"], [far], ["wait 900"], [far], ["wait 900"], [near])
-        self.over(timeout=20)
-        self.assertEqual([line for line in self.lines() if line != "acknowledged"], ["picture", "carried", "picture"])
+    """ZA10: an area of 300 x 600 changes without the hand."""
 
-    def test_ZA10_what_moves_by_itself_still_spends_a_yes(self):
-        import moving
-        from unittest.mock import patch
-        self.enterContext(patch.object(moving, "BY_ITSELF_S", 0.3))
-        def change(grey):
-            self.page.blocks = [((950, 700, 1249, 1299), grey)]
-            self.page.draw()
-        threading.Timer(1.2, change, (100,)).start()
+    def change(self):
+        lines = [((1400 + 24 * k, 1100 + 40 * n, 1407 + 24 * k, 1115 + 40 * n), 0) for n in range(8) for k in range(45)]
+        self.page.blocks = [((950, 700, 1249, 1299), 100 + 80 * (len(self.changes) % 2)), *lines]
+        self.changes.append(1)
+        self.page.draw()
+
+    def clicks(self, line):
+        """One click behind each of three changes."""
+        self.changes = []
+        self.change()
+        def before(event):
+            if event["type"] == "computer.commands" and event["data"]["cmds"][0]["line"] == line:
+                self.change()
+        self.peer.before_send = before
+        self.go(*[["wait 500"], [line]] * 3)
+        self.over(timeout=20)
+        return [line for line in self.lines() if line != "acknowledged"]
+
+    def test_ZA10_seven_hundred_pixels_away_nothing_is_refused(self):
+        self.assertEqual(self.clicks("click 1050 500"), ["carried"] * 3)
+
+    def test_ZA10_beside_it_the_first_change_is_news(self):
+        self.assertEqual(self.clicks("click 650 400")[0], "picture")
+
+    def test_ZA10_what_moves_by_itself_spends_no_yes(self):
+        self.changes, more = [], threading.Event()
+        def again_and_again():
+            while not more.wait(0.35):
+                self.change()
+        threading.Thread(target=again_and_again, daemon=True).start()
+        self.addCleanup(more.set)
         self.go([CLICK, 'type "ab"'], ["wait 1500"], ["press return"])
         self.asked("send")
-        change(180)
+        self.change()
         self.say(True)
         self.over()
-        self.assertEqual((self.lines()[-1], self.pressed(RETURN)), ("question", 0))
+        self.assertEqual((self.lines()[-1], self.pressed(RETURN)), ("carried", 1))
+
+
+if __name__ == "__main__":
+    unittest.main()

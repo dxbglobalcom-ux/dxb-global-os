@@ -32,7 +32,7 @@ class Quiet:
             self._run.check()
             await asyncio.to_thread(self._hand.clipboard.put_png, png)
             if self._desk:
-                self._desk.copied_a_picture()
+                self._desk.copies.a_picture()
 
     async def _values_stand_there(self):
         """Look for every text this run has written. One that is not there is told to the brain once; then the end names it."""

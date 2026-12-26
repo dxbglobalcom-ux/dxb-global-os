@@ -76,9 +76,12 @@ def is_a_mark(box):
     return box[2] - box[0] <= wide and low <= box[3] - box[1] <= high
 
 
-def written(before, now, within=None):
-    """The patches that can be letters: an outline drawn around a button or a field is none."""
+def written(before, now, within=None, lives=None):
+    """The patches that can be letters: an outline drawn around a button or a field is none. `lives`: the cells (`grid`) that move by
+    themselves; they are left out where so much moves that one patch could not be told from the next."""
     news = _news(before, now, within)
+    if lives is not None and _count(news) > MANY:
+        news = ImageChops.subtract(news, lives.resize(news.size, Image.Resampling.NEAREST))
     return [tuple(at * SQUARE for at in patch) for patch in _patches(news) if not _is_an_outline(news, patch)]
 
 
@@ -109,6 +112,20 @@ def stands(text, read):
     alike = len(wanted) == len(found) and all(map(_alike, wanted, found))
     # The reader sees a blank where none is, or none where one is: the same letters are the same text.
     return "whole" if alike or "".join(wanted) == "".join(found) else "else"
+
+
+def most_of(text, read):
+    """Nine in ten of the words of a long text were read at its place, in their order, and its end with them."""
+    wanted, found, seen = words_in(text), words_in(read or ""), set()
+    for block in SequenceMatcher(None, wanted, found, autojunk=False).get_matching_blocks():
+        seen.update(range(block.a, block.a + block.size))
+    end = range(max(len(wanted) - 10, 0), len(wanted))
+    return bool(wanted) and len(seen) >= 0.9 * len(wanted) and sum(n in seen for n in end) >= 0.8 * len(end)
+
+
+def red(picture):
+    """The red part of a picture: in it the red line that a spelling checker draws under a word is as light as the page."""
+    return picture.getchannel("R")
 
 
 def exactly(text, readings):
@@ -153,8 +170,19 @@ def _as_written(text):
 
 def is_flat(picture, box):
     """Nothing is written there."""
+    return contrast(picture, box) < SQUARE_CHANGED
+
+
+def is_ground(picture, box):
+    """The box shows no more than what lies around it: neither a letter nor a mark, not even one that fills all of it."""
+    around = picture.crop(_wider(box, BEFORE)).convert("L").histogram()
+    ground = around.index(max(around))
+    return all(abs(level - ground) < SQUARE_CHANGED for level in picture.crop(box).convert("L").getextrema())
+
+
+def contrast(picture, box):
     lowest, highest = picture.crop(box).convert("L").getextrema()
-    return highest - lowest < SQUARE_CHANGED
+    return highest - lowest
 
 
 def _alike(a, b):

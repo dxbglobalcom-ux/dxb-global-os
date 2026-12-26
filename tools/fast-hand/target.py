@@ -4,12 +4,17 @@ What cannot be shown is not taken for harmless: `None`, and the user is asked. P
 them by, never by a window's title.
 """
 import re
+from string import ascii_lowercase, digits
 
 from asking import SHIFTS, risk_word, words_in
 from legible import is_a_name
+from seat import has_tabs, is_an_empty_tab
 
 EDITOR, FILES, CALCULATOR, SETTINGS, CHROME = (
     "gnome-text-editor", "org.gnome.Nautilus", "gnome-calculator", "gnome-control-center", "Google Chrome")
+BROWSERS = {CHROME, "Firefox", "firefox"}       # by the names accessibility tells and the X server
+_TO_THE_BAR = [{"ctrl", "l"}, {"ctrl", "t"}, {"f6"}, {"alt", "d"}]     # keys that lead to a browser's address bar
+_OFFICE = " — LibreOffice "         # in the title of its windows that hold a document
 TERMINALS = {"ptyxis", "gnome-terminal", "gnome-terminal-server", "kgx"}
 KNOWN = {EDITOR, FILES, CALCULATOR, SETTINGS}   # their shortcuts are known, and they ask before anything unsaved goes
 BUTTONS = {"button", "push button", "toggle button", "check box", "radio button", "switch", "link", "menu item", "combo box"}
@@ -23,6 +28,7 @@ ARROWS = {"left", "right", "up", "down"}
 _PLAIN = ARROWS | {"tab", "escape", "home", "end", "pageup", "pagedown", "backspace", "super", "rightsuper",
                    "mute", "volumedown", "volumeup"}
 _PLAIN_WITH_CTRL = ARROWS | set("acflntxyz") | {"tab", "home", "end"}
+_SHAPES = set(ascii_lowercase + digits) - set("pswq")
 _ON_THE_TEXT = [{"backspace"}, *({"ctrl", key} for key in "axyz")]     # they change, or mark for the next letter, what stands in a field
 WITHOUT_A_SEAT = [{"super"}, {"alt", "tab"}, {"pageup"}, {"pagedown"}, {"home"}, {"end"}]
 
@@ -40,6 +46,42 @@ def plain(keys):
 def on_the_text(keys):
     """These keys change the text of whatever has the keyboard, or select all of it for the next letter to replace."""
     return {_plain_name(key) for key in keys} - {"shift"} in _ON_THE_TEXT
+
+
+def shapes_a_document(keys):
+    """ctrl with one letter or digit: a heading, bold letters, a list. It can be taken back; what prints, saves or closes is none."""
+    signs = {_plain_name(key) for key in keys} - {"shift", "ctrl"}
+    return bool(CTRL & set(keys)) and len(signs) == 1 and next(iter(signs)) in _SHAPES
+
+
+def closes_the_window(keys):
+    """These keys close the window in front, and it alone."""
+    return {_plain_name(key) for key in keys} == {"alt", "f4"}
+
+
+def opens_a_command_line(keys):
+    """The desktop's own `Run a Command`."""
+    return {_plain_name(key) for key in keys} == {"alt", "f2"}
+
+
+def leads_to_the_bar(keys):
+    """These keys put the keyboard into the address bar of a browser that has one (`has_an_address_bar`)."""
+    return {_plain_name(key) for key in keys} in _TO_THE_BAR
+
+
+def shows_an_empty_tab(look):
+    """There the address bar has the keyboard, whoever has opened the tab and by what."""
+    return has_an_address_bar(look) and is_an_empty_tab(look.title)
+
+
+def is_a_browser(shown_name):
+    """A program with this name shows a web address in a tab of its own."""
+    return any(name in shown_name for name in ("Google Chrome", "Firefox"))
+
+
+def has_an_address_bar(look):
+    """The window in front is a browser's with tabs; a page in a window of its own has its name alone in the title."""
+    return look.program in BROWSERS and has_tabs(look.title)
 
 
 def is_a_letter(keys):
@@ -104,8 +146,9 @@ def does(step, program, field, dialog, title, seat, found=None, saving=None):
     keys, role = set(step.keys) - SHIFTS, field and field.role
     if found is not None:
         return "starts" if found.program else None
+    office = program.startswith("libreoffice") and _OFFICE in title and dialog is None      # a menu, a box of it asks in a window of its own
     if keys == {"space"}:
-        return "blank" if program == EDITOR and role == "text" and dialog is None else None
+        return "blank" if office or program == EDITOR and role == "text" and dialog is None else None
     if keys != {"return"}:
         return "shortcut" if len(step.keys) > 1 and program in KNOWN and "return" not in keys else None
     if saving == UNSURE:
@@ -113,6 +156,8 @@ def does(step, program, field, dialog, title, seat, found=None, saving=None):
     if saving is not None and dialog is None:
         return "saves" if saving else "chooses" if EDITOR in seat.programs else None
     if program == EDITOR and role == "text" and dialog is None:
+        return "newline"
+    if office:
         return "newline"
     if program == FILES:
         return _in_files(role, dialog)

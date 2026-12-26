@@ -273,7 +273,7 @@ def _behind(event, say):
 
 
 _BY_CODE = {
-    "left": {"selection": "not_deleted", "command": "not_run", "save": "not_confirmed", "key": "not_pressed"},
+    "left": {"changed": "changed", "selection": "not_deleted", "command": "not_run", "save": "not_confirmed", "key": "not_pressed"},
     "no": {"no": "no", "silence": "silence", "front": "front"},
     "yielded": {"window": "window", "hands": "hands"},
     "error": {"busy": "busy", "model": "model", "signed_out": "signed_out", "brain": "brain", "restless": "restless",
@@ -288,6 +288,7 @@ _ENDINGS = {
         "typed": "Bitti. Yazdığım {typed} değer ekranda duruyor · {n} sn",
         "unchecked": "Yaptım, sonucunu ayrıca denetlemedim: {message} · {n} sn",
         "asked": "{message}",
+        "changed": "Yapmadım: siz cevap verirken ekrandaki değişti. Gerisi size kaldı.",
         "left": "Yazdım, göndermedim: metnin tamamını size gösteremiyorum. Göndermek size kaldı.",
         "left_astray": "Yazdım, göndermedim: imleç başka bir kutuda olabilir. Göndermeden önce hangi kutuda durduğuna bakın.",
         "left_untyped": "Göndermedim: metnin tamamını size gösteremiyorum. Göndermek size kaldı.",
@@ -321,6 +322,7 @@ _ENDINGS = {
         "typed": "Done. The {typed} values I typed stand on the screen · {n} s",
         "unchecked": "Done, but I did not check the result: {message} · {n} s",
         "asked": "{message}",
+        "changed": "Not done: the screen changed while you answered.",
         "left": "I typed it and did not send it: I cannot show you the whole text. Sending it is up to you.",
         "left_astray": "I typed it and did not send it: the cursor may be in another box. Look which box it is in before you send.",
         "left_untyped": "I did not send it: I cannot show you the whole text. Sending it is up to you.",

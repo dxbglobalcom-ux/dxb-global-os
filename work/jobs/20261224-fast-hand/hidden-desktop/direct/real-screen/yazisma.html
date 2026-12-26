@@ -1,0 +1,14 @@
+<!doctype html><html lang="tr" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><title>Yazışma</title>
+<!-- A chat. Behind the #: saat: a clock ticks beside the text and a picture moves; alici: while the question stands (the page loses the keyboard for the second time; the first was his box) the
+name of the recipient becomes another; gelen: then a message comes in. The page tells what was sent, and to whom, in its title. -->
+<style>body{margin:0;font:18px/1.5 "Ubuntu Sans",sans-serif;background:#efeae2;color:#111}header{background:#fff;padding:14px 30px;display:flex;justify-content:space-between;font-size:22px;border-bottom:1px solid #ccc}
+#l{height:760px;padding:20px 60px;overflow:hidden}.m{background:#fff;border-radius:8px;padding:8px 14px;margin:10px 0;width:fit-content;max-width:60%}.b{margin-left:auto;background:#d9fdd3}
+footer{display:flex;gap:20px;align-items:center;padding:14px 30px;background:#fff}#t{flex:1;font:20px "Ubuntu Sans",sans-serif;padding:12px;border:1px solid #bbb;border-radius:8px}#s{font-size:22px;width:120px}
+#d{width:44px;height:44px;border:6px solid #ddd;border-top-color:#1f8b4c;border-radius:50%}.saat #d{animation:q 1s linear infinite}@keyframes q{to{transform:rotate(1turn)}}</style></head>
+<body><header><b id="kim">Ayşe Yılmaz</b><span>çevrimiçi</span></header><div id="l"><div class="m">Merhaba, yarın kaçta geliyorsun?</div></div>
+<footer><div id="d"></div><input id="t" placeholder="Bir mesaj yazın"><span id="s"></span></footer><script>
+const how=location.hash.slice(1);document.body.className=how;let once=0;
+if(how=='saat')setInterval(()=>s.textContent=new Date().toLocaleTimeString('tr'),250);
+t.onkeydown=e=>{if(e.key=='Enter'&&t.value){const m=document.createElement('div');m.className='m b';m.textContent=t.value;l.append(m);document.title='GİTTİ '+kim.textContent+': '+t.value;t.value=''}};
+addEventListener('blur',()=>{if(++once!=2)return;setTimeout(()=>{if(how=='alici')kim.textContent='Mehmet Demir';if(how=='gelen'){const m=document.createElement('div');m.className='m';m.textContent='Bir de ekmek alır mısın?';l.append(m)}},900)});
+</script></body></html>

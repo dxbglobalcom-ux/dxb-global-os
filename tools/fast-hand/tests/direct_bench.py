@@ -149,8 +149,12 @@ class Page:
             pen.rectangle((1992, 700, 2200, 759), outline=(90,) * 3, width=4)
         for box, grey in self.blocks:
             pen.rectangle(box, fill=(grey,) * 3)
+        self.paint(pen)
         self.bench.eye.set(picture=picture)
         self.drawn.append(time.monotonic())
+
+    def paint(self, pen):
+        """What else a page shows, over all of it."""
 
     def read(self, picture, box, page=False):
         """The drawn text of a box; of a whole page its words."""

@@ -51,6 +51,9 @@ _NUMBER = r"-?\d+(?:\.\d+)?"      # as the brain reads one
 _ESCAPES = {"n": "\n", "t": "\t", '"': '"', "'": "'", "\\": "\\"}
 
 
+NO_WAY = "open takes the name of a program or the https:// address of a page, no path and no other link"
+
+
 class BadLine(ValueError):
     """The line cannot be read; the text says why."""
 
@@ -176,9 +179,14 @@ def _text(verb, rest):
     allowed = "\n\t" if verb == "type" else ""
     if any(unicodedata.category(ch) == "Cc" and ch not in allowed for ch in text):
         raise BadLine("the text holds a control character")
-    if verb == "open" and ("://" in text or text.lower().startswith(("mailto:", "/", "~"))):
-        raise BadLine("open takes the name of a program, not a link or a path")
+    if verb == "open" and not is_an_address(text) and ("://" in text or text.lower().startswith(("mailto:", "/", "~"))):
+        raise BadLine(NO_WAY)
     return text
+
+
+def is_an_address(text):
+    """The address of a web page, whole."""
+    return bool(re.fullmatch(r"https?://[^\s\"'<>\\]+", text, re.I))
 
 
 def _unquoted(text):

@@ -25,14 +25,13 @@ class Handling:
         if self._run.halted.is_set():
             raise Over
         permit = permit or Permit(self._watch, self._run.halted, step, scene, place or nowhere, self.suggestions,
-                                  own_window, lambda: self._hand.pointer)
+                                  own_window, lambda: self._hand.pointer, self._desk.words if self._desk else None)
         try:
             whole = await asyncio.to_thread(self._hand.carry, step, sizes[0], permit, sizes[1], **how)
         finally:
             self._watch.stepped()
-            if self._hand.first_input is not None and self.acted_at is None:
-                self.acted_at = self._hand.first_input - self._run.began
-                self._run.log.write("input", cmd_id=self._wire.current, at=round(self.acted_at, 4))
+            if self._hand.first_input is not None:
+                self.acts(self._hand.first_input)
         if permit.popped_up:
             # The brain is about to see it. If it types on, a list of suggestions goes on
             # changing with every letter, and that is no news any more.
@@ -44,11 +43,17 @@ class Handling:
             await self._wire.send_state(self._run.let_go())
         raise Stale(why) if why else Over
 
+    def acts(self, moment):
+        """The first thing the present line does goes out at this moment."""
+        if self.acted_at is None:
+            self.acted_at = moment - self._run.began
+            self._run.log.write("input", cmd_id=self._wire.current, at=round(self.acted_at, 4))
+
     async def write(self, step, scene, seq):
-        """A text goes from its first letter to its ink, and only then on."""
-        writing = await asyncio.to_thread(self._desk.typist.writing, step, scene, self.suggestions)
+        """A text goes from its first letter to its ink, and only then on. Its line breaks are written with it, not pressed."""
+        writing = await asyncio.to_thread(self._desk.typist.writing, step, scene)
         try:
-            await self.move_hand(step, scene, permit=writing, pasted=writing.pasted, first_alone=writing.first_alone)
+            await self.move_hand(step, scene, permit=writing, pasted=writing.pasted, first_alone=writing.first_alone, lines=True)
             if not await asyncio.to_thread(writing.finish):
                 raise Stale(writing.why) if writing.why else Over
         except Stale as exc:

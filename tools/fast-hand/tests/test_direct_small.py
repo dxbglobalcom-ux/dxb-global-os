@@ -26,19 +26,19 @@ class OwnDoing(SmallRun):
         self.over()
         self.assertEqual((self.lines(), self.page.text), (["carried"] * 3, NOTE))
 
-    def test_T1_foreign_news_in_the_middle_of_it_still_count(self):
+    def test_T1_foreign_news_in_the_middle_of_it_stop_no_text(self):
         self.stand(Editor, "gnome-text-editor")
         self.news_beside("d")
         self.go([f"click {frame(300, 300)}", f'type "{NOTE}"'])
         self.over()
-        self.assertEqual((self.lines()[-1], self.page.text), ("picture", "Merhaba, bu bir d"))
+        self.assertEqual((self.lines()[-1], self.page.text), ("carried", NOTE))
 
-    def test_T1_foreign_news_with_the_last_letter_stop_the_next_line(self):
+    def test_T1_foreign_news_with_the_last_letter_stop_a_click_there_and_no_key(self):
         self.stand(Editor, "gnome-text-editor")
         self.news_beside(".")
-        self.go([f"click {frame(300, 300)}", f'type "{NOTE}"', "press ctrl+s"])
+        self.go([f"click {frame(300, 300)}", f'type "{NOTE}"', "press ctrl+s", f"click {frame(350, 330)}"])
         self.over()
-        self.assertEqual(self.lines(), ["carried", "carried", "picture"])
+        self.assertEqual(self.lines(), ["carried"] * 3 + ["picture"])
 
     def test_T1_a_path_whose_first_letter_opens_a_list(self):
         self.stand(Files, "org.gnome.Nautilus")
@@ -51,7 +51,7 @@ class OwnDoing(SmallRun):
         self.news_beside("m")
         self.go([f"click {frame(500, 400)}", "press ctrl+l", 'type "/home/dxb/dxb-bench"'])
         self.over()
-        self.assertEqual((self.lines()[-1], self.page.text), ("picture", "/hom"))
+        self.assertEqual((self.lines()[-1], self.page.text), ("carried", "/home/dxb/dxb-bench"))
 
     def test_T1_and_T2_a_deletion_is_one_click_one_key_one_question(self):
         self.stand(Files, "org.gnome.Nautilus")
@@ -215,9 +215,17 @@ class Arrival(DirectRun):
         """Measured in GNOME's `Replace?`: `Cancel` had the keyboard."""
         self.assertEqual(self.arrives(lambda: setattr(self.page, "blocks", [])), ["carried"])
 
-    def test_T3_but_other_words_beside_it_are_news(self):
-        words = [((1520 + 12 * n, 1310, 1527 + 12 * n, 1340), 0) for n in range(12)]
-        self.assertEqual(self.arrives(lambda: setattr(self.page, "blocks", words)), ["picture"])
+    def test_T3_but_other_words_around_it_are_news(self):
+        """Not in its row and right at the pointer: there a row is selected and a button shaded."""
+        for left, top, refused in ((1280, 1120, True), (1520, 1310, False)):
+            with self.subTest(top=top):
+                run = Arrival("ring")
+                try:
+                    run.setUp()
+                    words = [((left + 24 * n, top, left + 7 + 24 * n, top + 30), 0) for n in range(12)]
+                    self.assertEqual(run.arrives(lambda: setattr(run.page, "blocks", words)), ["picture" if refused else "carried"])
+                finally:
+                    run.doCleanups()
 
 
 class ThePicture(DirectRun):

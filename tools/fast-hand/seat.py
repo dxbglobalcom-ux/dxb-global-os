@@ -3,8 +3,12 @@
 Where the keyboard is when a run begins is the user's place and not the task's: a chat box, a note, a terminal. What is typed
 there can be sent in the user's name. So a line that writes goes out only where the run itself has put the keyboard: its seat.
 """
+import re
+
 EMPTY_TABS = {"New Tab", "Yeni Sekme"}
-_BROWSER = " - Google Chrome"
+# With several profiles the title ends in the profile's name, as in `New Tab - Google Chrome - Work` (measured).
+_BROWSER = re.compile(r" - Google Chrome(?: - .+| \(.+\))?$|(?:^| — )Mozilla Firefox(?: Private Browsing)?$")
+_FRESH = re.compile(r"(?:Untitled|Adsız|İsimsiz|Unbenannt|Sans nom|Sin título|Senza nome) \d+ — LibreOffice \w+")
 
 
 class Seat:
@@ -14,6 +18,7 @@ class Seat:
         self._clicked = False   # a click has put it into a field; else a program was only brought to the front
         self._field = None      # the text field in it the run's last step has left the keyboard in, where the desktop tells it
         self._tab = False       # ctrl+t has opened an empty tab there, and nothing but text went out since
+        self._granted = set()   # the windows the user has said yes to: the run's place until it ends
         self._was_his = False   # it was taken away by the user's own hand
 
     def given(self, look, clicked=True):
@@ -22,6 +27,18 @@ class Seat:
         self.programs = {look.program} | (self.programs if look.holder == self._window else set())
         self._window, self._field = look.holder, None
         self._clicked, self._tab, self._was_his = clicked, False, False
+
+    def granted(self, look):
+        """The user has said yes to this window: whatever happens, it is the run's place until the run ends."""
+        self._granted.add(look.holder)
+        self.given(look)
+
+    def is_granted(self, look):
+        return look.holder in self._granted
+
+    def goes_along_to(self, look):
+        """This window is of a program the seat may follow by itself (`moved`)."""
+        return self._window is not None and look.program in self.programs
 
     def moved(self, look, own_step, file_window=False):
         """Another window may have the keyboard now. The seat goes along when the run's `own_step` has brought it up and it is one
@@ -47,6 +64,8 @@ class Seat:
         """Why nothing may be written now, or `None`: `"never"` was the keyboard put anywhere, another `"window"` has it, or another
         `"field"` of it than the run has left it in, or it was `"his"` hand that had it last. `field`: the one that has it now, where
         the desktop tells it."""
+        if self.is_granted(look):
+            return None
         if his or self._was_his:
             return "his"
         if self._window is None:
@@ -76,7 +95,18 @@ class Seat:
 
 
 def is_an_empty_tab(title):
-    return title.removesuffix(_BROWSER) in EMPTY_TABS
+    name = _BROWSER.sub("", title)
+    return name in EMPTY_TABS or bool(title) and not name       # Firefox has no name for one
+
+
+def has_tabs(title):
+    """The title of a browser's window with tabs and an address bar; a page in a window of its own has its name alone."""
+    return bool(_BROWSER.search(title))
+
+
+def is_fresh(title):
+    """The title is that of a document nobody has named or saved yet."""
+    return bool(_FRESH.fullmatch(title))
 
 
 def _is_text(field):

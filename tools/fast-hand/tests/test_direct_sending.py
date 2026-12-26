@@ -51,12 +51,12 @@ class TheField(Sending):
     def test_A1_the_keyboard_moves_while_he_is_asked(self):
         """The two fields look alike with and without the keyboard, so that the picture alone would not tell."""
         self.page.texts[1] = "eski taslak"
-        self.go([CLICK, 'type "yarin"', "press return"])
+        self.go([CLICK, 'type "yarin"', "press return"], silence_s=12)
         self.asked("send")
         self.page.focus = 1
         with_rings, self.page.draw = self.page.draw, lambda: None
         self.say(True)
-        self.until(lambda: self.lines()[-1:] == ["question"], label="the yes is spent")
+        self.over("left", "changed", timeout=20)
         self.assertEqual(self.pressed(RETURN), 0)
         self.page.draw = with_rings
 

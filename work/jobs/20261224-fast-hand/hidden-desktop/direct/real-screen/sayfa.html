@@ -1,0 +1,13 @@
+<!doctype html><html lang="tr" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><title>Reklam Promptu</title>
+<!-- One page, five ways, by what stands behind the #: still; saat (a clock ticks); gez (cards that shade under the mouse); odak (a text box has the
+keyboard); gec (its middle draws itself 1.7 s after its window has come to the front, as his page did). -->
+<style>body{margin:0;font:18px/1.6 "Ubuntu Sans",sans-serif;color:#222;background:#fff}header{padding:18px 40px;background:#16213e;color:#fff;font-size:24px;display:flex;justify-content:space-between}
+main{padding:30px 40px;max-width:1500px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{height:190px;border:1px solid #ccc;border-radius:10px;padding:12px}
+.gez .card:hover{background:#16213e;color:#fff}textarea{width:900px;height:120px;font:20px sans-serif;display:none}.odak textarea{display:block}textarea:focus{outline:4px solid #e94560}
+#orta{height:560px;margin-top:20px;display:none}.gec #orta{display:block}</style></head><body><header><b>Reklam Promptu</b><span id="s"></span></header>
+<main><h2>Kahve reklamı için metin</h2><p>Sabahın ilk ışığında bir fincan kahve. Kamera yavaşça yaklaşır, buhar yükselir ve şehir uyanır.</p><textarea id="t"></textarea><div id="orta"></div>
+<div class="cards" id="k"></div></main><script>
+const how=location.hash.slice(1);document.body.className=how;for(let i=1;i<9;i++)k.innerHTML+=`<div class="card"><b>Fikir ${i}</b><p>Masada duran fincan, pencereden gelen ışık.</p></div>`;
+if(how=='saat')setInterval(()=>s.textContent=new Date().toLocaleTimeString('tr'),250);if(how=='odak')t.focus();
+if(how=='gec')addEventListener('focus',()=>setTimeout(()=>{orta.style.background='#'+Math.floor(Math.random()*0x888888+0x777777).toString(16);orta.innerHTML='<h1>Yeni öneriler</h1>'+'<p>Buhar yükselir ve şehir uyanır.</p>'.repeat(9)},1700));
+</script></body></html>

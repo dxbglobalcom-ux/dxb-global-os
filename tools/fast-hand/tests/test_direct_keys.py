@@ -89,24 +89,20 @@ class Keys(DirectRun):
                 finally:
                     run.doCleanups()
 
-    def test_ZA15_every_return_in_a_text_is_asked_by_itself(self):
-        self.page.on_key = lambda key: key == "return" and self.page.texts.__setitem__(0, "")
+    def test_ZA15_a_line_break_in_a_text_is_written_and_the_last_one_asked(self):
         self.go([CLICK, r'type "ilk\nikinci\n"'])
-        self.assertEqual(self.asked("send")["text"], "ilk")
-        self.assertEqual((self.letters(), self.pressed(RETURN)), ("ilk", 0))
-        self.say(True)
-        self.assertEqual(self.asked("send", 2)["text"], "ikinci")
-        self.assertEqual((self.letters(), self.pressed(RETURN)), ("ilkikinci", 1))
-        self.say(False, 2)
+        self.assertEqual(self.asked("send")["text"], "ilk\nikinci")
+        self.assertEqual((self.page.texts[0], self.pressed(RETURN)), ("ilk\nikinci", 0))
+        self.say(False)
         self.over("no", "no")
-        self.assertEqual(self.pressed(RETURN), 1)
+        self.assertEqual(self.pressed(RETURN), 0)
 
     def test_ZA15_in_the_editor_nothing_is_asked(self):
         self.eye.set(program="gnome-text-editor")
         self.keyboard.told = lambda: Field("f", "text", "", self.page.texts[0])
         self.go([CLICK, r'type "ilk\nikinci\n"'])
         self.over()
-        self.assertEqual((self.letters(), self.pressed(RETURN)), ("ilkikinci", 2))
+        self.assertEqual((self.page.texts[0], self.pressed(RETURN)), ("ilk\nikinci", 1))
 
     def test_ZA15_a_tab_that_lands_on_a_button(self):
         self.page.tab = "button"
@@ -151,13 +147,16 @@ class Sending(DirectRun):
         self.assertEqual((self.pressed(RETURN), picture.exists()), (1, False))
 
     def test_ZA16_another_name_above_it_spends_the_yes(self):
+        def name(shift):
+            self.page.blocks = [((1000 + 40 * n + shift, 100, 1007 + 40 * n + shift, 115), 0) for n in range(12)]
+            self.page.draw()
+        name(0)
         self.go([CLICK, 'type "yarin"', "press return"])
         self.asked("send")
-        self.page.blocks = [((1000 + 40 * n, 100, 1007 + 40 * n, 115), 0) for n in range(12)]
-        self.page.draw()
+        name(20)
         self.say(True)
-        self.over()
-        self.assertEqual((self.lines()[-1], self.pressed(RETURN)), ("question", 0))
+        self.over("left", "changed", timeout=20)
+        self.assertEqual((self.pressed(RETURN), len(self.events("question"))), (0, 1))
 
     def test_ZA16_a_long_text(self):
         text = " ".join(f"kelime{n}" for n in range(90))
@@ -222,5 +221,5 @@ class Clicks(DirectRun):
         self.asked("delete")
         self.keyboard.files = ("b.txt",)
         self.say(True)
-        self.over()
-        self.assertEqual((self.lines()[-1], self.pressed(0xFFFF)), ("question", 0))
+        self.over("left", "changed", timeout=20)
+        self.assertEqual((self.pressed(0xFFFF), len(self.events("question"))), (0, 1))

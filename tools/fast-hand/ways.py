@@ -49,4 +49,4 @@ def _folders(home):
     named = [(_NAMES.get(name), Path(where.replace("$HOME", str(home))))
              for name, where in re.findall(r'^XDG_(\w+)_DIR="(.+)"$', listed, re.M)]
     return [f'{name} is "{where}"' for name, where in named
-            if name and where != home and where.is_dir() and all(map(_PLAIN.fullmatch, where.parts[1:]))]
+            if name and where != home / name and where != home and where.is_dir() and all(map(_PLAIN.fullmatch, where.parts[1:]))]

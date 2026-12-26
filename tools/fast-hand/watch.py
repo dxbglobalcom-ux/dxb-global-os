@@ -12,16 +12,15 @@ from eye import QUALITIES, encode, frame_size
 from scene import SceneGuard
 
 
+CALM_S, ARRIVAL_S = 0.5, 3.0    # a window that has come has drawn itself when it stands still for so long; it gets this much time at most
 ANEW_APART_S = 0.15     # between the two frames in other bytes
+OF_THE_PICTURE = {"picture", "place"}   # reasons that may pass when it stands still
 
 
 class Watch:
     def __init__(self, eye, run, scale, post, knows_the_keyboard=False):
         """`post(seq, look, jpeg, size, changed_rect)` puts a frame on the wire; `knows_the_keyboard`: as `SceneGuard`."""
         self.guard = SceneGuard(knows_the_keyboard)
-        self._tells_the_guard = knows_the_keyboard
-        if knows_the_keyboard:
-            self.guard.acted(-math.inf)     # nothing yet
         self._eye = eye
         self._run = run
         self._settings = run.settings
@@ -29,11 +28,13 @@ class Watch:
         self._post = post
         self._sending = asyncio.Lock()
         self._seq = 0
-        self._sent = None       # the picture of the last frame, its JPEG and size
+        self._sent = None       # the picture of the last frame, its JPEG and size,
+        self._shown = None      # and the look it was taken from
         self._quality = 0       # which of `QUALITIES` it was sent in
         self._sent_at = 0.0
         self._stepped_at = None
         self._not_before = 0.0  # an older picture is not sent any more: a line was refused since
+        self.holds_the_picture = False      # the brain goes on seeing the last one (`again`)
 
     def look(self):
         look = self._eye.look()
@@ -52,8 +53,6 @@ class Watch:
     def stepped(self):
         """The hand has just done something: the screen gets time to react."""
         self._stepped_at = time.monotonic()
-        if self._tells_the_guard:
-            self.guard.acted(self._stepped_at)
 
     async def show(self):
         """Send frames until the run is over: a changed picture at once, a still one now and then."""
@@ -66,6 +65,8 @@ class Watch:
         other bytes."""
         async with self._sending:
             look = self.look()
+            if self.holds_the_picture and self._shown:
+                look = self._shown
             if look.t < self._not_before:
                 return
             now = time.monotonic()
@@ -79,13 +80,14 @@ class Watch:
                 jpeg, *size = encode(look, self._scale, QUALITIES[self._quality])
                 self._sent = look.picture, jpeg, size
             self._seq += 1
-            self._sent_at = now
+            self._sent_at, self._shown = now, look
             self.guard.planned(self._seq, look)
             await self._post(self._seq, look, *self._sent[1:], rect)
 
     async def twice_anew(self):
         """After a refused line's result, and at the beginning of a task that takes up another's rest. The brain waits for a picture
         that differs from the one before, 1.5 s on a still screen, and goes by the bytes."""
+        self.holds_the_picture = False
         await self.frame(always=True, anew=True)
         await self._run.nap(ANEW_APART_S)
         await self.frame(always=True, anew=True)
@@ -93,7 +95,7 @@ class Watch:
     async def fresh_frame(self, ask=True):
         """After a refusal: send a frame whose picture was taken after this moment. `False`:
         none can be had; until one comes, no frame goes out at all."""
-        self._not_before = time.monotonic()
+        self._not_before, self.holds_the_picture = time.monotonic(), False
         if not await self._newer_than(self._not_before, ask):
             return False
         await self.frame(always=True)
@@ -154,13 +156,34 @@ class Watch:
         oldest = min(look.t, look.t if look.front_t is None else look.front_t)
         return time.monotonic() - oldest <= self._settings.look_age_s
 
+    async def judge_now(self, reason):
+        """As `judge`, on what stands there now. Only a picture that is not the one planned on gets the time to stand still."""
+        if not self._is_young(self.look()) and not await self._newer_than(time.monotonic() - self._settings.look_age_s):
+            return self.look(), "no_picture"
+        look = self.look()
+        why = reason(look)
+        return (look, why) if why not in OF_THE_PICTURE else await self.judge(reason)
+
+    async def drawn(self, seen):
+        """Another window has come to the front since the look `seen`: until it has drawn itself, that is has stood still for `CALM_S`,
+        and has been sent."""
+        until, last, calm = time.monotonic() + ARRIVAL_S, self.look(), time.monotonic()
+        while time.monotonic() < until and time.monotonic() - calm < CALM_S:
+            await self._run.nap(self._settings.min_gap_s)
+            now = self.look()
+            if not self.guard.still(last, now):
+                calm = time.monotonic()
+            last = now
+        self.guard.has_come_to_rest(seen, last)
+        await self.frame(always=True)
+
     async def answered_by(self, seen, slow):
         """After a step: until the screen stands still again, and has been sent, so that the brain plans on the
         result and not on its beginning. `seen`: the look before the step; `slow`: what it opens may take a
         while to show anything."""
         settings = self._settings
         until = time.monotonic() + settings.settle_max_s
-        earliest = self._stepped_at + settings.settle_min_s
+        earliest = (self._stepped_at or time.monotonic()) + settings.settle_min_s
         before = self.look()
         while time.monotonic() < until:
             await self._run.nap(settings.min_gap_s)
@@ -169,15 +192,16 @@ class Watch:
                     and not (slow and self._same_picture(seen, now)) and not self._changes_hands(seen, now)):
                 break
             before = now
-        self.guard.stands_still()
+        self.guard.has_come_to_rest(seen, self.look())
         await self.frame(always=True)
 
-    async def window_after(self, front):
-        """After an `open`: until a window other than `front` is in front, `window_s` at most."""
-        until = time.monotonic() + self._settings.window_s
+    async def window_comes(self, there, seconds=None):
+        """Until the overview is closed and the window that was to come is `there(look)`, asked in a thread; `window_s` at most, or so many
+        `seconds`."""
+        until = time.monotonic() + (seconds or self._settings.window_s)
         while time.monotonic() < until:
             look = self.look()
-            if look.overview is not True and look.front and look.front != front:
+            if look.overview is not True and await asyncio.to_thread(there, look):
                 return
             await self._run.nap(self._settings.min_gap_s)
 

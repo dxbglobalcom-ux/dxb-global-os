@@ -8,6 +8,7 @@ from direct_bench import CLICK, W1, W2, DirectRun, Place
 
 AT, SIZE = (1100, 700), (200, 60)
 HINT = Place("w9", SIZE, AT)
+BESIDE = "click 480 340"        # 140 pixels to the left of it
 BOX = (*AT, AT[0] + SIZE[0] - 1, AT[1] + SIZE[1] - 1)
 
 
@@ -73,7 +74,7 @@ class Hints(DirectRun):
 
     def test_a_window_of_its_size_that_says_something_else(self):
         self.says = "Silinsin mi?"
-        self.assertEqual(self.after(self.comes), "picture")
+        self.assertEqual(self.after(self.comes, BESIDE), "picture")
 
     def test_a_dialog_of_its_size_that_has_the_keyboard(self):
         self.assertEqual(self.after(lambda: self.comes(holder="w9")), "front")
@@ -83,13 +84,16 @@ class Hints(DirectRun):
             self.says = "Silinsin mi?"
             self.comes(Place("w10", SIZE, AT), grey=200)
         self.page.on_click = lambda n: self.comes()
-        self.assertEqual(self.after(another), "picture")
+        self.assertEqual(self.after(another, BESIDE), "picture")
 
     def test_something_else_that_changes_with_it(self):
         def both():
-            self.page.blocks.append(((1700, 900, 1899, 1099), 100))
+            self.page.blocks.append(((700 + 300, 780, 1199, 829), 100))
             self.comes()
-        self.assertEqual(self.after(both), "picture")
+        self.assertEqual(self.after(both, BESIDE), "picture")
+
+    def test_it_comes_beside_a_click(self):
+        self.assertEqual(self.after(self.comes, BESIDE), "carried")
 
     def test_a_click_on_what_it_covers(self):
         self.assertIn(self.after(self.comes, "click 600 365"), ("place", "under"))

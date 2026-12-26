@@ -37,8 +37,8 @@ class Deletion(DirectRun):
         self.asked("delete")
         self.keyboard.place = Path("/home/dxb/Arsiv")
         self.say(True)
-        self.over()
-        self.assertEqual((self.lines()[-1], self.pressed(DELETE)), ("question", 0))
+        self.over("left", "changed", timeout=20)
+        self.assertEqual(self.pressed(DELETE), 0)
 
 
 class TheField(DirectRun):
@@ -259,24 +259,23 @@ class AfterAYes(DirectRun):
         self.asked("risk_name")
         self.eye.set(windows=(W2, W1, Place("w3", (300, 300), (1300, 1100))))
         self.say(True)
-        self.over()
-        self.assertEqual((self.lines(), self.calls.count(("button", "left", True))), (["under"], 0))
+        self.over("left", "changed", timeout=20)
+        self.assertEqual(self.calls.count(("button", "left", True)), 0)
 
     def test_A6_what_our_own_sign_covered_was_seen_before_he_is_asked(self):
         """The sign stands over a part of the window, not over the place of the click."""
         self.namer.default = Named(None, "Sil")
         sign = Place("s", (300, 80), (1700, 60), SIGN)
         self.eye.set(windows=(W2, W1, sign))
-        self.go(["click 700 600"])
+        self.go(["click 700 600"], silence_s=12)
         [cleared] = self.until(lambda: self.events("clear"), label="clear")
         self.assertEqual((cleared["box"], self.events("question")), ([880, 40, 2560, 1440], []))
         self.eye.set(windows=(W2, W1))
         self.asked("risk_name")
-        self.page.blocks = [((1720 + 40 * n, 70, 1727 + 40 * n, 85), 0) for n in range(6)] + [((1720 + 40 * n, 95, 1727 + 40 * n, 110), 0) for n in range(6)]
-        self.page.draw()
+        self.eye.set(windows=(W2, W1, sign))        # and it has to stay away until the yes is used
         self.say(True)
-        self.over()
-        self.assertEqual((self.lines(), self.calls.count(("button", "left", True))), (["question"], 0))
+        self.over("left", "changed", timeout=20)
+        self.assertEqual(self.calls.count(("button", "left", True)), 0)
 
     def test_A6_the_sign_comes_back_behind_the_step(self):
         self.namer.default = Named(None, "Sil")

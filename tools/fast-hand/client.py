@@ -30,14 +30,14 @@ __all__ = ["Direct", "FastHand", "Result", "Settings", "serve_control"]
 class FastHand:
     def __init__(self, *, url, token, eye, hand, namer, log, settings=Settings(), dry_run=False,
                  approve=frozenset(), scale=0.5, out=None, search=None, called=None, front=None,
-                 ways="", keyboard=None, read=None, brain=None, direct=None):
+                 ways="", keyboard=None, read=None, brain=None, direct=None, opener=None):
         """`search()`: the `asking.Found` of the overview's search; `None`: this desktop cannot
         tell. `called`: time.monotonic() of the program's start, for the log. `front`: what
         the desktop knows of the front window (`frontwindow.FrontWindow`), `None`: nothing. `ways`: what
         the brain is told about this desktop, after each request. `keyboard`: what the desktop tells of the keyboard
         (`keyboard.Keyboard`), `read(picture, box, page=False)`: the words in a box of the screen; `None`: neither can be had, and
         the run goes by the picture alone. `brain`: its `(model, level)`, for the events. `direct`: the user's own box has
-        started the run (`run.Direct`)."""
+        started the run (`run.Direct`). `opener`: what shows a web address in the user's browser (`opener.Opener`), `None`: nothing can."""
         self._url = url
         self._log = log
         self._dry_run = dry_run
@@ -56,7 +56,7 @@ class FastHand:
         self._questions = Questions(self._run, self._wire, hand=hand, namer=namer, search=search, front=front,
                                     approve=self._approve, desk=self._desk)
         self._work = Work(self._run, self._wire, self._watch, self._questions, hand=hand, front=front, dry_run=dry_run,
-                          desk=self._desk)
+                          desk=self._desk, opener=opener)
 
     # --- for the caller, from any thread --------------------------------------
     def run(self, request):

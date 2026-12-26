@@ -40,9 +40,11 @@ class _Seen:
     selected: tuple[str, ...] | None = None     # what the Delete key would take,
     folder: Path | None = None          # and where it lies
 
-    def told(self):
-        """What the caller has to go by: the words count, not the strokes that a blinking cursor is read as now and then."""
-        named = [(name.name, words_in(name.written or ""), words_in(name.alone or ""), name.read) for name in self.named]
+    def told(self, by_what_they_say):
+        """What the caller has to go by: the words count, not the strokes that a blinking cursor is read as now and then. No two readings of
+        a picture are quite alike: `by_what_they_say`: of the words read there only what they say a click does."""
+        named = [(name.name, *((target.effect(name.name or name.alone or name.written or "", misread=True),) if by_what_they_say else
+                               (words_in(name.written or ""), words_in(name.alone or ""))), name.read) for name in self.named]
         return named, self.dialog, self.focused, self.over, self.file, self.on_disk, self.selected, self.folder
 
 
@@ -78,11 +80,14 @@ class Questions:
     async def needed(self, step, item, look, places, searched):
         """What must be asked before this step, or `None`. `places`: the screen pixels it acts
         at. `searched`: a Return would start what the overview's search has found by now."""
+        if self._desk and step.verb == "type":      # a line break inside a text is written, and no key
+            step = replace(step, text=step.text.replace("\n", " "))
         self._found = await self._result(step) if searched and look.overview is True else None
         held = tuple(self._hand.held) if self._hand else ()
         self._looked_at = step, places, held
         self._look, self._text = look, None
-        if self._desk and places and await asyncio.to_thread(self._desk.only_selects, step, look, places):
+        if self._desk and places and (await asyncio.to_thread(self._desk.only_selects, step, look, places)
+                                      or self._desk.is_the_same_picture_again(look, places)):
             self._seen = _Seen((NOTHING_KNOWN,))
             return None
         self._seen = seen = await self._look_at(look, *self._looked_at)
@@ -181,9 +186,12 @@ class Questions:
 
     async def still_so(self, look):
         """What the last question rested on is still what it was: a yes is for what was seen."""
-        if (await self._look_at(look, *self._looked_at)).told() != self._seen.told():
+        by_what_they_say, now = self._desk is not None, await self._look_at(look, *self._looked_at)
+        if now.told(by_what_they_say) != self._seen.told(by_what_they_say):
             return False
         if self._text is None:
+            return True
+        if self._desk and await asyncio.to_thread(self._desk.the_text_still_stands, self._look, look):
             return True
         return self._text == await asyncio.to_thread(self._desk.text_that_leaves, look, self._in_a_terminal)
 

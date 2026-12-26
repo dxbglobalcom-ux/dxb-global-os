@@ -17,10 +17,12 @@ from front import Claim, Front, Place  # noqa: E402
 from frontwindow import FrontWindow  # noqa: E402
 from keyboard import Keyboard  # noqa: E402
 from tree import all_children, around, below, children, corner, size  # noqa: E402
+from xwindow import XWindow, whose  # noqa: E402
 
 LOOKS_APART_S = 0.05     # the eye and the window watch refresh at most this often
 SEARCH_S = 1             # results arrive one after another: the wait until something is selected
-UNKNOWN = {"front": None, "place": None, "title": "", "silent": (), "windows": (), "holder": None, "program": "", "menu": False}
+UNKNOWN = {"front": None, "place": None, "title": "", "silent": (), "windows": (), "holder": None, "program": "", "belongs": False,
+           "menu": False}
 CALL_MS = 500            # a program that does not answer this fast is passed over
 
 
@@ -40,6 +42,7 @@ class Windows:
         self._bus = bus
         self._own = own
         self._front = Front()
+        self._x = XWindow()
         self._stages = ()           # where the shell keeps the windows of programs
         # What `eye.Look` holds of the windows: front (as `_active`), overview, its search holds the keyboard, when this was true.
         self.now = (UNKNOWN, None, None, 0.0)
@@ -47,7 +50,7 @@ class Windows:
         self._closed = threading.Event()
         self._asker = Asker(lambda: Atspi.set_timeout(CALL_MS, CALL_MS))
         self.front = FrontWindow(self._asker.ask, self._front_window)
-        self.keyboard = Keyboard(bus, self._asker.ask, self._front_window)
+        self.keyboard = Keyboard(bus, self._asker.ask, self._front_window, self._x)
         self._thread = threading.Thread(target=self._watch, name="fast-hand-windows", daemon=True)
         self._thread.start()
 
@@ -78,7 +81,7 @@ class Windows:
                 searching = stage_has_it if overview else None
                 if overview:
                     # The shell has the keyboard, whatever a program says.
-                    front = front | {"front": "", "place": None, "title": "", "holder": "", "program": ""}
+                    front = front | {"front": "", "place": None, "title": "", "holder": "", "program": "", "belongs": False}
                 elif stage_has_it is False:
                     front = front | {"menu": True}
                 self.now = (front, overview, searching, began)
@@ -118,9 +121,10 @@ class Windows:
         windows = self._framed(stack or (), claims)
         if front is None:
             return UNKNOWN | {"silent": tuple(silent), "windows": windows}
+        program, belongs = whose(front.name.partition(" :")[0], self._x)
         title = next((claim.title for claim in claims if claim.name == front.name), "")
         return {"front": front.name, "place": self._front.place, "title": title, "silent": tuple(silent), "windows": windows,
-                "holder": self._front.holder, "program": front.name.partition(" :")[0]}
+                "holder": self._front.holder, "program": program, "belongs": belongs or front.dialog}
 
     def _framed(self, stack, claims):
         """The windows without the shadow the compositor counts to them: it is as wide on one side as on the other (measured)."""

@@ -115,17 +115,16 @@ def run(args, home):
     path = _log_of_this_run(home)
     handed_over = _handed_over() if args.direct else None
     with (_whole_desktop(args, home, handed_over), _alone(home), guard.at_work(home, path),
-          _desktop(args, home, path, handed_over) as (eye, hand, namer, search, front, keyboard, read)):
-        if frame_size(eye.screen, args.scale)[0] < LEAST_WIDTH:
+          _desktop(args, home, path, handed_over) as desktop):
+        if frame_size(desktop["eye"].screen, args.scale)[0] < LEAST_WIDTH:
             raise Refused(f"--scale {args.scale:g} gives a picture too small to read: at least {LEAST_WIDTH} pixels wide")
         awake = _awake(home, args.model, args.effort)
         log, door_at = RunLog(path), home / "control.sock"
         ending.fast_hand = fast_hand = FastHand(
-            url=awake.url, token=awake.token, eye=eye, hand=hand, namer=namer, log=log,
+            url=awake.url, token=awake.token, log=log,
             settings=Settings(ask_timeout_s=args.ask_timeout), dry_run=args.dry_run,
-            approve=frozenset(args.approve), scale=args.scale, out=args.told, search=search, called=CALLED,
-            front=front, ways=ways.told(), keyboard=keyboard, read=read, brain=(args.model, args.effort),
-            direct=handed_over and Direct(handed_over["key"], handed_over["mark"], str(door_at)))
+            approve=frozenset(args.approve), scale=args.scale, out=args.told, called=CALLED, ways=ways.told(), brain=(args.model, args.effort),
+            direct=handed_over and Direct(handed_over["key"], handed_over["mark"], str(door_at)), **desktop)
         door = serve_control(fast_hand, door_at)
         try:
             return fast_hand.run(args.request).exit_code
@@ -256,25 +255,25 @@ def _whole_desktop(args, home, given):
 
 @contextmanager
 def _desktop(args, home, log, given):
-    """`(eye, hand, namer, search, front, keyboard, read)`: a picture, or the real screen, with a guard over its hand."""
+    """What a `FastHand` is told of the desktop, by the names of its arguments: a picture, or the real screen, with a guard over its hand."""
     reader = Reader(home, LANGUAGES)
     if args.picture:
         try:
             eye = PictureEye(args.picture)
         except OSError as exc:
             raise Refused(f"the picture cannot be read: {exc}") from exc
-        yield eye, None, lambda x, y: named_at(reader, eye.look().picture, x, y), None, None, None, None
+        yield {"eye": eye, "hand": None, "namer": lambda x, y: named_at(reader, eye.look().picture, x, y)}
         return
     sign = Sign() if args.dry_run else guard.start(log)
     sign.busy("opening the desktop", OPENING_S)
     from desktop import Desktop  # only a real run touches the desktop's own modules
     with Desktop(reader, sign, **({"mark": given["mark"]} if given else {})) as desktop:
         sign.idle()
-        # What the desktop tells of the keyboard, for a hand that uses it.
-        hand, keyboard, read = (None, None, None) if args.dry_run else (
-            desktop.hand, getattr(desktop, "keyboard", None), reader.words_in)
+        # What the desktop tells of the keyboard, and what opens a page there, for a hand that uses it.
+        for_the_hand = {"hand": None} if args.dry_run else {
+            "hand": desktop.hand, "keyboard": getattr(desktop, "keyboard", None), "opener": getattr(desktop, "opener", None), "read": reader.words_in}
         try:
-            yield desktop.eye, hand, desktop.namer, desktop.search, desktop.front, keyboard, read
+            yield {"eye": desktop.eye, "namer": desktop.namer, "search": desktop.search, "front": desktop.front, **for_the_hand}
         finally:
             sign.busy("closing the desktop", CLOSING_S)
 

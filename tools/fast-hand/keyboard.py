@@ -12,10 +12,12 @@ from gi.repository import Atspi, Gio, GLib
 from asking import Field
 from target import BUTTONS, FILES
 from tree import all_children, shown_name
+from xwindow import whose
 
 CALL_MS = 500       # a clock that does not answer this fast does not answer
 READING_S = 1       # a window is searched for so long at most (measured: 0.01 to 0.04 s)
 KIND = ". "         # Files calls a file by its name and its kind: `a.txt. File`
+WRITABLE = {"entry", "combo box", "search box"}     # what programs call a text field beside `text`; Firefox its address bar (measured)
 LEVELS = 14         # from what lies under a point up to what a click on it presses or selects (measured: 0 to 6)
 ROWS = {"table cell", "table row", "list item", "tree item"}
 FILES_VIEW = "NautilusFilesView"    # as Files calls the part of its window that shows a folder
@@ -24,11 +26,13 @@ INSIDE_A_FIELD = {"invalid", "panel", "text", "filler"}     # parts of a field's
 
 
 class Keyboard:
-    def __init__(self, bus, ask, find):
-        """`ask(question, *about)`: as `asker.Asker.ask`. `find()`: the window in front, or `None`; called through `ask`."""
+    def __init__(self, bus, ask, find, x):
+        """`ask(question, *about)`: as `asker.Asker.ask`. `find()`: the window in front, or `None`; called through `ask`. `x`: as
+        `xwindow.XWindow`."""
         self._bus = bus
         self._ask = ask
         self._find = find
+        self._x = x
         self._last = None       # the thing that had the keyboard when it was last asked
         self._things = {}       # id -> thing
 
@@ -92,7 +96,10 @@ class Keyboard:
             return None
         id = f"{thing.app.bus_name}{thing.path}"
         self._things[id] = thing
-        return Field(id=id, role=thing.get_role_name(), name=thing.get_name() or "", text=_text(thing),
+        role = thing.get_role_name()
+        if role in WRITABLE and thing.get_state_set().contains(Atspi.StateType.EDITABLE):
+            role = "text"
+        return Field(id=id, role=role, name=thing.get_name() or "", text=_text(thing),
                      part=thing.get_accessible_id() or "")
 
     def _still_has_it(self, window):
@@ -155,7 +162,7 @@ class Keyboard:
 
     def _shown_name(self):
         window = self._find()
-        return window and shown_name(window.get_application().get_name())
+        return window and shown_name(whose(window.get_application().get_name(), self._x)[0])
 
     @staticmethod
     def _shown(top):

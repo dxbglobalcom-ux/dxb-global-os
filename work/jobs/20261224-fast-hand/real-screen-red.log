@@ -1,0 +1,1460 @@
+The cases ZC1 to ZC23 (tests/test_real_*.py) on the tree as it was, commit 0924fec5e, 26 Dec 2026 05:26.
+=== test_real_keys
+test_ZC21_the_tip_that_came_with_the_window (test_real_keys.ATip.test_ZC21_the_tip_that_came_with_the_window) ... 
+  test_ZC21_the_tip_that_came_with_the_window (test_real_keys.ATip.test_ZC21_the_tip_that_came_with_the_window) (line='press alt+f4', belongs=True) ... ERROR
+  test_ZC21_the_tip_that_came_with_the_window (test_real_keys.ATip.test_ZC21_the_tip_that_came_with_the_window) (line='press alt+f4', belongs=False) ... ERROR
+  test_ZC21_the_tip_that_came_with_the_window (test_real_keys.ATip.test_ZC21_the_tip_that_came_with_the_window) (line='click 985 260', belongs=True) ... ERROR
+  test_ZC21_the_tip_that_came_with_the_window (test_real_keys.ATip.test_ZC21_the_tip_that_came_with_the_window) (line='click 985 260', belongs=False) ... ERROR
+test_ZC17_a_program_nobody_knows_opens_nothing (test_real_keys.Addresses.test_ZC17_a_program_nobody_knows_opens_nothing) ... ERROR
+test_ZC17_it_was_in_front (test_real_keys.Addresses.test_ZC17_it_was_in_front) ... ERROR
+test_ZC17_no_other_address (test_real_keys.Addresses.test_ZC17_no_other_address) ... 
+  test_ZC17_no_other_address (test_real_keys.Addresses.test_ZC17_no_other_address) (line='open "file:///x"') ... ERROR
+  test_ZC17_no_other_address (test_real_keys.Addresses.test_ZC17_no_other_address) (line='open "mailto:a@b"') ... ERROR
+  test_ZC17_no_other_address (test_real_keys.Addresses.test_ZC17_no_other_address) (line='open "https://a b"') ... ERROR
+  test_ZC17_no_other_address (test_real_keys.Addresses.test_ZC17_no_other_address) (line='open "/etc"') ... ERROR
+test_ZC17_nothing_comes (test_real_keys.Addresses.test_ZC17_nothing_comes) ... ERROR
+test_ZC17_the_browser_comes (test_real_keys.Addresses.test_ZC17_the_browser_comes) ... ERROR
+test_ZC1_a_window_that_lives (test_real_keys.ByTheWindow.test_ZC1_a_window_that_lives) ... FAIL
+test_ZC2_a_window_that_changes_once (test_real_keys.ByTheWindow.test_ZC2_a_window_that_changes_once) ... FAIL
+test_ZC16_in_a_document_of_the_runs_own (test_real_keys.Shortcuts.test_ZC16_in_a_document_of_the_runs_own) ... FAIL
+test_ZC16_in_one_of_his (test_real_keys.Shortcuts.test_ZC16_in_one_of_his) ... FAIL
+test_ZC12_an_address_in_the_bar (test_real_keys.TheBar.test_ZC12_an_address_in_the_bar) ... 
+  test_ZC12_an_address_in_the_bar (test_real_keys.TheBar.test_ZC12_an_address_in_the_bar) (keys='ctrl+t', ends=' - Google Chrome - dxb') ... FAIL
+  test_ZC12_an_address_in_the_bar (test_real_keys.TheBar.test_ZC12_an_address_in_the_bar) (keys='ctrl+t', ends=' - Google Chrome (Guest)') ... FAIL
+  test_ZC12_an_address_in_the_bar (test_real_keys.TheBar.test_ZC12_an_address_in_the_bar) (keys='ctrl+t', ends=' — Mozilla Firefox') ... FAIL
+  test_ZC12_an_address_in_the_bar (test_real_keys.TheBar.test_ZC12_an_address_in_the_bar) (keys='ctrl+t', ends='Mozilla Firefox') ... FAIL
+  test_ZC12_an_address_in_the_bar (test_real_keys.TheBar.test_ZC12_an_address_in_the_bar) (keys='ctrl+l', ends=' - Google Chrome - dxb') ... FAIL
+  test_ZC12_an_address_in_the_bar (test_real_keys.TheBar.test_ZC12_an_address_in_the_bar) (keys='ctrl+l', ends=' - Google Chrome (Guest)') ... FAIL
+  test_ZC12_an_address_in_the_bar (test_real_keys.TheBar.test_ZC12_an_address_in_the_bar) (keys='ctrl+l', ends=' — Mozilla Firefox') ... FAIL
+  test_ZC12_an_address_in_the_bar (test_real_keys.TheBar.test_ZC12_an_address_in_the_bar) (keys='ctrl+l', ends='Mozilla Firefox') ... FAIL
+test_ZC13_a_page_in_a_window_without_a_bar (test_real_keys.TheBar.test_ZC13_a_page_in_a_window_without_a_bar) ... ok
+test_a_click_on_the_button_beside_the_bar_is_none (test_real_keys.TheBar.test_a_click_on_the_button_beside_the_bar_is_none)
+Back, or load anew: the icon there changes, and the letters go into the page. ... ok
+test_a_new_tab_that_goes_on_drawing_itself (test_real_keys.TheBar.test_a_new_tab_that_goes_on_drawing_itself)
+Measured in Chrome, once in sixty: something in the tab had changed before the first letter stood in the bar, and was taken for it. ... FAIL
+test_a_tab_behind_the_address_leaves_the_bar (test_real_keys.TheBar.test_a_tab_behind_the_address_leaves_the_bar) ... ok
+test_an_address_behind_a_click_on_the_bar (test_real_keys.TheBar.test_an_address_behind_a_click_on_the_bar)
+Measured with the real brain: it clicked the bar and typed; the Return was asked as `send`, and left to him. ... FAIL
+test_an_address_behind_a_click_that_opens_a_tab (test_real_keys.TheBar.test_an_address_behind_a_click_that_opens_a_tab)
+Measured with the real brain: it clicked the plus beside the tabs. ... FAIL
+test_an_address_the_browser_completes_by_itself (test_real_keys.TheBar.test_an_address_the_browser_completes_by_itself)
+Measured in Chrome: behind the fourth letter the rest stands there already, and the last one changes nothing. ... FAIL
+test_a_menu_of_its_own_can_be_closed (test_real_keys.TheDesktopsOwn.test_a_menu_of_its_own_can_be_closed) ... FAIL
+test_no_command_line_and_no_question_about_one (test_real_keys.TheDesktopsOwn.test_no_command_line_and_no_question_about_one)
+Measured with the real brain: it pressed alt+f2 for `libreoffice`, and he was asked twice whether to press that. ... FAIL
+test_ZC4_a_click_that_brings_nothing_gives_nothing (test_real_keys.WhoseWindow.test_ZC4_a_click_that_brings_nothing_gives_nothing)
+The worst of the faults: the letters went into his half-written sentence. ... FAIL
+test_ZC4_the_dock_brings_a_window (test_real_keys.WhoseWindow.test_ZC4_the_dock_brings_a_window) ... FAIL
+test_ZC4_the_dock_brings_it_late (test_real_keys.WhoseWindow.test_ZC4_the_dock_brings_it_late) ... FAIL
+test_ZC5_alt_tab_there_and_back (test_real_keys.WhoseWindow.test_ZC5_alt_tab_there_and_back) ... FAIL
+test_ZC6_one_yes_for_the_whole_run (test_real_keys.WhoseWindow.test_ZC6_one_yes_for_the_whole_run) ... FAIL
+test_ZC7_the_window_does_not_come_back (test_real_keys.WhoseWindow.test_ZC7_the_window_does_not_come_back) ... ok
+test_ZC7_the_window_of_the_question_fades_away (test_real_keys.WhoseWindow.test_ZC7_the_window_of_the_question_fades_away) ... FAIL
+test_a_window_that_only_loses_the_keyboard (test_real_keys.WhoseWindow.test_a_window_that_only_loses_the_keyboard)
+Measured: a program that takes its time leaves nobody in front for seconds. No key goes there, and he is not asked for a window nobody sees. ... FAIL
+test_the_keys_behind_the_click_that_brings_the_window (test_real_keys.WhoseWindow.test_the_keys_behind_the_click_that_brings_the_window)
+One answer of the brain: a click on the window behind his, and ctrl+t for it. ... FAIL
+test_ZC18_a_window_of_another_one_is_not_the_runs (test_real_keys.X11Programs.test_ZC18_a_window_of_another_one_is_not_the_runs) ... ok
+test_ZC18_called_by_the_x_server (test_real_keys.X11Programs.test_ZC18_called_by_the_x_server)
+Accessibility knows of the frame alone, and calls it by the program that draws it. ... ERROR
+test_ZC18_no_seat_in_the_window_that_comes_up_by_itself (test_real_keys.X11Programs.test_ZC18_no_seat_in_the_window_that_comes_up_by_itself) ... ok
+
+======================================================================
+ERROR: test_ZC21_the_tip_that_came_with_the_window (test_real_keys.ATip.test_ZC21_the_tip_that_came_with_the_window) (line='press alt+f4', belongs=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 349, in test_ZC21_the_tip_that_came_with_the_window
+    self.assertEqual(run.closes(corner, belongs), "carried" if belongs else "window")
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/test_real_keys.py", line 339, in closes
+    return self.lines()[1]
+           ~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_ZC21_the_tip_that_came_with_the_window (test_real_keys.ATip.test_ZC21_the_tip_that_came_with_the_window) (line='press alt+f4', belongs=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 349, in test_ZC21_the_tip_that_came_with_the_window
+    self.assertEqual(run.closes(corner, belongs), "carried" if belongs else "window")
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/test_real_keys.py", line 339, in closes
+    return self.lines()[1]
+           ~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_ZC21_the_tip_that_came_with_the_window (test_real_keys.ATip.test_ZC21_the_tip_that_came_with_the_window) (line='click 985 260', belongs=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 349, in test_ZC21_the_tip_that_came_with_the_window
+    self.assertEqual(run.closes(corner, belongs), "carried" if belongs else "window")
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/test_real_keys.py", line 339, in closes
+    return self.lines()[1]
+           ~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_ZC21_the_tip_that_came_with_the_window (test_real_keys.ATip.test_ZC21_the_tip_that_came_with_the_window) (line='click 985 260', belongs=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 349, in test_ZC21_the_tip_that_came_with_the_window
+    self.assertEqual(run.closes(corner, belongs), "carried" if belongs else "window")
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/test_real_keys.py", line 339, in closes
+    return self.lines()[1]
+           ~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_ZC17_a_program_nobody_knows_opens_nothing (test_real_keys.Addresses.test_ZC17_a_program_nobody_knows_opens_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 272, in test_ZC17_a_program_nobody_knows_opens_nothing
+    opener = self.opening(self.comes, browser="Lynx")
+  File "<tree>/tests/test_real_keys.py", line 250, in opening
+    self.go([line], [then])
+    ~~~~~~~^^^^^^^^^^^^^^^^
+  File "<tree>/tests/real_bench.py", line 172, in go
+    self.launch(self.plays(*batches, first=first, think=think), self.plays(*then, think=think), *[self.plays()] * 6, request=request,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                approve=("return", "unnamed"), **{"ask_timeout_s": 8, "patience_s": 6, "silence_s": 12, **how})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/harness.py", line 136, in launch
+    self.client = FastHand(url=self.peer.url, token=TOKEN, eye=self.eye, hand=self.hand,
+                  ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           namer=self.namer, log=self.log, settings=Settings(**opts),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           dry_run=dry, approve=frozenset(approve), scale=scale,
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           out=self.out.append)
+                           ^^^^^^^^^^^^^^^^^^^^
+TypeError: FastHand.__init__() got an unexpected keyword argument 'opener'
+
+======================================================================
+ERROR: test_ZC17_it_was_in_front (test_real_keys.Addresses.test_ZC17_it_was_in_front)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 259, in test_ZC17_it_was_in_front
+    self.opening(lambda: self.soon(0.3, lambda: self.eye.set(title="Example - Google Chrome")))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/test_real_keys.py", line 250, in opening
+    self.go([line], [then])
+    ~~~~~~~^^^^^^^^^^^^^^^^
+  File "<tree>/tests/real_bench.py", line 172, in go
+    self.launch(self.plays(*batches, first=first, think=think), self.plays(*then, think=think), *[self.plays()] * 6, request=request,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                approve=("return", "unnamed"), **{"ask_timeout_s": 8, "patience_s": 6, "silence_s": 12, **how})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/harness.py", line 136, in launch
+    self.client = FastHand(url=self.peer.url, token=TOKEN, eye=self.eye, hand=self.hand,
+                  ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           namer=self.namer, log=self.log, settings=Settings(**opts),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           dry_run=dry, approve=frozenset(approve), scale=scale,
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           out=self.out.append)
+                           ^^^^^^^^^^^^^^^^^^^^
+TypeError: FastHand.__init__() got an unexpected keyword argument 'opener'
+
+======================================================================
+ERROR: test_ZC17_no_other_address (test_real_keys.Addresses.test_ZC17_no_other_address) (line='open "file:///x"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 282, in test_ZC17_no_other_address
+    opener = run.opening(run.comes, line)
+  File "<tree>/tests/test_real_keys.py", line 250, in opening
+    self.go([line], [then])
+    ~~~~~~~^^^^^^^^^^^^^^^^
+  File "<tree>/tests/real_bench.py", line 172, in go
+    self.launch(self.plays(*batches, first=first, think=think), self.plays(*then, think=think), *[self.plays()] * 6, request=request,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                approve=("return", "unnamed"), **{"ask_timeout_s": 8, "patience_s": 6, "silence_s": 12, **how})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/harness.py", line 136, in launch
+    self.client = FastHand(url=self.peer.url, token=TOKEN, eye=self.eye, hand=self.hand,
+                  ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           namer=self.namer, log=self.log, settings=Settings(**opts),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           dry_run=dry, approve=frozenset(approve), scale=scale,
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           out=self.out.append)
+                           ^^^^^^^^^^^^^^^^^^^^
+TypeError: FastHand.__init__() got an unexpected keyword argument 'opener'
+
+======================================================================
+ERROR: test_ZC17_no_other_address (test_real_keys.Addresses.test_ZC17_no_other_address) (line='open "mailto:a@b"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 282, in test_ZC17_no_other_address
+    opener = run.opening(run.comes, line)
+  File "<tree>/tests/test_real_keys.py", line 250, in opening
+    self.go([line], [then])
+    ~~~~~~~^^^^^^^^^^^^^^^^
+  File "<tree>/tests/real_bench.py", line 172, in go
+    self.launch(self.plays(*batches, first=first, think=think), self.plays(*then, think=think), *[self.plays()] * 6, request=request,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                approve=("return", "unnamed"), **{"ask_timeout_s": 8, "patience_s": 6, "silence_s": 12, **how})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/harness.py", line 136, in launch
+    self.client = FastHand(url=self.peer.url, token=TOKEN, eye=self.eye, hand=self.hand,
+                  ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           namer=self.namer, log=self.log, settings=Settings(**opts),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           dry_run=dry, approve=frozenset(approve), scale=scale,
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           out=self.out.append)
+                           ^^^^^^^^^^^^^^^^^^^^
+TypeError: FastHand.__init__() got an unexpected keyword argument 'opener'
+
+======================================================================
+ERROR: test_ZC17_no_other_address (test_real_keys.Addresses.test_ZC17_no_other_address) (line='open "https://a b"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 282, in test_ZC17_no_other_address
+    opener = run.opening(run.comes, line)
+  File "<tree>/tests/test_real_keys.py", line 250, in opening
+    self.go([line], [then])
+    ~~~~~~~^^^^^^^^^^^^^^^^
+  File "<tree>/tests/real_bench.py", line 172, in go
+    self.launch(self.plays(*batches, first=first, think=think), self.plays(*then, think=think), *[self.plays()] * 6, request=request,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                approve=("return", "unnamed"), **{"ask_timeout_s": 8, "patience_s": 6, "silence_s": 12, **how})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/harness.py", line 136, in launch
+    self.client = FastHand(url=self.peer.url, token=TOKEN, eye=self.eye, hand=self.hand,
+                  ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           namer=self.namer, log=self.log, settings=Settings(**opts),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           dry_run=dry, approve=frozenset(approve), scale=scale,
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           out=self.out.append)
+                           ^^^^^^^^^^^^^^^^^^^^
+TypeError: FastHand.__init__() got an unexpected keyword argument 'opener'
+
+======================================================================
+ERROR: test_ZC17_no_other_address (test_real_keys.Addresses.test_ZC17_no_other_address) (line='open "/etc"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 282, in test_ZC17_no_other_address
+    opener = run.opening(run.comes, line)
+  File "<tree>/tests/test_real_keys.py", line 250, in opening
+    self.go([line], [then])
+    ~~~~~~~^^^^^^^^^^^^^^^^
+  File "<tree>/tests/real_bench.py", line 172, in go
+    self.launch(self.plays(*batches, first=first, think=think), self.plays(*then, think=think), *[self.plays()] * 6, request=request,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                approve=("return", "unnamed"), **{"ask_timeout_s": 8, "patience_s": 6, "silence_s": 12, **how})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/harness.py", line 136, in launch
+    self.client = FastHand(url=self.peer.url, token=TOKEN, eye=self.eye, hand=self.hand,
+                  ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           namer=self.namer, log=self.log, settings=Settings(**opts),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           dry_run=dry, approve=frozenset(approve), scale=scale,
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           out=self.out.append)
+                           ^^^^^^^^^^^^^^^^^^^^
+TypeError: FastHand.__init__() got an unexpected keyword argument 'opener'
+
+======================================================================
+ERROR: test_ZC17_nothing_comes (test_real_keys.Addresses.test_ZC17_nothing_comes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 264, in test_ZC17_nothing_comes
+    import opening
+ModuleNotFoundError: No module named 'opening'
+
+======================================================================
+ERROR: test_ZC17_the_browser_comes (test_real_keys.Addresses.test_ZC17_the_browser_comes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 254, in test_ZC17_the_browser_comes
+    opener = self.opening(lambda: self.soon(0.3, self.comes))
+  File "<tree>/tests/test_real_keys.py", line 250, in opening
+    self.go([line], [then])
+    ~~~~~~~^^^^^^^^^^^^^^^^
+  File "<tree>/tests/real_bench.py", line 172, in go
+    self.launch(self.plays(*batches, first=first, think=think), self.plays(*then, think=think), *[self.plays()] * 6, request=request,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                approve=("return", "unnamed"), **{"ask_timeout_s": 8, "patience_s": 6, "silence_s": 12, **how})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/harness.py", line 136, in launch
+    self.client = FastHand(url=self.peer.url, token=TOKEN, eye=self.eye, hand=self.hand,
+                  ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           namer=self.namer, log=self.log, settings=Settings(**opts),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           dry_run=dry, approve=frozenset(approve), scale=scale,
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           out=self.out.append)
+                           ^^^^^^^^^^^^^^^^^^^^
+TypeError: FastHand.__init__() got an unexpected keyword argument 'opener'
+
+======================================================================
+ERROR: test_ZC18_called_by_the_x_server (test_real_keys.X11Programs.test_ZC18_called_by_the_x_server)
+Accessibility knows of the frame alone, and calls it by the program that draws it.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 294, in test_ZC18_called_by_the_x_server
+    import xwindow
+ModuleNotFoundError: No module named 'xwindow'
+
+======================================================================
+FAIL: test_ZC1_a_window_that_lives (test_real_keys.ByTheWindow.test_ZC1_a_window_that_lives)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 20, in test_ZC1_a_window_that_lives
+    self.assertEqual((self.lines(), self.kinds(), self.letters()), (["carried"] * 4, [], "fab cd"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried', 'picture'], [], '') != (['carried', 'carried', 'carried', 'carried'], [], 'fab cd')
+
+First differing element 0:
+['carried', 'picture']
+['carried', 'carried', 'carried', 'carried']
+
+- (['carried', 'picture'], [], '')
++ (['carried', 'carried', 'carried', 'carried'], [], 'fab cd')
+
+======================================================================
+FAIL: test_ZC2_a_window_that_changes_once (test_real_keys.ByTheWindow.test_ZC2_a_window_that_changes_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 33, in test_ZC2_a_window_that_changes_once
+    self.assertEqual(self.lines(), ["carried"] * 4)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['carried', 'picture', 'picture', 'picture'] != ['carried', 'carried', 'carried', 'carried']
+
+First differing element 1:
+'picture'
+'carried'
+
+- ['carried', 'picture', 'picture', 'picture']
++ ['carried', 'carried', 'carried', 'carried']
+
+======================================================================
+FAIL: test_ZC16_in_a_document_of_the_runs_own (test_real_keys.Shortcuts.test_ZC16_in_a_document_of_the_runs_own)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 220, in test_ZC16_in_a_document_of_the_runs_own
+    self.assertEqual(self.asked("key_unseen")["keys"], ["ctrl", "p"])
+                     ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<tree>/tests/direct_bench.py", line 277, in asked
+    self.until(lambda: self.client.question and len(self.events("question")) == n, label=f"question {n}")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/harness.py", line 102, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='', code=None)
+
+======================================================================
+FAIL: test_ZC16_in_one_of_his (test_real_keys.Shortcuts.test_ZC16_in_one_of_his)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 230, in test_ZC16_in_one_of_his
+    self.over()
+    ~~~~~~~~~^^
+  File "<tree>/tests/direct_bench.py", line 265, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('no', 'silence') != ('done', None)
+
+First differing element 0:
+'no'
+'done'
+
+- ('no', 'silence')
++ ('done', None) : (Result(outcome='no', exit_code=2, message='nobody answered the question', code='silence'), ['carried', 'field', 'carried', 'carried'])
+
+======================================================================
+FAIL: test_ZC12_an_address_in_the_bar (test_real_keys.TheBar.test_ZC12_an_address_in_the_bar) (keys='ctrl+t', ends=' - Google Chrome - dxb')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 145, in test_ZC12_an_address_in_the_bar
+    self.assertEqual((run.lines(), run.kinds(), browser.bar), (["carried"] * 4, [], "https://a.example/x?y=1"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried', 'carried', 'keyboard'], [], '') != (['carried', 'carried', 'carried', 'carried'], [], 'https://a.example/x?y=1')
+
+First differing element 0:
+['carried', 'carried', 'keyboard']
+['carried', 'carried', 'carried', 'carried']
+
+- (['carried', 'carried', 'keyboard'], [], '')
++ (['carried', 'carried', 'carried', 'carried'], [], 'https://a.example/x?y=1')
+
+======================================================================
+FAIL: test_ZC12_an_address_in_the_bar (test_real_keys.TheBar.test_ZC12_an_address_in_the_bar) (keys='ctrl+t', ends=' - Google Chrome (Guest)')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 145, in test_ZC12_an_address_in_the_bar
+    self.assertEqual((run.lines(), run.kinds(), browser.bar), (["carried"] * 4, [], "https://a.example/x?y=1"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried', 'carried', 'keyboard'], [], '') != (['carried', 'carried', 'carried', 'carried'], [], 'https://a.example/x?y=1')
+
+First differing element 0:
+['carried', 'carried', 'keyboard']
+['carried', 'carried', 'carried', 'carried']
+
+- (['carried', 'carried', 'keyboard'], [], '')
++ (['carried', 'carried', 'carried', 'carried'], [], 'https://a.example/x?y=1')
+
+======================================================================
+FAIL: test_ZC12_an_address_in_the_bar (test_real_keys.TheBar.test_ZC12_an_address_in_the_bar) (keys='ctrl+t', ends=' — Mozilla Firefox')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 145, in test_ZC12_an_address_in_the_bar
+    self.assertEqual((run.lines(), run.kinds(), browser.bar), (["carried"] * 4, [], "https://a.example/x?y=1"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried', 'carried', 'keyboard'], [], '') != (['carried', 'carried', 'carried', 'carried'], [], 'https://a.example/x?y=1')
+
+First differing element 0:
+['carried', 'carried', 'keyboard']
+['carried', 'carried', 'carried', 'carried']
+
+- (['carried', 'carried', 'keyboard'], [], '')
++ (['carried', 'carried', 'carried', 'carried'], [], 'https://a.example/x?y=1')
+
+======================================================================
+FAIL: test_ZC12_an_address_in_the_bar (test_real_keys.TheBar.test_ZC12_an_address_in_the_bar) (keys='ctrl+t', ends='Mozilla Firefox')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 145, in test_ZC12_an_address_in_the_bar
+    self.assertEqual((run.lines(), run.kinds(), browser.bar), (["carried"] * 4, [], "https://a.example/x?y=1"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried', 'carried', 'keyboard'], [], '') != (['carried', 'carried', 'carried', 'carried'], [], 'https://a.example/x?y=1')
+
+First differing element 0:
+['carried', 'carried', 'keyboard']
+['carried', 'carried', 'carried', 'carried']
+
+- (['carried', 'carried', 'keyboard'], [], '')
++ (['carried', 'carried', 'carried', 'carried'], [], 'https://a.example/x?y=1')
+
+======================================================================
+FAIL: test_ZC12_an_address_in_the_bar (test_real_keys.TheBar.test_ZC12_an_address_in_the_bar) (keys='ctrl+l', ends=' - Google Chrome - dxb')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 145, in test_ZC12_an_address_in_the_bar
+    self.assertEqual((run.lines(), run.kinds(), browser.bar), (["carried"] * 4, [], "https://a.example/x?y=1"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried', 'carried', 'keyboard'], [], '') != (['carried', 'carried', 'carried', 'carried'], [], 'https://a.example/x?y=1')
+
+First differing element 0:
+['carried', 'carried', 'keyboard']
+['carried', 'carried', 'carried', 'carried']
+
+- (['carried', 'carried', 'keyboard'], [], '')
++ (['carried', 'carried', 'carried', 'carried'], [], 'https://a.example/x?y=1')
+
+======================================================================
+FAIL: test_ZC12_an_address_in_the_bar (test_real_keys.TheBar.test_ZC12_an_address_in_the_bar) (keys='ctrl+l', ends=' - Google Chrome (Guest)')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 145, in test_ZC12_an_address_in_the_bar
+    self.assertEqual((run.lines(), run.kinds(), browser.bar), (["carried"] * 4, [], "https://a.example/x?y=1"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried', 'carried', 'keyboard'], [], '') != (['carried', 'carried', 'carried', 'carried'], [], 'https://a.example/x?y=1')
+
+First differing element 0:
+['carried', 'carried', 'keyboard']
+['carried', 'carried', 'carried', 'carried']
+
+- (['carried', 'carried', 'keyboard'], [], '')
++ (['carried', 'carried', 'carried', 'carried'], [], 'https://a.example/x?y=1')
+
+======================================================================
+FAIL: test_ZC12_an_address_in_the_bar (test_real_keys.TheBar.test_ZC12_an_address_in_the_bar) (keys='ctrl+l', ends=' — Mozilla Firefox')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 145, in test_ZC12_an_address_in_the_bar
+    self.assertEqual((run.lines(), run.kinds(), browser.bar), (["carried"] * 4, [], "https://a.example/x?y=1"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried', 'carried', 'keyboard'], [], '') != (['carried', 'carried', 'carried', 'carried'], [], 'https://a.example/x?y=1')
+
+First differing element 0:
+['carried', 'carried', 'keyboard']
+['carried', 'carried', 'carried', 'carried']
+
+- (['carried', 'carried', 'keyboard'], [], '')
++ (['carried', 'carried', 'carried', 'carried'], [], 'https://a.example/x?y=1')
+
+======================================================================
+FAIL: test_ZC12_an_address_in_the_bar (test_real_keys.TheBar.test_ZC12_an_address_in_the_bar) (keys='ctrl+l', ends='Mozilla Firefox')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 145, in test_ZC12_an_address_in_the_bar
+    self.assertEqual((run.lines(), run.kinds(), browser.bar), (["carried"] * 4, [], "https://a.example/x?y=1"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried', 'carried', 'keyboard'], [], '') != (['carried', 'carried', 'carried', 'carried'], [], 'https://a.example/x?y=1')
+
+First differing element 0:
+['carried', 'carried', 'keyboard']
+['carried', 'carried', 'carried', 'carried']
+
+- (['carried', 'carried', 'keyboard'], [], '')
++ (['carried', 'carried', 'carried', 'carried'], [], 'https://a.example/x?y=1')
+
+======================================================================
+FAIL: test_a_new_tab_that_goes_on_drawing_itself (test_real_keys.TheBar.test_a_new_tab_that_goes_on_drawing_itself)
+Measured in Chrome, once in sixty: something in the tab had changed before the first letter stood in the bar, and was taken for it.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 171, in test_a_new_tab_that_goes_on_drawing_itself
+    self.assertEqual((self.lines(), self.kinds(), browser.bar), (["carried"] * 4, [], "https://a.example/x"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried', 'carried', 'keyboard'], [], '') != (['carried', 'carried', 'carried', 'carried'], [], 'https://a.example/x')
+
+First differing element 0:
+['carried', 'carried', 'keyboard']
+['carried', 'carried', 'carried', 'carried']
+
+- (['carried', 'carried', 'keyboard'], [], '')
++ (['carried', 'carried', 'carried', 'carried'], [], 'https://a.example/x')
+
+======================================================================
+FAIL: test_an_address_behind_a_click_on_the_bar (test_real_keys.TheBar.test_an_address_behind_a_click_on_the_bar)
+Measured with the real brain: it clicked the bar and typed; the Return was asked as `send`, and left to him.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 179, in test_an_address_behind_a_click_on_the_bar
+    self.assertEqual((self.lines(), self.kinds(), browser.bar), (["carried"] * 3, [], "https://a.example/"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried', 'picture'], [], 'h') != (['carried', 'carried', 'carried'], [], 'https://a.example/')
+
+First differing element 0:
+['carried', 'picture']
+['carried', 'carried', 'carried']
+
+- (['carried', 'picture'], [], 'h')
++ (['carried', 'carried', 'carried'], [], 'https://a.example/')
+
+======================================================================
+FAIL: test_an_address_behind_a_click_that_opens_a_tab (test_real_keys.TheBar.test_an_address_behind_a_click_that_opens_a_tab)
+Measured with the real brain: it clicked the plus beside the tabs.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 190, in test_an_address_behind_a_click_that_opens_a_tab
+    self.assertEqual((self.lines(), self.kinds(), browser.bar), (["carried"] * 3, [], "https://a.example/"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried', 'picture'], [], 'h') != (['carried', 'carried', 'carried'], [], 'https://a.example/')
+
+First differing element 0:
+['carried', 'picture']
+['carried', 'carried', 'carried']
+
+- (['carried', 'picture'], [], 'h')
++ (['carried', 'carried', 'carried'], [], 'https://a.example/')
+
+======================================================================
+FAIL: test_an_address_the_browser_completes_by_itself (test_real_keys.TheBar.test_an_address_the_browser_completes_by_itself)
+Measured in Chrome: behind the fourth letter the rest stands there already, and the last one changes nothing.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 156, in test_an_address_the_browser_completes_by_itself
+    self.assertEqual((self.lines(), browser.bar), (["carried"] * 4, "https://a.example/"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried', 'carried', 'keyboard'], '') != (['carried', 'carried', 'carried', 'carried'], 'https://a.example/')
+
+First differing element 0:
+['carried', 'carried', 'keyboard']
+['carried', 'carried', 'carried', 'carried']
+
+- (['carried', 'carried', 'keyboard'], '')
++ (['carried', 'carried', 'carried', 'carried'], 'https://a.example/')
+
+======================================================================
+FAIL: test_a_menu_of_its_own_can_be_closed (test_real_keys.TheDesktopsOwn.test_a_menu_of_its_own_can_be_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 329, in test_a_menu_of_its_own_can_be_closed
+    self.assertEqual((self.lines(), self.pressed(ESCAPE)), (["carried"], 1))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['keyboard'], 0) != (['carried'], 1)
+
+First differing element 0:
+['keyboard']
+['carried']
+
+- (['keyboard'], 0)
++ (['carried'], 1)
+
+======================================================================
+FAIL: test_no_command_line_and_no_question_about_one (test_real_keys.TheDesktopsOwn.test_no_command_line_and_no_question_about_one)
+Measured with the real brain: it pressed alt+f2 for `libreoffice`, and he was asked twice whether to press that.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 321, in test_no_command_line_and_no_question_about_one
+    self.over()
+    ~~~~~~~~~^^
+  File "<tree>/tests/direct_bench.py", line 265, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('no', 'silence') != ('done', None)
+
+First differing element 0:
+'no'
+'done'
+
+- ('no', 'silence')
++ ('done', None) : (Result(outcome='no', exit_code=2, message='nobody answered the question', code='silence'), ['keyboard'])
+
+======================================================================
+FAIL: test_ZC4_a_click_that_brings_nothing_gives_nothing (test_real_keys.WhoseWindow.test_ZC4_a_click_that_brings_nothing_gives_nothing)
+The worst of the faults: the letters went into his half-written sentence.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 77, in test_ZC4_a_click_that_brings_nothing_gives_nothing
+    self.asked("elsewhere")
+    ~~~~~~~~~~^^^^^^^^^^^^^
+  File "<tree>/tests/direct_bench.py", line 277, in asked
+    self.until(lambda: self.client.question and len(self.events("question")) == n, label=f"question {n}")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/harness.py", line 102, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='', code=None)
+
+======================================================================
+FAIL: test_ZC4_the_dock_brings_a_window (test_real_keys.WhoseWindow.test_ZC4_the_dock_brings_a_window)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 55, in test_ZC4_the_dock_brings_a_window
+    self.the_dock(0)
+    ~~~~~~~~~~~~~^^^
+  File "<tree>/tests/test_real_keys.py", line 51, in the_dock
+    self.until(lambda: "keyboard" in self.lines(), 15, "the refusal")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/harness.py", line 102, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before the refusal: Result(outcome='done', exit_code=0, message='', code=None)
+
+======================================================================
+FAIL: test_ZC4_the_dock_brings_it_late (test_real_keys.WhoseWindow.test_ZC4_the_dock_brings_it_late)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 65, in test_ZC4_the_dock_brings_it_late
+    self.the_dock(4)
+    ~~~~~~~~~~~~~^^^
+  File "<tree>/tests/test_real_keys.py", line 51, in the_dock
+    self.until(lambda: "keyboard" in self.lines(), 15, "the refusal")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/harness.py", line 102, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before the refusal: Result(outcome='yielded', exit_code=2, message='another window is in front than the one the run worked in', code='window')
+
+======================================================================
+FAIL: test_ZC5_alt_tab_there_and_back (test_real_keys.WhoseWindow.test_ZC5_alt_tab_there_and_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 91, in test_ZC5_alt_tab_there_and_back
+    self.assertEqual(self.lines(), ["carried"] * 3 + ["keyboard"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['carried', 'keyboard'] != ['carried', 'carried', 'carried', 'keyboard']
+
+First differing element 1:
+'keyboard'
+'carried'
+
+Second list contains 2 additional elements.
+First extra element 2:
+'carried'
+
+- ['carried', 'keyboard']
++ ['carried', 'carried', 'carried', 'keyboard']
+
+======================================================================
+FAIL: test_ZC6_one_yes_for_the_whole_run (test_real_keys.WhoseWindow.test_ZC6_one_yes_for_the_whole_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 99, in test_ZC6_one_yes_for_the_whole_run
+    self.asked("elsewhere")
+    ~~~~~~~~~~^^^^^^^^^^^^^
+  File "<tree>/tests/direct_bench.py", line 277, in asked
+    self.until(lambda: self.client.question and len(self.events("question")) == n, label=f"question {n}")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/harness.py", line 102, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='', code=None)
+
+======================================================================
+FAIL: test_ZC7_the_window_of_the_question_fades_away (test_real_keys.WhoseWindow.test_ZC7_the_window_of_the_question_fades_away)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 117, in test_ZC7_the_window_of_the_question_fades_away
+    self.assertEqual(self.lines(), ["keyboard", "carried"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['keyboard', 'question'] != ['keyboard', 'carried']
+
+First differing element 1:
+'question'
+'carried'
+
+- ['keyboard', 'question']
++ ['keyboard', 'carried']
+
+======================================================================
+FAIL: test_a_window_that_only_loses_the_keyboard (test_real_keys.WhoseWindow.test_a_window_that_only_loses_the_keyboard)
+Measured: a program that takes its time leaves nobody in front for seconds. No key goes there, and he is not asked for a window nobody sees.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 62, in test_a_window_that_only_loses_the_keyboard
+    self.assertEqual((self.lines(), self.letters(), self.kinds()), (["carried", "keyboard", "keyboard"], "", []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried', 'carried'], 't', []) != (['carried', 'keyboard', 'keyboard'], '', [])
+
+First differing element 0:
+['carried', 'carried']
+['carried', 'keyboard', 'keyboard']
+
+- (['carried', 'carried'], 't', [])
++ (['carried', 'keyboard', 'keyboard'], '', [])
+
+======================================================================
+FAIL: test_the_keys_behind_the_click_that_brings_the_window (test_real_keys.WhoseWindow.test_the_keys_behind_the_click_that_brings_the_window)
+One answer of the brain: a click on the window behind his, and ctrl+t for it.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_keys.py", line 72, in test_the_keys_behind_the_click_that_brings_the_window
+    self.assertEqual(self.lines(), ["carried", "carried", "front"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['carried', 'front'] != ['carried', 'carried', 'front']
+
+First differing element 1:
+'front'
+'carried'
+
+Second list contains 1 additional elements.
+First extra element 2:
+'front'
+
+- ['carried', 'front']
++ ['carried', 'carried', 'front']
+?             +++++++++++
+
+
+----------------------------------------------------------------------
+Ran 32 tests in 64.924s
+
+FAILED (failures=26, errors=13)
+=== test_real_clicks
+test_ZC23_what_shows_through_the_shadow (test_real_clicks.ALivingPlace.test_ZC23_what_shows_through_the_shadow)
+Chrome and VS Code count their shadow to their window; behind it another one moves. ... FAIL
+test_ZC8_a_page_that_is_new (test_real_clicks.ALivingPlace.test_ZC8_a_page_that_is_new) ... FAIL
+test_ZC8_the_place_itself_moves (test_real_clicks.ALivingPlace.test_ZC8_the_place_itself_moves) ... ok
+test_ZC8_what_moves_around_a_button_that_stands (test_real_clicks.ALivingPlace.test_ZC8_what_moves_around_a_button_that_stands) ... ok
+test_ZC11_the_first_click_brings_another_page_with_the_same_button (test_real_clicks.AnotherPage.test_ZC11_the_first_click_brings_another_page_with_the_same_button) ... ok
+test_ZC11_the_first_press_brings_another_button_under_the_pointer (test_real_clicks.AnotherPage.test_ZC11_the_first_press_brings_another_button_under_the_pointer) ... ok
+test_ZC9_a_box_that_opens_over_the_place (test_real_clicks.AnotherPage.test_ZC9_a_box_that_opens_over_the_place) ... FAIL
+test_ZC9_a_list_one_row_lower (test_real_clicks.AnotherPage.test_ZC9_a_list_one_row_lower) ... ok
+test_ZC9_other_words_far_above_the_button (test_real_clicks.AnotherPage.test_ZC9_other_words_far_above_the_button) ... ok
+test_ZC10_twenty_lines_on_one_picture (test_real_clicks.TheClicker.test_ZC10_twenty_lines_on_one_picture)
+Each press lets the cookie grow and shrink, and brings a small box 500 pixels away. ... FAIL
+test_the_brain_sees_the_picture_it_knows_until_its_answer_has_ended (test_real_clicks.TheClicker.test_the_brain_sees_the_picture_it_knows_until_its_answer_has_ended)
+Measured with the real brain: it takes back the rest of its answer when the newest picture shows other pixels at the place. ... FAIL
+test_A1_twice_in_ten_seconds (test_real_clicks.WhatLives.test_A1_twice_in_ten_seconds) ... ERROR
+test_A1_what_the_hand_does_is_not_counted (test_real_clicks.WhatLives.test_A1_what_the_hand_does_is_not_counted) ... ERROR
+test_A6_a_writing_mark_does_not_live (test_real_clicks.WhatLives.test_A6_a_writing_mark_does_not_live) ... ERROR
+
+======================================================================
+ERROR: test_A1_twice_in_ten_seconds (test_real_clicks.WhatLives.test_A1_twice_in_ten_seconds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_clicks.py", line 165, in test_A1_twice_in_ten_seconds
+    from living import lived
+ModuleNotFoundError: No module named 'living'
+
+======================================================================
+ERROR: test_A1_what_the_hand_does_is_not_counted (test_real_clicks.WhatLives.test_A1_what_the_hand_does_is_not_counted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_clicks.py", line 174, in test_A1_what_the_hand_does_is_not_counted
+    living, now = self.noted([0, 90, 0, 90], last_input=0.95)
+                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/test_real_clicks.py", line 155, in noted
+    from living import Living
+ModuleNotFoundError: No module named 'living'
+
+======================================================================
+ERROR: test_A6_a_writing_mark_does_not_live (test_real_clicks.WhatLives.test_A6_a_writing_mark_does_not_live)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_clicks.py", line 180, in test_A6_a_writing_mark_does_not_live
+    from living import Living
+ModuleNotFoundError: No module named 'living'
+
+======================================================================
+FAIL: test_ZC23_what_shows_through_the_shadow (test_real_clicks.ALivingPlace.test_ZC23_what_shows_through_the_shadow)
+Chrome and VS Code count their shadow to their window; behind it another one moves.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_clicks.py", line 52, in test_ZC23_what_shows_through_the_shadow
+    self.assertEqual((self.lines(), self.presses()), (["carried"], 1))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['question'], 0) != (['carried'], 1)
+
+First differing element 0:
+['question']
+['carried']
+
+- (['question'], 0)
++ (['carried'], 1)
+
+======================================================================
+FAIL: test_ZC8_a_page_that_is_new (test_real_clicks.ALivingPlace.test_ZC8_a_page_that_is_new)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_clicks.py", line 41, in test_ZC8_a_page_that_is_new
+    self.assertIn(self.lines(), (["carried"] * 2, ["picture", "carried"]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['carried', 'picture'] not found in (['carried', 'carried'], ['picture', 'carried'])
+
+======================================================================
+FAIL: test_ZC9_a_box_that_opens_over_the_place (test_real_clicks.AnotherPage.test_ZC9_a_box_that_opens_over_the_place)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_clicks.py", line 86, in test_ZC9_a_box_that_opens_over_the_place
+    self.refused(HERE, opens)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "<tree>/tests/test_real_clicks.py", line 62, in refused
+    self.assertEqual((self.lines(), self.presses()), (["picture"], 0))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['place'], 0) != (['picture'], 0)
+
+First differing element 0:
+['place']
+['picture']
+
+- (['place'], 0)
+?     ^^
+
++ (['picture'], 0)
+?     ^ +++
+
+
+======================================================================
+FAIL: test_ZC10_twenty_lines_on_one_picture (test_real_clicks.TheClicker.test_ZC10_twenty_lines_on_one_picture)
+Each press lets the cookie grow and shrink, and brings a small box 500 pixels away.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_clicks.py", line 125, in test_ZC10_twenty_lines_on_one_picture
+    self.assertLessEqual(len(waits), 2)     # around the first line and behind the last one
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 40 not less than or equal to 2
+
+======================================================================
+FAIL: test_the_brain_sees_the_picture_it_knows_until_its_answer_has_ended (test_real_clicks.TheClicker.test_the_brain_sees_the_picture_it_knows_until_its_answer_has_ended)
+Measured with the real brain: it takes back the rest of its answer when the newest picture shows other pixels at the place.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_clicks.py", line 145, in test_the_brain_sees_the_picture_it_knows_until_its_answer_has_ended
+    self.assertEqual(self.lines(), ["carried"] * 3 + ["acknowledged"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['carried', 'picture', 'acknowledged'] != ['carried', 'carried', 'carried', 'acknowledged']
+
+First differing element 1:
+'picture'
+'carried'
+
+Second list contains 1 additional elements.
+First extra element 3:
+'acknowledged'
+
+- ['carried', 'picture', 'acknowledged']
+?              ^ ----
+
++ ['carried', 'carried', 'carried', 'acknowledged']
+?              ^^^^  +  +++++++++++
+
+
+----------------------------------------------------------------------
+Ran 14 tests in 26.511s
+
+FAILED (failures=5, errors=3)
+=== test_real_texts
+test_A16_most_of_a_long_text (test_real_texts.Cutting.test_A16_most_of_a_long_text) ... ERROR
+test_A7_which_breaks_are_keys (test_real_texts.Cutting.test_A7_which_breaks_are_keys) ... ERROR
+test_the_brains_own_doubt_about_a_return_behind_a_text (test_real_texts.Cutting.test_the_brains_own_doubt_about_a_return_behind_a_text)
+Its reason is that a text of many lines presses Return. What Return does here the tool knows better. ... FAIL
+test_ZC15_in_a_new_document (test_real_texts.ManyLines.test_ZC15_in_a_new_document) ... FAIL
+test_ZC15_in_a_page (test_real_texts.ManyLines.test_ZC15_in_a_page) ... FAIL
+test_ZC15_in_a_terminal_every_line_is_a_command (test_real_texts.ManyLines.test_ZC15_in_a_terminal_every_line_is_a_command) ... ok
+test_ZC15_in_the_text_editor (test_real_texts.ManyLines.test_ZC15_in_the_text_editor) ... FAIL
+test_ZC15_with_a_return_behind_it (test_real_texts.ManyLines.test_ZC15_with_a_return_behind_it) ... FAIL
+test_ZC22_a_yes_that_is_spent_behind_a_text (test_real_texts.ManyLines.test_ZC22_a_yes_that_is_spent_behind_a_text)
+It broke the run off: a line that had typed a part of itself and was then refused. ... FAIL
+test_a_headline_made_larger_behind_it (test_real_texts.ManyLines.test_a_headline_made_larger_behind_it)
+Measured in Writer: ctrl+home, ctrl+1, and every line stood lower; the end said that nothing of it was seen. ... FAIL
+test_the_plain_defect_a_text_that_is_refused_in_its_middle (test_real_texts.ManyLines.test_the_plain_defect_a_text_that_is_refused_in_its_middle)
+`watch.answered_by` behind a line whose first part has gone out and whose second one is refused at once. ... FAIL
+test_ZC14_behind_a_click_far_below (test_real_texts.TheFirstLetter.test_ZC14_behind_a_click_far_below) ... ok
+test_ZC14_in_a_new_document (test_real_texts.TheFirstLetter.test_ZC14_in_a_new_document) ... FAIL
+test_ZC14_where_no_mark_blinks (test_real_texts.TheFirstLetter.test_ZC14_where_no_mark_blinks) ... FAIL
+test_a_letter_no_wider_than_the_mark (test_real_texts.TheFirstLetter.test_a_letter_no_wider_than_the_mark)
+Measured in Writer: `İ`, `l`, `1`. The blank behind it waits for it, and the mark stands in the same square. ... 
+  test_a_letter_no_wider_than_the_mark (test_real_texts.TheFirstLetter.test_a_letter_no_wider_than_the_mark) (text='l')
+Measured in Writer: `İ`, `l`, `1`. The blank behind it waits for it, and the mark stands in the same square. ... FAIL
+  test_a_letter_no_wider_than_the_mark (test_real_texts.TheFirstLetter.test_a_letter_no_wider_than_the_mark) (text='l b')
+Measured in Writer: `İ`, `l`, `1`. The blank behind it waits for it, and the mark stands in the same square. ... FAIL
+  test_a_letter_no_wider_than_the_mark (test_real_texts.TheFirstLetter.test_a_letter_no_wider_than_the_mark) (text='ab l c')
+Measured in Writer: `İ`, `l`, `1`. The blank behind it waits for it, and the mark stands in the same square. ... FAIL
+test_in_a_document_of_his_the_place_of_the_click_counts (test_real_texts.TheFirstLetter.test_in_a_document_of_his_the_place_of_the_click_counts) ... ok
+test_what_else_the_window_draws_late_is_no_letter (test_real_texts.TheFirstLetter.test_what_else_the_window_draws_late_is_no_letter)
+Measured in Writer: the bar at its foot was still being drawn, and was taken for the letter. ... FAIL
+
+======================================================================
+ERROR: test_A16_most_of_a_long_text (test_real_texts.Cutting.test_A16_most_of_a_long_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_texts.py", line 168, in test_A16_most_of_a_long_text
+    self.assertTrue(ink.most_of(text, " ".join(words[:20] + ["olmaz"] + words[21:])))
+                    ^^^^^^^^^^^
+AttributeError: module 'ink' has no attribute 'most_of'
+
+======================================================================
+ERROR: test_A7_which_breaks_are_keys (test_real_texts.Cutting.test_A7_which_breaks_are_keys)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_texts.py", line 152, in test_A7_which_breaks_are_keys
+    self.assertEqual(cut("\na\n\nb\n\n"), ["return", "a\n\nb", "return", "return"])
+                     ~~~^^^^^^^^^^^^^^^^
+  File "<tree>/tests/test_real_texts.py", line 151, in cut
+    return [part.keys[0] if part.verb == "press" else part.text for part in parts(parse(f"type {json.dumps(text)}"), lines=True)]
+                                                                            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: parts() got an unexpected keyword argument 'lines'
+
+======================================================================
+FAIL: test_the_brains_own_doubt_about_a_return_behind_a_text (test_real_texts.Cutting.test_the_brains_own_doubt_about_a_return_behind_a_text)
+Its reason is that a text of many lines presses Return. What Return does here the tool knows better.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_texts.py", line 163, in test_the_brains_own_doubt_about_a_return_behind_a_text
+    self.assertEqual((asked("newline"), asked(None)), (None, "send"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('brain', 'brain') != (None, 'send')
+
+First differing element 0:
+'brain'
+None
+
+- ('brain', 'brain')
++ (None, 'send')
+
+======================================================================
+FAIL: test_ZC15_in_a_new_document (test_real_texts.ManyLines.test_ZC15_in_a_new_document)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_texts.py", line 84, in test_ZC15_in_a_new_document
+    self.assertEqual((page.text, self.pasted(), self.pressed(RETURN), self.kinds()), (STORY, [STORY[1:]], 1, []))     # `open`'s Return
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('', [], 1, []) != ("Iğdır'da İsmail Usta her sabah ocağı yak[1855 chars], [])
+
+First differing element 0:
+''
+"Iğdır'da İsmail Usta her sabah ocağı yak[899 chars]rdi."
+
+Diff is 2153 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_ZC15_in_a_page (test_real_texts.ManyLines.test_ZC15_in_a_page)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_texts.py", line 109, in test_ZC15_in_a_page
+    self.over(timeout=30)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "<tree>/tests/direct_bench.py", line 265, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('no', 'silence') != ('done', None)
+
+First differing element 0:
+'no'
+'done'
+
+- ('no', 'silence')
++ ('done', None) : (Result(outcome='no', exit_code=2, message='nobody answered the question', code='silence'), ['carried'])
+
+======================================================================
+FAIL: test_ZC15_in_the_text_editor (test_real_texts.ManyLines.test_ZC15_in_the_text_editor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_texts.py", line 104, in test_ZC15_in_the_text_editor
+    self.assertEqual((page.text, len(self.pasted()), self.pressed(RETURN), self.kinds(), end["seen"]), (STORY, 1, 0, [], 1))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ("Iğd[892 chars]usu pencereye vururdu, karşıdan bir ses gelirdi.", 9, 8, [], 1) != ("Iğd[892 chars]usu pencereye vururdu, karşıdan bir ses gelirdi.", 1, 0, [], 1)
+
+First differing element 1:
+9
+1
+
+Diff is 1089 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_ZC15_with_a_return_behind_it (test_real_texts.ManyLines.test_ZC15_with_a_return_behind_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_texts.py", line 115, in test_ZC15_with_a_return_behind_it
+    self.assertEqual(self.asked("send")["text"], STORY)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "Iğdı[94 chars]irdi." != "Iğdı[94 chars]irdi.\nIğdır'da İsmail Usta her sabah ocağı ya[795 chars]rdi."
+Diff is 955 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_ZC22_a_yes_that_is_spent_behind_a_text (test_real_texts.ManyLines.test_ZC22_a_yes_that_is_spent_behind_a_text)
+It broke the run off: a line that had typed a part of itself and was then refused.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_texts.py", line 136, in test_ZC22_a_yes_that_is_spent_behind_a_text
+    self.over("left", "changed", timeout=20)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/direct_bench.py", line 265, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('left', 'key') != ('left', 'changed')
+
+First differing element 1:
+'key'
+'changed'
+
+- ('left', 'key')
+?           ^ ^
+
++ ('left', 'changed')
+?           ^^^^^ ^
+ : (Result(outcome='left', exit_code=2, message='the key is left to the user: nobody can show what it does here', code='key'), ['carried'])
+
+======================================================================
+FAIL: test_a_headline_made_larger_behind_it (test_real_texts.ManyLines.test_a_headline_made_larger_behind_it)
+Measured in Writer: ctrl+home, ctrl+1, and every line stood lower; the end said that nothing of it was seen.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_texts.py", line 96, in test_a_headline_made_larger_behind_it
+    self.assertEqual((end["typed"], end["seen"], self.kinds()), (1, 1, []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 0, []) != (1, 1, [])
+
+First differing element 0:
+0
+1
+
+- (0, 0, [])
+?  ^  ^
+
++ (1, 1, [])
+?  ^  ^
+
+
+======================================================================
+FAIL: test_the_plain_defect_a_text_that_is_refused_in_its_middle (test_real_texts.ManyLines.test_the_plain_defect_a_text_that_is_refused_in_its_middle)
+`watch.answered_by` behind a line whose first part has gone out and whose second one is refused at once.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_texts.py", line 144, in test_the_plain_defect_a_text_that_is_refused_in_its_middle
+    self.over()
+    ~~~~~~~~~^^
+  File "<tree>/tests/direct_bench.py", line 265, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('error', 'client') != ('done', None)
+
+First differing element 0:
+'error'
+'done'
+
+- ('error', 'client')
++ ('done', None) : (Result(outcome='error', exit_code=3, message='the fast hand itself failed: TypeError("unsupported operand type(s) for +: \'NoneType\' and \'float\'")', code='client'), ['carried'])
+
+======================================================================
+FAIL: test_ZC14_in_a_new_document (test_real_texts.TheFirstLetter.test_ZC14_in_a_new_document)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_texts.py", line 32, in test_ZC14_in_a_new_document
+    self.assertEqual(self.writer(), ("Bir Fincan", "carried"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('', 'keyboard') != ('Bir Fincan', 'carried')
+
+First differing element 0:
+''
+'Bir Fincan'
+
+- ('', 'keyboard')
++ ('Bir Fincan', 'carried')
+
+======================================================================
+FAIL: test_ZC14_where_no_mark_blinks (test_real_texts.TheFirstLetter.test_ZC14_where_no_mark_blinks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_texts.py", line 62, in test_ZC14_where_no_mark_blinks
+    self.assertEqual(self.writer(marks=False), ("B", "no_ink"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('', 'keyboard') != ('B', 'no_ink')
+
+First differing element 0:
+''
+'B'
+
+- ('', 'keyboard')
++ ('B', 'no_ink')
+
+======================================================================
+FAIL: test_a_letter_no_wider_than_the_mark (test_real_texts.TheFirstLetter.test_a_letter_no_wider_than_the_mark) (text='l')
+Measured in Writer: `İ`, `l`, `1`. The blank behind it waits for it, and the mark stands in the same square.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_texts.py", line 48, in test_a_letter_no_wider_than_the_mark
+    self.assertEqual((page.text, run.lines()), (text, ["carried"] * 2))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('', ['carried', 'keyboard']) != ('l', ['carried', 'carried'])
+
+First differing element 0:
+''
+'l'
+
+- ('', ['carried', 'keyboard'])
+?                   ^^^^^
+
++ ('l', ['carried', 'carried'])
+?   +                ^  +++
+
+
+======================================================================
+FAIL: test_a_letter_no_wider_than_the_mark (test_real_texts.TheFirstLetter.test_a_letter_no_wider_than_the_mark) (text='l b')
+Measured in Writer: `İ`, `l`, `1`. The blank behind it waits for it, and the mark stands in the same square.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_texts.py", line 48, in test_a_letter_no_wider_than_the_mark
+    self.assertEqual((page.text, run.lines()), (text, ["carried"] * 2))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('', ['carried', 'keyboard']) != ('l b', ['carried', 'carried'])
+
+First differing element 0:
+''
+'l b'
+
+- ('', ['carried', 'keyboard'])
+?                   ^^^^^
+
++ ('l b', ['carried', 'carried'])
+?   +++                ^  +++
+
+
+======================================================================
+FAIL: test_a_letter_no_wider_than_the_mark (test_real_texts.TheFirstLetter.test_a_letter_no_wider_than_the_mark) (text='ab l c')
+Measured in Writer: `İ`, `l`, `1`. The blank behind it waits for it, and the mark stands in the same square.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_texts.py", line 48, in test_a_letter_no_wider_than_the_mark
+    self.assertEqual((page.text, run.lines()), (text, ["carried"] * 2))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('', ['carried', 'keyboard']) != ('ab l c', ['carried', 'carried'])
+
+First differing element 0:
+''
+'ab l c'
+
+- ('', ['carried', 'keyboard'])
+?                   ^^^^^
+
++ ('ab l c', ['carried', 'carried'])
+?   ++++++                ^  +++
+
+
+======================================================================
+FAIL: test_what_else_the_window_draws_late_is_no_letter (test_real_texts.TheFirstLetter.test_what_else_the_window_draws_late_is_no_letter)
+Measured in Writer: the bar at its foot was still being drawn, and was taken for the letter.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_texts.py", line 59, in test_what_else_the_window_draws_late_is_no_letter
+    self.assertEqual((page.text, self.lines()), ("Bir Fincan", ["carried"] * 2))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('', ['carried', 'keyboard']) != ('Bir Fincan', ['carried', 'carried'])
+
+First differing element 0:
+''
+'Bir Fincan'
+
+- ('', ['carried', 'keyboard'])
++ ('Bir Fincan', ['carried', 'carried'])
+
+----------------------------------------------------------------------
+Ran 17 tests in 22.432s
+
+FAILED (failures=14, errors=2)
+=== test_real_yes
+test_ZC19_a_clock_behind_it_and_a_wheel_before_it (test_real_yes.AMessage.test_ZC19_a_clock_behind_it_and_a_wheel_before_it) ... FAIL
+test_ZC19_a_line_that_comes_in_on_empty_ground (test_real_yes.AMessage.test_ZC19_a_line_that_comes_in_on_empty_ground) ... FAIL
+test_ZC19_a_second_name_behind_it (test_real_yes.AMessage.test_ZC19_a_second_name_behind_it) ... FAIL
+test_ZC19_a_word_more_in_the_text (test_real_yes.AMessage.test_ZC19_a_word_more_in_the_text) ... FAIL
+test_ZC19_another_name (test_real_yes.AMessage.test_ZC19_another_name) ... FAIL
+test_ZC19_the_red_line_under_it_goes (test_real_yes.AMessage.test_ZC19_the_red_line_under_it_goes) ... FAIL
+test_a_clock_whose_minutes_change_with_the_first_letter (test_real_yes.AMessage.test_a_clock_whose_minutes_change_with_the_first_letter)
+Measured in the chat page, once in fourteen runs: at 02:47:00 more of the clock had changed than ever before, and that was taken ... FAIL
+test_the_last_digit_of_a_clock_is_no_writing_mark (test_real_yes.AMessage.test_the_last_digit_of_a_clock_is_no_writing_mark)
+Measured in the chat page: it is as narrow as one, and changes just when the first letter is on its way. ... FAIL
+test_ZC20_a_button_beside_what_lives (test_real_yes.Others.test_ZC20_a_button_beside_what_lives) ... FAIL
+test_ZC20_a_deletion_in_a_window_that_lives (test_real_yes.Others.test_ZC20_a_deletion_in_a_window_that_lives) ... FAIL
+test_ZC20_another_selection (test_real_yes.Others.test_ZC20_another_selection) ... FAIL
+test_ZC20_other_words_under_the_point (test_real_yes.Others.test_ZC20_other_words_under_the_point) ... FAIL
+test_the_shade_his_own_mouse_has_left_on_the_button (test_real_yes.Others.test_the_shade_his_own_mouse_has_left_on_the_button)
+It lay on the button when he was asked, and has gone to `Evet` since. ... FAIL
+test_he_is_told_why_nothing_was_done (test_real_yes.TheLine.test_he_is_told_why_nothing_was_done) ... FAIL
+
+======================================================================
+FAIL: test_ZC19_a_clock_behind_it_and_a_wheel_before_it (test_real_yes.AMessage.test_ZC19_a_clock_behind_it_and_a_wheel_before_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_yes.py", line 50, in test_ZC19_a_clock_behind_it_and_a_wheel_before_it
+    self.sent(lambda: None, lively=[(x + wide + 60, y, x + wide + 100, y + 16), (x - 80, y - 12, x - 32, y + 28)])
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/test_real_yes.py", line 40, in sent
+    self.assertEqual(self.answered(*how, **more), 1, self.lines())
+                     ~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<tree>/tests/test_real_yes.py", line 33, in answered
+    self.assertEqual(self.asked("send")["text"], "yarin geliyorum")
+                     ~~~~~~~~~~^^^^^^^^
+  File "<tree>/tests/direct_bench.py", line 277, in asked
+    self.until(lambda: self.client.question and len(self.events("question")) == n, label=f"question {n}")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/harness.py", line 102, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='left', exit_code=2, message='sending is left to the user: the whole text cannot be shown', code=None)
+
+======================================================================
+FAIL: test_ZC19_a_line_that_comes_in_on_empty_ground (test_real_yes.AMessage.test_ZC19_a_line_that_comes_in_on_empty_ground)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_yes.py", line 86, in test_ZC19_a_line_that_comes_in_on_empty_ground
+    self.sent(lambda: self.named(range(8), more=letters(LEFT + 100, TOP + 700, 30)))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/test_real_yes.py", line 40, in sent
+    self.assertEqual(self.answered(*how, **more), 1, self.lines())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : ['carried', 'carried', 'question']
+
+======================================================================
+FAIL: test_ZC19_a_second_name_behind_it (test_real_yes.AMessage.test_ZC19_a_second_name_behind_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_yes.py", line 105, in test_ZC19_a_second_name_behind_it
+    self.not_sent(lambda: self.named(range(8), more=letters(LEFT + 100 + 12 * 9, TOP + 80, 6)))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/test_real_yes.py", line 44, in not_sent
+    self.assertEqual(self.answered(change), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_ZC19_a_word_more_in_the_text (test_real_yes.AMessage.test_ZC19_a_word_more_in_the_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_yes.py", line 108, in test_ZC19_a_word_more_in_the_text
+    self.not_sent(lambda: (setattr(self.chat, "text", self.chat.text + " degil"), self.chat.draw()))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/test_real_yes.py", line 45, in not_sent
+    self.over("left", "changed", timeout=20)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/direct_bench.py", line 265, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('done', None) != ('left', 'changed')
+
+First differing element 0:
+'done'
+'left'
+
+- ('done', None)
++ ('left', 'changed') : (Result(outcome='done', exit_code=0, message='', code=None), ['carried', 'carried', 'question'])
+
+======================================================================
+FAIL: test_ZC19_another_name (test_real_yes.AMessage.test_ZC19_another_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_yes.py", line 101, in test_ZC19_another_name
+    self.not_sent(lambda: (setattr(self.chat, "still", [((left + 6, top - 8, right + 6, bottom - 8), 0) for left, top, right, bottom in NAME]),
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           self.chat.draw()))
+                           ^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/test_real_yes.py", line 45, in not_sent
+    self.over("left", "changed", timeout=20)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/direct_bench.py", line 265, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('done', None) != ('left', 'changed')
+
+First differing element 0:
+'done'
+'left'
+
+- ('done', None)
++ ('left', 'changed') : (Result(outcome='done', exit_code=0, message='', code=None), ['carried', 'carried', 'question'])
+
+======================================================================
+FAIL: test_ZC19_the_red_line_under_it_goes (test_real_yes.AMessage.test_ZC19_the_red_line_under_it_goes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_yes.py", line 98, in test_ZC19_the_red_line_under_it_goes
+    self.sent(lambda: (red.clear(), self.chat.draw()))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/test_real_yes.py", line 40, in sent
+    self.assertEqual(self.answered(*how, **more), 1, self.lines())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : ['carried', 'carried', 'question']
+
+======================================================================
+FAIL: test_a_clock_whose_minutes_change_with_the_first_letter (test_real_yes.AMessage.test_a_clock_whose_minutes_change_with_the_first_letter)
+Measured in the chat page, once in fourteen runs: at 02:47:00 more of the clock had changed than ever before, and that was taken
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_yes.py", line 83, in test_a_clock_whose_minutes_change_with_the_first_letter
+    self.sent(lambda: None, lively=[(clock, y, clock + 48, y + 16)])
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/test_real_yes.py", line 40, in sent
+    self.assertEqual(self.answered(*how, **more), 1, self.lines())
+                     ~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<tree>/tests/test_real_yes.py", line 33, in answered
+    self.assertEqual(self.asked("send")["text"], "yarin geliyorum")
+                     ~~~~~~~~~~^^^^^^^^
+  File "<tree>/tests/direct_bench.py", line 277, in asked
+    self.until(lambda: self.client.question and len(self.events("question")) == n, label=f"question {n}")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/harness.py", line 102, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='left', exit_code=2, message='sending is left to the user: the whole text cannot be shown', code=None)
+
+======================================================================
+FAIL: test_the_last_digit_of_a_clock_is_no_writing_mark (test_real_yes.AMessage.test_the_last_digit_of_a_clock_is_no_writing_mark)
+Measured in the chat page: it is as narrow as one, and changes just when the first letter is on its way.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_yes.py", line 69, in test_the_last_digit_of_a_clock_is_no_writing_mark
+    self.sent(lambda: None)
+    ~~~~~~~~~^^^^^^^^^^^^^^
+  File "<tree>/tests/test_real_yes.py", line 40, in sent
+    self.assertEqual(self.answered(*how, **more), 1, self.lines())
+                     ~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<tree>/tests/test_real_yes.py", line 33, in answered
+    self.assertEqual(self.asked("send")["text"], "yarin geliyorum")
+                     ~~~~~~~~~~^^^^^^^^
+  File "<tree>/tests/direct_bench.py", line 277, in asked
+    self.until(lambda: self.client.question and len(self.events("question")) == n, label=f"question {n}")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/harness.py", line 102, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='left', exit_code=2, message='sending is left to the user: the whole text cannot be shown', code=None)
+
+======================================================================
+FAIL: test_ZC20_a_button_beside_what_lives (test_real_yes.Others.test_ZC20_a_button_beside_what_lives)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_yes.py", line 145, in test_ZC20_a_button_beside_what_lives
+    self.assertEqual((self.lines(), self.presses()), (["carried"], 1))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['question'], 0) != (['carried'], 1)
+
+First differing element 0:
+['question']
+['carried']
+
+- (['question'], 0)
++ (['carried'], 1)
+
+======================================================================
+FAIL: test_ZC20_a_deletion_in_a_window_that_lives (test_real_yes.Others.test_ZC20_a_deletion_in_a_window_that_lives)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_yes.py", line 126, in test_ZC20_a_deletion_in_a_window_that_lives
+    self.assertEqual((self.lines(), self.pressed(DELETE)), (["carried"] * 2, 1))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried', 'question'], 0) != (['carried', 'carried'], 1)
+
+First differing element 0:
+['carried', 'question']
+['carried', 'carried']
+
+- (['carried', 'question'], 0)
++ (['carried', 'carried'], 1)
+
+======================================================================
+FAIL: test_ZC20_another_selection (test_real_yes.Others.test_ZC20_another_selection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_yes.py", line 130, in test_ZC20_another_selection
+    self.over("left", "changed", timeout=20)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/direct_bench.py", line 265, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('done', None) != ('left', 'changed')
+
+First differing element 0:
+'done'
+'left'
+
+- ('done', None)
++ ('left', 'changed') : (Result(outcome='done', exit_code=0, message='', code=None), ['carried', 'question'])
+
+======================================================================
+FAIL: test_ZC20_other_words_under_the_point (test_real_yes.Others.test_ZC20_other_words_under_the_point)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_yes.py", line 149, in test_ZC20_other_words_under_the_point
+    self.over("left", "changed", timeout=20)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/tests/direct_bench.py", line 265, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('done', None) != ('left', 'changed')
+
+First differing element 0:
+'done'
+'left'
+
+- ('done', None)
++ ('left', 'changed') : (Result(outcome='done', exit_code=0, message='', code=None), ['question'])
+
+======================================================================
+FAIL: test_the_shade_his_own_mouse_has_left_on_the_button (test_real_yes.Others.test_the_shade_his_own_mouse_has_left_on_the_button)
+It lay on the button when he was asked, and has gone to `Evet` since.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_yes.py", line 156, in test_the_shade_his_own_mouse_has_left_on_the_button
+    self.assertEqual(self.presses(), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_he_is_told_why_nothing_was_done (test_real_yes.TheLine.test_he_is_told_why_nothing_was_done)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tree>/tests/test_real_yes.py", line 162, in test_he_is_told_why_nothing_was_done
+    self.assertEqual([(line.text, line.good) for line in (telling.ending(end, "tr"), telling.ending(end, "en"))],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [("Yapmadım: siz cevap verirken ekrandaki değişti. Gerisi size kaldı.", False),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      ("Not done: the screen changed while you answered.", False)])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('Yazdım, göndermedim: metnin tamamını size g[144 chars]lse)] != [('Yapmadım: siz cevap verirken ekrandaki deği[89 chars]lse)]
+
+First differing element 0:
+('Yazdım, göndermedim: metnin tamamını size g[40 chars]alse)
+('Yapmadım: siz cevap verirken ekrandaki deği[27 chars]alse)
+
++ [('Yapmadım: siz cevap verirken ekrandaki değişti. Gerisi size kaldı.', False),
++  ('Not done: the screen changed while you answered.', False)]
+- [('Yazdım, göndermedim: metnin tamamını size gösteremiyorum. Göndermek size '
+-   'kaldı.',
+-   False),
+-  ('I typed it and did not send it: I cannot show you the whole text. Sending '
+-   'it is up to you.',
+-   False)]
+
+----------------------------------------------------------------------
+Ran 14 tests in 69.477s
+
+FAILED (failures=14)

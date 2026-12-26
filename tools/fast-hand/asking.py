@@ -282,4 +282,4 @@ def _waived(step, held, reason):
     if step.verb == "type":
         return (reason in (UNKNOWN_FOCUS, MULTILINE) and not held
                 and "\t" not in step.text and not step.text[0].isspace())
-    return step.verb in ("press", "hold") and "return" in step.keys and reason == UNKNOWN_FOCUS
+    return step.verb in ("press", "hold") and "return" in step.keys and reason in (UNKNOWN_FOCUS, MULTILINE)

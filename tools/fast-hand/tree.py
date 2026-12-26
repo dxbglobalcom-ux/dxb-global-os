@@ -47,6 +47,6 @@ def shown_name(name):
     """The name under which the desktop shows the program that calls itself so (`gnome-text-editor`: `Text Editor`)."""
     for program in Gio.AppInfo.get_all():
         command = (program.get_executable() or "").rpartition("/")[2]
-        if program.should_show() and name in (program.get_id().removesuffix(".desktop"), command, program.get_name()):
+        if program.should_show() and name in (program.get_id().removesuffix(".desktop"), program.get_startup_wm_class(), command, program.get_name()):
             return program.get_display_name()
     return name

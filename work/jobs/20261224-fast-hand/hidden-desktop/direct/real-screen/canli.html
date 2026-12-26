@@ -1,0 +1,20 @@
+<!doctype html><html lang="tr" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><title>Reklam Promptu</title>
+<!-- A living page: a clock, an animated band, a canvas that moves like a video. Its background never stands still. -->
+<style>
+body{margin:0;font:18px/1.6 "Ubuntu Sans",sans-serif;background:#fff;color:#222}
+header{display:flex;justify-content:space-between;padding:18px 40px;background:#16213e;color:#fff;font-size:24px}
+.band{height:220px;background:linear-gradient(90deg,#e94560,#f9b208,#16c79a,#e94560);background-size:300% 100%;animation:k 4s linear infinite;color:#fff;font-size:54px;display:flex;align-items:center;justify-content:center}
+@keyframes k{to{background-position:300% 0}}
+main{display:grid;grid-template-columns:2fr 1fr;gap:40px;padding:30px 40px}canvas{width:100%;background:#000}
+.spin{width:60px;height:60px;border:8px solid #ddd;border-top-color:#e94560;border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(1turn)}}
+</style></head><body>
+<header><b>Reklam Promptu</b><span id="saat"></span></header>
+<div class="band">Yeni sezon başladı</div>
+<main><div><h2>Kahve reklamı için metin</h2><p>Sabahın ilk ışığında bir fincan kahve. Kamera yavaşça yaklaşır, buhar yükselir ve şehir uyanır. Ürün masanın ortasında durur.</p>
+<canvas id="c" width="900" height="420"></canvas></div><div><div class="spin"></div><h3>Canlı akış</h3><div id="akis"></div></div></main>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d');let n=0;
+function draw(){n++;g.fillStyle='#0b1020';g.fillRect(0,0,900,420);for(let i=0;i<40;i++){g.fillStyle=`hsl(${(i*20+n)%360} 80% 60%)`;g.beginPath();g.arc(450+380*Math.sin(n/40+i),210+170*Math.cos(n/33+i*1.7),18,0,7);g.fill()}requestAnimationFrame(draw)}draw();
+setInterval(()=>{document.getElementById('saat').textContent=new Date().toLocaleTimeString('tr')},250);
+setInterval(()=>{const p=document.createElement('p');p.textContent='Yeni yorum: '+Math.random().toString(36).slice(2);const a=document.getElementById('akis');a.prepend(p);while(a.children.length>8)a.lastChild.remove()},900);
+</script></body></html>

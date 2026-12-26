@@ -27,6 +27,7 @@ class Look:
     windows: tuple = ()             # a `front.Place` for each window shown, the lowest first; empty: not known
     holder: str | None = None       # which window has the keyboard, a dialog too; None: not known
     program: str = ""               # the program of the window in front, by the name the desktop knows it by
+    belongs: bool = False           # the window with the keyboard belongs to another one of its program: a dialog, a tip
     menu: bool = False              # a menu or dialog of the desktop's own has the keyboard: no bound key starts anything then
     covered: tuple = ()             # the boxes our own windows cover: what is under them was not seen
 

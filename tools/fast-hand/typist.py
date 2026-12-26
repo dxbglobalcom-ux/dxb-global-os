@@ -8,6 +8,7 @@ import time
 
 import doing
 import ink
+from target import has_an_address_bar, shows_an_empty_tab
 from values import Value, Values
 from writing import Writing
 
@@ -19,6 +20,9 @@ SHOWN_S = 0.2       # until the last letter is on the screen at most:
 EYE_S = 0.05        # a new picture comes at most this often (`windows.LOOKS_APART_S`)
 FIELD_HIGH, FIELD_WIDE = 80, 100    # pixels: what a Tab changes at the field it goes to is no higher, and an outline as wide at least
 NEAR_THE_FIELD = 40     # pixels around what a Tab, or a click, has changed: there the first letter appears
+BAR = 41, 97        # pixels below the upper edge of a browser's window: its address bar (measured in Chrome, 41 to 85, and 12 of its shadow)
+BESIDE_THE_BAR = 150, 300   # pixels from the window's left and right edge: there its buttons stand (measured in Chrome, 135 and 160)
+SETTLED_S = 0.2     # what a first letter changes has come by then (measured: 0.05 to 0.18 s)
 HIGHER = 20         # pixels: a field further up than the one before is not the next one
 
 
@@ -32,6 +36,8 @@ class Typist:
         self._hand = hand
         self._halted = halted
         self.texts = Values(keyboard, read)
+        self.texts.markless = lambda: self.markless
+        self.texts.without_what_lives = watch.guard.standing.without_what_lives
         self.moved = False      # after the last Tab the keyboard was seen in another field: the next text need not wait
         self.astray = False     # and there it is on a button
         self.last = None        # what the run did last here: "type", "tab", "click", "arrow" or None
@@ -41,6 +47,11 @@ class Typist:
         self._typed_at = 0.0
         self._drawn_after = 0.0     # how long the program took to draw the last first letter
         self._near = ()         # what the last Tab or click has changed: the field that has the keyboard now
+        self.is_a_fresh_document = lambda look: False     # set by the desk: the run has opened it, and nothing of the user's stands in it
+        self.to_the_bar = False     # the run's last key or click leads to a browser's address bar,
+        self.in_the_bar = False     # and its text was seen to go there
+        self.markless = None    # the look in which the mark that was last seen to blink is away: there the last letter is read best
+        self._lived_before = None   # what moved by itself before the last click: none of it is the writing mark the click has brought
         self._chain = 0         # counts the clicks: what follows one of them by Tab belongs together
 
     # --- what the run did, in order -------------------------------------------------------
@@ -48,7 +59,10 @@ class Typist:
         """`before`, `look`: the looks around the click."""
         left_there = self._mark
         self._start_anew("click")
-        (left, _, right, _), y = look.area, point[1]
+        self._lived_before = self._watch.guard.standing.life(before)
+        (left, top, right, _), y = look.area, point[1]
+        on_it = left + BESIDE_THE_BAR[0] <= point[0] < right - BESIDE_THE_BAR[1] and top + BAR[0] <= y < top + BAR[1]
+        self.to_the_bar = has_an_address_bar(look) and on_it or shows_an_empty_tab(look)
         self._near = ((left, y - NEAR_THE_FIELD, right, y + NEAR_THE_FIELD),
                       *ink.fields(before.picture, look.picture, look.area, but=left_there))
 
@@ -60,7 +74,8 @@ class Typist:
 
     def _start_anew(self, last):
         self.last, self._mark, self._row, self._row_before, self._near = last, None, None, None, ()
-        self.moved = self.astray = self._proven = False
+        self._lived_before = None
+        self.moved = self.astray = self._proven = self.to_the_bar = self.in_the_bar = False
         self._chain += 1
 
     def new_line(self):
@@ -74,6 +89,7 @@ class Typist:
         before, mark, value = permit.look, self._mark if self.last == "type" else None, self.texts.last
         field = value and value.field
         self.last, self.moved, self.astray, self._proven, self._near = "tab", False, False, False, ()
+        self.to_the_bar = self.in_the_bar = False
         if mark is None:
             return
         until = max(self._typed_at + MARK_STANDS_S, self._hand.first_input + TAB_S)
@@ -135,52 +151,118 @@ class Typist:
 
     def has_the_keyboard(self, value):
         """The field this text stands in has it now: the desktop says so, or a writing mark is seen to come and go in the text."""
+        self.markless = None
         if value.field is not None:
             return self.is_in(value.field)
-        return value.in_sight and self._blinks_in([value])
+        return value.in_sight and self._blinks_in([value.box]) is not None
 
     def is_in_a_text_of_ours(self):
         """The run's own writing was seen where the keyboard is, or a mark comes and goes in one of its texts."""
         window = self._watch.peek().holder
-        return self._proven or self._blinks_in([value for value in self.texts.all if value.in_sight and value.window == window])
+        return self._proven or self._blinks_in(
+            [value.box for value in self.texts.all if value.in_sight and value.window == window]) is not None
 
-    def _blinks_in(self, values):
-        if not values:
-            return False
+    def _blinks_in(self, boxes):
+        """The one of these boxes of text in which a writing mark is seen to come and go, or `None`."""
         first = None
-        for look in self.looks(after=0, until=time.monotonic() + BLINK_S):
+        for look in self.looks(after=0, until=time.monotonic() + BLINK_S) if boxes else ():
             first = first or look
-            for value in values:
-                changed = ink.boxes(first.picture, look.picture, ink.with_its_mark(value.box))
+            for box in boxes:
+                changed = ink.boxes(ink.red(first.picture), ink.red(look.picture), ink.with_its_mark(box))
                 if changed and all(map(ink.is_a_mark, changed)):
-                    return True
-        return False
+                    self.markless = min((first, look), key=lambda seen: ink.contrast(seen.picture, changed[0]))
+                    return box
+        return None
 
     # --- a text ---------------------------------------------------------------------------
-    def writing(self, step, reason, lively):
+    def writing(self, step, reason):
         """The leave for this text (`writing.Writing`); blocks for a moment."""
-        return Writing(self, self._watch, self._halted, step, reason, lively, self._hand)
+        return Writing(self, self._watch, self._halted, step, reason, self._hand)
 
     def first_ink(self, before, limit, text_shows):
         """`(patches, why)` of what the presses since `before` have written: why it is not where the text was meant to go.
         `text_shows()`: the desktop tells that it stands in its field, wherever that is."""
+        letters, doubtful, look = [], [], before
         for look in self.looks(after=self._hand.first_input, until=self._hand.last_input + limit):
-            letters = self.letters(before, look)
-            if patches := self._near_the_field(letters) or letters and text_shows() and letters:
+            if patches := self._in_the_bar(before, look):
+                self.in_the_bar = True
+            else:
+                letters = self.letters(before, look)
+                doubtful = self._near_the_field(letters, look)
+                if self.to_the_bar:     # a new tab goes on drawing itself: what else has changed there is no letter of the address
+                    continue
+                patches = self._surely(before, doubtful) or letters and text_shows() and letters
+            if patches:
                 self._drawn_after = look.t - self._hand.first_input
                 return patches, self._why_wrong(patches)
-        return (), "no_ink"
+            if letters and self._may_stand_anywhere(look) and time.monotonic() > self._hand.last_input + SETTLED_S:
+                break
+        if doubtful:
+            life = [self._life_in(before, box) for box in doubtful]
+            doubtful = [box for box, its in zip(doubtful, life) if its == min(life)]
+            return doubtful, self._why_wrong(doubtful)
+        for _ in range(2):      # the other changes may have come before the letter
+            # Of all that has changed, the letter is what the writing mark blinks behind.
+            if letters and self._may_stand_anywhere(look) and (box := self._blinks_in(letters)):
+                return [box], self._why_wrong([box])
+            letters = self.letters(before, look := self._watch.peek())
+        narrow = self.narrow_letters(before, look, None if self._may_stand_anywhere(look) else self._near)
+        return (narrow, self._why_wrong(narrow)) if narrow else ((), "no_ink")
 
-    @staticmethod
-    def letters(before, look):
-        """The patches that can be letters of a text: no outline, no mark that has only come or gone, and neither the title the
-        program makes of the text nor the list it opens under it."""
-        return [box for box in ink.written(before.picture, look.picture, look.area)
-                if box[2] - box[0] > ink.SQUARE and not doing.in_the_title(before, look, box) and not doing.in_a_list(look, box)]
+    def _life_in(self, look, box):
+        return self._watch.guard.standing.life_in(look, box, self._lived_before)
 
-    def _near_the_field(self, patches):
+    def _surely(self, before, patches):
+        """Those that stand where the click has shown the writing mark, or in which nothing has lived."""
+        marks = [box for box in self._near if ink.is_a_mark(box) and not self._life_in(before, box)]
+        return [patch for patch in patches if any(ink.touches(patch, mark) for mark in marks)] or [
+            patch for patch in patches if not self._life_in(before, patch)]
+
+    def _may_stand_anywhere(self, look):
+        """No click tells where the first letter has to appear, and the desktop tells of no field: a key has led there, or it is a
+        document the run itself has opened."""
+        return (self.last != "click" or self.is_a_fresh_document(look)) and self._keyboard.field() is None
+
+    def narrow_letters(self, before, look, at=None):
+        """The patches that are no wider than a writing mark, and stay while that comes and goes: an `l`, an `İ`. `at`: boxes, near which
+        alone they count."""
+        found = [box for box in self._written(before, look) if box[2] - box[0] <= ink.SQUARE
+                 and (at is None or any(ink.touches(box, one, ink.LINE) for one in at))]
+        # Where the letter has come in the place of the mark only its two ends have changed.
+        narrow = {ink.around([other for other in found if other[0] == box[0] and ink.touches(other, box, ink.LINE)]) for box in found}
+        first, blinks = None, False
+        for look in self.looks(after=0, until=time.monotonic() + BLINK_S) if narrow else ():
+            first = first or look
+            narrow = [box for box in narrow if not ink.is_ground(look.picture, box)]
+            blinks = blinks or any(ink.boxes(first.picture, look.picture, ink.with_its_mark(box)) for box in narrow)
+            if blinks or not narrow:
+                break
+        return narrow if blinks else []
+
+    def _written(self, before, look):
+        return ink.written(before.picture, look.picture, look.area, self._watch.guard.standing.lived(before))
+
+    def _in_the_bar(self, before, look):
+        """What has been written into the browser's address bar, when a key has led there."""
+        if not (self.to_the_bar or self.in_the_bar):
+            return []
+        left, top, right, _ = look.area
+        written = ink.boxes(before.picture, look.picture, (left, top + BAR[0], right, top + BAR[1]))
+        return [box for box in written if box[2] - box[0] > ink.SQUARE]
+
+    def letters(self, before, look):
+        """The patches that can be letters of a text: no outline, no mark that has only come or gone, nothing that lives, and neither the
+        title the program makes of the text nor the list it opens under it."""
+        lived_at = self._watch.guard.standing.lived_at
+        return [box for box in self._written(before, look) if box[2] - box[0] > ink.SQUARE
+                and not (lived_at(before, box) or doing.in_the_title(before, look, box) or doing.in_a_list(look, box))]
+
+    def _near_the_field(self, patches, look):
         """Those at the place the keyboard was put. When nobody has seen that place, what has changed in one row alone, and nowhere else
-        in the window, is the letter: with it goes the hint that stood in the empty field."""
+        in the window, is the letter: with it goes the hint that stood in the empty field. Not in a new document, which goes on drawing
+        its own bars."""
+        if not self._near and self.is_a_fresh_document(look):
+            return []
         if not self._near:
             in_a_row = patches and ink.whole_text(patches[0], patches) == ink.around(patches)
             return patches if in_a_row and patches[0][3] - patches[0][1] <= FIELD_HIGH else []

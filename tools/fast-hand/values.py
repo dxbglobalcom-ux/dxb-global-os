@@ -13,10 +13,11 @@ import ink
 from names import Unread
 
 ONE_LINE = 60       # letters: a longer text may go on in the next line
+LINE_WIDE = 300     # pixels: a text of several lines is read back so wide at least, whatever its first line is
 SIDE_BY_SIDE = 6
 READ_AROUND = (10, 8, 60, 8)        # pixels to the left, above, to the right and below of a value that is read back
 BEFORE_IT_GOES = (40, 24, 60, 24)   # of a text that is about to leave: what stood there before must be seen
-SIZES = (1, 2, 3)   # how many times larger a text that is about to leave is read: small signs are misread at their own size
+SIZES = (2, 3, 4)   # how many times larger a text that is about to leave is read again: small signs are misread at their own size
 PROMPT = re.compile(r"[$#%>❯»]\s*$")
 
 
@@ -33,7 +34,7 @@ class Value:
 
     @property
     def has_lines(self):
-        return "\n" in self.text or len(self.text) > ONE_LINE
+        return has_lines(self.text)
 
 
 class Values:
@@ -42,6 +43,8 @@ class Values:
         self._keyboard = keyboard
         self._read = read
         self.all = []
+        # Set by the typist: the picture with nothing in it that lives beside this box; a look in which the writing mark is away, or `None`.
+        self.without_what_lives, self.markless = lambda look, box: look.picture, lambda: None
         self.with_the_keyboard = True    # `False`: at the last `outgoing` nothing showed that the keyboard stood in a text of the run
 
     @property
@@ -94,12 +97,22 @@ class Values:
         now = value.field and self._keyboard.text_of(value.field)
         if now is not None:
             return "whole" if is_added(value.text, value.before, now) else "else"
-        if not value.in_sight or value.window != look.holder:
+        if value.window != look.holder:
+            return "unread"
+        if value.has_lines:
+            # A headline that was made larger behind it has moved it: then the whole window is read.
+            there = value.in_sight and self._most_is_there(value, look, value.box) or self._most_is_there(value, look, look.area)
+            return "whole" if there else "unread"
+        if not value.in_sight:
             return "unread"
         if ink.is_flat(look.picture, value.box):
             return "else"
-        found = ink.stands(value.text, self._words(look.picture, value.box, READ_AROUND))
-        return "unread" if found == "else" and value.has_lines else found
+        return ink.stands(value.text, self._words(look.picture, value.box, READ_AROUND))
+
+    def _most_is_there(self, value, look, box):
+        left, top, right, bottom = box
+        box = left, top, min(max(right, left + LINE_WIDE), look.area[2]), bottom
+        return ink.most_of(value.text, self._words_of(_plain(look.picture, box, READ_AROUND)))
 
     def outgoing(self, look, has_the_keyboard, in_a_terminal=False):
         """The text that would leave from here, whole, or `None` when it cannot be shown whole; `""`: the run has written none.
@@ -110,11 +123,14 @@ class Values:
         if not there:
             return ""
         form = [value for value in there if value.chain == there[-1].chain]
-        if not self.with_the_keyboard or not all(self._is_all(value, look, len(form) == 1, in_a_terminal) for value in form):
+        look = self.markless() or look
+        picture = self.without_what_lives(look, there[-1].box)
+        if not self.with_the_keyboard or not all(
+                self._is_all(value, picture, look.area, len(form) == 1, in_a_terminal) for value in form):
             return None
         return "\n".join(value.text for value in form)
 
-    def _is_all(self, value, look, alone, in_a_terminal):
+    def _is_all(self, value, picture, area, alone, in_a_terminal):
         """This very text stands there, and nothing beside it."""
         now = value.field and self._keyboard.text_of(value.field)
         if now is not None:
@@ -122,19 +138,24 @@ class Values:
         if not value.in_sight:
             return False
         if in_a_terminal:
-            box = look.area[0], value.box[1], *value.box[2:]
-            return any(_is_the_command(value.text.strip(), line or "") for line in self._readings(look.picture, box, READ_AROUND))
-        return ink.exactly(value.text, self._readings(look.picture, value.box, BEFORE_IT_GOES if alone else READ_AROUND))
+            box = area[0], value.box[1], *value.box[2:]
+            return any(_is_the_command(value.text.strip(), line or "") for line in self._readings(picture, box, READ_AROUND))
+        return ink.exactly(value.text, self._readings(picture, value.box, BEFORE_IT_GOES if alone else READ_AROUND))
 
     def _readings(self, picture, box, around):
-        """The words there, read again and again, each time larger."""
+        """The words there, read as they stand, and then again and again, each time larger, without the red of a spelling checker."""
+        yield self._words(picture, box, around)
+        plain = _plain(picture, box, around)
         for times in SIZES:
-            if times == 1:
-                yield self._words(picture, box, around)
-                continue
-            part = picture.crop(_wider(box, around, picture.size))
-            larger = part.resize((part.width * times, part.height * times), Image.Resampling.LANCZOS)
-            yield self._words(larger, (0, 0, *larger.size), (0, 0, 0, 0))
+            yield self._words_of(plain.resize((plain.width * times, plain.height * times), Image.Resampling.LANCZOS))
+
+    def _words_of(self, picture):
+        return self._words(picture, (0, 0, *picture.size), (0, 0, 0, 0))
+
+    def stand_as_they_stood(self, window, before, now):
+        """The run's texts in this window look as they did, but for a writing mark that comes and goes: then they are the same texts."""
+        return all(all(map(ink.is_a_mark, ink.boxes(ink.red(before.picture), ink.red(now.picture), ink.with_its_mark(value.box))))
+                   for value in self.all if value.window == window and value.in_sight)
 
     def _words(self, picture, box, around):
         if self._read is None:
@@ -145,10 +166,19 @@ class Values:
             return None
 
 
+def has_lines(text):
+    """It stands in more than one line, or may."""
+    return "\n" in text or len(text) > ONE_LINE
+
+
 def told(found):
     """What the `end` of a run says of its texts. `found`: as `read_back` gives them."""
     unseen = [value.text for value, how in found if how != "whole"]
     return {"typed": len(found), "seen": len(found) - len(unseen), "unseen": unseen}
+
+
+def _plain(picture, box, around):
+    return ink.red(picture.crop(_wider(box, around, picture.size))).convert("RGB")
 
 
 def _wider(box, around, size):
