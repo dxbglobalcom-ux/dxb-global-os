@@ -71,3 +71,27 @@ Astra supplied the shot direction and managed handoffs. Claude Code reported cla
 The maker's qa/status.txt reports check.py PASS. A second Opus checked the export and reported in qa/playback/report.txt. FFprobe counted 1,080 frames at 24 fps, 1280×720, 45.000 s, with stereo AAC. Headless mpv at normal speed finished with zero dropped frames. CPU and CUDA FFmpeg frame hashes agreed throughout. Opus inspected sampled frames and measured audio at −15.5 LUFS. It flagged peak bitrate as a possible playback issue for older phones. No listening verdict or handset playback was verified. Astra did not open the film or read its code.
 
 The Desktop copy is listed under Opus in DxB Ses Çalar as C4 - Opus - Robot Offices - Breeze 45s. Android's media query returned Gece-Uc-C4-Opus-45s.mp4 in Movies, 75,176,730 bytes, 45,000 ms. Both copies matched the maker's SHA256 in [Deliveries.sha256](Deliveries.sha256).
+
+## 26 December — Exterior study
+
+The CEO requested one more photographic headquarters exterior. Used the C4 frame at 3 s for brand and framing context, then generated a new night still from text with ImageGen. Local file under ~/Videos/dxb-motion/astra-c4-stills/DxB Global - Night exterior 01.png. Source cmp passed. The sign reads DxB GLOBAL. Two floors are clearly lit, with a dimmer third. For visual review only. No motion or Nano Banana work.
+
+## 26 December — Blocking comparison
+
+Ten private 1344 × 756 Nano Banana 3 references from Google Flow are in [the gallery](http://127.0.0.1:18743/nano-banana-3/). Flow's second phone version was not substituted. The separate Codex generation attempt was stopped on request.
+
+For the requested [comparison](http://127.0.0.1:18743/maketler/), ffmpeg -ss TIME -i SOURCE -frames:v 1 -q:v 1 extracted the [Artlist tutorial](https://www.youtube.com/watch?v=b5RI-tdtyE0) at 0.79 and 280.50 seconds, C4 at 1 and 36 seconds and the alternate fast mock-up 04 at 1.5 and 34 seconds. Desktop/Artlist - DxB - Blender.html matched the local HTTP response with cmp. Chrome showed four image widths 1920,1280,1920,1280 and both comparison selections worked. No new scene generated for this comparison.
+
+## 26 December — Timed C4 Blender blockout
+
+Requested a 45-second Artlist-style simple blocking pass. [Source](Source/astra-c4-clay/) mirrors ~/Videos/dxb-motion/astra-c4-clay. New Blender geometry and animation from three concurrent hands, original film timing and existing C4 AAC. Rebuilt framing and simplified performance, no photoreal generation. The original film provided story, shot order and sound. Desktop/DxB Global - Astra/C4 - Astra - Blender Clay 45s.mp4 and [local playback](http://127.0.0.1:8199/film?id=film%2FDxB%20Global%20-%20Astra%2FC4%20-%20Astra%20-%20Blender%20Clay%2045s.mp4). Editable C4.blend in the local working directory, sound muxed separately.
+ 
+Workstation timestamps from the start of source inspection. bash run first encode at 139.73 s (122.93 preparation, Blender 15.05, mux and encode 1.76). Changed camera sightline, walking robot, lamp and titles. Second encode at 194.89 s including the first pass, before final checks. Repeat render and encode 16.62 s. bash verify.sh output in [qa.log](Source/astra-c4-clay/qa.log), both streams 45 s, 1080 frames, identical audio payload hashes, full decode clean. Inspected one image per second and detail cuts. curl /library listed the film and curl /film piped to cmp matched Clay.mp4. No live playback verdict.
+
+## 26 December — C4 staging correction
+
+The earlier Clay file changed the architecture, camera, scale and movement. Its speed is not an equivalent-quality comparison. The replacement [Match](http://127.0.0.1:8199/film?id=film%2FDxB%20Global%20-%20Astra%2FC4%20-%20Astra%20-%20Match%2045s.mp4) and [synchronized comparison](http://127.0.0.1:8199/film?id=film%2FDxB%20Global%20-%20Astra%2FC4%20-%20Astra%20-%20Compare%2045s.mp4) are in Desktop/DxB Global - Astra. The original C4 and first Clay trial remain untouched.
+
+[Source snapshot](Source/astra-c4-match/) depends on the local film sources. In ~/Videos/dxb-motion/astra-c4-match, bash final.sh used opus-c4/tower.py, its camera function and six original shot ranges with Workbench shading. The lamp reveal uses a moving clipping mesh following the source shader height. bash tail/run.sh used the existing bedroom and phone scenes, then desaturated the composited original closing 96 frames. bash deliver.sh muxed original audio and made the two-up. Measured 197.74 seconds from initial inspection to the standalone encode, including tests and an initial pass. This uses a finished scene. It does not time the design of new shots.
+
+bash qa.sh [results](Source/astra-c4-match/qa.log) show 808 evaluated camera poses checked against C4, maximum position and angular errors zero at measured precision. 1080 frames per film, matching compressed audio. One frame per second reviewed and comparison samples checked. Full decode and curl /film piped to cmp passed for both [deliveries](Source/astra-c4-match/delivery.log). This checks framing, not pixel identity or a human viewing verdict.
