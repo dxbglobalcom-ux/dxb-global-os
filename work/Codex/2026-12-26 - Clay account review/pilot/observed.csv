@@ -1,0 +1,21 @@
+market,language,domain,source,status,observations
+England,en,portmandentex.com,https://www.portmandentex.com/,200,leadership mention
+England,en,portmandentex.com,https://www.portmandentex.com/contact,200,telephone link | leadership mention
+England,en,thedentalsurgery.co.uk,https://www.thedentalsurgery.co.uk/,200,booking text | telephone link
+England,en,thedentalsurgery.co.uk,https://www.thedentalsurgery.co.uk/contact-us/,200,booking text
+England,en,londonsmile.co.uk,https://www.londonsmile.co.uk/,200,booking text | WhatsApp link | mail link | telephone link | mail domain londonsmile.co.uk
+England,en,londonsmile.co.uk,https://www.londonsmile.co.uk/contact/,200,booking text | WhatsApp link | mail link | telephone link | mail domain londonsmile.co.uk
+Dubai,en,dubaiskyclinic.com,https://dubaiskyclinic.com/,200,booking text | WhatsApp link | telephone link
+Dubai,en,skyclinicdentalcenter.com,https://skyclinicdentalcenter.com/,200,booking text | WhatsApp link | mail link | telephone link | mail domain skyclinicjlt.com
+Dubai,en,skyclinicdentalcenter.com,https://skyclinicdentalcenter.com/contact/,200,booking text | WhatsApp link | mail link | telephone link | mail domain skyclinicjlt.com
+Dubai,en,drmichaels.com,https://www.drmichaels.com/,200,booking text | WhatsApp link | telephone link | leadership mention
+Türkiye,tr,dentgroup.com.tr,https://dentgroup.com.tr/,200,booking text | mail link | telephone link | mail domain dentgroup.com.tr
+Türkiye,tr,dentgroup.com.tr,https://dentgroup.com.tr/iletisim,200,booking text | mail link | telephone link | mail domain dentgroup.com.tr
+Türkiye,tr,dentistanbul.com.tr,https://www.dentistanbul.com.tr/,200,booking text | WhatsApp link | telephone link
+Türkiye,tr,dentistanbul.com.tr,https://www.dentistanbul.com.tr/tr/iletisim,200,booking text | WhatsApp link | mail link | telephone link | mail domain dentistanbul.com.tr
+Türkiye,tr,hospitadent.com,https://www.hospitadent.com/,200,booking text | WhatsApp link | telephone link
+Türkiye,tr,hospitadent.com,https://www.hospitadent.com/iletisim,200,booking text | WhatsApp link | telephone link
+Saudi Arabia,ar,almuhaidibclinics.com,https://almuhaidibclinics.com/,200,
+Saudi Arabia,ar,ramclinics.net,https://ramclinics.net/,200,booking text | WhatsApp link | telephone link
+Saudi Arabia,ar,ramclinics.net,https://ramclinics.net/contact-us,200,booking text | WhatsApp link | mail link | telephone link | mail domain ramclinics.com
+Saudi Arabia,ar,sigalclinics.com,https://www.sigalclinics.com/,200,WhatsApp link | mail link | telephone link | leadership mention | mail domain sigal.com.sa

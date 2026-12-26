@@ -1,0 +1,14 @@
+market,domain,role,round,result,email_domain,domain_evidence,alternate_source,routing,send_allowed
+England,portmandentex.com,Director of Operations,1,valid,portmandentex.com,same domain,,check buyer authority,no
+England,londonsmile.co.uk,Principal dentist,1,valid,londonsmile.co.uk,same domain,,check buyer authority,no
+Dubai,dubaiskyclinic.com,Founder,1,valid,dubaiskyclinic.com,same domain,,check buyer authority,no
+Türkiye,dentgroup.com.tr,Founder,1,no_result,,unconfirmed,,hold,no
+Türkiye,hospitadent.com,Board chair,1,valid,hospitadent.com,same domain,,check buyer authority,no
+Türkiye,dentistanbul.com.tr,Marketing manager,1,missing_input,,unconfirmed,,hold,no
+Saudi Arabia,ramclinics.net,Deputy CEO,1,no_result,,unconfirmed,,hold,no
+Saudi Arabia,sigalclinics.com,CEO,1,no_result,,unconfirmed,,hold,no
+Dubai,drmichaels.com,Marketing manager,2,valid,drmichaels.com,same domain,,check buyer authority,no
+Türkiye,hospitadent.com,Sales and marketing manager,2,valid,hospitadent.com,same domain,,check buyer authority,no
+Saudi Arabia,ramclinics.net,Ecommerce and digital marketing manager,2,valid,ramclinics.com,alternate on official site,https://ramclinics.net/contact-us,check buyer authority,no
+Dubai,skyclinicdentalcenter.com,Marketing manager,2,valid,skyclinicjlt.com,alternate on official site,https://skyclinicdentalcenter.com/contact/,check buyer authority,no
+England,portmandentex.com,Senior digital marketing manager,2,valid,portmandentex.com,same domain,,check buyer authority,no

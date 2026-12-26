@@ -1,0 +1,14 @@
+market,domain,role,round,result,email_domain
+England,portmandentex.com,Director of Operations,1,valid,portmandentex.com
+England,londonsmile.co.uk,Principal dentist,1,valid,londonsmile.co.uk
+Dubai,dubaiskyclinic.com,Founder,1,valid,dubaiskyclinic.com
+Türkiye,dentgroup.com.tr,Founder,1,no_result,
+Türkiye,hospitadent.com,Board chair,1,valid,hospitadent.com
+Türkiye,dentistanbul.com.tr,Marketing manager,1,missing_input,
+Saudi Arabia,ramclinics.net,Deputy CEO,1,no_result,
+Saudi Arabia,sigalclinics.com,CEO,1,no_result,
+Dubai,drmichaels.com,Marketing manager,2,valid,drmichaels.com
+Türkiye,hospitadent.com,Sales and marketing manager,2,valid,hospitadent.com
+Saudi Arabia,ramclinics.net,Ecommerce and digital marketing manager,2,valid,ramclinics.com
+Dubai,skyclinicdentalcenter.com,Marketing manager,2,valid,skyclinicjlt.com
+England,portmandentex.com,Senior digital marketing manager,2,valid,portmandentex.com
