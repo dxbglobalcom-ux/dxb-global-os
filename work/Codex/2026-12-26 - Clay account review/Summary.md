@@ -31,6 +31,12 @@ Question: can an independent multilingual qualifier exceed Clay's accuracy econo
 - `python3 qualify_sites.py` in the private trial directory: Sonnet 5.6 medium matched the operator's 20 site labels in 5.52 s using selected site text. `python3 classify.py` matched 19/20 hand labels in 5.64 s. The remaining Arabic assistant title can also denote a deputy. These are small, non-blind task-specific checks, not an overall model ranking. Jev was not called. B64 decision 7's 69/70 at 0.3 s was for mail sorting. [Gateway](https://vercel.com/ai-gateway/models/typesafe-ai/jev) lists structured decisions at USD 0.04 per million input tokens, requiring purchased credits.
 - Fresh managed email lookup was held by Clay's confirmation gate for one Dubai candidate (estimated 1.6 trial credits, 3 actions). No approval issued. Additional batch bounded to eight including that candidate if confirmed. No new single-command enrichment proven. No new procurement decision.
 
+## Alternative contacts
+
+On 26 December the CEO asked for a more capable version after reviewing the Saudi table. REA inspected the packaged files (R1). The seven search and validation pairs were visible in the Clay table. A skipped validation is not a failed validation. Provider databases, internal ranking, coverage and backend logic were not inspected.
+
+Offline check: join [trials](pilot/trials.csv) to [public site observations](pilot/observed.csv) by domain for round 1 outcomes other than valid. DentGroup, Ram Clinics and Sigal had no result. Dentistanbul lacked input. All four sites had telephone and mail links. All except DentGroup also had WhatsApp links. Only Ram Clinics had a second-round valid address among these four, for the ecommerce and digital marketing manager. The two rounds were separate trials. These links do not establish decision authority, permission, delivery or a sale. This is a comparison set for H7, not an installed fallback service.
+
 ## Planning handoff, 26 December
 
 The CEO assigned Astra to take this up when [B83, H7](../../../board/rows/B83.md) reaches client finding. Planning only. No new search, build, spending or outreach was started by this entry.
