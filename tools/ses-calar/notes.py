@@ -6,7 +6,8 @@
   notes.py open N | done N
 """
 import json, os, subprocess, sys, time, urllib.request
-D = os.path.expanduser("~/.local/share/dxb/ses-calar"); LIB = os.path.expanduser("~/Desktop/DxB - Ses Kütüphanesi")
+D = os.path.expanduser("~/.local/share/dxb/ses-calar"); DESK = os.path.expanduser("~/Desktop")
+where = lambda i: f"{DESK}/{i[5:]}" if i.startswith("film/") else f"{DESK}/DxB - Ses Kütüphanesi/{i}"
 def load(n, d):
     try:
         with open(f"{D}/{n}.json", encoding="utf-8") as f: return json.load(f)
@@ -26,7 +27,7 @@ elif not a or a == ["all"]:
     for x in load("notes", []):
         if x["done"] and not a: continue
         shown += 1; s = said.get(x["id"], {})
-        print(f'\n#{x["n"]} {x["kind"].upper()} · {x["when"]}{" · at second " + str(x["sec"]) if x.get("sec") is not None else ""}{" · closed" if x["done"] else ""}\n  {LIB}/{x["id"]}')
+        print(f'\n#{x["n"]} {x["kind"].upper()} · {x["when"]}{" · at second " + str(x["sec"]) if x.get("sec") is not None else ""}{" · closed" if x["done"] else ""}\n  {where(x["id"])}')
         print("  verdict:", s.get("v", "none"), "| heart:", "yes" if x["id"] in hearts else "no", "|", " / ".join(q["t"] for q in s.get("q", [])))
         print("  HE WRITES:", x["text"])
         for r in x["answers"]: print(f'  answered ({r["who"]}, {r["when"]}):', r["text"])

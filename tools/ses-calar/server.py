@@ -1,21 +1,26 @@
 #!/usr/bin/env python3
-"""DxB Ses Çalar: shows the voice library folders side by side. Local only. Hearts are kept in HEARTS (relative paths)."""
-import json, os, queue, re, subprocess, threading, time
+"""DxB Ses Çalar: shows the voice library folders and the films side by side. Local only. Hearts are kept in HEARTS (ids).
+A voice's id is its path under ROOT; a film's id is film/<Desktop folder>/<file>. Films are read where they lie."""
+import array, hashlib, json, os, queue, re, subprocess, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-ROOT = os.path.expanduser("~/Desktop/DxB - Ses Kütüphanesi")
+DESK = os.environ.get("SES_DESK") or os.path.expanduser("~/Desktop")  # SES_*: a trial copy, away from his own data
+ROOT = f"{DESK}/DxB - Ses Kütüphanesi"
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.expanduser("~/.local/share/dxb/ses-calar")
+DATA = os.environ.get("SES_DATA") or os.path.expanduser("~/.local/share/dxb/ses-calar")
 HEARTS, LENGTHS = f"{DATA}/hearts.json", f"{DATA}/lengths.json"
 SAID = f"{DATA}/said.json"  # what he said about a voice while talking: {id: {v: good|ok|no, q: [{t, w}]}}
 TYPES = {".wav": "audio/wav", ".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".ogg": "audio/ogg", ".flac": "audio/flac"}
 NOTES = f"{DATA}/notes.json"  # his notes and questions on a voice, and our answers; sessions use notes.py
+FILMS = {"DxB Global - Astra": ("Astra", "Gece üç"), "DXB GLOBAL - Gece Üç": ("Opus", "Gece üç"), "DXB GLOBAL - İlk Adım": ("Opus", "İlk Adım")}
+MAKERS = ("Astra", "Opus")  # a film named after a maker is that maker's, whichever folder it lies in
+SEEN = {".mp4": "video/mp4", ".webm": "video/webm", ".mov": "video/quicktime", ".jpg": "image/jpeg", ".png": "image/png"}
 COPIES = ("Arşiv - Aynı kayıtların kopyaları", "Diğer kopyalar")
-PORT = 8199
+PORT = int(os.environ.get("SES_PORT") or 8199)
 lock, listeners = threading.Lock(), []
-os.makedirs(DATA, exist_ok=True)
+os.makedirs(f"{DATA}/thumbs", exist_ok=True)
 
 
 def load(p, d):
@@ -47,6 +52,41 @@ def walk(d):  # folders first, then files: the order he sees in the file window
         if os.path.isfile(p) and os.path.splitext(n)[1].lower() in TYPES: yield p
 
 
+def films():
+    for d, (maker, job) in FILMS.items():
+        try: names = [n for n in os.listdir(f"{DESK}/{d}") if not n.startswith(".") and os.path.splitext(n)[1].lower() in SEEN]
+        except OSError: continue
+        for n in sorted(names, key=natural):
+            who = next((m for m in MAKERS if re.search(rf"\b{m}\b", n)), maker)
+            yield f"film/{d}/{n}", f"{DESK}/{d}/{n}", who, job
+
+
+def place(rel):  # id -> the file itself, or None for anything that is not one of ours
+    parts = rel.split("/")
+    if parts[0] == "film":
+        ok = len(parts) == 3 and parts[1] in FILMS and parts[2] not in ("", ".", "..") and os.path.splitext(parts[2])[1].lower() in SEEN
+        return f"{DESK}/{parts[1]}/{parts[2]}" if ok else None
+    p = os.path.normpath(f"{ROOT}/{rel}")
+    return p if p.startswith(ROOT + "/") and os.path.splitext(p)[1].lower() in TYPES else None
+
+
+def thumb(p):  # one still of a film, made once and kept
+    out = f"{DATA}/thumbs/{hashlib.sha1(f'{p}|{os.stat(p).st_mtime_ns}'.encode()).hexdigest()[:20]}.jpg"
+    if not os.path.isfile(out):
+        t = [] if os.path.splitext(p)[1].lower() in (".jpg", ".png") else ["-ss", str(length(p) * .4)]
+        tmp = f"{out}.{threading.get_ident()}.jpg"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", *t, "-i", p, "-frames:v", "1", "-vf", "scale=640:-2", "-q:v", "3", tmp], timeout=60)
+        os.replace(tmp, out)
+    with open(out, "rb") as f: return f.read()
+
+
+def peaks(p, n=260):  # the shape of a film's sound, for the wave on top
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-vn", "-ac", "1", "-ar", "8000", "-f", "s16le", "-"], capture_output=True, timeout=60).stdout
+    d = array.array("h", raw[:len(raw) // 2 * 2]); k = max(1, len(d) // n); v = [max(map(abs, d[i * k:(i + 1) * k]), default=0) for i in range(n)]
+    top = max(v) or 1
+    return [round(x / top, 3) for x in v] if d else []
+
+
 def length(p):
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p],
                        capture_output=True, text=True)
@@ -56,18 +96,24 @@ def length(p):
 
 def library():
     with lock:
-        known, files = load(LENGTHS, {}), list(walk(ROOT))
+        known, voices, seen = load(LENGTHS, {}), list(walk(ROOT)), list(films())
+        files = voices + [p for _, p, _, _ in seen]
         key = {p: f"{os.path.relpath(p, ROOT)}|{int(os.stat(p).st_mtime)}" for p in files}
         new = [p for p in files if key[p] not in known]
         if new:
             with ThreadPoolExecutor(8) as ex: known.update(zip((key[p] for p in new), ex.map(length, new)))
         if new or len(known) != len(files): save(LENGTHS, {key[p]: known[key[p]] for p in files})
         out = {}
-        for p in files:
+        for p in voices:
             rel = os.path.relpath(p, ROOT); parts = rel.split("/")
             out.setdefault(parts[0] if len(parts) > 1 else "Kütüphane", []).append(
                 {"id": rel, "name": os.path.splitext(parts[-1])[0], "sub": " › ".join(parts[1:-1]), "sec": known[key[p]]})
-        return {"folders": [{"name": k, "items": v} for k, v in out.items()], "hearts": load(HEARTS, []), "said": load(SAID, {}), "notes": load(NOTES, [])}
+        by = {m: [] for m in MAKERS}
+        for i, p, who, job in seen:
+            n, ext = os.path.splitext(os.path.basename(p)); at = os.stat(p).st_mtime
+            by[who].append({"id": i, "name": n, "sub": job, "sec": known[key[p]], "film": "resim" if ext.lower() in (".jpg", ".png") else "film", "at": int(at)})
+        for v in by.values(): v.sort(key=lambda x: (x["sub"] != "Gece üç", x["film"] == "resim", x["at"]))
+        return {"films": [{"name": k, "items": v} for k, v in by.items() if v], "folders": [{"name": k, "items": v} for k, v in out.items()], "hearts": load(HEARTS, []), "said": load(SAID, {}), "notes": load(NOTES, [])}
 
 
 def tell(msg, newest=False):
@@ -97,7 +143,11 @@ class H(BaseHTTPRequestHandler):
                 with open(f"{HERE}/icon.png", "rb") as f: return self.reply(f.read(), "image/png")
             if u.path == "/library": return self.reply(library())
             if u.path == "/events": return self.events()
-            if u.path == "/audio": return self.audio(parse_qs(u.query).get("id", [""])[0])
+            one = parse_qs(u.query).get("id", [""])[0]
+            if u.path in ("/audio", "/film"): return self.audio(one)
+            if u.path in ("/thumb", "/peaks") and one.startswith("film/") and (p := place(one)) and os.path.isfile(p):
+                try: return self.reply(thumb(p), "image/jpeg") if u.path == "/thumb" else self.reply(peaks(p))
+                except (OSError, subprocess.SubprocessError): return self.reply({}, code=500)
             self.reply({}, code=404)
         except (BrokenPipeError, ConnectionResetError): self.close_connection = True
 
@@ -126,8 +176,8 @@ class H(BaseHTTPRequestHandler):
         self.reply({}, code=404)
 
     def bin(self, rel, back):  # to the computer's own trash and back; what he said about it stays, so a return is complete
-        p = os.path.normpath(f"{ROOT}/{rel}")
-        if not p.startswith(ROOT + "/") or os.path.splitext(p)[1].lower() not in TYPES: return self.reply({}, code=404)
+        p = place(rel)
+        if not p: return self.reply({}, code=404)
         if back:
             r = subprocess.run(["gio", "trash", "--list"], capture_output=True, text=True)
             u = [x.split("\t", 1)[0] for x in r.stdout.splitlines() if x.split("\t", 1)[-1] == p]
@@ -137,12 +187,13 @@ class H(BaseHTTPRequestHandler):
         tell({"library": 1}); self.reply({"ok": True})
 
     def rename(self, rel, name):  # the file itself takes his name; heart, verdict and notes go with it
-        p, name = os.path.normpath(f"{ROOT}/{rel}"), " ".join(name.replace("/", "-").split()).lstrip(".")[:120].strip()
+        p, name = place(rel), " ".join(name.replace("/", "-").split()).lstrip(".")[:120].strip()
+        if not p or not os.path.isfile(p) or not name: return self.reply({}, code=400)
         ext = os.path.splitext(p)[1]; q = f"{os.path.dirname(p)}/{name}{ext}"
-        if not p.startswith(ROOT + "/") or ext.lower() not in TYPES or not os.path.isfile(p) or not name: return self.reply({}, code=400)
         with lock:
             if q != p and os.path.exists(q): return self.reply({"error": "taken"}, code=409)
-            os.rename(p, q); a, b = os.path.relpath(p, ROOT), os.path.relpath(q, ROOT)
+            os.rename(p, q); a, b = rel if rel.startswith("film/") else os.path.relpath(p, ROOT), os.path.relpath(q, ROOT)
+            if rel.startswith("film/"): b = f"{rel.rsplit('/', 1)[0]}/{name}{ext}"
             if a != b:
                 save(HEARTS, [b if x == a else x for x in load(HEARTS, [])])
                 d = load(SAID, {}); d.pop(b, None); save(SAID, {b if k == a else k: v for k, v in d.items()})
@@ -178,8 +229,9 @@ class H(BaseHTTPRequestHandler):
             with lock: listeners.remove(q)
 
     def audio(self, rel):
-        p = os.path.normpath(f"{ROOT}/{rel}"); kind = TYPES.get(os.path.splitext(p)[1].lower())
-        if not p.startswith(ROOT + "/") or not kind or not os.path.isfile(p): return self.reply({}, code=404)
+        p = place(rel)
+        if not p or not os.path.isfile(p): return self.reply({}, code=404)
+        kind = {**TYPES, **SEEN}[os.path.splitext(p)[1].lower()]
         size = os.path.getsize(p); a, b = 0, size - 1
         m = re.fullmatch(r"bytes=(\d*)-(\d*)", self.headers.get("Range") or "")
         if m and (m[1] or m[2]):
