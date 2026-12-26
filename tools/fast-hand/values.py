@@ -17,6 +17,7 @@ LINE_WIDE = 300     # pixels: a text of several lines is read back so wide at le
 SIDE_BY_SIDE = 6
 READ_AROUND = (10, 8, 60, 8)        # pixels to the left, above, to the right and below of a value that is read back
 BEFORE_IT_GOES = (40, 24, 60, 24)   # of a text that is about to leave: what stood there before must be seen
+ONE_WORD_ON = 24    # pixels behind a text: there a word more in it would begin
 SIZES = (2, 3, 4)   # how many times larger a text that is about to leave is read again: small signs are misread at their own size
 PROMPT = re.compile(r"[$#%>❯»]\s*$")
 
@@ -152,10 +153,26 @@ class Values:
     def _words_of(self, picture):
         return self._words(picture, (0, 0, *picture.size), (0, 0, 0, 0))
 
+    def are_told_as_written(self, window):
+        """Of the texts that would leave from this window none is told by its program to be another one now. A program that tells nothing
+        says nothing against it."""
+        there = [value for value in self.all if value.window == window]
+        told = ((value.text, value.field and self._keyboard.text_of(value.field)) for value in there if value.chain == there[-1].chain)
+        return all(now is None or now.strip() == text.strip() for text, now in told)
+
     def stand_as_they_stood(self, window, before, now):
         """The run's texts in this window look as they did, but for a writing mark that comes and goes: then they are the same texts."""
         return all(all(map(ink.is_a_mark, ink.boxes(ink.red(before.picture), ink.red(now.picture), ink.with_its_mark(value.box))))
                    for value in self.all if value.window == window and value.in_sight)
+
+    def nothing_new_beside(self, window, before, now, lives_at):
+        """Since a look of a moment ago nothing has come to the run's texts in this window, nor to where a reading of them reaches, but a
+        writing mark and, not right behind a text, what lives there: `lives_at(look, box)`."""
+        def is_new(box, text):
+            goes_on = text[0] < box[2] and box[0] < text[2] + ONE_WORD_ON and text[1] < box[3] and box[1] < text[3]
+            return not ink.is_a_mark(box) and (goes_on or not lives_at(now, box))
+        return not any(is_new(box, value.box) for value in self.all if value.window == window and value.in_sight
+                       for box in ink.boxes(ink.red(before.picture), ink.red(now.picture), _wider(value.box, BEFORE_IT_GOES, now.picture.size)))
 
     def _words(self, picture, box, around):
         if self._read is None:

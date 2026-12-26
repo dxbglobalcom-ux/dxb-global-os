@@ -6,6 +6,7 @@ CELLS = GRID[0] * GRID[1]
 POPUP = (5, 10)            # cells: a changed patch at least this wide and this high
 PATCH_GAP = 2              # cells: changes this near belong to one patch
 SQUARE = 4                 # screen pixels: the side of a square of the finer comparison
+IN_A_CELL = 5              # of them along each side of a cell
 SQUARE_CHANGED = 32        # grey levels: a button that shades under the pointer changes by up to 24 (measured)
 PLACE = (20, 8)            # squares around a point: 80 x 32 screen pixels, a button or a field
 PLACE_CHANGED = 0.05       # share of its squares
@@ -93,12 +94,32 @@ def _changed_squares(a, b, shade):
 
 def written(squares):
     """The cells that show something, letters or a drawing: their finer squares are not alike."""
-    size = (GRID[0] * 5, GRID[1] * 5)
-    if squares.size != size:
-        squares = squares.resize(size, Image.Resampling.BOX)
+    return _shows(_as_fine(squares), GRID)
+
+
+def _as_fine(squares):
+    size = (GRID[0] * IN_A_CELL, GRID[1] * IN_A_CELL)
+    return squares if squares.size == size else squares.resize(size, Image.Resampling.BOX)
+
+
+def _shows(squares, cells):
+    """Of so many cells those whose squares are not alike."""
     # The middle square of a cell gets the highest and the lowest of all its 25.
-    highest, lowest = squares.filter(ImageFilter.MaxFilter(5)), squares.filter(ImageFilter.MinFilter(5))
-    return ImageChops.difference(highest, lowest).point(CHANGED_SQUARES).resize(GRID, Image.Resampling.NEAREST)
+    highest, lowest = squares.filter(ImageFilter.MaxFilter(IN_A_CELL)), squares.filter(ImageFilter.MinFilter(IN_A_CELL))
+    return ImageChops.difference(highest, lowest).point(CHANGED_SQUARES).resize(cells, Image.Resampling.NEAREST)
+
+
+def written_anew(before, now, area, size, shade):
+    """Whether in a box of screen pixels something stands written, letters or a drawing, that did not `before`. Only that box is looked at:
+    this is asked between two presses. `shade`: as in `_changed_squares`."""
+    left, top, right, bottom = box(area, size).getbbox() or (0, 0, 0, 0)
+    fine = tuple(at * IN_A_CELL for at in (left, top, right, bottom))
+    before, now = (_as_fine(squares).crop(fine) for squares in (before, now))
+    cells = right - left, bottom - top
+    if not all(cells):
+        return False
+    changed = _changed_squares(before, now, shade).resize(cells, Image.Resampling.BOX).point(_INK)
+    return marked(ImageChops.darker(changed, _shows(now, cells))) > 0
 
 
 def place(point, squares):

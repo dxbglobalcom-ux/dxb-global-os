@@ -63,7 +63,8 @@ class Hand:
         self._sleep = sleep
         self._sign = sign or Sign()
         self._down = {}         # name -> the pointer's place when it went down, oldest first
-        self.first_input = None     # time.monotonic() of the present step's first input
+        self.first_input = None     # time.monotonic() of the present step's first input,
+        self.first_deed = None      # and of the first that can do something by itself: a button, or a key that is no modifier
         self.last_input = None      # and of the newest one of all
         self.why = None             # why the last step was cut short, when it was the hand's own doing
 
@@ -85,7 +86,7 @@ class Hand:
         `screen`: its size when the frame was taken. `pasted()`: waits until a program has taken a pasted text, `False` when it
         shows none; without it that has a fixed time. `first_alone`: no more than the first letter of a text goes out at once.
         `lines`: the newlines in it are written with it and not pressed."""
-        self.first_input = self.why = None
+        self.first_input = self.first_deed = self.why = None
         self._sign.busy(f"the hand's {step.verb}", seconds(step) + STEP_S)
         try:
             return self._carry(step, frame_size, go_on, screen or self._screen, pasted or self._leave_time_to_paste, first_alone, lines)
@@ -98,7 +99,7 @@ class Hand:
                 if not go_on():
                     return False
                 if step.verb == "move":
-                    self._input()
+                    self._input(does=False)
                 self._move(screen_point(step.x, step.y, frame_size, screen))
         match step.verb:
             case "move":
@@ -153,10 +154,11 @@ class Hand:
         """What a `hold` line put down may stay down until then: the brain was heard just now."""
         self._sign.holds_until(moment)
 
-    def _input(self):
-        """A press goes out now."""
-        if self.first_input is None:
-            self.first_input = time.monotonic()
+    def _input(self, does=True):
+        """A press goes out now. `does`: it can do something by itself."""
+        now = time.monotonic()
+        self.first_input = self.first_input or now
+        self.first_deed = self.first_deed or (now if does else None)
 
     def _done(self):
         """An input has gone out, down or up."""
@@ -226,7 +228,7 @@ class Hand:
 
     # --- keys ---------------------------------------------------------------
     def _key_down(self, name, within):
-        self._input()
+        self._input(does=name not in MODIFIERS)
         self._down[name] = None
         self._sign.down(name, within)
         self._op._ks(KEYSYMS[name], True)

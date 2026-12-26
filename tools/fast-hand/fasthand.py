@@ -271,7 +271,8 @@ def _desktop(args, home, log, given):
         sign.idle()
         # What the desktop tells of the keyboard, and what opens a page there, for a hand that uses it.
         for_the_hand = {"hand": None} if args.dry_run else {
-            "hand": desktop.hand, "keyboard": getattr(desktop, "keyboard", None), "opener": getattr(desktop, "opener", None), "read": reader.words_in}
+            "hand": desktop.hand, "keyboard": getattr(desktop, "keyboard", None), "opener": getattr(desktop, "opener", None),
+            "glimpse": getattr(desktop, "glimpse", None), "read": reader.words_in}
         try:
             yield {"eye": desktop.eye, "namer": desktop.namer, "search": desktop.search, "front": desktop.front, **for_the_hand}
         finally:

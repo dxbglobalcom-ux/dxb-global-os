@@ -47,6 +47,7 @@ class Typist:
         self._typed_at = 0.0
         self._drawn_after = 0.0     # how long the program took to draw the last first letter
         self._near = ()         # what the last Tab or click has changed: the field that has the keyboard now
+        self.is_in_a_terminal = lambda: False       # set by the desk too
         self.is_a_fresh_document = lambda look: False     # set by the desk: the run has opened it, and nothing of the user's stands in it
         self.to_the_bar = False     # the run's last key or click leads to a browser's address bar,
         self.in_the_bar = False     # and its text was seen to go there

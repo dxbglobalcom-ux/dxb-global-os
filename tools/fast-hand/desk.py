@@ -12,24 +12,24 @@ from asking import words_in
 from copies import Copies
 import doing
 from filewindow import is_shown
-from front import top_at
-from hands import HisHands
+from front import lies_on_a_bar, top_at
+from hands import BETWEEN_S, HisHands, NoClock
 from hints import Hints
 from pagewords import PageWords
 from seat import Seat
 from seating import Seating
-from standing import same_colours
+from spot import Spot
 import target
 from typist import Typist
 
-READING_S = 2       # a click waits this long at most for what the page around it says
 MOVES_THE_PAGE = {"scroll", "press"}
 
 
 class Desk:
-    def __init__(self, keyboard, read, *, run, watch, hand, front):
+    def __init__(self, keyboard, read, *, run, watch, hand, front, glimpse):
         """`keyboard`: what the desktop tells of the keyboard, `read(picture, box, page=False)`: the words in a box of the screen,
-        `front`: what it knows of the window in front, each `None` when there is none."""
+        `front`: what it knows of the window in front, each `None` when there is none. `glimpse(picture, x, y)`: the `asking.Named` of a
+        place by its picture alone, fast enough to be asked between two presses."""
         self.keyboard = keyboard
         self.seat = Seat()
         self.hints = Hints(run, watch, keyboard, read, hand)
@@ -42,17 +42,15 @@ class Desk:
         self._watch = watch
         self._hand = hand
         self._front = front
+        self.spot = Spot(watch, self.pages, glimpse, self._chooses_for_a_browser)
         self._settled = None        # the scene the run's last step has left
         self._home = None           # the window it left in front: `(front, holder)`
         self._home_at = 0.0
         self._went_free = False     # the last step waited for nothing
         self._effect = None         # what the last key looked at does (`effect`),
-        self._button = None         # what the last click looked at says (`target.button`),
-        self._under = None          # and what it only selects (`only_selects`)
-        self.lands_on_the_shell = False     # it lands on a thing of the desktop's own: the dock, the top bar
-        self.clicks_on = False      # the present line is a click at the place of the one before, planned on the same picture (`landing`)
-        self.goes_on_clicking = False       # and so is the next one (`again`)
+        self._under = None          # and what the last click looked at only selects (`only_selects`)
         self.typist.is_a_fresh_document = self.seating.is_a_fresh_document
+        self.typist.is_in_a_terminal = self.is_in_a_terminal
         watch.guard.last_input = lambda: hand.last_input
         self.trail = doing.Trail()  # what the run's steps have changed on the screen
 
@@ -93,41 +91,52 @@ class Desk:
         self.settled(look)
 
     def take_the_seat(self, look):
-        """The user has said yes to this place, for the rest of the run."""
+        """The user has said yes to the window of this look, for the rest of the run."""
         self.seat.granted(look)
         self.seat.left_in(self.keyboard.field())
 
     def _is_the_runs_own(self, look, field):
         """What the run writes into is no text of the user's: a program that is opened brings back what he had in it. The address box
         of Files holds none."""
-        if (self.seat.clicked or self.seat.is_granted(look) or self.seat.in_a_new_tab(look.title) or self.typist.to_the_bar
-                or self.seating.is_a_fresh_document(look)):
+        if self.seat.clicked or self.seat.is_granted(look):
+            return True
+        if not self.seat.takes_texts:
+            return False
+        if self.seat.in_a_new_tab(look.title) or self.typist.to_the_bar or self.seating.is_a_fresh_document(look):
             return True
         address = look.program == target.FILES and field is not None and field.part == target.ADDRESS_BOX
         return field is not None and field.role == "text" and (field.text == "" or address)
 
     def is_the_same_picture_again(self, look, points):
-        """The click before it, at this very place, went to a picture without words, and that has kept its colours."""
-        return (self.clicks_on and self._button == "none" and self._settled is not None
-                and same_colours(self._settled, self._watch.guard.scene(look).squares, points[0]))
+        """As `Spot` has it, since the run's last step."""
+        return self.spot.is_the_same_picture_again(self._settled, look, points[0])
+
+    def his_hand_is_on_it(self):
+        """Between two presses: he has moved the mouse, or pressed something, since the last one; then the pointer is not where the hand has
+        left it, and the place is not the run's any more."""
+        try:
+            touched = self.hands.look(BETWEEN_S)
+        except NoClock:         # it ends the run before the next line (`alongside`)
+            return True
+        if touched:
+            self.seat.lost(his=True)
+        return touched
 
     def may_click_on(self, step):
         """The click may be the first of many at one place: on a picture without words, or three at once on words that ask for nothing.
         Not where the desktop tells of a text field: there it puts the keyboard."""
-        many = self._button == "none" and step.count != 2 or self._button == "other" and step.count == 3
+        many = self.spot.button == "none" and step.count != 2 or self.spot.button == "other" and step.count == 3
         if step.verb != "click" or step.button != "left" or not many or self._under:
             return False
         return (field := self.keyboard.field()) is None or field.role != "text"
 
-    def words(self):
-        """What those say that the last click looked at lands on (`target.button`)."""
-        return self._button
-
     def only_selects(self, step, look, points):
         """`"row"` or `"text"` when the desktop tells that this click does no more than select a row of a list, or put the keyboard
         into a text field: it sends, deletes and overwrites nothing. Else `None`."""
-        self._under, self.lands_on_the_shell = None, False
+        self._under, self.spot.on_the_shell = None, False
         window = next((window for window in look.windows if window.id == look.holder), None)
+        if any(lies_on_a_bar(look, point) for point in points):
+            return None
         plain = step.verb == "click" and step.button == "left" and step.count == 1 and set(self._hand.held) <= target.CTRL | target.SHIFTS
         if plain and window and top_at(look.windows, points[0]) == window.id:
             self._under = self.keyboard.under(points[0][0] - window.at[0], points[0][1] - window.at[1])
@@ -140,7 +149,7 @@ class Desk:
     def shows_at_once(self, step):
         """What comes behind the step waits for nothing: a Tab was seen to arrive, an arrow is followed by the next one, a click by the
         next one at its place."""
-        return self.typist.moved if "tab" in step.keys else self._went_free or self.goes_on_clicking
+        return self.typist.moved if "tab" in step.keys else self._went_free or self.spot.goes_on_clicking
 
     def _is_free(self, step, held):
         """An arrow behind a click or another arrow, in no window that asks."""
@@ -173,8 +182,9 @@ class Desk:
             return "plain"
         if dialog is None and set(keys) - target.SHIFTS == {"return"} and self._is_in_the_bar(look):
             return "address"
-        return target.does(replace(step, keys=keys), look.program, self.keyboard.field(), dialog, look.title, self.seat,
-                           saving=self.saving() if "return" in keys else None)
+        shown = target.does(replace(step, keys=keys), look.program, self.keyboard.field(), dialog, look.title, self.seat,
+                            saving=self.saving() if "return" in keys else None)
+        return None if shown == "address" and not self._may_be_in_the_bar() else shown
 
     def _is_in_a_field(self):
         """The desktop tells of a text field, or the keyboard is in a text of the run's own."""
@@ -186,10 +196,16 @@ class Desk:
     def _is_in_the_bar(self, look):
         """The run's text was seen to go into a browser's address bar, and nothing but text went out since."""
         last = self.typist.texts.last
-        return self.typist.in_the_bar and target.has_an_address_bar(look) and last is not None and last.window == look.holder
+        return (self.typist.in_the_bar and target.has_an_address_bar(look) and last is not None and last.window == look.holder
+                and self._may_be_in_the_bar(last.text))
+
+    def _may_be_in_the_bar(self, text=""):
+        """Nothing the browser itself tells speaks against it: that the keyboard is in a field of its page, or its bar holds another text."""
+        bar = self.keyboard.bar()
+        return text.strip() in (bar.text or "") if bar else self.keyboard.field() is None
 
     def is_in_a_terminal(self):
-        return target.in_a_terminal(self._watch.look().program, self.keyboard.field())
+        return target.in_a_terminal(self._watch.peek().program, self.keyboard.field())
 
     def saving(self):
         """As `target.does` wants it. The window has to show the folder still, not only the name: he, or a click, may have changed it."""
@@ -222,9 +238,15 @@ class Desk:
         return self.typist.texts.outgoing(look, self.typist.has_the_keyboard, in_a_terminal)
 
     def the_text_still_stands(self, asked_on, look):
-        """What the run has written looks as it did then, and the keyboard is in it."""
+        """What the run has written is what it was then, and the keyboard is in it."""
         texts = self.typist.texts
-        return bool(texts.all) and texts.stand_as_they_stood(look.holder, asked_on, look) and self.typist.has_the_keyboard(texts.last)
+        return (bool(texts.all) and texts.are_told_as_written(look.holder) and texts.stand_as_they_stood(look.holder, asked_on, look)
+                and self.typist.has_the_keyboard(texts.last))
+
+    def the_text_is_untouched(self, a_moment_ago, look):
+        """As `the_text_still_stands`, right before a press: it waits for no writing mark, and what has come beside the text counts too."""
+        texts, lives_at = self.typist.texts, self._watch.guard.standing.lives_at
+        return texts.are_told_as_written(look.holder) and texts.nothing_new_beside(look.holder, a_moment_ago, look, lives_at)
 
     def texts_in(self, window):
         """The boxes of the run's own texts there."""
@@ -235,30 +257,6 @@ class Desk:
         last = self.typist.texts.last
         return last is not None and last.window == look.holder
 
-    async def lands(self, step, named, look, point):
-        """The kind of question a click calls for by what is written under it and around it, or `None`."""
-        self._button = target.button(named.name or named.alone or named.written) if step.verb == "click" else None
-        self.lands_on_the_shell = named.name is not None
-        if self.clicks_on and self._button in ("none", "other"):
-            return None     # the click before it at this very place has been looked at
-        if kind := _written_kind(named):
-            return kind
-        if await asyncio.to_thread(self._chooses_for_a_browser, step, named, look):
-            return "risk_name" if named.name or named.written else "no_name"
-        if not named.read:
-            return None
-        until = time.monotonic() + READING_S
-        match self._button:
-            case "goes_on":
-                page = await self.pages.speaks_of(look, until)
-                near = await self.pages.around(look, point, until) if page is not None else None
-                if page is None or near is None:
-                    return "page_unread"
-                return _first(page, ("pays", "signs_in")) or _first(near, ("weak_pays", "weak_signs_in", "weak_send", "weak_risk_name"))
-            case "none":
-                return _first(await self.pages.speaks_of(look, until) or (), ("pays", "signs_in"))
-        return None
-
     # --- after a step -------------------------------------------------------------------
     def pressed_a_tab(self, permit):
         self.typist.after_tab(permit)
@@ -268,11 +266,12 @@ class Desk:
 
     def did(self, step, before, look, opened=None):
         """The step was carried out and the screen shows its result. `before`, `look`: the looks before and after it, `opened`: the
-        names of the program an `open` has started. Gives what the step is known to have changed (`doing.Doing`)."""
+        names of the program an `open`, or a Return in the overview, has started. Gives what the step is known to have changed
+        (`doing.Doing`)."""
         page = self._watch.guard.another_page(before, look) if step.verb != "type" else False
         window = look.holder != before.holder and self._front and self._front.file_window()
-        self.seating.did(step, before, look, pointer=self._hand.pointer, on_the_shell=self.lands_on_the_shell, opened=opened or (),
-                         program=self.keyboard.program(), file_window=bool(window))
+        self.seating.did(step, before, look, pointer=self._hand.pointer, on_the_shell=self.spot.on_the_shell,
+                         opened=self.spot.shell_name if step.verb == "click" else opened or (), program=self.keyboard.program(), file_window=bool(window))
         self._keep_the_texts(step, before, look, page)
         self.copies.pressed(step)
         self.settled(look, known=not self.seating.awaits_a_window)
@@ -294,7 +293,7 @@ class Desk:
                 typist.texts.used_up()
                 typist.went_on()
         elif step.verb == "click" and step.button == "left":
-            if page and self._button in ("asked", "goes_on"):
+            if page and self.spot.button in ("asked", "goes_on"):
                 typist.texts.used_up()
             typist.clicked(self._hand.pointer, before, look)
         elif step.verb == "press" and keys != {"tab"}:
@@ -326,16 +325,3 @@ class Desk:
     def is_elsewhere(self, look):
         """Another window has the keyboard than the one the run's last step has left in front."""
         return self._home is not None and (look.front, look.holder) != self._home
-
-
-def _written_kind(named):
-    """What the words themselves say. When the thing under the point can be read alone, a neighbour's word asks, but it is not what
-    the click sends or pays."""
-    itself = named.name and target.effect(named.name) or named.alone and target.effect(named.alone, misread=True)
-    around = named.written and target.effect(named.written, misread=True)
-    return itself or around and ("risk_name" if named.name or named.alone else around) or None
-
-
-def _first(kinds, wanted):
-    return next((kind.removeprefix("weak_") for kind in wanted if kind in kinds), None)
-

@@ -3,11 +3,8 @@ wait for the caller's answer, with the brain's task parked when that takes long.
 """
 import asyncio
 from dataclasses import dataclass, replace
-import os
 from pathlib import Path
 import time
-
-from PIL import ImageDraw
 
 import about
 from asking import (AS_TODAY, NOTHING_FOUND, NOTHING_KNOWN, RULES, SHIFTS, Dialog, Named, destroys, presses_a_button, question_for,
@@ -16,6 +13,7 @@ from filewindow import is_shown
 import ink
 from legible import is_a_name
 from lines import ACTING
+from pictures import Pictures
 from run import Open, Over
 from saved import state
 import target
@@ -23,8 +21,6 @@ import target
 UNTOLD = "a file whose name cannot be told"
 ICON = 12           # pixels around the place of a click: something is drawn there, or it is empty ground
 SHOWS_THE_WINDOW = {"send", "runs", "pays", "signs_in", "risk_name", "no_name", "place_unread", "page_unread", "unnamed", "brain"}
-RING = 34           # pixels: the circle around the place of a click on a question's picture
-RED = (230, 30, 30)
 LEAVES = {"send", "runs"}       # a yes to these needs the whole text
 
 
@@ -67,12 +63,13 @@ class Questions:
         self._approve = approve
         self._desk = desk
         self._asked = 0
-        self._pictures = []     # made for questions, for as long as the run goes on
+        self.pictures = Pictures(run.log.path)
         self._look = None       # the look the last question was made on,
         self._named = NOTHING_KNOWN     # what is under the place it is about,
         self._text = None       # and the text that would leave by it
         self._in_a_terminal = False
         self._found = None      # what the overview's search had found when the last step was looked at
+        self._held_on = None    # the look on which all of it was last found to be as it was
         self._seen = None       # what the last step looked at rests on, and how it was looked at, to do it again
         self._looked_at = ()
         self._saved_over = None     # the `_SavedOver` of the last step
@@ -91,13 +88,15 @@ class Questions:
             self._seen = _Seen((NOTHING_KNOWN,))
             return None
         self._seen = seen = await self._look_at(look, *self._looked_at)
+        if self._desk and places:
+            self._desk.spot.was_read(look, seen.named)
         if await asyncio.to_thread(self._is_said_yes_to, step, seen, look):
             return None
         effect, lands = AS_TODAY, [None] * len(seen.named)
         if self._desk and look.overview is not True:
             if step.verb in ("type", "press"):
                 effect = await asyncio.to_thread(self._desk.effect, step, held, look, seen.dialog)
-            lands = [await self._desk.lands(step, named, look, point) for named, point in zip(seen.named, places)] or lands
+            lands = [await self._desk.spot.lands(step, named, look, point) for named, point in zip(seen.named, places)] or lands
         questions = []
         for named, kind in zip(seen.named, lands):
             question = question_for(
@@ -189,17 +188,33 @@ class Questions:
         by_what_they_say, now = self._desk is not None, await self._look_at(look, *self._looked_at)
         if now.told(by_what_they_say) != self._seen.told(by_what_they_say):
             return False
-        if self._text is None:
-            return True
-        if self._desk and await asyncio.to_thread(self._desk.the_text_still_stands, self._look, look):
-            return True
-        return self._text == await asyncio.to_thread(self._desk.text_that_leaves, look, self._in_a_terminal)
+        if self._text is not None and not await asyncio.to_thread(self._desk.the_text_still_stands, self._look, look) and (
+                self._text != await asyncio.to_thread(self._desk.text_that_leaves, look, self._in_a_terminal)):
+            return False
+        self._held_on = look
+        if self._desk and self._looked_at[1]:
+            self._desk.spot.was_read(look, now.named)
+        return True
+
+    def holds(self, look):
+        """As `still_so`, in the hand's own thread right before a press, and since then: what the desktop tells is asked again, the words at a
+        place are read again where others have come up."""
+        step, places, held = self._looked_at
+        if self._told_of(look, step, held, self._seen.named).told(True) != self._seen.told(True):
+            return False
+        if any(self._desk.spot.asks_now(look, point) for point in places):
+            return False
+        return self._text is None or self._desk.the_text_is_untouched(self._held_on, look)
 
     async def _look_at(self, look, step, places, held):
         named = tuple([await asyncio.to_thread(self._namer, *point) for point in places]) or (NOTHING_KNOWN,)
+        return await asyncio.to_thread(self._told_of, look, step, held, named)
+
+    def _told_of(self, look, step, held, named):
+        """What the desktop tells beside the words at the places of the step, `named`."""
         if self._front is None or look.overview is True or step.verb in ("move", "scroll", "open") or step.verb not in ACTING:
             return _Seen(named)
-        return await asyncio.to_thread(self._read_front, step, held, named)
+        return self._read_front(step, held, named)
 
     def _read_front(self, step, held, named):
         front, files = self._front, self._run.files
@@ -261,28 +276,12 @@ class Questions:
     async def _about(self, question, n):
         step, places, held = self._looked_at
         seen, look, keyboard = self._seen, self._look, self._desk and self._desk.keyboard
-        picture = await asyncio.to_thread(self._picture, look, places, n) if question.kind in SHOWS_THE_WINDOW else None
+        picture = await asyncio.to_thread(self.pictures.of, look, places, n) if question.kind in SHOWS_THE_WINDOW else None
         return about.told(
             question, step, request=self._run.request, keys=(*held, *step.keys), program=keyboard and keyboard.program(),
             title=look.title, named=self._named, dialog=seen.dialog, focused=seen.focused, found=self._found,
             over=None if seen.over == UNTOLD else seen.over, selected=seen.selected, folder=seen.folder, text=self._text,
             picture=picture)
-
-    def _picture(self, look, places, n):
-        """The window as it stands, with a ring around the place of a click, in a file for the user's eyes."""
-        shown, (left, top) = look.picture.crop(look.area), look.area[:2]
-        for x, y in places:
-            ImageDraw.Draw(shown).ellipse((x - left - RING, y - top - RING, x - left + RING, y - top + RING), outline=RED, width=4)
-        path = self._run.log.path.with_name(f"{self._run.log.path.stem}-q{n}.png")
-        with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "wb") as out:
-            shown.save(out, "PNG", compress_level=1)
-        self._pictures.append(path)
-        return path
-
-    def clear_away(self):
-        """The run is over: its pictures of the user's windows go."""
-        for path in self._pictures:
-            path.unlink(missing_ok=True)
 
     async def ask(self, question, park_at):
         """Ask the caller and wait. A no, or silence, ends the run. `True`: the yes came after

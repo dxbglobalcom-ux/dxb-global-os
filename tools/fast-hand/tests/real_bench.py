@@ -1,6 +1,7 @@
 """His own desktop, drawn: pages that never stand still, a browser with an address bar, a new document. For ZC1 to ZC23 of
 `DIRECT-AMENDMENT-REAL-SCREEN.md`."""
 import asyncio
+import dataclasses
 import random
 import threading
 import time
@@ -177,9 +178,27 @@ class RealRun(DirectRun):
         self.until(lambda: true() or self.future.done(), seconds, "it")
 
     def comes(self, window=W9, **more):
-        """Another window comes to the front."""
-        self.eye.set(**{"windows": (W2, W1, window), "holder": window.id, "place": window.id, "front": f"another {window.id}", "overview": False,
+        """Another window comes to the front. One that `belongs` to another is the document's that has come before it."""
+        more = {"owner": "w8", **more} if more.get("belongs") else more
+        self.shows(**{"windows": (W2, W1, window), "holder": window.id, "place": window.id, "front": f"another {window.id}", "overview": False,
                         "title": "Başka - Google Chrome", **more})
+
+    def shows(self, **fields):
+        """The desktop tells this now; what an older tool does not listen to it does not hear."""
+        known = {field.name for field in dataclasses.fields(self.eye.current)}
+        self.eye.set(**{name: told for name, told in fields.items() if name in known})
+
+    def right_before_the_press(self, change):
+        """`change` happens behind the last look that is taken before the hand gets a step he has said yes to."""
+        import leave
+        from unittest.mock import patch
+        looks = leave.Leave._until_it_is_there_again
+
+        async def last_look(*about):
+            why = await looks(*about)
+            change()
+            return why
+        self.enterContext(patch.object(leave.Leave, "_until_it_is_there_again", last_look))
 
     def goes_back(self):
         self.eye.set(windows=(W2, W1), holder="w1", place="w1", front="chrome", program="Google Chrome", title="Uçuş - Google Chrome")

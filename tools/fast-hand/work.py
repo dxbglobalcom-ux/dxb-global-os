@@ -13,7 +13,7 @@ from alongside import Alongside
 from asker import Hangs
 from asking import SHIFTS
 import filewindow
-from hand import screen_point, seconds
+from hand import seconds
 from handling import Handling
 from landing import Landing
 from leave import MARGIN_S, Leave
@@ -23,7 +23,7 @@ from overview import OVERVIEW_S, Overview, overview_closed, search_left
 from places import Places, ends
 from quiet import Quiet
 from run import Over, Parked, Stale
-from steps import key, only_keys, parts
+from steps import key, parts
 from story import Story
 from way import Way
 
@@ -236,7 +236,7 @@ class Work:
         for n, part in enumerate(pieces):
             if n:
                 await self._let_it_show(self._last_part, self._before_part)
-            self._last_part, self._before_part = part, self._watch.look()
+            self._last_part, self._before_part, self._leave.begun = part, self._watch.look(), n > 0
             try:
                 outcome = await self._one_part(part, item, park_at)
             finally:
@@ -248,7 +248,7 @@ class Work:
     async def _one_part(self, step, item, park_at):
         self._seq = seq = item["frame_seq"]
         places = self._places.of(step, seq)
-        scene, place = self._compared(step, seq, places)
+        scene, place = (self._landing or self._places).planned(step, seq, places)
         if self._desk:
             await self.alongside.heed_the_user()
             await self.alongside.keep_off_our_windows(step, seq)
@@ -260,20 +260,6 @@ class Work:
         except Stale:
             await self._leave.refused()
             raise
-
-    def _compared(self, step, seq, places):
-        """`(scene, place)` as in `Permit`: what has to be as it was planned."""
-        guard, keys_only = self._watch.guard, only_keys(step)
-        if self._desk:
-            return self._landing.planned(step, seq, places)
-        points = [screen_point(x, y, *self._watch.sizes(seq)) for x, y in ends(step)] or places
-
-        def scene(look):
-            return guard.changed(seq, look, keys_only) or guard.under_changed(seq, look, points)
-
-        def place(look):
-            return "place" if self._places.changed(places, seq, look) else None
-        return scene, place
 
     async def _let_it_show(self, step, before):
         """Give the screen the time to show what the step did; `before`: the look before it."""
@@ -288,7 +274,8 @@ class Work:
         if self._leave.allowed and (file or await self._questions.has_worked(step, self._leave.allowed, changed=not still)):
             self._story.deed(step, file)
         if self._desk:
-            done = await asyncio.to_thread(self._desk.did, step, before, look, self._opening.names)
+            called = self._opening.names if step.verb == "open" else self._questions.found_names
+            done = await asyncio.to_thread(self._desk.did, step, before, look, called)
             self._watch.guard.own(self._seq, look, done)
             self._landing.shows(before, look, self._seq)
             self._questions.carried(self._leave.allowed)
@@ -313,13 +300,14 @@ class Work:
             self._leave.in_time(step)
             self._desk.about_to_press()
         await asyncio.to_thread(self._again.begins, step)
+        each = self._leave.covers and step.verb == "press"      # his yes is for what the last key does: all of it is asked before every one
         if step.verb == "open" and is_an_address(step.text):
             await self._opening.show(step, scene)
         elif step.verb == "open":
             started = self._questions.same_result(search_left if self._desk else overview_closed)
             await self._handling.move_hand(key("press", "return"), started)
         elif step.verb == "press" and "return" in step.keys:
-            await self._handling.move_hand(step, self._questions.same_result(scene))
+            await self._handling.move_hand(step, self._questions.same_result(scene), every_press=each)
         elif step.verb == "move":
             arrived = self._places.before_move(step, item["frame_seq"])
             await self._handling.move_hand(step, scene, sizes=self._watch.sizes(item["frame_seq"]))
@@ -336,7 +324,7 @@ class Work:
         elif self._desk and self._desk.copies.pastes(step, self._hand.held):
             def reason(look):
                 return scene(look) or (None if self._desk.copies.may_paste(step, self._hand.held) else "clipboard")
-            await self._handling.move_hand(step, reason, own_window=True)
+            await self._handling.move_hand(step, reason, every_press=True)
         elif self._desk and step.verb == "press" and set(step.keys) - SHIFTS == {"tab"}:
             permit = await self._handling.move_hand(step, scene)
             look, rows = await asyncio.to_thread(self._desk.pressed_a_tab, permit)
@@ -346,7 +334,7 @@ class Work:
             await self._handling.cancel_the_drag()
             raise Stale(why)
         else:
-            await self._handling.move_hand(step, scene, place, self._watch.sizes(item["frame_seq"]))
+            await self._handling.move_hand(step, scene, place, self._watch.sizes(item["frame_seq"]), every_press=each)
         if self._desk:
             self._landing.went(step, item["frame_seq"])
         if step.verb in ACTING:

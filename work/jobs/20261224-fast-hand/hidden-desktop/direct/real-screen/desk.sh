@@ -1,17 +1,17 @@
 #!/bin/bash
 # The hidden desktop made like his: GNOME in Ubuntu's mode with its dock at the lower edge and his settings of it, one screen of
 # 3440 x 1440, XWayland, Yaru. Behind the wall /home/dxb is a hidden home; the repository can be read, the results can be written.
-#   desk.sh up [native]   starts it (/tmp/fh15/w must not be there); back when it is ready. native: LibreOffice as a GNOME program, with
-#                         the part for it out of its package, unpacked at /tmp/fh15/deb/x and laid over the folder for this desktop alone
+#   desk.sh up [native]   starts it (/tmp/fh16/w must not be there); back when it is ready. native: LibreOffice as a GNOME program, with
+#                         the part for it out of its package, unpacked at /tmp/fh16/deb/x and laid over the folder for this desktop alone
 #   desk.sh run <command> runs a program in it, with its own X server named
 #   desk.sh down          ends it
 set -e
-B=/tmp/fh15/w; R="/home/dxb/DxB Global OS"; S=$(dirname "$(realpath "$0")"); KEEP=/home/dxb/.local/share/dxb/fast-hand-4/real-screen-b
+B=/tmp/fh16/w; R="/home/dxb/DxB Global OS"; S=$(dirname "$(realpath "$0")"); KEEP=/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c
 WHAT=$1; shift
 case $WHAT in
 up)
   [ ! -e "$B" ] || { echo "$B is there already"; exit 1; }
-  mkdir -p "$B/home/DxB Global OS" "$B/home/.local/share/dxb/fast-hand-4/real-screen-b" "$B/home/.config/dxb/fast-hand" "$B/run" "$B/bin"
+  mkdir -p "$B/home/DxB Global OS" "$B/home/.local/share/dxb/fast-hand-4/real-screen-c" "$B/home/.config/dxb/fast-hand" "$B/run" "$B/bin"
   for name in Masaüstü İndirilenler Şablonlar Genel Belgeler Müzik Resimler Videolar projects dxb-bench; do mkdir -p "$B/home/$name"; done
   printf 'XDG_%s_DIR="$HOME/%s"\n' DESKTOP Masaüstü DOWNLOAD İndirilenler TEMPLATES Şablonlar PUBLICSHARE Genel DOCUMENTS Belgeler \
       MUSIC Müzik PICTURES Resimler VIDEOS Videolar > "$B/home/.config/user-dirs.dirs"
@@ -28,7 +28,7 @@ up)
       /usr/share/applications/google-chrome.desktop > "$B/home/.local/share/applications/google-chrome.desktop"
   chmod 700 "$B/run"
   NATIVE=()
-  [ "$1" != native ] || NATIVE=(--overlay-src /usr/lib/libreoffice/program --overlay-src /tmp/fh15/deb/x/usr/lib/libreoffice/program
+  [ "$1" != native ] || NATIVE=(--overlay-src /usr/lib/libreoffice/program --overlay-src /tmp/fh16/deb/x/usr/lib/libreoffice/program
       --ro-overlay /usr/lib/libreoffice/program --setenv SAL_USE_VCLPLUGIN gtk3)
   setsid bwrap --dev-bind / / "${NATIVE[@]}" --bind "$B/home" /home/dxb --ro-bind "$R" "$R" --bind "$KEEP" "$KEEP" \
       "$S/desk.sh" inside > "$B/out.log" 2>&1 &

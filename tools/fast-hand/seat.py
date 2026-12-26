@@ -15,18 +15,20 @@ class Seat:
     def __init__(self):
         self._window = None     # the window that has the keyboard, by its id
         self.programs = set()  # whose windows it may go along to
+        self.takes_texts = True     # `False`: a window that came up under another name than the run's step has called: it gets keys alone
         self._clicked = False   # a click has put it into a field; else a program was only brought to the front
         self._field = None      # the text field in it the run's last step has left the keyboard in, where the desktop tells it
         self._tab = False       # ctrl+t has opened an empty tab there, and nothing but text went out since
         self._granted = set()   # the windows the user has said yes to: the run's place until it ends
         self._was_his = False   # it was taken away by the user's own hand
 
-    def given(self, look, clicked=True):
-        """The run has put the keyboard into the window that has it now. `clicked`: into a field of it."""
+    def given(self, look, clicked=True, takes_texts=True):
+        """The run has put the keyboard into the window that has it now. `clicked`: into a field of it. `takes_texts`: only for a window that
+        was not `clicked` into it can be `False`."""
         # A click inside a file window does not change who has asked for it.
         self.programs = {look.program} | (self.programs if look.holder == self._window else set())
         self._window, self._field = look.holder, None
-        self._clicked, self._tab, self._was_his = clicked, False, False
+        self._clicked, self._tab, self._was_his, self.takes_texts = clicked, False, False, takes_texts
 
     def granted(self, look):
         """The user has said yes to this window: whatever happens, it is the run's place until the run ends."""

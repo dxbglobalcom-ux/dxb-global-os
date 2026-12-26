@@ -13,16 +13,18 @@ from gi.repository import Atspi, Gio, GLib  # noqa: E402
 
 from asker import Asker, Hangs  # noqa: E402
 from asking import NOTHING_FOUND, Found  # noqa: E402
-from front import Claim, Front, Place  # noqa: E402
+from front import Claim, Front, Place, is_a_bar  # noqa: E402
 from frontwindow import FrontWindow  # noqa: E402
 from keyboard import Keyboard  # noqa: E402
 from tree import all_children, around, below, children, corner, size  # noqa: E402
 from xwindow import XWindow, whose  # noqa: E402
 
 LOOKS_APART_S = 0.05     # the eye and the window watch refresh at most this often
+BARS_S = 1               # so often the shell is asked where its bars are: they go when a window fills the screen
+BARS_DEEP = 3            # so many levels below the shell they lie (measured)
 SEARCH_S = 1             # results arrive one after another: the wait until something is selected
 UNKNOWN = {"front": None, "place": None, "title": "", "silent": (), "windows": (), "holder": None, "program": "", "belongs": False,
-           "menu": False}
+           "owner": None, "menu": False, "bars": ()}
 CALL_MS = 500            # a program that does not answer this fast is passed over
 
 
@@ -43,6 +45,8 @@ class Windows:
         self._own = own
         self._front = Front()
         self._x = XWindow()
+        self._on_x = {}             # the X server's number of a window -> the compositor's id of it
+        self._classes = {}          # a window, by its identity -> its program, as the X server has told it last
         self._stages = ()           # where the shell keeps the windows of programs
         # What `eye.Look` holds of the windows: front (as `_active`), overview, its search holds the keyboard, when this was true.
         self.now = (UNKNOWN, None, None, 0.0)
@@ -67,11 +71,14 @@ class Windows:
             return None
 
     def _watch(self):
+        bars, asked_at = (), 0.0
         with suppress(Hangs):       # what is known grows old then, and an old look is not trusted
             while not self._closed.wait(LOOKS_APART_S):
                 began = time.monotonic()
                 overview = self._overview()
                 front = self._asker.ask(self._active)
+                if began - asked_at >= BARS_S:
+                    bars, asked_at = self._asker.ask(self._bars, bars), began
                 if self._front.window is None and not overview:
                     # The front changes hands through an instant in which nobody has it.
                     self._closed.wait(LOOKS_APART_S)
@@ -81,11 +88,19 @@ class Windows:
                 searching = stage_has_it if overview else None
                 if overview:
                     # The shell has the keyboard, whatever a program says.
-                    front = front | {"front": "", "place": None, "title": "", "holder": "", "program": "", "belongs": False}
+                    front = front | {"front": "", "place": None, "title": "", "holder": "", "program": "", "belongs": False,
+                                     "owner": None}
                 elif stage_has_it is False:
                     front = front | {"menu": True}
-                self.now = (front, overview, searching, began)
+                self.now = (front | {"bars": bars}, overview, searching, began)
                 self.known.set()
+
+    def _its_own(self, thing, levels):
+        """What stands so many levels below a thing of the shell's, without the windows of programs."""
+        for child in children(thing) if levels else ():
+            if child.get_name() not in self._WINDOWS_OF_PROGRAMS:
+                yield child
+                yield from self._its_own(child, levels - 1)
 
     def _overview(self):
         try:
@@ -121,10 +136,32 @@ class Windows:
         windows = self._framed(stack or (), claims)
         if front is None:
             return UNKNOWN | {"silent": tuple(silent), "windows": windows}
-        program, belongs = whose(front.name.partition(" :")[0], self._x)
         title = next((claim.title for claim in claims if claim.name == front.name), "")
+        program, owner = self._whose(front, title)
         return {"front": front.name, "place": self._front.place, "title": title, "silent": tuple(silent), "windows": windows,
-                "holder": self._front.holder, "program": program, "belongs": belongs or front.dialog}
+                "holder": self._front.holder, "program": program, "belongs": owner is not None, "owner": owner}
+
+    def _whose(self, front, title):
+        """`(program, owner)` as `eye.Look` has them. A window whose owner nobody knows counts as one that belongs to none."""
+        name, place, holder = front.name.partition(" :")[0], self._front.place, self._front.holder
+        program, owner = whose(name, self._x, title)
+        if program != name:
+            self._on_x[self._x.id], self._classes[front.name] = holder, program
+            owner = self._on_x.get(owner)
+        else:
+            program, owner = self._classes.get(front.name, name), None
+        return program, place if place != holder else owner
+
+    def _bars(self, before):
+        """The boxes of the shell's bars that show; those of `before` when it does not answer."""
+        try:
+            shell = self._shell()
+            boxes = [(box.x, box.y, box.x + box.width, box.y + box.height) for thing in (self._its_own(shell, BARS_DEEP) if shell else ())
+                     if thing.get_state_set().contains(Atspi.StateType.SHOWING) and (box := thing.get_extents(Atspi.CoordType.SCREEN))]
+        except GLib.Error:
+            return before
+        screen = max((box[2:] for box in boxes), default=(0, 0))
+        return tuple({box for box in boxes if is_a_bar(box, screen)})
 
     def _framed(self, stack, claims):
         """The windows without the shadow the compositor counts to them: it is as wide on one side as on the other (measured)."""

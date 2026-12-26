@@ -4,6 +4,7 @@ they did on the frame the line was planned on.
 from dataclasses import dataclass
 
 from hand import screen_point
+from steps import only_keys
 
 
 @dataclass
@@ -29,6 +30,13 @@ class Places:
             return []
         at_pointer = step.verb == "hold" and step.button or step.verb == "release" and self._hand.dragging
         return [self._hand.pointer] if at_pointer else []
+
+    def planned(self, step, seq, places):
+        """`(scene, place)`, as in `Permit`, for a step that was planned on the frame `seq` and acts at these screen pixels: by the picture
+        alone. Where the run knows who has the keyboard, `landing.Landing` says it."""
+        points = [screen_point(x, y, *self._watch.sizes(seq)) for x, y in ends(step)] or places
+        return (lambda look: self._guard.changed(seq, look, only_keys(step)) or self._guard.under_changed(seq, look, points),
+                lambda look: "place" if self.changed(places, seq, look) else None)
 
     def changed(self, places, seq, look):
         """Whether one of them looks different from the frame `seq`. A button may look

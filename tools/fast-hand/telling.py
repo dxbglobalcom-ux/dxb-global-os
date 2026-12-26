@@ -240,7 +240,7 @@ def ending(event, lang="tr"):
     text = say[name].format(message=event.get("message") or "", n=round(event.get("seconds") or 0), typed=event.get("typed"),
                             unseen=", ".join(event.get("unseen") or ()),
                             names=", ".join(PurePath(path).name for path in event.get("saved") or ()))
-    return Line(text + _behind(event, say), good)
+    return Line(text + ("" if name == "changed_in_part" else _behind(event, say)), good)     # that one says already where it stopped
 
 
 def _ended(event):
@@ -255,7 +255,8 @@ def _ended(event):
             return "saved", True
         return ("typed" if typed and typed == event.get("seen") else "unchecked"), True
     if outcome in ("left", "no", "yielded", "error") and code in _BY_CODE[outcome]:
-        return _BY_CODE[outcome][code], outcome == "yielded"
+        name = _BY_CODE[outcome][code]
+        return ("changed_in_part" if name == "changed" and event.get("part") else name), outcome == "yielded"
     if outcome == "left":
         if not typed:
             return "left_untyped", False
@@ -289,6 +290,7 @@ _ENDINGS = {
         "unchecked": "Yaptım, sonucunu ayrıca denetlemedim: {message} · {n} sn",
         "asked": "{message}",
         "changed": "Yapmadım: siz cevap verirken ekrandaki değişti. Gerisi size kaldı.",
+        "changed_in_part": "Bir kısmını yaptım. Siz cevap verirken ekran değişti, orada durdum. Gerisi size kaldı.",
         "left": "Yazdım, göndermedim: metnin tamamını size gösteremiyorum. Göndermek size kaldı.",
         "left_astray": "Yazdım, göndermedim: imleç başka bir kutuda olabilir. Göndermeden önce hangi kutuda durduğuna bakın.",
         "left_untyped": "Göndermedim: metnin tamamını size gösteremiyorum. Göndermek size kaldı.",
@@ -323,6 +325,7 @@ _ENDINGS = {
         "unchecked": "Done, but I did not check the result: {message} · {n} s",
         "asked": "{message}",
         "changed": "Not done: the screen changed while you answered.",
+        "changed_in_part": "Part of it is done. The screen changed while you answered, so I stopped there. The rest is up to you.",
         "left": "I typed it and did not send it: I cannot show you the whole text. Sending it is up to you.",
         "left_astray": "I typed it and did not send it: the cursor may be in another box. Look which box it is in before you send.",
         "left_untyped": "I did not send it: I cannot show you the whole text. Sending it is up to you.",

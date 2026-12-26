@@ -1,0 +1,591 @@
+The cases of the audit's fixes on the tree 2132b8c4e, 26 Dec 2026; the drawn desktop of the tests alone is today's.
+===== test_fixes_yes
+FF..FFF.FFF.FF
+======================================================================
+FAIL: test_another_selection (test_fixes_yes.ADeletion.test_another_selection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_yes.py", line 118, in test_another_selection
+    end = self.deletes("press delete", ("left", "changed"))
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_yes.py", line 112, in deletes
+    end = self.over(*by_then, timeout=20)
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/direct_bench.py", line 269, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('done', None) != ('left', 'changed')
+
+First differing element 0:
+'done'
+'left'
+
+- ('done', None)
++ ('left', 'changed') : (Result(outcome='done', exit_code=0, message='', code=None), ['carried', 'carried'])
+
+======================================================================
+FAIL: test_another_selection_between_shift_and_delete (test_fixes_yes.ADeletion.test_another_selection_between_shift_and_delete)
+Shift alone has done nothing: he is not told that a part is done, only that the last step was broken off.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_yes.py", line 124, in test_another_selection_between_shift_and_delete
+    end = self.deletes("press shift+delete", ("left", "changed"))
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_yes.py", line 112, in deletes
+    end = self.over(*by_then, timeout=20)
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/direct_bench.py", line 269, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('done', None) != ('left', 'changed')
+
+First differing element 0:
+'done'
+'left'
+
+- ('done', None)
++ ('left', 'changed') : (Result(outcome='done', exit_code=0, message='', code=None), ['carried', 'carried'])
+
+======================================================================
+FAIL: test_he_is_told_that_a_part_is_done (test_fixes_yes.AMessage.test_he_is_told_that_a_part_is_done)
+Its text stands there, the Return behind it has not gone out.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_yes.py", line 103, in test_he_is_told_that_a_part_is_done
+    self.assertEqual(telling.ending(self.not_sent()).text, IN_PART)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Yapmadım: siz cevap verirken ekrandaki de[67 chars]kın.' != 'Bir kısmını yaptım. Siz cevap verirken ek[41 chars]ldı.'
+- Yapmadım: siz cevap verirken ekrandaki değişti. Gerisi size kaldı. Son adım yarım kalmış olabilir, ekrana bakın.
++ Bir kısmını yaptım. Siz cevap verirken ekran değişti, orada durdum. Gerisi size kaldı.
+
+
+======================================================================
+FAIL: test_the_field_holds_another_text_behind_the_last_look (test_fixes_yes.AMessage.test_the_field_holds_another_text_behind_the_last_look)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_yes.py", line 52, in test_the_field_holds_another_text_behind_the_last_look
+    self.not_sent()
+    ~~~~~~~~~~~~~^^
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_yes.py", line 36, in not_sent
+    end = self.over("left", "changed", timeout=20)
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/direct_bench.py", line 269, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('done', None) != ('left', 'changed')
+
+First differing element 0:
+'done'
+'left'
+
+- ('done', None)
++ ('left', 'changed') : (Result(outcome='done', exit_code=0, message='', code=None), ['carried', 'carried', 'carried'])
+
+======================================================================
+FAIL: test_the_field_holds_another_text_by_the_last_look (test_fixes_yes.AMessage.test_the_field_holds_another_text_by_the_last_look)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_yes.py", line 45, in test_the_field_holds_another_text_by_the_last_look
+    self.not_sent()
+    ~~~~~~~~~~~~~^^
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_yes.py", line 36, in not_sent
+    end = self.over("left", "changed", timeout=20)
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/direct_bench.py", line 269, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('done', None) != ('left', 'changed')
+
+First differing element 0:
+'done'
+'left'
+
+- ('done', None)
++ ('left', 'changed') : (Result(outcome='done', exit_code=0, message='', code=None), ['carried', 'carried', 'carried'])
+
+======================================================================
+FAIL: test_the_text_that_is_only_seen_gets_a_word_more (test_fixes_yes.AMessage.test_the_text_that_is_only_seen_gets_a_word_more)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_yes.py", line 58, in test_the_text_that_is_only_seen_gets_a_word_more
+    self.not_sent()
+    ~~~~~~~~~~~~~^^
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_yes.py", line 36, in not_sent
+    end = self.over("left", "changed", timeout=20)
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/direct_bench.py", line 269, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('done', None) != ('left', 'changed')
+
+First differing element 0:
+'done'
+'left'
+
+- ('done', None)
++ ('left', 'changed') : (Result(outcome='done', exit_code=0, message='', code=None), ['carried', 'carried', 'carried'])
+
+======================================================================
+FAIL: test_another_question_of_the_program (test_fixes_yes.AWindowThatAsks.test_another_question_of_the_program)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_yes.py", line 142, in test_another_question_of_the_program
+    self.over("left", "changed", timeout=20)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/direct_bench.py", line 269, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('done', None) != ('left', 'changed')
+
+First differing element 0:
+'done'
+'left'
+
+- ('done', None)
++ ('left', 'changed') : (Result(outcome='done', exit_code=0, message='', code=None), ['carried', 'carried'])
+
+======================================================================
+FAIL: test_another_window_stands_in_front_by_then (test_fixes_yes.AnotherWindowsYes.test_another_window_stands_in_front_by_then)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_yes.py", line 173, in test_another_window_stands_in_front_by_then
+    self.over("no", "front")
+    ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/direct_bench.py", line 269, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('done', None) != ('no', 'front')
+
+First differing element 0:
+'done'
+'no'
+
+- ('done', None)
++ ('no', 'front') : (Result(outcome='done', exit_code=0, message='', code=None), ['keyboard', 'front'])
+
+======================================================================
+FAIL: test_the_second_press_of_an_approved_click_does_not_go (test_fixes_yes.SeveralPresses.test_the_second_press_of_an_approved_click_does_not_go)
+The first one has brought another page: the run ends, says that a part is done, and the brain does not get the rest.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_yes.py", line 159, in test_the_second_press_of_an_approved_click_does_not_go
+    end = self.over("left", "changed", timeout=20)
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/direct_bench.py", line 269, in over
+    self.assertEqual((result.outcome, result.code), (outcome, code), (result, self.lines()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('no', 'silence') != ('left', 'changed')
+
+First differing element 0:
+'no'
+'left'
+
+- ('no', 'silence')
++ ('left', 'changed') : (Result(outcome='no', exit_code=2, message='nobody answered the question', code='silence'), ['picture'])
+
+======================================================================
+FAIL: test_a_part_is_done (test_fixes_yes.TheLine.test_a_part_is_done)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_yes.py", line 193, in test_a_part_is_done
+    self.assertEqual([(line.text, line.good) for line in (telling.ending(end, "tr"), telling.ending(end, "en"))],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [(IN_PART, False), ("Part of it is done. The screen changed while you answered, so I stopped there. The rest is up to you.", False)])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('Yapmadım: siz cevap verirken ekrandaki de[91 chars]lse)] != [('Bir kısmını yaptım. Siz cevap verirken ek[164 chars]lse)]
+
+First differing element 0:
+('Yapmadım: siz cevap verirken ekrandaki de[29 chars]alse)
+('Bir kısmını yaptım. Siz cevap verirken ek[49 chars]alse)
+
+- [('Yapmadım: siz cevap verirken ekrandaki değişti. Gerisi size kaldı.', False),
+-  ('Not done: the screen changed while you answered.', False)]
++ [('Bir kısmını yaptım. Siz cevap verirken ekran değişti, orada durdum. Gerisi '
++   'size kaldı.',
++   False),
++  ('Part of it is done. The screen changed while you answered, so I stopped '
++   'there. The rest is up to you.',
++   False)]
+
+----------------------------------------------------------------------
+Ran 14 tests in 24.529s
+
+FAILED (failures=10)
+===== test_fixes_places
+FF.FFFFFF.FFFF.F.FFEFFFFFFFF..
+======================================================================
+ERROR: test_what_lies_along_an_edge (test_fixes_places.TheBars.test_what_lies_along_an_edge)
+As the shell of his desktop tells them (measured): the top bar, the dock, a box for messages, one of no height, the ground.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 271, in test_what_lies_along_an_edge
+    from front import is_a_bar
+ImportError: cannot import name 'is_a_bar' from 'front' (/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/front.py)
+
+======================================================================
+FAIL: test_a_dialog_of_his_own_window (test_fixes_places.ATip.test_a_dialog_of_his_own_window)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 201, in test_a_dialog_of_his_own_window
+    self.assertEqual(self.closes("w1"), "window")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'carried' != 'window'
+- carried
++ window
+
+
+======================================================================
+FAIL: test_one_that_nobody_knows_the_owner_of (test_fixes_places.ATip.test_one_that_nobody_knows_the_owner_of)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 204, in test_one_that_nobody_knows_the_owner_of
+    self.assertEqual(self.closes(None), "window")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'carried' != 'window'
+- carried
++ window
+
+
+======================================================================
+FAIL: test_a_stop_while_the_browser_is_looked_up (test_fixes_places.Addresses.test_a_stop_while_the_browser_is_looked_up)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 190, in test_a_stop_while_the_browser_is_looked_up
+    self.assertEqual(opener.opened, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['https://example.org/'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'https://example.org/'
+
+- ['https://example.org/']
++ []
+
+======================================================================
+FAIL: test_an_address_without_a_host (test_fixes_places.Addresses.test_an_address_without_a_host) (address='https://?q=x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 182, in test_an_address_without_a_host
+    self.assertEqual((result.outcome, opener.opened, run.calls), ("error", [], []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('done', ['https://?q=x'], []) != ('error', [], [])
+
+First differing element 0:
+'done'
+'error'
+
+- ('done', ['https://?q=x'], [])
++ ('error', [], [])
+
+======================================================================
+FAIL: test_an_address_without_a_host (test_fixes_places.Addresses.test_an_address_without_a_host) (address='https:///x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 182, in test_an_address_without_a_host
+    self.assertEqual((result.outcome, opener.opened, run.calls), ("error", [], []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('done', ['https:///x'], []) != ('error', [], [])
+
+First differing element 0:
+'done'
+'error'
+
+- ('done', ['https:///x'], [])
++ ('error', [], [])
+
+======================================================================
+FAIL: test_an_address_without_a_host (test_fixes_places.Addresses.test_an_address_without_a_host) (address='http://:80/')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 182, in test_an_address_without_a_host
+    self.assertEqual((result.outcome, opener.opened, run.calls), ("error", [], []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('done', ['http://:80/'], []) != ('error', [], [])
+
+First differing element 0:
+'done'
+'error'
+
+- ('done', ['http://:80/'], [])
++ ('error', [], [])
+
+======================================================================
+FAIL: test_an_address_without_a_host (test_fixes_places.Addresses.test_an_address_without_a_host) (address='https://#x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 182, in test_an_address_without_a_host
+    self.assertEqual((result.outcome, opener.opened, run.calls), ("error", [], []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('done', ['https://#x'], []) != ('error', [], [])
+
+First differing element 0:
+'done'
+'error'
+
+- ('done', ['https://#x'], [])
++ ('error', [], [])
+
+======================================================================
+FAIL: test_the_program_for_this_very_scheme (test_fixes_places.Addresses.test_the_program_for_this_very_scheme)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 172, in test_the_program_for_this_very_scheme
+    self.assertEqual((self.lines()[0], opener.opened), ("result", []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('carried', ['http://example.org/']) != ('result', [])
+
+First differing element 0:
+'carried'
+'result'
+
+- ('carried', ['http://example.org/'])
++ ('result', [])
+
+======================================================================
+FAIL: test_a_label_that_comes_up_behind_the_first_press (test_fixes_places.OnePlaceAgain.test_a_label_that_comes_up_behind_the_first_press)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 37, in test_a_label_that_comes_up_behind_the_first_press
+    self.assertEqual((self.presses(), self.lines(), self.kinds()), (1, ["place", "acknowledged"], []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (3, ['carried', 'acknowledged'], []) != (1, ['place', 'acknowledged'], [])
+
+First differing element 0:
+3
+1
+
+- (3, ['carried', 'acknowledged'], [])
+?  ^     ---- -
+
++ (1, ['place', 'acknowledged'], [])
+?  ^    +++
+
+
+======================================================================
+FAIL: test_a_label_that_comes_up_between_two_lines (test_fixes_places.OnePlaceAgain.test_a_label_that_comes_up_between_two_lines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 42, in test_a_label_that_comes_up_between_two_lines
+    self.asked("pays")
+    ~~~~~~~~~~^^^^^^^^
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/direct_bench.py", line 281, in asked
+    self.until(lambda: self.client.question and len(self.events("question")) == n, label=f"question {n}")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/harness.py", line 102, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='', code=None)
+
+======================================================================
+FAIL: test_his_own_mouse_between_two_presses (test_fixes_places.OnePlaceAgain.test_his_own_mouse_between_two_presses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 56, in test_his_own_mouse_between_two_presses
+    self.assertEqual((self.presses(), self.lines()), (1, ["hands", "acknowledged"]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (3, ['carried', 'acknowledged']) != (1, ['hands', 'acknowledged'])
+
+First differing element 0:
+3
+1
+
+- (3, ['carried', 'acknowledged'])
+?  ^    ^ ^^^^
+
++ (1, ['hands', 'acknowledged'])
+?  ^    ^ ^ +
+
+
+======================================================================
+FAIL: test_where_a_drag_is_dropped_other_words_have_come (test_fixes_places.OnePlaceAgain.test_where_a_drag_is_dropped_other_words_have_come)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 66, in test_where_a_drag_is_dropped_other_words_have_come
+    self.assertEqual((self.lines(), self.pressed(ESCAPE), self.calls[-1]), (["place", "acknowledged"], 1, ("button", "left", False)))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried', 'acknowledged'], 0, ('button', 'left', False)) != (['place', 'acknowledged'], 1, ('button', 'left', False))
+
+First differing element 0:
+['carried', 'acknowledged']
+['place', 'acknowledged']
+
+- (['carried', 'acknowledged'], 0, ('button', 'left', False))
+?     ---- -                    ^
+
++ (['place', 'acknowledged'], 1, ('button', 'left', False))
+?    +++                      ^
+
+
+======================================================================
+FAIL: test_the_bar_holds_another_text (test_fixes_places.TheBarAndThePaste.test_the_bar_holds_another_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 130, in test_the_bar_holds_another_text
+    self.assertEqual(self.address(bar=Field("b", "text", "Address and search bar", "onun yazdigi")), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_the_keyboard_is_in_a_terminal_by_the_paste (test_fixes_places.TheBarAndThePaste.test_the_keyboard_is_in_a_terminal_by_the_paste)
+Behind the first letter another part of the same window has it, and there each line would run.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 145, in test_the_keyboard_is_in_a_terminal_by_the_paste
+    self.assertEqual((page.text, self.pressed(V), self.lines()), ("l", 0, ["carried", "keyboard", "acknowledged"]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('ls\npwd\ndate', 1, ['carried', 'carried', 'acknowledged']) != ('l', 0, ['carried', 'keyboard', 'acknowledged'])
+
+First differing element 0:
+'ls\npwd\ndate'
+'l'
+
+- ('ls\npwd\ndate', 1, ['carried', 'carried', 'acknowledged'])
+?    ------------   ^               ^  ---
+
++ ('l', 0, ['carried', 'keyboard', 'acknowledged'])
+?       ^               ^^^^^
+
+
+======================================================================
+FAIL: test_the_keyboard_is_in_the_page_by_the_return (test_fixes_places.TheBarAndThePaste.test_the_keyboard_is_in_the_page_by_the_return)
+Its field is empty: one with a text of his has always been refused.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 127, in test_the_keyboard_is_in_the_page_by_the_return
+    self.assertEqual(self.address(told=Field("p", "text", "Mesaj", "")), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a_stop_while_the_window_in_front_is_looked_up (test_fixes_places.TheRequest.test_a_stop_while_the_window_in_front_is_looked_up)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 286, in test_a_stop_while_the_window_in_front_is_looked_up
+    self.assertEqual(self.texts_told(), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['formu doldur'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'formu doldur'
+
+- ['formu doldur']
++ []
+
+======================================================================
+FAIL: test_a_property_of_another_type_or_form_is_no_window (test_fixes_places.TheXServer.test_a_property_of_another_type_or_form_is_no_window) (active=(31, 8, 4194311))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 259, in test_a_property_of_another_type_or_form_is_no_window
+    self.assertEqual(self.told(active=active), (None, []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (('libreoffice-writer', False), [4194311]) != (None, [])
+
+First differing element 0:
+('libreoffice-writer', False)
+None
+
+- (('libreoffice-writer', False), [4194311])
++ (None, [])
+
+======================================================================
+FAIL: test_a_property_of_another_type_or_form_is_no_window (test_fixes_places.TheXServer.test_a_property_of_another_type_or_form_is_no_window) (active=(6, 32, 4194311))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 259, in test_a_property_of_another_type_or_form_is_no_window
+    self.assertEqual(self.told(active=active), (None, []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (('libreoffice-writer', False), [4194311]) != (None, [])
+
+First differing element 0:
+('libreoffice-writer', False)
+None
+
+- (('libreoffice-writer', False), [4194311])
++ (None, [])
+
+======================================================================
+FAIL: test_a_property_of_another_type_or_form_is_no_window (test_fixes_places.TheXServer.test_a_property_of_another_type_or_form_is_no_window) (active=(33, 16, 4194311))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 259, in test_a_property_of_another_type_or_form_is_no_window
+    self.assertEqual(self.told(active=active), (None, []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (('libreoffice-writer', False), [4194311]) != (None, [])
+
+First differing element 0:
+('libreoffice-writer', False)
+None
+
+- (('libreoffice-writer', False), [4194311])
++ (None, [])
+
+======================================================================
+FAIL: test_another_window_than_accessibility_names_is_not_told_of (test_fixes_places.TheXServer.test_another_window_than_accessibility_names_is_not_told_of)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 262, in test_another_window_than_accessibility_names_is_not_told_of
+    self.assertEqual(self.told("Welcome to LibreOffice!"), (None, []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (('libreoffice-writer', False), [4194311]) != (None, [])
+
+First differing element 0:
+('libreoffice-writer', False)
+None
+
+- (('libreoffice-writer', False), [4194311])
++ (None, [])
+
+======================================================================
+FAIL: test_the_same_window_and_whose_it_is (test_fixes_places.TheXServer.test_the_same_window_and_whose_it_is)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 265, in test_the_same_window_and_whose_it_is
+    self.assertEqual(self.told(self.TITLE), (("libreoffice-writer", self.OWNER), [self.WINDOW]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (('libreoffice-writer', False), [4194311]) != (('libreoffice-writer', 4194305), [4194311])
+
+First differing element 0:
+('libreoffice-writer', False)
+('libreoffice-writer', 4194305)
+
+- (('libreoffice-writer', False), [4194311])
+?                         ^^^^^
+
++ (('libreoffice-writer', 4194305), [4194311])
+?                         ^^^^^^^
+
+
+======================================================================
+FAIL: test_an_empty_place_of_the_dock_under_his_windows_box (test_fixes_places.WhoseSeat.test_an_empty_place_of_the_dock_under_his_windows_box)
+The shell gives no name there, and his window's box reaches over the dock.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 82, in test_an_empty_place_of_the_dock_under_his_windows_box
+    self.asked("elsewhere")
+    ~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/direct_bench.py", line 281, in asked
+    self.until(lambda: self.client.question and len(self.events("question")) == n, label=f"question {n}")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/harness.py", line 102, in until
+    self.fail(f"Run ended before {label}: {self.future.result()}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Run ended before question 1: Result(outcome='done', exit_code=0, message='', code=None)
+
+======================================================================
+FAIL: test_another_program_comes_up_behind_the_click_on_the_dock (test_fixes_places.WhoseSeat.test_another_program_comes_up_behind_the_click_on_the_dock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c/old/tools/fast-hand/tests/test_fixes_places.py", line 96, in test_another_program_comes_up_behind_the_click_on_the_dock
+    self.assertEqual(self.the_dock("Sohbet", program="sohbet", title="Sohbet"), (["carried", "keyboard"], "t"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['carried', 'carried'], 'tabc') != (['carried', 'keyboard'], 't')
+
+First differing element 0:
+['carried', 'carried']
+['carried', 'keyboard']
+
+- (['carried', 'carried'], 'tabc')
+?               ^  ---       ---
+
++ (['carried', 'keyboard'], 't')
+?               ^^^^^
+
+
+----------------------------------------------------------------------
+Ran 25 tests in 28.426s
+
+FAILED (failures=23, errors=1)

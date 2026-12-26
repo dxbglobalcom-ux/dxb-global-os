@@ -21,7 +21,7 @@ TREE = os.environ.get("FH_TREE") or f"{REPO}/tools/fast-hand"
 sys.dont_write_bytecode = True
 sys.path.insert(0, TREE)
 HERE = Path(__file__).resolve().parent
-KEEP = Path("/home/dxb/.local/share/dxb/fast-hand-4/real-screen-b")
+KEEP = Path("/home/dxb/.local/share/dxb/fast-hand-4/real-screen-c")
 FH = KEEP / "fh"
 RUN = os.environ.get("FH_RUN", "as-it-is")
 PICTURES, LOGS = KEEP / "pictures" / RUN, KEEP / "logs" / RUN

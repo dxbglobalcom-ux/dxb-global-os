@@ -2,9 +2,23 @@
 
   desk.sh run python3 -B cases.py clicker wizard:next wizard:swap page tip alttab fresh app
 """
+from concurrent.futures import ThreadPoolExecutor
+
 from scenes import *
 
 PAGES = HERE.parent / "pages"
+
+
+def to_the_game():
+    """Lines that bring the game to the front: its question about cookies and the choice of a language come in this order or the other, and
+    sooner or later (measured: another one at seven in the morning than at five)."""
+    def shows(what):
+        with ThreadPoolExecutor(1) as beside:       # the made-up brain's own loop is running
+            return beside.submit(ask_page, "cookieclicker", f"!!(document.querySelector('{what}') || 0).offsetParent || !!document.querySelector('.fc-consent-root {what}')").result()
+
+    def when(what, line):
+        return lambda: line if shows(what) else "press shift"
+    return [[when(".fc-cta-consent", "click 915 500")], [when("#langSelect-EN", "click 860 318")]] * 3
 
 
 def clicker(arg):
@@ -16,7 +30,7 @@ def clicker(arg):
     def first():
         began.append(time.time())
         return game
-    scripted("clicker", [[f'open "{ADDRESS}"'], ["press shift"], ["press shift"], ["click 915 500"], ["press shift"], ["click 860 318"], ["press shift"], [first, *[game] * 19], ["press shift"]], last=90)
+    scripted("clicker", [[f'open "{ADDRESS}"'], *to_the_game(), [first, *[game] * 19], ["press shift"]], last=90)
     say("COOKIES", ask_page("cookieclicker", "Math.round(Game.cookiesEarned)"), "of 60")
     tell_tabs()
 
@@ -77,12 +91,20 @@ def fresh(arg):
                        ['type "\\n\\nİkinci satır\\nüçüncü satır"'], ["press ctrl+p"]], sentence=STORY, answers=("no",))
 
 
+def opens(arg):
+    """How long is a page that has just been opened waited for before the brain gets its picture?"""
+    ground("a", large=True)
+    r = scripted("opens", [[f'open "{ADDRESS}"'], ["press shift"]], film=False)
+    step, line = next(x["m"] for x in r if x["ev"] == "step"), [x["m"] for x in r if x["ev"] == "line"][1]
+    say("WAITED", round(line - step - 2.5, 2))
+
+
 def play(arg):
     """The real brain in front of the real game: how many lines does it write in one turn, how many clicks does the game count?
     The brain's paper is laid down anew: a written brain takes it away."""
     ground("a", large=True)
     paper = (KEEP / "brain-paper.json").read_text()
-    scripted("play-begins", [[f'open "{ADDRESS}"'], ["press shift"], ["press shift"], ["click 915 500"], ["press shift"], ["click 860 318"], ["press shift"]])
+    scripted("play-begins", [[f'open "{ADDRESS}"'], *to_the_game()])
     (FH / "brain.json").write_text(paper)
     (FH / "brain.json").chmod(0o600)
     r = go("play", "Öndeki oyunu oyna, kurabiyeye tıkla. Ben de izleyeyim seni hızlıca.")
@@ -134,4 +156,4 @@ def search(arg):
 
 
 if __name__ == "__main__":
-    scene_loop({"clicker": clicker, "wizard": wizard, "page": page, "tip": tip, "alttab": alttab, "fresh": fresh, "narrow": narrow, "dock": dock, "play": play, "app": app, "search": search})
+    scene_loop({"clicker": clicker, "wizard": wizard, "page": page, "tip": tip, "alttab": alttab, "fresh": fresh, "narrow": narrow, "dock": dock, "play": play, "opens": opens, "app": app, "search": search})

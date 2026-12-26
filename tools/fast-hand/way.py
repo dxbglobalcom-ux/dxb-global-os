@@ -9,7 +9,7 @@ import filewindow
 
 class Way:
     def __init__(self, run, watch, front, move_hand, may_choose=lambda: True):
-        """`front`: what the desktop knows of the front window, or `None`. `move_hand(step, reason, own_window)`: as in `work`.
+        """`front`: what the desktop knows of the front window, or `None`. `move_hand(step, reason, every_press)`: as in `work`.
         `may_choose()`: as in `filewindow.parts`."""
         self._run = run
         self._watch = watch
@@ -35,7 +35,7 @@ class Way:
         def hand(step, field):
             def reason(look):
                 return another_window(look) or (None if field is None or self._front.has_the_keys(field) else filewindow.WHY)
-            return self._move_hand(step, reason, own_window=True)
+            return self._move_hand(step, reason, every_press=True)
 
         try:
             await filewindow.fill_in(place, name, look=self._front.file_window, edit_name=self._front.edit_name, hand=hand)

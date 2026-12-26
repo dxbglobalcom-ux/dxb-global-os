@@ -8,6 +8,7 @@ either one to delete the selected file.
 from dataclasses import dataclass
 import re
 import unicodedata
+from urllib.parse import urlsplit
 
 ACTING = frozenset({"move", "click", "drag", "scroll", "type", "press", "hold", "open"})
 KEYBOARD = frozenset({"type", "press", "hold", "open"})
@@ -185,8 +186,16 @@ def _text(verb, rest):
 
 
 def is_an_address(text):
-    """The address of a web page, whole."""
-    return bool(re.fullmatch(r"https?://[^\s\"'<>\\]+", text, re.I))
+    """The address of a web page, whole, with the name of its host."""
+    try:
+        return bool(re.fullmatch(r"https?://[^\s\"'<>\\]+", text, re.I) and urlsplit(text).hostname)
+    except ValueError:
+        return False
+
+
+def scheme(address):
+    """`"http"` or `"https"`."""
+    return urlsplit(address).scheme
 
 
 def _unquoted(text):

@@ -56,10 +56,11 @@ class Leave:
         self._keys_allowed = set()           # `(window, keys)` the user has said yes to
         self._yes_at = None                  # when he said yes to the present step, until it is used
         self._sent_away = set()              # for what reasons the task has begun anew once
+        self.begun = False                   # a part of the present line has gone out
 
     def new_line(self, by):
         """`by`: until when the brain waits for it."""
-        self.allowed, self.put_back, self._yes_at = None, [], None
+        self.allowed, self.put_back, self._yes_at, self.begun = None, [], None, False
         self._by = by
 
     async def ask_first(self, step, item, scene, place, places, park_at):
@@ -78,7 +79,8 @@ class Leave:
             question = Question(4, step.raw, f"The run has not put the keyboard here ({why}).", "elsewhere")
             await self._questions.needed(step, item, look, places, searched=False)
             scene, place = await self._ask(question, step, item, look, scene, place, places, park_at)
-            await asyncio.to_thread(self._desk.take_the_seat, look := self._watch.look())
+            look = await self._see_the_window_back(look)      # another one may stand in front by now: he was not asked about that
+            await asyncio.to_thread(self._desk.take_the_seat, look)
         closes = self._desk and self._change_of_his_windows(step, look, places)
         question = await self._questions.needed(step, item, look, places, searched=step.verb != "open")
         if closes and (question is None or question.rule != 2):
@@ -93,14 +95,22 @@ class Leave:
             await self._may_be_asked(question, step, item)
         return await self._ask(question, step, item, look, scene, place, places, park_at)
 
+    @property
+    def covers(self):
+        """The user has said yes to the present step, and that yes is for this one time alone."""
+        return self._yes_at is not None
+
     async def refused(self):
-        """The step was not carried out. When the user had said yes to it, and nothing of it has gone out, he is not asked a second time."""
-        pressed = self._hand and self._hand.first_input
-        if self._desk and self._yes_at is not None and not (pressed and pressed > self._yes_at):
+        """The step was not carried out, or not to its end. When the user had said yes to it he is not asked a second time, and the brain does
+        not get it again."""
+        if self._desk and self.covers:
             await self._his_yes_is_spent()
 
     async def _his_yes_is_spent(self):
         await self._count_the_texts()
+        deed = self._yes_at and self._hand.first_deed
+        if self.begun or deed and deed > self._yes_at or self._run.values["typed"]:
+            self._run.values["part"] = True
         self._leave_it("changed")
 
     def _this_key(self, step, look):
@@ -220,7 +230,9 @@ class Leave:
                 await self._his_yes_is_spent()
             if question.kind == "key_unseen":
                 self._keys_allowed.add(this_key)
-            self._yes_at = None if question.kind in STAYS else time.monotonic()
+            if question.kind not in STAYS:
+                self._yes_at = time.monotonic()
+                scene, place = self._as_he_was_shown(scene, place)
         elif not await self._questions.still_so(await self.judge(step, scene, place)):
             raise Stale("question")
         if self._run.direct or parked:
@@ -230,6 +242,13 @@ class Leave:
                     if parked:      # its `release` belongs to the task that is over
                         self.put_back.append(name)
         return scene, place
+
+    def _as_he_was_shown(self, scene, place):
+        """`scene` and `place` with all that his yes was given to, asked once more right before a press: first what takes a moment to read,
+        then the picture as it is by then."""
+        def still(look):
+            return scene(self._watch.peek()) if self._questions.holds(look) else "question"
+        return still, lambda look: place(self._watch.peek())
 
     async def _until_it_is_there_again(self, step, scene, place):
         """Until what he was asked about stands as it stood: the question's own window fades away over it, the page gets the keyboard back,
@@ -243,7 +262,8 @@ class Leave:
             await self._run.nap(self._run.settings.min_gap_s)
 
     async def _see_the_window_back(self, asked_on):
-        """The question had a window of its own. A yes counts only for the window it was asked about, and once all of it is seen again."""
+        """The question had a window of its own. A yes counts only for the window it was asked about, and once all of it is seen again. Gives
+        the look on which it is."""
         self._desk.hands.excuse()
         until = time.monotonic() + WINDOW_BACK_S
         while (look := self._watch.look()).holder != asked_on.holder or look.front != asked_on.front or (
@@ -253,6 +273,7 @@ class Leave:
                 raise Over
             await self._run.nap(self._run.settings.min_gap_s)
         self._desk.hands.excuse()
+        return look
 
     async def _once(self, why, more, step, item):
         """The first time in a run for this reason the line is not carried out, and the brain begins anew with a sentence more."""

@@ -3,6 +3,7 @@ import math
 import time
 
 SLACK_S = 0.1       # the desktop notes an input of the hand's own this much later at most
+BETWEEN_S = 0.02    # and mostly at once (measured: within 0.001 s of 120): between two presses that are 0.09 s apart this has to do
 TRIES = 2
 
 
@@ -18,10 +19,11 @@ class HisHands:
         self._not_before = time.monotonic()     # what came until then does not count: the sentence, the key, an answer
         self.touched_at = None      # his newest input that counts
 
-    def look(self):
-        """Whether he has touched anything since the last `look`. `NoClock` when the desktop does not say."""
+    def look(self, slack=SLACK_S):
+        """Whether he has touched anything since the last `look`. `NoClock` when the desktop does not say. `slack`: seconds behind the
+        hand's own last input that count as its own."""
         newest, before, own = self._newest(), self.touched_at, self._hand.last_input
-        if newest > self._not_before and (own is None or newest > own + SLACK_S):
+        if newest > self._not_before and (own is None or newest > own + slack):
             self.touched_at = newest
         return self.touched_at != before
 

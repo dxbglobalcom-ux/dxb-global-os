@@ -30,14 +30,16 @@ __all__ = ["Direct", "FastHand", "Result", "Settings", "serve_control"]
 class FastHand:
     def __init__(self, *, url, token, eye, hand, namer, log, settings=Settings(), dry_run=False,
                  approve=frozenset(), scale=0.5, out=None, search=None, called=None, front=None,
-                 ways="", keyboard=None, read=None, brain=None, direct=None, opener=None):
+                 ways="", keyboard=None, read=None, brain=None, direct=None, opener=None,
+                 glimpse=None):
         """`search()`: the `asking.Found` of the overview's search; `None`: this desktop cannot
         tell. `called`: time.monotonic() of the program's start, for the log. `front`: what
         the desktop knows of the front window (`frontwindow.FrontWindow`), `None`: nothing. `ways`: what
         the brain is told about this desktop, after each request. `keyboard`: what the desktop tells of the keyboard
         (`keyboard.Keyboard`), `read(picture, box, page=False)`: the words in a box of the screen; `None`: neither can be had, and
         the run goes by the picture alone. `brain`: its `(model, level)`, for the events. `direct`: the user's own box has
-        started the run (`run.Direct`). `opener`: what shows a web address in the user's browser (`opener.Opener`), `None`: nothing can."""
+        started the run (`run.Direct`). `opener`: what shows a web address in the user's browser (`opener.Opener`), `None`: nothing can.
+        `glimpse(picture, x, y)`: as `names.Glimpse`, `None`: the `namer` is asked instead."""
         self._url = url
         self._log = log
         self._dry_run = dry_run
@@ -52,7 +54,8 @@ class FastHand:
         self._wire = Wire(self._run, token=token, eye=eye, hand=hand, scale=scale, frame_size=size, dry_run=dry_run,
                           ways=ways, in_front=keyboard and self._in_front)
         self._watch = Watch(eye, self._run, scale, self._wire.post_frame, knows_the_keyboard=keyboard is not None)
-        self._desk = keyboard and Desk(keyboard, read, run=self._run, watch=self._watch, hand=hand, front=front)
+        self._desk = keyboard and Desk(keyboard, read, run=self._run, watch=self._watch, hand=hand, front=front,
+                                        glimpse=glimpse or (lambda picture, x, y: namer(x, y)))
         self._questions = Questions(self._run, self._wire, hand=hand, namer=namer, search=search, front=front,
                                     approve=self._approve, desk=self._desk)
         self._work = Work(self._run, self._wire, self._watch, self._questions, hand=hand, front=front, dry_run=dry_run,
@@ -108,7 +111,7 @@ class FastHand:
         finally:
             door.cancel()
             self._run.close()
-            self._questions.clear_away()
+            self._questions.pictures.clear_away()
         result, (model, effort) = self._run.result, self._brain
         self._run.out(self._log.end(result.outcome, result.exit_code, result.message, result.code, **self._run.values, model=model,
                                     effort=effort))

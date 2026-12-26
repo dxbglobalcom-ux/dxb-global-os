@@ -178,6 +178,7 @@ class Keyboard:
     def __init__(self, bench):
         self.bench = bench
         self.told = None        # the `Field`
+        self.in_the_bar = None  # that of a browser's address bar, when it tells of it
         self.name = "Google Chrome"
         self.files = None
         self.place = None       # the folder they lie in
@@ -187,6 +188,9 @@ class Keyboard:
 
     def field(self):
         return self.told() if callable(self.told) else self.told
+
+    def bar(self):
+        return self.in_the_bar() if callable(self.in_the_bar) else self.in_the_bar
 
     def has_it(self, id):
         field = self.field()

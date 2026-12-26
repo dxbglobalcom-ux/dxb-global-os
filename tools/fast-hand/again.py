@@ -32,4 +32,4 @@ class Again:
             self._ahead = await asyncio.wait_for(self._run.lines.get(), NEXT_LINE_S)
         next_one = self._ahead and self._ahead[2][0]
         same = bool(next_one) and (next_one["line"], next_one["frame_seq"]) == (item["line"], item["frame_seq"])
-        self._desk.goes_on_clicking = self._watch.holds_the_picture = same
+        self._desk.spot.goes_on_clicking = self._watch.holds_the_picture = same

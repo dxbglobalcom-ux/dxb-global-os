@@ -57,12 +57,16 @@ class Reader:
             raise Unread
         return " ".join(done.stdout.decode("utf-8", "replace").split())
 
+    @property
+    def data(self):
+        """`(folder, languages)` of our own reading data when it is all there, else `None`."""
+        there = all((self._data / f"{language}.traineddata").exists() for language in self._languages)
+        return (str(self._data), "+".join(self._languages)) if there else None
+
     def _language(self):
-        """Our own reading data when it is all there, else the system's English. `--oem 1`: ours holds an older reading
-        method too, which would run beside the newer one and double the time (measured)."""
-        if all((self._data / f"{language}.traineddata").exists() for language in self._languages):
-            return ["--tessdata-dir", str(self._data), "-l", "+".join(self._languages), "--oem", "1"]
-        return ["-l", "eng"]
+        """Our own reading data, or the system's English. `--oem 1`: ours holds an older reading method too, which would run beside the
+        newer one and double the time (measured)."""
+        return ["--tessdata-dir", self.data[0], "-l", self.data[1], "--oem", "1"] if self.data else ["-l", "eng"]
 
 
 def written_at(reader, picture, x, y):
@@ -100,7 +104,7 @@ def named_at(reader, picture, x, y, name=None):
 def _button(picture, x, y):
     """The button under the point as dark letters on white, or `None` where the ground
     does not end within the box: there the plain picture says it all."""
-    around, x, y = _cut(picture, x, y)
+    around, x, y = cut(picture, x, y)
     near = around.crop((max(x - 20, 0), max(y - 12, 0), x + 20, y + 12))
     ground = max(near.getcolors(near.width * near.height))[1]
     away = ImageChops.difference(around, Image.new("RGB", around.size, ground)).split()
@@ -128,14 +132,14 @@ def _stretch(marks, at):
     return first, max(last, at + 1)
 
 
-def _cut(picture, x, y):
+def cut(picture, x, y, box=BOX):
     """The box around the point, less at an edge, and the point's place in it."""
-    left, top = max(x - BOX[0] // 2, 0), max(y - BOX[1] // 2, 0)
-    right, bottom = x - BOX[0] // 2 + BOX[0], y - BOX[1] // 2 + BOX[1]
+    left, top = max(x - box[0] // 2, 0), max(y - box[1] // 2, 0)
+    right, bottom = x - box[0] // 2 + box[0], y - box[1] // 2 + box[1]
     return (picture.crop((left, top, min(right, picture.width), min(bottom, picture.height))), x - left, y - top)
 
 
 def _around(picture, x, y, enlarged):
-    out, around = BytesIO(), _cut(picture, x, y)[0]
+    out, around = BytesIO(), cut(picture, x, y)[0]
     around.resize((around.width * enlarged, around.height * enlarged), Image.Resampling.LANCZOS).save(out, "PNG")
     return out.getvalue()

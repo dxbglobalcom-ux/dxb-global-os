@@ -8,6 +8,7 @@ not known.
 from dataclasses import dataclass
 
 SHADOW = 100    # pixels: a window with its own shadow is this much larger for the compositor at most (measured: 50)
+BAR_AT_MOST = 120   # pixels: the desktop's top bar and its dock are no thicker (measured: 32 and 43)
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -39,6 +40,19 @@ def top_at(windows, point):
     x, y = point
     return next((window.id for window in reversed(windows)
                  if window.box[0] <= x < window.box[2] and window.box[1] <= y < window.box[3]), None)
+
+
+def is_a_bar(box, screen):
+    """This box of the desktop's own lies along an edge of the screen, as its top bar and its dock do."""
+    (left, top, right, bottom), (width, height) = box, screen
+    along = (top <= 0 or bottom >= height) and 0 < bottom - top <= BAR_AT_MOST, (left <= 0 or right >= width) and 0 < right - left <= BAR_AT_MOST
+    return left < right and top < bottom and any(along)
+
+
+def lies_on_a_bar(look, point):
+    """The desktop's own bar has this screen pixel, whatever window's box covers it. Over a window in full screen it shows none."""
+    x, y = point
+    return any(left <= x < right and top <= y < bottom for left, top, right, bottom in look.bars)
 
 
 NOBODY = Claim(name="", program="", title="", size=(0, 0), dialog=False)

@@ -9,32 +9,33 @@ class Permit:
     each time; from then on in a text, against the look the typing began on, and before the later
     presses of a click and the end of a drag, against the look its button went down on."""
 
-    def __init__(self, watch, halted, step, reason, place, lively=None, own_window=False, pointer=lambda: None, words=None):
+    def __init__(self, watch, halted, step, reason, place, lively=None, every_press=False, pointer=lambda: None, desk=None):
         """`reason(look)`: why the scene is no longer the one the line was meant for;
         `place(look)`: the same for the place it acts at, asked only before the pointer goes
         there, because its arrival may change what it points at; `lively`: an area that may
-        change while a text is typed (see `popped_up`); `own_window`: the hand itself is changing
-        the front window, so `reason` alone is asked, before every press; `pointer()`: where it is; `words()`: what those say
-        that a click lands on (`target.button`)."""
+        change while a text is typed (see `popped_up`); `every_press`: `reason` and `place` are asked before every press and
+        not only the first: the hand itself is changing the front window, or the user has said yes to what the last key does;
+        `pointer()`: where it is; `desk`: the `desk.Desk` of the run, or `None`: before a press of several, and before a drag is dropped, it tells whether the user's hand is on the mouse and what
+        the words there say."""
         self.why = None         # why the last answer was no; `None` then means a stop
         self.popped_up = None   # the area where something opened during a text, if that was why
         self.look = None        # what the last answer rested on
         self._watch = watch
         self._halted = halted
         self._pointer = pointer
-        self._words = words or (lambda: None)
+        self._desk = desk
         self._reasons = ([lambda look: reason(look) or place(look)] + [reason] * _comes_to_a_point(step)
                          + _rest_of_the_gesture(step, self._gone_on))
         self._typing = step.verb == "type"
         self._clicks = step.verb == "click"
-        self._own_window = own_window
+        self._every_press = every_press
         self._lively = lively
         self._begun = None      # the scene a text began on, or a button went down on
 
     def __call__(self):
         if self._halted.is_set():
             return False
-        if self._own_window:
+        if self._every_press:
             self.look, self.why = self._watch.glance(self._reasons[0])
         elif self._reasons:
             if reason := self._reasons.pop(0):
@@ -57,8 +58,11 @@ class Permit:
         return guard.goes_elsewhere(self._begun, look) if guard.knows_the_keyboard else guard.differs(self._begun, look, keys=True)
 
     def _gone_on(self, look):
-        return self._watch.guard.gesture_differs(self._begun, look, self._pointer(), again=self._clicks,
-                                                 words=self._words())
+        point, desk = self._pointer(), self._desk
+        if desk and desk.his_hand_is_on_it():
+            return "hands"
+        why = self._watch.guard.gesture_differs(self._begun, look, point, again=self._clicks, words=desk and desk.spot.button)
+        return why or ("place" if desk and desk.spot.asks_now(look, point) else None)
 
 
 def _comes_to_a_point(step):

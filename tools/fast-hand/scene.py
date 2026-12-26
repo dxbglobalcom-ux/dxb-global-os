@@ -19,6 +19,7 @@ from front import top_at
 import grid
 from grid import CELLS, GRID, SQUARE
 from moving import Moving
+from names import BOX
 from standing import INK_NEWS, Standing, same_colours
 
 PICTURE_CHANGED = 0.015    # share of all cells
@@ -64,7 +65,8 @@ class SceneGuard:
         self._followed = {}      # seq -> the scene our own hand has made of it, for lines that press keys
         self._moving = Moving()
         self.front_change = None    # the windows of the last answer `front`, for the log
-        self._last = None        # (picture, cells, squares) of the newest look: looks often share a picture
+        self._last = None        # (picture, cells, squares) of the newest look: looks often share a picture,
+        self._asked = None       # and of the one that was asked about last, between two presses
 
     def observe(self, look):
         """Feed one look, in time order."""
@@ -177,6 +179,14 @@ class SceneGuard:
             return why
         another = pressed and grid.place_differs(scene.squares, squares, point, shaded=True)
         return "place" if another and not same_colours(scene, squares, point) else None
+
+    def something_written_came(self, scene, look, point):
+        """Around this screen pixel, as far as the words there are read, something stands written that did not on the scene: letters, or a
+        drawing."""
+        if scene.size != look.picture.size:
+            return True
+        squares = self._seen(look.picture)[1]
+        return grid.written_anew(scene.squares, squares, grid.around(point, *BOX), scene.size, grid.shade_at(scene.squares, squares, point))
 
     def same(self, scene, look):
         """The window in front shows what it showed, but for what lives in it."""
@@ -309,8 +319,9 @@ class SceneGuard:
 
     def _seen(self, picture):
         """`(cells, squares)` of a picture."""
-        last = self._last       # once: the hand's thread asks here too while the looks go on
-        if last is not None and last[0] is picture:
-            return last[1:]
+        for known in (self._last, self._asked):     # each once: the hand's thread asks here too while the looks go on
+            if known is not None and known[0] is picture:
+                return known[1:]
         grey = picture.convert("L")
-        return grey.resize(GRID, Image.Resampling.BOX), grey.reduce(SQUARE)
+        self._asked = asked = picture, grey.resize(GRID, Image.Resampling.BOX), grey.reduce(SQUARE)
+        return asked[1:]

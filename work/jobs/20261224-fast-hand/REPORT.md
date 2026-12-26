@@ -175,8 +175,34 @@ The night's work had stopped at 04:11, when the machine went down. The rest of i
 - **Not measured:** a whole spoken Turkish sentence, his real screen, key, microphone and Chrome, real chat sites.
 - The master and one full test run were ended from outside by Claude Code when a film render of another session filled the memory; both were taken up again, nothing was lost.
 
+## His first own trial, and the repair for his real screen (25 to 26 Dec; leads: session 20f6953f, then 562e9806)
+
+**What happened.** On 25 Dec, 19:23 to 19:34, he used the tool himself for the first time, five runs. A greeting was answered; "open a game" in Chrome stood still; a story into a Word file did not come. His order: repair it and finish it well, not a report; no needless tests. The key was set on his word that evening: Ctrl+Alt+H (his keyboard, a Logitech K380, has no Pause key), and a desktop icon "DxB Hızlı El".
+
+**The causes** (read from his five logs; `master-real-screen-a-return.md`): on a page that never stands still every key was refused because the picture had changed; no page was opened because `open` took no web address and the brain did not know the command; a text with line breaks was asked about at the first break and broken off; a click on an empty place of the dock gave the run his own window, so "abc" went into his half-written sentence.
+
+**The repair** (`DIRECT-AMENDMENT-REAL-SCREEN.md`, A1 to A17; commit `2132b8c4e`; maker: Opus 5.6 at xhigh): keys and texts are judged by the window alone, a click by what stands at its place; a step that brings a window gives the seat, one that brings none gives nothing; a web address goes to his own browser by the desktop's opener; line breaks go in by one paste; a yes rests on the window and on what stands, and a changed target ends the run instead of asking twice. On his word the blind reading of the amendment and the separate test author were left out; the maker wrote cases ZC1 to ZC23 itself and rewrote 22 standing tests to the amendment.
+
+**The audit** (`audits/auditor-real-screen.md`; GPT-6.2 Sol at high, one blind pass over `2132b8c4e`): 7 A, 4 B, 2 C. Its first half, "not shown to work on his screen", was answered by the lead's trial below. Its second half was real: nine places where the code loosened further than the amendment says. All nine were run first and found real, then closed (`master-real-screen-fixes-return.md`; 39 cases in `tests/test_fixes_yes.py` and `test_fixes_places.py`, red on `2132b8c4e`: `real-screen-fixes-red.log`): a yes is checked against the text, the recipient, the file and the button right before the act; a label that comes up under repeated presses is read before the next press, and his own touch of the mouse stops them; the dock is known by where it lies, and a strange window that comes up by itself gets keys at most; a Return in the address bar and a paste are checked right before; the yes to "elsewhere" is bound to the window shown; `open` asks for the program of the address's own scheme and refuses an address without a host; a tip is closed only when its owner is a window the run opened; an end in the middle says that a part is done; what the X server returns is checked before it is used. Left on purpose: the yes to "elsewhere" holds for that window for the rest of the run (one question in all), and the clipboard's order of saving and taking (older).
+
+**Measured by the lead on his real screen**, through his key and the box, the sentence typed, his editor in front with the keyboard in a chat box, his own signed-in Chrome (pictures: `~/.local/share/dxb/fast-hand-4/real-trial/`):
+
+| His sentence | Before the fixes (06:00) | After the fixes (08:45) |
+|---|---|---|
+| the greeting | done, 7.2 s (the brain was asleep) | done, 6.0 s |
+| game sentence 1 | done, 26.7 s, no question | done, 29.5 s, no question |
+| game sentence 2 | done, 55.5 s, no question | done, 40.5 s, no question; the mouse was moved in the middle: one step refused, then it went on |
+| the story in a Word file | whole, 39.5 s, no question | whole, 33.3 s, no question |
+| his key in the middle of a run | stopped, 5.7 s | stopped, 8.7 s |
+
+No letter landed in his editor in any run. The suite, every test file alone, on the tree with the fixes: 66 files, 993 tests, all green (before the fixes 64 files, 954 tests, one case of the freeze guard failed once: a frozen run went out by signal 11 instead of 10; its file was green 5 of 5 after; the cause is the guard's own writing of all stacks, the run ends either way).
+
+**Found and left, by name.** (1) With a Writer document holding a story already open, the story sentence ended in 7.6 s with "done": the brain took the story on the screen for its own. Once, in the lead's trial, on the document the first trial had left. (2) A label written straight onto a drawing with no button under it is mostly not read (3 of 80 on the game's cookie; a button there 80 of 80). (3) A click on Chrome's dock icon is now and then refused once and tried again (2 of 4 runs on the twin; the old tree 1 of 3). (4) Sixty clicks in a row go 4.3 a second instead of 4.8 to 5.2; the mark is 4. (5) On the twin one game in eight began its first click after 44.5 s; the mark is 45. (6) The question at a cookie notice's "Confirm choices" is still asked once on a new site; the maker measured what letting exactly that button go would take (about 15 lines, payment and order buttons stay asked) and would do it: his word.
+
+⚠ UNVERIFIED — requires human-eye confirmation: his voice through the box's ear on his real microphone; the look of the box on his screen in his eyes; a consent notice on a site of his own choice.
+
 ## Waiting on him
 
+- His own next trial, on the repaired tool: Ctrl+Alt+H or the desktop icon "DxB Hızlı El", one sentence, spoken or typed. The same key stops it.
+- One word: whether a cookie notice's own "Confirm choices" button may be pressed without asking (payment and order confirmations stay asked).
 - Two short answers asked on 24 Dec: whether "Web 5.6" in his design rule means Opus 5.6; whether the core's sentence that nothing moves for decoration is reworded to fit that rule (the lead's proposal: motion is rich and never shows a state that is not true).
-- The key: Pause is recommended, F9 if his keyboard has none (`tools/fast-hand/bind.py set`); set only on his yes.
-- Then his own first trial on his screen.

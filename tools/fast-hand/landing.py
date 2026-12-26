@@ -26,8 +26,8 @@ class Landing:
         if places and not plan().windows:       # nobody tells where the window in front ends: then all of the screen counts
             return (lambda look: self._guard.anything_changed(seq, look)), lambda look: None
         points = [screen_point(x, y, *self._watch.sizes(seq)) for x, y in ends(step)] or places
-        self._desk.clicks_on = self._is_the_click_before(step, seq, places)
-        around, at_its_place = self._click(plan, places if step.verb in ("click", "drag", "hold") else [], seq, self._desk.clicks_on)
+        self._desk.spot.clicks_on = self._is_the_click_before(step, seq, places)
+        around, at_its_place = self._click(plan, places if step.verb in ("click", "drag", "hold") else [], seq, self._desk.spot.clicks_on)
 
         def known(why, look, again):
             """Late work of the run's own steps, and a hint under the mouse, are no news."""
@@ -63,14 +63,14 @@ class Landing:
     def _click(self, plan, points, seq, clicks_on):
         """What a click at these points rests on: `(around, at its place)`; the first is asked again once the pointer is there. `seq`: the
         frame, `None`: he was asked, and a button may have another ground since his mouse has left it."""
-        guard, words = self._guard, self._desk.words
+        guard, spot = self._guard, self._desk.spot
 
         def around(look):
-            return _first(guard.pointed_differs(plan(), look, point, words(), pressed=clicks_on) for point in points)
+            return _first(guard.pointed_differs(plan(), look, point, spot.button, pressed=clicks_on) for point in points)
 
         def at_its_place(look):
             if clicks_on:
-                return _first(guard.pointed_differs(plan(), look, point, words(), pressed=True) for point in points)
+                return _first(guard.pointed_differs(plan(), look, point, spot.button, pressed=True) for point in points)
             return _first(guard.click_differs(plan(), look, point, shaded=seq is None) for point in points
                           if not self._places.is_the_pointers_doing(point, seq, look, guard.click_differs))
         return around, at_its_place

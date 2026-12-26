@@ -19,9 +19,9 @@ class Opener:
     def __init__(self):
         self._display = None
 
-    def browser(self):
-        """The shown name of the program that opens web addresses, `""`: there is none."""
-        app = Gio.AppInfo.get_default_for_uri_scheme("https")
+    def browser(self, scheme):
+        """The shown name of the program that opens addresses of this scheme, `""`: there is none."""
+        app = Gio.AppInfo.get_default_for_uri_scheme(scheme)
         return app.get_display_name() if app else ""
 
     def open(self, address):

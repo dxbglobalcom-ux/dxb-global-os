@@ -122,6 +122,10 @@ class Standing:
         """All of this box lies where the window lived by itself then: what changes there is nobody's writing."""
         return not grid.marked(ImageChops.subtract(grid.box(box, look.picture.size), self.lived(look)))
 
+    def lives_at(self, look, box):
+        """All of this box lies where something lives at this moment, be it as narrow as a writing mark: the last digit of a clock."""
+        return not grid.marked(ImageChops.subtract(grid.box(box, look.picture.size), self.lives_now(look)))
+
     def life(self, look):
         """The cells that live at this moment and are no writing mark, however narrow: the last digit of a clock; for `life_in`."""
         return self._living.never_bare(look.t)

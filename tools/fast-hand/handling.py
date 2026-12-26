@@ -19,13 +19,13 @@ class Handling:
         self.acted_at = None                 # the present line's first press, on the run's clock
         self.suggestions = None              # the area of what popped up while a text was typed
 
-    async def move_hand(self, step, scene, place=None, sizes=(None, None), own_window=False, permit=None, **how):
+    async def move_hand(self, step, scene, place=None, sizes=(None, None), every_press=False, permit=None, **how):
         """The hand does the step in its own thread, and asks a `Permit` before every press; gives it back. `how`: as in
         `Hand.carry`."""
         if self._run.halted.is_set():
             raise Over
         permit = permit or Permit(self._watch, self._run.halted, step, scene, place or nowhere, self.suggestions,
-                                  own_window, lambda: self._hand.pointer, self._desk.words if self._desk else None)
+                                  every_press, lambda: self._hand.pointer, self._desk)
         try:
             whole = await asyncio.to_thread(self._hand.carry, step, sizes[0], permit, sizes[1], **how)
         finally:

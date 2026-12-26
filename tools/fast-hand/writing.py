@@ -49,6 +49,9 @@ class Writing:
         if self._field is not None and not self._typist.is_in(self._field):
             self._mine = "keyboard"
             return False
+        if "\n" in self._text and self._typist.is_in_a_terminal():      # it was cut where its line breaks run nothing: each would now
+            self._mine = "keyboard"
+            return False
         if not self._scene():
             return False
         self._before = self._before or self._scene.look

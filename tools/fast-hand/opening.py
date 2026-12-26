@@ -34,14 +34,13 @@ class Opening:
 
     async def show(self, step, scene):
         """The page of this address is in front, in the user's browser; `Stale` when it does not come, or no known browser would open it."""
-        browser = await asyncio.to_thread(self._opener.browser)
+        browser = await asyncio.to_thread(self._opener.browser, lines.scheme(step.text))
         if not target.is_a_browser(browser):
             raise Stale("result")
         before = self._watch.look()
         if why := scene(before):
             raise Stale(why)
-        self._handling.acts(time.monotonic())
-        await asyncio.to_thread(self._opener.open, step.text)
+        self._handling.acts(await asyncio.to_thread(self._hand_over, step.text))
         self._watch.stepped()
 
         def shows(look):
@@ -51,6 +50,13 @@ class Opening:
             raise Stale("result")
         self.names = browser,
 
+    def _hand_over(self, address):
+        """The last word on it, as the hand has it before a press: a stop may have come while the browser was looked up. Gives when it went."""
+        self._run.check()
+        moment = time.monotonic()
+        self._opener.open(address)
+        return moment
+
     async def window_of(self, step, before):
         """After a step that may bring up a window: until it is there. `True`: a new one is in front, and has drawn itself. One that stood
         there `before` has done so long ago."""
@@ -59,7 +65,7 @@ class Opening:
 
         if step.verb == "open":
             await self._watch.window_comes(lambda look: another(look) or self._is_in_front(self.names), WINDOW_S)
-        elif step.verb == "click" and self._desk.lands_on_the_shell:
+        elif step.verb == "click" and self._desk.spot.on_the_shell:
             await self._watch.window_comes(another, SHELL_S)
         look = self._watch.look()
         if not look.front or look.holder in {before.holder, *(window.id for window in before.windows)}:

@@ -235,7 +235,7 @@ class Opener:
     def __init__(self, does, browser="Google Chrome"):
         self.opened, self._does, self._browser = [], does, browser
 
-    def browser(self):
+    def browser(self, scheme=None):
         return self._browser
 
     def open(self, address):

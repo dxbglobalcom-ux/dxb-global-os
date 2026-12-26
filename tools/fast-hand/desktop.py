@@ -19,6 +19,7 @@ from PIL import Image  # noqa: E402
 
 from clipboard import Clipboard  # noqa: E402
 from eye import Look  # noqa: E402
+from glimpse import Glimpse  # noqa: E402
 from hand import Hand  # noqa: E402
 from names import named_at  # noqa: E402
 from opener import Opener  # noqa: E402
@@ -32,7 +33,7 @@ PULL_S = 0.02            # how soon the stream is opened again when somebody ask
 
 
 class Desktop:
-    """`eye`, `hand`, `namer`, `search`, `front` (`frontwindow.FrontWindow`) and `keyboard` (`keyboard.Keyboard`) for one run; a
+    """`eye`, `hand`, `namer`, `glimpse` (`glimpse.Glimpse`), `search`, `front` (`frontwindow.FrontWindow`) and `keyboard` (`keyboard.Keyboard`) for one run; a
     context manager."""
 
     def __init__(self, reader, sign=None, mark=None):
@@ -43,6 +44,7 @@ class Desktop:
         self.eye = ScreenEye(self._op, self._windows, sign or Sign())
         self._clipboard = Clipboard(self._op)
         self.opener = Opener()
+        self.glimpse = Glimpse(reader)
         self.hand = Hand(self._op, self._clipboard, self.eye.screen, sign=sign)
 
     @property
@@ -71,6 +73,7 @@ class Desktop:
         self.eye.close()
         self._windows.close()
         self._clipboard.close()
+        self.glimpse.close()
         self._op.stop()
 
 

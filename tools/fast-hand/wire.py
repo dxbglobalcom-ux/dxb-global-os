@@ -93,6 +93,7 @@ class Wire:
         self.done_text = self._said = self.last_error = None
         self._tasks += 1
         told = "\n".join(filter(None, (self._ways, await asyncio.to_thread(self._in_front, self._tasks == 1))))
+        self._run.check()       # a stop may have come while the window in front was looked up: then the brain gets no task any more
         await self._send("input.text.append", text="\n\n".join(filter(None, (text, told))))
         self._heard = time.monotonic()
 
