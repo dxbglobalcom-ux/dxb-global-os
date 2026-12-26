@@ -1,0 +1,3 @@
+set -eu
+./free.sh ./roll 568,600,615,616,640,675,697 --set room --replace >room-test.log 2>&1
+python3 sheet.py frames 490 3 && mv sheet.jpg bedroom.jpg

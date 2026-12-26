@@ -1,0 +1,3 @@
+set -eu
+./free.sh ./roll 74,154,182,205,232,272,298,316,353,375,401,422,465,489,509,539 --replace >tower-test.log 2>&1
+python3 -B seq_preview.py

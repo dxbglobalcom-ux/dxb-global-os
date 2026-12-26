@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+cd /home/dxb/Videos/dxb-motion/astra-c
+exec /home/dxb/.local/bin/blender -b --factory-startup --python-exit-code 1 --python scene.py -- frames --frames "$@"

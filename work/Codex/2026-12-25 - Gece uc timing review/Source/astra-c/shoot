@@ -1,0 +1,2 @@
+set -eu
+./free.sh /home/dxb/.local/bin/blender -b --factory-startup --python-exit-code 1 --python scene.py -- feed --frames "$1" --set feed --w 768 --h 432 --samples 5 "${@:2}"

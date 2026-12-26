@@ -1,0 +1,3 @@
+set -eu
+./free.sh ./roll 650,654,660,669,679,702,722,743 --set phone --samples 12 --replace >test.log 2>&1
+python3 -B sheet.py frames 605 2
