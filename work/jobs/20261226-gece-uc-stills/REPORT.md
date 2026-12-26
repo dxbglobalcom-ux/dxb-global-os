@@ -9,7 +9,7 @@ Record of trials, not a rule and not a skill. Lead: Opus 5.6, session bb9ecb6e. 
 | First three | none, text only (Nano Banana 3) | tower, man, phone | realism very good |
 | A `film/` | the detailed C4 by Opus | 15 stills | WOW, exactly as he wants |
 | B `clay/` | Astra's quick boxes, 3 min | 15 stills, 211 s, five corrected after | some good, A more beautiful: tower, approach, entry |
-| C `match/` | C4's own rooms and camera in grey | 15 stills, 363 s, none remade | opened on his screen, verdict not given |
+| C `match/` | C4's own rooms and camera in grey | 15 stills, 363 s, none remade | liked: "Ben ortadaki resimleri beğendim. Evet." (26 Dec, about 23:51) |
 
 In A the tower was remade twice, the facade and the design table once. The waking man and the phone come from the trial just before it.
 The closing is Nano Banana 3, made in Astra's session. A's tower, man and phone had a Nano Banana 3 still as realism reference; its office
