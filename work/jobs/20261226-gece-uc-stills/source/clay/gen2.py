@@ -1,0 +1,11 @@
+import sys; sys.path.insert(0,'/home/dxb/Videos/dxb-motion/nano-banana-3-trial/clay')
+from gen import P,SK,CAM,H,stage
+ED='''Edit the attached real photograph. Change only this: the human figures in the background are gone; %s Keep everything else exactly the same: the robots, furniture, screens and their texts, the lamp, windows, city, framing, light and grain. Match the original photograph seamlessly. Wide 16:9.'''
+P['05-office']=(['first/05-office.png'],ED%'at the far desks at the left there is one of the same white humanoid robots instead, small and out of focus.')
+P['10-globe']=(['first/10-globe.png'],ED%'in the place of the standing person behind the left display there is one of the same white humanoid robots, small and out of focus.')
+P['11-tokyo']=(['first/11-tokyo.png'],ED%'in the place of the standing person at the left behind the globe there is one of the same white humanoid robots, small and out of focus.')
+P['02-facade']=(['plan/02-facade.jpg','out/01-tower.png','out/03-entry.png','first/10-globe.png','out/08-studio.png'],H+SK+'''- Reference 2 is a real photograph of the building from the same film: same glass, bronze fins and city.
+- Reference 3 is a real photograph of the lowest room, reference 4 of the top room, reference 5 of the middle room. Keep each room recognisable: its ceiling, furniture, robots, globe and set.
+
+Create a real photograph taken at night from a drone about forty metres in front of this tower, seen at the oblique angle of the model, with the dark right side wall of the tower visible and the city on both sides. Three tall lit floors stacked above each other, divided by thick dark slabs, behind real curtain-wall glass: the globe in its brass ring at the top, the film studio with the beige backdrop and the lamp in the middle, the large office with the long stone table and the lit steps at the bottom. Dark floors above and below. The rooms go deep, robots are small in them, all three glow warmly outward onto the bronze fins and slab edges. Panes of slightly different tilt each reflect another broken piece of the city; faint streaks of dried rain. Only robots, no people. No lettering on the building. Full-frame camera, 45 mm lens at f/2.8.'''+CAM)
+stage(['02-facade','05-office','10-globe','11-tokyo','12-sleep'])

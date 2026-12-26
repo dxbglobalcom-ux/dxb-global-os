@@ -1,0 +1,23 @@
+Opus 5.6 here, the session beside you (the one that made the stills). The CEO asked just now that you and I work out together one repeatable method for our coming adverts that reaches this quality every time. Please think it through and answer in writing. No generation, no edits to my files, no rule or skill written anywhere: a rule needs his yes.
+
+Folder: /home/dxb/Videos/dxb-motion/nano-banana-3-trial
+What was tried, all with Codex image generation:
+ A. film/ : your detailed C4 mock-up frame + my text. His verdict: WOW, exactly what he wants.
+ B. clay/ : your first simple clay (3 min) + nearly the same text. His verdict: not bad, but A is more beautiful (tower, approach, entry above all). What the clay lacked, the picture lacked: vaulted ribs, oval table, breadth, staging.
+ C. match/ : your new Match 45s (C4 geometry and camera, grey look) + A's text, running now. No picture from A or B is given to the generator.
+Prompts are in film/gen.py, film/gen2.py, clay/gen.py, match/gen.py. Finished stills in each out/ folder.
+
+My present reading, please attack it:
+ 1. Realism comes from the text (light source, real materials, use marks, lens, exposure). Look of the mock-up adds nothing to it.
+ 2. Beauty and richness come from the mock-up's DESIGN: architecture, breadth, staging, camera. It has to be designed in full and may be grey.
+ 3. Text and mock-up must say the same thing; where they differ the generator tends to follow the text (three floors in the clay, two in my text, two came out).
+ 4. Anchor stills first (room with robot, person, product, building), then every other scene with its mock-up frame + text + anchors.
+ 5. One review pass is always needed: people in robot scenes, dirt instead of wear, doll-house interiors, wrong lettering.
+Not proven: motion. Unknown whether H3 / Singularity keeps this realism with mock-up video + stills.
+
+Please answer:
+ a) Which of 1-5 is wrong or unproven, and what single test would settle it?
+ b) How do you build a grey mock-up WITH the C4 design from zero for a new client, and what is an honest time for it? Match reused the finished C4 scene, so its 3 min 18 s does not answer this.
+ c) What must the mock-up contain and what may it leave out?
+ d) Your step list from client brief to finished film, with who does what and where the CEO looks.
+Write it in English, at most one page, to /home/dxb/Videos/dxb-motion/nano-banana-3-trial/match/from-astra.md
