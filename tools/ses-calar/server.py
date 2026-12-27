@@ -2,7 +2,7 @@
 """DxB Ses Çalar: shows the voice library folders and the films side by side. Local only. Hearts are kept in HEARTS (ids).
 A voice's id is its path under ROOT. Visuals use film/@<project>/<file> under ROOT
 or the original film/<Desktop folder>/<file> for existing films."""
-import array, hashlib, json, os, queue, re, subprocess, threading, time
+import array, hashlib, json, os, queue, re, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
@@ -10,16 +10,14 @@ from urllib.parse import parse_qs, urlparse
 DESK = os.environ.get("SES_DESK") or os.path.expanduser("~/Desktop")  # SES_*: a trial copy, away from his own data
 ROOT = f"{DESK}/DxB - Ses Kütüphanesi"
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)  # the service runs isolated (-I)
+from headings import FILMS, plain, shelf  # noqa: E402
 DATA = os.environ.get("SES_DATA") or os.path.expanduser("~/.local/share/dxb/ses-calar")
 HEARTS, LENGTHS = f"{DATA}/hearts.json", f"{DATA}/lengths.json"
 SAID = f"{DATA}/said.json"  # what he said about a voice while talking: {id: {v: good|ok|no, q: [{t, w}]}}
 TYPES = {".wav": "audio/wav", ".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".ogg": "audio/ogg", ".flac": "audio/flac"}
 NOTES = f"{DATA}/notes.json"  # his notes and questions on a voice, and our answers; sessions use notes.py
-FILMS = {"DxB Global - Astra": ("Astra", "Gece üç"), "DXB GLOBAL - Gece Üç": ("Opus", "Gece üç"), "DXB GLOBAL - İlk Adım": ("Opus", "İlk Adım")}
 MAKERS = ("Astra", "Opus")  # a film named after a maker is that maker's, whichever folder it lies in
-# films are grouped by what they show, never by who made them; inside a long story, by its scenes. The first match wins.
-SCENES = {"Gece üç": (("Gerçekçi sahneler", r"Sahneler"), ("Robotların çalıştığı ofisler", r"^C[34]\b|Robot"),
-                      ("İnsanların çalıştığı bina", r"[Mm]aket"), ("Ekranlı ofisler", r"^(A|B|C2?|D)\b"))}
 SEEN = {".mp4": "video/mp4", ".webm": "video/webm", ".mov": "video/quicktime", ".jpg": "image/jpeg", ".png": "image/png"}
 COPIES = ("Arşiv - Aynı kayıtların kopyaları", "Diğer kopyalar")
 PORT = int(os.environ.get("SES_PORT") or 8199)
@@ -132,29 +130,6 @@ def place(rel):  # id -> the file itself, or None for anything that is not one o
     return p if p.startswith(ROOT + "/") and os.path.splitext(p)[1].lower() in TYPES else None
 
 
-# recordings go to the advertisement they belong to; a voice sample goes to its own kind
-VOICES = {"Çanta reklamı": (("Babamın Çantası", r"Babamın Çantası"), ("Ses denemeleri", r"deneme|Breeze"),
-                            ("İlk metnin cümleleri", r"Mimar|Defter"), ("Ortam sesi", r"ortam"), ("Elenen kayıtlar", r"elendi"))}
-OURS = "DxB tanıtımı"
-SHELVES = {("Güncel holding reklamı", "Gece üç"): ("Gece üç", "Okuyuşlar"), ("Güncel holding reklamı", None): (OURS, None),
-           ("Önceki reklam denemeleri", None): (OURS, None), ("Diğer ses örnekleri", "Belgesel"): ("Belgesel sesleri", "Seslendirme örneği")}
-
-
-def shelf(parts):  # the path of a recording -> (heading in the list, sub-heading)
-    clean = [re.sub(r"^\d+\s*-\s*", "", x).strip() or x for x in parts[:-1]] or ["Kütüphane"]
-    top, sub = clean[0], clean[1] if len(clean) > 1 else None
-    name, under = SHELVES.get((top, sub)) or SHELVES.get((top, None)) or (top, None)
-    rules = VOICES.get(name, ())
-    rank, title = next(((k, t) for k, (t, rule) in enumerate(rules) if re.search(rule, parts[-1])), (99, ""))
-    return name, under or sub or title, rank
-
-
-def scene(job, name):  # (place in the list, heading)
-    for k, (title, rule) in enumerate(SCENES.get(job, ())):
-        if re.search(rule, name): return k, title
-    return 99, ""
-
-
 def thumb(p):  # one still of a film, made once and kept
     out = f"{DATA}/thumbs/{hashlib.sha1(f'{p}|{revision(os.stat(p))}'.encode()).hexdigest()[:20]}.jpg"
     if not os.path.isfile(out):
@@ -196,7 +171,7 @@ def library():
             if p not in files: continue
             rel = os.path.relpath(p, ROOT); parts = rel.split("/")
             name, sub, rank = shelf(parts)
-            out.setdefault(name, []).append((rank, {"id": rel, "name": os.path.splitext(parts[-1])[0], "sub": sub,
+            out.setdefault(name, []).append((rank, {"id": rel, "name": plain(os.path.splitext(parts[-1])[0]), "file": parts[-1], "sub": sub,
                                                     "sec": known[key[p]], "rev": revision(files[p])}))
         out = {k: [i for _, i in sorted(v, key=lambda x: x[0])] for k, v in out.items()}
         projects, by = {}, {}
@@ -204,11 +179,11 @@ def library():
             if p not in files: continue
             n, ext = os.path.splitext(os.path.basename(p))
             group = projects.setdefault(i.split("/")[1], {"name": who, "items": []})["items"] if i.startswith("film/@") else by.setdefault(job, [])
-            still, own = ext.lower() in (".jpg", ".png"), i.startswith("film/@")
-            group.append({"id": i, "name": n, "sub": "" if own or still else scene(job, n)[1], "by": who if who in MAKERS else "", "sec": known[key[p]],
+            still = ext.lower() in (".jpg", ".png")
+            group.append({"id": i, "name": plain(n), "file": n, "sub": "", "by": who if who in MAKERS else "", "sec": known[key[p]],
                           "film": "resim" if still else "film",
                           "at": files[p].st_mtime_ns // 1_000_000_000, "rev": revision(files[p])})
-        for job, v in by.items(): v.sort(key=lambda x: (x["film"] == "resim", scene(job, x["name"])[0], -x["at"]))
+        for v in by.values(): v.sort(key=lambda x: (x["film"] == "resim", -x["at"]))
         groups = list(projects.values()) + [{"name": k, "items": v} for k, v in by.items() if v]
         return {"films": groups, "folders": [{"name": k, "items": v} for k, v in out.items()], "hearts": load(HEARTS, []), "said": load(SAID, {}), "notes": load(NOTES, [])}
 

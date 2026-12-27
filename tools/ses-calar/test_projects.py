@@ -45,10 +45,10 @@ class ProjectLibraryTest(unittest.TestCase):
         (self.desk / "DXB GLOBAL - Gece Üç").mkdir()
         (self.desk / "DXB GLOBAL - Gece Üç" / "02 - Maket.mp4").write_bytes(b"x")
         group, = self.app.library()["films"]
-        self.assertEqual(group["name"], "Gece üç")
-        self.assertEqual([i["sub"] for i in group["items"]], ["Robotların çalıştığı ofisler", "İnsanların çalıştığı bina",
-                                                              "Ekranlı ofisler", "Ekranlı ofisler", ""])
-        self.assertEqual({i["name"]: i["by"] for i in group["items"]}["D - Opus 5.6"], "Opus")
+        self.assertEqual(group["name"], "DxB reklamı")
+        self.assertEqual([i["film"] for i in group["items"]], ["film"] * 4 + ["resim"])
+        self.assertNotIn("Astra", " ".join(i["name"] for i in group["items"]))
+        self.assertEqual({i["file"]: i["by"] for i in group["items"]}["D - Opus 5.6"], "Opus")
 
     def test_recordings_lie_with_their_advertisement(self):
         root = self.project.parent
@@ -59,9 +59,8 @@ class ProjectLibraryTest(unittest.TestCase):
             (root / rel).parent.mkdir(parents=True, exist_ok=True)
             (root / rel).write_bytes(b"x")
         got = {f["name"]: [(i["name"], i["sub"]) for i in f["items"]] for f in self.app.library()["folders"]}
-        self.assertEqual(got["Çanta reklamı"], [("09 - Babamın Çantası", "Babamın Çantası"), ("01 - İlk kayıt · elendi", "Elenen kayıtlar")])
-        self.assertEqual(got["Gece üç"], [("Okuyuş 1", "Okuyuşlar")])
-        self.assertEqual(got["DxB tanıtımı"], [("ses 1", "Yeni ses"), ("A", "Dört reklam")])
+        self.assertEqual(got["Çanta reklamı"], [("Babamın Çantası", "Babamın Çantası"), ("İlk kayıt · elendi", "Elenen kayıtlar")])
+        self.assertEqual(got["DxB reklamı"], [("ses 1", "Yeni ses"), ("Okuyuş 1", "Film okuyuşları"), ("A", "Dört reklam")])
         self.assertEqual(sorted(got["Belgesel sesleri"]), [("B", "Seslendirme örneği"), ("C", "")])
         self.assertEqual(got["Yeni iş"], [("D", "")])
 
@@ -73,7 +72,7 @@ class ProjectLibraryTest(unittest.TestCase):
         additional.mkdir()
         (additional / "Video.mp4").write_bytes(b"other")
         library = self.app.library()
-        self.assertEqual([g["name"] for g in library["films"]], ["Bag project", "Example", "Gece üç"])
+        self.assertEqual([g["name"] for g in library["films"]], ["Bag project", "Example", "DxB reklamı"])
         items = library["films"][0]["items"]
         self.assertEqual([i["id"] for i in items], ["film/@00 - Bag project/" + n for n in names])
         self.assertEqual([i["film"] for i in items], ["film", "resim", "resim", "film", "film"])
@@ -96,7 +95,7 @@ class ProjectLibraryTest(unittest.TestCase):
         (self.project / "Nested").mkdir()
         (self.project / "Nested" / "X.mp4").touch()
         (self.project / "Folder.mp4").mkdir()
-        self.assertEqual([g["name"] for g in self.app.library()["films"]], ["Gece üç"])
+        self.assertEqual([g["name"] for g in self.app.library()["films"]], ["DxB reklamı"])
         for relative in ("../X.mp4", "./X.mp4", ".draft/X.mp4", "Alias/X.mp4",
                          "00 - Bag project/Link.mp4", "00 - Bag project/.temp.mp4",
                          "00 - Bag project/../Voice.wav", "00 - Bag project/Nested/X.mp4"):
