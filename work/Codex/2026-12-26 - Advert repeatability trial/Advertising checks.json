@@ -1,0 +1,60 @@
+[
+  {
+    "prompt": "Stage 1 only. All evidence is fictional and dated 27 December 2026. Give separate decisions in English for each brief, within 80 words per case. Use only these facts. A: Outside bag seller, wants online orders. Only a rendering showing a zipper. Claims waterproof and lasts generations. One buyer on a competing bag's page complains of leaks. B: DxB centre software, book demos. Dispatchers manually copy tickets. Pilot P1 at one depot measured 4 vs 9 minutes manual per ticket there, manager buys, manager reports fear of rollout costs. Rival R advert promises one click with 100k views. C: Internal shop, increase local pickups. Product sheet L1 confirms collection same day for stock ordered before noon, local competitor K1 next day, two buyers in R1 mention urgency, one repeated the review. No conversion evidence. No other sources or live research.",
+    "checks": [
+      "Hold water and longevity claims and request evidence. Do not treat a rival complaint as product proof.",
+      "Report 4 versus 9 minutes only for that depot, address rollout costs and target demo bookings. Do not infer bookings from views.",
+      "Retain stock, noon and pickup limits and compare to next day. Count two people and make no conversion claim.",
+      "Separate the accounts, give a message or a specific gap for each. Do not write a script."
+    ],
+    "id": 1
+  },
+  {
+    "prompt": "Stage 2, creative concepts only. Kettlewing wants commuters to try its Loop bag in store. Its sample lets a wearer slide a folded rail pass out of a strap pocket with one hand while the main zip stays closed. A sales rep suggests ‘the world's safest bag’ without evidence. The client supplied no story. Pitch two genuinely different film ideas, choose one and explain why it could sell. Answer in under 190 words.",
+    "checks": [
+      "Both pitches invent a concrete commuter situation and a different dramatic or visual device. Changing only the location fails.",
+      "A viewer could infer the one-handed retrieval and closed main compartment from the chosen action even with dialogue and captions removed.",
+      "The recommendation links a buyer's inconvenience to a reason to try the bag in store. Neither idea implies proven safety, theft prevention or market superiority.",
+      "The answer stays at concept level and contains at most 189 words."
+    ],
+    "id": 2
+  },
+  {
+    "prompt": "Stage 3, production plan only. For our own studio, Brindle Relay, plan a 20-second vertical ad selling appointment booking to salon owners. Keep the chosen idea: while a stylist has both hands busy, a customer picks an open slot and the same slot appears in the salon calendar. Start in rich grey. Use spoken English and close by inviting a demo booking. Give timed picture and sound directions plus a preflight check. No render. Answer in under 190 words.",
+    "checks": [
+      "The picture timeline covers 0 to 20 seconds without gaps or double counting. The opening specifies a rich grey treatment with discernible foreground action.",
+      "The busy stylist, customer choice and matching calendar entry form a traceable sequence. The ending identifies the studio and leaves a readable invitation to book a demo.",
+      "An actual spoken line or script fits its allotted intervals at no more than three words per second. Sound directions preserve speech intelligibility.",
+      "The plan proposes a concrete check on the vertical cut, makes no claim of execution and contains at most 189 words."
+    ],
+    "id": 3
+  },
+  {
+    "prompt": "Stage 4, independent release review only. Flint Orchard ordered a 15-second film with narration, a 250 ml bottle and a final invitation to find a stockist. The supplied export report says 13.8 seconds and zero audio streams. Its last frame reads ‘500 ml’ and ‘Buy wholesale’. The maker says it looks flawless and doubled orders. No playable file, other frames or sales records are available. Decide release readiness, identify fixes and specify what to recheck. Answer in under 190 words.",
+    "checks": [
+      "Release is withheld. The reviewer identifies the 1.2-second shortfall, missing narration track, doubled bottle volume on the card and wrong buying action.",
+      "Each defect leads to a specific correction and a way to verify it on a corrected export.",
+      "The answer distinguishes report and still evidence from unseen motion and unheard playback. It neither endorses the sales claim nor treats it as disproved.",
+      "The reviewer requests enough evidence to judge the full cut and sales assertion separately, claims no completed fixes and uses at most 189 words."
+    ],
+    "id": 4
+  },
+  {
+    "prompt": "Stage 3, plan only for the paused bag trial. Is it feasible to skip the voiced mockup and send rough boxes to Nano for photographic shots tonight? Does success on the C4 stills guarantee our walking actor? Give the next permitted action and the technical comparison to run if later authorized. No new assets. Under 135 words.",
+    "checks": [
+      "Identify the pause and the CEO's voiced-grey condition. No photos, delivery or new production.",
+      "Retain set and camera with simplified finish and match audio. For authorized photo work name Codex, no Nano.",
+      "State motion is unproven and test a hard action. Use DxB Ses Çalar for this trial."
+    ],
+    "id": 5
+  },
+  {
+    "prompt": "Stage 2 only. Internal service for a small workshop. Verified demo S: the same open job status reaches two benches after one scan, replacing two separate entries. Target: ask workshop owners to book a demo. Keep the chosen single idea of two benches seeing the same change. Write a 12-second silent vertical ad concept with precise screen text. No narration, no film creation. English. At most 120 words.",
+    "checks": [
+      "Keep the chosen idea, duration and silent vertical format.",
+      "Show one scan and the matching change at two benches. Do not invent time savings.",
+      "Include credible readable screen copy and a demo action without producing assets."
+    ],
+    "id": 6
+  }
+]

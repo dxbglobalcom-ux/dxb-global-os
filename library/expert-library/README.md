@@ -1,6 +1,6 @@
 # The expert library — what the holding learned from the people the CEO follows
 
-[Find a method by need, owner or stage](collection/README.md) · [Open the bilingual guide](../../work/Codex/2026-12-17%20-%20Teklif%20ve%20site%20paketi/Holding%20skills.html) · [Expert register](SKILLS.md)
+[DxB advertising · strategy through review](dxb-advertising/SKILL.md) · [Find a method by need, owner or stage](collection/README.md) · [Open the bilingual guide](../../work/Codex/2026-12-17%20-%20Teklif%20ve%20site%20paketi/Holding%20skills.html) · [Expert register](SKILLS.md)
 
 The [shelf assessment](collection/README.md) connects two source collections to the holding’s working guides. One master selects what helps with the current decision. A short method includes its limit, a comparison with related work and a way to test it. The original source stays on the shelf. <!-- CEO-OK: holding-use-of-both-skill-collections-2026-12-18 -->
 
