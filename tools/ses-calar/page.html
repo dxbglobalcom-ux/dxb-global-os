@@ -115,7 +115,7 @@ body.sizing,body.sizing *{user-select:none!important}
 #bar>*{position:relative}
 #bar>header{display:flex;align-items:center;gap:12px;padding:16px 14px 8px 20px;font-size:19px;font-weight:750}#bar>header b{flex:1}
 #fold{width:38px;height:38px;border-radius:50%;font-size:19px;background:#ffffff80;box-shadow:inset 0 1px 0 #fff,0 6px 10px -7px #1b3a7a}#fold:hover{background:#fff}
-#tree{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 6px 14px 12px}.box{min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#6f8fc080 transparent;padding-right:6px}.box.f{flex:0 1 auto;min-height:38%}.box.s{flex:0 0 auto;max-height:62%}.box:not(.open){min-height:0;flex:none}
+#tree{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 6px 14px 12px}.box{min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#6f8fc080 transparent;padding-right:6px}.box.f{flex:0 1 auto;min-height:216px}.box.s{flex:0 3 auto;min-height:34%}.box:not(.open){min-height:0;flex:none}#tree .part{backdrop-filter:blur(18px);background:#e2f5fbf5}
 .box .part{position:sticky;top:0;z-index:2;backdrop-filter:blur(12px);background:#ffffff2e}.box.s{border-top:1px solid #ffffffb0;margin-top:6px}
 .part{display:flex;align-items:center;gap:11px;width:100%;padding:13px 10px 9px;text-align:left;font-size:18px;font-weight:750;border-radius:16px}.part:hover{background:#ffffff66}
 .part span:not(.em){flex:1}.part .em{font-size:29px}.who .em{font-size:22px}
@@ -132,6 +132,20 @@ body.sizing,body.sizing *{user-select:none!important}
 .item.cur .dot{background:radial-gradient(circle at 35% 30%,#fff3cf,#ffb020 45%,#e07f00);box-shadow:0 0 12px #ffb020}
 .rail #bar{flex-basis:84px}.rail #bar>header{padding:16px 0 8px;justify-content:center}.rail #bar>header b,.rail #tree span:not(.em):not(.sw),.rail .item .dot,.rail .who button{display:none}
 .rail #tree{padding:0 4px 14px 8px}.rail .box{scrollbar-width:none;padding-right:4px}.rail .part{flex-direction:column;gap:6px;padding:10px 0}.rail .item{justify-content:center;padding:5px 0}.rail .item img{width:54px;height:38px}.rail .who{justify-content:center;padding:8px 0 2px}
+/* a narrow list: the name gets the whole line, its buttons stand below */
+.col{container-type:inline-size}
+@container (max-width:400px){.row{flex-wrap:wrap;justify-content:flex-end;padding-bottom:4px}.row .go,.col.said .row .go{flex:1 0 100%;padding-bottom:2px}.row .q{padding-left:14px}}
+/* projects fold, stills lie in a grid */
+#tree .who{padding:3px 0}#tree .grp,.drawer{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border-radius:16px;font-weight:750;color:var(--ink)}
+#tree .grp{font-size:16px;padding:9px 12px;background:linear-gradient(160deg,#ffffff9c,#ffffff4a);box-shadow:inset 0 1px 0 #fff,0 8px 14px -12px #1b3a7a}#tree .grp:hover,.drawer:hover{background:#ffffffc8}
+.drawer{font-size:14.5px;padding:8px 12px;margin:4px 0}.drawer span:not(.em):not(.n){flex:1}.drawer .em{font-size:20px;width:30px;text-align:center}
+.who .live{flex:none!important;font-size:12px;padding:2px 9px;border-radius:10px;color:#fff;background:linear-gradient(160deg,#17cdbb,#0a8f9b)}
+.chev{width:9px;height:9px;flex:none;margin:0 4px;border:solid #45628c;border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);transition:transform .2s}[aria-expanded=true]>.chev{transform:translateY(-2px) rotate(45deg)}
+.every{display:block;margin:5px 6px 5px auto;font-size:13px;font-weight:700;color:#1a49c8;padding:5px 12px;border-radius:13px;background:#ffffff80}.every:hover{background:#fff}
+.kind{font-size:13px;font-weight:700;color:#1a49c8;padding:8px 8px 3px}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.item.shot{flex-direction:column;align-items:stretch;gap:5px;padding:5px;margin:0}.item.shot img{width:100%;height:auto;aspect-ratio:16/9}.item.shot>span{font-size:12.5px;text-align:center}
+.item.shot[aria-pressed=true]{border-color:#0fb8a8;box-shadow:0 0 0 2px #0fb8a8,inset 0 1px 0 #fff}
+.rail .chev,.rail .every,.rail .kind{display:none}.rail #tree .grp,.rail .drawer{justify-content:center;padding:8px 0}.rail .pics{grid-template-columns:1fr}.rail .item.shot img{width:54px;height:38px;margin:auto}
 #main{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
 .duo{display:flex;flex-direction:column;gap:8px;max-width:290px}.duo div{display:flex;gap:8px}.duo .chip{flex:1;white-space:nowrap}.duo div[hidden]{display:none}#back{min-height:52px;height:auto;padding:8px 20px}
 /* film windows: laid out by tile(), so the pictures are always as large as the room allows */
@@ -154,7 +168,7 @@ body.sizing,body.sizing *{user-select:none!important}
 .fw:fullscreen{position:static;border-radius:0;padding:0;background:#000}.fw:fullscreen>header{display:none}.fw:fullscreen .pic{border-radius:0}.fw:fullscreen .foot{background:linear-gradient(160deg,#fff,#dfeaff);padding:0 24px}.fw:fullscreen .edge{display:none}
 #split{flex:none;height:12px;margin:-9px 0;cursor:ns-resize;position:relative;touch-action:none;border-radius:6px}#split:after{content:"";position:absolute;left:calc(50% - 45px);top:4px;width:90px;height:5px;border-radius:3px;background:#5f7fb0;opacity:.5;transition:.15s}#split:hover:after,#split.held:after,#split:focus-visible:after{opacity:1;background:var(--gold)}
 #none{flex:1;display:grid;place-items:center;font-size:19px;color:var(--soft)}#cols{flex:1 1 0;min-height:190px}
-@media(max-width:1500px){#bar{flex-basis:300px}#top{flex-wrap:wrap;gap:12px;padding:12px 18px}#logo{display:none}#mid{order:9;flex-basis:100%}#wave{height:38px}.side{margin-left:auto}.side{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;align-items:center;max-width:430px}.duo{max-width:none;flex-direction:row;align-items:center}.orb{width:44px;height:44px}#play{width:56px;height:56px}}
+@media(max-width:1500px){#bar{flex-basis:300px}#top{flex-wrap:wrap;gap:12px;padding:12px 18px}#logo{display:none}#mid{order:9;flex-basis:100%}#wave{height:38px}.side{margin-left:auto}.side{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;align-items:center;max-width:335px}#mid{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:baseline}#now{font-size:19px}#wave{grid-column:1/-1}.duo{max-width:none;flex-direction:row;align-items:center}.orb{width:44px;height:44px}#play{width:56px;height:56px}}
 </style></head><body>
 <div class="sky"><i></i><i></i><i></i><b></b><b></b><b></b></div><div id="amb"></div>
 <aside id="bar"><header><b>Neler açık dursun?</b><button id="fold"></button></header><nav id="tree"></nav></aside>
@@ -210,8 +224,15 @@ function side(){const t=$('#tree'),tops=[...t.children].map(b=>b.scrollTop),rail
   const press=(b,on)=>{b.setAttribute('aria-pressed',on);return b};
   const part=(k,e,name)=>{const b=press(el('button','part'),parts[k]);b.title=parts[k]?name+' bölümünü kapat':name+' bölümünü aç';b.append(el('span','em',e),el('span','',name),el('i','sw'));b.onclick=()=>{parts[k]=!parts[k];store.set('parts',parts);if(!parts[k]&&(k==='f')===(pl!==au)){pl.pause();vids().forEach(v=>v.pause())}draw()};return b};
   const flip=(l,x)=>l.includes(x)?l.filter(o=>o!==x):[...l,x],out=[part('f','🎬','Filmler')];
-  if(parts.f)for(const m of films){const ids=m.items.map(i=>i.id),full=ids.every(i=>shown.includes(i)),h=el('div','who'),a=el('button','',full?'Hepsini kapat':'Hepsini aç');a.onclick=()=>{shown=full?shown.filter(i=>!ids.includes(i)):[...shown,...ids.filter(i=>!shown.includes(i))];draw()};h.append(el('span','em',MAKER[m.name]||'🎬'),el('span','',m.name),a);out.push(h);
-    for(const i of m.items){const b=press(el('button','item'),shown.includes(i.id)),p=el('img'),n=el('span','',i.name);b.dataset.id=i.id;b.title=i.name;p.src=still(i);p.alt='';p.loading='lazy';n.append(el('small','',i.sub+' · '+(i.film==='resim'?'resim':mm(i.sec))+' · '+when(i.at)));b.append(p,n,el('i','dot'));b.onclick=()=>{shown=flip(shown,i.id);draw()};out.push(b)}}
+  // each project folds; its films are the list, its stills lie in a drawer of small pictures
+  const fold=store.get('groups',{}),turn=(k,v)=>{fold[k]=v;store.set('groups',fold);side()};
+  if(parts.f)films.forEach(m=>{const reels=m.items.filter(i=>i.film!=='resim'),pics=m.items.filter(i=>i.film==='resim'),ids=reels.map(i=>i.id),full=ids.length>0&&ids.every(i=>shown.includes(i)),on=fold[m.name]??false,live=m.items.filter(i=>shown.includes(i.id)).length;
+    const h=el('div','who'),g=el('button','grp');g.setAttribute('aria-expanded',on);g.title=m.name+(on?' listesini topla':' listesini aç');g.append(el('span','em',MAKER[m.name]||'🎬'),el('span','',m.name));if(live)g.append(el('span','live',live+' açık'));g.append(el('i','chev'));g.onclick=()=>{for(const o of films)fold[o.name]=false;turn(m.name,!on)};h.append(g);out.push(h);if(!on)return;
+    if(ids.length>1){const a=el('button','every',full?'Filmlerin hepsini kapat':'Filmlerin hepsini aç');a.onclick=()=>{shown=full?shown.filter(i=>!ids.includes(i)):[...shown,...ids.filter(i=>!shown.includes(i))];draw()};out.push(a)}
+    for(const i of reels){const b=press(el('button','item'),shown.includes(i.id)),p=el('img'),n=el('span','',i.name);b.dataset.id=i.id;b.title=i.name;p.src=still(i);p.alt='';p.loading='lazy';n.append(el('small','',(i.sub===m.name?'':i.sub+' · ')+mm(i.sec)+' · '+when(i.at)));b.append(p,n,el('i','dot'));b.onclick=()=>{shown=flip(shown,i.id);draw()};out.push(b)}
+    if(!pics.length)return;const key=m.name+'/resim',wide=fold[key]??false,d=el('button','drawer');d.setAttribute('aria-expanded',wide);d.title=wide?'Resimleri topla':'Resimleri aç';d.append(el('span','em','🖼️'),el('span','','Resimler'),el('span','n',pics.length),el('i','chev'));d.onclick=()=>turn(key,!wide);out.push(d);if(!wide)return;
+    const kinds=new Map;for(const i of pics){const c=i.name.replace(/^\d+\s*-\s*/,'').split(' · '),k=c.length>1?c.shift():'';if(!kinds.has(k))kinds.set(k,[]);kinds.get(k).push([i,c.join(' · ')])}
+    for(const[k,list]of kinds){if(k)out.push(el('div','kind',k));const w=el('div','pics');for(const[i,name]of list){const b=press(el('button','item shot'),shown.includes(i.id)),p=el('img');b.dataset.id=i.id;b.title=i.name+' · '+when(i.at);p.src=still(i);p.alt='';p.loading='lazy';b.append(p,el('span','',name));b.onclick=()=>{shown=flip(shown,i.id);draw()};w.append(b)}out.push(w)}});
   if(parts.f&&!films.length)out.push(el('div','empty','Masaüstünde film bulunamadı.'));
   out.push(part('s','🎧','Sesler'));
   if(parts.s)for(const [n,c] of[...folders.map(x=>[x.name,x.items.length]),...own.map(x=>[x,items(x).length])]){const b=press(el('button','item'),open.includes(n));b.dataset.n=n;b.title=bare(n);b.append(el('span','em',icon(n)),el('span','',bare(n)),el('span','n',c),el('i','dot'));b.lastChild.previousSibling.style.flex='none';b.onclick=()=>{open=flip(open,n);draw()};out.push(b)}
@@ -238,7 +259,7 @@ function win(id){const i=byId[id],c=el('article','fw glass'),h=el('header'),p=el
 function dress(c){const i=byId[c.dataset.id],f=c.querySelector('.foot'),t=c.querySelector('header p');if(!t)return;t.replaceChildren(i.name,el('small','',i.sub+' · '+when(i.at)));f.querySelectorAll('.b,.m,.e,.d,.h').forEach(b=>b.remove());f.append(...tools(i,t))}
 const full=c=>document.fullscreenElement?document.exitFullscreen():c.requestFullscreen();
 // the largest pictures the room allows: tries every number of rows, keeps the best
-function tile(){const box=$('#stage'),ids=(shown||[]).filter(i=>wins[i]);if(box.hidden||!ids.length)return;const G=14,E=8,LEAST=440,CH=116,W=box.clientWidth-2*E,H=box.clientHeight-14,v=ids.map(i=>({c:wins[i],a:wins[i].ar||16/9,w:weight[i]||1}));let best=null;
+function tile(){const box=$('#stage'),ids=(shown||[]).filter(i=>wins[i]);if(box.hidden||!ids.length)return;const G=14,E=8,LEAST=box.clientHeight<380?400:440,CH=116,W=box.clientWidth-2*E,H=box.clientHeight-14,v=ids.map(i=>({c:wins[i],a:wins[i].ar||16/9,w:weight[i]||1}));let best=null;
   const wide=(o,k)=>Math.max(LEAST,o.a*o.w*k+22);
   for(let R=1;R<=v.length;R++){const n=Math.ceil(v.length/R),rows=[];for(let j=0;j<v.length;j+=n)rows.push(v.slice(j,j+n));if(rows.length<R)continue;
     const fits=k=>rows.every(r=>r.reduce((s,o)=>s+wide(o,k)+G,-G)<=W)&&rows.reduce((s,r)=>s+Math.max(...r.map(o=>o.w))*k+CH+G,-G)<=H;let a=0,b=4000;for(let j=0;j<24;j++){const m=(a+b)/2;fits(m)?a=m:b=m}if(!best||a>best.k)best={k:a,rows}}
