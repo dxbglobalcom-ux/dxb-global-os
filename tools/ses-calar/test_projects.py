@@ -50,6 +50,21 @@ class ProjectLibraryTest(unittest.TestCase):
                                                               "Ekranlı ofisler", "Ekranlı ofisler", ""])
         self.assertEqual({i["name"]: i["by"] for i in group["items"]}["D - Opus 5.6"], "Opus")
 
+    def test_recordings_lie_with_their_advertisement(self):
+        root = self.project.parent
+        for rel in ("00 - Çanta reklamı/01 - İlk kayıt · elendi.wav", "00 - Çanta reklamı/09 - Babamın Çantası.wav",
+                    "01 - Güncel holding reklamı/06 - Gece üç/Okuyuş 1.wav", "01 - Güncel holding reklamı/03 - Yeni ses/ses 1.wav",
+                    "03 - Önceki reklam denemeleri/Dört reklam/1/A.wav", "05 - Diğer ses örnekleri/Belgesel/B.wav",
+                    "06 - Belgesel sesleri/C.wav", "07 - Yeni iş/D.wav"):
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).write_bytes(b"x")
+        got = {f["name"]: [(i["name"], i["sub"]) for i in f["items"]] for f in self.app.library()["folders"]}
+        self.assertEqual(got["Çanta reklamı"], [("09 - Babamın Çantası", "Babamın Çantası"), ("01 - İlk kayıt · elendi", "Elenen kayıtlar")])
+        self.assertEqual(got["Gece üç"], [("Okuyuş 1", "Okuyuşlar")])
+        self.assertEqual(got["DxB tanıtımı"], [("ses 1", "Yeni ses"), ("A", "Dört reklam")])
+        self.assertEqual(sorted(got["Belgesel sesleri"]), [("B", "Seslendirme örneği"), ("C", "")])
+        self.assertEqual(got["Yeni iş"], [("D", "")])
+
     def test_project_types_and_order_with_audio(self):
         names = ["1.mp4", "2.png", "3.jpg", "10.mov", "11.webm"]
         for name in reversed(names + ["Voice.wav", "Not media.txt"]):

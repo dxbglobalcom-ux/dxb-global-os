@@ -132,6 +132,23 @@ def place(rel):  # id -> the file itself, or None for anything that is not one o
     return p if p.startswith(ROOT + "/") and os.path.splitext(p)[1].lower() in TYPES else None
 
 
+# recordings go to the advertisement they belong to; a voice sample goes to its own kind
+VOICES = {"Çanta reklamı": (("Babamın Çantası", r"Babamın Çantası"), ("Ses denemeleri", r"deneme|Breeze"),
+                            ("İlk metnin cümleleri", r"Mimar|Defter"), ("Ortam sesi", r"ortam"), ("Elenen kayıtlar", r"elendi"))}
+OURS = "DxB tanıtımı"
+SHELVES = {("Güncel holding reklamı", "Gece üç"): ("Gece üç", "Okuyuşlar"), ("Güncel holding reklamı", None): (OURS, None),
+           ("Önceki reklam denemeleri", None): (OURS, None), ("Diğer ses örnekleri", "Belgesel"): ("Belgesel sesleri", "Seslendirme örneği")}
+
+
+def shelf(parts):  # the path of a recording -> (heading in the list, sub-heading)
+    clean = [re.sub(r"^\d+\s*-\s*", "", x).strip() or x for x in parts[:-1]] or ["Kütüphane"]
+    top, sub = clean[0], clean[1] if len(clean) > 1 else None
+    name, under = SHELVES.get((top, sub)) or SHELVES.get((top, None)) or (top, None)
+    rules = VOICES.get(name, ())
+    rank, title = next(((k, t) for k, (t, rule) in enumerate(rules) if re.search(rule, parts[-1])), (99, ""))
+    return name, under or sub or title, rank
+
+
 def scene(job, name):  # (place in the list, heading)
     for k, (title, rule) in enumerate(SCENES.get(job, ())):
         if re.search(rule, name): return k, title
@@ -178,9 +195,10 @@ def library():
         for p in voices:
             if p not in files: continue
             rel = os.path.relpath(p, ROOT); parts = rel.split("/")
-            out.setdefault(parts[0] if len(parts) > 1 else "Kütüphane", []).append(
-                {"id": rel, "name": os.path.splitext(parts[-1])[0], "sub": " › ".join(parts[1:-1]),
-                 "sec": known[key[p]], "rev": revision(files[p])})
+            name, sub, rank = shelf(parts)
+            out.setdefault(name, []).append((rank, {"id": rel, "name": os.path.splitext(parts[-1])[0], "sub": sub,
+                                                    "sec": known[key[p]], "rev": revision(files[p])}))
+        out = {k: [i for _, i in sorted(v, key=lambda x: x[0])] for k, v in out.items()}
         projects, by = {}, {}
         for i, p, who, job in seen:
             if p not in files: continue
