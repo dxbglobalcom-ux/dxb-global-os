@@ -17,6 +17,9 @@ TYPES = {".wav": "audio/wav", ".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".ogg":
 NOTES = f"{DATA}/notes.json"  # his notes and questions on a voice, and our answers; sessions use notes.py
 FILMS = {"DxB Global - Astra": ("Astra", "Gece üç"), "DXB GLOBAL - Gece Üç": ("Opus", "Gece üç"), "DXB GLOBAL - İlk Adım": ("Opus", "İlk Adım")}
 MAKERS = ("Astra", "Opus")  # a film named after a maker is that maker's, whichever folder it lies in
+# films are grouped by what they show, never by who made them; inside a long story, by its scenes. The first match wins.
+SCENES = {"Gece üç": (("Gerçekçi sahneler", r"Sahneler"), ("Robotların çalıştığı ofisler", r"^C[34]\b|Robot"),
+                      ("İnsanların çalıştığı bina", r"[Mm]aket"), ("Ekranlı ofisler", r"^(A|B|C2?|D)\b"))}
 SEEN = {".mp4": "video/mp4", ".webm": "video/webm", ".mov": "video/quicktime", ".jpg": "image/jpeg", ".png": "image/png"}
 COPIES = ("Arşiv - Aynı kayıtların kopyaları", "Diğer kopyalar")
 PORT = int(os.environ.get("SES_PORT") or 8199)
@@ -129,6 +132,12 @@ def place(rel):  # id -> the file itself, or None for anything that is not one o
     return p if p.startswith(ROOT + "/") and os.path.splitext(p)[1].lower() in TYPES else None
 
 
+def scene(job, name):  # (place in the list, heading)
+    for k, (title, rule) in enumerate(SCENES.get(job, ())):
+        if re.search(rule, name): return k, title
+    return 99, ""
+
+
 def thumb(p):  # one still of a film, made once and kept
     out = f"{DATA}/thumbs/{hashlib.sha1(f'{p}|{revision(os.stat(p))}'.encode()).hexdigest()[:20]}.jpg"
     if not os.path.isfile(out):
@@ -172,15 +181,16 @@ def library():
             out.setdefault(parts[0] if len(parts) > 1 else "Kütüphane", []).append(
                 {"id": rel, "name": os.path.splitext(parts[-1])[0], "sub": " › ".join(parts[1:-1]),
                  "sec": known[key[p]], "rev": revision(files[p])})
-        projects, by = {}, {m: [] for m in MAKERS}
+        projects, by = {}, {}
         for i, p, who, job in seen:
             if p not in files: continue
             n, ext = os.path.splitext(os.path.basename(p))
-            group = projects.setdefault(i.split("/")[1], {"name": who, "items": []})["items"] if i.startswith("film/@") else by[who]
-            group.append({"id": i, "name": n, "sub": job, "sec": known[key[p]],
-                          "film": "resim" if ext.lower() in (".jpg", ".png") else "film",
+            group = projects.setdefault(i.split("/")[1], {"name": who, "items": []})["items"] if i.startswith("film/@") else by.setdefault(job, [])
+            still, own = ext.lower() in (".jpg", ".png"), i.startswith("film/@")
+            group.append({"id": i, "name": n, "sub": "" if own or still else scene(job, n)[1], "by": who if who in MAKERS else "", "sec": known[key[p]],
+                          "film": "resim" if still else "film",
                           "at": files[p].st_mtime_ns // 1_000_000_000, "rev": revision(files[p])})
-        for v in by.values(): v.sort(key=lambda x: (x["sub"] != "Gece üç", x["film"] == "resim", x["at"]))
+        for job, v in by.items(): v.sort(key=lambda x: (x["film"] == "resim", scene(job, x["name"])[0], -x["at"]))
         groups = list(projects.values()) + [{"name": k, "items": v} for k, v in by.items() if v]
         return {"films": groups, "folders": [{"name": k, "items": v} for k, v in out.items()], "hearts": load(HEARTS, []), "said": load(SAID, {}), "notes": load(NOTES, [])}
 

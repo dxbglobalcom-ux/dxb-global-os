@@ -38,6 +38,18 @@ class ProjectLibraryTest(unittest.TestCase):
         self.assertEqual(groups[0]["items"][0]["id"], "film/@00 - Bag project/Film.mp4")
         self.assertEqual(groups[1]["items"][0]["id"], "film/DxB Global - Astra/Original.mp4")
 
+    def test_films_are_grouped_by_content_not_by_maker(self):
+        (self.legacy / "Original.mp4").unlink()
+        for n in ("C - Astra.mp4", "C4 - Opus - Robot Offices.mp4", "D - Opus 5.6.mp4", "Night.png"):
+            (self.legacy / n).write_bytes(b"x")
+        (self.desk / "DXB GLOBAL - Gece Üç").mkdir()
+        (self.desk / "DXB GLOBAL - Gece Üç" / "02 - Maket.mp4").write_bytes(b"x")
+        group, = self.app.library()["films"]
+        self.assertEqual(group["name"], "Gece üç")
+        self.assertEqual([i["sub"] for i in group["items"]], ["Robotların çalıştığı ofisler", "İnsanların çalıştığı bina",
+                                                              "Ekranlı ofisler", "Ekranlı ofisler", ""])
+        self.assertEqual({i["name"]: i["by"] for i in group["items"]}["D - Opus 5.6"], "Opus")
+
     def test_project_types_and_order_with_audio(self):
         names = ["1.mp4", "2.png", "3.jpg", "10.mov", "11.webm"]
         for name in reversed(names + ["Voice.wav", "Not media.txt"]):
@@ -46,7 +58,7 @@ class ProjectLibraryTest(unittest.TestCase):
         additional.mkdir()
         (additional / "Video.mp4").write_bytes(b"other")
         library = self.app.library()
-        self.assertEqual([g["name"] for g in library["films"]], ["Bag project", "Example", "Astra"])
+        self.assertEqual([g["name"] for g in library["films"]], ["Bag project", "Example", "Gece üç"])
         items = library["films"][0]["items"]
         self.assertEqual([i["id"] for i in items], ["film/@00 - Bag project/" + n for n in names])
         self.assertEqual([i["film"] for i in items], ["film", "resim", "resim", "film", "film"])
@@ -69,7 +81,7 @@ class ProjectLibraryTest(unittest.TestCase):
         (self.project / "Nested").mkdir()
         (self.project / "Nested" / "X.mp4").touch()
         (self.project / "Folder.mp4").mkdir()
-        self.assertEqual([g["name"] for g in self.app.library()["films"]], ["Astra"])
+        self.assertEqual([g["name"] for g in self.app.library()["films"]], ["Gece üç"])
         for relative in ("../X.mp4", "./X.mp4", ".draft/X.mp4", "Alias/X.mp4",
                          "00 - Bag project/Link.mp4", "00 - Bag project/.temp.mp4",
                          "00 - Bag project/../Voice.wav", "00 - Bag project/Nested/X.mp4"):
