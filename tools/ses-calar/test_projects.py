@@ -60,7 +60,8 @@ class ProjectLibraryTest(unittest.TestCase):
             (root / rel).write_bytes(b"x")
         got = {f["name"]: [(i["name"], i["sub"]) for i in f["items"]] for f in self.app.library()["folders"]}
         self.assertEqual(got["Çanta reklamı"], [("Babamın Çantası", "Babamın Çantası"), ("İlk kayıt · elendi", "Elenen kayıtlar")])
-        self.assertEqual(got["DxB reklamı"], [("ses 1", "Yeni ses"), ("Okuyuş 1", "Film okuyuşları"), ("A", "Dört reklam")])
+        self.assertEqual(got["Güncel holding reklamı"], [("ses 1", "Yeni ses"), ("Okuyuş 1", "Film okuyuşları")])
+        self.assertEqual([n for n, _ in got["Önceki reklam denemeleri"]], ["A"])
         self.assertEqual(sorted(got["Belgesel sesleri"]), [("B", "Seslendirme örneği"), ("C", "")])
         self.assertEqual(got["Yeni iş"], [("D", "")])
 

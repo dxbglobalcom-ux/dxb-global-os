@@ -218,7 +218,7 @@ body.sizing,body.sizing *{user-select:none!important}
 <div id="say" role="status"></div>
 <script>
 const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const HEART='♥ Kalp verdiklerim',SAID='💬 Konuşurken dedikleriniz',V={good:['👍','Beğendim dedikleriniz','Beğendim'],ok:['👌','Fena değil dedikleriniz','Fena değil'],no:['👎','Beğenmedikleriniz','Beğenmedim']},NOTES='📝 Not ve sorularım',FILM='🎬 Filmler',TOPIC=[[/çanta/i,'👜'],[/dxb/i,'🏢']],topic=n=>(TOPIC.find(t=>t[0].test(n))||[0,'🎬'])[1],K={soru:['❓','Soru'],not:['📝','Not'],yap:['✅','Yapılacak']},own=[HEART,SAID,NOTES],bare=n=>n.replace(/^(♥|💬|📝) /u,''),icons=[[/^📝/u,'📝'],[/^♥/,'❤️'],[/^💬/u,'💬'],[/çanta/i,'👜'],[/dxb/i,'🏢'],[/beğen/i,'⭐'],[/önceki/i,'🧪'],[/telefon/i,'📞'],[/belgesel/i,'🎙️']];
+const HEART='♥ Kalp verdiklerim',SAID='💬 Konuşurken dedikleriniz',V={good:['👍','Beğendim dedikleriniz','Beğendim'],ok:['👌','Fena değil dedikleriniz','Fena değil'],no:['👎','Beğenmedikleriniz','Beğenmedim']},NOTES='📝 Not ve sorularım',FILM='🎬 Filmler',TOPIC=[[/çanta/i,'👜'],[/dxb/i,'🏢']],topic=n=>(TOPIC.find(t=>t[0].test(n))||[0,'🎬'])[1],K={soru:['❓','Soru'],not:['📝','Not'],yap:['✅','Yapılacak']},own=[HEART,SAID,NOTES],bare=n=>n.replace(/^(♥|💬|📝) /u,''),icons=[[/^📝/u,'📝'],[/^♥/,'❤️'],[/^💬/u,'💬'],[/çanta/i,'👜'],[/dxb/i,'🏢'],[/güncel/i,'📣'],[/beğen/i,'⭐'],[/önceki/i,'🧪'],[/telefon/i,'📞'],[/belgesel/i,'🎙️']];
 const icon=n=>(icons.find(i=>i[0].test(n))||[0,'🎧'])[1],mm=s=>Math.floor((s||0)/60)+':'+String(Math.floor((s||0)%60)).padStart(2,'0');
 const store={get:(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch{return d}},set:(k,v)=>localStorage[k]=JSON.stringify(v)};
 let seen='',folders=[],films=[],shown=null,wins={},parts=store.get('parts',{f:true,s:true}),weight=store.get('weight',{}),sync=false,hearts=[],said={},notes=[],byId={},open=null,view=store.get('view',null),tab=store.get('tab',{}),cur=null,curCol=null,last=null,peaks={},heard=new Set;
@@ -226,9 +226,11 @@ const au=new Audio;let pl=au;const line=new BroadcastChannel('dxb-ses');au.volum
 let ac,an,buf;
 function listen(){tap();if(ac)return ac.resume();ac=new AudioContext;an=ac.createAnalyser();an.fftSize=512;an.smoothingTimeConstant=.6;buf=new Uint8Array(an.frequencyBinCount);const s=ac.createMediaElementSource(au);s.connect(an);an.connect(ac.destination);tap();return ac.resume()}
 function tap(){if(ac&&pl!==au&&!pl.tapped){pl.tapped=true;ac.createMediaElementSource(pl).connect(an)}}
-const all=()=>[...films,...folders].flatMap(f=>f.items),of=id=>notes.filter(x=>x.id===id),waits=id=>of(id).some(x=>!x.done),items=n=>n===NOTES?[...new Set([...notes].reverse().map(x=>x.id))].map(i=>byId[i]).filter(Boolean).sort((a,b)=>waits(b.id)-waits(a.id)):n===SAID?Object.keys(V).flatMap(v=>all().filter(i=>said[i.id]?.v===v)):n===FILM?(shown.length>1?shown.map(i=>byId[i]):job(view)?.items||[]).filter(i=>i?.film==='film'):n===HEART?hearts.map(h=>byId[h]).filter(Boolean):(folders.find(f=>f.name===n)||{items:[]}).items;
+// his own lists stand on the left under the names he knows; the advertisement shows the same recordings too
+const PARTOF={'DxB reklamı':['Güncel holding reklamı','Önceki reklam denemeleri']};
+const all=()=>[...films,...folders].flatMap(f=>f.items),of=id=>notes.filter(x=>x.id===id),waits=id=>of(id).some(x=>!x.done),items=n=>n===NOTES?[...new Set([...notes].reverse().map(x=>x.id))].map(i=>byId[i]).filter(Boolean).sort((a,b)=>waits(b.id)-waits(a.id)):n===SAID?Object.keys(V).flatMap(v=>all().filter(i=>said[i.id]?.v===v)):n===FILM?(shown.length>1?shown.map(i=>byId[i]):job(view)?.items||[]).filter(i=>i?.film==='film'):n===HEART?hearts.map(h=>byId[h]).filter(Boolean):folders.filter(f=>f.name===n||PARTOF[n]?.includes(f.name)).flatMap(f=>f.items);
 // an advertisement holds its films, recordings and stills; the rest are plain lists
-const jobs=()=>films,job=n=>films.find(m=>m.name===n),kindsOf=n=>{const m=job(n);if(!m)return[];return[['film','🎬','Filmler',m.items.filter(i=>i.film==='film')],['ses','🎧','Sesler',folders.find(f=>f.name===n)?.items||[]],['resim','🖼️','Resimler',m.items.filter(i=>i.film==='resim')]].filter(k=>k[3].length)};
+const jobs=()=>films,job=n=>films.find(m=>m.name===n),kindsOf=n=>{const m=job(n);if(!m)return[];return[['film','🎬','Filmler',m.items.filter(i=>i.film==='film')],['ses','🎧','Sesler',items(n)],['resim','🖼️','Resimler',m.items.filter(i=>i.film==='resim')]].filter(k=>k[3].length)};
 const go=(n,k)=>{if(n!==view)shown=[];view=n;open=[n];if(k){tab[n]=k;store.set('tab',tab)}draw()};
 const url=id=>(byId[id]?.film?'/film?v='+byId[id].at+'&id=':'/audio?id=')+encodeURIComponent(id),still=i=>'/thumb?v='+i.at+'&id='+encodeURIComponent(i.id);
 async function load(){
@@ -248,7 +250,7 @@ function side(){const t=$('#tree'),tops=[...t.children].map(b=>b.scrollTop),rail
   const out=[],head=x=>out.push(el('div','sec',x)),press=(b,on)=>{b.setAttribute('aria-pressed',on);return b};
   const line2=(n,name,e,count,pic)=>{const b=press(el('button','item'+(pic?' big':'')),n===view),t=el('span','',name);b.dataset.n=n;b.title=name;let f;if(pic){f=el('img');f.src=still(pic);f.alt=''}else f=el('span','em',e);b.append(f,t);if(pic)t.append(el('small','',count));else{const c=el('span','n',count);c.style.flex='none';b.append(c)}b.onclick=()=>go(n);out.push(b)};
   if(films.length)head('Reklamlar');for(const m of films)line2(m.name,m.name,topic(m.name),kindsOf(m.name).map(k=>k[3].length+' '+({film:'film',ses:'ses',resim:'resim'})[k[0]]).join(' · '),m.items.find(i=>/tasarımı/.test(i.name))||m.items[0]);
-  const rest=folders.filter(f=>!job(f.name));if(rest.length)head('Ses örnekleri');for(const f of rest)line2(f.name,f.name,icon(f.name),f.items.length);
+  const rest=folders.filter(f=>!job(f.name));if(rest.length)head('Sesler');for(const f of rest)line2(f.name,f.name,icon(f.name),f.items.length);
   head('İşaretledikleriniz');for(const n of own)line2(n,bare(n),icon(n),items(n).length);
   const d=el('div','box');d.append(...out);t.replaceChildren(d);d.scrollTop=tops[0]||0}
 function stage(){const box=$('#stage'),fs=parts.f?shown:[];

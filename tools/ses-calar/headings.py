@@ -48,8 +48,8 @@ def plain(n):  # the number in front of a file name orders the folder; he reads 
 # recordings go to the advertisement they belong to; a voice sample goes to its own kind
 VOICES = {"Çanta reklamı": (("Babamın Çantası", r"Babamın Çantası"), ("Ses denemeleri", r"deneme|Breeze"),
                             ("İlk metnin cümleleri", r"Mimar|Defter"), ("Ortam sesi", r"ortam"), ("Elenen kayıtlar", r"elendi"))}
-SHELVES = {("Güncel holding reklamı", "Gece üç"): (OURS, "Film okuyuşları"), ("Güncel holding reklamı", None): (OURS, None),
-           ("Önceki reklam denemeleri", None): (OURS, None), ("Diğer ses örnekleri", "Belgesel"): ("Belgesel sesleri", "Seslendirme örneği")}
+SHELVES = {("Güncel holding reklamı", "Gece üç"): ("Güncel holding reklamı", "Film okuyuşları"), 
+           ("Diğer ses örnekleri", "Belgesel"): ("Belgesel sesleri", "Seslendirme örneği")}
 
 
 def shelf(parts):  # the path of a recording -> (heading in the list, sub-heading)
