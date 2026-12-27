@@ -13,7 +13,9 @@ MORE = {"set-1": ("DXB GLOBAL - Gece Üç/05 - Gerçekçi kareler (Opus, Codex)"
 ORDER = [""] + [h for _, h in MORE.values() if h]
 
 # our working file names mean nothing to him: what he reads instead (the file keeps its name)
-TITLES = {"1 - Oyunculu film - 20 saniye": "Oyunculu film, 20 saniye", "2 - Şehir ve logo filmi - 20 saniye": "Şehir ve logo filmi, 20 saniye",
+TITLES = {"a": "Oyuncu, yakından", "b": "Oyuncu, arkadan", "c": "Oyuncu, uzaktan", "boy": "Çocuk", "lead-face": "Oyuncunun yüzü", "lead-sheet": "Oyuncu, üç açıdan",
+          "shoe": "Ayakkabı", "sketch": "Ayakkabı çizimi 1", "sketch2": "Ayakkabı çizimi 2",
+          "1 - Oyunculu film - 20 saniye": "Oyunculu film, 20 saniye", "2 - Şehir ve logo filmi - 20 saniye": "Şehir ve logo filmi, 20 saniye",
           "Tamamlanan Sahneler": "Gerçek görüntülü, son hâli",
           "Opus - Sahneler": "Gerçek görüntülü, önceki hâli",
           "C4 - Astra - Compare 45s": "Robotlu, renkli ve gri yan yana",
