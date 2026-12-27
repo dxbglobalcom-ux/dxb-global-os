@@ -6,7 +6,9 @@
 
 ## Bag trial scope
 
-Paused. The old grey cut does not match the later story. No current voiced cut awaits review. Establish the buyer benefit and its evidence first. Wait for authorization to resume. On resumption use DxB Ses Çalar exclusively for review. Keep the existing actor reference and English Breeze approach unless redirected. Verify the actual review copy audibly, including playback in the intended player when authorized. Only if the CEO likes the new voiced grey and the photo stage is authorized may Codex generate stills. No Nano or invented brand. Motion from the hardest shot remains to be tested before a full film.
+Resumed 27 December. The CEO liked the story of One Drop. Private pitch only. English mix and Turkish performance comparison in DxB Ses Çalar. The current lead is the 43-year-old fictional architect from existing casting portrait C. Playback has a static casting card. The old grey cuts do not match this story. No current grey film has been reviewed. The next film step uses the chosen audio and full design in grey. No new photographic shots until the CEO likes the spoken grey and permits that stage. Codex only, no Nano or invented brand. Keep all review inside the player. No sending or spend.
+
+[One Drop evidence and direction](One%20Drop.md) · [Voice direction](../../../library/expert-library/dxb-advertising/voice.md)
 
 ## 27 December · Advertising method
 
@@ -14,7 +16,7 @@ Paused. The old grey cut does not match the later story. No current voiced cut a
 
 The CEO moved the skill ahead of the film, named strategy, creativity, production and independent review, and requested completion under DxB 3 with Persistent selected. Source thread above, lines 867, 922, 1070–1145, 1209, 1271, 1285, 1415, 1498 and 1528–1560. The lead chose the working name dxb-advertising for a single method shared by internal lines and outside clients. The Media Studio master remains responsible. This links existing B43 production work with the shared library, without replacing the planned specialist packs or registering another startup command.
 
-Astra directed and wrote the integrated method using an Opus 5.6 draft. Fable reviewed strategy. Sol reviewed the combined workflow. The on-demand guide, corrections and evidence are ready for his review. The buyer claim, limits and proof stay in the brief through the edit. The record of the current assignment precedes the choice of technique. No new bag media was created for the skill.
+Astra directed and wrote the integrated method using an Opus 5.6 draft. Fable reviewed strategy. Sol reviewed the combined workflow. The on-demand guide, corrections and evidence are ready for his review. The buyer claim, limits and proof stay in the brief through the edit. The record of the current assignment precedes the choice of technique. The earlier method exercise was separate from the resumed trial.
 
 ## Earlier concept · on hold
 

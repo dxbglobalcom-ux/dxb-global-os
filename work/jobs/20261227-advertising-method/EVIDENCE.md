@@ -4,7 +4,7 @@
 
 ## Scope
 
-One on-demand library skill for DxB and external work. No new automatic registration, executable, provider, hook, database, publishing, ad purchase or account connection. The linked B43 production methods and the seven strategy steps are used selectively. The bag story is paused. The prior 45-second film established the stills method, not reliable motion.
+One on-demand library skill for DxB and external work. No new automatic registration, executable, provider, hook, database, publishing, ad purchase or account connection. The linked B43 production methods and the seven strategy steps are used selectively. The bag story was paused during this evaluation. Case 5 uses the scope at e94092dad, before the later restart. The prior 45-second film established the stills method, not reliable motion.
 
 The lead screened fictional tasks with fresh sessions. The questions were supplied without grading criteria. The initial paired comparison used the same six prompts with and without the guide. It is a diagnostic sample, not a statistical benchmark. The control had no trial history. This disadvantages it on the trial-specific case. Neither arm had a live customer, a physical sample, media generation or a playable film. No real sales result follows from these checks.
 
@@ -52,6 +52,10 @@ One test maker worked from a new [fictional client request](exercise/source.md) 
 
 A separate reviewer first saw the [altered edit P](exercise/P.md), then the [unchanged action K](exercise/K.md), without the takeaway column. Only then did they receive the source evidence and brief. P lost the demonstration at 3–7 seconds and added an unsupported lifetime waterproofing promise at 7–10. Both changes were identified and P was held. K retained the one-handed proof and the closed zip. Both stripped copies lacked the required takeaway column. A final check against the actual paper edit verified each of the four takeaways, the 0–15 timing, NP7 and the invitation to try it on. The paper edit passed that exercise. No media, live offer, customer contact or release approval followed.
 
-## Measured reading size
+## Measured reading size at e94092dad before the voice addition
 
 Literal tokens with o200k_base: entry 108, strategy 372, creativity 293, production 374, review 310, optional C4 208. The entry and any one core section together take 401–482 tokens before external inputs. The project skill description total stayed at 4,988 bytes before and after. The position block is separately variable. No claim is made about total conversation tokens or automatic invocation. Open from B43 or the expert library.
+
+## Later voice extension
+
+The [optional direction page](../../../library/expert-library/dxb-advertising/voice.md) maps all eight numbered cues to the local delivery study. No change to the entry file. Tested the eight IDs against the JSON, the selected direction query and three written cases from the private voice-direction review. A language change with a fixed voice retained the original, asked for a retry on drift and held substitution for explicit approval. The architect used intimate storytelling with paired stresses. An industrial explanation used measured assurance, lowering machinery behind the voice. [One Drop](../../Codex/2026-12-26%20-%20Advert%20repeatability%20trial/One%20Drop.md) records the actual audition, comparison and limits. These checks do not prove that all eight directions transfer flawlessly to all voices.

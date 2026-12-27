@@ -22,3 +22,11 @@ GPT-6.2 Sol High independently reviewed the combined method, including creative 
 - C · Browser autoplay and the new voiced cut remain unverified. A future trial needs its own playback check and authorization. No film or customer contact was part of this change.
 
 The lead owns corrections and verification. These reviews did not constitute client acceptance.
+
+## Follow-up · optional voice direction
+
+Separate review of the later voice addition by GPT-6.2 Sol High, in `~/.local/share/dxb/advert20-1226/voice-direction/audits/auditor.md`. This was a review of the instructions. Listening and face selection were separate exercises.
+
+- A · A warning about drift could permit replacing the voice. The original stays intact. A translated take that changes character is held for another try. Changing the voice needs permission.
+- B · The performer comparison now records the two takes, voice version, selected audio and direction. Candidate faces use the same selected sound. Read just the chosen cue and avoid impersonation or copying settings from the studies.
+- C · No additional issue identified. The written checks cannot establish exact voice preservation.
