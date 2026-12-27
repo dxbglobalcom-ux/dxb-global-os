@@ -215,7 +215,7 @@ real product photos — the setting must belong to the product.
 
 ## Waiting on his approval
 
-- B43 — One Drop: his eye on the filmed 20 s advert, first in DxB Ses Çalar under Çanta reklamı, in two voices; which voice he prefers; his yes or no to the additions proposed for the advertising method. Private exercise, nothing published.
+- B43 — One Drop: he watched the film beside the mock-up on 27 Dec, 22:47. [His findings](Codex/2026-12-26%20-%20Advert%20repeatability%20trial/One%20Drop.md#his-viewing). Open with him: the order of the next steps (ad text first, one shot in a stronger paid model with the mock-up as reference, a mock-up from zero against the clock) and any spending.
 - B43 "Gece üç" — He liked still set C. Open: stills shown once before filming, or only the finished film. No shoot authorized.
 - DxB brand film 2, "Gece üç" (B43): his word on the 42 s mock-up, yes or what is wrong; not pressed, he closed for the night. 25 Dec about 20:30 he refused the first mock-up's words (flat, primary-school Turkish), the brand spelled out letter by letter, the conveyor belt inside a holding and the oversized, flat-looking roof sign; he liked the voice and the music ("Ses tamam iyi"). He does not want to point out such details himself: a mock-up reaches him only after a critic on our side has been through it. Film 1 "İlk Adım" stays on the Desktop.
 - Sales factory (24 Dec). The CEO has his list to review. The pause in 0000j stands.

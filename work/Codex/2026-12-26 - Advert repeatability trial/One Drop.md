@@ -78,3 +78,13 @@ All paths below start in the private one-drop-1227 folder above.
 - **Review.** GPT-6.2 Sol looked twice, frames first and brief second. First cut refused: wet sleeve and dry plan never clearly together, zip travel skipped, pull shaped differently in two close-ups. Second cut refused on one shot, water like gel on the zip. Remade: the ink drop, the zip, the plan, the ending, the rain close-up. `review/report.md`, `review/report2.md`.
 - **Checks.** Both files: 480 frames, 20.000 s, 1920×1080, decoded to the end, −16.4 and −16.0 LUFS. The new-voice file played in a hidden browser from the player, muted.
 - **Limits.** The last cut, after the second review, was seen only by the lead, in frames. No one has watched it at normal speed or heard it against the new picture. Sound events were matched by frame number and level. The reviewer still found the walk a little gliding and the late puddle splash sculpted. The CEO's own viewing is pending.
+
+## His viewing
+
+27 December, 22:47, session a31fe488, film and simple mock-up side by side.
+
+- The walk glides and the feet are out of frame. In the mock-up the feet show and the camera closes in on the bag from about 7.5 s. The film keeps him walking to 8.9 s. The zip loop at 17 s has another angle, the view behind the bag at 19 s differs. At 9 s he wipes himself before opening the bag in the mock-up only.
+- Cause: the video model never saw the mock-up. It got two stills and words. The stills were drawn from mock-up frames and the 7.5 s camera move was not passed on.
+- Real at normal size, artificial when enlarged. He expects a stronger, fairly priced paid model to follow the mock-up better. No spending approved.
+- The advert's words are not good enough, flat description. He wants a real advertising copywriter's craft in the agency, in Turkish and English, and someone who judges the words.
+- The mock-up's walk and zoom are very good. He asks whether it was made from zero and how fast. The 3.5 minutes were a new render of a finished scene. A mock-up from zero has not been timed.
