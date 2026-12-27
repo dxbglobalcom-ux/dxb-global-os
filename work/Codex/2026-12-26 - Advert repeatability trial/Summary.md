@@ -6,7 +6,9 @@
 
 ## Bag trial scope
 
-Resumed 27 December. The CEO liked the story of One Drop. Private pitch only. English mix and Turkish performance comparison in DxB Ses Çalar. The current lead is the 43-year-old fictional architect from existing casting portrait C. Playback has a static casting card. The old grey cuts do not match this story. No current grey film has been reviewed. The next film step uses the chosen audio and full design in grey. No new photographic shots until the CEO likes the spoken grey and permits that stage. Codex only, no Nano or invented brand. Keep all review inside the player. No sending or spend.
+The CEO liked the One Drop story. The client and product are fictional. The existing English and Turkish recordings and portrait C remain in DxB Ses Çalar. On 27 December he requested another Turkish audition alongside a detailed voiced grey cut. The [additional performance](One%20Drop.md#additional-turkish-audition) uses the delivery of the first commercial as guidance for a distinct synthetic voice. The professional artist has not recorded this copy. The old grey films belong to a different story. Review stays in the bag project in DxB Ses Çalar. No invented name, external messages, spend or publication.
+
+The CEO later authorized Opus to direct the still photographs, following his instruction to leave the real shoot out. Source 01a2b52b-e92b-75d0-a094-7c75ea7a49dc, lines 1130, 1658, 1723 and 1747. The process uses the signed-in Codex image generator and the detailed grey staging. The first two continuity photographs of the architect and bag were inspected. No motion generation or live filming.
 
 [One Drop evidence and direction](One%20Drop.md) · [Voice direction](../../../library/expert-library/dxb-advertising/voice.md)
 
@@ -17,6 +19,14 @@ Resumed 27 December. The CEO liked the story of One Drop. Private pitch only. En
 The CEO moved the skill ahead of the film, named strategy, creativity, production and independent review, and requested completion under DxB 3 with Persistent selected. Source thread above, lines 867, 922, 1070–1145, 1209, 1271, 1285, 1415, 1498 and 1528–1560. The lead chose the working name dxb-advertising for a single method shared by internal lines and outside clients. The Media Studio master remains responsible. This links existing B43 production work with the shared library, without replacing the planned specialist packs or registering another startup command.
 
 Astra directed and wrote the integrated method using an Opus 5.6 draft. Fable reviewed strategy. Sol reviewed the combined workflow. The on-demand guide, corrections and evidence are ready for his review. The buyer claim, limits and proof stay in the brief through the edit. The record of the current assignment precedes the choice of technique. The earlier method exercise was separate from the resumed trial.
+
+## 27 December · Creative development
+
+The CEO requested a comparison with the earlier DxB film, then commissioned a permanent addition to the current on-demand method, tested across dissimilar briefs. The whole treatment is the unit of judgment. The examples he gave about the offices and camera were specific to that production. The commissioning decision is recorded under `advertising-creative-direction-for-the-whole-piece-2026-12-27`.
+
+The earlier guidance preserved an existing design. It left the work of getting from a flat first draft to that design underspecified. The comparison covered the original exchanges, the C2, C3 and C4 mock-ups, Clay, Match and the A, B and C stills. The key differences in visual depth, work shown in the space and clarity of the reveal were visible before surface finish. See the [earlier evidence](../2026-12-25%20-%20Gece%20uc%20timing%20review/Summary.md) and [stills comparison](../../jobs/20261226-gece-uc-stills/REPORT.md). Source 01a2b010-388d-7d02-896b-0abe79b2ca5e, lines 118 and 947, and bb9ecb6e, lines 1393, 1620 and 1674.
+
+[Creative craft](../../../library/expert-library/dxb-advertising/craft.md) · [Test prompts](Creative%20checks.json) · [Test results](../../jobs/20261227-advertising-method/EVIDENCE.md) · [Independent review](../../jobs/20261227-advertising-method/SOL.md)
 
 ## Earlier concept · on hold
 

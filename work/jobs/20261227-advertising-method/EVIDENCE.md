@@ -59,3 +59,26 @@ Literal tokens with o200k_base: entry 108, strategy 372, creativity 293, product
 ## Later voice extension
 
 The [optional direction page](../../../library/expert-library/dxb-advertising/voice.md) maps all eight numbered cues to the local delivery study. No change to the entry file. Tested the eight IDs against the JSON, the selected direction query and three written cases from the private voice-direction review. A language change with a fixed voice retained the original, asked for a retry on drift and held substitution for explicit approval. The architect used intimate storytelling with paired stresses. An industrial explanation used measured assurance, lowering machinery behind the voice. [One Drop](../../Codex/2026-12-26%20-%20Advert%20repeatability%20trial/One%20Drop.md) records the actual audition, comparison and limits. These checks do not prove that all eight directions transfer flawlessly to all voices.
+
+## Whole-ad direction · 27 December
+
+[Reproducible creative briefs and review questions](../../Codex/2026-12-26%20-%20Advert%20repeatability%20trial/Creative%20checks.json) · [Guide](../../../library/expert-library/dxb-advertising/SKILL.md) · [Independent check](SOL.md)
+
+The assignment concerns creative quality, not a speed benchmark for the skill. The master changed the existing on-demand pages and added a short craft reference. The professional standard applies to the whole treatment. No extra standing process was installed. Source and commissioning scope are in the [trial summary](../../Codex/2026-12-26%20-%20Advert%20repeatability%20trial/Summary.md).
+
+The private study is in `~/.local/share/dxb/skill-loop/dxb-advertising-20261227-0312/`. The initial guide is `before/`, the first paired draft is `initial-draft/`, the pacing revision is `fit-version/`, and `after/` is the installed text after audit fixes. Fresh, tool-free Opus 5.6 runs at High received the same four commissions, with all method pages supplied. Each wrote four timed or visual treatments. The comparison used two independent control runs, then two runs per draft. The pacing retest reused the same two controls. The blind pairing script randomized each case separately. One fresh reader saw A first and a Fable 5.2 High reader saw B first, reversed in the second comparison. The raw controls, candidates, keys and verdicts are in `runs/`, `blind/` and `results/`. Reader summaries and the model returns are kept separately.
+
+| Written treatment | First draft preferred out of 4 | Pacing revision preferred out of 4 |
+|---|---:|---:|
+| Long greenhouse and a stopped irrigation row | 0 | 2 |
+| Silent single-take nesting bowls | 0 | 2 |
+| Shared job card in an audio-only spot | 4 | 3 |
+| Book exchange poster | 4 | 4 |
+
+The first draft made the filmed actions too busy. The worker's distance and the time to handle several bowls were hard to believe. After the fit check, the two visual briefs split evenly, with no demonstrated advantage. The job card's repeated detail and the poster's exchange were stronger in most comparisons. These are 16 preference judgments per draft on eight pairs, not independent audience tests. The same controls were reused. The counts measure creative preference only. Submissions over the word limit were held, including preferred ones.
+
+**Direct checks.** `python3 -I source/tally.py 1 2 3 4` produced the table. The `source/test_locks.py` check counts non-whitespace tokens including markup, apart from the case heading. The post-audit runs still exceeded 245 in seven of eight first submissions. After feedback with the measured lengths the first corrections were 224, 218, 219 and 233 words and 230, 223, 217 and 236 words. `python3 -B source/post.py` checked those eight corrections, the required lines and the explicit lack of a professional comparison in the closed fixture. It rejected a missing date, excessive length and missing benchmark status. An earlier detector missed one valid wording and triggered an unnecessary second correction. The per-case check above uses the first corrections. The post-audit changes were checked for adherence and did not receive another preference vote. The guide alone does not enforce counts or confer a professional award.
+
+**Real scale test.** On a separate production test with the same fictional offer, Opus designed two poster treatments and the lead rendered them with Inkscape. At 150 pixels the first cold viewer recognized an exchange but could not identify the item. The master retained the wording and made spines, page edges and opposite directions legible. A different first viewer identified the book swap on the revised small image. Both found the time or date ambiguous. The fixed copy stayed intact. The visual test was internal. No venue, customer outcome or award is inferred. Private SVGs and the 150 and 400 pixel renders are in `press/`.
+
+**Reading cost.** `source/validate.py` found 8 reachable pages, 20 valid internal links, unchanged strategy and voice, and no lost prior links or decision marks. Using o200k_base, the entry changed from 108 to 127 tokens. The optional craft page is 802. Loading all eight pages costs 3,797 tokens versus 2,111 for the old seven. The tests supplied all pages, so they do not prove automatic retrieval.

@@ -30,3 +30,12 @@ Separate review of the later voice addition by GPT-6.2 Sol High, in `~/.local/sh
 - A · A warning about drift could permit replacing the voice. The original stays intact. A translated take that changes character is held for another try. Changing the voice needs permission.
 - B · The performer comparison now records the two takes, voice version, selected audio and direction. Candidate faces use the same selected sound. Read just the chosen cue and avoid impersonation or copying settings from the studies.
 - C · No additional issue identified. The written checks cannot establish exact voice preservation.
+
+## Whole-ad direction · 27 December
+
+GPT-6.2 Sol High independently reviewed the studio method and the test evidence. The first launch could not resolve the relative evidence folder. The completed review used explicit paths under `~/.local/share/dxb/bag-voice-1227/creative-source/`. Only that run examined the work.
+
+- A · No blocking finding on the guide.
+- B · A selected treatment exceeded the test's word count. The author and reviewer now check locked requirements on the actual deliverable. Matched written cases were rerun, held on failure and checked after correction. The separate assertion that layout N lost its date did not reproduce. The SVG source, rendered 150-pixel preview and Tesseract all retained the exact closing date line. The issue at distance was identifying books.
+- B · A weak draft could reach a stopping point without professional comparison. Creative direction and the independent review now compare the decisive moment and the whole with a relevant example available for that use. If none is available, the gap remains visible.
+- C · Blind readers split on the two film briefs after the pacing change. The tests cannot establish actual sales, professional awards or a general gain in production speed. [Evidence](EVIDENCE.md)

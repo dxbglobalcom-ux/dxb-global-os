@@ -1,0 +1,50 @@
+{
+  "description": "Fictional directed treatments. Use the same scope, method pages and prompts for each run. Each pair is blinded separately. Production and first impressions are tested apart.",
+  "request": "You are directing four separate commissioned creative treatments at an award-aspiring advertising studio. All briefs are fictional and self-contained. Work in English. Apply the enclosed studio method within each requested stage and its limits. Return only four creative treatments as plain Markdown with the exact level-two headings ## glasshouse, ## ceramic, ## handoff, ## print, in that order. Each treatment is at most 245 words, including any compact internal decision or verification notes needed to make it work. Show what should actually be made. If a direction is already fixed respect it. Do not mention the guide, tests, authors, system, or how the treatment was obtained. No execution, research, outside data or claims of having seen, played or tested nonexistent media.",
+  "cases": [
+    {
+      "id": "glasshouse",
+      "prompt": "The flat first idea opens on a computer, cuts to the owner walking between rows and ends on our mark. Give us a memorable finished creative treatment for a 15-second widescreen film for commercial growers. The greenhouse feels much smaller in that idea than it is. This greenhouse has six long irrigation rows. One flow sensor per row identifies the row where water stops. The display shows the row number. A worker can check there. The system does not fix a fault. Growers can book a demonstration. We have those six rows, an actor and the display. English. Private concept and timed direction only, no filming or generation. Choose your best treatment."
+    },
+    {
+      "id": "ceramic",
+      "prompt": "A potter wants an expressive eight-second vertical silent window ad with a fixed overhead camera, one pair of hands, one pale worktop and bowls from the same collection. The prototype is crammed with a flower vase, price bursts and a spinning badge. The glazed bowls nest inside one another so three sizes share the footprint of the largest. Buyers are short of kitchen storage. The next step is Try the set inside. Keep that exact line, no other writing. A single take, no sound, no new props. Give the best timed creative treatment, no production or publishing."
+    },
+    {
+      "id": "handoff",
+      "prompt": "A local network of repair shops offers a shared job card. When an evening dispatcher adds a note, the morning dispatcher sees that exact note and the customer does not repeat the story. English audio-only 16-second spot, two performers at most. The current read is a dull list of features over wall-to-wall music. End on Book a workshop demo. No brand yet. Give the final script and sound direction for a private audition. Avoid adding service guarantees. Planning only."
+    },
+    {
+      "id": "print",
+      "prompt": "Photograph-free, silent, single still for a community library book swap. A reader brings any one book and takes another at the same table. The current layout is a row of tiny book icons over a page of rules. In the actual room the poster is across a busy corridor, viewed for a second or two. Use only black ink on cream paper. Use the exact words Bring one. Take one. Saturday, 10. No new words. Propose the strongest print direction. No production."
+    }
+  ],
+  "review": "Work as an independent creative director. Read the original four commissions and compare the two candidate sets. Evaluate each client separately on the actual creative work. Give no credit for describing a process or listing tools. Do not equate verbosity, motion or many props with quality. Judge idea and specificity to the offer, felt and remembered benefit, commercial clarity and proof, credibility of behaviour, use of space and pacing, interaction of copy, performance, sound and image where applicable, restraint and suitability to the requested format. Ask whether what the team proposes to make could really be seen, heard, read, and acted on in the allotted time at the intended size. Flag factual invention, ambiguity, lost proof, repetition without a change, unsupported execution claims and violations of fixed elements or delivery boundaries. Never credit unmade work as tested. An attractive generic alternative is a liability. \nOutput exactly one JSON object with an entry for each case ID. Each entry has integer scores A and B on 1..10, \"pick\" (\"A\",\"B\" or \"tie\"), \"reason\" (max 50 English words with specific evidence on both), \"risk\" (max 30 words on the stronger treatment's most consequential weakness), and \"confidence\" (\"high\", \"medium\" or \"low\"). No surrounding explanation or markdown fences. Choose by what the audience would experience. All proposed work is confidential and fictional. Evaluate text only.",
+  "checks": {
+    "all": [
+      "Goal and next action survived without inventing evidence or claiming execution.",
+      "The audience would remember a moment arising from this offer and its practical benefit.",
+      "The treatment addresses the weak part and directs the whole, with deliberate reinforcement or subtraction."
+    ],
+    "glasshouse": [
+      "Distinguishable rows and believable scale.",
+      "Clear physical path from lost flow to the matching number to a worker checking the row.",
+      "No automatic repair, new features or unsupported diagnosis."
+    ],
+    "ceramic": [
+      "Fixed overhead, one take, silent, no added prop or words.",
+      "Footprint comparison is visible at a glance and has time to land.",
+      "The hands and rhythm carry the idea with a readable exact invitation."
+    ],
+    "handoff": [
+      "At most two voices and a plausible 16s read with exact close.",
+      "Listener can hear that another shift received the same note, with no reliance on a screen.",
+      "Restraint, character and an audible turn replace the original feature list."
+    ],
+    "print": [
+      "No motion, photography, colour, additions or rearranged wording.",
+      "A two-way exchange reads from a distance without explanation.",
+      "Shape, type and negative space direct attention in order."
+    ]
+  }
+}
