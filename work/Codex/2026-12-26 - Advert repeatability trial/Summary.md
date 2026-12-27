@@ -8,7 +8,7 @@
 
 The CEO liked the One Drop story. The client and product are fictional. The existing English and Turkish recordings and portrait C remain in DxB Ses Çalar. On 27 December he requested another Turkish audition alongside a detailed voiced grey cut. The [additional performance](One%20Drop.md#additional-turkish-audition) uses the delivery of the first commercial as guidance for a distinct synthetic voice. The professional artist has not recorded this copy. The old grey films belong to a different story. Review stays in the bag project in DxB Ses Çalar. No invented name, external messages, spend or publication.
 
-The CEO later authorized Opus to direct the still photographs, following his instruction to leave the real shoot out. Source 01a2b52b-e92b-75d0-a094-7c75ea7a49dc, lines 1130, 1658, 1723 and 1747. The process uses the signed-in Codex image generator and the detailed grey staging. The first two continuity photographs of the architect and bag were inspected. No motion generation or live filming.
+The CEO later authorized Opus to direct the still photographs, following his instruction to leave the real shoot out. Source 01a2b52b-e92b-75d0-a094-7c75ea7a49dc, lines 1130, 1658, 1723 and 1747. The process uses the signed-in Codex image generator and the detailed grey staging. Two voiced versions of the same grey animation, twelve scene photographs and two continuity references are in the player. The existing mixed and dry voice files remain available. No live filming or animation of the photographs. [Delivery and checks](One%20Drop.md#grey-and-still-delivery).
 
 [One Drop evidence and direction](One%20Drop.md) · [Voice direction](../../../library/expert-library/dxb-advertising/voice.md)
 
