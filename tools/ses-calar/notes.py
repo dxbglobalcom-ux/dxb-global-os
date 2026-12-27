@@ -7,7 +7,12 @@
 """
 import json, os, subprocess, sys, time, urllib.request
 D = os.path.expanduser("~/.local/share/dxb/ses-calar"); DESK = os.path.expanduser("~/Desktop")
-where = lambda i: f"{DESK}/{i[5:]}" if i.startswith("film/") else f"{DESK}/DxB - Ses Kütüphanesi/{i}"
+def where(i):
+    if i.startswith("film/@"):
+        i = i.removeprefix("film/@")
+    elif i.startswith("film/"):
+        return f"{DESK}/{i.removeprefix('film/')}"
+    return f"{DESK}/DxB - Ses Kütüphanesi/{i}"
 def load(n, d):
     try:
         with open(f"{D}/{n}.json", encoding="utf-8") as f: return json.load(f)

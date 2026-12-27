@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """DxB Ses Çalar: shows the voice library folders and the films side by side. Local only. Hearts are kept in HEARTS (ids).
-A voice's id is its path under ROOT; a film's id is film/<Desktop folder>/<file>. Films are read where they lie."""
+A voice's id is its path under ROOT. Visuals use film/@<project>/<file> under ROOT
+or the original film/<Desktop folder>/<file> for existing films."""
 import array, hashlib, json, os, queue, re, subprocess, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -19,6 +20,7 @@ MAKERS = ("Astra", "Opus")  # a film named after a maker is that maker's, whiche
 SEEN = {".mp4": "video/mp4", ".webm": "video/webm", ".mov": "video/quicktime", ".jpg": "image/jpeg", ".png": "image/png"}
 COPIES = ("Arşiv - Aynı kayıtların kopyaları", "Diğer kopyalar")
 PORT = int(os.environ.get("SES_PORT") or 8199)
+HEARTBEAT = 5
 lock, listeners = threading.Lock(), []
 os.makedirs(f"{DATA}/thumbs", exist_ok=True)
 
@@ -52,7 +54,62 @@ def walk(d):  # folders first, then files: the order he sees in the file window
         if os.path.isfile(p) and os.path.splitext(n)[1].lower() in TYPES: yield p
 
 
+def visible(name):
+    return bool(name.strip()) and not name.startswith(".") and not re.search(r"[/\\\x00-\x1f\x7f]", name)
+
+
+def project_path(folder, name):
+    if not visible(folder) or folder in COPIES or not visible(name) or os.path.splitext(name)[1].lower() not in SEEN:
+        return None
+    directory = os.path.join(ROOT, folder)
+    path = os.path.join(directory, name)
+    if not os.path.isdir(directory) or os.path.islink(directory) or os.path.islink(path):
+        return None
+    return path  # A trashed file may be absent until it is restored.
+
+
+def project_folders():
+    try:
+        with os.scandir(ROOT) as entries:
+            return sorted((e.name for e in entries if visible(e.name) and e.name not in COPIES
+                           and e.is_dir(follow_symlinks=False)), key=natural)
+    except OSError:
+        return []
+
+
+def revision(info):
+    return f"{info.st_size}:{info.st_mtime_ns}"
+
+
+def project_stamp():
+    stamp = {}
+    for folder in project_folders():
+        try:
+            with os.scandir(os.path.join(ROOT, folder)) as entries:
+                for entry in entries:
+                    ext = os.path.splitext(entry.name)[1].lower()
+                    if not visible(entry.name) or (ext not in SEEN and ext not in TYPES):
+                        continue
+                    try:
+                        if entry.is_file(follow_symlinks=False):
+                            stamp[entry.path] = revision(entry.stat(follow_symlinks=False))
+                    except FileNotFoundError:
+                        continue
+        except OSError:
+            continue
+    return stamp
+
+
 def films():
+    for folder in project_folders():
+        title = re.sub(r"^\d+\s*-\s*", "", folder).strip() or folder
+        try: names = os.listdir(os.path.join(ROOT, folder))
+        except OSError: continue
+        for n in sorted(names, key=natural):
+            p = project_path(folder, n)
+            if p and os.path.isfile(p):
+                author = next((m for m in MAKERS if re.search(rf"\b{m}\b", n)), title)
+                yield f"film/@{folder}/{n}", p, title, author
     for d, (maker, job) in FILMS.items():
         try: names = [n for n in os.listdir(f"{DESK}/{d}") if not n.startswith(".") and os.path.splitext(n)[1].lower() in SEEN]
         except OSError: continue
@@ -64,6 +121,8 @@ def films():
 def place(rel):  # id -> the file itself, or None for anything that is not one of ours
     parts = rel.split("/")
     if parts[0] == "film":
+        if len(parts) == 3 and parts[1].startswith("@"):
+            return project_path(parts[1][1:], parts[2])
         ok = len(parts) == 3 and parts[1] in FILMS and parts[2] not in ("", ".", "..") and os.path.splitext(parts[2])[1].lower() in SEEN
         return f"{DESK}/{parts[1]}/{parts[2]}" if ok else None
     p = os.path.normpath(f"{ROOT}/{rel}")
@@ -71,7 +130,7 @@ def place(rel):  # id -> the file itself, or None for anything that is not one o
 
 
 def thumb(p):  # one still of a film, made once and kept
-    out = f"{DATA}/thumbs/{hashlib.sha1(f'{p}|{os.stat(p).st_mtime_ns}'.encode()).hexdigest()[:20]}.jpg"
+    out = f"{DATA}/thumbs/{hashlib.sha1(f'{p}|{revision(os.stat(p))}'.encode()).hexdigest()[:20]}.jpg"
     if not os.path.isfile(out):
         t = [] if os.path.splitext(p)[1].lower() in (".jpg", ".png") else ["-ss", str(length(p) * .4)]
         tmp = f"{out}.{threading.get_ident()}.jpg"
@@ -97,23 +156,33 @@ def length(p):
 def library():
     with lock:
         known, voices, seen = load(LENGTHS, {}), list(walk(ROOT)), list(films())
-        files = voices + [p for _, p, _, _ in seen]
-        key = {p: f"{os.path.relpath(p, ROOT)}|{int(os.stat(p).st_mtime)}" for p in files}
+        files = {}
+        for p in voices + [p for _, p, _, _ in seen]:
+            try: files[p] = os.stat(p)
+            except OSError: continue
+        key = {p: f"{os.path.relpath(p, ROOT)}|{revision(info)}" for p, info in files.items()}
         new = [p for p in files if key[p] not in known]
         if new:
             with ThreadPoolExecutor(8) as ex: known.update(zip((key[p] for p in new), ex.map(length, new)))
         if new or len(known) != len(files): save(LENGTHS, {key[p]: known[key[p]] for p in files})
         out = {}
         for p in voices:
+            if p not in files: continue
             rel = os.path.relpath(p, ROOT); parts = rel.split("/")
             out.setdefault(parts[0] if len(parts) > 1 else "Kütüphane", []).append(
-                {"id": rel, "name": os.path.splitext(parts[-1])[0], "sub": " › ".join(parts[1:-1]), "sec": known[key[p]]})
-        by = {m: [] for m in MAKERS}
+                {"id": rel, "name": os.path.splitext(parts[-1])[0], "sub": " › ".join(parts[1:-1]),
+                 "sec": known[key[p]], "rev": revision(files[p])})
+        projects, by = {}, {m: [] for m in MAKERS}
         for i, p, who, job in seen:
-            n, ext = os.path.splitext(os.path.basename(p)); at = os.stat(p).st_mtime
-            by[who].append({"id": i, "name": n, "sub": job, "sec": known[key[p]], "film": "resim" if ext.lower() in (".jpg", ".png") else "film", "at": int(at)})
+            if p not in files: continue
+            n, ext = os.path.splitext(os.path.basename(p))
+            group = projects.setdefault(i.split("/")[1], {"name": who, "items": []})["items"] if i.startswith("film/@") else by[who]
+            group.append({"id": i, "name": n, "sub": job, "sec": known[key[p]],
+                          "film": "resim" if ext.lower() in (".jpg", ".png") else "film",
+                          "at": files[p].st_mtime_ns // 1_000_000_000, "rev": revision(files[p])})
         for v in by.values(): v.sort(key=lambda x: (x["sub"] != "Gece üç", x["film"] == "resim", x["at"]))
-        return {"films": [{"name": k, "items": v} for k, v in by.items() if v], "folders": [{"name": k, "items": v} for k, v in out.items()], "hearts": load(HEARTS, []), "said": load(SAID, {}), "notes": load(NOTES, [])}
+        groups = list(projects.values()) + [{"name": k, "items": v} for k, v in by.items() if v]
+        return {"films": groups, "folders": [{"name": k, "items": v} for k, v in out.items()], "hearts": load(HEARTS, []), "said": load(SAID, {}), "notes": load(NOTES, [])}
 
 
 def tell(msg, newest=False):
@@ -188,7 +257,8 @@ class H(BaseHTTPRequestHandler):
 
     def rename(self, rel, name):  # the file itself takes his name; heart, verdict and notes go with it
         p, name = place(rel), " ".join(name.replace("/", "-").split()).lstrip(".")[:120].strip()
-        if not p or not os.path.isfile(p) or not name: return self.reply({}, code=400)
+        if not p or not os.path.isfile(p) or not name or (rel.startswith("film/@") and not visible(name)):
+            return self.reply({}, code=400)
         ext = os.path.splitext(p)[1]; q = f"{os.path.dirname(p)}/{name}{ext}"
         with lock:
             if q != p and os.path.exists(q): return self.reply({"error": "taken"}, code=409)
@@ -219,11 +289,20 @@ class H(BaseHTTPRequestHandler):
         self.send_response(200); self.send_header("Content-Type", "text/event-stream"); self.send_header("Cache-Control", "no-store")
         self.send_header("Connection", "close"); self.end_headers(); self.close_connection = True
         q = queue.Queue()
+        announced = previous = project_stamp()
+        q.put({"library": 1})
         with lock: listeners.append(q)
         try:
             while True:
-                try: m = "data: " + json.dumps(q.get(timeout=5), ensure_ascii=False)
-                except queue.Empty: m = ": still here"
+                try: m = "data: " + json.dumps(q.get(timeout=HEARTBEAT), ensure_ascii=False)
+                except queue.Empty:
+                    current = project_stamp()
+                    if current == previous and current != announced:
+                        announced = current
+                        m = 'data: {"library": 1}'
+                    else:
+                        m = ": still here"
+                    previous = current
                 self.wfile.write((m + "\n\n").encode()); self.wfile.flush()
         finally:
             with lock: listeners.remove(q)
