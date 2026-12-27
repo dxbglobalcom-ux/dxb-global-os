@@ -198,9 +198,9 @@ body.sizing,body.sizing *{user-select:none!important}
 <section id="top" class="glass">
  <img id="logo" src="/icon.png" alt="">
  <div class="keys">
-  <button class="orb" id="prev" title="Üstteki ses (↑)" aria-label="Üstteki ses"><svg viewBox="0 0 24 24"><path d="M5 4h3v16H5zM20 4v16L9 12z"/></svg></button>
+  <button class="orb" id="prev" title="Önceki (←)" aria-label="Önceki"><svg viewBox="0 0 24 24"><path d="M5 4h3v16H5zM20 4v16L9 12z"/></svg></button>
   <button class="orb" id="play" title="Çal / durdur (boşluk)" aria-label="Çal ya da durdur"><svg viewBox="0 0 24 24"><path/></svg></button>
-  <button class="orb" id="next" title="Alttaki ses (↓)" aria-label="Alttaki ses"><svg viewBox="0 0 24 24"><path d="M16 4h3v16h-3zM4 4l11 8L4 20z"/></svg></button>
+  <button class="orb" id="next" title="Sonraki (→)" aria-label="Sonraki"><svg viewBox="0 0 24 24"><path d="M16 4h3v16h-3zM4 4l11 8L4 20z"/></svg></button>
  </div>
  <div id="mid"><div id="now">Bir filme ya da sese tıklayın</div><div id="from"></div><canvas id="wave"></canvas></div>
  <div class="duo"><button id="back" disabled title="Son iki kayıt arasında geçer (Tab)">⇄ Öncekine dön</button><div><button class="chip" id="sync" title="Açık filmler aynı anda oynar, yalnız birinin sesi gelir. Ötekine tıklayınca ses ona geçer.">🎬 Birlikte oynat</button><button class="chip" id="zero" title="Baştan başlatır">⏮ Baştan</button></div></div>
@@ -391,6 +391,10 @@ async function play(id,col){const i=byId[id];if(!i)return;if(i.film)return watch
   try{await listen();await au.play()}catch(e){if(e.name!=='AbortError')$('#say').textContent='Bu ses çalınamadı: '+i.name}}
 function toggle(){if(!cur){const f=parts.f&&items(FILM)[0];if(f)return watch(f.id);const n=open[0],g=n&&items(n)[0];return g&&play(g.id,n)}if(pl!==au)return pl.paused?watch(cur):vids().forEach(v=>v.pause());if(au.paused){line.postMessage('stop');listen();au.play()}else au.pause()}
 function step(d){const l=items(curCol||open[0]),k=l.findIndex(i=>i.id===cur),t=l[k<0?0:k+d];if(t)play(t.id,curCol||open[0]);return!!t}
+// a picture open alone: left and right turn the pictures of its advertisement in the same window, so its size and full screen stay
+function turn(d){const i=shown?.length===1&&byId[shown[0]];if(!i||i.film!=='resim'||tab[view]!=='resim'&&!document.fullscreenElement)return step(d);const l=job(i.folder)?.items.filter(x=>x.film==='resim')||[],k=l.findIndex(x=>x.id===i.id),t=l[k+d],c=wins[i.id];if(k<0||!t||!c)return;
+  delete wins[i.id];wins[t.id]=c;c.dataset.id=t.id;if(weight[i.id])weight[t.id]=weight[i.id];const g=c.querySelector('.pic img');g.src=url(t.id);g.alt=t.name;c.querySelector('.pic').style.backgroundImage=`url("${still(t)}")`;
+  shown=[t.id];draw();document.querySelector('.card.on')?.scrollIntoView({block:'nearest'});const n=l[k+2*d];if(n)new Image().src=url(n.id)}
 function swap(){if(last)play(last.id,last.col)}
 function rename(i,g){const x=el('input','ren'),s=$('#say');x.value=i.name;x.maxLength=120;x.setAttribute('aria-label','Yeni isim');let over=false;const back=()=>{if(over)return;over=true;x.replaceWith(g)};
   const keep=async()=>{if(over)return;const v=x.value.trim();if(!v||v===i.name)return back();over=true;const r=await fetch('/rename',{method:'POST',body:JSON.stringify({id:i.id,name:v})}).catch(()=>0);s.className='';
@@ -419,9 +423,9 @@ const wake=()=>{mark();if(!raf)raf=requestAnimationFrame(live)};
 au.onplay=au.onpause=au.onseeked=au.onloadedmetadata=wake;au.onended=()=>{if(!($('#auto').checked&&step(1)))wake()};
 const seek=e=>{if(pl.duration)jump(cur,Math.min(.999,Math.max(0,(e.clientX-cv.getBoundingClientRect().left)/cv.clientWidth))*pl.duration)};
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);seek(e)};cv.onpointermove=e=>e.buttons&&seek(e);
-$('#play').onclick=toggle;$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);$('#back').onclick=swap;
+$('#play').onclick=toggle;$('#prev').onclick=()=>turn(-1);$('#next').onclick=()=>turn(1);$('#back').onclick=swap;
 $('#vol').oninput=e=>{for(const a of[au,...vids()])a.volume=+e.target.value;store.set('vol',au.volume)};$('#auto').onchange=e=>store.set('auto',e.target.checked);
-onkeydown=e=>{if(e.key==='Escape'&&on)return $('#shut').click();if(e.target.closest?.('#note')||e.ctrlKey||e.altKey||e.metaKey||e.target.type==='range')return;const f={' ':toggle,ArrowDown:()=>step(1),ArrowUp:()=>step(-1),Tab:last&&!e.shiftKey?swap:null}[e.key];if(f){e.preventDefault();f()}};
+onkeydown=e=>{if(e.defaultPrevented)return;if(e.key==='Escape'&&on)return $('#shut').click();if(e.target.closest?.('#note')||e.ctrlKey||e.altKey||e.metaKey||e.target.type==='range')return;const f={' ':toggle,ArrowDown:()=>step(1),ArrowUp:()=>step(-1),ArrowRight:()=>turn(1),ArrowLeft:()=>turn(-1),Tab:last&&!e.shiftKey?swap:null}[e.key];if(f){e.preventDefault();f()}};
 onkeyup=e=>{if(e.key===' '&&e.target.tagName==='BUTTON'&&!e.target.closest('#note'))e.preventDefault()};onresize=()=>{paint();tile()};
 line.onmessage=()=>{au.pause();vids().forEach(v=>v.pause())};
 const show=id=>{const i=byId[id];if(!i)return;if(i.film)return watch(id);go(i.folder,'ses');play(id,i.folder)};
