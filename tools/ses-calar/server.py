@@ -11,14 +11,14 @@ DESK = os.environ.get("SES_DESK") or os.path.expanduser("~/Desktop")  # SES_*: a
 ROOT = f"{DESK}/DxB - Ses Kütüphanesi"
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)  # the service runs isolated (-I)
-from headings import FILMS, plain, shelf  # noqa: E402
+from headings import FILMS, MORE, ORDER, OURS, plain, shelf  # noqa: E402
 DATA = os.environ.get("SES_DATA") or os.path.expanduser("~/.local/share/dxb/ses-calar")
 HEARTS, LENGTHS = f"{DATA}/hearts.json", f"{DATA}/lengths.json"
 SAID = f"{DATA}/said.json"  # what he said about a voice while talking: {id: {v: good|ok|no, q: [{t, w}]}}
 TYPES = {".wav": "audio/wav", ".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".ogg": "audio/ogg", ".flac": "audio/flac"}
 NOTES = f"{DATA}/notes.json"  # his notes and questions on a voice, and our answers; sessions use notes.py
 MAKERS = ("Astra", "Opus")  # a film named after a maker is that maker's, whichever folder it lies in
-SEEN = {".mp4": "video/mp4", ".webm": "video/webm", ".mov": "video/quicktime", ".jpg": "image/jpeg", ".png": "image/png"}
+SEEN = {".mp4": "video/mp4", ".webm": "video/webm", ".mov": "video/quicktime", ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}
 COPIES = ("Arşiv - Aynı kayıtların kopyaları", "Diğer kopyalar")
 PORT = int(os.environ.get("SES_PORT") or 8199)
 HEARTBEAT = 5
@@ -117,6 +117,10 @@ def films():
         for n in sorted(names, key=natural):
             who = next((m for m in MAKERS if re.search(rf"\b{m}\b", n)), maker)
             yield f"film/{d}/{n}", f"{DESK}/{d}/{n}", who, job
+    for key, (d, _) in MORE.items():
+        try: names = [n for n in os.listdir(f"{DESK}/{d}") if not n.startswith(".") and os.path.splitext(n)[1].lower() in SEEN]
+        except OSError: continue
+        for n in sorted(names, key=natural): yield f"film/{key}/{n}", os.path.normpath(f"{DESK}/{d}/{n}"), "", OURS
 
 
 def place(rel):  # id -> the file itself, or None for anything that is not one of ours
@@ -124,8 +128,8 @@ def place(rel):  # id -> the file itself, or None for anything that is not one o
     if parts[0] == "film":
         if len(parts) == 3 and parts[1].startswith("@"):
             return project_path(parts[1][1:], parts[2])
-        ok = len(parts) == 3 and parts[1] in FILMS and parts[2] not in ("", ".", "..") and os.path.splitext(parts[2])[1].lower() in SEEN
-        return f"{DESK}/{parts[1]}/{parts[2]}" if ok else None
+        ok = len(parts) == 3 and (parts[1] in FILMS or parts[1] in MORE) and parts[2] not in ("", ".", "..") and os.path.splitext(parts[2])[1].lower() in SEEN
+        return os.path.normpath(f"{DESK}/{MORE.get(parts[1], [parts[1]])[0]}/{parts[2]}") if ok else None
     p = os.path.normpath(f"{ROOT}/{rel}")
     return p if p.startswith(ROOT + "/") and os.path.splitext(p)[1].lower() in TYPES else None
 
@@ -133,7 +137,7 @@ def place(rel):  # id -> the file itself, or None for anything that is not one o
 def thumb(p):  # one still of a film, made once and kept
     out = f"{DATA}/thumbs/{hashlib.sha1(f'{p}|{revision(os.stat(p))}'.encode()).hexdigest()[:20]}.jpg"
     if not os.path.isfile(out):
-        t = [] if os.path.splitext(p)[1].lower() in (".jpg", ".png") else ["-ss", str(length(p) * .4)]
+        t = [] if os.path.splitext(p)[1].lower() in (".jpg", ".png", ".webp") else ["-ss", str(length(p) * .4)]
         tmp = f"{out}.{threading.get_ident()}.jpg"
         subprocess.run(["ffmpeg", "-v", "error", "-y", *t, "-i", p, "-frames:v", "1", "-vf", "scale=640:-2", "-q:v", "3", tmp], timeout=60)
         os.replace(tmp, out)
@@ -179,11 +183,11 @@ def library():
             if p not in files: continue
             n, ext = os.path.splitext(os.path.basename(p))
             group = projects.setdefault(i.split("/")[1], {"name": who, "items": []})["items"] if i.startswith("film/@") else by.setdefault(job, [])
-            still = ext.lower() in (".jpg", ".png")
-            group.append({"id": i, "name": plain(n), "file": n, "sub": "", "by": who if who in MAKERS else "", "sec": known[key[p]],
+            still = ext.lower() in (".jpg", ".png", ".webp")
+            group.append({"id": i, "name": f"Kare {int(n)}" if n.isdigit() else plain(n), "file": n, "sub": MORE.get(i.split("/")[1], ("", ""))[1], "by": who if who in MAKERS else "", "sec": known[key[p]],
                           "film": "resim" if still else "film",
                           "at": files[p].st_mtime_ns // 1_000_000_000, "rev": revision(files[p])})
-        for v in by.values(): v.sort(key=lambda x: (x["film"] == "resim", -x["at"]))
+        for v in by.values(): v.sort(key=lambda x: (x["film"] == "resim", ORDER.index(x["sub"]), natural(x["file"]) if x["sub"] else [], -x["at"]))
         groups = list(projects.values()) + [{"name": k, "items": v} for k, v in by.items() if v]
         return {"films": groups, "folders": [{"name": k, "items": v} for k, v in out.items()], "hearts": load(HEARTS, []), "said": load(SAID, {}), "notes": load(NOTES, [])}
 

@@ -3,8 +3,18 @@ import re
 
 OURS = "DxB reklamı"  # one heading per advertised thing; our own story names never reach his eye
 FILMS = {"DxB Global - Astra": ("Astra", OURS), "DXB GLOBAL - Gece Üç": ("Opus", OURS), "DXB GLOBAL - İlk Adım": ("Opus", OURS)}
+# more folders of the same advertisement: key in the id -> (folder, seen from the Desktop; heading of its stills)
+MORE = {"set-1": ("DXB GLOBAL - Gece Üç/05 - Gerçekçi kareler (Opus, Codex)", "Gerçekçi kareler, birinci takım"),
+        "set-2": ("DXB GLOBAL - Gece Üç/06 - Sade maketten kareler (Opus, Codex)", "Gerçekçi kareler, ikinci takım"),
+        "set-3": ("DXB GLOBAL - Gece Üç/07 - Yeni gri maketten kareler (Opus, Codex)", "Gerçekçi kareler, üçüncü takım"),
+        "nano": ("../Videos/dxb-motion/astra-c4-stills/Nano Banana 3", "Gerçekçi kareler, Nano Banana ile"),
+        "shoe": ("../Videos/dxb-motion/dxb-ilk-adim-20s/refs", "Ayakkabılı filmin resimleri"),
+        "hadi": ("Motion Graphics/DxB Global - Hadi yapalım - 2026-12-25", "")}
+ORDER = [""] + [h for _, h in MORE.values() if h]
+
 # our working file names mean nothing to him: what he reads instead (the file keeps its name)
-TITLES = {"Tamamlanan Sahneler": "Gerçek görüntülü, son hâli",
+TITLES = {"1 - Oyunculu film - 20 saniye": "Oyunculu film, 20 saniye", "2 - Şehir ve logo filmi - 20 saniye": "Şehir ve logo filmi, 20 saniye",
+          "Tamamlanan Sahneler": "Gerçek görüntülü, son hâli",
           "Opus - Sahneler": "Gerçek görüntülü, önceki hâli",
           "C4 - Astra - Compare 45s": "Robotlu, renkli ve gri yan yana",
           "C4 - Astra - Match 45s": "Robotlu, gri",
